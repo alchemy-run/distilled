@@ -22,9 +22,10 @@
  * no credentials, is a `ConfigError` at setup, and no call fails for it.
  * Token requests stay per call.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
-import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
+import { encodeLabel } from "@distilled.cloud/core/protocol-http";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -117,19 +118,14 @@ const clientSecretCredentials = (
 ): Effect.Effect<Effect.Effect<Config, CredentialsError, HttpClient.HttpClient>, ConfigError> => {
   const apiBaseUrl = config.apiBaseUrl ?? DEFAULT_API_BASE_URL;
   const authority = (config.authorityHost ?? DEFAULT_AUTHORITY_HOST).replace(/\/+$/, "");
-  // A tenant that can't be a path segment (`""`, `.`, `..`, a lone UTF-16
-  // surrogate) is a ConfigError: the value comes from the credentials.
+  const notASegment = `The configured tenantId ${JSON.stringify(String(config.tenantId))} cannot be a URL path segment`;
   const tenant = encodeLabel("tenantId", config.tenantId);
-  if (tenant instanceof InvalidInput) {
-    return Effect.fail(
-      new ConfigError({
-        message: `The configured tenantId ${JSON.stringify(String(config.tenantId))} cannot be a URL path segment`,
-      }),
-    );
-  }
-  const tokenUrl = `${authority}/${tenant}/oauth2/v2.0/token`;
 
   const mint = Effect.gen(function* () {
+    // The layer checked the tenant when it was built, so this does not fail.
+    const tokenUrl = `${authority}/${yield* tenant.pipe(
+      Effect.mapError(() => new TokenAcquisitionFailed({ message: notASegment })),
+    )}/oauth2/v2.0/token`;
     const client = yield* HttpClient.HttpClient;
     const request = HttpClientRequest.post(tokenUrl).pipe(
       HttpClientRequest.bodyUrlParams({
@@ -168,7 +164,12 @@ const clientSecretCredentials = (
         message: `Microsoft Entra ID token request timed out after ${timeoutMs / 1000} s`,
       }),
   });
-  return Effect.succeed(Effect.map(token, (minted) => ({ bearerToken: minted.value, apiBaseUrl })));
+  // A tenant that can't be a path segment (`""`, `.`, `..`, a lone UTF-16
+  // surrogate) is a ConfigError: the value comes from the credentials.
+  return tenant.pipe(
+    Effect.mapError(() => new ConfigError({ message: notASegment })),
+    Effect.as(Effect.map(token, (minted) => ({ bearerToken: minted.value, apiBaseUrl }))),
+  );
 };
 
 /**

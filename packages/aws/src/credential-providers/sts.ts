@@ -1,6 +1,3 @@
-import { loadModule } from "@distilled.cloud/core/sdk-error";
-import * as Effect from "effect/Effect";
-import * as Redacted from "effect/Redacted";
 /**
  * The STS calls the credential providers make: `sts:AssumeRole` and
  * `sts:AssumeRoleWithWebIdentity`, the region they are made in, and the MFA
@@ -10,15 +7,16 @@ import * as Redacted from "effect/Redacted";
  * the browser as well as in Node. The generated `sts` service is imported on
  * first use so an application that never assumes a role never pays for it.
  */
+
+import { loadModule } from "@distilled.cloud/core/sdk-error";
+import * as Effect from "effect/Effect";
+import * as Redacted from "effect/Redacted";
 import type { AwsCredentialIdentity } from "../credentials-service.ts";
-import { Credentials, fromAwsCredentialIdentity } from "../credentials-service.ts";
+import { Credentials, fromAwsCredentialIdentity, isBlankSecret } from "../credentials-service.ts";
 import * as Region from "../region.ts";
 import type { AssumeRoleRequest, AssumeRoleWithWebIdentityRequest } from "../services/sts.ts";
 import { type CredentialSource, CredentialSourceError } from "./credential-source.ts";
 import { withHttpClient } from "./http-client.ts";
-
-const unredact = (value: string | Redacted.Redacted<string>): string =>
-  Redacted.isRedacted(value) ? Redacted.value(value) : value;
 
 /**
  * The region STS is called in: the explicit one, else the environment, else
@@ -49,8 +47,8 @@ export const stsRegion = <E = never>(
 interface StsResponse {
   Credentials?: {
     AccessKeyId: string;
-    SecretAccessKey: string | Redacted.Redacted<string>;
-    SessionToken: string | Redacted.Redacted<string>;
+    SecretAccessKey: Redacted.Redacted<string>;
+    SessionToken: Redacted.Redacted<string>;
     Expiration: Date;
   };
   AssumedRoleUser?: { Arn?: string };
@@ -61,7 +59,11 @@ const stsCredentials = (
   response: StsResponse,
 ): Effect.Effect<AwsCredentialIdentity, CredentialSourceError> => {
   const credentials = response.Credentials;
-  if (!credentials?.AccessKeyId || !credentials.SecretAccessKey) {
+  if (
+    !credentials?.AccessKeyId ||
+    !credentials.SecretAccessKey ||
+    isBlankSecret(credentials.SecretAccessKey)
+  ) {
     return Effect.fail(
       new CredentialSourceError({
         message: `Invalid response from STS call with role ${roleArn}`,
@@ -73,8 +75,8 @@ const stsCredentials = (
   const accountId = arn && arn.length > 4 && arn[4] !== "" ? arn[4] : undefined;
   return Effect.succeed({
     accessKeyId: credentials.AccessKeyId,
-    secretAccessKey: unredact(credentials.SecretAccessKey),
-    sessionToken: unredact(credentials.SessionToken),
+    secretAccessKey: credentials.SecretAccessKey,
+    sessionToken: credentials.SessionToken,
     expiration: credentials.Expiration,
     ...(accountId && { accountId }),
   });
@@ -144,7 +146,12 @@ export const assumeRoleWithWebIdentity = (
     const response = yield* STS.assumeRoleWithWebIdentity(params).pipe(
       Effect.provideService(
         Credentials,
-        Effect.succeed(fromAwsCredentialIdentity({ accessKeyId: "", secretAccessKey: "" }, region)),
+        Effect.succeed(
+          fromAwsCredentialIdentity(
+            { accessKeyId: "", secretAccessKey: Redacted.make("") },
+            region,
+          ),
+        ),
       ),
       withHttpClient,
       Effect.mapError(stsFailure),

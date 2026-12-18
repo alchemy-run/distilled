@@ -391,7 +391,9 @@ export interface Market {
   volume1yrClob?: number | null | undefined;
   volumeClob?: number | null | undefined;
   liquidityClob?: number | null | undefined;
+  /** Deprecated. Legacy maker base fee, `1000` when the market charges fees. Not a fee rate; use `feesEnabled` to check whether the market charges fees and `feeSchedule` for the rate. */
   makerBaseFee?: number | null | undefined;
+  /** Deprecated. Legacy taker base fee, `1000` when the market charges fees. Not a fee rate; use `feesEnabled` to check whether the market charges fees and `feeSchedule` for the rate. */
   takerBaseFee?: number | null | undefined;
   customLiveness?: number | null | undefined;
   acceptingOrders?: boolean | null | undefined;
@@ -441,6 +443,7 @@ export interface Market {
   scheduledDeploymentTimestamp?: string | null | undefined;
   rfqEnabled?: boolean | null | undefined;
   eventStartTime?: string | null | undefined;
+  /** Whether the market charges trading fees. Read the rate from `feeSchedule`. */
   feesEnabled?: boolean | null | undefined;
   feeSchedule?: FeeSchedule | undefined;
 }
@@ -994,6 +997,26 @@ export interface MarketClarification {
 }
 export type ListMarketClarificationsResponseBodyList = Array<MarketClarification>;
 export type ListMarketClarificationsResponse = ListMarketClarificationsResponseBodyList;
+export interface ListMarketNotificationsRequest {
+  /** Maximum number of notifications to return. */
+  limit?: number | undefined;
+  /** Pass the `next_cursor` from the previous response to get the next page. */
+  after_cursor?: string | undefined;
+}
+export interface PublishedMarketNotification {
+  id: number;
+  message: string;
+  publishedAt: string;
+}
+/** Published notifications, newest first. */
+export type PublishedMarketNotificationsResponseNotificationsList =
+  Array<PublishedMarketNotification>;
+export interface PublishedMarketNotificationsResponse {
+  /** Published notifications, newest first. */
+  notifications: PublishedMarketNotificationsResponseNotificationsList | null;
+  /** Cursor for the next page. Omitted on the last page. */
+  next_cursor?: string | undefined;
+}
 export type ListMarketsRequestIdList = Array<number>;
 export type ListMarketsRequestSlugList = Array<string>;
 export type ListMarketsRequestClobTokenIdsList = Array<string>;
@@ -1275,8 +1298,8 @@ export const getEventCommentsCount: API.OperationMethod<
   GetEventCommentsCountError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<GetEventCommentsCountRequest>,
-  output: __S(928, __c58, 0) as any as S.Schema<Count>,
+  input: __S(928, __c58, 0) as any as S.Schema<GetEventCommentsCountRequest>,
+  output: __S(944, __c59, 0) as any as S.Schema<Count>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: GammaProtocol,
@@ -1293,7 +1316,7 @@ export const getEventCreator: API.OperationMethod<
   GetEventCreatorError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<GetEventCreatorRequest>,
+  input: __S(960, __c60, 0) as any as S.Schema<GetEventCreatorRequest>,
   output: __S(128, __c8, 0) as any as S.Schema<EventCreator>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
@@ -1311,8 +1334,8 @@ export const getEventTags: API.OperationMethod<
   GetEventTagsError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<GetEventTagsRequest>,
-  output: __S(976, __c61, 0) as any as S.Schema<GetEventTagsResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<GetEventTagsRequest>,
+  output: __S(992, __c62, 0) as any as S.Schema<GetEventTagsResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: GammaProtocol,
@@ -1329,8 +1352,8 @@ export const getEventTweetCount: API.OperationMethod<
   GetEventTweetCountError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<GetEventTweetCountRequest>,
-  output: __S(993, __c62, 1) as any as S.Schema<EventTweetCount>,
+  input: __S(1008, __c63, 0) as any as S.Schema<GetEventTweetCountRequest>,
+  output: __S(1009, __c63, 1) as any as S.Schema<EventTweetCount>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: GammaProtocol,
@@ -1347,8 +1370,8 @@ export const getGammaStatus: API.OperationMethod<
   GetGammaStatusError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<GetGammaStatusRequest>,
-  output: __S(1009, __c63, 1) as any as S.Schema<GetGammaStatusResponse>,
+  input: __S(1024, __c64, 0) as any as S.Schema<GetGammaStatusRequest>,
+  output: __S(1025, __c64, 1) as any as S.Schema<GetGammaStatusResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: GammaProtocol,
@@ -1456,7 +1479,7 @@ export const getMarketTags: API.OperationMethod<
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c18, 0) as any as S.Schema<GetMarketTagsRequest>,
-  output: __S(976, __c61, 0) as any as S.Schema<GetMarketTagsResponse>,
+  output: __S(992, __c62, 0) as any as S.Schema<GetMarketTagsResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: GammaProtocol,
@@ -1564,7 +1587,7 @@ export const getSeriesCommentsCount: API.OperationMethod<
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(432, __c27, 0) as any as S.Schema<GetSeriesCommentsCountRequest>,
-  output: __S(928, __c58, 0) as any as S.Schema<Count>,
+  output: __S(944, __c59, 0) as any as S.Schema<Count>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: GammaProtocol,
@@ -1686,7 +1709,7 @@ export const getTagsRelatedToATagById: API.OperationMethod<
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(560, __c35, 0) as any as S.Schema<GetTagsRelatedToATagByIdRequest>,
-  output: __S(976, __c61, 0) as any as S.Schema<GetTagsRelatedToATagByIdResponse>,
+  output: __S(992, __c62, 0) as any as S.Schema<GetTagsRelatedToATagByIdResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: GammaProtocol,
@@ -1704,7 +1727,7 @@ export const getTagsRelatedToATagBySlug: API.OperationMethod<
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c36, 0) as any as S.Schema<GetTagsRelatedToATagBySlugRequest>,
-  output: __S(976, __c61, 0) as any as S.Schema<GetTagsRelatedToATagBySlugResponse>,
+  output: __S(992, __c62, 0) as any as S.Schema<GetTagsRelatedToATagBySlugResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: GammaProtocol,
@@ -1853,6 +1876,24 @@ export const listMarketClarifications: API.OperationMethod<
   span: "ListMarketClarifications",
 }));
 
+export type ListMarketNotificationsError = PolymarketOpError;
+/** List market notifications Returns published announcements about changes that can affect multiple markets, such as updates to resolution rules. Notifications are global and appear newest first after their scheduled publication time. */
+export const listMarketNotifications: API.OperationMethod<
+  ListMarketNotificationsRequest,
+  PublishedMarketNotificationsResponse,
+  ListMarketNotificationsError,
+  PolymarketOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(784, __c49, 0) as any as S.Schema<ListMarketNotificationsRequest>,
+  output: __S(787, __c49, 3) as any as S.Schema<PublishedMarketNotificationsResponse>,
+  errors: [],
+  serviceErrors: PolymarketServiceErrors,
+  protocol: GammaProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListMarketNotifications",
+}));
+
 export type ListMarketsError = PolymarketOpError;
 /** List markets */
 export const listMarkets: API.OperationMethod<
@@ -1861,7 +1902,7 @@ export const listMarkets: API.OperationMethod<
   ListMarketsError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<ListMarketsRequest>,
+  input: __S(800, __c50, 0) as any as S.Schema<ListMarketsRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<ListMarketsResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
@@ -1879,8 +1920,8 @@ export const listMarketsKeyset: API.OperationMethod<
   ListMarketsKeysetError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<ListMarketsKeysetRequest>,
-  output: __S(801, __c50, 1) as any as S.Schema<KeysetMarketsResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<ListMarketsKeysetRequest>,
+  output: __S(833, __c52, 1) as any as S.Schema<KeysetMarketsResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: GammaProtocol,
@@ -1897,8 +1938,8 @@ export const listSeries: API.OperationMethod<
   ListSeriesError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<ListSeriesRequest>,
-  output: __S(833, __c52, 1) as any as S.Schema<ListSeriesResponse>,
+  input: __S(848, __c53, 0) as any as S.Schema<ListSeriesRequest>,
+  output: __S(849, __c53, 1) as any as S.Schema<ListSeriesResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: GammaProtocol,
@@ -1915,7 +1956,7 @@ export const listSportEventsResults: API.OperationMethod<
   ListSportEventsResultsError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<ListSportEventsResultsRequest>,
+  input: __S(864, __c54, 0) as any as S.Schema<ListSportEventsResultsRequest>,
   output: __S(704, __c44, 0) as any as S.Schema<ListSportEventsResultsResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
@@ -1933,8 +1974,8 @@ export const listTags: API.OperationMethod<
   ListTagsError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<ListTagsRequest>,
-  output: __S(976, __c61, 0) as any as S.Schema<ListTagsResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<ListTagsRequest>,
+  output: __S(992, __c62, 0) as any as S.Schema<ListTagsResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: GammaProtocol,
@@ -1951,8 +1992,8 @@ export const listTeams: API.OperationMethod<
   ListTeamsError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<ListTeamsRequest>,
-  output: __S(882, __c55, 2) as any as S.Schema<ListTeamsResponse>,
+  input: __S(896, __c56, 0) as any as S.Schema<ListTeamsRequest>,
+  output: __S(898, __c56, 2) as any as S.Schema<ListTeamsResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: GammaProtocol,
@@ -1969,8 +2010,8 @@ export const searchPublic: API.OperationMethod<
   SearchPublicError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<SearchPublicRequest>,
-  output: __S(900, __c56, 4) as any as S.Schema<Search>,
+  input: __S(912, __c57, 0) as any as S.Schema<SearchPublicRequest>,
+  output: __S(916, __c57, 4) as any as S.Schema<Search>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: GammaProtocol,
@@ -3235,6 +3276,34 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
+          after_cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/market-notifications", code: 200 })),
+      ).annotate({ identifier: "ListMarketNotificationsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.Number,
+          message: S.String,
+          publishedAt: S.String,
+        }),
+      ).annotate({ identifier: "PublishedMarketNotification" });
+    case 2:
+      return S.Array(__S(785, __c49, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          notifications: S.NullOr(__S(786, __c49, 2)),
+          next_cursor: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PublishedMarketNotificationsResponse" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
           ascending: S.optional(S.Boolean.pipe(T.Query())),
@@ -3264,7 +3333,19 @@ function __c49(j: number): any {
       ).annotate({ identifier: "ListMarketsRequest" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          slug: S.String.pipe(T.Label()),
+          include_chat: S.optional(S.Boolean.pipe(T.Query())),
+          include_template: S.optional(S.Boolean.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/events/slug/{slug}", code: 200 })),
+      ).annotate({ identifier: "GetEventBySlugRequest" });
+  }
+}
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3310,19 +3391,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "KeysetMarketsResponse" });
   }
 }
-function __c51(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          slug: S.String.pipe(T.Label()),
-          include_chat: S.optional(S.Boolean.pipe(T.Query())),
-          include_template: S.optional(S.Boolean.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/events/slug/{slug}", code: 200 })),
-      ).annotate({ identifier: "GetEventBySlugRequest" });
-  }
-}
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3346,7 +3415,7 @@ function __c52(j: number): any {
       });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3359,7 +3428,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "ListSportEventsResultsRequest" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3374,7 +3443,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "ListTagsRequest" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3391,12 +3460,12 @@ function __c55(j: number): any {
     case 1:
       return S.Array(__S(640, __c40, 0));
     case 2:
-      return S.suspend(() => __S(881, __c55, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(897, __c56, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListTeamsResponse",
       });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3427,21 +3496,21 @@ function __c56(j: number): any {
         }),
       ).annotate({ identifier: "SearchTag" });
     case 2:
-      return S.Array(__S(897, __c56, 1));
+      return S.Array(__S(913, __c57, 1));
     case 3:
       return S.Array(__S(336, __c21, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
           events: S.optional(S.NullOr(__S(125, __c7, 13))),
-          tags: S.optional(S.NullOr(__S(898, __c56, 2))),
-          profiles: S.optional(S.NullOr(__S(899, __c56, 3))),
+          tags: S.optional(S.NullOr(__S(914, __c57, 2))),
+          profiles: S.optional(S.NullOr(__S(915, __c57, 3))),
           pagination: S.optional(__S(752, __c47, 0)),
         }),
       ).annotate({ identifier: "Search" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3451,7 +3520,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "GetEventCommentsCountRequest" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3461,7 +3530,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "Count" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3471,7 +3540,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "GetEventCreatorRequest" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3481,7 +3550,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "GetEventTagsRequest" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => __S(160, __c10, 0).pipe(T.RawResponseRoot())).annotate({
@@ -3489,7 +3558,7 @@ function __c61(j: number): any {
       });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3505,7 +3574,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "EventTweetCount" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

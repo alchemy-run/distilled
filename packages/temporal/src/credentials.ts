@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Temporal credentials -- hand-written.
  *
@@ -12,6 +11,8 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * already include `/api/v1`, so `apiBaseUrl` is the frontend HTTP origin
  * (default `http://localhost:7243`).
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

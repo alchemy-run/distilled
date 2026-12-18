@@ -32,7 +32,7 @@ export interface PostNodesByNodeTermproxyRequest {
 }
 export interface PostNodesByNodeTermproxyResult {
   port: number;
-  ticket: string | Redacted.Redacted<string>;
+  ticket: Redacted.Redacted<string>;
   upid: string;
   user: string;
 }

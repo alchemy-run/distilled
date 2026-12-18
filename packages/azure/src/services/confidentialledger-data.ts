@@ -410,7 +410,7 @@ export interface LedgerEntryClaim {
   /** Contents of a ledger entry. */
   contents?: string | undefined;
   /** Base64-encoded secret key. */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** Represents the protocol to be used to compute the digest of a claim from the given claim data. */
   protocol: ApplicationClaimProtocol;
 }

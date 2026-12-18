@@ -84,7 +84,8 @@ export type LogLevelLevel =
   | "INFO"
   | "WARN"
   | "ERROR"
-  | "FATAL";
+  | "FATAL"
+  | (string & {});
 export interface LogOptions {
   /** Is logging from API gateway disabled. */
   disabled?: boolean | undefined;
@@ -93,7 +94,7 @@ export interface LogOptions {
   /** Entry should be written to default log group for specified folder. */
   folderId?: string | undefined;
   /** Minimum log entry level. See [LogLevel.Level] for details. */
-  minLevel?: LogLevelLevel | (string & {}) | undefined;
+  minLevel?: LogLevelLevel | undefined;
 }
 export interface VariableInput {
   /** Variable value that can has only primitive type */
@@ -186,7 +187,8 @@ export type ApiGatewayStatus =
   | "DELETING"
   | "ERROR"
   | "UPDATING"
-  | "STOPPED";
+  | "STOPPED"
+  | (string & {});
 export interface AttachedDomain {
   /** ID of the domain. */
   domainId: string;
@@ -230,12 +232,12 @@ export interface GetApiGatewayResponse {
   /** Timeout for gateway call execution */
   executionTimeout?: string | undefined;
 }
-export type GetOpenapiSpecRequestFormat = "FORMAT_UNSPECIFIED" | "JSON" | "YAML";
+export type GetOpenapiSpecRequestFormat = "FORMAT_UNSPECIFIED" | "JSON" | "YAML" | (string & {});
 export interface GetOpenapiSpecRequest {
   /** ID of the API gateway to get specification from. */
   apiGatewayId: string;
   /** Format of returned specification. Default is the original format used in [CreateApiGatewayRequest]. */
-  format?: GetOpenapiSpecRequestFormat | (string & {}) | undefined;
+  format?: GetOpenapiSpecRequestFormat | undefined;
 }
 export interface GetOpenapiSpecResponse {
   /** ID of the API gateway. */
@@ -460,10 +462,14 @@ export interface StopApiGatewayResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }

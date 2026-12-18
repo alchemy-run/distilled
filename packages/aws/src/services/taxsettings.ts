@@ -194,11 +194,11 @@ export type AccountIds = string[];
 export interface BatchDeleteTaxRegistrationRequest {
   accountIds: string[];
 }
-export type ErrorMessage = string | redacted.Redacted<string>;
+export type ErrorMessage = redacted.Redacted<string>;
 export type ErrorCode = string;
 export interface BatchDeleteTaxRegistrationError_ {
   accountId: string;
-  message: string | redacted.Redacted<string>;
+  message: redacted.Redacted<string>;
   code?: string | undefined;
 }
 export type BatchDeleteTaxRegistrationErrors = BatchDeleteTaxRegistrationError_[];
@@ -560,7 +560,7 @@ export interface BatchPutTaxRegistrationRequest {
 export type TaxRegistrationStatus = "Verified" | "Pending" | "Deleted" | "Rejected" | (string & {});
 export interface BatchPutTaxRegistrationError_ {
   accountId: string;
-  message: string | redacted.Redacted<string>;
+  message: redacted.Redacted<string>;
   code?: string | undefined;
 }
 export type BatchPutTaxRegistrationErrors = BatchPutTaxRegistrationError_[];

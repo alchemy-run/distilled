@@ -11,6 +11,7 @@
  * `@distilled.cloud/dev/codegen/openapi`; this script is Chronosphere's
  * pipeline config. `scripts/generate.ts` compiles the model into src/services.
  */
+
 import * as path from "node:path";
 import { readModel, writeModel } from "@distilled.cloud/dev/codegen/models";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";

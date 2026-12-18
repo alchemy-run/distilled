@@ -170,6 +170,7 @@ export * as mqtt from "./mqtt.ts";
 export * as mrs from "./mrs.ts";
 export * as ms from "./ms.ts";
 export * as msp from "./msp.ts";
+export * as nexa from "./nexa.ts";
 export * as nlp from "./nlp.ts";
 export * as npp from "./npp.ts";
 export * as oceanus from "./oceanus.ts";

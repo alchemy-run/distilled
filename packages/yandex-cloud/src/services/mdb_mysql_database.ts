@@ -33,12 +33,13 @@ export type DeletionProtectionMode =
   | "DELETION_PROTECTION_MODE_UNSPECIFIED"
   | "DELETION_PROTECTION_MODE_DISABLED"
   | "DELETION_PROTECTION_MODE_ENABLED"
-  | "DELETION_PROTECTION_MODE_INHERITED";
+  | "DELETION_PROTECTION_MODE_INHERITED"
+  | (string & {});
 export interface DatabaseSpec {
   /** Name of the database. */
   name?: string | undefined;
   /** Deletion Protection inhibits deletion of the database Default value: `DELETION_PROTECTION_MODE_DISABLED` (protection is disabled) */
-  deletionProtectionMode?: DeletionProtectionMode | (string & {}) | undefined;
+  deletionProtectionMode?: DeletionProtectionMode | undefined;
 }
 export interface CreateDatabaseRequest {
   /** ID of the cluster to create the database in. To get this ID, make a [ClusterService.List] request. */
@@ -148,7 +149,7 @@ export interface UpdateDatabaseRequest {
   /** Field mask that specifies which fields of the Database resource should be updated. */
   updateMask?: string | undefined;
   /** Deletion Protection inhibits deletion of the database Default value: `DELETION_PROTECTION_MODE_DISABLED` (protection is disabled) */
-  deletionProtectionMode?: DeletionProtectionMode | (string & {}) | undefined;
+  deletionProtectionMode?: DeletionProtectionMode | undefined;
 }
 export interface UpdateDatabaseResponse {
   /** ID of the operation. */

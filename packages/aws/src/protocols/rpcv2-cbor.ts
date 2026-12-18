@@ -13,8 +13,10 @@
  * - Errors carry their shape id in the body's `__type`
  */
 
+import { hex } from "@distilled.cloud/core/crypto";
 import type { Operation } from "@distilled.cloud/s3/client/operation";
 import {
+  serializeError,
   Unreadable,
   type ProtocolHandler,
   type ProtocolImpl,
@@ -35,9 +37,8 @@ import { decodeCborOrThrow, encodeCborOrThrow } from "./cbor.ts";
 const CONTENT_TYPE = "application/cbor";
 
 /** A body to quote in an error message, as hex (CBOR is binary). */
-const hex = (bytes: Uint8Array): string =>
-  Array.from(bytes.subarray(0, 512), (b) => b.toString(16).padStart(2, "0")).join("") +
-  (bytes.length > 512 ? "..." : "");
+const quote = (bytes: Uint8Array): string =>
+  hex(bytes.subarray(0, 512)) + (bytes.length > 512 ? "..." : "");
 
 /* oxlint-disable distilled/or-throw -- readMap throws for a body that is not a CBOR map; it is private to this file and both its callers catch it in a plain try */
 /** The CBOR map a body holds: `{}` for an empty body; throws for anything else. */
@@ -68,20 +69,23 @@ export const rpcv2CborProtocol: ProtocolImpl = (operation: Operation): ProtocolH
     getAnnotationUnwrap<{ awsQueryCompatible?: boolean }>(inputAst, protocolSymbol)
       ?.awsQueryCompatible === true;
 
-  const serialize = (input: unknown): Request => {
-    const headers: Record<string, string> = {
-      "smithy-protocol": "rpc-v2-cbor",
-      Accept: CONTENT_TYPE,
-    };
-    if (queryCompatible) headers["x-amzn-query-mode"] = "true";
-    const request: Request = { method: "POST", path, query: {}, headers };
-    if (!unitInput) {
-      headers["Content-Type"] = CONTENT_TYPE;
-      // oxlint-disable-next-line distilled/or-throw -- serialize runs under the plain try of the request builder's callers (encodeWith, serializeEffect): what throws here fails the call with InvalidInput
-      request.body = encodeCborOrThrow(encodeInput(input) ?? {});
-    }
-    return request;
-  };
+  const serialize = (input: unknown) =>
+    Effect.try({
+      try: (): Request => {
+        const headers: Record<string, string> = {
+          "smithy-protocol": "rpc-v2-cbor",
+          Accept: CONTENT_TYPE,
+        };
+        if (queryCompatible) headers["x-amzn-query-mode"] = "true";
+        const request: Request = { method: "POST", path, query: {}, headers };
+        if (!unitInput) {
+          headers["Content-Type"] = CONTENT_TYPE;
+          request.body = encodeCborOrThrow(encodeInput(input) ?? {});
+        }
+        return request;
+      },
+      catch: serializeError,
+    });
 
   // Every body is read as bytes (`deserializeStream`): the operation's
   // protocol annotation sets `binaryBody`, so no response is read as text.
@@ -105,7 +109,7 @@ export const rpcv2CborProtocol: ProtocolImpl = (operation: Operation): ProtocolH
           // Lenient mode returns the body as read.
           return new Unreadable(
             new ParseError({
-              message: `Failed to parse CBOR body (${message(e)}): ${outputBody(operation, hex(bytes))}`,
+              message: `Failed to parse CBOR body (${message(e)}): ${outputBody(operation, quote(bytes))}`,
             }),
             bytes,
           );
@@ -119,7 +123,7 @@ export const rpcv2CborProtocol: ProtocolImpl = (operation: Operation): ProtocolH
         body = readMap(bytes);
       } catch (e) {
         return yield* new ParseError({
-          message: `Failed to parse error CBOR body (${message(e)}): ${errorBody(operation, hex(bytes))}`,
+          message: `Failed to parse error CBOR body (${message(e)}): ${errorBody(operation, quote(bytes))}`,
         });
       }
       const rawErrorCode =
@@ -129,7 +133,7 @@ export const rpcv2CborProtocol: ProtocolImpl = (operation: Operation): ProtocolH
       if (!rawErrorCode) {
         return yield* new ParseError({
           // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- response.headers is a record of strings: it always serializes
-          message: `No error code found in response. Headers: ${JSON.stringify(response.headers)}, Body: ${errorBody(operation, hex(bytes))}`,
+          message: `No error code found in response. Headers: ${JSON.stringify(response.headers)}, Body: ${errorBody(operation, quote(bytes))}`,
         });
       }
       const { __type: _, ...data } = body;

@@ -29,7 +29,7 @@ export interface CurlGetAuthTokenRequest {
   url?: string | undefined;
 }
 export interface CurlGetAuthTokenResponse {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type CurlGetAuthTokenError = ModalOpError;
 /** Curl */

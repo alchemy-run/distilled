@@ -893,7 +893,7 @@ export interface ListPasswordHashByFirmwareRequest {
 /** Password hash properties */
 export interface PasswordHash {
   /** ID for password hash */
-  passwordHashId?: string | Redacted.Redacted<string> | undefined;
+  passwordHashId?: Redacted.Redacted<string> | undefined;
   /** File path of the password hash */
   filePath?: string | undefined;
   /** Salt of the password hash */

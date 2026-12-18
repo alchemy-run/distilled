@@ -40,12 +40,12 @@ export interface ConfigActor {
   kind: string;
 }
 export interface RunAgent {
-  /** Agent id (GET .../agents/{id}). */
+  /** Agent id. A dashboard agent's is read at GET .../agents/{id}; a workflow agent's is one of the agents of the run's workflow. */
   id: string;
   /** The agent's name as the run pinned it. */
   name: string;
-  /** The agent version the run pinned. */
-  version: number;
+  /** The dashboard agent version the run pinned. Omitted for a workflow agent, which has no versions: the run's workflow says what it ran. */
+  version?: number | undefined;
 }
 export type RunBillingSubjectType = "org" | "account";
 export interface RunBillingSubject {
@@ -65,7 +65,7 @@ export interface RunVersionRef {
   version: number;
 }
 export interface RunError {
-  /** Set when the run was refused for billing (billing_trial_ended, billing_credit_exhausted, billing_over_limit, billing_blocked, billing_not_enrolled or billing_no_paid_balance) or failed on the repository's own model key (llm_key_quota_exhausted or llm_key_rejected); null otherwise. */
+  /** Set when the run was refused for billing (billing_trial_ended, billing_credit_exhausted, billing_over_limit, billing_blocked, billing_not_enrolled or billing_no_paid_balance), failed on the repository's own model key (llm_key_quota_exhausted or llm_key_rejected), hit the free plan's per-run cost cap (free_run_cap), or never started because Core's runner admission stayed unavailable (admission_unavailable); null otherwise. */
   code: string | null;
   message: string;
 }
@@ -76,6 +76,25 @@ export interface RunEvent {
   type: string;
 }
 export type RunEventsList = Array<RunEvent>;
+/** level only: the levels, lowest first. */
+export type WorkflowOutputFieldLevelsList = Array<string>;
+/** Only on the score, the one field the Change shows as the agent's reading: which values are good. */
+export type WorkflowOutputFieldPolarity = "higher_is_better" | "lower_is_better";
+/** level: one of levels. text: a text, cut where it runs over the limit and stored as {text, truncated}. */
+export type WorkflowOutputFieldType = "boolean" | "level" | "text";
+export interface WorkflowOutputField {
+  /** What the field means, as the file writes it; the model is given it. */
+  description: string;
+  /** level only: the levels, lowest first. */
+  levels?: WorkflowOutputFieldLevelsList | null | undefined;
+  name: string;
+  /** Only on the score, the one field the Change shows as the agent's reading: which values are good. */
+  polarity?: WorkflowOutputFieldPolarity | undefined;
+  /** level: one of levels. text: a text, cut where it runs over the limit and stored as {text, truncated}. */
+  type: WorkflowOutputFieldType;
+}
+/** The fields a workflow agent's run reports, as the run pinned them; the one with a polarity is its score, the signal. Absent when there are none. */
+export type RunModeFieldsList = Array<WorkflowOutputField>;
 export type RunModeKind = "review" | "write";
 /** Null for a write run, which is given no output schema. */
 export type RunModeOutputMode = "claude_json_schema" | "codex_output_schema" | "pi_prompted_json";
@@ -86,25 +105,32 @@ export interface RunModeReviewed {
   diff_base_sha: string;
   head_sha: string;
 }
+/** level only: the levels, lowest first. */
+export type AgentSignalLevelsList = Array<string>;
 /** Which readings are good. */
-export type RunModeSignalPolarity = "higher_is_better" | "lower_is_better" | "neutral";
-/** boolean (true/false), percent (0-100) or size (small, medium, large). */
-export type RunModeSignalValueType = "boolean" | "percent" | "size";
-export interface RunModeSignal {
+export type AgentSignalPolarity = "higher_is_better" | "lower_is_better" | "neutral";
+/** boolean (true/false), percent (0-100), size (small, medium, large) or level (one of levels; a workflow agent's eval only). */
+export type AgentSignalValueType = "boolean" | "percent" | "size" | "level";
+export interface AgentSignal {
+  /** level only: the levels, lowest first. */
+  levels?: AgentSignalLevelsList | null | undefined;
   /** Which readings are good. */
-  polarity: RunModeSignalPolarity;
-  /** boolean (true/false), percent (0-100) or size (small, medium, large). */
-  value_type: RunModeSignalValueType;
+  polarity: AgentSignalPolarity;
+  /** boolean (true/false), percent (0-100), size (small, medium, large) or level (one of levels; a workflow agent's eval only). */
+  value_type: AgentSignalValueType;
 }
 export interface RunMode {
   contract_version: string;
+  /** The fields a workflow agent's run reports, as the run pinned them; the one with a polarity is its score, the signal. Absent when there are none. */
+  fields?: RunModeFieldsList | null | undefined;
   kind: RunModeKind;
   /** Null for a write run, which is given no output schema. */
   output_mode: RunModeOutputMode | null;
   /** SHA-256 of the exact output schema the harness was given (full schema in the snapshot); empty for a write run. */
   output_schema_sha256: string;
   reviewed: RunModeReviewed;
-  signal: RunModeSignal;
+  /** The signal descriptor the run reports, as the run pinned it. A write run shows as boolean, higher_is_better, and reports no reading; null for the run of a workflow agent that declares no score. */
+  signal: AgentSignal | null;
 }
 export interface RunOutput {
   text: string | null;
@@ -122,6 +148,8 @@ export interface RunResult {
   data: unknown;
   result_type: string;
 }
+/** The values of mode.fields, by name; absent when there are none. */
+export type RunReviewChangesResultFieldsMap = { [key: string]: unknown | undefined };
 export type RunFindingLocationGranularity = "line" | "range" | "file";
 export interface RunFindingLocation {
   end_line: number | null;
@@ -156,27 +184,34 @@ export interface RunPriorFinding {
 }
 /** The run's verdicts on its agent's earlier open findings, one each. */
 export type RunReviewChangesResultPriorFindingsList = Array<RunPriorFinding>;
+/** level only: the levels, lowest first. */
+export type RunSignalReadingLevelsList = Array<string>;
 /** Which readings are good. */
 export type RunSignalReadingPolarity = "higher_is_better" | "lower_is_better" | "neutral";
-/** boolean (true/false), percent (0-100) or size (small, medium, large). */
-export type RunSignalReadingValueType = "boolean" | "percent" | "size";
+/** boolean (true/false), percent (0-100), size (small, medium, large) or level (one of levels; a workflow agent's eval only). */
+export type RunSignalReadingValueType = "boolean" | "percent" | "size" | "level";
 export interface RunSignalReading {
+  /** level only: the levels, lowest first. */
+  levels?: RunSignalReadingLevelsList | null | undefined;
   /** Which readings are good. */
   polarity: RunSignalReadingPolarity;
   rationale: string;
-  /** boolean, integer 0-100, or small/medium/large, per value_type. */
+  /** boolean, integer 0-100, small/medium/large, or one of levels, per value_type. */
   value: unknown;
-  /** boolean (true/false), percent (0-100) or size (small, medium, large). */
+  /** boolean (true/false), percent (0-100), size (small, medium, large) or level (one of levels; a workflow agent's eval only). */
   value_type: RunSignalReadingValueType;
 }
 export interface RunReviewChangesResult {
+  /** The values of mode.fields, by name; absent when there are none. */
+  fields?: RunReviewChangesResultFieldsMap | undefined;
   findings: RunReviewChangesResultFindingsList | null;
   /** The run's verdicts on its agent's earlier open findings, one each. */
   prior_findings: RunReviewChangesResultPriorFindingsList | null;
   /** The Trail review that published the findings (GET the review snapshot to see their status); null only if the link is unreadable. */
   review_id: string | null;
-  signal: RunSignalReading;
-  /** The review as a whole; null for a result from before summaries. */
+  /** The signal reading; null for the run of a workflow agent that declares no score. */
+  signal: RunSignalReading | null;
+  /** The review as a whole; null for a result from before summaries, and for a workflow agent's run, which reports none. */
   summary: string | null;
 }
 export interface RunRuntime {
@@ -231,6 +266,39 @@ export interface RunModelUsage {
 export type RunUsageByModelList = Array<RunModelUsage>;
 /** What a queued run waits on besides a sandbox: self_hosted_runner while a self-hosted run waits for a runner to claim it. Omitted otherwise. */
 export type RunWaitingFor = "self_hosted_runner";
+export interface WorkflowFileRef {
+  /** The default-branch commit the file was read at. */
+  commit: string;
+  /** The file's path in the repository, as .entire/workflows/<name>.yaml. */
+  path: string;
+}
+/** inline: text written in the workflow file. file: a file in the workflow's repository. preset: one of Entire's. */
+export type WorkflowInstructionSource = "inline" | "file" | "preset";
+export interface WorkflowInstruction {
+  /** The reference as the file writes it: ./<path> for a file, entire/<name>@<version> for a preset; null for inline text. */
+  address: string | null;
+  /** The workflow's commit, which a file was read at; null otherwise. */
+  commit: string | null;
+  /** inline: text written in the workflow file. file: a file in the workflow's repository. preset: one of Entire's. */
+  source: WorkflowInstructionSource;
+  /** Inline text as the file writes it; null for a file or a preset. */
+  text: string | null;
+  /** A preset's version; null otherwise. */
+  version: number | null;
+}
+/** The instructions the agent applied, in order, as resolved when the run started. */
+export type RunWorkflowDetailInstructionsList = Array<WorkflowInstruction>;
+export interface RunWorkflowDetail {
+  /** The agent's name in the workflow. */
+  agent: string;
+  file: WorkflowFileRef;
+  /** The workflow (GET .../workflows/{id}). */
+  id: string;
+  /** The instructions the agent applied, in order, as resolved when the run started. */
+  instructions: RunWorkflowDetailInstructionsList | null;
+  /** The workflow's name. */
+  name: string;
+}
 /** committed: the branch's tip is no longer the commit the run started from (head_sha). no_change: it still is. failed: the branch had no tip to read (reason). */
 export type RunWriteResultOutcome = "committed" | "no_change" | "failed";
 /** The files that differ between start_sha and head_sha. Empty unless committed. */
@@ -278,6 +346,8 @@ export interface Run {
   review_changes_result: RunReviewChangesResult;
   runtime: RunRuntime;
   self_hosted?: RunSelfHosted | undefined;
+  /** When the agent started, once its sandbox was ready: the instant the run's timeout counts from. null until then, and for a run that ended before it. */
+  started_at: string | null;
   /** The run's status: queued (waiting for a sandbox), running, succeeded, failed, timed_out or canceled. */
   status: RunStatus;
   target: RunTarget;
@@ -287,6 +357,8 @@ export interface Run {
   usage_by_model: RunUsageByModelList | null;
   /** What a queued run waits on besides a sandbox: self_hosted_runner while a self-hosted run waits for a runner to claim it. Omitted otherwise. */
   waiting_for?: RunWaitingFor | undefined;
+  /** The workflow agent the run ran as, with the file and instructions it ran with; null for a run of an agent made in the dashboard. */
+  workflow: RunWorkflowDetail | null;
   write_result: RunWriteResult;
 }
 export interface CancelRepoRunRequest {
@@ -377,6 +449,8 @@ export interface ListProjectRunsRequest {
   project: string;
   /** Only runs of this agent. */
   agent_id?: string | undefined;
+  /** Only runs of this workflow's agents (ULID). */
+  workflow_id?: string | undefined;
   /** Only runs in this repository (ULID). Without pull on it the page is empty. */
   repository_id?: string | undefined;
   /** Only runs on a Change of this product Trail. */
@@ -411,6 +485,14 @@ export type RunSummaryStatus =
 export type RunSummaryUsageByModelList = Array<RunModelUsage>;
 /** What a queued run waits on besides a sandbox: self_hosted_runner while a self-hosted run waits for a runner to claim it. Omitted otherwise. */
 export type RunSummaryWaitingFor = "self_hosted_runner";
+export interface RunWorkflow {
+  /** The agent's name in the workflow. */
+  agent: string;
+  /** The workflow (GET .../workflows/{id}). */
+  id: string;
+  /** The workflow's name. */
+  name: string;
+}
 export interface RunSummary {
   actor: ConfigActor;
   agent: RunAgent;
@@ -423,6 +505,8 @@ export interface RunSummary {
   dispatch_state: string | null;
   environment: RunVersionRef;
   error: RunError;
+  /** The Change's head commit the run pinned; target.head_sha on the run's read. */
+  head_sha: string;
   id: string;
   project_id: string;
   repository_id: string;
@@ -437,6 +521,8 @@ export interface RunSummary {
   usage_by_model: RunSummaryUsageByModelList | null;
   /** What a queued run waits on besides a sandbox: self_hosted_runner while a self-hosted run waits for a runner to claim it. Omitted otherwise. */
   waiting_for?: RunSummaryWaitingFor | undefined;
+  /** The workflow agent the run ran as; null for a run of an agent made in the dashboard. */
+  workflow: RunWorkflow | null;
 }
 export type ConfigPageRunSummaryItemsList = Array<RunSummary>;
 export interface ConfigPageRunSummary {
@@ -459,6 +545,8 @@ export interface ListRepoRunsRequest {
   repo_id: string;
   /** Only runs of this agent. */
   agent_id?: string | undefined;
+  /** Only runs of this workflow's agents (ULID). */
+  workflow_id?: string | undefined;
   /** Only runs on Changes of this product Trail. */
   trail_id?: string | undefined;
   /** Only runs on this Change. */
@@ -496,6 +584,8 @@ export interface RepositoryRun {
   change_id: string;
   created_at: string;
   error: RunError;
+  /** The commit the run reviewed, captured from the Change's head at admission. */
+  head_sha: string;
   /** The run (GET /repos/{repo_id}/runs/{id}). */
   id: string;
   retry_of: string | null;
@@ -510,6 +600,8 @@ export interface RepositoryRun {
   usage_by_model: RepositoryRunUsageByModelList | null;
   /** What a queued run waits on besides a sandbox: self_hosted_runner while a self-hosted run waits for a runner to claim it. Omitted otherwise. */
   waiting_for?: RepositoryRunWaitingFor | undefined;
+  /** The workflow agent the run ran as; null for a run of an agent made in the dashboard. */
+  workflow: RunWorkflow | null;
 }
 export type ConfigPageRepositoryRunItemsList = Array<RepositoryRun>;
 export interface ConfigPageRepositoryRun {
@@ -546,7 +638,7 @@ export const cancelProjectRun: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CancelProjectRunRequest>,
-  output: __S(52, __c1, 20) as any as S.Schema<Run>,
+  output: __S(59, __c1, 27) as any as S.Schema<Run>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -564,7 +656,7 @@ export const cancelRepoRun: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<CancelRepoRunRequest>,
-  output: __S(52, __c1, 20) as any as S.Schema<Run>,
+  output: __S(59, __c1, 27) as any as S.Schema<Run>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -574,7 +666,7 @@ export const cancelRepoRun: API.OperationMethod<
 }));
 
 export type CreateProjectAgentRunError = EntireOpError;
-/** Run an agent Starts one run of the agent on one of a Trail's Changes, in the Change's repository, which the agent must select: it pins the agent's current version (for a preset agent, the preset as it is now), its Environment and the Change's commits into an immutable snapshot, and queues it for the worker. A paused agent still runs when asked to by a caller with canManageAgents. Idempotency-Key is required: an identical repeat returns the first run even after the agent was edited or archived. Project read access admits the caller; anyone else reads the project as not found. A repository's readers act through its own run routes (/repos/{repo_id}/runs). Requires push on the repository (automation principals also project write or manage); without canManageAgents only an enabled agent runs. Served only by the project's primary processing cell. */
+/** Run an agent Starts one run of the agent on one of a Trail's Changes, in the Change's repository, which the agent must select: it pins the agent's current version (for a preset agent, the preset as it is now), its Environment and the Change's commits into an immutable snapshot, and queues it for the worker. A paused agent still runs when asked to by a caller with canManageAgents. A workflow's agent is not found here (404): it starts at POST /repos/{repo_id}/runs. Idempotency-Key is required: an identical repeat returns the first run even after the agent was edited or archived. Project read access admits the caller; anyone else reads the project as not found. A repository's readers act through its own run routes (/repos/{repo_id}/runs). Requires push on the repository (automation principals also project write or manage); without canManageAgents only an enabled agent runs. Served only by the project's primary processing cell. */
 export const createProjectAgentRun: API.OperationMethod<
   CreateProjectAgentRunRequest,
   Run,
@@ -582,7 +674,7 @@ export const createProjectAgentRun: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<CreateProjectAgentRunRequest>,
-  output: __S(52, __c1, 20) as any as S.Schema<Run>,
+  output: __S(59, __c1, 27) as any as S.Schema<Run>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -592,7 +684,7 @@ export const createProjectAgentRun: API.OperationMethod<
 }));
 
 export type CreateRepoRunError = EntireOpError;
-/** Run an agent on a repository's Change Starts one run of the agent on a Change in this repository, as POST /{host}/{project}/agents/{id}/runs does. A Change in another repository reads as none (422). Requires pull on the repository, and push to start, retry or cancel; nothing of the project that owns it. billing_subject is returned only to the project's readers, events and diagnostic only with push or canManageAgents, and the agent's configuration only with canManageAgents. A plugin installation token with agents:run and pull, without project write or manage, starts runs of the project's enabled agents in place of push (a write run still needs push), and reads, retries and cancels only the runs its installation started; any other run is 404, and events and diagnostic are always empty and null for it. */
+/** Run an agent on a repository's Change Starts one run of the agent on a Change in this repository, a workflow's agent included, which starts only here; a project's agent starts as POST /{host}/{project}/agents/{id}/runs does. A Change in another repository reads as none (422). A workflow agent's refusal carries its code: workflow_disabled, agent_removed (removed from the default branch before the Change's head was pinned), workflow_invalid (its file has errors) and added_after_push (the Change's head predates it: push or update the branch) are 409; workflows_updating is 503, retry in a few seconds. Requires pull on the repository, and push to start, retry or cancel; nothing of the project that owns it. billing_subject is returned only to the project's readers, events and diagnostic only with push or canManageAgents, and the agent's configuration only with canManageAgents. A plugin installation token with agents:run and pull, without project write or manage, starts runs of the project's enabled agents in place of push (a write run still needs push), and reads, retries and cancels only the runs its installation started; any other run is 404, and events and diagnostic are always empty and null for it. */
 export const createRepoRun: API.OperationMethod<
   CreateRepoRunRequest,
   Run,
@@ -600,7 +692,7 @@ export const createRepoRun: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<CreateRepoRunRequest>,
-  output: __S(52, __c1, 20) as any as S.Schema<Run>,
+  output: __S(59, __c1, 27) as any as S.Schema<Run>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -618,7 +710,7 @@ export const getProjectRun: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<GetProjectRunRequest>,
-  output: __S(52, __c1, 20) as any as S.Schema<Run>,
+  output: __S(59, __c1, 27) as any as S.Schema<Run>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -654,7 +746,7 @@ export const getRepoRun: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<GetRepoRunRequest>,
-  output: __S(52, __c1, 20) as any as S.Schema<Run>,
+  output: __S(59, __c1, 27) as any as S.Schema<Run>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -682,7 +774,7 @@ export const getRepoRunSnapshot: API.OperationMethod<
 }));
 
 export type ListProjectRunsError = EntireOpError;
-/** List runs Pages the project's agent runs newest first, in repositories the caller can pull. Project read access, or pull on any repository the project owns, admits the caller; anyone else reads the project as not found. Requires pull on the run's repository; events and diagnostic are returned only with push on it or canManageAgents, and billing_subject only to project readers. Served only by the project's primary processing cell. */
+/** List runs Pages the project's agent runs newest first, in repositories the caller can pull. A query parameter it does not take is 422. Project read access, or pull on any repository the project owns, admits the caller; anyone else reads the project as not found. Requires pull on the run's repository; events and diagnostic are returned only with push on it or canManageAgents, and billing_subject only to project readers. Served only by the project's primary processing cell. */
 export const listProjectRuns: API.PaginatedOperationMethod<
   ListProjectRunsRequest,
   ConfigPageRunSummary,
@@ -710,7 +802,7 @@ export const listProjectRuns: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListRepoRunsError = EntireOpError;
-/** List a repository's agent runs Pages the runs in this repository of the agents of the project that owns it, newest first, archived agents' included. Each run is summarized without the Environment it pinned or the subject paying for it; GET /repos/{repo_id}/runs/{id} returns the whole run as the caller may read it. Requires pull on the repository. A plugin installation with agents:run and without project write or manage lists only the runs it started. */
+/** List a repository's agent runs Pages the runs in this repository of the agents of the project that owns it, newest first, archived agents' included. Each run is summarized without the Environment it pinned or the subject paying for it; GET /repos/{repo_id}/runs/{id} returns the whole run as the caller may read it. A query parameter it does not take is 422. Requires pull on the repository. A plugin installation with agents:run and without project write or manage lists only the runs it started. */
 export const listRepoRuns: API.PaginatedOperationMethod<
   ListRepoRunsRequest,
   ConfigPageRepositoryRun,
@@ -719,8 +811,8 @@ export const listRepoRuns: API.PaginatedOperationMethod<
   RepositoryRun
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(512, __c16, 0) as any as S.Schema<ListRepoRunsRequest>,
-    output: __S(515, __c16, 3) as any as S.Schema<ConfigPageRepositoryRun>,
+    input: __S(544, __c17, 0) as any as S.Schema<ListRepoRunsRequest>,
+    output: __S(547, __c17, 3) as any as S.Schema<ConfigPageRepositoryRun>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -746,7 +838,7 @@ export const retryProjectRun: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<RetryProjectRunRequest>,
-  output: __S(52, __c1, 20) as any as S.Schema<Run>,
+  output: __S(59, __c1, 27) as any as S.Schema<Run>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -764,7 +856,7 @@ export const retryRepoRun: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<RetryRepoRunRequest>,
-  output: __S(52, __c1, 20) as any as S.Schema<Run>,
+  output: __S(59, __c1, 27) as any as S.Schema<Run>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -811,6 +903,20 @@ function __c1(j: number): any {
     case 2:
       return S.Array(__S(33, __c1, 1));
     case 3:
+      return S.Array(S.String);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.String,
+          levels: S.optional(S.NullOr(__S(35, __c1, 3))),
+          name: S.String,
+          polarity: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "WorkflowOutputField" });
+    case 5:
+      return S.Array(__S(36, __c1, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           base_sha: S.String,
@@ -818,32 +924,34 @@ function __c1(j: number): any {
           head_sha: S.String,
         }),
       ).annotate({ identifier: "RunModeReviewed" });
-    case 4:
+    case 7:
       return S.suspend(() =>
         S.Struct({
+          levels: S.optional(S.NullOr(__S(35, __c1, 3))),
           polarity: S.String,
           value_type: S.String,
         }),
-      ).annotate({ identifier: "RunModeSignal" });
-    case 5:
+      ).annotate({ identifier: "AgentSignal" });
+    case 8:
       return S.suspend(() =>
         S.Struct({
           contract_version: S.String,
+          fields: S.optional(S.NullOr(__S(37, __c1, 5))),
           kind: S.String,
           output_mode: S.NullOr(S.String),
           output_schema_sha256: S.String,
-          reviewed: __S(35, __c1, 3),
-          signal: __S(36, __c1, 4),
+          reviewed: __S(38, __c1, 6),
+          signal: S.NullOr(__S(39, __c1, 7)),
         }),
       ).annotate({ identifier: "RunMode" });
-    case 6:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           text: S.NullOr(S.String),
           truncated: S.Boolean,
         }),
       ).annotate({ identifier: "RunOutput" });
-    case 7:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -851,7 +959,7 @@ function __c1(j: number): any {
           version: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "RunPreset" });
-    case 8:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           created_at: S.String,
@@ -859,7 +967,9 @@ function __c1(j: number): any {
           result_type: S.String,
         }),
       ).annotate({ identifier: "RunResult" });
-    case 9:
+    case 12:
+      return S.Record(S.String, S.Unknown);
+    case 13:
       return S.suspend(() =>
         S.Struct({
           end_line: S.NullOr(S.Number),
@@ -868,18 +978,18 @@ function __c1(j: number): any {
           start_line: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "RunFindingLocation" });
-    case 10:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           body: S.String,
           confidence: S.Number,
-          location: __S(41, __c1, 9),
+          location: __S(45, __c1, 13),
           severity: S.String,
         }),
       ).annotate({ identifier: "RunFinding" });
-    case 11:
-      return S.Array(__S(42, __c1, 10));
-    case 12:
+    case 15:
+      return S.Array(__S(46, __c1, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
           evidence: S.String,
@@ -888,28 +998,30 @@ function __c1(j: number): any {
           verdict: S.String,
         }),
       ).annotate({ identifier: "RunPriorFinding" });
-    case 13:
-      return S.Array(__S(44, __c1, 12));
-    case 14:
+    case 17:
+      return S.Array(__S(48, __c1, 16));
+    case 18:
       return S.suspend(() =>
         S.Struct({
+          levels: S.optional(S.NullOr(__S(35, __c1, 3))),
           polarity: S.String,
           rationale: S.String,
           value: S.Unknown,
           value_type: S.String,
         }),
       ).annotate({ identifier: "RunSignalReading" });
-    case 15:
+    case 19:
       return S.suspend(() =>
         S.Struct({
-          findings: S.NullOr(__S(43, __c1, 11)),
-          prior_findings: S.NullOr(__S(45, __c1, 13)),
+          fields: S.optional(__S(44, __c1, 12)),
+          findings: S.NullOr(__S(47, __c1, 15)),
+          prior_findings: S.NullOr(__S(49, __c1, 17)),
           review_id: S.NullOr(S.String),
-          signal: __S(46, __c1, 14),
+          signal: S.NullOr(__S(50, __c1, 18)),
           summary: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "RunReviewChangesResult" });
-    case 16:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           auto_stop_minutes: S.NullOr(S.Number),
@@ -922,7 +1034,7 @@ function __c1(j: number): any {
           timeout_ms: S.Number,
         }),
       ).annotate({ identifier: "RunRuntime" });
-    case 17:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           base_ref: S.String,
@@ -934,20 +1046,47 @@ function __c1(j: number): any {
           trail_id: S.String,
         }),
       ).annotate({ identifier: "RunTarget" });
-    case 18:
-      return S.Array(S.String);
-    case 19:
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          commit: S.String,
+          path: S.String,
+        }),
+      ).annotate({ identifier: "WorkflowFileRef" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          address: S.NullOr(S.String),
+          commit: S.NullOr(S.String),
+          source: S.String,
+          text: S.NullOr(S.String),
+          version: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "WorkflowInstruction" });
+    case 24:
+      return S.Array(__S(55, __c1, 23));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          agent: S.String,
+          file: __S(54, __c1, 22),
+          id: S.String,
+          instructions: S.NullOr(__S(56, __c1, 24)),
+          name: S.String,
+        }),
+      ).annotate({ identifier: "RunWorkflowDetail" });
+    case 26:
       return S.suspend(() =>
         S.Struct({
           head_sha: S.NullOr(S.String),
           outcome: S.String,
-          paths: S.NullOr(__S(50, __c1, 18)),
+          paths: S.NullOr(__S(35, __c1, 3)),
           paths_truncated: S.Boolean,
           reason: S.NullOr(S.String),
           start_sha: S.String,
         }),
       ).annotate({ identifier: "RunWriteResult" });
-    case 20:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
@@ -963,24 +1102,26 @@ function __c1(j: number): any {
           events: S.NullOr(__S(34, __c1, 2)),
           failure_detail: S.NullOr(S.String),
           id: S.String,
-          mode: __S(37, __c1, 5),
-          output: __S(38, __c1, 6),
-          preset: __S(39, __c1, 7),
+          mode: __S(40, __c1, 8),
+          output: __S(41, __c1, 9),
+          preset: __S(42, __c1, 10),
           project_id: S.String,
           replayed: S.optional(S.Boolean),
           repository_id: S.String,
-          result: __S(40, __c1, 8),
+          result: __S(43, __c1, 11),
           retry_of: S.NullOr(S.String),
-          review_changes_result: __S(47, __c1, 15),
-          runtime: __S(48, __c1, 16),
+          review_changes_result: __S(51, __c1, 19),
+          runtime: __S(52, __c1, 20),
           self_hosted: S.optional(__S(98, __c3, 2)),
+          started_at: S.NullOr(S.String),
           status: S.String,
-          target: __S(49, __c1, 17),
+          target: __S(53, __c1, 21),
           trigger: __S(99, __c3, 3),
           updated_at: S.String,
           usage_by_model: S.NullOr(__S(101, __c3, 5)),
           waiting_for: S.optional(S.String),
-          write_result: __S(51, __c1, 19),
+          workflow: S.NullOr(__S(57, __c1, 25)),
+          write_result: __S(58, __c1, 26),
         }),
       ).annotate({ identifier: "Run" });
   }
@@ -1017,7 +1158,7 @@ function __c3(j: number): any {
         S.Struct({
           id: S.String,
           name: S.String,
-          version: S.Number,
+          version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RunAgent" });
     case 1:
@@ -1222,6 +1363,7 @@ function __c15(j: number): any {
           host: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
           agent_id: S.optional(S.String.pipe(T.Query())),
+          workflow_id: S.optional(S.String.pipe(T.Query())),
           repository_id: S.optional(S.String.pipe(T.Query())),
           trail_id: S.optional(S.String.pipe(T.Query())),
           change_id: S.optional(S.String.pipe(T.Query())),
@@ -1244,6 +1386,7 @@ function __c15(j: number): any {
           dispatch_state: S.NullOr(S.String),
           environment: __S(66, __c2, 2),
           error: __S(97, __c3, 1),
+          head_sha: S.String,
           id: S.String,
           project_id: S.String,
           repository_id: S.String,
@@ -1255,6 +1398,7 @@ function __c15(j: number): any {
           updated_at: S.String,
           usage_by_model: S.NullOr(__S(101, __c3, 5)),
           waiting_for: S.optional(S.String),
+          workflow: S.NullOr(__S(512, __c16, 0)),
         }),
       ).annotate({ identifier: "RunSummary" });
     case 2:
@@ -1274,8 +1418,21 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          agent: S.String,
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "RunWorkflow" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           repo_id: S.String.pipe(T.Label()),
           agent_id: S.optional(S.String.pipe(T.Query())),
+          workflow_id: S.optional(S.String.pipe(T.Query())),
           trail_id: S.optional(S.String.pipe(T.Query())),
           change_id: S.optional(S.String.pipe(T.Query())),
           branch: S.optional(S.String.pipe(T.Query())),
@@ -1293,6 +1450,7 @@ function __c16(j: number): any {
           change_id: S.String,
           created_at: S.String,
           error: __S(97, __c3, 1),
+          head_sha: S.String,
           id: S.String,
           retry_of: S.NullOr(S.String),
           self_hosted: S.optional(__S(98, __c3, 2)),
@@ -1302,15 +1460,16 @@ function __c16(j: number): any {
           updated_at: S.String,
           usage_by_model: S.NullOr(__S(101, __c3, 5)),
           waiting_for: S.optional(S.String),
+          workflow: S.NullOr(__S(512, __c16, 0)),
         }),
       ).annotate({ identifier: "RepositoryRun" });
     case 2:
-      return S.Array(__S(513, __c16, 1));
+      return S.Array(__S(545, __c17, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          items: S.NullOr(__S(514, __c16, 2)),
+          items: S.NullOr(__S(546, __c17, 2)),
           next_cursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConfigPageRepositoryRun" });

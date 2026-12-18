@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Adyen credentials -- hand-written.
  *
@@ -7,6 +6,8 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * on the calling fiber). Checkout API requests are signed with an API key
  * sent as the `X-API-Key` header.
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

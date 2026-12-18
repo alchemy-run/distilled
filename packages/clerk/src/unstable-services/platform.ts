@@ -43,7 +43,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The supplied If-Match config version does not match the current version (Clerk config_version_conflict, HTTP 409). Re-fetch the config and retry with its current version. */
@@ -60,7 +63,10 @@ export class ConfigVersionConflict
     [{ status: 409, body: { "/errors/0/code": "config_version_conflict" } }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -76,7 +82,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -92,7 +101,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -108,7 +120,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The requested resource was not found (Clerk resource_not_found, HTTP 404). */
@@ -125,7 +140,10 @@ export class ResourceNotFound
     [{ status: 404, body: { "/errors/0/code": "resource_not_found" } }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -141,7 +159,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface BanUserRequest {
@@ -284,7 +305,7 @@ export type UserEmailAddressesList = Array<EmailAddress>;
 export type PhoneNumberObject = "phone_number";
 export type PhoneNumberVerification = VerificationOtp | VerificationAdmin;
 export type PhoneNumberLinkedToList = Array<IdentificationLink>;
-export type PhoneNumberBackupCodesList = Array<string | Redacted.Redacted<string>>;
+export type PhoneNumberBackupCodesList = Array<Redacted.Redacted<string>>;
 export interface PhoneNumber {
   id?: string | undefined;
   /** String representing the object's type. Objects of the same type share the same value. */
@@ -671,7 +692,7 @@ export interface PlatformApplicationTransferResponse {
   /** The unique identifier for the application transfer. */
   id: string;
   /** A unique code for the transfer that can be shared with the recipient to claim the application through the clerk dashboard: https://dashboard.clerk.com/apps/transfer?code=<CODE> */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
   /** The ID of the application being transferred. */
   application_id: string;
   /** The current status of the transfer. */
@@ -724,7 +745,7 @@ export interface PlatformDomainIntentResponse {
 }
 export interface ClaimAccountlessApplicationRequest {
   /** The single-use claim token for the accountless application. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The name to assign to the claimed application. */
   name: string;
 }
@@ -737,8 +758,8 @@ export interface PlatformApplicationInstance {
   /** The environment type of the instance. Determines whether this instance is used for development/testing or production workloads. */
   environment_type: PlatformApplicationInstanceEnvironmentType;
   /** The secret key for authenticating server-side API requests to this instance. Keep this value secure and never expose it in client-side code. Omitted from `POST /platform/applications` responses when the `Clerk-Recipient-Public-Key` header is set; `encrypted_secret_key` is returned instead. */
-  secret_key?: string | Redacted.Redacted<string> | undefined;
-  encrypted_secret_key?: string | Redacted.Redacted<string> | undefined;
+  secret_key?: Redacted.Redacted<string> | undefined;
+  encrypted_secret_key?: Redacted.Redacted<string> | undefined;
   /** The publishable key for this instance. Safe to include in client-side code and used to initialize Clerk SDKs in the browser. */
   publishable_key?: string | undefined;
 }
@@ -911,8 +932,8 @@ export interface CreateInstanceResponse {
   environment_type: CreateInstanceResponseEnvironmentType;
   active_domain: PlatformDomainResponse;
   /** The secret key for this instance. Omitted when the `Clerk-Recipient-Public-Key` header is set; `encrypted_secret_key` is returned instead. */
-  secret_key?: string | Redacted.Redacted<string> | undefined;
-  encrypted_secret_key?: string | Redacted.Redacted<string> | undefined;
+  secret_key?: Redacted.Redacted<string> | undefined;
+  encrypted_secret_key?: Redacted.Redacted<string> | undefined;
   publishable_key: string;
   /** Unix timestamp in milliseconds. */
   created_at: number;
@@ -936,7 +957,7 @@ export type CreateInstanceUserRequestPhoneNumberIdentificationStatusList = Array
 /** Web3 wallets to add to the user. Must be unique across your instance. The first wallet will be set as the user's primary wallet. */
 export type CreateInstanceUserRequestWeb3WalletList = Array<string>;
 /** Backup codes for the user. Provide plaintext codes or their corresponding bcrypt digests. */
-export type CreateInstanceUserRequestBackupCodesList = Array<string | Redacted.Redacted<string>>;
+export type CreateInstanceUserRequestBackupCodesList = Array<Redacted.Redacted<string>>;
 /** Metadata saved on the user that is visible to both the Frontend and Backend APIs. */
 export type CreateInstanceUserRequestPublicMetadataMap = { [key: string]: unknown | undefined };
 /** Metadata saved on the user that is only visible to the Backend API. */
@@ -973,16 +994,16 @@ export interface CreateInstanceUserRequest {
   /** The username to give to the user. It must be unique across your instance. */
   username?: string | null | undefined;
   /** The plaintext password to give the user. Must be at least 8 characters long, and cannot be in any list of hacked passwords. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** In case you already have the password digests and not the passwords, you can use them for the newly created user via this property. The digests should be generated with one of the supported algorithms. The hashing algorithm can be specified using the `password_hasher` property. */
-  password_digest?: string | Redacted.Redacted<string> | null | undefined;
-  password_hasher?: string | Redacted.Redacted<string> | undefined;
+  password_digest?: Redacted.Redacted<string> | null | undefined;
+  password_hasher?: Redacted.Redacted<string> | undefined;
   /** When set to `true` all password checks are skipped. It is recommended to use this method only when migrating plaintext passwords to Clerk. Upon migration the user base should be prompted to pick a stronger password. */
   skip_password_checks?: boolean | null | undefined;
   /** When set to `true`, `password` is not required anymore when creating the user and can be omitted. This is useful when you need to create a user without a password in an instance that is using passwords. You cannot use this flag if password is the only way to sign in to your instance. */
   skip_password_requirement?: boolean | null | undefined;
   /** If TOTP is configured on the instance, provides the secret to enable it for the newly created user. Supported options are a 30-second period, 6-digit codes, and SHA1. */
-  totp_secret?: string | Redacted.Redacted<string> | null | undefined;
+  totp_secret?: Redacted.Redacted<string> | null | undefined;
   /** Backup codes for the user. Provide plaintext codes or their corresponding bcrypt digests. */
   backup_codes?: CreateInstanceUserRequestBackupCodesList | undefined;
   /** Metadata saved on the user that is visible to both the Frontend and Backend APIs. */
@@ -1061,7 +1082,7 @@ export interface CreateJWTTemplateRequest {
   /** The custom signing algorithm to use when minting JWTs. Required if `custom_signing_key` is `true`. */
   signing_algorithm?: string | null | undefined;
   /** The custom signing private key to use when minting JWTs. Required if `custom_signing_key` is `true`. */
-  signing_key?: string | Redacted.Redacted<string> | null | undefined;
+  signing_key?: Redacted.Redacted<string> | null | undefined;
 }
 export type JWTTemplateObject = "jwt_template";
 export interface JWTTemplate {
@@ -2225,8 +2246,8 @@ export interface PlatformRotateSecretKeysInstance {
   /** The environment type of the instance. */
   environment_type: PlatformRotateSecretKeysInstanceEnvironmentType;
   /** The new secret key for authenticating server-side API requests to this instance. Keep this value secure and never expose it in client-side code. Omitted when the `Clerk-Recipient-Public-Key` header is set; `encrypted_secret_key` is returned instead. */
-  secret_key?: string | Redacted.Redacted<string> | undefined;
-  encrypted_secret_key?: string | Redacted.Redacted<string> | undefined;
+  secret_key?: Redacted.Redacted<string> | undefined;
+  encrypted_secret_key?: Redacted.Redacted<string> | undefined;
 }
 /** List of instances with their newly rotated secret keys. */
 export type PlatformRotateSecretKeysResponseInstancesList = Array<PlatformRotateSecretKeysInstance>;
@@ -2357,7 +2378,7 @@ export interface UpdateJWTTemplateRequest {
   /** The custom signing algorithm to use when minting JWTs. Required if `custom_signing_key` is `true`. */
   signing_algorithm?: string | null | undefined;
   /** The custom signing private key to use when minting JWTs. Required if `custom_signing_key` is `true`. */
-  signing_key?: string | Redacted.Redacted<string> | null | undefined;
+  signing_key?: Redacted.Redacted<string> | null | undefined;
 }
 export interface UpdateNativeSettingsRequest {
   /** Application ID. */

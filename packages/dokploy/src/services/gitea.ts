@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorBADREQUEST | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -54,7 +57,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorFORBIDDEN | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -70,7 +76,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorNOTFOUND | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CreateGiteaRequest {
@@ -79,10 +88,10 @@ export interface CreateGiteaRequest {
   giteaInternalUrl?: string | null | undefined;
   redirectUri?: string | undefined;
   clientId?: string | undefined;
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   gitProviderId?: string | undefined;
-  accessToken?: string | Redacted.Redacted<string> | undefined;
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   expiresAt?: number | undefined;
   scopes?: string | undefined;
   lastAuthenticatedAt?: number | undefined;
@@ -122,10 +131,10 @@ export interface UpdateGiteaRequest {
   giteaInternalUrl?: string | null | undefined;
   redirectUri?: string | undefined;
   clientId?: string | undefined;
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   gitProviderId: string;
-  accessToken?: string | Redacted.Redacted<string> | undefined;
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   expiresAt?: number | undefined;
   scopes?: string | undefined;
   lastAuthenticatedAt?: number | undefined;

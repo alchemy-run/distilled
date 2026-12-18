@@ -5099,8 +5099,8 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5136,8 +5136,8 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           plannerBucketId: S.String.pipe(T.Label()),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/planner/buckets/{plannerBucketId}", code: 200 })),
       ).annotate({ identifier: "GetBucketsRequest" });
   }
@@ -5160,8 +5160,8 @@ function __c35(j: number): any {
         S.Struct({
           plannerBucketId: S.String.pipe(T.Label()),
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5179,8 +5179,8 @@ function __c36(j: number): any {
         S.Struct({
           plannerBucketId: S.String.pipe(T.Label()),
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5198,8 +5198,8 @@ function __c37(j: number): any {
         S.Struct({
           plannerBucketId: S.String.pipe(T.Label()),
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5247,8 +5247,8 @@ function __c40(j: number): any {
         S.Struct({
           plannerBucketId: S.String.pipe(T.Label()),
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5281,8 +5281,8 @@ function __c42(j: number): any {
         S.Struct({
           plannerBucketId: S.String.pipe(T.Label()),
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5339,8 +5339,8 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5356,8 +5356,8 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/planner", code: 200 })),
       ).annotate({ identifier: "GetPlannerRequest" });
   }
@@ -5379,8 +5379,8 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           plannerPlanId: S.String.pipe(T.Label()),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/planner/plans/{plannerPlanId}", code: 200 })),
       ).annotate({ identifier: "GetPlansRequest" });
   }
@@ -5392,8 +5392,8 @@ function __c48(j: number): any {
         S.Struct({
           plannerPlanId: S.String.pipe(T.Label()),
           plannerBucketId: S.String.pipe(T.Label()),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5430,8 +5430,8 @@ function __c50(j: number): any {
           plannerPlanId: S.String.pipe(T.Label()),
           plannerBucketId: S.String.pipe(T.Label()),
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5450,8 +5450,8 @@ function __c51(j: number): any {
           plannerPlanId: S.String.pipe(T.Label()),
           plannerBucketId: S.String.pipe(T.Label()),
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5470,8 +5470,8 @@ function __c52(j: number): any {
           plannerPlanId: S.String.pipe(T.Label()),
           plannerBucketId: S.String.pipe(T.Label()),
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5509,8 +5509,8 @@ function __c54(j: number): any {
           plannerPlanId: S.String.pipe(T.Label()),
           plannerBucketId: S.String.pipe(T.Label()),
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5562,8 +5562,8 @@ function __c56(j: number): any {
           plannerPlanId: S.String.pipe(T.Label()),
           plannerBucketId: S.String.pipe(T.Label()),
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5591,8 +5591,8 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           plannerPlanId: S.String.pipe(T.Label()),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/planner/plans/{plannerPlanId}/details", code: 200 }),
         ),
@@ -5650,8 +5650,8 @@ function __c60(j: number): any {
         S.Struct({
           plannerPlanId: S.String.pipe(T.Label()),
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5683,8 +5683,8 @@ function __c62(j: number): any {
         S.Struct({
           plannerPlanId: S.String.pipe(T.Label()),
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5701,8 +5701,8 @@ function __c63(j: number): any {
       return S.suspend(() =>
         S.Struct({
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5719,8 +5719,8 @@ function __c64(j: number): any {
       return S.suspend(() =>
         S.Struct({
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/planner/tasks/{plannerTaskId}", code: 200 })),
       ).annotate({ identifier: "GetTasksRequest" });
   }
@@ -5732,8 +5732,8 @@ function __c65(j: number): any {
         S.Struct({
           plannerPlanId: S.String.pipe(T.Label()),
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5751,8 +5751,8 @@ function __c66(j: number): any {
         S.Struct({
           plannerPlanId: S.String.pipe(T.Label()),
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5812,8 +5812,8 @@ function __c69(j: number): any {
       return S.suspend(() =>
         S.Struct({
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/planner/tasks/{plannerTaskId}/details", code: 200 }),
         ),
@@ -5827,8 +5827,8 @@ function __c70(j: number): any {
         S.Struct({
           plannerPlanId: S.String.pipe(T.Label()),
           plannerTaskId: S.String.pipe(T.Label()),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5849,9 +5849,9 @@ function __c71(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(124, __c31, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(124, __c31, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/planner/buckets", code: 200 })),
       ).annotate({ identifier: "ListBucketsRequest" });
@@ -5882,9 +5882,9 @@ function __c73(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(124, __c31, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(124, __c31, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/planner/buckets/{plannerBucketId}/tasks", code: 200 }),
@@ -5916,9 +5916,9 @@ function __c75(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(124, __c31, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(124, __c31, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/planner/plans", code: 200 })),
       ).annotate({ identifier: "ListPlansRequest" });
@@ -5945,9 +5945,9 @@ function __c76(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(124, __c31, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(124, __c31, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/planner/plans/{plannerPlanId}/buckets", code: 200 }),
@@ -5967,9 +5967,9 @@ function __c77(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(124, __c31, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(124, __c31, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -5992,9 +5992,9 @@ function __c78(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(124, __c31, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(124, __c31, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/planner/plans/{plannerPlanId}/tasks", code: 200 })),
       ).annotate({ identifier: "ListPlansTasksRequest" });
@@ -6010,9 +6010,9 @@ function __c79(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(124, __c31, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(124, __c31, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(124, __c31, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(124, __c31, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/planner/tasks", code: 200 })),
       ).annotate({ identifier: "ListTasksRequest" });

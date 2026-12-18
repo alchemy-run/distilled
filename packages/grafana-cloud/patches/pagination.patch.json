@@ -1,0 +1,49 @@
+{
+  "description": "Page the grafana.com list operations the spec declares paging parameters for but marks no pagination on. `GET /v1/stacks` and `GET /instances` take `page`/`pageSize` and return `{ items, page, pages, pageSize, total }` (https://grafana.com/api/openapi.json); `page` echoes the current page, so core's paginatePageNumber advances by one and stops at an empty page. `GET /v1/accesspolicies` and `GET /v1/tokens` take `pageCursor`/`pageSize` and return `metadata.pagination.pageCursor`, the cursor of the next page: the Grafana Cloud API reference (https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/) shows `\"pageCursor\": \"ZDMy…\"` next to `\"nextPage\": \"/v1/accesspolicies?pageCursor=ZDMy…\"`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.cloud#ListStacksV1/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "outputToken": "page",
+        "items": "items",
+        "pageSize": "pageSize"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.cloud#GetInstances/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "outputToken": "page",
+        "items": "items",
+        "pageSize": "pageSize"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.cloud#GetAccessPolicies/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pageCursor",
+        "outputToken": "metadata.pagination.pageCursor",
+        "items": "items",
+        "pageSize": "pageSize"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.cloud#GetTokens/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "pageCursor",
+        "outputToken": "metadata.pagination.pageCursor",
+        "items": "items",
+        "pageSize": "pageSize"
+      }
+    }
+  ]
+}

@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -71,7 +77,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CreateBackupRequest {
@@ -100,7 +109,7 @@ export interface Credentials {
   host: string;
   hosts?: CredentialsHostsList | undefined;
   name?: string | undefined;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   port?: number | undefined;
   uri?: string | undefined;
   username: string;
@@ -429,7 +438,7 @@ export interface UpdateBackupsConfigRequest {
   regionId: string;
   /** Instance id */
   instanceId: string;
-  encryption_key?: string | Redacted.Redacted<string> | undefined;
+  encryption_key?: Redacted.Redacted<string> | undefined;
 }
 export interface UpdateBackupsConfigResponse {
   message: string;

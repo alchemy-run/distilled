@@ -43,7 +43,13 @@ export class LoadTestFileNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ body: { "/error/code": "TestFileNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Azure Load Testing data plane: the test does not exist. Azure error code: `TestNotFound` / */
 export class LoadTestNotFound
@@ -55,7 +61,13 @@ export class LoadTestNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ body: { "/error/code": "TestNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Azure Load Testing data plane: the test run does not exist. Azure error code: `TestRunNotFound` / */
 export class LoadTestRunNotFound
@@ -67,7 +79,13 @@ export class LoadTestRunNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ body: { "/error/code": "TestRunNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CloneLoadTestAdministrationTestRequest {
   endpoint: string;
@@ -308,7 +326,7 @@ export type SecretType = "AKV_SECRET_URI" | "SECRET_VALUE";
 /** Secret */
 export interface Secret {
   /** The value of the secret for the respective type */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** Type of secret */
   type?: SecretType | (string & {}) | undefined;
 }
@@ -3876,8 +3894,8 @@ function __c35(j: number): any {
           executionTo: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
           maxpagesize: S.optional(S.Number.pipe(T.Query())),
-          createdByTypes: S.optional(__S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          testIds: S.optional(__S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          createdByTypes: S.optional(__S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
+          testIds: S.optional(__S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({

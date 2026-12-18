@@ -293,7 +293,7 @@ export interface CreateActivityOutput {
   activityArn: string;
   creationDate: Date;
 }
-export type Definition = string | redacted.Redacted<string>;
+export type Definition = redacted.Redacted<string>;
 export type StateMachineType = "STANDARD" | "EXPRESS" | (string & {});
 export type LogLevel = "ALL" | "ERROR" | "FATAL" | "OFF" | (string & {});
 export type IncludeExecutionData = boolean;
@@ -314,17 +314,17 @@ export interface TracingConfiguration {
   enabled?: boolean | undefined;
 }
 export type Publish = boolean;
-export type VersionDescription = string | redacted.Redacted<string>;
+export type VersionDescription = redacted.Redacted<string>;
 export interface CreateStateMachineInput {
   name: string;
-  definition: string | redacted.Redacted<string>;
+  definition: redacted.Redacted<string>;
   roleArn: string;
   type?: StateMachineType | undefined;
   loggingConfiguration?: LoggingConfiguration | undefined;
   tags?: Tag[] | undefined;
   tracingConfiguration?: TracingConfiguration | undefined;
   publish?: boolean | undefined;
-  versionDescription?: string | redacted.Redacted<string> | undefined;
+  versionDescription?: redacted.Redacted<string> | undefined;
   encryptionConfiguration?: EncryptionConfiguration | undefined;
 }
 export interface CreateStateMachineOutput {
@@ -332,7 +332,7 @@ export interface CreateStateMachineOutput {
   creationDate: Date;
   stateMachineVersionArn?: string | undefined;
 }
-export type AliasDescription = string | redacted.Redacted<string>;
+export type AliasDescription = redacted.Redacted<string>;
 export type CharacterRestrictedName = string;
 export type VersionWeight = number;
 export interface RoutingConfigurationListItem {
@@ -341,7 +341,7 @@ export interface RoutingConfigurationListItem {
 }
 export type RoutingConfigurationList = RoutingConfigurationListItem[];
 export interface CreateStateMachineAliasInput {
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   name: string;
   routingConfiguration: RoutingConfigurationListItem[];
 }
@@ -388,14 +388,14 @@ export type ExecutionStatus =
   | "ABORTED"
   | "PENDING_REDRIVE"
   | (string & {});
-export type SensitiveData = string | redacted.Redacted<string>;
+export type SensitiveData = redacted.Redacted<string>;
 export type IncludedDetails = boolean;
 export interface CloudWatchEventsExecutionDataDetails {
   included?: boolean | undefined;
 }
 export type TraceHeader = string;
-export type SensitiveError = string | redacted.Redacted<string>;
-export type SensitiveCause = string | redacted.Redacted<string>;
+export type SensitiveError = redacted.Redacted<string>;
+export type SensitiveCause = redacted.Redacted<string>;
 export type RedriveCount = number;
 export type ExecutionRedriveStatus =
   | "REDRIVABLE"
@@ -409,20 +409,20 @@ export interface DescribeExecutionOutput {
   status: ExecutionStatus;
   startDate: Date;
   stopDate?: Date | undefined;
-  input?: string | redacted.Redacted<string> | undefined;
+  input?: redacted.Redacted<string> | undefined;
   inputDetails?: CloudWatchEventsExecutionDataDetails | undefined;
-  output?: string | redacted.Redacted<string> | undefined;
+  output?: redacted.Redacted<string> | undefined;
   outputDetails?: CloudWatchEventsExecutionDataDetails | undefined;
   traceHeader?: string | undefined;
   mapRunArn?: string | undefined;
-  error?: string | redacted.Redacted<string> | undefined;
-  cause?: string | redacted.Redacted<string> | undefined;
+  error?: redacted.Redacted<string> | undefined;
+  cause?: redacted.Redacted<string> | undefined;
   stateMachineVersionArn?: string | undefined;
   stateMachineAliasArn?: string | undefined;
   redriveCount?: number | undefined;
   redriveDate?: Date | undefined;
   redriveStatus?: ExecutionRedriveStatus | undefined;
-  redriveStatusReason?: string | redacted.Redacted<string> | undefined;
+  redriveStatusReason?: redacted.Redacted<string> | undefined;
 }
 export interface DescribeMapRunInput {
   mapRunArn: string;
@@ -479,16 +479,14 @@ export type StateMachineStatus = "ACTIVE" | "DELETING" | (string & {});
 export type MapRunLabel = string;
 export type RevisionId = string;
 export type StateName = string;
-export type VariableName = string | redacted.Redacted<string>;
-export type VariableNameList = (string | redacted.Redacted<string>)[];
-export type VariableReferences = {
-  [key: string]: (string | redacted.Redacted<string>)[] | undefined;
-};
+export type VariableName = redacted.Redacted<string>;
+export type VariableNameList = redacted.Redacted<string>[];
+export type VariableReferences = { [key: string]: redacted.Redacted<string>[] | undefined };
 export interface DescribeStateMachineOutput {
   stateMachineArn: string;
   name: string;
   status?: StateMachineStatus | undefined;
-  definition: string | redacted.Redacted<string>;
+  definition: redacted.Redacted<string>;
   roleArn: string;
   type: StateMachineType;
   creationDate: Date;
@@ -496,11 +494,9 @@ export interface DescribeStateMachineOutput {
   tracingConfiguration?: TracingConfiguration | undefined;
   label?: string | undefined;
   revisionId?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   encryptionConfiguration?: EncryptionConfiguration | undefined;
-  variableReferences?:
-    | { [key: string]: (string | redacted.Redacted<string>)[] | undefined }
-    | undefined;
+  variableReferences?: { [key: string]: redacted.Redacted<string>[] | undefined } | undefined;
 }
 export interface DescribeStateMachineAliasInput {
   stateMachineAliasArn: string;
@@ -508,7 +504,7 @@ export interface DescribeStateMachineAliasInput {
 export interface DescribeStateMachineAliasOutput {
   stateMachineAliasArn?: string | undefined;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   routingConfiguration?: RoutingConfigurationListItem[] | undefined;
   creationDate?: Date | undefined;
   updateDate?: Date | undefined;
@@ -520,7 +516,7 @@ export interface DescribeStateMachineForExecutionInput {
 export interface DescribeStateMachineForExecutionOutput {
   stateMachineArn: string;
   name: string;
-  definition: string | redacted.Redacted<string>;
+  definition: redacted.Redacted<string>;
   roleArn: string;
   updateDate: Date;
   loggingConfiguration?: LoggingConfiguration | undefined;
@@ -529,19 +525,17 @@ export interface DescribeStateMachineForExecutionOutput {
   label?: string | undefined;
   revisionId?: string | undefined;
   encryptionConfiguration?: EncryptionConfiguration | undefined;
-  variableReferences?:
-    | { [key: string]: (string | redacted.Redacted<string>)[] | undefined }
-    | undefined;
+  variableReferences?: { [key: string]: redacted.Redacted<string>[] | undefined } | undefined;
 }
 export interface GetActivityTaskInput {
   activityArn: string;
   workerName?: string | undefined;
 }
-export type TaskToken = string | redacted.Redacted<string>;
-export type SensitiveDataJobInput = string | redacted.Redacted<string>;
+export type TaskToken = redacted.Redacted<string>;
+export type SensitiveDataJobInput = redacted.Redacted<string>;
 export interface GetActivityTaskOutput {
-  taskToken?: string | redacted.Redacted<string> | undefined;
-  input?: string | redacted.Redacted<string> | undefined;
+  taskToken?: redacted.Redacted<string> | undefined;
+  input?: redacted.Redacted<string> | undefined;
 }
 export type PageSize = number;
 export type ReverseOrder = boolean;
@@ -620,12 +614,12 @@ export type HistoryEventType =
   | (string & {});
 export type EventId = number;
 export interface ActivityFailedEventDetails {
-  error?: string | redacted.Redacted<string> | undefined;
-  cause?: string | redacted.Redacted<string> | undefined;
+  error?: redacted.Redacted<string> | undefined;
+  cause?: redacted.Redacted<string> | undefined;
 }
 export interface ActivityScheduleFailedEventDetails {
-  error?: string | redacted.Redacted<string> | undefined;
-  cause?: string | redacted.Redacted<string> | undefined;
+  error?: redacted.Redacted<string> | undefined;
+  cause?: redacted.Redacted<string> | undefined;
 }
 export type Truncated = boolean;
 export interface HistoryEventExecutionDataDetails {
@@ -634,7 +628,7 @@ export interface HistoryEventExecutionDataDetails {
 export type TimeoutInSeconds = number;
 export interface ActivityScheduledEventDetails {
   resource: string;
-  input?: string | redacted.Redacted<string> | undefined;
+  input?: redacted.Redacted<string> | undefined;
   inputDetails?: HistoryEventExecutionDataDetails | undefined;
   timeoutInSeconds?: number | undefined;
   heartbeatInSeconds?: number | undefined;
@@ -644,20 +638,20 @@ export interface ActivityStartedEventDetails {
   workerName?: string | undefined;
 }
 export interface ActivitySucceededEventDetails {
-  output?: string | redacted.Redacted<string> | undefined;
+  output?: redacted.Redacted<string> | undefined;
   outputDetails?: HistoryEventExecutionDataDetails | undefined;
 }
 export interface ActivityTimedOutEventDetails {
-  error?: string | redacted.Redacted<string> | undefined;
-  cause?: string | redacted.Redacted<string> | undefined;
+  error?: redacted.Redacted<string> | undefined;
+  cause?: redacted.Redacted<string> | undefined;
 }
 export interface TaskFailedEventDetails {
   resourceType: string;
   resource: string;
-  error?: string | redacted.Redacted<string> | undefined;
-  cause?: string | redacted.Redacted<string> | undefined;
+  error?: redacted.Redacted<string> | undefined;
+  cause?: redacted.Redacted<string> | undefined;
 }
-export type ConnectorParameters = string | redacted.Redacted<string>;
+export type ConnectorParameters = redacted.Redacted<string>;
 export interface TaskCredentials {
   roleArn?: string | undefined;
 }
@@ -665,7 +659,7 @@ export interface TaskScheduledEventDetails {
   resourceType: string;
   resource: string;
   region: string;
-  parameters: string | redacted.Redacted<string>;
+  parameters: redacted.Redacted<string>;
   timeoutInSeconds?: number | undefined;
   heartbeatInSeconds?: number | undefined;
   taskCredentials?: TaskCredentials | undefined;
@@ -673,8 +667,8 @@ export interface TaskScheduledEventDetails {
 export interface TaskStartFailedEventDetails {
   resourceType: string;
   resource: string;
-  error?: string | redacted.Redacted<string> | undefined;
-  cause?: string | redacted.Redacted<string> | undefined;
+  error?: redacted.Redacted<string> | undefined;
+  cause?: redacted.Redacted<string> | undefined;
 }
 export interface TaskStartedEventDetails {
   resourceType: string;
@@ -683,49 +677,49 @@ export interface TaskStartedEventDetails {
 export interface TaskSubmitFailedEventDetails {
   resourceType: string;
   resource: string;
-  error?: string | redacted.Redacted<string> | undefined;
-  cause?: string | redacted.Redacted<string> | undefined;
+  error?: redacted.Redacted<string> | undefined;
+  cause?: redacted.Redacted<string> | undefined;
 }
 export interface TaskSubmittedEventDetails {
   resourceType: string;
   resource: string;
-  output?: string | redacted.Redacted<string> | undefined;
+  output?: redacted.Redacted<string> | undefined;
   outputDetails?: HistoryEventExecutionDataDetails | undefined;
 }
 export interface TaskSucceededEventDetails {
   resourceType: string;
   resource: string;
-  output?: string | redacted.Redacted<string> | undefined;
+  output?: redacted.Redacted<string> | undefined;
   outputDetails?: HistoryEventExecutionDataDetails | undefined;
 }
 export interface TaskTimedOutEventDetails {
   resourceType: string;
   resource: string;
-  error?: string | redacted.Redacted<string> | undefined;
-  cause?: string | redacted.Redacted<string> | undefined;
+  error?: redacted.Redacted<string> | undefined;
+  cause?: redacted.Redacted<string> | undefined;
 }
 export interface ExecutionFailedEventDetails {
-  error?: string | redacted.Redacted<string> | undefined;
-  cause?: string | redacted.Redacted<string> | undefined;
+  error?: redacted.Redacted<string> | undefined;
+  cause?: redacted.Redacted<string> | undefined;
 }
 export interface ExecutionStartedEventDetails {
-  input?: string | redacted.Redacted<string> | undefined;
+  input?: redacted.Redacted<string> | undefined;
   inputDetails?: HistoryEventExecutionDataDetails | undefined;
   roleArn?: string | undefined;
   stateMachineAliasArn?: string | undefined;
   stateMachineVersionArn?: string | undefined;
 }
 export interface ExecutionSucceededEventDetails {
-  output?: string | redacted.Redacted<string> | undefined;
+  output?: redacted.Redacted<string> | undefined;
   outputDetails?: HistoryEventExecutionDataDetails | undefined;
 }
 export interface ExecutionAbortedEventDetails {
-  error?: string | redacted.Redacted<string> | undefined;
-  cause?: string | redacted.Redacted<string> | undefined;
+  error?: redacted.Redacted<string> | undefined;
+  cause?: redacted.Redacted<string> | undefined;
 }
 export interface ExecutionTimedOutEventDetails {
-  error?: string | redacted.Redacted<string> | undefined;
-  cause?: string | redacted.Redacted<string> | undefined;
+  error?: redacted.Redacted<string> | undefined;
+  cause?: redacted.Redacted<string> | undefined;
 }
 export interface ExecutionRedrivenEventDetails {
   redriveCount?: number | undefined;
@@ -739,65 +733,65 @@ export interface MapIterationEventDetails {
   index?: number | undefined;
 }
 export interface LambdaFunctionFailedEventDetails {
-  error?: string | redacted.Redacted<string> | undefined;
-  cause?: string | redacted.Redacted<string> | undefined;
+  error?: redacted.Redacted<string> | undefined;
+  cause?: redacted.Redacted<string> | undefined;
 }
 export interface LambdaFunctionScheduleFailedEventDetails {
-  error?: string | redacted.Redacted<string> | undefined;
-  cause?: string | redacted.Redacted<string> | undefined;
+  error?: redacted.Redacted<string> | undefined;
+  cause?: redacted.Redacted<string> | undefined;
 }
 export interface LambdaFunctionScheduledEventDetails {
   resource: string;
-  input?: string | redacted.Redacted<string> | undefined;
+  input?: redacted.Redacted<string> | undefined;
   inputDetails?: HistoryEventExecutionDataDetails | undefined;
   timeoutInSeconds?: number | undefined;
   taskCredentials?: TaskCredentials | undefined;
 }
 export interface LambdaFunctionStartFailedEventDetails {
-  error?: string | redacted.Redacted<string> | undefined;
-  cause?: string | redacted.Redacted<string> | undefined;
+  error?: redacted.Redacted<string> | undefined;
+  cause?: redacted.Redacted<string> | undefined;
 }
 export interface LambdaFunctionSucceededEventDetails {
-  output?: string | redacted.Redacted<string> | undefined;
+  output?: redacted.Redacted<string> | undefined;
   outputDetails?: HistoryEventExecutionDataDetails | undefined;
 }
 export interface LambdaFunctionTimedOutEventDetails {
-  error?: string | redacted.Redacted<string> | undefined;
-  cause?: string | redacted.Redacted<string> | undefined;
+  error?: redacted.Redacted<string> | undefined;
+  cause?: redacted.Redacted<string> | undefined;
 }
 export interface StateEnteredEventDetails {
   name: string;
-  input?: string | redacted.Redacted<string> | undefined;
+  input?: redacted.Redacted<string> | undefined;
   inputDetails?: HistoryEventExecutionDataDetails | undefined;
 }
-export type VariableValue = string | redacted.Redacted<string>;
-export type AssignedVariables = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type VariableValue = redacted.Redacted<string>;
+export type AssignedVariables = { [key: string]: redacted.Redacted<string> | undefined };
 export interface AssignedVariablesDetails {
   truncated?: boolean | undefined;
 }
 export interface StateExitedEventDetails {
   name: string;
-  output?: string | redacted.Redacted<string> | undefined;
+  output?: redacted.Redacted<string> | undefined;
   outputDetails?: HistoryEventExecutionDataDetails | undefined;
-  assignedVariables?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  assignedVariables?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   assignedVariablesDetails?: AssignedVariablesDetails | undefined;
 }
 export interface MapRunStartedEventDetails {
   mapRunArn?: string | undefined;
 }
 export interface MapRunFailedEventDetails {
-  error?: string | redacted.Redacted<string> | undefined;
-  cause?: string | redacted.Redacted<string> | undefined;
+  error?: redacted.Redacted<string> | undefined;
+  cause?: redacted.Redacted<string> | undefined;
 }
 export interface MapRunRedrivenEventDetails {
   mapRunArn?: string | undefined;
   redriveCount?: number | undefined;
 }
-export type EvaluationFailureLocation = string | redacted.Redacted<string>;
+export type EvaluationFailureLocation = redacted.Redacted<string>;
 export interface EvaluationFailedEventDetails {
-  error?: string | redacted.Redacted<string> | undefined;
-  cause?: string | redacted.Redacted<string> | undefined;
-  location?: string | redacted.Redacted<string> | undefined;
+  error?: redacted.Redacted<string> | undefined;
+  cause?: redacted.Redacted<string> | undefined;
+  location?: redacted.Redacted<string> | undefined;
   state: string;
 }
 export interface HistoryEvent {
@@ -960,7 +954,7 @@ export interface ListTagsForResourceOutput {
 export interface PublishStateMachineVersionInput {
   stateMachineArn: string;
   revisionId?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export interface PublishStateMachineVersionOutput {
   creationDate: Date;
@@ -975,24 +969,24 @@ export interface RedriveExecutionOutput {
   redriveDate: Date;
 }
 export interface SendTaskFailureInput {
-  taskToken: string | redacted.Redacted<string>;
-  error?: string | redacted.Redacted<string> | undefined;
-  cause?: string | redacted.Redacted<string> | undefined;
+  taskToken: redacted.Redacted<string>;
+  error?: redacted.Redacted<string> | undefined;
+  cause?: redacted.Redacted<string> | undefined;
 }
 export interface SendTaskFailureOutput {}
 export interface SendTaskHeartbeatInput {
-  taskToken: string | redacted.Redacted<string>;
+  taskToken: redacted.Redacted<string>;
 }
 export interface SendTaskHeartbeatOutput {}
 export interface SendTaskSuccessInput {
-  taskToken: string | redacted.Redacted<string>;
-  output: string | redacted.Redacted<string>;
+  taskToken: redacted.Redacted<string>;
+  output: redacted.Redacted<string>;
 }
 export interface SendTaskSuccessOutput {}
 export interface StartExecutionInput {
   stateMachineArn: string;
   name?: string | undefined;
-  input?: string | redacted.Redacted<string> | undefined;
+  input?: redacted.Redacted<string> | undefined;
   traceHeader?: string | undefined;
 }
 export interface StartExecutionOutput {
@@ -1002,7 +996,7 @@ export interface StartExecutionOutput {
 export interface StartSyncExecutionInput {
   stateMachineArn: string;
   name?: string | undefined;
-  input?: string | redacted.Redacted<string> | undefined;
+  input?: redacted.Redacted<string> | undefined;
   traceHeader?: string | undefined;
   includedData?: IncludedData | undefined;
 }
@@ -1020,19 +1014,19 @@ export interface StartSyncExecutionOutput {
   startDate: Date;
   stopDate: Date;
   status: SyncExecutionStatus;
-  error?: string | redacted.Redacted<string> | undefined;
-  cause?: string | redacted.Redacted<string> | undefined;
-  input?: string | redacted.Redacted<string> | undefined;
+  error?: redacted.Redacted<string> | undefined;
+  cause?: redacted.Redacted<string> | undefined;
+  input?: redacted.Redacted<string> | undefined;
   inputDetails?: CloudWatchEventsExecutionDataDetails | undefined;
-  output?: string | redacted.Redacted<string> | undefined;
+  output?: redacted.Redacted<string> | undefined;
   outputDetails?: CloudWatchEventsExecutionDataDetails | undefined;
   traceHeader?: string | undefined;
   billingDetails?: BillingDetails | undefined;
 }
 export interface StopExecutionInput {
   executionArn: string;
-  error?: string | redacted.Redacted<string> | undefined;
-  cause?: string | redacted.Redacted<string> | undefined;
+  error?: redacted.Redacted<string> | undefined;
+  cause?: redacted.Redacted<string> | undefined;
 }
 export interface StopExecutionOutput {
   stopDate: Date;
@@ -1044,14 +1038,14 @@ export interface TagResourceInput {
 export interface TagResourceOutput {}
 export type InspectionLevel = "INFO" | "DEBUG" | "TRACE" | (string & {});
 export type RevealSecrets = boolean;
-export type TestStateStateName = string | redacted.Redacted<string>;
+export type TestStateStateName = redacted.Redacted<string>;
 export interface MockErrorOutput {
-  error?: string | redacted.Redacted<string> | undefined;
-  cause?: string | redacted.Redacted<string> | undefined;
+  error?: redacted.Redacted<string> | undefined;
+  cause?: redacted.Redacted<string> | undefined;
 }
 export type MockResponseValidationMode = "STRICT" | "PRESENT" | "NONE" | (string & {});
 export interface MockInput {
-  result?: string | redacted.Redacted<string> | undefined;
+  result?: redacted.Redacted<string> | undefined;
   errorOutput?: MockErrorOutput | undefined;
   fieldValidationMode?: MockResponseValidationMode | undefined;
 }
@@ -1059,20 +1053,20 @@ export type RetrierRetryCount = number;
 export type MapIterationFailureCount = number;
 export interface TestStateConfiguration {
   retrierRetryCount?: number | undefined;
-  errorCausedByState?: string | redacted.Redacted<string> | undefined;
+  errorCausedByState?: redacted.Redacted<string> | undefined;
   mapIterationFailureCount?: number | undefined;
-  mapItemReaderData?: string | redacted.Redacted<string> | undefined;
+  mapItemReaderData?: redacted.Redacted<string> | undefined;
 }
 export interface TestStateInput {
-  definition: string | redacted.Redacted<string>;
+  definition: redacted.Redacted<string>;
   roleArn?: string | undefined;
-  input?: string | redacted.Redacted<string> | undefined;
+  input?: redacted.Redacted<string> | undefined;
   inspectionLevel?: InspectionLevel | undefined;
   revealSecrets?: boolean | undefined;
-  variables?: string | redacted.Redacted<string> | undefined;
-  stateName?: string | redacted.Redacted<string> | undefined;
+  variables?: redacted.Redacted<string> | undefined;
+  stateName?: redacted.Redacted<string> | undefined;
   mock?: MockInput | undefined;
-  context?: string | redacted.Redacted<string> | undefined;
+  context?: redacted.Redacted<string> | undefined;
   stateConfiguration?: TestStateConfiguration | undefined;
 }
 export type HTTPProtocol = string;
@@ -1107,21 +1101,21 @@ export type InspectionToleratedFailureCount = number;
 export type InspectionToleratedFailurePercentage = number;
 export type InspectionMaxConcurrency = number;
 export interface InspectionData {
-  input?: string | redacted.Redacted<string> | undefined;
-  afterArguments?: string | redacted.Redacted<string> | undefined;
-  afterInputPath?: string | redacted.Redacted<string> | undefined;
-  afterParameters?: string | redacted.Redacted<string> | undefined;
-  result?: string | redacted.Redacted<string> | undefined;
-  afterResultSelector?: string | redacted.Redacted<string> | undefined;
-  afterResultPath?: string | redacted.Redacted<string> | undefined;
+  input?: redacted.Redacted<string> | undefined;
+  afterArguments?: redacted.Redacted<string> | undefined;
+  afterInputPath?: redacted.Redacted<string> | undefined;
+  afterParameters?: redacted.Redacted<string> | undefined;
+  result?: redacted.Redacted<string> | undefined;
+  afterResultSelector?: redacted.Redacted<string> | undefined;
+  afterResultPath?: redacted.Redacted<string> | undefined;
   request?: InspectionDataRequest | undefined;
   response?: InspectionDataResponse | undefined;
-  variables?: string | redacted.Redacted<string> | undefined;
+  variables?: redacted.Redacted<string> | undefined;
   errorDetails?: InspectionErrorDetails | undefined;
-  afterItemsPath?: string | redacted.Redacted<string> | undefined;
-  afterItemSelector?: string | redacted.Redacted<string> | undefined;
-  afterItemBatcher?: string | redacted.Redacted<string> | undefined;
-  afterItemsPointer?: string | redacted.Redacted<string> | undefined;
+  afterItemsPath?: redacted.Redacted<string> | undefined;
+  afterItemSelector?: redacted.Redacted<string> | undefined;
+  afterItemBatcher?: redacted.Redacted<string> | undefined;
+  afterItemsPointer?: redacted.Redacted<string> | undefined;
   toleratedFailureCount?: number | undefined;
   toleratedFailurePercentage?: number | undefined;
   maxConcurrency?: number | undefined;
@@ -1133,9 +1127,9 @@ export type TestExecutionStatus =
   | "CAUGHT_ERROR"
   | (string & {});
 export interface TestStateOutput {
-  output?: string | redacted.Redacted<string> | undefined;
-  error?: string | redacted.Redacted<string> | undefined;
-  cause?: string | redacted.Redacted<string> | undefined;
+  output?: redacted.Redacted<string> | undefined;
+  error?: redacted.Redacted<string> | undefined;
+  cause?: redacted.Redacted<string> | undefined;
   inspectionData?: InspectionData | undefined;
   nextState?: string | undefined;
   status?: TestExecutionStatus | undefined;
@@ -1155,12 +1149,12 @@ export interface UpdateMapRunInput {
 export interface UpdateMapRunOutput {}
 export interface UpdateStateMachineInput {
   stateMachineArn: string;
-  definition?: string | redacted.Redacted<string> | undefined;
+  definition?: redacted.Redacted<string> | undefined;
   roleArn?: string | undefined;
   loggingConfiguration?: LoggingConfiguration | undefined;
   tracingConfiguration?: TracingConfiguration | undefined;
   publish?: boolean | undefined;
-  versionDescription?: string | redacted.Redacted<string> | undefined;
+  versionDescription?: redacted.Redacted<string> | undefined;
   encryptionConfiguration?: EncryptionConfiguration | undefined;
 }
 export interface UpdateStateMachineOutput {
@@ -1170,7 +1164,7 @@ export interface UpdateStateMachineOutput {
 }
 export interface UpdateStateMachineAliasInput {
   stateMachineAliasArn: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   routingConfiguration?: RoutingConfigurationListItem[] | undefined;
 }
 export interface UpdateStateMachineAliasOutput {
@@ -1179,20 +1173,20 @@ export interface UpdateStateMachineAliasOutput {
 export type ValidateStateMachineDefinitionSeverity = "ERROR" | "WARNING" | (string & {});
 export type ValidateStateMachineDefinitionMaxResult = number;
 export interface ValidateStateMachineDefinitionInput {
-  definition: string | redacted.Redacted<string>;
+  definition: redacted.Redacted<string>;
   type?: StateMachineType | undefined;
   severity?: ValidateStateMachineDefinitionSeverity | undefined;
   maxResults?: number | undefined;
 }
 export type ValidateStateMachineDefinitionResultCode = "OK" | "FAIL" | (string & {});
-export type ValidateStateMachineDefinitionCode = string | redacted.Redacted<string>;
-export type ValidateStateMachineDefinitionMessage = string | redacted.Redacted<string>;
-export type ValidateStateMachineDefinitionLocation = string | redacted.Redacted<string>;
+export type ValidateStateMachineDefinitionCode = redacted.Redacted<string>;
+export type ValidateStateMachineDefinitionMessage = redacted.Redacted<string>;
+export type ValidateStateMachineDefinitionLocation = redacted.Redacted<string>;
 export interface ValidateStateMachineDefinitionDiagnostic {
   severity: ValidateStateMachineDefinitionSeverity;
-  code: string | redacted.Redacted<string>;
-  message: string | redacted.Redacted<string>;
-  location?: string | redacted.Redacted<string> | undefined;
+  code: redacted.Redacted<string>;
+  message: redacted.Redacted<string>;
+  location?: redacted.Redacted<string> | undefined;
 }
 export type ValidateStateMachineDefinitionDiagnosticList =
   ValidateStateMachineDefinitionDiagnostic[];

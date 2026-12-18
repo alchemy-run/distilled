@@ -34,15 +34,21 @@ export type GroupDistributionType =
   | "GROUP_DISTRIBUTION_TYPE_UNSPECIFIED"
   | "NONE"
   | "ASSIGNED_GROUPS"
-  | "ALL_GROUPS";
+  | "ALL_GROUPS"
+  | (string & {});
 /** Source of the group value provided to the application */
-export type GroupClaimValue = "GROUP_CLAIM_VALUE_UNSPECIFIED" | "NAME" | "ID" | "EXTERNAL_ID";
+export type GroupClaimValue =
+  | "GROUP_CLAIM_VALUE_UNSPECIFIED"
+  | "NAME"
+  | "ID"
+  | "EXTERNAL_ID"
+  | (string & {});
 /** Settings of the group claims */
 export interface GroupClaimsSettings {
   /** Represents current distribution type of the groups. I.e. which groups are visible for the application users. */
-  groupDistributionType?: GroupDistributionType | (string & {}) | undefined;
+  groupDistributionType?: GroupDistributionType | undefined;
   /** Source of the group value provided to the application. */
-  groupClaimValue?: GroupClaimValue | (string & {}) | undefined;
+  groupClaimValue?: GroupClaimValue | undefined;
 }
 export type StringList = Array<string>;
 /** Represents connection to the OAuth client with specified scopes */
@@ -126,7 +132,13 @@ export interface GetApplicationRequest {
   applicationId: string;
 }
 /** Represents the status of an application. */
-export type Status = "STATUS_UNSPECIFIED" | "CREATING" | "ACTIVE" | "SUSPENDED" | "DELETING";
+export type Status =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "SUSPENDED"
+  | "DELETING"
+  | (string & {});
 export interface GetApplicationResponse {
   /** ID of the application. */
   id: string;
@@ -349,10 +361,14 @@ export interface SuspendApplicationResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }
@@ -420,11 +436,11 @@ export interface UpdateApplicationResponse {
   response?: unknown | undefined;
 }
 /** The action within assignment delta that is being performed on an assignment */
-export type AssignmentAction = "ASSIGNMENT_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AssignmentAction = "ASSIGNMENT_ACTION_UNSPECIFIED" | "ADD" | "REMOVE" | (string & {});
 /** A delta of the */
 export interface AssignmentDelta {
   /** The action that is being performed on an assignment. */
-  action?: AssignmentAction | (string & {}) | undefined;
+  action?: AssignmentAction | undefined;
   /** An assignment for the OAuth application. */
   assignment?: Assignment | undefined;
 }

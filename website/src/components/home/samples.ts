@@ -41,7 +41,7 @@ program.«f:pipe»(Effect.«f:provide»(AwsLive), Effect.runPromise)`,
 «k:import» { CredentialsFromEnv } «k:from»
   «s:"@distilled.cloud/cloudflare/Credentials"»
 
-«k:const» «v:program» = Workers.«f:getScript»({
+«k:const» «v:program» = Workers.«f:getLegacyScript»({
   accountId,
   scriptName: «s:"api"»,
 }).«f:pipe»(

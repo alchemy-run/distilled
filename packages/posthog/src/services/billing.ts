@@ -31,7 +31,7 @@ export interface BillingActivateAuthorizeCreateRequest {
 }
 export interface BillingAuthorizationResponse {
   /** Stripe client secret for the authorization intent. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Whether authorization completed without a payment form. */
   success?: boolean | undefined;
 }
@@ -702,18 +702,6 @@ export interface ListBillingOrganizationRequest {
   /** Whether to include usage forecasting. */
   include_forecasting?: boolean | undefined;
 }
-export interface UpdateBillingLicensePartialRequest {
-  /** License key to activate on this self-hosted instance. */
-  license?: string | undefined;
-}
-export interface UpdateBillingLicensePartialResponse {}
-export interface UpdateBillingOrganizationLicensePartialRequest {
-  /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
-  organization_id: string;
-  /** License key to activate on this self-hosted instance. */
-  license?: string | undefined;
-}
-export interface UpdateBillingOrganizationLicensePartialResponse {}
 export type BillingActivateAuthorizeCreateError = PosthogOpError;
 export const billingActivateAuthorizeCreate: API.OperationMethod<
   BillingActivateAuthorizeCreateRequest,
@@ -807,7 +795,7 @@ export const billingOrganizationActivateAuthorizeCreate: API.OperationMethod<
   BillingOrganizationActivateAuthorizeCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(456, __c57, 0) as any as S.Schema<BillingOrganizationActivateAuthorizeCreateRequest>,
+  input: __S(440, __c55, 0) as any as S.Schema<BillingOrganizationActivateAuthorizeCreateRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<BillingAuthorizationResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -826,8 +814,8 @@ export const billingOrganizationActivateAuthorizeStatusCreate: API.OperationMeth
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    464,
-    __c58,
+    448,
+    __c56,
     0,
   ) as any as S.Schema<BillingOrganizationActivateAuthorizeStatusCreateRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<BillingAuthorizationStatusResponse>,
@@ -847,7 +835,7 @@ export const billingOrganizationActivateCreate: API.OperationMethod<
   BillingOrganizationActivateCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(472, __c59, 0) as any as S.Schema<BillingOrganizationActivateCreateRequest>,
+  input: __S(456, __c57, 0) as any as S.Schema<BillingOrganizationActivateCreateRequest>,
   output: __S(136, __c17, 0) as any as S.Schema<BillingActivationResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -865,7 +853,7 @@ export const billingOrganizationDeactivateCreate: API.OperationMethod<
   BillingOrganizationDeactivateCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c60, 0) as any as S.Schema<BillingOrganizationDeactivateCreateRequest>,
+  input: __S(464, __c58, 0) as any as S.Schema<BillingOrganizationDeactivateCreateRequest>,
   output: __S(259, __c32, 3) as any as S.Schema<BillingOverviewResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -883,7 +871,7 @@ export const billingOrganizationGetInvoicesRetrieve: API.OperationMethod<
   BillingOrganizationGetInvoicesRetrieveError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(488, __c61, 0) as any as S.Schema<BillingOrganizationGetInvoicesRetrieveRequest>,
+  input: __S(472, __c59, 0) as any as S.Schema<BillingOrganizationGetInvoicesRetrieveRequest>,
   output: __S(384, __c48, 0) as any as S.Schema<BillingInvoiceSummaryResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -1536,41 +1524,6 @@ export const listBillingOrganization: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBillingOrganization",
-}));
-
-export type UpdateBillingLicensePartialError = PosthogOpError;
-export const updateBillingLicensePartial: API.OperationMethod<
-  UpdateBillingLicensePartialRequest,
-  UpdateBillingLicensePartialResponse,
-  UpdateBillingLicensePartialError,
-  PosthogOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(440, __c55, 0) as any as S.Schema<UpdateBillingLicensePartialRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<UpdateBillingLicensePartialResponse>,
-  errors: [],
-  serviceErrors: PosthogServiceErrors,
-  protocol: PosthogProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "UpdateBillingLicensePartial",
-}));
-
-export type UpdateBillingOrganizationLicensePartialError = PosthogOpError;
-/** The billing API at /api/organizations/:organization_id/billing/, which names the organization instead of following the user's current project. It shares that prefix with OrganizationBillingViewSet, which serves usage, spend and their exports at the same paths in its own shapes, so this viewset leaves those reads to it. */
-export const updateBillingOrganizationLicensePartial: API.OperationMethod<
-  UpdateBillingOrganizationLicensePartialRequest,
-  UpdateBillingOrganizationLicensePartialResponse,
-  UpdateBillingOrganizationLicensePartialError,
-  PosthogOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c56, 0) as any as S.Schema<UpdateBillingOrganizationLicensePartialRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<UpdateBillingOrganizationLicensePartialResponse>,
-  errors: [],
-  serviceErrors: PosthogServiceErrors,
-  protocol: PosthogProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "UpdateBillingOrganizationLicensePartial",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -2572,33 +2525,6 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          license: S.optional(S.String),
-        }).pipe(T.Http({ method: "PATCH", uri: "/api/billing/license/", code: 200 })),
-      ).annotate({ identifier: "UpdateBillingLicensePartialRequest" });
-  }
-}
-function __c56(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.String.pipe(T.Label()),
-          license: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/api/organizations/{organization_id}/billing/license/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateBillingOrganizationLicensePartialRequest" });
-  }
-}
-function __c57(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           organization_id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2610,7 +2536,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "BillingOrganizationActivateAuthorizeCreateRequest" });
   }
 }
-function __c58(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2627,7 +2553,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "BillingOrganizationActivateAuthorizeStatusCreateRequest" });
   }
 }
-function __c59(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2646,7 +2572,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "BillingOrganizationActivateCreateRequest" });
   }
 }
-function __c60(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2663,7 +2589,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "BillingOrganizationDeactivateCreateRequest" });
   }
 }
-function __c61(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

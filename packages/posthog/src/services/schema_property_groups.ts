@@ -34,7 +34,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -45,7 +51,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,7 +68,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** * `DateTime` - DateTime * `String` - String * `Numeric` - Numeric * `Boolean` - Boolean * `Object` - Object * `Array` - Array */
 export type SchemaPropertyTypeEnum =
@@ -69,34 +87,45 @@ export type SchemaPropertyTypeEnum =
 export interface SchemaPropertyGroupPropertyInput {
   name?: string | undefined;
   property_type?: SchemaPropertyTypeEnum | (string & {}) | undefined;
+  /** Whether every event using this group must send the property. */
   is_required?: boolean | undefined;
+  /** Whether generated TypeScript, Python and Go types mark the property as optional, even when it is required. */
   is_optional_in_types?: boolean | undefined;
+  /** What the property means. At most 2,000 characters. */
   description?: string | undefined;
 }
+/** Properties in the group. On update, the list replaces the group's properties. At most 500 properties. */
 export type CreateSchemaPropertyGroupRequestPropertiesList =
   Array<SchemaPropertyGroupPropertyInput>;
 export interface CreateSchemaPropertyGroupRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   name?: string | undefined;
+  /** What the property group represents. At most 10,000 characters. */
   description?: string | undefined;
+  /** Properties in the group. On update, the list replaces the group's properties. At most 500 properties. */
   properties?: CreateSchemaPropertyGroupRequestPropertiesList | undefined;
 }
 export interface SchemaPropertyGroupProperty {
   id?: string | undefined;
   name?: string | undefined;
   property_type?: SchemaPropertyTypeEnum | undefined;
+  /** Whether every event using this group must send the property. */
   is_required?: boolean | undefined;
+  /** Whether generated TypeScript, Python and Go types mark the property as optional, even when it is required. */
   is_optional_in_types?: boolean | undefined;
+  /** What the property means. At most 2,000 characters. */
   description?: string | undefined;
   created_at?: string | undefined;
   updated_at?: string | undefined;
 }
+/** Properties in the group. On update, the list replaces the group's properties. At most 500 properties. */
 export type SchemaPropertyGroupPropertiesList = Array<SchemaPropertyGroupProperty>;
 export interface EventDefinitionBasic {
   id?: string | undefined;
   name?: string | undefined;
 }
+/** Events that use this property group, sorted by name. */
 export type SchemaPropertyGroupEventsList = Array<EventDefinitionBasic>;
 /** * `human` - Human * `service_account` - Service account */
 export type UserTypeEnum = "human" | "service_account";
@@ -130,11 +159,14 @@ export interface UserBasic {
 export interface SchemaPropertyGroup {
   id?: string | undefined;
   name?: string | undefined;
+  /** What the property group represents. At most 10,000 characters. */
   description?: string | undefined;
+  /** Properties in the group. On update, the list replaces the group's properties. At most 500 properties. */
   properties?: SchemaPropertyGroupPropertiesList | undefined;
   events?: SchemaPropertyGroupEventsList | undefined;
   created_at?: string | undefined;
   updated_at?: string | undefined;
+  /** User who created the group. */
   created_by?: UserBasic | null | undefined;
 }
 export interface GetSchemaPropertyGroupRequest {
@@ -165,6 +197,7 @@ export interface SchemaPropertyGroupsDestroyRequest {
   id: string;
 }
 export interface SchemaPropertyGroupsDestroyResponse {}
+/** Properties in the group. On update, the list replaces the group's properties. At most 500 properties. */
 export type UpdateSchemaPropertyGroupRequestPropertiesList =
   Array<SchemaPropertyGroupPropertyInput>;
 export interface UpdateSchemaPropertyGroupRequest {
@@ -173,9 +206,12 @@ export interface UpdateSchemaPropertyGroupRequest {
   /** A UUID string identifying this schema property group. */
   id: string;
   name?: string | undefined;
+  /** What the property group represents. At most 10,000 characters. */
   description?: string | undefined;
+  /** Properties in the group. On update, the list replaces the group's properties. At most 500 properties. */
   properties?: UpdateSchemaPropertyGroupRequestPropertiesList | undefined;
 }
+/** Properties in the group. On update, the list replaces the group's properties. At most 500 properties. */
 export type UpdateSchemaPropertyGroupsPartialRequestPropertiesList =
   Array<SchemaPropertyGroupPropertyInput>;
 export interface UpdateSchemaPropertyGroupsPartialRequest {
@@ -183,8 +219,11 @@ export interface UpdateSchemaPropertyGroupsPartialRequest {
   project_id: string;
   /** A UUID string identifying this schema property group. */
   id: string;
+  /** Name of the property group, unique within the project. */
   name?: string | undefined;
+  /** What the property group represents. At most 10,000 characters. */
   description?: string | undefined;
+  /** Properties in the group. On update, the list replaces the group's properties. At most 500 properties. */
   properties?: UpdateSchemaPropertyGroupsPartialRequestPropertiesList | undefined;
 }
 export type CreateSchemaPropertyGroupError = BadRequest | Forbidden | NotFound | PosthogOpError;

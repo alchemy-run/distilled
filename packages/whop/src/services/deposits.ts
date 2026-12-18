@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -54,7 +57,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -70,7 +76,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -86,17 +95,20 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** Bank account currency to set up for the destination. A USD account is always set up. Pass `cad` once to also set up a CAD account. After that, every request returns the details of all set-up currencies. */
-export type CreateDepositRequestCurrency = "usd" | "cad";
+/** Bank account currency to set up for the destination. A USD account is always set up. Pass `cad` or `mxn` once to also set up an account in that currency. After that, every request returns the details of all set-up currencies. */
+export type CreateDepositRequestCurrency = "usd" | "cad" | "mxn";
 /** Custom metadata to attach to the payment the charge creates. Ignored unless `payment_method_id` is provided. */
 export type CreateDepositRequestMetadataMap = { [key: string]: unknown | null | undefined };
 export interface CreateDepositRequest {
   /** Amount to prefill on hosted deposit page. Crypto deposits require a $10 minimum. With `payment_method_id`, the amount in USD to charge, and required. */
   amount?: number | undefined;
-  /** Bank account currency to set up for the destination. A USD account is always set up. Pass `cad` once to also set up a CAD account. After that, every request returns the details of all set-up currencies. */
+  /** Bank account currency to set up for the destination. A USD account is always set up. Pass `cad` or `mxn` once to also set up an account in that currency. After that, every request returns the details of all set-up currencies. */
   currency?: CreateDepositRequestCurrency | (string & {}) | undefined;
   /** Account ID to fund, `biz_` or `user_`. Any business resolves without authentication; a user account resolves only for that same authenticated user. */
   destination: string;
@@ -115,7 +127,8 @@ export type CreateDepositResponseMethodsBankCurrenciesItemRailsItem =
   | "sepa"
   | "fps"
   | "chaps"
-  | "swift";
+  | "swift"
+  | "spei";
 /** Active deposit rails for this currency. */
 export type CreateDepositResponseMethodsBankCurrenciesItemRailsList =
   Array<CreateDepositResponseMethodsBankCurrenciesItemRailsItem>;
@@ -315,6 +328,8 @@ export type LedgerActivityLineType =
   | "three_ds_fixed_fee"
   | "whop_processing_fee"
   | "economic_intelligence_percentage_fee"
+  | "economic_intelligence_income_expense"
+  | "economic_intelligence_income_receipt"
   | "high_risk_merchant_fee"
   | "dispute_insurance_fee"
   | "fraud_prevention_fee"
@@ -438,6 +453,8 @@ export type LedgerActivityLineType =
   | "card_interchange"
   | "platform_interchange_share_expense"
   | "platform_interchange_share_payable"
+  | "card_issuing_fee"
+  | "psp_card_issuing_fee"
   | "account_settlement"
   | "currency_conversion_outgoing"
   | "currency_conversion_incoming"
@@ -887,6 +904,8 @@ export interface UserSummary {
 export type LedgerActivitySourceFeeKind = "payout" | "transfer" | "deposit" | "swap" | "card_spend";
 /** Whether withdrawal fees are inclusive or exclusive. Requires payout:withdrawal:read. */
 export type LedgerActivitySourceFeeType = "exclusive" | "inclusive";
+/** IDs of the payments whose funds this settlement moved to the available balance, prefixed `pay_`, up to 1,000. Present only on settlement sources in `financial_activity.funds_available`. */
+export type LedgerActivitySourcePaymentIdsList = Array<string>;
 /** Payout destination display info (payout sources only). */
 export interface LedgerActivitySourcePayoutDestination {
   icon_url?: string | null | undefined;
@@ -924,6 +943,8 @@ export interface LedgerActivitySource {
   from_amount?: string | null | undefined;
   /** Lowercase currency code converted from (swap sources only). */
   from_currency?: string | null | undefined;
+  /** Whether the settlement moved more payments than `payment_ids` lists. Present only on settlement sources in `financial_activity.funds_available`. */
+  has_more_payment_ids?: boolean | undefined;
   id: string;
   /** Memo attached to the transfer, payout, or bank_deposit source, or null when none was provided (on payout sources requires payout:withdrawal:read). */
   notes?: string | null | undefined;
@@ -932,6 +953,8 @@ export interface LedgerActivitySource {
   payer_name?: string | null | undefined;
   /** Total charged by the payment source. */
   payment_amount?: Money | null | undefined;
+  /** IDs of the payments whose funds this settlement moved to the available balance, prefixed `pay_`, up to 1,000. Present only on settlement sources in `financial_activity.funds_available`. */
+  payment_ids?: LedgerActivitySourcePaymentIdsList | undefined;
   /** Payment method used by the payment source. On bank_deposit sources, the transfer rail: `wire`, `ach`, or `rtp`. */
   payment_method_type?: string | null | undefined;
   /** Processor used by the payment source. */
@@ -942,7 +965,7 @@ export interface LedgerActivitySource {
   payout_destination?: LedgerActivitySourcePayoutDestination | null | undefined;
   /** Saved payout destination nickname (payout sources only). */
   payout_token_nickname?: string | null | undefined;
-  /** Why the activity happened. On transfer sources this is the transfer reason, for example pool_top_up or bounty_return. On payout sources it explains why the payout was canceled, denied, or failed (requires payout:withdrawal:read); null while the payout is progressing normally. */
+  /** Why the activity happened. On transfer sources this is the transfer reason, for example pool_top_up or bounty_return. A capital_transfer reason marks Capital funding, whose counterparty resource is null. On payout sources it explains why the payout was canceled, denied, or failed (requires payout:withdrawal:read), and it is null while the payout is progressing normally. */
   reason?: string | null | undefined;
   /** Whether this payout is currently held for manual risk review (payout sources only; requires payout:withdrawal:read). */
   risk_review_hold?: boolean | null | undefined;
@@ -1043,7 +1066,7 @@ export const reverseDeposit: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<ReverseDepositRequest>,
-  output: __S(61, __c3, 13) as any as S.Schema<LedgerActivity>,
+  output: __S(62, __c3, 14) as any as S.Schema<LedgerActivity>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -1260,6 +1283,8 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "UserSummary" });
     case 11:
+      return S.Array(S.String);
+    case 12:
       return S.suspend(() =>
         S.Struct({
           icon_url: S.optional(S.NullOr(S.String)),
@@ -1267,7 +1292,7 @@ function __c3(j: number): any {
           security_answer: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "LedgerActivitySourcePayoutDestination" });
-    case 12:
+    case 13:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -1285,15 +1310,17 @@ function __c3(j: number): any {
             fee_type: S.optional(S.NullOr(S.String)),
             from_amount: S.optional(S.NullOr(S.String)),
             from_currency: S.optional(S.NullOr(S.String)),
+            has_more_payment_ids: S.optional(S.Boolean),
             id: S.String,
             notes: S.optional(S.NullOr(S.String)),
             object: S.String,
             payer_name: S.optional(S.NullOr(S.String)),
             payment_amount: S.optional(S.NullOr(__S(50, __c3, 2))),
+            payment_ids: S.optional(__S(59, __c3, 11)),
             payment_method_type: S.optional(S.NullOr(S.String)),
             payment_processor: S.optional(S.NullOr(S.String)),
             payout_amount: S.optional(S.NullOr(__S(50, __c3, 2))),
-            payout_destination: S.optional(S.NullOr(__S(59, __c3, 11))),
+            payout_destination: S.optional(S.NullOr(__S(60, __c3, 12))),
             payout_token_nickname: S.optional(S.NullOr(S.String)),
             reason: S.optional(S.NullOr(S.String)),
             risk_review_hold: S.optional(S.NullOr(S.Boolean)),
@@ -1308,7 +1335,7 @@ function __c3(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "LedgerActivitySource" });
-    case 13:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           account: S.optional(S.Unknown),
@@ -1327,7 +1354,7 @@ function __c3(j: number): any {
           product_id: S.optional(S.NullOr(S.String)),
           product_name: S.optional(S.NullOr(S.String)),
           resource: S.NullOr(S.Unknown),
-          source: S.NullOr(__S(60, __c3, 12)),
+          source: S.NullOr(__S(61, __c3, 13)),
           usd_amount: S.NullOr(S.String),
           user_email: S.optional(S.NullOr(S.String)),
           user_id: S.optional(S.NullOr(S.String)),

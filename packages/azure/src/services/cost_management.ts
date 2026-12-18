@@ -978,7 +978,7 @@ export interface ExportDeliveryDestination {
   /** The name of the directory where exports will be uploaded. */
   rootFolderPath?: string | undefined;
   /** A SAS token for the storage account. For a restricted set of Azure customers this together with storageAccount can be specified instead of resourceId. Note: the value returned by the API for this property will always be obfuscated. Returning this same obfuscated value will not result in the SAS token being updated. To update this value a new SAS token must be specified. */
-  sasToken?: string | Redacted.Redacted<string> | undefined;
+  sasToken?: Redacted.Redacted<string> | undefined;
   /** The storage account where exports will be uploaded. For a restricted set of Azure customers this together with sasToken can be specified instead of resourceId. */
   storageAccount?: string | undefined;
 }

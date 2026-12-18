@@ -1,0 +1,17 @@
+{
+  "description": "Align zero_trust#AccessAiControlsMcpServersUpdate with distilled cloudflare/zero-trust updateAccessAiControlMcpServer",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.mcp#UpdateServer/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.mcp#McpServerNotFound"
+        },
+        {
+          "target": "com.cloudflare.mcp#Forbidden"
+        }
+      ]
+    }
+  ]
+}

@@ -101,13 +101,13 @@ export interface CreateAccountRequest {
   InstanceId: string;
   UserName: string;
   Host: string;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   ReadOnly?: number | undefined;
   Description?: string | undefined;
   DelayThresh?: number | undefined;
   SlaveConst?: number | undefined;
   MaxUserConnections?: number | undefined;
-  EncryptedPassword?: string | Redacted.Redacted<string> | undefined;
+  EncryptedPassword?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1414,8 +1414,8 @@ export interface ResetAccountPasswordRequest {
   InstanceId: string;
   UserName: string;
   Host: string;
-  Password?: string | Redacted.Redacted<string> | undefined;
-  EncryptedPassword?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
+  EncryptedPassword?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }

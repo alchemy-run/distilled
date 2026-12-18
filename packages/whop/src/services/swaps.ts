@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -54,7 +57,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -70,7 +76,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -86,7 +95,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Source chain name or chain ID. Defaults to the source token's chain when omitted. */
@@ -211,7 +223,7 @@ export interface CreateSwapQuoteResponse {
   from_token: CreateSwapQuoteResponseFromTokenMap;
   /** Metadata from the request. */
   metadata: CreateSwapQuoteResponseMetadataMap;
-  /** Mid-market exchange rate for a fiat pair, before the FX charge, as a decimal string. `rate` is after the FX charge. `null` for a crypto pair. */
+  /** Mid-market exchange rate for a fiat pair, as a decimal string: the midpoint of the latest market bid and ask, or Whop's reference rate when no recent market quote is available. `rate` is the rate the swap fills at, after the FX charge. `null` for a crypto pair. */
   mid_market_rate: string | null;
   object: CreateSwapQuoteResponseObject;
   /** Quoted exchange rate. */

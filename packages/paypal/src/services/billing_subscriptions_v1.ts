@@ -53,6 +53,8 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error400Body10
     | Error400Body9
@@ -67,6 +69,7 @@ export class BadRequest
     | Error400Body12
     | Error400Body8
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -82,7 +85,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error403Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -103,7 +109,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error404Body | Error404 | Error404Body2 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -133,6 +142,8 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error422Body3
     | Error422Body11
@@ -147,6 +158,7 @@ export class UnprocessableEntity
     | Error422Body8
     | Error422Body9
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface ActivatePlanRequest {

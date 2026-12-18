@@ -280,6 +280,14 @@ export interface AwsAuthSigv4Trait {
 export const AwsAuthSigv4 = (trait: AwsAuthSigv4Trait) => makeAnnotation(awsAuthSigv4Symbol, trait);
 
 /**
+ * smithy.api#auth with an empty list: the operation is sent without a
+ * signature. The operations that give out credentials have it (SSO, SSO
+ * OIDC, STS web identity, Cognito), since their caller has no AWS keys yet.
+ */
+export const noAuthSymbol = "distilled-aws/smithy.api#noAuth" as const;
+export const NoAuth = (noAuth = true) => makeAnnotation(noAuthSymbol, noAuth);
+
+/**
  * Legacy Signature Version 2 authentication. SimpleDB (2009-04-15) is the
  * sole remaining SigV2-only service: its endpoint rejects SigV4
  * Authorization headers outright (`AuthFailure: access credentials are
@@ -1179,6 +1187,9 @@ export const getAwsAuthSigv4 = (ast: AST.AST): AwsAuthSigv4Trait | undefined =>
 
 export const getAwsAuthSigv2 = (ast: AST.AST): AwsAuthSigv2Trait | undefined =>
   getAnnotationUnwrap<AwsAuthSigv2Trait>(ast, awsAuthSigv2Symbol);
+
+export const hasNoAuth = (ast: AST.AST): boolean =>
+  getAnnotationUnwrap<boolean>(ast, noAuthSymbol) === true;
 
 export const getServiceVersion = (ast: AST.AST): string | undefined =>
   getAnnotationUnwrap<string>(ast, serviceVersionSymbol);

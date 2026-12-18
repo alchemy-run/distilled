@@ -44,7 +44,13 @@ export class DirectoryNotEmpty
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ headers: { "x-ms-error-code": "DirectoryNotEmpty" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage (File, Data Lake): the parent directory does not exist. Code `ParentNotFound`. */
 export class ParentNotFound
@@ -56,7 +62,13 @@ export class ParentNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ headers: { "x-ms-error-code": "ParentNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage: the file share already exists. Code `ShareAlreadyExists`. */
 export class ShareAlreadyExists
@@ -68,7 +80,13 @@ export class ShareAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ headers: { "x-ms-error-code": "ShareAlreadyExists" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage: the request carries no valid credential (missing, malformed or expired token, bad SAS signature). Codes `AuthenticationFailed`, `NoAuthenticationInformation`, `InvalidAuthenticationInfo`. / */
 export class StorageAuthenticationFailed
@@ -84,7 +102,13 @@ export class StorageAuthenticationFailed
       { headers: { "x-ms-error-code": "NoAuthenticationInformation" } },
       { headers: { "x-ms-error-code": "InvalidAuthenticationInfo" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage: the account refuses the request regardless of role (network rules, disabled shared-key or SAS access). Codes `AuthorizationFailure`, `KeyBasedAuthenticationNotPermitted`. / */
 export class StorageAuthorizationFailure
@@ -99,7 +123,13 @@ export class StorageAuthorizationFailure
       { headers: { "x-ms-error-code": "AuthorizationFailure" } },
       { headers: { "x-ms-error-code": "KeyBasedAuthenticationNotPermitted" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage: the container, queue, share or filesystem is still being deleted, so a create with the same name fails; retry after a delay. Codes `ContainerBeingDeleted`, `QueueBeingDeleted`, `ShareBeingDeleted`, `FilesystemBeingDeleted`. / */
 export class StorageBeingDeleted
@@ -116,7 +146,13 @@ export class StorageBeingDeleted
       { headers: { "x-ms-error-code": "ShareBeingDeleted" } },
       { headers: { "x-ms-error-code": "FilesystemBeingDeleted" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage: a lease blocks the operation, or the request names the wrong lease. Codes `LeaseAlreadyPresent`, `LeaseIdMissing`, `LeaseIdMismatchWithBlobOperation`, `LeaseIdMismatchWithContainerOperation`, `LeaseNotPresentWithBlobOperation`, `LeaseNotPresentWithContainerOperation`. / */
 export class StorageLeaseConflict
@@ -135,7 +171,13 @@ export class StorageLeaseConflict
       { headers: { "x-ms-error-code": "LeaseNotPresentWithBlobOperation" } },
       { headers: { "x-ms-error-code": "LeaseNotPresentWithContainerOperation" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage: Abort Copy Blob found no pending copy to abort. Code `NoPendingCopyOperation`. */
 export class StorageNoPendingCopyOperation
@@ -147,7 +189,13 @@ export class StorageNoPendingCopyOperation
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ headers: { "x-ms-error-code": "NoPendingCopyOperation" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage (File): the directory or file already exists. Code `ResourceAlreadyExists`. */
 export class StorageResourceAlreadyExists
@@ -159,7 +207,13 @@ export class StorageResourceAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ headers: { "x-ms-error-code": "ResourceAlreadyExists" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type CopyFileAbortRequestXMsFileRequestIntent = "backup";
 export interface CopyFileAbortRequest {
@@ -3036,7 +3090,7 @@ export interface UploadFileRangeFromURLRequest {
   /** If specified, the operation only succeeds if the resource's lease is active and matches this ID. */
   xMsLeaseId?: string | undefined;
   /** Only Bearer type is supported. Credentials should be a valid OAuth access token to copy source. */
-  xMsCopySourceAuthorization?: string | Redacted.Redacted<string> | undefined;
+  xMsCopySourceAuthorization?: Redacted.Redacted<string> | undefined;
   /** If the file last write time should be preserved or overwritten */
   xMsFileLastWriteTime?:
     | UploadFileRangeFromURLRequestXMsFileLastWriteTime
@@ -5744,7 +5798,7 @@ function __c13(j: number): any {
           marker: S.optional(S.String.pipe(T.Query())),
           maxresults: S.optional(S.Number.pipe(T.Query())),
           timeout: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(240, __c15, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          include: S.optional(__S(240, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
           xMsFileExtendedInfo: S.optional(S.Boolean.pipe(T.Header("x-ms-file-extended-info"))),
           xMsAllowTrailingDot: S.optional(S.Boolean.pipe(T.Header("x-ms-allow-trailing-dot"))),
           xMsFileRequestIntent: S.optional(S.String.pipe(T.Header("x-ms-file-request-intent"))),
@@ -7050,7 +7104,7 @@ function __c45(j: number): any {
           prefix: S.optional(S.String.pipe(T.Query())),
           marker: S.optional(S.String.pipe(T.Query())),
           maxresults: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(240, __c15, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          include: S.optional(__S(240, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
           timeout: S.optional(S.Number.pipe(T.Query())),
           xMsFileRequestIntent: S.optional(S.String.pipe(T.Header("x-ms-file-request-intent"))),
         }).pipe(

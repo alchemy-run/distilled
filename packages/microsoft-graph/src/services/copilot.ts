@@ -29,6 +29,91 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+/** The supported authorization types for invoking the Agent2Agent server. */
+export type A2aAuthorizationType =
+  | "none"
+  | "oAuthPluginVault"
+  | "apiKeyPluginVault"
+  | "dynamicClientRegistration"
+  | "connectionVault"
+  | "unknownFutureValue";
+/** Authentication configuration used to invoke the Agent2Agent server. */
+export interface A2aAuthorization {
+  /** Reference identifier for the A2A authentication configuration. */
+  referenceId?: string | null | undefined;
+  type?: A2aAuthorizationType | (string & {}) | undefined;
+  odataType?: string | undefined;
+}
+/** List of owner identifiers for the agent in case of user registering agent. Either owners or managedby is required */
+export type CreateAgentRegistrationsRequestOwnerIdsList = Array<string>;
+export interface CreateAgentRegistrationsRequest {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** Authentication configuration used to invoke the Agent2Agent server. */
+  a2aAuthorization?: A2aAuthorization | null | undefined;
+  /** Flexible Json manifest containing agent card information following public manifest specifications. Can include displayName, description, iconUrl, version, provider, capabilities, skills, security, and other manifest-defined fields. */
+  agentCard?: unknown | undefined;
+  /** Agent identity blueprint identifier. */
+  agentIdentityBlueprintId?: string | null | undefined;
+  /** Entra agent identity identifier. */
+  agentIdentityId?: string | null | undefined;
+  /** The unique identifier of the user or app who created the agent registration. */
+  createdBy?: string | undefined;
+  /** The agent description providing an overview of its purpose and capabilities. */
+  description?: string | null | undefined;
+  /** Display name for the agent instance. */
+  displayName?: string | undefined;
+  /** The unique identifier of the last person to publish the agent. */
+  lastPublishedBy?: string | null | undefined;
+  /** Application identifier managing this agent. */
+  managedByAppId?: string | null | undefined;
+  /** Name of the store/system where the agent originated. */
+  originatingStore?: string | null | undefined;
+  /** List of owner identifiers for the agent in case of user registering agent. Either owners or managedby is required */
+  ownerIds?: CreateAgentRegistrationsRequestOwnerIdsList | undefined;
+  /** Original agent identifier from the source system. For Graph create requests, this property is required and must be a non-null, non-empty string containing a non-whitespace character. Legacy reads may return null. On PATCH, omission or null preserves the stored value; an empty string is applied. */
+  sourceAgentId?: string | null | undefined;
+  /** The date and time when the agent instance was created from source. */
+  sourceCreatedDateTime?: string | undefined;
+  /** The date and time when the agent instance was last modified from source. */
+  sourceLastModifiedDateTime?: string | undefined;
+}
+/** List of owner identifiers for the agent in case of user registering agent. Either owners or managedby is required */
+export type CreateAgentRegistrationsResponseOwnerIdsList = Array<string>;
+export interface CreateAgentRegistrationsResponse {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** Authentication configuration used to invoke the Agent2Agent server. */
+  a2aAuthorization?: A2aAuthorization | null | undefined;
+  /** Flexible Json manifest containing agent card information following public manifest specifications. Can include displayName, description, iconUrl, version, provider, capabilities, skills, security, and other manifest-defined fields. */
+  agentCard?: unknown | undefined;
+  /** Agent identity blueprint identifier. */
+  agentIdentityBlueprintId?: string | null | undefined;
+  /** Entra agent identity identifier. */
+  agentIdentityId?: string | null | undefined;
+  /** The unique identifier of the user or app who created the agent registration. */
+  createdBy?: string | undefined;
+  /** The agent description providing an overview of its purpose and capabilities. */
+  description?: string | null | undefined;
+  /** Display name for the agent instance. */
+  displayName?: string | undefined;
+  /** The unique identifier of the last person to publish the agent. */
+  lastPublishedBy?: string | null | undefined;
+  /** Application identifier managing this agent. */
+  managedByAppId?: string | null | undefined;
+  /** Name of the store/system where the agent originated. */
+  originatingStore?: string | null | undefined;
+  /** List of owner identifiers for the agent in case of user registering agent. Either owners or managedby is required */
+  ownerIds?: CreateAgentRegistrationsResponseOwnerIdsList | undefined;
+  /** Original agent identifier from the source system. For Graph create requests, this property is required and must be a non-null, non-empty string containing a non-whitespace character. Legacy reads may return null. On PATCH, omission or null preserves the stored value; an empty string is applied. */
+  sourceAgentId?: string | null | undefined;
+  /** The date and time when the agent instance was created from source. */
+  sourceCreatedDateTime?: string | undefined;
+  /** The date and time when the agent instance was last modified from source. */
+  sourceLastModifiedDateTime?: string | undefined;
+}
 export interface ActionItem {
   ownerDisplayName?: string | null | undefined;
   text?: string | null | undefined;
@@ -133,6 +218,13 @@ export interface DeleteAdminRequest {
   ifMatch?: string | undefined;
 }
 export interface DeleteAdminResponse {}
+export interface DeleteAgentRegistrationsRequest {
+  /** The unique identifier of agentRegistration */
+  agentRegistrationId: string;
+  /** ETag */
+  ifMatch?: string | undefined;
+}
+export interface DeleteAgentRegistrationsResponse {}
 export interface DeleteAiInsightsRequest {
   /** The unique identifier of aiUser */
   aiUserId: string;
@@ -211,6 +303,51 @@ export interface GetAdminResponse {
   /** The unique identifier for an entity. Read-only. */
   id?: string | undefined;
   odataType?: string | undefined;
+}
+export type GetAgentRegistrationsRequestSelectList = Array<string>;
+export type GetAgentRegistrationsRequestExpandList = Array<string>;
+export interface GetAgentRegistrationsRequest {
+  /** The unique identifier of agentRegistration */
+  agentRegistrationId: string;
+  /** Select properties to be returned */
+  select?: GetAgentRegistrationsRequestSelectList | undefined;
+  /** Expand related entities */
+  expand?: GetAgentRegistrationsRequestExpandList | undefined;
+}
+/** List of owner identifiers for the agent in case of user registering agent. Either owners or managedby is required */
+export type GetAgentRegistrationsResponseOwnerIdsList = Array<string>;
+export interface GetAgentRegistrationsResponse {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** Authentication configuration used to invoke the Agent2Agent server. */
+  a2aAuthorization?: A2aAuthorization | null | undefined;
+  /** Flexible Json manifest containing agent card information following public manifest specifications. Can include displayName, description, iconUrl, version, provider, capabilities, skills, security, and other manifest-defined fields. */
+  agentCard?: unknown | undefined;
+  /** Agent identity blueprint identifier. */
+  agentIdentityBlueprintId?: string | null | undefined;
+  /** Entra agent identity identifier. */
+  agentIdentityId?: string | null | undefined;
+  /** The unique identifier of the user or app who created the agent registration. */
+  createdBy?: string | undefined;
+  /** The agent description providing an overview of its purpose and capabilities. */
+  description?: string | null | undefined;
+  /** Display name for the agent instance. */
+  displayName?: string | undefined;
+  /** The unique identifier of the last person to publish the agent. */
+  lastPublishedBy?: string | null | undefined;
+  /** Application identifier managing this agent. */
+  managedByAppId?: string | null | undefined;
+  /** Name of the store/system where the agent originated. */
+  originatingStore?: string | null | undefined;
+  /** List of owner identifiers for the agent in case of user registering agent. Either owners or managedby is required */
+  ownerIds?: GetAgentRegistrationsResponseOwnerIdsList | undefined;
+  /** Original agent identifier from the source system. For Graph create requests, this property is required and must be a non-null, non-empty string containing a non-whitespace character. Legacy reads may return null. On PATCH, omission or null preserves the stored value; an empty string is applied. */
+  sourceAgentId?: string | null | undefined;
+  /** The date and time when the agent instance was created from source. */
+  sourceCreatedDateTime?: string | undefined;
+  /** The date and time when the agent instance was last modified from source. */
+  sourceLastModifiedDateTime?: string | undefined;
 }
 export type GetAiInsightsRequestSelectList = Array<string>;
 export type GetAiInsightsRequestExpandList = Array<string>;
@@ -580,8 +717,10 @@ export interface CopilotPackageRequestInfo {
   additionalMetadata?: unknown | undefined;
   /** All explicit assigned recipients returned by Governance, in source order with duplicates preserved. The first member supplies the requestedBy display contact; the collection is not truncated to that member. Empty means no explicit members were returned, not that the request has no audience. Broad or all-users audiences are not expanded or represented by this collection. */
   assignees?: CopilotPackageRequestInfoAssigneesList | undefined;
-  /** The business request identifier returned by Governance, or null when unavailable. Not a requester identity, title identifier, correlation identifier, or Graph resource key or address. Uniqueness and lifetime stability are not guaranteed. No existing Graph operation in this proposal consumes this value. */
+  /** The business request identifier returned by Governance, or null when unavailable. Not a requester identity, title identifier, correlation identifier, or Graph resource key or address. Uniqueness and lifetime stability are not guaranteed. For supported access and hiring requests, the approve action accepts this value as the requestId of the current logical request under the bound title and the required packageVersion; it does not identify an immutable submission. */
   identifier?: string | null | undefined;
+  /** The stored package version of this individual request. A nonblank source version is copied verbatim, without trimming or selecting a default. Null when the source version is missing, empty, whitespace-only, or otherwise unavailable. Not the package's current or latest version. A null value cannot be used as the required packageVersion for approve. */
+  packageVersion?: string | null | undefined;
   /** The display name and contact address of the first explicitly assigned principal. The address may be a mail address or user principal name. Null only when there are no explicit assignees; a present first assignee may have null name and address. The first principal may be a user, group, or agent; requestedBy does not identify the request creator. */
   requestedBy?: EmailAddress | null | undefined;
   /** The request submission date and time in ISO 8601 format. Null when unknown; independent of assignee presence and not the package creation or modification time. */
@@ -638,7 +777,7 @@ export interface GetPackagesResponse {
   /** The date and time when the package was last used, in ISO 8601 format and UTC. */
   lastUsedDateTime?: string | null | undefined;
   longDescription?: string | null | undefined;
-  /** Request metadata returned by an explicit opt-in package detail read. Null when not loaded. */
+  /** Request metadata snapshot. Select exactly id and requestMetadata on a keyed package GET for metadata only, without Preview or acquisition. Authorization or load failures return an error, not a Preview fallback. Empty requests means metadata loaded with no matching requests. Other reads can return null when metadata is not loaded. */
   requestMetadata?: CopilotPackageRequestMetadata | null | undefined;
   sensitivity?: string | null | undefined;
   sharedWithUsersAndGroups?: GetPackagesResponseSharedWithUsersAndGroupsList | undefined;
@@ -872,7 +1011,7 @@ export interface CopilotPackageDetail {
   /** The date and time when the package was last used, in ISO 8601 format and UTC. */
   lastUsedDateTime?: string | null | undefined;
   longDescription?: string | null | undefined;
-  /** Request metadata returned by an explicit opt-in package detail read. Null when not loaded. */
+  /** Request metadata snapshot. Select exactly id and requestMetadata on a keyed package GET for metadata only, without Preview or acquisition. Authorization or load failures return an error, not a Preview fallback. Empty requests means metadata loaded with no matching requests. Other reads can return null when metadata is not loaded. */
   requestMetadata?: CopilotPackageRequestMetadata | null | undefined;
   sensitivity?: string | null | undefined;
   sharedWithUsersAndGroups?: CopilotPackageDetailSharedWithUsersAndGroupsList | undefined;
@@ -926,6 +1065,78 @@ export interface UpdateAdminResponse {
   /** The unique identifier for an entity. Read-only. */
   id?: string | undefined;
   odataType?: string | undefined;
+}
+/** List of owner identifiers for the agent in case of user registering agent. Either owners or managedby is required */
+export type UpdateAgentRegistrationsRequestOwnerIdsList = Array<string>;
+export interface UpdateAgentRegistrationsRequest {
+  /** The unique identifier of agentRegistration */
+  agentRegistrationId: string;
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** Authentication configuration used to invoke the Agent2Agent server. */
+  a2aAuthorization?: A2aAuthorization | null | undefined;
+  /** Flexible Json manifest containing agent card information following public manifest specifications. Can include displayName, description, iconUrl, version, provider, capabilities, skills, security, and other manifest-defined fields. */
+  agentCard?: unknown | undefined;
+  /** Agent identity blueprint identifier. */
+  agentIdentityBlueprintId?: string | null | undefined;
+  /** Entra agent identity identifier. */
+  agentIdentityId?: string | null | undefined;
+  /** The unique identifier of the user or app who created the agent registration. */
+  createdBy?: string | undefined;
+  /** The agent description providing an overview of its purpose and capabilities. */
+  description?: string | null | undefined;
+  /** Display name for the agent instance. */
+  displayName?: string | undefined;
+  /** The unique identifier of the last person to publish the agent. */
+  lastPublishedBy?: string | null | undefined;
+  /** Application identifier managing this agent. */
+  managedByAppId?: string | null | undefined;
+  /** Name of the store/system where the agent originated. */
+  originatingStore?: string | null | undefined;
+  /** List of owner identifiers for the agent in case of user registering agent. Either owners or managedby is required */
+  ownerIds?: UpdateAgentRegistrationsRequestOwnerIdsList | undefined;
+  /** Original agent identifier from the source system. For Graph create requests, this property is required and must be a non-null, non-empty string containing a non-whitespace character. Legacy reads may return null. On PATCH, omission or null preserves the stored value; an empty string is applied. */
+  sourceAgentId?: string | null | undefined;
+  /** The date and time when the agent instance was created from source. */
+  sourceCreatedDateTime?: string | undefined;
+  /** The date and time when the agent instance was last modified from source. */
+  sourceLastModifiedDateTime?: string | undefined;
+}
+/** List of owner identifiers for the agent in case of user registering agent. Either owners or managedby is required */
+export type UpdateAgentRegistrationsResponseOwnerIdsList = Array<string>;
+export interface UpdateAgentRegistrationsResponse {
+  /** The unique identifier for an entity. Read-only. */
+  id?: string | undefined;
+  odataType?: string | undefined;
+  /** Authentication configuration used to invoke the Agent2Agent server. */
+  a2aAuthorization?: A2aAuthorization | null | undefined;
+  /** Flexible Json manifest containing agent card information following public manifest specifications. Can include displayName, description, iconUrl, version, provider, capabilities, skills, security, and other manifest-defined fields. */
+  agentCard?: unknown | undefined;
+  /** Agent identity blueprint identifier. */
+  agentIdentityBlueprintId?: string | null | undefined;
+  /** Entra agent identity identifier. */
+  agentIdentityId?: string | null | undefined;
+  /** The unique identifier of the user or app who created the agent registration. */
+  createdBy?: string | undefined;
+  /** The agent description providing an overview of its purpose and capabilities. */
+  description?: string | null | undefined;
+  /** Display name for the agent instance. */
+  displayName?: string | undefined;
+  /** The unique identifier of the last person to publish the agent. */
+  lastPublishedBy?: string | null | undefined;
+  /** Application identifier managing this agent. */
+  managedByAppId?: string | null | undefined;
+  /** Name of the store/system where the agent originated. */
+  originatingStore?: string | null | undefined;
+  /** List of owner identifiers for the agent in case of user registering agent. Either owners or managedby is required */
+  ownerIds?: UpdateAgentRegistrationsResponseOwnerIdsList | undefined;
+  /** Original agent identifier from the source system. For Graph create requests, this property is required and must be a non-null, non-empty string containing a non-whitespace character. Legacy reads may return null. On PATCH, omission or null preserves the stored value; an empty string is applied. */
+  sourceAgentId?: string | null | undefined;
+  /** The date and time when the agent instance was created from source. */
+  sourceCreatedDateTime?: string | undefined;
+  /** The date and time when the agent instance was last modified from source. */
+  sourceLastModifiedDateTime?: string | undefined;
 }
 export type UpdateAiInsightsRequestActionItemsList = Array<ActionItem>;
 export type UpdateAiInsightsRequestMeetingNotesList = Array<MeetingNote>;
@@ -1061,6 +1272,24 @@ export interface UpdateUsersInteractionHistoryResponse {
   id?: string | undefined;
   odataType?: string | undefined;
 }
+export type CreateAgentRegistrationsError = MicrosoftGraphOpError;
+/** Create new navigation property to agentRegistrations for copilot */
+export const createAgentRegistrations: API.OperationMethod<
+  CreateAgentRegistrationsRequest,
+  CreateAgentRegistrationsResponse,
+  CreateAgentRegistrationsError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<CreateAgentRegistrationsRequest>,
+  output: __S(33, __c2, 1) as any as S.Schema<CreateAgentRegistrationsResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAgentRegistrations",
+}));
+
 export type CreateAiInsightsError = MicrosoftGraphOpError;
 /** Create new navigation property to aiInsights for copilot */
 export const createAiInsights: API.OperationMethod<
@@ -1069,8 +1298,8 @@ export const createAiInsights: API.OperationMethod<
   CreateAiInsightsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateAiInsightsRequest>,
-  output: __S(41, __c2, 9) as any as S.Schema<CreateAiInsightsResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<CreateAiInsightsRequest>,
+  output: __S(89, __c5, 9) as any as S.Schema<CreateAiInsightsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1087,8 +1316,8 @@ export const createOnlineMeetings: API.OperationMethod<
   CreateOnlineMeetingsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<CreateOnlineMeetingsRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<CreateOnlineMeetingsResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<CreateOnlineMeetingsRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<CreateOnlineMeetingsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1105,8 +1334,8 @@ export const createUsers: API.OperationMethod<
   CreateUsersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<CreateUsersRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<CreateUsersResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<CreateUsersRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<CreateUsersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1123,14 +1352,32 @@ export const deleteAdmin: API.OperationMethod<
   DeleteAdminError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<DeleteAdminRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<DeleteAdminResponse>,
+  input: __S(688, __c43, 0) as any as S.Schema<DeleteAdminRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<DeleteAdminResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteAdmin",
+}));
+
+export type DeleteAgentRegistrationsError = MicrosoftGraphOpError;
+/** Delete navigation property agentRegistrations for copilot */
+export const deleteAgentRegistrations: API.OperationMethod<
+  DeleteAgentRegistrationsRequest,
+  DeleteAgentRegistrationsResponse,
+  DeleteAgentRegistrationsError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(896, __c56, 0) as any as S.Schema<DeleteAgentRegistrationsRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<DeleteAgentRegistrationsResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteAgentRegistrations",
 }));
 
 export type DeleteAiInsightsError = MicrosoftGraphOpError;
@@ -1141,8 +1388,8 @@ export const deleteAiInsights: API.OperationMethod<
   DeleteAiInsightsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<DeleteAiInsightsRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<DeleteAiInsightsResponse>,
+  input: __S(1008, __c63, 0) as any as S.Schema<DeleteAiInsightsRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<DeleteAiInsightsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1159,8 +1406,8 @@ export const deleteCatalog: API.OperationMethod<
   DeleteCatalogError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<DeleteCatalogRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<DeleteCatalogResponse>,
+  input: __S(1024, __c64, 0) as any as S.Schema<DeleteCatalogRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<DeleteCatalogResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1177,8 +1424,8 @@ export const deleteInteractionHistory: API.OperationMethod<
   DeleteInteractionHistoryError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<DeleteInteractionHistoryRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<DeleteInteractionHistoryResponse>,
+  input: __S(1040, __c65, 0) as any as S.Schema<DeleteInteractionHistoryRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<DeleteInteractionHistoryResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1195,8 +1442,8 @@ export const deleteLimitedMode: API.OperationMethod<
   DeleteLimitedModeError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<DeleteLimitedModeRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<DeleteLimitedModeResponse>,
+  input: __S(1056, __c66, 0) as any as S.Schema<DeleteLimitedModeRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<DeleteLimitedModeResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1213,8 +1460,8 @@ export const deleteOnlineMeetings: API.OperationMethod<
   DeleteOnlineMeetingsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<DeleteOnlineMeetingsRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<DeleteOnlineMeetingsResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<DeleteOnlineMeetingsRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<DeleteOnlineMeetingsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1231,8 +1478,8 @@ export const deletePackagesZipFile: API.OperationMethod<
   DeletePackagesZipFileError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<DeletePackagesZipFileRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<DeletePackagesZipFileResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<DeletePackagesZipFileRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<DeletePackagesZipFileResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1249,8 +1496,8 @@ export const deleteReports: API.OperationMethod<
   DeleteReportsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<DeleteReportsRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<DeleteReportsResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<DeleteReportsRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<DeleteReportsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1267,8 +1514,8 @@ export const deleteSettings: API.OperationMethod<
   DeleteSettingsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<DeleteSettingsRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<DeleteSettingsResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<DeleteSettingsRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<DeleteSettingsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1285,8 +1532,8 @@ export const deleteUsers: API.OperationMethod<
   DeleteUsersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<DeleteUsersRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<DeleteUsersResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<DeleteUsersRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<DeleteUsersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1303,8 +1550,8 @@ export const deleteUsersInteractionHistory: API.OperationMethod<
   DeleteUsersInteractionHistoryError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<DeleteUsersInteractionHistoryRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<DeleteUsersInteractionHistoryResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<DeleteUsersInteractionHistoryRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<DeleteUsersInteractionHistoryResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1321,14 +1568,32 @@ export const getAdmin: API.OperationMethod<
   GetAdminError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<GetAdminRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<GetAdminResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<GetAdminRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<GetAdminResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAdmin",
+}));
+
+export type GetAgentRegistrationsError = MicrosoftGraphOpError;
+/** Get agentRegistrations from copilot Navigation property to access agent registrations at /copilot/agentRegistrations. */
+export const getAgentRegistrations: API.OperationMethod<
+  GetAgentRegistrationsRequest,
+  GetAgentRegistrationsResponse,
+  GetAgentRegistrationsError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(208, __c13, 0) as any as S.Schema<GetAgentRegistrationsRequest>,
+  output: __S(33, __c2, 1) as any as S.Schema<GetAgentRegistrationsResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAgentRegistrations",
 }));
 
 export type GetAiInsightsError = MicrosoftGraphOpError;
@@ -1339,8 +1604,8 @@ export const getAiInsights: API.OperationMethod<
   GetAiInsightsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<GetAiInsightsRequest>,
-  output: __S(41, __c2, 9) as any as S.Schema<GetAiInsightsResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<GetAiInsightsRequest>,
+  output: __S(89, __c5, 9) as any as S.Schema<GetAiInsightsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1357,8 +1622,8 @@ export const getAiInsightsCount: API.OperationMethod<
   GetAiInsightsCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<GetAiInsightsCountRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<GetAiInsightsCountResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<GetAiInsightsCountRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<GetAiInsightsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1377,8 +1642,8 @@ export const getAllEnterpriseInteractions: API.PaginatedOperationMethod<
   AiInteraction
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(208, __c13, 0) as any as S.Schema<GetAllEnterpriseInteractionsRequest>,
-    output: __S(237, __c14, 13) as any as S.Schema<GetAllEnterpriseInteractionsResponse>,
+    input: __S(288, __c18, 0) as any as S.Schema<GetAllEnterpriseInteractionsRequest>,
+    output: __S(317, __c19, 13) as any as S.Schema<GetAllEnterpriseInteractionsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -1404,8 +1669,8 @@ export const getCatalog: API.OperationMethod<
   GetCatalogError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<GetCatalogRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<GetCatalogResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<GetCatalogRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<GetCatalogResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1422,8 +1687,8 @@ export const getCopilotRoot: API.OperationMethod<
   GetCopilotRootError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<GetCopilotRootRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<CopilotRoot>,
+  input: __S(336, __c21, 0) as any as S.Schema<GetCopilotRootRequest>,
+  output: __S(352, __c22, 0) as any as S.Schema<CopilotRoot>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1440,8 +1705,8 @@ export const getCount: API.OperationMethod<
   GetCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<GetCountRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<GetCountResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<GetCountRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<GetCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1458,8 +1723,8 @@ export const getInteractionHistory: API.OperationMethod<
   GetInteractionHistoryError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<GetInteractionHistoryRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<GetInteractionHistoryResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<GetInteractionHistoryRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<GetInteractionHistoryResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1479,13 +1744,13 @@ export const getInteractionHistoryAllEnterpriseInteractions: API.PaginatedOperat
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      336,
-      __c21,
+      400,
+      __c25,
       0,
     ) as any as S.Schema<GetInteractionHistoryAllEnterpriseInteractionsRequest>,
     output: __S(
-      237,
-      __c14,
+      317,
+      __c19,
       13,
     ) as any as S.Schema<GetInteractionHistoryAllEnterpriseInteractionsResponse>,
     errors: [],
@@ -1513,8 +1778,8 @@ export const getLimitedMode: API.OperationMethod<
   GetLimitedModeError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<GetLimitedModeRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<GetLimitedModeResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<GetLimitedModeRequest>,
+  output: __S(432, __c27, 0) as any as S.Schema<GetLimitedModeResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1531,8 +1796,8 @@ export const getMicrosoft365CopilotUsageUserDetail: API.OperationMethod<
   GetMicrosoft365CopilotUsageUserDetailError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<GetMicrosoft365CopilotUsageUserDetailRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<GetMicrosoft365CopilotUsageUserDetailResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<GetMicrosoft365CopilotUsageUserDetailRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<GetMicrosoft365CopilotUsageUserDetailResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1549,8 +1814,8 @@ export const getMicrosoft365CopilotUserCountSummary: API.OperationMethod<
   GetMicrosoft365CopilotUserCountSummaryError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<GetMicrosoft365CopilotUserCountSummaryRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<GetMicrosoft365CopilotUserCountSummaryResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<GetMicrosoft365CopilotUserCountSummaryRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<GetMicrosoft365CopilotUserCountSummaryResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1567,8 +1832,8 @@ export const getMicrosoft365CopilotUserCountTrend: API.OperationMethod<
   GetMicrosoft365CopilotUserCountTrendError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<GetMicrosoft365CopilotUserCountTrendRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<GetMicrosoft365CopilotUserCountTrendResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<GetMicrosoft365CopilotUserCountTrendRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<GetMicrosoft365CopilotUserCountTrendResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1585,8 +1850,8 @@ export const getOnlineMeetings: API.OperationMethod<
   GetOnlineMeetingsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<GetOnlineMeetingsRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<GetOnlineMeetingsResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<GetOnlineMeetingsRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<GetOnlineMeetingsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1603,8 +1868,8 @@ export const getOnlineMeetingsCount: API.OperationMethod<
   GetOnlineMeetingsCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<GetOnlineMeetingsCountRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<GetOnlineMeetingsCountResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<GetOnlineMeetingsCountRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<GetOnlineMeetingsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1621,8 +1886,8 @@ export const getPackages: API.OperationMethod<
   GetPackagesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<GetPackagesRequest>,
-  output: __S(465, __c29, 1) as any as S.Schema<GetPackagesResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<GetPackagesRequest>,
+  output: __S(545, __c34, 1) as any as S.Schema<GetPackagesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1639,8 +1904,8 @@ export const getPackagesCount: API.OperationMethod<
   GetPackagesCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<GetPackagesCountRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<GetPackagesCountResponse>,
+  input: __S(576, __c36, 0) as any as S.Schema<GetPackagesCountRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<GetPackagesCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1657,8 +1922,8 @@ export const getPackagesZipFile: API.OperationMethod<
   GetPackagesZipFileError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<GetPackagesZipFileRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<GetPackagesZipFileResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<GetPackagesZipFileRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<GetPackagesZipFileResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1675,8 +1940,8 @@ export const getReports: API.OperationMethod<
   GetReportsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<GetReportsRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<GetReportsResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<GetReportsRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<GetReportsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1693,8 +1958,8 @@ export const getSettings: API.OperationMethod<
   GetSettingsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<GetSettingsRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<GetSettingsResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<GetSettingsRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<GetSettingsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1711,8 +1976,8 @@ export const getUsers: API.OperationMethod<
   GetUsersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<GetUsersRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<GetUsersResponse>,
+  input: __S(640, __c40, 0) as any as S.Schema<GetUsersRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<GetUsersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1729,8 +1994,8 @@ export const getUsersInteractionHistory: API.OperationMethod<
   GetUsersInteractionHistoryError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<GetUsersInteractionHistoryRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<GetUsersInteractionHistoryResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<GetUsersInteractionHistoryRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<GetUsersInteractionHistoryResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1749,8 +2014,8 @@ export const listAiInsights: API.PaginatedOperationMethod<
   CallAiInsight
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(624, __c39, 0) as any as S.Schema<ListAiInsightsRequest>,
-    output: __S(626, __c39, 2) as any as S.Schema<ListAiInsightsResponse>,
+    input: __S(672, __c42, 0) as any as S.Schema<ListAiInsightsRequest>,
+    output: __S(674, __c42, 2) as any as S.Schema<ListAiInsightsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -1778,8 +2043,8 @@ export const listOnlineMeetings: API.PaginatedOperationMethod<
   AiOnlineMeeting
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(640, __c40, 0) as any as S.Schema<ListOnlineMeetingsRequest>,
-    output: __S(657, __c41, 1) as any as S.Schema<ListOnlineMeetingsResponse>,
+    input: __S(720, __c45, 0) as any as S.Schema<ListOnlineMeetingsRequest>,
+    output: __S(737, __c46, 1) as any as S.Schema<ListOnlineMeetingsResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -1807,8 +2072,8 @@ export const listPackages: API.PaginatedOperationMethod<
   CopilotPackageDetail
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(672, __c42, 0) as any as S.Schema<ListPackagesRequest>,
-    output: __S(675, __c42, 3) as any as S.Schema<ListPackagesResponse>,
+    input: __S(752, __c47, 0) as any as S.Schema<ListPackagesRequest>,
+    output: __S(755, __c47, 3) as any as S.Schema<ListPackagesResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -1836,8 +2101,8 @@ export const listUsers: API.PaginatedOperationMethod<
   AiOnlineMeeting
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(688, __c43, 0) as any as S.Schema<ListUsersRequest>,
-    output: __S(657, __c41, 1) as any as S.Schema<ListUsersResponse>,
+    input: __S(768, __c48, 0) as any as S.Schema<ListUsersRequest>,
+    output: __S(737, __c46, 1) as any as S.Schema<ListUsersResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -1863,14 +2128,32 @@ export const updateAdmin: API.OperationMethod<
   UpdateAdminError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<UpdateAdminRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<UpdateAdminResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<UpdateAdminRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<UpdateAdminResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateAdmin",
+}));
+
+export type UpdateAgentRegistrationsError = MicrosoftGraphOpError;
+/** Update the navigation property agentRegistrations in copilot */
+export const updateAgentRegistrations: API.OperationMethod<
+  UpdateAgentRegistrationsRequest,
+  UpdateAgentRegistrationsResponse,
+  UpdateAgentRegistrationsError,
+  MicrosoftGraphOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(800, __c50, 0) as any as S.Schema<UpdateAgentRegistrationsRequest>,
+  output: __S(33, __c2, 1) as any as S.Schema<UpdateAgentRegistrationsResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateAgentRegistrations",
 }));
 
 export type UpdateAiInsightsError = MicrosoftGraphOpError;
@@ -1881,8 +2164,8 @@ export const updateAiInsights: API.OperationMethod<
   UpdateAiInsightsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<UpdateAiInsightsRequest>,
-  output: __S(41, __c2, 9) as any as S.Schema<UpdateAiInsightsResponse>,
+  input: __S(816, __c51, 0) as any as S.Schema<UpdateAiInsightsRequest>,
+  output: __S(89, __c5, 9) as any as S.Schema<UpdateAiInsightsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1899,8 +2182,8 @@ export const updateCatalog: API.OperationMethod<
   UpdateCatalogError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<UpdateCatalogRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<UpdateCatalogResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<UpdateCatalogRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<UpdateCatalogResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1917,8 +2200,8 @@ export const updateCopilotRoot: API.OperationMethod<
   UpdateCopilotRootError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<UpdateCopilotRootRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<CopilotRoot>,
+  input: __S(848, __c53, 0) as any as S.Schema<UpdateCopilotRootRequest>,
+  output: __S(352, __c22, 0) as any as S.Schema<CopilotRoot>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1935,8 +2218,8 @@ export const updateInteractionHistory: API.OperationMethod<
   UpdateInteractionHistoryError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<UpdateInteractionHistoryRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<UpdateInteractionHistoryResponse>,
+  input: __S(864, __c54, 0) as any as S.Schema<UpdateInteractionHistoryRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<UpdateInteractionHistoryResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1953,8 +2236,8 @@ export const updateLimitedMode: API.OperationMethod<
   UpdateLimitedModeError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<UpdateLimitedModeRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<UpdateLimitedModeResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<UpdateLimitedModeRequest>,
+  output: __S(432, __c27, 0) as any as S.Schema<UpdateLimitedModeResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1971,8 +2254,8 @@ export const updateOnlineMeetings: API.OperationMethod<
   UpdateOnlineMeetingsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<UpdateOnlineMeetingsRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<UpdateOnlineMeetingsResponse>,
+  input: __S(912, __c57, 0) as any as S.Schema<UpdateOnlineMeetingsRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<UpdateOnlineMeetingsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -1989,8 +2272,8 @@ export const updatePackagesZipFile: API.OperationMethod<
   UpdatePackagesZipFileError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<UpdatePackagesZipFileRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<UpdatePackagesZipFileResponse>,
+  input: __S(928, __c58, 0) as any as S.Schema<UpdatePackagesZipFileRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<UpdatePackagesZipFileResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -2007,8 +2290,8 @@ export const updateReports: API.OperationMethod<
   UpdateReportsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<UpdateReportsRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<UpdateReportsResponse>,
+  input: __S(944, __c59, 0) as any as S.Schema<UpdateReportsRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<UpdateReportsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -2025,8 +2308,8 @@ export const updateSettings: API.OperationMethod<
   UpdateSettingsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<UpdateSettingsRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<UpdateSettingsResponse>,
+  input: __S(960, __c60, 0) as any as S.Schema<UpdateSettingsRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<UpdateSettingsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -2043,8 +2326,8 @@ export const updateUsers: API.OperationMethod<
   UpdateUsersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<UpdateUsersRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<UpdateUsersResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<UpdateUsersRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<UpdateUsersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -2061,8 +2344,8 @@ export const updateUsersInteractionHistory: API.OperationMethod<
   UpdateUsersInteractionHistoryError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<UpdateUsersInteractionHistoryRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<UpdateUsersInteractionHistoryResponse>,
+  input: __S(992, __c62, 0) as any as S.Schema<UpdateUsersInteractionHistoryRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<UpdateUsersInteractionHistoryResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -2077,17 +2360,81 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          a2aAuthorization: S.optional(S.NullOr(__S(32, __c2, 0))),
+          agentCard: S.optional(S.Unknown),
+          agentIdentityBlueprintId: S.optional(S.NullOr(S.String)),
+          agentIdentityId: S.optional(S.NullOr(S.String)),
+          createdBy: S.optional(S.String),
+          description: S.optional(S.NullOr(S.String)),
+          displayName: S.optional(S.String),
+          lastPublishedBy: S.optional(S.NullOr(S.String)),
+          managedByAppId: S.optional(S.NullOr(S.String)),
+          originatingStore: S.optional(S.NullOr(S.String)),
+          ownerIds: S.optional(__S(16, __c1, 0)),
+          sourceAgentId: S.optional(S.NullOr(S.String)),
+          sourceCreatedDateTime: S.optional(S.String),
+          sourceLastModifiedDateTime: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/copilot/agentRegistrations", code: 200 })),
+      ).annotate({ identifier: "CreateAgentRegistrationsRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          referenceId: S.optional(S.NullOr(S.String)),
+          type: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "A2aAuthorization" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          a2aAuthorization: S.optional(S.NullOr(__S(32, __c2, 0))),
+          agentCard: S.optional(S.Unknown),
+          agentIdentityBlueprintId: S.optional(S.NullOr(S.String)),
+          agentIdentityId: S.optional(S.NullOr(S.String)),
+          createdBy: S.optional(S.String),
+          description: S.optional(S.NullOr(S.String)),
+          displayName: S.optional(S.String),
+          lastPublishedBy: S.optional(S.NullOr(S.String)),
+          managedByAppId: S.optional(S.NullOr(S.String)),
+          originatingStore: S.optional(S.NullOr(S.String)),
+          ownerIds: S.optional(__S(16, __c1, 0)),
+          sourceAgentId: S.optional(S.NullOr(S.String)),
+          sourceCreatedDateTime: S.optional(S.String),
+          sourceLastModifiedDateTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAgentRegistrationsResponse" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           aiUserId: S.String.pipe(T.Label()),
           aiOnlineMeetingId: S.String.pipe(T.Label()),
           id: S.optional(S.String),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          actionItems: S.optional(__S(33, __c2, 1)),
+          actionItems: S.optional(__S(81, __c5, 1)),
           callId: S.optional(S.NullOr(S.String)),
           contentCorrelationId: S.optional(S.NullOr(S.String)),
           createdDateTime: S.optional(S.NullOr(S.String)),
           endDateTime: S.optional(S.NullOr(S.String)),
-          meetingNotes: S.optional(__S(37, __c2, 5)),
-          viewpoint: S.optional(S.NullOr(__S(40, __c2, 8))),
+          meetingNotes: S.optional(__S(85, __c5, 5)),
+          viewpoint: S.optional(S.NullOr(__S(88, __c5, 8))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2098,7 +2445,7 @@ function __c0(j: number): any {
       ).annotate({ identifier: "CreateAiInsightsRequest" });
   }
 }
-function __c1(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2111,15 +2458,15 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          application: S.optional(S.NullOr(__S(16, __c1, 0))),
-          device: S.optional(S.NullOr(__S(16, __c1, 0))),
-          user: S.optional(S.NullOr(__S(16, __c1, 0))),
+          application: S.optional(S.NullOr(__S(64, __c4, 0))),
+          device: S.optional(S.NullOr(__S(64, __c4, 0))),
+          user: S.optional(S.NullOr(__S(64, __c4, 0))),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "IdentitySet" });
   }
 }
-function __c2(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2131,7 +2478,7 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "ActionItem" });
     case 1:
-      return S.Array(__S(32, __c2, 0));
+      return S.Array(__S(80, __c5, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2141,33 +2488,33 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "MeetingNoteSubpoint" });
     case 3:
-      return S.Array(__S(34, __c2, 2));
+      return S.Array(__S(82, __c5, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          subpoints: S.optional(__S(35, __c2, 3)),
+          subpoints: S.optional(__S(83, __c5, 3)),
           text: S.optional(S.NullOr(S.String)),
           title: S.optional(S.NullOr(S.String)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "MeetingNote" });
     case 5:
-      return S.Array(__S(36, __c2, 4));
+      return S.Array(__S(84, __c5, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           eventDateTime: S.optional(S.NullOr(S.String)),
-          speaker: S.optional(S.NullOr(__S(17, __c1, 1))),
+          speaker: S.optional(S.NullOr(__S(65, __c4, 1))),
           transcriptUtterance: S.optional(S.NullOr(S.String)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "MentionEvent" });
     case 7:
-      return S.Array(__S(38, __c2, 6));
+      return S.Array(__S(86, __c5, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          mentionEvents: S.optional(__S(39, __c2, 7)),
+          mentionEvents: S.optional(__S(87, __c5, 7)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "CallAiInsightViewPoint" });
@@ -2176,43 +2523,53 @@ function __c2(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          actionItems: S.optional(__S(33, __c2, 1)),
+          actionItems: S.optional(__S(81, __c5, 1)),
           callId: S.optional(S.NullOr(S.String)),
           contentCorrelationId: S.optional(S.NullOr(S.String)),
           createdDateTime: S.optional(S.NullOr(S.String)),
           endDateTime: S.optional(S.NullOr(S.String)),
-          meetingNotes: S.optional(__S(37, __c2, 5)),
-          viewpoint: S.optional(S.NullOr(__S(40, __c2, 8))),
+          meetingNotes: S.optional(__S(85, __c5, 5)),
+          viewpoint: S.optional(S.NullOr(__S(88, __c5, 8))),
         }),
       ).annotate({ identifier: "CreateAiInsightsResponse" });
   }
 }
-function __c3(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aiUserId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          aiOnlineMeetingId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
         }).pipe(
-          T.Http({ method: "POST", uri: "/copilot/users/{aiUserId}/onlineMeetings", code: 200 }),
+          T.Http({
+            method: "DELETE",
+            uri: "/copilot/users/{aiUserId}/onlineMeetings/{aiOnlineMeetingId}",
+            code: 200,
+          }),
         ),
-      ).annotate({ identifier: "CreateOnlineMeetingsRequest" });
+      ).annotate({ identifier: "DeleteOnlineMeetingsRequest" });
   }
 }
-function __c4(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }),
-      ).annotate({ identifier: "CreateOnlineMeetingsResponse" });
+          copilotPackageDetailId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/copilot/admin/catalog/packages/{copilotPackageDetailId}/zipFile",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeletePackagesZipFileRequest" });
   }
 }
-function __c5(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2222,7 +2579,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "DeleteReportsRequest" });
   }
 }
-function __c6(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2232,7 +2589,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeleteSettingsRequest" });
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2243,7 +2600,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "DeleteUsersRequest" });
   }
 }
-function __c8(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2260,24 +2617,36 @@ function __c8(j: number): any {
       ).annotate({ identifier: "DeleteUsersInteractionHistoryRequest" });
   }
 }
-function __c9(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          select: S.optional(__S(160, __c10, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(160, __c10, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(16, __c1, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(16, __c1, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/copilot/admin", code: 200 })),
       ).annotate({ identifier: "GetAdminRequest" });
   }
 }
-function __c10(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          agentRegistrationId: S.String.pipe(T.Label()),
+          select: S.optional(__S(16, __c1, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(16, __c1, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/copilot/agentRegistrations/{agentRegistrationId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetAgentRegistrationsRequest" });
   }
 }
-function __c11(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2285,8 +2654,8 @@ function __c11(j: number): any {
           aiUserId: S.String.pipe(T.Label()),
           aiOnlineMeetingId: S.String.pipe(T.Label()),
           callAiInsightId: S.String.pipe(T.Label()),
-          select: S.optional(__S(160, __c10, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(160, __c10, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(16, __c1, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(16, __c1, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2297,7 +2666,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetAiInsightsRequest" });
   }
 }
-function __c12(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2316,7 +2685,32 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetAiInsightsCountRequest" });
   }
 }
-function __c13(j: number): any {
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aiUserId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/copilot/users/{aiUserId}/onlineMeetings", code: 200 }),
+        ),
+      ).annotate({ identifier: "CreateOnlineMeetingsRequest" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }),
+      ).annotate({ identifier: "CreateOnlineMeetingsResponse" });
+  }
+}
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2326,9 +2720,9 @@ function __c13(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(160, __c10, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(__S(160, __c10, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          expand: S.optional(__S(160, __c10, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(16, __c1, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(16, __c1, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(16, __c1, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -2340,7 +2734,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "GetAllEnterpriseInteractionsRequest" });
   }
 }
-function __c14(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2354,7 +2748,7 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "AiInteractionAttachment" });
     case 1:
-      return S.Array(__S(224, __c14, 0));
+      return S.Array(__S(304, __c19, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2373,7 +2767,7 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "AiInteractionContext" });
     case 4:
-      return S.Array(__S(227, __c14, 3));
+      return S.Array(__S(307, __c19, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -2384,7 +2778,7 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "AiInteractionLink" });
     case 6:
-      return S.Array(__S(229, __c14, 5));
+      return S.Array(__S(309, __c19, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -2397,81 +2791,81 @@ function __c14(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          application: S.optional(S.NullOr(__S(16, __c1, 0))),
-          device: S.optional(S.NullOr(__S(16, __c1, 0))),
-          user: S.optional(S.NullOr(__S(16, __c1, 0))),
+          application: S.optional(S.NullOr(__S(64, __c4, 0))),
+          device: S.optional(S.NullOr(__S(64, __c4, 0))),
+          user: S.optional(S.NullOr(__S(64, __c4, 0))),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          conversation: S.optional(S.NullOr(__S(231, __c14, 7))),
-          tag: S.optional(S.NullOr(__S(16, __c1, 0))),
+          conversation: S.optional(S.NullOr(__S(311, __c19, 7))),
+          tag: S.optional(S.NullOr(__S(64, __c4, 0))),
         }),
       ).annotate({ identifier: "AiInteractionMentionedIdentitySet" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          mentioned: S.optional(S.NullOr(__S(232, __c14, 8))),
+          mentioned: S.optional(S.NullOr(__S(312, __c19, 8))),
           mentionId: S.optional(S.NullOr(S.Number)),
           mentionText: S.optional(S.NullOr(S.String)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "AiInteractionMention" });
     case 10:
-      return S.Array(__S(233, __c14, 9));
+      return S.Array(__S(313, __c19, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
           appClass: S.optional(S.String),
-          attachments: S.optional(__S(225, __c14, 1)),
-          body: S.optional(S.NullOr(__S(226, __c14, 2))),
-          contexts: S.optional(__S(228, __c14, 4)),
+          attachments: S.optional(__S(305, __c19, 1)),
+          body: S.optional(S.NullOr(__S(306, __c19, 2))),
+          contexts: S.optional(__S(308, __c19, 4)),
           conversationType: S.optional(S.NullOr(S.String)),
           createdDateTime: S.optional(S.NullOr(S.String)),
           etag: S.optional(S.NullOr(S.String)),
-          from: S.optional(__S(17, __c1, 1)),
+          from: S.optional(__S(65, __c4, 1)),
           interactionType: S.optional(S.String),
-          links: S.optional(__S(230, __c14, 6)),
+          links: S.optional(__S(310, __c19, 6)),
           locale: S.optional(S.String),
-          mentions: S.optional(__S(234, __c14, 10)),
+          mentions: S.optional(__S(314, __c19, 10)),
           requestId: S.optional(S.NullOr(S.String)),
           sessionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "AiInteraction" });
     case 12:
-      return S.Array(__S(235, __c14, 11));
+      return S.Array(__S(315, __c19, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(236, __c14, 12),
+          value: __S(316, __c19, 12),
         }),
       ).annotate({ identifier: "GetAllEnterpriseInteractionsResponse" });
   }
 }
-function __c15(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          select: S.optional(__S(160, __c10, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(160, __c10, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(16, __c1, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(16, __c1, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/copilot/admin/catalog", code: 200 })),
       ).annotate({ identifier: "GetCatalogRequest" });
   }
 }
-function __c16(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          select: S.optional(__S(160, __c10, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(160, __c10, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(16, __c1, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(16, __c1, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/copilot", code: 200 })),
       ).annotate({ identifier: "GetCopilotRootRequest" });
   }
 }
-function __c17(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2481,18 +2875,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "CopilotRoot" });
   }
 }
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-        }).pipe(T.Http({ method: "POST", uri: "/copilot/users", code: 200 })),
-      ).annotate({ identifier: "CreateUsersRequest" });
-  }
-}
-function __c19(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2503,18 +2886,18 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetCountRequest" });
   }
 }
-function __c20(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          select: S.optional(__S(160, __c10, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(160, __c10, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(16, __c1, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(16, __c1, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/copilot/interactionHistory", code: 200 })),
       ).annotate({ identifier: "GetInteractionHistoryRequest" });
   }
 }
-function __c21(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2525,9 +2908,9 @@ function __c21(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          select: S.optional(__S(160, __c10, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          orderby: S.optional(__S(160, __c10, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          expand: S.optional(__S(160, __c10, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(16, __c1, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          orderby: S.optional(__S(16, __c1, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          expand: S.optional(__S(16, __c1, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -2539,18 +2922,18 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetInteractionHistoryAllEnterpriseInteractionsRequest" });
   }
 }
-function __c22(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          select: S.optional(__S(160, __c10, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(160, __c10, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(16, __c1, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(16, __c1, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/copilot/admin/settings/limitedMode", code: 200 })),
       ).annotate({ identifier: "GetLimitedModeRequest" });
   }
 }
-function __c23(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2563,7 +2946,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetLimitedModeResponse" });
   }
 }
-function __c24(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2580,7 +2963,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetMicrosoft365CopilotUsageUserDetailRequest" });
   }
 }
-function __c25(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2597,7 +2980,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetMicrosoft365CopilotUserCountSummaryRequest" });
   }
 }
-function __c26(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2614,15 +2997,26 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetMicrosoft365CopilotUserCountTrendRequest" });
   }
 }
-function __c27(j: number): any {
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+        }).pipe(T.Http({ method: "POST", uri: "/copilot/users", code: 200 })),
+      ).annotate({ identifier: "CreateUsersRequest" });
+  }
+}
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aiUserId: S.String.pipe(T.Label()),
           aiOnlineMeetingId: S.String.pipe(T.Label()),
-          select: S.optional(__S(160, __c10, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(160, __c10, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(16, __c1, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(16, __c1, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2633,7 +3027,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetOnlineMeetingsRequest" });
   }
 }
-function __c28(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2651,14 +3045,14 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetOnlineMeetingsCountRequest" });
   }
 }
-function __c29(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           copilotPackageDetailId: S.String.pipe(T.Label()),
-          select: S.optional(__S(160, __c10, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(160, __c10, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(16, __c1, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(16, __c1, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2679,41 +3073,41 @@ function __c29(j: number): any {
           createdDateTime: S.optional(S.NullOr(S.String)),
           deployedTo: S.optional(S.String),
           displayName: S.optional(S.NullOr(S.String)),
-          elementTypes: S.optional(__S(160, __c10, 0)),
+          elementTypes: S.optional(__S(16, __c1, 0)),
           governanceMetadata: S.optional(S.Unknown),
           isBlocked: S.optional(S.Boolean),
           lastModifiedDateTime: S.optional(S.NullOr(S.String)),
           manifestId: S.optional(S.NullOr(S.String)),
           manifestVersion: S.optional(S.NullOr(S.String)),
           ownerId: S.optional(S.NullOr(S.String)),
-          owners: S.optional(__S(481, __c30, 1)),
+          owners: S.optional(__S(561, __c35, 1)),
           platform: S.optional(S.NullOr(S.String)),
           publisher: S.optional(S.NullOr(S.String)),
           requestStatus: S.optional(S.NullOr(S.String)),
           requestType: S.optional(S.NullOr(S.String)),
           shortDescription: S.optional(S.NullOr(S.String)),
-          supportedHosts: S.optional(__S(160, __c10, 0)),
+          supportedHosts: S.optional(__S(16, __c1, 0)),
           type: S.optional(S.String),
           version: S.optional(S.NullOr(S.String)),
           zipFile: S.optional(S.NullOr(S.String)),
-          acquireUsersAndGroups: S.optional(__S(481, __c30, 1)),
+          acquireUsersAndGroups: S.optional(__S(561, __c35, 1)),
           activeUsers: S.optional(S.NullOr(S.Number)),
-          allowedUsersAndGroups: S.optional(__S(481, __c30, 1)),
-          categories: S.optional(__S(160, __c10, 0)),
-          elementDetails: S.optional(__S(485, __c30, 5)),
+          allowedUsersAndGroups: S.optional(__S(561, __c35, 1)),
+          categories: S.optional(__S(16, __c1, 0)),
+          elementDetails: S.optional(__S(565, __c35, 5)),
           exceptionRate: S.optional(S.Unknown),
           lastUsedDateTime: S.optional(S.NullOr(S.String)),
           longDescription: S.optional(S.NullOr(S.String)),
-          requestMetadata: S.optional(S.NullOr(__S(491, __c30, 11))),
+          requestMetadata: S.optional(S.NullOr(__S(571, __c35, 11))),
           sensitivity: S.optional(S.NullOr(S.String)),
-          sharedWithUsersAndGroups: S.optional(__S(481, __c30, 1)),
+          sharedWithUsersAndGroups: S.optional(__S(561, __c35, 1)),
           totalRunTimeInHours: S.optional(S.Unknown),
           totalSessions: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "GetPackagesResponse" });
   }
 }
-function __c30(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2724,7 +3118,7 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "PackageAccessEntity" });
     case 1:
-      return S.Array(__S(480, __c30, 0));
+      return S.Array(__S(560, __c35, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2734,17 +3128,17 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "PackageElement" });
     case 3:
-      return S.Array(__S(482, __c30, 2));
+      return S.Array(__S(562, __c35, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(483, __c30, 3)),
+          elements: S.optional(__S(563, __c35, 3)),
           elementType: S.optional(S.NullOr(S.String)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "PackageElementDetail" });
     case 5:
-      return S.Array(__S(484, __c30, 4));
+      return S.Array(__S(564, __c35, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -2756,7 +3150,7 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "CopilotPackageRequestPrincipal" });
     case 7:
-      return S.Array(__S(486, __c30, 6));
+      return S.Array(__S(566, __c35, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -2769,41 +3163,26 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           additionalMetadata: S.optional(S.Unknown),
-          assignees: S.optional(__S(487, __c30, 7)),
+          assignees: S.optional(__S(567, __c35, 7)),
           identifier: S.optional(S.NullOr(S.String)),
-          requestedBy: S.optional(S.NullOr(__S(488, __c30, 8))),
+          packageVersion: S.optional(S.NullOr(S.String)),
+          requestedBy: S.optional(S.NullOr(__S(568, __c35, 8))),
           requestedDateTime: S.optional(S.NullOr(S.String)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "CopilotPackageRequestInfo" });
     case 10:
-      return S.Array(__S(489, __c30, 9));
+      return S.Array(__S(569, __c35, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          requests: S.optional(__S(490, __c30, 10)),
+          requests: S.optional(__S(570, __c35, 10)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "CopilotPackageRequestMetadata" });
   }
 }
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(T.Http({ method: "DELETE", uri: "/copilot/admin", code: 200 })),
-      ).annotate({ identifier: "DeleteAdminRequest" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteAdminResponse" });
-  }
-}
-function __c33(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2816,7 +3195,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetPackagesCountRequest" });
   }
 }
-function __c34(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2832,55 +3211,55 @@ function __c34(j: number): any {
       ).annotate({ identifier: "GetPackagesZipFileRequest" });
   }
 }
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          select: S.optional(__S(160, __c10, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(160, __c10, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-        }).pipe(T.Http({ method: "GET", uri: "/copilot/reports", code: 200 })),
-      ).annotate({ identifier: "GetReportsRequest" });
-  }
-}
-function __c36(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          select: S.optional(__S(160, __c10, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(160, __c10, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-        }).pipe(T.Http({ method: "GET", uri: "/copilot/admin/settings", code: 200 })),
-      ).annotate({ identifier: "GetSettingsRequest" });
-  }
-}
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          aiUserId: S.String.pipe(T.Label()),
-          select: S.optional(__S(160, __c10, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(160, __c10, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
-        }).pipe(T.Http({ method: "GET", uri: "/copilot/users/{aiUserId}", code: 200 })),
-      ).annotate({ identifier: "GetUsersRequest" });
-  }
-}
 function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          select: S.optional(__S(16, __c1, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(16, __c1, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
+        }).pipe(T.Http({ method: "GET", uri: "/copilot/reports", code: 200 })),
+      ).annotate({ identifier: "GetReportsRequest" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          select: S.optional(__S(16, __c1, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(16, __c1, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
+        }).pipe(T.Http({ method: "GET", uri: "/copilot/admin/settings", code: 200 })),
+      ).annotate({ identifier: "GetSettingsRequest" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           aiUserId: S.String.pipe(T.Label()),
-          select: S.optional(__S(160, __c10, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(160, __c10, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(16, __c1, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(16, __c1, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
+        }).pipe(T.Http({ method: "GET", uri: "/copilot/users/{aiUserId}", code: 200 })),
+      ).annotate({ identifier: "GetUsersRequest" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aiUserId: S.String.pipe(T.Label()),
+          select: S.optional(__S(16, __c1, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(16, __c1, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/copilot/users/{aiUserId}/interactionHistory", code: 200 }),
         ),
       ).annotate({ identifier: "GetUsersInteractionHistoryRequest" });
   }
 }
-function __c39(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2892,9 +3271,9 @@ function __c39(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(160, __c10, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(160, __c10, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(160, __c10, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(16, __c1, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(16, __c1, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(16, __c1, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -2905,18 +3284,34 @@ function __c39(j: number): any {
         ),
       ).annotate({ identifier: "ListAiInsightsRequest" });
     case 1:
-      return S.Array(__S(41, __c2, 9));
+      return S.Array(__S(89, __c5, 9));
     case 2:
       return S.suspend(() =>
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(625, __c39, 1),
+          value: __S(673, __c42, 1),
         }),
       ).annotate({ identifier: "ListAiInsightsResponse" });
   }
 }
-function __c40(j: number): any {
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(T.Http({ method: "DELETE", uri: "/copilot/admin", code: 200 })),
+      ).annotate({ identifier: "DeleteAdminRequest" });
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteAdminResponse" });
+  }
+}
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2927,9 +3322,9 @@ function __c40(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(160, __c10, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(160, __c10, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(160, __c10, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(16, __c1, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(16, __c1, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(16, __c1, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({ method: "GET", uri: "/copilot/users/{aiUserId}/onlineMeetings", code: 200 }),
@@ -2937,21 +3332,21 @@ function __c40(j: number): any {
       ).annotate({ identifier: "ListOnlineMeetingsRequest" });
   }
 }
-function __c41(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(64, __c4, 0));
+      return S.Array(__S(272, __c17, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(656, __c41, 0),
+          value: __S(736, __c46, 0),
         }),
       ).annotate({ identifier: "ListOnlineMeetingsResponse" });
   }
 }
-function __c42(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2961,9 +3356,9 @@ function __c42(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(160, __c10, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(160, __c10, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(160, __c10, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(16, __c1, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(16, __c1, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(16, __c1, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/copilot/admin/catalog/packages", code: 200 })),
       ).annotate({ identifier: "ListPackagesRequest" });
@@ -2979,51 +3374,51 @@ function __c42(j: number): any {
           createdDateTime: S.optional(S.NullOr(S.String)),
           deployedTo: S.optional(S.String),
           displayName: S.optional(S.NullOr(S.String)),
-          elementTypes: S.optional(__S(160, __c10, 0)),
+          elementTypes: S.optional(__S(16, __c1, 0)),
           governanceMetadata: S.optional(S.Unknown),
           isBlocked: S.optional(S.Boolean),
           lastModifiedDateTime: S.optional(S.NullOr(S.String)),
           manifestId: S.optional(S.NullOr(S.String)),
           manifestVersion: S.optional(S.NullOr(S.String)),
           ownerId: S.optional(S.NullOr(S.String)),
-          owners: S.optional(__S(481, __c30, 1)),
+          owners: S.optional(__S(561, __c35, 1)),
           platform: S.optional(S.NullOr(S.String)),
           publisher: S.optional(S.NullOr(S.String)),
           requestStatus: S.optional(S.NullOr(S.String)),
           requestType: S.optional(S.NullOr(S.String)),
           shortDescription: S.optional(S.NullOr(S.String)),
-          supportedHosts: S.optional(__S(160, __c10, 0)),
+          supportedHosts: S.optional(__S(16, __c1, 0)),
           type: S.optional(S.String),
           version: S.optional(S.NullOr(S.String)),
           zipFile: S.optional(S.NullOr(S.String)),
-          acquireUsersAndGroups: S.optional(__S(481, __c30, 1)),
+          acquireUsersAndGroups: S.optional(__S(561, __c35, 1)),
           activeUsers: S.optional(S.NullOr(S.Number)),
-          allowedUsersAndGroups: S.optional(__S(481, __c30, 1)),
-          categories: S.optional(__S(160, __c10, 0)),
-          elementDetails: S.optional(__S(485, __c30, 5)),
+          allowedUsersAndGroups: S.optional(__S(561, __c35, 1)),
+          categories: S.optional(__S(16, __c1, 0)),
+          elementDetails: S.optional(__S(565, __c35, 5)),
           exceptionRate: S.optional(S.Unknown),
           lastUsedDateTime: S.optional(S.NullOr(S.String)),
           longDescription: S.optional(S.NullOr(S.String)),
-          requestMetadata: S.optional(S.NullOr(__S(491, __c30, 11))),
+          requestMetadata: S.optional(S.NullOr(__S(571, __c35, 11))),
           sensitivity: S.optional(S.NullOr(S.String)),
-          sharedWithUsersAndGroups: S.optional(__S(481, __c30, 1)),
+          sharedWithUsersAndGroups: S.optional(__S(561, __c35, 1)),
           totalRunTimeInHours: S.optional(S.Unknown),
           totalSessions: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "CopilotPackageDetail" });
     case 2:
-      return S.Array(__S(673, __c42, 1));
+      return S.Array(__S(753, __c47, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(674, __c42, 2),
+          value: __S(754, __c47, 2),
         }),
       ).annotate({ identifier: "ListPackagesResponse" });
   }
 }
-function __c43(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3033,34 +3428,15 @@ function __c43(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(160, __c10, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(160, __c10, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(160, __c10, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(16, __c1, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(16, __c1, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(16, __c1, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/copilot/users", code: 200 })),
       ).annotate({ identifier: "ListUsersRequest" });
   }
 }
-function __c44(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          aiUserId: S.String.pipe(T.Label()),
-          aiOnlineMeetingId: S.String.pipe(T.Label()),
-          callAiInsightId: S.String.pipe(T.Label()),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/copilot/users/{aiUserId}/onlineMeetings/{aiOnlineMeetingId}/aiInsights/{callAiInsightId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteAiInsightsRequest" });
-  }
-}
-function __c45(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3071,7 +3447,39 @@ function __c45(j: number): any {
       ).annotate({ identifier: "UpdateAdminRequest" });
   }
 }
-function __c46(j: number): any {
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          agentRegistrationId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          a2aAuthorization: S.optional(S.NullOr(__S(32, __c2, 0))),
+          agentCard: S.optional(S.Unknown),
+          agentIdentityBlueprintId: S.optional(S.NullOr(S.String)),
+          agentIdentityId: S.optional(S.NullOr(S.String)),
+          createdBy: S.optional(S.String),
+          description: S.optional(S.NullOr(S.String)),
+          displayName: S.optional(S.String),
+          lastPublishedBy: S.optional(S.NullOr(S.String)),
+          managedByAppId: S.optional(S.NullOr(S.String)),
+          originatingStore: S.optional(S.NullOr(S.String)),
+          ownerIds: S.optional(__S(16, __c1, 0)),
+          sourceAgentId: S.optional(S.NullOr(S.String)),
+          sourceCreatedDateTime: S.optional(S.String),
+          sourceLastModifiedDateTime: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/copilot/agentRegistrations/{agentRegistrationId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateAgentRegistrationsRequest" });
+  }
+}
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3081,13 +3489,13 @@ function __c46(j: number): any {
           callAiInsightId: S.String.pipe(T.Label()),
           id: S.optional(S.String),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          actionItems: S.optional(__S(33, __c2, 1)),
+          actionItems: S.optional(__S(81, __c5, 1)),
           callId: S.optional(S.NullOr(S.String)),
           contentCorrelationId: S.optional(S.NullOr(S.String)),
           createdDateTime: S.optional(S.NullOr(S.String)),
           endDateTime: S.optional(S.NullOr(S.String)),
-          meetingNotes: S.optional(__S(37, __c2, 5)),
-          viewpoint: S.optional(S.NullOr(__S(40, __c2, 8))),
+          meetingNotes: S.optional(__S(85, __c5, 5)),
+          viewpoint: S.optional(S.NullOr(__S(88, __c5, 8))),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -3098,7 +3506,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "UpdateAiInsightsRequest" });
   }
 }
-function __c47(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3109,7 +3517,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "UpdateCatalogRequest" });
   }
 }
-function __c48(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3119,7 +3527,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "UpdateCopilotRootRequest" });
   }
 }
-function __c49(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3130,7 +3538,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "UpdateInteractionHistoryRequest" });
   }
 }
-function __c50(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3143,7 +3551,24 @@ function __c50(j: number): any {
       ).annotate({ identifier: "UpdateLimitedModeRequest" });
   }
 }
-function __c51(j: number): any {
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          agentRegistrationId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/copilot/agentRegistrations/{agentRegistrationId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteAgentRegistrationsRequest" });
+  }
+}
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3162,7 +3587,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "UpdateOnlineMeetingsRequest" });
   }
 }
-function __c52(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3178,7 +3603,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "UpdatePackagesZipFileRequest" });
   }
 }
-function __c53(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3189,7 +3614,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "UpdateReportsRequest" });
   }
 }
-function __c54(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3200,17 +3625,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "UpdateSettingsRequest" });
   }
 }
-function __c55(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(T.Http({ method: "DELETE", uri: "/copilot/admin/catalog", code: 200 })),
-      ).annotate({ identifier: "DeleteCatalogRequest" });
-  }
-}
-function __c56(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3222,7 +3637,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "UpdateUsersRequest" });
   }
 }
-function __c57(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3240,7 +3655,36 @@ function __c57(j: number): any {
       ).annotate({ identifier: "UpdateUsersInteractionHistoryRequest" });
   }
 }
-function __c58(j: number): any {
+function __c63(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aiUserId: S.String.pipe(T.Label()),
+          aiOnlineMeetingId: S.String.pipe(T.Label()),
+          callAiInsightId: S.String.pipe(T.Label()),
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/copilot/users/{aiUserId}/onlineMeetings/{aiOnlineMeetingId}/aiInsights/{callAiInsightId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteAiInsightsRequest" });
+  }
+}
+function __c64(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
+        }).pipe(T.Http({ method: "DELETE", uri: "/copilot/admin/catalog", code: 200 })),
+      ).annotate({ identifier: "DeleteCatalogRequest" });
+  }
+}
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3250,7 +3694,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "DeleteInteractionHistoryRequest" });
   }
 }
-function __c59(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3260,41 +3704,6 @@ function __c59(j: number): any {
           T.Http({ method: "DELETE", uri: "/copilot/admin/settings/limitedMode", code: 200 }),
         ),
       ).annotate({ identifier: "DeleteLimitedModeRequest" });
-  }
-}
-function __c60(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          aiUserId: S.String.pipe(T.Label()),
-          aiOnlineMeetingId: S.String.pipe(T.Label()),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/copilot/users/{aiUserId}/onlineMeetings/{aiOnlineMeetingId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteOnlineMeetingsRequest" });
-  }
-}
-function __c61(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          copilotPackageDetailId: S.String.pipe(T.Label()),
-          ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/copilot/admin/catalog/packages/{copilotPackageDetailId}/zipFile",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeletePackagesZipFileRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

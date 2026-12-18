@@ -9,6 +9,7 @@
  * its structure plus the CLASS of every ref, until the classes stop
  * splitting. Shapes in one final class are interchangeable.
  */
+
 import type { Corpus, Node, Ref } from "./ir.ts";
 
 const keyOf = (r: Ref, classOf: (name: string) => string): string => {

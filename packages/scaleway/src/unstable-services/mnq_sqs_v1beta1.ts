@@ -83,7 +83,7 @@ export interface SqsCredentials {
   /** Access key ID. */
   access_key?: string | undefined;
   /** Secret key ID (Only returned by **Create Queues Credentials** call). */
-  secret_key?: string | Redacted.Redacted<string> | undefined;
+  secret_key?: Redacted.Redacted<string> | undefined;
   /** Checksum of the Secret key. */
   secret_checksum?: string | undefined;
   /** Permissions associated with these credentials. */

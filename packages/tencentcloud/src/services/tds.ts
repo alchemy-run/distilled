@@ -39,7 +39,7 @@ export interface DataAuthorizationInfo {
   PrivacyPolicyLink?: string | undefined;
 }
 export interface DescribeFinanceFraudUltimateRequest {
-  DeviceToken: string | Redacted.Redacted<string>;
+  DeviceToken: Redacted.Redacted<string>;
   SceneCode: string;
   UserId: string;
   EventTime: number;
@@ -83,7 +83,7 @@ export interface DescribeFinanceFraudUltimateResponse {
   RequestId?: string | undefined;
 }
 export interface DescribeFraudBaseRequest {
-  DeviceToken: string | Redacted.Redacted<string>;
+  DeviceToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -104,7 +104,7 @@ export interface DescribeFraudBaseResponse {
   RequestId?: string | undefined;
 }
 export interface DescribeFraudPremiumRequest {
-  DeviceToken: string | Redacted.Redacted<string>;
+  DeviceToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -126,7 +126,7 @@ export interface DescribeFraudPremiumResponse {
   RequestId?: string | undefined;
 }
 export interface DescribeFraudUltimateRequest {
-  DeviceToken: string | Redacted.Redacted<string>;
+  DeviceToken: Redacted.Redacted<string>;
   SceneCode: string;
   UserId: string;
   EventTime: number;
@@ -160,7 +160,7 @@ export interface DescribeFraudUltimateResponse {
   RequestId?: string | undefined;
 }
 export interface DescribeTrustedIDRequest {
-  DeviceToken: string | Redacted.Redacted<string>;
+  DeviceToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }

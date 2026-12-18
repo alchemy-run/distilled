@@ -59,7 +59,7 @@ export interface ConfirmHostingWebTerminationRequest {
   /** All reasons you can provide for a service termination */
   reason?: ServiceTerminationReasonEnum | (string & {}) | undefined;
   /** The termination token sent by email to the admin contact */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type ConfirmHostingWebTerminationResponse = string;
 export interface CopyHostingWebDatabaseRequest {
@@ -639,7 +639,7 @@ export interface CreateHostingWebDatabaseRequest {
   /** Type of your database */
   capabilitie: HostingWebDatabaseDatabaseCapabilitiesTypeEnum | (string & {});
   /** Database password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Quota assign to your database. Only for extraSql */
   quota?: HostingWebDatabaseExtraSqlQuotaEnum | (number & {}) | undefined;
   /** Type you want for your database */
@@ -655,7 +655,7 @@ export interface CreateHostingWebDatabaseChangePasswordRequest {
   /** Database name (like mydb.mysql.db or mydb.postgres.db) */
   name: string;
   /** The new database password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 /** List of dump types */
 export type HostingWebDatabaseDumpDateEnum = "daily.1" | "now" | "weekly.1";
@@ -698,7 +698,7 @@ export interface CreateHostingWebEnvVarRequest {
   /** Type of variable set */
   type: HostingWebEnvVarTypeEnum | (string & {});
   /** Value of the variable */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export interface CreateHostingWebExtraSqlPersoServiceInfosUpdateRequest {
   /** The internal name of your hosting */
@@ -756,7 +756,7 @@ export interface HostingWebLocalSeoSearchData {
   /** Street numero of the location */
   streetNo?: string | undefined;
   /** Token to use to get the results of the search */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Zipcode of the location */
   zip?: string | undefined;
 }
@@ -774,7 +774,7 @@ export interface HostingWebModuleDependencyType {
   /** The name of this dependency */
   name?: string | null | undefined;
   /** The password associated with the user */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** The port on where to contact this dependency */
   port?: number | null | undefined;
   /** The prefix to set to the data to distinguish between the data from the module and the rest */
@@ -807,7 +807,7 @@ export interface CreateHostingWebModuleRequest {
   /** The login for the admin account (may be a standard string or your email) */
   adminName?: string | undefined;
   /** The password for the admin account (at least 8 characters) */
-  adminPassword?: string | Redacted.Redacted<string> | undefined;
+  adminPassword?: Redacted.Redacted<string> | undefined;
   /** The dependencies that we have to configure on your module. A dependency can be a standard database (like MySQL or PostgreSQL) or a key-value store (like Redis or Memcached) for example */
   dependencies?: CreateHostingWebModuleRequestDependenciesList | undefined;
   /** On which domain the module has to be available (it can be a multidomain or a subdomain) - if not set, the module will be available on your serviceName domain */
@@ -895,7 +895,7 @@ export interface CreateHostingWebOwnLogUserLogRequest {
   /** OwnLogs where this userLogs will be enable. Default : main domain ownlogs */
   ownLogsId?: number | undefined;
   /** The new userLogs password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type CreateHostingWebOwnLogUserLogResponse = string;
 export interface CreateHostingWebOwnLogUserLogChangePasswordRequest {
@@ -906,7 +906,7 @@ export interface CreateHostingWebOwnLogUserLogChangePasswordRequest {
   /** The userLogs login used to connect to logs.ovh.net */
   login: string;
   /** The new userLogs password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type CreateHostingWebOwnLogUserLogChangePasswordResponse = string;
 /** Types of action you can request for your web hosting */
@@ -987,7 +987,7 @@ export interface CreateHostingWebUserRequest {
   /** Login use for your new user */
   login: string;
   /** Password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Ssh state for this user. Default: none */
   sshState?: HostingWebUserSshStateEnum | (string & {}) | undefined;
 }
@@ -997,7 +997,7 @@ export interface CreateHostingWebUserChangePasswordRequest {
   /** Login used to connect on FTP and SSH */
   login: string;
   /** The user's new password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateHostingWebWebsiteRequest {
   /** Service name */
@@ -1369,7 +1369,7 @@ export interface HostingWebServiceWithIAM {
   /** State of your hosting */
   state?: HostingWebStateEnum | undefined;
   /** Use to link an external domain. ( This token has to be insert into a TXT field on your dns zone with ovhcontrol subdomain ) */
-  token?: string | Redacted.Redacted<string> | null | undefined;
+  token?: Redacted.Redacted<string> | null | undefined;
   /** Traffic quota allowed ( null = unlimited ) */
   trafficQuotaSize?: ComplexTypeUnitAndValueDouble | null | undefined;
   /** Traffic quota used */
@@ -1961,7 +1961,7 @@ export interface HostingWebEnvVar {
   /** Type of variable set */
   type?: HostingWebEnvVarTypeEnum | undefined;
   /** Value of the variable */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export interface GetHostingWebExtraSqlPersoRequest {
   /** The internal name of your hosting */
@@ -2113,7 +2113,7 @@ export interface HostingWebMetricsToken {
   /** Token expiration date */
   expiry?: string | undefined;
   /** Generated token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetHostingWebModuleRequest {
   /** The internal name of your hosting */
@@ -3081,7 +3081,7 @@ export interface ListHostingWebLocalSeoVisibilityCheckResultRequest {
   /** Id of the check */
   id: number;
   /** Token received when requesting the check */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** Sync status of a location field */
 export type HostingWebLocalSeoFieldStatusEnum =
@@ -3480,7 +3480,7 @@ export interface PutHostingWebEnvVarRequest {
   /** Key */
   key: string;
   /** Value of the variable */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export interface PutHostingWebOwnLogUserLogRequest {
   /** The internal name of your hosting */
@@ -10439,7 +10439,7 @@ function __c194(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          iamTags: S.optional(__S(3105, __c194, 1).pipe(T.Query())),
+          iamTags: S.optional(__S(3105, __c194, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/hosting/web", code: 200 })),
       ).annotate({ identifier: "ListHostingWebRequest" });
   }

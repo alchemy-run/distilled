@@ -36,7 +36,9 @@ export class RepoNameInUse
     [{ status: 409, message: { includes: "already exists in this project" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: ErrorModel | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The name is not a valid repository name: 1-64 lowercase letters, digits, `.` and `-` (HTTP 400). */
@@ -52,7 +54,9 @@ export class RepoNameInvalid
     [{ status: 400, message: { includes: "invalid name" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: ErrorModel | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Clusters to add native mirrors on once the repo is active. Core stores them with the create and retries each until its mirror exists. */
@@ -83,6 +87,10 @@ export interface RepoCapabilities {
   canManage: boolean;
   canPull: boolean;
   canPush: boolean;
+  can_invite_members?: boolean | undefined;
+  can_manage_members?: boolean | undefined;
+  can_manage_service_accounts?: boolean | undefined;
+  can_manage_teams?: boolean | undefined;
   [key: string]: unknown;
 }
 /** Native-mirror clusters core stored with this create. Their status is on GET /repos/{repoId}/native-mirrors. */
@@ -172,6 +180,8 @@ export interface CreatedRepo {
   path?: string | undefined;
   placements?: CreatedRepoPlacementsList | undefined;
   primaries?: RepoPrimaries | undefined;
+  /** Web app page of the repo's project. Set on a single-repo read. Absent when the project has no web route. */
+  project_url?: string | undefined;
   provider: CreatedRepoProvider;
   provisionAttempts?: number | undefined;
   provisionReason?: string | undefined;
@@ -295,6 +305,10 @@ function __c1(j: number): any {
             canManage: S.Boolean,
             canPull: S.Boolean,
             canPush: S.Boolean,
+            can_invite_members: S.optional(S.Boolean),
+            can_manage_members: S.optional(S.Boolean),
+            can_manage_service_accounts: S.optional(S.Boolean),
+            can_manage_teams: S.optional(S.Boolean),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -387,6 +401,7 @@ function __c1(j: number): any {
             path: S.optional(S.String),
             placements: S.optional(__S(23, __c1, 7)),
             primaries: S.optional(__S(25, __c1, 9)),
+            project_url: S.optional(S.String),
             provider: S.String,
             provisionAttempts: S.optional(S.Number),
             provisionReason: S.optional(S.String),

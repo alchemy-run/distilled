@@ -1076,10 +1076,10 @@ export interface CreateAuthCodeRequest {
   MaxSessionDurationMinutes?: number | undefined;
   SessionInactivityDurationMinutes: number;
 }
-export type AuthCode = string | redacted.Redacted<string>;
+export type AuthCode = redacted.Redacted<string>;
 export type SessionId = string;
 export interface CreateAuthCodeResponse {
-  AuthCode?: string | redacted.Redacted<string> | undefined;
+  AuthCode?: redacted.Redacted<string> | undefined;
   SessionId?: string | undefined;
   EntityType?: AuthCodeEntityType | undefined;
   EntityId?: string | undefined;
@@ -1141,8 +1141,8 @@ export interface UserInfo {
   UserId?: string | undefined;
 }
 export type InitiateAs = "CONNECTED_TO_USER" | "COMPLETED" | (string & {});
-export type Name = string | redacted.Redacted<string>;
-export type Description = string | redacted.Redacted<string>;
+export type Name = redacted.Redacted<string>;
+export type Description = redacted.Redacted<string>;
 export type SegmentAttributeName = string;
 export type SegmentAttributeValueString = string;
 export type SegmentAttributeValueMap = { [key: string]: SegmentAttributeValue | undefined };
@@ -1167,8 +1167,8 @@ export interface CreateContactRequest {
   ExpiryDurationInMinutes?: number | undefined;
   UserInfo?: UserInfo | undefined;
   InitiateAs?: InitiateAs | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   SegmentAttributes?: { [key: string]: SegmentAttributeValue | undefined } | undefined;
   PreviousContactId?: string | undefined;
 }
@@ -1345,13 +1345,13 @@ export interface CreateDataTableAttributeResponse {
   AttributeId?: string | undefined;
   LockVersion: DataTableLockVersion;
 }
-export type EmailAddress = string | redacted.Redacted<string>;
-export type EmailAddressDisplayName = string | redacted.Redacted<string>;
+export type EmailAddress = redacted.Redacted<string>;
+export type EmailAddressDisplayName = redacted.Redacted<string>;
 export interface CreateEmailAddressRequest {
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   InstanceId: string;
-  EmailAddress: string | redacted.Redacted<string>;
-  DisplayName?: string | redacted.Redacted<string> | undefined;
+  EmailAddress: redacted.Redacted<string>;
+  DisplayName?: redacted.Redacted<string> | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
   ClientToken?: string | undefined;
 }
@@ -1997,14 +1997,14 @@ export interface CreateHoursOfOperationOverrideResponse {
   HoursOfOperationOverrideId?: string | undefined;
 }
 export type DirectoryType = "SAML" | "CONNECT_MANAGED" | "EXISTING_DIRECTORY" | (string & {});
-export type DirectoryAlias = string | redacted.Redacted<string>;
+export type DirectoryAlias = redacted.Redacted<string>;
 export type DirectoryId = string;
 export type InboundCallsEnabled = boolean;
 export type OutboundCallsEnabled = boolean;
 export interface CreateInstanceRequest {
   ClientToken?: string | undefined;
   IdentityManagementType: DirectoryType;
-  InstanceAlias?: string | redacted.Redacted<string> | undefined;
+  InstanceAlias?: redacted.Redacted<string> | undefined;
   DirectoryId?: string | undefined;
   InboundCallsEnabled: boolean;
   OutboundCallsEnabled: boolean;
@@ -2754,11 +2754,11 @@ export type ScenarioMaxTurns = number;
 export interface ScenarioStopConditions {
   MaxTurns?: number | undefined;
 }
-export type ScenarioKnownInputName = string | redacted.Redacted<string>;
-export type ScenarioKnownInputValue = string | redacted.Redacted<string>;
+export type ScenarioKnownInputName = redacted.Redacted<string>;
+export type ScenarioKnownInputValue = redacted.Redacted<string>;
 export interface ScenarioKnownInput {
-  InputName: string | redacted.Redacted<string>;
-  InputValue: string | redacted.Redacted<string>;
+  InputName: redacted.Redacted<string>;
+  InputValue: redacted.Redacted<string>;
 }
 export type ScenarioKnownInputsList = ScenarioKnownInput[];
 export interface SyntheticCustomerScenario {
@@ -2823,27 +2823,27 @@ export interface CreateUseCaseResponse {
   UseCaseArn?: string | undefined;
 }
 export type AgentUsername = string;
-export type Password = string | redacted.Redacted<string>;
-export type AgentFirstName = string | redacted.Redacted<string>;
-export type AgentLastName = string | redacted.Redacted<string>;
-export type Email = string | redacted.Redacted<string>;
+export type Password = redacted.Redacted<string>;
+export type AgentFirstName = redacted.Redacted<string>;
+export type AgentLastName = redacted.Redacted<string>;
+export type Email = redacted.Redacted<string>;
 export interface UserIdentityInfo {
-  FirstName?: string | redacted.Redacted<string> | undefined;
-  LastName?: string | redacted.Redacted<string> | undefined;
-  Email?: string | redacted.Redacted<string> | undefined;
-  SecondaryEmail?: string | redacted.Redacted<string> | undefined;
+  FirstName?: redacted.Redacted<string> | undefined;
+  LastName?: redacted.Redacted<string> | undefined;
+  Email?: redacted.Redacted<string> | undefined;
+  SecondaryEmail?: redacted.Redacted<string> | undefined;
   Mobile?: string | undefined;
 }
 export type PhoneType = "SOFT_PHONE" | "DESK_PHONE" | (string & {});
 export type AutoAccept = boolean;
 export type AfterContactWorkTimeLimit = number;
-export type SensitivePhoneNumber = string | redacted.Redacted<string>;
+export type SensitivePhoneNumber = redacted.Redacted<string>;
 export type PersistentConnection = boolean;
 export interface UserPhoneConfig {
   PhoneType?: PhoneType | undefined;
   AutoAccept?: boolean | undefined;
   AfterContactWorkTimeLimit?: number | undefined;
-  DeskPhoneNumber?: string | redacted.Redacted<string> | undefined;
+  DeskPhoneNumber?: redacted.Redacted<string> | undefined;
   PersistentConnection?: boolean | undefined;
 }
 export type DirectoryUserId = string;
@@ -2866,7 +2866,7 @@ export type AfterContactWorkConfigs = AfterContactWorkConfigPerChannel[];
 export interface PhoneNumberConfig {
   Channel: Channel;
   PhoneType: PhoneType;
-  PhoneNumber?: string | redacted.Redacted<string> | undefined;
+  PhoneNumber?: redacted.Redacted<string> | undefined;
 }
 export type PhoneNumberConfigs = PhoneNumberConfig[];
 export interface PersistentConnectionConfig {
@@ -2882,7 +2882,7 @@ export interface VoiceEnhancementConfig {
 export type VoiceEnhancementConfigs = VoiceEnhancementConfig[];
 export interface CreateUserRequest {
   Username: string;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   IdentityInfo?: UserIdentityInfo | undefined;
   PhoneConfig?: UserPhoneConfig | undefined;
   DirectoryUserId?: string | undefined;
@@ -2916,37 +2916,37 @@ export type ViewsInstanceId = string;
 export type ViewsClientToken = string;
 export type ViewStatus = "PUBLISHED" | "SAVED" | (string & {});
 export type ViewTemplate = string;
-export type ViewAction = string | redacted.Redacted<string>;
-export type ViewActions = (string | redacted.Redacted<string>)[];
+export type ViewAction = redacted.Redacted<string>;
+export type ViewActions = redacted.Redacted<string>[];
 export interface ViewInputContent {
   Template?: string | undefined;
-  Actions?: (string | redacted.Redacted<string>)[] | undefined;
+  Actions?: redacted.Redacted<string>[] | undefined;
 }
 export type ViewDescription = string;
-export type ViewName = string | redacted.Redacted<string>;
+export type ViewName = redacted.Redacted<string>;
 export interface CreateViewRequest {
   InstanceId: string;
   ClientToken?: string | undefined;
   Status: ViewStatus;
   Content: ViewInputContent;
   Description?: string | undefined;
-  Name: string | redacted.Redacted<string>;
+  Name: redacted.Redacted<string>;
   Tags?: { [key: string]: string | undefined } | undefined;
 }
 export type ViewId = string;
 export type ViewType = "CUSTOMER_MANAGED" | "AWS_MANAGED" | (string & {});
 export type ViewVersion = number;
-export type ViewInputSchema = string | redacted.Redacted<string>;
+export type ViewInputSchema = redacted.Redacted<string>;
 export interface ViewContent {
-  InputSchema?: string | redacted.Redacted<string> | undefined;
+  InputSchema?: redacted.Redacted<string> | undefined;
   Template?: string | undefined;
-  Actions?: (string | redacted.Redacted<string>)[] | undefined;
+  Actions?: redacted.Redacted<string>[] | undefined;
 }
 export type ViewContentSha256 = string;
 export interface View {
   Id?: string | undefined;
   Arn?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   Status?: ViewStatus | undefined;
   Type?: ViewType | undefined;
   Description?: string | undefined;
@@ -3671,9 +3671,11 @@ export interface TaskTemplateInfoV2 {
 }
 export type CaseId = string;
 export type CaseReferenceNumber = string;
+export type CaseReferenceId = string;
 export interface CaseEntry {
   CaseId?: string | undefined;
   CaseReferenceNumber?: string | undefined;
+  CaseReferenceId?: string | undefined;
 }
 export type CaseEntries = CaseEntry[];
 export type ContactDetailName = string;
@@ -3754,8 +3756,8 @@ export interface Contact {
   PreviousContactId?: string | undefined;
   ContactAssociationId?: string | undefined;
   InitiationMethod?: ContactInitiationMethod | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   Channel?: Channel | undefined;
   QueueInfo?: QueueInfo | undefined;
   AgentInfo?: AgentInfo | undefined;
@@ -4159,9 +4161,9 @@ export type AliasConfigurationList = AliasConfiguration[];
 export interface DescribeEmailAddressResponse {
   EmailAddressId?: string | undefined;
   EmailAddressArn?: string | undefined;
-  EmailAddress?: string | redacted.Redacted<string> | undefined;
-  DisplayName?: string | redacted.Redacted<string> | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  EmailAddress?: redacted.Redacted<string> | undefined;
+  DisplayName?: redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   CreateTimestamp?: string | undefined;
   ModifiedTimestamp?: string | undefined;
   AliasConfigurations?: AliasConfiguration[] | undefined;
@@ -4276,7 +4278,7 @@ export interface Instance {
   Id?: string | undefined;
   Arn?: string | undefined;
   IdentityManagementType?: DirectoryType | undefined;
-  InstanceAlias?: string | redacted.Redacted<string> | undefined;
+  InstanceAlias?: redacted.Redacted<string> | undefined;
   CreatedTime?: Date | undefined;
   ServiceRole?: string | undefined;
   InstanceStatus?: InstanceStatus | undefined;
@@ -4300,6 +4302,7 @@ export interface ReplicationStatusSummary {
   Region?: string | undefined;
   ReplicationStatus?: InstanceReplicationStatus | undefined;
   ReplicationStatusReason?: string | undefined;
+  RegionalAccessUrl?: string | undefined;
 }
 export type ReplicationStatusSummaryList = ReplicationStatusSummary[];
 export type GlobalSignInEndpoint = string;
@@ -4327,6 +4330,7 @@ export type InstanceAttributeType =
   | "ENHANCED_CHAT_MONITORING"
   | "MULTI_PARTY_CHAT_CONFERENCE"
   | "MESSAGE_STREAMING"
+  | "LIVE_SCREEN_MONITORING"
   | (string & {});
 export interface DescribeInstanceAttributeRequest {
   InstanceId: string;
@@ -5499,11 +5503,11 @@ export interface GetEvaluationFormValidationResponse {
 export interface GetFederationTokenRequest {
   InstanceId: string;
 }
-export type SecurityToken = string | redacted.Redacted<string>;
+export type SecurityToken = redacted.Redacted<string>;
 export interface Credentials {
-  AccessToken?: string | redacted.Redacted<string> | undefined;
+  AccessToken?: redacted.Redacted<string> | undefined;
   AccessTokenExpiration?: Date | undefined;
-  RefreshToken?: string | redacted.Redacted<string> | undefined;
+  RefreshToken?: redacted.Redacted<string> | undefined;
   RefreshTokenExpiration?: Date | undefined;
 }
 export interface GetFederationTokenResponse {
@@ -5748,12 +5752,21 @@ export interface SignInConfig {
 export interface AgentConfig {
   Distributions: Distribution[];
 }
+export interface ChannelsDistribution {
+  Region: string;
+  Enabled: boolean;
+}
+export type ChannelsDistributionList = ChannelsDistribution[];
+export interface ChannelsConfig {
+  Distributions: ChannelsDistribution[];
+}
 export interface GetTrafficDistributionResponse {
   TelephonyConfig?: TelephonyConfig | undefined;
   Id?: string | undefined;
   Arn?: string | undefined;
   SignInConfig?: SignInConfig | undefined;
   AgentConfig?: AgentConfig | undefined;
+  ChannelsConfig?: ChannelsConfig | undefined;
   LastFailoverTime?: Date | undefined;
 }
 export interface ImportPhoneNumberRequest {
@@ -6643,7 +6656,7 @@ export interface InstanceSummary {
   Id?: string | undefined;
   Arn?: string | undefined;
   IdentityManagementType?: DirectoryType | undefined;
-  InstanceAlias?: string | redacted.Redacted<string> | undefined;
+  InstanceAlias?: redacted.Redacted<string> | undefined;
   CreatedTime?: Date | undefined;
   ServiceRole?: string | undefined;
   InstanceStatus?: InstanceStatus | undefined;
@@ -7566,7 +7579,7 @@ export interface ListViewsRequest {
 export interface ViewSummary {
   Id?: string | undefined;
   Arn?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   Type?: ViewType | undefined;
   Status?: ViewStatus | undefined;
   Description?: string | undefined;
@@ -7586,7 +7599,7 @@ export interface ViewVersionSummary {
   Id?: string | undefined;
   Arn?: string | undefined;
   Description?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   Type?: ViewType | undefined;
   Version?: number | undefined;
   VersionDescription?: string | undefined;
@@ -7676,7 +7689,7 @@ export interface ReplicateInstanceRequest {
   InstanceId: string;
   ReplicaRegion: string;
   ClientToken?: string | undefined;
-  ReplicaAlias?: string | redacted.Redacted<string> | undefined;
+  ReplicaAlias?: redacted.Redacted<string> | undefined;
 }
 export interface ReplicateInstanceResponse {
   Id?: string | undefined;
@@ -7968,8 +7981,8 @@ export interface SearchContactsTimeRange {
   StartTime: Date;
   EndTime: Date;
 }
-export type SearchText = string | redacted.Redacted<string>;
-export type SearchTextList = (string | redacted.Redacted<string>)[];
+export type SearchText = redacted.Redacted<string>;
+export type SearchTextList = redacted.Redacted<string>[];
 export type SearchContactsMatchType =
   | "MATCH_ALL"
   | "MATCH_ANY"
@@ -7977,7 +7990,7 @@ export type SearchContactsMatchType =
   | "MATCH_NONE"
   | (string & {});
 export interface NameCriteria {
-  SearchText: (string | redacted.Redacted<string>)[];
+  SearchText: redacted.Redacted<string>[];
   MatchType: SearchContactsMatchType;
 }
 export type AgentResourceIdList = string[];
@@ -7992,7 +8005,7 @@ export interface AgentHierarchyGroups {
 export type ChannelList = Channel[];
 export interface TranscriptCriteria {
   ParticipantRole: ParticipantRole;
-  SearchText: (string | redacted.Redacted<string>)[];
+  SearchText: redacted.Redacted<string>[];
   MatchType: SearchContactsMatchType;
 }
 export type TranscriptCriteriaList = TranscriptCriteria[];
@@ -8031,24 +8044,24 @@ export interface SearchContactsAdditionalTimeRange {
   Criteria: SearchContactsAdditionalTimeRangeCriteria[];
   MatchType: SearchContactsMatchType;
 }
-export type SearchableContactAttributeKey = string | redacted.Redacted<string>;
-export type SearchableContactAttributeValue = string | redacted.Redacted<string>;
-export type SearchableContactAttributeValueList = (string | redacted.Redacted<string>)[];
+export type SearchableContactAttributeKey = redacted.Redacted<string>;
+export type SearchableContactAttributeValue = redacted.Redacted<string>;
+export type SearchableContactAttributeValueList = redacted.Redacted<string>[];
 export interface SearchableContactAttributesCriteria {
-  Key: string | redacted.Redacted<string>;
-  Values: (string | redacted.Redacted<string>)[];
+  Key: redacted.Redacted<string>;
+  Values: redacted.Redacted<string>[];
 }
 export type SearchableContactAttributesCriteriaList = SearchableContactAttributesCriteria[];
 export interface SearchableContactAttributes {
   Criteria: SearchableContactAttributesCriteria[];
   MatchType?: SearchContactsMatchType | undefined;
 }
-export type SearchableSegmentAttributeKey = string | redacted.Redacted<string>;
-export type SearchableSegmentAttributeValue = string | redacted.Redacted<string>;
-export type SearchableSegmentAttributeValueList = (string | redacted.Redacted<string>)[];
+export type SearchableSegmentAttributeKey = redacted.Redacted<string>;
+export type SearchableSegmentAttributeValue = redacted.Redacted<string>;
+export type SearchableSegmentAttributeValueList = redacted.Redacted<string>[];
 export interface SearchableSegmentAttributesCriteria {
-  Key: string | redacted.Redacted<string>;
-  Values: (string | redacted.Redacted<string>)[];
+  Key: redacted.Redacted<string>;
+  Values: redacted.Redacted<string>[];
 }
 export type SearchableSegmentAttributesCriteriaList = SearchableSegmentAttributesCriteria[];
 export interface SearchableSegmentAttributes {
@@ -8141,7 +8154,7 @@ export interface ContactSearchSummary {
   SegmentAttributes?:
     | { [key: string]: ContactSearchSummarySegmentAttributeValue | undefined }
     | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   RoutingCriteria?: RoutingCriteria | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
   GlobalResiliencyMetadata?: GlobalResiliencyMetadata | undefined;
@@ -8195,9 +8208,9 @@ export interface SearchEmailAddressesRequest {
 export interface EmailAddressMetadata {
   EmailAddressId?: string | undefined;
   EmailAddressArn?: string | undefined;
-  EmailAddress?: string | redacted.Redacted<string> | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
-  DisplayName?: string | redacted.Redacted<string> | undefined;
+  EmailAddress?: redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
+  DisplayName?: redacted.Redacted<string> | undefined;
   AliasConfigurations?: AliasConfiguration[] | undefined;
 }
 export type EmailAddressList = EmailAddressMetadata[];
@@ -8668,8 +8681,8 @@ export interface SearchUsersRequest {
   SearchCriteria?: UserSearchCriteria | undefined;
 }
 export interface UserIdentityInfoLite {
-  FirstName?: string | redacted.Redacted<string> | undefined;
-  LastName?: string | redacted.Redacted<string> | undefined;
+  FirstName?: redacted.Redacted<string> | undefined;
+  LastName?: redacted.Redacted<string> | undefined;
 }
 export interface UserSearchSummary {
   Arn?: string | undefined;
@@ -8843,8 +8856,8 @@ export interface SendChatIntegrationEventResponse {
   NewChatCreated?: boolean | undefined;
 }
 export interface EmailAddressInfo {
-  EmailAddress: string | redacted.Redacted<string>;
-  DisplayName?: string | redacted.Redacted<string> | undefined;
+  EmailAddress: redacted.Redacted<string>;
+  DisplayName?: redacted.Redacted<string> | undefined;
 }
 export type EmailAddressRecipientList = EmailAddressInfo[];
 export interface OutboundAdditionalRecipients {
@@ -8863,12 +8876,12 @@ export interface TemplatedMessageConfig {
   MessageTemplateId: string;
   TemplateAttributes: TemplateAttributes;
 }
-export type OutboundSubject = string | redacted.Redacted<string>;
-export type Body = string | redacted.Redacted<string>;
+export type OutboundSubject = redacted.Redacted<string>;
+export type Body = redacted.Redacted<string>;
 export type EmailMessageContentType = string;
 export interface OutboundRawMessage {
-  Subject: string | redacted.Redacted<string>;
-  Body: string | redacted.Redacted<string>;
+  Subject: redacted.Redacted<string>;
+  Body: redacted.Redacted<string>;
   ContentType: string;
 }
 export interface OutboundEmailContent {
@@ -8994,7 +9007,7 @@ export interface ParticipantConfiguration {
   ResponseMode?: ResponseMode | undefined;
 }
 export type ChatDurationInMinutes = number;
-export type CustomerIdNonEmpty = string | redacted.Redacted<string>;
+export type CustomerIdNonEmpty = redacted.Redacted<string>;
 export type DisconnectOnCustomerExitParticipantType = "AGENT" | (string & {});
 export type DisconnectOnCustomerExit = DisconnectOnCustomerExitParticipantType[];
 export type ConnectionType =
@@ -9017,7 +9030,7 @@ export interface StartChatContactRequest {
   PersistentChat?: PersistentChat | undefined;
   RelatedContactId?: string | undefined;
   SegmentAttributes?: { [key: string]: SegmentAttributeValue | undefined } | undefined;
-  CustomerId?: string | redacted.Redacted<string> | undefined;
+  CustomerId?: redacted.Redacted<string> | undefined;
   DisconnectOnCustomerExit?: DisconnectOnCustomerExitParticipantType[] | undefined;
   ConnectionTypes?: ConnectionType[] | undefined;
   ChatStreamingConfiguration?: ChatStreamingConfiguration | undefined;
@@ -9135,7 +9148,7 @@ export interface StartContactStreamingResponse {
   StreamingId: string;
 }
 export type InboundMessageSourceType = "RAW" | (string & {});
-export type InboundSubject = string | redacted.Redacted<string>;
+export type InboundSubject = redacted.Redacted<string>;
 export type EmailHeaderType =
   | "REFERENCES"
   | "MESSAGE_ID"
@@ -9146,8 +9159,8 @@ export type EmailHeaderType =
 export type EmailHeaderValue = string;
 export type EmailHeaders = { [key in EmailHeaderType]?: string | undefined };
 export interface InboundRawMessage {
-  Subject: string | redacted.Redacted<string>;
-  Body: string | redacted.Redacted<string>;
+  Subject: redacted.Redacted<string>;
+  Body: redacted.Redacted<string>;
   ContentType: string;
   Headers?: { [key: string]: string | undefined } | undefined;
 }
@@ -9168,10 +9181,10 @@ export type EmailAttachments = EmailAttachment[];
 export interface StartEmailContactRequest {
   InstanceId: string;
   FromEmailAddress: EmailAddressInfo;
-  DestinationEmailAddress: string | redacted.Redacted<string>;
-  Description?: string | redacted.Redacted<string> | undefined;
+  DestinationEmailAddress: redacted.Redacted<string>;
+  Description?: redacted.Redacted<string> | undefined;
   References?: { [key: string]: Reference | undefined } | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   EmailMessage: InboundEmailContent;
   AdditionalRecipients?: InboundAdditionalRecipients | undefined;
   Attachments?: EmailAttachment[] | undefined;
@@ -9230,8 +9243,8 @@ export interface AnswerMachineDetectionConfig {
 }
 export type RingTimeoutInSeconds = number;
 export interface StartOutboundVoiceContactRequest {
-  Name?: string | redacted.Redacted<string> | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   References?: { [key: string]: Reference | undefined } | undefined;
   RelatedContactId?: string | undefined;
   DestinationPhoneNumber: string;
@@ -9266,9 +9279,9 @@ export interface StartTaskContactRequest {
   PreviousContactId?: string | undefined;
   ContactFlowId?: string | undefined;
   Attributes?: { [key: string]: string | undefined } | undefined;
-  Name: string | redacted.Redacted<string>;
+  Name: redacted.Redacted<string>;
   References?: { [key: string]: Reference | undefined } | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   ClientToken?: string | undefined;
   ScheduledTime?: Date | undefined;
   TaskTemplateId?: string | undefined;
@@ -9303,14 +9316,14 @@ export interface StartWebRTCContactRequest {
   ParticipantDetails: ParticipantDetails;
   RelatedContactId?: string | undefined;
   References?: { [key: string]: Reference | undefined } | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   SegmentAttributes?: { [key: string]: SegmentAttributeValue | undefined } | undefined;
 }
 export type AttendeeId = string;
-export type JoinToken = string | redacted.Redacted<string>;
+export type JoinToken = redacted.Redacted<string>;
 export interface Attendee {
   AttendeeId?: string | undefined;
-  JoinToken?: string | redacted.Redacted<string> | undefined;
+  JoinToken?: redacted.Redacted<string> | undefined;
 }
 export type MediaRegion = string;
 export interface MediaPlacement {
@@ -9484,8 +9497,8 @@ export interface NullableAdditionalRecipients {
 export interface UpdateContactRequest {
   InstanceId: string;
   ContactId: string;
-  Name?: string | redacted.Redacted<string> | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   References?: { [key: string]: Reference | undefined } | undefined;
   SegmentAttributes?: { [key: string]: SegmentAttributeValue | undefined } | undefined;
   QueueInfo?: QueueInfoInput | undefined;
@@ -9640,8 +9653,8 @@ export interface UpdateDataTablePrimaryValuesResponse {
 export interface UpdateEmailAddressMetadataRequest {
   InstanceId: string;
   EmailAddressId: string;
-  Description?: string | redacted.Redacted<string> | undefined;
-  DisplayName?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
+  DisplayName?: redacted.Redacted<string> | undefined;
   ClientToken?: string | undefined;
 }
 export interface UpdateEmailAddressMetadataResponse {
@@ -9740,7 +9753,7 @@ export interface UpdateNotificationContentRequest {
 export interface UpdateNotificationContentResponse {}
 export type UpdateOutboundEmailMessageSourceType = "RAW" | (string & {});
 export interface UpdateOutboundRawMessage {
-  Body: string | redacted.Redacted<string>;
+  Body: redacted.Redacted<string>;
   ContentType: string;
 }
 export interface UpdateOutboundEmailContent {
@@ -9755,15 +9768,15 @@ export interface UpdateOutboundEmailContactMessageRequest {
 export interface UpdateOutboundEmailContactMessageResponse {
   ContactId: string;
 }
-export type AuthorizationCode = string | redacted.Redacted<string>;
-export type AuthenticationError = string | redacted.Redacted<string>;
-export type AuthenticationErrorDescription = string | redacted.Redacted<string>;
+export type AuthorizationCode = redacted.Redacted<string>;
+export type AuthenticationError = redacted.Redacted<string>;
+export type AuthenticationErrorDescription = redacted.Redacted<string>;
 export interface UpdateParticipantAuthenticationRequest {
   State: string;
   InstanceId: string;
-  Code?: string | redacted.Redacted<string> | undefined;
-  Error?: string | redacted.Redacted<string> | undefined;
-  ErrorDescription?: string | redacted.Redacted<string> | undefined;
+  Code?: redacted.Redacted<string> | undefined;
+  Error?: redacted.Redacted<string> | undefined;
+  ErrorDescription?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateParticipantAuthenticationResponse {}
 export type TimerEligibleParticipantRoles = "CUSTOMER" | "AGENT" | (string & {});
@@ -9982,6 +9995,7 @@ export interface UpdateTrafficDistributionRequest {
   TelephonyConfig?: TelephonyConfig | undefined;
   SignInConfig?: SignInConfig | undefined;
   AgentConfig?: AgentConfig | undefined;
+  ChannelsConfig?: ChannelsConfig | undefined;
 }
 export interface UpdateTrafficDistributionResponse {}
 export interface UpdateUserConfigRequest {
@@ -10072,7 +10086,7 @@ export interface UpdateViewContentResponse {
 export interface UpdateViewMetadataRequest {
   InstanceId: string;
   ViewId: string;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   Description?: string | undefined;
 }
 export interface UpdateViewMetadataResponse {}
@@ -27652,7 +27666,11 @@ function __c57(j: number): any {
       ).annotate({ identifier: "TaskTemplateInfoV2" });
     case 28:
       return S.suspend(() =>
-        S.Struct({ CaseId: S.optional(S.String), CaseReferenceNumber: S.optional(S.String) }),
+        S.Struct({
+          CaseId: S.optional(S.String),
+          CaseReferenceNumber: S.optional(S.String),
+          CaseReferenceId: S.optional(S.String),
+        }),
       ).annotate({ identifier: "CaseEntry" });
     case 29:
       return S.Array(__S(1852, __c57, 28));
@@ -28669,6 +28687,7 @@ function __c83(j: number): any {
           Region: S.optional(S.String),
           ReplicationStatus: S.optional(S.String),
           ReplicationStatusReason: S.optional(S.String),
+          RegionalAccessUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReplicationStatusSummary" });
     case 4:
@@ -30816,6 +30835,7 @@ function __c153(j: number): any {
           Arn: S.optional(S.String),
           SignInConfig: S.optional(__S(4933, __c154, 5)),
           AgentConfig: S.optional(__S(4930, __c154, 2)),
+          ChannelsConfig: S.optional(__S(4933, __c154, 5)),
           LastFailoverTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "GetTrafficDistributionResponse" });
@@ -39004,6 +39024,7 @@ function __c403(j: number): any {
           TelephonyConfig: S.optional(__S(4930, __c154, 2)),
           SignInConfig: S.optional(__S(4933, __c154, 5)),
           AgentConfig: S.optional(__S(4930, __c154, 2)),
+          ChannelsConfig: S.optional(__S(4933, __c154, 5)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/traffic-distribution/{Id}" }),

@@ -511,7 +511,7 @@
         "Op": "pkg:services/workers"
       },
       "auth": "Credentials.fromApiToken({ apiToken: Redacted.make(\"bench-token\") })",
-      "call": "Op.listScripts({\"accountId\":\"bench\"})",
+      "call": "Op.listLegacyScripts({\"accountId\":\"bench\"})",
       "label": "workers.listScripts",
       "env": {},
       "response": {

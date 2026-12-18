@@ -1,4 +1,5 @@
 /** GraphQL-native introspection compiler. No traversal limits or RPC projection. */
+
 import { readIntrospection, type TypeRef } from "./graphql.ts";
 import { isSensitiveMemberName } from "./openapi.ts";
 
@@ -7,8 +8,8 @@ export interface GraphQLArgument {
   readonly description?: string;
   readonly defaultValue?: string;
   /**
-   * The value is a secret: typed `T | Redacted<T>`, so a caller can pass it
-   * without unwrapping (the client unwraps it before it sends the request).
+   * The value is a secret: typed `Redacted<T>`, so a caller wraps what it
+   * sends (the client unwraps it before it sends the request).
    * Set by the name rule for `String` / `ID` inputs, or by patch.
    */
   readonly sensitive?: true;
@@ -286,7 +287,7 @@ export const generateGraphQLClient = (
       inner.startsWith("[") && inner.endsWith("]")
         ? `ReadonlyArray<${tsArg(inner.slice(1, -1), sensitive)}>`
         : sensitive
-          ? `${tsNamed(inner)} | Redacted.Redacted<${tsNamed(inner)}>`
+          ? `Redacted.Redacted<${tsNamed(inner)}>`
           : tsNamed(inner);
     return nonNull ? ts : `${ts} | null`;
   };

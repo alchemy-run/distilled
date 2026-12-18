@@ -1,12 +1,3 @@
-import type { Checked } from "@distilled.cloud/core/config";
-import type { ErrorOf, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
-import { getAnn, getProps, hasPropAnn, nameOf } from "@distilled.cloud/core/protocol-http";
-import {
-  restProtocolMethods,
-  unknownErrorProps,
-  unwrapRedactedDeep,
-} from "@distilled.cloud/core/protocol-rest";
-import { httpSymbol, labelSymbol, querySymbol, type HttpTrait } from "@distilled.cloud/core/trait";
 /**
  * LinkedInProtocol -- hand-written: core's REST protocol, with Rest.li's
  * query string and headers.
@@ -41,6 +32,16 @@ import { httpSymbol, labelSymbol, querySymbol, type HttpTrait } from "@distilled
  * message }`, or OAuth's `{ error, error_description }`, mapped by status;
  * `code` (or `error`) becomes the error's `code`.
  */
+
+import type { Checked } from "@distilled.cloud/core/config";
+import type { ErrorOf, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
+import { getAnn, getProps, hasPropAnn, nameOf } from "@distilled.cloud/core/protocol-http";
+import {
+  restProtocolMethods,
+  unknownErrorProps,
+  unwrapRedactedDeep,
+} from "@distilled.cloud/core/protocol-rest";
+import { httpSymbol, labelSymbol, querySymbol, type HttpTrait } from "@distilled.cloud/core/trait";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";

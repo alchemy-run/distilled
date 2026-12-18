@@ -224,10 +224,10 @@ export interface CreateMicrovmAuthTokenRequest {
   allowedPorts: PortSpecification[];
 }
 export type AuthTokenKey = string;
-export type AuthTokenValue = string | redacted.Redacted<string>;
-export type TokenParts = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type AuthTokenValue = redacted.Redacted<string>;
+export type TokenParts = { [key: string]: redacted.Redacted<string> | undefined };
 export interface CreateMicrovmAuthTokenResponse {
-  authToken: { [key: string]: string | redacted.Redacted<string> | undefined };
+  authToken: { [key: string]: redacted.Redacted<string> | undefined };
 }
 export type NonBlankString = string;
 export type Version = string;
@@ -277,10 +277,8 @@ export interface Hooks {
   microvmImageHooks?: MicrovmImageHooks | undefined;
 }
 export type EnvironmentVariableKey = string;
-export type EnvironmentVariableValue = string | redacted.Redacted<string>;
-export type EnvironmentVariableMap = {
-  [key: string]: string | redacted.Redacted<string> | undefined;
-};
+export type EnvironmentVariableValue = redacted.Redacted<string>;
+export type EnvironmentVariableMap = { [key: string]: redacted.Redacted<string> | undefined };
 export type KmsKeyIdentifier = string;
 export type ImageName = string;
 export type TagKey = string;
@@ -298,9 +296,7 @@ export interface CreateMicrovmImageRequest {
   resources?: Resources[] | undefined;
   additionalOsCapabilities?: Capability[] | undefined;
   hooks?: Hooks | undefined;
-  environmentVariables?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
-    | undefined;
+  environmentVariables?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   kmsKeyIdentifier?: string | undefined;
   name: string;
   tags?: { [key: string]: string | undefined } | undefined;
@@ -335,9 +331,7 @@ export interface CreateMicrovmImageResponse {
   resources?: Resources[] | undefined;
   additionalOsCapabilities?: Capability[] | undefined;
   hooks?: Hooks | undefined;
-  environmentVariables?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
-    | undefined;
+  environmentVariables?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   kmsKeyIdentifier?: string | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
   updatedAt?: Date | undefined;
@@ -348,7 +342,7 @@ export interface CreateMicrovmShellAuthTokenRequest {
   expirationInMinutes: number;
 }
 export interface CreateMicrovmShellAuthTokenResponse {
-  authToken: { [key: string]: string | redacted.Redacted<string> | undefined };
+  authToken: { [key: string]: redacted.Redacted<string> | undefined };
 }
 export type MicrovmImageIdentifier = string;
 export interface DeleteMicrovmImageInput {
@@ -463,9 +457,7 @@ export interface GetMicrovmImageVersionOutput {
   resources?: Resources[] | undefined;
   additionalOsCapabilities?: Capability[] | undefined;
   hooks?: Hooks | undefined;
-  environmentVariables?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
-    | undefined;
+  environmentVariables?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   kmsKeyIdentifier?: string | undefined;
   imageArn: string;
   imageVersion: string;
@@ -573,9 +565,7 @@ export interface MicrovmImageVersionSummary {
   resources?: Resources[] | undefined;
   additionalOsCapabilities?: Capability[] | undefined;
   hooks?: Hooks | undefined;
-  environmentVariables?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
-    | undefined;
+  environmentVariables?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   kmsKeyIdentifier?: string | undefined;
   imageArn: string;
   imageVersion: string;
@@ -620,7 +610,7 @@ export interface ResumeMicrovmRequest {
   microvmIdentifier: string;
 }
 export interface ResumeMicrovmResponse {}
-export type RunHookPayload = string | redacted.Redacted<string>;
+export type RunHookPayload = redacted.Redacted<string>;
 export interface RunMicrovmRequest {
   ingressNetworkConnectors?: string[] | undefined;
   egressNetworkConnectors?: string[] | undefined;
@@ -630,7 +620,7 @@ export interface RunMicrovmRequest {
   idlePolicy?: IdlePolicy | undefined;
   logging?: Logging | undefined;
   kmsKeyIdentifier?: string | undefined;
-  runHookPayload?: string | redacted.Redacted<string> | undefined;
+  runHookPayload?: redacted.Redacted<string> | undefined;
   maximumDurationInSeconds?: number | undefined;
   clientToken?: string | undefined;
 }
@@ -681,9 +671,7 @@ export interface UpdateMicrovmImageRequest {
   resources?: Resources[] | undefined;
   additionalOsCapabilities?: Capability[] | undefined;
   hooks?: Hooks | undefined;
-  environmentVariables?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
-    | undefined;
+  environmentVariables?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   kmsKeyIdentifier?: string | undefined;
   imageIdentifier: string;
   clientToken?: string | undefined;
@@ -706,9 +694,7 @@ export interface UpdateMicrovmImageResponse {
   resources?: Resources[] | undefined;
   additionalOsCapabilities?: Capability[] | undefined;
   hooks?: Hooks | undefined;
-  environmentVariables?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
-    | undefined;
+  environmentVariables?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   kmsKeyIdentifier?: string | undefined;
   updatedAt: Date;
   imageVersion: string;
@@ -730,9 +716,7 @@ export interface UpdateMicrovmImageVersionResponse {
   resources?: Resources[] | undefined;
   additionalOsCapabilities?: Capability[] | undefined;
   hooks?: Hooks | undefined;
-  environmentVariables?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
-    | undefined;
+  environmentVariables?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   kmsKeyIdentifier?: string | undefined;
   imageArn: string;
   imageVersion: string;

@@ -100,7 +100,8 @@ export type PrivateCloudConnectionStatus =
   | "READY"
   | "ERROR"
   | "DELETING"
-  | "UPDATING";
+  | "UPDATING"
+  | (string & {});
 export interface GetPrivateCloudConnectionResponse {
   /** ID of the private cloud connection. */
   id: string;

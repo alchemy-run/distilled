@@ -57,7 +57,7 @@ export interface ChangePasswordDynDnsLoginRequest {
   /** Login */
   login: string;
   /** New password of the DynHost login */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface ChangePasswordDynDnsLoginResponse {}
 /** An action to execute on a domain name */
@@ -410,7 +410,7 @@ export interface DomainConfigurationRulesRuleExtraData {
   /** Whether you accept the domain specific conditions or not */
   acceptCondition?: boolean | null | undefined;
   /** The auth info code for the domain */
-  authInfo?: string | Redacted.Redacted<string> | null | undefined;
+  authInfo?: Redacted.Redacted<string> | null | undefined;
 }
 /** Missing description */
 export interface DomainContactAddress {
@@ -565,7 +565,7 @@ export interface ConfirmDomainZoneTerminationRequest {
   /** All reasons you can provide for a service termination */
   reason?: ServiceTerminationReasonEnum | (string & {}) | undefined;
   /** The termination token sent by email to the admin contact */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type ConfirmDomainZoneTerminationResponse = string;
 export interface CreateContactRequest {
@@ -1037,7 +1037,7 @@ export interface CreateDynDnsLoginRequest {
   /** Suffix that will be concatenated to the zoneName to create the login */
   loginSuffix: string;
   /** Password of the login */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Subdomain that the login will be allowed to update (use * to allow all) */
   subDomain: string;
 }
@@ -1519,7 +1519,7 @@ export interface DomainConfigurationsCustomFields {
   /** Domain name audience */
   audience?: string | null | undefined;
   /** Auth Info */
-  authInfo?: string | Redacted.Redacted<string> | null | undefined;
+  authInfo?: Redacted.Redacted<string> | null | undefined;
   /** Purposes of the domain */
   isFor?: DomainConfigurationsCustomFieldsIsForList | null | undefined;
   /** Domain name other purpose */
@@ -6362,7 +6362,7 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          iamTags: S.optional(__S(1265, __c79, 1).pipe(T.Query())),
+          iamTags: S.optional(__S(1265, __c79, 1).pipe(T.Query(), T.QueryParams())),
           whoisOwner: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/domain", code: 200 })),
       ).annotate({ identifier: "GetDomainsRequest" });
@@ -6837,7 +6837,7 @@ function __c107(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          iamTags: S.optional(__S(1265, __c79, 1).pipe(T.Query())),
+          iamTags: S.optional(__S(1265, __c79, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/domain/zone", code: 200 })),
       ).annotate({ identifier: "GetZonesRequest" });
   }

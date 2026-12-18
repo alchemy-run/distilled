@@ -33,7 +33,12 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateEmbedSessionRequest {
   /** Required. The sub-merchant the session is for. */
@@ -44,13 +49,13 @@ export interface CreateEmbedSessionRequest {
   returnUrl?: string | undefined;
 }
 export interface EmbedSessionToken {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Unix seconds at which `token` expires. */
   expiresAt: number;
 }
 export interface GetEmbedSessionRequest {
   /** The embed session token minted by the parent merchant for an embedded onboarding iframe */
-  embedSession: string | Redacted.Redacted<string>;
+  embedSession: Redacted.Redacted<string>;
 }
 /** Make all properties in T optional */
 export interface PartialRecordBrandPaletteSlotString {
@@ -76,12 +81,12 @@ export interface EmbedSessionInfo {
   /** Unix seconds at which the presented token expires. */
   expiresAt: number;
   /** Short-lived token for `GET /embed/session/csp`. */
-  originCheckToken: string | Redacted.Redacted<string>;
+  originCheckToken: Redacted.Redacted<string>;
   branding?: EmbedBranding | undefined;
 }
 export interface RefreshEmbedSessionRequest {
   /** The embed session token minted by the parent merchant for an embedded onboarding iframe */
-  embedSession: string | Redacted.Redacted<string>;
+  embedSession: Redacted.Redacted<string>;
 }
 export interface CreateEmbedSessionRequestBadRequestError {
   msg: string;

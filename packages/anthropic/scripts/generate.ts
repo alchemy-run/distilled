@@ -14,6 +14,7 @@
  * apply to the Smithy models via finalizeConvert in scripts/convert.ts —
  * never here.
  */
+
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
@@ -58,15 +59,11 @@ const spec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (API keys, tokens, signing secrets): Redacted on the
-  // way out, `string | Redacted` accepted on the way in.
+  // Sensitive strings (API keys, tokens, signing secrets): Redacted both ways:
+  // decoded values arrive Redacted, and a caller sends Redacted.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // The spec's `oneOf`s (content blocks, tools, events) are discriminated
   // by a `type` member whose wire name is the TS name, so the TS type is

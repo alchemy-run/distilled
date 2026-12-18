@@ -199,10 +199,10 @@ export interface RDSDatabase {
 }
 export type RDSSelectSqlQuery = string;
 export type RDSDatabaseUsername = string;
-export type RDSDatabasePassword = string | redacted.Redacted<string>;
+export type RDSDatabasePassword = redacted.Redacted<string>;
 export interface RDSDatabaseCredentials {
   Username: string;
-  Password: string | redacted.Redacted<string>;
+  Password: redacted.Redacted<string>;
 }
 export type DataRearrangement = string;
 export type DataSchema = string;
@@ -244,10 +244,10 @@ export interface RedshiftDatabase {
 }
 export type RedshiftSelectSqlQuery = string;
 export type RedshiftDatabaseUsername = string;
-export type RedshiftDatabasePassword = string | redacted.Redacted<string>;
+export type RedshiftDatabasePassword = redacted.Redacted<string>;
 export interface RedshiftDatabaseCredentials {
   Username: string;
-  Password: string | redacted.Redacted<string>;
+  Password: redacted.Redacted<string>;
 }
 export interface RedshiftDataSpec {
   DatabaseInformation: RedshiftDatabase;

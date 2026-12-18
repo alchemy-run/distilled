@@ -25,8 +25,7 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type AccessLogsRequestBeforeCase0 = "now";
-export type AccessLogsRequestBefore = AccessLogsRequestBeforeCase0 | (string & {}) | string;
+export type AccessLogsRequestBefore = "now" | (string & {});
 export interface AccessLogsRequest {
   /** End of time range of logs to include in results (inclusive). */
   before?: AccessLogsRequestBefore | undefined;
@@ -293,8 +292,8 @@ export const accessLogs: API.PaginatedOperationMethod<
   AccessLogsResponseLoginsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1, __c0, 1) as any as S.Schema<AccessLogsRequest>,
-    output: __S(5, __c0, 5) as any as S.Schema<AccessLogsResponse>,
+    input: __S(0, __c0, 0) as any as S.Schema<AccessLogsRequest>,
+    output: __S(4, __c0, 4) as any as S.Schema<AccessLogsResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -471,11 +470,9 @@ export const teamInfo: API.OperationMethod<
 function __c0(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          before: S.optional(__S(0, __c0, 0).pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
           count: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
@@ -483,7 +480,7 @@ function __c0(j: number): any {
           team_id: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/team.accessLogs", code: 200 })),
       ).annotate({ identifier: "AccessLogsRequest" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           username: S.String,
@@ -498,9 +495,9 @@ function __c0(j: number): any {
           date_last: S.Number,
         }),
       ).annotate({ identifier: "AccessLogsResponseLoginsItem" });
+    case 2:
+      return S.Array(__S(1, __c0, 1));
     case 3:
-      return S.Array(__S(2, __c0, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
@@ -509,12 +506,12 @@ function __c0(j: number): any {
           pages: S.Number,
         }),
       ).annotate({ identifier: "AccessLogsResponsePaging" });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          logins: __S(3, __c0, 3),
-          paging: S.optional(__S(4, __c0, 4)),
+          logins: __S(2, __c0, 2),
+          paging: S.optional(__S(3, __c0, 3)),
           response_metadata: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "AccessLogsResponse" });

@@ -377,19 +377,19 @@ export interface CreateIngestConfigurationRequest {
   tags?: { [key: string]: string | undefined } | undefined;
 }
 export type IngestConfigurationArn = string;
-export type StreamKey = string | redacted.Redacted<string>;
+export type StreamKey = redacted.Redacted<string>;
 export type ParticipantId = string;
 export type IngestConfigurationState = string;
 export interface RedundantIngestCredential {
   participantId?: string | undefined;
-  streamKey?: string | redacted.Redacted<string> | undefined;
+  streamKey?: redacted.Redacted<string> | undefined;
 }
 export type RedundantIngestCredentials = RedundantIngestCredential[];
 export interface IngestConfiguration {
   name?: string | undefined;
   arn: string;
   ingestProtocol: IngestProtocol;
-  streamKey: string | redacted.Redacted<string>;
+  streamKey: redacted.Redacted<string>;
   stageArn: string;
   participantId: string;
   state: string;
@@ -423,11 +423,11 @@ export interface CreateParticipantTokenRequest {
   capabilities?: string[] | undefined;
 }
 export type ParticipantTokenId = string;
-export type ParticipantTokenString = string | redacted.Redacted<string>;
+export type ParticipantTokenString = redacted.Redacted<string>;
 export type ParticipantTokenExpirationTime = Date;
 export interface ParticipantToken {
   participantId?: string | undefined;
-  token?: string | redacted.Redacted<string> | undefined;
+  token?: redacted.Redacted<string> | undefined;
   userId?: string | undefined;
   attributes?: { [key: string]: string | undefined } | undefined;
   duration?: number | undefined;

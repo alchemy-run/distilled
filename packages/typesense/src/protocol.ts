@@ -1,5 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * TypesenseProtocol -- the shared bearer/header-auth REST factory from core,
  * instantiated with Typesense's specifics:
@@ -13,6 +11,9 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  *             default envelope reader; per-op typed errors match first, then
  *             the shared HTTP status map, then UnknownTypesenseError.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import { Credentials, formatHeaders } from "./credentials.ts";

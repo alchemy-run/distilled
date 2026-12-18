@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -54,7 +57,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -70,7 +76,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -86,7 +95,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Billing model for the variant. */
@@ -246,7 +258,7 @@ export interface CreatePaymentQuoteRequestVariant {
   billing_type?: CreatePaymentQuoteRequestVariantBillingType | (string & {}) | null | undefined;
   /** Currency code for the variant prices. */
   currency: CreatePaymentQuoteRequestVariantCurrency | (string & {});
-  /** Variant description. */
+  /** Variant description. Maximum 1000 characters. */
   description?: string | null | undefined;
   /** Days until access expires. */
   expiration_days?: number | null | undefined;
@@ -272,7 +284,7 @@ export interface CreatePaymentQuoteRequestVariant {
   renewal_price?: number | null | undefined;
   /** How many payments a recurring variant collects before it stops billing, from 2 to 115. Only valid for `renewal` variants. `null` bills until the subscription is canceled. */
   split_pay_required_payments?: number | null | undefined;
-  /** Variant title. */
+  /** Variant title. Maximum 80 characters. */
   title?: string | null | undefined;
   /** Free trial days before renewal. */
   trial_period_days?: number | null | undefined;

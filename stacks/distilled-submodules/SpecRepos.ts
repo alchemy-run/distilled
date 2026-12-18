@@ -44,10 +44,14 @@ export const repositoryName = (specRepo: SpecRepo) => `spec-mirror-${mirrorId(sp
 export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "acme" },
   { package: "adyen" },
+  // Agent37 publishes no machine-readable description; the mirror saves the
+  // Markdown twins of the agent37.com/docs/agents-api pages.
+  { package: "agent37" },
   { package: "anthropic" },
   { package: "apache-superset" },
   { package: "archil" },
   { package: "argocd" },
+  { package: "attio" },
   { package: "auth0" },
   { package: "aws" },
   { package: "axiom" },
@@ -57,17 +61,21 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "bluesky" },
   { package: "boat-dev" },
   { package: "boxd" },
+  { package: "braintrust" },
   { package: "browserbase" },
   // celld publishes no API description: its models are hand-written in
   // spec-repos/celld/models/ and shipped by the mirror.
   { package: "celld" },
   { package: "chronosphere" },
+  { package: "circleci" },
   { package: "clawhub" },
   { package: "clerk" },
   { package: "clickhouse-cloud" },
   { package: "cloudflare" },
+  { package: "clowder" },
   { package: "coinbase" },
   { package: "coinflow" },
+  { package: "confluence" },
   { package: "convex" },
   { package: "coolify" },
   { package: "customerio" },
@@ -89,7 +97,10 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "forgejo" },
   { package: "gcp" },
   { package: "github" },
+  // GitLab's OpenAPI 3 description, from the gitlab-org/gitlab repository.
+  { package: "gitlab" },
   { package: "grafana" },
+  { package: "grafana-cloud" },
   { package: "growthbook" },
   { package: "gusto" },
   { package: "hashnode" },
@@ -102,6 +113,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "inngest" },
   { package: "intercom" },
   { package: "jira" },
+  { package: "kalshi" },
   { package: "kubernetes" },
   { package: "launchdarkly" },
   { package: "limrun" },
@@ -128,6 +140,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   // Multica publishes an OpenAPI document only for its Plugin API; the
   // mirror saves the official TypeScript client of its main REST API.
   { package: "multica" },
+  { package: "motherduck" },
   { package: "mux" },
   { package: "n8n" },
   { package: "namespacelabs" },
@@ -154,6 +167,8 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   // Questrade publishes no API description: the mirror transcribes its
   // documentation pages.
   { package: "questrade" },
+  // Markdown twins of the docs.radar.com/api reference pages.
+  { package: "radar" },
   { package: "railway" },
   { package: "reddit", mirror: "reddit-ads" },
   { package: "redis-cloud" },

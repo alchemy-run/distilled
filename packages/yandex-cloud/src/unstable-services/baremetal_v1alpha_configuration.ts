@@ -51,7 +51,7 @@ export interface CPU {
   threads: string;
 }
 /** Disk drive type. */
-export type DiskDriveType = "DISK_DRIVE_TYPE_UNSPECIFIED" | "HDD" | "SSD" | "NVME";
+export type DiskDriveType = "DISK_DRIVE_TYPE_UNSPECIFIED" | "HDD" | "SSD" | "NVME" | (string & {});
 export interface DiskDriveConfiguration {
   /** Type of the disk drive. */
   type: DiskDriveType;
@@ -67,7 +67,8 @@ export type DiskDriveConfigurationList = Array<DiskDriveConfiguration>;
 export type ConfigurationNetworkInterfaceInterfaceMode =
   | "INTERFACE_MODE_UNSPECIFIED"
   | "PRIVATE"
-  | "PUBLIC";
+  | "PUBLIC"
+  | (string & {});
 export type ConfigurationNetworkInterfaceInterfaceModeList =
   Array<ConfigurationNetworkInterfaceInterfaceMode>;
 /** MC-LAG aggregation options for the network interface. */
@@ -93,12 +94,14 @@ export type ConfigurationNetworkInterfaceList = Array<ConfigurationNetworkInterf
 export type MountingAvailability =
   | "MOUNTING_AVAILABILITY_UNSPECIFIED"
   | "AVAILABLE"
-  | "UNAVAILABLE";
+  | "UNAVAILABLE"
+  | (string & {});
 /** Type of servers represented by a configuration. */
 export type ServerType =
   | "SERVER_TYPE_UNSPECIFIED"
   | "SERVER_TYPE_BAREMETAL"
-  | "SERVER_TYPE_MAC_MINI";
+  | "SERVER_TYPE_MAC_MINI"
+  | (string & {});
 export interface GetConfigurationResponse {
   /** ID of the configuration. */
   id: string;

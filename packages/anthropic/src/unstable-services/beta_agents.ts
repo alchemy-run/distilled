@@ -25,7 +25,8 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type AnthropicBetaCase1 =
+/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
+export type AnthropicBeta =
   | "computer-use-2024-10-22"
   | "computer-use-2025-01-24"
   | "output-128k-2025-02-19"
@@ -82,12 +83,15 @@ export type AnthropicBetaCase1 =
   | "skills-2025-10-02"
   | "cache-diagnosis-2026-04-07"
   | "ce-user-management-2026-07-13"
+  | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
+  | "ce-connectors-2026-09-16"
+  | "ce-project-tags-2026-10-09"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
-  | "user-profiles-billing-2026-10-01";
-/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
-export type AnthropicBeta = string | AnthropicBetaCase1;
+  | "platform-efs-attestation-2026-11-05"
+  | "user-profiles-billing-2026-10-01"
+  | (string & {});
 /** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type ArchiveAgentRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ArchiveAgentRequest {
@@ -101,7 +105,24 @@ export interface ArchiveAgentRequest {
   anthropicWorkspaceId?: string | undefined;
 }
 /** The model that will power your agent. See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. */
-export type BetaManagedAgentsModel = unknown | string;
+export type BetaManagedAgentsModel =
+  | "claude-fable-5-2"
+  | "claude-haiku-5-5"
+  | "claude-sonnet-5-5"
+  | "claude-opus-5-5"
+  | "claude-fable-5-1"
+  | "claude-sonnet-5"
+  | "claude-fable-5"
+  | "claude-opus-5"
+  | "claude-opus-4-8"
+  | "claude-opus-4-7"
+  | "claude-opus-4-6"
+  | "claude-sonnet-4-6"
+  | "claude-haiku-4-5"
+  | "claude-haiku-4-5-20251001"
+  | "claude-opus-4-5"
+  | "claude-opus-4-5-20251101"
+  | (string & {});
 export type BetaManagedAgentsSpeed = "standard" | "fast";
 /** Low effort. Favors latency over reasoning depth. */
 export interface BetaManagedAgentsEffortLow {
@@ -301,6 +322,8 @@ export interface BetaManagedAgentsCustomTool {
   name: string;
   description: string;
   input_schema: BetaManagedAgentsCustomToolInputSchema;
+  /** Permission policy for this tool. Can be absent when none was set, which means always_allow. */
+  permission_policy?: BetaManagedAgentsPermissionPolicy | undefined;
 }
 /** Union type for tool configurations returned in API responses. */
 export type BetaManagedAgentsAgentTool =
@@ -649,7 +672,7 @@ export interface BetaManagedAgentsMCPToolsetParams {
   /** Per-tool configuration overrides. */
   configs?: BetaManagedAgentsMCPToolsetParamsConfigsList | undefined;
 }
-/** A custom tool that is executed by the API client rather than the agent. When the agent calls this tool, an `agent.custom_tool_use` event is emitted and the session goes idle, waiting for the client to provide the result via a `user.custom_tool_result` event. */
+/** A custom tool that the API client runs rather than the agent. Calls reach the client as `agent.custom_tool_use` events, and each event says what the client does next. The tool's `permission_policy` sets how the server decides each call: it allows the call (`always_allow`), asks for a `user.tool_confirmation` first (`always_ask`), or judges each call and can allow it, ask or refuse it (`auto`). */
 export interface BetaManagedAgentsCustomToolParams {
   type: string;
   /** Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens. */
@@ -658,6 +681,8 @@ export interface BetaManagedAgentsCustomToolParams {
   description: string;
   /** JSON Schema defining the expected input parameters for the tool. */
   input_schema: BetaManagedAgentsCustomToolInputSchema;
+  /** Permission policy for this tool, evaluated by the server for each call. The decision is in `evaluated_permission` on the call's `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always_allow. */
+  permission_policy?: BetaManagedAgentsPermissionPolicy | null | undefined;
 }
 /** Union type for tool configurations in the tools array. */
 export type BetaManagedAgentsAgentToolParams =
@@ -1101,11 +1126,11 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.Unknown,
+          id: S.String,
           speed: S.optional(S.String),
           effort: S.optional(S.Unknown),
           inference_geo: S.optional(S.String),

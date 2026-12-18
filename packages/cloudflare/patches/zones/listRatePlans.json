@@ -1,0 +1,13 @@
+{
+  "description": "Align zones#RatePlansGet with distilled cloudflare/zones getRatePlan",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zones#ListRatePlans/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

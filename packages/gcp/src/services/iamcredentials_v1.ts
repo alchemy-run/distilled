@@ -43,7 +43,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,7 +64,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +85,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -82,7 +106,15 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type StringList = Array<string>;
 export interface GenerateAccessTokenRequest {
@@ -94,12 +126,14 @@ export interface GenerateAccessTokenRequest {
   lifetime?: string | undefined;
 }
 export interface GenerateAccessTokenProjectsServiceAccountsRequest extends GenerateAccessTokenRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the service account for which the credentials are requested, in the following format: `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}`. The `-` wildcard character is required; replacing it with a project ID is invalid. */
   name: string;
 }
 export interface GenerateAccessTokenResponse {
   /** The OAuth 2.0 access token. */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   /** Token expiration time. The expiration time is always set. */
   expireTime?: string | undefined;
 }
@@ -114,25 +148,31 @@ export interface GenerateIdTokenRequest {
   audience?: string | undefined;
 }
 export interface GenerateIdTokenProjectsServiceAccountsRequest extends GenerateIdTokenRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the service account for which the credentials are requested, in the following format: `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}`. The `-` wildcard character is required; replacing it with a project ID is invalid. */
   name: string;
 }
 export interface GenerateIdTokenResponse {
   /** The OpenId Connect ID token. The token is a JSON Web Token (JWT) that contains a payload with claims. See the [JSON Web Token spec](https://tools.ietf.org/html/rfc7519) for more information. Here is an example of a decoded JWT payload: ``` { "iss": "https://accounts.google.com", "iat": 1496953245, "exp": 1496953245, "aud": "https://www.example.com", "sub": "107517467455664443765", "azp": "107517467455664443765", "email": "my-iam-account@my-project.iam.gserviceaccount.com", "email_verified": true, "google": { "organization_number": 123456 } } ``` */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetAllowedLocationsLocationsWorkforcePoolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of workforce pool. */
   name: string;
 }
 /** Represents a list of allowed locations for given workforce pool. */
 export interface WorkforcePoolAllowedLocations {
-  /** Output only. The hex encoded bitmap of the trust boundary locations */
-  encodedLocations?: string | undefined;
   /** Output only. The human readable trust boundary locations. For example, ["us-central1", "europe-west1"] */
   locations?: StringList | undefined;
+  /** Output only. The hex encoded bitmap of the trust boundary locations */
+  encodedLocations?: string | undefined;
 }
 export interface GetAllowedLocationsProjectsLocationsWorkloadIdentityPoolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of workload identity pool. */
   name: string;
 }
@@ -144,23 +184,27 @@ export interface WorkloadIdentityPoolAllowedLocations {
   locations?: StringList | undefined;
 }
 export interface GetAllowedLocationsProjectsServiceAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of service account. Format: `projects/-/serviceAccounts/{service_account_email}` */
   name: string;
 }
 /** Represents a list of allowed locations for given service account. */
 export interface ServiceAccountAllowedLocations {
-  /** Output only. The human readable trust boundary locations. For example, ["us-central1", "europe-west1"] */
-  locations?: StringList | undefined;
   /** Output only. The hex encoded bitmap of the trust boundary locations */
   encodedLocations?: string | undefined;
+  /** Output only. The human readable trust boundary locations. For example, ["us-central1", "europe-west1"] */
+  locations?: StringList | undefined;
 }
 export interface SignBlobRequest {
-  /** The sequence of service accounts in a delegation chain. Each service account must be granted the `roles/iam.serviceAccountTokenCreator` role on its next service account in the chain. The last service account in the chain must be granted the `roles/iam.serviceAccountTokenCreator` role on the service account that is specified in the `name` field of the request. The delegates must have the following format: `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}`. The `-` wildcard character is required; replacing it with a project ID is invalid. */
-  delegates?: StringList | undefined;
   /** Required. The bytes to sign. */
   payload?: string | undefined;
+  /** The sequence of service accounts in a delegation chain. Each service account must be granted the `roles/iam.serviceAccountTokenCreator` role on its next service account in the chain. The last service account in the chain must be granted the `roles/iam.serviceAccountTokenCreator` role on the service account that is specified in the `name` field of the request. The delegates must have the following format: `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}`. The `-` wildcard character is required; replacing it with a project ID is invalid. */
+  delegates?: StringList | undefined;
 }
 export interface SignBlobProjectsServiceAccountsRequest extends SignBlobRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the service account for which the credentials are requested, in the following format: `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}`. The `-` wildcard character is required; replacing it with a project ID is invalid. */
   name: string;
 }
@@ -171,20 +215,22 @@ export interface SignBlobResponse {
   signedBlob?: string | undefined;
 }
 export interface SignJwtRequest {
-  /** Required. The JWT payload to sign. Must be a serialized JSON object that contains a JWT Claims Set. For example: `{"sub": "user@example.com", "iat": 313435}` If the JWT Claims Set contains an expiration time (`exp`) claim, it must be an integer timestamp that is not in the past and no more than 12 hours in the future. */
-  payload?: string | undefined;
   /** The sequence of service accounts in a delegation chain. Each service account must be granted the `roles/iam.serviceAccountTokenCreator` role on its next service account in the chain. The last service account in the chain must be granted the `roles/iam.serviceAccountTokenCreator` role on the service account that is specified in the `name` field of the request. The delegates must have the following format: `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}`. The `-` wildcard character is required; replacing it with a project ID is invalid. */
   delegates?: StringList | undefined;
+  /** Required. The JWT payload to sign. Must be a serialized JSON object that contains a JWT Claims Set. For example: `{"sub": "user@example.com", "iat": 313435}` If the JWT Claims Set contains an expiration time (`exp`) claim, it must be an integer timestamp that is not in the past and no more than 12 hours in the future. */
+  payload?: string | undefined;
 }
 export interface SignJwtProjectsServiceAccountsRequest extends SignJwtRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the service account for which the credentials are requested, in the following format: `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}`. The `-` wildcard character is required; replacing it with a project ID is invalid. */
   name: string;
 }
 export interface SignJwtResponse {
-  /** The ID of the key used to sign the JWT. The key used for signing will remain valid for at least 12 hours after the JWT is signed. To verify the signature, you can retrieve the public key in several formats from the following endpoints: - RSA public key wrapped in an X.509 v3 certificate: `https://www.googleapis.com/service_accounts/v1/metadata/x509/{ACCOUNT_EMAIL}` - Raw key in JSON format: `https://www.googleapis.com/service_accounts/v1/metadata/raw/{ACCOUNT_EMAIL}` - JSON Web Key (JWK): `https://www.googleapis.com/service_accounts/v1/metadata/jwk/{ACCOUNT_EMAIL}` */
-  keyId?: string | undefined;
   /** The signed JWT. Contains the automatically generated header; the client-supplied payload; and the signature, which is generated using the key referenced by the `kid` field in the header. After the key pair referenced by the `key_id` response field expires, Google no longer exposes the public key that can be used to verify the JWT. As a result, the receiver can no longer verify the signature. */
   signedJwt?: string | undefined;
+  /** The ID of the key used to sign the JWT. The key used for signing will remain valid for at least 12 hours after the JWT is signed. To verify the signature, you can retrieve the public key in several formats from the following endpoints: - RSA public key wrapped in an X.509 v3 certificate: `https://www.googleapis.com/service_accounts/v1/metadata/x509/{ACCOUNT_EMAIL}` - Raw key in JSON format: `https://www.googleapis.com/service_accounts/v1/metadata/raw/{ACCOUNT_EMAIL}` - JSON Web Key (JWK): `https://www.googleapis.com/service_accounts/v1/metadata/jwk/{ACCOUNT_EMAIL}` */
+  keyId?: string | undefined;
 }
 export type GenerateAccessTokenProjectsServiceAccountsError =
   | NotFound
@@ -241,7 +287,7 @@ export const getAllowedLocationsLocationsWorkforcePools: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c4, 0) as any as S.Schema<GetAllowedLocationsLocationsWorkforcePoolsRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<WorkforcePoolAllowedLocations>,
+  output: __S(17, __c4, 1) as any as S.Schema<WorkforcePoolAllowedLocations>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -262,11 +308,11 @@ export const getAllowedLocationsProjectsLocationsWorkloadIdentityPools: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    24,
-    __c6,
+    20,
+    __c5,
     0,
   ) as any as S.Schema<GetAllowedLocationsProjectsLocationsWorkloadIdentityPoolsRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<WorkloadIdentityPoolAllowedLocations>,
+  output: __S(24, __c6, 0) as any as S.Schema<WorkloadIdentityPoolAllowedLocations>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -284,7 +330,7 @@ export const getAllowedLocationsProjectsServiceAccounts: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(28, __c7, 0) as any as S.Schema<GetAllowedLocationsProjectsServiceAccountsRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<ServiceAccountAllowedLocations>,
+  output: __S(24, __c6, 0) as any as S.Schema<ServiceAccountAllowedLocations>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -345,8 +391,8 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          payload: S.optional(S.String),
           delegates: S.optional(__S(8, __c2, 0)),
+          payload: S.optional(S.String),
         }),
       ).annotate({ identifier: "SignJwtRequest" });
     case 1:
@@ -354,6 +400,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(0, __c0, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -367,8 +414,8 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          keyId: S.optional(S.String),
           signedJwt: S.optional(S.String),
+          keyId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SignJwtResponse" });
   }
@@ -388,6 +435,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(4, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -429,6 +477,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(12, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -452,6 +501,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -461,6 +511,13 @@ function __c4(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetAllowedLocationsLocationsWorkforcePoolsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          locations: S.optional(__S(8, __c2, 0)),
+          encodedLocations: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WorkforcePoolAllowedLocations" });
   }
 }
 function __c5(j: number): any {
@@ -468,17 +525,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          encodedLocations: S.optional(S.String),
-          locations: S.optional(__S(8, __c2, 0)),
-        }),
-      ).annotate({ identifier: "WorkforcePoolAllowedLocations" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -492,11 +539,23 @@ function __c6(j: number): any {
       });
   }
 }
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          encodedLocations: S.optional(S.String),
+          locations: S.optional(__S(8, __c2, 0)),
+        }),
+      ).annotate({ identifier: "WorkloadIdentityPoolAllowedLocations" });
+  }
+}
 function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -506,13 +565,6 @@ function __c7(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetAllowedLocationsProjectsServiceAccountsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          locations: S.optional(__S(8, __c2, 0)),
-          encodedLocations: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ServiceAccountAllowedLocations" });
   }
 }
 function __c8(j: number): any {
@@ -520,8 +572,8 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          delegates: S.optional(__S(8, __c2, 0)),
           payload: S.optional(S.String),
+          delegates: S.optional(__S(8, __c2, 0)),
         }),
       ).annotate({ identifier: "SignBlobRequest" });
     case 1:
@@ -529,6 +581,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(32, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(

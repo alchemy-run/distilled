@@ -530,9 +530,9 @@ export interface ListFluidRelayServerKeysRequest {
 /** The set of available keys for this server. */
 export interface FluidRelayServerKeys {
   /** The primary key for this server */
-  key1?: string | Redacted.Redacted<string> | undefined;
+  key1?: Redacted.Redacted<string> | undefined;
   /** The secondary key for this server */
-  key2?: string | Redacted.Redacted<string> | undefined;
+  key2?: Redacted.Redacted<string> | undefined;
 }
 /** The key to regenerate. */
 export type RegenerateFluidRelayServerKeyRequestKeyName = "key1" | "key2";

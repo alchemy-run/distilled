@@ -31,20 +31,22 @@ export type GetDynamicsRequestPeriod =
   | "PERIOD_UNSPECIFIED"
   | "PERIOD_MONTHLY"
   | "PERIOD_WEEKLY"
-  | "PERIOD_DAILY";
+  | "PERIOD_DAILY"
+  | (string & {});
 export type StringList = Array<string>;
 export type Device =
   | "DEVICE_UNSPECIFIED"
   | "DEVICE_ALL"
   | "DEVICE_DESKTOP"
   | "DEVICE_PHONE"
-  | "DEVICE_TABLET";
-export type DeviceList = Array<Device | (string & {})>;
+  | "DEVICE_TABLET"
+  | (string & {});
+export type DeviceList = Array<Device>;
 export interface GetDynamicsRequest {
   /** Keyword. */
   phrase?: string | undefined;
   /** The period of aggregation of the number of queries. */
-  period?: GetDynamicsRequestPeriod | (string & {}) | undefined;
+  period?: GetDynamicsRequestPeriod | undefined;
   /** The start of the period data is requested for. */
   fromDate?: string | undefined;
   /** The end of the period data is requested for. */
@@ -73,12 +75,13 @@ export type GetRegionsDistributionRequestRegion =
   | "REGION_UNSPECIFIED"
   | "REGION_ALL"
   | "REGION_CITIES"
-  | "REGION_REGIONS";
+  | "REGION_REGIONS"
+  | (string & {});
 export interface GetRegionsDistributionRequest {
   /** Keyword */
   phrase?: string | undefined;
   /** Show query distribution only by city, only by region, or everywhere. */
-  region?: GetRegionsDistributionRequestRegion | (string & {}) | undefined;
+  region?: GetRegionsDistributionRequestRegion | undefined;
   /** A list of device types a query was made from. */
   devices?: DeviceList | undefined;
   /** ID of the folder. */

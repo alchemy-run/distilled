@@ -30,30 +30,30 @@ import {
 import { CloudflareProtocol, type CloudflareOpContext } from "../src/protocol.ts";
 import * as Retry from "../src/retry.ts";
 import {
-  consume,
-  getStream,
-  K2AppendOutcomeUnknown,
-  K2StreamNotFound,
-  K2Unavailable,
-  produce,
-} from "../src/services/k2.ts";
-import {
   createNamespace,
   getNamespace,
-  getNamespaceMetadata,
-  getNamespaceValue,
+  getMetadata,
+  getKey,
   KeyNotFound,
   listNamespaces,
   NamespaceNotFound,
 } from "../src/services/kv.ts";
-import { sendStreamRecords } from "../src/services/pipelines.ts";
 import {
-  createAssetUpload,
-  createObservabilityDestination,
+  createDestination,
   ObservabilityDestinationCreateFailed,
-} from "../src/services/workers.ts";
+} from "../src/services/observability.ts";
+import { sendStreamRecords } from "../src/services/pipelines.ts";
+import { createAssetUpload } from "../src/services/workers.ts";
 import { getZone, InvalidZoneIdentifier } from "../src/services/zones.ts";
 import * as T from "../src/traits.ts";
+import {
+  consumeDataRecords,
+  getStream,
+  K2AppendOutcomeUnknown,
+  K2StreamNotFound,
+  K2Unavailable,
+  produceDataRecords,
+} from "../src/unstable-services/k2.ts";
 
 interface Reply {
   readonly status?: number;
@@ -225,7 +225,7 @@ describe("envelope unwrapping", () => {
   });
 
   test("EnvelopePayloadRoot outputs return `result` directly", async () => {
-    const result = await succeed(getNamespaceMetadata({ ...ns, keyName: "k" }), {
+    const result = await succeed(getMetadata({ ...ns, keyName: "k" }), {
       body: envelope({ owner: "me", tags: ["a"] }),
     });
     expect(result).toEqual({ owner: "me", tags: ["a"] });
@@ -251,7 +251,7 @@ describe("envelope unwrapping", () => {
   });
 
   test("binary outputs stream the raw body and project typed headers", async () => {
-    const result = await succeed(getNamespaceValue({ ...ns, keyName: "k" }), {
+    const result = await succeed(getKey({ ...ns, keyName: "k" }), {
       body: "raw-bytes",
       headers: { "content-type": "application/octet-stream", expiration: "1700000000" },
     });
@@ -282,7 +282,7 @@ describe("envelope unwrapping", () => {
   });
 
   test("binary outputs still decode error statuses through the envelope", async () => {
-    const error = await failWith(getNamespaceValue({ ...ns, keyName: "k" }), {
+    const error = await failWith(getKey({ ...ns, keyName: "k" }), {
       status: 404,
       body: errorEnvelope([{ code: 10009, message: "get: 'key not found'" }]),
     });
@@ -374,7 +374,7 @@ describe("error envelopes", () => {
 
   test("a top-level message lets an operation matcher on message match", async () => {
     const error = await failWith(
-      createObservabilityDestination({
+      createDestination({
         accountId: "acc",
         name: "a_b",
         enabled: true,
@@ -560,7 +560,7 @@ describe("response validation", () => {
   test("a non-JSON 2xx body: lenient returns the text, strict fails", async () => {
     expect((await succeed(getNamespace(ns), { body: "not json" })) as unknown).toBe("not json");
     expect(
-      (await succeed(getNamespaceMetadata({ ...ns, keyName: "k" }), { body: "plain" })) as unknown,
+      (await succeed(getMetadata({ ...ns, keyName: "k" }), { body: "plain" })) as unknown,
     ).toBe("plain");
     const error = await failWith(strict(getNamespace(ns)), { body: "not json" });
     expect(error).toBeInstanceOf(CloudflareParseError);
@@ -595,7 +595,12 @@ describe("per-operation host (K2 data plane)", () => {
 
   test("a host-marked operation goes to its own origin, filled from the label", async () => {
     const { requests, promise } = run(
-      consume({ streamId: stream, subscriptionId: "sub", workerId: "w1", maxRecords: 10 }),
+      consumeDataRecords({
+        streamId: stream,
+        subscriptionId: "sub",
+        workerId: "w1",
+        maxRecords: 10,
+      }),
       { body: envelope({ batch_id: null, leased_until_ms: null, records: [] }) },
     );
     expect(await promise).toEqual({ batchId: null, leasedUntilMs: null, records: [] });
@@ -609,7 +614,7 @@ describe("per-operation host (K2 data plane)", () => {
 
   test("a custom apiBaseUrl does not move a host-marked operation", async () => {
     const { requests, promise } = run(
-      produce({ streamId: stream, records: [{ content: "aGk=" }] }),
+      produceDataRecords({ streamId: stream, records: [{ content: "aGk=" }] }),
       { body: JSON.stringify({ success: true }) },
       fromApiToken({ apiToken: Redacted.make("t"), apiBaseUrl: "https://cf.test/v4" }),
     );
@@ -637,7 +642,7 @@ describe("single `error` envelopes (K2 produce)", () => {
 
   test("the code inside `error` selects the typed class", async () => {
     const error = await failWith(
-      produce({ streamId: stream, records: [{ content: "aGk=" }] }),
+      produceDataRecords({ streamId: stream, records: [{ content: "aGk=" }] }),
       produceError(404, 10200, false),
     );
     expect(error).toBeInstanceOf(K2StreamNotFound);
@@ -659,7 +664,7 @@ describe("single `error` envelopes (K2 produce)", () => {
       ),
     );
     const error = await Effect.runPromise(
-      Effect.flip(produce({ streamId: stream, records: [{ content: "aGk=" }] })).pipe(
+      Effect.flip(produceDataRecords({ streamId: stream, records: [{ content: "aGk=" }] })).pipe(
         Effect.provide(Layer.mergeAll(http, token)),
       ),
     );
@@ -669,7 +674,7 @@ describe("single `error` envelopes (K2 produce)", () => {
 
   test("a batch K2 did not store (503 / 10211) is retryable", async () => {
     const error = await failWith(
-      produce({ streamId: stream, records: [{ content: "aGk=" }] }),
+      produceDataRecords({ streamId: stream, records: [{ content: "aGk=" }] }),
       produceError(503, 10211, true),
     );
     expect(error).toBeInstanceOf(K2Unavailable);

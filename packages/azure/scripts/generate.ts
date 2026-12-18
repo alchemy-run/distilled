@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the per-service Smithy JSON models in .generated-specs
  * into the Azure Effect SDK.
@@ -25,6 +24,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  *   • the operation's `T.Http` trait carries the baked `apiVersion`
  *     (folded in by convert.ts); the protocol appends `?api-version=`
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import { JSON_PRELUDE, TS_JSON_PRELUDE } from "@distilled.cloud/dev/codegen/prelude";
 
@@ -35,7 +36,6 @@ const SENSITIVE_TRAIT = "smithy.api#sensitive";
 /** Data-plane traits written by convert.ts (see its "Data planes" section). */
 const HOST_LABEL_TRAIT = "com.azure.protocols#hostLabel";
 const DATA_PLANE_PROTOCOL = "AzureDataPlaneProtocol";
-const COMMA_DELIMITED_TRAIT = "com.azure.protocols#commaDelimited";
 const AUDIENCE_TRAIT = "com.azure.protocols#audience";
 const TOKEN_EXCHANGE_TRAIT = "com.azure.protocols#tokenExchange";
 const ANONYMOUS_TRAIT = "com.azure.protocols#anonymous";
@@ -79,13 +79,11 @@ const azureSpec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (passwords, connection strings, access keys): the
-  // schema member carries T.SensitiveValue; the protocol delivers Redacted
-  // values and accepts string | Redacted on input.
+  // Sensitive strings (passwords, connection strings, access keys): the schema
+  // member carries T.SensitiveValue; the protocol wraps decoded values in
+  // Redacted and unwraps the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
-    // A list query member sent as one comma-separated value (`collectionFormat: csv`).
-    [COMMA_DELIMITED_TRAIT]: "T.CommaDelimited",
     // Storage: XML element/attribute naming and `x-ms-meta-*` header maps.
     "smithy.api#xmlName": "T.XmlName",
     "smithy.api#xmlAttribute": "T.XmlAttribute",
@@ -96,10 +94,6 @@ const azureSpec: SdkSpec = {
     // manual-specs: a struct sent and read as one JSON header (`BrokerProperties`).
     [JSON_HEADER_TRAIT]: "T.JsonHeader",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions are ARM's polymorphic hierarchies (a base with
   // `discriminator` + `x-ms-discriminator-value` subtypes), which the shared

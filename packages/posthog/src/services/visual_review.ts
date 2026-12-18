@@ -32,8 +32,8 @@ export class BadRequest
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(8, __c1, 0)),
-          /*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)),
+          /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(10, __c1, 2)),
           S.String,
         ]),
       ),
@@ -42,7 +42,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorDetail | DecisionError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -52,8 +55,9 @@ export class Conflict
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)),
+          /*@__PURE__*/ S.suspend(() => __S(10, __c1, 2)),
           /*@__PURE__*/ S.suspend(() => __S(34, __c4, 2)),
+          /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           S.String,
         ]),
       ),
@@ -62,7 +66,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
-  declare readonly body?: DecisionError | FinalizeConflict | string;
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: DecisionError | FinalizeConflict | ErrorDetail | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -74,7 +81,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -82,14 +95,17 @@ export class NotFound
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(8, __c1, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorDetail | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CreateVisualReviewReposRequest {
@@ -98,10 +114,20 @@ export interface CreateVisualReviewReposRequest {
   repo_full_name?: string | undefined;
   repo_external_id?: number | null | undefined;
 }
+export interface GitHubRepoName {
+  /** GitHub repository ID. */
+  external_id: number;
+  /** The repository's `owner/name` on GitHub. */
+  full_name: string;
+}
+/** Every GitHub repository the repo followed. A run, history entry or lift request names its repository by `github_repo_id`, so links to its pull request use the right name. */
+export type RepoGithubReposList = Array<GitHubRepoName>;
 export type RepoBaselineFilePathsMap = { [key: string]: string | undefined };
 /** * `off` - off * `preview` - preview * `on` - on */
 export type AutoQuarantineModeEnum = "off" | "preview" | "on";
 export interface Repo {
+  /** Every GitHub repository the repo followed. A run, history entry or lift request names its repository by `github_repo_id`, so links to its pull request use the right name. */
+  github_repos?: RepoGithubReposList | undefined;
   id?: string | undefined;
   team_id?: number | undefined;
   repo_external_id?: number | undefined;
@@ -134,6 +160,8 @@ export interface UserBasicInfo {
   email?: string | undefined;
 }
 export interface QuarantineSourceRun {
+  /** GitHub repository ID of the repository the pull request is in. Null means the repo's own `repo_external_id`. Look the name up in the repo's `github_repos`. */
+  github_repo_id?: number | null | undefined;
   id: string;
   branch: string;
   commit_sha: string;
@@ -179,6 +207,8 @@ export type CreateVisualReviewRunRequestMetadataMap = { [key: string]: unknown |
 export interface CreateVisualReviewRunRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
+  /** GitHub repository ID of the repository CI runs in (`GITHUB_REPOSITORY_ID` in GitHub Actions). A repo refuses a run from a GitHub repository it does not follow, with a 409. */
+  github_repo_id?: number | null | undefined;
   repo_id?: string | undefined;
   run_type?: string | undefined;
   commit_sha?: string | undefined;
@@ -247,6 +277,8 @@ export type RunPurposeEnum = "review" | "observe";
 export type SearchMatchTypeEnum = "exact" | "similar";
 /** * `ci_job` - ci_job * `commit_status` - commit_status */
 export type RunGateEnum = "ci_job" | "commit_status";
+/** The identifiers of the snapshots counted in `stale_approval_count`, sorted. Empty wherever `stale_approval_count` is 0. */
+export type RunStaleApprovalIdentifiersList = Array<string>;
 export interface RunSummary {
   total?: number | undefined;
   changed?: number | undefined;
@@ -259,6 +291,8 @@ export interface RunSummary {
 export type RunMetadataMap = { [key: string]: unknown | undefined };
 export interface Run {
   approved_by?: UserBasicInfo | null | undefined;
+  /** GitHub repository ID of the repository the pull request is in. Null means the repo's own `repo_external_id`. Look the name up in the repo's `github_repos`. */
+  github_repo_id?: number | null | undefined;
   /** How far the review of this run got. Only on the single-run read, null in lists. */
   progress?: RunProgress | null | undefined;
   /** The newest run of the pull request, which finalize needs. Only on the single-run read, null in lists. */
@@ -273,6 +307,10 @@ export interface Run {
   gate: RunGateEnum;
   /** How many open approvals this run rests on have a baseline that changed after the approval, because another pull request merged a different picture for the same snapshot. A run that would pass gets a failing commit status while this is above 0. Update the branch and review the new run. Only for current `commit_status` pull request runs, and only on the single-run read: 0 elsewhere and in lists. */
   stale_approval_count: number;
+  /** The identifiers of the snapshots counted in `stale_approval_count`, sorted. Empty wherever `stale_approval_count` is 0. */
+  stale_approval_identifiers: RunStaleApprovalIdentifiersList;
+  /** Whether a finalize leaves the run red because of stale approvals. False when finalizing replaces each of them, which happens when another merge landed the same picture this run shows for the snapshot. When true, update the branch and review the new run instead. */
+  stale_approvals_block_finalize: boolean;
   id?: string | undefined;
   repo_id?: string | undefined;
   status?: string | undefined;
@@ -364,6 +402,8 @@ export interface QuarantineLiftEntry {
   run_type: string;
   /** Pull request whose merge the lift waits for. */
   pr_number: number;
+  /** GitHub repository ID of the repository the pull request is in. Null means the repo's own `repo_external_id`. Look the name up in the repo's `github_repos`. */
+  github_repo_id?: number | null | undefined;
   /** Content hash a default-branch run must render, against a baseline entry with the same hash, for the lift to apply. */
   expected_hash: string;
   /** `pending` waits for the merge and a matching default-branch run. `applied` lifted the quarantine. `cancelled` was withdrawn, or the pull request closed without merging into the run's branch. `superseded` means the quarantine ended some other way, or another request lifted it. * `pending` - pending * `applied` - applied * `cancelled` - cancelled * `superseded` - superseded */
@@ -412,6 +452,8 @@ export interface CreateVisualReviewRunsSkipRequest {
   branch: string;
   /** Pull request the commit belongs to, if any. Only logged. */
   pr_number?: number | null | undefined;
+  /** GitHub repository ID of the repository CI runs in. A repo refuses a report from a GitHub repository it does not follow, with a 409. */
+  github_repo_id?: number | null | undefined;
 }
 /** * `posted` - posted * `run_exists` - run_exists * `status_gate_off` - status_gate_off */
 export type NoRunNeededOutcomeEnum = "posted" | "run_exists" | "status_gate_off";
@@ -833,6 +875,8 @@ export interface ListVisualReviewReposSnapshotsRequest {
 export interface SnapshotHistoryEntry {
   current_artifact?: Artifact | null | undefined;
   row_shift?: RowShift | null | undefined;
+  /** GitHub repository ID of the repository the pull request is in. Null means the repo's own `repo_external_id`. Look the name up in the repo's `github_repos`. */
+  github_repo_id?: number | null | undefined;
   run_id?: string | undefined;
   snapshot_id?: string | undefined;
   result?: string | undefined;
@@ -957,6 +1001,7 @@ export interface PaginatedToleratedHashEntryList {
   previous?: string | null | undefined;
   results?: PaginatedToleratedHashEntryListResultsList | undefined;
 }
+/** Baseline file path per run type, with `default` for the rest. Each path is relative to the repo root, ends in `.yml` or `.yaml`, and stays outside `.github/`. */
 export type UpdateVisualReviewReposPartialRequestBaselineFilePathsMap = {
   [key: string]: string | undefined;
 };
@@ -964,6 +1009,7 @@ export interface UpdateVisualReviewReposPartialRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
+  /** Baseline file path per run type, with `default` for the rest. Each path is relative to the repo root, ends in `.yml` or `.yaml`, and stays outside `.github/`. */
   baseline_file_paths?:
     | UpdateVisualReviewReposPartialRequestBaselineFilePathsMap
     | null
@@ -1097,7 +1143,7 @@ export interface FinalizeConflict {
   head_commit_sha?: string | undefined;
 }
 export type CreateVisualReviewReposError = BadRequest | Forbidden | NotFound | PosthogOpError;
-/** Create a new repo. */
+/** Create a new repo. The project's GitHub integration must cover it, and no other project may have it. */
 export const createVisualReviewRepos: API.OperationMethod<
   CreateVisualReviewReposRequest,
   Repo,
@@ -1105,7 +1151,7 @@ export const createVisualReviewRepos: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(312, __c39, 0) as any as S.Schema<CreateVisualReviewReposRequest>,
-  output: __S(320, __c40, 0) as any as S.Schema<Repo>,
+  output: __S(322, __c40, 2) as any as S.Schema<Repo>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1266,7 +1312,7 @@ export const createVisualReviewRunsRecompute: API.OperationMethod<
   span: "CreateVisualReviewRunsRecompute",
 }));
 
-export type CreateVisualReviewRunsSkipError = NotFound | PosthogOpError;
+export type CreateVisualReviewRunsSkipError = NotFound | Conflict | PosthogOpError;
 /** Report that CI decided a commit needs no visual run, so the required commit status passes. Does nothing when a run of the commit and run type exists, or when the repo reads its baselines from the YAML file. */
 export const createVisualReviewRunsSkip: API.OperationMethod<
   CreateVisualReviewRunsSkipRequest,
@@ -1276,7 +1322,7 @@ export const createVisualReviewRunsSkip: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(72, __c9, 0) as any as S.Schema<CreateVisualReviewRunsSkipRequest>,
   output: __S(73, __c9, 1) as any as S.Schema<NoRunNeededResult>,
-  errors: [NotFound],
+  errors: [NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
@@ -1315,7 +1361,7 @@ export const getVisualReviewRepos: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(104, __c13, 0) as any as S.Schema<GetVisualReviewReposRequest>,
-  output: __S(320, __c40, 0) as any as S.Schema<Repo>,
+  output: __S(322, __c40, 2) as any as S.Schema<Repo>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1637,7 +1683,7 @@ export const updateVisualReviewReposPartial: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(272, __c34, 0) as any as S.Schema<UpdateVisualReviewReposPartialRequest>,
-  output: __S(320, __c40, 0) as any as S.Schema<Repo>,
+  output: __S(322, __c40, 2) as any as S.Schema<Repo>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1732,22 +1778,10 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          identifier: S.String,
-          code: S.String,
-          detail: S.String,
-          current_seq: S.NullOr(S.Number),
-        }),
-      ).annotate({ identifier: "DecisionRefusal" });
-    case 1:
-      return S.Array(__S(0, __c0, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           detail: S.String,
           code: S.optional(S.String),
-          snapshots: __S(1, __c0, 1),
         }),
-      ).annotate({ identifier: "DecisionError" });
+      ).annotate({ identifier: "ErrorDetail" });
   }
 }
 function __c1(j: number): any {
@@ -1755,10 +1789,22 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          identifier: S.String,
+          code: S.String,
+          detail: S.String,
+          current_seq: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "DecisionRefusal" });
+    case 1:
+      return S.Array(__S(8, __c1, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           detail: S.String,
           code: S.optional(S.String),
+          snapshots: __S(9, __c1, 1),
         }),
-      ).annotate({ identifier: "ErrorDetail" });
+      ).annotate({ identifier: "DecisionError" });
   }
 }
 function __c2(j: number): any {
@@ -1872,6 +1918,7 @@ function __c7(j: number): any {
           identifier: S.String,
           run_type: S.String,
           pr_number: S.Number,
+          github_repo_id: S.optional(S.NullOr(S.Number)),
           expected_hash: S.String,
           state: S.String,
           detail: S.String,
@@ -1925,6 +1972,7 @@ function __c9(j: number): any {
           commit_sha: S.String,
           branch: S.String,
           pr_number: S.optional(S.NullOr(S.Number)),
+          github_repo_id: S.optional(S.NullOr(S.Number)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2388,7 +2436,7 @@ function __c23(j: number): any {
         ),
       ).annotate({ identifier: "ListVisualReviewReposRequest" });
     case 1:
-      return S.Array(__S(320, __c40, 0));
+      return S.Array(__S(322, __c40, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2496,6 +2544,7 @@ function __c28(j: number): any {
         S.Struct({
           current_artifact: S.optional(S.NullOr(__S(88, __c11, 0))),
           row_shift: S.optional(S.NullOr(__S(91, __c11, 3))),
+          github_repo_id: S.optional(S.NullOr(S.Number)),
           run_id: S.optional(S.String),
           snapshot_id: S.optional(S.String),
           result: S.optional(S.String),
@@ -2818,6 +2867,16 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          external_id: S.Number,
+          full_name: S.String,
+        }),
+      ).annotate({ identifier: "GitHubRepoName" });
+    case 1:
+      return S.Array(__S(320, __c40, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          github_repos: S.optional(__S(321, __c40, 1)),
           id: S.optional(S.String),
           team_id: S.optional(S.Number),
           repo_external_id: S.optional(S.Number),
@@ -2865,6 +2924,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          github_repo_id: S.optional(S.NullOr(S.Number)),
           id: S.String,
           branch: S.String,
           commit_sha: S.String,
@@ -2927,6 +2987,7 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          github_repo_id: S.optional(S.NullOr(S.Number)),
           repo_id: S.optional(S.String),
           run_type: S.optional(S.String),
           commit_sha: S.optional(S.String),
@@ -3060,6 +3121,7 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           approved_by: S.optional(S.NullOr(__S(16, __c2, 0))),
+          github_repo_id: S.optional(S.NullOr(S.Number)),
           progress: S.optional(S.NullOr(__S(416, __c52, 0))),
           head_run: S.optional(S.NullOr(__S(417, __c52, 1))),
           can_finalize: S.optional(S.Boolean),
@@ -3067,6 +3129,8 @@ function __c52(j: number): any {
           search_match_type: S.optional(S.NullOr(S.String)),
           gate: S.String,
           stale_approval_count: S.Number,
+          stale_approval_identifiers: __S(24, __c3, 0),
+          stale_approvals_block_finalize: S.Boolean,
           id: S.optional(S.String),
           repo_id: S.optional(S.String),
           status: S.optional(S.String),

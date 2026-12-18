@@ -29,7 +29,7 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type IpVersion = "IP_VERSION_UNSPECIFIED" | "IPV4" | "IPV6";
+export type IpVersion = "IP_VERSION_UNSPECIFIED" | "IPV4" | "IPV6" | (string & {});
 export interface DnsRecordSpec {
   /** FQDN (required) This field is required. */
   fqdn?: string | undefined;
@@ -43,7 +43,7 @@ export interface DnsRecordSpec {
 export type DnsRecordSpecList = Array<DnsRecordSpec>;
 export interface OneToOneNatSpec {
   /** External IP address version. */
-  ipVersion?: IpVersion | (string & {}) | undefined;
+  ipVersion?: IpVersion | undefined;
   /** set static IP by value */
   address?: string | undefined;
   /** External DNS configuration */
@@ -89,7 +89,7 @@ export interface AddOneToOneNatResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AttachedDiskSpecMode = "MODE_UNSPECIFIED" | "READ_ONLY" | "READ_WRITE";
+export type AttachedDiskSpecMode = "MODE_UNSPECIFIED" | "READ_ONLY" | "READ_WRITE" | (string & {});
 export interface DiskPlacementPolicy {
   /** Placement group ID. */
   placementGroupId?: string | undefined;
@@ -117,7 +117,7 @@ export interface AttachedDiskSpecDiskSpec {
 }
 export interface AttachedDiskSpec {
   /** The mode in which to attach this disk. */
-  mode?: AttachedDiskSpecMode | (string & {}) | undefined;
+  mode?: AttachedDiskSpecMode | undefined;
   /** Specifies a unique serial number of your choice that is reflected into the /dev/disk/by-id/ tree of a Linux operating system running within the instance. This value can be used to reference the device for mounting, resizing, and so on, from within the instance. If not specified, a random value will be generated. The value must match the regular expression: `[a-z][a-z0-9-_]{,19}`. */
   deviceName?: string | undefined;
   /** Specifies whether the disk will be auto-deleted when the instance is deleted. */
@@ -153,10 +153,14 @@ export interface AttachDiskResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AttachedFilesystemSpecMode = "MODE_UNSPECIFIED" | "READ_ONLY" | "READ_WRITE";
+export type AttachedFilesystemSpecMode =
+  | "MODE_UNSPECIFIED"
+  | "READ_ONLY"
+  | "READ_WRITE"
+  | (string & {});
 export interface AttachedFilesystemSpec {
   /** Mode of access to the filesystem that should be attached. */
-  mode?: AttachedFilesystemSpecMode | (string & {}) | undefined;
+  mode?: AttachedFilesystemSpecMode | undefined;
   /** Name of the device representing the filesystem on the instance. The name should be used for referencing the filesystem from within the instance when it's being mounted, resized etc. If not specified, a random value will be generated. The value must match the regular expression: `[a-z][a-z0-9-_]{,19}`. */
   deviceName?: string | undefined;
   /** ID of the filesystem that should be attached. The length must be less than or equal to 50. */
@@ -274,18 +278,23 @@ export type NetworkSettingsType =
   | "TYPE_UNSPECIFIED"
   | "STANDARD"
   | "SOFTWARE_ACCELERATED"
-  | "HARDWARE_ACCELERATED";
+  | "HARDWARE_ACCELERATED"
+  | (string & {});
 export interface NetworkSettings {
   /** Network Type */
-  type?: NetworkSettingsType | (string & {}) | undefined;
+  type?: NetworkSettingsType | undefined;
 }
-export type PlacementPolicyHostAffinityRuleOperator = "OPERATOR_UNSPECIFIED" | "IN" | "NOT_IN";
+export type PlacementPolicyHostAffinityRuleOperator =
+  | "OPERATOR_UNSPECIFIED"
+  | "IN"
+  | "NOT_IN"
+  | (string & {});
 /** Affinity definition */
 export interface PlacementPolicyHostAffinityRule {
   /** Affinity label or one of reserved values - 'yc.hostId', 'yc.hostGroupId' */
   key?: string | undefined;
   /** Include or exclude action */
-  op?: PlacementPolicyHostAffinityRuleOperator | (string & {}) | undefined;
+  op?: PlacementPolicyHostAffinityRuleOperator | undefined;
   /** Affinity value or host ID or host group ID */
   values?: StringList | undefined;
 }
@@ -302,29 +311,34 @@ export interface GpuSettings {
   /** Attach instance to specified GPU cluster. */
   gpuClusterId?: string | undefined;
 }
-export type MaintenancePolicy = "MAINTENANCE_POLICY_UNSPECIFIED" | "RESTART" | "MIGRATE";
-export type MetadataOption = "METADATA_OPTION_UNSPECIFIED" | "ENABLED" | "DISABLED";
+export type MaintenancePolicy =
+  | "MAINTENANCE_POLICY_UNSPECIFIED"
+  | "RESTART"
+  | "MIGRATE"
+  | (string & {});
+export type MetadataOption = "METADATA_OPTION_UNSPECIFIED" | "ENABLED" | "DISABLED" | (string & {});
 export interface MetadataOptions {
   /** Enabled access to GCE flavored metadata */
-  gceHttpEndpoint?: MetadataOption | (string & {}) | undefined;
+  gceHttpEndpoint?: MetadataOption | undefined;
   /** Enabled access to AWS flavored metadata (IMDSv1) */
-  awsV1HttpEndpoint?: MetadataOption | (string & {}) | undefined;
+  awsV1HttpEndpoint?: MetadataOption | undefined;
   /** Enabled access to IAM credentials with GCE flavored metadata */
-  gceHttpToken?: MetadataOption | (string & {}) | undefined;
+  gceHttpToken?: MetadataOption | undefined;
   /** Enabled access to IAM credentials with AWS flavored metadata (IMDSv1) */
-  awsV1HttpToken?: MetadataOption | (string & {}) | undefined;
+  awsV1HttpToken?: MetadataOption | undefined;
   /** Enabled access to AWS flavored metadata with session token (IMDSv2) */
-  awsV2HttpEndpoint?: MetadataOption | (string & {}) | undefined;
+  awsV2HttpEndpoint?: MetadataOption | undefined;
   /** Enabled access to STS credentials with AWS flavored metadata with session token (IMDSv2) */
-  awsV2HttpToken?: MetadataOption | (string & {}) | undefined;
+  awsV2HttpToken?: MetadataOption | undefined;
 }
 export type SerialPortSettingsSSHAuthorization =
   | "SSH_AUTHORIZATION_UNSPECIFIED"
   | "INSTANCE_METADATA"
-  | "OS_LOGIN";
+  | "OS_LOGIN"
+  | (string & {});
 export interface SerialPortSettings {
   /** Authentication and authorization in serial console when using SSH protocol */
-  sshAuthorization?: SerialPortSettingsSSHAuthorization | (string & {}) | undefined;
+  sshAuthorization?: SerialPortSettingsSSHAuthorization | undefined;
 }
 export interface Secret {
   /** ID of the secret. The length must be less than or equal to 50. This field is required. */
@@ -401,7 +415,7 @@ export interface CreateInstanceRequest {
   /** GPU settings. */
   gpuSettings?: GpuSettings | undefined;
   /** Behaviour on maintenance events */
-  maintenancePolicy?: MaintenancePolicy | (string & {}) | undefined;
+  maintenancePolicy?: MaintenancePolicy | undefined;
   /** Time between notification via metadata service and maintenance The value must satisfy: 1s-24h. */
   maintenanceGracePeriod?: string | undefined;
   /** Options allow user to configure access to instance's metadata */
@@ -539,12 +553,12 @@ export interface DetachNetworkInterfaceResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type InstanceView = "BASIC" | "FULL";
+export type InstanceView = "BASIC" | "FULL" | (string & {});
 export interface GetInstanceRequest {
   /** ID of the Instance resource to return. To get the instance ID, use a [InstanceService.List] request. The length must be less than or equal to 50. This field is required. */
   instanceId: string;
   /** Defines which information about the Instance resource should be returned in the server response. */
-  view?: InstanceView | (string & {}) | undefined;
+  view?: InstanceView | undefined;
 }
 export interface Resources {
   /** The amount of memory available to the instance, specified in bytes. */
@@ -567,8 +581,9 @@ export type InstanceStatus =
   | "UPDATING"
   | "ERROR"
   | "CRASHED"
-  | "DELETING";
-export type AttachedDiskMode = "MODE_UNSPECIFIED" | "READ_ONLY" | "READ_WRITE";
+  | "DELETING"
+  | (string & {});
+export type AttachedDiskMode = "MODE_UNSPECIFIED" | "READ_ONLY" | "READ_WRITE" | (string & {});
 export interface AttachedDisk {
   /** Access mode to the Disk resource. */
   mode: AttachedDiskMode;
@@ -622,7 +637,11 @@ export interface NetworkInterface {
   securityGroupIds: StringList;
 }
 export type NetworkInterfaceList = Array<NetworkInterface>;
-export type AttachedFilesystemMode = "MODE_UNSPECIFIED" | "READ_ONLY" | "READ_WRITE";
+export type AttachedFilesystemMode =
+  | "MODE_UNSPECIFIED"
+  | "READ_ONLY"
+  | "READ_WRITE"
+  | (string & {});
 export interface AttachedFilesystem {
   /** Access mode to the filesystem. */
   mode: AttachedFilesystemMode;
@@ -652,7 +671,11 @@ export interface AttachedLocalDisk {
 }
 export type AttachedLocalDiskList = Array<AttachedLocalDisk>;
 /** PCI topology of the instance. */
-export type PCITopology = "PCI_TOPOLOGY_UNSPECIFIED" | "PCI_TOPOLOGY_V1" | "PCI_TOPOLOGY_V2";
+export type PCITopology =
+  | "PCI_TOPOLOGY_UNSPECIFIED"
+  | "PCI_TOPOLOGY_V1"
+  | "PCI_TOPOLOGY_V2"
+  | (string & {});
 /** A first hardware generation, by default compatible with all legacy images. Allows switching to PCI_TOPOLOGY_V2 and back. */
 export interface LegacyHardwareFeatures {
   /** PCI topology of the instance. */
@@ -1111,10 +1134,14 @@ export interface StopInstanceResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }
@@ -1171,7 +1198,7 @@ export interface UpdateInstanceRequest {
   /** Placement policy configuration. */
   placementPolicy?: PlacementPolicy | undefined;
   /** Behaviour on maintenance events */
-  maintenancePolicy?: MaintenancePolicy | (string & {}) | undefined;
+  maintenancePolicy?: MaintenancePolicy | undefined;
   /** Time between notification via metadata service and maintenance The value must satisfy: 1s-24h. */
   maintenanceGracePeriod?: string | undefined;
   /** Options allow user to configure access to instance's metadata */

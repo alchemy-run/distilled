@@ -7,18 +7,26 @@
       "value": {
         "type": "structure",
         "members": {
-          "code": { "target": "smithy.api#Integer" },
-          "message": { "target": "smithy.api#String" }
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
         },
         "traits": {
           "smithy.api#error": "client",
-          "com.cloudflare.protocols#errorMatchers": [{ "code": 2017 }]
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "code": 2017
+            }
+          ]
         }
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.hyperdrive#CreateConfig/errors/-",
+      "path": "/shapes/com.cloudflare.hyperdrive#CreateHyperdrive/errors/-",
       "value": {
         "target": "com.cloudflare.hyperdrive#HyperdriveConfigAlreadyExists"
       }

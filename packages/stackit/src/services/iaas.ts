@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -54,7 +57,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -70,7 +76,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -86,7 +95,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AddNetworkToServerRequest {
@@ -1336,10 +1348,8 @@ export interface GetProjectDetailsRequest {
   /** The identifier (ID) of a STACKIT Project. */
   projectId: string;
 }
-/** The identifier (ID) of a static area. */
-export type StaticAreaID = "PUBLIC" | "SCHWARZ";
 /** The identifier (ID) of an area. */
-export type AreaId = string | StaticAreaID;
+export type AreaId = "PUBLIC" | "SCHWARZ" | (string & {});
 /** Object that represents a STACKIT project. */
 export interface Project {
   areaId: AreaId;
@@ -7514,7 +7524,7 @@ function __c128(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          areaId: S.Unknown,
+          areaId: S.String,
           createdAt: S.optional(S.String),
           id: S.String,
           internetAccess: S.optional(S.Boolean),

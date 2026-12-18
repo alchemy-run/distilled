@@ -3,6 +3,7 @@
  * Firestore, Storage) and private or proxied hosts. When set, it replaces
  * the scheme and host of the request URL; the path is kept.
  */
+
 import * as Config from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";

@@ -3,7 +3,8 @@
  * Functions and App Engine, the attached service account's access token
  * and the project id come from `http://metadata.google.internal`.
  */
-import { encodeLabel, InvalidInput, originFromConfig } from "@distilled.cloud/core/protocol-http";
+
+import { encodeLabel, originFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
@@ -70,12 +71,14 @@ export const metadataServerSource = (config: MetadataServerConfig = {}): TokenSo
   Effect.gen(function* () {
     const step = "Fetching an access token from the metadata server";
     const serviceAccount = config.serviceAccount ?? "default";
-    const account = encodeLabel("serviceAccount", serviceAccount);
-    if (account instanceof InvalidInput) {
-      return yield* new GCPCredentialsError({
-        message: `The service account ${JSON.stringify(String(serviceAccount))} cannot be a URL path segment.`,
-      });
-    }
+    const account = yield* encodeLabel("serviceAccount", serviceAccount).pipe(
+      Effect.mapError(
+        () =>
+          new GCPCredentialsError({
+            message: `The service account ${JSON.stringify(String(serviceAccount))} cannot be a URL path segment.`,
+          }),
+      ),
+    );
     const scopes = config.scopes?.length
       ? `?scopes=${encodeURIComponent(config.scopes.join(",").toWellFormed())}`
       : "";

@@ -38,7 +38,7 @@ export interface ActionRequestProperties {
   /** Logic App Resource Id, /subscriptions/{my-subscription}/resourceGroups/{my-resource-group}/providers/Microsoft.Logic/workflows/{my-workflow-id}. */
   logicAppResourceId: string;
   /** Logic App Callback URL for this specific workflow. */
-  triggerUri: string | Redacted.Redacted<string>;
+  triggerUri: Redacted.Redacted<string>;
 }
 export interface ActionsCreateOrUpdateRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -1263,13 +1263,13 @@ export interface RepositoryAccess {
   /** The kind of repository access credentials */
   kind: RepositoryAccessKind | (string & {});
   /** OAuth Code. Required when `kind` is `OAuth` */
-  code?: string | Redacted.Redacted<string> | undefined;
+  code?: Redacted.Redacted<string> | undefined;
   /** OAuth State. Required when `kind` is `OAuth` */
-  state?: string | Redacted.Redacted<string> | undefined;
+  state?: Redacted.Redacted<string> | undefined;
   /** OAuth ClientId. Required when `kind` is `OAuth` */
   clientId?: string | undefined;
   /** Personal Access Token. Required when `kind` is `PAT` */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Application installation ID. Required when `kind` is `App`. Supported by `GitHub` only. */
   installationId?: string | undefined;
 }
@@ -2183,7 +2183,7 @@ export interface ApiKeyAuthModel {
   /** The auth type */
   type: ApiKeyAuthModelType;
   /** API Key for the user secret key credential */
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   /** API Key name */
   apiKeyName: string;
   /** API Key Identifier */
@@ -2200,7 +2200,7 @@ export interface BasicAuthModel {
   /** The user name. */
   userName: string;
   /** The password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 /** The auth type */
 export type GCPAuthModelType = "GCP";
@@ -2248,9 +2248,7 @@ export type JwtAuthModelType = "JwtToken";
 /** The user name. If user name and password sent in header request we only need to populate the `value` property with the user name (Same as basic auth). If user name and password sent in body request we need to specify the `Key` and `Value`. */
 export type JwtAuthModelUserNameMap = { [key: string]: string | undefined };
 /** The password */
-export type JwtAuthModelPasswordMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
-};
+export type JwtAuthModelPasswordMap = { [key: string]: Redacted.Redacted<string> | undefined };
 /** The custom query parameter we want to add once we send request to token endpoint. */
 export type JwtAuthModelQueryParametersMap = { [key: string]: string | undefined };
 /** The custom headers we want to add once we send request to token endpoint. */
@@ -2300,9 +2298,9 @@ export interface OAuthModel {
   /** The auth type */
   type: OAuthModelType;
   /** The user's authorization code. */
-  authorizationCode?: string | Redacted.Redacted<string> | undefined;
+  authorizationCode?: Redacted.Redacted<string> | undefined;
   /** The Application (client) secret that the OAuth provider assigned to your app. */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   /** The Application (client) ID that the OAuth provider assigned to your app. */
   clientId: string;
   /** Indicating whether we want to send the clientId and clientSecret to token endpoint in the headers. */
@@ -2352,9 +2350,7 @@ export type SessionAuthModelType = "Session";
 /** The user name attribute key value. */
 export type SessionAuthModelUserNameMap = { [key: string]: string | undefined };
 /** The password attribute name. */
-export type SessionAuthModelPasswordMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
-};
+export type SessionAuthModelPasswordMap = { [key: string]: Redacted.Redacted<string> | undefined };
 /** Query parameters to session service endpoint. */
 export type SessionAuthModelQueryParametersMap = { [key: string]: unknown | undefined };
 /** HTTP request headers to session service endpoint. */

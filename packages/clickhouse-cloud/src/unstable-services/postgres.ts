@@ -252,16 +252,42 @@ export interface PostgresService {
   createdAt?: string | undefined;
   isPrimary?: boolean | undefined;
   /** Connection string to the Postgres service. Embeds the service password, so it is only returned when the service is created or its password is reset. Omitted from every other response when Postgres credential redaction is enabled for the organization. Not guaranteed to be present -- treat as optional. */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
   /** Username for the Postgres service */
   username?: string | undefined;
   /** Password for the Postgres service. Only returned when the service is created or its password is reset. Omitted from every other response when Postgres credential redaction is enabled for the organization. Not guaranteed to be present -- treat as optional. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Hostname for the Postgres service */
   hostname?: string | undefined;
   deletionProtection?: boolean | undefined;
   /** Earliest point in time the service can be restored to with the restore endpoint. ISO-8601. Only present for a primary service once its first backup has completed. */
   earliestRestoreTime?: string | undefined;
+}
+export interface DeletePostgresDataApiRequest {
+  /** ID of the organization that owns the Postgres service. */
+  organizationId: string;
+  /** ID of the Postgres service. */
+  postgresId: string;
+}
+export interface DeletePostgresDataApiResponse {
+  /** HTTP status code. */
+  status?: number | undefined;
+  /** Unique id assigned to every request. UUIDv4 */
+  requestId?: string | undefined;
+}
+export interface DeletePostgresJwtProviderRequest {
+  /** ID of the organization that owns the Postgres service. */
+  organizationId: string;
+  /** ID of the Postgres service. */
+  postgresId: string;
+  /** ID of the JWT authentication provider. */
+  jwtProviderId: string;
+}
+export interface DeletePostgresJwtProviderResponse {
+  /** HTTP status code. */
+  status?: number | undefined;
+  /** Unique id assigned to every request. UUIDv4 */
+  requestId?: string | undefined;
 }
 export interface DeletePostgresPrivateEndpointRequest {
   /** ID of the organization that owns the Postgres service. */
@@ -274,6 +300,53 @@ export interface DeletePostgresPrivateEndpointResponse {
   status?: number | undefined;
   /** Unique id assigned to every request. UUIDv4 */
   requestId?: string | undefined;
+}
+export interface GetPostgresDataApiRequest {
+  /** ID of the organization that owns the Postgres service. */
+  organizationId: string;
+  /** ID of the Postgres service. */
+  postgresId: string;
+}
+export interface PostgresDataApi {
+  /** State of the Data API: one of 'provisioning', 'ready', 'failed', 'deleting'. More states may be added. It is `provisioning` for a few minutes after it is turned on, then `ready` once it serves requests, or `failed` if it can't. */
+  state: string;
+  /** Database the Data API serves. */
+  database: string;
+  /** Base URL of the Data API. Tables, views and functions are under it. */
+  url: string;
+  /** HTTPS URL of the login provider's public keys (JWKS), on port 443 and without credentials or a fragment. For Microsoft Entra, use your tenant's URL with its tenant ID: the shared `common` and `organizations` URLs are refused. */
+  keysUrl: string;
+  /** Issuer (`iss`) that tokens must carry. */
+  issuer: string;
+  /** Audience (`aud`) that tokens must carry: the project, client or API ID the login provider issues them for. When unset, the audience is not checked, and any token from the issuer is accepted. */
+  audience?: string | undefined;
+  /** Path of the token claim that names the Postgres role, such as `.role` or `.app."role"`. A token runs as the role its claim names, or as `authenticated` without the claim; a request without a token runs as `anonymous`. */
+  roleClaim: string;
+  /** When the Data API was turned on, in ISO-8601 format. */
+  createdAt: string;
+}
+export interface GetPostgresJwtProviderRequest {
+  /** ID of the organization that owns the Postgres service. */
+  organizationId: string;
+  /** ID of the Postgres service. */
+  postgresId: string;
+  /** ID of the JWT authentication provider. */
+  jwtProviderId: string;
+}
+/** Map of token subject, the `sub` claim, to the database role it logs in as. A subject that is not listed is denied. At most 100 subjects; each role name is at most 63 printable ASCII characters and must be a member of `chpg_jwt`. */
+export type PostgresJwtProviderSubjects = { [key: string]: string | undefined };
+export interface PostgresJwtProvider {
+  /** ID of the JWT provider. */
+  id: string;
+  /** Expected `iss` claim of the tokens, matched exactly, including any trailing slash. Printable ASCII without whitespace, at most 255 characters. Cannot be changed after creation. An issuer can have several providers, one per audience. */
+  issuer: string;
+  /** Expected `aud` claim of the tokens. Printable ASCII without whitespace, at most 255 characters. Use the Postgres service ID unless the identity provider cannot issue tokens with a custom audience. */
+  audience: string;
+  /** Public `https://` URL of the JSON Web Key Set used to verify token signatures, at most 2048 characters. The key set must contain an RS256, ES256 or ES384 signing key; it is fetched and validated when the provider is created or the URL is changed. */
+  jwksUrl: string;
+  subjects?: PostgresJwtProviderSubjects | undefined;
+  /** Creation timestamp. ISO-8601. */
+  createdAt: string;
 }
 export interface GetPostgresPrivateEndpointRequest {
   /** ID of the organization that owns the Postgres service. */
@@ -321,6 +394,33 @@ export interface PostgresPrivateEndpoint {
   supportedRegions: PostgresPrivateEndpointSupportedRegionsList;
   /** VPC endpoints approved to connect. */
   allowedVpcEndpoints: PostgresPrivateEndpointAllowedVpcEndpointsList;
+}
+export interface PatchPostgresDataApiRequest {
+  /** ID of the organization that owns the Postgres service. */
+  organizationId: string;
+  /** ID of the Postgres service. */
+  postgresId: string;
+  /** HTTPS URL of the login provider's public keys (JWKS), on port 443 and without credentials or a fragment. For Microsoft Entra, use your tenant's URL with its tenant ID: the shared `common` and `organizations` URLs are refused. */
+  keysUrl?: string | undefined;
+  /** Audience (`aud`) that tokens must carry: the project, client or API ID the login provider issues them for. When unset, the audience is not checked, and any token from the issuer is accepted. It is required when every app that uses the login provider shares the issuer, as with Google, Apple and Microsoft personal accounts. Otherwise, send an empty string to stop checking it. */
+  audience?: string | undefined;
+  /** Issuer (`iss`) that tokens must carry. It can't be cleared. */
+  issuer?: string | undefined;
+  /** Path of the token claim that names the Postgres role, such as `.role` or `.app."role"`. A token runs as the role its claim names, or as `authenticated` without the claim; a request without a token runs as `anonymous`. */
+  roleClaim?: string | undefined;
+}
+export interface PatchPostgresJwtProviderRequest {
+  /** ID of the organization that owns the Postgres service. */
+  organizationId: string;
+  /** ID of the Postgres service. */
+  postgresId: string;
+  /** ID of the JWT authentication provider. */
+  jwtProviderId: string;
+  /** Expected `aud` claim of the tokens. Printable ASCII without whitespace, at most 255 characters. Use the Postgres service ID unless the identity provider cannot issue tokens with a custom audience. */
+  audience?: string | undefined;
+  /** Public `https://` URL of the JSON Web Key Set used to verify token signatures, at most 2048 characters. The key set must contain an RS256, ES256 or ES384 signing key; it is fetched and validated when the provider is created or the URL is changed. */
+  jwksUrl?: string | undefined;
+  subjects?: PostgresJwtProviderSubjects | null | undefined;
 }
 /** Full replacement of the approved VPC endpoints: endpoints not listed are no longer allowed to connect. Each endpoint ID must be unique. */
 export type PatchPostgresPrivateEndpointRequestAllowedVpcEndpointsList =
@@ -422,6 +522,44 @@ export interface PostgresBlockingQuery {
 /** List of results. */
 export type PostgresBlockingQueriesGetListResponseBodyList = Array<PostgresBlockingQuery>;
 export type PostgresBlockingQueriesGetListResponse = PostgresBlockingQueriesGetListResponseBodyList;
+export interface PostgresJwtProviderGetListRequest {
+  /** ID of the organization that owns the Postgres service. */
+  organizationId: string;
+  /** ID of the Postgres service. */
+  postgresId: string;
+}
+/** List of results. */
+export type PostgresJwtProviderGetListResponseBodyList = Array<PostgresJwtProvider>;
+export type PostgresJwtProviderGetListResponse = PostgresJwtProviderGetListResponseBodyList;
+export interface PostPostgresDataApiRequest {
+  /** ID of the organization that owns the Postgres service. */
+  organizationId: string;
+  /** ID of the Postgres service. */
+  postgresId: string;
+  /** Database to serve. Its name must start with a letter or underscore and contain only letters, numbers and underscores. It can't be `ubi_admin` or a template database. */
+  database: string;
+  /** HTTPS URL of the login provider's public keys (JWKS), on port 443 and without credentials or a fragment. For Microsoft Entra, use your tenant's URL with its tenant ID: the shared `common` and `organizations` URLs are refused. */
+  keysUrl: string;
+  /** Audience (`aud`) that tokens must carry: the project, client or API ID the login provider issues them for. When unset, the audience is not checked, and any token from the issuer is accepted. It is required when every app that uses the login provider shares the issuer, as with Google, Apple and Microsoft personal accounts. */
+  audience?: string | undefined;
+  /** Issuer (`iss`) that tokens must carry. */
+  issuer: string;
+  /** Path of the token claim that names the Postgres role, such as `.role` or `.app."role"`. A token runs as the role its claim names, or as `authenticated` without the claim; a request without a token runs as `anonymous`. Defaults to `.role`. */
+  roleClaim?: string | undefined;
+}
+export interface PostPostgresJwtProviderRequest {
+  /** ID of the organization that owns the Postgres service. */
+  organizationId: string;
+  /** ID of the Postgres service. */
+  postgresId: string;
+  /** Expected `iss` claim of the tokens, matched exactly, including any trailing slash. Printable ASCII without whitespace, at most 255 characters. Cannot be changed after creation. An issuer can have several providers, one per audience. */
+  issuer: string;
+  /** Expected `aud` claim of the tokens. Printable ASCII without whitespace, at most 255 characters. Use the Postgres service ID unless the identity provider cannot issue tokens with a custom audience. */
+  audience: string;
+  /** Public `https://` URL of the JSON Web Key Set used to verify token signatures, at most 2048 characters. The key set must contain an RS256, ES256 or ES384 signing key; it is fetched and validated when the provider is created or the URL is changed. */
+  jwksUrl: string;
+  subjects?: PostgresJwtProviderSubjects | undefined;
+}
 /** AWS region IDs, other than the service region, from which VPC endpoints can connect, such as `us-west-2`. The service region is always supported and must not be listed. Requires cross-region private endpoints to be enabled for the organization. */
 export type PostPostgresPrivateEndpointRequestSupportedRegionsList = Array<string>;
 export interface PostPostgresPrivateEndpointRequest {
@@ -440,14 +578,50 @@ export const createPostgresService: API.OperationMethod<
   CreatePostgresServiceError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6, __c0, 6) as any as S.Schema<CreatePostgresServiceRequest>,
-  output: __S(7, __c0, 7) as any as S.Schema<PostgresService>,
+  input: __S(5, __c0, 5) as any as S.Schema<CreatePostgresServiceRequest>,
+  output: __S(6, __c0, 6) as any as S.Schema<PostgresService>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreatePostgresService",
+}));
+
+export type DeletePostgresDataApiError = ClickHouseCloudOpError;
+/** Turn off the PostgreSQL Data API **Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Turns off the Data API of a Postgres service. Apps calling its URL stop working. The roles, `auth` schema helpers and grants stay in the database. The Data API is available only for organizations with the feature enabled. */
+export const deletePostgresDataApi: API.OperationMethod<
+  DeletePostgresDataApiRequest,
+  DeletePostgresDataApiResponse,
+  DeletePostgresDataApiError,
+  ClickHouseCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c2, 0) as any as S.Schema<DeletePostgresDataApiRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<DeletePostgresDataApiResponse>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
+  protocol: ClickHouseCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeletePostgresDataApi",
+}));
+
+export type DeletePostgresJwtProviderError = ClickHouseCloudOpError;
+/** Delete a PostgreSQL JWT provider **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Removes a JWT authentication provider from a Postgres service. Tokens from the provider are no longer accepted. Returns 400 when the service is a read replica or is managed by the Vercel integration. */
+export const deletePostgresJwtProvider: API.OperationMethod<
+  DeletePostgresJwtProviderRequest,
+  DeletePostgresJwtProviderResponse,
+  DeletePostgresJwtProviderError,
+  ClickHouseCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(72, __c9, 0) as any as S.Schema<DeletePostgresJwtProviderRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<DeletePostgresJwtProviderResponse>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
+  protocol: ClickHouseCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeletePostgresJwtProvider",
 }));
 
 export type DeletePostgresPrivateEndpointError = ClickHouseCloudOpError;
@@ -458,14 +632,50 @@ export const deletePostgresPrivateEndpoint: API.OperationMethod<
   DeletePostgresPrivateEndpointError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<DeletePostgresPrivateEndpointRequest>,
-  output: __S(9, __c1, 1) as any as S.Schema<DeletePostgresPrivateEndpointResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<DeletePostgresPrivateEndpointRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<DeletePostgresPrivateEndpointResponse>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletePostgresPrivateEndpoint",
+}));
+
+export type GetPostgresDataApiError = ClickHouseCloudOpError;
+/** Get the PostgreSQL Data API **Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns the Data API of a Postgres service, or 404 if it is off. The Data API is available only for organizations with the feature enabled. */
+export const getPostgresDataApi: API.OperationMethod<
+  GetPostgresDataApiRequest,
+  PostgresDataApi,
+  GetPostgresDataApiError,
+  ClickHouseCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(88, __c11, 0) as any as S.Schema<GetPostgresDataApiRequest>,
+  output: __S(96, __c12, 0) as any as S.Schema<PostgresDataApi>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
+  protocol: ClickHouseCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPostgresDataApi",
+}));
+
+export type GetPostgresJwtProviderError = ClickHouseCloudOpError;
+/** Get a PostgreSQL JWT provider **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Returns one JWT authentication provider of a Postgres service. */
+export const getPostgresJwtProvider: API.OperationMethod<
+  GetPostgresJwtProviderRequest,
+  PostgresJwtProvider,
+  GetPostgresJwtProviderError,
+  ClickHouseCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(104, __c13, 0) as any as S.Schema<GetPostgresJwtProviderRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<PostgresJwtProvider>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
+  protocol: ClickHouseCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPostgresJwtProvider",
 }));
 
 export type GetPostgresPrivateEndpointError = ClickHouseCloudOpError;
@@ -476,14 +686,50 @@ export const getPostgresPrivateEndpoint: API.OperationMethod<
   GetPostgresPrivateEndpointError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<GetPostgresPrivateEndpointRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<PostgresPrivateEndpoint>,
+  input: __S(120, __c15, 0) as any as S.Schema<GetPostgresPrivateEndpointRequest>,
+  output: __S(140, __c17, 4) as any as S.Schema<PostgresPrivateEndpoint>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPostgresPrivateEndpoint",
+}));
+
+export type PatchPostgresDataApiError = ClickHouseCloudOpError;
+/** Update the PostgreSQL Data API **Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Changes the login provider of a Postgres service's Data API. At least one field is required; fields not sent keep their value. It returns at once, and `state` is `provisioning` until the new provider takes effect. The Data API is available only for organizations with the feature enabled. */
+export const patchPostgresDataApi: API.OperationMethod<
+  PatchPostgresDataApiRequest,
+  PostgresDataApi,
+  PatchPostgresDataApiError,
+  ClickHouseCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(144, __c18, 0) as any as S.Schema<PatchPostgresDataApiRequest>,
+  output: __S(96, __c12, 0) as any as S.Schema<PostgresDataApi>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
+  protocol: ClickHouseCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PatchPostgresDataApi",
+}));
+
+export type PatchPostgresJwtProviderError = ClickHouseCloudOpError;
+/** Update a PostgreSQL JWT provider **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Changes the audience, JWKS URL or subject map of a JWT authentication provider. At least one field is required; a field left out is unchanged. `subjects` replaces the whole map, and `null` removes it. The change can take a moment to take effect. Returns 400 when a field value is invalid, the JWKS URL is unreachable or serves no supported signing key, the service is a read replica, or the service is managed by the Vercel integration. */
+export const patchPostgresJwtProvider: API.OperationMethod<
+  PatchPostgresJwtProviderRequest,
+  PostgresJwtProvider,
+  PatchPostgresJwtProviderError,
+  ClickHouseCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(152, __c19, 0) as any as S.Schema<PatchPostgresJwtProviderRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<PostgresJwtProvider>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
+  protocol: ClickHouseCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PatchPostgresJwtProvider",
 }));
 
 export type PatchPostgresPrivateEndpointError = ClickHouseCloudOpError;
@@ -494,8 +740,8 @@ export const patchPostgresPrivateEndpoint: API.OperationMethod<
   PatchPostgresPrivateEndpointError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<PatchPostgresPrivateEndpointRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<PostgresPrivateEndpoint>,
+  input: __S(160, __c20, 0) as any as S.Schema<PatchPostgresPrivateEndpointRequest>,
+  output: __S(140, __c17, 4) as any as S.Schema<PostgresPrivateEndpoint>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -512,14 +758,68 @@ export const postgresBlockingQueriesGetList: API.OperationMethod<
   PostgresBlockingQueriesGetListError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<PostgresBlockingQueriesGetListRequest>,
-  output: __S(52, __c6, 4) as any as S.Schema<PostgresBlockingQueriesGetListResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<PostgresBlockingQueriesGetListRequest>,
+  output: __S(36, __c4, 4) as any as S.Schema<PostgresBlockingQueriesGetListResponse>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PostgresBlockingQueriesGetList",
+}));
+
+export type PostgresJwtProviderGetListError = ClickHouseCloudOpError;
+/** List PostgreSQL JWT providers **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Returns the JWT authentication providers of a Postgres service. Members of the `chpg_jwt` database role log in with a JWT from a provider instead of a password. With no `subjects`, the token subject must be the role name. A read replica uses the providers of its parent service and rejects changes. */
+export const postgresJwtProviderGetList: API.OperationMethod<
+  PostgresJwtProviderGetListRequest,
+  PostgresJwtProviderGetListResponse,
+  PostgresJwtProviderGetListError,
+  ClickHouseCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(40, __c5, 0) as any as S.Schema<PostgresJwtProviderGetListRequest>,
+  output: __S(42, __c5, 2) as any as S.Schema<PostgresJwtProviderGetListResponse>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
+  protocol: ClickHouseCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PostgresJwtProviderGetList",
+}));
+
+export type PostPostgresDataApiError = ClickHouseCloudOpError;
+/** Turn on the PostgreSQL Data API **Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Turns on the Data API for one database of a Postgres service, signed in through the given login provider. It returns at once with state `provisioning`. It creates the `authenticator`, `authenticated`, `anonymous` and `anon` roles if they don't exist, and the `auth` schema helpers in the database; they stay after the Data API is turned off. Returns 409, with the reason in its message, if something in the database stops it from turning on. Refused for read replicas and while it is on for another database. The Data API is available only for organizations with the feature enabled. */
+export const postPostgresDataApi: API.OperationMethod<
+  PostPostgresDataApiRequest,
+  PostgresDataApi,
+  PostPostgresDataApiError,
+  ClickHouseCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(48, __c6, 0) as any as S.Schema<PostPostgresDataApiRequest>,
+  output: __S(96, __c12, 0) as any as S.Schema<PostgresDataApi>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
+  protocol: ClickHouseCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PostPostgresDataApi",
+}));
+
+export type PostPostgresJwtProviderError = ClickHouseCloudOpError;
+/** Create a PostgreSQL JWT provider **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Adds a JWT authentication provider to a Postgres service. Members of the `chpg_jwt` database role log in with a JWT from a provider instead of a password. With no `subjects`, the token subject must be the role name. A service has at most 5 providers. The change can take a moment to take effect. Returns 400 when a field value is invalid, the JWKS URL is unreachable or serves no supported signing key, the service is a read replica, or the service is managed by the Vercel integration. A 400 is also returned when the service already has 5 providers. */
+export const postPostgresJwtProvider: API.OperationMethod<
+  PostPostgresJwtProviderRequest,
+  PostgresJwtProvider,
+  PostPostgresJwtProviderError,
+  ClickHouseCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(56, __c7, 0) as any as S.Schema<PostPostgresJwtProviderRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<PostgresJwtProvider>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
+  protocol: ClickHouseCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PostPostgresJwtProvider",
 }));
 
 export type PostPostgresPrivateEndpointError = ClickHouseCloudOpError;
@@ -530,8 +830,8 @@ export const postPostgresPrivateEndpoint: API.OperationMethod<
   PostPostgresPrivateEndpointError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<PostPostgresPrivateEndpointRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<PostgresPrivateEndpoint>,
+  input: __S(64, __c8, 0) as any as S.Schema<PostPostgresPrivateEndpointRequest>,
+  output: __S(140, __c17, 4) as any as S.Schema<PostgresPrivateEndpoint>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -633,8 +933,6 @@ function __c0(j: number): any {
         }),
       ).annotate({ identifier: "PgConfig" });
     case 5:
-      return S.Record(S.String, S.String);
-    case 6:
       return S.suspend(() =>
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
@@ -648,12 +946,12 @@ function __c0(j: number): any {
           tags: S.optional(__S(1, __c0, 1)),
           ipAccessList: S.optional(__S(3, __c0, 3)),
           pgConfig: S.optional(__S(4, __c0, 4)),
-          pgBouncerConfig: S.optional(__S(5, __c0, 5)),
+          pgBouncerConfig: S.optional(__S(8, __c1, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/organizations/{organizationId}/postgres", code: 200 }),
         ),
       ).annotate({ identifier: "CreatePostgresServiceRequest" });
-    case 7:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
@@ -683,25 +981,7 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          postgresId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/v1/organizations/{organizationId}/postgres/{postgresId}/privateEndpoint",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeletePostgresPrivateEndpointRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          status: S.optional(S.Number),
-          requestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeletePostgresPrivateEndpointResponse" });
+      return S.Record(S.String, S.String);
   }
 }
 function __c2(j: number): any {
@@ -713,77 +993,26 @@ function __c2(j: number): any {
           postgresId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
-            method: "GET",
-            uri: "/v1/organizations/{organizationId}/postgres/{postgresId}/privateEndpoint",
+            method: "DELETE",
+            uri: "/v1/organizations/{organizationId}/postgres/{postgresId}/dataApi",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "GetPostgresPrivateEndpointRequest" });
+      ).annotate({ identifier: "DeletePostgresDataApiRequest" });
   }
 }
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          status: S.optional(S.Number),
+          requestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeletePostgresDataApiResponse" });
   }
 }
 function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          port: S.Number,
-          targetPort: S.Number,
-        }),
-      ).annotate({ identifier: "PostgresPrivateEndpointPort" });
-    case 1:
-      return S.Array(__S(32, __c4, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          vpcEndpointId: S.String,
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PostgresPrivateEndpointVpcEndpoint" });
-    case 3:
-      return S.Array(__S(34, __c4, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          state: S.String,
-          endpointServiceName: S.optional(S.String),
-          endpointServiceId: S.optional(S.String),
-          privateHostname: S.optional(S.String),
-          privateDnsName: S.optional(S.String),
-          privateDnsVerificationState: S.optional(S.String),
-          ipAddressType: S.String,
-          ports: __S(33, __c4, 1),
-          supportedRegions: __S(24, __c3, 0),
-          allowedVpcEndpoints: __S(35, __c4, 3),
-        }),
-      ).annotate({ identifier: "PostgresPrivateEndpoint" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          postgresId: S.String.pipe(T.Label()),
-          allowedVpcEndpoints: S.optional(__S(35, __c4, 3)),
-          supportedRegions: S.optional(__S(24, __c3, 0)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/v1/organizations/{organizationId}/postgres/{postgresId}/privateEndpoint",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "PatchPostgresPrivateEndpointRequest" });
-  }
-}
-function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -813,17 +1042,17 @@ function __c6(j: number): any {
           database: S.String,
           blockedQueryId: S.String,
           blockedQuery: S.String,
-          blockedUsers: __S(24, __c3, 0),
-          blockedApps: __S(24, __c3, 0),
-          blockedPids: __S(49, __c6, 1),
+          blockedUsers: __S(128, __c16, 0),
+          blockedApps: __S(128, __c16, 0),
+          blockedPids: __S(33, __c4, 1),
           lockType: S.String,
           blockedMode: S.String,
           blockingDatabase: S.String,
           blockingQueryId: S.String,
           blockingQuery: S.String,
-          blockingUsers: __S(24, __c3, 0),
-          blockingApps: __S(24, __c3, 0),
-          blockingPids: __S(49, __c6, 1),
+          blockingUsers: __S(128, __c16, 0),
+          blockingApps: __S(128, __c16, 0),
+          blockingPids: __S(33, __c4, 1),
           blockingPrepared: S.Boolean,
           blockingInternal: S.Boolean,
           latestBlockingState: S.String,
@@ -837,11 +1066,56 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "PostgresBlockingQuery" });
     case 3:
-      return S.Array(__S(50, __c6, 2));
+      return S.Array(__S(34, __c4, 2));
     case 4:
-      return S.suspend(() => __S(51, __c6, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(35, __c4, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "PostgresBlockingQueriesGetListResponse",
       });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          postgresId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/organizations/{organizationId}/postgres/{postgresId}/jwtProviders",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "PostgresJwtProviderGetListRequest" });
+    case 1:
+      return S.Array(__S(112, __c14, 0));
+    case 2:
+      return S.suspend(() => __S(41, __c5, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "PostgresJwtProviderGetListResponse",
+      });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          postgresId: S.String.pipe(T.Label()),
+          database: S.String,
+          keysUrl: S.String,
+          audience: S.optional(S.String),
+          issuer: S.String,
+          roleClaim: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/organizations/{organizationId}/postgres/{postgresId}/dataApi",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "PostPostgresDataApiRequest" });
   }
 }
 function __c7(j: number): any {
@@ -851,7 +1125,28 @@ function __c7(j: number): any {
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
           postgresId: S.String.pipe(T.Label()),
-          supportedRegions: S.optional(__S(24, __c3, 0)),
+          issuer: S.String,
+          audience: S.String,
+          jwksUrl: S.String,
+          subjects: S.optional(__S(8, __c1, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/organizations/{organizationId}/postgres/{postgresId}/jwtProviders",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "PostPostgresJwtProviderRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          postgresId: S.String.pipe(T.Label()),
+          supportedRegions: S.optional(__S(128, __c16, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -860,6 +1155,229 @@ function __c7(j: number): any {
           }),
         ),
       ).annotate({ identifier: "PostPostgresPrivateEndpointRequest" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          postgresId: S.String.pipe(T.Label()),
+          jwtProviderId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v1/organizations/{organizationId}/postgres/{postgresId}/jwtProviders/{jwtProviderId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeletePostgresJwtProviderRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          postgresId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v1/organizations/{organizationId}/postgres/{postgresId}/privateEndpoint",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeletePostgresPrivateEndpointRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          postgresId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/organizations/{organizationId}/postgres/{postgresId}/dataApi",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPostgresDataApiRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.String,
+          database: S.String,
+          url: S.String,
+          keysUrl: S.String,
+          issuer: S.String,
+          audience: S.optional(S.String),
+          roleClaim: S.String,
+          createdAt: S.String,
+        }),
+      ).annotate({ identifier: "PostgresDataApi" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          postgresId: S.String.pipe(T.Label()),
+          jwtProviderId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/organizations/{organizationId}/postgres/{postgresId}/jwtProviders/{jwtProviderId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPostgresJwtProviderRequest" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          issuer: S.String,
+          audience: S.String,
+          jwksUrl: S.String,
+          subjects: S.optional(__S(8, __c1, 0)),
+          createdAt: S.String,
+        }),
+      ).annotate({ identifier: "PostgresJwtProvider" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          postgresId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/organizations/{organizationId}/postgres/{postgresId}/privateEndpoint",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPostgresPrivateEndpointRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          port: S.Number,
+          targetPort: S.Number,
+        }),
+      ).annotate({ identifier: "PostgresPrivateEndpointPort" });
+    case 1:
+      return S.Array(__S(136, __c17, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          vpcEndpointId: S.String,
+          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PostgresPrivateEndpointVpcEndpoint" });
+    case 3:
+      return S.Array(__S(138, __c17, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.String,
+          endpointServiceName: S.optional(S.String),
+          endpointServiceId: S.optional(S.String),
+          privateHostname: S.optional(S.String),
+          privateDnsName: S.optional(S.String),
+          privateDnsVerificationState: S.optional(S.String),
+          ipAddressType: S.String,
+          ports: __S(137, __c17, 1),
+          supportedRegions: __S(128, __c16, 0),
+          allowedVpcEndpoints: __S(139, __c17, 3),
+        }),
+      ).annotate({ identifier: "PostgresPrivateEndpoint" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          postgresId: S.String.pipe(T.Label()),
+          keysUrl: S.optional(S.String),
+          audience: S.optional(S.String),
+          issuer: S.optional(S.String),
+          roleClaim: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/v1/organizations/{organizationId}/postgres/{postgresId}/dataApi",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "PatchPostgresDataApiRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          postgresId: S.String.pipe(T.Label()),
+          jwtProviderId: S.String.pipe(T.Label()),
+          audience: S.optional(S.String),
+          jwksUrl: S.optional(S.String),
+          subjects: S.optional(S.NullOr(__S(8, __c1, 0))),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/v1/organizations/{organizationId}/postgres/{postgresId}/jwtProviders/{jwtProviderId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "PatchPostgresJwtProviderRequest" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          postgresId: S.String.pipe(T.Label()),
+          allowedVpcEndpoints: S.optional(__S(139, __c17, 3)),
+          supportedRegions: S.optional(__S(128, __c16, 0)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/v1/organizations/{organizationId}/postgres/{postgresId}/privateEndpoint",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "PatchPostgresPrivateEndpointRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -43,7 +43,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Message | ErrorMessage | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -59,7 +62,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Message | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -75,7 +81,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Message | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -91,7 +100,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Message | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CloneZoneRequest {
@@ -1724,8 +1736,12 @@ function __c11(j: number): any {
           updateFinished_lt_: S.optional(S.String.pipe(T.Query("updateFinished[lt]"))),
           updateFinished_gte_: S.optional(S.String.pipe(T.Query("updateFinished[gte]"))),
           updateFinished_lte_: S.optional(S.String.pipe(T.Query("updateFinished[lte]"))),
-          labelKey_eq_: S.optional(__S(168, __c21, 0).pipe(T.Query("labelKey[eq]"))),
-          labelValue_eq_: S.optional(__S(168, __c21, 0).pipe(T.Query("labelValue[eq]"))),
+          labelKey_eq_: S.optional(
+            __S(168, __c21, 0).pipe(T.Query("labelKey[eq]"), T.CommaDelimited()),
+          ),
+          labelValue_eq_: S.optional(
+            __S(168, __c21, 0).pipe(T.Query("labelValue[eq]"), T.CommaDelimited()),
+          ),
           orderBy_dnsName_: S.optional(S.String.pipe(T.Query("orderBy[dnsName]"))),
           orderBy_name_: S.optional(S.String.pipe(T.Query("orderBy[name]"))),
           orderBy_recordCount_: S.optional(S.String.pipe(T.Query("orderBy[recordCount]"))),

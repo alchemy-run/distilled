@@ -29,12 +29,12 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type ResourcePresetType = "TYPE_UNSPECIFIED" | "MASTER" | "SEGMENT";
+export type ResourcePresetType = "TYPE_UNSPECIFIED" | "MASTER" | "SEGMENT" | (string & {});
 export interface GetResourcePresetRequest {
   /** ID of the resource preset to return. To get the resource preset ID, use a [ResourcePresetService.List] request. */
   resourcePresetId: string;
   /** Required. ResourcePreset type - master or segment. */
-  type?: ResourcePresetType | (string & {}) | undefined;
+  type?: ResourcePresetType | undefined;
 }
 export type StringList = Array<string>;
 export interface GetResourcePresetResponse {
@@ -61,7 +61,7 @@ export interface ListResourcePresetsRequest {
   /** Page token. To get the next page of results, set [page_token] to the [ListResourcePresetsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
   /** Required. ResourcePreset type - master or segment. */
-  type?: ResourcePresetType | (string & {}) | undefined;
+  type?: ResourcePresetType | undefined;
 }
 /** A preset of resources for hardware configuration of Greenplum® hosts. */
 export interface ResourcePreset {

@@ -855,9 +855,9 @@ export interface ApiKey {
   /** A name for the key describing its usage. */
   name?: string | undefined;
   /** The value of the key that is used for authentication purposes. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** A connection string that can be used by supporting clients for authentication. */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
   /** The last time any of the key's properties were modified. */
   lastModified?: string | undefined;
   /** Whether this key can only be used for read operations. */

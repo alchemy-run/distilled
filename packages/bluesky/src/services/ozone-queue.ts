@@ -33,7 +33,12 @@ export class ConflictingQueue
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "ConflictingQueue" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `InvalidAssignment`. The specified queue does not exist or is not enabled. */
 export class InvalidAssignment
@@ -44,7 +49,12 @@ export class InvalidAssignment
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "InvalidAssignment" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `InvalidRecommendedPolicies`. One or more recommended policy keys do not exist in the configured policy list */
 export class InvalidRecommendedPolicies
@@ -55,7 +65,12 @@ export class InvalidRecommendedPolicies
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "InvalidRecommendedPolicies" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `OutOfRange`. The request is invalid, such as missing required fields or invalid field values. */
 export class OutOfRange
@@ -66,7 +81,12 @@ export class OutOfRange
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "OutOfRange" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AssignModeratorRequest {
   /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */

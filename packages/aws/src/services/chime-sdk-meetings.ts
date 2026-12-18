@@ -221,7 +221,7 @@ export class UnprocessableEntityException
     /*@__PURE__*/ T.HttpError(422),
   ).pipe(C.withBadRequestError) {}
 export type GuidString = string;
-export type ExternalUserId = string | redacted.Redacted<string>;
+export type ExternalUserId = redacted.Redacted<string>;
 export type MediaCapabilities = "SendReceive" | "Send" | "Receive" | "None" | (string & {});
 export interface AttendeeCapabilities {
   Audio: MediaCapabilities;
@@ -229,7 +229,7 @@ export interface AttendeeCapabilities {
   Content: MediaCapabilities;
 }
 export interface CreateAttendeeRequestItem {
-  ExternalUserId: string | redacted.Redacted<string>;
+  ExternalUserId: redacted.Redacted<string>;
   Capabilities?: AttendeeCapabilities | undefined;
 }
 export type CreateAttendeeRequestItemList = CreateAttendeeRequestItem[];
@@ -237,16 +237,16 @@ export interface BatchCreateAttendeeRequest {
   MeetingId: string;
   Attendees: CreateAttendeeRequestItem[];
 }
-export type JoinTokenString = string | redacted.Redacted<string>;
+export type JoinTokenString = redacted.Redacted<string>;
 export interface Attendee {
-  ExternalUserId?: string | redacted.Redacted<string> | undefined;
+  ExternalUserId?: redacted.Redacted<string> | undefined;
   AttendeeId?: string | undefined;
-  JoinToken?: string | redacted.Redacted<string> | undefined;
+  JoinToken?: redacted.Redacted<string> | undefined;
   Capabilities?: AttendeeCapabilities | undefined;
 }
 export type AttendeeList = Attendee[];
 export interface CreateAttendeeError_ {
-  ExternalUserId?: string | redacted.Redacted<string> | undefined;
+  ExternalUserId?: redacted.Redacted<string> | undefined;
   ErrorCode?: string | undefined;
   ErrorMessage?: string | undefined;
 }
@@ -267,20 +267,20 @@ export interface BatchUpdateAttendeeCapabilitiesExceptRequest {
 export interface BatchUpdateAttendeeCapabilitiesExceptResponse {}
 export interface CreateAttendeeRequest {
   MeetingId: string;
-  ExternalUserId: string | redacted.Redacted<string>;
+  ExternalUserId: redacted.Redacted<string>;
   Capabilities?: AttendeeCapabilities | undefined;
 }
 export interface CreateAttendeeResponse {
   Attendee?: Attendee | undefined;
 }
-export type ClientRequestToken = string | redacted.Redacted<string>;
+export type ClientRequestToken = redacted.Redacted<string>;
 export type MediaRegion = string;
-export type ExternalMeetingId = string | redacted.Redacted<string>;
-export type Arn = string | redacted.Redacted<string>;
+export type ExternalMeetingId = redacted.Redacted<string>;
+export type Arn = redacted.Redacted<string>;
 export interface NotificationsConfiguration {
-  LambdaFunctionArn?: string | redacted.Redacted<string> | undefined;
-  SnsTopicArn?: string | redacted.Redacted<string> | undefined;
-  SqsQueueArn?: string | redacted.Redacted<string> | undefined;
+  LambdaFunctionArn?: redacted.Redacted<string> | undefined;
+  SnsTopicArn?: redacted.Redacted<string> | undefined;
+  SqsQueueArn?: redacted.Redacted<string> | undefined;
 }
 export type MeetingFeatureStatus = "AVAILABLE" | "UNAVAILABLE" | (string & {});
 export interface AudioFeatures {
@@ -316,10 +316,10 @@ export interface Tag {
 export type TagList = Tag[];
 export type MediaPlacementNetworkType = "Ipv4Only" | "DualStack" | (string & {});
 export interface CreateMeetingRequest {
-  ClientRequestToken?: string | redacted.Redacted<string> | undefined;
+  ClientRequestToken?: redacted.Redacted<string> | undefined;
   MediaRegion: string;
-  MeetingHostId?: string | redacted.Redacted<string> | undefined;
-  ExternalMeetingId: string | redacted.Redacted<string>;
+  MeetingHostId?: redacted.Redacted<string> | undefined;
+  ExternalMeetingId: redacted.Redacted<string>;
   NotificationsConfiguration?: NotificationsConfiguration | undefined;
   MeetingFeatures?: MeetingFeaturesConfiguration | undefined;
   PrimaryMeetingId?: string | undefined;
@@ -340,8 +340,8 @@ export interface MediaPlacement {
 export type AmazonResourceName = string;
 export interface Meeting {
   MeetingId?: string | undefined;
-  MeetingHostId?: string | redacted.Redacted<string> | undefined;
-  ExternalMeetingId?: string | redacted.Redacted<string> | undefined;
+  MeetingHostId?: redacted.Redacted<string> | undefined;
+  ExternalMeetingId?: redacted.Redacted<string> | undefined;
   MediaRegion?: string | undefined;
   MediaPlacement?: MediaPlacement | undefined;
   MeetingFeatures?: MeetingFeaturesConfiguration | undefined;
@@ -354,10 +354,10 @@ export interface CreateMeetingResponse {
 }
 export type CreateMeetingWithAttendeesRequestItemList = CreateAttendeeRequestItem[];
 export interface CreateMeetingWithAttendeesRequest {
-  ClientRequestToken?: string | redacted.Redacted<string> | undefined;
+  ClientRequestToken?: redacted.Redacted<string> | undefined;
   MediaRegion: string;
-  MeetingHostId?: string | redacted.Redacted<string> | undefined;
-  ExternalMeetingId: string | redacted.Redacted<string>;
+  MeetingHostId?: redacted.Redacted<string> | undefined;
+  ExternalMeetingId: redacted.Redacted<string>;
   MeetingFeatures?: MeetingFeaturesConfiguration | undefined;
   NotificationsConfiguration?: NotificationsConfiguration | undefined;
   Attendees: CreateAttendeeRequestItem[];

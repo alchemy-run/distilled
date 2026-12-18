@@ -1,0 +1,20 @@
+{
+  "description": "Align workers#ScriptsDelete with distilled cloudflare/workers deleteScript",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#DeleteLegacyScript/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers#WorkerNotFound"
+        },
+        {
+          "target": "com.cloudflare.workers#QueueConsumerConflict"
+        },
+        {
+          "target": "com.cloudflare.workers#ServiceBindingConflict"
+        }
+      ]
+    }
+  ]
+}

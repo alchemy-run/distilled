@@ -26,4 +26,5 @@ export * as spaces from "./spaces.ts";
 export * as sqlConsole from "./sql_console.ts";
 export * as tokens from "./tokens.ts";
 export * as users from "./users.ts";
+export * as vps from "./vps.ts";
 export * as webhooks from "./webhooks.ts";

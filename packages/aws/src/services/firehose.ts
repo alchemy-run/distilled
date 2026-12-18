@@ -344,8 +344,8 @@ export interface CopyCommand {
   DataTableColumns?: string | undefined;
   CopyOptions?: string | undefined;
 }
-export type Username = string | redacted.Redacted<string>;
-export type Password = string | redacted.Redacted<string>;
+export type Username = redacted.Redacted<string>;
+export type Password = redacted.Redacted<string>;
 export type RedshiftRetryDurationInSeconds = number;
 export interface RedshiftRetryOptions {
   DurationInSeconds?: number | undefined;
@@ -361,8 +361,8 @@ export interface RedshiftDestinationConfiguration {
   RoleARN: string;
   ClusterJDBCURL: string;
   CopyCommand: CopyCommand;
-  Username?: string | redacted.Redacted<string> | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Username?: redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   RetryOptions?: RedshiftRetryOptions | undefined;
   S3Configuration: S3DestinationConfiguration;
   ProcessingConfiguration?: ProcessingConfiguration | undefined;
@@ -479,7 +479,7 @@ export interface SplunkBufferingHints {
 export interface SplunkDestinationConfiguration {
   HECEndpoint: string;
   HECEndpointType: HECEndpointType;
-  HECToken?: string | redacted.Redacted<string> | undefined;
+  HECToken?: redacted.Redacted<string> | undefined;
   HECAcknowledgmentTimeoutInSeconds?: number | undefined;
   RetryOptions?: SplunkRetryOptions | undefined;
   S3BackupMode?: SplunkS3BackupMode | undefined;
@@ -489,13 +489,13 @@ export interface SplunkDestinationConfiguration {
   BufferingHints?: SplunkBufferingHints | undefined;
   SecretsManagerConfiguration?: SecretsManagerConfiguration | undefined;
 }
-export type HttpEndpointUrl = string | redacted.Redacted<string>;
+export type HttpEndpointUrl = redacted.Redacted<string>;
 export type HttpEndpointName = string;
-export type HttpEndpointAccessKey = string | redacted.Redacted<string>;
+export type HttpEndpointAccessKey = redacted.Redacted<string>;
 export interface HttpEndpointConfiguration {
-  Url: string | redacted.Redacted<string>;
+  Url: redacted.Redacted<string>;
   Name?: string | undefined;
-  AccessKey?: string | redacted.Redacted<string> | undefined;
+  AccessKey?: redacted.Redacted<string> | undefined;
 }
 export type HttpEndpointBufferingSizeInMBs = number;
 export type HttpEndpointBufferingIntervalInSeconds = number;
@@ -504,11 +504,11 @@ export interface HttpEndpointBufferingHints {
   IntervalInSeconds?: number | undefined;
 }
 export type ContentEncoding = "NONE" | "GZIP" | (string & {});
-export type HttpEndpointAttributeName = string | redacted.Redacted<string>;
-export type HttpEndpointAttributeValue = string | redacted.Redacted<string>;
+export type HttpEndpointAttributeName = redacted.Redacted<string>;
+export type HttpEndpointAttributeValue = redacted.Redacted<string>;
 export interface HttpEndpointCommonAttribute {
-  AttributeName: string | redacted.Redacted<string>;
-  AttributeValue: string | redacted.Redacted<string>;
+  AttributeName: redacted.Redacted<string>;
+  AttributeValue: redacted.Redacted<string>;
 }
 export type HttpEndpointCommonAttributesList = HttpEndpointCommonAttribute[];
 export interface HttpEndpointRequestConfiguration {
@@ -581,28 +581,28 @@ export interface MSKSourceConfiguration {
   AuthenticationConfiguration: AuthenticationConfiguration;
   ReadFromTimestamp?: Date | undefined;
 }
-export type SnowflakeAccountUrl = string | redacted.Redacted<string>;
-export type SnowflakePrivateKey = string | redacted.Redacted<string>;
-export type SnowflakeKeyPassphrase = string | redacted.Redacted<string>;
-export type SnowflakeUser = string | redacted.Redacted<string>;
-export type SnowflakeDatabase = string | redacted.Redacted<string>;
-export type SnowflakeSchema = string | redacted.Redacted<string>;
-export type SnowflakeTable = string | redacted.Redacted<string>;
-export type SnowflakeRole = string | redacted.Redacted<string>;
+export type SnowflakeAccountUrl = redacted.Redacted<string>;
+export type SnowflakePrivateKey = redacted.Redacted<string>;
+export type SnowflakeKeyPassphrase = redacted.Redacted<string>;
+export type SnowflakeUser = redacted.Redacted<string>;
+export type SnowflakeDatabase = redacted.Redacted<string>;
+export type SnowflakeSchema = redacted.Redacted<string>;
+export type SnowflakeTable = redacted.Redacted<string>;
+export type SnowflakeRole = redacted.Redacted<string>;
 export interface SnowflakeRoleConfiguration {
   Enabled?: boolean | undefined;
-  SnowflakeRole?: string | redacted.Redacted<string> | undefined;
+  SnowflakeRole?: redacted.Redacted<string> | undefined;
 }
 export type SnowflakeDataLoadingOption =
   | "JSON_MAPPING"
   | "VARIANT_CONTENT_MAPPING"
   | "VARIANT_CONTENT_AND_METADATA_MAPPING"
   | (string & {});
-export type SnowflakeMetaDataColumnName = string | redacted.Redacted<string>;
-export type SnowflakeContentColumnName = string | redacted.Redacted<string>;
-export type SnowflakePrivateLinkVpceId = string | redacted.Redacted<string>;
+export type SnowflakeMetaDataColumnName = redacted.Redacted<string>;
+export type SnowflakeContentColumnName = redacted.Redacted<string>;
+export type SnowflakePrivateLinkVpceId = redacted.Redacted<string>;
 export interface SnowflakeVpcConfiguration {
-  PrivateLinkVpceId: string | redacted.Redacted<string>;
+  PrivateLinkVpceId: redacted.Redacted<string>;
 }
 export type SnowflakeRetryDurationInSeconds = number;
 export interface SnowflakeRetryOptions {
@@ -616,17 +616,17 @@ export interface SnowflakeBufferingHints {
   IntervalInSeconds?: number | undefined;
 }
 export interface SnowflakeDestinationConfiguration {
-  AccountUrl: string | redacted.Redacted<string>;
-  PrivateKey?: string | redacted.Redacted<string> | undefined;
-  KeyPassphrase?: string | redacted.Redacted<string> | undefined;
-  User?: string | redacted.Redacted<string> | undefined;
-  Database: string | redacted.Redacted<string>;
-  Schema: string | redacted.Redacted<string>;
-  Table: string | redacted.Redacted<string>;
+  AccountUrl: redacted.Redacted<string>;
+  PrivateKey?: redacted.Redacted<string> | undefined;
+  KeyPassphrase?: redacted.Redacted<string> | undefined;
+  User?: redacted.Redacted<string> | undefined;
+  Database: redacted.Redacted<string>;
+  Schema: redacted.Redacted<string>;
+  Table: redacted.Redacted<string>;
   SnowflakeRoleConfiguration?: SnowflakeRoleConfiguration | undefined;
   DataLoadingOption?: SnowflakeDataLoadingOption | undefined;
-  MetaDataColumnName?: string | redacted.Redacted<string> | undefined;
-  ContentColumnName?: string | redacted.Redacted<string> | undefined;
+  MetaDataColumnName?: redacted.Redacted<string> | undefined;
+  ContentColumnName?: redacted.Redacted<string> | undefined;
   SnowflakeVpcConfiguration?: SnowflakeVpcConfiguration | undefined;
   CloudWatchLoggingOptions?: CloudWatchLoggingOptions | undefined;
   ProcessingConfiguration?: ProcessingConfiguration | undefined;
@@ -888,7 +888,7 @@ export interface RedshiftDestinationDescription {
   RoleARN: string;
   ClusterJDBCURL: string;
   CopyCommand: CopyCommand;
-  Username?: string | redacted.Redacted<string> | undefined;
+  Username?: redacted.Redacted<string> | undefined;
   RetryOptions?: RedshiftRetryOptions | undefined;
   S3DestinationDescription: S3DestinationDescription;
   ProcessingConfiguration?: ProcessingConfiguration | undefined;
@@ -938,7 +938,7 @@ export interface AmazonopensearchserviceDestinationDescription {
 export interface SplunkDestinationDescription {
   HECEndpoint?: string | undefined;
   HECEndpointType?: HECEndpointType | undefined;
-  HECToken?: string | redacted.Redacted<string> | undefined;
+  HECToken?: redacted.Redacted<string> | undefined;
   HECAcknowledgmentTimeoutInSeconds?: number | undefined;
   RetryOptions?: SplunkRetryOptions | undefined;
   S3BackupMode?: SplunkS3BackupMode | undefined;
@@ -949,7 +949,7 @@ export interface SplunkDestinationDescription {
   SecretsManagerConfiguration?: SecretsManagerConfiguration | undefined;
 }
 export interface HttpEndpointDescription {
-  Url?: string | redacted.Redacted<string> | undefined;
+  Url?: redacted.Redacted<string> | undefined;
   Name?: string | undefined;
 }
 export interface HttpEndpointDestinationDescription {
@@ -965,15 +965,15 @@ export interface HttpEndpointDestinationDescription {
   SecretsManagerConfiguration?: SecretsManagerConfiguration | undefined;
 }
 export interface SnowflakeDestinationDescription {
-  AccountUrl?: string | redacted.Redacted<string> | undefined;
-  User?: string | redacted.Redacted<string> | undefined;
-  Database?: string | redacted.Redacted<string> | undefined;
-  Schema?: string | redacted.Redacted<string> | undefined;
-  Table?: string | redacted.Redacted<string> | undefined;
+  AccountUrl?: redacted.Redacted<string> | undefined;
+  User?: redacted.Redacted<string> | undefined;
+  Database?: redacted.Redacted<string> | undefined;
+  Schema?: redacted.Redacted<string> | undefined;
+  Table?: redacted.Redacted<string> | undefined;
   SnowflakeRoleConfiguration?: SnowflakeRoleConfiguration | undefined;
   DataLoadingOption?: SnowflakeDataLoadingOption | undefined;
-  MetaDataColumnName?: string | redacted.Redacted<string> | undefined;
-  ContentColumnName?: string | redacted.Redacted<string> | undefined;
+  MetaDataColumnName?: redacted.Redacted<string> | undefined;
+  ContentColumnName?: redacted.Redacted<string> | undefined;
   SnowflakeVpcConfiguration?: SnowflakeVpcConfiguration | undefined;
   CloudWatchLoggingOptions?: CloudWatchLoggingOptions | undefined;
   ProcessingConfiguration?: ProcessingConfiguration | undefined;
@@ -1151,8 +1151,8 @@ export interface RedshiftDestinationUpdate {
   RoleARN?: string | undefined;
   ClusterJDBCURL?: string | undefined;
   CopyCommand?: CopyCommand | undefined;
-  Username?: string | redacted.Redacted<string> | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Username?: redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   RetryOptions?: RedshiftRetryOptions | undefined;
   S3Update?: S3DestinationUpdate | undefined;
   ProcessingConfiguration?: ProcessingConfiguration | undefined;
@@ -1192,7 +1192,7 @@ export interface AmazonopensearchserviceDestinationUpdate {
 export interface SplunkDestinationUpdate {
   HECEndpoint?: string | undefined;
   HECEndpointType?: HECEndpointType | undefined;
-  HECToken?: string | redacted.Redacted<string> | undefined;
+  HECToken?: redacted.Redacted<string> | undefined;
   HECAcknowledgmentTimeoutInSeconds?: number | undefined;
   RetryOptions?: SplunkRetryOptions | undefined;
   S3BackupMode?: SplunkS3BackupMode | undefined;
@@ -1225,17 +1225,17 @@ export interface AmazonOpenSearchServerlessDestinationUpdate {
   CloudWatchLoggingOptions?: CloudWatchLoggingOptions | undefined;
 }
 export interface SnowflakeDestinationUpdate {
-  AccountUrl?: string | redacted.Redacted<string> | undefined;
-  PrivateKey?: string | redacted.Redacted<string> | undefined;
-  KeyPassphrase?: string | redacted.Redacted<string> | undefined;
-  User?: string | redacted.Redacted<string> | undefined;
-  Database?: string | redacted.Redacted<string> | undefined;
-  Schema?: string | redacted.Redacted<string> | undefined;
-  Table?: string | redacted.Redacted<string> | undefined;
+  AccountUrl?: redacted.Redacted<string> | undefined;
+  PrivateKey?: redacted.Redacted<string> | undefined;
+  KeyPassphrase?: redacted.Redacted<string> | undefined;
+  User?: redacted.Redacted<string> | undefined;
+  Database?: redacted.Redacted<string> | undefined;
+  Schema?: redacted.Redacted<string> | undefined;
+  Table?: redacted.Redacted<string> | undefined;
   SnowflakeRoleConfiguration?: SnowflakeRoleConfiguration | undefined;
   DataLoadingOption?: SnowflakeDataLoadingOption | undefined;
-  MetaDataColumnName?: string | redacted.Redacted<string> | undefined;
-  ContentColumnName?: string | redacted.Redacted<string> | undefined;
+  MetaDataColumnName?: redacted.Redacted<string> | undefined;
+  ContentColumnName?: redacted.Redacted<string> | undefined;
   CloudWatchLoggingOptions?: CloudWatchLoggingOptions | undefined;
   ProcessingConfiguration?: ProcessingConfiguration | undefined;
   RoleARN?: string | undefined;

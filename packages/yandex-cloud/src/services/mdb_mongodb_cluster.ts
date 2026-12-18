@@ -30,7 +30,13 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type HostType = "TYPE_UNSPECIFIED" | "MONGOD" | "MONGOS" | "MONGOCFG" | "MONGOINFRA";
+export type HostType =
+  | "TYPE_UNSPECIFIED"
+  | "MONGOD"
+  | "MONGOS"
+  | "MONGOCFG"
+  | "MONGOINFRA"
+  | (string & {});
 export type StringMap = { [key: string]: string | undefined };
 export interface HostSpec {
   /** ID of the availability zone where the host resides. To get a list of available zones, use the [yandex.cloud.compute.v1.ZoneService.List] request. */
@@ -40,7 +46,7 @@ export interface HostSpec {
   /** Whether the host should get a public IP address on creation. After a host has been created, this setting cannot be changed. To remove an assigned public IP, or to assign a public IP to a host without one, recreate the host with [assign_public_ip] set as needed. Possible values: * false - don't assign a public IP to the host. * true - the host should have a public IP address. */
   assignPublicIp?: boolean | undefined;
   /** Type of the host to be deployed. */
-  type?: HostType | (string & {}) | undefined;
+  type?: HostType | undefined;
   /** Name of the shard that the host belongs to. */
   shardName?: string | undefined;
   /** Is host hidden in replSet */
@@ -144,7 +150,11 @@ export interface BackupClusterResponse {
   response?: unknown | undefined;
 }
 /** Deployment environment. */
-export type ClusterEnvironment = "ENVIRONMENT_UNSPECIFIED" | "PRODUCTION" | "PRESTABLE";
+export type ClusterEnvironment =
+  | "ENVIRONMENT_UNSPECIFIED"
+  | "PRODUCTION"
+  | "PRESTABLE"
+  | (string & {});
 export interface MongodConfig3_6StorageWiredTigerEngineConfig {
   /** The maximum size of the internal cache that WiredTiger will use for all data. */
   cacheSizeGb?: number | undefined;
@@ -153,13 +163,11 @@ export type MongodConfig3_6StorageWiredTigerCollectionConfigCompressor =
   | "COMPRESSOR_UNSPECIFIED"
   | "NONE"
   | "SNAPPY"
-  | "ZLIB";
+  | "ZLIB"
+  | (string & {});
 export interface MongodConfig3_6StorageWiredTigerCollectionConfig {
   /** Default type of compression to use for collection data. */
-  blockCompressor?:
-    | MongodConfig3_6StorageWiredTigerCollectionConfigCompressor
-    | (string & {})
-    | undefined;
+  blockCompressor?: MongodConfig3_6StorageWiredTigerCollectionConfigCompressor | undefined;
 }
 /** Configuration of WiredTiger storage engine. */
 export interface MongodConfig3_6StorageWiredTiger {
@@ -180,10 +188,15 @@ export interface MongodConfig3_6Storage {
   /** Configuration of the StoreDoc [journal](https://docs.mongodb.com/v3.6/reference/glossary/#term-journal). */
   journal?: MongodConfig3_6StorageJournal | undefined;
 }
-export type MongodConfig3_6OperationProfilingMode = "MODE_UNSPECIFIED" | "OFF" | "SLOW_OP" | "ALL";
+export type MongodConfig3_6OperationProfilingMode =
+  | "MODE_UNSPECIFIED"
+  | "OFF"
+  | "SLOW_OP"
+  | "ALL"
+  | (string & {});
 export interface MongodConfig3_6OperationProfiling {
   /** Mode which specifies operations that should be profiled. */
-  mode?: MongodConfig3_6OperationProfilingMode | (string & {}) | undefined;
+  mode?: MongodConfig3_6OperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. */
   slowOpThreshold?: string | undefined;
 }
@@ -239,10 +252,11 @@ export type MongoCfgConfig3_6OperationProfilingMode =
   | "MODE_UNSPECIFIED"
   | "OFF"
   | "SLOW_OP"
-  | "ALL";
+  | "ALL"
+  | (string & {});
 export interface MongoCfgConfig3_6OperationProfiling {
   /** Operation profiling level. For details, see [MongoDB documentation](https://docs.mongodb.com/v3.6/tutorial/manage-the-database-profiler/). */
-  mode?: MongoCfgConfig3_6OperationProfilingMode | (string & {}) | undefined;
+  mode?: MongoCfgConfig3_6OperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. For details see [MongoDB documentation](https://docs.mongodb.com/v3.6/reference/configuration-options/#operationProfiling.slowOpThresholdMs). */
   slowOpThreshold?: string | undefined;
 }
@@ -305,13 +319,11 @@ export type MongodConfig4_0StorageWiredTigerCollectionConfigCompressor =
   | "COMPRESSOR_UNSPECIFIED"
   | "NONE"
   | "SNAPPY"
-  | "ZLIB";
+  | "ZLIB"
+  | (string & {});
 export interface MongodConfig4_0StorageWiredTigerCollectionConfig {
   /** Default type of compression to use for collection data. */
-  blockCompressor?:
-    | MongodConfig4_0StorageWiredTigerCollectionConfigCompressor
-    | (string & {})
-    | undefined;
+  blockCompressor?: MongodConfig4_0StorageWiredTigerCollectionConfigCompressor | undefined;
 }
 /** Configuration of WiredTiger storage engine. */
 export interface MongodConfig4_0StorageWiredTiger {
@@ -330,10 +342,15 @@ export interface MongodConfig4_0Storage {
   /** Configuration of the StoreDoc [journal](https://docs.mongodb.com/v4.0/reference/glossary/#term-journal). */
   journal?: MongodConfig4_0StorageJournal | undefined;
 }
-export type MongodConfig4_0OperationProfilingMode = "MODE_UNSPECIFIED" | "OFF" | "SLOW_OP" | "ALL";
+export type MongodConfig4_0OperationProfilingMode =
+  | "MODE_UNSPECIFIED"
+  | "OFF"
+  | "SLOW_OP"
+  | "ALL"
+  | (string & {});
 export interface MongodConfig4_0OperationProfiling {
   /** Mode which specifies operations that should be profiled. */
-  mode?: MongodConfig4_0OperationProfilingMode | (string & {}) | undefined;
+  mode?: MongodConfig4_0OperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. */
   slowOpThreshold?: string | undefined;
 }
@@ -364,10 +381,11 @@ export type MongoCfgConfig4_0OperationProfilingMode =
   | "MODE_UNSPECIFIED"
   | "OFF"
   | "SLOW_OP"
-  | "ALL";
+  | "ALL"
+  | (string & {});
 export interface MongoCfgConfig4_0OperationProfiling {
   /** Mode which specifies operations that should be profiled. */
-  mode?: MongoCfgConfig4_0OperationProfilingMode | (string & {}) | undefined;
+  mode?: MongoCfgConfig4_0OperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. For details see [MongoDB documentation](https://docs.mongodb.com/v4.0/reference/configuration-options/#operationProfiling.slowOpThresholdMs). */
   slowOpThreshold?: string | undefined;
 }
@@ -434,13 +452,11 @@ export type MongodConfig4_2StorageWiredTigerCollectionConfigCompressor =
   | "NONE"
   | "SNAPPY"
   | "ZLIB"
-  | "ZSTD";
+  | "ZSTD"
+  | (string & {});
 export interface MongodConfig4_2StorageWiredTigerCollectionConfig {
   /** Default type of compression to use for collection data. */
-  blockCompressor?:
-    | MongodConfig4_2StorageWiredTigerCollectionConfigCompressor
-    | (string & {})
-    | undefined;
+  blockCompressor?: MongodConfig4_2StorageWiredTigerCollectionConfigCompressor | undefined;
 }
 export interface MongodConfig4_2StorageWiredTigerIndexConfig {
   /** Enables or disables [prefix compression](https://www.mongodb.com/docs/manual/reference/glossary/#std-term-prefix-compression) */
@@ -462,10 +478,15 @@ export interface MongodConfig4_2Storage {
   /** Configuration of the StoreDoc [journal](https://docs.mongodb.com/v4.2/reference/glossary/#term-journal). */
   journal?: MongodConfig4_0StorageJournal | undefined;
 }
-export type MongodConfig4_2OperationProfilingMode = "MODE_UNSPECIFIED" | "OFF" | "SLOW_OP" | "ALL";
+export type MongodConfig4_2OperationProfilingMode =
+  | "MODE_UNSPECIFIED"
+  | "OFF"
+  | "SLOW_OP"
+  | "ALL"
+  | (string & {});
 export interface MongodConfig4_2OperationProfiling {
   /** Mode which specifies operations that should be profiled. */
-  mode?: MongodConfig4_2OperationProfilingMode | (string & {}) | undefined;
+  mode?: MongodConfig4_2OperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. */
   slowOpThreshold?: string | undefined;
   /** The fraction of slow operations that should be profiled or logged. operationProfiling.slowOpSampleRate accepts values between 0 and 1, inclusive. */
@@ -476,10 +497,10 @@ export type MongodConfig4_2NetworkCompressionCompressor =
   | "SNAPPY"
   | "ZLIB"
   | "ZSTD"
-  | "DISABLED";
-export type MongodConfig4_2NetworkCompressionCompressorList = Array<
-  MongodConfig4_2NetworkCompressionCompressor | (string & {})
->;
+  | "DISABLED"
+  | (string & {});
+export type MongodConfig4_2NetworkCompressionCompressorList =
+  Array<MongodConfig4_2NetworkCompressionCompressor>;
 export interface MongodConfig4_2NetworkCompression {
   /** Specifies the default compressor(s) to use for communication between this mongod or mongos instance and: - other members of the deployment if the instance is part of a replica set or a sharded cluster - mongosh - drivers that support the OP_COMPRESSED message format. StoreDoc supports the following compressors: */
   compressors?: MongodConfig4_2NetworkCompressionCompressorList | undefined;
@@ -522,10 +543,11 @@ export type MongoCfgConfig4_2OperationProfilingMode =
   | "MODE_UNSPECIFIED"
   | "OFF"
   | "SLOW_OP"
-  | "ALL";
+  | "ALL"
+  | (string & {});
 export interface MongoCfgConfig4_2OperationProfiling {
   /** Mode which specifies operations that should be profiled. */
-  mode?: MongoCfgConfig4_2OperationProfilingMode | (string & {}) | undefined;
+  mode?: MongoCfgConfig4_2OperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. For details see [MongoDB documentation](https://docs.mongodb.com/v4.2/reference/configuration-options/#operationProfiling.slowOpThresholdMs). */
   slowOpThreshold?: string | undefined;
 }
@@ -551,10 +573,10 @@ export type MongosConfig4_2NetworkCompressionCompressor =
   | "SNAPPY"
   | "ZLIB"
   | "ZSTD"
-  | "DISABLED";
-export type MongosConfig4_2NetworkCompressionCompressorList = Array<
-  MongosConfig4_2NetworkCompressionCompressor | (string & {})
->;
+  | "DISABLED"
+  | (string & {});
+export type MongosConfig4_2NetworkCompressionCompressorList =
+  Array<MongosConfig4_2NetworkCompressionCompressor>;
 export interface MongosConfig4_2NetworkCompression {
   /** Specifies the default compressor(s) to use for communication between this mongod or mongos instance and: - other members of the deployment if the instance is part of a replica set or a sharded cluster - mongosh - drivers that support the OP_COMPRESSED message format. StoreDoc supports the following compressors: */
   compressors?: MongosConfig4_2NetworkCompressionCompressorList | undefined;
@@ -604,13 +626,11 @@ export type MongodConfig4_4StorageWiredTigerCollectionConfigCompressor =
   | "NONE"
   | "SNAPPY"
   | "ZLIB"
-  | "ZSTD";
+  | "ZSTD"
+  | (string & {});
 export interface MongodConfig4_4StorageWiredTigerCollectionConfig {
   /** Default type of compression to use for collection data. */
-  blockCompressor?:
-    | MongodConfig4_4StorageWiredTigerCollectionConfigCompressor
-    | (string & {})
-    | undefined;
+  blockCompressor?: MongodConfig4_4StorageWiredTigerCollectionConfigCompressor | undefined;
 }
 export type MongodConfig4_4StorageWiredTigerIndexConfig =
   MongodConfig4_2StorageWiredTigerIndexConfig;
@@ -630,10 +650,15 @@ export interface MongodConfig4_4Storage {
   /** Configuration of the StoreDoc [journal](https://docs.mongodb.com/v4.4/reference/glossary/#term-journal). */
   journal?: MongodConfig4_0StorageJournal | undefined;
 }
-export type MongodConfig4_4OperationProfilingMode = "MODE_UNSPECIFIED" | "OFF" | "SLOW_OP" | "ALL";
+export type MongodConfig4_4OperationProfilingMode =
+  | "MODE_UNSPECIFIED"
+  | "OFF"
+  | "SLOW_OP"
+  | "ALL"
+  | (string & {});
 export interface MongodConfig4_4OperationProfiling {
   /** Mode which specifies operations that should be profiled. */
-  mode?: MongodConfig4_4OperationProfilingMode | (string & {}) | undefined;
+  mode?: MongodConfig4_4OperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. */
   slowOpThreshold?: string | undefined;
   /** The fraction of slow operations that should be profiled or logged. operationProfiling.slowOpSampleRate accepts values between 0 and 1, inclusive. */
@@ -644,10 +669,10 @@ export type MongodConfig4_4NetworkCompressionCompressor =
   | "SNAPPY"
   | "ZLIB"
   | "ZSTD"
-  | "DISABLED";
-export type MongodConfig4_4NetworkCompressionCompressorList = Array<
-  MongodConfig4_4NetworkCompressionCompressor | (string & {})
->;
+  | "DISABLED"
+  | (string & {});
+export type MongodConfig4_4NetworkCompressionCompressorList =
+  Array<MongodConfig4_4NetworkCompressionCompressor>;
 export interface MongodConfig4_4NetworkCompression {
   /** Specifies the default compressor(s) to use for communication between this mongod or mongos instance and: - other members of the deployment if the instance is part of a replica set or a sharded cluster - mongosh - drivers that support the OP_COMPRESSED message format. StoreDoc supports the following compressors: */
   compressors?: MongodConfig4_4NetworkCompressionCompressorList | undefined;
@@ -687,10 +712,11 @@ export type MongoCfgConfig4_4OperationProfilingMode =
   | "MODE_UNSPECIFIED"
   | "OFF"
   | "SLOW_OP"
-  | "ALL";
+  | "ALL"
+  | (string & {});
 export interface MongoCfgConfig4_4OperationProfiling {
   /** Mode which specifies operations that should be profiled. */
-  mode?: MongoCfgConfig4_4OperationProfilingMode | (string & {}) | undefined;
+  mode?: MongoCfgConfig4_4OperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. For details see [MongoDB documentation](https://docs.mongodb.com/v4.4/reference/configuration-options/#operationProfiling.slowOpThresholdMs). */
   slowOpThreshold?: string | undefined;
 }
@@ -716,10 +742,10 @@ export type MongosConfig4_4NetworkCompressionCompressor =
   | "SNAPPY"
   | "ZLIB"
   | "ZSTD"
-  | "DISABLED";
-export type MongosConfig4_4NetworkCompressionCompressorList = Array<
-  MongosConfig4_4NetworkCompressionCompressor | (string & {})
->;
+  | "DISABLED"
+  | (string & {});
+export type MongosConfig4_4NetworkCompressionCompressorList =
+  Array<MongosConfig4_4NetworkCompressionCompressor>;
 export interface MongosConfig4_4NetworkCompression {
   /** Specifies the default compressor(s) to use for communication between this mongod or mongos instance and: - other members of the deployment if the instance is part of a replica set or a sharded cluster - mongosh - drivers that support the OP_COMPRESSED message format. StoreDoc supports the following compressors: */
   compressors?: MongosConfig4_4NetworkCompressionCompressorList | undefined;
@@ -769,13 +795,11 @@ export type MongodConfig5_0StorageWiredTigerCollectionConfigCompressor =
   | "NONE"
   | "SNAPPY"
   | "ZLIB"
-  | "ZSTD";
+  | "ZSTD"
+  | (string & {});
 export interface MongodConfig5_0StorageWiredTigerCollectionConfig {
   /** Default type of compression to use for collection data. */
-  blockCompressor?:
-    | MongodConfig5_0StorageWiredTigerCollectionConfigCompressor
-    | (string & {})
-    | undefined;
+  blockCompressor?: MongodConfig5_0StorageWiredTigerCollectionConfigCompressor | undefined;
 }
 export type MongodConfig5_0StorageWiredTigerIndexConfig =
   MongodConfig4_2StorageWiredTigerIndexConfig;
@@ -795,10 +819,15 @@ export interface MongodConfig5_0Storage {
   /** Configuration of the StoreDoc [journal](https://docs.mongodb.com/v5.0/reference/glossary/#term-journal). */
   journal?: MongodConfig4_0StorageJournal | undefined;
 }
-export type MongodConfig5_0OperationProfilingMode = "MODE_UNSPECIFIED" | "OFF" | "SLOW_OP" | "ALL";
+export type MongodConfig5_0OperationProfilingMode =
+  | "MODE_UNSPECIFIED"
+  | "OFF"
+  | "SLOW_OP"
+  | "ALL"
+  | (string & {});
 export interface MongodConfig5_0OperationProfiling {
   /** Mode which specifies operations that should be profiled. */
-  mode?: MongodConfig5_0OperationProfilingMode | (string & {}) | undefined;
+  mode?: MongodConfig5_0OperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. */
   slowOpThreshold?: string | undefined;
   /** The fraction of slow operations that should be profiled or logged. operationProfiling.slowOpSampleRate accepts values between 0 and 1, inclusive. */
@@ -809,10 +838,10 @@ export type MongodConfig5_0NetworkCompressionCompressor =
   | "SNAPPY"
   | "ZLIB"
   | "ZSTD"
-  | "DISABLED";
-export type MongodConfig5_0NetworkCompressionCompressorList = Array<
-  MongodConfig5_0NetworkCompressionCompressor | (string & {})
->;
+  | "DISABLED"
+  | (string & {});
+export type MongodConfig5_0NetworkCompressionCompressorList =
+  Array<MongodConfig5_0NetworkCompressionCompressor>;
 export interface MongodConfig5_0NetworkCompression {
   /** Specifies the default compressor(s) to use for communication between this mongod or mongos instance and: - other members of the deployment if the instance is part of a replica set or a sharded cluster - mongosh - drivers that support the OP_COMPRESSED message format. StoreDoc supports the following compressors: */
   compressors?: MongodConfig5_0NetworkCompressionCompressorList | undefined;
@@ -857,10 +886,11 @@ export type MongoCfgConfig5_0OperationProfilingMode =
   | "MODE_UNSPECIFIED"
   | "OFF"
   | "SLOW_OP"
-  | "ALL";
+  | "ALL"
+  | (string & {});
 export interface MongoCfgConfig5_0OperationProfiling {
   /** Mode which specifies operations that should be profiled. */
-  mode?: MongoCfgConfig5_0OperationProfilingMode | (string & {}) | undefined;
+  mode?: MongoCfgConfig5_0OperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. For details see [MongoDB documentation](https://docs.mongodb.com/v5.0/reference/configuration-options/#operationProfiling.slowOpThresholdMs). */
   slowOpThreshold?: string | undefined;
 }
@@ -886,10 +916,10 @@ export type MongosConfig5_0NetworkCompressionCompressor =
   | "SNAPPY"
   | "ZLIB"
   | "ZSTD"
-  | "DISABLED";
-export type MongosConfig5_0NetworkCompressionCompressorList = Array<
-  MongosConfig5_0NetworkCompressionCompressor | (string & {})
->;
+  | "DISABLED"
+  | (string & {});
+export type MongosConfig5_0NetworkCompressionCompressorList =
+  Array<MongosConfig5_0NetworkCompressionCompressor>;
 export interface MongosConfig5_0NetworkCompression {
   /** Specifies the default compressor(s) to use for communication between this mongod or mongos instance and: - other members of the deployment if the instance is part of a replica set or a sharded cluster - mongosh - drivers that support the OP_COMPRESSED message format. StoreDoc supports the following compressors: */
   compressors?: MongosConfig5_0NetworkCompressionCompressorList | undefined;
@@ -939,13 +969,11 @@ export type MongodConfig6_0StorageWiredTigerCollectionConfigCompressor =
   | "NONE"
   | "SNAPPY"
   | "ZLIB"
-  | "ZSTD";
+  | "ZSTD"
+  | (string & {});
 export interface MongodConfig6_0StorageWiredTigerCollectionConfig {
   /** Default type of compression to use for collection data. */
-  blockCompressor?:
-    | MongodConfig6_0StorageWiredTigerCollectionConfigCompressor
-    | (string & {})
-    | undefined;
+  blockCompressor?: MongodConfig6_0StorageWiredTigerCollectionConfigCompressor | undefined;
 }
 export type MongodConfig6_0StorageWiredTigerIndexConfig =
   MongodConfig4_2StorageWiredTigerIndexConfig;
@@ -965,10 +993,15 @@ export interface MongodConfig6_0Storage {
   /** Configuration of the StoreDoc [journal](https://docs.mongodb.com/v6.0/reference/glossary/#term-journal). */
   journal?: MongodConfig4_0StorageJournal | undefined;
 }
-export type MongodConfig6_0OperationProfilingMode = "MODE_UNSPECIFIED" | "OFF" | "SLOW_OP" | "ALL";
+export type MongodConfig6_0OperationProfilingMode =
+  | "MODE_UNSPECIFIED"
+  | "OFF"
+  | "SLOW_OP"
+  | "ALL"
+  | (string & {});
 export interface MongodConfig6_0OperationProfiling {
   /** Mode which specifies operations that should be profiled. */
-  mode?: MongodConfig6_0OperationProfilingMode | (string & {}) | undefined;
+  mode?: MongodConfig6_0OperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. */
   slowOpThreshold?: string | undefined;
   /** The fraction of slow operations that should be profiled or logged. operationProfiling.slowOpSampleRate accepts values between 0 and 1, inclusive. */
@@ -979,10 +1012,10 @@ export type MongodConfig6_0NetworkCompressionCompressor =
   | "SNAPPY"
   | "ZLIB"
   | "ZSTD"
-  | "DISABLED";
-export type MongodConfig6_0NetworkCompressionCompressorList = Array<
-  MongodConfig6_0NetworkCompressionCompressor | (string & {})
->;
+  | "DISABLED"
+  | (string & {});
+export type MongodConfig6_0NetworkCompressionCompressorList =
+  Array<MongodConfig6_0NetworkCompressionCompressor>;
 export interface MongodConfig6_0NetworkCompression {
   /** Specifies the default compressor(s) to use for communication between this mongod or mongos instance and: - other members of the deployment if the instance is part of a replica set or a sharded cluster - mongosh - drivers that support the OP_COMPRESSED message format. StoreDoc supports the following compressors: */
   compressors?: MongodConfig6_0NetworkCompressionCompressorList | undefined;
@@ -1022,10 +1055,11 @@ export type MongoCfgConfig6_0OperationProfilingMode =
   | "MODE_UNSPECIFIED"
   | "OFF"
   | "SLOW_OP"
-  | "ALL";
+  | "ALL"
+  | (string & {});
 export interface MongoCfgConfig6_0OperationProfiling {
   /** Mode which specifies operations that should be profiled. */
-  mode?: MongoCfgConfig6_0OperationProfilingMode | (string & {}) | undefined;
+  mode?: MongoCfgConfig6_0OperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. For details see [MongoDB documentation](https://docs.mongodb.com/v6.0/reference/configuration-options/#operationProfiling.slowOpThresholdMs). */
   slowOpThreshold?: string | undefined;
 }
@@ -1051,10 +1085,10 @@ export type MongosConfig6_0NetworkCompressionCompressor =
   | "SNAPPY"
   | "ZLIB"
   | "ZSTD"
-  | "DISABLED";
-export type MongosConfig6_0NetworkCompressionCompressorList = Array<
-  MongosConfig6_0NetworkCompressionCompressor | (string & {})
->;
+  | "DISABLED"
+  | (string & {});
+export type MongosConfig6_0NetworkCompressionCompressorList =
+  Array<MongosConfig6_0NetworkCompressionCompressor>;
 export interface MongosConfig6_0NetworkCompression {
   /** Specifies the default compressor(s) to use for communication between this mongod or mongos instance and: - other members of the deployment if the instance is part of a replica set or a sharded cluster - mongosh - drivers that support the OP_COMPRESSED message format. StoreDoc supports the following compressors: */
   compressors?: MongosConfig6_0NetworkCompressionCompressorList | undefined;
@@ -1104,12 +1138,12 @@ export type MongodConfig4_4_enterpriseStorageWiredTigerCollectionConfigCompresso
   | "NONE"
   | "SNAPPY"
   | "ZLIB"
-  | "ZSTD";
+  | "ZSTD"
+  | (string & {});
 export interface MongodConfig4_4_enterpriseStorageWiredTigerCollectionConfig {
   /** Default type of compression to use for collection data. */
   blockCompressor?:
     | MongodConfig4_4_enterpriseStorageWiredTigerCollectionConfigCompressor
-    | (string & {})
     | undefined;
 }
 export type MongodConfig4_4_enterpriseStorageWiredTigerIndexConfig =
@@ -1134,10 +1168,11 @@ export type MongodConfig4_4_enterpriseOperationProfilingMode =
   | "MODE_UNSPECIFIED"
   | "OFF"
   | "SLOW_OP"
-  | "ALL";
+  | "ALL"
+  | (string & {});
 export interface MongodConfig4_4_enterpriseOperationProfiling {
   /** Mode which specifies operations that should be profiled. */
-  mode?: MongodConfig4_4_enterpriseOperationProfilingMode | (string & {}) | undefined;
+  mode?: MongodConfig4_4_enterpriseOperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. */
   slowOpThreshold?: string | undefined;
   /** The fraction of slow operations that should be profiled or logged. operationProfiling.slowOpSampleRate accepts values between 0 and 1, inclusive. */
@@ -1148,10 +1183,10 @@ export type MongodConfig4_4_enterpriseNetworkCompressionCompressor =
   | "SNAPPY"
   | "ZLIB"
   | "ZSTD"
-  | "DISABLED";
-export type MongodConfig4_4_enterpriseNetworkCompressionCompressorList = Array<
-  MongodConfig4_4_enterpriseNetworkCompressionCompressor | (string & {})
->;
+  | "DISABLED"
+  | (string & {});
+export type MongodConfig4_4_enterpriseNetworkCompressionCompressorList =
+  Array<MongodConfig4_4_enterpriseNetworkCompressionCompressor>;
 export interface MongodConfig4_4_enterpriseNetworkCompression {
   /** Specifies the default compressor(s) to use for communication between this mongod or mongos instance and: - other members of the deployment if the instance is part of a replica set or a sharded cluster - mongosh - drivers that support the OP_COMPRESSED message format. StoreDoc supports the following compressors: */
   compressors?: MongodConfig4_4_enterpriseNetworkCompressionCompressorList | undefined;
@@ -1222,10 +1257,11 @@ export type MongoCfgConfig4_4_enterpriseOperationProfilingMode =
   | "MODE_UNSPECIFIED"
   | "OFF"
   | "SLOW_OP"
-  | "ALL";
+  | "ALL"
+  | (string & {});
 export interface MongoCfgConfig4_4_enterpriseOperationProfiling {
   /** Mode which specifies operations that should be profiled. */
-  mode?: MongoCfgConfig4_4_enterpriseOperationProfilingMode | (string & {}) | undefined;
+  mode?: MongoCfgConfig4_4_enterpriseOperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. For details see [MongoDB documentation](https://docs.mongodb.com/v4.4/reference/configuration-options/#operationProfiling.slowOpThresholdMs). */
   slowOpThreshold?: string | undefined;
 }
@@ -1251,10 +1287,10 @@ export type MongosConfig4_4_enterpriseNetworkCompressionCompressor =
   | "SNAPPY"
   | "ZLIB"
   | "ZSTD"
-  | "DISABLED";
-export type MongosConfig4_4_enterpriseNetworkCompressionCompressorList = Array<
-  MongosConfig4_4_enterpriseNetworkCompressionCompressor | (string & {})
->;
+  | "DISABLED"
+  | (string & {});
+export type MongosConfig4_4_enterpriseNetworkCompressionCompressorList =
+  Array<MongosConfig4_4_enterpriseNetworkCompressionCompressor>;
 export interface MongosConfig4_4_enterpriseNetworkCompression {
   /** Specifies the default compressor(s) to use for communication between this mongod or mongos instance and: - other members of the deployment if the instance is part of a replica set or a sharded cluster - mongosh - drivers that support the OP_COMPRESSED message format. StoreDoc supports the following compressors: */
   compressors?: MongosConfig4_4_enterpriseNetworkCompressionCompressorList | undefined;
@@ -1304,12 +1340,12 @@ export type MongodConfig5_0_enterpriseStorageWiredTigerCollectionConfigCompresso
   | "NONE"
   | "SNAPPY"
   | "ZLIB"
-  | "ZSTD";
+  | "ZSTD"
+  | (string & {});
 export interface MongodConfig5_0_enterpriseStorageWiredTigerCollectionConfig {
   /** Default type of compression to use for collection data. */
   blockCompressor?:
     | MongodConfig5_0_enterpriseStorageWiredTigerCollectionConfigCompressor
-    | (string & {})
     | undefined;
 }
 export type MongodConfig5_0_enterpriseStorageWiredTigerIndexConfig =
@@ -1334,10 +1370,11 @@ export type MongodConfig5_0_enterpriseOperationProfilingMode =
   | "MODE_UNSPECIFIED"
   | "OFF"
   | "SLOW_OP"
-  | "ALL";
+  | "ALL"
+  | (string & {});
 export interface MongodConfig5_0_enterpriseOperationProfiling {
   /** Mode which specifies operations that should be profiled. */
-  mode?: MongodConfig5_0_enterpriseOperationProfilingMode | (string & {}) | undefined;
+  mode?: MongodConfig5_0_enterpriseOperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. */
   slowOpThreshold?: string | undefined;
   /** The fraction of slow operations that should be profiled or logged. operationProfiling.slowOpSampleRate accepts values between 0 and 1, inclusive. */
@@ -1348,10 +1385,10 @@ export type MongodConfig5_0_enterpriseNetworkCompressionCompressor =
   | "SNAPPY"
   | "ZLIB"
   | "ZSTD"
-  | "DISABLED";
-export type MongodConfig5_0_enterpriseNetworkCompressionCompressorList = Array<
-  MongodConfig5_0_enterpriseNetworkCompressionCompressor | (string & {})
->;
+  | "DISABLED"
+  | (string & {});
+export type MongodConfig5_0_enterpriseNetworkCompressionCompressorList =
+  Array<MongodConfig5_0_enterpriseNetworkCompressionCompressor>;
 export interface MongodConfig5_0_enterpriseNetworkCompression {
   /** Specifies the default compressor(s) to use for communication between this mongod or mongos instance and: - other members of the deployment if the instance is part of a replica set or a sharded cluster - mongosh - drivers that support the OP_COMPRESSED message format. StoreDoc supports the following compressors: */
   compressors?: MongodConfig5_0_enterpriseNetworkCompressionCompressorList | undefined;
@@ -1410,10 +1447,11 @@ export type MongoCfgConfig5_0_enterpriseOperationProfilingMode =
   | "MODE_UNSPECIFIED"
   | "OFF"
   | "SLOW_OP"
-  | "ALL";
+  | "ALL"
+  | (string & {});
 export interface MongoCfgConfig5_0_enterpriseOperationProfiling {
   /** Mode which specifies operations that should be profiled. */
-  mode?: MongoCfgConfig5_0_enterpriseOperationProfilingMode | (string & {}) | undefined;
+  mode?: MongoCfgConfig5_0_enterpriseOperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. For details see [MongoDB documentation](https://docs.mongodb.com/v5.0/reference/configuration-options/#operationProfiling.slowOpThresholdMs). */
   slowOpThreshold?: string | undefined;
 }
@@ -1439,10 +1477,10 @@ export type MongosConfig5_0_enterpriseNetworkCompressionCompressor =
   | "SNAPPY"
   | "ZLIB"
   | "ZSTD"
-  | "DISABLED";
-export type MongosConfig5_0_enterpriseNetworkCompressionCompressorList = Array<
-  MongosConfig5_0_enterpriseNetworkCompressionCompressor | (string & {})
->;
+  | "DISABLED"
+  | (string & {});
+export type MongosConfig5_0_enterpriseNetworkCompressionCompressorList =
+  Array<MongosConfig5_0_enterpriseNetworkCompressionCompressor>;
 export interface MongosConfig5_0_enterpriseNetworkCompression {
   /** Specifies the default compressor(s) to use for communication between this mongod or mongos instance and: - other members of the deployment if the instance is part of a replica set or a sharded cluster - mongosh - drivers that support the OP_COMPRESSED message format. StoreDoc supports the following compressors: */
   compressors?: MongosConfig5_0_enterpriseNetworkCompressionCompressorList | undefined;
@@ -1492,12 +1530,12 @@ export type MongodConfig6_0_enterpriseStorageWiredTigerCollectionConfigCompresso
   | "NONE"
   | "SNAPPY"
   | "ZLIB"
-  | "ZSTD";
+  | "ZSTD"
+  | (string & {});
 export interface MongodConfig6_0_enterpriseStorageWiredTigerCollectionConfig {
   /** Default type of compression to use for collection data. */
   blockCompressor?:
     | MongodConfig6_0_enterpriseStorageWiredTigerCollectionConfigCompressor
-    | (string & {})
     | undefined;
 }
 export type MongodConfig6_0_enterpriseStorageWiredTigerIndexConfig =
@@ -1522,10 +1560,11 @@ export type MongodConfig6_0_enterpriseOperationProfilingMode =
   | "MODE_UNSPECIFIED"
   | "OFF"
   | "SLOW_OP"
-  | "ALL";
+  | "ALL"
+  | (string & {});
 export interface MongodConfig6_0_enterpriseOperationProfiling {
   /** Mode which specifies operations that should be profiled. */
-  mode?: MongodConfig6_0_enterpriseOperationProfilingMode | (string & {}) | undefined;
+  mode?: MongodConfig6_0_enterpriseOperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. */
   slowOpThreshold?: string | undefined;
   /** The fraction of slow operations that should be profiled or logged. operationProfiling.slowOpSampleRate accepts values between 0 and 1, inclusive. */
@@ -1536,10 +1575,10 @@ export type MongodConfig6_0_enterpriseNetworkCompressionCompressor =
   | "SNAPPY"
   | "ZLIB"
   | "ZSTD"
-  | "DISABLED";
-export type MongodConfig6_0_enterpriseNetworkCompressionCompressorList = Array<
-  MongodConfig6_0_enterpriseNetworkCompressionCompressor | (string & {})
->;
+  | "DISABLED"
+  | (string & {});
+export type MongodConfig6_0_enterpriseNetworkCompressionCompressorList =
+  Array<MongodConfig6_0_enterpriseNetworkCompressionCompressor>;
 export interface MongodConfig6_0_enterpriseNetworkCompression {
   /** Specifies the default compressor(s) to use for communication between this mongod or mongos instance and: - other members of the deployment if the instance is part of a replica set or a sharded cluster - mongosh - drivers that support the OP_COMPRESSED message format. StoreDoc supports the following compressors: */
   compressors?: MongodConfig6_0_enterpriseNetworkCompressionCompressorList | undefined;
@@ -1586,10 +1625,11 @@ export type MongoCfgConfig6_0_enterpriseOperationProfilingMode =
   | "MODE_UNSPECIFIED"
   | "OFF"
   | "SLOW_OP"
-  | "ALL";
+  | "ALL"
+  | (string & {});
 export interface MongoCfgConfig6_0_enterpriseOperationProfiling {
   /** Mode which specifies operations that should be profiled. */
-  mode?: MongoCfgConfig6_0_enterpriseOperationProfilingMode | (string & {}) | undefined;
+  mode?: MongoCfgConfig6_0_enterpriseOperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. For details see [MongoDB documentation](https://docs.mongodb.com/v6.0/reference/configuration-options/#operationProfiling.slowOpThresholdMs). */
   slowOpThreshold?: string | undefined;
 }
@@ -1615,10 +1655,10 @@ export type MongosConfig6_0_enterpriseNetworkCompressionCompressor =
   | "SNAPPY"
   | "ZLIB"
   | "ZSTD"
-  | "DISABLED";
-export type MongosConfig6_0_enterpriseNetworkCompressionCompressorList = Array<
-  MongosConfig6_0_enterpriseNetworkCompressionCompressor | (string & {})
->;
+  | "DISABLED"
+  | (string & {});
+export type MongosConfig6_0_enterpriseNetworkCompressionCompressorList =
+  Array<MongosConfig6_0_enterpriseNetworkCompressionCompressor>;
 export interface MongosConfig6_0_enterpriseNetworkCompression {
   /** Specifies the default compressor(s) to use for communication between this mongod or mongos instance and: - other members of the deployment if the instance is part of a replica set or a sharded cluster - mongosh - drivers that support the OP_COMPRESSED message format. StoreDoc supports the following compressors: */
   compressors?: MongosConfig6_0_enterpriseNetworkCompressionCompressorList | undefined;
@@ -1695,13 +1735,11 @@ export type MongodConfigStorageWiredTigerCollectionConfigCompressor =
   | "NONE"
   | "SNAPPY"
   | "ZLIB"
-  | "ZSTD";
+  | "ZSTD"
+  | (string & {});
 export interface MongodConfigStorageWiredTigerCollectionConfig {
   /** Default type of compression to use for collection data. */
-  blockCompressor?:
-    | MongodConfigStorageWiredTigerCollectionConfigCompressor
-    | (string & {})
-    | undefined;
+  blockCompressor?: MongodConfigStorageWiredTigerCollectionConfigCompressor | undefined;
 }
 export type MongodConfigStorageWiredTigerIndexConfig = MongodConfig4_2StorageWiredTigerIndexConfig;
 /** Configuration of WiredTiger storage engine. */
@@ -1720,10 +1758,15 @@ export interface MongodConfigStorage {
   /** Configuration of the StoreDoc [journal](https://www.mongodb.com/docs/manual/reference/glossary/#std-term-journal). */
   journal?: MongodConfig4_0StorageJournal | undefined;
 }
-export type MongodConfigOperationProfilingMode = "MODE_UNSPECIFIED" | "OFF" | "SLOW_OP" | "ALL";
+export type MongodConfigOperationProfilingMode =
+  | "MODE_UNSPECIFIED"
+  | "OFF"
+  | "SLOW_OP"
+  | "ALL"
+  | (string & {});
 export interface MongodConfigOperationProfiling {
   /** Mode which specifies operations that should be profiled. */
-  mode?: MongodConfigOperationProfilingMode | (string & {}) | undefined;
+  mode?: MongodConfigOperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. */
   slowOpThreshold?: string | undefined;
   /** The fraction of slow operations that should be profiled or logged. operationProfiling.slowOpSampleRate accepts values between 0 and 1, inclusive. */
@@ -1736,10 +1779,10 @@ export type MongodConfigNetworkCompressionCompressor =
   | "SNAPPY"
   | "ZLIB"
   | "ZSTD"
-  | "DISABLED";
-export type MongodConfigNetworkCompressionCompressorList = Array<
-  MongodConfigNetworkCompressionCompressor | (string & {})
->;
+  | "DISABLED"
+  | (string & {});
+export type MongodConfigNetworkCompressionCompressorList =
+  Array<MongodConfigNetworkCompressionCompressor>;
 export interface MongodConfigNetworkCompression {
   /** Specifies the default compressor(s) to use for communication between this mongod or mongos instance and: - other members of the deployment if the instance is part of a replica set or a sharded cluster - mongosh - drivers that support the OP_COMPRESSED message format. StoreDoc supports the following compressors: */
   compressors?: MongodConfigNetworkCompressionCompressorList | undefined;
@@ -1847,10 +1890,15 @@ export interface MongoCfgConfigStorage {
   /** Configuration of the WiredTiger storage engine. */
   wiredTiger?: MongoCfgConfigStorageWiredTiger | undefined;
 }
-export type MongoCfgConfigOperationProfilingMode = "MODE_UNSPECIFIED" | "OFF" | "SLOW_OP" | "ALL";
+export type MongoCfgConfigOperationProfilingMode =
+  | "MODE_UNSPECIFIED"
+  | "OFF"
+  | "SLOW_OP"
+  | "ALL"
+  | (string & {});
 export interface MongoCfgConfigOperationProfiling {
   /** Mode which specifies operations that should be profiled. */
-  mode?: MongoCfgConfigOperationProfilingMode | (string & {}) | undefined;
+  mode?: MongoCfgConfigOperationProfilingMode | undefined;
   /** The slow operation time threshold, in milliseconds. Operations that run for longer than this threshold are considered slow, and are processed by the profiler running in the SLOW_OP mode. For details see [MongoDB documentation](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-operationProfiling.slowOpThresholdMs). */
   slowOpThreshold?: string | undefined;
   /** Filter for operations to profile or log, specified as a JSON object string. */
@@ -1899,10 +1947,10 @@ export type MongosConfigNetworkCompressionCompressor =
   | "SNAPPY"
   | "ZLIB"
   | "ZSTD"
-  | "DISABLED";
-export type MongosConfigNetworkCompressionCompressorList = Array<
-  MongosConfigNetworkCompressionCompressor | (string & {})
->;
+  | "DISABLED"
+  | (string & {});
+export type MongosConfigNetworkCompressionCompressorList =
+  Array<MongosConfigNetworkCompressionCompressor>;
 export interface MongosConfigNetworkCompression {
   /** Specifies the default compressor(s) to use for communication between this mongod or mongos instance and: - other members of the deployment if the instance is part of a replica set or a sharded cluster - mongosh - drivers that support the OP_COMPRESSED message format. StoreDoc supports the following compressors: */
   compressors?: MongosConfigNetworkCompressionCompressorList | undefined;
@@ -2027,7 +2075,8 @@ export interface MongodbSpec {
 export type AutoCompactConfigCompactionType =
   | "COMPACTION_TYPE_UNSPECIFIED"
   | "COMPACTION_TYPE_IGNORE_PRIMARY"
-  | "COMPACTION_TYPE_SWITCH_PRIMARY";
+  | "COMPACTION_TYPE_SWITCH_PRIMARY"
+  | (string & {});
 export interface AutoCompactConfig {
   /** Enable autocompact. */
   enabled?: boolean | undefined;
@@ -2036,7 +2085,7 @@ export interface AutoCompactConfig {
   /** Minimum percentage of bloat of collection to be compacted. */
   bloatPercent?: number | undefined;
   /** Type of compaction. Either switch primary to run compaction on all hosts or ignore primary host. */
-  compactionType?: AutoCompactConfigCompactionType | (string & {}) | undefined;
+  compactionType?: AutoCompactConfigCompactionType | undefined;
 }
 export interface MoniumLogs {
   /** Whether cluster logs are shipped to Monium. If not set, the installation default is used. */
@@ -2097,18 +2146,22 @@ export interface Permission {
   roles?: StringList | undefined;
 }
 export type PermissionList = Array<Permission>;
-export type AuthType = "AUTH_TYPE_UNSPECIFIED" | "AUTH_TYPE_PASSWORD" | "AUTH_TYPE_IAM";
+export type AuthType =
+  | "AUTH_TYPE_UNSPECIFIED"
+  | "AUTH_TYPE_PASSWORD"
+  | "AUTH_TYPE_IAM"
+  | (string & {});
 export interface UserSpec {
   /** Name of the StoreDoc user. */
   name?: string | undefined;
   /** Password of the StoreDoc user. Must not be set for users with the [AuthType.AUTH_TYPE_IAM] authentication type. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Set of permissions to grant to the user. */
   permissions?: PermissionList | undefined;
   /** Generate password using Connection Manager */
-  generatePassword?: string | Redacted.Redacted<string> | undefined;
+  generatePassword?: boolean | undefined;
   /** Authentication type for the user. Defaults to AUTH_TYPE_PASSWORD. */
-  authType?: AuthType | (string & {}) | undefined;
+  authType?: AuthType | undefined;
   /** Deletion Protection inhibits deletion of the user */
   deletionProtection?: boolean | undefined;
 }
@@ -2122,11 +2175,12 @@ export type WeeklyMaintenanceWindowWeekDay =
   | "THU"
   | "FRI"
   | "SAT"
-  | "SUN";
+  | "SUN"
+  | (string & {});
 /** Weelky maintenance window settings. */
 export interface WeeklyMaintenanceWindow {
   /** Day of the week (in `DDD` format). */
-  day?: WeeklyMaintenanceWindowWeekDay | (string & {}) | undefined;
+  day?: WeeklyMaintenanceWindowWeekDay | undefined;
   /** Hour of the day in UTC (in `HH` format). */
   hour?: string | undefined;
 }
@@ -2172,10 +2226,11 @@ export type DayOfWeek =
   | "THURSDAY"
   | "FRIDAY"
   | "SATURDAY"
-  | "SUNDAY";
+  | "SUNDAY"
+  | (string & {});
 export interface MaintenanceWindowSlot {
   /** Day of the week. */
-  day?: DayOfWeek | (string & {}) | undefined;
+  day?: DayOfWeek | undefined;
   /** Start time in UTC. */
   startTime?: TimeOfDay | undefined;
   /** Slot duration. */
@@ -2205,7 +2260,7 @@ export interface CreateClusterRequest {
   /** Custom labels for the StoreDoc cluster as `` key:value `` pairs. Maximum 64 per resource. For example, "project": "mvp" or "source": "dictionary". */
   labels?: StringMap | undefined;
   /** Deployment environment of the StoreDoc cluster. */
-  environment?: ClusterEnvironment | (string & {}) | undefined;
+  environment?: ClusterEnvironment | undefined;
   /** Configuration and resources for hosts that should be created for the StoreDoc cluster. */
   configSpec?: ConfigSpec | undefined;
   /** Descriptions of databases to be created in the StoreDoc cluster. */
@@ -3105,7 +3160,7 @@ export interface ClusterConfig {
   /** Monium logs shipping settings */
   moniumLogs?: MoniumLogs | undefined;
 }
-export type ClusterHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED";
+export type ClusterHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED" | (string & {});
 export type ClusterStatus =
   | "STATUS_UNKNOWN"
   | "CREATING"
@@ -3114,7 +3169,8 @@ export type ClusterStatus =
   | "UPDATING"
   | "STOPPING"
   | "STOPPED"
-  | "STARTING";
+  | "STARTING"
+  | (string & {});
 /** A planned maintenance operation. */
 export interface MaintenanceOperation {
   /** Information about this maintenance operation. */
@@ -3216,7 +3272,7 @@ export interface ListBackupsRequest {
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterBackupsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
-export type BackupBackupType = "BACKUP_TYPE_UNSPECIFIED" | "AUTOMATED" | "MANUAL";
+export type BackupBackupType = "BACKUP_TYPE_UNSPECIFIED" | "AUTOMATED" | "MANUAL" | (string & {});
 /** A StoreDoc Backup resource. For more information, see the [Developer's Guide](/docs/managed-mongodb/concepts). */
 export interface Backup {
   /** ID of the backup. */
@@ -3313,10 +3369,10 @@ export interface ListHostsRequest {
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterHostsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
-export type HostRole = "ROLE_UNKNOWN" | "PRIMARY" | "SECONDARY";
-export type HostHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED";
-export type ServiceType = "TYPE_UNSPECIFIED" | "MONGOD" | "MONGOS" | "MONGOCFG";
-export type ServiceHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD";
+export type HostRole = "ROLE_UNKNOWN" | "PRIMARY" | "SECONDARY" | (string & {});
+export type HostHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED" | (string & {});
+export type ServiceType = "TYPE_UNSPECIFIED" | "MONGOD" | "MONGOS" | "MONGOCFG" | (string & {});
+export type ServiceHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | (string & {});
 export interface Service {
   /** Type of the service provided by the host. If the field has default value, it is not returned in the response. */
   type: ServiceType;
@@ -3374,14 +3430,15 @@ export type ListClusterLogsRequestServiceType =
   | "MONGOD"
   | "MONGOS"
   | "MONGOCFG"
-  | "AUDIT";
+  | "AUDIT"
+  | (string & {});
 export interface ListLogsRequest {
   /** ID of the StoreDoc cluster to request logs for. To get the StoreDoc cluster ID use a [ClusterService.List] request. */
   clusterId: string;
   /** Columns from the logs table to request. If no columns are specified, entire log records are returned. */
   columnFilter?: StringList | undefined;
   /** Type of the service to request logs about. */
-  serviceType?: ListClusterLogsRequestServiceType | (string & {}) | undefined;
+  serviceType?: ListClusterLogsRequestServiceType | undefined;
   /** Start timestamp for the logs request, in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
   fromTime?: string | undefined;
   /** End timestamp for the logs request, in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
@@ -3499,12 +3556,13 @@ export type RescheduleMaintenanceRequestRescheduleType =
   | "RESCHEDULE_TYPE_UNSPECIFIED"
   | "IMMEDIATE"
   | "NEXT_AVAILABLE_WINDOW"
-  | "SPECIFIC_TIME";
+  | "SPECIFIC_TIME"
+  | (string & {});
 export interface RescheduleMaintenanceRequest {
   /** ID of the StoreDoc cluster to reschedule the maintenance operation for. */
   clusterId: string;
   /** The type of reschedule request. */
-  rescheduleType?: RescheduleMaintenanceRequestRescheduleType | (string & {}) | undefined;
+  rescheduleType?: RescheduleMaintenanceRequestRescheduleType | undefined;
   /** The time until which this maintenance operation should be delayed. The value should be ahead of the first time when the maintenance operation has been scheduled for no more than two weeks. The value can also point to the past moment of time if [reschedule_type.IMMEDIATE] reschedule type is chosen. */
   delayedUntil?: string | undefined;
 }
@@ -3600,7 +3658,7 @@ export interface RestoreClusterRequest {
   /** Custom labels for the StoreDoc cluster as `` key:value `` pairs. Maximum 64 per resource. For example, "project": "mvp" or "source": "dictionary". */
   labels?: StringMap | undefined;
   /** Deployment environment of the new StoreDoc cluster. */
-  environment?: ClusterEnvironment | (string & {}) | undefined;
+  environment?: ClusterEnvironment | undefined;
   /** Configuration for the StoreDoc cluster to be created. */
   configSpec?: ConfigSpec | undefined;
   /** Configurations for StoreDoc hosts that should be created for the cluster that is being created from the backup. */
@@ -3772,10 +3830,14 @@ export interface StopClusterResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }

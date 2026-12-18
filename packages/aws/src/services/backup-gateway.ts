@@ -307,13 +307,13 @@ export interface VirtualMachineDetails {
 export interface GetVirtualMachineOutput {
   VirtualMachine?: VirtualMachineDetails | undefined;
 }
-export type Username = string | redacted.Redacted<string>;
-export type Password = string | redacted.Redacted<string>;
+export type Username = redacted.Redacted<string>;
+export type Password = redacted.Redacted<string>;
 export interface ImportHypervisorConfigurationInput {
   Name: string;
   Host: string;
-  Username?: string | redacted.Redacted<string> | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Username?: redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   KmsKeyArn?: string | undefined;
   Tags?: Tag[] | undefined;
 }
@@ -420,8 +420,8 @@ export interface TagResourceOutput {
 export interface TestHypervisorConfigurationInput {
   GatewayArn: string;
   Host: string;
-  Username?: string | redacted.Redacted<string> | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Username?: redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
 }
 export interface TestHypervisorConfigurationOutput {}
 export type TagKeys = string[];
@@ -448,8 +448,8 @@ export interface UpdateGatewaySoftwareNowOutput {
 export interface UpdateHypervisorInput {
   HypervisorArn: string;
   Host?: string | undefined;
-  Username?: string | redacted.Redacted<string> | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Username?: redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   Name?: string | undefined;
   LogGroupArn?: string | undefined;
 }

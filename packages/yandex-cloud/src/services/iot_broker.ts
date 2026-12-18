@@ -70,7 +70,7 @@ export interface AddPasswordRequest {
   /** ID of the broker to add a password for. To get a broker ID make a [BrokerService.List] request. */
   brokerId: string;
   /** Passwords for the broker. The password must contain at least three character categories among the following: upper case latin, lower case latin, numbers and special symbols. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface AddPasswordResponse {
   /** ID of the operation. */
@@ -107,7 +107,8 @@ export type LogLevelLevel =
   | "INFO"
   | "WARN"
   | "ERROR"
-  | "FATAL";
+  | "FATAL"
+  | (string & {});
 export interface LogOptions {
   /** Entry should be written to log group resolved by ID. */
   logGroupId?: string | undefined;
@@ -116,7 +117,7 @@ export interface LogOptions {
   /** Is logging from broker disabled. */
   disabled?: boolean | undefined;
   /** Minimum log entry level. See [LogLevel.Level] for details. */
-  minLevel?: LogLevelLevel | (string & {}) | undefined;
+  minLevel?: LogLevelLevel | undefined;
 }
 export interface CreateBrokerRequest {
   /** ID of the folder to create a broker in. To get a folder ID, make a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
@@ -130,7 +131,7 @@ export interface CreateBrokerRequest {
   /** Broker certificates. */
   certificates?: CreateBrokerRequestCertificateList | undefined;
   /** Broker passwords. The password must contain at least three character categories among the following: upper case latin, lower case latin, numbers and special symbols. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Options for logging broker events */
   logOptions?: LogOptions | undefined;
 }
@@ -208,7 +209,7 @@ export interface DeletePasswordRequest {
   /** ID of the broker to delete a password for. To get a broker ID make a [BrokerService.List] request. */
   brokerId: string;
   /** ID of the password to delete. To get a password ID make a [BrokerService.ListPasswords] request. */
-  passwordId: string | Redacted.Redacted<string>;
+  passwordId: Redacted.Redacted<string>;
 }
 export interface DeletePasswordResponse {
   /** ID of the operation. */
@@ -234,7 +235,12 @@ export interface GetBrokerRequest {
   /** ID of the broker to return. To get a broker ID make a [BrokerService.List] request. */
   brokerId: string;
 }
-export type BrokerStatus = "STATUS_UNSPECIFIED" | "CREATING" | "ACTIVE" | "DELETING";
+export type BrokerStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "DELETING"
+  | (string & {});
 export interface GetBrokerResponse {
   /** ID of the broker. */
   id: string;
@@ -361,7 +367,7 @@ export interface BrokerPassword {
 export type BrokerPasswordList = Array<BrokerPassword>;
 export interface ListPasswordsResponse {
   /** List of passwords for the specified broker. */
-  passwords: string | Redacted.Redacted<string>;
+  passwords: BrokerPasswordList;
 }
 export interface UpdateBrokerRequest {
   /** ID of the broker to update. To get a broker ID make a [BrokerService.List] request. */

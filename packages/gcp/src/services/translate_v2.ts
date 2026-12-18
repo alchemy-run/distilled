@@ -42,7 +42,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -55,7 +63,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +84,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -81,7 +105,15 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type StringList = Array<string>;
 /** The request message for language detection. */
@@ -91,9 +123,11 @@ export interface DetectLanguageRequest {
 }
 export interface DetectDetectionsRequest extends DetectLanguageRequest {
   /** OAuth bearer token. */
-  bearer_token?: string | Redacted.Redacted<string> | undefined;
+  bearer_token?: Redacted.Redacted<string> | undefined;
   /** Pretty-print response. */
   pp?: boolean | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
 }
 export interface DetectionsResourceItem {
   /** A boolean to indicate is the language detection result reliable. */
@@ -112,21 +146,25 @@ export interface DetectionsListResponse {
 }
 export interface ListDetectionsRequest {
   /** OAuth bearer token. */
-  bearer_token?: string | Redacted.Redacted<string> | undefined;
+  bearer_token?: Redacted.Redacted<string> | undefined;
   /** Pretty-print response. */
   pp?: boolean | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The input text upon which to perform language detection. Repeat this parameter to perform language detection on multiple text inputs. */
   q: StringList;
 }
 export interface ListLanguagesRequest {
   /** OAuth bearer token. */
-  bearer_token?: string | Redacted.Redacted<string> | undefined;
+  bearer_token?: Redacted.Redacted<string> | undefined;
   /** Pretty-print response. */
   pp?: boolean | undefined;
-  /** The language to use to return localized, human readable names of supported languages. */
-  target?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The model type for which supported languages should be returned. */
   model?: string | undefined;
+  /** The language to use to return localized, human readable names of supported languages. */
+  target?: string | undefined;
 }
 export interface LanguagesResource {
   /** Human readable name of the language localized to the target language. */
@@ -142,29 +180,31 @@ export interface LanguagesListResponse {
 export type ListTranslationsFormatEnum = "html" | "text";
 export interface ListTranslationsRequest {
   /** OAuth bearer token. */
-  bearer_token?: string | Redacted.Redacted<string> | undefined;
+  bearer_token?: Redacted.Redacted<string> | undefined;
   /** Pretty-print response. */
   pp?: boolean | undefined;
-  /** The input text to translate. Repeat this parameter to perform translation operations on multiple text inputs. */
-  q: StringList;
-  /** The customization id for translate */
-  cid?: StringList | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The `model` type requested for this translation. Valid values are listed in public documentation. */
   model?: string | undefined;
   /** The language of the source text, set to one of the language codes listed in Language Support. If the source language is not specified, the API will attempt to identify the source language automatically and return it within the response. */
   source?: string | undefined;
-  /** The language to use for translation of the input text, set to one of the language codes listed in Language Support. */
-  target: string;
+  /** The customization id for translate */
+  cid?: StringList | undefined;
+  /** The input text to translate. Repeat this parameter to perform translation operations on multiple text inputs. */
+  q: StringList;
   /** The format of the source text, in either HTML (default) or plain-text. A value of "html" indicates HTML and a value of "text" indicates plain-text. */
   format?: ListTranslationsFormatEnum | (string & {}) | undefined;
+  /** The language to use for translation of the input text, set to one of the language codes listed in Language Support. */
+  target: string;
 }
 export interface TranslationsResource {
+  /** Text translated into the target language. */
+  translatedText?: string | undefined;
   /** The `model` type used for this translation. Valid values are listed in public documentation. Can be different from requested `model`. Present only if specific model type was explicitly requested. */
   model?: string | undefined;
   /** The source language of the initial request, detected automatically, if no source language was passed within the initial request. If the source language was passed, auto-detection of the language will not occur and this field will be empty. */
   detectedSourceLanguage?: string | undefined;
-  /** Text translated into the target language. */
-  translatedText?: string | undefined;
 }
 export type TranslationsResourceList = Array<TranslationsResource>;
 /** The main language translation response message. */
@@ -174,22 +214,24 @@ export interface TranslationsListResponse {
 }
 /** The main translation request message for the Cloud Translation API. */
 export interface TranslateTextRequest {
-  /** The language to use for translation of the input text, set to one of the language codes listed in Language Support. */
-  target?: string | undefined;
   /** The language of the source text, set to one of the language codes listed in Language Support. If the source language is not specified, the API will attempt to identify the source language automatically and return it within the response. */
   source?: string | undefined;
-  /** The input text to translate. Repeat this parameter to perform translation operations on multiple text inputs. */
-  q?: StringList | undefined;
   /** The `model` type requested for this translation. Valid values are listed in public documentation. */
   model?: string | undefined;
+  /** The input text to translate. Repeat this parameter to perform translation operations on multiple text inputs. */
+  q?: StringList | undefined;
   /** The format of the source text, in either HTML (default) or plain-text. A value of "html" indicates HTML and a value of "text" indicates plain-text. */
   format?: string | undefined;
+  /** The language to use for translation of the input text, set to one of the language codes listed in Language Support. */
+  target?: string | undefined;
 }
 export interface TranslateTranslationsRequest extends TranslateTextRequest {
   /** OAuth bearer token. */
-  bearer_token?: string | Redacted.Redacted<string> | undefined;
+  bearer_token?: Redacted.Redacted<string> | undefined;
   /** Pretty-print response. */
   pp?: boolean | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
 }
 export type DetectDetectionsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Detects the language of text within a request. */
@@ -297,6 +339,7 @@ function __c0(j: number): any {
           S.Struct({
             bearer_token: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
             pp: S.optional(S.Boolean.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -343,6 +386,7 @@ function __c3(j: number): any {
         S.Struct({
           bearer_token: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           pp: S.optional(S.Boolean.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           q: __S(8, __c2, 0).pipe(T.Query()),
         }).pipe(
           T.Http({
@@ -361,8 +405,9 @@ function __c4(j: number): any {
         S.Struct({
           bearer_token: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           pp: S.optional(S.Boolean.pipe(T.Query())),
-          target: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           model: S.optional(S.String.pipe(T.Query())),
+          target: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -395,12 +440,13 @@ function __c5(j: number): any {
         S.Struct({
           bearer_token: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           pp: S.optional(S.Boolean.pipe(T.Query())),
-          q: __S(8, __c2, 0).pipe(T.Query()),
-          cid: S.optional(__S(8, __c2, 0).pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           model: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
-          target: S.String.pipe(T.Query()),
+          cid: S.optional(__S(8, __c2, 0).pipe(T.Query())),
+          q: __S(8, __c2, 0).pipe(T.Query()),
           format: S.optional(S.String.pipe(T.Query())),
+          target: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -416,9 +462,9 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          translatedText: S.optional(S.String),
           model: S.optional(S.String),
           detectedSourceLanguage: S.optional(S.String),
-          translatedText: S.optional(S.String),
         }),
       ).annotate({ identifier: "TranslationsResource" });
     case 1:
@@ -436,11 +482,11 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          target: S.optional(S.String),
           source: S.optional(S.String),
-          q: S.optional(__S(8, __c2, 0)),
           model: S.optional(S.String),
+          q: S.optional(__S(8, __c2, 0)),
           format: S.optional(S.String),
+          target: S.optional(S.String),
         }),
       ).annotate({ identifier: "TranslateTextRequest" });
     case 1:
@@ -450,6 +496,7 @@ function __c7(j: number): any {
           S.Struct({
             bearer_token: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
             pp: S.optional(S.Boolean.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({

@@ -221,9 +221,9 @@ export interface BatchCreateCampaignAssetResponse {
 }
 export type CampaignName = string;
 export type CampaignTemplateId = string;
-export type SenderEmail = string | redacted.Redacted<string>;
+export type SenderEmail = redacted.Redacted<string>;
 export type PrivacyPolicyUrl = string;
-export type PartnerAddress = string | redacted.Redacted<string>;
+export type PartnerAddress = redacted.Redacted<string>;
 export type S3Uri = string;
 export type S3VersionId = string;
 export interface FileRef {
@@ -281,9 +281,9 @@ export interface CreateCampaignRequest {
   Catalog: Catalog;
   Name: string;
   CampaignTemplateId: string;
-  SenderEmail?: string | redacted.Redacted<string> | undefined;
+  SenderEmail?: redacted.Redacted<string> | undefined;
   PrivacyPolicyUrl?: string | undefined;
-  PartnerAddress?: string | redacted.Redacted<string> | undefined;
+  PartnerAddress?: redacted.Redacted<string> | undefined;
   PartnerBadge?: FileRef | undefined;
   EmailTarget?: FileRef | undefined;
   EmailTargetEngagementGroupIds?: string[] | undefined;
@@ -306,10 +306,10 @@ export interface CreateSocialConnectionAuthorizationUrlRequest {
   Catalog: Catalog;
   Platform: Platform;
 }
-export type AuthorizationUrl = string | redacted.Redacted<string>;
+export type AuthorizationUrl = redacted.Redacted<string>;
 export interface CreateSocialConnectionAuthorizationUrlResponse {
   Platform: Platform;
-  AuthorizationUrl: string | redacted.Redacted<string>;
+  AuthorizationUrl: redacted.Redacted<string>;
 }
 export interface DeactivateCampaignAssetRequest {
   Catalog: Catalog;
@@ -460,9 +460,9 @@ export interface Campaign {
   CampaignTemplateId?: string | undefined;
   Language?: AssetLanguage | undefined;
   PartnerProfile?: PartnerProfileBranding | undefined;
-  SenderEmail?: string | redacted.Redacted<string> | undefined;
+  SenderEmail?: redacted.Redacted<string> | undefined;
   PrivacyPolicyUrl?: string | undefined;
-  PartnerAddress?: string | redacted.Redacted<string> | undefined;
+  PartnerAddress?: redacted.Redacted<string> | undefined;
   PartnerBadge?: PartnerBadgeDetail | undefined;
   EmailTarget?: EmailTargetDetail | undefined;
   EmailTargetEngagementGroupIds?: string[] | undefined;
@@ -500,19 +500,19 @@ export type TemplateFieldLabel = string;
 export type TemplateFieldDescription = string;
 export type TemplateFieldSection = "HEADER" | "BODY" | "FOOTER" | (string & {});
 export type TemplateFieldPattern = string;
-export type AssetBodyContent = string | redacted.Redacted<string>;
+export type AssetBodyContent = redacted.Redacted<string>;
 export interface TextFieldType {
   MinLength?: number | undefined;
   MaxLength?: number | undefined;
   Pattern?: string | undefined;
-  Placeholder?: string | redacted.Redacted<string> | undefined;
+  Placeholder?: redacted.Redacted<string> | undefined;
 }
 export type HtmlTagName = string;
 export type AllowedTagList = string[];
 export interface RichTextFieldType {
   MaxLength?: number | undefined;
   AllowedTags: string[];
-  Placeholder?: string | redacted.Redacted<string> | undefined;
+  Placeholder?: redacted.Redacted<string> | undefined;
 }
 export type ImageFormat = "PNG" | "JPEG" | (string & {});
 export type ImageFormatList = ImageFormat[];
@@ -551,7 +551,7 @@ export interface CampaignAssetImageSource {
 }
 export type TemplateFieldValue =
   | {
-      Text: string | redacted.Redacted<string>;
+      Text: redacted.Redacted<string>;
       ImageReference?: undefined;
       LinkedAssetId?: undefined;
       CampaignAssetImage?: undefined;
@@ -799,13 +799,13 @@ export interface ListSocialConnectionsRequest {
 }
 export type SocialConnectionStatus = "AUTHORIZED" | "EXPIRED" | "PAGE_REQUIRED" | (string & {});
 export type SocialPageName = string;
-export type SocialAccountName = string | redacted.Redacted<string>;
+export type SocialAccountName = redacted.Redacted<string>;
 export interface SocialConnectionSummary {
   Id: string;
   Platform: Platform;
   Status: SocialConnectionStatus;
   PageName?: string | undefined;
-  AccountName?: string | redacted.Redacted<string> | undefined;
+  AccountName?: redacted.Redacted<string> | undefined;
   ConnectedAt?: Date | undefined;
   ExpiresAt?: Date | undefined;
 }
@@ -901,9 +901,9 @@ export interface UpdateCampaignRequest {
   Catalog: Catalog;
   CampaignIdentifier: string;
   Name?: string | undefined;
-  SenderEmail?: string | redacted.Redacted<string> | undefined;
+  SenderEmail?: redacted.Redacted<string> | undefined;
   PrivacyPolicyUrl?: string | undefined;
-  PartnerAddress?: string | redacted.Redacted<string> | undefined;
+  PartnerAddress?: redacted.Redacted<string> | undefined;
   PartnerBadge?: FileRef | undefined;
   EmailTarget?: FileRef | undefined;
   EmailTargetEngagementGroupIds?: string[] | undefined;

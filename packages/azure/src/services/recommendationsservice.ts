@@ -82,7 +82,7 @@ export interface AccountsCreateOrUpdateRequestProperties {
   /** The list of CORS details. */
   cors?: CorsRuleList | undefined;
   /** Connection string to write Accounts reports to. */
-  reportsConnectionString?: string | Redacted.Redacted<string> | undefined;
+  reportsConnectionString?: Redacted.Redacted<string> | undefined;
 }
 export interface AccountsCreateOrUpdateRequest {
   /** The ID of the target subscription. */
@@ -111,7 +111,7 @@ export interface AccountsCreateOrUpdateResponseProperties {
   /** The list of CORS details. */
   cors?: CorsRuleList | undefined;
   /** Connection string to write Accounts reports to. */
-  reportsConnectionString?: string | Redacted.Redacted<string> | undefined;
+  reportsConnectionString?: Redacted.Redacted<string> | undefined;
   /** The resource provisioning state. */
   provisioningState?: string | undefined;
 }
@@ -228,7 +228,7 @@ export interface GetAccountResponseProperties {
   /** The list of CORS details. */
   cors?: CorsRuleList | undefined;
   /** Connection string to write Accounts reports to. */
-  reportsConnectionString?: string | Redacted.Redacted<string> | undefined;
+  reportsConnectionString?: Redacted.Redacted<string> | undefined;
   /** The resource provisioning state. */
   provisioningState?: string | undefined;
 }
@@ -329,7 +329,7 @@ export type GetModelingResponsePropertiesSize = "Small" | "Medium" | "Large";
 /** The configuration to raw CDM data to be used as Modeling resource input. */
 export interface ModelingInputData {
   /** Connection string to raw input data. */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
 }
 /** Modeling resource properties. */
 export interface GetModelingResponseProperties {
@@ -551,7 +551,7 @@ export interface AccountResourceProperties {
   /** The list of CORS details. */
   cors?: CorsRuleList | undefined;
   /** Connection string to write Accounts reports to. */
-  reportsConnectionString?: string | Redacted.Redacted<string> | undefined;
+  reportsConnectionString?: Redacted.Redacted<string> | undefined;
   /** The resource provisioning state. */
   provisioningState?: string | undefined;
 }
@@ -985,7 +985,7 @@ export interface UpdateAccountRequestProperties {
   /** The list of CORS details. */
   cors?: CorsRuleList | undefined;
   /** Connection string to write Accounts reports to. */
-  reportsConnectionString?: string | Redacted.Redacted<string> | undefined;
+  reportsConnectionString?: Redacted.Redacted<string> | undefined;
 }
 export interface UpdateAccountRequest {
   /** The ID of the target subscription. */
@@ -1012,7 +1012,7 @@ export interface UpdateAccountResponseProperties {
   /** The list of CORS details. */
   cors?: CorsRuleList | undefined;
   /** Connection string to write Accounts reports to. */
-  reportsConnectionString?: string | Redacted.Redacted<string> | undefined;
+  reportsConnectionString?: Redacted.Redacted<string> | undefined;
   /** The resource provisioning state. */
   provisioningState?: string | undefined;
 }

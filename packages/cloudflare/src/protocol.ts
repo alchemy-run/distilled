@@ -1,3 +1,29 @@
+/**
+ * CloudflareProtocol -- hand-written.
+ *
+ * Speaks Cloudflare's client-v4 JSON protocol. The generic request/response
+ * machinery (trait-driven request building, recursive wire-name mapping,
+ * typed-error matcher evaluation) lives in
+ * `@distilled.cloud/core/protocol-http`; this module supplies what is
+ * Cloudflare's own:
+ *
+ *   request:  credentials -> auth headers + API base URL, the Bearer-prefix
+ *             quirk for member-supplied Authorization headers, snake_case
+ *             wire names for unknown input keys
+ *
+ *   response: { success, errors, messages, result, result_info }
+ *             * success:false / non-2xx -> typed error, matched like the
+ *               distilled cloudflare client (per-op matchers, global error
+ *               codes, throttling, HTTP status, unknown fallback). A class
+ *               of the service's errors (`CloudflareServiceErrors`) is
+ *               built from the classes the operation lists, never by name
+ *             * result (the payload) -> mapped onto the output schema:
+ *                 EnvelopePayload()  -> receives the whole `result`
+ *                 Header(name?)      -> read from a response header
+ *                 ResponseCode()     -> the HTTP status code
+ *                 (otherwise)        -> result.<field>
+ */
+
 import * as API from "@distilled.cloud/core/api";
 import { retryableKey } from "@distilled.cloud/core/category";
 import {
@@ -54,31 +80,6 @@ import {
   labelSymbol,
   responseCodeSymbol,
 } from "@distilled.cloud/core/trait";
-/**
- * CloudflareProtocol -- hand-written.
- *
- * Speaks Cloudflare's client-v4 JSON protocol. The generic request/response
- * machinery (trait-driven request building, recursive wire-name mapping,
- * typed-error matcher evaluation) lives in
- * `@distilled.cloud/core/protocol-http`; this module supplies what is
- * Cloudflare's own:
- *
- *   request:  credentials -> auth headers + API base URL, the Bearer-prefix
- *             quirk for member-supplied Authorization headers, snake_case
- *             wire names for unknown input keys
- *
- *   response: { success, errors, messages, result, result_info }
- *             * success:false / non-2xx -> typed error, matched like the
- *               distilled cloudflare client (per-op matchers, global error
- *               codes, throttling, HTTP status, unknown fallback). A class
- *               of the service's errors (`CloudflareServiceErrors`) is
- *               built from the classes the operation lists, never by name
- *             * result (the payload) -> mapped onto the output schema:
- *                 EnvelopePayload()  -> receives the whole `result`
- *                 Header(name?)      -> read from a response header
- *                 ResponseCode()     -> the HTTP status code
- *                 (otherwise)        -> result.<field>
- */
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
@@ -304,32 +305,36 @@ const bearerPrefixAuthorization = (name: string, value: string): string =>
  * leaks into the body.
  */
 const hostTemplates = /*@__PURE__*/ new WeakMap<AST.AST, string | null>();
-const hostFor = (input: unknown, inputAst: AST.AST): string | undefined | InvalidInput => {
+const hostFor = (
+  input: unknown,
+  inputAst: AST.AST,
+): Effect.Effect<string | undefined, InvalidInput> => {
   let template = hostTemplates.get(inputAst);
   if (template === undefined) {
     template = (getAnn(inputAst, hostSymbol) as string | undefined) ?? null;
     hostTemplates.set(inputAst, template);
   }
-  if (template === null) return undefined;
+  if (template === null) return Effect.undefined;
   const values = (input ?? {}) as Record<string, unknown>;
-  let host = template;
-  for (const prop of getProps(inputAst)) {
-    if (!hasPropAnn(prop, labelSymbol)) continue;
-    const value = values[String(prop.name)];
-    if (value === undefined) continue;
-    const label = encodeLabel(String(prop.name), value);
-    if (label instanceof InvalidInput) return label;
-    host = host.replace(`{${nameOf(prop, labelSymbol)}}`, () => label);
-  }
-  const unset = /\{([^}]+)\}/.exec(host);
-  if (unset) {
-    // A required label left unset: nothing to address the host with.
-    return new InvalidInput({
-      member: unset[1]!,
-      message: `the host label ${unset[1]} is required (host ${template})`,
-    });
-  }
-  return host;
+  return Effect.gen(function* () {
+    let host = template;
+    for (const prop of getProps(inputAst)) {
+      if (!hasPropAnn(prop, labelSymbol)) continue;
+      const value = values[String(prop.name)];
+      if (value === undefined) continue;
+      const label = yield* encodeLabel(String(prop.name), value);
+      host = host.replace(`{${nameOf(prop, labelSymbol)}}`, () => label);
+    }
+    const unset = /\{([^}]+)\}/.exec(host);
+    if (unset) {
+      // A required label left unset: nothing to address the host with.
+      return yield* new InvalidInput({
+        member: unset[1]!,
+        message: `the host label ${unset[1]} is required (host ${template})`,
+      });
+    }
+    return host;
+  });
 };
 
 // The protocol is one module-level value shared by every operation, so it
@@ -347,18 +352,18 @@ const requestFor = (
   const jurisdiction = Context.getOrUndefined(context, Jurisdiction);
   if (jurisdiction !== undefined && takesJurisdiction(inputAst))
     headers[JURISDICTION_HEADER] = jurisdiction;
-  // Sensitive members accept `string | Redacted<string>`; the wire wants the string.
+  // Sensitive members are `Redacted<string>`; the wire wants the string.
   const plain = unwrapRedactedDeep(input);
-  const host = hostFor(plain, inputAst);
-  if (host instanceof InvalidInput) return Effect.fail(host);
-  return buildRequest({
-    input: plain,
-    inputAst,
-    baseUrl: host ?? creds.apiBaseUrl,
-    headers,
-    mapMemberHeader: bearerPrefixAuthorization,
-    unknownKeyToWire: camelToSnake,
-  });
+  return Effect.flatMap(hostFor(plain, inputAst), (host) =>
+    buildRequest({
+      input: plain,
+      inputAst,
+      baseUrl: host ?? creds.apiBaseUrl,
+      headers,
+      mapMemberHeader: bearerPrefixAuthorization,
+      unknownKeyToWire: camelToSnake,
+    }),
+  );
 };
 
 const JURISDICTION_HEADER = "cf-r2-jurisdiction";

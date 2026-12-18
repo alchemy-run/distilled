@@ -43,7 +43,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -63,7 +66,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | Error401Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -83,7 +89,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | Error401Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The identifier is already taken, e.g. an enterprise connection name in use elsewhere on the instance (Clerk form_identifier_exists, HTTP 422). */
@@ -100,7 +109,10 @@ export class FormIdentifierExists
     [{ status: 422, body: { "/errors/0/code": "form_identifier_exists" } }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -120,7 +132,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | Error401Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -136,7 +151,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AddDomainRequest {
@@ -1362,7 +1380,7 @@ export interface ActorToken {
   status: ActorTokenStatus;
   user_id: string;
   actor: unknown;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   url?: string | undefined;
   /** Unix timestamp of creation. */
   created_at: number;
@@ -1392,7 +1410,7 @@ export interface CreateAdminPortalLinkTokenResponse {
   /** Caller-provided scopes for this token. */
   scopes: CreateAdminPortalLinkTokenResponseScopesList | null;
   /** The single-use admin portal link token. Returned only on creation. URL-borne; treat as a secret. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   revoked: boolean;
   revocation_reason: string | null;
   expired: boolean;
@@ -1491,7 +1509,7 @@ export interface CreateApiKeyResponse {
   description?: string | null | undefined;
   claims: unknown | null;
   scopes: CreateApiKeyResponseScopesList;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   revoked: boolean;
   revocation_reason: string | null;
   expired: boolean;
@@ -1980,7 +1998,7 @@ export interface Directory {
   /** Custom attributes to map from the IdP to the user's profile via directory sync. Requires the custom attributes feature to be enabled for the instance. */
   custom_attributes?: DirectoryCustomAttributesList | undefined;
   /** The API key for authenticating provisioning requests. Only returned when the directory is created or the key is rotated. */
-  api_key?: string | Redacted.Redacted<string> | null | undefined;
+  api_key?: Redacted.Redacted<string> | null | undefined;
   /** Unix timestamp when the directory was created. */
   created_at: number;
   /** Unix timestamp when the directory was last updated. */
@@ -2097,7 +2115,7 @@ export interface CreateEnterpriseConnectionRequestOidc {
   /** OIDC client ID */
   client_id?: string | null | undefined;
   /** OIDC client secret */
-  client_secret?: string | Redacted.Redacted<string> | null | undefined;
+  client_secret?: Redacted.Redacted<string> | null | undefined;
   /** OIDC discovery URL */
   discovery_url?: string | null | undefined;
   /** OIDC authorization URL */
@@ -2328,7 +2346,7 @@ export interface CreateJWTTemplateRequest {
   /** The custom signing algorithm to use when minting JWTs. Required if `custom_signing_key` is `true`. */
   signing_algorithm?: string | null | undefined;
   /** The custom signing private key to use when minting JWTs. Required if `custom_signing_key` is `true`. */
-  signing_key?: string | Redacted.Redacted<string> | null | undefined;
+  signing_key?: Redacted.Redacted<string> | null | undefined;
 }
 export type JWTTemplateObject = "jwt_template";
 export interface JWTTemplate {
@@ -2361,7 +2379,7 @@ export interface CreateM2MTokenResponse {
   subject: string;
   claims?: unknown | null | undefined;
   scopes?: CreateM2MTokenResponseScopesList | undefined;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   revoked: boolean;
   revocation_reason: string | null;
   expired: boolean;
@@ -2420,7 +2438,7 @@ export interface CreateMachineResponse {
   /** Array of machines this machine has access to. */
   scoped_machines: CreateMachineResponseScopedMachinesList;
   /** The secret key for the machine, only returned upon creation. */
-  secret_key: string | Redacted.Redacted<string>;
+  secret_key: Redacted.Redacted<string>;
 }
 export interface CreateMachineScopeRequest {
   /** The ID of the machine that will have access to another machine */
@@ -2527,7 +2545,7 @@ export interface CreateOAuthApplicationResponse {
   /** Unix timestamp of last update. */
   updated_at: number;
   /** Empty if public client. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
 }
 /** Metadata saved on the organization, accessible only from the Backend API */
 export type CreateOrganizationRequestPrivateMetadataMap = { [key: string]: unknown | undefined };
@@ -2884,7 +2902,7 @@ export interface SCIMDirectory {
   /** Custom attributes to map from the IdP to the user's profile via SCIM provisioning. Requires the custom attributes feature to be enabled for the instance. */
   custom_attributes?: SCIMDirectoryCustomAttributesList | undefined;
   /** The API key for authenticating SCIM requests. Only returned when the directory is created or the key is rotated. */
-  api_key?: string | Redacted.Redacted<string> | null | undefined;
+  api_key?: Redacted.Redacted<string> | null | undefined;
   /** Unix timestamp when the directory was created. */
   created_at: number;
   /** Unix timestamp when the directory was last updated. */
@@ -3030,7 +3048,7 @@ export interface SignInToken {
   id: string;
   status: SignInTokenStatus;
   user_id: string;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   url?: string | null | undefined;
   /** Unix timestamp of creation. */
   created_at: number;
@@ -3073,7 +3091,7 @@ export type TestingTokenObject = "testing_token";
 export interface TestingToken {
   object: TestingTokenObject;
   /** The actual token. This value is meant to be passed in the `__clerk_testing_token` query parameter with requests to the Frontend API. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Unix timestamp of the token's expiration time. */
   expires_at: number;
 }
@@ -3129,10 +3147,10 @@ export interface CreateUserRequest {
   /** The username to give to the user. It must be unique across your instance. */
   username?: string | null | undefined;
   /** The plaintext password to give the user. Must be at least 8 characters long, and cannot be in any list of hacked passwords. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** In case you already have the password digests and not the passwords, you can use them for the newly created user via this property. The digests should be generated with one of the supported algorithms. The hashing algorithm can be specified using the `password_hasher` property. */
-  password_digest?: string | Redacted.Redacted<string> | null | undefined;
-  password_hasher?: string | Redacted.Redacted<string> | undefined;
+  password_digest?: Redacted.Redacted<string> | null | undefined;
+  password_hasher?: Redacted.Redacted<string> | undefined;
   /** When set to `true` all password checks are skipped. It is recommended to use this method only when migrating plaintext passwords to Clerk. Upon migration the user base should be prompted to pick stronger password. */
   skip_password_checks?: boolean | null | undefined;
   /** When set to `true`, `password` is not required anymore when creating the user and can be omitted. This is useful when you are trying to create a user that doesn't have a password, in an instance that is using passwords. Please note that you cannot use this flag if password is the only way for a user to sign into your instance. */
@@ -3140,7 +3158,7 @@ export interface CreateUserRequest {
   /** When set to `true`, the instance's restrictions are not applied to this user. Those settings are the allowlist, the blocklist, blocked disposable email domains and blocked email subaddresses, and they normally reject a matching identifier here just as they do at sign-up. Use this when your backend is creating a user it already trusts, such as during a migration or from an admin tool. */
   skip_restriction_checks?: boolean | null | undefined;
   /** In case TOTP is configured on the instance, you can provide the secret to enable it on the newly created user without the need to reset it. Please note that currently the supported options are: * Period: 30 seconds * Code length: 6 digits * Algorithm: SHA1 */
-  totp_secret?: string | Redacted.Redacted<string> | null | undefined;
+  totp_secret?: Redacted.Redacted<string> | null | undefined;
   /** If Backup Codes are configured on the instance, you can provide them to enable it on the newly created user without the need to reset them. You must provide the backup codes in plain format or the corresponding bcrypt digest. */
   backup_codes?: CreateUserRequestBackupCodesList | undefined;
   /** Metadata saved on the user, that is visible to both your Frontend and Backend APIs */
@@ -3466,7 +3484,7 @@ export interface GetApiKeySecretRequest {
   apiKeyID: string;
 }
 export interface GetApiKeySecretResponse {
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface GetBillingPriceListRequest {
   /** Whether to paginate the results. If true, the results will be paginated. If false, the results will not be paginated. */
@@ -4209,7 +4227,7 @@ export interface GetMachineSecretKeyResponse {
   /** String representing the object's type. */
   object: GetMachineSecretKeyResponseObject;
   /** The secret key for the machine. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface GetOAuthAccessTokenRequest {
   /** The ID of the user for which to retrieve the OAuth access token */
@@ -4234,7 +4252,7 @@ export interface OAuthAccessTokenItem {
   /** The unique ID of the user in the external provider's system */
   provider_user_id: string;
   /** The access token */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Unix timestamp of the access token expiration. */
   expires_at: number | null;
   /** The ID of the provider */
@@ -4244,9 +4262,9 @@ export interface OAuthAccessTokenItem {
   /** The list of scopes that the token is valid for. Only present for OAuth 2.0 tokens. */
   scopes?: OAuthAccessTokenItemScopesList | undefined;
   /** The ID token retrieved from the OIDC provider. Only present for OIDC-compliant OAuth 2.0 providers when available. */
-  id_token?: string | Redacted.Redacted<string> | undefined;
+  id_token?: Redacted.Redacted<string> | undefined;
   /** The token secret. Only present for OAuth 1.0 tokens. */
-  token_secret?: string | Redacted.Redacted<string> | undefined;
+  token_secret?: Redacted.Redacted<string> | undefined;
 }
 export type OAuthAccessToken = Array<OAuthAccessTokenItem>;
 export type GetOAuthAccessTokenResponse = OAuthAccessToken;
@@ -4896,8 +4914,8 @@ export interface EnterpriseConnectionTestRunSaml {
 }
 /** OAuth-specific metadata, present for OIDC connections */
 export interface EnterpriseConnectionTestRunOauth {
-  id_token?: string | Redacted.Redacted<string> | undefined;
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  id_token?: Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   user_info?: string | undefined;
 }
 export interface EnterpriseConnectionTestRun {
@@ -5599,9 +5617,9 @@ export interface RefreshSessionRequest {
   /** The ID of the session */
   session_id: string;
   /** The JWT that is sent via the `__session` cookie from your frontend. Note: this JWT must be associated with the supplied session ID. */
-  expired_token: string | Redacted.Redacted<string>;
+  expired_token: Redacted.Redacted<string>;
   /** The refresh token from the `__refresh` cookie set via FAPI's handshake flow. */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   /** The origin of the request. */
   request_origin: string;
   /** The headers of the request. */
@@ -5951,7 +5969,7 @@ export interface RevokeOAuthApplicationTokenRequest {
   /** The ID of the OAuth application for which to revoke the token */
   oauth_application_id: string;
   /** The opaque OAuth access token or refresh token to revoke. All tokens associated with the same OAuth grant are also revoked. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface RevokeOAuthApplicationTokenResponse {}
 export interface RevokeOrganizationInvitationRequest {
@@ -5996,7 +6014,7 @@ export interface RotateMachineSecretKeyResponse {
   /** String representing the object's type. */
   object: RotateMachineSecretKeyResponseObject;
   /** The secret key for the machine. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface RotateOAuthApplicationSecretRequest {
   /** The ID of the OAuth application for which to rotate the client secret */
@@ -6040,7 +6058,7 @@ export interface RotateOAuthApplicationSecretResponse {
   /** Unix timestamp of last update. */
   updated_at: number;
   /** Empty if public client. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
 }
 export interface RotateSCIMDirectoryAPIKeyRequest {
   /** The ID of the directory whose API key to rotate */
@@ -6361,7 +6379,7 @@ export interface UpdateJWTTemplateRequest {
   /** The custom signing algorithm to use when minting JWTs. Required if `custom_signing_key` is `true`. */
   signing_algorithm?: string | null | undefined;
   /** The custom signing private key to use when minting JWTs. Required if `custom_signing_key` is `true`. */
-  signing_key?: string | Redacted.Redacted<string> | null | undefined;
+  signing_key?: Redacted.Redacted<string> | null | undefined;
 }
 export interface UpdateMachineRequest {
   /** The ID of the machine to update */
@@ -6591,10 +6609,10 @@ export interface UpdateUserRequest {
   /** The ID of the image to set as the user's profile image */
   profile_image_id?: string | null | undefined;
   /** The plaintext password to give the user. Must be at least 8 characters long, and cannot be in any list of hacked passwords. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** In case you already have the password digests and not the passwords, you can use them for the newly created user via this property. The digests should be generated with one of the supported algorithms. The hashing algorithm can be specified using the `password_hasher` property. */
-  password_digest?: string | Redacted.Redacted<string> | undefined;
-  password_hasher?: string | Redacted.Redacted<string> | undefined;
+  password_digest?: Redacted.Redacted<string> | undefined;
+  password_hasher?: Redacted.Redacted<string> | undefined;
   /** Set it to `true` if you're updating the user's password and want to skip any password policy settings check. This parameter can only be used when providing a `password`. */
   skip_password_checks?: boolean | null | undefined;
   /** Set to `true` to sign out the user from all their active sessions once their password is updated. This parameter can only be used when providing a `password`. */
@@ -6604,7 +6622,7 @@ export interface UpdateUserRequest {
   /** Use `reset_device_trust` instead. The devices are forgotten when either parameter is `true`. */
   reset_client_trust?: boolean | null | undefined;
   /** In case TOTP is configured on the instance, you can provide the secret to enable it on the specific user without the need to reset it. */
-  totp_secret?: string | Redacted.Redacted<string> | null | undefined;
+  totp_secret?: Redacted.Redacted<string> | null | undefined;
   /** If Backup Codes are configured on the instance, you can provide them to enable it on the specific user without the need to reset them. */
   backup_codes?: UpdateUserRequestBackupCodesList | undefined;
   /** If true, the user can delete themselves with the Frontend API. */
@@ -6714,7 +6732,7 @@ export interface UsersGetOrganizationMembershipsRequest {
   offset?: number | undefined;
 }
 export interface VerifyApiKeyRequest {
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export type VerifyApiKeyResponseObject = "api_key";
 export type VerifyApiKeyResponseScopesList = Array<string>;
@@ -6742,7 +6760,7 @@ export interface VerifyApiKeyResponse {
 }
 export interface VerifyClientRequest {
   /** A JWT that represents the active client. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface VerifyDomainProxyRequest {
   /** The ID of the domain that will be updated. */
@@ -6765,7 +6783,7 @@ export interface ProxyCheck {
   updated_at: number;
 }
 export interface VerifyM2MTokenRequest {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type VerifyM2MTokenResponseObject = "machine_to_machine_token";
 export type VerifyM2MTokenResponseScopesList = Array<string>;
@@ -6789,9 +6807,9 @@ export interface VerifyM2MTokenResponse {
 }
 export interface VerifyOAuthAccessTokenRequest {
   /** The access token to verify. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The access token to verify. This is deprecated, use `access_token` instead. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 export type VerifyOAuthAccessTokenResponseBodyCase0Object = "clerk_idp_oauth_access_token";
 export type VerifyOAuthAccessTokenResponseBodyCase0ScopesList = Array<string>;
@@ -6853,7 +6871,7 @@ export interface VerifyPasswordRequest {
   /** The ID of the user for whom to verify the password */
   user_id: string;
   /** The user password to verify */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** When `true`, a wrong password counts toward the user's lockout, and a locked user is rejected with a `user_locked` error before the password is checked. Has no effect on instances with user lockout disabled. To enforce lockout across a password check and a sign-in token, set this parameter on both requests. */
   honor_lockout?: boolean | undefined;
 }
@@ -13387,7 +13405,7 @@ function __c82(j: number): any {
         S.Struct({
           organization_id: S.optional(S.String.pipe(T.Query())),
           verified: S.optional(S.Boolean.pipe(T.Query(), T.StringEncoded())),
-          enrollment_mode: S.optional(__S(8992, __c281, 0).pipe(T.Query())),
+          enrollment_mode: S.optional(__S(8992, __c281, 0).pipe(T.Query(), T.CommaDelimited())),
           query: S.optional(S.String.pipe(T.Query())),
           domains: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
           order_by: S.optional(S.String.pipe(T.Query())),
@@ -13844,7 +13862,7 @@ function __c104(j: number): any {
           session_id: S.optional(S.String.pipe(T.Query())),
           impersonator_user_id: S.optional(S.String.pipe(T.Query())),
           ip_address: S.optional(S.String.pipe(T.Query())),
-          payload_filter: S.optional(__S(9632, __c301, 0).pipe(T.Query())),
+          payload_filter: S.optional(__S(9632, __c301, 0).pipe(T.Query(), T.DeepObject())),
           payload_fields: S.optional(S.String.pipe(T.Query())),
           filter_match: S.optional(S.String.pipe(T.Query())),
           event_time_after: S.optional(S.Number.pipe(T.Query())),

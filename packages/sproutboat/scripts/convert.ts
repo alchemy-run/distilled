@@ -19,6 +19,7 @@
  * multi-segment R2 key, the build log's event stream), typed errors and
  * sensitive members are patches in `patches/`.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 import { parse as parseYaml } from "yaml";
@@ -36,6 +37,8 @@ await runOpenApiConvert({
     namespace: "com.sproutboat",
     serviceName: "Sproutboat",
     binaryTypes: true,
+    // `GET /v1/builds/{id}/events` (streamBuildEvents) answers `text/event-stream`.
+    serverStreaming: true,
     // Irregular names, keyed by `METHOD path`; the rest are verbNoun.
     operationNames: {
       "POST /v1/sources/missing": "findMissingSources",

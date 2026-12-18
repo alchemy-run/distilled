@@ -44,7 +44,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -57,7 +65,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -70,7 +86,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The OAuth token lacks the dfatrafficking/dfareporting scope (HTTP 403: "Request had insufficient authentication scopes."). Service-account tokens with only cloud-platform scope hit this. */
 export class InsufficientScopes
@@ -84,7 +108,15 @@ export class InsufficientScopes
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, message: { includes: "insufficient authentication scopes" } }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -97,58 +129,16 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
-export type EncryptionInfoEncryptionSourceEnum =
-  | "ENCRYPTION_SCOPE_UNKNOWN"
-  | "AD_SERVING"
-  | "DATA_TRANSFER";
-export type EncryptionInfoEncryptionEntityTypeEnum =
-  | "ENCRYPTION_ENTITY_TYPE_UNKNOWN"
-  | "DCM_ACCOUNT"
-  | "DCM_ADVERTISER"
-  | "DBM_PARTNER"
-  | "DBM_ADVERTISER"
-  | "ADWORDS_CUSTOMER"
-  | "DFP_NETWORK_CODE";
-/** A description of how user IDs are encrypted. */
-export interface EncryptionInfo {
-  /** The encryption entity ID. This should match the encryption configuration for ad serving or Data Transfer. */
-  encryptionEntityId?: string | undefined;
-  /** Describes whether the encrypted cookie was received from ad serving (the %m macro) or from Data Transfer. */
-  encryptionSource?: EncryptionInfoEncryptionSourceEnum | (string & {}) | undefined;
-  /** The encryption entity type. This should match the encryption configuration for ad serving or Data Transfer. */
-  encryptionEntityType?: EncryptionInfoEncryptionEntityTypeEnum | (string & {}) | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#encryptionInfo". */
-  kind?: string | undefined;
-}
-/** Identify a user by name and address. */
-export interface OfflineUserAddressInfo {
-  /** City of the address. */
-  city?: string | undefined;
-  /** State code of the address. */
-  state?: string | undefined;
-  /** First name of the user, which is hashed as SHA-256 after normalized (Lowercase all characters; Remove any extra spaces before, after, and in between). */
-  hashedFirstName?: string | undefined;
-  /** The street address of the user hashed using SHA-256 hash function after normalization (lower case only). */
-  hashedStreetAddress?: string | undefined;
-  /** Last name of the user, which is hashed as SHA-256 after normalized (lower case only and no punctuation). */
-  hashedLastName?: string | undefined;
-  /** 2-letter country code in ISO-3166-1 alpha-2 of the user's address. */
-  countryCode?: string | undefined;
-  /** Postal code of the user's address. */
-  postalCode?: string | undefined;
-}
-/** User identifying information. Exactly one type of identifier must be specified. */
-export interface UserIdentifier {
-  /** Hashed email address using SHA-256 hash function after normalization. */
-  hashedEmail?: string | undefined;
-  /** Hashed phone number using SHA-256 hash function after normalization (E164 standard). */
-  hashedPhoneNumber?: string | undefined;
-  /** Address information. */
-  addressInfo?: OfflineUserAddressInfo | undefined;
-}
-export type UserIdentifierList = Array<UserIdentifier>;
 export type CustomFloodlightVariableTypeEnum =
   | "U1"
   | "U2"
@@ -261,88 +251,140 @@ export interface CustomFloodlightVariable {
 }
 export type CustomFloodlightVariableList = Array<CustomFloodlightVariable>;
 export type ConversionAdUserDataConsentEnum = "GRANTED" | "DENIED";
+/** Identify a user by name and address. */
+export interface OfflineUserAddressInfo {
+  /** State code of the address. */
+  state?: string | undefined;
+  /** The street address of the user hashed using SHA-256 hash function after normalization (lower case only). */
+  hashedStreetAddress?: string | undefined;
+  /** Last name of the user, which is hashed as SHA-256 after normalized (lower case only and no punctuation). */
+  hashedLastName?: string | undefined;
+  /** Postal code of the user's address. */
+  postalCode?: string | undefined;
+  /** First name of the user, which is hashed as SHA-256 after normalized (Lowercase all characters; Remove any extra spaces before, after, and in between). */
+  hashedFirstName?: string | undefined;
+  /** City of the address. */
+  city?: string | undefined;
+  /** 2-letter country code in ISO-3166-1 alpha-2 of the user's address. */
+  countryCode?: string | undefined;
+}
+/** User identifying information. Exactly one type of identifier must be specified. */
+export interface UserIdentifier {
+  /** Address information. */
+  addressInfo?: OfflineUserAddressInfo | undefined;
+  /** Hashed email address using SHA-256 hash function after normalization. */
+  hashedEmail?: string | undefined;
+  /** Hashed phone number using SHA-256 hash function after normalization (E164 standard). */
+  hashedPhoneNumber?: string | undefined;
+}
+export type UserIdentifierList = Array<UserIdentifier>;
 export type StringList = Array<string>;
 /** Contains data of the items purchased. */
 export interface CartDataItem {
   /** Unit price excluding tax, shipping, and any transaction level discounts. Interpreted in CM360 Floodlight config parent advertiser's currency code. This is a required field. */
   unitPrice?: number | undefined;
-  /** The shopping id of the item. Must be equal to the Merchant Center product identifier. This is a required field. */
-  itemId?: string | undefined;
   /** Number of items sold. This is a required field. */
   quantity?: number | undefined;
+  /** The shopping id of the item. Must be equal to the Merchant Center product identifier. This is a required field. */
+  itemId?: string | undefined;
 }
 export type CartDataItemList = Array<CartDataItem>;
 /** Contains additional information about cart data. This field may only be used when calling batchinsert; it is not supported by batchupdate. Cart data reporting is only supported in SA360. [Learn more](https://support.google.com/sa360/topic/13425788) */
 export interface CartData {
+  /** The Merchant Center ID where the items are uploaded. Providing Merchant Center ID reduces ambiguity in identifying the right offer details. */
+  merchantId?: string | undefined;
+  /** The language associated with the feed where your items are uploaded. Use ISO 639-1 language codes. Providing the feed language reduces ambiguity in identifying the right offer details. */
+  merchantFeedLanguage?: string | undefined;
   /** The feed labels associated with the feed where your items are uploaded. For more information, please refer to  https://support.google.com/merchants/answer/12453549. Providing the feed label reduces ambiguity in identifying the right offer details. */
   merchantFeedLabel?: string | undefined;
   /** Data of the items purchased. */
   items?: CartDataItemList | undefined;
-  /** The language associated with the feed where your items are uploaded. Use ISO 639-1 language codes. Providing the feed language reduces ambiguity in identifying the right offer details. */
-  merchantFeedLanguage?: string | undefined;
-  /** The Merchant Center ID where the items are uploaded. Providing Merchant Center ID reduces ambiguity in identifying the right offer details. */
-  merchantId?: string | undefined;
 }
 /** A Conversion represents when a user successfully performs a desired action after seeing an ad. */
 export interface Conversion {
-  /** The user identifiers to enhance the conversion. The maximum number of user identifiers for each conversion is 5. */
-  userIdentifiers?: UserIdentifierList | undefined;
-  /** The Google click ID. This field is mutually exclusive with encryptedUserId, encryptedUserIdCandidates[], matchId, mobileDeviceId, dclid, and impressionId. This or encryptedUserId or encryptedUserIdCandidates[] or matchId or mobileDeviceId or dclid or impressionId is a required field. */
-  gclid?: string | undefined;
-  /** Whether the conversion was for a non personalized ad. */
-  nonPersonalizedAd?: boolean | undefined;
-  /** Floodlight Configuration ID of this conversion. This is a required field. */
-  floodlightConfigurationId?: string | undefined;
-  /** Custom floodlight variables. */
-  customVariables?: CustomFloodlightVariableList | undefined;
   /** Session attributes for the conversion, encoded as based64 bytes. This field may only be used when calling batchinsert; it is not supported by batchupdate. */
   sessionAttributesEncoded?: string | undefined;
-  /** The display click ID. This field is mutually exclusive with encryptedUserId, encryptedUserIdCandidates[], matchId, mobileDeviceId, gclid, and impressionId. This or encryptedUserId or encryptedUserIdCandidates[] or matchId or mobileDeviceId or gclid or impressionId is a required field. */
-  dclid?: string | undefined;
-  /** Floodlight Activity ID of this conversion. This is a required field. */
-  floodlightActivityId?: string | undefined;
-  /** This represents consent for ad user data. */
-  adUserDataConsent?: ConversionAdUserDataConsentEnum | (string & {}) | undefined;
+  /** The Google click ID. This field is mutually exclusive with encryptedUserId, encryptedUserIdCandidates[], matchId, mobileDeviceId, dclid, and impressionId. This or encryptedUserId or encryptedUserIdCandidates[] or matchId or mobileDeviceId or dclid or impressionId is a required field. */
+  gclid?: string | undefined;
   /** The timestamp of conversion, in Unix epoch micros. This is a required field. */
   timestampMicros?: string | undefined;
-  /** The ordinal of the conversion. Use this field to control how conversions of the same user and day are de-duplicated. This is a required field. */
-  ordinal?: string | undefined;
-  /** The alphanumeric encrypted user ID. When set, encryptionInfo should also be specified. This field is mutually exclusive with encryptedUserIdCandidates[], matchId, mobileDeviceId, gclid, dclid, and impressionId. This or encryptedUserIdCandidates[] or matchId or mobileDeviceId or gclid or dclid or impressionId is a required field. */
-  encryptedUserId?: string | undefined;
-  /** Whether this particular request may come from a user under the age of 13, under COPPA compliance. */
-  childDirectedTreatment?: boolean | undefined;
-  /** The match ID field. A match ID is your own first-party identifier that has been synced with Google using the match ID feature in Floodlight. This field is mutually exclusive with encryptedUserId, encryptedUserIdCandidates[],mobileDeviceId, gclid, dclid, and impressionId. This or encryptedUserId orencryptedUserIdCandidates[] or mobileDeviceId or gclid or dclid or impressionIdis a required field. */
-  matchId?: string | undefined;
-  /** The impression ID. This field is mutually exclusive with encryptedUserId, encryptedUserIdCandidates[], matchId, mobileDeviceId, and gclid. One of these identifiers must be set. */
-  impressionId?: string | undefined;
-  /** The mobile device ID. This field is mutually exclusive with encryptedUserId, encryptedUserIdCandidates[], matchId, gclid, dclid, and impressionId. This or encryptedUserId or encryptedUserIdCandidates[] or matchId or gclid or dclid or impressionId is a required field. */
-  mobileDeviceId?: string | undefined;
+  /** Custom floodlight variables. */
+  customVariables?: CustomFloodlightVariableList | undefined;
   /** The quantity of the conversion. This is a required field. */
   quantity?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#conversion". */
-  kind?: string | undefined;
+  /** The mobile device ID. This field is mutually exclusive with encryptedUserId, encryptedUserIdCandidates[], matchId, gclid, dclid, and impressionId. This or encryptedUserId or encryptedUserIdCandidates[] or matchId or gclid or dclid or impressionId is a required field. */
+  mobileDeviceId?: string | undefined;
+  /** This represents consent for ad user data. */
+  adUserDataConsent?: ConversionAdUserDataConsentEnum | (string & {}) | undefined;
+  /** The display click ID. This field is mutually exclusive with encryptedUserId, encryptedUserIdCandidates[], matchId, mobileDeviceId, gclid, and impressionId. This or encryptedUserId or encryptedUserIdCandidates[] or matchId or mobileDeviceId or gclid or impressionId is a required field. */
+  dclid?: string | undefined;
+  /** Whether the conversion was for a non personalized ad. */
+  nonPersonalizedAd?: boolean | undefined;
+  /** Floodlight Activity ID of this conversion. This is a required field. */
+  floodlightActivityId?: string | undefined;
+  /** The user identifiers to enhance the conversion. The maximum number of user identifiers for each conversion is 5. */
+  userIdentifiers?: UserIdentifierList | undefined;
   /** A list of the alphanumeric encrypted user IDs. Any user ID with exposure prior to the conversion timestamp will be used in the inserted conversion. If no such user ID is found then the conversion will be rejected with INVALID_ARGUMENT error. When set, encryptionInfo should also be specified. This field may only be used when calling batchinsert; it is not supported by batchupdate. This field is mutually exclusive with encryptedUserId, matchId, mobileDeviceId, gclid dclid, and impressionId. This or encryptedUserId or matchId or mobileDeviceId or gclid or dclid or impressionId is a required field. */
   encryptedUserIdCandidates?: StringList | undefined;
-  /** Whether Limit Ad Tracking is enabled. When set to true, the conversion will be used for reporting but not targeting. This will prevent remarketing. */
-  limitAdTracking?: boolean | undefined;
-  /** Whether this particular request may come from a user under the age of 16 (may differ by country), under compliance with the European Union's General Data Protection Regulation (GDPR). */
-  treatmentForUnderage?: boolean | undefined;
   /** The cart data associated with this conversion. */
   cartData?: CartData | undefined;
+  /** Whether Limit Ad Tracking is enabled. When set to true, the conversion will be used for reporting but not targeting. This will prevent remarketing. */
+  limitAdTracking?: boolean | undefined;
+  /** Whether this particular request may come from a user under the age of 13, under COPPA compliance. */
+  childDirectedTreatment?: boolean | undefined;
+  /** Floodlight Configuration ID of this conversion. This is a required field. */
+  floodlightConfigurationId?: string | undefined;
   /** The value of the conversion. Interpreted in CM360 Floodlight config parent advertiser's currency code. This is a required field. */
   value?: number | undefined;
+  /** The ordinal of the conversion. Use this field to control how conversions of the same user and day are de-duplicated. This is a required field. */
+  ordinal?: string | undefined;
+  /** Whether this particular request may come from a user under the age of 16 (may differ by country), under compliance with the European Union's General Data Protection Regulation (GDPR). */
+  treatmentForUnderage?: boolean | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#conversion". */
+  kind?: string | undefined;
+  /** The alphanumeric encrypted user ID. When set, encryptionInfo should also be specified. This field is mutually exclusive with encryptedUserIdCandidates[], matchId, mobileDeviceId, gclid, dclid, and impressionId. This or encryptedUserIdCandidates[] or matchId or mobileDeviceId or gclid or dclid or impressionId is a required field. */
+  encryptedUserId?: string | undefined;
+  /** The impression ID. This field is mutually exclusive with encryptedUserId, encryptedUserIdCandidates[], matchId, mobileDeviceId, and gclid. One of these identifiers must be set. */
+  impressionId?: string | undefined;
+  /** The match ID field. A match ID is your own first-party identifier that has been synced with Google using the match ID feature in Floodlight. This field is mutually exclusive with encryptedUserId, encryptedUserIdCandidates[],mobileDeviceId, gclid, dclid, and impressionId. This or encryptedUserId orencryptedUserIdCandidates[] or mobileDeviceId or gclid or dclid or impressionIdis a required field. */
+  matchId?: string | undefined;
 }
 export type ConversionList = Array<Conversion>;
+export type EncryptionInfoEncryptionEntityTypeEnum =
+  | "ENCRYPTION_ENTITY_TYPE_UNKNOWN"
+  | "DCM_ACCOUNT"
+  | "DCM_ADVERTISER"
+  | "DBM_PARTNER"
+  | "DBM_ADVERTISER"
+  | "ADWORDS_CUSTOMER"
+  | "DFP_NETWORK_CODE";
+export type EncryptionInfoEncryptionSourceEnum =
+  | "ENCRYPTION_SCOPE_UNKNOWN"
+  | "AD_SERVING"
+  | "DATA_TRANSFER";
+/** A description of how user IDs are encrypted. */
+export interface EncryptionInfo {
+  /** The encryption entity type. This should match the encryption configuration for ad serving or Data Transfer. */
+  encryptionEntityType?: EncryptionInfoEncryptionEntityTypeEnum | (string & {}) | undefined;
+  /** Describes whether the encrypted cookie was received from ad serving (the %m macro) or from Data Transfer. */
+  encryptionSource?: EncryptionInfoEncryptionSourceEnum | (string & {}) | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#encryptionInfo". */
+  kind?: string | undefined;
+  /** The encryption entity ID. This should match the encryption configuration for ad serving or Data Transfer. */
+  encryptionEntityId?: string | undefined;
+}
 /** Insert Conversions Request. */
 export interface ConversionsBatchInsertRequest {
-  /** Describes how encryptedUserId or encryptedUserIdCandidates[] is encrypted. This is a required field if encryptedUserId or encryptedUserIdCandidates[] is used. */
-  encryptionInfo?: EncryptionInfo | undefined;
-  /** The set of conversions to insert. */
-  conversions?: ConversionList | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#conversionsBatchInsertRequest". */
   kind?: string | undefined;
+  /** The set of conversions to insert. */
+  conversions?: ConversionList | undefined;
+  /** Describes how encryptedUserId or encryptedUserIdCandidates[] is encrypted. This is a required field if encryptedUserId or encryptedUserIdCandidates[] is used. */
+  encryptionInfo?: EncryptionInfo | undefined;
 }
 export interface BatchinsertConversionsRequest extends ConversionsBatchInsertRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -353,30 +395,30 @@ export type ConversionErrorCodeEnum =
   | "NOT_FOUND";
 /** The error code and description for a conversion that failed to insert or update. */
 export interface ConversionError {
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#conversionError". */
-  kind?: string | undefined;
-  /** The error code. */
-  code?: ConversionErrorCodeEnum | undefined;
   /** A description of the error. */
   message?: string | undefined;
+  /** The error code. */
+  code?: ConversionErrorCodeEnum | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#conversionError". */
+  kind?: string | undefined;
 }
 export type ConversionErrorList = Array<ConversionError>;
 /** The original conversion that was inserted or updated and whether there were any errors. */
 export interface ConversionStatus {
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#conversionStatus". */
   kind?: string | undefined;
-  /** A list of errors related to this conversion. */
-  errors?: ConversionErrorList | undefined;
   /** The original conversion that was inserted or updated. */
   conversion?: Conversion | undefined;
+  /** A list of errors related to this conversion. */
+  errors?: ConversionErrorList | undefined;
 }
 export type ConversionStatusList = Array<ConversionStatus>;
 /** Insert Conversions Response. */
 export interface ConversionsBatchInsertResponse {
-  /** Indicates that some or all conversions failed to insert. */
-  hasFailures?: boolean | undefined;
   /** The insert status of each conversion. Statuses are returned in the same order that conversions are inserted. */
   status?: ConversionStatusList | undefined;
+  /** Indicates that some or all conversions failed to insert. */
+  hasFailures?: boolean | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#conversionsBatchInsertResponse". */
   kind?: string | undefined;
 }
@@ -390,6 +432,8 @@ export interface ConversionsBatchUpdateRequest {
   kind?: string | undefined;
 }
 export interface BatchupdateConversionsRequest extends ConversionsBatchUpdateRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -403,20 +447,26 @@ export interface ConversionsBatchUpdateResponse {
   hasFailures?: boolean | undefined;
 }
 export interface DeleteAdvertiserGroupsRequest {
-  /** Advertiser group ID. */
-  id: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
+  /** Advertiser group ID. */
+  id: string;
 }
 export interface DeleteAdvertiserGroupsResponse {}
 export interface DeleteContentCategoriesRequest {
-  /** User profile ID associated with this request. */
-  profileId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Content category ID. */
   id: string;
+  /** User profile ID associated with this request. */
+  profileId: string;
 }
 export interface DeleteContentCategoriesResponse {}
 export interface DeleteCreativeFieldsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Creative Field ID */
@@ -424,12 +474,14 @@ export interface DeleteCreativeFieldsRequest {
 }
 export interface DeleteCreativeFieldsResponse {}
 export interface DeleteCreativeFieldValuesRequest {
-  /** Creative field ID for this creative field value. */
-  creativeFieldId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Creative Field Value ID */
   id: string;
+  /** Creative field ID for this creative field value. */
+  creativeFieldId: string;
 }
 export interface DeleteCreativeFieldValuesResponse {}
 export type DeleteDynamicTargetingKeysObjectTypeEnum =
@@ -438,38 +490,48 @@ export type DeleteDynamicTargetingKeysObjectTypeEnum =
   | "OBJECT_CREATIVE"
   | "OBJECT_PLACEMENT";
 export interface DeleteDynamicTargetingKeysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Required. Type of the object of this dynamic targeting key. This is a required field. */
+  objectType: DeleteDynamicTargetingKeysObjectTypeEnum | (string & {});
   /** User profile ID associated with this request. */
   profileId: string;
   /** Required. Name of this dynamic targeting key. This is a required field. Must be less than 256 characters long and cannot contain commas. All characters are converted to lowercase. */
   name: string;
-  /** Required. Type of the object of this dynamic targeting key. This is a required field. */
-  objectType: DeleteDynamicTargetingKeysObjectTypeEnum | (string & {});
   /** ID of the object of this dynamic targeting key. This is a required field. */
   objectId: string;
 }
 export interface DeleteDynamicTargetingKeysResponse {}
 export interface DeleteEventTagsRequest {
-  /** Event tag ID. */
-  id: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
+  /** Event tag ID. */
+  id: string;
 }
 export interface DeleteEventTagsResponse {}
 export interface DeleteFloodlightActivitiesRequest {
-  /** Floodlight activity ID. */
-  id: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
+  /** Floodlight activity ID. */
+  id: string;
 }
 export interface DeleteFloodlightActivitiesResponse {}
 export interface DeletePlacementStrategiesRequest {
-  /** Placement strategy ID. */
-  id: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
+  /** Placement strategy ID. */
+  id: string;
 }
 export interface DeletePlacementStrategiesResponse {}
 export interface DeleteReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The Campaign Manager 360 user profile ID. */
   profileId: string;
   /** The ID of the report. */
@@ -477,6 +539,8 @@ export interface DeleteReportsRequest {
 }
 export interface DeleteReportsResponse {}
 export interface DeleteUserRolesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** User role ID. */
@@ -484,6 +548,8 @@ export interface DeleteUserRolesRequest {
 }
 export interface DeleteUserRolesResponse {}
 export interface GenerateCodeDynamicProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Dynamic profile ID. */
   dynamicProfileId: string;
 }
@@ -493,19 +559,21 @@ export interface DynamicProfileGenerateCodeResponse {
   code?: string | undefined;
 }
 export interface GeneratetagFloodlightActivitiesRequest {
-  /** User profile ID associated with this request. */
-  profileId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Floodlight activity ID for which we want to generate a tag. */
   floodlightActivityId?: string | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
 }
 /** Floodlight Activity GenerateTag Response */
 export interface FloodlightActivitiesGenerateTagResponse {
+  /** Generated tag for this Floodlight activity. For Google tags, this is the event snippet. */
+  floodlightActivityTag?: string | undefined;
   /** The global snippet section of a Google tag. The Google tag sets new cookies on your domain, which will store a unique identifier for a user or the ad click that brought the user to your site. Learn more. */
   globalSiteTagGlobalSnippet?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#floodlightActivitiesGenerateTagResponse". */
   kind?: string | undefined;
-  /** Generated tag for this Floodlight activity. For Google tags, this is the event snippet. */
-  floodlightActivityTag?: string | undefined;
 }
 export type GeneratetagsPlacementsTagFormatsEnum =
   | "PLACEMENT_TAG_STANDARD"
@@ -532,20 +600,22 @@ export type GeneratetagsPlacementsTagFormatsEnumList = Array<
   GeneratetagsPlacementsTagFormatsEnum | (string & {})
 >;
 export interface GeneratetagsPlacementsRequest {
-  /** Generate tags for these placements. */
-  placementIds?: StringList | undefined;
-  /** Optional. Indicates whether to include the dc_dbm macro in the generated tags. [Learn more](https://support.google.com/campaignmanager/answer/9280273) about this macro. */
-  "tagProperties.dcDbmMacroIncluded"?: boolean | undefined;
-  /** Generate placements belonging to this campaign. This is a required field. */
-  campaignId?: string | undefined;
-  /** Optional. Indicates whether to include the TCF macro in the generated tags. Default true. [Learn more](https://support.google.com/campaignmanager/answer/10031693) about this macro. */
-  "tagProperties.tcfGdprMacrosIncluded"?: boolean | undefined;
-  /** Tag formats to generate for these placements. *Note:* PLACEMENT_TAG_STANDARD can only be generated for 1x1 placements. */
-  tagFormats?: GeneratetagsPlacementsTagFormatsEnumList | undefined;
-  /** Optional. Indicates whether to include the GPP macro in the generated tags. [Learn more](https://support.google.com/campaignmanager/answer/10031693) about this macro. */
-  "tagProperties.gppMacrosIncluded"?: boolean | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
+  /** Optional. Indicates whether to include the GPP macro in the generated tags. [Learn more](https://support.google.com/campaignmanager/answer/10031693) about this macro. */
+  "tagProperties.gppMacrosIncluded"?: boolean | undefined;
+  /** Optional. Indicates whether to include the TCF macro in the generated tags. Default true. [Learn more](https://support.google.com/campaignmanager/answer/10031693) about this macro. */
+  "tagProperties.tcfGdprMacrosIncluded"?: boolean | undefined;
+  /** Optional. Indicates whether to include the dc_dbm macro in the generated tags. [Learn more](https://support.google.com/campaignmanager/answer/9280273) about this macro. */
+  "tagProperties.dcDbmMacroIncluded"?: boolean | undefined;
+  /** Generate tags for these placements. */
+  placementIds?: StringList | undefined;
+  /** Tag formats to generate for these placements. *Note:* PLACEMENT_TAG_STANDARD can only be generated for 1x1 placements. */
+  tagFormats?: GeneratetagsPlacementsTagFormatsEnumList | undefined;
+  /** Generate placements belonging to this campaign. This is a required field. */
+  campaignId?: string | undefined;
 }
 export type TagDataFormatEnum =
   | "PLACEMENT_TAG_STANDARD"
@@ -570,14 +640,14 @@ export type TagDataFormatEnum =
   | "PLACEMENT_TAG_TRACKING_THIRD_PARTY_MEASUREMENT";
 /** Placement Tag Data */
 export interface TagData {
+  /** Creative associated with this placement tag. Applicable only when format is PLACEMENT_TAG_TRACKING. */
+  creativeId?: string | undefined;
   /** Ad associated with this placement tag. Applicable only when format is PLACEMENT_TAG_TRACKING. */
   adId?: string | undefined;
   /** Tag string to record a click. */
   clickTag?: string | undefined;
   /** Tag string for serving an ad. */
   impressionTag?: string | undefined;
-  /** Creative associated with this placement tag. Applicable only when format is PLACEMENT_TAG_TRACKING. */
-  creativeId?: string | undefined;
   /** TagData tag format of this tag. */
   format?: TagDataFormatEnum | undefined;
 }
@@ -598,10 +668,12 @@ export interface PlacementsGenerateTagsResponse {
   placementTags?: PlacementTagList | undefined;
 }
 export interface GetAccountActiveAdSummariesRequest {
-  /** Account ID. */
-  summaryAccountId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
+  /** Account ID. */
+  summaryAccountId: string;
 }
 export type AccountActiveAdSummaryActiveAdsLimitTierEnum =
   | "ACTIVE_ADS_TIER_40K"
@@ -626,21 +698,25 @@ export interface AccountActiveAdSummary {
   activeAdsLimitTier?: AccountActiveAdSummaryActiveAdsLimitTierEnum | undefined;
 }
 export interface GetAccountPermissionGroupsRequest {
-  /** Account permission group ID. */
-  id: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
+  /** Account permission group ID. */
+  id: string;
 }
 /** AccountPermissionGroups contains a mapping of permission group IDs to names. A permission group is a grouping of account permissions. */
 export interface AccountPermissionGroup {
-  /** Name of this account permission group. */
-  name?: string | undefined;
-  /** ID of this account permission group. */
-  id?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#accountPermissionGroup". */
   kind?: string | undefined;
+  /** ID of this account permission group. */
+  id?: string | undefined;
+  /** Name of this account permission group. */
+  name?: string | undefined;
 }
 export interface GetAccountPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Account permission ID. */
@@ -656,24 +732,41 @@ export type AccountPermissionLevelEnum = "USER" | "ADMINISTRATOR";
 export interface AccountPermission {
   /** Name of this account permission. */
   name?: string | undefined;
-  /** Account profiles associated with this account permission. Possible values are: - "ACCOUNT_PROFILE_BASIC" - "ACCOUNT_PROFILE_STANDARD" */
-  accountProfiles?: AccountPermissionAccountProfilesItemEnumList | undefined;
-  /** ID of this account permission. */
-  id?: string | undefined;
   /** Permission group of this account permission. */
   permissionGroupId?: string | undefined;
+  /** Account profiles associated with this account permission. Possible values are: - "ACCOUNT_PROFILE_BASIC" - "ACCOUNT_PROFILE_STANDARD" */
+  accountProfiles?: AccountPermissionAccountProfilesItemEnumList | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#accountPermission". */
   kind?: string | undefined;
+  /** ID of this account permission. */
+  id?: string | undefined;
   /** Administrative level required to enable this account permission. */
   level?: AccountPermissionLevelEnum | undefined;
 }
 export interface GetAccountsRequest {
-  /** Account ID. */
-  id: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
+  /** Account ID. */
+  id: string;
 }
-export type AccountAccountProfileEnum = "ACCOUNT_PROFILE_BASIC" | "ACCOUNT_PROFILE_STANDARD";
+/** Lookback configuration settings. */
+export interface LookbackConfiguration {
+  /** Lookback window, in days, from the last time a given user viewed one of your ads. If you enter 0, impressions will not be considered as triggering events for floodlight tracking. If you leave this field blank, the default value for your account will be used. Acceptable values are 0 to 90, inclusive. */
+  postImpressionActivitiesDuration?: number | undefined;
+  /** Lookback window, in days, from the last time a given user clicked on one of your ads. If you enter 0, clicks will not be considered as triggering events for floodlight tracking. If you leave this field blank, the default value for your account will be used. Acceptable values are 0 to 90, inclusive. */
+  clickDuration?: number | undefined;
+}
+/** Reporting Configuration */
+export interface ReportsConfiguration {
+  /** Report generation time zone ID of this account. This is a required field that cannot be changed on update. Acceptable values are: - "1" for "America/New_York" - "2" for "Europe/London" - "3" for "Europe/Paris" - "4" for "Africa/Johannesburg" - "5" for "Asia/Jerusalem" - "6" for "Asia/Shanghai" - "7" for "Asia/Hong_Kong" - "8" for "Asia/Tokyo" - "9" for "Australia/Sydney" - "10" for "Asia/Dubai" - "11" for "America/Los_Angeles" - "12" for "Pacific/Auckland" - "13" for "America/Sao_Paulo" - "16" for "America/Asuncion" - "17" for "America/Chicago" - "18" for "America/Denver" - "19" for "America/St_Johns" - "20" for "Asia/Dhaka" - "21" for "Asia/Jakarta" - "22" for "Asia/Kabul" - "23" for "Asia/Karachi" - "24" for "Asia/Calcutta" - "25" for "Asia/Pyongyang" - "26" for "Asia/Rangoon" - "27" for "Atlantic/Cape_Verde" - "28" for "Atlantic/South_Georgia" - "29" for "Australia/Adelaide" - "30" for "Australia/Lord_Howe" - "31" for "Europe/Moscow" - "32" for "Pacific/Kiritimati" - "35" for "Pacific/Norfolk" - "36" for "Pacific/Tongatapu" */
+  reportGenerationTimeZoneId?: string | undefined;
+  /** Default lookback windows for new advertisers in this account. */
+  lookbackConfiguration?: LookbackConfiguration | undefined;
+  /** Whether the exposure to conversion report is enabled. This report shows detailed pathway information on up to 10 of the most recent ad exposures seen by a user before converting. */
+  exposureToConversionEnabled?: boolean | undefined;
+}
 export type AccountActiveAdsLimitTierEnum =
   | "ACTIVE_ADS_TIER_40K"
   | "ACTIVE_ADS_TIER_75K"
@@ -683,83 +776,70 @@ export type AccountActiveAdsLimitTierEnum =
   | "ACTIVE_ADS_TIER_500K"
   | "ACTIVE_ADS_TIER_750K"
   | "ACTIVE_ADS_TIER_1M";
-/** Lookback configuration settings. */
-export interface LookbackConfiguration {
-  /** Lookback window, in days, from the last time a given user clicked on one of your ads. If you enter 0, clicks will not be considered as triggering events for floodlight tracking. If you leave this field blank, the default value for your account will be used. Acceptable values are 0 to 90, inclusive. */
-  clickDuration?: number | undefined;
-  /** Lookback window, in days, from the last time a given user viewed one of your ads. If you enter 0, impressions will not be considered as triggering events for floodlight tracking. If you leave this field blank, the default value for your account will be used. Acceptable values are 0 to 90, inclusive. */
-  postImpressionActivitiesDuration?: number | undefined;
-}
-/** Reporting Configuration */
-export interface ReportsConfiguration {
-  /** Whether the exposure to conversion report is enabled. This report shows detailed pathway information on up to 10 of the most recent ad exposures seen by a user before converting. */
-  exposureToConversionEnabled?: boolean | undefined;
-  /** Report generation time zone ID of this account. This is a required field that cannot be changed on update. Acceptable values are: - "1" for "America/New_York" - "2" for "Europe/London" - "3" for "Europe/Paris" - "4" for "Africa/Johannesburg" - "5" for "Asia/Jerusalem" - "6" for "Asia/Shanghai" - "7" for "Asia/Hong_Kong" - "8" for "Asia/Tokyo" - "9" for "Australia/Sydney" - "10" for "Asia/Dubai" - "11" for "America/Los_Angeles" - "12" for "Pacific/Auckland" - "13" for "America/Sao_Paulo" - "16" for "America/Asuncion" - "17" for "America/Chicago" - "18" for "America/Denver" - "19" for "America/St_Johns" - "20" for "Asia/Dhaka" - "21" for "Asia/Jakarta" - "22" for "Asia/Kabul" - "23" for "Asia/Karachi" - "24" for "Asia/Calcutta" - "25" for "Asia/Pyongyang" - "26" for "Asia/Rangoon" - "27" for "Atlantic/Cape_Verde" - "28" for "Atlantic/South_Georgia" - "29" for "Australia/Adelaide" - "30" for "Australia/Lord_Howe" - "31" for "Europe/Moscow" - "32" for "Pacific/Kiritimati" - "35" for "Pacific/Norfolk" - "36" for "Pacific/Tongatapu" */
-  reportGenerationTimeZoneId?: string | undefined;
-  /** Default lookback windows for new advertisers in this account. */
-  lookbackConfiguration?: LookbackConfiguration | undefined;
-}
+export type AccountAccountProfileEnum = "ACCOUNT_PROFILE_BASIC" | "ACCOUNT_PROFILE_STANDARD";
 /** Contains properties of a Campaign Manager account. */
 export interface Account {
-  /** ID of currency associated with this account. This is a required field. Acceptable values are: - "1" for USD - "2" for GBP - "3" for ESP - "4" for SEK - "5" for CAD - "6" for JPY - "7" for DEM - "8" for AUD - "9" for FRF - "10" for ITL - "11" for DKK - "12" for NOK - "13" for FIM - "14" for ZAR - "15" for IEP - "16" for NLG - "17" for EUR - "18" for KRW - "19" for TWD - "20" for SGD - "21" for CNY - "22" for HKD - "23" for NZD - "24" for MYR - "25" for BRL - "26" for PTE - "28" for CLP - "29" for TRY - "30" for ARS - "31" for PEN - "32" for ILS - "33" for CHF - "34" for VEF - "35" for COP - "36" for GTQ - "37" for PLN - "39" for INR - "40" for THB - "41" for IDR - "42" for CZK - "43" for RON - "44" for HUF - "45" for RUB - "46" for AED - "47" for BGN - "48" for HRK - "49" for MXN - "50" for NGN - "51" for EGP */
-  currencyId?: string | undefined;
-  /** Profile for this account. This is a read-only field that can be left blank. */
-  accountProfile?: AccountAccountProfileEnum | (string & {}) | undefined;
-  /** Maximum image size allowed for this account, in kilobytes. Value must be greater than or equal to 1. */
-  maximumImageSize?: string | undefined;
-  /** Description of this account. */
-  description?: string | undefined;
   /** Whether campaigns created in this account will be enabled for Nielsen OCR reach ratings by default. */
   nielsenOcrEnabled?: boolean | undefined;
+  /** Description of this account. */
+  description?: string | undefined;
+  /** Locale of this account. Acceptable values are: - "cs" (Czech) - "de" (German) - "en" (English) - "en-GB" (English United Kingdom) - "es" (Spanish) - "fr" (French) - "it" (Italian) - "ja" (Japanese) - "ko" (Korean) - "pl" (Polish) - "pt-BR" (Portuguese Brazil) - "ru" (Russian) - "sv" (Swedish) - "tr" (Turkish) - "zh-CN" (Chinese Simplified) - "zh-TW" (Chinese Traditional) */
+  locale?: string | undefined;
+  /** Reporting configuration of this account. */
+  reportsConfiguration?: ReportsConfiguration | undefined;
   /** ID of the country associated with this account. */
   countryId?: string | undefined;
   /** Maximum number of active ads allowed for this account. */
   activeAdsLimitTier?: AccountActiveAdsLimitTierEnum | (string & {}) | undefined;
-  /** Account permissions assigned to this account. */
-  accountPermissionIds?: StringList | undefined;
-  /** ID of this account. This is a read-only, auto-generated field. */
-  id?: string | undefined;
-  /** Locale of this account. Acceptable values are: - "cs" (Czech) - "de" (German) - "en" (English) - "en-GB" (English United Kingdom) - "es" (Spanish) - "fr" (French) - "it" (Italian) - "ja" (Japanese) - "ko" (Korean) - "pl" (Polish) - "pt-BR" (Portuguese Brazil) - "ru" (Russian) - "sv" (Swedish) - "tr" (Turkish) - "zh-CN" (Chinese Simplified) - "zh-TW" (Chinese Traditional) */
-  locale?: string | undefined;
-  /** Share Path to Conversion reports with Twitter. */
-  shareReportsWithTwitter?: boolean | undefined;
-  /** Name of this account. This is a required field, and must be less than 128 characters long and be globally unique. */
-  name?: string | undefined;
-  /** Whether this account is active. */
-  active?: boolean | undefined;
-  /** File size limit in kilobytes of Rich Media teaser creatives. Acceptable values are 1 to 10240, inclusive. */
-  teaserSizeLimit?: string | undefined;
-  /** Reporting configuration of this account. */
-  reportsConfiguration?: ReportsConfiguration | undefined;
-  /** Whether to serve creatives with Active View tags. If disabled, viewability data will not be available for any impressions. */
-  activeViewOptOut?: boolean | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#account". */
-  kind?: string | undefined;
   /** User role permissions available to the user roles of this account. */
   availablePermissionIds?: StringList | undefined;
+  /** Profile for this account. This is a read-only field that can be left blank. */
+  accountProfile?: AccountAccountProfileEnum | (string & {}) | undefined;
+  /** Name of this account. This is a required field, and must be less than 128 characters long and be globally unique. */
+  name?: string | undefined;
+  /** ID of currency associated with this account. This is a required field. Acceptable values are: - "1" for USD - "2" for GBP - "3" for ESP - "4" for SEK - "5" for CAD - "6" for JPY - "7" for DEM - "8" for AUD - "9" for FRF - "10" for ITL - "11" for DKK - "12" for NOK - "13" for FIM - "14" for ZAR - "15" for IEP - "16" for NLG - "17" for EUR - "18" for KRW - "19" for TWD - "20" for SGD - "21" for CNY - "22" for HKD - "23" for NZD - "24" for MYR - "25" for BRL - "26" for PTE - "28" for CLP - "29" for TRY - "30" for ARS - "31" for PEN - "32" for ILS - "33" for CHF - "34" for VEF - "35" for COP - "36" for GTQ - "37" for PLN - "39" for INR - "40" for THB - "41" for IDR - "42" for CZK - "43" for RON - "44" for HUF - "45" for RUB - "46" for AED - "47" for BGN - "48" for HRK - "49" for MXN - "50" for NGN - "51" for EGP */
+  currencyId?: string | undefined;
+  /** Whether to serve creatives with Active View tags. If disabled, viewability data will not be available for any impressions. */
+  activeViewOptOut?: boolean | undefined;
+  /** Share Path to Conversion reports with Twitter. */
+  shareReportsWithTwitter?: boolean | undefined;
+  /** File size limit in kilobytes of Rich Media teaser creatives. Acceptable values are 1 to 10240, inclusive. */
+  teaserSizeLimit?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#account". */
+  kind?: string | undefined;
+  /** Maximum image size allowed for this account, in kilobytes. Value must be greater than or equal to 1. */
+  maximumImageSize?: string | undefined;
+  /** ID of this account. This is a read-only, auto-generated field. */
+  id?: string | undefined;
   /** Default placement dimensions for this account. */
   defaultCreativeSizeId?: string | undefined;
+  /** Account permissions assigned to this account. */
+  accountPermissionIds?: StringList | undefined;
+  /** Whether this account is active. */
+  active?: boolean | undefined;
 }
 export interface GetAccountUserProfilesRequest {
-  /** User profile ID. */
-  id: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
-}
-export type ObjectFilterStatusEnum = "NONE" | "ASSIGNED" | "ALL";
-/** Object Filter. */
-export interface ObjectFilter {
-  /** Applicable when status is ASSIGNED. The user has access to objects with these object IDs. */
-  objectIds?: StringList | undefined;
-  /** Status of the filter. NONE means the user has access to none of the objects. ALL means the user has access to all objects. ASSIGNED means the user has access to the objects with IDs in the objectIds list. */
-  status?: ObjectFilterStatusEnum | (string & {}) | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#objectFilter". */
-  kind?: string | undefined;
+  /** User profile ID. */
+  id: string;
 }
 export type AccountUserProfileTraffickerTypeEnum =
   | "INTERNAL_NON_TRAFFICKER"
   | "INTERNAL_TRAFFICKER"
   | "EXTERNAL_TRAFFICKER";
+export type ObjectFilterStatusEnum = "NONE" | "ASSIGNED" | "ALL";
+/** Object Filter. */
+export interface ObjectFilter {
+  /** Status of the filter. NONE means the user has access to none of the objects. ALL means the user has access to all objects. ASSIGNED means the user has access to the objects with IDs in the objectIds list. */
+  status?: ObjectFilterStatusEnum | (string & {}) | undefined;
+  /** Applicable when status is ASSIGNED. The user has access to objects with these object IDs. */
+  objectIds?: StringList | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#objectFilter". */
+  kind?: string | undefined;
+}
 export type AccountUserProfileUserAccessTypeEnum =
   | "NORMAL_USER"
   | "SUPER_USER"
@@ -767,56 +847,69 @@ export type AccountUserProfileUserAccessTypeEnum =
   | "READ_ONLY_SUPER_USER";
 /** AccountUserProfiles contains properties of a Campaign Manager user profile. This resource is specifically for managing user profiles, whereas UserProfiles is for accessing the API. */
 export interface AccountUserProfile {
-  /** Filter that describes which sites are visible to the user profile. */
-  siteFilter?: ObjectFilter | undefined;
-  /** Filter that describes which user roles are visible to the user profile. */
-  userRoleFilter?: ObjectFilter | undefined;
-  /** User role ID of the user profile. This is a required field. */
-  userRoleId?: string | undefined;
-  /** Name of the user profile. This is a required field. Must be less than 64 characters long, must be globally unique, and cannot contain whitespace or any of the following characters: "&;<>"#%,". */
-  name?: string | undefined;
-  /** Subaccount ID of the user profile. This is a read-only field that can be left blank. */
-  subaccountId?: string | undefined;
-  /** Trafficker type of this user profile. This is a read-only field. */
-  traffickerType?: AccountUserProfileTraffickerTypeEnum | (string & {}) | undefined;
-  /** Locale of the user profile. This is a required field. Acceptable values are: - "cs" (Czech) - "de" (German) - "en" (English) - "en-GB" (English United Kingdom) - "es" (Spanish) - "fr" (French) - "it" (Italian) - "ja" (Japanese) - "ko" (Korean) - "pl" (Polish) - "pt-BR" (Portuguese Brazil) - "ru" (Russian) - "sv" (Swedish) - "tr" (Turkish) - "zh-CN" (Chinese Simplified) - "zh-TW" (Chinese Traditional) */
-  locale?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#accountUserProfile". */
-  kind?: string | undefined;
-  /** Comments for this user profile. */
-  comments?: string | undefined;
-  /** Filter that describes which advertisers are visible to the user profile. */
-  advertiserFilter?: ObjectFilter | undefined;
-  /** Whether this user profile is active. This defaults to false, and must be set true on insert for the user profile to be usable. */
-  active?: boolean | undefined;
-  /** Account ID of the user profile. This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
-  /** ID of the user profile. This is a read-only, auto-generated field. */
-  id?: string | undefined;
-  /** Filter that describes which campaigns are visible to the user profile. */
-  campaignFilter?: ObjectFilter | undefined;
-  /** User type of the user profile. This is a read-only field that can be left blank. */
-  userAccessType?: AccountUserProfileUserAccessTypeEnum | (string & {}) | undefined;
   /** Email of the user profile. The email address must be linked to a Google Account. This field is required on insertion and is read-only after insertion. */
   email?: string | undefined;
+  /** Account ID of the user profile. This is a read-only field that can be left blank. */
+  accountId?: string | undefined;
+  /** Comments for this user profile. */
+  comments?: string | undefined;
+  /** Whether this user profile is active. This defaults to false, and must be set true on insert for the user profile to be usable. */
+  active?: boolean | undefined;
+  /** Trafficker type of this user profile. This is a read-only field. */
+  traffickerType?: AccountUserProfileTraffickerTypeEnum | (string & {}) | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#accountUserProfile". */
+  kind?: string | undefined;
+  /** Name of the user profile. This is a required field. Must be less than 64 characters long, must be globally unique, and cannot contain whitespace or any of the following characters: "&;<>"#%,". */
+  name?: string | undefined;
+  /** Filter that describes which advertisers are visible to the user profile. */
+  advertiserFilter?: ObjectFilter | undefined;
+  /** Filter that describes which campaigns are visible to the user profile. */
+  campaignFilter?: ObjectFilter | undefined;
+  /** Subaccount ID of the user profile. This is a read-only field that can be left blank. */
+  subaccountId?: string | undefined;
+  /** User type of the user profile. This is a read-only field that can be left blank. */
+  userAccessType?: AccountUserProfileUserAccessTypeEnum | (string & {}) | undefined;
+  /** User role ID of the user profile. This is a required field. */
+  userRoleId?: string | undefined;
+  /** Filter that describes which user roles are visible to the user profile. */
+  userRoleFilter?: ObjectFilter | undefined;
+  /** Locale of the user profile. This is a required field. Acceptable values are: - "cs" (Czech) - "de" (German) - "en" (English) - "en-GB" (English United Kingdom) - "es" (Spanish) - "fr" (French) - "it" (Italian) - "ja" (Japanese) - "ko" (Korean) - "pl" (Polish) - "pt-BR" (Portuguese Brazil) - "ru" (Russian) - "sv" (Swedish) - "tr" (Turkish) - "zh-CN" (Chinese Simplified) - "zh-TW" (Chinese Traditional) */
+  locale?: string | undefined;
+  /** ID of the user profile. This is a read-only, auto-generated field. */
+  id?: string | undefined;
+  /** Filter that describes which sites are visible to the user profile. */
+  siteFilter?: ObjectFilter | undefined;
 }
 export interface GetAdsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Ad ID. */
   id: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
-/** Click Through URL Suffix settings. */
-export interface ClickThroughUrlSuffixProperties {
-  /** Whether this entity should override the inherited click-through URL suffix with its own defined value. */
-  overrideInheritedSuffix?: boolean | undefined;
-  /** Click-through URL suffix to apply to all ads in this entity's scope. Must be less than 128 characters long. */
-  clickThroughUrlSuffix?: string | undefined;
+export type AdTypeEnum =
+  | "AD_SERVING_STANDARD_AD"
+  | "AD_SERVING_DEFAULT_AD"
+  | "AD_SERVING_CLICK_TRACKER"
+  | "AD_SERVING_TRACKING"
+  | "AD_SERVING_BRAND_SAFE_AD";
+/** Contains information about a language that can be targeted by ads. */
+export interface Language {
+  /** Language ID of this language. This is the ID used for targeting and generating reports. */
+  id?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#language". */
+  kind?: string | undefined;
+  /** Format of language code is an ISO 639 two-letter language code optionally followed by an underscore followed by an ISO 3166 code. Examples are "en" for English or "zh_CN" for Simplified Chinese. */
+  languageCode?: string | undefined;
+  /** Name of this language. */
+  name?: string | undefined;
 }
-/** Modification timestamp. */
-export interface LastModifiedInfo {
-  /** Timestamp of the last change in milliseconds since epoch. */
-  time?: string | undefined;
+export type LanguageList = Array<Language>;
+/** Language Targeting. */
+export interface LanguageTargeting {
+  /** Languages that this ad targets. For each language only languageId is required. The other fields are populated automatically when the ad is inserted or updated. */
+  languages?: LanguageList | undefined;
 }
 export type DimensionValueMatchTypeEnum =
   | "EXACT"
@@ -825,132 +918,51 @@ export type DimensionValueMatchTypeEnum =
   | "WILDCARD_EXPRESSION";
 /** Represents a DimensionValue resource. */
 export interface DimensionValue {
-  /** The eTag of this response for caching purposes. */
-  etag?: string | undefined;
-  /** Determines how the 'value' field is matched when filtering. If not specified, defaults to EXACT. If set to WILDCARD_EXPRESSION, '*' is allowed as a placeholder for variable length character sequences, and it can be escaped with a backslash. Note, only paid search dimensions ('dfa:paidSearch*') allow a matchType other than EXACT. */
-  matchType?: DimensionValueMatchTypeEnum | (string & {}) | undefined;
   /** The name of the dimension. */
   dimensionName?: string | undefined;
-  /** The kind of resource this is, in this case dfareporting#dimensionValue. */
-  kind?: string | undefined;
   /** The ID associated with the value if available. */
   id?: string | undefined;
+  /** The kind of resource this is, in this case dfareporting#dimensionValue. */
+  kind?: string | undefined;
+  /** Determines how the 'value' field is matched when filtering. If not specified, defaults to EXACT. If set to WILDCARD_EXPRESSION, '*' is allowed as a placeholder for variable length character sequences, and it can be escaped with a backslash. Note, only paid search dimensions ('dfa:paidSearch*') allow a matchType other than EXACT. */
+  matchType?: DimensionValueMatchTypeEnum | (string & {}) | undefined;
   /** The value of the dimension. */
   value?: string | undefined;
+  /** The eTag of this response for caching purposes. */
+  etag?: string | undefined;
 }
-export type CreativeGroupAssignmentCreativeGroupNumberEnum =
-  | "CREATIVE_GROUP_ONE"
-  | "CREATIVE_GROUP_TWO";
-/** Creative Group Assignment. */
-export interface CreativeGroupAssignment {
-  /** Creative group number of the creative group assignment. */
-  creativeGroupNumber?: CreativeGroupAssignmentCreativeGroupNumberEnum | (string & {}) | undefined;
-  /** ID of the creative group to be assigned. */
-  creativeGroupId?: string | undefined;
-}
-export type CreativeGroupAssignmentList = Array<CreativeGroupAssignment>;
-/** Click-through URL */
-export interface ClickThroughUrl {
-  /** ID of the landing page for the click-through URL. Applicable if the defaultLandingPage field is set to false. */
-  landingPageId?: string | undefined;
-  /** Read-only convenience field representing the actual URL that will be used for this click-through. The URL is computed as follows: - If defaultLandingPage is enabled then the campaign's default landing page URL is assigned to this field. - If defaultLandingPage is not enabled and a landingPageId is specified then that landing page's URL is assigned to this field. - If neither of the above cases apply, then the customClickThroughUrl is assigned to this field. */
-  computedClickThroughUrl?: string | undefined;
-  /** Whether the campaign default landing page is used. */
-  defaultLandingPage?: boolean | undefined;
-  /** Custom click-through URL. Applicable if the defaultLandingPage field is set to false and the landingPageId field is left unset. */
-  customClickThroughUrl?: string | undefined;
-}
-/** Rich Media Exit Override. */
-export interface RichMediaExitOverride {
-  /** ID for the override to refer to a specific exit in the creative. */
-  exitId?: string | undefined;
-  /** Whether to use the clickThroughUrl. If false, the creative-level exit will be used. */
-  enabled?: boolean | undefined;
-  /** Click-through URL of this rich media exit override. Applicable if the enabled field is set to true. */
-  clickThroughUrl?: ClickThroughUrl | undefined;
-}
-export type RichMediaExitOverrideList = Array<RichMediaExitOverride>;
-/** Companion Click-through override. */
-export interface CompanionClickThroughOverride {
-  /** ID of the creative for this companion click-through override. */
-  creativeId?: string | undefined;
-  /** Click-through URL of this companion click-through override. */
-  clickThroughUrl?: ClickThroughUrl | undefined;
-}
-export type CompanionClickThroughOverrideList = Array<CompanionClickThroughOverride>;
-/** Creative Assignment. */
-export interface CreativeAssignment {
-  /** Creative group assignments for this creative assignment. Only one assignment per creative group number is allowed for a maximum of two assignments. */
-  creativeGroupAssignments?: CreativeGroupAssignmentList | undefined;
-  /** ID of the creative to be assigned. This is a required field. */
-  creativeId?: string | undefined;
-  /** Weight of the creative assignment, applicable when the rotation type is CREATIVE_ROTATION_TYPE_RANDOM. Value must be greater than or equal to 1. */
-  weight?: number | undefined;
-  startTime?: string | undefined;
-  /** Rich media exit overrides for this creative assignment. Applicable when the creative type is any of the following: - DISPLAY - RICH_MEDIA_INPAGE - RICH_MEDIA_INPAGE_FLOATING - RICH_MEDIA_IM_EXPAND - RICH_MEDIA_EXPANDING - RICH_MEDIA_INTERSTITIAL_FLOAT - RICH_MEDIA_MOBILE_IN_APP - RICH_MEDIA_MULTI_FLOATING - RICH_MEDIA_PEEL_DOWN - VPAID_LINEAR - VPAID_NON_LINEAR */
-  richMediaExitOverrides?: RichMediaExitOverrideList | undefined;
-  /** Click-through URL of the creative assignment. */
-  clickThroughUrl?: ClickThroughUrl | undefined;
-  /** Whether this creative assignment is active. When true, the creative will be included in the ad's rotation. */
+/** Placement Assignment. */
+export interface PlacementAssignment {
+  /** Dimension value for the ID of the placement. This is a read-only, auto-generated field. */
+  placementIdDimensionValue?: DimensionValue | undefined;
+  /** ID of the placement to be assigned. This is a required field. */
+  placementId?: string | undefined;
+  /** Whether the placement to be assigned requires SSL. This is a read-only field that is auto-generated when the ad is inserted or updated. */
+  sslRequired?: boolean | undefined;
+  /** Whether this placement assignment is active. When true, the placement will be included in the ad's rotation. */
   active?: boolean | undefined;
-  /** Companion creative overrides for this creative assignment. Applicable to video ads. */
-  companionCreativeOverrides?: CompanionClickThroughOverrideList | undefined;
-  /** Whether applicable event tags should fire when this creative assignment is rendered. If this value is unset when the ad is inserted or updated, it will default to true for all creative types EXCEPT for INTERNAL_REDIRECT, INTERSTITIAL_INTERNAL_REDIRECT, and INSTREAM_VIDEO. */
-  applyEventTags?: boolean | undefined;
-  /** Dimension value for the ID of the creative. This is a read-only, auto-generated field. */
-  creativeIdDimensionValue?: DimensionValue | undefined;
-  /** Sequence number of the creative assignment, applicable when the rotation type is CREATIVE_ROTATION_TYPE_SEQUENTIAL. Acceptable values are 1 to 65535, inclusive. */
-  sequence?: number | undefined;
-  /** Whether the creative to be assigned is SSL-compliant. This is a read-only field that is auto-generated when the ad is inserted or updated. */
-  sslCompliant?: boolean | undefined;
-  endTime?: string | undefined;
 }
-export type CreativeAssignmentList = Array<CreativeAssignment>;
-export type CreativeRotationTypeEnum =
-  | "CREATIVE_ROTATION_TYPE_SEQUENTIAL"
-  | "CREATIVE_ROTATION_TYPE_RANDOM";
-export type CreativeRotationWeightCalculationStrategyEnum =
-  | "WEIGHT_STRATEGY_EQUAL"
-  | "WEIGHT_STRATEGY_CUSTOM"
-  | "WEIGHT_STRATEGY_HIGHEST_CTR"
-  | "WEIGHT_STRATEGY_OPTIMIZED";
-/** Creative Rotation. */
-export interface CreativeRotation {
-  /** Creative optimization configuration that is used by this ad. It should refer to one of the existing optimization configurations in the ad's campaign. If it is unset or set to 0, then the campaign's default optimization configuration will be used for this ad. */
-  creativeOptimizationConfigurationId?: string | undefined;
-  /** Creative assignments in this creative rotation. */
-  creativeAssignments?: CreativeAssignmentList | undefined;
-  /** Type of creative rotation. Can be used to specify whether to use sequential or random rotation. */
-  type?: CreativeRotationTypeEnum | (string & {}) | undefined;
-  /** Strategy for calculating weights. Used with CREATIVE_ROTATION_TYPE_RANDOM. */
-  weightCalculationStrategy?:
-    | CreativeRotationWeightCalculationStrategyEnum
-    | (string & {})
-    | undefined;
-}
-/** Contains information about a language that can be targeted by ads. */
-export interface Language {
-  /** Language ID of this language. This is the ID used for targeting and generating reports. */
-  id?: string | undefined;
-  /** Format of language code is an ISO 639 two-letter language code optionally followed by an underscore followed by an ISO 3166 code. Examples are "en" for English or "zh_CN" for Simplified Chinese. */
-  languageCode?: string | undefined;
-  /** Name of this language. */
-  name?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#language". */
-  kind?: string | undefined;
-}
-export type LanguageList = Array<Language>;
-/** Language Targeting. */
-export interface LanguageTargeting {
-  /** Languages that this ad targets. For each language only languageId is required. The other fields are populated automatically when the ad is inserted or updated. */
-  languages?: LanguageList | undefined;
-}
-/** Frequency Cap. */
-export interface FrequencyCap {
-  /** Duration of time, in seconds, for this frequency cap. The maximum duration is 90 days. Acceptable values are 1 to 7776000, inclusive. */
-  duration?: string | undefined;
-  /** Number of times an individual user can be served the ad within the specified duration. Acceptable values are 1 to 15, inclusive. */
-  impressions?: string | undefined;
+export type PlacementAssignmentList = Array<PlacementAssignment>;
+export type DayPartTargetingDaysOfWeekItemEnum =
+  | "SUNDAY"
+  | "MONDAY"
+  | "TUESDAY"
+  | "WEDNESDAY"
+  | "THURSDAY"
+  | "FRIDAY"
+  | "SATURDAY";
+export type DayPartTargetingDaysOfWeekItemEnumList = Array<
+  DayPartTargetingDaysOfWeekItemEnum | (string & {})
+>;
+export type IntegerList = Array<number>;
+/** Day Part Targeting. */
+export interface DayPartTargeting {
+  /** Days of the week when the ad will serve. Acceptable values are: - "SUNDAY" - "MONDAY" - "TUESDAY" - "WEDNESDAY" - "THURSDAY" - "FRIDAY" - "SATURDAY" */
+  daysOfWeek?: DayPartTargetingDaysOfWeekItemEnumList | undefined;
+  /** Hours of the day when the ad will serve, where 0 is midnight to 1 AM and 23 is 11 PM to midnight. Can be specified with days of week, in which case the ad would serve during these hours on the specified days. For example if Monday, Wednesday, Friday are the days of week specified and 9-10am, 3-5pm (hours 9, 15, and 16) is specified, the ad would serve Monday, Wednesdays, and Fridays at 9-10am and 3-5pm. Acceptable values are 0 to 23, inclusive. */
+  hoursOfDay?: IntegerList | undefined;
+  /** Whether or not to use the user's local time. If false, the America/New York time zone applies. */
+  userLocalTime?: boolean | undefined;
 }
 export type DeliverySchedulePriorityEnum =
   | "AD_PRIORITY_01"
@@ -969,85 +981,227 @@ export type DeliverySchedulePriorityEnum =
   | "AD_PRIORITY_14"
   | "AD_PRIORITY_15"
   | "AD_PRIORITY_16";
+/** Frequency Cap. */
+export interface FrequencyCap {
+  /** Number of times an individual user can be served the ad within the specified duration. Acceptable values are 1 to 15, inclusive. */
+  impressions?: string | undefined;
+  /** Duration of time, in seconds, for this frequency cap. The maximum duration is 90 days. Acceptable values are 1 to 7776000, inclusive. */
+  duration?: string | undefined;
+}
 /** Delivery Schedule. */
 export interface DeliverySchedule {
-  /** Limit on the number of times an individual user can be served the ad within a specified period of time. */
-  frequencyCap?: FrequencyCap | undefined;
   /** Impression ratio for this ad. This ratio determines how often each ad is served relative to the others. For example, if ad A has an impression ratio of 1 and ad B has an impression ratio of 3, then Campaign Manager will serve ad B three times as often as ad A. Acceptable values are 1 to 10, inclusive. */
   impressionRatio?: string | undefined;
   /** Serving priority of an ad, with respect to other ads. The lower the priority number, the greater the priority with which it is served. */
   priority?: DeliverySchedulePriorityEnum | (string & {}) | undefined;
   /** Whether or not hard cutoff is enabled. If true, the ad will not serve after the end date and time. Otherwise the ad will continue to be served until it has reached its delivery goals. */
   hardCutoff?: boolean | undefined;
+  /** Limit on the number of times an individual user can be served the ad within a specified period of time. */
+  frequencyCap?: FrequencyCap | undefined;
+}
+/** Properties of inheriting and overriding the default click-through event tag. A campaign may override the event tag defined at the advertiser level, and an ad may also override the campaign's setting further. */
+export interface DefaultClickThroughEventTagProperties {
+  /** Whether this entity should override the inherited default click-through event tag with its own defined value. */
+  overrideInheritedEventTag?: boolean | undefined;
+  /** ID of the click-through event tag to apply to all ads in this entity's scope. */
+  defaultClickThroughEventTagId?: string | undefined;
+}
+/** Click Through URL Suffix settings. */
+export interface ClickThroughUrlSuffixProperties {
+  /** Click-through URL suffix to apply to all ads in this entity's scope. Must be less than 128 characters long. */
+  clickThroughUrlSuffix?: string | undefined;
+  /** Whether this entity should override the inherited click-through URL suffix with its own defined value. */
+  overrideInheritedSuffix?: boolean | undefined;
+}
+/** Event tag override information. */
+export interface EventTagOverride {
+  /** ID of this event tag override. This is a read-only, auto-generated field. */
+  id?: string | undefined;
+  /** Whether this override is enabled. */
+  enabled?: boolean | undefined;
+}
+export type EventTagOverrideList = Array<EventTagOverride>;
+/** Key Value Targeting Expression. */
+export interface KeyValueTargetingExpression {
+  /** Keyword expression being targeted by the ad. */
+  expression?: string | undefined;
+}
+/** Remarketing List Targeting Expression. */
+export interface ListTargetingExpression {
+  /** Expression describing which lists are being targeted by the ad. */
+  expression?: string | undefined;
+}
+/** Click-through URL */
+export interface ClickThroughUrl {
+  /** Custom click-through URL. Applicable if the defaultLandingPage field is set to false and the landingPageId field is left unset. */
+  customClickThroughUrl?: string | undefined;
+  /** Read-only convenience field representing the actual URL that will be used for this click-through. The URL is computed as follows: - If defaultLandingPage is enabled then the campaign's default landing page URL is assigned to this field. - If defaultLandingPage is not enabled and a landingPageId is specified then that landing page's URL is assigned to this field. - If neither of the above cases apply, then the customClickThroughUrl is assigned to this field. */
+  computedClickThroughUrl?: string | undefined;
+  /** ID of the landing page for the click-through URL. Applicable if the defaultLandingPage field is set to false. */
+  landingPageId?: string | undefined;
+  /** Whether the campaign default landing page is used. */
+  defaultLandingPage?: boolean | undefined;
+}
+export type CreativeRotationTypeEnum =
+  | "CREATIVE_ROTATION_TYPE_SEQUENTIAL"
+  | "CREATIVE_ROTATION_TYPE_RANDOM";
+export type CreativeGroupAssignmentCreativeGroupNumberEnum =
+  | "CREATIVE_GROUP_ONE"
+  | "CREATIVE_GROUP_TWO";
+/** Creative Group Assignment. */
+export interface CreativeGroupAssignment {
+  /** Creative group number of the creative group assignment. */
+  creativeGroupNumber?: CreativeGroupAssignmentCreativeGroupNumberEnum | (string & {}) | undefined;
+  /** ID of the creative group to be assigned. */
+  creativeGroupId?: string | undefined;
+}
+export type CreativeGroupAssignmentList = Array<CreativeGroupAssignment>;
+/** Rich Media Exit Override. */
+export interface RichMediaExitOverride {
+  /** Whether to use the clickThroughUrl. If false, the creative-level exit will be used. */
+  enabled?: boolean | undefined;
+  /** Click-through URL of this rich media exit override. Applicable if the enabled field is set to true. */
+  clickThroughUrl?: ClickThroughUrl | undefined;
+  /** ID for the override to refer to a specific exit in the creative. */
+  exitId?: string | undefined;
+}
+export type RichMediaExitOverrideList = Array<RichMediaExitOverride>;
+/** Companion Click-through override. */
+export interface CompanionClickThroughOverride {
+  /** Click-through URL of this companion click-through override. */
+  clickThroughUrl?: ClickThroughUrl | undefined;
+  /** ID of the creative for this companion click-through override. */
+  creativeId?: string | undefined;
+}
+export type CompanionClickThroughOverrideList = Array<CompanionClickThroughOverride>;
+/** Creative Assignment. */
+export interface CreativeAssignment {
+  /** Weight of the creative assignment, applicable when the rotation type is CREATIVE_ROTATION_TYPE_RANDOM. Value must be greater than or equal to 1. */
+  weight?: number | undefined;
+  /** Dimension value for the ID of the creative. This is a read-only, auto-generated field. */
+  creativeIdDimensionValue?: DimensionValue | undefined;
+  /** Whether applicable event tags should fire when this creative assignment is rendered. If this value is unset when the ad is inserted or updated, it will default to true for all creative types EXCEPT for INTERNAL_REDIRECT, INTERSTITIAL_INTERNAL_REDIRECT, and INSTREAM_VIDEO. */
+  applyEventTags?: boolean | undefined;
+  /** Creative group assignments for this creative assignment. Only one assignment per creative group number is allowed for a maximum of two assignments. */
+  creativeGroupAssignments?: CreativeGroupAssignmentList | undefined;
+  /** Sequence number of the creative assignment, applicable when the rotation type is CREATIVE_ROTATION_TYPE_SEQUENTIAL. Acceptable values are 1 to 65535, inclusive. */
+  sequence?: number | undefined;
+  /** Whether this creative assignment is active. When true, the creative will be included in the ad's rotation. */
+  active?: boolean | undefined;
+  /** Rich media exit overrides for this creative assignment. Applicable when the creative type is any of the following: - DISPLAY - RICH_MEDIA_INPAGE - RICH_MEDIA_INPAGE_FLOATING - RICH_MEDIA_IM_EXPAND - RICH_MEDIA_EXPANDING - RICH_MEDIA_INTERSTITIAL_FLOAT - RICH_MEDIA_MOBILE_IN_APP - RICH_MEDIA_MULTI_FLOATING - RICH_MEDIA_PEEL_DOWN - VPAID_LINEAR - VPAID_NON_LINEAR */
+  richMediaExitOverrides?: RichMediaExitOverrideList | undefined;
+  /** Companion creative overrides for this creative assignment. Applicable to video ads. */
+  companionCreativeOverrides?: CompanionClickThroughOverrideList | undefined;
+  endTime?: string | undefined;
+  /** ID of the creative to be assigned. This is a required field. */
+  creativeId?: string | undefined;
+  /** Whether the creative to be assigned is SSL-compliant. This is a read-only field that is auto-generated when the ad is inserted or updated. */
+  sslCompliant?: boolean | undefined;
+  /** Click-through URL of the creative assignment. */
+  clickThroughUrl?: ClickThroughUrl | undefined;
+  startTime?: string | undefined;
+}
+export type CreativeAssignmentList = Array<CreativeAssignment>;
+export type CreativeRotationWeightCalculationStrategyEnum =
+  | "WEIGHT_STRATEGY_EQUAL"
+  | "WEIGHT_STRATEGY_CUSTOM"
+  | "WEIGHT_STRATEGY_HIGHEST_CTR"
+  | "WEIGHT_STRATEGY_OPTIMIZED";
+/** Creative Rotation. */
+export interface CreativeRotation {
+  /** Type of creative rotation. Can be used to specify whether to use sequential or random rotation. */
+  type?: CreativeRotationTypeEnum | (string & {}) | undefined;
+  /** Creative assignments in this creative rotation. */
+  creativeAssignments?: CreativeAssignmentList | undefined;
+  /** Creative optimization configuration that is used by this ad. It should refer to one of the existing optimization configurations in the ad's campaign. If it is unset or set to 0, then the campaign's default optimization configuration will be used for this ad. */
+  creativeOptimizationConfigurationId?: string | undefined;
+  /** Strategy for calculating weights. Used with CREATIVE_ROTATION_TYPE_RANDOM. */
+  weightCalculationStrategy?:
+    | CreativeRotationWeightCalculationStrategyEnum
+    | (string & {})
+    | undefined;
+}
+/** Represents the dimensions of ads, placements, creatives, or creative assets. */
+export interface Size {
+  /** Width of this size. Acceptable values are 0 to 32767, inclusive. */
+  width?: number | undefined;
+  /** ID of this size. This is a read-only, auto-generated field. */
+  id?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#size". */
+  kind?: string | undefined;
+  /** Height of this size. Acceptable values are 0 to 32767, inclusive. */
+  height?: number | undefined;
+  /** IAB standard size. This is a read-only, auto-generated field. */
+  iab?: boolean | undefined;
 }
 /** Contains information about a browser that can be targeted by ads. */
 export interface Browser {
-  /** Major version number (leftmost number) of this browser. For example, for Chrome 5.0.376.86 beta, this field should be set to 5. An asterisk (*) may be used to target any version number, and a question mark (?) may be used to target cases where the version number cannot be identified. For example, Chrome *.* targets any version of Chrome: 1.2, 2.5, 3.5, and so on. Chrome 3.* targets Chrome 3.1, 3.5, but not 4.0. Firefox ?.? targets cases where the ad server knows the browser is Firefox but can't tell which version it is. */
-  majorVersion?: string | undefined;
   /** DART ID of this browser. This is the ID used when generating reports. */
   dartId?: string | undefined;
-  /** Minor version number (number after first dot on left) of this browser. For example, for Chrome 5.0.375.86 beta, this field should be set to 0. An asterisk (*) may be used to target any version number, and a question mark (?) may be used to target cases where the version number cannot be identified. For example, Chrome *.* targets any version of Chrome: 1.2, 2.5, 3.5, and so on. Chrome 3.* targets Chrome 3.1, 3.5, but not 4.0. Firefox ?.? targets cases where the ad server knows the browser is Firefox but can't tell which version it is. */
-  minorVersion?: string | undefined;
+  /** Name of this browser. */
+  name?: string | undefined;
   /** ID referring to this grouping of browser and version numbers. This is the ID used for targeting. */
   browserVersionId?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#browser". */
   kind?: string | undefined;
-  /** Name of this browser. */
-  name?: string | undefined;
+  /** Major version number (leftmost number) of this browser. For example, for Chrome 5.0.376.86 beta, this field should be set to 5. An asterisk (*) may be used to target any version number, and a question mark (?) may be used to target cases where the version number cannot be identified. For example, Chrome *.* targets any version of Chrome: 1.2, 2.5, 3.5, and so on. Chrome 3.* targets Chrome 3.1, 3.5, but not 4.0. Firefox ?.? targets cases where the ad server knows the browser is Firefox but can't tell which version it is. */
+  majorVersion?: string | undefined;
+  /** Minor version number (number after first dot on left) of this browser. For example, for Chrome 5.0.375.86 beta, this field should be set to 0. An asterisk (*) may be used to target any version number, and a question mark (?) may be used to target cases where the version number cannot be identified. For example, Chrome *.* targets any version of Chrome: 1.2, 2.5, 3.5, and so on. Chrome 3.* targets Chrome 3.1, 3.5, but not 4.0. Firefox ?.? targets cases where the ad server knows the browser is Firefox but can't tell which version it is. */
+  minorVersion?: string | undefined;
 }
 export type BrowserList = Array<Browser>;
 /** Contains information about an operating system that can be targeted by ads. */
 export interface OperatingSystem {
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#operatingSystem". */
   kind?: string | undefined;
+  /** Whether this operating system is for mobile. */
+  mobile?: boolean | undefined;
+  /** DART ID of this operating system. This is the ID used for targeting. */
+  dartId?: string | undefined;
   /** Name of this operating system. */
   name?: string | undefined;
   /** Whether this operating system is for desktop. */
   desktop?: boolean | undefined;
-  /** DART ID of this operating system. This is the ID used for targeting. */
-  dartId?: string | undefined;
-  /** Whether this operating system is for mobile. */
-  mobile?: boolean | undefined;
 }
 export type OperatingSystemList = Array<OperatingSystem>;
-/** Contains information about a particular version of an operating system that can be targeted by ads. */
-export interface OperatingSystemVersion {
-  /** Name of this operating system version. */
-  name?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#operatingSystemVersion". */
-  kind?: string | undefined;
-  /** ID of this operating system version. */
-  id?: string | undefined;
-  /** Minor version (number after the first dot) of this operating system version. */
-  minorVersion?: string | undefined;
-  /** Major version (leftmost number) of this operating system version. */
-  majorVersion?: string | undefined;
-  /** Operating system of this operating system version. */
-  operatingSystem?: OperatingSystem | undefined;
-}
-export type OperatingSystemVersionList = Array<OperatingSystemVersion>;
 /** Contains information about an internet connection type that can be targeted by ads. Clients can use the connection type to target mobile vs. broadband users. */
 export interface ConnectionType {
-  /** ID of this connection type. */
-  id?: string | undefined;
   /** Name of this connection type. */
   name?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#connectionType". */
   kind?: string | undefined;
+  /** ID of this connection type. */
+  id?: string | undefined;
 }
 export type ConnectionTypeList = Array<ConnectionType>;
+/** Contains information about a particular version of an operating system that can be targeted by ads. */
+export interface OperatingSystemVersion {
+  /** ID of this operating system version. */
+  id?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#operatingSystemVersion". */
+  kind?: string | undefined;
+  /** Major version (leftmost number) of this operating system version. */
+  majorVersion?: string | undefined;
+  /** Minor version (number after the first dot) of this operating system version. */
+  minorVersion?: string | undefined;
+  /** Operating system of this operating system version. */
+  operatingSystem?: OperatingSystem | undefined;
+  /** Name of this operating system version. */
+  name?: string | undefined;
+}
+export type OperatingSystemVersionList = Array<OperatingSystemVersion>;
 /** Contains information about a mobile carrier that can be targeted by ads. */
 export interface MobileCarrier {
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#mobileCarrier". */
-  kind?: string | undefined;
-  /** Name of this mobile carrier. */
-  name?: string | undefined;
-  /** Country code of the country to which this mobile carrier belongs. */
-  countryCode?: string | undefined;
   /** ID of this mobile carrier. */
   id?: string | undefined;
+  /** Name of this mobile carrier. */
+  name?: string | undefined;
   /** DART ID of the country to which this mobile carrier belongs. */
   countryDartId?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#mobileCarrier". */
+  kind?: string | undefined;
+  /** Country code of the country to which this mobile carrier belongs. */
+  countryCode?: string | undefined;
 }
 export type MobileCarrierList = Array<MobileCarrier>;
 /** Contains information about a platform type that can be targeted by ads. */
@@ -1066,90 +1220,52 @@ export interface TechnologyTargeting {
   browsers?: BrowserList | undefined;
   /** Operating systems that this ad targets. To target specific versions, use operatingSystemVersions. For each operating system only dartId is required. The other fields are populated automatically when the ad is inserted or updated. If targeting an operating system, do not set targeting for operating system versions for the same operating system. */
   operatingSystems?: OperatingSystemList | undefined;
-  /** Operating system versions that this ad targets. To target all versions, use operatingSystems. For each operating system version, only id is required. The other fields are populated automatically when the ad is inserted or updated. If targeting an operating system version, do not set targeting for the corresponding operating system in operatingSystems. */
-  operatingSystemVersions?: OperatingSystemVersionList | undefined;
   /** Connection types that this ad targets. For each connection type only id is required. The other fields are populated automatically when the ad is inserted or updated. */
   connectionTypes?: ConnectionTypeList | undefined;
+  /** Operating system versions that this ad targets. To target all versions, use operatingSystems. For each operating system version, only id is required. The other fields are populated automatically when the ad is inserted or updated. If targeting an operating system version, do not set targeting for the corresponding operating system in operatingSystems. */
+  operatingSystemVersions?: OperatingSystemVersionList | undefined;
   /** Mobile carriers that this ad targets. For each mobile carrier only id is required, and the other fields are populated automatically when the ad is inserted or updated. If targeting a mobile carrier, do not set targeting for any zip codes. */
   mobileCarriers?: MobileCarrierList | undefined;
   /** Platform types that this ad targets. For example, desktop, mobile, or tablet. For each platform type, only id is required, and the other fields are populated automatically when the ad is inserted or updated. */
   platformTypes?: PlatformTypeList | undefined;
 }
-/** Key Value Targeting Expression. */
-export interface KeyValueTargetingExpression {
-  /** Keyword expression being targeted by the ad. */
-  expression?: string | undefined;
+/** Modification timestamp. */
+export interface LastModifiedInfo {
+  /** Timestamp of the last change in milliseconds since epoch. */
+  time?: string | undefined;
 }
+/** Contains information about a Contextual Keyword that can be targeted by ads. */
+export interface ContextualKeyword {
+  /** The keyword that can be targeted by ads. */
+  keyword?: string | undefined;
+}
+export type ContextualKeywordList = Array<ContextualKeyword>;
+/** Contextual Keyword Targeting. */
+export interface ContextualKeywordTargeting {
+  /** Contextual keywords that this ad targets */
+  keywords?: ContextualKeywordList | undefined;
+}
+export type AdCompatibilityEnum =
+  | "DISPLAY"
+  | "DISPLAY_INTERSTITIAL"
+  | "APP"
+  | "APP_INTERSTITIAL"
+  | "IN_STREAM_VIDEO"
+  | "IN_STREAM_AUDIO";
 /** Contains information about a postal code that can be targeted by ads. */
 export interface PostalCode {
-  /** DART ID of the country to which this postal code belongs. */
-  countryDartId?: string | undefined;
+  /** Postal code. This is equivalent to the id field. */
+  code?: string | undefined;
+  /** Country code of the country to which this postal code belongs. */
+  countryCode?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#postalCode". */
   kind?: string | undefined;
   /** ID of this postal code. */
   id?: string | undefined;
-  /** Country code of the country to which this postal code belongs. */
-  countryCode?: string | undefined;
-  /** Postal code. This is equivalent to the id field. */
-  code?: string | undefined;
+  /** DART ID of the country to which this postal code belongs. */
+  countryDartId?: string | undefined;
 }
 export type PostalCodeList = Array<PostalCode>;
-/** Contains information about a metro region that can be targeted by ads. */
-export interface Metro {
-  /** Country code of the country to which this metro region belongs. */
-  countryCode?: string | undefined;
-  /** Metro code of this metro region. This is equivalent to dma_id. */
-  metroCode?: string | undefined;
-  /** DART ID of the country to which this metro region belongs. */
-  countryDartId?: string | undefined;
-  /** DART ID of this metro region. */
-  dartId?: string | undefined;
-  /** DMA ID of this metro region. This is the ID used for targeting and generating reports, and is equivalent to metro_code. */
-  dmaId?: string | undefined;
-  /** Name of this metro region. */
-  name?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#metro". */
-  kind?: string | undefined;
-}
-export type MetroList = Array<Metro>;
-/** Contains information about a city that can be targeted by ads. */
-export interface City {
-  /** Name of this city. */
-  name?: string | undefined;
-  /** Region code of the region to which this city belongs. */
-  regionCode?: string | undefined;
-  /** Metro region code of the metro region (DMA) to which this city belongs. */
-  metroCode?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#city". */
-  kind?: string | undefined;
-  /** DART ID of the country to which this city belongs. */
-  countryDartId?: string | undefined;
-  /** ID of the metro region (DMA) to which this city belongs. */
-  metroDmaId?: string | undefined;
-  /** Country code of the country to which this city belongs. */
-  countryCode?: string | undefined;
-  /** DART ID of the region to which this city belongs. */
-  regionDartId?: string | undefined;
-  /** DART ID of this city. This is the ID used for targeting and generating reports. */
-  dartId?: string | undefined;
-}
-export type CityList = Array<City>;
-/** Contains information about a region that can be targeted by ads. */
-export interface Region {
-  /** DART ID of the country to which this region belongs. */
-  countryDartId?: string | undefined;
-  /** Name of this region. */
-  name?: string | undefined;
-  /** Country code of the country to which this region belongs. */
-  countryCode?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#region". */
-  kind?: string | undefined;
-  /** Region code. */
-  regionCode?: string | undefined;
-  /** DART ID of this region. */
-  dartId?: string | undefined;
-}
-export type RegionList = Array<Region>;
 export type CountryTvDataProvidersItemEnum =
   | "INVALID_TV_DATA_PROVIDER"
   | "INTAGE_JP"
@@ -1166,211 +1282,179 @@ export type CountryTvDataProvidersItemEnumList = Array<
 >;
 /** Contains information about a country that can be targeted by ads. */
 export interface Country {
-  /** DART ID of this country. This is the ID used for targeting and generating reports. */
-  dartId?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#country". */
-  kind?: string | undefined;
-  /** Name of this country. */
-  name?: string | undefined;
-  /** Whether ad serving supports secure servers in this country. */
-  sslEnabled?: boolean | undefined;
-  /** Country code. */
-  countryCode?: string | undefined;
   /** Output only. The TV data providers supported in this country. */
   tvDataProviders?: CountryTvDataProvidersItemEnumList | undefined;
+  /** Whether ad serving supports secure servers in this country. */
+  sslEnabled?: boolean | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#country". */
+  kind?: string | undefined;
+  /** DART ID of this country. This is the ID used for targeting and generating reports. */
+  dartId?: string | undefined;
+  /** Name of this country. */
+  name?: string | undefined;
+  /** Country code. */
+  countryCode?: string | undefined;
 }
 export type CountryList = Array<Country>;
+/** Contains information about a city that can be targeted by ads. */
+export interface City {
+  /** DART ID of the country to which this city belongs. */
+  countryDartId?: string | undefined;
+  /** Metro region code of the metro region (DMA) to which this city belongs. */
+  metroCode?: string | undefined;
+  /** Name of this city. */
+  name?: string | undefined;
+  /** Region code of the region to which this city belongs. */
+  regionCode?: string | undefined;
+  /** ID of the metro region (DMA) to which this city belongs. */
+  metroDmaId?: string | undefined;
+  /** DART ID of this city. This is the ID used for targeting and generating reports. */
+  dartId?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#city". */
+  kind?: string | undefined;
+  /** Country code of the country to which this city belongs. */
+  countryCode?: string | undefined;
+  /** DART ID of the region to which this city belongs. */
+  regionDartId?: string | undefined;
+}
+export type CityList = Array<City>;
+/** Contains information about a region that can be targeted by ads. */
+export interface Region {
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#region". */
+  kind?: string | undefined;
+  /** DART ID of the country to which this region belongs. */
+  countryDartId?: string | undefined;
+  /** DART ID of this region. */
+  dartId?: string | undefined;
+  /** Country code of the country to which this region belongs. */
+  countryCode?: string | undefined;
+  /** Name of this region. */
+  name?: string | undefined;
+  /** Region code. */
+  regionCode?: string | undefined;
+}
+export type RegionList = Array<Region>;
+/** Contains information about a metro region that can be targeted by ads. */
+export interface Metro {
+  /** Name of this metro region. */
+  name?: string | undefined;
+  /** DART ID of this metro region. */
+  dartId?: string | undefined;
+  /** Country code of the country to which this metro region belongs. */
+  countryCode?: string | undefined;
+  /** Metro code of this metro region. This is equivalent to dma_id. */
+  metroCode?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#metro". */
+  kind?: string | undefined;
+  /** DMA ID of this metro region. This is the ID used for targeting and generating reports, and is equivalent to metro_code. */
+  dmaId?: string | undefined;
+  /** DART ID of the country to which this metro region belongs. */
+  countryDartId?: string | undefined;
+}
+export type MetroList = Array<Metro>;
 /** Geographical Targeting. */
 export interface GeoTargeting {
   /** Postal codes to be targeted. For each postal code only id is required. The other fields are populated automatically when the ad is inserted or updated. If targeting a postal code, do not target or exclude the country of the postal code. */
   postalCodes?: PostalCodeList | undefined;
-  /** Whether or not to exclude the countries in the countries field from targeting. If false, the countries field refers to countries which will be targeted by the ad. */
-  excludeCountries?: boolean | undefined;
-  /** Metros to be targeted. For each metro only dmaId is required. The other fields are populated automatically when the ad is inserted or updated. If targeting a metro, do not target or exclude the country of the metro. */
-  metros?: MetroList | undefined;
+  /** Countries to be targeted or excluded from targeting, depending on the setting of the excludeCountries field. For each country only dartId is required. The other fields are populated automatically when the ad is inserted or updated. If targeting or excluding a country, do not target regions, cities, metros, or postal codes in the same country. */
+  countries?: CountryList | undefined;
   /** Cities to be targeted. For each city only dartId is required. The other fields are populated automatically when the ad is inserted or updated. If targeting a city, do not target or exclude the country of the city, and do not target the metro or region of the city. */
   cities?: CityList | undefined;
   /** Regions to be targeted. For each region only dartId is required. The other fields are populated automatically when the ad is inserted or updated. If targeting a region, do not target or exclude the country of the region. */
   regions?: RegionList | undefined;
-  /** Countries to be targeted or excluded from targeting, depending on the setting of the excludeCountries field. For each country only dartId is required. The other fields are populated automatically when the ad is inserted or updated. If targeting or excluding a country, do not target regions, cities, metros, or postal codes in the same country. */
-  countries?: CountryList | undefined;
-}
-/** Represents the dimensions of ads, placements, creatives, or creative assets. */
-export interface Size {
-  /** ID of this size. This is a read-only, auto-generated field. */
-  id?: string | undefined;
-  /** IAB standard size. This is a read-only, auto-generated field. */
-  iab?: boolean | undefined;
-  /** Width of this size. Acceptable values are 0 to 32767, inclusive. */
-  width?: number | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#size". */
-  kind?: string | undefined;
-  /** Height of this size. Acceptable values are 0 to 32767, inclusive. */
-  height?: number | undefined;
-}
-/** Placement Assignment. */
-export interface PlacementAssignment {
-  /** Whether the placement to be assigned requires SSL. This is a read-only field that is auto-generated when the ad is inserted or updated. */
-  sslRequired?: boolean | undefined;
-  /** Whether this placement assignment is active. When true, the placement will be included in the ad's rotation. */
-  active?: boolean | undefined;
-  /** Dimension value for the ID of the placement. This is a read-only, auto-generated field. */
-  placementIdDimensionValue?: DimensionValue | undefined;
-  /** ID of the placement to be assigned. This is a required field. */
-  placementId?: string | undefined;
-}
-export type PlacementAssignmentList = Array<PlacementAssignment>;
-/** Event tag override information. */
-export interface EventTagOverride {
-  /** Whether this override is enabled. */
-  enabled?: boolean | undefined;
-  /** ID of this event tag override. This is a read-only, auto-generated field. */
-  id?: string | undefined;
-}
-export type EventTagOverrideList = Array<EventTagOverride>;
-export type AdCompatibilityEnum =
-  | "DISPLAY"
-  | "DISPLAY_INTERSTITIAL"
-  | "APP"
-  | "APP_INTERSTITIAL"
-  | "IN_STREAM_VIDEO"
-  | "IN_STREAM_AUDIO";
-export type AdTypeEnum =
-  | "AD_SERVING_STANDARD_AD"
-  | "AD_SERVING_DEFAULT_AD"
-  | "AD_SERVING_CLICK_TRACKER"
-  | "AD_SERVING_TRACKING"
-  | "AD_SERVING_BRAND_SAFE_AD";
-export type IntegerList = Array<number>;
-export type DayPartTargetingDaysOfWeekItemEnum =
-  | "SUNDAY"
-  | "MONDAY"
-  | "TUESDAY"
-  | "WEDNESDAY"
-  | "THURSDAY"
-  | "FRIDAY"
-  | "SATURDAY";
-export type DayPartTargetingDaysOfWeekItemEnumList = Array<
-  DayPartTargetingDaysOfWeekItemEnum | (string & {})
->;
-/** Day Part Targeting. */
-export interface DayPartTargeting {
-  /** Hours of the day when the ad will serve, where 0 is midnight to 1 AM and 23 is 11 PM to midnight. Can be specified with days of week, in which case the ad would serve during these hours on the specified days. For example if Monday, Wednesday, Friday are the days of week specified and 9-10am, 3-5pm (hours 9, 15, and 16) is specified, the ad would serve Monday, Wednesdays, and Fridays at 9-10am and 3-5pm. Acceptable values are 0 to 23, inclusive. */
-  hoursOfDay?: IntegerList | undefined;
-  /** Days of the week when the ad will serve. Acceptable values are: - "SUNDAY" - "MONDAY" - "TUESDAY" - "WEDNESDAY" - "THURSDAY" - "FRIDAY" - "SATURDAY" */
-  daysOfWeek?: DayPartTargetingDaysOfWeekItemEnumList | undefined;
-  /** Whether or not to use the user's local time. If false, the America/New York time zone applies. */
-  userLocalTime?: boolean | undefined;
-}
-/** Contains information about a Contextual Keyword that can be targeted by ads. */
-export interface ContextualKeyword {
-  /** The keyword that can be targeted by ads. */
-  keyword?: string | undefined;
-}
-export type ContextualKeywordList = Array<ContextualKeyword>;
-/** Contextual Keyword Targeting. */
-export interface ContextualKeywordTargeting {
-  /** Contextual keywords that this ad targets */
-  keywords?: ContextualKeywordList | undefined;
-}
-/** Remarketing List Targeting Expression. */
-export interface ListTargetingExpression {
-  /** Expression describing which lists are being targeted by the ad. */
-  expression?: string | undefined;
-}
-/** Properties of inheriting and overriding the default click-through event tag. A campaign may override the event tag defined at the advertiser level, and an ad may also override the campaign's setting further. */
-export interface DefaultClickThroughEventTagProperties {
-  /** ID of the click-through event tag to apply to all ads in this entity's scope. */
-  defaultClickThroughEventTagId?: string | undefined;
-  /** Whether this entity should override the inherited default click-through event tag with its own defined value. */
-  overrideInheritedEventTag?: boolean | undefined;
+  /** Whether or not to exclude the countries in the countries field from targeting. If false, the countries field refers to countries which will be targeted by the ad. */
+  excludeCountries?: boolean | undefined;
+  /** Metros to be targeted. For each metro only dmaId is required. The other fields are populated automatically when the ad is inserted or updated. If targeting a metro, do not target or exclude the country of the metro. */
+  metros?: MetroList | undefined;
 }
 /** Contains properties of a Campaign Manager ad. */
 export interface Ad {
-  /** Whether this ad is a dynamic click tracker. Applicable when type is AD_SERVING_CLICK_TRACKER. This is a required field on insert, and is read-only after insert. */
-  dynamicClickTracker?: boolean | undefined;
-  /** Whether this ad requires ssl. This is a read-only field that is auto-generated when the ad is inserted or updated. */
-  sslRequired?: boolean | undefined;
-  /** ID of this ad. This is a read-only, auto-generated field. */
-  id?: string | undefined;
-  /** Comments for this ad. */
-  comments?: string | undefined;
-  /** Click-through URL suffix properties for this ad. Applies to the URL in the ad or (if overriding ad properties) the URL in the creative. */
-  clickThroughUrlSuffixProperties?: ClickThroughUrlSuffixProperties | undefined;
-  /** Information about the creation of this ad. This is a read-only field. */
-  createInfo?: LastModifiedInfo | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#ad". */
-  kind?: string | undefined;
-  /** Dimension value for the ID of this ad. This is a read-only, auto-generated field. */
-  idDimensionValue?: DimensionValue | undefined;
-  /** Dimension value for the ID of the campaign. This is a read-only, auto-generated field. */
-  campaignIdDimensionValue?: DimensionValue | undefined;
-  /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
-  advertiserIdDimensionValue?: DimensionValue | undefined;
-  /** Name of this ad. This is a required field and must be less than 256 characters long. */
-  name?: string | undefined;
-  /** Creative rotation for this ad. Applicable when type is AD_SERVING_DEFAULT_AD, AD_SERVING_STANDARD_AD, or AD_SERVING_TRACKING. When type is AD_SERVING_DEFAULT_AD, this field should have exactly one creativeAssignment . */
-  creativeRotation?: CreativeRotation | undefined;
-  /** Advertiser ID of this ad. This is a required field on insertion. */
-  advertiserId?: string | undefined;
-  /** Whether this ad is active. When true, archived must be false. */
-  active?: boolean | undefined;
-  /** Campaign ID of this ad. This is a required field on insertion. */
-  campaignId?: string | undefined;
-  /** Account ID of this ad. This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
-  /** Whether this ad is ssl compliant. This is a read-only field that is auto-generated when the ad is inserted or updated. */
-  sslCompliant?: boolean | undefined;
-  endTime?: string | undefined;
-  /** Whether this ad is archived. When true, active must be false. */
-  archived?: boolean | undefined;
-  /** Audience segment ID that is being targeted for this ad. Applicable when type is AD_SERVING_STANDARD_AD. */
-  audienceSegmentId?: string | undefined;
-  /** Language targeting information for this ad. This field must be left blank if the ad is using a targeting template. Applicable when type is AD_SERVING_STANDARD_AD. */
-  languageTargeting?: LanguageTargeting | undefined;
-  /** Delivery schedule information for this ad. Applicable when type is AD_SERVING_STANDARD_AD or AD_SERVING_TRACKING. This field along with subfields priority and impressionRatio are required on insertion when type is AD_SERVING_STANDARD_AD. */
-  deliverySchedule?: DeliverySchedule | undefined;
-  /** Technology platform targeting information for this ad. This field must be left blank if the ad is using a targeting template. Applicable when type is AD_SERVING_STANDARD_AD. */
-  technologyTargeting?: TechnologyTargeting | undefined;
-  /** Key-value targeting information for this ad. This field must be left blank if the ad is using a targeting template. Applicable when type is AD_SERVING_STANDARD_AD. */
-  keyValueTargetingExpression?: KeyValueTargetingExpression | undefined;
-  /** Geographical targeting information for this ad. This field must be left blank if the ad is using a targeting template. Applicable when type is AD_SERVING_STANDARD_AD. */
-  geoTargeting?: GeoTargeting | undefined;
-  /** Click-through URL for this ad. This is a required field on insertion. Applicable when type is AD_SERVING_CLICK_TRACKER. */
-  clickThroughUrl?: ClickThroughUrl | undefined;
-  /** Size of this ad. Applicable when type is AD_SERVING_DEFAULT_AD. */
-  size?: Size | undefined;
-  /** Creative group assignments for this ad. Applicable when type is AD_SERVING_CLICK_TRACKER. Only one assignment per creative group number is allowed for a maximum of two assignments. */
-  creativeGroupAssignments?: CreativeGroupAssignmentList | undefined;
-  startTime?: string | undefined;
-  /** Placement assignments for this ad. */
-  placementAssignments?: PlacementAssignmentList | undefined;
-  /** Targeting template ID, used to apply preconfigured targeting information to this ad. This cannot be set while any of dayPartTargeting, geoTargeting, keyValueTargetingExpression, languageTargeting, remarketingListExpression, or technologyTargeting are set. Applicable when type is AD_SERVING_STANDARD_AD. */
-  targetingTemplateId?: string | undefined;
-  /** Information about the most recent modification of this ad. This is a read-only field. */
-  lastModifiedInfo?: LastModifiedInfo | undefined;
-  /** Event tag overrides for this ad. */
-  eventTagOverrides?: EventTagOverrideList | undefined;
-  /** Compatibility of this ad. Applicable when type is AD_SERVING_DEFAULT_AD. DISPLAY and DISPLAY_INTERSTITIAL refer to either rendering on desktop or on mobile devices or in mobile apps for regular or interstitial ads, respectively. APP and APP_INTERSTITIAL are only used for existing default ads. New mobile placements must be assigned DISPLAY or DISPLAY_INTERSTITIAL and default ads created for those placements will be limited to those compatibility types. IN_STREAM_VIDEO refers to rendering in-stream video ads developed with the VAST standard. */
-  compatibility?: AdCompatibilityEnum | (string & {}) | undefined;
   /** Type of ad. This is a required field on insertion. Note that default ads ( AD_SERVING_DEFAULT_AD) cannot be created directly (see Creative resource). */
   type?: AdTypeEnum | (string & {}) | undefined;
+  /** Language targeting information for this ad. This field must be left blank if the ad is using a targeting template. Applicable when type is AD_SERVING_STANDARD_AD. */
+  languageTargeting?: LanguageTargeting | undefined;
+  /** Whether this ad is a dynamic click tracker. Applicable when type is AD_SERVING_CLICK_TRACKER. This is a required field on insert, and is read-only after insert. */
+  dynamicClickTracker?: boolean | undefined;
+  /** Advertiser ID of this ad. This is a required field on insertion. */
+  advertiserId?: string | undefined;
+  endTime?: string | undefined;
+  /** Placement assignments for this ad. */
+  placementAssignments?: PlacementAssignmentList | undefined;
   /** Time and day targeting information for this ad. This field must be left blank if the ad is using a targeting template. Applicable when type is AD_SERVING_STANDARD_AD. */
   dayPartTargeting?: DayPartTargeting | undefined;
-  /** Optional. Contextual keyword targeting information for this ad. */
-  contextualKeywordTargeting?: ContextualKeywordTargeting | undefined;
-  /** Remarketing list targeting expression for this ad. This field must be left blank if the ad is using a targeting template. Applicable when type is AD_SERVING_STANDARD_AD. */
-  remarketingListExpression?: ListTargetingExpression | undefined;
+  /** Delivery schedule information for this ad. Applicable when type is AD_SERVING_STANDARD_AD or AD_SERVING_TRACKING. This field along with subfields priority and impressionRatio are required on insertion when type is AD_SERVING_STANDARD_AD. */
+  deliverySchedule?: DeliverySchedule | undefined;
   /** Default click-through event tag properties for this ad. */
   defaultClickThroughEventTagProperties?: DefaultClickThroughEventTagProperties | undefined;
+  /** Whether this ad is archived. When true, active must be false. */
+  archived?: boolean | undefined;
+  /** Dimension value for the ID of the campaign. This is a read-only, auto-generated field. */
+  campaignIdDimensionValue?: DimensionValue | undefined;
+  /** Click-through URL suffix properties for this ad. Applies to the URL in the ad or (if overriding ad properties) the URL in the creative. */
+  clickThroughUrlSuffixProperties?: ClickThroughUrlSuffixProperties | undefined;
+  /** Event tag overrides for this ad. */
+  eventTagOverrides?: EventTagOverrideList | undefined;
+  /** Key-value targeting information for this ad. This field must be left blank if the ad is using a targeting template. Applicable when type is AD_SERVING_STANDARD_AD. */
+  keyValueTargetingExpression?: KeyValueTargetingExpression | undefined;
+  /** Remarketing list targeting expression for this ad. This field must be left blank if the ad is using a targeting template. Applicable when type is AD_SERVING_STANDARD_AD. */
+  remarketingListExpression?: ListTargetingExpression | undefined;
+  /** Account ID of this ad. This is a read-only field that can be left blank. */
+  accountId?: string | undefined;
+  /** Click-through URL for this ad. This is a required field on insertion. Applicable when type is AD_SERVING_CLICK_TRACKER. */
+  clickThroughUrl?: ClickThroughUrl | undefined;
+  /** Creative rotation for this ad. Applicable when type is AD_SERVING_DEFAULT_AD, AD_SERVING_STANDARD_AD, or AD_SERVING_TRACKING. When type is AD_SERVING_DEFAULT_AD, this field should have exactly one creativeAssignment . */
+  creativeRotation?: CreativeRotation | undefined;
+  /** Size of this ad. Applicable when type is AD_SERVING_DEFAULT_AD. */
+  size?: Size | undefined;
+  /** Whether this ad is active. When true, archived must be false. */
+  active?: boolean | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#ad". */
+  kind?: string | undefined;
+  /** Technology platform targeting information for this ad. This field must be left blank if the ad is using a targeting template. Applicable when type is AD_SERVING_STANDARD_AD. */
+  technologyTargeting?: TechnologyTargeting | undefined;
+  /** Information about the most recent modification of this ad. This is a read-only field. */
+  lastModifiedInfo?: LastModifiedInfo | undefined;
+  /** Comments for this ad. */
+  comments?: string | undefined;
+  /** ID of this ad. This is a read-only, auto-generated field. */
+  id?: string | undefined;
+  /** Creative group assignments for this ad. Applicable when type is AD_SERVING_CLICK_TRACKER. Only one assignment per creative group number is allowed for a maximum of two assignments. */
+  creativeGroupAssignments?: CreativeGroupAssignmentList | undefined;
+  /** Optional. Contextual keyword targeting information for this ad. */
+  contextualKeywordTargeting?: ContextualKeywordTargeting | undefined;
+  /** Whether this ad requires ssl. This is a read-only field that is auto-generated when the ad is inserted or updated. */
+  sslRequired?: boolean | undefined;
+  /** Compatibility of this ad. Applicable when type is AD_SERVING_DEFAULT_AD. DISPLAY and DISPLAY_INTERSTITIAL refer to either rendering on desktop or on mobile devices or in mobile apps for regular or interstitial ads, respectively. APP and APP_INTERSTITIAL are only used for existing default ads. New mobile placements must be assigned DISPLAY or DISPLAY_INTERSTITIAL and default ads created for those placements will be limited to those compatibility types. IN_STREAM_VIDEO refers to rendering in-stream video ads developed with the VAST standard. */
+  compatibility?: AdCompatibilityEnum | (string & {}) | undefined;
+  /** Audience segment ID that is being targeted for this ad. Applicable when type is AD_SERVING_STANDARD_AD. */
+  audienceSegmentId?: string | undefined;
+  /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
+  advertiserIdDimensionValue?: DimensionValue | undefined;
+  /** Information about the creation of this ad. This is a read-only field. */
+  createInfo?: LastModifiedInfo | undefined;
+  /** Geographical targeting information for this ad. This field must be left blank if the ad is using a targeting template. Applicable when type is AD_SERVING_STANDARD_AD. */
+  geoTargeting?: GeoTargeting | undefined;
   /** Subaccount ID of this ad. This is a read-only field that can be left blank. */
   subaccountId?: string | undefined;
+  startTime?: string | undefined;
+  /** Campaign ID of this ad. This is a required field on insertion. */
+  campaignId?: string | undefined;
+  /** Whether this ad is ssl compliant. This is a read-only field that is auto-generated when the ad is inserted or updated. */
+  sslCompliant?: boolean | undefined;
+  /** Name of this ad. This is a required field and must be less than 256 characters long. */
+  name?: string | undefined;
+  /** Dimension value for the ID of this ad. This is a read-only, auto-generated field. */
+  idDimensionValue?: DimensionValue | undefined;
+  /** Targeting template ID, used to apply preconfigured targeting information to this ad. This cannot be set while any of dayPartTargeting, geoTargeting, keyValueTargetingExpression, languageTargeting, remarketingListExpression, or technologyTargeting are set. Applicable when type is AD_SERVING_STANDARD_AD. */
+  targetingTemplateId?: string | undefined;
 }
 export interface GetAdvertiserGroupsRequest {
-  /** Advertiser group ID. */
-  id: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
+  /** Advertiser group ID. */
+  id: string;
 }
 /** Groups advertisers together so that reports can be generated for the entire group at once. */
 export interface AdvertiserGroup {
@@ -1378,12 +1462,14 @@ export interface AdvertiserGroup {
   name?: string | undefined;
   /** Account ID of this advertiser group. This is a read-only field that can be left blank. */
   accountId?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#advertiserGroup". */
-  kind?: string | undefined;
   /** ID of this advertiser group. This is a read-only, auto-generated field. */
   id?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#advertiserGroup". */
+  kind?: string | undefined;
 }
 export interface GetAdvertiserLandingPagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Landing page ID. */
@@ -1403,49 +1489,51 @@ export type MobileAppDirectoryEnum =
   | "GENERIC_CTV_APP_STORE";
 /** Contains information about a mobile app. Used as a landing page deep link. */
 export interface MobileApp {
-  /** Publisher name. */
-  publisherName?: string | undefined;
-  /** Title of this mobile app. */
-  title?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#mobileApp". */
-  kind?: string | undefined;
-  /** ID of this mobile app. */
-  id?: string | undefined;
   /** Mobile app directory. */
   directory?: MobileAppDirectoryEnum | (string & {}) | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#mobileApp". */
+  kind?: string | undefined;
+  /** Title of this mobile app. */
+  title?: string | undefined;
+  /** ID of this mobile app. */
+  id?: string | undefined;
+  /** Publisher name. */
+  publisherName?: string | undefined;
 }
 /** Contains information about a landing page deep link. */
 export interface DeepLink {
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#deepLink". */
   kind?: string | undefined;
-  /** The URL of the mobile app being linked to. */
-  appUrl?: string | undefined;
-  /** Ads served to users on these remarketing lists will use this deep link. Applicable when mobileApp.directory is APPLE_APP_STORE. */
-  remarketingListIds?: StringList | undefined;
-  /** The fallback URL. This URL will be served to users who do not have the mobile app installed. */
-  fallbackUrl?: string | undefined;
   /** The mobile app targeted by this deep link. */
   mobileApp?: MobileApp | undefined;
+  /** The URL of the mobile app being linked to. */
+  appUrl?: string | undefined;
+  /** The fallback URL. This URL will be served to users who do not have the mobile app installed. */
+  fallbackUrl?: string | undefined;
+  /** Ads served to users on these remarketing lists will use this deep link. Applicable when mobileApp.directory is APPLE_APP_STORE. */
+  remarketingListIds?: StringList | undefined;
 }
 export type DeepLinkList = Array<DeepLink>;
 /** Contains information about where a user's browser is taken after the user clicks an ad. */
 export interface LandingPage {
-  /** URL of this landing page. This is a required field. */
-  url?: string | undefined;
-  /** Advertiser ID of this landing page. This is a required field. */
-  advertiserId?: string | undefined;
-  /** Whether this landing page has been archived. */
-  archived?: boolean | undefined;
-  /** ID of this landing page. This is a read-only, auto-generated field. */
-  id?: string | undefined;
-  /** Links that will direct the user to a mobile app, if installed. */
-  deepLinks?: DeepLinkList | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#landingPage". */
-  kind?: string | undefined;
   /** Name of this landing page. This is a required field. It must be less than 256 characters long. */
   name?: string | undefined;
+  /** ID of this landing page. This is a read-only, auto-generated field. */
+  id?: string | undefined;
+  /** URL of this landing page. This is a required field. */
+  url?: string | undefined;
+  /** Whether this landing page has been archived. */
+  archived?: boolean | undefined;
+  /** Links that will direct the user to a mobile app, if installed. */
+  deepLinks?: DeepLinkList | undefined;
+  /** Advertiser ID of this landing page. This is a required field. */
+  advertiserId?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#landingPage". */
+  kind?: string | undefined;
 }
 export interface GetAdvertisersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Advertiser ID. */
   id: string;
   /** User profile ID associated with this request. */
@@ -1469,10 +1557,10 @@ export type MeasurementPartnerAdvertiserLinkMeasurementPartnerEnum =
   | "INTEGRAL_AD_SCIENCE"
   | "DOUBLE_VERIFY";
 export interface MeasurementPartnerAdvertiserLink {
-  /** Status of the partner link. */
-  linkStatus?: MeasurementPartnerAdvertiserLinkLinkStatusEnum | (string & {}) | undefined;
   /** partner Advertiser Id. */
   partnerAdvertiserId?: string | undefined;
+  /** Status of the partner link. */
+  linkStatus?: MeasurementPartnerAdvertiserLinkLinkStatusEnum | (string & {}) | undefined;
   /** Measurement partner used for tag wrapping. */
   measurementPartner?:
     | MeasurementPartnerAdvertiserLinkMeasurementPartnerEnum
@@ -1482,146 +1570,91 @@ export interface MeasurementPartnerAdvertiserLink {
 export type AdvertiserStatusEnum = "APPROVED" | "ON_HOLD";
 /** Contains properties of a Campaign Manager advertiser. */
 export interface Advertiser {
-  /** Floodlight configuration ID of this advertiser. The floodlight configuration ID will be created automatically, so on insert this field should be left blank. This field can be set to another advertiser's floodlight configuration ID in order to share that advertiser's floodlight configuration with this advertiser, so long as: - This advertiser's original floodlight configuration is not already associated with floodlight activities or floodlight activity groups. - This advertiser's original floodlight configuration is not already shared with another advertiser. */
-  floodlightConfigurationId?: string | undefined;
-  /** Account ID of this advertiser.This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
-  /** Optional. Whether the advertiser plans to serve EU political ads. */
-  euPoliticalAdsDeclaration?: AdvertiserEuPoliticalAdsDeclarationEnum | (string & {}) | undefined;
-  /** ID of this advertiser. This is a read-only, auto-generated field. */
-  id?: string | undefined;
-  /** ID of the advertiser group this advertiser belongs to. You can group advertisers for reporting purposes, allowing you to see aggregated information for all advertisers in each group. */
-  advertiserGroupId?: string | undefined;
-  /** Name of this advertiser. This is a required field and must be less than 256 characters long and unique among advertisers of the same account. */
-  name?: string | undefined;
-  /** Dimension value for the ID of this advertiser. This is a read-only, auto-generated field. */
-  idDimensionValue?: DimensionValue | undefined;
-  /** Original floodlight configuration before any sharing occurred. Set the floodlightConfigurationId of this advertiser to originalFloodlightConfigurationId to unshare the advertiser's current floodlight configuration. You cannot unshare an advertiser's floodlight configuration if the shared configuration has activities associated with any campaign or placement. */
-  originalFloodlightConfigurationId?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#advertiser". */
-  kind?: string | undefined;
-  /** Measurement partner advertiser link for tag wrapping. */
-  measurementPartnerLink?: MeasurementPartnerAdvertiserLink | undefined;
-  /** Suspension status of this advertiser. */
-  suspended?: boolean | undefined;
-  /** Dimension value for the ID of the floodlight configuration. This is a read-only, auto-generated field. */
-  floodlightConfigurationIdDimensionValue?: DimensionValue | undefined;
   /** Subaccount ID of this advertiser.This is a read-only field that can be left blank. */
   subaccountId?: string | undefined;
-  /** Suffix added to click-through URL of ad creative associations under this advertiser. Must be less than 129 characters long. */
-  clickThroughUrlSuffix?: string | undefined;
   /** Default email address used in sender field for tag emails. */
   defaultEmail?: string | undefined;
+  /** Suspension status of this advertiser. */
+  suspended?: boolean | undefined;
+  /** Name of this advertiser. This is a required field and must be less than 256 characters long and unique among advertisers of the same account. */
+  name?: string | undefined;
+  /** Optional. Whether the advertiser plans to serve EU political ads. */
+  euPoliticalAdsDeclaration?: AdvertiserEuPoliticalAdsDeclarationEnum | (string & {}) | undefined;
+  /** Original floodlight configuration before any sharing occurred. Set the floodlightConfigurationId of this advertiser to originalFloodlightConfigurationId to unshare the advertiser's current floodlight configuration. You cannot unshare an advertiser's floodlight configuration if the shared configuration has activities associated with any campaign or placement. */
+  originalFloodlightConfigurationId?: string | undefined;
+  /** Measurement partner advertiser link for tag wrapping. */
+  measurementPartnerLink?: MeasurementPartnerAdvertiserLink | undefined;
+  /** ID of the advertiser group this advertiser belongs to. You can group advertisers for reporting purposes, allowing you to see aggregated information for all advertisers in each group. */
+  advertiserGroupId?: string | undefined;
+  /** Dimension value for the ID of the floodlight configuration. This is a read-only, auto-generated field. */
+  floodlightConfigurationIdDimensionValue?: DimensionValue | undefined;
+  /** Dimension value for the ID of this advertiser. This is a read-only, auto-generated field. */
+  idDimensionValue?: DimensionValue | undefined;
+  /** Account ID of this advertiser.This is a read-only field that can be left blank. */
+  accountId?: string | undefined;
+  /** Suffix added to click-through URL of ad creative associations under this advertiser. Must be less than 129 characters long. */
+  clickThroughUrlSuffix?: string | undefined;
   /** Status of this advertiser. */
   status?: AdvertiserStatusEnum | (string & {}) | undefined;
+  /** ID of this advertiser. This is a read-only, auto-generated field. */
+  id?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#advertiser". */
+  kind?: string | undefined;
   /** ID of the click-through event tag to apply by default to the landing pages of this advertiser's campaigns. */
   defaultClickThroughEventTagId?: string | undefined;
+  /** Floodlight configuration ID of this advertiser. The floodlight configuration ID will be created automatically, so on insert this field should be left blank. This field can be set to another advertiser's floodlight configuration ID in order to share that advertiser's floodlight configuration with this advertiser, so long as: - This advertiser's original floodlight configuration is not already associated with floodlight activities or floodlight activity groups. - This advertiser's original floodlight configuration is not already shared with another advertiser. */
+  floodlightConfigurationId?: string | undefined;
 }
 export interface GetBillingProfilesRequest {
-  /** User profile ID associated with this request. */
-  profileId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Billing Profile ID. */
   id: string;
+  /** User profile ID associated with this request. */
+  profileId: string;
 }
-export type BillingProfileStatusEnum = "UNDER_REVIEW" | "ACTIVE" | "ARCHIVED";
 export type BillingProfileInvoiceLevelEnum =
   | "ACCOUNT_LEVEL"
   | "ADVERTISER_LEVEL"
   | "CAMPAIGN_LEVEL";
+export type BillingProfileStatusEnum = "UNDER_REVIEW" | "ACTIVE" | "ARCHIVED";
 /** Contains properties of a Campaign Manager Billing Profile. */
 export interface BillingProfile {
-  /** The ID of the secondary payment customer the billing profile belongs to. This is a read-only field. */
-  secondaryPaymentsCustomerId?: string | undefined;
   /** Consolidated invoice option for this billing profile. Used to get a single, consolidated invoice across the chosen invoice level. */
   consolidatedInvoice?: boolean | undefined;
-  /** Purchase order (PO) for this billing profile. This PO number is used in the invoices for all of the advertisers in this billing profile. */
-  purchaseOrder?: string | undefined;
   /** Name of this billing profile. This is a required field and must be less than 256 characters long and must be unique among billing profile in the same account. */
   name?: string | undefined;
-  /** Status of this billing profile.This is a read-only field. */
-  status?: BillingProfileStatusEnum | (string & {}) | undefined;
+  /** ID of this billing profile. This is a read-only, auto-generated field. */
+  id?: string | undefined;
+  /** The ID of the secondary payment customer the billing profile belongs to. This is a read-only field. */
+  secondaryPaymentsCustomerId?: string | undefined;
+  /** The ID of the payment account the billing profile belongs to. This is a read-only field. */
+  paymentsAccountId?: string | undefined;
   /** True if the billing profile is the account default profile. This is a read-only field. */
   isDefault?: boolean | undefined;
   /** The ID of the payment customer the billing profile belongs to. This is a read-only field. */
   paymentsCustomerId?: string | undefined;
-  /** Country code of this billing profile.This is a read-only field. */
-  countryCode?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#billingProfile". */
-  kind?: string | undefined;
+  /** Purchase order (PO) for this billing profile. This PO number is used in the invoices for all of the advertisers in this billing profile. */
+  purchaseOrder?: string | undefined;
   /** Invoice level for this billing profile. Used to group fees into separate invoices by account, advertiser, or campaign. */
   invoiceLevel?: BillingProfileInvoiceLevelEnum | (string & {}) | undefined;
-  /** The ID of the payment account the billing profile belongs to. This is a read-only field. */
-  paymentsAccountId?: string | undefined;
+  /** Country code of this billing profile.This is a read-only field. */
+  countryCode?: string | undefined;
   /** Billing currency code in ISO 4217 format.This is a read-only field. */
   currencyCode?: string | undefined;
-  /** ID of this billing profile. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  /** Status of this billing profile.This is a read-only field. */
+  status?: BillingProfileStatusEnum | (string & {}) | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#billingProfile". */
+  kind?: string | undefined;
 }
 export interface GetCampaignsRequest {
-  /** Campaign ID. */
-  id: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
+  /** Campaign ID. */
+  id: string;
 }
-export type CreativeOptimizationConfigurationOptimizationModelEnum =
-  | "CLICK"
-  | "POST_CLICK"
-  | "POST_IMPRESSION"
-  | "POST_CLICK_AND_IMPRESSION"
-  | "VIDEO_COMPLETION";
-/** Creative optimization activity. */
-export interface OptimizationActivity {
-  /** Weight associated with this optimization. The weight assigned will be understood in proportion to the weights assigned to the other optimization activities. Value must be greater than or equal to 1. */
-  weight?: number | undefined;
-  /** Floodlight activity ID of this optimization activity. This is a required field. */
-  floodlightActivityId?: string | undefined;
-  /** Dimension value for the ID of the floodlight activity. This is a read-only, auto-generated field. */
-  floodlightActivityIdDimensionValue?: DimensionValue | undefined;
-}
-export type OptimizationActivityList = Array<OptimizationActivity>;
-/** Creative optimization settings. */
-export interface CreativeOptimizationConfiguration {
-  /** ID of this creative optimization config. This field is auto-generated when the campaign is inserted or updated. It can be null for existing campaigns. */
-  id?: string | undefined;
-  /** Name of this creative optimization config. This is a required field and must be less than 129 characters long. */
-  name?: string | undefined;
-  /** Optimization model for this configuration. */
-  optimizationModel?:
-    | CreativeOptimizationConfigurationOptimizationModelEnum
-    | (string & {})
-    | undefined;
-  /** List of optimization activities associated with this configuration. */
-  optimizationActivitys?: OptimizationActivityList | undefined;
-}
-export type CreativeOptimizationConfigurationList = Array<CreativeOptimizationConfiguration>;
-/** Campaign ad blocking settings. */
-export interface AdBlockingConfiguration {
-  /** Whether this campaign has enabled ad blocking. When true, ad blocking is enabled for placements in the campaign, but this may be overridden by site and placement settings. When false, ad blocking is disabled for all placements under the campaign, regardless of site and placement settings. */
-  enabled?: boolean | undefined;
-}
-/** Audience Segment. */
-export interface AudienceSegment {
-  /** ID of this audience segment. This is a read-only, auto-generated field. */
-  id?: string | undefined;
-  /** Name of this audience segment. This is a required field and must be less than 65 characters long. */
-  name?: string | undefined;
-  /** Weight allocated to this segment. The weight assigned will be understood in proportion to the weights assigned to other segments in the same segment group. Acceptable values are 1 to 1000, inclusive. */
-  allocation?: number | undefined;
-}
-export type AudienceSegmentList = Array<AudienceSegment>;
-/** Audience Segment Group. */
-export interface AudienceSegmentGroup {
-  /** ID of this audience segment group. This is a read-only, auto-generated field. */
-  id?: string | undefined;
-  /** Name of this audience segment group. This is a required field and must be less than 65 characters long. */
-  name?: string | undefined;
-  /** Audience segments assigned to this group. The number of segments must be between 2 and 100. */
-  audienceSegments?: AudienceSegmentList | undefined;
-}
-export type AudienceSegmentGroupList = Array<AudienceSegmentGroup>;
-export type CampaignEuPoliticalAdsDeclarationEnum =
-  | "CONTAINS_EU_POLITICAL_ADS"
-  | "DOES_NOT_CONTAIN_EU_POLITICAL_ADS";
 export type MeasurementPartnerCampaignLinkMeasurementPartnerEnum =
   | "NONE"
   | "INTEGRAL_AD_SCIENCE"
@@ -1642,133 +1675,202 @@ export interface MeasurementPartnerCampaignLink {
     | MeasurementPartnerCampaignLinkMeasurementPartnerEnum
     | (string & {})
     | undefined;
-  /** . */
-  linkStatus?: MeasurementPartnerCampaignLinkLinkStatusEnum | (string & {}) | undefined;
   /** Partner campaign ID needed for establishing linking with Measurement partner. */
   partnerCampaignId?: string | undefined;
+  /** . */
+  linkStatus?: MeasurementPartnerCampaignLinkLinkStatusEnum | (string & {}) | undefined;
 }
+export type CampaignEuPoliticalAdsDeclarationEnum =
+  | "CONTAINS_EU_POLITICAL_ADS"
+  | "DOES_NOT_CONTAIN_EU_POLITICAL_ADS";
+/** Campaign ad blocking settings. */
+export interface AdBlockingConfiguration {
+  /** Whether this campaign has enabled ad blocking. When true, ad blocking is enabled for placements in the campaign, but this may be overridden by site and placement settings. When false, ad blocking is disabled for all placements under the campaign, regardless of site and placement settings. */
+  enabled?: boolean | undefined;
+}
+export type CreativeOptimizationConfigurationOptimizationModelEnum =
+  | "CLICK"
+  | "POST_CLICK"
+  | "POST_IMPRESSION"
+  | "POST_CLICK_AND_IMPRESSION"
+  | "VIDEO_COMPLETION";
+/** Creative optimization activity. */
+export interface OptimizationActivity {
+  /** Dimension value for the ID of the floodlight activity. This is a read-only, auto-generated field. */
+  floodlightActivityIdDimensionValue?: DimensionValue | undefined;
+  /** Weight associated with this optimization. The weight assigned will be understood in proportion to the weights assigned to the other optimization activities. Value must be greater than or equal to 1. */
+  weight?: number | undefined;
+  /** Floodlight activity ID of this optimization activity. This is a required field. */
+  floodlightActivityId?: string | undefined;
+}
+export type OptimizationActivityList = Array<OptimizationActivity>;
+/** Creative optimization settings. */
+export interface CreativeOptimizationConfiguration {
+  /** ID of this creative optimization config. This field is auto-generated when the campaign is inserted or updated. It can be null for existing campaigns. */
+  id?: string | undefined;
+  /** Optimization model for this configuration. */
+  optimizationModel?:
+    | CreativeOptimizationConfigurationOptimizationModelEnum
+    | (string & {})
+    | undefined;
+  /** Name of this creative optimization config. This is a required field and must be less than 129 characters long. */
+  name?: string | undefined;
+  /** List of optimization activities associated with this configuration. */
+  optimizationActivitys?: OptimizationActivityList | undefined;
+}
+export type CreativeOptimizationConfigurationList = Array<CreativeOptimizationConfiguration>;
+/** Audience Segment. */
+export interface AudienceSegment {
+  /** Weight allocated to this segment. The weight assigned will be understood in proportion to the weights assigned to other segments in the same segment group. Acceptable values are 1 to 1000, inclusive. */
+  allocation?: number | undefined;
+  /** ID of this audience segment. This is a read-only, auto-generated field. */
+  id?: string | undefined;
+  /** Name of this audience segment. This is a required field and must be less than 65 characters long. */
+  name?: string | undefined;
+}
+export type AudienceSegmentList = Array<AudienceSegment>;
+/** Audience Segment Group. */
+export interface AudienceSegmentGroup {
+  /** ID of this audience segment group. This is a read-only, auto-generated field. */
+  id?: string | undefined;
+  /** Name of this audience segment group. This is a required field and must be less than 65 characters long. */
+  name?: string | undefined;
+  /** Audience segments assigned to this group. The number of segments must be between 2 and 100. */
+  audienceSegments?: AudienceSegmentList | undefined;
+}
+export type AudienceSegmentGroupList = Array<AudienceSegmentGroup>;
 /** Contains properties of a Campaign Manager campaign. */
 export interface Campaign {
-  /** Advertiser ID of this campaign. This is a required field. */
-  advertiserId?: string | undefined;
-  /** Dimension value for the advertiser ID of this campaign. This is a read-only, auto-generated field. */
-  advertiserIdDimensionValue?: DimensionValue | undefined;
-  /** Information about the most recent modification of this campaign. This is a read-only field. */
-  lastModifiedInfo?: LastModifiedInfo | undefined;
-  /** List of creative group IDs that are assigned to the campaign. */
-  creativeGroupIds?: StringList | undefined;
-  /** External ID for this campaign. */
-  externalId?: string | undefined;
   /** The default landing page ID for this campaign. */
   defaultLandingPageId?: string | undefined;
-  /** Billing invoice code included in the Campaign Manager client billing invoices associated with the campaign. */
-  billingInvoiceCode?: string | undefined;
-  /** Arbitrary comments about this campaign. Must be less than 256 characters long. */
-  comment?: string | undefined;
-  /** Click-through URL suffix override properties for this campaign. */
-  clickThroughUrlSuffixProperties?: ClickThroughUrlSuffixProperties | undefined;
-  /** Additional creative optimization configurations for the campaign. */
-  additionalCreativeOptimizationConfigurations?: CreativeOptimizationConfigurationList | undefined;
-  /** Information about the creation of this campaign. This is a read-only field. */
-  createInfo?: LastModifiedInfo | undefined;
-  /** Account ID of this campaign. This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
-  /** Advertiser group ID of the associated advertiser. */
-  advertiserGroupId?: string | undefined;
-  /** Ad blocking settings for this campaign. */
-  adBlockingConfiguration?: AdBlockingConfiguration | undefined;
-  /** Audience segment groups assigned to this campaign. Cannot have more than 300 segment groups. */
-  audienceSegmentGroups?: AudienceSegmentGroupList | undefined;
-  /** Optional. Whether the campaign has EU political ads. Campaign Manager 360 doesn't allow campaigns with EU political ads to serve in the EU. They can still serve in other regions. */
-  euPoliticalAdsDeclaration?: CampaignEuPoliticalAdsDeclarationEnum | (string & {}) | undefined;
-  /** Subaccount ID of this campaign. This is a read-only field that can be left blank. */
-  subaccountId?: string | undefined;
-  endDate?: string | undefined;
-  /** Overrides that can be used to activate or deactivate advertiser event tags. */
-  eventTagOverrides?: EventTagOverrideList | undefined;
-  /** ID of this campaign. This is a read-only auto-generated field. */
-  id?: string | undefined;
-  /** Creative optimization configuration for the campaign. */
-  creativeOptimizationConfiguration?: CreativeOptimizationConfiguration | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#campaign". */
-  kind?: string | undefined;
-  /** Name of this campaign. This is a required field and must be less than 512 characters long and unique among campaigns of the same advertiser. */
-  name?: string | undefined;
   /** Measurement partner campaign link for tag wrapping. */
   measurementPartnerLink?: MeasurementPartnerCampaignLink | undefined;
-  /** Whether this campaign has been archived. */
-  archived?: boolean | undefined;
-  /** Click-through event tag ID override properties for this campaign. */
-  defaultClickThroughEventTagProperties?: DefaultClickThroughEventTagProperties | undefined;
+  /** Optional. Whether the campaign has EU political ads. Campaign Manager 360 doesn't allow campaigns with EU political ads to serve in the EU. They can still serve in other regions. */
+  euPoliticalAdsDeclaration?: CampaignEuPoliticalAdsDeclarationEnum | (string & {}) | undefined;
+  /** ID of this campaign. This is a read-only auto-generated field. */
+  id?: string | undefined;
+  /** Account ID of this campaign. This is a read-only field that can be left blank. */
+  accountId?: string | undefined;
+  /** Advertiser ID of this campaign. This is a required field. */
+  advertiserId?: string | undefined;
   /** Dimension value for the ID of this campaign. This is a read-only, auto-generated field. */
   idDimensionValue?: DimensionValue | undefined;
+  /** Ad blocking settings for this campaign. */
+  adBlockingConfiguration?: AdBlockingConfiguration | undefined;
+  /** Overrides that can be used to activate or deactivate advertiser event tags. */
+  eventTagOverrides?: EventTagOverrideList | undefined;
+  /** Information about the most recent modification of this campaign. This is a read-only field. */
+  lastModifiedInfo?: LastModifiedInfo | undefined;
+  /** Information about the creation of this campaign. This is a read-only field. */
+  createInfo?: LastModifiedInfo | undefined;
+  /** Advertiser group ID of the associated advertiser. */
+  advertiserGroupId?: string | undefined;
+  /** Billing invoice code included in the Campaign Manager client billing invoices associated with the campaign. */
+  billingInvoiceCode?: string | undefined;
+  /** Click-through event tag ID override properties for this campaign. */
+  defaultClickThroughEventTagProperties?: DefaultClickThroughEventTagProperties | undefined;
+  /** Whether this campaign has been archived. */
+  archived?: boolean | undefined;
+  /** Additional creative optimization configurations for the campaign. */
+  additionalCreativeOptimizationConfigurations?: CreativeOptimizationConfigurationList | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#campaign". */
+  kind?: string | undefined;
+  /** Click-through URL suffix override properties for this campaign. */
+  clickThroughUrlSuffixProperties?: ClickThroughUrlSuffixProperties | undefined;
+  /** Audience segment groups assigned to this campaign. Cannot have more than 300 segment groups. */
+  audienceSegmentGroups?: AudienceSegmentGroupList | undefined;
+  endDate?: string | undefined;
+  /** Arbitrary comments about this campaign. Must be less than 256 characters long. */
+  comment?: string | undefined;
+  /** External ID for this campaign. */
+  externalId?: string | undefined;
+  /** Creative optimization configuration for the campaign. */
+  creativeOptimizationConfiguration?: CreativeOptimizationConfiguration | undefined;
+  /** Subaccount ID of this campaign. This is a read-only field that can be left blank. */
+  subaccountId?: string | undefined;
+  /** Name of this campaign. This is a required field and must be less than 512 characters long and unique among campaigns of the same advertiser. */
+  name?: string | undefined;
+  /** Dimension value for the advertiser ID of this campaign. This is a read-only, auto-generated field. */
+  advertiserIdDimensionValue?: DimensionValue | undefined;
+  /** List of creative group IDs that are assigned to the campaign. */
+  creativeGroupIds?: StringList | undefined;
   startDate?: string | undefined;
 }
 export interface GetChangeLogsRequest {
-  /** Change log ID. */
-  id: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
+  /** Change log ID. */
+  id: string;
 }
 /** Describes a change that a user has made to a resource. */
 export interface ChangeLog {
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#changeLog". */
-  kind?: string | undefined;
-  /** Field name of the object which changed. */
-  fieldName?: string | undefined;
-  /** ID of this change log. */
-  id?: string | undefined;
-  changeTime?: string | undefined;
-  /** Object type of the change log. */
-  objectType?: string | undefined;
+  /** Transaction ID of this change log. When a single API call results in many changes, each change will have a separate ID in the change log but will share the same transactionId. */
+  transactionId?: string | undefined;
   /** ID of the user who modified the object. */
   userProfileId?: string | undefined;
   /** User profile name of the user who modified the object. */
   userProfileName?: string | undefined;
-  /** Transaction ID of this change log. When a single API call results in many changes, each change will have a separate ID in the change log but will share the same transactionId. */
-  transactionId?: string | undefined;
-  /** ID of the object of this change log. The object could be a campaign, placement, ad, or other type. */
-  objectId?: string | undefined;
-  /** Action which caused the change. */
-  action?: string | undefined;
-  /** Account ID of the modified object. */
-  accountId?: string | undefined;
   /** Old value of the object field. */
   oldValue?: string | undefined;
   /** New value of the object field. */
   newValue?: string | undefined;
+  changeTime?: string | undefined;
+  /** Field name of the object which changed. */
+  fieldName?: string | undefined;
+  /** Action which caused the change. */
+  action?: string | undefined;
+  /** Account ID of the modified object. */
+  accountId?: string | undefined;
+  /** Object type of the change log. */
+  objectType?: string | undefined;
   /** Subaccount ID of the modified object. */
   subaccountId?: string | undefined;
+  /** ID of this change log. */
+  id?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#changeLog". */
+  kind?: string | undefined;
+  /** ID of the object of this change log. The object could be a campaign, placement, ad, or other type. */
+  objectId?: string | undefined;
 }
 export interface GetConnectionTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Connection type ID. */
   id: string;
 }
 export interface GetContentCategoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Content category ID. */
   id: string;
 }
 export interface ContentCategory {
-  /** Account ID of this content category. This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#contentCategory". */
-  kind?: string | undefined;
-  /** ID of this content category. This is a read-only, auto-generated field. */
-  id?: string | undefined;
   /** Name of this content category. This is a required field and must be less than 256 characters long and unique among content categories of the same account. */
   name?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#contentCategory". */
+  kind?: string | undefined;
+  /** Account ID of this content category. This is a read-only field that can be left blank. */
+  accountId?: string | undefined;
+  /** ID of this content category. This is a read-only, auto-generated field. */
+  id?: string | undefined;
 }
 export interface GetCountriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Country DART ID. */
   dartId: string;
 }
 export interface GetCreativeFieldsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Creative Field ID */
@@ -1776,22 +1878,24 @@ export interface GetCreativeFieldsRequest {
 }
 /** Contains properties of a creative field. */
 export interface CreativeField {
-  /** Account ID of this creative field. This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
-  /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
-  advertiserIdDimensionValue?: DimensionValue | undefined;
-  /** Name of this creative field. This is a required field and must be less than 256 characters long and unique among creative fields of the same advertiser. */
-  name?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#creativeField". */
-  kind?: string | undefined;
-  /** Advertiser ID of this creative field. This is a required field on insertion. */
-  advertiserId?: string | undefined;
   /** ID of this creative field. This is a read-only, auto-generated field. */
   id?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#creativeField". */
+  kind?: string | undefined;
+  /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
+  advertiserIdDimensionValue?: DimensionValue | undefined;
   /** Subaccount ID of this creative field. This is a read-only field that can be left blank. */
   subaccountId?: string | undefined;
+  /** Advertiser ID of this creative field. This is a required field on insertion. */
+  advertiserId?: string | undefined;
+  /** Name of this creative field. This is a required field and must be less than 256 characters long and unique among creative fields of the same advertiser. */
+  name?: string | undefined;
+  /** Account ID of this creative field. This is a read-only field that can be left blank. */
+  accountId?: string | undefined;
 }
 export interface GetCreativeFieldValuesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Creative Field Value ID */
   id: string;
   /** User profile ID associated with this request. */
@@ -1801,475 +1905,57 @@ export interface GetCreativeFieldValuesRequest {
 }
 /** Contains properties of a creative field value. */
 export interface CreativeFieldValue {
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#creativeFieldValue". */
-  kind?: string | undefined;
-  /** ID of this creative field value. This is a read-only, auto-generated field. */
-  id?: string | undefined;
   /** Value of this creative field value. It needs to be less than 256 characters in length and unique per creative field. */
   value?: string | undefined;
+  /** ID of this creative field value. This is a read-only, auto-generated field. */
+  id?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#creativeFieldValue". */
+  kind?: string | undefined;
 }
 export interface GetCreativeGroupsRequest {
-  /** Creative group ID. */
-  id: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
+  /** Creative group ID. */
+  id: string;
 }
 /** Contains properties of a creative group. */
 export interface CreativeGroup {
-  /** Account ID of this creative group. This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
+  /** Subgroup of the creative group. Assign your creative groups to a subgroup in order to filter or manage them more easily. This field is required on insertion and is read-only after insertion. Acceptable values are 1 to 2, inclusive. */
+  groupNumber?: number | undefined;
   /** Subaccount ID of this creative group. This is a read-only field that can be left blank. */
   subaccountId?: string | undefined;
+  /** Advertiser ID of this creative group. This is a required field on insertion. */
+  advertiserId?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#creativeGroup". */
   kind?: string | undefined;
   /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
   advertiserIdDimensionValue?: DimensionValue | undefined;
-  /** ID of this creative group. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  /** Account ID of this creative group. This is a read-only field that can be left blank. */
+  accountId?: string | undefined;
   /** Name of this creative group. This is a required field and must be less than 256 characters long and unique among creative groups of the same advertiser. */
   name?: string | undefined;
-  /** Subgroup of the creative group. Assign your creative groups to a subgroup in order to filter or manage them more easily. This field is required on insertion and is read-only after insertion. Acceptable values are 1 to 2, inclusive. */
-  groupNumber?: number | undefined;
-  /** Advertiser ID of this creative group. This is a required field on insertion. */
-  advertiserId?: string | undefined;
+  /** ID of this creative group. This is a read-only, auto-generated field. */
+  id?: string | undefined;
 }
 export interface GetCreativesRequest {
-  /** User profile ID associated with this request. */
-  profileId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Creative ID. */
   id: string;
+  /** User profile ID associated with this request. */
+  profileId: string;
 }
 /** Click-through URL */
 export interface CreativeClickThroughUrl {
-  /** Read-only convenience field representing the actual URL that will be used for this click-through. The URL is computed as follows: - If landingPageId is specified then that landing page's URL is assigned to this field. - Otherwise, the customClickThroughUrl is assigned to this field. */
-  computedClickThroughUrl?: string | undefined;
   /** Custom click-through URL. Applicable if the landingPageId field is left unset. */
   customClickThroughUrl?: string | undefined;
   /** ID of the landing page for the click-through URL. */
   landingPageId?: string | undefined;
+  /** Read-only convenience field representing the actual URL that will be used for this click-through. The URL is computed as follows: - If landingPageId is specified then that landing page's URL is assigned to this field. - Otherwise, the customClickThroughUrl is assigned to this field. */
+  computedClickThroughUrl?: string | undefined;
 }
-export type CreativeCustomEventArtworkTypeEnum =
-  | "ARTWORK_TYPE_FLASH"
-  | "ARTWORK_TYPE_HTML5"
-  | "ARTWORK_TYPE_MIXED"
-  | "ARTWORK_TYPE_IMAGE";
-/** Offset Position. */
-export interface OffsetPosition {
-  /** Offset distance from left side of an asset or a window. */
-  left?: number | undefined;
-  /** Offset distance from top side of an asset or a window. */
-  top?: number | undefined;
-}
-export type PopupWindowPropertiesPositionTypeEnum = "CENTER" | "COORDINATES";
-/** Popup Window Properties. */
-export interface PopupWindowProperties {
-  /** Whether to display the browser tool bar. */
-  showToolBar?: boolean | undefined;
-  /** Whether to display the browser status bar. */
-  showStatusBar?: boolean | undefined;
-  /** Whether to display the browser menu bar. */
-  showMenuBar?: boolean | undefined;
-  /** Upper-left corner coordinates of the popup window. Applicable if positionType is COORDINATES. */
-  offset?: OffsetPosition | undefined;
-  /** Whether to display the browser scroll bar. */
-  showScrollBar?: boolean | undefined;
-  /** Popup window position either centered or at specific coordinate. */
-  positionType?: PopupWindowPropertiesPositionTypeEnum | (string & {}) | undefined;
-  /** Whether to display the browser address bar. */
-  showAddressBar?: boolean | undefined;
-  /** Title of popup window. */
-  title?: string | undefined;
-  /** Popup dimension for a creative. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA and all VPAID */
-  dimension?: Size | undefined;
-}
-export type CreativeCustomEventAdvertiserCustomEventTypeEnum =
-  | "ADVERTISER_EVENT_TIMER"
-  | "ADVERTISER_EVENT_EXIT"
-  | "ADVERTISER_EVENT_COUNTER";
-export type CreativeCustomEventTargetTypeEnum =
-  | "TARGET_BLANK"
-  | "TARGET_TOP"
-  | "TARGET_SELF"
-  | "TARGET_PARENT"
-  | "TARGET_POPUP";
-/** Creative Custom Event. */
-export interface CreativeCustomEvent {
-  /** Exit click-through URL for the event. This field is used only for exit events. */
-  exitClickThroughUrl?: CreativeClickThroughUrl | undefined;
-  /** Artwork type used by the creative.This is a read-only field. */
-  artworkType?: CreativeCustomEventArtworkTypeEnum | (string & {}) | undefined;
-  /** Properties for rich media popup windows. This field is used only for exit events. */
-  popupWindowProperties?: PopupWindowProperties | undefined;
-  /** ID of this event. This is a required field and should not be modified after insertion. */
-  id?: string | undefined;
-  /** Artwork label column, used to link events in Campaign Manager back to events in Studio. This is a required field and should not be modified after insertion. */
-  artworkLabel?: string | undefined;
-  /** Unique ID of this event used by Reporting and Data Transfer. This is a read-only field. */
-  advertiserCustomEventId?: string | undefined;
-  /** User-entered name for the event. */
-  advertiserCustomEventName?: string | undefined;
-  /** Type of the event. This is a read-only field. */
-  advertiserCustomEventType?:
-    | CreativeCustomEventAdvertiserCustomEventTypeEnum
-    | (string & {})
-    | undefined;
-  /** Video reporting ID, used to differentiate multiple videos in a single creative. This is a read-only field. */
-  videoReportingId?: string | undefined;
-  /** Target type used by the event. */
-  targetType?: CreativeCustomEventTargetTypeEnum | (string & {}) | undefined;
-}
-export type CreativeCustomEventList = Array<CreativeCustomEvent>;
-export type CreativeAssetPositionLeftUnitEnum =
-  | "OFFSET_UNIT_PIXEL"
-  | "OFFSET_UNIT_PERCENT"
-  | "OFFSET_UNIT_PIXEL_FROM_CENTER";
-export type CreativeAssetIdTypeEnum = "IMAGE" | "FLASH" | "VIDEO" | "HTML" | "HTML_IMAGE" | "AUDIO";
-/** Creative Asset ID. */
-export interface CreativeAssetId {
-  /** Type of asset to upload. This is a required field. FLASH and IMAGE are no longer supported for new uploads. All image assets should use HTML_IMAGE. */
-  type?: CreativeAssetIdTypeEnum | (string & {}) | undefined;
-  /** Name of the creative asset. This is a required field while inserting an asset. After insertion, this assetIdentifier is used to identify the uploaded asset. Characters in the name must be alphanumeric or one of the following: ".-_ ". Spaces are allowed. */
-  name?: string | undefined;
-}
-export type CreativeAssetChildAssetTypeEnum =
-  | "CHILD_ASSET_TYPE_FLASH"
-  | "CHILD_ASSET_TYPE_VIDEO"
-  | "CHILD_ASSET_TYPE_IMAGE"
-  | "CHILD_ASSET_TYPE_DATA";
-export type CreativeAssetAlignmentEnum =
-  | "ALIGNMENT_TOP"
-  | "ALIGNMENT_RIGHT"
-  | "ALIGNMENT_BOTTOM"
-  | "ALIGNMENT_LEFT";
-export type CreativeAssetWindowModeEnum = "OPAQUE" | "WINDOW" | "TRANSPARENT";
-export type CreativeAssetDisplayTypeEnum =
-  | "ASSET_DISPLAY_TYPE_INPAGE"
-  | "ASSET_DISPLAY_TYPE_FLOATING"
-  | "ASSET_DISPLAY_TYPE_OVERLAY"
-  | "ASSET_DISPLAY_TYPE_EXPANDING"
-  | "ASSET_DISPLAY_TYPE_FLASH_IN_FLASH"
-  | "ASSET_DISPLAY_TYPE_FLASH_IN_FLASH_EXPANDING"
-  | "ASSET_DISPLAY_TYPE_PEEL_DOWN"
-  | "ASSET_DISPLAY_TYPE_VPAID_LINEAR"
-  | "ASSET_DISPLAY_TYPE_VPAID_NON_LINEAR"
-  | "ASSET_DISPLAY_TYPE_BACKDROP";
-export type CreativeAssetArtworkTypeEnum =
-  | "ARTWORK_TYPE_FLASH"
-  | "ARTWORK_TYPE_HTML5"
-  | "ARTWORK_TYPE_MIXED"
-  | "ARTWORK_TYPE_IMAGE";
-export type CreativeAssetRoleEnum =
-  | "PRIMARY"
-  | "BACKUP_IMAGE"
-  | "ADDITIONAL_IMAGE"
-  | "ADDITIONAL_FLASH"
-  | "PARENT_VIDEO"
-  | "TRANSCODED_VIDEO"
-  | "OTHER"
-  | "ALTERNATE_VIDEO"
-  | "PARENT_AUDIO"
-  | "TRANSCODED_AUDIO"
-  | "COVER_IMAGE"
-  | "HEADLINE"
-  | "LONG_HEADLINE"
-  | "DESCRIPTION"
-  | "LONG_DESCRIPTION"
-  | "CALL_TO_ACTION";
-export type CreativeAssetPositionTopUnitEnum =
-  | "OFFSET_UNIT_PIXEL"
-  | "OFFSET_UNIT_PERCENT"
-  | "OFFSET_UNIT_PIXEL_FROM_CENTER";
-export type SizeList = Array<Size>;
-export type CreativeAssetDetectedFeaturesItemEnum =
-  | "CSS_FONT_FACE"
-  | "CSS_BACKGROUND_SIZE"
-  | "CSS_BORDER_IMAGE"
-  | "CSS_BORDER_RADIUS"
-  | "CSS_BOX_SHADOW"
-  | "CSS_FLEX_BOX"
-  | "CSS_HSLA"
-  | "CSS_MULTIPLE_BGS"
-  | "CSS_OPACITY"
-  | "CSS_RGBA"
-  | "CSS_TEXT_SHADOW"
-  | "CSS_ANIMATIONS"
-  | "CSS_COLUMNS"
-  | "CSS_GENERATED_CONTENT"
-  | "CSS_GRADIENTS"
-  | "CSS_REFLECTIONS"
-  | "CSS_TRANSFORMS"
-  | "CSS_TRANSFORMS3D"
-  | "CSS_TRANSITIONS"
-  | "APPLICATION_CACHE"
-  | "CANVAS"
-  | "CANVAS_TEXT"
-  | "DRAG_AND_DROP"
-  | "HASH_CHANGE"
-  | "HISTORY"
-  | "AUDIO"
-  | "VIDEO"
-  | "INDEXED_DB"
-  | "INPUT_ATTR_AUTOCOMPLETE"
-  | "INPUT_ATTR_AUTOFOCUS"
-  | "INPUT_ATTR_LIST"
-  | "INPUT_ATTR_PLACEHOLDER"
-  | "INPUT_ATTR_MAX"
-  | "INPUT_ATTR_MIN"
-  | "INPUT_ATTR_MULTIPLE"
-  | "INPUT_ATTR_PATTERN"
-  | "INPUT_ATTR_REQUIRED"
-  | "INPUT_ATTR_STEP"
-  | "INPUT_TYPE_SEARCH"
-  | "INPUT_TYPE_TEL"
-  | "INPUT_TYPE_URL"
-  | "INPUT_TYPE_EMAIL"
-  | "INPUT_TYPE_DATETIME"
-  | "INPUT_TYPE_DATE"
-  | "INPUT_TYPE_MONTH"
-  | "INPUT_TYPE_WEEK"
-  | "INPUT_TYPE_TIME"
-  | "INPUT_TYPE_DATETIME_LOCAL"
-  | "INPUT_TYPE_NUMBER"
-  | "INPUT_TYPE_RANGE"
-  | "INPUT_TYPE_COLOR"
-  | "LOCAL_STORAGE"
-  | "POST_MESSAGE"
-  | "SESSION_STORAGE"
-  | "WEB_SOCKETS"
-  | "WEB_SQL_DATABASE"
-  | "WEB_WORKERS"
-  | "GEO_LOCATION"
-  | "INLINE_SVG"
-  | "SMIL"
-  | "SVG_HREF"
-  | "SVG_CLIP_PATHS"
-  | "TOUCH"
-  | "WEBGL"
-  | "SVG_FILTERS"
-  | "SVG_FE_IMAGE";
-export type CreativeAssetDetectedFeaturesItemEnumList = Array<
-  CreativeAssetDetectedFeaturesItemEnum | (string & {})
->;
-export type CreativeAssetDurationTypeEnum =
-  | "ASSET_DURATION_TYPE_AUTO"
-  | "ASSET_DURATION_TYPE_NONE"
-  | "ASSET_DURATION_TYPE_CUSTOM";
-export type CreativeAssetOrientationEnum = "LANDSCAPE" | "PORTRAIT" | "SQUARE";
-export type CreativeAssetStartTimeTypeEnum =
-  | "ASSET_START_TIME_TYPE_NONE"
-  | "ASSET_START_TIME_TYPE_CUSTOM";
-/** Creative Asset. */
-export interface CreativeAsset {
-  /** Whether the asset is SSL-compliant. This is a read-only field. Applicable to all but the following creative types: all REDIRECT and TRACKING_TEXT. */
-  sslCompliant?: boolean | undefined;
-  /** Offset position for an asset in collapsed mode. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA and all VPAID. Additionally, only applicable to assets whose displayType is ASSET_DISPLAY_TYPE_EXPANDING or ASSET_DISPLAY_TYPE_PEEL_DOWN. */
-  offset?: OffsetPosition | undefined;
-  /** Offset left unit for an asset. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA. */
-  positionLeftUnit?: CreativeAssetPositionLeftUnitEnum | (string & {}) | undefined;
-  /** Whether the backup asset is original or changed by the user in Campaign Manager. Applicable to the following creative types: all RICH_MEDIA. */
-  originalBackup?: boolean | undefined;
-  /** List of companion creatives assigned to an in-stream video creative asset. Acceptable values include IDs of existing flash and image creatives. Applicable to INSTREAM_VIDEO creative type with dynamicAssetSelection set to true. */
-  companionCreativeIds?: StringList | undefined;
-  /** Whether this asset is used as a polite load asset. */
-  politeLoad?: boolean | undefined;
-  /** Detected MIME type for audio or video asset. This is a read-only field. Applicable to the following creative types: INSTREAM_AUDIO, INSTREAM_VIDEO and all VPAID. */
-  mimeType?: string | undefined;
-  /** Custom start time in seconds for making the asset visible. Applicable to the following creative types: all RICH_MEDIA. Value must be greater than or equal to 0. */
-  customStartTimeValue?: number | undefined;
-  /** Detected bit-rate for audio or video asset. This is a read-only field. Applicable to the following creative types: INSTREAM_AUDIO, INSTREAM_VIDEO and all VPAID. */
-  bitRate?: number | undefined;
-  /** Whether to hide selection boxes flag for an asset. Applicable to the following creative types: all RICH_MEDIA. */
-  hideSelectionBoxes?: boolean | undefined;
-  /** Whether the video or audio asset is active. This is a read-only field for VPAID_NON_LINEAR_VIDEO assets. Applicable to the following creative types: INSTREAM_AUDIO, INSTREAM_VIDEO and all VPAID. */
-  active?: boolean | undefined;
-  /** Progressive URL for video asset. This is a read-only field. Applicable to the following creative types: INSTREAM_VIDEO and all VPAID. */
-  progressiveServingUrl?: string | undefined;
-  /** Identifier of this asset. This is the same identifier returned during creative asset insert operation. This is a required field. Applicable to all but the following creative types: all REDIRECT and TRACKING_TEXT. */
-  assetIdentifier?: CreativeAssetId | undefined;
-  /** Audio stream bit rate in kbps. This is a read-only field. Applicable to the following creative types: INSTREAM_AUDIO, INSTREAM_VIDEO and all VPAID. */
-  audioBitRate?: number | undefined;
-  /** Rich media child asset type. This is a read-only field. Applicable to the following creative types: all VPAID. */
-  childAssetType?: CreativeAssetChildAssetTypeEnum | (string & {}) | undefined;
-  /** Whether the asset is horizontally locked. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA. */
-  horizontallyLocked?: boolean | undefined;
-  /** Duration in seconds for which an asset will be displayed. Applicable to the following creative types: INSTREAM_AUDIO, INSTREAM_VIDEO and VPAID_LINEAR_VIDEO. Value must be greater than or equal to 1. */
-  duration?: number | undefined;
-  /** zIndex value of an asset. Applicable to the following creative types: all RICH_MEDIA.Additionally, only applicable to assets whose displayType is NOT one of the following types: ASSET_DISPLAY_TYPE_INPAGE or ASSET_DISPLAY_TYPE_OVERLAY. Acceptable values are -999999999 to 999999999, inclusive. */
-  zIndex?: number | undefined;
-  /** Pushdown duration in seconds for an asset. Applicable to the following creative types: all RICH_MEDIA.Additionally, only applicable when the asset pushdown field is true, the offsets are 0, the collapsedSize.width matches size.width, and the collapsedSize.height is less than size.height. Acceptable values are 0 to 9.99, inclusive. */
-  pushdownDuration?: number | undefined;
-  /** Offset position for an asset. Applicable to the following creative types: all RICH_MEDIA. */
-  position?: OffsetPosition | undefined;
-  /** Possible alignments for an asset. This is a read-only field. Applicable to the following creative types: RICH_MEDIA_DISPLAY_MULTI_FLOATING_INTERSTITIAL . */
-  alignment?: CreativeAssetAlignmentEnum | (string & {}) | undefined;
-  /** Window mode options for flash assets. Applicable to the following creative types: FLASH_INPAGE, RICH_MEDIA_DISPLAY_EXPANDING, RICH_MEDIA_IM_EXPAND, RICH_MEDIA_DISPLAY_BANNER, and RICH_MEDIA_INPAGE_FLOATING. */
-  windowMode?: CreativeAssetWindowModeEnum | (string & {}) | undefined;
-  /** Streaming URL for video asset. This is a read-only field. Applicable to the following creative types: INSTREAM_VIDEO and all VPAID. */
-  streamingServingUrl?: string | undefined;
-  /** Type of rich media asset. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA. */
-  displayType?: CreativeAssetDisplayTypeEnum | (string & {}) | undefined;
-  /** Detected duration for audio or video asset. This is a read-only field. Applicable to the following creative types: INSTREAM_AUDIO, INSTREAM_VIDEO and all VPAID. */
-  mediaDuration?: number | undefined;
-  /** Whether ActionScript3 is enabled for the flash asset. This is a read-only field. Applicable to the following creative type: FLASH_INPAGE. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. */
-  actionScript3?: boolean | undefined;
-  /** Exit event configured for the backup image. Applicable to the following creative types: all RICH_MEDIA. */
-  backupImageExit?: CreativeCustomEvent | undefined;
-  /** Artwork type of rich media creative. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA. */
-  artworkType?: CreativeAssetArtworkTypeEnum | (string & {}) | undefined;
-  /** Audio sample bit rate in hertz. This is a read-only field. Applicable to the following creative types: INSTREAM_AUDIO, INSTREAM_VIDEO and all VPAID. */
-  audioSampleRate?: number | undefined;
-  /** Size of an asset when collapsed. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA and all VPAID. Additionally, applicable to assets whose displayType is ASSET_DISPLAY_TYPE_EXPANDING or ASSET_DISPLAY_TYPE_PEEL_DOWN. */
-  collapsedSize?: Size | undefined;
-  /** Size associated with this creative asset. This is a required field when applicable; however for IMAGE and FLASH_INPAGE, creatives if left blank, this field will be automatically set using the actual size of the associated image asset. Applicable to the following creative types: DISPLAY_IMAGE_GALLERY, FLASH_INPAGE, HTML5_BANNER, IMAGE, and all RICH_MEDIA. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. */
-  size?: Size | undefined;
-  /** Whether the asset is transparent. Applicable to the following creative types: all RICH_MEDIA. Additionally, only applicable to HTML5 assets. */
-  transparency?: boolean | undefined;
-  /** Role of the asset in relation to creative. Applicable to all but the following creative types: all REDIRECT and TRACKING_TEXT. This is a required field. PRIMARY applies to DISPLAY, FLASH_INPAGE, HTML5_BANNER, IMAGE, DISPLAY_IMAGE_GALLERY, all RICH_MEDIA (which may contain multiple primary assets), and all VPAID creatives. BACKUP_IMAGE applies to FLASH_INPAGE, HTML5_BANNER, all RICH_MEDIA, and all VPAID creatives. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. ADDITIONAL_IMAGE and ADDITIONAL_FLASH apply to FLASH_INPAGE creatives. OTHER refers to assets from sources other than Campaign Manager, such as Studio uploaded assets, applicable to all RICH_MEDIA and all VPAID creatives. PARENT_VIDEO refers to videos uploaded by the user in Campaign Manager and is applicable to INSTREAM_VIDEO and VPAID_LINEAR_VIDEO creatives. TRANSCODED_VIDEO refers to videos transcoded by Campaign Manager from PARENT_VIDEO assets and is applicable to INSTREAM_VIDEO and VPAID_LINEAR_VIDEO creatives. ALTERNATE_VIDEO refers to the Campaign Manager representation of child asset videos from Studio, and is applicable to VPAID_LINEAR_VIDEO creatives. These cannot be added or removed within Campaign Manager. For VPAID_LINEAR_VIDEO creatives, PARENT_VIDEO, TRANSCODED_VIDEO and ALTERNATE_VIDEO assets that are marked active serve as backup in case the VPAID creative cannot be served. Only PARENT_VIDEO assets can be added or removed for an INSTREAM_VIDEO or VPAID_LINEAR_VIDEO creative. PARENT_AUDIO refers to audios uploaded by the user in Campaign Manager and is applicable to INSTREAM_AUDIO creatives. TRANSCODED_AUDIO refers to audios transcoded by Campaign Manager from PARENT_AUDIO assets and is applicable to INSTREAM_AUDIO creatives. */
-  role?: CreativeAssetRoleEnum | (string & {}) | undefined;
-  /** Dimension value for the ID of the asset. This is a read-only, auto-generated field. */
-  idDimensionValue?: DimensionValue | undefined;
-  /** Flash version of the asset. This is a read-only field. Applicable to the following creative types: FLASH_INPAGE, all RICH_MEDIA, and all VPAID. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. */
-  flashVersion?: number | undefined;
-  /** Whether the asset pushes down other content. Applicable to the following creative types: all RICH_MEDIA. Additionally, only applicable when the asset offsets are 0, the collapsedSize.width matches size.width, and the collapsedSize.height is less than size.height. */
-  pushdown?: boolean | undefined;
-  /** Size of zip file. This is a read-only field. Applicable to the following creative types: HTML5_BANNER. */
-  zipFilesize?: string | undefined;
-  /** Offset top unit for an asset. This is a read-only field if the asset displayType is ASSET_DISPLAY_TYPE_OVERLAY. Applicable to the following creative types: all RICH_MEDIA. */
-  positionTopUnit?: CreativeAssetPositionTopUnitEnum | (string & {}) | undefined;
-  /** Additional sizes associated with this creative asset. HTML5 asset generated by compatible software such as GWD will be able to support more sizes this creative asset can render. */
-  additionalSizes?: SizeList | undefined;
-  /** File name of zip file. This is a read-only field. Applicable to the following creative types: HTML5_BANNER. */
-  zipFilename?: string | undefined;
-  /** List of feature dependencies for the creative asset that are detected by Campaign Manager. Feature dependencies are features that a browser must be able to support in order to render your HTML5 creative correctly. This is a read-only, auto-generated field. Applicable to the following creative types: HTML5_BANNER. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. */
-  detectedFeatures?: CreativeAssetDetectedFeaturesItemEnumList | undefined;
-  /** Whether to hide Flash objects flag for an asset. Applicable to the following creative types: all RICH_MEDIA. */
-  hideFlashObjects?: boolean | undefined;
-  /** Video frame rate for video asset in frames per second. This is a read-only field. Applicable to the following creative types: INSTREAM_VIDEO and all VPAID. */
-  frameRate?: number | undefined;
-  /** Duration type for which an asset will be displayed. Applicable to the following creative types: all RICH_MEDIA. */
-  durationType?: CreativeAssetDurationTypeEnum | (string & {}) | undefined;
-  /** File size associated with this creative asset. This is a read-only field. Applicable to all but the following creative types: all REDIRECT and TRACKING_TEXT. */
-  fileSize?: string | undefined;
-  /** Orientation of video asset. This is a read-only, auto-generated field. */
-  orientation?: CreativeAssetOrientationEnum | (string & {}) | undefined;
-  /** Whether the asset is vertically locked. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA. */
-  verticallyLocked?: boolean | undefined;
-  /** Initial wait time type before making the asset visible. Applicable to the following creative types: all RICH_MEDIA. */
-  startTimeType?: CreativeAssetStartTimeTypeEnum | (string & {}) | undefined;
-  /** Numeric ID of this creative asset. This is a required field and should not be modified. Applicable to all but the following creative types: all REDIRECT and TRACKING_TEXT. */
-  id?: string | undefined;
-  /** Detected expanded dimension for video asset. This is a read-only field. Applicable to the following creative types: INSTREAM_VIDEO and all VPAID. */
-  expandedDimension?: Size | undefined;
-}
-export type CreativeAssetList = Array<CreativeAsset>;
-export type CreativeAuthoringToolEnum = "NINJA" | "SWIFFY";
-export type CreativeSyntheticContentAttestationStatusEnum =
-  | "SYNTHETIC_CONTENT_ATTESTATION_STATUS_UNSPECIFIED"
-  | "IS_SYNTHETIC"
-  | "NOT_SYNTHETIC";
-export type CreativeCompatibilityItemEnum =
-  | "DISPLAY"
-  | "DISPLAY_INTERSTITIAL"
-  | "APP"
-  | "APP_INTERSTITIAL"
-  | "IN_STREAM_VIDEO"
-  | "IN_STREAM_AUDIO";
-export type CreativeCompatibilityItemEnumList = Array<
-  CreativeCompatibilityItemEnum | (string & {})
->;
-export type ThirdPartyTrackingUrlThirdPartyUrlTypeEnum =
-  | "IMPRESSION"
-  | "CLICK_TRACKING"
-  | "VIDEO_START"
-  | "VIDEO_FIRST_QUARTILE"
-  | "VIDEO_MIDPOINT"
-  | "VIDEO_THIRD_QUARTILE"
-  | "VIDEO_COMPLETE"
-  | "VIDEO_MUTE"
-  | "VIDEO_PAUSE"
-  | "VIDEO_REWIND"
-  | "VIDEO_FULLSCREEN"
-  | "VIDEO_STOP"
-  | "VIDEO_CUSTOM"
-  | "SURVEY"
-  | "RICH_MEDIA_IMPRESSION"
-  | "RICH_MEDIA_RM_IMPRESSION"
-  | "RICH_MEDIA_BACKUP_IMPRESSION"
-  | "VIDEO_SKIP"
-  | "VIDEO_PROGRESS";
-/** Third-party Tracking URL. */
-export interface ThirdPartyTrackingUrl {
-  /** Third-party URL type for in-stream video and in-stream audio creatives. */
-  thirdPartyUrlType?: ThirdPartyTrackingUrlThirdPartyUrlTypeEnum | (string & {}) | undefined;
-  /** URL for the specified third-party URL type. */
-  url?: string | undefined;
-}
-export type ThirdPartyTrackingUrlList = Array<ThirdPartyTrackingUrl>;
-export type UniversalAdIdRegistryEnum =
-  | "OTHER"
-  | "AD_ID_OFFICIAL"
-  | "CLEARCAST"
-  | "DCM"
-  | "ARPP"
-  | "CUSV";
-/** A Universal Ad ID as per the VAST 4.0 spec. Applicable to the following creative types: INSTREAM_AUDIO, INSTREAM_VIDEO and VPAID. */
-export interface UniversalAdId {
-  /** ID value for this creative. Only alphanumeric characters and the following symbols are valid: "_/\-". Maximum length is 64 characters. Read only when registry is DCM. */
-  value?: string | undefined;
-  /** Registry used for the Ad ID value. */
-  registry?: UniversalAdIdRegistryEnum | (string & {}) | undefined;
-}
-/** Online Behavioral Advertiser icon. */
-export interface ObaIcon {
-  /** URL to redirect to when an OBA icon is clicked. */
-  iconClickThroughUrl?: string | undefined;
-  /** OBA icon y coordinate position. Accepted values are top or bottom. */
-  yPosition?: string | undefined;
-  /** OBA icon resource URL. Campaign Manager only supports image and JavaScript icons. Learn more */
-  resourceUrl?: string | undefined;
-  /** URL to track view when an OBA icon is clicked. */
-  iconViewTrackingUrl?: string | undefined;
-  /** URL to track click when an OBA icon is clicked. */
-  iconClickTrackingUrl?: string | undefined;
-  /** OBA icon size. */
-  size?: Size | undefined;
-  /** OBA icon x coordinate position. Accepted values are left or right. */
-  xPosition?: string | undefined;
-  /** Identifies the industry initiative that the icon supports. For example, AdChoices. */
-  program?: string | undefined;
-}
-/** Video Offset */
-export interface VideoOffset {
-  /** Duration, as a percentage of video duration. Do not set when offsetSeconds is set. Acceptable values are 0 to 100, inclusive. */
-  offsetPercentage?: number | undefined;
-  /** Duration, in seconds. Do not set when offsetPercentage is set. Acceptable values are 0 to 86399, inclusive. */
-  offsetSeconds?: number | undefined;
-}
-/** Additional assets for a creative. */
-export interface AdditionalAsset {
-  /** Optional. Call to actions for the creative. */
-  callToActions?: StringList | undefined;
-  /** Optional. Display URL for the creative. */
-  displayUrl?: string | undefined;
-  /** Optional. Cover images for the creative. */
-  coverImages?: CreativeAssetList | undefined;
-  /** Optional. Long descriptions for the creative. */
-  longDescriptions?: StringList | undefined;
-  /** Optional. Long headlines for the creative. */
-  longHeadlines?: StringList | undefined;
-  /** Optional. Headlines for the creative. */
-  headlines?: StringList | undefined;
-  /** Optional. Descriptions for the creative. */
-  descriptions?: StringList | undefined;
-}
-/** Creative Field Assignment. */
-export interface CreativeFieldAssignment {
-  /** ID of the creative field. */
-  creativeFieldId?: string | undefined;
-  /** ID of the creative field value. */
-  creativeFieldValueId?: string | undefined;
-}
-export type CreativeFieldAssignmentList = Array<CreativeFieldAssignment>;
 export type CreativeBackupImageFeaturesItemEnum =
   | "CSS_FONT_FACE"
   | "CSS_BACKGROUND_SIZE"
@@ -2340,6 +2026,436 @@ export type CreativeBackupImageFeaturesItemEnum =
 export type CreativeBackupImageFeaturesItemEnumList = Array<
   CreativeBackupImageFeaturesItemEnum | (string & {})
 >;
+export type FsCommandPositionOptionEnum = "CENTERED" | "DISTANCE_FROM_TOP_LEFT_CORNER";
+/** FsCommand. */
+export interface FsCommand {
+  /** Distance from the top of the browser. Applicable when positionOption is DISTANCE_FROM_TOP_LEFT_CORNER. */
+  top?: number | undefined;
+  /** Width of the window. */
+  windowWidth?: number | undefined;
+  /** Position in the browser where the window will open. */
+  positionOption?: FsCommandPositionOptionEnum | (string & {}) | undefined;
+  /** Height of the window. */
+  windowHeight?: number | undefined;
+  /** Distance from the left of the browser.Applicable when positionOption is DISTANCE_FROM_TOP_LEFT_CORNER. */
+  left?: number | undefined;
+}
+/** Online Behavioral Advertiser icon. */
+export interface ObaIcon {
+  /** OBA icon y coordinate position. Accepted values are top or bottom. */
+  yPosition?: string | undefined;
+  /** Identifies the industry initiative that the icon supports. For example, AdChoices. */
+  program?: string | undefined;
+  /** URL to redirect to when an OBA icon is clicked. */
+  iconClickThroughUrl?: string | undefined;
+  /** URL to track view when an OBA icon is clicked. */
+  iconViewTrackingUrl?: string | undefined;
+  /** OBA icon size. */
+  size?: Size | undefined;
+  /** OBA icon x coordinate position. Accepted values are left or right. */
+  xPosition?: string | undefined;
+  /** OBA icon resource URL. Campaign Manager only supports image and JavaScript icons. Learn more */
+  resourceUrl?: string | undefined;
+  /** URL to track click when an OBA icon is clicked. */
+  iconClickTrackingUrl?: string | undefined;
+}
+export type CreativeAuthoringToolEnum = "NINJA" | "SWIFFY";
+export type CreativeCompatibilityItemEnum =
+  | "DISPLAY"
+  | "DISPLAY_INTERSTITIAL"
+  | "APP"
+  | "APP_INTERSTITIAL"
+  | "IN_STREAM_VIDEO"
+  | "IN_STREAM_AUDIO";
+export type CreativeCompatibilityItemEnumList = Array<
+  CreativeCompatibilityItemEnum | (string & {})
+>;
+export type SizeList = Array<Size>;
+/** Creative Field Assignment. */
+export interface CreativeFieldAssignment {
+  /** ID of the creative field value. */
+  creativeFieldValueId?: string | undefined;
+  /** ID of the creative field. */
+  creativeFieldId?: string | undefined;
+}
+export type CreativeFieldAssignmentList = Array<CreativeFieldAssignment>;
+/** Creative Click Tag. */
+export interface ClickTag {
+  /** Parameter value for the specified click tag. This field contains a click-through url. */
+  clickThroughUrl?: CreativeClickThroughUrl | undefined;
+  /** Parameter name for the specified click tag. For DISPLAY_IMAGE_GALLERY creative assets, this field must match the value of the creative asset's creativeAssetId.name field. */
+  name?: string | undefined;
+  /** Advertiser event name associated with the click tag. This field is used by DISPLAY_IMAGE_GALLERY and HTML5_BANNER creatives. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. */
+  eventName?: string | undefined;
+}
+export type ClickTagList = Array<ClickTag>;
+/** Video Offset */
+export interface VideoOffset {
+  /** Duration, as a percentage of video duration. Do not set when offsetSeconds is set. Acceptable values are 0 to 100, inclusive. */
+  offsetPercentage?: number | undefined;
+  /** Duration, in seconds. Do not set when offsetPercentage is set. Acceptable values are 0 to 86399, inclusive. */
+  offsetSeconds?: number | undefined;
+}
+export type CreativeAssetDisplayTypeEnum =
+  | "ASSET_DISPLAY_TYPE_INPAGE"
+  | "ASSET_DISPLAY_TYPE_FLOATING"
+  | "ASSET_DISPLAY_TYPE_OVERLAY"
+  | "ASSET_DISPLAY_TYPE_EXPANDING"
+  | "ASSET_DISPLAY_TYPE_FLASH_IN_FLASH"
+  | "ASSET_DISPLAY_TYPE_FLASH_IN_FLASH_EXPANDING"
+  | "ASSET_DISPLAY_TYPE_PEEL_DOWN"
+  | "ASSET_DISPLAY_TYPE_VPAID_LINEAR"
+  | "ASSET_DISPLAY_TYPE_VPAID_NON_LINEAR"
+  | "ASSET_DISPLAY_TYPE_BACKDROP";
+export type CreativeAssetPositionLeftUnitEnum =
+  | "OFFSET_UNIT_PIXEL"
+  | "OFFSET_UNIT_PERCENT"
+  | "OFFSET_UNIT_PIXEL_FROM_CENTER";
+export type CreativeAssetStartTimeTypeEnum =
+  | "ASSET_START_TIME_TYPE_NONE"
+  | "ASSET_START_TIME_TYPE_CUSTOM";
+export type CreativeAssetDurationTypeEnum =
+  | "ASSET_DURATION_TYPE_AUTO"
+  | "ASSET_DURATION_TYPE_NONE"
+  | "ASSET_DURATION_TYPE_CUSTOM";
+export type CreativeCustomEventArtworkTypeEnum =
+  | "ARTWORK_TYPE_FLASH"
+  | "ARTWORK_TYPE_HTML5"
+  | "ARTWORK_TYPE_MIXED"
+  | "ARTWORK_TYPE_IMAGE";
+/** Offset Position. */
+export interface OffsetPosition {
+  /** Offset distance from top side of an asset or a window. */
+  top?: number | undefined;
+  /** Offset distance from left side of an asset or a window. */
+  left?: number | undefined;
+}
+export type PopupWindowPropertiesPositionTypeEnum = "CENTER" | "COORDINATES";
+/** Popup Window Properties. */
+export interface PopupWindowProperties {
+  /** Popup dimension for a creative. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA and all VPAID */
+  dimension?: Size | undefined;
+  /** Whether to display the browser tool bar. */
+  showToolBar?: boolean | undefined;
+  /** Upper-left corner coordinates of the popup window. Applicable if positionType is COORDINATES. */
+  offset?: OffsetPosition | undefined;
+  /** Whether to display the browser scroll bar. */
+  showScrollBar?: boolean | undefined;
+  /** Whether to display the browser address bar. */
+  showAddressBar?: boolean | undefined;
+  /** Whether to display the browser status bar. */
+  showStatusBar?: boolean | undefined;
+  /** Whether to display the browser menu bar. */
+  showMenuBar?: boolean | undefined;
+  /** Title of popup window. */
+  title?: string | undefined;
+  /** Popup window position either centered or at specific coordinate. */
+  positionType?: PopupWindowPropertiesPositionTypeEnum | (string & {}) | undefined;
+}
+export type CreativeCustomEventTargetTypeEnum =
+  | "TARGET_BLANK"
+  | "TARGET_TOP"
+  | "TARGET_SELF"
+  | "TARGET_PARENT"
+  | "TARGET_POPUP";
+export type CreativeCustomEventAdvertiserCustomEventTypeEnum =
+  | "ADVERTISER_EVENT_TIMER"
+  | "ADVERTISER_EVENT_EXIT"
+  | "ADVERTISER_EVENT_COUNTER";
+/** Creative Custom Event. */
+export interface CreativeCustomEvent {
+  /** Artwork type used by the creative.This is a read-only field. */
+  artworkType?: CreativeCustomEventArtworkTypeEnum | (string & {}) | undefined;
+  /** Properties for rich media popup windows. This field is used only for exit events. */
+  popupWindowProperties?: PopupWindowProperties | undefined;
+  /** Exit click-through URL for the event. This field is used only for exit events. */
+  exitClickThroughUrl?: CreativeClickThroughUrl | undefined;
+  /** Unique ID of this event used by Reporting and Data Transfer. This is a read-only field. */
+  advertiserCustomEventId?: string | undefined;
+  /** ID of this event. This is a required field and should not be modified after insertion. */
+  id?: string | undefined;
+  /** User-entered name for the event. */
+  advertiserCustomEventName?: string | undefined;
+  /** Artwork label column, used to link events in Campaign Manager back to events in Studio. This is a required field and should not be modified after insertion. */
+  artworkLabel?: string | undefined;
+  /** Video reporting ID, used to differentiate multiple videos in a single creative. This is a read-only field. */
+  videoReportingId?: string | undefined;
+  /** Target type used by the event. */
+  targetType?: CreativeCustomEventTargetTypeEnum | (string & {}) | undefined;
+  /** Type of the event. This is a read-only field. */
+  advertiserCustomEventType?:
+    | CreativeCustomEventAdvertiserCustomEventTypeEnum
+    | (string & {})
+    | undefined;
+}
+export type CreativeAssetChildAssetTypeEnum =
+  | "CHILD_ASSET_TYPE_FLASH"
+  | "CHILD_ASSET_TYPE_VIDEO"
+  | "CHILD_ASSET_TYPE_IMAGE"
+  | "CHILD_ASSET_TYPE_DATA";
+export type CreativeAssetDetectedFeaturesItemEnum =
+  | "CSS_FONT_FACE"
+  | "CSS_BACKGROUND_SIZE"
+  | "CSS_BORDER_IMAGE"
+  | "CSS_BORDER_RADIUS"
+  | "CSS_BOX_SHADOW"
+  | "CSS_FLEX_BOX"
+  | "CSS_HSLA"
+  | "CSS_MULTIPLE_BGS"
+  | "CSS_OPACITY"
+  | "CSS_RGBA"
+  | "CSS_TEXT_SHADOW"
+  | "CSS_ANIMATIONS"
+  | "CSS_COLUMNS"
+  | "CSS_GENERATED_CONTENT"
+  | "CSS_GRADIENTS"
+  | "CSS_REFLECTIONS"
+  | "CSS_TRANSFORMS"
+  | "CSS_TRANSFORMS3D"
+  | "CSS_TRANSITIONS"
+  | "APPLICATION_CACHE"
+  | "CANVAS"
+  | "CANVAS_TEXT"
+  | "DRAG_AND_DROP"
+  | "HASH_CHANGE"
+  | "HISTORY"
+  | "AUDIO"
+  | "VIDEO"
+  | "INDEXED_DB"
+  | "INPUT_ATTR_AUTOCOMPLETE"
+  | "INPUT_ATTR_AUTOFOCUS"
+  | "INPUT_ATTR_LIST"
+  | "INPUT_ATTR_PLACEHOLDER"
+  | "INPUT_ATTR_MAX"
+  | "INPUT_ATTR_MIN"
+  | "INPUT_ATTR_MULTIPLE"
+  | "INPUT_ATTR_PATTERN"
+  | "INPUT_ATTR_REQUIRED"
+  | "INPUT_ATTR_STEP"
+  | "INPUT_TYPE_SEARCH"
+  | "INPUT_TYPE_TEL"
+  | "INPUT_TYPE_URL"
+  | "INPUT_TYPE_EMAIL"
+  | "INPUT_TYPE_DATETIME"
+  | "INPUT_TYPE_DATE"
+  | "INPUT_TYPE_MONTH"
+  | "INPUT_TYPE_WEEK"
+  | "INPUT_TYPE_TIME"
+  | "INPUT_TYPE_DATETIME_LOCAL"
+  | "INPUT_TYPE_NUMBER"
+  | "INPUT_TYPE_RANGE"
+  | "INPUT_TYPE_COLOR"
+  | "LOCAL_STORAGE"
+  | "POST_MESSAGE"
+  | "SESSION_STORAGE"
+  | "WEB_SOCKETS"
+  | "WEB_SQL_DATABASE"
+  | "WEB_WORKERS"
+  | "GEO_LOCATION"
+  | "INLINE_SVG"
+  | "SMIL"
+  | "SVG_HREF"
+  | "SVG_CLIP_PATHS"
+  | "TOUCH"
+  | "WEBGL"
+  | "SVG_FILTERS"
+  | "SVG_FE_IMAGE";
+export type CreativeAssetDetectedFeaturesItemEnumList = Array<
+  CreativeAssetDetectedFeaturesItemEnum | (string & {})
+>;
+export type CreativeAssetOrientationEnum = "LANDSCAPE" | "PORTRAIT" | "SQUARE";
+export type CreativeAssetWindowModeEnum = "OPAQUE" | "WINDOW" | "TRANSPARENT";
+export type CreativeAssetIdTypeEnum = "IMAGE" | "FLASH" | "VIDEO" | "HTML" | "HTML_IMAGE" | "AUDIO";
+/** Creative Asset ID. */
+export interface CreativeAssetId {
+  /** Type of asset to upload. This is a required field. FLASH and IMAGE are no longer supported for new uploads. All image assets should use HTML_IMAGE. */
+  type?: CreativeAssetIdTypeEnum | (string & {}) | undefined;
+  /** Name of the creative asset. This is a required field while inserting an asset. After insertion, this assetIdentifier is used to identify the uploaded asset. Characters in the name must be alphanumeric or one of the following: ".-_ ". Spaces are allowed. */
+  name?: string | undefined;
+}
+export type CreativeAssetPositionTopUnitEnum =
+  | "OFFSET_UNIT_PIXEL"
+  | "OFFSET_UNIT_PERCENT"
+  | "OFFSET_UNIT_PIXEL_FROM_CENTER";
+export type CreativeAssetRoleEnum =
+  | "PRIMARY"
+  | "BACKUP_IMAGE"
+  | "ADDITIONAL_IMAGE"
+  | "ADDITIONAL_FLASH"
+  | "PARENT_VIDEO"
+  | "TRANSCODED_VIDEO"
+  | "OTHER"
+  | "ALTERNATE_VIDEO"
+  | "PARENT_AUDIO"
+  | "TRANSCODED_AUDIO"
+  | "COVER_IMAGE"
+  | "HEADLINE"
+  | "LONG_HEADLINE"
+  | "DESCRIPTION"
+  | "LONG_DESCRIPTION"
+  | "CALL_TO_ACTION";
+export type CreativeAssetAlignmentEnum =
+  | "ALIGNMENT_TOP"
+  | "ALIGNMENT_RIGHT"
+  | "ALIGNMENT_BOTTOM"
+  | "ALIGNMENT_LEFT";
+export type CreativeAssetArtworkTypeEnum =
+  | "ARTWORK_TYPE_FLASH"
+  | "ARTWORK_TYPE_HTML5"
+  | "ARTWORK_TYPE_MIXED"
+  | "ARTWORK_TYPE_IMAGE";
+/** Creative Asset. */
+export interface CreativeAsset {
+  /** Type of rich media asset. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA. */
+  displayType?: CreativeAssetDisplayTypeEnum | (string & {}) | undefined;
+  /** Streaming URL for video asset. This is a read-only field. Applicable to the following creative types: INSTREAM_VIDEO and all VPAID. */
+  streamingServingUrl?: string | undefined;
+  /** File name of zip file. This is a read-only field. Applicable to the following creative types: HTML5_BANNER. */
+  zipFilename?: string | undefined;
+  /** Offset left unit for an asset. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA. */
+  positionLeftUnit?: CreativeAssetPositionLeftUnitEnum | (string & {}) | undefined;
+  /** Whether to hide Flash objects flag for an asset. Applicable to the following creative types: all RICH_MEDIA. */
+  hideFlashObjects?: boolean | undefined;
+  /** Initial wait time type before making the asset visible. Applicable to the following creative types: all RICH_MEDIA. */
+  startTimeType?: CreativeAssetStartTimeTypeEnum | (string & {}) | undefined;
+  /** Duration type for which an asset will be displayed. Applicable to the following creative types: all RICH_MEDIA. */
+  durationType?: CreativeAssetDurationTypeEnum | (string & {}) | undefined;
+  /** Detected bit-rate for audio or video asset. This is a read-only field. Applicable to the following creative types: INSTREAM_AUDIO, INSTREAM_VIDEO and all VPAID. */
+  bitRate?: number | undefined;
+  /** Whether the asset is vertically locked. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA. */
+  verticallyLocked?: boolean | undefined;
+  /** Exit event configured for the backup image. Applicable to the following creative types: all RICH_MEDIA. */
+  backupImageExit?: CreativeCustomEvent | undefined;
+  /** Duration in seconds for which an asset will be displayed. Applicable to the following creative types: INSTREAM_AUDIO, INSTREAM_VIDEO and VPAID_LINEAR_VIDEO. Value must be greater than or equal to 1. */
+  duration?: number | undefined;
+  /** Rich media child asset type. This is a read-only field. Applicable to the following creative types: all VPAID. */
+  childAssetType?: CreativeAssetChildAssetTypeEnum | (string & {}) | undefined;
+  /** List of feature dependencies for the creative asset that are detected by Campaign Manager. Feature dependencies are features that a browser must be able to support in order to render your HTML5 creative correctly. This is a read-only, auto-generated field. Applicable to the following creative types: HTML5_BANNER. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. */
+  detectedFeatures?: CreativeAssetDetectedFeaturesItemEnumList | undefined;
+  /** Flash version of the asset. This is a read-only field. Applicable to the following creative types: FLASH_INPAGE, all RICH_MEDIA, and all VPAID. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. */
+  flashVersion?: number | undefined;
+  /** Orientation of video asset. This is a read-only, auto-generated field. */
+  orientation?: CreativeAssetOrientationEnum | (string & {}) | undefined;
+  /** Window mode options for flash assets. Applicable to the following creative types: FLASH_INPAGE, RICH_MEDIA_DISPLAY_EXPANDING, RICH_MEDIA_IM_EXPAND, RICH_MEDIA_DISPLAY_BANNER, and RICH_MEDIA_INPAGE_FLOATING. */
+  windowMode?: CreativeAssetWindowModeEnum | (string & {}) | undefined;
+  /** Whether the asset is SSL-compliant. This is a read-only field. Applicable to all but the following creative types: all REDIRECT and TRACKING_TEXT. */
+  sslCompliant?: boolean | undefined;
+  /** List of companion creatives assigned to an in-stream video creative asset. Acceptable values include IDs of existing flash and image creatives. Applicable to INSTREAM_VIDEO creative type with dynamicAssetSelection set to true. */
+  companionCreativeIds?: StringList | undefined;
+  /** Whether the asset pushes down other content. Applicable to the following creative types: all RICH_MEDIA. Additionally, only applicable when the asset offsets are 0, the collapsedSize.width matches size.width, and the collapsedSize.height is less than size.height. */
+  pushdown?: boolean | undefined;
+  /** Identifier of this asset. This is the same identifier returned during creative asset insert operation. This is a required field. Applicable to all but the following creative types: all REDIRECT and TRACKING_TEXT. */
+  assetIdentifier?: CreativeAssetId | undefined;
+  /** Audio stream bit rate in kbps. This is a read-only field. Applicable to the following creative types: INSTREAM_AUDIO, INSTREAM_VIDEO and all VPAID. */
+  audioBitRate?: number | undefined;
+  /** Offset top unit for an asset. This is a read-only field if the asset displayType is ASSET_DISPLAY_TYPE_OVERLAY. Applicable to the following creative types: all RICH_MEDIA. */
+  positionTopUnit?: CreativeAssetPositionTopUnitEnum | (string & {}) | undefined;
+  /** File size associated with this creative asset. This is a read-only field. Applicable to all but the following creative types: all REDIRECT and TRACKING_TEXT. */
+  fileSize?: string | undefined;
+  /** Detected duration for audio or video asset. This is a read-only field. Applicable to the following creative types: INSTREAM_AUDIO, INSTREAM_VIDEO and all VPAID. */
+  mediaDuration?: number | undefined;
+  /** Whether the video or audio asset is active. This is a read-only field for VPAID_NON_LINEAR_VIDEO assets. Applicable to the following creative types: INSTREAM_AUDIO, INSTREAM_VIDEO and all VPAID. */
+  active?: boolean | undefined;
+  /** Dimension value for the ID of the asset. This is a read-only, auto-generated field. */
+  idDimensionValue?: DimensionValue | undefined;
+  /** Size of zip file. This is a read-only field. Applicable to the following creative types: HTML5_BANNER. */
+  zipFilesize?: string | undefined;
+  /** Size of an asset when collapsed. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA and all VPAID. Additionally, applicable to assets whose displayType is ASSET_DISPLAY_TYPE_EXPANDING or ASSET_DISPLAY_TYPE_PEEL_DOWN. */
+  collapsedSize?: Size | undefined;
+  /** Numeric ID of this creative asset. This is a required field and should not be modified. Applicable to all but the following creative types: all REDIRECT and TRACKING_TEXT. */
+  id?: string | undefined;
+  /** Custom start time in seconds for making the asset visible. Applicable to the following creative types: all RICH_MEDIA. Value must be greater than or equal to 0. */
+  customStartTimeValue?: number | undefined;
+  /** Progressive URL for video asset. This is a read-only field. Applicable to the following creative types: INSTREAM_VIDEO and all VPAID. */
+  progressiveServingUrl?: string | undefined;
+  /** Whether the asset is transparent. Applicable to the following creative types: all RICH_MEDIA. Additionally, only applicable to HTML5 assets. */
+  transparency?: boolean | undefined;
+  /** Pushdown duration in seconds for an asset. Applicable to the following creative types: all RICH_MEDIA.Additionally, only applicable when the asset pushdown field is true, the offsets are 0, the collapsedSize.width matches size.width, and the collapsedSize.height is less than size.height. Acceptable values are 0 to 9.99, inclusive. */
+  pushdownDuration?: number | undefined;
+  /** Offset position for an asset. Applicable to the following creative types: all RICH_MEDIA. */
+  position?: OffsetPosition | undefined;
+  /** Whether ActionScript3 is enabled for the flash asset. This is a read-only field. Applicable to the following creative type: FLASH_INPAGE. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. */
+  actionScript3?: boolean | undefined;
+  /** Offset position for an asset in collapsed mode. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA and all VPAID. Additionally, only applicable to assets whose displayType is ASSET_DISPLAY_TYPE_EXPANDING or ASSET_DISPLAY_TYPE_PEEL_DOWN. */
+  offset?: OffsetPosition | undefined;
+  /** Video frame rate for video asset in frames per second. This is a read-only field. Applicable to the following creative types: INSTREAM_VIDEO and all VPAID. */
+  frameRate?: number | undefined;
+  /** Role of the asset in relation to creative. Applicable to all but the following creative types: all REDIRECT and TRACKING_TEXT. This is a required field. PRIMARY applies to DISPLAY, FLASH_INPAGE, HTML5_BANNER, IMAGE, DISPLAY_IMAGE_GALLERY, all RICH_MEDIA (which may contain multiple primary assets), and all VPAID creatives. BACKUP_IMAGE applies to FLASH_INPAGE, HTML5_BANNER, all RICH_MEDIA, and all VPAID creatives. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. ADDITIONAL_IMAGE and ADDITIONAL_FLASH apply to FLASH_INPAGE creatives. OTHER refers to assets from sources other than Campaign Manager, such as Studio uploaded assets, applicable to all RICH_MEDIA and all VPAID creatives. PARENT_VIDEO refers to videos uploaded by the user in Campaign Manager and is applicable to INSTREAM_VIDEO and VPAID_LINEAR_VIDEO creatives. TRANSCODED_VIDEO refers to videos transcoded by Campaign Manager from PARENT_VIDEO assets and is applicable to INSTREAM_VIDEO and VPAID_LINEAR_VIDEO creatives. ALTERNATE_VIDEO refers to the Campaign Manager representation of child asset videos from Studio, and is applicable to VPAID_LINEAR_VIDEO creatives. These cannot be added or removed within Campaign Manager. For VPAID_LINEAR_VIDEO creatives, PARENT_VIDEO, TRANSCODED_VIDEO and ALTERNATE_VIDEO assets that are marked active serve as backup in case the VPAID creative cannot be served. Only PARENT_VIDEO assets can be added or removed for an INSTREAM_VIDEO or VPAID_LINEAR_VIDEO creative. PARENT_AUDIO refers to audios uploaded by the user in Campaign Manager and is applicable to INSTREAM_AUDIO creatives. TRANSCODED_AUDIO refers to audios transcoded by Campaign Manager from PARENT_AUDIO assets and is applicable to INSTREAM_AUDIO creatives. */
+  role?: CreativeAssetRoleEnum | (string & {}) | undefined;
+  /** Whether the asset is horizontally locked. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA. */
+  horizontallyLocked?: boolean | undefined;
+  /** Size associated with this creative asset. This is a required field when applicable; however for IMAGE and FLASH_INPAGE, creatives if left blank, this field will be automatically set using the actual size of the associated image asset. Applicable to the following creative types: DISPLAY_IMAGE_GALLERY, FLASH_INPAGE, HTML5_BANNER, IMAGE, and all RICH_MEDIA. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. */
+  size?: Size | undefined;
+  /** Possible alignments for an asset. This is a read-only field. Applicable to the following creative types: RICH_MEDIA_DISPLAY_MULTI_FLOATING_INTERSTITIAL . */
+  alignment?: CreativeAssetAlignmentEnum | (string & {}) | undefined;
+  /** Detected MIME type for audio or video asset. This is a read-only field. Applicable to the following creative types: INSTREAM_AUDIO, INSTREAM_VIDEO and all VPAID. */
+  mimeType?: string | undefined;
+  /** Whether this asset is used as a polite load asset. */
+  politeLoad?: boolean | undefined;
+  /** Detected expanded dimension for video asset. This is a read-only field. Applicable to the following creative types: INSTREAM_VIDEO and all VPAID. */
+  expandedDimension?: Size | undefined;
+  /** Audio sample bit rate in hertz. This is a read-only field. Applicable to the following creative types: INSTREAM_AUDIO, INSTREAM_VIDEO and all VPAID. */
+  audioSampleRate?: number | undefined;
+  /** Artwork type of rich media creative. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA. */
+  artworkType?: CreativeAssetArtworkTypeEnum | (string & {}) | undefined;
+  /** zIndex value of an asset. Applicable to the following creative types: all RICH_MEDIA.Additionally, only applicable to assets whose displayType is NOT one of the following types: ASSET_DISPLAY_TYPE_INPAGE or ASSET_DISPLAY_TYPE_OVERLAY. Acceptable values are -999999999 to 999999999, inclusive. */
+  zIndex?: number | undefined;
+  /** Whether to hide selection boxes flag for an asset. Applicable to the following creative types: all RICH_MEDIA. */
+  hideSelectionBoxes?: boolean | undefined;
+  /** Additional sizes associated with this creative asset. HTML5 asset generated by compatible software such as GWD will be able to support more sizes this creative asset can render. */
+  additionalSizes?: SizeList | undefined;
+  /** Whether the backup asset is original or changed by the user in Campaign Manager. Applicable to the following creative types: all RICH_MEDIA. */
+  originalBackup?: boolean | undefined;
+}
+export type CreativeAssetList = Array<CreativeAsset>;
+/** Additional assets for a creative. */
+export interface AdditionalAsset {
+  /** Optional. Cover images for the creative. */
+  coverImages?: CreativeAssetList | undefined;
+  /** Optional. Long descriptions for the creative. */
+  longDescriptions?: StringList | undefined;
+  /** Optional. Display URL for the creative. */
+  displayUrl?: string | undefined;
+  /** Optional. Long headlines for the creative. */
+  longHeadlines?: StringList | undefined;
+  /** Optional. Headlines for the creative. */
+  headlines?: StringList | undefined;
+  /** Optional. Call to actions for the creative. */
+  callToActions?: StringList | undefined;
+  /** Optional. Descriptions for the creative. */
+  descriptions?: StringList | undefined;
+}
+export type CreativeAuthoringSourceEnum =
+  | "CREATIVE_AUTHORING_SOURCE_DCM"
+  | "CREATIVE_AUTHORING_SOURCE_DBM"
+  | "CREATIVE_AUTHORING_SOURCE_STUDIO"
+  | "CREATIVE_AUTHORING_SOURCE_GWD"
+  | "CREATIVE_AUTHORING_SOURCE_ACS"
+  | "CREATIVE_AUTHORING_SOURCE_ADOBE"
+  | "CREATIVE_AUTHORING_SOURCE_TYPEFACE_AI"
+  | "CREATIVE_AUTHORING_SOURCE_REMBRAND"
+  | "CREATIVE_AUTHORING_SOURCE_TRACKTO_STUDIO"
+  | "CREATIVE_AUTHORING_SOURCE_BORNLOGIC"
+  | "CREATIVE_AUTHORING_SOURCE_BEGEN_AI";
+export type UniversalAdIdRegistryEnum =
+  | "OTHER"
+  | "AD_ID_OFFICIAL"
+  | "CLEARCAST"
+  | "DCM"
+  | "ARPP"
+  | "CUSV";
+/** A Universal Ad ID as per the VAST 4.0 spec. Applicable to the following creative types: INSTREAM_AUDIO, INSTREAM_VIDEO and VPAID. */
+export interface UniversalAdId {
+  /** Registry used for the Ad ID value. */
+  registry?: UniversalAdIdRegistryEnum | (string & {}) | undefined;
+  /** ID value for this creative. Only alphanumeric characters and the following symbols are valid: "_/\-". Maximum length is 64 characters. Read only when registry is DCM. */
+  value?: string | undefined;
+}
+export type CreativeSyntheticContentAttestationStatusEnum =
+  | "SYNTHETIC_CONTENT_ATTESTATION_STATUS_UNSPECIFIED"
+  | "IS_SYNTHETIC"
+  | "NOT_SYNTHETIC";
+export type CreativeCustomEventList = Array<CreativeCustomEvent>;
 export type CreativeTypeEnum =
   | "IMAGE"
   | "DISPLAY_REDIRECT"
@@ -2366,209 +2482,210 @@ export type CreativeTypeEnum =
   | "DISPLAY_IMAGE_GALLERY"
   | "BRAND_SAFE_DEFAULT_INSTREAM_VIDEO"
   | "INSTREAM_AUDIO";
-export type FsCommandPositionOptionEnum = "CENTERED" | "DISTANCE_FROM_TOP_LEFT_CORNER";
-/** FsCommand. */
-export interface FsCommand {
-  /** Height of the window. */
-  windowHeight?: number | undefined;
-  /** Position in the browser where the window will open. */
-  positionOption?: FsCommandPositionOptionEnum | (string & {}) | undefined;
-  /** Distance from the left of the browser.Applicable when positionOption is DISTANCE_FROM_TOP_LEFT_CORNER. */
-  left?: number | undefined;
-  /** Distance from the top of the browser. Applicable when positionOption is DISTANCE_FROM_TOP_LEFT_CORNER. */
-  top?: number | undefined;
-  /** Width of the window. */
-  windowWidth?: number | undefined;
+export type ThirdPartyTrackingUrlThirdPartyUrlTypeEnum =
+  | "IMPRESSION"
+  | "CLICK_TRACKING"
+  | "VIDEO_START"
+  | "VIDEO_FIRST_QUARTILE"
+  | "VIDEO_MIDPOINT"
+  | "VIDEO_THIRD_QUARTILE"
+  | "VIDEO_COMPLETE"
+  | "VIDEO_MUTE"
+  | "VIDEO_PAUSE"
+  | "VIDEO_REWIND"
+  | "VIDEO_FULLSCREEN"
+  | "VIDEO_STOP"
+  | "VIDEO_CUSTOM"
+  | "SURVEY"
+  | "RICH_MEDIA_IMPRESSION"
+  | "RICH_MEDIA_RM_IMPRESSION"
+  | "RICH_MEDIA_BACKUP_IMPRESSION"
+  | "VIDEO_SKIP"
+  | "VIDEO_PROGRESS";
+/** Third-party Tracking URL. */
+export interface ThirdPartyTrackingUrl {
+  /** Third-party URL type for in-stream video and in-stream audio creatives. */
+  thirdPartyUrlType?: ThirdPartyTrackingUrlThirdPartyUrlTypeEnum | (string & {}) | undefined;
+  /** URL for the specified third-party URL type. */
+  url?: string | undefined;
 }
-export type CreativeAuthoringSourceEnum =
-  | "CREATIVE_AUTHORING_SOURCE_DCM"
-  | "CREATIVE_AUTHORING_SOURCE_DBM"
-  | "CREATIVE_AUTHORING_SOURCE_STUDIO"
-  | "CREATIVE_AUTHORING_SOURCE_GWD"
-  | "CREATIVE_AUTHORING_SOURCE_ACS"
-  | "CREATIVE_AUTHORING_SOURCE_ADOBE"
-  | "CREATIVE_AUTHORING_SOURCE_TYPEFACE_AI"
-  | "CREATIVE_AUTHORING_SOURCE_REMBRAND"
-  | "CREATIVE_AUTHORING_SOURCE_TRACKTO_STUDIO"
-  | "CREATIVE_AUTHORING_SOURCE_BORNLOGIC"
-  | "CREATIVE_AUTHORING_SOURCE_BEGEN_AI";
+export type ThirdPartyTrackingUrlList = Array<ThirdPartyTrackingUrl>;
+export type TargetWindowTargetWindowOptionEnum = "NEW_WINDOW" | "CURRENT_WINDOW" | "CUSTOM";
+/** Target Window. */
+export interface TargetWindow {
+  /** User-entered value. */
+  customHtml?: string | undefined;
+  /** Type of browser window for which the backup image of the flash creative can be displayed. */
+  targetWindowOption?: TargetWindowTargetWindowOptionEnum | (string & {}) | undefined;
+}
 export type CreativeArtworkTypeEnum =
   | "ARTWORK_TYPE_FLASH"
   | "ARTWORK_TYPE_HTML5"
   | "ARTWORK_TYPE_MIXED"
   | "ARTWORK_TYPE_IMAGE";
-/** Creative Click Tag. */
-export interface ClickTag {
-  /** Parameter name for the specified click tag. For DISPLAY_IMAGE_GALLERY creative assets, this field must match the value of the creative asset's creativeAssetId.name field. */
-  name?: string | undefined;
-  /** Parameter value for the specified click tag. This field contains a click-through url. */
-  clickThroughUrl?: CreativeClickThroughUrl | undefined;
-  /** Advertiser event name associated with the click tag. This field is used by DISPLAY_IMAGE_GALLERY and HTML5_BANNER creatives. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. */
-  eventName?: string | undefined;
-}
-export type ClickTagList = Array<ClickTag>;
-export type TargetWindowTargetWindowOptionEnum = "NEW_WINDOW" | "CURRENT_WINDOW" | "CUSTOM";
-/** Target Window. */
-export interface TargetWindow {
-  /** Type of browser window for which the backup image of the flash creative can be displayed. */
-  targetWindowOption?: TargetWindowTargetWindowOptionEnum | (string & {}) | undefined;
-  /** User-entered value. */
-  customHtml?: string | undefined;
-}
 /** Contains properties of a Creative. */
 export interface Creative {
-  /** Description of the audio or video ad. Applicable to the following creative types: all INSTREAM_VIDEO, INSTREAM_AUDIO, and all VPAID. */
-  mediaDescription?: string | undefined;
-  /** Account ID of this creative. This field, if left unset, will be auto-generated for both insert and update operations. Applicable to all creative types. */
-  accountId?: string | undefined;
-  /** Whether Flash assets associated with the creative need to be automatically converted to HTML5. This flag is enabled by default and users can choose to disable it if they don't want the system to generate and use HTML5 asset for this creative. Applicable to the following creative type: FLASH_INPAGE. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. */
-  convertFlashToHtml5?: boolean | undefined;
-  /** Override CSS value for rich media creatives. Applicable to the following creative types: all RICH_MEDIA. */
-  overrideCss?: string | undefined;
-  /** List of timer events configured for the creative. For DISPLAY_IMAGE_GALLERY creatives, these are read-only and auto-generated from clickTags. Applicable to the following creative types: DISPLAY_IMAGE_GALLERY, all RICH_MEDIA, and all VPAID. Applicable to DISPLAY when the primary asset is not HTML_IMAGE. */
-  timerCustomEvents?: CreativeCustomEventList | undefined;
-  /** Assets associated with a creative. Applicable to all but the following creative types: INTERNAL_REDIRECT, INTERSTITIAL_INTERNAL_REDIRECT, and REDIRECT */
-  creativeAssets?: CreativeAssetList | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#creative". */
+  kind?: string | undefined;
+  /** Keywords for a Rich Media creative. Keywords let you customize the creative settings of a Rich Media ad running on your site without having to contact the advertiser. You can use keywords to dynamically change the look or functionality of a creative. Applicable to the following creative types: all RICH_MEDIA, and all VPAID. */
+  adTagKeys?: StringList | undefined;
   /** Click-through URL for backup image. Applicable to ENHANCED_BANNER when the primary asset type is not HTML_IMAGE. */
   backupImageClickThroughUrl?: CreativeClickThroughUrl | undefined;
-  /** Additional sizes associated with a responsive creative. When inserting or updating a creative either the size ID field or size width and height fields can be used. Applicable to DISPLAY creatives when the primary asset type is HTML_IMAGE. */
-  additionalSizes?: SizeList | undefined;
-  /** Authoring tool for HTML5 banner creatives. This is a read-only field. Applicable to the following creative types: HTML5_BANNER. */
-  authoringTool?: CreativeAuthoringToolEnum | (string & {}) | undefined;
   /** URL of hosted image or hosted video or another ad tag. For INSTREAM_VIDEO_REDIRECT creatives this is the in-stream video redirect URL. The standard for a VAST (Video Ad Serving Template) ad response allows for a redirect link to another VAST 2.0 or 3.0 call. This is a required field when applicable. Applicable to the following creative types: DISPLAY_REDIRECT, INTERNAL_REDIRECT, INTERSTITIAL_INTERNAL_REDIRECT, and INSTREAM_VIDEO_REDIRECT */
   redirectUrl?: string | undefined;
-  /** Dimension value for the rendering ID of this creative. This is a read-only field. Applicable to all creative types. */
-  renderingIdDimensionValue?: DimensionValue | undefined;
-  /** List of companion creatives assigned to an in-Stream video creative. Acceptable values include IDs of existing flash and image creatives. Applicable to the following creative types: all VPAID, all INSTREAM_AUDIO and all INSTREAM_VIDEO with dynamicAssetSelection set to false. */
-  companionCreatives?: StringList | undefined;
-  /** Creative last modification information. This is a read-only field. Applicable to all creative types. */
-  lastModifiedInfo?: LastModifiedInfo | undefined;
-  /** Studio trafficked creative ID associated with rich media and VPAID creatives. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA, and all VPAID. */
-  studioTraffickedCreativeId?: string | undefined;
-  /** Custom key-values for a Rich Media creative. Key-values let you customize the creative settings of a Rich Media ad running on your site without having to contact the advertiser. You can use key-values to dynamically change the look or functionality of a creative. Applicable to the following creative types: all RICH_MEDIA, and all VPAID. */
-  customKeyValues?: StringList | undefined;
-  /** Subaccount ID of this creative. This field, if left unset, will be auto-generated for both insert and update operations. Applicable to all creative types. */
-  subaccountId?: string | undefined;
+  /** Latest Studio trafficked creative ID associated with rich media and VPAID creatives. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA, and all VPAID. */
+  latestTraffickedCreativeId?: string | undefined;
+  /** List of feature dependencies that will cause a backup image to be served if the browser that serves the ad does not support them. Feature dependencies are features that a browser must be able to support in order to render your HTML5 creative asset correctly. This field is initially auto-generated to contain all features detected by Campaign Manager for all the assets of this creative and can then be modified by the client. To reset this field, copy over all the creativeAssets' detected features. Applicable to the following creative types: HTML5_BANNER. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. */
+  backupImageFeatures?: CreativeBackupImageFeaturesItemEnumList | undefined;
+  /** Industry standard ID assigned to creative for reach and frequency. Applicable to INSTREAM_VIDEO_REDIRECT creatives. */
+  commercialId?: string | undefined;
   /** The 6-character HTML color code, beginning with #, for the background of the window area where the Flash file is displayed. Default is white. Applicable to the following creative types: FLASH_INPAGE. */
   backgroundColor?: string | undefined;
+  /** Reporting label used for HTML5 banner backup image. Applicable to the following creative types: DISPLAY when the primary asset type is not HTML_IMAGE. */
+  backupImageReportingLabel?: string | undefined;
+  /** Required. Name of the creative. This must be less than 256 characters long. Applicable to all creative types. */
+  name?: string | undefined;
+  /** The minimum required Flash plugin version for this creative. For example, 11.2.202.235. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA, and all VPAID. */
+  requiredFlashPluginVersion?: string | undefined;
+  /** Third-party URL used to record rich media impressions. Applicable to the following creative types: all RICH_MEDIA. */
+  thirdPartyRichMediaImpressionsUrl?: string | undefined;
+  /** OpenWindow FSCommand of this creative. This lets the SWF file communicate with either Flash Player or the program hosting Flash Player, such as a web browser. This is only triggered if allowScriptAccess field is true. Applicable to the following creative types: FLASH_INPAGE. */
+  fsCommand?: FsCommand | undefined;
+  /** Online behavioral advertising icon to be added to the creative. Applicable to the following creative types: all INSTREAM_VIDEO. */
+  obaIcon?: ObaIcon | undefined;
+  /** Authoring tool for HTML5 banner creatives. This is a read-only field. Applicable to the following creative types: HTML5_BANNER. */
+  authoringTool?: CreativeAuthoringToolEnum | (string & {}) | undefined;
+  /** Required. Advertiser ID of this creative. This is a required field. Applicable to all creative types. */
+  advertiserId?: string | undefined;
+  /** Compatibilities associated with this creative. This is a read-only field. DISPLAY and DISPLAY_INTERSTITIAL refer to rendering either on desktop or on mobile devices or in mobile apps for regular or interstitial ads, respectively. APP and APP_INTERSTITIAL are for rendering in mobile apps. Only pre-existing creatives may have these compatibilities since new creatives will either be assigned DISPLAY or DISPLAY_INTERSTITIAL instead. IN_STREAM_VIDEO refers to rendering in in-stream video ads developed with the VAST standard. IN_STREAM_AUDIO refers to rendering in in-stream audio ads developed with the VAST standard. Applicable to all creative types. Acceptable values are: - "APP" - "APP_INTERSTITIAL" - "IN_STREAM_VIDEO" - "IN_STREAM_AUDIO" - "DISPLAY" - "DISPLAY_INTERSTITIAL" */
+  compatibility?: CreativeCompatibilityItemEnumList | undefined;
+  /** Dimension value for the ID of this creative. This is a read-only field. Applicable to all creative types. */
+  idDimensionValue?: DimensionValue | undefined;
+  /** Studio trafficked creative ID associated with rich media and VPAID creatives. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA, and all VPAID. */
+  studioTraffickedCreativeId?: string | undefined;
+  /** Override CSS value for rich media creatives. Applicable to the following creative types: all RICH_MEDIA. */
+  overrideCss?: string | undefined;
+  /** Additional sizes associated with a responsive creative. When inserting or updating a creative either the size ID field or size width and height fields can be used. Applicable to DISPLAY creatives when the primary asset type is HTML_IMAGE. */
+  additionalSizes?: SizeList | undefined;
+  /** Ad parameters user for VPAID creative. This is a read-only field. Applicable to the following creative types: all VPAID. */
+  adParameters?: string | undefined;
+  /** Creative field assignments for this creative. Applicable to all creative types. */
+  creativeFieldAssignments?: CreativeFieldAssignmentList | undefined;
+  /** Click tags of the creative. For DISPLAY, FLASH_INPAGE, and HTML5_BANNER creatives, this is a subset of detected click tags for the assets associated with this creative. After creating a flash asset, detected click tags will be returned in the creativeAssetMetadata. When inserting the creative, populate the creative clickTags field using the creativeAssetMetadata.clickTags field. For DISPLAY_IMAGE_GALLERY creatives, there should be exactly one entry in this list for each image creative asset. A click tag is matched with a corresponding creative asset by matching the clickTag.name field with the creativeAsset.assetIdentifier.name field. Applicable to the following creative types: DISPLAY_IMAGE_GALLERY, FLASH_INPAGE, HTML5_BANNER. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. */
+  clickTags?: ClickTagList | undefined;
+  /** HTML code for the creative. This is a required field when applicable. This field is ignored if htmlCodeLocked is true. Applicable to the following creative types: all CUSTOM, FLASH_INPAGE, and HTML5_BANNER, and all RICH_MEDIA. */
+  htmlCode?: string | undefined;
+  /** Amount of time to play the video before the skip button appears. Applicable to the following creative types: all INSTREAM_VIDEO. */
+  skipOffset?: VideoOffset | undefined;
+  /** Optional. Additional asset for the creative. This field captures additional assets that are associated with the creative and used in the context of the social/native and YouTube platforms. */
+  additionalAsset?: AdditionalAsset | undefined;
+  /** Third-party URL used to record backup image impressions. Applicable to the following creative types: all RICH_MEDIA. */
+  thirdPartyBackupImageImpressionsUrl?: string | undefined;
+  /** Creative audio or video duration in seconds. This is a read-only field. Applicable to the following creative types: INSTREAM_VIDEO, INSTREAM_AUDIO, all RICH_MEDIA, and all VPAID. */
+  mediaDuration?: number | undefined;
+  /** Source application where creative was authored. Presently, only DBM authored creatives will have this field set. Applicable to all creative types. */
+  authoringSource?: CreativeAuthoringSourceEnum | (string & {}) | undefined;
+  /** Account ID of this creative. This field, if left unset, will be auto-generated for both insert and update operations. Applicable to all creative types. */
+  accountId?: string | undefined;
+  /** The internal Flash version for this creative as calculated by Studio. This is a read-only field. Applicable to the following creative types: FLASH_INPAGE all RICH_MEDIA, and all VPAID. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. */
+  requiredFlashVersion?: number | undefined;
+  /** A Universal Ad ID as per the VAST 4.0 spec. Applicable to the following creative types: INSTREAM_AUDIO and INSTREAM_VIDEO and VPAID. */
+  universalAdId?: UniversalAdId | undefined;
+  /** Description of the audio or video ad. Applicable to the following creative types: all INSTREAM_VIDEO, INSTREAM_AUDIO, and all VPAID. */
+  mediaDescription?: string | undefined;
+  /** The version number helps you keep track of multiple versions of your creative in your reports. The version number will always be auto-generated during insert operations to start at 1. For tracking creatives the version cannot be incremented and will always remain at 1. For all other creative types the version can be incremented only by 1 during update operations. In addition, the version will be automatically incremented by 1 when undergoing Rich Media creative merging. Applicable to all creative types. */
+  version?: number | undefined;
+  /** Whether the creative is SSL-compliant. This is a read-only field. Applicable to all creative types. */
+  sslCompliant?: boolean | undefined;
   /** Optional. Whether to add a label to the creative as created or edited using AI when served in regions with local AI labeling regulations. [Learn more about labeling requirements in AI regulations.](https://support.google.com/campaignmanager/answer/17232030) */
   syntheticContentAttestationStatus?:
     | CreativeSyntheticContentAttestationStatusEnum
     | (string & {})
     | undefined;
-  /** Whether the user can choose to skip the creative. Applicable to the following creative types: all INSTREAM_VIDEO and all VPAID. */
-  skippable?: boolean | undefined;
-  /** The version number helps you keep track of multiple versions of your creative in your reports. The version number will always be auto-generated during insert operations to start at 1. For tracking creatives the version cannot be incremented and will always remain at 1. For all other creative types the version can be incremented only by 1 during update operations. In addition, the version will be automatically incremented by 1 when undergoing Rich Media creative merging. Applicable to all creative types. */
-  version?: number | undefined;
-  /** Third-party URL used to record rich media impressions. Applicable to the following creative types: all RICH_MEDIA. */
-  thirdPartyRichMediaImpressionsUrl?: string | undefined;
-  /** Reporting label used for HTML5 banner backup image. Applicable to the following creative types: DISPLAY when the primary asset type is not HTML_IMAGE. */
-  backupImageReportingLabel?: string | undefined;
-  /** Dimension value for the ID of this creative. This is a read-only field. Applicable to all creative types. */
-  idDimensionValue?: DimensionValue | undefined;
-  /** HTML code for the creative. This is a required field when applicable. This field is ignored if htmlCodeLocked is true. Applicable to the following creative types: all CUSTOM, FLASH_INPAGE, and HTML5_BANNER, and all RICH_MEDIA. */
-  htmlCode?: string | undefined;
-  /** ID of this creative. This is a read-only, auto-generated field. Applicable to all creative types. */
-  id?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#creative". */
-  kind?: string | undefined;
-  /** Compatibilities associated with this creative. This is a read-only field. DISPLAY and DISPLAY_INTERSTITIAL refer to rendering either on desktop or on mobile devices or in mobile apps for regular or interstitial ads, respectively. APP and APP_INTERSTITIAL are for rendering in mobile apps. Only pre-existing creatives may have these compatibilities since new creatives will either be assigned DISPLAY or DISPLAY_INTERSTITIAL instead. IN_STREAM_VIDEO refers to rendering in in-stream video ads developed with the VAST standard. IN_STREAM_AUDIO refers to rendering in in-stream audio ads developed with the VAST standard. Applicable to all creative types. Acceptable values are: - "APP" - "APP_INTERSTITIAL" - "IN_STREAM_VIDEO" - "IN_STREAM_AUDIO" - "DISPLAY" - "DISPLAY_INTERSTITIAL" */
-  compatibility?: CreativeCompatibilityItemEnumList | undefined;
-  /** Combined size of all creative assets. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA, and all VPAID. */
-  totalFileSize?: string | undefined;
-  /** Whether creative should be treated as SSL compliant even if the system scan shows it's not. Applicable to all creative types. */
-  sslOverride?: boolean | undefined;
-  /** The internal Flash version for this creative as calculated by Studio. This is a read-only field. Applicable to the following creative types: FLASH_INPAGE all RICH_MEDIA, and all VPAID. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. */
-  requiredFlashVersion?: number | undefined;
-  /** Whether script access is allowed for this creative. This is a read-only and deprecated field which will automatically be set to true on update. Applicable to the following creative types: FLASH_INPAGE. */
-  allowScriptAccess?: boolean | undefined;
-  /** Third-party URLs for tracking in-stream creative events. Applicable to the following creative types: all INSTREAM_VIDEO, all INSTREAM_AUDIO, and all VPAID. */
-  thirdPartyUrls?: ThirdPartyTrackingUrlList | undefined;
-  /** A Universal Ad ID as per the VAST 4.0 spec. Applicable to the following creative types: INSTREAM_AUDIO and INSTREAM_VIDEO and VPAID. */
-  universalAdId?: UniversalAdId | undefined;
-  /** List of exit events configured for the creative. For DISPLAY and DISPLAY_IMAGE_GALLERY creatives, these are read-only and auto-generated from clickTags, For DISPLAY, an event is also created from the backupImageReportingLabel. Applicable to the following creative types: DISPLAY_IMAGE_GALLERY, all RICH_MEDIA, and all VPAID. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. */
-  exitCustomEvents?: CreativeCustomEventList | undefined;
-  /** Keywords for a Rich Media creative. Keywords let you customize the creative settings of a Rich Media ad running on your site without having to contact the advertiser. You can use keywords to dynamically change the look or functionality of a creative. Applicable to the following creative types: all RICH_MEDIA, and all VPAID. */
-  adTagKeys?: StringList | undefined;
-  /** Creative audio or video duration in seconds. This is a read-only field. Applicable to the following creative types: INSTREAM_VIDEO, INSTREAM_AUDIO, all RICH_MEDIA, and all VPAID. */
-  mediaDuration?: number | undefined;
-  /** List of counter events configured for the creative. For DISPLAY_IMAGE_GALLERY creatives, these are read-only and auto-generated from clickTags. Applicable to the following creative types: DISPLAY_IMAGE_GALLERY, all RICH_MEDIA, and all VPAID. */
-  counterCustomEvents?: CreativeCustomEventList | undefined;
-  /** Ad parameters user for VPAID creative. This is a read-only field. Applicable to the following creative types: all VPAID. */
-  adParameters?: string | undefined;
-  /** Whether the creative is active. Applicable to all creative types. */
-  active?: boolean | undefined;
-  /** The minimum required Flash plugin version for this creative. For example, 11.2.202.235. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA, and all VPAID. */
-  requiredFlashPluginVersion?: string | undefined;
-  /** Size associated with this creative. When inserting or updating a creative either the size ID field or size width and height fields can be used. This is a required field when applicable; however for IMAGE, FLASH_INPAGE creatives, and for DISPLAY creatives with a primary asset of type HTML_IMAGE, if left blank, this field will be automatically set using the actual size of the associated image assets. Applicable to the following creative types: DISPLAY, DISPLAY_IMAGE_GALLERY, FLASH_INPAGE, HTML5_BANNER, IMAGE, and all RICH_MEDIA. */
-  size?: Size | undefined;
-  /** Online behavioral advertising icon to be added to the creative. Applicable to the following creative types: all INSTREAM_VIDEO. */
-  obaIcon?: ObaIcon | undefined;
-  /** Amount of time to play the video before the skip button appears. Applicable to the following creative types: all INSTREAM_VIDEO. */
-  skipOffset?: VideoOffset | undefined;
-  /** Whether HTML code is generated by Campaign Manager or manually entered. Set to true to ignore changes to htmlCode. Applicable to the following creative types: FLASH_INPAGE and HTML5_BANNER. */
-  htmlCodeLocked?: boolean | undefined;
-  /** Optional. Additional asset for the creative. This field captures additional assets that are associated with the creative and used in the context of the social/native and YouTube platforms. */
-  additionalAsset?: AdditionalAsset | undefined;
-  /** Creative field assignments for this creative. Applicable to all creative types. */
-  creativeFieldAssignments?: CreativeFieldAssignmentList | undefined;
-  /** Whether images are automatically advanced for image gallery creatives. Applicable to the following creative types: DISPLAY_IMAGE_GALLERY. */
-  autoAdvanceImages?: boolean | undefined;
-  /** Industry standard ID assigned to creative for reach and frequency. Applicable to INSTREAM_VIDEO_REDIRECT creatives. */
-  commercialId?: string | undefined;
-  /** List of feature dependencies that will cause a backup image to be served if the browser that serves the ad does not support them. Feature dependencies are features that a browser must be able to support in order to render your HTML5 creative asset correctly. This field is initially auto-generated to contain all features detected by Campaign Manager for all the assets of this creative and can then be modified by the client. To reset this field, copy over all the creativeAssets' detected features. Applicable to the following creative types: HTML5_BANNER. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. */
-  backupImageFeatures?: CreativeBackupImageFeaturesItemEnumList | undefined;
-  /** Latest Studio trafficked creative ID associated with rich media and VPAID creatives. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA, and all VPAID. */
-  latestTraffickedCreativeId?: string | undefined;
-  /** Whether the creative is archived. Applicable to all creative types. */
-  archived?: boolean | undefined;
-  /** Required. Type of this creative. Applicable to all creative types. *Note:* FLASH_INPAGE, HTML5_BANNER, and IMAGE are only used for existing creatives. New creatives should use DISPLAY as a replacement for these types. */
-  type?: CreativeTypeEnum | (string & {}) | undefined;
-  /** Required. Name of the creative. This must be less than 256 characters long. Applicable to all creative types. */
-  name?: string | undefined;
-  /** OpenWindow FSCommand of this creative. This lets the SWF file communicate with either Flash Player or the program hosting Flash Player, such as a web browser. This is only triggered if allowScriptAccess field is true. Applicable to the following creative types: FLASH_INPAGE. */
-  fsCommand?: FsCommand | undefined;
-  /** Studio creative ID associated with rich media and VPAID creatives. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA, and all VPAID. */
-  studioCreativeId?: string | undefined;
-  /** Source application where creative was authored. Presently, only DBM authored creatives will have this field set. Applicable to all creative types. */
-  authoringSource?: CreativeAuthoringSourceEnum | (string & {}) | undefined;
-  /** Amount of time to play the video before counting a view. Applicable to the following creative types: all INSTREAM_VIDEO. */
-  progressOffset?: VideoOffset | undefined;
-  /** Whether the creative is SSL-compliant. This is a read-only field. Applicable to all creative types. */
-  sslCompliant?: boolean | undefined;
-  /** Type of artwork used for the creative. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA, and all VPAID. */
-  artworkType?: CreativeArtworkTypeEnum | (string & {}) | undefined;
-  /** Click tags of the creative. For DISPLAY, FLASH_INPAGE, and HTML5_BANNER creatives, this is a subset of detected click tags for the assets associated with this creative. After creating a flash asset, detected click tags will be returned in the creativeAssetMetadata. When inserting the creative, populate the creative clickTags field using the creativeAssetMetadata.clickTags field. For DISPLAY_IMAGE_GALLERY creatives, there should be exactly one entry in this list for each image creative asset. A click tag is matched with a corresponding creative asset by matching the clickTag.name field with the creativeAsset.assetIdentifier.name field. Applicable to the following creative types: DISPLAY_IMAGE_GALLERY, FLASH_INPAGE, HTML5_BANNER. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. */
-  clickTags?: ClickTagList | undefined;
-  /** Third-party URL used to record backup image impressions. Applicable to the following creative types: all RICH_MEDIA. */
-  thirdPartyBackupImageImpressionsUrl?: string | undefined;
-  /** Target window for backup image. Applicable to the following creative types: FLASH_INPAGE and HTML5_BANNER. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. */
-  backupImageTargetWindow?: TargetWindow | undefined;
   /** ID of current rendering version. This is a read-only field. Applicable to all creative types. */
   renderingId?: string | undefined;
-  /** Required. Advertiser ID of this creative. This is a required field. Applicable to all creative types. */
-  advertiserId?: string | undefined;
+  /** Studio creative ID associated with rich media and VPAID creatives. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA, and all VPAID. */
+  studioCreativeId?: string | undefined;
+  /** List of companion creatives assigned to an in-Stream video creative. Acceptable values include IDs of existing flash and image creatives. Applicable to the following creative types: all VPAID, all INSTREAM_AUDIO and all INSTREAM_VIDEO with dynamicAssetSelection set to false. */
+  companionCreatives?: StringList | undefined;
+  /** Whether the user can choose to skip the creative. Applicable to the following creative types: all INSTREAM_VIDEO and all VPAID. */
+  skippable?: boolean | undefined;
+  /** Whether the creative is active. Applicable to all creative types. */
+  active?: boolean | undefined;
+  /** List of exit events configured for the creative. For DISPLAY and DISPLAY_IMAGE_GALLERY creatives, these are read-only and auto-generated from clickTags, For DISPLAY, an event is also created from the backupImageReportingLabel. Applicable to the following creative types: DISPLAY_IMAGE_GALLERY, all RICH_MEDIA, and all VPAID. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. */
+  exitCustomEvents?: CreativeCustomEventList | undefined;
+  /** List of counter events configured for the creative. For DISPLAY_IMAGE_GALLERY creatives, these are read-only and auto-generated from clickTags. Applicable to the following creative types: DISPLAY_IMAGE_GALLERY, all RICH_MEDIA, and all VPAID. */
+  counterCustomEvents?: CreativeCustomEventList | undefined;
+  /** Subaccount ID of this creative. This field, if left unset, will be auto-generated for both insert and update operations. Applicable to all creative types. */
+  subaccountId?: string | undefined;
+  /** List of timer events configured for the creative. For DISPLAY_IMAGE_GALLERY creatives, these are read-only and auto-generated from clickTags. Applicable to the following creative types: DISPLAY_IMAGE_GALLERY, all RICH_MEDIA, and all VPAID. Applicable to DISPLAY when the primary asset is not HTML_IMAGE. */
+  timerCustomEvents?: CreativeCustomEventList | undefined;
+  /** Whether Flash assets associated with the creative need to be automatically converted to HTML5. This flag is enabled by default and users can choose to disable it if they don't want the system to generate and use HTML5 asset for this creative. Applicable to the following creative type: FLASH_INPAGE. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. */
+  convertFlashToHtml5?: boolean | undefined;
+  /** Required. Type of this creative. Applicable to all creative types. *Note:* FLASH_INPAGE, HTML5_BANNER, and IMAGE are only used for existing creatives. New creatives should use DISPLAY as a replacement for these types. */
+  type?: CreativeTypeEnum | (string & {}) | undefined;
+  /** Third-party URLs for tracking in-stream creative events. Applicable to the following creative types: all INSTREAM_VIDEO, all INSTREAM_AUDIO, and all VPAID. */
+  thirdPartyUrls?: ThirdPartyTrackingUrlList | undefined;
+  /** Combined size of all creative assets. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA, and all VPAID. */
+  totalFileSize?: string | undefined;
+  /** Whether HTML code is generated by Campaign Manager or manually entered. Set to true to ignore changes to htmlCode. Applicable to the following creative types: FLASH_INPAGE and HTML5_BANNER. */
+  htmlCodeLocked?: boolean | undefined;
+  /** Whether creative should be treated as SSL compliant even if the system scan shows it's not. Applicable to all creative types. */
+  sslOverride?: boolean | undefined;
+  /** Whether images are automatically advanced for image gallery creatives. Applicable to the following creative types: DISPLAY_IMAGE_GALLERY. */
+  autoAdvanceImages?: boolean | undefined;
+  /** Amount of time to play the video before counting a view. Applicable to the following creative types: all INSTREAM_VIDEO. */
+  progressOffset?: VideoOffset | undefined;
+  /** Custom key-values for a Rich Media creative. Key-values let you customize the creative settings of a Rich Media ad running on your site without having to contact the advertiser. You can use key-values to dynamically change the look or functionality of a creative. Applicable to the following creative types: all RICH_MEDIA, and all VPAID. */
+  customKeyValues?: StringList | undefined;
   /** Studio advertiser ID associated with rich media and VPAID creatives. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA, and all VPAID. */
   studioAdvertiserId?: string | undefined;
+  /** Creative last modification information. This is a read-only field. Applicable to all creative types. */
+  lastModifiedInfo?: LastModifiedInfo | undefined;
+  /** Target window for backup image. Applicable to the following creative types: FLASH_INPAGE and HTML5_BANNER. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. */
+  backupImageTargetWindow?: TargetWindow | undefined;
+  /** Whether script access is allowed for this creative. This is a read-only and deprecated field which will automatically be set to true on update. Applicable to the following creative types: FLASH_INPAGE. */
+  allowScriptAccess?: boolean | undefined;
+  /** ID of this creative. This is a read-only, auto-generated field. Applicable to all creative types. */
+  id?: string | undefined;
+  /** Assets associated with a creative. Applicable to all but the following creative types: INTERNAL_REDIRECT, INTERSTITIAL_INTERNAL_REDIRECT, and REDIRECT */
+  creativeAssets?: CreativeAssetList | undefined;
+  /** Whether the creative is archived. Applicable to all creative types. */
+  archived?: boolean | undefined;
+  /** Type of artwork used for the creative. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA, and all VPAID. */
+  artworkType?: CreativeArtworkTypeEnum | (string & {}) | undefined;
+  /** Size associated with this creative. When inserting or updating a creative either the size ID field or size width and height fields can be used. This is a required field when applicable; however for IMAGE, FLASH_INPAGE creatives, and for DISPLAY creatives with a primary asset of type HTML_IMAGE, if left blank, this field will be automatically set using the actual size of the associated image assets. Applicable to the following creative types: DISPLAY, DISPLAY_IMAGE_GALLERY, FLASH_INPAGE, HTML5_BANNER, IMAGE, and all RICH_MEDIA. */
+  size?: Size | undefined;
+  /** Dimension value for the rendering ID of this creative. This is a read-only field. Applicable to all creative types. */
+  renderingIdDimensionValue?: DimensionValue | undefined;
 }
 export interface GetDirectorySitesRequest {
-  /** User profile ID associated with this request. */
-  profileId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Directory site ID. */
   id: string;
+  /** User profile ID associated with this request. */
+  profileId: string;
 }
+export type DirectorySiteInterstitialTagFormatsItemEnum =
+  | "IFRAME_JAVASCRIPT_INTERSTITIAL"
+  | "INTERNAL_REDIRECT_INTERSTITIAL"
+  | "JAVASCRIPT_INTERSTITIAL";
+export type DirectorySiteInterstitialTagFormatsItemEnumList = Array<
+  DirectorySiteInterstitialTagFormatsItemEnum | (string & {})
+>;
 /** Google Ad Manager Settings */
 export interface DfpSettings {
-  /** Whether this directory site accepts publisher-paid tags. */
-  pubPaidPlacementAccepted?: boolean | undefined;
   /** Ad Manager network code for this directory site. */
   dfpNetworkCode?: string | undefined;
   /** Whether this directory site accepts programmatic placements. */
   programmaticPlacementAccepted?: boolean | undefined;
-  /** Ad Manager network name for this directory site. */
-  dfpNetworkName?: string | undefined;
   /** Whether this directory site is available only via Publisher Portal. */
   publisherPortalOnly?: boolean | undefined;
+  /** Ad Manager network name for this directory site. */
+  dfpNetworkName?: string | undefined;
+  /** Whether this directory site accepts publisher-paid tags. */
+  pubPaidPlacementAccepted?: boolean | undefined;
 }
 /** Directory Site Settings */
 export interface DirectorySiteSettings {
@@ -2576,10 +2693,10 @@ export interface DirectorySiteSettings {
   interstitialPlacementAccepted?: boolean | undefined;
   /** Whether this directory site has disabled active view creatives. */
   activeViewOptOut?: boolean | undefined;
-  /** Whether this site accepts in-stream video ads. */
-  instreamVideoPlacementAccepted?: boolean | undefined;
   /** Directory site Ad Manager settings. */
   dfpSettings?: DfpSettings | undefined;
+  /** Whether this site accepts in-stream video ads. */
+  instreamVideoPlacementAccepted?: boolean | undefined;
 }
 export type DirectorySiteInpageTagFormatsItemEnum =
   | "STANDARD"
@@ -2589,61 +2706,43 @@ export type DirectorySiteInpageTagFormatsItemEnum =
 export type DirectorySiteInpageTagFormatsItemEnumList = Array<
   DirectorySiteInpageTagFormatsItemEnum | (string & {})
 >;
-export type DirectorySiteInterstitialTagFormatsItemEnum =
-  | "IFRAME_JAVASCRIPT_INTERSTITIAL"
-  | "INTERNAL_REDIRECT_INTERSTITIAL"
-  | "JAVASCRIPT_INTERSTITIAL";
-export type DirectorySiteInterstitialTagFormatsItemEnumList = Array<
-  DirectorySiteInterstitialTagFormatsItemEnum | (string & {})
->;
 /** DirectorySites contains properties of a website from the Site Directory. Sites need to be added to an account via the Sites resource before they can be assigned to a placement. */
 export interface DirectorySite {
-  /** Directory site settings. */
-  settings?: DirectorySiteSettings | undefined;
-  /** ID of this directory site. This is a read-only, auto-generated field. */
-  id?: string | undefined;
   /** Output only. Default publisher specification ID of video placements under this directory site. Possible values are: * `1`, Hulu * `2`, NBC * `3`, CBS * `4`, CBS Desktop * `5`, Discovery * `6`, VEVO HD * `7`, VEVO Vertical * `8`, Fox * `9`, CW Network * `10`, Disney * `11`, IGN * `12`, NFL.com * `13`, Turner Broadcasting * `14`, Tubi on Fox * `15`, Hearst Corporation * `16`, Twitch Desktop * `17`, ABC * `18`, Univision * `19`, MLB.com * `20`, MLB.com Mobile * `21`, MLB.com OTT * `22`, Polsat * `23`, TVN * `24`, Mediaset * `25`, Antena 3 * `26`, Mediamond * `27`, Sky Italia * `28`, Tubi on CBS * `29`, Spotify * `30`, Paramount * `31`, Max */
   publisherSpecificationId?: string | undefined;
-  /** Tag types for regular placements. Acceptable values are: - "STANDARD" - "IFRAME_JAVASCRIPT_INPAGE" - "INTERNAL_REDIRECT_INPAGE" - "JAVASCRIPT_INPAGE" */
-  inpageTagFormats?: DirectorySiteInpageTagFormatsItemEnumList | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#directorySite". */
   kind?: string | undefined;
-  /** URL of this directory site. */
-  url?: string | undefined;
   /** Tag types for interstitial placements. Acceptable values are: - "IFRAME_JAVASCRIPT_INTERSTITIAL" - "INTERNAL_REDIRECT_INTERSTITIAL" - "JAVASCRIPT_INTERSTITIAL" */
   interstitialTagFormats?: DirectorySiteInterstitialTagFormatsItemEnumList | undefined;
   /** Dimension value for the ID of this directory site. This is a read-only, auto-generated field. */
   idDimensionValue?: DimensionValue | undefined;
+  /** Directory site settings. */
+  settings?: DirectorySiteSettings | undefined;
+  /** Tag types for regular placements. Acceptable values are: - "STANDARD" - "IFRAME_JAVASCRIPT_INPAGE" - "INTERNAL_REDIRECT_INPAGE" - "JAVASCRIPT_INPAGE" */
+  inpageTagFormats?: DirectorySiteInpageTagFormatsItemEnumList | undefined;
+  /** URL of this directory site. */
+  url?: string | undefined;
+  /** ID of this directory site. This is a read-only, auto-generated field. */
+  id?: string | undefined;
   /** Name of this directory site. */
   name?: string | undefined;
 }
 export interface GetDynamicFeedsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Dynamic feed ID. */
   dynamicFeedId: string;
 }
-/** Contains the schedule of the dynamic feed. */
-export interface FeedSchedule {
-  /** Optional. The minute of the hour to start the feed. It is applicable if the repeat value is equal to 1. Default value is 0. */
-  startMinute?: string | undefined;
-  /** Optional. The hour of the day to start the feed. It is applicable if the repeat value is equal to 1. Default value is 0. */
-  startHour?: string | undefined;
-  /** Optional. The time zone to schedule the feed. It is applicable if the repeat value is equal to 1. Default value is "America/Los_Angeles". */
-  timeZone?: string | undefined;
-  /** Optional. Whether the schedule is enabled. */
-  scheduleEnabled?: boolean | undefined;
-  /** Optional. The number of times the feed retransforms within one day. This is a required field if the schedule is enabled. Acceptable values are between 1 to 6, inclusive. */
-  repeatValue?: string | undefined;
-}
 /** Contains the meta data of the content source. This is a read-only field. */
 export interface ContentSourceMetaData {
-  /** Output only. The number of rows in the content source. */
-  rowNumber?: number | undefined;
-  /** Output only. The charset of the content source. */
-  charset?: string | undefined;
-  /** Output only. The separator of the content source. */
-  separator?: string | undefined;
   /** Output only. The list of column names in the content source. */
   fieldNames?: StringList | undefined;
+  /** Output only. The separator of the content source. */
+  separator?: string | undefined;
+  /** Output only. The charset of the content source. */
+  charset?: string | undefined;
+  /** Output only. The number of rows in the content source. */
+  rowNumber?: number | undefined;
 }
 export type ContentSourceResourceTypeEnum =
   | "RESOURCE_TYPE_UNSPECIFIED"
@@ -2651,98 +2750,31 @@ export type ContentSourceResourceTypeEnum =
   | "RESOURCE_TYPE_REMOTE_FILE";
 /** Contains the content source of the dynamic feed. */
 export interface ContentSource {
-  /** Required. The link to the file of the content source. */
-  resourceLink?: string | undefined;
   /** Output only. Metadata of the content source. It contains the number of rows and the column names from resource link. This is a read-only field. */
   metaData?: ContentSourceMetaData | undefined;
-  /** Output only. The creation timestamp of the content source. This is a read-only field. */
-  createInfo?: LastModifiedInfo | undefined;
   /** Optional. The name of the content source. It is defaulted to content source file name if not provided. */
   contentSourceName?: string | undefined;
-  /** Output only. The last modified timestamp of the content source. This is a read-only field. */
-  lastModifiedInfo?: LastModifiedInfo | undefined;
+  /** Output only. The creation timestamp of the content source. This is a read-only field. */
+  createInfo?: LastModifiedInfo | undefined;
   /** Required. The resource type of the content source. */
   resourceType?: ContentSourceResourceTypeEnum | (string & {}) | undefined;
-}
-export type FeedFieldTypeEnum =
-  | "TYPE_UNKNOWN"
-  | "STRING"
-  | "LONG"
-  | "GPA_SERVED_IMAGE_URL"
-  | "GPA_SERVED_ASSET_URL"
-  | "COUNTRY_CODE_ISO"
-  | "FLOAT"
-  | "CM360_KEYWORD"
-  | "CM360_SITE_ID"
-  | "BOOL"
-  | "EXIT_URL"
-  | "DATETIME"
-  | "CM360_CREATIVE_ID"
-  | "CM360_PLACEMENT_ID"
-  | "CM360_AD_ID"
-  | "CM360_ADVERTISER_ID"
-  | "CM360_CAMPAIGN_ID"
-  | "CITY"
-  | "REGION"
-  | "POSTAL_CODE"
-  | "METRO"
-  | "CUSTOM_VALUE"
-  | "REMARKETING_VALUE"
-  | "GEO_CANONICAL"
-  | "WEIGHT"
-  | "STRING_LIST"
-  | "CREATIVE_DIMENSION"
-  | "USERLIST_ID"
-  | "ASSET_LIBRARY_DIRECTORY_HANDLE"
-  | "ASSET_LIBRARY_VIDEO_HANDLE"
-  | "ASSET_LIBRARY_HANDLE"
-  | "THIRD_PARTY_SERVED_URL"
-  | "CM360_DYNAMIC_TARGETING_KEY"
-  | "DV360_LINE_ITEM_ID";
-/** Each field of the element. This is a required field. */
-export interface FeedField {
-  /** Required. The type of the field. */
-  type?: FeedFieldTypeEnum | (string & {}) | undefined;
-  /** Optional. Whether the field is required and should not be empty in the feed. Could be set as true when the field type is any of the following: - GPA_SERVED_IMAGE_URL - GPA_SERVED_ASSET_URL - ASSET_LIBRARY_HANDLE - ASSET_LIBRARY_VIDEO_HANDLE - ASSET_LIBRARY_DIRECTORY_HANDLE */
-  required?: boolean | undefined;
-  /** Optional. Whether the field is filterable. Could be set as true when the field type is any of the following and is not renderable: - STRING - BOOL - COUNTRY_CODE_ISO - CM360_SITE_ID - CM360_KEYWORD - CM360_CREATIVE_ID - CM360_PLACEMENT_ID - CM360_AD_ID - CM360_ADVERTISER_ID - CM360_CAMPAIGN_ID - CITY - REGION - POSTAL_CODE - METRO - CUSTOM_VALUE - REMARKETING_VALUE - GEO_CANONICAL - STRING_LIST - CREATIVE_DIMENSION - USERLIST_ID - CM360_DYNAMIC_TARGETING_KEY - DV360_LINE_ITEM_ID */
-  filterable?: boolean | undefined;
-  /** Required. The ID of the field. The ID is based on the column index starting from 0, and it should match the column index in the resource link. */
-  id?: number | undefined;
-  /** Required. The name of the field. */
-  name?: string | undefined;
-  /** Optional. The default value of the field. */
-  defaultValue?: string | undefined;
-  /** Optional. Whether the field is able to display. Could be set as true when the field type is not in any of the following and the field is not filterable: - COUNTRY_CODE_ISO - CITY - REGION - POSTAL_CODE - METRO - GEO_CANONICAL - USERLIST_ID - CONTEXTUAL_KEYWORD - CM360_DYNAMIC_TARGETING_KEY - WEIGHT */
-  renderable?: boolean | undefined;
-}
-export type FeedFieldList = Array<FeedField>;
-/** Contains the element of the dynamic feed. */
-export interface Element {
-  /** Required. The field ID to specify the field used for dynamic reporting in Campaign Manager 360. */
-  reportingLabelFieldId?: number | undefined;
-  /** Required. The list of fields of the element. The field order and name should match the meta data in the content source source. */
-  feedFields?: FeedFieldList | undefined;
-  /** Optional. The field ID that specify field used for proximity targeting. */
-  proximityTargetingFieldId?: number | undefined;
-  /** Output only. The last modified timestamp of the element. This is a read-only field. */
+  /** Required. The link to the file of the content source. */
+  resourceLink?: string | undefined;
+  /** Output only. The last modified timestamp of the content source. This is a read-only field. */
   lastModifiedInfo?: LastModifiedInfo | undefined;
-  /** Optional. The field ID to specify the field that represents the end timestamp. Only applicable if you're planning to use scheduling in your dynamic creative. */
-  endTimestampFieldId?: number | undefined;
-  /** Optional. The field ID to specify the field that represents the default field in the feed. */
-  defaultFieldId?: number | undefined;
-  /** Optional. The field ID to specify the field that represents the start timestamp. Only applicable if you're planning to use scheduling in your dynamic creative. */
-  startTimestampFieldId?: number | undefined;
-  /** Optional. Whether the start and end timestamp is local timestamp. The default value is false which means start and end timestamp is in UTC. */
-  isLocalTimestamp?: boolean | undefined;
-  /** Output only. The creation timestamp of the element. This is a read-only field. */
-  createInfo?: LastModifiedInfo | undefined;
-  /** Optional. The name of the element. It is defaulted to resource file name if not provided. */
-  elementName?: string | undefined;
-  /** Optional. The field ID to specify the active field in the feed. */
-  activeFieldId?: number | undefined;
-  /** Required. The field ID to specify the field used for uniquely identifying the feed row. This is a required field. */
-  externalIdFieldId?: number | undefined;
+}
+/** Contains the ingestion status of the dynamic feed. */
+export interface IngestionStatus {
+  /** Output only. The total number of warnings in the feed. */
+  numWarningsTotal?: string | undefined;
+  /** Output only. The number of rows with errors in the feed. */
+  numRowsWithErrors?: string | undefined;
+  /** Output only. The number of active rows in the feed. */
+  numActiveRows?: string | undefined;
+  /** Output only. The total number of rows in the feed. */
+  numRowsTotal?: string | undefined;
+  /** Output only. The number of rows processed in the feed. */
+  numRowsProcessed?: string | undefined;
 }
 export type FeedIngestionStatusStateEnum =
   | "FEED_PROCESSING_STATE_UNKNOWN"
@@ -2800,16 +2832,16 @@ export type FieldErrorIngestionErrorEnum =
   | "SSL_NOT_COMPLIANT";
 /** Contains the field error of the dynamic feed. */
 export interface FieldError {
-  /** Output only. Incidcates whether the field has error or warning. */
-  isError?: boolean | undefined;
-  /** Output only. The name of the field. */
-  fieldName?: string | undefined;
-  /** Output only. The ingestion error of the field. */
-  ingestionError?: FieldErrorIngestionErrorEnum | (string & {}) | undefined;
-  /** Output only. The list of values of the field. */
-  fieldValues?: StringList | undefined;
   /** Output only. The ID of the field. */
   fieldId?: number | undefined;
+  /** Output only. Incidcates whether the field has error or warning. */
+  isError?: boolean | undefined;
+  /** Output only. The ingestion error of the field. */
+  ingestionError?: FieldErrorIngestionErrorEnum | (string & {}) | undefined;
+  /** Output only. The name of the field. */
+  fieldName?: string | undefined;
+  /** Output only. The list of values of the field. */
+  fieldValues?: StringList | undefined;
 }
 export type FieldErrorList = Array<FieldError>;
 /** Contains the ingestion error record of the dynamic feed. limited to 100 records. */
@@ -2820,121 +2852,153 @@ export interface IngestionErrorRecord {
   recordId?: string | undefined;
 }
 export type IngestionErrorRecordList = Array<IngestionErrorRecord>;
-/** Contains the ingestion status of the dynamic feed. */
-export interface IngestionStatus {
-  /** Output only. The total number of rows in the feed. */
-  numRowsTotal?: string | undefined;
-  /** Output only. The number of active rows in the feed. */
-  numActiveRows?: string | undefined;
-  /** Output only. The number of rows with errors in the feed. */
-  numRowsWithErrors?: string | undefined;
-  /** Output only. The number of rows processed in the feed. */
-  numRowsProcessed?: string | undefined;
-  /** Output only. The total number of warnings in the feed. */
-  numWarningsTotal?: string | undefined;
-}
 /** Contains the ingestion status of the dynamic feed. Feed ingestion is an asynchronous process. If the feed create request is successful, feed ingestion will be processed in the background, including validation, assets retrieval, and saving the data from the resource link. The processing time is dependent on the data size in the resource link. This read-only status field contains the current stage of that processing and its ingestion state. */
 export interface FeedIngestionStatus {
+  /** Output only. The ingestion status of the feed. */
+  ingestionStatus?: IngestionStatus | undefined;
   /** Output only. The processing state of the feed. */
   state?: FeedIngestionStatusStateEnum | (string & {}) | undefined;
   /** Output only. The ingestion error records of the feed. */
   ingestionErrorRecords?: IngestionErrorRecordList | undefined;
-  /** Output only. The ingestion status of the feed. */
-  ingestionStatus?: IngestionStatus | undefined;
+}
+export type FeedFieldTypeEnum =
+  | "TYPE_UNKNOWN"
+  | "STRING"
+  | "LONG"
+  | "GPA_SERVED_IMAGE_URL"
+  | "GPA_SERVED_ASSET_URL"
+  | "COUNTRY_CODE_ISO"
+  | "FLOAT"
+  | "CM360_KEYWORD"
+  | "CM360_SITE_ID"
+  | "BOOL"
+  | "EXIT_URL"
+  | "DATETIME"
+  | "CM360_CREATIVE_ID"
+  | "CM360_PLACEMENT_ID"
+  | "CM360_AD_ID"
+  | "CM360_ADVERTISER_ID"
+  | "CM360_CAMPAIGN_ID"
+  | "CITY"
+  | "REGION"
+  | "POSTAL_CODE"
+  | "METRO"
+  | "CUSTOM_VALUE"
+  | "REMARKETING_VALUE"
+  | "GEO_CANONICAL"
+  | "WEIGHT"
+  | "STRING_LIST"
+  | "CREATIVE_DIMENSION"
+  | "USERLIST_ID"
+  | "ASSET_LIBRARY_DIRECTORY_HANDLE"
+  | "ASSET_LIBRARY_VIDEO_HANDLE"
+  | "ASSET_LIBRARY_HANDLE"
+  | "THIRD_PARTY_SERVED_URL"
+  | "CM360_DYNAMIC_TARGETING_KEY"
+  | "DV360_LINE_ITEM_ID";
+/** Each field of the element. This is a required field. */
+export interface FeedField {
+  /** Optional. Whether the field is able to display. Could be set as true when the field type is not in any of the following and the field is not filterable: - COUNTRY_CODE_ISO - CITY - REGION - POSTAL_CODE - METRO - GEO_CANONICAL - USERLIST_ID - CONTEXTUAL_KEYWORD - CM360_DYNAMIC_TARGETING_KEY - WEIGHT */
+  renderable?: boolean | undefined;
+  /** Required. The name of the field. */
+  name?: string | undefined;
+  /** Optional. The default value of the field. */
+  defaultValue?: string | undefined;
+  /** Optional. Whether the field is filterable. Could be set as true when the field type is any of the following and is not renderable: - STRING - BOOL - COUNTRY_CODE_ISO - CM360_SITE_ID - CM360_KEYWORD - CM360_CREATIVE_ID - CM360_PLACEMENT_ID - CM360_AD_ID - CM360_ADVERTISER_ID - CM360_CAMPAIGN_ID - CITY - REGION - POSTAL_CODE - METRO - CUSTOM_VALUE - REMARKETING_VALUE - GEO_CANONICAL - STRING_LIST - CREATIVE_DIMENSION - USERLIST_ID - CM360_DYNAMIC_TARGETING_KEY - DV360_LINE_ITEM_ID */
+  filterable?: boolean | undefined;
+  /** Optional. Whether the field is required and should not be empty in the feed. Could be set as true when the field type is any of the following: - GPA_SERVED_IMAGE_URL - GPA_SERVED_ASSET_URL - ASSET_LIBRARY_HANDLE - ASSET_LIBRARY_VIDEO_HANDLE - ASSET_LIBRARY_DIRECTORY_HANDLE */
+  required?: boolean | undefined;
+  /** Required. The type of the field. */
+  type?: FeedFieldTypeEnum | (string & {}) | undefined;
+  /** Required. The ID of the field. The ID is based on the column index starting from 0, and it should match the column index in the resource link. */
+  id?: number | undefined;
+}
+export type FeedFieldList = Array<FeedField>;
+/** Contains the element of the dynamic feed. */
+export interface Element {
+  /** Output only. The creation timestamp of the element. This is a read-only field. */
+  createInfo?: LastModifiedInfo | undefined;
+  /** Optional. Whether the start and end timestamp is local timestamp. The default value is false which means start and end timestamp is in UTC. */
+  isLocalTimestamp?: boolean | undefined;
+  /** Optional. The name of the element. It is defaulted to resource file name if not provided. */
+  elementName?: string | undefined;
+  /** Required. The list of fields of the element. The field order and name should match the meta data in the content source source. */
+  feedFields?: FeedFieldList | undefined;
+  /** Required. The field ID to specify the field used for dynamic reporting in Campaign Manager 360. */
+  reportingLabelFieldId?: number | undefined;
+  /** Required. The field ID to specify the field used for uniquely identifying the feed row. This is a required field. */
+  externalIdFieldId?: number | undefined;
+  /** Optional. The field ID to specify the active field in the feed. */
+  activeFieldId?: number | undefined;
+  /** Optional. The field ID that specify field used for proximity targeting. */
+  proximityTargetingFieldId?: number | undefined;
+  /** Optional. The field ID to specify the field that represents the default field in the feed. */
+  defaultFieldId?: number | undefined;
+  /** Optional. The field ID to specify the field that represents the start timestamp. Only applicable if you're planning to use scheduling in your dynamic creative. */
+  startTimestampFieldId?: number | undefined;
+  /** Optional. The field ID to specify the field that represents the end timestamp. Only applicable if you're planning to use scheduling in your dynamic creative. */
+  endTimestampFieldId?: number | undefined;
+  /** Output only. The last modified timestamp of the element. This is a read-only field. */
+  lastModifiedInfo?: LastModifiedInfo | undefined;
+}
+/** Contains the schedule of the dynamic feed. */
+export interface FeedSchedule {
+  /** Optional. The number of times the feed retransforms within one day. This is a required field if the schedule is enabled. Acceptable values are between 1 to 6, inclusive. */
+  repeatValue?: string | undefined;
+  /** Optional. The hour of the day to start the feed. It is applicable if the repeat value is equal to 1. Default value is 0. */
+  startHour?: string | undefined;
+  /** Optional. Whether the schedule is enabled. */
+  scheduleEnabled?: boolean | undefined;
+  /** Optional. The time zone to schedule the feed. It is applicable if the repeat value is equal to 1. Default value is "America/Los_Angeles". */
+  timeZone?: string | undefined;
+  /** Optional. The minute of the hour to start the feed. It is applicable if the repeat value is equal to 1. Default value is 0. */
+  startMinute?: string | undefined;
 }
 export type DynamicFeedStatusEnum = "STATUS_UNKNOWN" | "ACTIVE" | "INACTIVE" | "DELETED";
 /** *Beta:* This API resource is available only to a very limited number of customers. If you'd like to use this resource, please reach out to your Google sales representative. Contains dynamic feed information. */
 export interface DynamicFeed {
-  /** Optional. The schedule of the dynamic feed. It can be set if the feed is published. */
-  feedSchedule?: FeedSchedule | undefined;
-  /** Output only. The last modified timestamp of the dynamic feed. This is a read-only field. */
-  lastModifiedInfo?: LastModifiedInfo | undefined;
   /** Output only. Unique ID of this dynamic feed. This is a read-only, auto-generated field. */
   dynamicFeedId?: string | undefined;
-  /** Required. The content source of the dynamic feed. This is a required field. */
-  contentSource?: ContentSource | undefined;
   /** Required. Advertiser ID of this dynamic feed. This is a required field. */
   studioAdvertiserId?: string | undefined;
+  /** Output only. The last modified timestamp of the dynamic feed. This is a read-only field. */
+  lastModifiedInfo?: LastModifiedInfo | undefined;
+  /** Required. The content source of the dynamic feed. This is a required field. */
+  contentSource?: ContentSource | undefined;
   /** Output only. The creation timestamp of the dynamic feed. This is a read-only field. */
   createInfo?: LastModifiedInfo | undefined;
-  /** Required. The element of the dynamic feed that is to specify the schema of the feed. This is a required field. */
-  element?: Element | undefined;
   /** Output only. The ingestion status of the dynamic feed. This is a read-only field. */
   feedIngestionStatus?: FeedIngestionStatus | undefined;
-  /** Optional. Name of this dynamic feed. It is defaulted to content source file name if not provided. */
-  dynamicFeedName?: string | undefined;
-  /** Output only. The status of the feed. It is a read-only field that depends on the the feed ingestion status. The default value is INACTIVE, and it will be updated to ACTIVE once the feed is ingested successfully. */
-  status?: DynamicFeedStatusEnum | (string & {}) | undefined;
   /** Output only. Indicates whether the dynamic feed has a published version. This is a read-only field. */
   hasPublished?: boolean | undefined;
+  /** Optional. Name of this dynamic feed. It is defaulted to content source file name if not provided. */
+  dynamicFeedName?: string | undefined;
+  /** Required. The element of the dynamic feed that is to specify the schema of the feed. This is a required field. */
+  element?: Element | undefined;
+  /** Optional. The schedule of the dynamic feed. It can be set if the feed is published. */
+  feedSchedule?: FeedSchedule | undefined;
+  /** Output only. The status of the feed. It is a read-only field that depends on the the feed ingestion status. The default value is INACTIVE, and it will be updated to ACTIVE once the feed is ingested successfully. */
+  status?: DynamicFeedStatusEnum | (string & {}) | undefined;
 }
 export interface GetDynamicProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Dynamic profile ID. */
   dynamicProfileId: string;
-}
-/** Contains remarketing value attribute information. */
-export interface RemarketingValueAttribute {
-  /** Optional. Field ID in the element. */
-  fieldId?: number | undefined;
-  /** Optional. Remarketing user attribute IDs for auto filtering. */
-  userAttributeIds?: StringList | undefined;
-}
-export type RemarketingValueAttributeList = Array<RemarketingValueAttribute>;
-/** Contains custom value field information. */
-export interface CustomValueField {
-  /** Optional. Custom key used to match for auto filtering. */
-  requestKey?: string | undefined;
-  /** Optional. Field ID in the element. */
-  fieldId?: number | undefined;
-}
-export type CustomValueFieldList = Array<CustomValueField>;
-export type ProximityFilterRadiusBucketTypeEnum =
-  | "RADIUS_BUCKET_TYPE_UNKNOWN"
-  | "SMALL"
-  | "MEDIUM"
-  | "LARGE"
-  | "MULTI_REGIONAL"
-  | "NATIONAL";
-export type ProximityFilterRadiusUnitTypeEnum = "RADIUS_UNIT_TYPE_UNKNOWN" | "KILOMETERS" | "MILES";
-/** Contains proximity filter information. */
-export interface ProximityFilter {
-  /** Optional. Field ID in the element. */
-  fieldId?: number | undefined;
-  /** Optional. The radius bucket type of the proximity filter */
-  radiusBucketType?: ProximityFilterRadiusBucketTypeEnum | (string & {}) | undefined;
-  /** Optional. The units of the radius value */
-  radiusUnitType?: ProximityFilterRadiusUnitTypeEnum | (string & {}) | undefined;
-  /** Optional. Radius length in units defined by radius_units. */
-  radiusValue?: number | undefined;
 }
 export type DynamicRulesRotationTypeEnum =
   | "ROTATION_TYPE_UNKNOWN"
   | "RANDOM"
   | "OPTIMIZED"
   | "WEIGHTED";
-export type FieldFilterValueTypeEnum =
-  | "RHS_VALUE_TYPE_UNKNOWN"
-  | "STRING"
-  | "REQUEST"
-  | "BOOL"
-  | "DEPENDENT";
 /** Contains request value information. */
 export interface RequestValue {
   /** Optional. User attribute IDs in the request that should be excluded. Used only when the field type is REMARKETING_VALUE or USER_ATTRIBUTE_ID. */
   excludeFromUserAttributeIds?: StringList | undefined;
-  /** Optional. User attribute IDs in the request. Used only when the field type is REMARKETING_VALUE or USER_ATTRIBUTE_ID. */
-  userAttributeIds?: StringList | undefined;
   /** Optional. Custom key in the request. Used only when the field type is CUSTOM_VALUE. */
   key?: string | undefined;
-}
-/** Contains dependent field value information. */
-export interface DependentFieldValue {
-  /** Optional. The ID of the dynamic feed that value's field will match against. */
-  dynamicFeedId?: string | undefined;
-  /** Optional. The ID of the element that value's field will match against. */
-  elementId?: string | undefined;
-  /** Optional. The field id of the dependent field. */
-  fieldId?: number | undefined;
+  /** Optional. User attribute IDs in the request. Used only when the field type is REMARKETING_VALUE or USER_ATTRIBUTE_ID. */
+  userAttributeIds?: StringList | undefined;
 }
 export type FieldFilterMatchTypeEnum =
   | "LHS_MATCH_TYPE_UNKNOWN"
@@ -2942,22 +3006,37 @@ export type FieldFilterMatchTypeEnum =
   | "EQUALS"
   | "UNRESTRICTED"
   | "NOT_EQUALS";
+export type FieldFilterValueTypeEnum =
+  | "RHS_VALUE_TYPE_UNKNOWN"
+  | "STRING"
+  | "REQUEST"
+  | "BOOL"
+  | "DEPENDENT";
+/** Contains dependent field value information. */
+export interface DependentFieldValue {
+  /** Optional. The field id of the dependent field. */
+  fieldId?: number | undefined;
+  /** Optional. The ID of the element that value's field will match against. */
+  elementId?: string | undefined;
+  /** Optional. The ID of the dynamic feed that value's field will match against. */
+  dynamicFeedId?: string | undefined;
+}
 /** Contains field filter information. */
 export interface FieldFilter {
-  /** Optional. Right hand side of the expression. */
-  valueType?: FieldFilterValueTypeEnum | (string & {}) | undefined;
-  /** Optional. The boolean values, only applicable when rhs_value_type is BOOL. */
-  boolValue?: boolean | undefined;
+  /** Optional. The field ID on the left hand side of the expression. */
+  fieldId?: number | undefined;
   /** Optional. The request value, only applicable when rhs_value_type is REQUEST. */
   requestValue?: RequestValue | undefined;
   /** Optional. The string value, only applicable when rhs_value_type is STRING. */
   stringValue?: string | undefined;
-  /** Optional. The dependent values, only applicable when rhs_value_type is DEPENDENT. */
-  dependentFieldValue?: DependentFieldValue | undefined;
-  /** Optional. The field ID on the left hand side of the expression. */
-  fieldId?: number | undefined;
+  /** Optional. The boolean values, only applicable when rhs_value_type is BOOL. */
+  boolValue?: boolean | undefined;
   /** Optional. Left hand side of the expression match type. */
   matchType?: FieldFilterMatchTypeEnum | (string & {}) | undefined;
+  /** Optional. Right hand side of the expression. */
+  valueType?: FieldFilterValueTypeEnum | (string & {}) | undefined;
+  /** Optional. The dependent values, only applicable when rhs_value_type is DEPENDENT. */
+  dependentFieldValue?: DependentFieldValue | undefined;
 }
 export type FieldFilterList = Array<FieldFilter>;
 /** Contains a list of field filters that the given custom rule will apply. */
@@ -2968,45 +3047,80 @@ export interface RuleBlock {
 export type RuleBlockList = Array<RuleBlock>;
 /** Contains custom rule information. */
 export interface CustomRule {
-  /** Optional. A list of field filter, the custom rule will apply. */
-  ruleBlocks?: RuleBlockList | undefined;
-  /** Optional. Priority of the custom rule. */
-  priority?: number | undefined;
   /** Optional. Name of this custom rule. */
   name?: string | undefined;
+  /** Optional. Priority of the custom rule. */
+  priority?: number | undefined;
+  /** Optional. A list of field filter, the custom rule will apply. */
+  ruleBlocks?: RuleBlockList | undefined;
 }
 export type CustomRuleList = Array<CustomRule>;
+/** Contains custom value field information. */
+export interface CustomValueField {
+  /** Optional. Field ID in the element. */
+  fieldId?: number | undefined;
+  /** Optional. Custom key used to match for auto filtering. */
+  requestKey?: string | undefined;
+}
+export type CustomValueFieldList = Array<CustomValueField>;
 export type DynamicRulesRuleTypeEnum =
   | "RULE_SET_TYPE_UNKNOWN"
   | "OPEN"
   | "AUTO"
   | "CUSTOM"
   | "PROXIMITY_TARGETING";
+/** Contains remarketing value attribute information. */
+export interface RemarketingValueAttribute {
+  /** Optional. Remarketing user attribute IDs for auto filtering. */
+  userAttributeIds?: StringList | undefined;
+  /** Optional. Field ID in the element. */
+  fieldId?: number | undefined;
+}
+export type RemarketingValueAttributeList = Array<RemarketingValueAttribute>;
+export type ProximityFilterRadiusBucketTypeEnum =
+  | "RADIUS_BUCKET_TYPE_UNKNOWN"
+  | "SMALL"
+  | "MEDIUM"
+  | "LARGE"
+  | "MULTI_REGIONAL"
+  | "NATIONAL";
+export type ProximityFilterRadiusUnitTypeEnum = "RADIUS_UNIT_TYPE_UNKNOWN" | "KILOMETERS" | "MILES";
+/** Contains proximity filter information. */
+export interface ProximityFilter {
+  /** Optional. The radius bucket type of the proximity filter */
+  radiusBucketType?: ProximityFilterRadiusBucketTypeEnum | (string & {}) | undefined;
+  /** Optional. Field ID in the element. */
+  fieldId?: number | undefined;
+  /** Optional. The units of the radius value */
+  radiusUnitType?: ProximityFilterRadiusUnitTypeEnum | (string & {}) | undefined;
+  /** Optional. Radius length in units defined by radius_units. */
+  radiusValue?: number | undefined;
+}
 /** Contains dynamic rules information. */
 export interface DynamicRules {
-  /** Optional. List of field IDs in this element that should be auto-targeted. Applicable when rule type is AUTO. */
-  autoTargetedFieldIds?: IntegerList | undefined;
-  /** Optional. The link between an element field ID and a list of user attribute IDs. */
-  remarketingValueAttributes?: RemarketingValueAttributeList | undefined;
-  /** Optional. Mapping between field ID and custom key that are used to match for auto filtering. */
-  customValueFields?: CustomValueFieldList | undefined;
-  /** Optional. The proximity targeting rules of the dynamic feed, only applicable when rule type is PROXIMITY_TARGETING. */
-  proximityFilter?: ProximityFilter | undefined;
   /** Optional. The rotation type to select from eligible rows. Rotation type only apply when the filtering rule results in more than one eligible rows. */
   rotationType?: DynamicRulesRotationTypeEnum | (string & {}) | undefined;
-  /** Optional. The field ID for the feed that will be used for weighted rotation, only applicable when rotation type is WEIGHTED. */
-  weightFieldId?: number | undefined;
   /** Optional. The custom rules of the dynamic feed, only applicable when rule type is CUSTOM. */
   customRules?: CustomRuleList | undefined;
+  /** Optional. Mapping between field ID and custom key that are used to match for auto filtering. */
+  customValueFields?: CustomValueFieldList | undefined;
   /** Optional. The type of the rule, the default value is OPEN. */
   ruleType?: DynamicRulesRuleTypeEnum | (string & {}) | undefined;
+  /** Optional. The field ID for the feed that will be used for weighted rotation, only applicable when rotation type is WEIGHTED. */
+  weightFieldId?: number | undefined;
+  /** Optional. The link between an element field ID and a list of user attribute IDs. */
+  remarketingValueAttributes?: RemarketingValueAttributeList | undefined;
+  /** Optional. List of field IDs in this element that should be auto-targeted. Applicable when rule type is AUTO. */
+  autoTargetedFieldIds?: IntegerList | undefined;
+  /** Optional. The proximity targeting rules of the dynamic feed, only applicable when rule type is PROXIMITY_TARGETING. */
+  proximityFilter?: ProximityFilter | undefined;
 }
 /** Contains dynamic profile specific settings for an associated dynamic feed. */
 export interface DynamicProfileFeedSettings {
-  /** Optional. Dynamic feed ID associated with dynamic profile version. */
-  dynamicFeedId?: string | undefined;
   /** Optional. Dynamic rules for row selection for the given dynamic feed in the given dynamic profile. */
   dynamicRules?: DynamicRules | undefined;
+  /** Optional. Dynamic feed ID associated with dynamic profile version. */
+  dynamicFeedId?: string | undefined;
   /** Optional. The number of this dynamic feed rows needed by the dynamic profile, default value is 1. Acceptable values are between 1 to 99, inclusive. */
   quantity?: number | undefined;
 }
@@ -3018,98 +3132,101 @@ export interface DynamicProfileVersion {
   /** Output only. Version ID of this dynamic profile version. This is a read-only, auto-generated field. -1 for draft version, 0+ for published versions. */
   versionId?: string | undefined;
 }
-export type DynamicProfileArchiveStatusEnum = "ARCHIVE_STATUS_UNKNOWN" | "UNARCHIVED" | "ARCHIVED";
 export type DynamicProfileStatusEnum = "STATUS_UNKNOWN" | "ACTIVE" | "INACTIVE" | "DELETED";
+export type DynamicProfileArchiveStatusEnum = "ARCHIVE_STATUS_UNKNOWN" | "UNARCHIVED" | "ARCHIVED";
 /** *Beta:* This API resource is available only to a very limited number of customers. If you'd like to use this resource, please reach out to your Google sales representative. Contains dynamic profile information. */
 export interface DynamicProfile {
-  /** Optional. Draft version of the dynamic profile. */
-  draft?: DynamicProfileVersion | undefined;
-  /** Output only. The creation timestamp of the dynamic profile. This is a read-only field. */
-  createInfo?: LastModifiedInfo | undefined;
   /** Optional. Active version of the dynamic profile. */
   active?: DynamicProfileVersion | undefined;
+  /** Required. Advertiser ID of this dynamic profile. This is a required field on insertion. */
+  studioAdvertiserId?: string | undefined;
+  /** Optional. Draft version of the dynamic profile. */
+  draft?: DynamicProfileVersion | undefined;
+  /** Output only. The last modified timestamp of the dynamic profile. This is a read-only field. */
+  lastModifiedInfo?: LastModifiedInfo | undefined;
+  /** Optional. Status of this dynamic profile. */
+  status?: DynamicProfileStatusEnum | (string & {}) | undefined;
+  /** Optional. Description of this dynamic profile. */
+  description?: string | undefined;
+  /** Output only. Identifies what kind of resource this is. Value: the fixed string "dfareporting#dynamicProfile". */
+  kind?: string | undefined;
+  /** Output only. Unique ID of this dynamic profile. This is a read-only, auto-generated field. */
+  dynamicProfileId?: string | undefined;
+  /** Output only. The creation timestamp of the dynamic profile. This is a read-only field. */
+  createInfo?: LastModifiedInfo | undefined;
   /** Required. Identifier. Name of this dynamic profile. This is a required field and must be less than 256 characters long. */
   name?: string | undefined;
   /** Optional. Archive status of this dynamic profile. */
   archiveStatus?: DynamicProfileArchiveStatusEnum | (string & {}) | undefined;
-  /** Optional. Status of this dynamic profile. */
-  status?: DynamicProfileStatusEnum | (string & {}) | undefined;
-  /** Output only. Unique ID of this dynamic profile. This is a read-only, auto-generated field. */
-  dynamicProfileId?: string | undefined;
-  /** Required. Advertiser ID of this dynamic profile. This is a required field on insertion. */
-  studioAdvertiserId?: string | undefined;
-  /** Optional. Description of this dynamic profile. */
-  description?: string | undefined;
-  /** Output only. The last modified timestamp of the dynamic profile. This is a read-only field. */
-  lastModifiedInfo?: LastModifiedInfo | undefined;
-  /** Output only. Identifies what kind of resource this is. Value: the fixed string "dfareporting#dynamicProfile". */
-  kind?: string | undefined;
 }
 export interface GetEventTagsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Event tag ID. */
   id: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
-export type EventTagStatusEnum = "ENABLED" | "DISABLED";
-export type EventTagSiteFilterTypeEnum = "ALLOWLIST" | "BLOCKLIST";
 export type EventTagTypeEnum =
   | "IMPRESSION_IMAGE_EVENT_TAG"
   | "IMPRESSION_JAVASCRIPT_EVENT_TAG"
   | "CLICK_THROUGH_EVENT_TAG";
+export type EventTagStatusEnum = "ENABLED" | "DISABLED";
+export type EventTagSiteFilterTypeEnum = "ALLOWLIST" | "BLOCKLIST";
 /** Contains properties of an event tag. */
 export interface EventTag {
-  /** Number of times the landing page URL should be URL-escaped before being appended to the click-through event tag URL. Only applies to click-through event tags as specified by the event tag type. */
-  urlEscapeLevels?: number | undefined;
-  /** Name of this event tag. This is a required field and must be less than 256 characters long. */
-  name?: string | undefined;
+  /** Whether this event tag should be automatically enabled for all of the advertiser's campaigns and ads. */
+  enabledByDefault?: boolean | undefined;
+  /** Filter list of site IDs associated with this event tag. The siteFilterType determines whether this is a allowlist or blocklist filter. */
+  siteIds?: StringList | undefined;
+  /** Whether to remove this event tag from ads that are trafficked through Display & Video 360 to Ad Exchange. This may be useful if the event tag uses a pixel that is unapproved for Ad Exchange bids on one or more networks, such as the Google Display Network. */
+  excludeFromAdxRequests?: boolean | undefined;
+  /** Campaign ID of this event tag. This field or the advertiserId field is required on insertion. */
+  campaignId?: string | undefined;
   /** Advertiser ID of this event tag. This field or the campaignId field is required on insertion. */
   advertiserId?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#eventTag". */
   kind?: string | undefined;
-  /** Status of this event tag. Must be ENABLED for this event tag to fire. This is a required field. */
-  status?: EventTagStatusEnum | (string & {}) | undefined;
-  /** Subaccount ID of this event tag. This is a read-only field that can be left blank. */
-  subaccountId?: string | undefined;
-  /** Whether to remove this event tag from ads that are trafficked through Display & Video 360 to Ad Exchange. This may be useful if the event tag uses a pixel that is unapproved for Ad Exchange bids on one or more networks, such as the Google Display Network. */
-  excludeFromAdxRequests?: boolean | undefined;
-  /** Whether this tag is SSL-compliant or not. This is a read-only field. */
-  sslCompliant?: boolean | undefined;
-  /** Dimension value for the ID of the campaign. This is a read-only, auto-generated field. */
-  campaignIdDimensionValue?: DimensionValue | undefined;
-  /** Filter list of site IDs associated with this event tag. The siteFilterType determines whether this is a allowlist or blocklist filter. */
-  siteIds?: StringList | undefined;
-  /** Whether this event tag should be automatically enabled for all of the advertiser's campaigns and ads. */
-  enabledByDefault?: boolean | undefined;
-  /** Site filter type for this event tag. If no type is specified then the event tag will be applied to all sites. */
-  siteFilterType?: EventTagSiteFilterTypeEnum | (string & {}) | undefined;
-  /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
-  advertiserIdDimensionValue?: DimensionValue | undefined;
   /** Event tag type. Can be used to specify whether to use a third-party pixel, a third-party JavaScript URL, or a third-party click-through URL for either impression or click tracking. This is a required field. */
   type?: EventTagTypeEnum | (string & {}) | undefined;
+  /** Status of this event tag. Must be ENABLED for this event tag to fire. This is a required field. */
+  status?: EventTagStatusEnum | (string & {}) | undefined;
+  /** Dimension value for the ID of the campaign. This is a read-only, auto-generated field. */
+  campaignIdDimensionValue?: DimensionValue | undefined;
+  /** Site filter type for this event tag. If no type is specified then the event tag will be applied to all sites. */
+  siteFilterType?: EventTagSiteFilterTypeEnum | (string & {}) | undefined;
   /** Account ID of this event tag. This is a read-only field that can be left blank. */
   accountId?: string | undefined;
-  /** Campaign ID of this event tag. This field or the advertiserId field is required on insertion. */
-  campaignId?: string | undefined;
+  /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
+  advertiserIdDimensionValue?: DimensionValue | undefined;
+  /** Whether this tag is SSL-compliant or not. This is a read-only field. */
+  sslCompliant?: boolean | undefined;
+  /** Name of this event tag. This is a required field and must be less than 256 characters long. */
+  name?: string | undefined;
+  /** Subaccount ID of this event tag. This is a read-only field that can be left blank. */
+  subaccountId?: string | undefined;
   /** Payload URL for this event tag. The URL on a click-through event tag should have a landing page URL appended to the end of it. This field is required on insertion. */
   url?: string | undefined;
+  /** Number of times the landing page URL should be URL-escaped before being appended to the click-through event tag URL. Only applies to click-through event tags as specified by the event tag type. */
+  urlEscapeLevels?: number | undefined;
   /** ID of this event tag. This is a read-only, auto-generated field. */
   id?: string | undefined;
 }
 export interface GetFilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the report file. */
   fileId: string;
   /** The ID of the report. */
   reportId: string;
 }
+export type FileStatusEnum = "PROCESSING" | "REPORT_AVAILABLE" | "FAILED" | "CANCELLED" | "QUEUED";
 export interface FileUrls {
-  /** The URL for downloading the report data through a browser. */
-  browserUrl?: string | undefined;
   /** The URL for downloading the report data through the API. */
   apiUrl?: string | undefined;
+  /** The URL for downloading the report data through a browser. */
+  browserUrl?: string | undefined;
 }
-export type FileFormatEnum = "CSV" | "EXCEL";
-export type FileStatusEnum = "PROCESSING" | "REPORT_AVAILABLE" | "FAILED" | "CANCELLED" | "QUEUED";
 export type DateRangeRelativeDateRangeEnum =
   | "TODAY"
   | "YESTERDAY"
@@ -3130,53 +3247,102 @@ export type DateRangeRelativeDateRangeEnum =
   | "LAST_60_DAYS";
 /** Represents a date range. */
 export interface DateRange {
-  endDate?: string | undefined;
   /** The kind of resource this is, in this case dfareporting#dateRange. */
   kind?: string | undefined;
   /** The date range relative to the date of when the report is run. */
   relativeDateRange?: DateRangeRelativeDateRangeEnum | (string & {}) | undefined;
   startDate?: string | undefined;
+  endDate?: string | undefined;
 }
+export type FileFormatEnum = "CSV" | "EXCEL";
 /** Represents a File resource. A file contains the metadata for a report run. It shows the status of the run and holds the URLs to the generated report data if the run is finished and the status is "REPORT_AVAILABLE". */
 export interface File {
-  /** The timestamp in milliseconds since epoch when this file was last modified. */
-  lastModifiedTime?: string | undefined;
-  /** The filename of the file. */
-  fileName?: string | undefined;
+  /** The status of the report file. */
+  status?: FileStatusEnum | undefined;
+  /** The unique ID of this report file. */
+  id?: string | undefined;
   /** The URLs where the completed report file can be downloaded. */
   urls?: FileUrls | undefined;
-  /** The ID of the report this file was generated from. */
-  reportId?: string | undefined;
   /** Etag of this resource. */
   etag?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#file". */
   kind?: string | undefined;
-  /** The output format of the report. Only available once the file is available. */
-  format?: FileFormatEnum | undefined;
-  /** The status of the report file. */
-  status?: FileStatusEnum | undefined;
   /** The date range for which the file has report data. The date range will always be the absolute date range for which the report is run. */
   dateRange?: DateRange | undefined;
-  /** The unique ID of this report file. */
-  id?: string | undefined;
+  /** The ID of the report this file was generated from. */
+  reportId?: string | undefined;
+  /** The filename of the file. */
+  fileName?: string | undefined;
+  /** The timestamp in milliseconds since epoch when this file was last modified. */
+  lastModifiedTime?: string | undefined;
+  /** The output format of the report. Only available once the file is available. */
+  format?: FileFormatEnum | undefined;
 }
 export interface GetFloodlightActivitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Floodlight activity ID. */
   id: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
-export type FloodlightActivityTagFormatEnum = "HTML" | "XHTML";
 /** Dynamic Tag */
 export interface FloodlightActivityDynamicTag {
+  /** Name of this tag. */
+  name?: string | undefined;
   /** ID of this dynamic tag. This is a read-only, auto-generated field. */
   id?: string | undefined;
   /** Tag code. */
   tag?: string | undefined;
-  /** Name of this tag. */
-  name?: string | undefined;
 }
+/** Publisher Dynamic Tag */
+export interface FloodlightActivityPublisherDynamicTag {
+  /** Dimension value for the ID of the site. This is a read-only, auto-generated field. */
+  siteIdDimensionValue?: DimensionValue | undefined;
+  /** Whether this tag is applicable only for click-throughs. */
+  clickThrough?: boolean | undefined;
+  /** Directory site ID of this dynamic tag. This is a write-only field that can be used as an alternative to the siteId field. When this resource is retrieved, only the siteId field will be populated. */
+  directorySiteId?: string | undefined;
+  /** Whether this tag is applicable only for view-throughs. */
+  viewThrough?: boolean | undefined;
+  /** Dynamic floodlight tag. */
+  dynamicTag?: FloodlightActivityDynamicTag | undefined;
+  /** Site ID of this dynamic tag. */
+  siteId?: string | undefined;
+}
+export type FloodlightActivityPublisherDynamicTagList =
+  Array<FloodlightActivityPublisherDynamicTag>;
+export type FloodlightActivityCacheBustingTypeEnum =
+  | "JAVASCRIPT"
+  | "ACTIVE_SERVER_PAGE"
+  | "JSP"
+  | "PHP"
+  | "COLD_FUSION";
+export type FloodlightActivityTagFormatEnum = "HTML" | "XHTML";
+export type FloodlightActivityStatusEnum =
+  | "ACTIVE"
+  | "ARCHIVED_AND_DISABLED"
+  | "ARCHIVED"
+  | "DISABLED_POLICY";
 export type FloodlightActivityDynamicTagList = Array<FloodlightActivityDynamicTag>;
+export type FloodlightActivityConversionCategoryEnum =
+  | "CONVERSION_CATEGORY_DEFAULT"
+  | "CONVERSION_CATEGORY_PURCHASE"
+  | "CONVERSION_CATEGORY_SIGNUP"
+  | "CONVERSION_CATEGORY_PAGE_VIEW"
+  | "CONVERSION_CATEGORY_DOWNLOAD"
+  | "CONVERSION_CATEGORY_ADD_TO_CART"
+  | "CONVERSION_CATEGORY_BEGIN_CHECKOUT"
+  | "CONVERSION_CATEGORY_SUBSCRIBE_PAID"
+  | "CONVERSION_CATEGORY_SUBMIT_LEAD_FORM"
+  | "CONVERSION_CATEGORY_BOOK_APPOINTMENT"
+  | "CONVERSION_CATEGORY_REQUEST_QUOTE"
+  | "CONVERSION_CATEGORY_GET_DIRECTIONS"
+  | "CONVERSION_CATEGORY_OUTBOUND_CLICK"
+  | "CONVERSION_CATEGORY_CONTACT"
+  | "CONVERSION_CATEGORY_QUALIFIED_LEAD"
+  | "CONVERSION_CATEGORY_CONVERTED_LEAD"
+  | "CONVERSION_CATEGORY_IN_APP_AD_REVENUE";
 export type FloodlightActivityUserDefinedVariableTypesItemEnum =
   | "U1"
   | "U2"
@@ -3281,174 +3447,129 @@ export type FloodlightActivityUserDefinedVariableTypesItemEnum =
 export type FloodlightActivityUserDefinedVariableTypesItemEnumList = Array<
   FloodlightActivityUserDefinedVariableTypesItemEnum | (string & {})
 >;
-/** Publisher Dynamic Tag */
-export interface FloodlightActivityPublisherDynamicTag {
-  /** Whether this tag is applicable only for view-throughs. */
-  viewThrough?: boolean | undefined;
-  /** Dimension value for the ID of the site. This is a read-only, auto-generated field. */
-  siteIdDimensionValue?: DimensionValue | undefined;
-  /** Directory site ID of this dynamic tag. This is a write-only field that can be used as an alternative to the siteId field. When this resource is retrieved, only the siteId field will be populated. */
-  directorySiteId?: string | undefined;
-  /** Whether this tag is applicable only for click-throughs. */
-  clickThrough?: boolean | undefined;
-  /** Site ID of this dynamic tag. */
-  siteId?: string | undefined;
-  /** Dynamic floodlight tag. */
-  dynamicTag?: FloodlightActivityDynamicTag | undefined;
-}
-export type FloodlightActivityPublisherDynamicTagList =
-  Array<FloodlightActivityPublisherDynamicTag>;
-export type FloodlightActivityCacheBustingTypeEnum =
-  | "JAVASCRIPT"
-  | "ACTIVE_SERVER_PAGE"
-  | "JSP"
-  | "PHP"
-  | "COLD_FUSION";
-export type FloodlightActivityFloodlightTagTypeEnum = "IFRAME" | "IMAGE" | "GLOBAL_SITE_TAG";
-export type FloodlightActivityConversionCategoryEnum =
-  | "CONVERSION_CATEGORY_DEFAULT"
-  | "CONVERSION_CATEGORY_PURCHASE"
-  | "CONVERSION_CATEGORY_SIGNUP"
-  | "CONVERSION_CATEGORY_PAGE_VIEW"
-  | "CONVERSION_CATEGORY_DOWNLOAD"
-  | "CONVERSION_CATEGORY_ADD_TO_CART"
-  | "CONVERSION_CATEGORY_BEGIN_CHECKOUT"
-  | "CONVERSION_CATEGORY_SUBSCRIBE_PAID"
-  | "CONVERSION_CATEGORY_SUBMIT_LEAD_FORM"
-  | "CONVERSION_CATEGORY_BOOK_APPOINTMENT"
-  | "CONVERSION_CATEGORY_REQUEST_QUOTE"
-  | "CONVERSION_CATEGORY_GET_DIRECTIONS"
-  | "CONVERSION_CATEGORY_OUTBOUND_CLICK"
-  | "CONVERSION_CATEGORY_CONTACT"
-  | "CONVERSION_CATEGORY_QUALIFIED_LEAD"
-  | "CONVERSION_CATEGORY_CONVERTED_LEAD"
-  | "CONVERSION_CATEGORY_IN_APP_AD_REVENUE";
 export type FloodlightActivityFloodlightActivityGroupTypeEnum = "COUNTER" | "SALE";
-export type FloodlightActivityStatusEnum =
-  | "ACTIVE"
-  | "ARCHIVED_AND_DISABLED"
-  | "ARCHIVED"
-  | "DISABLED_POLICY";
 export type FloodlightActivityCountingMethodEnum =
   | "STANDARD_COUNTING"
   | "UNIQUE_COUNTING"
   | "SESSION_COUNTING"
   | "TRANSACTIONS_COUNTING"
   | "ITEMS_SOLD_COUNTING";
+export type FloodlightActivityFloodlightTagTypeEnum = "IFRAME" | "IMAGE" | "GLOBAL_SITE_TAG";
 /** Contains properties of a Floodlight activity. */
 export interface FloodlightActivity {
-  /** Name of this floodlight activity. This is a required field. Must be less than 129 characters long and cannot contain quotes. */
-  name?: string | undefined;
-  /** Tag format type for the floodlight activity. If left blank, the tag format will default to HTML. */
-  tagFormat?: FloodlightActivityTagFormatEnum | (string & {}) | undefined;
-  /** Dynamic floodlight tags. */
-  defaultTags?: FloodlightActivityDynamicTagList | undefined;
-  /** Whether this floodlight activity must be SSL-compliant. */
-  sslRequired?: boolean | undefined;
-  /** Subaccount ID of this floodlight activity. This is a read-only field that can be left blank. */
-  subaccountId?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#floodlightActivity". */
-  kind?: string | undefined;
-  /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
-  advertiserIdDimensionValue?: DimensionValue | undefined;
+  /** Dimension value for the ID of this floodlight activity. This is a read-only, auto-generated field. */
+  idDimensionValue?: DimensionValue | undefined;
+  /** Name of the associated floodlight activity group. This is a read-only field. */
+  floodlightActivityGroupName?: string | undefined;
+  /** General notes or implementation instructions for the tag. */
+  notes?: string | undefined;
   /** Floodlight configuration ID of this floodlight activity. If this field is left blank, the value will be copied over either from the activity group's floodlight configuration or from the existing activity's floodlight configuration. */
   floodlightConfigurationId?: string | undefined;
+  /** Publisher dynamic floodlight tags. */
+  publisherTags?: FloodlightActivityPublisherDynamicTagList | undefined;
+  /** Code type used for cache busting in the generated tag. Applicable only when floodlightActivityGroupType is COUNTER and countingMethod is STANDARD_COUNTING or UNIQUE_COUNTING. */
+  cacheBustingType?: FloodlightActivityCacheBustingTypeEnum | (string & {}) | undefined;
+  /** Account ID of this floodlight activity. This is a read-only field that can be left blank. */
+  accountId?: string | undefined;
+  /** Tag format type for the floodlight activity. If left blank, the tag format will default to HTML. */
+  tagFormat?: FloodlightActivityTagFormatEnum | (string & {}) | undefined;
+  /** Subaccount ID of this floodlight activity. This is a read-only field that can be left blank. */
+  subaccountId?: string | undefined;
+  /** The status of the activity. This can only be set to ACTIVE or ARCHIVED_AND_DISABLED. The ARCHIVED status is no longer supported and cannot be set for Floodlight activities. The DISABLED_POLICY status indicates that a Floodlight activity is violating Google policy. Contact your account manager for more information. */
+  status?: FloodlightActivityStatusEnum | (string & {}) | undefined;
   /** Value of the cat= parameter in the floodlight tag, which the ad servers use to identify the activity. This is optional: if empty, a new tag string will be generated for you. This string must be 1 to 8 characters long, with valid characters being a-z0-9[ _ ]. This tag string must also be unique among activities of the same activity group. This field is read-only after insertion. */
   tagString?: string | undefined;
   /** Tag string of the associated floodlight activity group. This is a read-only field. */
   floodlightActivityGroupTagString?: string | undefined;
-  /** List of the user-defined variables used by this conversion tag. These map to the "u[1-100]=" in the tags. Each of these can have a user defined type. Acceptable values are U1 to U100, inclusive. */
-  userDefinedVariableTypes?: FloodlightActivityUserDefinedVariableTypesItemEnumList | undefined;
-  /** Publisher dynamic floodlight tags. */
-  publisherTags?: FloodlightActivityPublisherDynamicTagList | undefined;
   /** ID of this floodlight activity. This is a read-only, auto-generated field. */
   id?: string | undefined;
-  /** Code type used for cache busting in the generated tag. Applicable only when floodlightActivityGroupType is COUNTER and countingMethod is STANDARD_COUNTING or UNIQUE_COUNTING. */
-  cacheBustingType?: FloodlightActivityCacheBustingTypeEnum | (string & {}) | undefined;
-  /** Dimension value for the ID of the floodlight configuration. This is a read-only, auto-generated field. */
-  floodlightConfigurationIdDimensionValue?: DimensionValue | undefined;
-  /** Advertiser ID of this floodlight activity. If this field is left blank, the value will be copied over either from the activity group's advertiser or the existing activity's advertiser. */
-  advertiserId?: string | undefined;
-  /** URL where this tag will be deployed. If specified, must be less than 256 characters long. */
-  expectedUrl?: string | undefined;
+  /** Dynamic floodlight tags. */
+  defaultTags?: FloodlightActivityDynamicTagList | undefined;
+  /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
+  advertiserIdDimensionValue?: DimensionValue | undefined;
   /** Whether the floodlight activity is SSL-compliant. This is a read-only field, its value detected by the system from the floodlight tags. */
   sslCompliant?: boolean | undefined;
-  /** The type of Floodlight tag this activity will generate. This is a required field. */
-  floodlightTagType?: FloodlightActivityFloodlightTagTypeEnum | (string & {}) | undefined;
-  /** Whether this tag should use SSL. */
-  secure?: boolean | undefined;
-  /** Name of the associated floodlight activity group. This is a read-only field. */
-  floodlightActivityGroupName?: string | undefined;
+  /** Whether this floodlight activity must be SSL-compliant. */
+  sslRequired?: boolean | undefined;
+  /** Advertiser ID of this floodlight activity. If this field is left blank, the value will be copied over either from the activity group's advertiser or the existing activity's advertiser. */
+  advertiserId?: string | undefined;
+  /** Name of this floodlight activity. This is a required field. Must be less than 129 characters long and cannot contain quotes. */
+  name?: string | undefined;
+  /** URL where this tag will be deployed. If specified, must be less than 256 characters long. */
+  expectedUrl?: string | undefined;
   /** Whether the activity is enabled for attribution. */
   attributionEnabled?: boolean | undefined;
-  /** General notes or implementation instructions for the tag. */
-  notes?: string | undefined;
   /** Required. The conversion category of the activity. */
   conversionCategory?: FloodlightActivityConversionCategoryEnum | (string & {}) | undefined;
-  /** Dimension value for the ID of this floodlight activity. This is a read-only, auto-generated field. */
-  idDimensionValue?: DimensionValue | undefined;
-  /** Floodlight activity group ID of this floodlight activity. This is a required field. */
-  floodlightActivityGroupId?: string | undefined;
+  /** List of the user-defined variables used by this conversion tag. These map to the "u[1-100]=" in the tags. Each of these can have a user defined type. Acceptable values are U1 to U100, inclusive. */
+  userDefinedVariableTypes?: FloodlightActivityUserDefinedVariableTypesItemEnumList | undefined;
   /** Type of the associated floodlight activity group. This is a read-only field. */
   floodlightActivityGroupType?:
     | FloodlightActivityFloodlightActivityGroupTypeEnum
     | (string & {})
     | undefined;
-  /** Account ID of this floodlight activity. This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
-  /** The status of the activity. This can only be set to ACTIVE or ARCHIVED_AND_DISABLED. The ARCHIVED status is no longer supported and cannot be set for Floodlight activities. The DISABLED_POLICY status indicates that a Floodlight activity is violating Google policy. Contact your account manager for more information. */
-  status?: FloodlightActivityStatusEnum | (string & {}) | undefined;
+  /** Whether this tag should use SSL. */
+  secure?: boolean | undefined;
+  /** Dimension value for the ID of the floodlight configuration. This is a read-only, auto-generated field. */
+  floodlightConfigurationIdDimensionValue?: DimensionValue | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#floodlightActivity". */
+  kind?: string | undefined;
   /** Counting method for conversions for this floodlight activity. This is a required field. */
   countingMethod?: FloodlightActivityCountingMethodEnum | (string & {}) | undefined;
+  /** Floodlight activity group ID of this floodlight activity. This is a required field. */
+  floodlightActivityGroupId?: string | undefined;
+  /** The type of Floodlight tag this activity will generate. This is a required field. */
+  floodlightTagType?: FloodlightActivityFloodlightTagTypeEnum | (string & {}) | undefined;
 }
 export interface GetFloodlightActivityGroupsRequest {
-  /** Floodlight activity Group ID. */
-  id: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
+  /** Floodlight activity Group ID. */
+  id: string;
 }
 export type FloodlightActivityGroupTypeEnum = "COUNTER" | "SALE";
 /** Contains properties of a Floodlight activity group. */
 export interface FloodlightActivityGroup {
-  /** Advertiser ID of this floodlight activity group. If this field is left blank, the value will be copied over either from the floodlight configuration's advertiser or from the existing activity group's advertiser. */
-  advertiserId?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#floodlightActivityGroup". */
-  kind?: string | undefined;
-  /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
-  advertiserIdDimensionValue?: DimensionValue | undefined;
-  /** Account ID of this floodlight activity group. This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
-  /** Dimension value for the ID of the floodlight configuration. This is a read-only, auto-generated field. */
-  floodlightConfigurationIdDimensionValue?: DimensionValue | undefined;
-  /** Type of the floodlight activity group. This is a required field that is read-only after insertion. */
-  type?: FloodlightActivityGroupTypeEnum | (string & {}) | undefined;
-  /** Subaccount ID of this floodlight activity group. This is a read-only field that can be left blank. */
-  subaccountId?: string | undefined;
   /** Floodlight configuration ID of this floodlight activity group. This is a required field. */
   floodlightConfigurationId?: string | undefined;
-  /** Name of this floodlight activity group. This is a required field. Must be less than 65 characters long and cannot contain quotes. */
-  name?: string | undefined;
-  /** ID of this floodlight activity group. This is a read-only, auto-generated field. */
-  id?: string | undefined;
   /** Dimension value for the ID of this floodlight activity group. This is a read-only, auto-generated field. */
   idDimensionValue?: DimensionValue | undefined;
+  /** Type of the floodlight activity group. This is a required field that is read-only after insertion. */
+  type?: FloodlightActivityGroupTypeEnum | (string & {}) | undefined;
+  /** ID of this floodlight activity group. This is a read-only, auto-generated field. */
+  id?: string | undefined;
+  /** Dimension value for the ID of the floodlight configuration. This is a read-only, auto-generated field. */
+  floodlightConfigurationIdDimensionValue?: DimensionValue | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#floodlightActivityGroup". */
+  kind?: string | undefined;
   /** Value of the type= parameter in the floodlight tag, which the ad servers use to identify the activity group that the activity belongs to. This is optional: if empty, a new tag string will be generated for you. This string must be 1 to 8 characters long, with valid characters being a-z0-9[ _ ]. This tag string must also be unique among activity groups of the same floodlight configuration. This field is read-only after insertion. */
   tagString?: string | undefined;
+  /** Name of this floodlight activity group. This is a required field. Must be less than 65 characters long and cannot contain quotes. */
+  name?: string | undefined;
+  /** Advertiser ID of this floodlight activity group. If this field is left blank, the value will be copied over either from the floodlight configuration's advertiser or from the existing activity group's advertiser. */
+  advertiserId?: string | undefined;
+  /** Subaccount ID of this floodlight activity group. This is a read-only field that can be left blank. */
+  subaccountId?: string | undefined;
+  /** Account ID of this floodlight activity group. This is a read-only field that can be left blank. */
+  accountId?: string | undefined;
+  /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
+  advertiserIdDimensionValue?: DimensionValue | undefined;
 }
 export interface GetFloodlightConfigurationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Floodlight configuration ID. */
   id: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
-/** Third Party Authentication Token */
-export interface ThirdPartyAuthenticationToken {
-  /** Name of the third-party authentication token. */
-  name?: string | undefined;
-  /** Value of the third-party authentication token. This is a read-only, auto-generated field. */
-  value?: string | Redacted.Redacted<string> | undefined;
-}
-export type ThirdPartyAuthenticationTokenList = Array<ThirdPartyAuthenticationToken>;
+export type FloodlightConfigurationFirstDayOfWeekEnum = "SUNDAY" | "MONDAY";
+export type FloodlightConfigurationNaturalSearchConversionAttributionOptionEnum =
+  | "EXCLUDE_NATURAL_SEARCH_CONVERSION_ATTRIBUTION"
+  | "INCLUDE_NATURAL_SEARCH_CONVERSION_ATTRIBUTION"
+  | "INCLUDE_NATURAL_SEARCH_TIERED_CONVERSION_ATTRIBUTION";
 export type UserDefinedVariableConfigurationVariableTypeEnum =
   | "U1"
   | "U2"
@@ -3563,36 +3684,39 @@ export interface UserDefinedVariableConfiguration {
 export type UserDefinedVariableConfigurationList = Array<UserDefinedVariableConfiguration>;
 /** Omniture Integration Settings. */
 export interface OmnitureSettings {
-  /** Whether Omniture integration is enabled. This property can be enabled only when the "Advanced Ad Serving" account setting is enabled. */
-  omnitureIntegrationEnabled?: boolean | undefined;
   /** Whether placement cost data will be sent to Omniture. This property can be enabled only if omnitureIntegrationEnabled is true. */
   omnitureCostDataEnabled?: boolean | undefined;
+  /** Whether Omniture integration is enabled. This property can be enabled only when the "Advanced Ad Serving" account setting is enabled. */
+  omnitureIntegrationEnabled?: boolean | undefined;
 }
+/** Third Party Authentication Token */
+export interface ThirdPartyAuthenticationToken {
+  /** Value of the third-party authentication token. This is a read-only, auto-generated field. */
+  value?: Redacted.Redacted<string> | undefined;
+  /** Name of the third-party authentication token. */
+  name?: string | undefined;
+}
+export type ThirdPartyAuthenticationTokenList = Array<ThirdPartyAuthenticationToken>;
 /** The attributes, like playtime and percent onscreen, that define the Custom Viewability Metric. */
 export interface CustomViewabilityMetricConfiguration {
-  /** The time in milliseconds the video must play for the Custom Viewability Metric to count an impression. If both this and timePercent are specified, the earlier of the two will be used. */
-  timeMillis?: number | undefined;
-  /** Whether the video must be audible to count an impression. */
-  audible?: boolean | undefined;
-  /** The percentage of video that must play for the Custom Viewability Metric to count an impression. If both this and timeMillis are specified, the earlier of the two will be used. */
-  timePercent?: number | undefined;
   /** The percentage of video that must be on screen for the Custom Viewability Metric to count an impression. */
   viewabilityPercent?: number | undefined;
+  /** The percentage of video that must play for the Custom Viewability Metric to count an impression. If both this and timeMillis are specified, the earlier of the two will be used. */
+  timePercent?: number | undefined;
+  /** Whether the video must be audible to count an impression. */
+  audible?: boolean | undefined;
+  /** The time in milliseconds the video must play for the Custom Viewability Metric to count an impression. If both this and timePercent are specified, the earlier of the two will be used. */
+  timeMillis?: number | undefined;
 }
 /** Custom Viewability Metric */
 export interface CustomViewabilityMetric {
   /** Configuration of the custom viewability metric. */
   configuration?: CustomViewabilityMetricConfiguration | undefined;
-  /** Name of the custom viewability metric. */
-  name?: string | undefined;
   /** ID of the custom viewability metric. */
   id?: string | undefined;
+  /** Name of the custom viewability metric. */
+  name?: string | undefined;
 }
-export type FloodlightConfigurationNaturalSearchConversionAttributionOptionEnum =
-  | "EXCLUDE_NATURAL_SEARCH_CONVERSION_ATTRIBUTION"
-  | "INCLUDE_NATURAL_SEARCH_CONVERSION_ATTRIBUTION"
-  | "INCLUDE_NATURAL_SEARCH_TIERED_CONVERSION_ATTRIBUTION";
-export type FloodlightConfigurationFirstDayOfWeekEnum = "SUNDAY" | "MONDAY";
 /** Dynamic and Image Tag Settings. */
 export interface TagSettings {
   /** Whether dynamic floodlight tags are enabled. */
@@ -3602,94 +3726,85 @@ export interface TagSettings {
 }
 /** Contains properties of a Floodlight configuration. */
 export interface FloodlightConfiguration {
-  /** List of third-party authentication tokens enabled for this configuration. */
-  thirdPartyAuthenticationTokens?: ThirdPartyAuthenticationTokenList | undefined;
-  /** List of user defined variables enabled for this configuration. */
-  userDefinedVariableConfigurations?: UserDefinedVariableConfigurationList | undefined;
-  /** Whether in-app attribution tracking is enabled. */
-  inAppAttributionTrackingEnabled?: boolean | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#floodlightConfiguration". */
-  kind?: string | undefined;
-  /** Settings for Campaign Manager Omniture integration. */
-  omnitureSettings?: OmnitureSettings | undefined;
-  /** Whether the exposure-to-conversion report is enabled. This report shows detailed pathway information on up to 10 of the most recent ad exposures seen by a user before converting. */
-  exposureToConversionEnabled?: boolean | undefined;
-  /** Custom Viewability metric for the floodlight configuration. */
-  customViewabilityMetric?: CustomViewabilityMetric | undefined;
+  /** ID of this floodlight configuration. This is a read-only, auto-generated field. */
+  id?: string | undefined;
+  firstDayOfWeek?: FloodlightConfigurationFirstDayOfWeekEnum | (string & {}) | undefined;
   /** Types of attribution options for natural search conversions. */
   naturalSearchConversionAttributionOption?:
     | FloodlightConfigurationNaturalSearchConversionAttributionOptionEnum
     | (string & {})
     | undefined;
-  /** Advertiser ID of the parent advertiser of this floodlight configuration. */
-  advertiserId?: string | undefined;
-  /** Whether advertiser data is shared with Google Analytics. */
-  analyticsDataSharingEnabled?: boolean | undefined;
-  /** Dimension value for the ID of this floodlight configuration. This is a read-only, auto-generated field. */
-  idDimensionValue?: DimensionValue | undefined;
   /** Account ID of this floodlight configuration. This is a read-only field that can be left blank. */
   accountId?: string | undefined;
+  /** Whether in-app attribution tracking is enabled. */
+  inAppAttributionTrackingEnabled?: boolean | undefined;
   /** Subaccount ID of this floodlight configuration. This is a read-only field that can be left blank. */
   subaccountId?: string | undefined;
-  /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
-  advertiserIdDimensionValue?: DimensionValue | undefined;
-  firstDayOfWeek?: FloodlightConfigurationFirstDayOfWeekEnum | (string & {}) | undefined;
-  /** ID of this floodlight configuration. This is a read-only, auto-generated field. */
-  id?: string | undefined;
-  /** Configuration settings for dynamic and image floodlight tags. */
-  tagSettings?: TagSettings | undefined;
+  /** List of user defined variables enabled for this configuration. */
+  userDefinedVariableConfigurations?: UserDefinedVariableConfigurationList | undefined;
+  /** Whether advertiser data is shared with Google Analytics. */
+  analyticsDataSharingEnabled?: boolean | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#floodlightConfiguration". */
+  kind?: string | undefined;
+  /** Settings for Campaign Manager Omniture integration. */
+  omnitureSettings?: OmnitureSettings | undefined;
+  /** Dimension value for the ID of this floodlight configuration. This is a read-only, auto-generated field. */
+  idDimensionValue?: DimensionValue | undefined;
   /** Lookback window settings for this floodlight configuration. */
   lookbackConfiguration?: LookbackConfiguration | undefined;
+  /** List of third-party authentication tokens enabled for this configuration. */
+  thirdPartyAuthenticationTokens?: ThirdPartyAuthenticationTokenList | undefined;
+  /** Whether the exposure-to-conversion report is enabled. This report shows detailed pathway information on up to 10 of the most recent ad exposures seen by a user before converting. */
+  exposureToConversionEnabled?: boolean | undefined;
+  /** Custom Viewability metric for the floodlight configuration. */
+  customViewabilityMetric?: CustomViewabilityMetric | undefined;
+  /** Configuration settings for dynamic and image floodlight tags. */
+  tagSettings?: TagSettings | undefined;
+  /** Advertiser ID of the parent advertiser of this floodlight configuration. */
+  advertiserId?: string | undefined;
+  /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
+  advertiserIdDimensionValue?: DimensionValue | undefined;
 }
 export interface GetMobileAppsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Mobile app ID. */
   id: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface GetMobileCarriersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Mobile carrier ID. */
   id: string;
 }
 export interface GetOperatingSystemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Operating system DART ID. */
   dartId: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface GetOperatingSystemVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Operating system version ID. */
   id: string;
 }
 export interface GetPlacementGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Placement group ID. */
   id: string;
 }
-export type PlacementGroupPlacementGroupTypeEnum = "PLACEMENT_PACKAGE" | "PLACEMENT_ROADBLOCK";
-export type PlacementGroupActiveStatusEnum =
-  | "PLACEMENT_STATUS_UNKNOWN"
-  | "PLACEMENT_STATUS_ACTIVE"
-  | "PLACEMENT_STATUS_INACTIVE"
-  | "PLACEMENT_STATUS_ARCHIVED"
-  | "PLACEMENT_STATUS_PERMANENTLY_ARCHIVED";
-/** Pricing Period */
-export interface PricingSchedulePricingPeriod {
-  startDate?: string | undefined;
-  /** Comments for this pricing period. */
-  pricingComment?: string | undefined;
-  endDate?: string | undefined;
-  /** Rate or cost of this pricing period in nanos (i.e., multiplied by 1000000000). Acceptable values are 0 to 1000000000000000000, inclusive. */
-  rateOrCostNanos?: string | undefined;
-  /** Units of this pricing period. Acceptable values are 0 to 10000000000, inclusive. */
-  units?: string | undefined;
-}
-export type PricingSchedulePricingPeriodList = Array<PricingSchedulePricingPeriod>;
 export type PricingSchedulePricingTypeEnum =
   | "PRICING_TYPE_CPM"
   | "PRICING_TYPE_CPC"
@@ -3697,110 +3812,115 @@ export type PricingSchedulePricingTypeEnum =
   | "PRICING_TYPE_FLAT_RATE_IMPRESSIONS"
   | "PRICING_TYPE_FLAT_RATE_CLICKS"
   | "PRICING_TYPE_CPM_ACTIVEVIEW";
+/** Pricing Period */
+export interface PricingSchedulePricingPeriod {
+  /** Units of this pricing period. Acceptable values are 0 to 10000000000, inclusive. */
+  units?: string | undefined;
+  startDate?: string | undefined;
+  /** Rate or cost of this pricing period in nanos (i.e., multiplied by 1000000000). Acceptable values are 0 to 1000000000000000000, inclusive. */
+  rateOrCostNanos?: string | undefined;
+  /** Comments for this pricing period. */
+  pricingComment?: string | undefined;
+  endDate?: string | undefined;
+}
+export type PricingSchedulePricingPeriodList = Array<PricingSchedulePricingPeriod>;
 export type PricingScheduleCapCostOptionEnum =
   | "CAP_COST_NONE"
   | "CAP_COST_MONTHLY"
   | "CAP_COST_CUMULATIVE";
 /** Pricing Schedule */
 export interface PricingSchedule {
-  /** Pricing periods for this placement. */
-  pricingPeriods?: PricingSchedulePricingPeriodList | undefined;
-  startDate?: string | undefined;
   testingStartDate?: string | undefined;
-  /** Placement pricing type. This field is required on insertion. */
-  pricingType?: PricingSchedulePricingTypeEnum | (string & {}) | undefined;
-  /** Placement cap cost option. */
-  capCostOption?: PricingScheduleCapCostOptionEnum | (string & {}) | undefined;
-  /** Floodlight activity ID associated with this placement. This field should be set when placement pricing type is set to PRICING_TYPE_CPA. */
-  floodlightActivityId?: string | undefined;
+  startDate?: string | undefined;
   /** Whether this placement is flighted. If true, pricing periods will be computed automatically. */
   flighted?: boolean | undefined;
   endDate?: string | undefined;
+  /** Placement pricing type. This field is required on insertion. */
+  pricingType?: PricingSchedulePricingTypeEnum | (string & {}) | undefined;
+  /** Floodlight activity ID associated with this placement. This field should be set when placement pricing type is set to PRICING_TYPE_CPA. */
+  floodlightActivityId?: string | undefined;
+  /** Pricing periods for this placement. */
+  pricingPeriods?: PricingSchedulePricingPeriodList | undefined;
+  /** Placement cap cost option. */
+  capCostOption?: PricingScheduleCapCostOptionEnum | (string & {}) | undefined;
 }
+export type PlacementGroupActiveStatusEnum =
+  | "PLACEMENT_STATUS_UNKNOWN"
+  | "PLACEMENT_STATUS_ACTIVE"
+  | "PLACEMENT_STATUS_INACTIVE"
+  | "PLACEMENT_STATUS_ARCHIVED"
+  | "PLACEMENT_STATUS_PERMANENTLY_ARCHIVED";
+export type PlacementGroupPlacementGroupTypeEnum = "PLACEMENT_PACKAGE" | "PLACEMENT_ROADBLOCK";
 /** Contains properties of a package or roadblock. */
 export interface PlacementGroup {
-  /** Comments for this placement group. */
-  comment?: string | undefined;
-  /** Campaign ID of this placement group. This field is required on insertion. */
-  campaignId?: string | undefined;
-  /** Dimension value for the ID of the campaign. This is a read-only, auto-generated field. */
-  campaignIdDimensionValue?: DimensionValue | undefined;
-  /** Type of this placement group. A package is a simple group of placements that acts as a single pricing point for a group of tags. A roadblock is a group of placements that not only acts as a single pricing point, but also assumes that all the tags in it will be served at the same time. A roadblock requires one of its assigned placements to be marked as primary for reporting. This field is required on insertion. */
-  placementGroupType?: PlacementGroupPlacementGroupTypeEnum | (string & {}) | undefined;
-  /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
-  advertiserIdDimensionValue?: DimensionValue | undefined;
-  /** External ID for this placement. */
-  externalId?: string | undefined;
-  /** Directory site ID associated with this placement group. On insert, you must set either this field or the site_id field to specify the site associated with this placement group. This is a required field that is read-only after insertion. */
-  directorySiteId?: string | undefined;
-  /** Advertiser ID of this placement group. This is a required field on insertion. */
-  advertiserId?: string | undefined;
-  /** Dimension value for the ID of this placement group. This is a read-only, auto-generated field. */
-  idDimensionValue?: DimensionValue | undefined;
   /** Information about the creation of this placement group. This is a read-only field. */
   createInfo?: LastModifiedInfo | undefined;
-  /** ID of this placement group. This is a read-only, auto-generated field. */
-  id?: string | undefined;
-  /** Information about the most recent modification of this placement group. This is a read-only field. */
-  lastModifiedInfo?: LastModifiedInfo | undefined;
+  /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
+  advertiserIdDimensionValue?: DimensionValue | undefined;
+  /** Dimension value for the ID of this placement group. This is a read-only, auto-generated field. */
+  idDimensionValue?: DimensionValue | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#placementGroup". */
   kind?: string | undefined;
+  /** Directory site ID associated with this placement group. On insert, you must set either this field or the site_id field to specify the site associated with this placement group. This is a required field that is read-only after insertion. */
+  directorySiteId?: string | undefined;
+  /** Dimension value for the ID of the site. This is a read-only, auto-generated field. */
+  siteIdDimensionValue?: DimensionValue | undefined;
+  /** Campaign ID of this placement group. This field is required on insertion. */
+  campaignId?: string | undefined;
+  /** Dimension value for the ID of the primary placement. This is a read-only, auto-generated field. */
+  primaryPlacementIdDimensionValue?: DimensionValue | undefined;
+  /** Dimension value for the ID of the directory site. This is a read-only, auto-generated field. */
+  directorySiteIdDimensionValue?: DimensionValue | undefined;
+  /** Site ID associated with this placement group. On insert, you must set either this field or the directorySiteId field to specify the site associated with this placement group. This is a required field that is read-only after insertion. */
+  siteId?: string | undefined;
+  /** Advertiser ID of this placement group. This is a required field on insertion. */
+  advertiserId?: string | undefined;
+  /** Dimension value for the ID of the campaign. This is a read-only, auto-generated field. */
+  campaignIdDimensionValue?: DimensionValue | undefined;
+  /** Pricing schedule of this placement group. This field is required on insertion. */
+  pricingSchedule?: PricingSchedule | undefined;
+  /** ID of the content category assigned to this placement group. */
+  contentCategoryId?: string | undefined;
+  /** Information about the most recent modification of this placement group. This is a read-only field. */
+  lastModifiedInfo?: LastModifiedInfo | undefined;
+  /** ID of the placement strategy assigned to this placement group. */
+  placementStrategyId?: string | undefined;
+  /** Name of this placement group. This is a required field and must be less than 256 characters long. */
+  name?: string | undefined;
+  /** ID of the primary placement, used to calculate the media cost of a roadblock (placement group). Modifying this field will automatically modify the primary field on all affected roadblock child placements. */
+  primaryPlacementId?: string | undefined;
+  /** Comments for this placement group. */
+  comment?: string | undefined;
+  /** External ID for this placement. */
+  externalId?: string | undefined;
+  /** Subaccount ID of this placement group. This is a read-only field that can be left blank. */
+  subaccountId?: string | undefined;
   /** IDs of placements which are assigned to this placement group. This is a read-only, auto-generated field. */
   childPlacementIds?: StringList | undefined;
   /** Whether this placement group is active, inactive, archived or permanently archived. */
   activeStatus?: PlacementGroupActiveStatusEnum | (string & {}) | undefined;
-  /** ID of the primary placement, used to calculate the media cost of a roadblock (placement group). Modifying this field will automatically modify the primary field on all affected roadblock child placements. */
-  primaryPlacementId?: string | undefined;
-  /** ID of the content category assigned to this placement group. */
-  contentCategoryId?: string | undefined;
-  /** Dimension value for the ID of the directory site. This is a read-only, auto-generated field. */
-  directorySiteIdDimensionValue?: DimensionValue | undefined;
-  /** Name of this placement group. This is a required field and must be less than 256 characters long. */
-  name?: string | undefined;
-  /** ID of the placement strategy assigned to this placement group. */
-  placementStrategyId?: string | undefined;
-  /** Pricing schedule of this placement group. This field is required on insertion. */
-  pricingSchedule?: PricingSchedule | undefined;
+  /** ID of this placement group. This is a read-only, auto-generated field. */
+  id?: string | undefined;
   /** Account ID of this placement group. This is a read-only field that can be left blank. */
   accountId?: string | undefined;
-  /** Dimension value for the ID of the site. This is a read-only, auto-generated field. */
-  siteIdDimensionValue?: DimensionValue | undefined;
-  /** Site ID associated with this placement group. On insert, you must set either this field or the directorySiteId field to specify the site associated with this placement group. This is a required field that is read-only after insertion. */
-  siteId?: string | undefined;
-  /** Dimension value for the ID of the primary placement. This is a read-only, auto-generated field. */
-  primaryPlacementIdDimensionValue?: DimensionValue | undefined;
-  /** Subaccount ID of this placement group. This is a read-only field that can be left blank. */
-  subaccountId?: string | undefined;
+  /** Type of this placement group. A package is a simple group of placements that acts as a single pricing point for a group of tags. A roadblock is a group of placements that not only acts as a single pricing point, but also assumes that all the tags in it will be served at the same time. A roadblock requires one of its assigned placements to be marked as primary for reporting. This field is required on insertion. */
+  placementGroupType?: PlacementGroupPlacementGroupTypeEnum | (string & {}) | undefined;
 }
 export interface GetPlacementsRequest {
-  /** User profile ID associated with this request. */
-  profileId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Placement ID. */
   id: string;
+  /** User profile ID associated with this request. */
+  profileId: string;
 }
-export type PlacementCompatibilityEnum =
-  | "DISPLAY"
-  | "DISPLAY_INTERSTITIAL"
-  | "APP"
-  | "APP_INTERSTITIAL"
-  | "IN_STREAM_VIDEO"
-  | "IN_STREAM_AUDIO";
-export type TagSettingKeywordOptionEnum =
-  | "PLACEHOLDER_WITH_LIST_OF_KEYWORDS"
-  | "IGNORE"
-  | "GENERATE_SEPARATE_TAG_FOR_EACH_KEYWORD";
-/** Tag Settings */
-export interface TagSetting {
-  /** Whether click-tracking string should be included in the tags. */
-  includeClickTracking?: boolean | undefined;
-  /** Optional. Indicates that the unescapedlpurl macro should be included in the tag for the static landing page. New placements will default to the value set on their site. */
-  includeUnescapedlpurlMacro?: boolean | undefined;
-  /** Additional key-values to be included in tags. Each key-value pair must be of the form key=value, and pairs must be separated by a semicolon (;). Keys and values must not contain commas. For example, id=2;color=red is a valid value for this field. */
-  additionalKeyValues?: string | undefined;
-  /** Option specifying how keywords are embedded in ad tags. This setting can be used to specify whether keyword placeholders are inserted in placement tags for this site. Publishers can then add keywords to those placeholders. */
-  keywordOption?: TagSettingKeywordOptionEnum | (string & {}) | undefined;
-  /** Whether static landing page URLs should be included in the tags. New placements will default to the value set on their site. */
-  includeClickThroughUrls?: boolean | undefined;
+export interface PlacementSingleConversionDomain {
+  conversionDomainValue?: string | undefined;
+  conversionDomainId?: string | undefined;
+}
+export type PlacementSingleConversionDomainList = Array<PlacementSingleConversionDomain>;
+export interface PlacementConversionDomainOverride {
+  conversionDomains?: PlacementSingleConversionDomainList | undefined;
 }
 export type PlacementActiveStatusEnum =
   | "PLACEMENT_STATUS_UNKNOWN"
@@ -3808,28 +3928,6 @@ export type PlacementActiveStatusEnum =
   | "PLACEMENT_STATUS_INACTIVE"
   | "PLACEMENT_STATUS_ARCHIVED"
   | "PLACEMENT_STATUS_PERMANENTLY_ARCHIVED";
-export type PlacementTagFormatsItemEnum =
-  | "PLACEMENT_TAG_STANDARD"
-  | "PLACEMENT_TAG_IFRAME_JAVASCRIPT"
-  | "PLACEMENT_TAG_IFRAME_ILAYER"
-  | "PLACEMENT_TAG_INTERNAL_REDIRECT"
-  | "PLACEMENT_TAG_JAVASCRIPT"
-  | "PLACEMENT_TAG_INTERSTITIAL_IFRAME_JAVASCRIPT"
-  | "PLACEMENT_TAG_INTERSTITIAL_INTERNAL_REDIRECT"
-  | "PLACEMENT_TAG_INTERSTITIAL_JAVASCRIPT"
-  | "PLACEMENT_TAG_CLICK_COMMANDS"
-  | "PLACEMENT_TAG_INSTREAM_VIDEO_PREFETCH"
-  | "PLACEMENT_TAG_TRACKING"
-  | "PLACEMENT_TAG_TRACKING_IFRAME"
-  | "PLACEMENT_TAG_TRACKING_JAVASCRIPT"
-  | "PLACEMENT_TAG_INSTREAM_VIDEO_PREFETCH_VAST_3"
-  | "PLACEMENT_TAG_IFRAME_JAVASCRIPT_LEGACY"
-  | "PLACEMENT_TAG_JAVASCRIPT_LEGACY"
-  | "PLACEMENT_TAG_INTERSTITIAL_IFRAME_JAVASCRIPT_LEGACY"
-  | "PLACEMENT_TAG_INTERSTITIAL_JAVASCRIPT_LEGACY"
-  | "PLACEMENT_TAG_INSTREAM_VIDEO_PREFETCH_VAST_4"
-  | "PLACEMENT_TAG_TRACKING_THIRD_PARTY_MEASUREMENT";
-export type PlacementTagFormatsItemEnumList = Array<PlacementTagFormatsItemEnum | (string & {})>;
 export type MeasurementPartnerWrappingDataTagWrappingModeEnum =
   | "NONE"
   | "BLOCKING"
@@ -3863,6 +3961,8 @@ export type MeasurementPartnerWrappingDataLinkStatusEnum =
   | "MEASUREMENT_PARTNER_UNLINK_PENDING";
 /** Placement tag wrapping */
 export interface MeasurementPartnerWrappingData {
+  /** Tag provided by the measurement partner during wrapping. */
+  wrappedTag?: string | undefined;
   /** Measurement mode for the wrapped placement. */
   tagWrappingMode?: MeasurementPartnerWrappingDataTagWrappingModeEnum | (string & {}) | undefined;
   /** Measurement partner used for wrapping the placement. */
@@ -3872,26 +3972,14 @@ export interface MeasurementPartnerWrappingData {
     | undefined;
   /** Placement wrapping status. */
   linkStatus?: MeasurementPartnerWrappingDataLinkStatusEnum | (string & {}) | undefined;
-  /** Tag provided by the measurement partner during wrapping. */
-  wrappedTag?: string | undefined;
 }
-export interface PlacementSingleConversionDomain {
-  conversionDomainValue?: string | undefined;
-  conversionDomainId?: string | undefined;
-}
-export type PlacementSingleConversionDomainList = Array<PlacementSingleConversionDomain>;
-export interface PlacementConversionDomainOverride {
-  conversionDomains?: PlacementSingleConversionDomainList | undefined;
-}
-export type PlacementPaymentSourceEnum = "PLACEMENT_AGENCY_PAID" | "PLACEMENT_PUBLISHER_PAID";
-export type PlacementStatusEnum =
-  | "PENDING_REVIEW"
-  | "PAYMENT_ACCEPTED"
-  | "PAYMENT_REJECTED"
-  | "ACKNOWLEDGE_REJECTION"
-  | "ACKNOWLEDGE_ACCEPTANCE"
-  | "DRAFT";
-export type PlacementVpaidAdapterChoiceEnum = "DEFAULT" | "FLASH" | "HTML5" | "BOTH";
+export type PlacementCompatibilityEnum =
+  | "DISPLAY"
+  | "DISPLAY_INTERSTITIAL"
+  | "APP"
+  | "APP_INTERSTITIAL"
+  | "IN_STREAM_VIDEO"
+  | "IN_STREAM_AUDIO";
 export type YoutubeSettingsCallToActionsItemEnum =
   | "CALL_TO_ACTION_UNKNOWN"
   | "CALL_TO_ACTION_LEARN_MORE"
@@ -3922,30 +4010,75 @@ export type YoutubeSettingsCallToActionsItemEnumList = Array<
 >;
 /** Contains the YouTube settings. */
 export interface YoutubeSettings {
-  /** Optional. The call to actions. Currently only one call to action is supported. */
-  callToActions?: YoutubeSettingsCallToActionsItemEnumList | undefined;
-  /** Optional. The descriptions. Currently only one description is supported. */
-  descriptions?: StringList | undefined;
-  /** Optional. The headlines associated with the call to actions. Currently only one headline is supported. */
-  headlines?: StringList | undefined;
-  /** Optional. The long headlines. Currently only one long headline is supported. */
-  longHeadlines?: StringList | undefined;
   /** Optional. The IDs of the creatives to use for the business logo. Currently only one creative is supported. */
   businessLogoCreativeIds?: StringList | undefined;
+  /** Optional. The descriptions. Currently only one description is supported. */
+  descriptions?: StringList | undefined;
+  /** Optional. The long headlines. Currently only one long headline is supported. */
+  longHeadlines?: StringList | undefined;
+  /** Optional. The headlines associated with the call to actions. Currently only one headline is supported. */
+  headlines?: StringList | undefined;
+  /** Optional. The call to actions. Currently only one call to action is supported. */
+  callToActions?: YoutubeSettingsCallToActionsItemEnumList | undefined;
   /** Optional. The business name. */
   businessName?: string | undefined;
 }
-export type VideoSettingsOrientationEnum = "ANY" | "LANDSCAPE" | "PORTRAIT";
-/** Companion Settings */
-export interface CompanionSetting {
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#companionSetting". */
+export type PlacementStatusEnum =
+  | "PENDING_REVIEW"
+  | "PAYMENT_ACCEPTED"
+  | "PAYMENT_REJECTED"
+  | "ACKNOWLEDGE_REJECTION"
+  | "ACKNOWLEDGE_ACCEPTANCE"
+  | "DRAFT";
+export type PlacementTagFormatsItemEnum =
+  | "PLACEMENT_TAG_STANDARD"
+  | "PLACEMENT_TAG_IFRAME_JAVASCRIPT"
+  | "PLACEMENT_TAG_IFRAME_ILAYER"
+  | "PLACEMENT_TAG_INTERNAL_REDIRECT"
+  | "PLACEMENT_TAG_JAVASCRIPT"
+  | "PLACEMENT_TAG_INTERSTITIAL_IFRAME_JAVASCRIPT"
+  | "PLACEMENT_TAG_INTERSTITIAL_INTERNAL_REDIRECT"
+  | "PLACEMENT_TAG_INTERSTITIAL_JAVASCRIPT"
+  | "PLACEMENT_TAG_CLICK_COMMANDS"
+  | "PLACEMENT_TAG_INSTREAM_VIDEO_PREFETCH"
+  | "PLACEMENT_TAG_TRACKING"
+  | "PLACEMENT_TAG_TRACKING_IFRAME"
+  | "PLACEMENT_TAG_TRACKING_JAVASCRIPT"
+  | "PLACEMENT_TAG_INSTREAM_VIDEO_PREFETCH_VAST_3"
+  | "PLACEMENT_TAG_IFRAME_JAVASCRIPT_LEGACY"
+  | "PLACEMENT_TAG_JAVASCRIPT_LEGACY"
+  | "PLACEMENT_TAG_INTERSTITIAL_IFRAME_JAVASCRIPT_LEGACY"
+  | "PLACEMENT_TAG_INTERSTITIAL_JAVASCRIPT_LEGACY"
+  | "PLACEMENT_TAG_INSTREAM_VIDEO_PREFETCH_VAST_4"
+  | "PLACEMENT_TAG_TRACKING_THIRD_PARTY_MEASUREMENT";
+export type PlacementTagFormatsItemEnumList = Array<PlacementTagFormatsItemEnum | (string & {})>;
+export type TagSettingKeywordOptionEnum =
+  | "PLACEHOLDER_WITH_LIST_OF_KEYWORDS"
+  | "IGNORE"
+  | "GENERATE_SEPARATE_TAG_FOR_EACH_KEYWORD";
+/** Tag Settings */
+export interface TagSetting {
+  /** Whether click-tracking string should be included in the tags. */
+  includeClickTracking?: boolean | undefined;
+  /** Optional. Indicates that the unescapedlpurl macro should be included in the tag for the static landing page. New placements will default to the value set on their site. */
+  includeUnescapedlpurlMacro?: boolean | undefined;
+  /** Additional key-values to be included in tags. Each key-value pair must be of the form key=value, and pairs must be separated by a semicolon (;). Keys and values must not contain commas. For example, id=2;color=red is a valid value for this field. */
+  additionalKeyValues?: string | undefined;
+  /** Option specifying how keywords are embedded in ad tags. This setting can be used to specify whether keyword placeholders are inserted in placement tags for this site. Publishers can then add keywords to those placeholders. */
+  keywordOption?: TagSettingKeywordOptionEnum | (string & {}) | undefined;
+  /** Whether static landing page URLs should be included in the tags. New placements will default to the value set on their site. */
+  includeClickThroughUrls?: boolean | undefined;
+}
+/** Skippable Settings */
+export interface SkippableSetting {
+  /** Whether the user can skip creatives served to this placement. */
+  skippable?: boolean | undefined;
+  /** Amount of time to play videos served to this placement before counting a view. Applicable when skippable is true. */
+  progressOffset?: VideoOffset | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#skippableSetting". */
   kind?: string | undefined;
-  /** Allowlist of companion sizes to be served to this placement. Set this list to null or empty to serve all companion sizes. */
-  enabledSizes?: SizeList | undefined;
-  /** Whether to serve only static images as companions. */
-  imageOnly?: boolean | undefined;
-  /** Whether companions are disabled for this placement. */
-  companionsDisabled?: boolean | undefined;
+  /** Amount of time to play videos served to this placement before the skip button should appear. Applicable when skippable is true. */
+  skipOffset?: VideoOffset | undefined;
 }
 /** Transcode Settings */
 export interface TranscodeSetting {
@@ -3954,138 +4087,143 @@ export interface TranscodeSetting {
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#transcodeSetting". */
   kind?: string | undefined;
 }
-/** Skippable Settings */
-export interface SkippableSetting {
-  /** Whether the user can skip creatives served to this placement. */
-  skippable?: boolean | undefined;
-  /** Amount of time to play videos served to this placement before the skip button should appear. Applicable when skippable is true. */
-  skipOffset?: VideoOffset | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#skippableSetting". */
+export type VideoSettingsOrientationEnum = "ANY" | "LANDSCAPE" | "PORTRAIT";
+/** Companion Settings */
+export interface CompanionSetting {
+  /** Whether companions are disabled for this placement. */
+  companionsDisabled?: boolean | undefined;
+  /** Allowlist of companion sizes to be served to this placement. Set this list to null or empty to serve all companion sizes. */
+  enabledSizes?: SizeList | undefined;
+  /** Whether to serve only static images as companions. */
+  imageOnly?: boolean | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#companionSetting". */
   kind?: string | undefined;
-  /** Amount of time to play videos served to this placement before counting a view. Applicable when skippable is true. */
-  progressOffset?: VideoOffset | undefined;
 }
 /** Video Settings */
 export interface VideoSettings {
-  /** Whether OBA icons are enabled for this placement. */
-  obaEnabled?: boolean | undefined;
-  /** Publisher specification ID of a video placement. Possible values are: * `1`, Hulu * `2`, NBC * `3`, CBS * `4`, CBS Desktop * `5`, Discovery * `6`, VEVO HD * `7`, VEVO Vertical * `8`, Fox * `9`, CW Network * `10`, Disney * `11`, IGN * `12`, NFL.com * `13`, Turner Broadcasting * `14`, Tubi on Fox * `15`, Hearst Corporation * `16`, Twitch Desktop * `17`, ABC * `18`, Univision * `19`, MLB.com * `20`, MLB.com Mobile * `21`, MLB.com OTT * `22`, Polsat * `23`, TVN * `24`, Mediaset * `25`, Antena 3 * `26`, Mediamond * `27`, Sky Italia * `28`, Tubi on CBS * `29`, Spotify * `30`, Paramount * `31`, Max */
-  publisherSpecificationId?: string | undefined;
-  /** Orientation of a video placement. If this value is set, placement will return assets matching the specified orientation. */
-  orientation?: VideoSettingsOrientationEnum | (string & {}) | undefined;
-  /** Duration of a video placement in seconds. */
-  durationSeconds?: number | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#videoSettings". */
-  kind?: string | undefined;
-  /** Settings for the OBA icon of video creatives served to this placement. If this object is provided, the creative-level OBA settings will be overridden. */
-  obaSettings?: ObaIcon | undefined;
-  /** Settings for the companion creatives of video creatives served to this placement. */
-  companionSettings?: CompanionSetting | undefined;
-  /** Settings for the transcodes of video creatives served to this placement. If this object is provided, the creative-level transcode settings will be overridden. */
-  transcodeSettings?: TranscodeSetting | undefined;
   /** Settings for the skippability of video creatives served to this placement. If this object is provided, the creative-level skippable settings will be overridden. */
   skippableSettings?: SkippableSetting | undefined;
+  /** Settings for the transcodes of video creatives served to this placement. If this object is provided, the creative-level transcode settings will be overridden. */
+  transcodeSettings?: TranscodeSetting | undefined;
+  /** Orientation of a video placement. If this value is set, placement will return assets matching the specified orientation. */
+  orientation?: VideoSettingsOrientationEnum | (string & {}) | undefined;
+  /** Whether OBA icons are enabled for this placement. */
+  obaEnabled?: boolean | undefined;
+  /** Duration of a video placement in seconds. */
+  durationSeconds?: number | undefined;
+  /** Publisher specification ID of a video placement. Possible values are: * `1`, Hulu * `2`, NBC * `3`, CBS * `4`, CBS Desktop * `5`, Discovery * `6`, VEVO HD * `7`, VEVO Vertical * `8`, Fox * `9`, CW Network * `10`, Disney * `11`, IGN * `12`, NFL.com * `13`, Turner Broadcasting * `14`, Tubi on Fox * `15`, Hearst Corporation * `16`, Twitch Desktop * `17`, ABC * `18`, Univision * `19`, MLB.com * `20`, MLB.com Mobile * `21`, MLB.com OTT * `22`, Polsat * `23`, TVN * `24`, Mediaset * `25`, Antena 3 * `26`, Mediamond * `27`, Sky Italia * `28`, Tubi on CBS * `29`, Spotify * `30`, Paramount * `31`, Max */
+  publisherSpecificationId?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#videoSettings". */
+  kind?: string | undefined;
+  /** Settings for the companion creatives of video creatives served to this placement. */
+  companionSettings?: CompanionSetting | undefined;
+  /** Settings for the OBA icon of video creatives served to this placement. If this object is provided, the creative-level OBA settings will be overridden. */
+  obaSettings?: ObaIcon | undefined;
 }
+export type PlacementPaymentSourceEnum = "PLACEMENT_AGENCY_PAID" | "PLACEMENT_PUBLISHER_PAID";
+export type PlacementVpaidAdapterChoiceEnum = "DEFAULT" | "FLASH" | "HTML5" | "BOTH";
 /** Contains properties of a placement. */
 export interface Placement {
-  /** Account ID of this placement. This field can be left blank. */
-  accountId?: string | undefined;
-  /** Whether creatives assigned to this placement must be SSL-compliant. */
-  sslRequired?: boolean | undefined;
+  /** Optional. Whether the ads in the placement are served by another platform and CM is only used for tracking or they are served by CM. A false value indicates the ad is served by CM. */
+  siteServed?: boolean | undefined;
   /** Dimension value for the ID of the site. This is a read-only, auto-generated field. */
   siteIdDimensionValue?: DimensionValue | undefined;
   /** ID of the content category assigned to this placement. */
   contentCategoryId?: string | undefined;
-  /** Placement compatibility. DISPLAY and DISPLAY_INTERSTITIAL refer to rendering on desktop, on mobile devices or in mobile apps for regular or interstitial ads respectively. APP and APP_INTERSTITIAL are no longer allowed for new placement insertions. Instead, use DISPLAY or DISPLAY_INTERSTITIAL. IN_STREAM_VIDEO refers to rendering in in-stream video ads developed with the VAST standard. This field is required on insertion. */
-  compatibility?: PlacementCompatibilityEnum | (string & {}) | undefined;
-  /** Comments for this placement. */
-  comment?: string | undefined;
-  /** Tag settings for this placement. */
-  tagSetting?: TagSetting | undefined;
-  /** ID of the placement strategy assigned to this placement. */
-  placementStrategyId?: string | undefined;
-  /** Whether this placement is active, inactive, archived or permanently archived. */
-  activeStatus?: PlacementActiveStatusEnum | (string & {}) | undefined;
-  /** Dimension value for the ID of this placement. This is a read-only, auto-generated field. */
-  idDimensionValue?: DimensionValue | undefined;
-  /** ID of this placement. This is a read-only, auto-generated field. */
-  id?: string | undefined;
-  /** Whether this placement is the primary placement of a roadblock (placement group). You cannot change this field from true to false. Setting this field to true will automatically set the primary field on the original primary placement of the roadblock to false, and it will automatically set the roadblock's primaryPlacementId field to the ID of this placement. */
-  primary?: boolean | undefined;
-  /** Directory site ID of this placement. On insert, you must set either this field or the siteId field to specify the site associated with this placement. This is a required field that is read-only after insertion. */
-  directorySiteId?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#placement". */
-  kind?: string | undefined;
-  /** Dimension value for the ID of the placement group. This is a read-only, auto-generated field. */
-  placementGroupIdDimensionValue?: DimensionValue | undefined;
-  /** Whether Verification and ActiveView are disabled for in-stream video creatives for this placement. The same setting videoActiveViewOptOut exists on the site level -- the opt out occurs if either of these settings are true. These settings are distinct from DirectorySites.settings.activeViewOptOut or Sites.siteSettings.activeViewOptOut which only apply to display ads. However, Accounts.activeViewOptOut opts out both video traffic, as well as display ads, from Verification and ActiveView. */
-  videoActiveViewOptOut?: boolean | undefined;
+  /** Optional. Conversion domain overrides for a placement. */
+  conversionDomainOverride?: PlacementConversionDomainOverride | undefined;
+  /** Pricing schedule of this placement. This field is required on insertion, specifically subfields startDate, endDate and pricingType. */
+  pricingSchedule?: PricingSchedule | undefined;
+  /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
+  advertiserIdDimensionValue?: DimensionValue | undefined;
   /** Subaccount ID of this placement. This field can be left blank. */
   subaccountId?: string | undefined;
+  /** Optional. Ad serving platform ID to identify the ad serving platform used by the placement. Measurement partners can use this field to add ad-server specific macros. Possible values are: * `1`, Adelphic * `2`, Adform * `3`, Adobe * `4`, Amobee * `5`, Basis (Centro) * `6`, Beeswax * `7`, Amazon * `8`, DV360 (DBM) * `9`, Innovid * `10`, MediaMath * `11`, Roku OneView DSP * `12`, TabMo Hawk * `13`, The Trade Desk * `14`, Xandr Invest DSP * `15`, Yahoo DSP * `16`, Zeta Global * `17`, Scaleout * `18`, Bidtellect * `19`, Unicorn * `20`, Teads * `21`, Quantcast * `22`, Cognitiv * `23`, AdTheorent * `24`, DeepIntent * `25`, Pulsepoint * `26`, PubMatic * `27`, TikTok */
+  adServingPlatformId?: string | undefined;
+  /** Dimension value for the ID of this placement. This is a read-only, auto-generated field. */
+  idDimensionValue?: DimensionValue | undefined;
   /** Name of this placement.This is a required field and must be less than or equal to 512 characters long. */
   name?: string | undefined;
-  /** Information about the last publisher update. This is a read-only field. */
-  publisherUpdateInfo?: LastModifiedInfo | undefined;
-  /** Tag formats to generate for this placement. This field is required on insertion. Acceptable values are: - "PLACEMENT_TAG_STANDARD" - "PLACEMENT_TAG_IFRAME_JAVASCRIPT" - "PLACEMENT_TAG_IFRAME_ILAYER" - "PLACEMENT_TAG_INTERNAL_REDIRECT" - "PLACEMENT_TAG_JAVASCRIPT" - "PLACEMENT_TAG_INTERSTITIAL_IFRAME_JAVASCRIPT" - "PLACEMENT_TAG_INTERSTITIAL_INTERNAL_REDIRECT" - "PLACEMENT_TAG_INTERSTITIAL_JAVASCRIPT" - "PLACEMENT_TAG_CLICK_COMMANDS" - "PLACEMENT_TAG_INSTREAM_VIDEO_PREFETCH" - "PLACEMENT_TAG_INSTREAM_VIDEO_PREFETCH_VAST_3" - "PLACEMENT_TAG_INSTREAM_VIDEO_PREFETCH_VAST_4" - "PLACEMENT_TAG_TRACKING" - "PLACEMENT_TAG_TRACKING_IFRAME" - "PLACEMENT_TAG_TRACKING_JAVASCRIPT" */
-  tagFormats?: PlacementTagFormatsItemEnumList | undefined;
-  /** Whether payment was approved for this placement. This is a read-only field relevant only to publisher-paid placements. */
-  paymentApproved?: boolean | undefined;
+  /** Information about the most recent modification of this placement. This is a read-only field. */
+  lastModifiedInfo?: LastModifiedInfo | undefined;
+  /** Directory site ID of this placement. On insert, you must set either this field or the siteId field to specify the site associated with this placement. This is a required field that is read-only after insertion. */
+  directorySiteId?: string | undefined;
+  /** Whether this placement is active, inactive, archived or permanently archived. */
+  activeStatus?: PlacementActiveStatusEnum | (string & {}) | undefined;
   /** Additional sizes associated with this placement. When inserting or updating a placement, only the size ID field is used. */
   additionalSizes?: SizeList | undefined;
-  /** Measurement partner provided settings for a wrapped placement. */
-  partnerWrappingData?: MeasurementPartnerWrappingData | undefined;
+  /** ID of the placement strategy assigned to this placement. */
+  placementStrategyId?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#placement". */
+  kind?: string | undefined;
+  /** Whether this placement opts out of tag wrapping. */
+  wrappingOptOut?: boolean | undefined;
   /** Whether this placement opts out of ad blocking. When true, ad blocking is disabled for this placement. When false, the campaign and site settings take effect. */
   adBlockingOptOut?: boolean | undefined;
   /** External ID for this placement. */
   externalId?: string | undefined;
-  /** Site ID associated with this placement. On insert, you must set either this field or the directorySiteId field to specify the site associated with this placement. This is a required field that is read-only after insertion. */
-  siteId?: string | undefined;
-  /** Dimension value for the ID of the directory site. This is a read-only, auto-generated field. */
-  directorySiteIdDimensionValue?: DimensionValue | undefined;
-  /** Optional. Conversion domain overrides for a placement. */
-  conversionDomainOverride?: PlacementConversionDomainOverride | undefined;
-  /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
-  advertiserIdDimensionValue?: DimensionValue | undefined;
-  /** Payment source for this placement. This is a required field that is read-only after insertion. */
-  paymentSource?: PlacementPaymentSourceEnum | (string & {}) | undefined;
+  /** Measurement partner provided settings for a wrapped placement. */
+  partnerWrappingData?: MeasurementPartnerWrappingData | undefined;
+  /** Placement compatibility. DISPLAY and DISPLAY_INTERSTITIAL refer to rendering on desktop, on mobile devices or in mobile apps for regular or interstitial ads respectively. APP and APP_INTERSTITIAL are no longer allowed for new placement insertions. Instead, use DISPLAY or DISPLAY_INTERSTITIAL. IN_STREAM_VIDEO refers to rendering in in-stream video ads developed with the VAST standard. This field is required on insertion. */
+  compatibility?: PlacementCompatibilityEnum | (string & {}) | undefined;
+  /** Optional. Whether the placement is enabled for YouTube integration. */
+  allowOnYoutube?: boolean | undefined;
   /** Key name of this placement. This is a read-only, auto-generated field. */
   keyName?: string | undefined;
-  /** Campaign ID of this placement. This field is a required field on insertion. */
-  campaignId?: string | undefined;
-  /** Third-party placement status. */
-  status?: PlacementStatusEnum | (string & {}) | undefined;
-  /** VPAID adapter setting for this placement. Controls which VPAID format the measurement adapter will use for in-stream video creatives assigned to this placement. *Note:* Flash is no longer supported. This field now defaults to HTML5 when the following values are provided: FLASH, BOTH. */
-  vpaidAdapterChoice?: PlacementVpaidAdapterChoiceEnum | (string & {}) | undefined;
+  /** Whether this placement is the primary placement of a roadblock (placement group). You cannot change this field from true to false. Setting this field to true will automatically set the primary field on the original primary placement of the roadblock to false, and it will automatically set the roadblock's primaryPlacementId field to the ID of this placement. */
+  primary?: boolean | undefined;
+  /** Site ID associated with this placement. On insert, you must set either this field or the directorySiteId field to specify the site associated with this placement. This is a required field that is read-only after insertion. */
+  siteId?: string | undefined;
   /** Optional. YouTube settings for the placement. The placement must be enabled for YouTube to use this field. */
   youtubeSettings?: YoutubeSettings | undefined;
   /** Dimension value for the ID of the campaign. This is a read-only, auto-generated field. */
   campaignIdDimensionValue?: DimensionValue | undefined;
-  /** Optional. Whether the placement is enabled for YouTube integration. */
-  allowOnYoutube?: boolean | undefined;
-  /** Information about the creation of this placement. This is a read-only field. */
-  createInfo?: LastModifiedInfo | undefined;
-  /** Optional. Whether the ads in the placement are served by another platform and CM is only used for tracking or they are served by CM. A false value indicates the ad is served by CM. */
-  siteServed?: boolean | undefined;
-  /** Lookback window settings for this placement. */
-  lookbackConfiguration?: LookbackConfiguration | undefined;
-  /** Whether this placement opts out of tag wrapping. */
-  wrappingOptOut?: boolean | undefined;
-  /** Pricing schedule of this placement. This field is required on insertion, specifically subfields startDate, endDate and pricingType. */
-  pricingSchedule?: PricingSchedule | undefined;
-  /** Information about the most recent modification of this placement. This is a read-only field. */
-  lastModifiedInfo?: LastModifiedInfo | undefined;
-  /** Advertiser ID of this placement. This field can be left blank. */
-  advertiserId?: string | undefined;
+  /** Account ID of this placement. This field can be left blank. */
+  accountId?: string | undefined;
+  /** Dimension value for the ID of the placement group. This is a read-only, auto-generated field. */
+  placementGroupIdDimensionValue?: DimensionValue | undefined;
+  /** Third-party placement status. */
+  status?: PlacementStatusEnum | (string & {}) | undefined;
+  /** Tag formats to generate for this placement. This field is required on insertion. Acceptable values are: - "PLACEMENT_TAG_STANDARD" - "PLACEMENT_TAG_IFRAME_JAVASCRIPT" - "PLACEMENT_TAG_IFRAME_ILAYER" - "PLACEMENT_TAG_INTERNAL_REDIRECT" - "PLACEMENT_TAG_JAVASCRIPT" - "PLACEMENT_TAG_INTERSTITIAL_IFRAME_JAVASCRIPT" - "PLACEMENT_TAG_INTERSTITIAL_INTERNAL_REDIRECT" - "PLACEMENT_TAG_INTERSTITIAL_JAVASCRIPT" - "PLACEMENT_TAG_CLICK_COMMANDS" - "PLACEMENT_TAG_INSTREAM_VIDEO_PREFETCH" - "PLACEMENT_TAG_INSTREAM_VIDEO_PREFETCH_VAST_3" - "PLACEMENT_TAG_INSTREAM_VIDEO_PREFETCH_VAST_4" - "PLACEMENT_TAG_TRACKING" - "PLACEMENT_TAG_TRACKING_IFRAME" - "PLACEMENT_TAG_TRACKING_JAVASCRIPT" */
+  tagFormats?: PlacementTagFormatsItemEnumList | undefined;
   /** Size associated with this placement. When inserting or updating a placement, only the size ID field is used. This field is required on insertion. */
   size?: Size | undefined;
-  /** Optional. Ad serving platform ID to identify the ad serving platform used by the placement. Measurement partners can use this field to add ad-server specific macros. Possible values are: * `1`, Adelphic * `2`, Adform * `3`, Adobe * `4`, Amobee * `5`, Basis (Centro) * `6`, Beeswax * `7`, Amazon * `8`, DV360 (DBM) * `9`, Innovid * `10`, MediaMath * `11`, Roku OneView DSP * `12`, TabMo Hawk * `13`, The Trade Desk * `14`, Xandr Invest DSP * `15`, Yahoo DSP * `16`, Zeta Global * `17`, Scaleout * `18`, Bidtellect * `19`, Unicorn * `20`, Teads * `21`, Quantcast * `22`, Cognitiv * `23`, AdTheorent * `24`, DeepIntent * `25`, Pulsepoint */
-  adServingPlatformId?: string | undefined;
+  /** Tag settings for this placement. */
+  tagSetting?: TagSetting | undefined;
+  /** Whether Verification and ActiveView are disabled for in-stream video creatives for this placement. The same setting videoActiveViewOptOut exists on the site level -- the opt out occurs if either of these settings are true. These settings are distinct from DirectorySites.settings.activeViewOptOut or Sites.siteSettings.activeViewOptOut which only apply to display ads. However, Accounts.activeViewOptOut opts out both video traffic, as well as display ads, from Verification and ActiveView. */
+  videoActiveViewOptOut?: boolean | undefined;
   /** A collection of settings which affect video creatives served through this placement. Applicable to placements with IN_STREAM_VIDEO compatibility. */
   videoSettings?: VideoSettings | undefined;
+  /** Lookback window settings for this placement. */
+  lookbackConfiguration?: LookbackConfiguration | undefined;
+  /** Whether payment was approved for this placement. This is a read-only field relevant only to publisher-paid placements. */
+  paymentApproved?: boolean | undefined;
+  /** Whether creatives assigned to this placement must be SSL-compliant. */
+  sslRequired?: boolean | undefined;
+  /** Campaign ID of this placement. This field is a required field on insertion. */
+  campaignId?: string | undefined;
+  /** Payment source for this placement. This is a required field that is read-only after insertion. */
+  paymentSource?: PlacementPaymentSourceEnum | (string & {}) | undefined;
+  /** Information about the creation of this placement. This is a read-only field. */
+  createInfo?: LastModifiedInfo | undefined;
+  /** Information about the last publisher update. This is a read-only field. */
+  publisherUpdateInfo?: LastModifiedInfo | undefined;
+  /** VPAID adapter setting for this placement. Controls which VPAID format the measurement adapter will use for in-stream video creatives assigned to this placement. *Note:* Flash is no longer supported. This field now defaults to HTML5 when the following values are provided: FLASH, BOTH. */
+  vpaidAdapterChoice?: PlacementVpaidAdapterChoiceEnum | (string & {}) | undefined;
+  /** Advertiser ID of this placement. This field can be left blank. */
+  advertiserId?: string | undefined;
+  /** Dimension value for the ID of the directory site. This is a read-only, auto-generated field. */
+  directorySiteIdDimensionValue?: DimensionValue | undefined;
+  /** ID of this placement. This is a read-only, auto-generated field. */
+  id?: string | undefined;
   /** ID of this placement's group, if applicable. */
   placementGroupId?: string | undefined;
+  /** Comments for this placement. */
+  comment?: string | undefined;
 }
 export interface GetPlacementStrategiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Placement strategy ID. */
   id: string;
   /** User profile ID associated with this request. */
@@ -4103,23 +4241,33 @@ export interface PlacementStrategy {
   accountId?: string | undefined;
 }
 export interface GetPlatformTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
   /** Platform type ID. */
   id: string;
-  /** User profile ID associated with this request. */
-  profileId: string;
 }
 export interface GetPostalCodesRequest {
-  /** User profile ID associated with this request. */
-  profileId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Postal code ID. */
   code: string;
+  /** User profile ID associated with this request. */
+  profileId: string;
 }
 export interface GetRemarketingListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Remarketing list ID. */
   id: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
+export type ListPopulationTermTypeEnum =
+  | "CUSTOM_VARIABLE_TERM"
+  | "LIST_MEMBERSHIP_TERM"
+  | "REFERRER_TERM";
 export type ListPopulationTermOperatorEnum =
   | "NUM_EQUALS"
   | "NUM_LESS_THAN"
@@ -4128,28 +4276,24 @@ export type ListPopulationTermOperatorEnum =
   | "NUM_GREATER_THAN_EQUAL"
   | "STRING_EQUALS"
   | "STRING_CONTAINS";
-export type ListPopulationTermTypeEnum =
-  | "CUSTOM_VARIABLE_TERM"
-  | "LIST_MEMBERSHIP_TERM"
-  | "REFERRER_TERM";
 /** Remarketing List Population Rule Term. */
 export interface ListPopulationTerm {
   /** Friendly name of this term's variable. This is a read-only, auto-generated field. This field is only relevant when type is left unset or set to CUSTOM_VARIABLE_TERM. */
   variableFriendlyName?: string | undefined;
-  /** Literal to compare the variable to. This field is only relevant when type is left unset or set to CUSTOM_VARIABLE_TERM or REFERRER_TERM. */
-  value?: string | undefined;
+  /** Whether to negate the comparison result of this term during rule evaluation. This field is only relevant when type is left unset or set to CUSTOM_VARIABLE_TERM or REFERRER_TERM. */
+  negation?: boolean | undefined;
   /** Name of the variable (U1, U2, etc.) being compared in this term. This field is only relevant when type is set to null, CUSTOM_VARIABLE_TERM or REFERRER_TERM. */
   variableName?: string | undefined;
-  /** ID of the list in question. This field is only relevant when type is set to LIST_MEMBERSHIP_TERM. */
-  remarketingListId?: string | undefined;
-  /** Comparison operator of this term. This field is only relevant when type is left unset or set to CUSTOM_VARIABLE_TERM or REFERRER_TERM. */
-  operator?: ListPopulationTermOperatorEnum | (string & {}) | undefined;
   /** Will be true if the term should check if the user is in the list and false if the term should check if the user is not in the list. This field is only relevant when type is set to LIST_MEMBERSHIP_TERM. False by default. */
   contains?: boolean | undefined;
   /** List population term type determines the applicable fields in this object. If left unset or set to CUSTOM_VARIABLE_TERM, then variableName, variableFriendlyName, operator, value, and negation are applicable. If set to LIST_MEMBERSHIP_TERM then remarketingListId and contains are applicable. If set to REFERRER_TERM then operator, value, and negation are applicable. */
   type?: ListPopulationTermTypeEnum | (string & {}) | undefined;
-  /** Whether to negate the comparison result of this term during rule evaluation. This field is only relevant when type is left unset or set to CUSTOM_VARIABLE_TERM or REFERRER_TERM. */
-  negation?: boolean | undefined;
+  /** ID of the list in question. This field is only relevant when type is set to LIST_MEMBERSHIP_TERM. */
+  remarketingListId?: string | undefined;
+  /** Comparison operator of this term. This field is only relevant when type is left unset or set to CUSTOM_VARIABLE_TERM or REFERRER_TERM. */
+  operator?: ListPopulationTermOperatorEnum | (string & {}) | undefined;
+  /** Literal to compare the variable to. This field is only relevant when type is left unset or set to CUSTOM_VARIABLE_TERM or REFERRER_TERM. */
+  value?: string | undefined;
 }
 export type ListPopulationTermList = Array<ListPopulationTerm>;
 /** A group clause made up of list population terms representing constraints joined by ORs. */
@@ -4181,34 +4325,36 @@ export type RemarketingListListSourceEnum =
   | "REMARKETING_LIST_SOURCE_PLAY_STORE";
 /** Contains properties of a remarketing list. Remarketing enables you to create lists of users who have performed specific actions on a site, then target ads to members of those lists. This resource can be used to manage remarketing lists that are owned by your advertisers. To see all remarketing lists that are visible to your advertisers, including those that are shared to your advertiser or account, use the TargetableRemarketingLists resource. */
 export interface RemarketingList {
-  /** Whether this remarketing list is active. */
-  active?: boolean | undefined;
   /** Rule used to populate the remarketing list with users. */
   listPopulationRule?: ListPopulationRule | undefined;
+  /** Name of the remarketing list. This is a required field. Must be no greater than 128 characters long. */
+  name?: string | undefined;
+  /** Whether this remarketing list is active. */
+  active?: boolean | undefined;
+  /** Subaccount ID of this remarketing list. This is a read-only, auto-generated field that is only returned in GET requests. */
+  subaccountId?: string | undefined;
+  /** Product from which this remarketing list was originated. */
+  listSource?: RemarketingListListSourceEnum | (string & {}) | undefined;
+  /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
+  advertiserIdDimensionValue?: DimensionValue | undefined;
   /** Remarketing list description. */
   description?: string | undefined;
   /** Account ID of this remarketing list. This is a read-only, auto-generated field that is only returned in GET requests. */
   accountId?: string | undefined;
-  /** Number of days that a user should remain in the remarketing list without an impression. Acceptable values are 1 to 540, inclusive. */
-  lifeSpan?: string | undefined;
-  /** Subaccount ID of this remarketing list. This is a read-only, auto-generated field that is only returned in GET requests. */
-  subaccountId?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#remarketingList". */
   kind?: string | undefined;
-  /** Remarketing list ID. This is a read-only, auto-generated field. */
-  id?: string | undefined;
   /** Dimension value for the advertiser ID that owns this remarketing list. This is a required field. */
   advertiserId?: string | undefined;
+  /** Remarketing list ID. This is a read-only, auto-generated field. */
+  id?: string | undefined;
   /** Number of users currently in the list. This is a read-only field. */
   listSize?: string | undefined;
-  /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
-  advertiserIdDimensionValue?: DimensionValue | undefined;
-  /** Name of the remarketing list. This is a required field. Must be no greater than 128 characters long. */
-  name?: string | undefined;
-  /** Product from which this remarketing list was originated. */
-  listSource?: RemarketingListListSourceEnum | (string & {}) | undefined;
+  /** Number of days that a user should remain in the remarketing list without an impression. Acceptable values are 1 to 540, inclusive. */
+  lifeSpan?: string | undefined;
 }
 export interface GetRemarketingListSharesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Remarketing list ID. */
@@ -4216,118 +4362,86 @@ export interface GetRemarketingListSharesRequest {
 }
 /** Contains properties of a remarketing list's sharing information. Sharing allows other accounts or advertisers to target to your remarketing lists. This resource can be used to manage remarketing list sharing to other accounts and advertisers. */
 export interface RemarketingListShare {
-  /** Accounts that the remarketing list is shared with. */
-  sharedAccountIds?: StringList | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#remarketingListShare". */
   kind?: string | undefined;
+  /** Accounts that the remarketing list is shared with. */
+  sharedAccountIds?: StringList | undefined;
   /** Remarketing list ID. This is a read-only, auto-generated field. */
   remarketingListId?: string | undefined;
   /** Advertisers that the remarketing list is shared with. */
   sharedAdvertiserIds?: StringList | undefined;
 }
 export interface GetReportsRequest {
-  /** The Campaign Manager 360 user profile ID. */
-  profileId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the report. */
   reportId: string;
+  /** The Campaign Manager 360 user profile ID. */
+  profileId: string;
 }
 export type DimensionValueList_ = Array<DimensionValue>;
 /** Represents an activity group. */
 export interface Activities {
-  /** List of names of floodlight activity metrics. */
-  metricNames?: StringList | undefined;
   /** The kind of resource this is, in this case dfareporting#activities. */
   kind?: string | undefined;
+  /** List of names of floodlight activity metrics. */
+  metricNames?: StringList | undefined;
   /** List of activity filters. The dimension values need to be all either of type "dfa:activity" or "dfa:activityGroup". */
   filters?: DimensionValueList_ | undefined;
 }
 /** Represents a Custom Rich Media Events group. */
 export interface CustomRichMediaEvents {
-  /** The kind of resource this is, in this case dfareporting#customRichMediaEvents. */
-  kind?: string | undefined;
   /** List of custom rich media event IDs. Dimension values must be all of type dfa:richMediaEventTypeIdAndName. */
   filteredEventIds?: DimensionValueList_ | undefined;
+  /** The kind of resource this is, in this case dfareporting#customRichMediaEvents. */
+  kind?: string | undefined;
 }
 export type SortedDimensionSortOrderEnum = "ASCENDING" | "DESCENDING";
 /** Represents a sorted dimension. */
 export interface SortedDimension {
-  /** An optional sort order for the dimension column. */
-  sortOrder?: SortedDimensionSortOrderEnum | (string & {}) | undefined;
   /** The kind of resource this is, in this case dfareporting#sortedDimension. */
   kind?: string | undefined;
+  /** An optional sort order for the dimension column. */
+  sortOrder?: SortedDimensionSortOrderEnum | (string & {}) | undefined;
   /** The name of the dimension. */
   name?: string | undefined;
 }
 export type SortedDimensionList = Array<SortedDimension>;
-export interface ReportReachCriteria {
-  /** The date range this report should be run for. */
-  dateRange?: DateRange | undefined;
-  /** Activity group. */
-  activities?: Activities | undefined;
-  /** Custom Rich Media Events group. */
-  customRichMediaEvents?: CustomRichMediaEvents | undefined;
-  /** The list of names of Reach By Frequency metrics the report should include. */
-  reachByFrequencyMetricNames?: StringList | undefined;
-  /** The list of names of metrics the report should include. */
-  metricNames?: StringList | undefined;
-  /** The list of filters on which dimensions are filtered. Filters for different dimensions are ANDed, filters for the same dimension are grouped together and ORed. */
-  dimensionFilters?: DimensionValueList_ | undefined;
-  /** The list of dimensions the report should include. */
-  dimensions?: SortedDimensionList | undefined;
-}
-export interface ReportPathToConversionCriteriaReportProperties {
-  /** The maximum number of click interactions to include in the report. Advertisers currently paying for E2C reports get up to 200 (100 clicks, 100 impressions). If another advertiser in your network is paying for E2C, you can have up to 5 total exposures per report. */
-  maximumImpressionInteractions?: number | undefined;
-  /** Include conversions that have no associated cookies and no exposures. It's therefore impossible to know how the user was exposed to your ads during the lookback window prior to a conversion. */
-  includeUnattributedIPConversions?: boolean | undefined;
-  /** CM360 checks to see if an impression interaction occurred within the specified period of time before a conversion. By default the value is pulled from Floodlight or you can manually enter a custom value. Valid values: 1-90. */
-  impressionsLookbackWindow?: number | undefined;
-  /** The maximum amount of time that can take place between interactions (clicks or impressions) by the same user. Valid values: 1-90. */
-  maximumInteractionGap?: number | undefined;
-  /** Include conversions of users with a DoubleClick cookie but without an exposure. That means the user did not click or see an ad from the advertiser within the Floodlight group, or that the interaction happened outside the lookback window. */
-  includeUnattributedCookieConversions?: boolean | undefined;
-  /** CM360 checks to see if a click interaction occurred within the specified period of time before a conversion. By default the value is pulled from Floodlight or you can manually enter a custom value. Valid values: 1-90. */
-  clicksLookbackWindow?: number | undefined;
-  /** The maximum number of click interactions to include in the report. Advertisers currently paying for E2C reports get up to 200 (100 clicks, 100 impressions). If another advertiser in your network is paying for E2C, you can have up to 5 total exposures per report. */
-  maximumClickInteractions?: number | undefined;
-  /** Deprecated: has no effect. */
-  includeAttributedIPConversions?: boolean | undefined;
-  /** Enable pivoting on interaction path. */
-  pivotOnInteractionPath?: boolean | undefined;
-}
-export interface ReportPathToConversionCriteria {
-  /** The list of 'dfa:activity' values to filter on. */
-  activityFilters?: DimensionValueList_ | undefined;
-  /** The list of custom rich media events to include. */
-  customRichMediaEvents?: DimensionValueList_ | undefined;
-  /** The properties of the report. */
-  reportProperties?: ReportPathToConversionCriteriaReportProperties | undefined;
-  /** The date range this report should be run for. */
-  dateRange?: DateRange | undefined;
-  /** The list of custom floodlight variables the report should include. */
-  customFloodlightVariables?: SortedDimensionList | undefined;
-  /** The list of names of metrics the report should include. */
-  metricNames?: StringList | undefined;
-  /** The floodlight ID for which to show data in this report. All advertisers associated with that ID will automatically be added. The dimension of the value needs to be 'dfa:floodlightConfigId'. */
-  floodlightConfigId?: DimensionValue | undefined;
-  /** The list of per interaction dimensions the report should include. */
-  perInteractionDimensions?: SortedDimensionList | undefined;
-  /** The list of conversion dimensions the report should include. */
-  conversionDimensions?: SortedDimensionList | undefined;
-}
 export interface ReportCriteria {
-  /** The list of names of metrics the report should include. */
-  metricNames?: StringList | undefined;
   /** Activity group. */
   activities?: Activities | undefined;
   /** The list of filters on which dimensions are filtered. Filters for different dimensions are ANDed, filters for the same dimension are grouped together and ORed. */
   dimensionFilters?: DimensionValueList_ | undefined;
   /** The date range for which this report should be run. */
   dateRange?: DateRange | undefined;
+  /** The list of names of metrics the report should include. */
+  metricNames?: StringList | undefined;
   /** Custom Rich Media Events group. */
   customRichMediaEvents?: CustomRichMediaEvents | undefined;
   /** The list of standard dimensions the report should include. */
   dimensions?: SortedDimensionList | undefined;
+}
+export type ReportTypeEnum =
+  | "STANDARD"
+  | "REACH"
+  | "PATH_TO_CONVERSION"
+  | "FLOODLIGHT"
+  | "CROSS_MEDIA_REACH";
+export interface ReportReachCriteria {
+  /** The list of filters on which dimensions are filtered. Filters for different dimensions are ANDed, filters for the same dimension are grouped together and ORed. */
+  dimensionFilters?: DimensionValueList_ | undefined;
+  /** The list of dimensions the report should include. */
+  dimensions?: SortedDimensionList | undefined;
+  /** The list of names of Reach By Frequency metrics the report should include. */
+  reachByFrequencyMetricNames?: StringList | undefined;
+  /** Activity group. */
+  activities?: Activities | undefined;
+  /** The date range this report should be run for. */
+  dateRange?: DateRange | undefined;
+  /** Custom Rich Media Events group. */
+  customRichMediaEvents?: CustomRichMediaEvents | undefined;
+  /** The list of names of metrics the report should include. */
+  metricNames?: StringList | undefined;
 }
 export type ReportScheduleRepeatsOnWeekDaysItemEnum =
   | "SUNDAY"
@@ -4342,69 +4456,92 @@ export type ReportScheduleRepeatsOnWeekDaysItemEnumList = Array<
 >;
 export type ReportScheduleRunsOnDayOfMonthEnum = "DAY_OF_MONTH" | "WEEK_OF_MONTH";
 export interface ReportSchedule {
-  /** Whether the schedule is active or not. Must be set to either true or false. */
-  active?: boolean | undefined;
-  /** List of week days "WEEKLY" on which scheduled reports should run. */
-  repeatsOnWeekDays?: ReportScheduleRepeatsOnWeekDaysItemEnumList | undefined;
+  /** The timezone when the report will run. */
+  timezone?: string | undefined;
   /** Defines every how many days, weeks or months the report should be run. Needs to be set when "repeats" is either "DAILY", "WEEKLY" or "MONTHLY". */
   every?: number | undefined;
+  startDate?: string | undefined;
+  expirationDate?: string | undefined;
+  /** List of week days "WEEKLY" on which scheduled reports should run. */
+  repeatsOnWeekDays?: ReportScheduleRepeatsOnWeekDaysItemEnumList | undefined;
   /** The interval for which the report is repeated. Note: - "DAILY" also requires field "every" to be set. - "WEEKLY" also requires fields "every" and "repeatsOnWeekDays" to be set. - "MONTHLY" also requires fields "every" and "runsOnDayOfMonth" to be set. */
   repeats?: string | undefined;
   /** Enum to define for "MONTHLY" scheduled reports whether reports should be repeated on the same day of the month as "startDate" or the same day of the week of the month. Example: If 'startDate' is Monday, April 2nd 2012 (2012-04-02), "DAY_OF_MONTH" would run subsequent reports on the 2nd of every Month, and "WEEK_OF_MONTH" would run subsequent reports on the first Monday of the month. */
   runsOnDayOfMonth?: ReportScheduleRunsOnDayOfMonthEnum | (string & {}) | undefined;
-  expirationDate?: string | undefined;
-  /** The timezone when the report will run. */
-  timezone?: string | undefined;
-  startDate?: string | undefined;
-}
-export type ReportTypeEnum =
-  | "STANDARD"
-  | "REACH"
-  | "PATH_TO_CONVERSION"
-  | "FLOODLIGHT"
-  | "CROSS_MEDIA_REACH";
-export type ReportFormatEnum = "CSV" | "EXCEL";
-export interface ReportCrossMediaReachCriteria {
-  /** Required. The list of filters on which dimensions are filtered. Filters for different dimensions are ANDed, filters for the same dimension are grouped together and ORed. */
-  dimensionFilters?: DimensionValueList_ | undefined;
-  /** Required. The list of names of metrics the report should include. */
-  metricNames?: StringList | undefined;
-  /** Required. The list of dimensions the report should include. */
-  dimensions?: SortedDimensionList | undefined;
-  /** Required. The date range this report should be run for. */
-  dateRange?: DateRange | undefined;
+  /** Whether the schedule is active or not. Must be set to either true or false. */
+  active?: boolean | undefined;
 }
 export interface ReportFloodlightCriteriaReportProperties {
-  /** Include conversions of users with a DoubleClick cookie but without an exposure. That means the user did not click or see an ad from the advertiser within the Floodlight group, or that the interaction happened outside the lookback window. */
-  includeUnattributedCookieConversions?: boolean | undefined;
   /** Include conversions that have no associated cookies and no exposures. It's therefore impossible to know how the user was exposed to your ads during the lookback window prior to a conversion. */
   includeUnattributedIPConversions?: boolean | undefined;
   /** Include conversions that have no cookie, but do have an exposure path. */
   includeAttributedIPConversions?: boolean | undefined;
+  /** Include conversions of users with a DoubleClick cookie but without an exposure. That means the user did not click or see an ad from the advertiser within the Floodlight group, or that the interaction happened outside the lookback window. */
+  includeUnattributedCookieConversions?: boolean | undefined;
 }
 export interface ReportFloodlightCriteria {
+  /** The floodlight ID for which to show data in this report. All advertisers associated with that ID will automatically be added. The dimension of the value needs to be 'dfa:floodlightConfigId'. */
+  floodlightConfigId?: DimensionValue | undefined;
+  /** The properties of the report. */
+  reportProperties?: ReportFloodlightCriteriaReportProperties | undefined;
+  /** The list of filters on which dimensions are filtered. Filters for different dimensions are ANDed, filters for the same dimension are grouped together and ORed. */
+  dimensionFilters?: DimensionValueList_ | undefined;
+  /** The list of names of metrics the report should include. */
+  metricNames?: StringList | undefined;
+  /** The list of dimensions the report should include. */
+  dimensions?: SortedDimensionList | undefined;
+  /** The list of custom rich media events to include. */
+  customRichMediaEvents?: DimensionValueList_ | undefined;
   /** The date range this report should be run for. */
   dateRange?: DateRange | undefined;
+}
+export interface ReportPathToConversionCriteriaReportProperties {
+  /** The maximum number of click interactions to include in the report. Advertisers currently paying for E2C reports get up to 200 (100 clicks, 100 impressions). If another advertiser in your network is paying for E2C, you can have up to 5 total exposures per report. */
+  maximumClickInteractions?: number | undefined;
+  /** Enable pivoting on interaction path. */
+  pivotOnInteractionPath?: boolean | undefined;
+  /** CM360 checks to see if a click interaction occurred within the specified period of time before a conversion. By default the value is pulled from Floodlight or you can manually enter a custom value. Valid values: 1-90. */
+  clicksLookbackWindow?: number | undefined;
+  /** Include conversions of users with a DoubleClick cookie but without an exposure. That means the user did not click or see an ad from the advertiser within the Floodlight group, or that the interaction happened outside the lookback window. */
+  includeUnattributedCookieConversions?: boolean | undefined;
+  /** Include conversions that have no associated cookies and no exposures. It's therefore impossible to know how the user was exposed to your ads during the lookback window prior to a conversion. */
+  includeUnattributedIPConversions?: boolean | undefined;
+  /** Deprecated: has no effect. */
+  includeAttributedIPConversions?: boolean | undefined;
+  /** The maximum number of click interactions to include in the report. Advertisers currently paying for E2C reports get up to 200 (100 clicks, 100 impressions). If another advertiser in your network is paying for E2C, you can have up to 5 total exposures per report. */
+  maximumImpressionInteractions?: number | undefined;
+  /** CM360 checks to see if an impression interaction occurred within the specified period of time before a conversion. By default the value is pulled from Floodlight or you can manually enter a custom value. Valid values: 1-90. */
+  impressionsLookbackWindow?: number | undefined;
+  /** The maximum amount of time that can take place between interactions (clicks or impressions) by the same user. Valid values: 1-90. */
+  maximumInteractionGap?: number | undefined;
+}
+export interface ReportPathToConversionCriteria {
+  /** The properties of the report. */
+  reportProperties?: ReportPathToConversionCriteriaReportProperties | undefined;
+  /** The list of conversion dimensions the report should include. */
+  conversionDimensions?: SortedDimensionList | undefined;
+  /** The date range this report should be run for. */
+  dateRange?: DateRange | undefined;
+  /** The list of per interaction dimensions the report should include. */
+  perInteractionDimensions?: SortedDimensionList | undefined;
+  /** The list of 'dfa:activity' values to filter on. */
+  activityFilters?: DimensionValueList_ | undefined;
+  /** The list of custom floodlight variables the report should include. */
+  customFloodlightVariables?: SortedDimensionList | undefined;
+  /** The list of names of metrics the report should include. */
+  metricNames?: StringList | undefined;
   /** The floodlight ID for which to show data in this report. All advertisers associated with that ID will automatically be added. The dimension of the value needs to be 'dfa:floodlightConfigId'. */
   floodlightConfigId?: DimensionValue | undefined;
   /** The list of custom rich media events to include. */
   customRichMediaEvents?: DimensionValueList_ | undefined;
-  /** The list of names of metrics the report should include. */
-  metricNames?: StringList | undefined;
-  /** The list of filters on which dimensions are filtered. Filters for different dimensions are ANDed, filters for the same dimension are grouped together and ORed. */
-  dimensionFilters?: DimensionValueList_ | undefined;
-  /** The list of dimensions the report should include. */
-  dimensions?: SortedDimensionList | undefined;
-  /** The properties of the report. */
-  reportProperties?: ReportFloodlightCriteriaReportProperties | undefined;
 }
 export type RecipientDeliveryTypeEnum = "LINK" | "ATTACHMENT";
 /** Represents a recipient. */
 export interface Recipient {
-  /** The email address of the recipient. */
-  email?: string | undefined;
   /** The kind of resource this is, in this case dfareporting#recipient. */
   kind?: string | undefined;
+  /** The email address of the recipient. */
+  email?: string | undefined;
   /** The delivery type for the recipient. */
   deliveryType?: RecipientDeliveryTypeEnum | (string & {}) | undefined;
 }
@@ -4413,53 +4550,66 @@ export type ReportDeliveryEmailOwnerDeliveryTypeEnum = "LINK" | "ATTACHMENT";
 export interface ReportDelivery {
   /** Whether the report should be emailed to the report owner. */
   emailOwner?: boolean | undefined;
+  /** The message to be sent with each email. */
+  message?: string | undefined;
   /** The list of recipients to which to email the report. */
   recipients?: RecipientList | undefined;
   /** The type of delivery for the owner to receive, if enabled. */
   emailOwnerDeliveryType?: ReportDeliveryEmailOwnerDeliveryTypeEnum | (string & {}) | undefined;
-  /** The message to be sent with each email. */
-  message?: string | undefined;
+}
+export type ReportFormatEnum = "CSV" | "EXCEL";
+export interface ReportCrossMediaReachCriteria {
+  /** Required. The list of dimensions the report should include. */
+  dimensions?: SortedDimensionList | undefined;
+  /** Required. The list of names of metrics the report should include. */
+  metricNames?: StringList | undefined;
+  /** Required. The list of filters on which dimensions are filtered. Filters for different dimensions are ANDed, filters for the same dimension are grouped together and ORed. */
+  dimensionFilters?: DimensionValueList_ | undefined;
+  /** Required. The date range this report should be run for. */
+  dateRange?: DateRange | undefined;
 }
 /** Represents a Report resource. */
 export interface Report {
-  /** The unique ID identifying this report resource. */
-  id?: string | undefined;
-  /** The eTag of this response for caching purposes. */
-  etag?: string | undefined;
+  /** The report criteria for a report of type "STANDARD". */
+  criteria?: ReportCriteria | undefined;
+  /** The type of the report. */
+  type?: ReportTypeEnum | (string & {}) | undefined;
   /** The report criteria for a report of type "REACH". */
   reachCriteria?: ReportReachCriteria | undefined;
+  /** The report's schedule. Can only be set if the report's 'dateRange' is a relative date range and the relative date range is not "TODAY". */
+  schedule?: ReportSchedule | undefined;
+  /** The kind of resource this is, in this case dfareporting#report. */
+  kind?: string | undefined;
+  /** The subaccount ID to which this report belongs if applicable. */
+  subAccountId?: string | undefined;
+  /** The filename used when generating report files for this report. */
+  fileName?: string | undefined;
+  /** The timestamp (in milliseconds since epoch) of when this report was last modified. */
+  lastModifiedTime?: string | undefined;
+  /** The report criteria for a report of type "FLOODLIGHT". */
+  floodlightCriteria?: ReportFloodlightCriteria | undefined;
+  /** The report criteria for a report of type "PATH_TO_CONVERSION". */
+  pathToConversionCriteria?: ReportPathToConversionCriteria | undefined;
+  /** The unique ID identifying this report resource. */
+  id?: string | undefined;
+  /** The report's email delivery settings. */
+  delivery?: ReportDelivery | undefined;
+  /** The output format of the report. If not specified, default format is "CSV". Note that the actual format in the completed report file might differ if for instance the report's size exceeds the format's capabilities. "CSV" will then be the fallback format. */
+  format?: ReportFormatEnum | (string & {}) | undefined;
+  /** The account ID to which this report belongs. */
+  accountId?: string | undefined;
+  /** Optional. The report criteria for a report of type "CROSS_MEDIA_REACH". */
+  crossMediaReachCriteria?: ReportCrossMediaReachCriteria | undefined;
   /** The name of the report. */
   name?: string | undefined;
   /** The user profile id of the owner of this report. */
   ownerProfileId?: string | undefined;
-  /** The filename used when generating report files for this report. */
-  fileName?: string | undefined;
-  /** The report criteria for a report of type "PATH_TO_CONVERSION". */
-  pathToConversionCriteria?: ReportPathToConversionCriteria | undefined;
-  /** The report criteria for a report of type "STANDARD". */
-  criteria?: ReportCriteria | undefined;
-  /** The kind of resource this is, in this case dfareporting#report. */
-  kind?: string | undefined;
-  /** The report's schedule. Can only be set if the report's 'dateRange' is a relative date range and the relative date range is not "TODAY". */
-  schedule?: ReportSchedule | undefined;
-  /** The timestamp (in milliseconds since epoch) of when this report was last modified. */
-  lastModifiedTime?: string | undefined;
-  /** The account ID to which this report belongs. */
-  accountId?: string | undefined;
-  /** The type of the report. */
-  type?: ReportTypeEnum | (string & {}) | undefined;
-  /** The output format of the report. If not specified, default format is "CSV". Note that the actual format in the completed report file might differ if for instance the report's size exceeds the format's capabilities. "CSV" will then be the fallback format. */
-  format?: ReportFormatEnum | (string & {}) | undefined;
-  /** Optional. The report criteria for a report of type "CROSS_MEDIA_REACH". */
-  crossMediaReachCriteria?: ReportCrossMediaReachCriteria | undefined;
-  /** The report criteria for a report of type "FLOODLIGHT". */
-  floodlightCriteria?: ReportFloodlightCriteria | undefined;
-  /** The report's email delivery settings. */
-  delivery?: ReportDelivery | undefined;
-  /** The subaccount ID to which this report belongs if applicable. */
-  subAccountId?: string | undefined;
+  /** The eTag of this response for caching purposes. */
+  etag?: string | undefined;
 }
 export interface GetReportsFilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the report. */
   reportId: string;
   /** The ID of the report file. */
@@ -4468,14 +4618,45 @@ export interface GetReportsFilesRequest {
   profileId: string;
 }
 export interface GetSitesRequest {
-  /** Site ID. */
-  id: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
+  /** Site ID. */
+  id: string;
 }
+export type SiteContactContactTypeEnum = "SALES_PERSON" | "TRAFFICKER";
+/** Site Contact */
+export interface SiteContact {
+  /** Primary phone number of this site contact. */
+  phone?: string | undefined;
+  /** First name of this site contact. */
+  firstName?: string | undefined;
+  /** ID of this site contact. This is a read-only, auto-generated field. */
+  id?: string | undefined;
+  /** Address of this site contact. */
+  address?: string | undefined;
+  /** Last name of this site contact. */
+  lastName?: string | undefined;
+  /** Email address of this site contact. This is a required field. */
+  email?: string | undefined;
+  /** Title or designation of this site contact. */
+  title?: string | undefined;
+  /** Site contact type. */
+  contactType?: SiteContactContactTypeEnum | (string & {}) | undefined;
+}
+export type SiteContactList = Array<SiteContact>;
 export type SiteSettingsVpaidAdapterChoiceTemplateEnum = "DEFAULT" | "FLASH" | "HTML5" | "BOTH";
 /** Site Settings */
 export interface SiteSettings {
+  /** Whether active view creatives are disabled for this site. */
+  activeViewOptOut?: boolean | undefined;
+  /** Whether this site opts out of ad blocking. When true, ad blocking is disabled for all placements under the site, regardless of the individual placement settings. When false, the campaign and placement settings take effect. */
+  adBlockingOptOut?: boolean | undefined;
+  /** Configuration settings for dynamic and image floodlight tags. */
+  tagSetting?: TagSetting | undefined;
+  /** Whether Verification and ActiveView for in-stream video creatives are disabled by default for new placements created under this site. This value will be used to populate the placement.videoActiveViewOptOut field, when no value is specified for the new placement. */
+  videoActiveViewOptOutTemplate?: boolean | undefined;
   /** Default VPAID adapter setting for new placements created under this site. This value will be used to populate the placements.vpaidAdapterChoice field, when no value is specified for the new placement. Controls which VPAID format the measurement adapter will use for in-stream video creatives assigned to the placement. The publisher's specifications will typically determine this setting. For VPAID creatives, the adapter format will match the VPAID format (HTML5 VPAID creatives use the HTML5 adapter). *Note:* Flash is no longer supported. This field now defaults to HTML5 when the following values are provided: FLASH, BOTH. */
   vpaidAdapterChoiceTemplate?:
     | SiteSettingsVpaidAdapterChoiceTemplateEnum
@@ -4483,139 +4664,101 @@ export interface SiteSettings {
     | undefined;
   /** Whether new cookies are disabled for this site. */
   disableNewCookie?: boolean | undefined;
-  /** Whether this site opts out of ad blocking. When true, ad blocking is disabled for all placements under the site, regardless of the individual placement settings. When false, the campaign and placement settings take effect. */
-  adBlockingOptOut?: boolean | undefined;
-  /** Configuration settings for dynamic and image floodlight tags. */
-  tagSetting?: TagSetting | undefined;
-  /** Whether active view creatives are disabled for this site. */
-  activeViewOptOut?: boolean | undefined;
-  /** Whether Verification and ActiveView for in-stream video creatives are disabled by default for new placements created under this site. This value will be used to populate the placement.videoActiveViewOptOut field, when no value is specified for the new placement. */
-  videoActiveViewOptOutTemplate?: boolean | undefined;
-}
-/** Transcode Settings */
-export interface SiteTranscodeSetting {
-  /** Allowlist of video formats to be served to this site template. Set this list to null or empty to serve all video formats. */
-  enabledVideoFormats?: IntegerList | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#siteTranscodeSetting". */
-  kind?: string | undefined;
-}
-export type SiteVideoSettingsOrientationEnum = "ANY" | "LANDSCAPE" | "PORTRAIT";
-/** Companion Settings */
-export interface SiteCompanionSetting {
-  /** Whether companions are disabled for this site template. */
-  companionsDisabled?: boolean | undefined;
-  /** Allowlist of companion sizes to be served via this site template. Set this list to null or empty to serve all companion sizes. */
-  enabledSizes?: SizeList | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#siteCompanionSetting". */
-  kind?: string | undefined;
-  /** Whether to serve only static images as companions. */
-  imageOnly?: boolean | undefined;
 }
 /** Skippable Settings */
 export interface SiteSkippableSetting {
-  /** Amount of time to play videos served to this site template before counting a view. Applicable when skippable is true. */
-  progressOffset?: VideoOffset | undefined;
-  /** Amount of time to play videos served to this site before the skip button should appear. Applicable when skippable is true. */
-  skipOffset?: VideoOffset | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#siteSkippableSetting". */
   kind?: string | undefined;
+  /** Amount of time to play videos served to this site before the skip button should appear. Applicable when skippable is true. */
+  skipOffset?: VideoOffset | undefined;
+  /** Amount of time to play videos served to this site template before counting a view. Applicable when skippable is true. */
+  progressOffset?: VideoOffset | undefined;
   /** Whether the user can skip creatives served to this site. This will act as default for new placements created under this site. */
   skippable?: boolean | undefined;
 }
+/** Transcode Settings */
+export interface SiteTranscodeSetting {
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#siteTranscodeSetting". */
+  kind?: string | undefined;
+  /** Allowlist of video formats to be served to this site template. Set this list to null or empty to serve all video formats. */
+  enabledVideoFormats?: IntegerList | undefined;
+}
+/** Companion Settings */
+export interface SiteCompanionSetting {
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#siteCompanionSetting". */
+  kind?: string | undefined;
+  /** Allowlist of companion sizes to be served via this site template. Set this list to null or empty to serve all companion sizes. */
+  enabledSizes?: SizeList | undefined;
+  /** Whether to serve only static images as companions. */
+  imageOnly?: boolean | undefined;
+  /** Whether companions are disabled for this site template. */
+  companionsDisabled?: boolean | undefined;
+}
+export type SiteVideoSettingsOrientationEnum = "ANY" | "LANDSCAPE" | "PORTRAIT";
 /** Video Settings */
 export interface SiteVideoSettings {
-  /** Settings for the OBA icon of video creatives served to this site. This will act as default for new placements created under this site. */
-  obaSettings?: ObaIcon | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#siteVideoSettings". */
-  kind?: string | undefined;
-  /** Whether OBA icons are enabled for this placement. */
-  obaEnabled?: boolean | undefined;
-  /** Settings for the transcodes of video creatives served to this site. This will act as default for new placements created under this site. */
-  transcodeSettings?: SiteTranscodeSetting | undefined;
-  /** Orientation of a site template used for video. This will act as default for new placements created under this site. */
-  orientation?: SiteVideoSettingsOrientationEnum | (string & {}) | undefined;
-  /** Settings for the companion creatives of video creatives served to this site. */
-  companionSettings?: SiteCompanionSetting | undefined;
   /** Settings for the skippability of video creatives served to this site. This will act as default for new placements created under this site. */
   skippableSettings?: SiteSkippableSetting | undefined;
+  /** Settings for the OBA icon of video creatives served to this site. This will act as default for new placements created under this site. */
+  obaSettings?: ObaIcon | undefined;
+  /** Whether OBA icons are enabled for this placement. */
+  obaEnabled?: boolean | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#siteVideoSettings". */
+  kind?: string | undefined;
+  /** Settings for the transcodes of video creatives served to this site. This will act as default for new placements created under this site. */
+  transcodeSettings?: SiteTranscodeSetting | undefined;
+  /** Settings for the companion creatives of video creatives served to this site. */
+  companionSettings?: SiteCompanionSetting | undefined;
+  /** Orientation of a site template used for video. This will act as default for new placements created under this site. */
+  orientation?: SiteVideoSettingsOrientationEnum | (string & {}) | undefined;
   /** Publisher specification ID used to identify site-associated publisher requirements and automatically populate transcode settings. If publisher specification ID is specified, it will take precedence over transcode settings. Possible values are: * `1`, Hulu * `2`, NBC * `3`, CBS * `4`, CBS Desktop * `5`, Discovery * `6`, VEVO HD * `7`, VEVO Vertical * `8`, Fox * `9`, CW Network * `10`, Disney * `11`, IGN * `12`, NFL.com * `13`, Turner Broadcasting * `14`, Tubi on Fox * `15`, Hearst Corporation * `16`, Twitch Desktop * `17`, ABC * `18`, Univision * `19`, MLB.com * `20`, MLB.com Mobile * `21`, MLB.com OTT * `22`, Polsat * `23`, TVN * `24`, Mediaset * `25`, Antena 3 * `26`, Mediamond * `27`, Sky Italia * `28`, Tubi on CBS * `29`, Spotify * `30`, Paramount * `31`, Max */
   publisherSpecificationId?: string | undefined;
 }
-export type SiteContactContactTypeEnum = "SALES_PERSON" | "TRAFFICKER";
-/** Site Contact */
-export interface SiteContact {
-  /** ID of this site contact. This is a read-only, auto-generated field. */
-  id?: string | undefined;
-  /** Last name of this site contact. */
-  lastName?: string | undefined;
-  /** First name of this site contact. */
-  firstName?: string | undefined;
-  /** Email address of this site contact. This is a required field. */
-  email?: string | undefined;
-  /** Title or designation of this site contact. */
-  title?: string | undefined;
-  /** Site contact type. */
-  contactType?: SiteContactContactTypeEnum | (string & {}) | undefined;
-  /** Address of this site contact. */
-  address?: string | undefined;
-  /** Primary phone number of this site contact. */
-  phone?: string | undefined;
-}
-export type SiteContactList = Array<SiteContact>;
 /** Contains properties of a site. */
 export interface Site {
-  /** Whether this site is approved. */
-  approved?: boolean | undefined;
   /** ID of this site. This is a read-only, auto-generated field. */
   id?: string | undefined;
-  /** Dimension value for the ID of the directory site. This is a read-only, auto-generated field. */
-  directorySiteIdDimensionValue?: DimensionValue | undefined;
-  /** Key name of this site. This is a read-only, auto-generated field. */
-  keyName?: string | undefined;
-  /** Site-wide settings. */
-  siteSettings?: SiteSettings | undefined;
-  /** Optional. Ad serving platform ID to identify the ad serving platform used by the site. Measurement partners can use this field to add ad-server specific macros. If set, this value acts as the default during placement creation. Possible values are: * `1`, Adelphic * `2`, Adform * `3`, Adobe * `4`, Amobee * `5`, Basis (Centro) * `6`, Beeswax * `7`, Amazon * `8`, DV360 (DBM) * `9`, Innovid * `10`, MediaMath * `11`, Roku OneView DSP * `12`, TabMo Hawk * `13`, The Trade Desk * `14`, Xandr Invest DSP * `15`, Yahoo DSP * `16`, Zeta Global * `17`, Scaleout * `18`, Bidtellect * `19`, Unicorn * `20`, Teads * `21`, Quantcast * `22`, Cognitiv * `23`, AdTheorent * `24`, DeepIntent * `25`, Pulsepoint */
-  adServingPlatformId?: string | undefined;
-  /** Default video settings for new placements created under this site. This value will be used to populate the placements.videoSettings field, when no value is specified for the new placement. */
-  videoSettings?: SiteVideoSettings | undefined;
-  /** Name of this site.This is a required field. Must be less than 128 characters long. If this site is under a subaccount, the name must be unique among sites of the same subaccount. Otherwise, this site is a top-level site, and the name must be unique among top-level sites of the same account. */
-  name?: string | undefined;
   /** Directory site associated with this site. This is a required field that is read-only after insertion. */
   directorySiteId?: string | undefined;
-  /** Account ID of this site. This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
-  /** Subaccount ID of this site. This is a read-only field that can be left blank. */
-  subaccountId?: string | undefined;
-  /** Site contacts. */
-  siteContacts?: SiteContactList | undefined;
-  /** Dimension value for the ID of this site. This is a read-only, auto-generated field. */
-  idDimensionValue?: DimensionValue | undefined;
+  /** Dimension value for the ID of the directory site. This is a read-only, auto-generated field. */
+  directorySiteIdDimensionValue?: DimensionValue | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#site". */
   kind?: string | undefined;
+  /** Site contacts. */
+  siteContacts?: SiteContactList | undefined;
+  /** Optional. Ad serving platform ID to identify the ad serving platform used by the site. Measurement partners can use this field to add ad-server specific macros. If set, this value acts as the default during placement creation. Possible values are: * `1`, Adelphic * `2`, Adform * `3`, Adobe * `4`, Amobee * `5`, Basis (Centro) * `6`, Beeswax * `7`, Amazon * `8`, DV360 (DBM) * `9`, Innovid * `10`, MediaMath * `11`, Roku OneView DSP * `12`, TabMo Hawk * `13`, The Trade Desk * `14`, Xandr Invest DSP * `15`, Yahoo DSP * `16`, Zeta Global * `17`, Scaleout * `18`, Bidtellect * `19`, Unicorn * `20`, Teads * `21`, Quantcast * `22`, Cognitiv * `23`, AdTheorent * `24`, DeepIntent * `25`, Pulsepoint * `26`, PubMatic * `27`, TikTok */
+  adServingPlatformId?: string | undefined;
+  /** Site-wide settings. */
+  siteSettings?: SiteSettings | undefined;
+  /** Account ID of this site. This is a read-only field that can be left blank. */
+  accountId?: string | undefined;
+  /** Key name of this site. This is a read-only, auto-generated field. */
+  keyName?: string | undefined;
+  /** Name of this site.This is a required field. Must be less than 128 characters long. If this site is under a subaccount, the name must be unique among sites of the same subaccount. Otherwise, this site is a top-level site, and the name must be unique among top-level sites of the same account. */
+  name?: string | undefined;
+  /** Dimension value for the ID of this site. This is a read-only, auto-generated field. */
+  idDimensionValue?: DimensionValue | undefined;
+  /** Default video settings for new placements created under this site. This value will be used to populate the placements.videoSettings field, when no value is specified for the new placement. */
+  videoSettings?: SiteVideoSettings | undefined;
+  /** Whether this site is approved. */
+  approved?: boolean | undefined;
+  /** Subaccount ID of this site. This is a read-only field that can be left blank. */
+  subaccountId?: string | undefined;
 }
 export interface GetSizesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Size ID. */
   id: string;
 }
 export interface GetStudioCreativesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Studio creative ID. */
   studioCreativeId: string;
 }
-/** Dimension information for a studio creative. */
-export interface StudioCreativeDimension {
-  /** Height of the studio creative. */
-  height?: number | undefined;
-  /** Width of the studio creative. */
-  width?: number | undefined;
-}
-export type StudioCreativeFormatEnum =
-  | "UNKNOWN"
-  | "BANNER"
-  | "EXPANDING"
-  | "INTERSTITIAL"
-  | "VPAID_LINEAR_VIDEO";
 export type StudioCreativeStatusEnum =
   | "UNKNOWN_STATUS"
   | "IN_DEVELOPMENT"
@@ -4623,36 +4766,51 @@ export type StudioCreativeStatusEnum =
   | "QA_REJECTED"
   | "QA_APPROVED"
   | "TRAFFICKED";
+export type StudioCreativeFormatEnum =
+  | "UNKNOWN"
+  | "BANNER"
+  | "EXPANDING"
+  | "INTERSTITIAL"
+  | "VPAID_LINEAR_VIDEO";
+/** Dimension information for a studio creative. */
+export interface StudioCreativeDimension {
+  /** Width of the studio creative. */
+  width?: number | undefined;
+  /** Height of the studio creative. */
+  height?: number | undefined;
+}
 /** *Beta:* This API resource is available only to a very limited number of customers. If you'd like to use this resource, please reach out to your Google sales representative. Contains studio creative information. */
 export interface StudioCreative {
   /** Backup image asset ID of this studio creative. It is a required field on insertion. */
   backupImageAssetId?: string | undefined;
-  /** The timestamp when the studio creative was last modified. This is a read-only, auto-generated field. */
-  lastModifiedInfo?: LastModifiedInfo | undefined;
+  /** List of assets associated with this studio creative. It is a required field on insertion. */
+  assetIds?: StringList | undefined;
+  /** Studio campaign ID of this studio creative. This is a required field on insertion. */
+  studioCampaignId?: string | undefined;
+  /** Dynamic profile ID of this studio creative. */
+  dynamicProfileId?: string | undefined;
+  /** Output only. Status of this studio creative. It is a read-only field. */
+  status?: StudioCreativeStatusEnum | (string & {}) | undefined;
+  /** Studio account ID of this creative. This field, if left unset, will be auto-populated. */
+  studioAccountId?: string | undefined;
+  /** Format of this studio creative. This is a required field on insertion. */
+  format?: StudioCreativeFormatEnum | (string & {}) | undefined;
+  /** The timestamp when the studio creative was created. This is a read-only, auto-generated field. */
+  createdInfo?: LastModifiedInfo | undefined;
   /** Studio advertiser ID of this studio creative. This is a required field on insertion. */
   studioAdvertiserId?: string | undefined;
   /** Dimension of this studio creative. This is a required field on insertion if format is BANNER or EXPANDING. */
   dimension?: StudioCreativeDimension | undefined;
-  /** Format of this studio creative. This is a required field on insertion. */
-  format?: StudioCreativeFormatEnum | (string & {}) | undefined;
-  /** Dynamic profile ID of this studio creative. */
-  dynamicProfileId?: string | undefined;
-  /** Identifier. Name of this studio creative. This is a required field on insertion. */
-  name?: string | undefined;
-  /** Studio campaign ID of this studio creative. This is a required field on insertion. */
-  studioCampaignId?: string | undefined;
-  /** The timestamp when the studio creative was created. This is a read-only, auto-generated field. */
-  createdInfo?: LastModifiedInfo | undefined;
-  /** Studio account ID of this creative. This field, if left unset, will be auto-populated. */
-  studioAccountId?: string | undefined;
-  /** List of assets associated with this studio creative. It is a required field on insertion. */
-  assetIds?: StringList | undefined;
   /** Output only. Unique ID of this studio creative. This is a read-only, auto-generated field. */
   id?: string | undefined;
-  /** Output only. Status of this studio creative. It is a read-only field. */
-  status?: StudioCreativeStatusEnum | (string & {}) | undefined;
+  /** The timestamp when the studio creative was last modified. This is a read-only, auto-generated field. */
+  lastModifiedInfo?: LastModifiedInfo | undefined;
+  /** Identifier. Name of this studio creative. This is a required field on insertion. */
+  name?: string | undefined;
 }
 export interface GetSubaccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Subaccount ID. */
   id: string;
   /** User profile ID associated with this request. */
@@ -4660,8 +4818,6 @@ export interface GetSubaccountsRequest {
 }
 /** Contains properties of a Campaign Manager subaccount. */
 export interface Subaccount {
-  /** ID of the account that contains this subaccount. This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
   /** ID of this subaccount. This is a read-only, auto-generated field. */
   id?: string | undefined;
   /** IDs of the available user role permissions for this subaccount. */
@@ -4670,12 +4826,16 @@ export interface Subaccount {
   kind?: string | undefined;
   /** Name of this subaccount. This is a required field. Must be less than 128 characters long and be unique among subaccounts of the same account. */
   name?: string | undefined;
+  /** ID of the account that contains this subaccount. This is a read-only field that can be left blank. */
+  accountId?: string | undefined;
 }
 export interface GetTargetableRemarketingListsRequest {
-  /** User profile ID associated with this request. */
-  profileId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Remarketing list ID. */
   id: string;
+  /** User profile ID associated with this request. */
+  profileId: string;
 }
 export type TargetableRemarketingListListSourceEnum =
   | "REMARKETING_LIST_SOURCE_OTHER"
@@ -4691,32 +4851,34 @@ export type TargetableRemarketingListListSourceEnum =
   | "REMARKETING_LIST_SOURCE_PLAY_STORE";
 /** Contains properties of a targetable remarketing list. Remarketing enables you to create lists of users who have performed specific actions on a site, then target ads to members of those lists. This resource is a read-only view of a remarketing list to be used to facilitate targeting ads to specific lists. Remarketing lists that are owned by your advertisers and those that are shared to your advertisers or account are accessible via this resource. To manage remarketing lists that are owned by your advertisers, use the RemarketingLists resource. */
 export interface TargetableRemarketingList {
-  /** Number of days that a user should remain in the targetable remarketing list without an impression. */
-  lifeSpan?: string | undefined;
-  /** Subaccount ID of this remarketing list. This is a read-only, auto-generated field that is only returned in GET requests. */
-  subaccountId?: string | undefined;
-  /** Number of users currently in the list. This is a read-only field. */
-  listSize?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#targetableRemarketingList". */
-  kind?: string | undefined;
   /** Targetable remarketing list ID. */
   id?: string | undefined;
+  /** Number of users currently in the list. This is a read-only field. */
+  listSize?: string | undefined;
+  /** Number of days that a user should remain in the targetable remarketing list without an impression. */
+  lifeSpan?: string | undefined;
+  /** Dimension value for the ID of the advertiser. */
+  advertiserIdDimensionValue?: DimensionValue | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#targetableRemarketingList". */
+  kind?: string | undefined;
   /** Targetable remarketing list description. */
   description?: string | undefined;
   /** Account ID of this remarketing list. This is a read-only, auto-generated field that is only returned in GET requests. */
   accountId?: string | undefined;
-  /** Dimension value for the ID of the advertiser. */
-  advertiserIdDimensionValue?: DimensionValue | undefined;
-  /** Dimension value for the advertiser ID that owns this targetable remarketing list. */
-  advertiserId?: string | undefined;
-  /** Whether this targetable remarketing list is active. */
-  active?: boolean | undefined;
   /** Product from which this targetable remarketing list was originated. */
   listSource?: TargetableRemarketingListListSourceEnum | undefined;
+  /** Whether this targetable remarketing list is active. */
+  active?: boolean | undefined;
+  /** Subaccount ID of this remarketing list. This is a read-only, auto-generated field that is only returned in GET requests. */
+  subaccountId?: string | undefined;
+  /** Dimension value for the advertiser ID that owns this targetable remarketing list. */
+  advertiserId?: string | undefined;
   /** Name of the targetable remarketing list. Is no greater than 128 characters long. */
   name?: string | undefined;
 }
 export interface GetTargetingTemplatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Targeting template ID. */
@@ -4726,32 +4888,32 @@ export interface GetTargetingTemplatesRequest {
 export interface TargetingTemplate {
   /** Key-value targeting criteria. */
   keyValueTargetingExpression?: KeyValueTargetingExpression | undefined;
-  /** Technology platform targeting criteria. */
-  technologyTargeting?: TechnologyTargeting | undefined;
-  /** Time and day targeting criteria. */
-  dayPartTargeting?: DayPartTargeting | undefined;
-  /** Remarketing list targeting criteria. */
-  listTargetingExpression?: ListTargetingExpression | undefined;
   /** Geographical targeting criteria. */
   geoTargeting?: GeoTargeting | undefined;
-  /** Name of this targeting template. This field is required. It must be less than 256 characters long and unique within an advertiser. */
-  name?: string | undefined;
-  /** ID of this targeting template. This is a read-only, auto-generated field. */
-  id?: string | undefined;
-  /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
-  advertiserIdDimensionValue?: DimensionValue | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#targetingTemplate". */
   kind?: string | undefined;
-  /** Language targeting criteria. */
-  languageTargeting?: LanguageTargeting | undefined;
-  /** Advertiser ID of this targeting template. This is a required field on insert and is read-only after insert. */
-  advertiserId?: string | undefined;
-  /** Account ID of this targeting template. This field, if left unset, will be auto-generated on insert and is read-only after insert. */
-  accountId?: string | undefined;
   /** Optional. Contextual keyword targeting criteria. */
   contextualKeywordTargeting?: ContextualKeywordTargeting | undefined;
   /** Subaccount ID of this targeting template. This field, if left unset, will be auto-generated on insert and is read-only after insert. */
   subaccountId?: string | undefined;
+  /** Name of this targeting template. This field is required. It must be less than 256 characters long and unique within an advertiser. */
+  name?: string | undefined;
+  /** Language targeting criteria. */
+  languageTargeting?: LanguageTargeting | undefined;
+  /** Account ID of this targeting template. This field, if left unset, will be auto-generated on insert and is read-only after insert. */
+  accountId?: string | undefined;
+  /** Remarketing list targeting criteria. */
+  listTargetingExpression?: ListTargetingExpression | undefined;
+  /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
+  advertiserIdDimensionValue?: DimensionValue | undefined;
+  /** Time and day targeting criteria. */
+  dayPartTargeting?: DayPartTargeting | undefined;
+  /** Technology platform targeting criteria. */
+  technologyTargeting?: TechnologyTargeting | undefined;
+  /** ID of this targeting template. This is a read-only, auto-generated field. */
+  id?: string | undefined;
+  /** Advertiser ID of this targeting template. This is a required field on insert and is read-only after insert. */
+  advertiserId?: string | undefined;
 }
 export type GetTvCampaignDetailsTvDataProviderEnum =
   | "INVALID_TV_DATA_PROVIDER"
@@ -4765,16 +4927,18 @@ export type GetTvCampaignDetailsTvDataProviderEnum =
   | "COMSCORE_CA"
   | "SAMBA_AU";
 export interface GetTvCampaignDetailsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Account ID associated with this request. */
   accountId?: string | undefined;
-  /** Optional. Country Dart ID. If not specified, defaults to 256 (US). */
-  countryDartId?: string | undefined;
-  /** Required. TV Campaign ID. */
-  id: string;
   /** Optional. TV data provider. If not specified, defaults to `COMSCORE_NATIONAL_US`. */
   tvDataProvider?: GetTvCampaignDetailsTvDataProviderEnum | (string & {}) | undefined;
   /** Required. User profile ID associated with this request. */
   profileId: string;
+  /** Optional. Country Dart ID. If not specified, defaults to 256 (US). */
+  countryDartId?: string | undefined;
+  /** Required. TV Campaign ID. */
+  id: string;
 }
 export type TvCampaignTimepointDateWindowEnum =
   | "WEEKS_UNSPECIFIED"
@@ -4785,47 +4949,51 @@ export type TvCampaignTimepointDateWindowEnum =
   | "WEEKS_TWELVE";
 /** A single data point for TvCampaignDetail, which holds information about the TV campaign for a specific start date and date window. */
 export interface TvCampaignTimepoint {
-  /** The start date of the timepoint. A string in the format of "yyyy-MM-dd". */
-  startDate?: string | undefined;
-  /** The date window of the timepoint. */
-  dateWindow?: TvCampaignTimepointDateWindowEnum | undefined;
   /** The spend within the time range of the timepoint. */
   spend?: number | undefined;
+  /** The date window of the timepoint. */
+  dateWindow?: TvCampaignTimepointDateWindowEnum | undefined;
+  /** The start date of the timepoint. A string in the format of "yyyy-MM-dd". */
+  startDate?: string | undefined;
 }
 export type TvCampaignTimepointList = Array<TvCampaignTimepoint>;
 /** TvCampaignDetail contains data from a TV campaign for specific start dates and date windows. */
 export interface TvCampaignDetail {
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#tvCampaignSummary". */
-  kind?: string | undefined;
   /** The timepoints of the TV campaign. */
   timepoints?: TvCampaignTimepointList | undefined;
   /** ID of this TV campaign. */
   id?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#tvCampaignSummary". */
+  kind?: string | undefined;
 }
 export interface GetUserProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The user profile ID. */
   profileId: string;
 }
 /** A UserProfile resource lets you list all DFA user profiles that are associated with a Google user account. The profile_id needs to be specified in other API requests. */
 export interface UserProfile {
-  /** The sub account name this profile belongs to if applicable. */
-  subAccountName?: string | undefined;
-  /** The unique ID of the user profile. */
-  profileId?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#userProfile". */
-  kind?: string | undefined;
   /** The user name. */
   userName?: string | undefined;
-  /** The account ID to which this profile belongs. */
-  accountId?: string | undefined;
-  /** The sub account ID this profile belongs to if applicable. */
-  subAccountId?: string | undefined;
   /** The account name this profile belongs to. */
   accountName?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#userProfile". */
+  kind?: string | undefined;
+  /** The sub account name this profile belongs to if applicable. */
+  subAccountName?: string | undefined;
+  /** The sub account ID this profile belongs to if applicable. */
+  subAccountId?: string | undefined;
+  /** The unique ID of the user profile. */
+  profileId?: string | undefined;
   /** Etag of this resource. */
   etag?: string | undefined;
+  /** The account ID to which this profile belongs. */
+  accountId?: string | undefined;
 }
 export interface GetUserRolePermissionGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User role permission group ID. */
   id: string;
   /** User profile ID associated with this request. */
@@ -4833,18 +5001,20 @@ export interface GetUserRolePermissionGroupsRequest {
 }
 /** Represents a grouping of related user role permissions. */
 export interface UserRolePermissionGroup {
-  /** Name of this user role permission group. */
-  name?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#userRolePermissionGroup". */
-  kind?: string | undefined;
   /** ID of this user role permission. */
   id?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#userRolePermissionGroup". */
+  kind?: string | undefined;
+  /** Name of this user role permission group. */
+  name?: string | undefined;
 }
 export interface GetUserRolePermissionsRequest {
-  /** User role permission ID. */
-  id: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
+  /** User role permission ID. */
+  id: string;
 }
 export type UserRolePermissionAvailabilityEnum =
   | "NOT_AVAILABLE_BY_DEFAULT"
@@ -4857,16 +5027,18 @@ export type UserRolePermissionAvailabilityEnum =
 export interface UserRolePermission {
   /** ID of the permission group that this user role permission belongs to. */
   permissionGroupId?: string | undefined;
-  /** ID of this user role permission. */
-  id?: string | undefined;
   /** Name of this user role permission. */
   name?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#userRolePermission". */
-  kind?: string | undefined;
+  /** ID of this user role permission. */
+  id?: string | undefined;
   /** Levels of availability for a user role permission. */
   availability?: UserRolePermissionAvailabilityEnum | (string & {}) | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#userRolePermission". */
+  kind?: string | undefined;
 }
 export interface GetUserRolesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** User role ID. */
@@ -4875,77 +5047,91 @@ export interface GetUserRolesRequest {
 export type UserRolePermissionList = Array<UserRolePermission>;
 /** Contains properties of auser role, which is used to manage user access. */
 export interface UserRole {
-  /** Account ID of this user role. This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
   /** List of permissions associated with this user role. */
   permissions?: UserRolePermissionList | undefined;
-  /** Subaccount ID of this user role. This is a read-only field that can be left blank. */
-  subaccountId?: string | undefined;
-  /** ID of the user role that this user role is based on or copied from. This is a required field. */
-  parentUserRoleId?: string | undefined;
-  /** ID of this user role. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  /** Account ID of this user role. This is a read-only field that can be left blank. */
+  accountId?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#userRole". */
   kind?: string | undefined;
+  /** ID of this user role. This is a read-only, auto-generated field. */
+  id?: string | undefined;
   /** Whether this is a default user role. Default user roles are created by the system for the account/subaccount and cannot be modified or deleted. Each default user role comes with a basic set of preassigned permissions. */
   defaultUserRole?: boolean | undefined;
+  /** ID of the user role that this user role is based on or copied from. This is a required field. */
+  parentUserRoleId?: string | undefined;
   /** Name of this user role. This is a required field. Must be less than 256 characters long. If this user role is under a subaccount, the name must be unique among sites of the same subaccount. Otherwise, this user role is a top-level user role, and the name must be unique among top-level user roles of the same account. */
   name?: string | undefined;
+  /** Subaccount ID of this user role. This is a read-only field that can be left blank. */
+  subaccountId?: string | undefined;
 }
 export interface GetVideoFormatsRequest {
-  /** Video format ID. */
-  id: number;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
+  /** Video format ID. */
+  id: number;
 }
 export type VideoFormatFileTypeEnum = "FLV" | "THREEGPP" | "MP4" | "WEBM" | "M3U8";
 /** Contains information about supported video formats. */
 export interface VideoFormat {
-  /** The target bit rate of this video format. */
-  targetBitRate?: number | undefined;
+  /** The resolution of this video format. */
+  resolution?: Size | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#videoFormat". */
+  kind?: string | undefined;
   /** ID of the video format. */
   id?: number | undefined;
   /** File type of the video format. */
   fileType?: VideoFormatFileTypeEnum | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#videoFormat". */
-  kind?: string | undefined;
-  /** The resolution of this video format. */
-  resolution?: Size | undefined;
+  /** The target bit rate of this video format. */
+  targetBitRate?: number | undefined;
 }
 export interface InsertAccountUserProfilesRequest extends AccountUserProfile {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertAdsRequest extends Ad {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertAdvertiserGroupsRequest extends AdvertiserGroup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertAdvertiserLandingPagesRequest extends LandingPage {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertAdvertisersRequest extends Advertiser {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 /** List account, subaccount, advertiser, and campaign associated with a given Billing Profile. */
 export interface BillingAssignment {
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#billingAssignment". */
-  kind?: string | undefined;
-  /** ID of the advertiser associated with the billing assignment.Wildcard (*) means this assignment is not limited to a single advertiser */
-  advertiserId?: string | undefined;
-  /** ID of the subaccount associated with the billing assignment.Wildcard (*) means this assignment is not limited to a single subaccountThis is a read-only, auto-generated field. */
-  subaccountId?: string | undefined;
-  /** ID of the account associated with the billing assignment.This is a read-only, auto-generated field. */
-  accountId?: string | undefined;
   /** ID of the campaign associated with the billing assignment. Wildcard (*) means this assignment is not limited to a single campaign */
   campaignId?: string | undefined;
+  /** ID of the subaccount associated with the billing assignment.Wildcard (*) means this assignment is not limited to a single subaccountThis is a read-only, auto-generated field. */
+  subaccountId?: string | undefined;
+  /** ID of the advertiser associated with the billing assignment.Wildcard (*) means this assignment is not limited to a single advertiser */
+  advertiserId?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#billingAssignment". */
+  kind?: string | undefined;
+  /** ID of the account associated with the billing assignment.This is a read-only, auto-generated field. */
+  accountId?: string | undefined;
 }
 export interface InsertBillingAssignmentsRequest extends BillingAssignment {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Billing profile ID of this billing assignment. */
   billingProfileId: string;
   /** User profile ID associated with this request. */
@@ -4959,16 +5145,22 @@ export interface CampaignCreativeAssociation {
   creativeId?: string | undefined;
 }
 export interface InsertCampaignCreativeAssociationsRequest extends CampaignCreativeAssociation {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Campaign ID in this association. */
   campaignId: string;
 }
 export interface InsertCampaignsRequest extends Campaign {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertContentCategoriesRequest extends ContentCategory {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -5074,58 +5266,70 @@ export type CreativeAssetMetadataDetectedFeaturesItemEnumList = Array<
 >;
 /** CreativeAssets contains properties of a creative asset file which will be uploaded or has already been uploaded. Refer to the creative sample code for how to upload assets and insert a creative. */
 export interface CreativeAssetMetadata {
-  /** True if the uploaded asset is a rich media asset. This is a read-only, auto-generated field. */
-  richMedia?: boolean | undefined;
   /** Dimension value for the numeric ID of the asset. This is a read-only, auto-generated field. */
   idDimensionValue?: DimensionValue | undefined;
-  /** Rules validated during code generation that generated a warning. This is a read-only, auto-generated field. Possible values are: - "ADMOB_REFERENCED" - "ASSET_FORMAT_UNSUPPORTED_DCM" - "ASSET_INVALID" - "CLICK_TAG_HARD_CODED" - "CLICK_TAG_INVALID" - "CLICK_TAG_IN_GWD" - "CLICK_TAG_MISSING" - "CLICK_TAG_MORE_THAN_ONE" - "CLICK_TAG_NON_TOP_LEVEL" - "COMPONENT_UNSUPPORTED_DCM" - "ENABLER_UNSUPPORTED_METHOD_DCM" - "EXTERNAL_FILE_REFERENCED" - "FILE_DETAIL_EMPTY" - "FILE_TYPE_INVALID" - "GWD_PROPERTIES_INVALID" - "HTML5_FEATURE_UNSUPPORTED" - "LINKED_FILE_NOT_FOUND" - "MAX_FLASH_VERSION_11" - "MRAID_REFERENCED" - "NOT_SSL_COMPLIANT" - "ORPHANED_ASSET" - "PRIMARY_HTML_MISSING" - "SVG_INVALID" - "ZIP_INVALID" */
-  warnedValidationRules?: CreativeAssetMetadataWarnedValidationRulesItemEnumList | undefined;
   /** ID of the creative asset. This is a required field. */
   assetIdentifier?: CreativeAssetId | undefined;
+  /** True if the uploaded asset is a rich media asset. This is a read-only, auto-generated field. */
+  richMedia?: boolean | undefined;
+  /** List of detected click tags for assets. This is a read-only, auto-generated field. This field is empty for a rich media asset. */
+  clickTags?: ClickTagList | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#creativeAssetMetadata". */
+  kind?: string | undefined;
+  /** Rules validated during code generation that generated a warning. This is a read-only, auto-generated field. Possible values are: - "ADMOB_REFERENCED" - "ASSET_FORMAT_UNSUPPORTED_DCM" - "ASSET_INVALID" - "CLICK_TAG_HARD_CODED" - "CLICK_TAG_INVALID" - "CLICK_TAG_IN_GWD" - "CLICK_TAG_MISSING" - "CLICK_TAG_MORE_THAN_ONE" - "CLICK_TAG_NON_TOP_LEVEL" - "COMPONENT_UNSUPPORTED_DCM" - "ENABLER_UNSUPPORTED_METHOD_DCM" - "EXTERNAL_FILE_REFERENCED" - "FILE_DETAIL_EMPTY" - "FILE_TYPE_INVALID" - "GWD_PROPERTIES_INVALID" - "HTML5_FEATURE_UNSUPPORTED" - "LINKED_FILE_NOT_FOUND" - "MAX_FLASH_VERSION_11" - "MRAID_REFERENCED" - "NOT_SSL_COMPLIANT" - "ORPHANED_ASSET" - "PRIMARY_HTML_MISSING" - "SVG_INVALID" - "ZIP_INVALID" */
+  warnedValidationRules?: CreativeAssetMetadataWarnedValidationRulesItemEnumList | undefined;
   /** List of counter events configured for the asset. This is a read-only, auto-generated field and only applicable to a rich media asset. */
   counterCustomEvents?: CreativeCustomEventList | undefined;
   /** List of exit events configured for the asset. This is a read-only, auto-generated field and only applicable to a rich media asset. */
   exitCustomEvents?: CreativeCustomEventList | undefined;
   /** List of feature dependencies for the creative asset that are detected by Campaign Manager. Feature dependencies are features that a browser must be able to support in order to render your HTML5 creative correctly. This is a read-only, auto-generated field. */
   detectedFeatures?: CreativeAssetMetadataDetectedFeaturesItemEnumList | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#creativeAssetMetadata". */
-  kind?: string | undefined;
-  /** List of detected click tags for assets. This is a read-only, auto-generated field. This field is empty for a rich media asset. */
-  clickTags?: ClickTagList | undefined;
-  /** List of timer events configured for the asset. This is a read-only, auto-generated field and only applicable to a rich media asset. */
-  timerCustomEvents?: CreativeCustomEventList | undefined;
   /** Numeric ID of the asset. This is a read-only, auto-generated field. */
   id?: string | undefined;
+  /** List of timer events configured for the asset. This is a read-only, auto-generated field and only applicable to a rich media asset. */
+  timerCustomEvents?: CreativeCustomEventList | undefined;
 }
 export interface InsertCreativeAssetsRequest extends CreativeAssetMetadata {
-  /** User profile ID associated with this request. */
-  profileId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Advertiser ID of this creative. This is a required field. */
   advertiserId: string;
+  /** User profile ID associated with this request. */
+  profileId: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: *\/*. At most 1073741824 bytes. The other members of the input are its metadata. */
   media?: RawBody | undefined;
   /** The content type of `media`. Defaults to a Blob's own type, then `application/octet-stream`. */
   mediaContentType?: string | undefined;
 }
 export interface InsertCreativeFieldsRequest extends CreativeField {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertCreativeFieldValuesRequest extends CreativeFieldValue {
-  /** Creative field ID for this creative field value. */
-  creativeFieldId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
+  /** Creative field ID for this creative field value. */
+  creativeFieldId: string;
 }
 export interface InsertCreativeGroupsRequest extends CreativeGroup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertCreativesRequest extends Creative {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertDirectorySitesRequest extends DirectorySite {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -5136,8 +5340,14 @@ export interface DynamicFeedsInsertRequest {
   /** Required. Dynamic profile ID of the inserted dynamic feed. */
   dynamicProfileId?: string | undefined;
 }
-export interface InsertDynamicFeedsRequest extends DynamicFeedsInsertRequest {}
-export interface InsertDynamicProfilesRequest extends DynamicProfile {}
+export interface InsertDynamicFeedsRequest extends DynamicFeedsInsertRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
+export interface InsertDynamicProfilesRequest extends DynamicProfile {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type DynamicTargetingKeyObjectTypeEnum =
   | "OBJECT_ADVERTISER"
   | "OBJECT_AD"
@@ -5145,69 +5355,93 @@ export type DynamicTargetingKeyObjectTypeEnum =
   | "OBJECT_PLACEMENT";
 /** Contains properties of a dynamic targeting key. Dynamic targeting keys are unique, user-friendly labels, created at the advertiser level in DCM, that can be assigned to ads, creatives, and placements and used for targeting with Studio dynamic creatives. Use these labels instead of numeric Campaign Manager IDs (such as placement IDs) to save time and avoid errors in your dynamic feeds. */
 export interface DynamicTargetingKey {
-  /** Type of the object of this dynamic targeting key. This is a required field. */
-  objectType?: DynamicTargetingKeyObjectTypeEnum | (string & {}) | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#dynamicTargetingKey". */
-  kind?: string | undefined;
   /** Name of this dynamic targeting key. This is a required field. Must be less than 256 characters long and cannot contain commas. All characters are converted to lowercase. */
   name?: string | undefined;
+  /** Type of the object of this dynamic targeting key. This is a required field. */
+  objectType?: DynamicTargetingKeyObjectTypeEnum | (string & {}) | undefined;
   /** ID of the object of this dynamic targeting key. This is a required field. */
   objectId?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#dynamicTargetingKey". */
+  kind?: string | undefined;
 }
 export interface InsertDynamicTargetingKeysRequest extends DynamicTargetingKey {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertEventTagsRequest extends EventTag {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertFloodlightActivitiesRequest extends FloodlightActivity {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertFloodlightActivityGroupsRequest extends FloodlightActivityGroup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertPlacementGroupsRequest extends PlacementGroup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertPlacementsRequest extends Placement {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertPlacementStrategiesRequest extends PlacementStrategy {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertRemarketingListsRequest extends RemarketingList {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertReportsRequest extends Report {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The Campaign Manager 360 user profile ID. */
   profileId: string;
 }
 export interface InsertSitesRequest extends Site {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertSizesRequest extends Size {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 /** Request message for DfareportingStudioCreativeAssets.Insert. */
 export interface DfareportingStudioCreativeAssetsInsertRequest {
-  /** Optional. Studio creative ID of the studio creative asset. It is a optional field. If it is set, the asset will be associated to the creative. */
-  studioCreativeId?: string | undefined;
   /** Optional. Studio account ID of the studio creative asset. It is a optional. */
   studioAccountId?: string | undefined;
   /** Required. Studio advertiser ID of the studio creative asset. It is a required field on insertion. */
   studioAdvertiserId?: string | undefined;
+  /** Optional. Studio creative ID of the studio creative asset. It is a optional field. If it is set, the asset will be associated to the creative. */
+  studioCreativeId?: string | undefined;
 }
 export interface InsertStudioCreativeAssetsRequest extends DfareportingStudioCreativeAssetsInsertRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: *\/*. At most 1073741824 bytes. The other members of the input are its metadata. */
   media?: RawBody | undefined;
   /** The content type of `media`. Defaults to a Blob's own type, then `application/octet-stream`. */
@@ -5230,8 +5464,12 @@ export interface VideoProcessingData {
 export interface StudioCreativeAsset {
   /** The type of the studio creative asset. It is a auto-generated, read-only field. */
   type?: StudioCreativeAssetTypeEnum | undefined;
-  /** Studio advertiser ID of this studio creative asset. This is a required field on insertion. */
-  studioAdvertiserId?: string | undefined;
+  /** The filesize of the studio creative asset. This is a read-only field. */
+  filesize?: string | undefined;
+  /** Studio creative ID of this studio creative asset. The asset will be associated to the creative if creative id is set. */
+  studioCreativeId?: string | undefined;
+  /** Output only. The last modified timestamp of the studio creative asset. This is a read-only field. */
+  lastModifiedInfo?: LastModifiedInfo | undefined;
   /** The filename of the studio creative asset. It is default to the original filename of the asset. */
   filename?: string | undefined;
   /** The processing data of the studio creative asset. This is a read-only field. */
@@ -5240,14 +5478,10 @@ export interface StudioCreativeAsset {
   id?: string | undefined;
   /** Studio account ID of this studio creative asset. This field, if left unset, will be auto-populated.. */
   studioAccountId?: string | undefined;
-  /** Output only. The last modified timestamp of the studio creative asset. This is a read-only field. */
-  lastModifiedInfo?: LastModifiedInfo | undefined;
   /** Output only. The creation timestamp of the studio creative asset. This is a read-only field. */
   createInfo?: LastModifiedInfo | undefined;
-  /** Studio creative ID of this studio creative asset. The asset will be associated to the creative if creative id is set. */
-  studioCreativeId?: string | undefined;
-  /** The filesize of the studio creative asset. This is a read-only field. */
-  filesize?: string | undefined;
+  /** Studio advertiser ID of this studio creative asset. This is a required field on insertion. */
+  studioAdvertiserId?: string | undefined;
 }
 export type StudioCreativeAssetList = Array<StudioCreativeAsset>;
 /** Response message for DfareportingStudioCreativeAssets.Insert. */
@@ -5255,20 +5489,31 @@ export interface StudioCreativeAssetsResponse {
   /** The list of studio creative assets. */
   assets?: StudioCreativeAssetList | undefined;
 }
-export interface InsertStudioCreativesRequest extends StudioCreative {}
+export interface InsertStudioCreativesRequest extends StudioCreative {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface InsertSubaccountsRequest extends Subaccount {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertTargetingTemplatesRequest extends TargetingTemplate {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface InsertUserRolesRequest extends UserRole {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface ListAccountPermissionGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -5277,10 +5522,12 @@ export type AccountPermissionGroupList = Array<AccountPermissionGroup>;
 export interface AccountPermissionGroupsListResponse {
   /** Account permission group collection. */
   accountPermissionGroups?: AccountPermissionGroupList | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#accountPermissionGroupGroupsListResponse". */
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#accountPermissionGroupsListResponse". */
   kind?: string | undefined;
 }
 export interface ListAccountPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -5295,56 +5542,60 @@ export interface AccountPermissionsListResponse {
 export type ListAccountsSortFieldEnum = "ID" | "NAME";
 export type ListAccountsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListAccountsRequest {
-  /** Select only active accounts. Don't set this field to select both active and non-active accounts. */
-  active?: boolean | undefined;
-  /** Field by which to sort the list. */
-  sortField?: ListAccountsSortFieldEnum | (string & {}) | undefined;
-  /** Select only accounts with these IDs. */
-  ids?: StringList | undefined;
-  /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "account*2015" will return objects with names like "account June 2015", "account April 2015", or simply "account 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "account" will match objects with name "my account", "account 2015", or simply "account". */
-  searchString?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
-  /** User profile ID associated with this request. */
-  profileId: string;
+  /** Field by which to sort the list. */
+  sortField?: ListAccountsSortFieldEnum | (string & {}) | undefined;
+  /** Select only active accounts. Don't set this field to select both active and non-active accounts. */
+  active?: boolean | undefined;
   /** Order of sorted results. */
   sortOrder?: ListAccountsSortOrderEnum | (string & {}) | undefined;
+  /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "account*2015" will return objects with names like "account June 2015", "account April 2015", or simply "account 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "account" will match objects with name "my account", "account 2015", or simply "account". */
+  searchString?: string | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
+  /** Select only accounts with these IDs. */
+  ids?: StringList | undefined;
 }
 export type AccountList = Array<Account>;
 /** Account List Response */
 export interface AccountsListResponse {
-  /** Pagination token to be used for the next list operation. */
-  nextPageToken?: string | undefined;
   /** Account collection. */
   accounts?: AccountList | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#accountsListResponse". */
   kind?: string | undefined;
+  /** Pagination token to be used for the next list operation. */
+  nextPageToken?: string | undefined;
 }
 export type ListAccountUserProfilesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListAccountUserProfilesSortFieldEnum = "ID" | "NAME";
 export interface ListAccountUserProfilesRequest {
-  /** Order of sorted results. */
-  sortOrder?: ListAccountUserProfilesSortOrderEnum | (string & {}) | undefined;
-  /** Value of the nextPageToken from the previous result page. */
-  pageToken?: string | undefined;
-  /** Select only user profiles with the specified subaccount ID. */
-  subaccountId?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Allows searching for objects by name, ID or email. Wildcards (*) are allowed. For example, "user profile*2015" will return objects with names like "user profile June 2015", "user profile April 2015", or simply "user profile 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "user profile" will match objects with name "my user profile", "user profile 2015", or simply "user profile". */
   searchString?: string | undefined;
-  /** Select only active user profiles. */
-  active?: boolean | undefined;
-  /** Select only user profiles with the specified user role ID. */
-  userRoleId?: string | undefined;
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
+  /** Value of the nextPageToken from the previous result page. */
+  pageToken?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
-  /** Field by which to sort the list. */
-  sortField?: ListAccountUserProfilesSortFieldEnum | (string & {}) | undefined;
+  /** Select only user profiles with the specified subaccount ID. */
+  subaccountId?: string | undefined;
   /** Select only user profiles with these IDs. */
   ids?: StringList | undefined;
+  /** Order of sorted results. */
+  sortOrder?: ListAccountUserProfilesSortOrderEnum | (string & {}) | undefined;
+  /** Select only user profiles with the specified user role ID. */
+  userRoleId?: string | undefined;
+  /** Select only active user profiles. */
+  active?: boolean | undefined;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
+  /** Field by which to sort the list. */
+  sortField?: ListAccountUserProfilesSortFieldEnum | (string & {}) | undefined;
 }
 export type AccountUserProfileList = Array<AccountUserProfile>;
 /** Account User Profile List Response */
@@ -5356,13 +5607,7 @@ export interface AccountUserProfilesListResponse {
   /** Pagination token to be used for the next list operation. */
   nextPageToken?: string | undefined;
 }
-export type ListAdsTypeEnum =
-  | "AD_SERVING_STANDARD_AD"
-  | "AD_SERVING_DEFAULT_AD"
-  | "AD_SERVING_CLICK_TRACKER"
-  | "AD_SERVING_TRACKING"
-  | "AD_SERVING_BRAND_SAFE_AD";
-export type ListAdsTypeEnumList = Array<ListAdsTypeEnum | (string & {})>;
+export type ListAdsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListAdsCompatibilityEnum =
   | "DISPLAY"
   | "DISPLAY_INTERSTITIAL"
@@ -5370,253 +5615,271 @@ export type ListAdsCompatibilityEnum =
   | "APP_INTERSTITIAL"
   | "IN_STREAM_VIDEO"
   | "IN_STREAM_AUDIO";
+export type ListAdsTypeEnum =
+  | "AD_SERVING_STANDARD_AD"
+  | "AD_SERVING_DEFAULT_AD"
+  | "AD_SERVING_CLICK_TRACKER"
+  | "AD_SERVING_TRACKING"
+  | "AD_SERVING_BRAND_SAFE_AD";
+export type ListAdsTypeEnumList = Array<ListAdsTypeEnum | (string & {})>;
 export type ListAdsSortFieldEnum = "ID" | "NAME";
-export type ListAdsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListAdsRequest {
-  /** Select only ads that require SSL. */
-  sslRequired?: boolean | undefined;
-  /** Select only ads with these audience segment IDs. */
-  audienceSegmentIds?: StringList | undefined;
-  /** Select only ads whose list targeting expression use these remarketing list IDs. */
-  remarketingListIds?: StringList | undefined;
-  /** Select only ads with these landing page IDs. */
-  landingPageIds?: StringList | undefined;
-  /** Select only ads with these creative IDs assigned. */
-  creativeIds?: StringList | undefined;
-  /** Select only ads with this event tag override ID. */
-  overriddenEventTagId?: string | undefined;
-  /** Select only ads with this advertiser ID. */
-  advertiserId?: string | undefined;
-  /** Select only dynamic click trackers. Applicable when type is AD_SERVING_CLICK_TRACKER. If true, select dynamic click trackers. If false, select static click trackers. Leave unset to select both. */
-  dynamicClickTracker?: boolean | undefined;
-  /** Select only ads with these types. */
-  type?: ListAdsTypeEnumList | undefined;
-  /** Select only ads that are SSL-compliant. */
-  sslCompliant?: boolean | undefined;
-  /** Select default ads with the specified compatibility. Applicable when type is AD_SERVING_DEFAULT_AD. DISPLAY and DISPLAY_INTERSTITIAL refer to rendering either on desktop or on mobile devices for regular or interstitial ads, respectively. APP and APP_INTERSTITIAL are for rendering in mobile apps. IN_STREAM_VIDEO refers to rendering an in-stream video ads developed with the VAST standard. */
-  compatibility?: ListAdsCompatibilityEnum | (string & {}) | undefined;
-  /** Select only ads with these placement IDs assigned. */
-  placementIds?: StringList | undefined;
-  /** User profile ID associated with this request. */
-  profileId: string;
-  /** Select only active ads. */
-  active?: boolean | undefined;
-  /** Field by which to sort the list. */
-  sortField?: ListAdsSortFieldEnum | (string & {}) | undefined;
-  /** Select only ads with these campaign IDs. */
-  campaignIds?: StringList | undefined;
-  /** Select only ads with these creative optimization configuration IDs. */
-  creativeOptimizationConfigurationIds?: StringList | undefined;
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Order of sorted results. */
   sortOrder?: ListAdsSortOrderEnum | (string & {}) | undefined;
   /** Select only ads with these size IDs. */
   sizeIds?: StringList | undefined;
-  /** Select only archived ads. */
-  archived?: boolean | undefined;
+  /** Select only ads with this event tag override ID. */
+  overriddenEventTagId?: string | undefined;
+  /** Select default ads with the specified compatibility. Applicable when type is AD_SERVING_DEFAULT_AD. DISPLAY and DISPLAY_INTERSTITIAL refer to rendering either on desktop or on mobile devices for regular or interstitial ads, respectively. APP and APP_INTERSTITIAL are for rendering in mobile apps. IN_STREAM_VIDEO refers to rendering an in-stream video ads developed with the VAST standard. */
+  compatibility?: ListAdsCompatibilityEnum | (string & {}) | undefined;
+  /** Select only ads that are SSL-compliant. */
+  sslCompliant?: boolean | undefined;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
+  /** Select only ads that require SSL. */
+  sslRequired?: boolean | undefined;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
-  /** Select only ads with these IDs. */
-  ids?: StringList | undefined;
+  /** Select only archived ads. */
+  archived?: boolean | undefined;
+  /** Select only dynamic click trackers. Applicable when type is AD_SERVING_CLICK_TRACKER. If true, select dynamic click trackers. If false, select static click trackers. Leave unset to select both. */
+  dynamicClickTracker?: boolean | undefined;
+  /** Select only ads with these placement IDs assigned. */
+  placementIds?: StringList | undefined;
+  /** Select only ads whose list targeting expression use these remarketing list IDs. */
+  remarketingListIds?: StringList | undefined;
   /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "ad*2015" will return objects with names like "ad June 2015", "ad April 2015", or simply "ad 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "ad" will match objects with name "my ad", "ad 2015", or simply "ad". */
   searchString?: string | undefined;
+  /** Select only ads with these creative optimization configuration IDs. */
+  creativeOptimizationConfigurationIds?: StringList | undefined;
+  /** Select only ads with these landing page IDs. */
+  landingPageIds?: StringList | undefined;
+  /** Select only ads with these campaign IDs. */
+  campaignIds?: StringList | undefined;
+  /** Select only ads with these audience segment IDs. */
+  audienceSegmentIds?: StringList | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
+  /** Select only ads with these types. */
+  type?: ListAdsTypeEnumList | undefined;
+  /** Field by which to sort the list. */
+  sortField?: ListAdsSortFieldEnum | (string & {}) | undefined;
+  /** Select only ads with these creative IDs assigned. */
+  creativeIds?: StringList | undefined;
+  /** Select only ads with this advertiser ID. */
+  advertiserId?: string | undefined;
+  /** Select only active ads. */
+  active?: boolean | undefined;
+  /** Select only ads with these IDs. */
+  ids?: StringList | undefined;
 }
 export type AdList = Array<Ad>;
 /** Ad List Response */
 export interface AdsListResponse {
-  /** Pagination token to be used for the next list operation. */
-  nextPageToken?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#adsListResponse". */
   kind?: string | undefined;
   /** Ad collection. */
   ads?: AdList | undefined;
+  /** Pagination token to be used for the next list operation. */
+  nextPageToken?: string | undefined;
 }
-export type ListAdvertiserGroupsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListAdvertiserGroupsSortFieldEnum = "ID" | "NAME";
+export type ListAdvertiserGroupsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListAdvertiserGroupsRequest {
-  /** User profile ID associated with this request. */
-  profileId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "advertiser*2015" will return objects with names like "advertiser group June 2015", "advertiser group April 2015", or simply "advertiser group 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "advertisergroup" will match objects with name "my advertisergroup", "advertisergroup 2015", or simply "advertisergroup". */
   searchString?: string | undefined;
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
-  /** Order of sorted results. */
-  sortOrder?: ListAdvertiserGroupsSortOrderEnum | (string & {}) | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
-  /** Field by which to sort the list. */
-  sortField?: ListAdvertiserGroupsSortFieldEnum | (string & {}) | undefined;
   /** Select only advertiser groups with these IDs. */
   ids?: StringList | undefined;
+  /** Field by which to sort the list. */
+  sortField?: ListAdvertiserGroupsSortFieldEnum | (string & {}) | undefined;
+  /** Order of sorted results. */
+  sortOrder?: ListAdvertiserGroupsSortOrderEnum | (string & {}) | undefined;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
 }
 export type AdvertiserGroupList = Array<AdvertiserGroup>;
 /** Advertiser Group List Response */
 export interface AdvertiserGroupsListResponse {
+  /** Advertiser group collection. */
+  advertiserGroups?: AdvertiserGroupList | undefined;
   /** Pagination token to be used for the next list operation. */
   nextPageToken?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#advertiserGroupsListResponse". */
   kind?: string | undefined;
-  /** Advertiser group collection. */
-  advertiserGroups?: AdvertiserGroupList | undefined;
 }
 export interface ListAdvertiserInvoicesRequest {
-  /** Advertiser ID of this invoice. */
-  advertiserId: string;
-  /** Month for which invoices are needed in the format YYYYMM. Required field */
-  issueMonth?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
-  /** User profile ID associated with this request. */
-  profileId: string;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
+  /** Advertiser ID of this invoice. */
+  advertiserId: string;
+  /** User profile ID associated with this request. */
+  profileId: string;
+  /** Month for which invoices are needed in the format YYYYMM. Required field */
+  issueMonth?: string | undefined;
 }
-/** Represents a summarized campaign information associated with this invoice. */
-export interface CampaignSummary {
-  /** Campaign ID. */
-  campaignId?: string | undefined;
-  /** The tax amount for this campaign, in micros of the invoice's currency. */
-  taxAmountMicros?: string | undefined;
-  /** The total amount of charges for this campaign, in micros of the invoice's currency. */
-  totalAmountMicros?: string | undefined;
-  /** The pre-tax amount for this campaign, in micros of the invoice's currency. */
-  preTaxAmountMicros?: string | undefined;
-  /** Campaign billing invoice code. */
-  billingInvoiceCode?: string | undefined;
-}
-export type CampaignSummaryList = Array<CampaignSummary>;
 export type InvoiceInvoiceTypeEnum =
   | "INVOICE_TYPE_UNSPECIFIED"
   | "INVOICE_TYPE_CREDIT"
   | "INVOICE_TYPE_INVOICE";
+/** Represents a summarized campaign information associated with this invoice. */
+export interface CampaignSummary {
+  /** The pre-tax amount for this campaign, in micros of the invoice's currency. */
+  preTaxAmountMicros?: string | undefined;
+  /** The total amount of charges for this campaign, in micros of the invoice's currency. */
+  totalAmountMicros?: string | undefined;
+  /** Campaign ID. */
+  campaignId?: string | undefined;
+  /** The tax amount for this campaign, in micros of the invoice's currency. */
+  taxAmountMicros?: string | undefined;
+  /** Campaign billing invoice code. */
+  billingInvoiceCode?: string | undefined;
+}
+export type CampaignSummaryList = Array<CampaignSummary>;
 /** Contains information about a single invoice */
 export interface Invoice {
-  /** The invoice service start date. */
-  serviceStartDate?: string | undefined;
-  /** The invoice total amount, in micros of the invoice's currency. */
-  totalAmountMicros?: string | undefined;
+  /** The ID of the payments profile the invoice belongs to. Appears on the invoice PDF as *Billing ID*. */
+  paymentsProfileId?: string | undefined;
   /** The originally issued invoice(s) that is being cancelled by this invoice, if applicable. May appear on invoice PDF as *Replaced invoice numbers*. Note: There may be multiple replaced invoices due to consolidation of multiple invoices into a single invoice. */
   replacedInvoiceIds?: StringList | undefined;
+  /** The invoice total amount, in micros of the invoice's currency. */
+  totalAmountMicros?: string | undefined;
+  /** The type of invoice document. */
+  invoiceType?: InvoiceInvoiceTypeEnum | undefined;
   /** ID of this invoice. */
   id?: string | undefined;
-  /** Purchase order number associated with the invoice. */
-  purchaseOrderNumber?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#invoice". */
-  kind?: string | undefined;
   /** Invoice currency code in ISO 4217 format. */
   currencyCode?: string | undefined;
   /** The sum of all taxes in invoice, in micros of the invoice's currency. */
   totalTaxAmountMicros?: string | undefined;
-  /** The date when the invoice was issued. */
-  issueDate?: string | undefined;
-  /** The invoice service end date. */
-  serviceEndDate?: string | undefined;
-  /** The pre-tax subtotal amount, in micros of the invoice's currency. */
-  subtotalAmountMicros?: string | undefined;
-  /** The list of summarized campaign information associated with this invoice. */
-  campaign_summaries?: CampaignSummaryList | undefined;
-  /** The originally issued invoice that is being adjusted by this invoice, if applicable. May appear on invoice PDF as *Reference invoice number*. */
-  correctedInvoiceId?: string | undefined;
-  /** The URL to download a PDF copy of the invoice. Note that this URL is user specific and requires a valid OAuth 2.0 access token to access. The access token must be provided in an *Authorization: Bearer* HTTP header. The URL will only be usable for 7 days from when the api is called. */
-  pdfUrl?: string | undefined;
+  /** Purchase order number associated with the invoice. */
+  purchaseOrderNumber?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#invoice". */
+  kind?: string | undefined;
   /** The ID of the payments account the invoice belongs to. Appears on the invoice PDF as *Billing Account Number*. */
   paymentsAccountId?: string | undefined;
+  /** The date when the invoice was issued. */
+  issueDate?: string | undefined;
+  /** The originally issued invoice that is being adjusted by this invoice, if applicable. May appear on invoice PDF as *Reference invoice number*. */
+  correctedInvoiceId?: string | undefined;
+  /** The list of summarized campaign information associated with this invoice. */
+  campaign_summaries?: CampaignSummaryList | undefined;
+  /** The pre-tax subtotal amount, in micros of the invoice's currency. */
+  subtotalAmountMicros?: string | undefined;
+  /** The invoice service start date. */
+  serviceStartDate?: string | undefined;
+  /** The invoice service end date. */
+  serviceEndDate?: string | undefined;
+  /** The URL to download a PDF copy of the invoice. Note that this URL is user specific and requires a valid OAuth 2.0 access token to access. The access token must be provided in an *Authorization: Bearer* HTTP header. The URL will only be usable for 7 days from when the api is called. */
+  pdfUrl?: string | undefined;
   /** The invoice due date. */
   dueDate?: string | undefined;
-  /** The type of invoice document. */
-  invoiceType?: InvoiceInvoiceTypeEnum | undefined;
-  /** The ID of the payments profile the invoice belongs to. Appears on the invoice PDF as *Billing ID*. */
-  paymentsProfileId?: string | undefined;
 }
 export type InvoiceList = Array<Invoice>;
 /** Invoice List Response */
 export interface AdvertiserInvoicesListResponse {
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#advertiserInvoicesListResponse". */
   kind?: string | undefined;
-  /** Pagination token to be used for the next list operation. */
-  nextPageToken?: string | undefined;
   /** Invoice collection */
   invoices?: InvoiceList | undefined;
+  /** Pagination token to be used for the next list operation. */
+  nextPageToken?: string | undefined;
 }
-export type ListAdvertiserLandingPagesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListAdvertiserLandingPagesSortFieldEnum = "ID" | "NAME";
+export type ListAdvertiserLandingPagesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListAdvertiserLandingPagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Select only landing pages that are associated with these campaigns. */
+  campaignIds?: StringList | undefined;
+  /** Field by which to sort the list. */
+  sortField?: ListAdvertiserLandingPagesSortFieldEnum | (string & {}) | undefined;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
-  /** Order of sorted results. */
-  sortOrder?: ListAdvertiserLandingPagesSortOrderEnum | (string & {}) | undefined;
-  /** Select only archived landing pages. Don't set this field to select both archived and non-archived landing pages. */
-  archived?: boolean | undefined;
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
+  /** Select only landing pages with these IDs. */
+  ids?: StringList | undefined;
+  /** Allows searching for landing pages by name or ID. Wildcards (*) are allowed. For example, "landingpage*2017" will return landing pages with names like "landingpage July 2017", "landingpage March 2017", or simply "landingpage 2017". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "landingpage" will match campaigns with name "my landingpage", "landingpage 2015", or simply "landingpage". */
+  searchString?: string | undefined;
   /** Select only landing pages that belong to these advertisers. */
   advertiserIds?: StringList | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Select only landing pages that belong to this subaccount. */
   subaccountId?: string | undefined;
-  /** Allows searching for landing pages by name or ID. Wildcards (*) are allowed. For example, "landingpage*2017" will return landing pages with names like "landingpage July 2017", "landingpage March 2017", or simply "landingpage 2017". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "landingpage" will match campaigns with name "my landingpage", "landingpage 2015", or simply "landingpage". */
-  searchString?: string | undefined;
-  /** Select only landing pages with these IDs. */
-  ids?: StringList | undefined;
-  /** Select only landing pages that are associated with these campaigns. */
-  campaignIds?: StringList | undefined;
-  /** Field by which to sort the list. */
-  sortField?: ListAdvertiserLandingPagesSortFieldEnum | (string & {}) | undefined;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
+  /** Order of sorted results. */
+  sortOrder?: ListAdvertiserLandingPagesSortOrderEnum | (string & {}) | undefined;
+  /** Select only archived landing pages. Don't set this field to select both archived and non-archived landing pages. */
+  archived?: boolean | undefined;
 }
 export type LandingPageList = Array<LandingPage>;
 /** Landing Page List Response */
 export interface AdvertiserLandingPagesListResponse {
-  /** Pagination token to be used for the next list operation. */
-  nextPageToken?: string | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#advertiserLandingPagesListResponse". */
-  kind?: string | undefined;
   /** Landing page collection */
   landingPages?: LandingPageList | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#advertiserLandingPagesListResponse". */
+  kind?: string | undefined;
+  /** Pagination token to be used for the next list operation. */
+  nextPageToken?: string | undefined;
 }
 export type ListAdvertisersStatusEnum = "APPROVED" | "ON_HOLD";
-export type ListAdvertisersSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListAdvertisersSortFieldEnum = "ID" | "NAME";
+export type ListAdvertisersSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListAdvertisersRequest {
-  /** Select only advertisers which use another advertiser's floodlight configuration. */
-  onlyParent?: boolean | undefined;
-  /** Select only advertisers with these IDs. */
-  ids?: StringList | undefined;
-  /** Select only advertisers with these floodlight configuration IDs. */
-  floodlightConfigurationIds?: StringList | undefined;
-  /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "advertiser*2015" will return objects with names like "advertiser June 2015", "advertiser April 2015", or simply "advertiser 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "advertiser" will match objects with name "my advertiser", "advertiser 2015", or simply "advertiser" . */
-  searchString?: string | undefined;
-  /** Select only advertisers which do not belong to any advertiser group. */
-  includeAdvertisersWithoutGroupsOnly?: boolean | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Select only advertisers with the specified status. */
   status?: ListAdvertisersStatusEnum | (string & {}) | undefined;
-  /** Value of the nextPageToken from the previous result page. */
-  pageToken?: string | undefined;
-  /** Order of sorted results. */
-  sortOrder?: ListAdvertisersSortOrderEnum | (string & {}) | undefined;
-  /** User profile ID associated with this request. */
-  profileId: string;
-  /** Select only advertisers with these subaccount IDs. */
-  subaccountId?: string | undefined;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
-  /** Select only advertisers with these advertiser group IDs. */
-  advertiserGroupIds?: StringList | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
+  /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "advertiser*2015" will return objects with names like "advertiser June 2015", "advertiser April 2015", or simply "advertiser 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "advertiser" will match objects with name "my advertiser", "advertiser 2015", or simply "advertiser" . */
+  searchString?: string | undefined;
+  /** Select only advertisers with these subaccount IDs. */
+  subaccountId?: string | undefined;
   /** Field by which to sort the list. */
   sortField?: ListAdvertisersSortFieldEnum | (string & {}) | undefined;
+  /** Select only advertisers with these floodlight configuration IDs. */
+  floodlightConfigurationIds?: StringList | undefined;
+  /** Select only advertisers with these IDs. */
+  ids?: StringList | undefined;
+  /** Select only advertisers which use another advertiser's floodlight configuration. */
+  onlyParent?: boolean | undefined;
+  /** Select only advertisers with these advertiser group IDs. */
+  advertiserGroupIds?: StringList | undefined;
+  /** Order of sorted results. */
+  sortOrder?: ListAdvertisersSortOrderEnum | (string & {}) | undefined;
+  /** Value of the nextPageToken from the previous result page. */
+  pageToken?: string | undefined;
+  /** Select only advertisers which do not belong to any advertiser group. */
+  includeAdvertisersWithoutGroupsOnly?: boolean | undefined;
 }
 export type AdvertiserList = Array<Advertiser>;
 /** Advertiser List Response */
 export interface AdvertisersListResponse {
-  /** Advertiser collection. */
-  advertisers?: AdvertiserList | undefined;
   /** Pagination token to be used for the next list operation. */
   nextPageToken?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#advertisersListResponse". */
   kind?: string | undefined;
+  /** Advertiser collection. */
+  advertisers?: AdvertiserList | undefined;
 }
 export interface ListBillingAssignmentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Billing profile ID of this billing assignment. */
@@ -5625,10 +5888,10 @@ export interface ListBillingAssignmentsRequest {
 export type BillingAssignmentList = Array<BillingAssignment>;
 /** Billing assignment List Response */
 export interface BillingAssignmentsListResponse {
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#billingAssignmentsListResponse". */
-  kind?: string | undefined;
   /** Billing assignments collection. */
   billingAssignments?: BillingAssignmentList | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#billingAssignmentsListResponse". */
+  kind?: string | undefined;
 }
 export type ListBillingProfilesSortFieldEnum = "ID" | "NAME";
 export type ListBillingProfilesStatusEnum = "UNDER_REVIEW" | "ACTIVE" | "ARCHIVED";
@@ -5637,40 +5900,44 @@ export type ListBillingProfilesStatusEnumList = Array<
 >;
 export type ListBillingProfilesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListBillingProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Select only billing profile with the specified subaccount.When only_suggestion is true, only a single subaccount_id is supported. */
   subaccountIds?: StringList | undefined;
   /** Field by which to sort the list. */
   sortField?: ListBillingProfilesSortFieldEnum | (string & {}) | undefined;
-  /** User profile ID associated with this request. */
-  profileId: string;
-  /** Select only billing profile which is suggested for the currency_code & subaccount_id using the Billing Suggestion API. */
-  onlySuggestion?: boolean | undefined;
-  /** Select only billing profile with the specified status. */
-  status?: ListBillingProfilesStatusEnumList | undefined;
-  /** Select only billing profile with currency. */
-  currency_code?: string | undefined;
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
-  /** Allows searching for billing profiles by name. Wildcards (*) are allowed. For example, "profile*2020" will return objects with names like "profile June 2020", "profile April 2020", or simply "profile 2020". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "profile" will match objects with name "my profile", "profile 2021", or simply "profile". */
-  name?: string | undefined;
   /** Select only billing profile with these IDs. */
   ids?: StringList | undefined;
-  /** Value of the nextPageToken from the previous result page. */
-  pageToken?: string | undefined;
+  /** Select only billing profile with currency. */
+  currency_code?: string | undefined;
+  /** Select only billing profile with the specified status. */
+  status?: ListBillingProfilesStatusEnumList | undefined;
   /** Order of sorted results. */
   sortOrder?: ListBillingProfilesSortOrderEnum | (string & {}) | undefined;
+  /** Allows searching for billing profiles by name. Wildcards (*) are allowed. For example, "profile*2020" will return objects with names like "profile June 2020", "profile April 2020", or simply "profile 2020". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "profile" will match objects with name "my profile", "profile 2021", or simply "profile". */
+  name?: string | undefined;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
+  /** Select only billing profile which is suggested for the currency_code & subaccount_id using the Billing Suggestion API. */
+  onlySuggestion?: boolean | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
+  /** Value of the nextPageToken from the previous result page. */
+  pageToken?: string | undefined;
 }
 export type BillingProfileList = Array<BillingProfile>;
 /** Billing profile List Response */
 export interface BillingProfilesListResponse {
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#billingProfilesListResponse". */
-  kind?: string | undefined;
   /** Billing profiles collection. */
   billingProfiles?: BillingProfileList | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#billingProfilesListResponse". */
+  kind?: string | undefined;
   /** Pagination token to be used for the next list operation. */
   nextPageToken?: string | undefined;
 }
 export interface ListBillingRatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Billing profile ID of this billing rate. */
@@ -5711,31 +5978,31 @@ export type BillingRateTypeEnum =
   | "ADVANCED_DISPLAY_AD_SERVING";
 export type BillingRateUnitOfMeasureEnum = "CPM" | "CPC" | "EA" | "P2C";
 export interface BillingRateTieredRate {
-  /** The minimum for this tier range. */
-  lowValue?: string | undefined;
   /** The maximum for this tier range. */
   highValue?: string | undefined;
   /** Rate in micros for this tier. */
   rateInMicros?: string | undefined;
+  /** The minimum for this tier range. */
+  lowValue?: string | undefined;
 }
 export type BillingRateTieredRateList = Array<BillingRateTieredRate>;
 export interface BillingRate {
-  /** Type of this billing rate. */
-  type?: BillingRateTypeEnum | undefined;
-  /** Unit of measure for this billing rate. */
-  unitOfMeasure?: BillingRateUnitOfMeasureEnum | undefined;
-  /** End date of this billing rate. */
-  endDate?: string | undefined;
-  /** Name of this billing rate. This must be less than 256 characters long. */
-  name?: string | undefined;
-  /** Flat rate in micros of this billing rate. This cannot co-exist with tiered rate. */
-  rateInMicros?: string | undefined;
-  /** ID of this billing rate. */
-  id?: string | undefined;
-  /** Tiered rate of this billing rate. This cannot co-exist with flat rate. */
-  tieredRates?: BillingRateTieredRateList | undefined;
   /** Billing currency code in ISO 4217 format. */
   currencyCode?: string | undefined;
+  /** End date of this billing rate. */
+  endDate?: string | undefined;
+  /** Type of this billing rate. */
+  type?: BillingRateTypeEnum | undefined;
+  /** Flat rate in micros of this billing rate. This cannot co-exist with tiered rate. */
+  rateInMicros?: string | undefined;
+  /** Unit of measure for this billing rate. */
+  unitOfMeasure?: BillingRateUnitOfMeasureEnum | undefined;
+  /** Tiered rate of this billing rate. This cannot co-exist with flat rate. */
+  tieredRates?: BillingRateTieredRateList | undefined;
+  /** Name of this billing rate. This must be less than 256 characters long. */
+  name?: string | undefined;
+  /** ID of this billing rate. */
+  id?: string | undefined;
   /** Start date of this billing rate. */
   startDate?: string | undefined;
 }
@@ -5744,12 +6011,14 @@ export type BillingRateList = Array<BillingRate>;
 export interface BillingRatesListResponse {
   /** Billing rates collection. */
   billingRates?: BillingRateList | undefined;
-  /** Pagination token to be used for the next list operation. */
-  nextPageToken?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#billingRatesListResponse". */
   kind?: string | undefined;
+  /** Pagination token to be used for the next list operation. */
+  nextPageToken?: string | undefined;
 }
 export interface ListBrowsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -5762,68 +6031,72 @@ export interface BrowsersListResponse {
 }
 export type ListCampaignCreativeAssociationsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListCampaignCreativeAssociationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Campaign ID in this association. */
   campaignId: string;
-  /** User profile ID associated with this request. */
-  profileId: string;
-  /** Order of sorted results. */
-  sortOrder?: ListCampaignCreativeAssociationsSortOrderEnum | (string & {}) | undefined;
-  /** Value of the nextPageToken from the previous result page. */
-  pageToken?: string | undefined;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
+  /** Order of sorted results. */
+  sortOrder?: ListCampaignCreativeAssociationsSortOrderEnum | (string & {}) | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
+  /** Value of the nextPageToken from the previous result page. */
+  pageToken?: string | undefined;
 }
 export type CampaignCreativeAssociationList = Array<CampaignCreativeAssociation>;
 /** Campaign Creative Association List Response */
 export interface CampaignCreativeAssociationsListResponse {
-  /** Campaign creative association collection */
-  campaignCreativeAssociations?: CampaignCreativeAssociationList | undefined;
-  /** Pagination token to be used for the next list operation. */
-  nextPageToken?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#campaignCreativeAssociationsListResponse". */
   kind?: string | undefined;
+  /** Pagination token to be used for the next list operation. */
+  nextPageToken?: string | undefined;
+  /** Campaign creative association collection */
+  campaignCreativeAssociations?: CampaignCreativeAssociationList | undefined;
 }
 export type ListCampaignsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListCampaignsSortFieldEnum = "ID" | "NAME";
 export interface ListCampaignsRequest {
-  /** Select only campaigns that have at least one optimization activity. */
-  atLeastOneOptimizationActivity?: boolean | undefined;
-  /** Allows searching for campaigns by name or ID. Wildcards (*) are allowed. For example, "campaign*2015" will return campaigns with names like "campaign June 2015", "campaign April 2015", or simply "campaign 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "campaign" will match campaigns with name "my campaign", "campaign 2015", or simply "campaign". */
-  searchString?: string | undefined;
-  /** Select only archived campaigns. Don't set this field to select both archived and non-archived campaigns. */
-  archived?: boolean | undefined;
-  /** Select only campaigns that belong to these advertisers. */
-  advertiserIds?: StringList | undefined;
-  /** Select only campaigns with these IDs. */
-  ids?: StringList | undefined;
-  /** Select only campaigns that belong to this subaccount. */
-  subaccountId?: string | undefined;
-  /** Order of sorted results. */
-  sortOrder?: ListCampaignsSortOrderEnum | (string & {}) | undefined;
-  /** Value of the nextPageToken from the previous result page. */
-  pageToken?: string | undefined;
-  /** Field by which to sort the list. */
-  sortField?: ListCampaignsSortFieldEnum | (string & {}) | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Exclude campaigns with these IDs. */
   excludedIds?: StringList | undefined;
-  /** Select only campaigns that have overridden this event tag ID. */
-  overriddenEventTagId?: string | undefined;
-  /** Select only campaigns whose advertisers belong to these advertiser groups. */
-  advertiserGroupIds?: StringList | undefined;
+  /** Order of sorted results. */
+  sortOrder?: ListCampaignsSortOrderEnum | (string & {}) | undefined;
+  /** Select only campaigns with these IDs. */
+  ids?: StringList | undefined;
+  /** Value of the nextPageToken from the previous result page. */
+  pageToken?: string | undefined;
+  /** Select only campaigns that belong to this subaccount. */
+  subaccountId?: string | undefined;
+  /** Allows searching for campaigns by name or ID. Wildcards (*) are allowed. For example, "campaign*2015" will return campaigns with names like "campaign June 2015", "campaign April 2015", or simply "campaign 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "campaign" will match campaigns with name "my campaign", "campaign 2015", or simply "campaign". */
+  searchString?: string | undefined;
+  /** Select only campaigns that belong to these advertisers. */
+  advertiserIds?: StringList | undefined;
+  /** Select only archived campaigns. Don't set this field to select both archived and non-archived campaigns. */
+  archived?: boolean | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
+  /** Select only campaigns whose advertisers belong to these advertiser groups. */
+  advertiserGroupIds?: StringList | undefined;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
+  /** Field by which to sort the list. */
+  sortField?: ListCampaignsSortFieldEnum | (string & {}) | undefined;
+  /** Select only campaigns that have overridden this event tag ID. */
+  overriddenEventTagId?: string | undefined;
+  /** Select only campaigns that have at least one optimization activity. */
+  atLeastOneOptimizationActivity?: boolean | undefined;
 }
 export type CampaignList = Array<Campaign>;
 /** Campaign List Response */
 export interface CampaignsListResponse {
-  /** Campaign collection. */
-  campaigns?: CampaignList | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#campaignsListResponse". */
   kind?: string | undefined;
   /** Pagination token to be used for the next list operation. */
   nextPageToken?: string | undefined;
+  /** Campaign collection. */
+  campaigns?: CampaignList | undefined;
 }
 export type ListChangeLogsObjectTypeEnum =
   | "OBJECT_ADVERTISER"
@@ -5888,200 +6161,217 @@ export type ListChangeLogsActionEnum =
   | "ACTION_EMAIL_TAGS"
   | "ACTION_SHARE";
 export interface ListChangeLogsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
-  /** Select only change logs with the specified object type. */
-  objectType?: ListChangeLogsObjectTypeEnum | (string & {}) | undefined;
-  /** Select only change logs whose change time is before the specified maxChangeTime.The time should be formatted as an RFC3339 date/time string. For example, for 10:54 PM on July 18th, 2015, in the America/New York time zone, the format is "2015-07-18T22:54:00-04:00". In other words, the year, month, day, the letter T, the hour (24-hour clock system), minute, second, and then the time zone offset. */
-  maxChangeTime?: string | undefined;
-  /** Select only change logs whose change time is after the specified minChangeTime.The time should be formatted as an RFC3339 date/time string. For example, for 10:54 PM on July 18th, 2015, in the America/New York time zone, the format is "2015-07-18T22:54:00-04:00". In other words, the year, month, day, the letter T, the hour (24-hour clock system), minute, second, and then the time zone offset. */
-  minChangeTime?: string | undefined;
-  /** Select only change logs whose object ID, user name, old or new values match the search string. */
-  searchString?: string | undefined;
-  /** Select only change logs with these object IDs. */
-  objectIds?: StringList | undefined;
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
   /** Select only change logs with these IDs. */
   ids?: StringList | undefined;
-  /** Select only change logs with the specified action. */
-  action?: ListChangeLogsActionEnum | (string & {}) | undefined;
+  /** Select only change logs whose object ID, user name, old or new values match the search string. */
+  searchString?: string | undefined;
+  /** Select only change logs with the specified object type. */
+  objectType?: ListChangeLogsObjectTypeEnum | (string & {}) | undefined;
+  /** Select only change logs whose change time is before the specified maxChangeTime.The time should be formatted as an RFC3339 date/time string. For example, for 10:54 PM on July 18th, 2015, in the America/New York time zone, the format is "2015-07-18T22:54:00-04:00". In other words, the year, month, day, the letter T, the hour (24-hour clock system), minute, second, and then the time zone offset. */
+  maxChangeTime?: string | undefined;
   /** Select only change logs with these user profile IDs. */
   userProfileIds?: StringList | undefined;
+  /** Select only change logs with these object IDs. */
+  objectIds?: StringList | undefined;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
+  /** Select only change logs with the specified action. */
+  action?: ListChangeLogsActionEnum | (string & {}) | undefined;
+  /** Select only change logs whose change time is after the specified minChangeTime.The time should be formatted as an RFC3339 date/time string. For example, for 10:54 PM on July 18th, 2015, in the America/New York time zone, the format is "2015-07-18T22:54:00-04:00". In other words, the year, month, day, the letter T, the hour (24-hour clock system), minute, second, and then the time zone offset. */
+  minChangeTime?: string | undefined;
 }
 export type ChangeLogList = Array<ChangeLog>;
 /** Change Log List Response */
 export interface ChangeLogsListResponse {
+  /** Change log collection. */
+  changeLogs?: ChangeLogList | undefined;
   /** Pagination token to be used for the next list operation. */
   nextPageToken?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#changeLogsListResponse". */
   kind?: string | undefined;
-  /** Change log collection. */
-  changeLogs?: ChangeLogList | undefined;
 }
 export interface ListCitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Select only cities with names starting with this prefix. */
   namePrefix?: string | undefined;
+  /** Select only cities with these DART IDs. */
+  dartIds?: StringList | undefined;
   /** Select only cities from these regions. */
   regionDartIds?: StringList | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
-  /** Select only cities with these DART IDs. */
-  dartIds?: StringList | undefined;
   /** Select only cities from these countries. */
   countryDartIds?: StringList | undefined;
 }
 /** City List Response */
 export interface CitiesListResponse {
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#citiesListResponse". */
-  kind?: string | undefined;
   /** City collection. */
   cities?: CityList | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#citiesListResponse". */
+  kind?: string | undefined;
 }
 export interface ListConnectionTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 /** Connection Type List Response */
 export interface ConnectionTypesListResponse {
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#connectionTypesListResponse". */
-  kind?: string | undefined;
   /** Collection of connection types such as broadband and mobile. */
   connectionTypes?: ConnectionTypeList | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#connectionTypesListResponse". */
+  kind?: string | undefined;
 }
-export type ListContentCategoriesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListContentCategoriesSortFieldEnum = "ID" | "NAME";
+export type ListContentCategoriesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListContentCategoriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Field by which to sort the list. */
+  sortField?: ListContentCategoriesSortFieldEnum | (string & {}) | undefined;
+  /** Order of sorted results. */
+  sortOrder?: ListContentCategoriesSortOrderEnum | (string & {}) | undefined;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
+  /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "contentcategory*2015" will return objects with names like "contentcategory June 2015", "contentcategory April 2015", or simply "contentcategory 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "contentcategory" will match objects with name "my contentcategory", "contentcategory 2015", or simply "contentcategory". */
+  searchString?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Select only content categories with these IDs. */
   ids?: StringList | undefined;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
-  /** Order of sorted results. */
-  sortOrder?: ListContentCategoriesSortOrderEnum | (string & {}) | undefined;
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
-  /** Field by which to sort the list. */
-  sortField?: ListContentCategoriesSortFieldEnum | (string & {}) | undefined;
-  /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "contentcategory*2015" will return objects with names like "contentcategory June 2015", "contentcategory April 2015", or simply "contentcategory 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "contentcategory" will match objects with name "my contentcategory", "contentcategory 2015", or simply "contentcategory". */
-  searchString?: string | undefined;
 }
 export type ContentCategoryList = Array<ContentCategory>;
 /** Content Category List Response */
 export interface ContentCategoriesListResponse {
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#contentCategoriesListResponse". */
   kind?: string | undefined;
-  /** Content category collection. */
-  contentCategories?: ContentCategoryList | undefined;
   /** Pagination token to be used for the next list operation. */
   nextPageToken?: string | undefined;
+  /** Content category collection. */
+  contentCategories?: ContentCategoryList | undefined;
 }
 export interface ListCountriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 /** Country List Response */
 export interface CountriesListResponse {
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#countriesListResponse". */
-  kind?: string | undefined;
   /** Country collection. */
   countries?: CountryList | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#countriesListResponse". */
+  kind?: string | undefined;
 }
-export type ListCreativeFieldsSortFieldEnum = "ID" | "NAME";
 export type ListCreativeFieldsSortOrderEnum = "ASCENDING" | "DESCENDING";
+export type ListCreativeFieldsSortFieldEnum = "ID" | "NAME";
 export interface ListCreativeFieldsRequest {
-  /** Select only creative fields with these IDs. */
-  ids?: StringList | undefined;
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
-  /** Field by which to sort the list. */
-  sortField?: ListCreativeFieldsSortFieldEnum | (string & {}) | undefined;
-  /** Allows searching for creative fields by name or ID. Wildcards (*) are allowed. For example, "creativefield*2015" will return creative fields with names like "creativefield June 2015", "creativefield April 2015", or simply "creativefield 2015". Most of the searches also add wild-cards implicitly at the start and the end of the search string. For example, a search string of "creativefield" will match creative fields with the name "my creativefield", "creativefield 2015", or simply "creativefield". */
-  searchString?: string | undefined;
-  /** User profile ID associated with this request. */
-  profileId: string;
-  /** Select only creative fields that belong to these advertisers. */
-  advertiserIds?: StringList | undefined;
-  /** Order of sorted results. */
-  sortOrder?: ListCreativeFieldsSortOrderEnum | (string & {}) | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
+  /** Select only creative fields with these IDs. */
+  ids?: StringList | undefined;
+  /** Allows searching for creative fields by name or ID. Wildcards (*) are allowed. For example, "creativefield*2015" will return creative fields with names like "creativefield June 2015", "creativefield April 2015", or simply "creativefield 2015". Most of the searches also add wild-cards implicitly at the start and the end of the search string. For example, a search string of "creativefield" will match creative fields with the name "my creativefield", "creativefield 2015", or simply "creativefield". */
+  searchString?: string | undefined;
+  /** Order of sorted results. */
+  sortOrder?: ListCreativeFieldsSortOrderEnum | (string & {}) | undefined;
+  /** Field by which to sort the list. */
+  sortField?: ListCreativeFieldsSortFieldEnum | (string & {}) | undefined;
+  /** Select only creative fields that belong to these advertisers. */
+  advertiserIds?: StringList | undefined;
 }
 export type CreativeFieldList = Array<CreativeField>;
 /** Creative Field List Response */
 export interface CreativeFieldsListResponse {
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#creativeFieldsListResponse". */
-  kind?: string | undefined;
-  /** Pagination token to be used for the next list operation. */
-  nextPageToken?: string | undefined;
   /** Creative field collection. */
   creativeFields?: CreativeFieldList | undefined;
+  /** Pagination token to be used for the next list operation. */
+  nextPageToken?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#creativeFieldsListResponse". */
+  kind?: string | undefined;
 }
 export type ListCreativeFieldValuesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListCreativeFieldValuesSortFieldEnum = "ID" | "VALUE";
 export interface ListCreativeFieldValuesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Order of sorted results. */
   sortOrder?: ListCreativeFieldValuesSortOrderEnum | (string & {}) | undefined;
-  /** Creative field ID for this creative field value. */
-  creativeFieldId: string;
+  /** Field by which to sort the list. */
+  sortField?: ListCreativeFieldValuesSortFieldEnum | (string & {}) | undefined;
+  /** Allows searching for creative field values by their values. Wildcards (e.g. *) are not allowed. */
+  searchString?: string | undefined;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
-  /** Allows searching for creative field values by their values. Wildcards (e.g. *) are not allowed. */
-  searchString?: string | undefined;
-  /** Select only creative field values with these IDs. */
-  ids?: StringList | undefined;
-  /** Field by which to sort the list. */
-  sortField?: ListCreativeFieldValuesSortFieldEnum | (string & {}) | undefined;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
+  /** Select only creative field values with these IDs. */
+  ids?: StringList | undefined;
+  /** Creative field ID for this creative field value. */
+  creativeFieldId: string;
 }
 export type CreativeFieldValueList = Array<CreativeFieldValue>;
 /** Creative Field Value List Response */
 export interface CreativeFieldValuesListResponse {
   /** Creative field value collection. */
   creativeFieldValues?: CreativeFieldValueList | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#creativeFieldValuesListResponse". */
-  kind?: string | undefined;
   /** Pagination token to be used for the next list operation. */
   nextPageToken?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#creativeFieldValuesListResponse". */
+  kind?: string | undefined;
 }
-export type ListCreativeGroupsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListCreativeGroupsSortFieldEnum = "ID" | "NAME";
+export type ListCreativeGroupsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListCreativeGroupsRequest {
-  /** Value of the nextPageToken from the previous result page. */
-  pageToken?: string | undefined;
-  /** Order of sorted results. */
-  sortOrder?: ListCreativeGroupsSortOrderEnum | (string & {}) | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Select only creative groups that belong to this subgroup. */
+  groupNumber?: number | undefined;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
-  /** Select only creative groups with these IDs. */
-  ids?: StringList | undefined;
+  /** Field by which to sort the list. */
+  sortField?: ListCreativeGroupsSortFieldEnum | (string & {}) | undefined;
+  /** Select only creative groups that belong to these advertisers. */
+  advertiserIds?: StringList | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Allows searching for creative groups by name or ID. Wildcards (*) are allowed. For example, "creativegroup*2015" will return creative groups with names like "creativegroup June 2015", "creativegroup April 2015", or simply "creativegroup 2015". Most of the searches also add wild-cards implicitly at the start and the end of the search string. For example, a search string of "creativegroup" will match creative groups with the name "my creativegroup", "creativegroup 2015", or simply "creativegroup". */
   searchString?: string | undefined;
-  /** Select only creative groups that belong to this subgroup. */
-  groupNumber?: number | undefined;
-  /** Select only creative groups that belong to these advertisers. */
-  advertiserIds?: StringList | undefined;
-  /** Field by which to sort the list. */
-  sortField?: ListCreativeGroupsSortFieldEnum | (string & {}) | undefined;
+  /** Select only creative groups with these IDs. */
+  ids?: StringList | undefined;
+  /** Value of the nextPageToken from the previous result page. */
+  pageToken?: string | undefined;
+  /** Order of sorted results. */
+  sortOrder?: ListCreativeGroupsSortOrderEnum | (string & {}) | undefined;
 }
 export type CreativeGroupList = Array<CreativeGroup>;
 /** Creative Group List Response */
 export interface CreativeGroupsListResponse {
   /** Creative group collection. */
   creativeGroups?: CreativeGroupList | undefined;
-  /** Pagination token to be used for the next list operation. */
-  nextPageToken?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#creativeGroupsListResponse". */
   kind?: string | undefined;
+  /** Pagination token to be used for the next list operation. */
+  nextPageToken?: string | undefined;
 }
+export type ListCreativesSortFieldEnum = "ID" | "NAME";
 export type ListCreativesTypesEnum =
   | "IMAGE"
   | "DISPLAY_REDIRECT"
@@ -6110,88 +6400,91 @@ export type ListCreativesTypesEnum =
   | "INSTREAM_AUDIO";
 export type ListCreativesTypesEnumList = Array<ListCreativesTypesEnum | (string & {})>;
 export type ListCreativesSortOrderEnum = "ASCENDING" | "DESCENDING";
-export type ListCreativesSortFieldEnum = "ID" | "NAME";
 export interface ListCreativesRequest {
-  /** Select only creatives with these creative field IDs. */
-  creativeFieldIds?: StringList | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Select only archived creatives. Leave blank to select archived and unarchived creatives. */
+  archived?: boolean | undefined;
+  /** Select only creatives with these IDs. */
+  ids?: StringList | undefined;
+  /** Field by which to sort the list. */
+  sortField?: ListCreativesSortFieldEnum | (string & {}) | undefined;
+  /** Select only creatives with these creative types. */
+  types?: ListCreativesTypesEnumList | undefined;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
+  /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "creative*2015" will return objects with names like "creative June 2015", "creative April 2015", or simply "creative 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "creative" will match objects with name "my creative", "creative 2015", or simply "creative". */
+  searchString?: string | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
   /** Select only creatives with these size IDs. */
   sizeIds?: StringList | undefined;
   /** Select only creatives with these rendering IDs. */
   renderingIds?: StringList | undefined;
-  /** Select only creatives with these creative types. */
-  types?: ListCreativesTypesEnumList | undefined;
-  /** Select only creatives with these IDs. */
-  ids?: StringList | undefined;
-  /** Select only creatives with this campaign ID. */
-  campaignId?: string | undefined;
-  /** Select only creatives corresponding to this Studio creative ID. */
-  studioCreativeId?: string | undefined;
-  /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "creative*2015" will return objects with names like "creative June 2015", "creative April 2015", or simply "creative 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "creative" will match objects with name "my creative", "creative 2015", or simply "creative". */
-  searchString?: string | undefined;
-  /** Select only active creatives. Leave blank to select active and inactive creatives. */
-  active?: boolean | undefined;
-  /** Select only archived creatives. Leave blank to select archived and unarchived creatives. */
-  archived?: boolean | undefined;
-  /** Select only in-stream video creatives with these companion IDs. */
-  companionCreativeIds?: StringList | undefined;
-  /** Value of the nextPageToken from the previous result page. */
-  pageToken?: string | undefined;
   /** Select only creatives with this advertiser ID. */
   advertiserId?: string | undefined;
+  /** Select only creatives with this campaign ID. */
+  campaignId?: string | undefined;
+  /** Select only in-stream video creatives with these companion IDs. */
+  companionCreativeIds?: StringList | undefined;
+  /** Select only active creatives. Leave blank to select active and inactive creatives. */
+  active?: boolean | undefined;
+  /** Select only creatives corresponding to this Studio creative ID. */
+  studioCreativeId?: string | undefined;
+  /** Select only creatives with these creative field IDs. */
+  creativeFieldIds?: StringList | undefined;
   /** Order of sorted results. */
   sortOrder?: ListCreativesSortOrderEnum | (string & {}) | undefined;
-  /** Field by which to sort the list. */
-  sortField?: ListCreativesSortFieldEnum | (string & {}) | undefined;
-  /** User profile ID associated with this request. */
-  profileId: string;
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
+  /** Value of the nextPageToken from the previous result page. */
+  pageToken?: string | undefined;
 }
 export type CreativeList = Array<Creative>;
 /** Creative List Response */
 export interface CreativesListResponse {
-  /** Creative collection. */
-  creatives?: CreativeList | undefined;
-  /** Pagination token to be used for the next list operation. */
-  nextPageToken?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#creativesListResponse". */
   kind?: string | undefined;
+  /** Pagination token to be used for the next list operation. */
+  nextPageToken?: string | undefined;
+  /** Creative collection. */
+  creatives?: CreativeList | undefined;
 }
-export type ListDirectorySitesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListDirectorySitesSortFieldEnum = "ID" | "NAME";
+export type ListDirectorySitesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListDirectorySitesRequest {
-  /** Select only directory sites that accept publisher paid placements. This field can be left blank. */
-  acceptsPublisherPaidPlacements?: boolean | undefined;
-  /** Value of the nextPageToken from the previous result page. */
-  pageToken?: string | undefined;
-  /** Select only directory sites with this Ad Manager network code. */
-  dfpNetworkCode?: string | undefined;
-  /** Order of sorted results. */
-  sortOrder?: ListDirectorySitesSortOrderEnum | (string & {}) | undefined;
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
-  /** Select only directory sites with these IDs. */
-  ids?: StringList | undefined;
-  /** This search filter is no longer supported and will have no effect on the results returned. */
-  acceptsInterstitialPlacements?: boolean | undefined;
-  /** User profile ID associated with this request. */
-  profileId: string;
-  /** This search filter is no longer supported and will have no effect on the results returned. */
-  acceptsInStreamVideoPlacements?: boolean | undefined;
-  /** Allows searching for objects by name, ID or URL. Wildcards (*) are allowed. For example, "directory site*2015" will return objects with names like "directory site June 2015", "directory site April 2015", or simply "directory site 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "directory site" will match objects with name "my directory site", "directory site 2015" or simply, "directory site". */
-  searchString?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Field by which to sort the list. */
   sortField?: ListDirectorySitesSortFieldEnum | (string & {}) | undefined;
   /** Select only active directory sites. Leave blank to retrieve both active and inactive directory sites. */
   active?: boolean | undefined;
+  /** This search filter is no longer supported and will have no effect on the results returned. */
+  acceptsInStreamVideoPlacements?: boolean | undefined;
+  /** Select only directory sites with this Ad Manager network code. */
+  dfpNetworkCode?: string | undefined;
+  /** Allows searching for objects by name, ID or URL. Wildcards (*) are allowed. For example, "directory site*2015" will return objects with names like "directory site June 2015", "directory site April 2015", or simply "directory site 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "directory site" will match objects with name "my directory site", "directory site 2015" or simply, "directory site". */
+  searchString?: string | undefined;
+  /** This search filter is no longer supported and will have no effect on the results returned. */
+  acceptsInterstitialPlacements?: boolean | undefined;
+  /** Select only directory sites with these IDs. */
+  ids?: StringList | undefined;
+  /** Select only directory sites that accept publisher paid placements. This field can be left blank. */
+  acceptsPublisherPaidPlacements?: boolean | undefined;
+  /** Order of sorted results. */
+  sortOrder?: ListDirectorySitesSortOrderEnum | (string & {}) | undefined;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
+  /** Value of the nextPageToken from the previous result page. */
+  pageToken?: string | undefined;
 }
 export type DirectorySiteList = Array<DirectorySite>;
 /** Directory Site List Response */
 export interface DirectorySitesListResponse {
-  /** Directory site collection. */
-  directorySites?: DirectorySiteList | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#directorySitesListResponse". */
   kind?: string | undefined;
+  /** Directory site collection. */
+  directorySites?: DirectorySiteList | undefined;
   /** Pagination token to be used for the next list operation. */
   nextPageToken?: string | undefined;
 }
@@ -6201,16 +6494,18 @@ export type ListDynamicTargetingKeysObjectTypeEnum =
   | "OBJECT_CREATIVE"
   | "OBJECT_PLACEMENT";
 export interface ListDynamicTargetingKeysRequest {
-  /** Select only dynamic targeting keys whose object has this advertiser ID. */
-  advertiserId?: string | undefined;
-  /** Select only dynamic targeting keys with this object type. */
-  objectType?: ListDynamicTargetingKeysObjectTypeEnum | (string & {}) | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Select only dynamic targeting keys with this object ID. */
   objectId?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Select only dynamic targeting keys exactly matching these names. */
   names?: StringList | undefined;
+  /** Select only dynamic targeting keys whose object has this advertiser ID. */
+  advertiserId?: string | undefined;
+  /** Select only dynamic targeting keys with this object type. */
+  objectType?: ListDynamicTargetingKeysObjectTypeEnum | (string & {}) | undefined;
 }
 export type DynamicTargetingKeyList = Array<DynamicTargetingKey>;
 /** Dynamic Targeting Key List Response */
@@ -6220,7 +6515,7 @@ export interface DynamicTargetingKeysListResponse {
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#dynamicTargetingKeysListResponse". */
   kind?: string | undefined;
 }
-export type ListEventTagsSortFieldEnum = "ID" | "NAME";
+export type ListEventTagsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListEventTagsEventTagTypesEnum =
   | "IMPRESSION_IMAGE_EVENT_TAG"
   | "IMPRESSION_JAVASCRIPT_EVENT_TAG"
@@ -6228,111 +6523,117 @@ export type ListEventTagsEventTagTypesEnum =
 export type ListEventTagsEventTagTypesEnumList = Array<
   ListEventTagsEventTagTypesEnum | (string & {})
 >;
-export type ListEventTagsSortOrderEnum = "ASCENDING" | "DESCENDING";
+export type ListEventTagsSortFieldEnum = "ID" | "NAME";
 export interface ListEventTagsRequest {
-  /** Field by which to sort the list. */
-  sortField?: ListEventTagsSortFieldEnum | (string & {}) | undefined;
-  /** Examine only the specified campaign or advertiser's event tags for matching selector criteria. When set to false, the parent advertiser and parent campaign of the specified ad or campaign is examined as well. In addition, when set to false, the status field is examined as well, along with the enabledByDefault field. This parameter can not be set to true when adId is specified as ads do not define their own even tags. */
-  definitionsOnly?: boolean | undefined;
-  /** Select only event tags that belong to this advertiser. */
-  advertiserId?: string | undefined;
-  /** Select only event tags that belong to this campaign. */
-  campaignId?: string | undefined;
-  /** User profile ID associated with this request. */
-  profileId: string;
-  /** Select only event tags with these IDs. */
-  ids?: StringList | undefined;
-  /** Select only event tags that belong to this ad. */
-  adId?: string | undefined;
-  /** Select only event tags with the specified event tag types. Event tag types can be used to specify whether to use a third-party pixel, a third-party JavaScript URL, or a third-party click-through URL for either impression or click tracking. */
-  eventTagTypes?: ListEventTagsEventTagTypesEnumList | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Order of sorted results. */
   sortOrder?: ListEventTagsSortOrderEnum | (string & {}) | undefined;
-  /** Select only enabled event tags. What is considered enabled or disabled depends on the definitionsOnly parameter. When definitionsOnly is set to true, only the specified advertiser or campaign's event tags' enabledByDefault field is examined. When definitionsOnly is set to false, the specified ad or specified campaign's parent advertiser's or parent campaign's event tags' enabledByDefault and status fields are examined as well. */
-  enabled?: boolean | undefined;
+  /** Select only event tags that belong to this ad. */
+  adId?: string | undefined;
+  /** Select only event tags that belong to this campaign. */
+  campaignId?: string | undefined;
+  /** Select only event tags with the specified event tag types. Event tag types can be used to specify whether to use a third-party pixel, a third-party JavaScript URL, or a third-party click-through URL for either impression or click tracking. */
+  eventTagTypes?: ListEventTagsEventTagTypesEnumList | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
   /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "eventtag*2015" will return objects with names like "eventtag June 2015", "eventtag April 2015", or simply "eventtag 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "eventtag" will match objects with name "my eventtag", "eventtag 2015", or simply "eventtag". */
   searchString?: string | undefined;
+  /** Select only enabled event tags. What is considered enabled or disabled depends on the definitionsOnly parameter. When definitionsOnly is set to true, only the specified advertiser or campaign's event tags' enabledByDefault field is examined. When definitionsOnly is set to false, the specified ad or specified campaign's parent advertiser's or parent campaign's event tags' enabledByDefault and status fields are examined as well. */
+  enabled?: boolean | undefined;
+  /** Select only event tags that belong to this advertiser. */
+  advertiserId?: string | undefined;
+  /** Field by which to sort the list. */
+  sortField?: ListEventTagsSortFieldEnum | (string & {}) | undefined;
+  /** Select only event tags with these IDs. */
+  ids?: StringList | undefined;
+  /** Examine only the specified campaign or advertiser's event tags for matching selector criteria. When set to false, the parent advertiser and parent campaign of the specified ad or campaign is examined as well. In addition, when set to false, the status field is examined as well, along with the enabledByDefault field. This parameter can not be set to true when adId is specified as ads do not define their own even tags. */
+  definitionsOnly?: boolean | undefined;
 }
 export type EventTagList = Array<EventTag>;
 /** Event Tag List Response */
 export interface EventTagsListResponse {
-  /** Event tag collection. */
-  eventTags?: EventTagList | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#eventTagsListResponse". */
   kind?: string | undefined;
+  /** Event tag collection. */
+  eventTags?: EventTagList | undefined;
 }
-export type ListFilesScopeEnum = "ALL" | "MINE" | "SHARED_WITH_ME";
 export type ListFilesSortOrderEnum = "ASCENDING" | "DESCENDING";
+export type ListFilesScopeEnum = "ALL" | "MINE" | "SHARED_WITH_ME";
 export type ListFilesSortFieldEnum = "ID" | "LAST_MODIFIED_TIME";
 export interface ListFilesRequest {
-  /** The scope that defines which results are returned. */
-  scope?: ListFilesScopeEnum | (string & {}) | undefined;
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The value of the nextToken from the previous result page. */
   pageToken?: string | undefined;
-  /** Order of sorted results. */
-  sortOrder?: ListFilesSortOrderEnum | (string & {}) | undefined;
   /** The Campaign Manager 360 user profile ID. */
   profileId: string;
+  /** Order of sorted results. */
+  sortOrder?: ListFilesSortOrderEnum | (string & {}) | undefined;
+  /** The scope that defines which results are returned. */
+  scope?: ListFilesScopeEnum | (string & {}) | undefined;
   /** The field by which to sort the list. */
   sortField?: ListFilesSortFieldEnum | (string & {}) | undefined;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
 }
 export type FileList_ = Array<File>;
 /** List of files for a report. */
 export interface FileList {
-  /** The files returned in this response. */
-  items: FileList_;
-  /** Etag of this resource. */
-  etag?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#fileList". */
   kind?: string | undefined;
   /** Continuation token used to page through files. To retrieve the next page of results, set the next request's "pageToken" to the value of this field. The page token is only valid for a limited amount of time and should not be persisted. */
   nextPageToken?: string | undefined;
+  /** The files returned in this response. */
+  items: FileList_;
+  /** Etag of this resource. */
+  etag?: string | undefined;
 }
 export type ListFloodlightActivitiesFloodlightActivityGroupTypeEnum = "COUNTER" | "SALE";
 export type ListFloodlightActivitiesSortFieldEnum = "ID" | "NAME";
 export type ListFloodlightActivitiesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListFloodlightActivitiesRequest {
-  /** Select only floodlight activities with the specified floodlight activity group IDs. */
-  floodlightActivityGroupIds?: StringList | undefined;
-  /** Select only floodlight activities for the specified floodlight configuration ID. Must specify either ids, advertiserId, or floodlightConfigurationId for a non-empty result. */
-  floodlightConfigurationId?: string | undefined;
-  /** Select only floodlight activities with the specified IDs. Must specify either ids, advertiserId, or floodlightConfigurationId for a non-empty result. */
-  ids?: StringList | undefined;
-  /** Select only floodlight activities with the specified floodlight activity group name. */
-  floodlightActivityGroupName?: string | undefined;
-  /** Select only floodlight activities for the specified advertiser ID. Must specify either ids, advertiserId, or floodlightConfigurationId for a non-empty result. */
-  advertiserId?: string | undefined;
-  /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "floodlightactivity*2015" will return objects with names like "floodlightactivity June 2015", "floodlightactivity April 2015", or simply "floodlightactivity 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "floodlightactivity" will match objects with name "my floodlightactivity activity", "floodlightactivity 2015", or simply "floodlightactivity". */
-  searchString?: string | undefined;
-  /** User profile ID associated with this request. */
-  profileId: string;
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Select only floodlight activities with the specified floodlight activity group type. */
   floodlightActivityGroupType?:
     | ListFloodlightActivitiesFloodlightActivityGroupTypeEnum
     | (string & {})
     | undefined;
+  /** Select only floodlight activities for the specified floodlight configuration ID. Must specify either ids, advertiserId, or floodlightConfigurationId for a non-empty result. */
+  floodlightConfigurationId?: string | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
+  /** Select only floodlight activities for the specified advertiser ID. Must specify either ids, advertiserId, or floodlightConfigurationId for a non-empty result. */
+  advertiserId?: string | undefined;
+  /** Select only floodlight activities with the specified floodlight activity group IDs. */
+  floodlightActivityGroupIds?: StringList | undefined;
+  /** Select only floodlight activities with the specified IDs. Must specify either ids, advertiserId, or floodlightConfigurationId for a non-empty result. */
+  ids?: StringList | undefined;
   /** Field by which to sort the list. */
   sortField?: ListFloodlightActivitiesSortFieldEnum | (string & {}) | undefined;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
   /** Select only floodlight activities with the specified floodlight activity group tag string. */
   floodlightActivityGroupTagString?: string | undefined;
-  /** Order of sorted results. */
-  sortOrder?: ListFloodlightActivitiesSortOrderEnum | (string & {}) | undefined;
+  /** Select only floodlight activities with the specified floodlight activity group name. */
+  floodlightActivityGroupName?: string | undefined;
+  /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "floodlightactivity*2015" will return objects with names like "floodlightactivity June 2015", "floodlightactivity April 2015", or simply "floodlightactivity 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "floodlightactivity" will match objects with name "my floodlightactivity activity", "floodlightactivity 2015", or simply "floodlightactivity". */
+  searchString?: string | undefined;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
+  /** Order of sorted results. */
+  sortOrder?: ListFloodlightActivitiesSortOrderEnum | (string & {}) | undefined;
   /** Select only floodlight activities with the specified tag string. */
   tagString?: string | undefined;
 }
 export type FloodlightActivityList = Array<FloodlightActivity>;
 /** Floodlight Activity List Response */
 export interface FloodlightActivitiesListResponse {
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#floodlightActivitiesListResponse". */
-  kind?: string | undefined;
   /** Floodlight activity collection. */
   floodlightActivities?: FloodlightActivityList | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#floodlightActivitiesListResponse". */
+  kind?: string | undefined;
   /** Pagination token to be used for the next list operation. */
   nextPageToken?: string | undefined;
 }
@@ -6340,42 +6641,46 @@ export type ListFloodlightActivityGroupsSortOrderEnum = "ASCENDING" | "DESCENDIN
 export type ListFloodlightActivityGroupsTypeEnum = "COUNTER" | "SALE";
 export type ListFloodlightActivityGroupsSortFieldEnum = "ID" | "NAME";
 export interface ListFloodlightActivityGroupsRequest {
-  /** Order of sorted results. */
-  sortOrder?: ListFloodlightActivityGroupsSortOrderEnum | (string & {}) | undefined;
-  /** Value of the nextPageToken from the previous result page. */
-  pageToken?: string | undefined;
-  /** Select only floodlight activity groups with the specified IDs. Must specify either advertiserId or floodlightConfigurationId for a non-empty result. */
-  ids?: StringList | undefined;
-  /** Select only floodlight activity groups with the specified advertiser ID. Must specify either advertiserId or floodlightConfigurationId for a non-empty result. */
-  advertiserId?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
-  /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "floodlightactivitygroup*2015" will return objects with names like "floodlightactivitygroup June 2015", "floodlightactivitygroup April 2015", or simply "floodlightactivitygroup 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "floodlightactivitygroup" will match objects with name "my floodlightactivitygroup activity", "floodlightactivitygroup 2015", or simply "floodlightactivitygroup". */
-  searchString?: string | undefined;
-  /** Select only floodlight activity groups with the specified floodlight activity group type. */
-  type?: ListFloodlightActivityGroupsTypeEnum | (string & {}) | undefined;
+  /** Value of the nextPageToken from the previous result page. */
+  pageToken?: string | undefined;
   /** Select only floodlight activity groups with the specified floodlight configuration ID. Must specify either advertiserId, or floodlightConfigurationId for a non-empty result. */
   floodlightConfigurationId?: string | undefined;
+  /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "floodlightactivitygroup*2015" will return objects with names like "floodlightactivitygroup June 2015", "floodlightactivitygroup April 2015", or simply "floodlightactivitygroup 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "floodlightactivitygroup" will match objects with name "my floodlightactivitygroup activity", "floodlightactivitygroup 2015", or simply "floodlightactivitygroup". */
+  searchString?: string | undefined;
+  /** Select only floodlight activity groups with the specified advertiser ID. Must specify either advertiserId or floodlightConfigurationId for a non-empty result. */
+  advertiserId?: string | undefined;
+  /** Order of sorted results. */
+  sortOrder?: ListFloodlightActivityGroupsSortOrderEnum | (string & {}) | undefined;
+  /** Select only floodlight activity groups with the specified floodlight activity group type. */
+  type?: ListFloodlightActivityGroupsTypeEnum | (string & {}) | undefined;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
+  /** Select only floodlight activity groups with the specified IDs. Must specify either advertiserId or floodlightConfigurationId for a non-empty result. */
+  ids?: StringList | undefined;
   /** Field by which to sort the list. */
   sortField?: ListFloodlightActivityGroupsSortFieldEnum | (string & {}) | undefined;
 }
 export type FloodlightActivityGroupList = Array<FloodlightActivityGroup>;
 /** Floodlight Activity Group List Response */
 export interface FloodlightActivityGroupsListResponse {
-  /** Floodlight activity group collection. */
-  floodlightActivityGroups?: FloodlightActivityGroupList | undefined;
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#floodlightActivityGroupsListResponse". */
-  kind?: string | undefined;
   /** Pagination token to be used for the next list operation. */
   nextPageToken?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#floodlightActivityGroupsListResponse". */
+  kind?: string | undefined;
+  /** Floodlight activity group collection. */
+  floodlightActivityGroups?: FloodlightActivityGroupList | undefined;
 }
 export interface ListFloodlightConfigurationsRequest {
-  /** Set of IDs of floodlight configurations to retrieve. Required field; otherwise an empty list will be returned. */
-  ids?: StringList | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
+  /** Set of IDs of floodlight configurations to retrieve. Required field; otherwise an empty list will be returned. */
+  ids?: StringList | undefined;
 }
 export type FloodlightConfigurationList = Array<FloodlightConfiguration>;
 /** Floodlight Configuration List Response */
@@ -6386,6 +6691,8 @@ export interface FloodlightConfigurationsListResponse {
   kind?: string | undefined;
 }
 export interface ListLanguagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -6397,15 +6704,17 @@ export interface LanguagesListResponse {
   languages?: LanguageList | undefined;
 }
 export interface ListMetrosRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 /** Metro List Response */
 export interface MetrosListResponse {
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#metrosListResponse". */
-  kind?: string | undefined;
   /** Metro collection. */
   metros?: MetroList | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#metrosListResponse". */
+  kind?: string | undefined;
 }
 export type ListMobileAppsDirectoriesEnum =
   | "UNKNOWN"
@@ -6423,30 +6732,34 @@ export type ListMobileAppsDirectoriesEnumList = Array<
   ListMobileAppsDirectoriesEnum | (string & {})
 >;
 export interface ListMobileAppsRequest {
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
-  /** Value of the nextPageToken from the previous result page. */
-  pageToken?: string | undefined;
-  /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "app*2015" will return objects with names like "app Jan 2018", "app Jan 2018", or simply "app 2018". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "app" will match objects with name "my app", "app 2018", or simply "app". */
-  searchString?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
+  /** Value of the nextPageToken from the previous result page. */
+  pageToken?: string | undefined;
   /** Select only apps from these directories. */
   directories?: ListMobileAppsDirectoriesEnumList | undefined;
   /** Select only apps with these IDs. */
   ids?: StringList | undefined;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
+  /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "app*2015" will return objects with names like "app Jan 2018", "app Jan 2018", or simply "app 2018". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "app" will match objects with name "my app", "app 2018", or simply "app". */
+  searchString?: string | undefined;
 }
 export type MobileAppList = Array<MobileApp>;
 /** Mobile app List Response */
 export interface MobileAppsListResponse {
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#mobileAppsListResponse". */
-  kind?: string | undefined;
   /** Pagination token to be used for the next list operation. */
   nextPageToken?: string | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#mobileAppsListResponse". */
+  kind?: string | undefined;
   /** Mobile apps collection. */
   mobileApps?: MobileAppList | undefined;
 }
 export interface ListMobileCarriersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -6458,6 +6771,8 @@ export interface MobileCarriersListResponse {
   kind?: string | undefined;
 }
 export interface ListOperatingSystemsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -6469,19 +6784,27 @@ export interface OperatingSystemsListResponse {
   operatingSystems?: OperatingSystemList | undefined;
 }
 export interface ListOperatingSystemVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 /** Operating System Version List Response */
 export interface OperatingSystemVersionsListResponse {
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#operatingSystemVersionsListResponse". */
-  kind?: string | undefined;
   /** Operating system version collection. */
   operatingSystemVersions?: OperatingSystemVersionList | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#operatingSystemVersionsListResponse". */
+  kind?: string | undefined;
 }
-export type ListPlacementGroupsSortOrderEnum = "ASCENDING" | "DESCENDING";
-export type ListPlacementGroupsSortFieldEnum = "ID" | "NAME";
-export type ListPlacementGroupsPlacementGroupTypeEnum = "PLACEMENT_PACKAGE" | "PLACEMENT_ROADBLOCK";
+export type ListPlacementGroupsActiveStatusEnum =
+  | "PLACEMENT_STATUS_UNKNOWN"
+  | "PLACEMENT_STATUS_ACTIVE"
+  | "PLACEMENT_STATUS_INACTIVE"
+  | "PLACEMENT_STATUS_ARCHIVED"
+  | "PLACEMENT_STATUS_PERMANENTLY_ARCHIVED";
+export type ListPlacementGroupsActiveStatusEnumList = Array<
+  ListPlacementGroupsActiveStatusEnum | (string & {})
+>;
 export type ListPlacementGroupsPricingTypesEnum =
   | "PRICING_TYPE_CPM"
   | "PRICING_TYPE_CPC"
@@ -6492,68 +6815,74 @@ export type ListPlacementGroupsPricingTypesEnum =
 export type ListPlacementGroupsPricingTypesEnumList = Array<
   ListPlacementGroupsPricingTypesEnum | (string & {})
 >;
-export type ListPlacementGroupsActiveStatusEnum =
+export type ListPlacementGroupsSortOrderEnum = "ASCENDING" | "DESCENDING";
+export type ListPlacementGroupsPlacementGroupTypeEnum = "PLACEMENT_PACKAGE" | "PLACEMENT_ROADBLOCK";
+export type ListPlacementGroupsSortFieldEnum = "ID" | "NAME";
+export interface ListPlacementGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Select only placements with these active statuses. */
+  activeStatus?: ListPlacementGroupsActiveStatusEnumList | undefined;
+  /** Select only placement groups that are associated with these sites. */
+  siteIds?: StringList | undefined;
+  /** Select only placement groups that belong to these advertisers. */
+  advertiserIds?: StringList | undefined;
+  /** Select only placement groups with these IDs. */
+  ids?: StringList | undefined;
+  /** Value of the nextPageToken from the previous result page. */
+  pageToken?: string | undefined;
+  /** Select only placements or placement groups whose start date is on or before the specified maxStartDate. The date should be formatted as "yyyy-MM-dd". */
+  maxStartDate?: string | undefined;
+  /** Select only placement groups with these pricing types. */
+  pricingTypes?: ListPlacementGroupsPricingTypesEnumList | undefined;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
+  /** Select only placement groups that belong to these campaigns. */
+  campaignIds?: StringList | undefined;
+  /** Order of sorted results. */
+  sortOrder?: ListPlacementGroupsSortOrderEnum | (string & {}) | undefined;
+  /** Select only placement groups that are associated with these directory sites. */
+  directorySiteIds?: StringList | undefined;
+  /** Select only placements or placement groups whose start date is on or after the specified minStartDate. The date should be formatted as "yyyy-MM-dd". */
+  minStartDate?: string | undefined;
+  /** Select only placement groups belonging with this group type. A package is a simple group of placements that acts as a single pricing point for a group of tags. A roadblock is a group of placements that not only acts as a single pricing point but also assumes that all the tags in it will be served at the same time. A roadblock requires one of its assigned placements to be marked as primary for reporting. */
+  placementGroupType?: ListPlacementGroupsPlacementGroupTypeEnum | (string & {}) | undefined;
+  /** Select only placements or placement groups whose end date is on or before the specified maxEndDate. The date should be formatted as "yyyy-MM-dd". */
+  maxEndDate?: string | undefined;
+  /** Allows searching for placement groups by name or ID. Wildcards (*) are allowed. For example, "placement*2015" will return placement groups with names like "placement group June 2015", "placement group May 2015", or simply "placements 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "placementgroup" will match placement groups with name "my placementgroup", "placementgroup 2015", or simply "placementgroup". */
+  searchString?: string | undefined;
+  /** Field by which to sort the list. */
+  sortField?: ListPlacementGroupsSortFieldEnum | (string & {}) | undefined;
+  /** Select only placement groups that are associated with these placement strategies. */
+  placementStrategyIds?: StringList | undefined;
+  /** Select only placements or placement groups whose end date is on or after the specified minEndDate. The date should be formatted as "yyyy-MM-dd". */
+  minEndDate?: string | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
+  /** Select only placement groups that are associated with these content categories. */
+  contentCategoryIds?: StringList | undefined;
+}
+export type PlacementGroupList = Array<PlacementGroup>;
+/** Placement Group List Response */
+export interface PlacementGroupsListResponse {
+  /** Pagination token to be used for the next list operation. */
+  nextPageToken?: string | undefined;
+  /** Placement group collection. */
+  placementGroups?: PlacementGroupList | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#placementGroupsListResponse". */
+  kind?: string | undefined;
+}
+export type ListPlacementsSortFieldEnum = "ID" | "NAME";
+export type ListPlacementsActiveStatusEnum =
   | "PLACEMENT_STATUS_UNKNOWN"
   | "PLACEMENT_STATUS_ACTIVE"
   | "PLACEMENT_STATUS_INACTIVE"
   | "PLACEMENT_STATUS_ARCHIVED"
   | "PLACEMENT_STATUS_PERMANENTLY_ARCHIVED";
-export type ListPlacementGroupsActiveStatusEnumList = Array<
-  ListPlacementGroupsActiveStatusEnum | (string & {})
+export type ListPlacementsActiveStatusEnumList = Array<
+  ListPlacementsActiveStatusEnum | (string & {})
 >;
-export interface ListPlacementGroupsRequest {
-  /** Select only placements or placement groups whose start date is on or after the specified minStartDate. The date should be formatted as "yyyy-MM-dd". */
-  minStartDate?: string | undefined;
-  /** Select only placements or placement groups whose end date is on or after the specified minEndDate. The date should be formatted as "yyyy-MM-dd". */
-  minEndDate?: string | undefined;
-  /** Value of the nextPageToken from the previous result page. */
-  pageToken?: string | undefined;
-  /** Select only placement groups that are associated with these placement strategies. */
-  placementStrategyIds?: StringList | undefined;
-  /** Select only placement groups that belong to these advertisers. */
-  advertiserIds?: StringList | undefined;
-  /** Order of sorted results. */
-  sortOrder?: ListPlacementGroupsSortOrderEnum | (string & {}) | undefined;
-  /** Select only placements or placement groups whose start date is on or before the specified maxStartDate. The date should be formatted as "yyyy-MM-dd". */
-  maxStartDate?: string | undefined;
-  /** Field by which to sort the list. */
-  sortField?: ListPlacementGroupsSortFieldEnum | (string & {}) | undefined;
-  /** Select only placements or placement groups whose end date is on or before the specified maxEndDate. The date should be formatted as "yyyy-MM-dd". */
-  maxEndDate?: string | undefined;
-  /** User profile ID associated with this request. */
-  profileId: string;
-  /** Select only placement groups with these IDs. */
-  ids?: StringList | undefined;
-  /** Select only placement groups that are associated with these directory sites. */
-  directorySiteIds?: StringList | undefined;
-  /** Select only placement groups that are associated with these content categories. */
-  contentCategoryIds?: StringList | undefined;
-  /** Select only placement groups that belong to these campaigns. */
-  campaignIds?: StringList | undefined;
-  /** Select only placement groups belonging with this group type. A package is a simple group of placements that acts as a single pricing point for a group of tags. A roadblock is a group of placements that not only acts as a single pricing point but also assumes that all the tags in it will be served at the same time. A roadblock requires one of its assigned placements to be marked as primary for reporting. */
-  placementGroupType?: ListPlacementGroupsPlacementGroupTypeEnum | (string & {}) | undefined;
-  /** Allows searching for placement groups by name or ID. Wildcards (*) are allowed. For example, "placement*2015" will return placement groups with names like "placement group June 2015", "placement group May 2015", or simply "placements 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "placementgroup" will match placement groups with name "my placementgroup", "placementgroup 2015", or simply "placementgroup". */
-  searchString?: string | undefined;
-  /** Select only placement groups that are associated with these sites. */
-  siteIds?: StringList | undefined;
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
-  /** Select only placement groups with these pricing types. */
-  pricingTypes?: ListPlacementGroupsPricingTypesEnumList | undefined;
-  /** Select only placements with these active statuses. */
-  activeStatus?: ListPlacementGroupsActiveStatusEnumList | undefined;
-}
-export type PlacementGroupList = Array<PlacementGroup>;
-/** Placement Group List Response */
-export interface PlacementGroupsListResponse {
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#placementGroupsListResponse". */
-  kind?: string | undefined;
-  /** Placement group collection. */
-  placementGroups?: PlacementGroupList | undefined;
-  /** Pagination token to be used for the next list operation. */
-  nextPageToken?: string | undefined;
-}
-export type ListPlacementsSortFieldEnum = "ID" | "NAME";
+export type ListPlacementsPaymentSourceEnum = "PLACEMENT_AGENCY_PAID" | "PLACEMENT_PUBLISHER_PAID";
 export type ListPlacementsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListPlacementsCompatibilitiesEnum =
   | "DISPLAY"
@@ -6565,7 +6894,6 @@ export type ListPlacementsCompatibilitiesEnum =
 export type ListPlacementsCompatibilitiesEnumList = Array<
   ListPlacementsCompatibilitiesEnum | (string & {})
 >;
-export type ListPlacementsPaymentSourceEnum = "PLACEMENT_AGENCY_PAID" | "PLACEMENT_PUBLISHER_PAID";
 export type ListPlacementsPricingTypesEnum =
   | "PRICING_TYPE_CPM"
   | "PRICING_TYPE_CPC"
@@ -6576,90 +6904,85 @@ export type ListPlacementsPricingTypesEnum =
 export type ListPlacementsPricingTypesEnumList = Array<
   ListPlacementsPricingTypesEnum | (string & {})
 >;
-export type ListPlacementsActiveStatusEnum =
-  | "PLACEMENT_STATUS_UNKNOWN"
-  | "PLACEMENT_STATUS_ACTIVE"
-  | "PLACEMENT_STATUS_INACTIVE"
-  | "PLACEMENT_STATUS_ARCHIVED"
-  | "PLACEMENT_STATUS_PERMANENTLY_ARCHIVED";
-export type ListPlacementsActiveStatusEnumList = Array<
-  ListPlacementsActiveStatusEnum | (string & {})
->;
 export interface ListPlacementsRequest {
-  /** User profile ID associated with this request. */
-  profileId: string;
-  /** Select only placements or placement groups whose start date is on or before the specified maxStartDate. The date should be formatted as "yyyy-MM-dd". */
-  maxStartDate?: string | undefined;
-  /** Field by which to sort the list. */
-  sortField?: ListPlacementsSortFieldEnum | (string & {}) | undefined;
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
-  /** Order of sorted results. */
-  sortOrder?: ListPlacementsSortOrderEnum | (string & {}) | undefined;
-  /** Select only placements that belong to these placement groups. */
-  groupIds?: StringList | undefined;
-  /** Select only placements that are associated with these compatibilities. DISPLAY and DISPLAY_INTERSTITIAL refer to rendering either on desktop or on mobile devices for regular or interstitial ads respectively. APP and APP_INTERSTITIAL are for rendering in mobile apps. IN_STREAM_VIDEO refers to rendering in in-stream video ads developed with the VAST standard. */
-  compatibilities?: ListPlacementsCompatibilitiesEnumList | undefined;
-  /** Value of the nextPageToken from the previous result page. */
-  pageToken?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Select only placements that are associated with these placement strategies. */
   placementStrategyIds?: StringList | undefined;
-  /** Select only placements or placement groups whose start date is on or after the specified minStartDate. The date should be formatted as "yyyy-MM-dd". */
-  minStartDate?: string | undefined;
-  /** Select only placements with this payment source. */
-  paymentSource?: ListPlacementsPaymentSourceEnum | (string & {}) | undefined;
-  /** Select only placements with these pricing types. */
-  pricingTypes?: ListPlacementsPricingTypesEnumList | undefined;
-  /** Select only placements with these active statuses. */
-  activeStatus?: ListPlacementsActiveStatusEnumList | undefined;
-  /** Select only placements or placement groups whose end date is on or after the specified minEndDate. The date should be formatted as "yyyy-MM-dd". */
-  minEndDate?: string | undefined;
-  /** Select only placements with these IDs. */
-  ids?: StringList | undefined;
-  /** Select only placements that are associated with these directory sites. */
-  directorySiteIds?: StringList | undefined;
-  /** Select only placements that are associated with these content categories. */
-  contentCategoryIds?: StringList | undefined;
-  /** Allows searching for placements by name or ID. Wildcards (*) are allowed. For example, "placement*2015" will return placements with names like "placement June 2015", "placement May 2015", or simply "placements 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "placement" will match placements with name "my placement", "placement 2015", or simply "placement" . */
-  searchString?: string | undefined;
   /** Select only placements that belong to these advertisers. */
   advertiserIds?: StringList | undefined;
-  /** Select only placements that belong to these campaigns. */
-  campaignIds?: StringList | undefined;
-  /** Select only placements or placement groups whose end date is on or before the specified maxEndDate. The date should be formatted as "yyyy-MM-dd". */
-  maxEndDate?: string | undefined;
-  /** Select only placements that are associated with these sites. */
-  siteIds?: StringList | undefined;
+  /** Select only placements that are associated with these directory sites. */
+  directorySiteIds?: StringList | undefined;
+  /** Allows searching for placements by name or ID. Wildcards (*) are allowed. For example, "placement*2015" will return placements with names like "placement June 2015", "placement May 2015", or simply "placements 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "placement" will match placements with name "my placement", "placement 2015", or simply "placement" . */
+  searchString?: string | undefined;
+  /** Field by which to sort the list. */
+  sortField?: ListPlacementsSortFieldEnum | (string & {}) | undefined;
+  /** Select only placements that belong to these placement groups. */
+  groupIds?: StringList | undefined;
   /** Select only placements that are associated with these sizes. */
   sizeIds?: StringList | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
+  /** Select only placements or placement groups whose end date is on or before the specified maxEndDate. The date should be formatted as "yyyy-MM-dd". */
+  maxEndDate?: string | undefined;
+  /** Select only placements with these IDs. */
+  ids?: StringList | undefined;
+  /** Select only placements that are associated with these sites. */
+  siteIds?: StringList | undefined;
+  /** Select only placements with these active statuses. */
+  activeStatus?: ListPlacementsActiveStatusEnumList | undefined;
+  /** Select only placements with this payment source. */
+  paymentSource?: ListPlacementsPaymentSourceEnum | (string & {}) | undefined;
+  /** Select only placements or placement groups whose end date is on or after the specified minEndDate. The date should be formatted as "yyyy-MM-dd". */
+  minEndDate?: string | undefined;
+  /** Order of sorted results. */
+  sortOrder?: ListPlacementsSortOrderEnum | (string & {}) | undefined;
+  /** Select only placements or placement groups whose start date is on or after the specified minStartDate. The date should be formatted as "yyyy-MM-dd". */
+  minStartDate?: string | undefined;
+  /** Select only placements that are associated with these content categories. */
+  contentCategoryIds?: StringList | undefined;
+  /** Value of the nextPageToken from the previous result page. */
+  pageToken?: string | undefined;
+  /** Select only placements that are associated with these compatibilities. DISPLAY and DISPLAY_INTERSTITIAL refer to rendering either on desktop or on mobile devices for regular or interstitial ads respectively. APP and APP_INTERSTITIAL are for rendering in mobile apps. IN_STREAM_VIDEO refers to rendering in in-stream video ads developed with the VAST standard. */
+  compatibilities?: ListPlacementsCompatibilitiesEnumList | undefined;
+  /** Select only placements or placement groups whose start date is on or before the specified maxStartDate. The date should be formatted as "yyyy-MM-dd". */
+  maxStartDate?: string | undefined;
+  /** Select only placements that belong to these campaigns. */
+  campaignIds?: StringList | undefined;
+  /** Select only placements with these pricing types. */
+  pricingTypes?: ListPlacementsPricingTypesEnumList | undefined;
 }
 export type PlacementList = Array<Placement>;
 /** Placement List Response */
 export interface PlacementsListResponse {
-  /** Pagination token to be used for the next list operation. */
-  nextPageToken?: string | undefined;
-  /** Placement collection. */
-  placements?: PlacementList | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#placementsListResponse". */
   kind?: string | undefined;
+  /** Placement collection. */
+  placements?: PlacementList | undefined;
+  /** Pagination token to be used for the next list operation. */
+  nextPageToken?: string | undefined;
 }
-export type ListPlacementStrategiesSortFieldEnum = "ID" | "NAME";
 export type ListPlacementStrategiesSortOrderEnum = "ASCENDING" | "DESCENDING";
+export type ListPlacementStrategiesSortFieldEnum = "ID" | "NAME";
 export interface ListPlacementStrategiesRequest {
-  /** Select only placement strategies with these IDs. */
-  ids?: StringList | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
+  /** Value of the nextPageToken from the previous result page. */
+  pageToken?: string | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
+  /** Order of sorted results. */
+  sortOrder?: ListPlacementStrategiesSortOrderEnum | (string & {}) | undefined;
   /** Field by which to sort the list. */
   sortField?: ListPlacementStrategiesSortFieldEnum | (string & {}) | undefined;
   /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "placementstrategy*2015" will return objects with names like "placementstrategy June 2015", "placementstrategy April 2015", or simply "placementstrategy 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "placementstrategy" will match objects with name "my placementstrategy", "placementstrategy 2015", or simply "placementstrategy". */
   searchString?: string | undefined;
-  /** Value of the nextPageToken from the previous result page. */
-  pageToken?: string | undefined;
-  /** Order of sorted results. */
-  sortOrder?: ListPlacementStrategiesSortOrderEnum | (string & {}) | undefined;
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
-  /** User profile ID associated with this request. */
-  profileId: string;
+  /** Select only placement strategies with these IDs. */
+  ids?: StringList | undefined;
 }
 export type PlacementStrategyList = Array<PlacementStrategy>;
 /** Placement Strategy List Response */
@@ -6672,28 +6995,34 @@ export interface PlacementStrategiesListResponse {
   placementStrategies?: PlacementStrategyList | undefined;
 }
 export interface ListPlatformTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 /** Platform Type List Response */
 export interface PlatformTypesListResponse {
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#platformTypesListResponse". */
-  kind?: string | undefined;
   /** Platform type collection. */
   platformTypes?: PlatformTypeList | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#platformTypesListResponse". */
+  kind?: string | undefined;
 }
 export interface ListPostalCodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 /** Postal Code List Response */
 export interface PostalCodesListResponse {
-  /** Postal code collection. */
-  postalCodes?: PostalCodeList | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#postalCodesListResponse". */
   kind?: string | undefined;
+  /** Postal code collection. */
+  postalCodes?: PostalCodeList | undefined;
 }
 export interface ListRegionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -6704,27 +7033,29 @@ export interface RegionsListResponse {
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#regionsListResponse". */
   kind?: string | undefined;
 }
-export type ListRemarketingListsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListRemarketingListsSortFieldEnum = "ID" | "NAME";
+export type ListRemarketingListsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListRemarketingListsRequest {
-  /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "remarketing list*2015" will return objects with names like "remarketing list June 2015", "remarketing list April 2015", or simply "remarketing list 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "remarketing list" will match objects with name "my remarketing list", "remarketing list 2015", or simply "remarketing list". */
-  name?: string | undefined;
-  /** Select only remarketing lists that have this floodlight activity ID. */
-  floodlightActivityId?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Required. Select only remarketing lists owned by this advertiser. */
+  advertiserId: string;
+  /** Field by which to sort the list. */
+  sortField?: ListRemarketingListsSortFieldEnum | (string & {}) | undefined;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
+  /** Select only remarketing lists that have this floodlight activity ID. */
+  floodlightActivityId?: string | undefined;
+  /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "remarketing list*2015" will return objects with names like "remarketing list June 2015", "remarketing list April 2015", or simply "remarketing list 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "remarketing list" will match objects with name "my remarketing list", "remarketing list 2015", or simply "remarketing list". */
+  name?: string | undefined;
   /** Order of sorted results. */
   sortOrder?: ListRemarketingListsSortOrderEnum | (string & {}) | undefined;
   /** Select only active or only inactive remarketing lists. */
   active?: boolean | undefined;
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
-  /** Field by which to sort the list. */
-  sortField?: ListRemarketingListsSortFieldEnum | (string & {}) | undefined;
-  /** User profile ID associated with this request. */
-  profileId: string;
-  /** Required. Select only remarketing lists owned by this advertiser. */
-  advertiserId: string;
 }
 export type RemarketingListList = Array<RemarketingList>;
 /** Remarketing list response */
@@ -6736,86 +7067,92 @@ export interface RemarketingListsListResponse {
   /** Remarketing list collection. */
   remarketingLists?: RemarketingListList | undefined;
 }
-export type ListReportsSortOrderEnum = "ASCENDING" | "DESCENDING";
-export type ListReportsScopeEnum = "ALL" | "MINE";
 export type ListReportsSortFieldEnum = "ID" | "LAST_MODIFIED_TIME" | "NAME";
+export type ListReportsScopeEnum = "ALL" | "MINE";
+export type ListReportsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListReportsRequest {
-  /** The Campaign Manager 360 user profile ID. */
-  profileId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
-  /** Order of sorted results. */
-  sortOrder?: ListReportsSortOrderEnum | (string & {}) | undefined;
-  /** The scope that defines which results are returned. */
-  scope?: ListReportsScopeEnum | (string & {}) | undefined;
+  /** The Campaign Manager 360 user profile ID. */
+  profileId: string;
   /** The value of the nextToken from the previous result page. */
   pageToken?: string | undefined;
   /** The field by which to sort the list. */
   sortField?: ListReportsSortFieldEnum | (string & {}) | undefined;
+  /** The scope that defines which results are returned. */
+  scope?: ListReportsScopeEnum | (string & {}) | undefined;
+  /** Order of sorted results. */
+  sortOrder?: ListReportsSortOrderEnum | (string & {}) | undefined;
 }
 export type ReportList_ = Array<Report>;
 /** Represents the list of reports. */
 export interface ReportList {
-  /** Continuation token used to page through reports. To retrieve the next page of results, set the next request's "pageToken" to the value of this field. The page token is only valid for a limited amount of time and should not be persisted. */
-  nextPageToken?: string | undefined;
   /** The kind of list this is, in this case dfareporting#reportList. */
   kind?: string | undefined;
   /** The reports returned in this response. */
   items: ReportList_;
+  /** Continuation token used to page through reports. To retrieve the next page of results, set the next request's "pageToken" to the value of this field. The page token is only valid for a limited amount of time and should not be persisted. */
+  nextPageToken?: string | undefined;
   /** The eTag of this response for caching purposes. */
   etag?: string | undefined;
 }
-export type ListReportsFilesSortFieldEnum = "ID" | "LAST_MODIFIED_TIME";
 export type ListReportsFilesSortOrderEnum = "ASCENDING" | "DESCENDING";
+export type ListReportsFilesSortFieldEnum = "ID" | "LAST_MODIFIED_TIME";
 export interface ListReportsFilesRequest {
-  /** The field by which to sort the list. */
-  sortField?: ListReportsFilesSortFieldEnum | (string & {}) | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** The ID of the parent report. */
+  reportId: string;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
   /** The value of the nextToken from the previous result page. */
   pageToken?: string | undefined;
-  /** The ID of the parent report. */
-  reportId: string;
-  /** Order of sorted results. */
-  sortOrder?: ListReportsFilesSortOrderEnum | (string & {}) | undefined;
   /** The Campaign Manager 360 user profile ID. */
   profileId: string;
+  /** Order of sorted results. */
+  sortOrder?: ListReportsFilesSortOrderEnum | (string & {}) | undefined;
+  /** The field by which to sort the list. */
+  sortField?: ListReportsFilesSortFieldEnum | (string & {}) | undefined;
 }
-export type ListSitesSortFieldEnum = "ID" | "NAME";
 export type ListSitesSortOrderEnum = "ASCENDING" | "DESCENDING";
+export type ListSitesSortFieldEnum = "ID" | "NAME";
 export interface ListSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Select only sites that accept publisher paid placements. */
+  acceptsPublisherPaidPlacements?: boolean | undefined;
+  /** This search filter is no longer supported and will have no effect on the results returned. */
+  acceptsInterstitialPlacements?: boolean | undefined;
+  /** Select only sites that have not been mapped to a directory site. */
+  unmappedSite?: boolean | undefined;
+  /** Select only approved sites. */
+  approved?: boolean | undefined;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
-  /** User profile ID associated with this request. */
-  profileId: string;
-  /** Field by which to sort the list. */
-  sortField?: ListSitesSortFieldEnum | (string & {}) | undefined;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
   /** Allows searching for objects by name, ID or keyName. Wildcards (*) are allowed. For example, "site*2015" will return objects with names like "site June 2015", "site April 2015", or simply "site 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "site" will match objects with name "my site", "site 2015", or simply "site". */
   searchString?: string | undefined;
-  /** Order of sorted results. */
-  sortOrder?: ListSitesSortOrderEnum | (string & {}) | undefined;
-  /** Select only sites with these campaign IDs. */
-  campaignIds?: StringList | undefined;
-  /** Select only approved sites. */
-  approved?: boolean | undefined;
-  /** This search filter is no longer supported and will have no effect on the results returned. */
-  acceptsInterstitialPlacements?: boolean | undefined;
-  /** Select only sites with these directory site IDs. */
-  directorySiteIds?: StringList | undefined;
-  /** Select only sites that accept publisher paid placements. */
-  acceptsPublisherPaidPlacements?: boolean | undefined;
   /** Select only AdWords sites. */
   adWordsSite?: boolean | undefined;
   /** Select only sites with this subaccount ID. */
   subaccountId?: string | undefined;
-  /** Select only sites that have not been mapped to a directory site. */
-  unmappedSite?: boolean | undefined;
   /** Select only sites with these IDs. */
   ids?: StringList | undefined;
+  /** Order of sorted results. */
+  sortOrder?: ListSitesSortOrderEnum | (string & {}) | undefined;
   /** This search filter is no longer supported and will have no effect on the results returned. */
   acceptsInStreamVideoPlacements?: boolean | undefined;
+  /** Select only sites with these directory site IDs. */
+  directorySiteIds?: StringList | undefined;
+  /** Field by which to sort the list. */
+  sortField?: ListSitesSortFieldEnum | (string & {}) | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
+  /** Select only sites with these campaign IDs. */
+  campaignIds?: StringList | undefined;
 }
 export type SiteList = Array<Site>;
 /** Site List Response */
@@ -6828,14 +7165,16 @@ export interface SitesListResponse {
   sites?: SiteList | undefined;
 }
 export interface ListSizesRequest {
-  /** Select only sizes with these IDs. */
-  ids?: StringList | undefined;
-  /** Select only sizes with this width. */
-  width?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
+  /** Select only sizes with these IDs. */
+  ids?: StringList | undefined;
   /** Select only sizes with this height. */
   height?: number | undefined;
+  /** Select only sizes with this width. */
+  width?: number | undefined;
   /** Select only IAB standard sizes. */
   iabStandard?: boolean | undefined;
 }
@@ -6849,20 +7188,22 @@ export interface SizesListResponse {
 export type ListSubaccountsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListSubaccountsSortFieldEnum = "ID" | "NAME";
 export interface ListSubaccountsRequest {
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
-  /** User profile ID associated with this request. */
-  profileId: string;
-  /** Order of sorted results. */
-  sortOrder?: ListSubaccountsSortOrderEnum | (string & {}) | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Select only subaccounts with these IDs. */
+  ids?: StringList | undefined;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
   /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "subaccount*2015" will return objects with names like "subaccount June 2015", "subaccount April 2015", or simply "subaccount 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "subaccount" will match objects with name "my subaccount", "subaccount 2015", or simply "subaccount" . */
   searchString?: string | undefined;
-  /** Select only subaccounts with these IDs. */
-  ids?: StringList | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
+  /** Order of sorted results. */
+  sortOrder?: ListSubaccountsSortOrderEnum | (string & {}) | undefined;
   /** Field by which to sort the list. */
   sortField?: ListSubaccountsSortFieldEnum | (string & {}) | undefined;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
 }
 export type SubaccountList = Array<Subaccount>;
 /** Subaccount List Response */
@@ -6877,62 +7218,66 @@ export interface SubaccountsListResponse {
 export type ListTargetableRemarketingListsSortFieldEnum = "ID" | "NAME";
 export type ListTargetableRemarketingListsSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListTargetableRemarketingListsRequest {
-  /** Field by which to sort the list. */
-  sortField?: ListTargetableRemarketingListsSortFieldEnum | (string & {}) | undefined;
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "remarketing list*2015" will return objects with names like "remarketing list June 2015", "remarketing list April 2015", or simply "remarketing list 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "remarketing list" will match objects with name "my remarketing list", "remarketing list 2015", or simply "remarketing list". */
   name?: string | undefined;
-  /** Value of the nextPageToken from the previous result page. */
-  pageToken?: string | undefined;
+  /** Field by which to sort the list. */
+  sortField?: ListTargetableRemarketingListsSortFieldEnum | (string & {}) | undefined;
   /** Required. Select only targetable remarketing lists targetable by these advertisers. */
   advertiserId: string;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
   /** Order of sorted results. */
   sortOrder?: ListTargetableRemarketingListsSortOrderEnum | (string & {}) | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
+  /** Value of the nextPageToken from the previous result page. */
+  pageToken?: string | undefined;
   /** Select only active or only inactive targetable remarketing lists. */
   active?: boolean | undefined;
 }
 export type TargetableRemarketingListList = Array<TargetableRemarketingList>;
 /** Targetable remarketing list response */
 export interface TargetableRemarketingListsListResponse {
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#targetableRemarketingListsListResponse". */
-  kind?: string | undefined;
   /** Targetable remarketing list collection. */
   targetableRemarketingLists?: TargetableRemarketingListList | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#targetableRemarketingListsListResponse". */
+  kind?: string | undefined;
   /** Pagination token to be used for the next list operation. */
   nextPageToken?: string | undefined;
 }
-export type ListTargetingTemplatesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListTargetingTemplatesSortFieldEnum = "ID" | "NAME";
+export type ListTargetingTemplatesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export interface ListTargetingTemplatesRequest {
-  /** Order of sorted results. */
-  sortOrder?: ListTargetingTemplatesSortOrderEnum | (string & {}) | undefined;
-  /** Value of the nextPageToken from the previous result page. */
-  pageToken?: string | undefined;
-  /** User profile ID associated with this request. */
-  profileId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Field by which to sort the list. */
   sortField?: ListTargetingTemplatesSortFieldEnum | (string & {}) | undefined;
-  /** Select only targeting templates with these IDs. */
-  ids?: StringList | undefined;
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
+  /** Order of sorted results. */
+  sortOrder?: ListTargetingTemplatesSortOrderEnum | (string & {}) | undefined;
   /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "template*2015" will return objects with names like "template June 2015", "template April 2015", or simply "template 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "template" will match objects with name "my template", "template 2015", or simply "template". */
   searchString?: string | undefined;
   /** Select only targeting templates with this advertiser ID. */
   advertiserId?: string | undefined;
+  /** Select only targeting templates with these IDs. */
+  ids?: StringList | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
+  /** Value of the nextPageToken from the previous result page. */
+  pageToken?: string | undefined;
 }
 export type TargetingTemplateList = Array<TargetingTemplate>;
 /** Targeting Template List Response */
 export interface TargetingTemplatesListResponse {
-  /** Pagination token to be used for the next list operation. */
-  nextPageToken?: string | undefined;
-  /** Targeting template collection. */
-  targetingTemplates?: TargetingTemplateList | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#targetingTemplatesListResponse". */
   kind?: string | undefined;
+  /** Targeting template collection. */
+  targetingTemplates?: TargetingTemplateList | undefined;
+  /** Pagination token to be used for the next list operation. */
+  nextPageToken?: string | undefined;
 }
 export type ListTvCampaignSummariesTvDataProviderEnum =
   | "INVALID_TV_DATA_PROVIDER"
@@ -6946,16 +7291,18 @@ export type ListTvCampaignSummariesTvDataProviderEnum =
   | "COMSCORE_CA"
   | "SAMBA_AU";
 export interface ListTvCampaignSummariesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Account ID associated with this request. */
   accountId?: string | undefined;
-  /** Optional. TV data provider. If not specified, defaults to `COMSCORE_NATIONAL_US`. */
-  tvDataProvider?: ListTvCampaignSummariesTvDataProviderEnum | (string & {}) | undefined;
-  /** Optional. Country Dart ID. If not specified, defaults to 256 (US). */
-  countryDartId?: string | undefined;
-  /** Required. Search string to filter the list of TV campaign summaries. Matches any substring. Required field. */
-  name?: string | undefined;
   /** Required. User profile ID associated with this request. */
   profileId: string;
+  /** Optional. TV data provider. If not specified, defaults to `COMSCORE_NATIONAL_US`. */
+  tvDataProvider?: ListTvCampaignSummariesTvDataProviderEnum | (string & {}) | undefined;
+  /** Required. Search string to filter the list of TV campaign summaries. Matches any substring. Required field. */
+  name?: string | undefined;
+  /** Optional. Country Dart ID. If not specified, defaults to 256 (US). */
+  countryDartId?: string | undefined;
 }
 export type TvCampaignSummaryTypeEnum =
   | "CAMPAIGN_COMPONENT_TYPE_UNSPECIFIED"
@@ -6967,22 +7314,22 @@ export type TvCampaignSummaryTypeEnum =
 export interface TvCampaignSummary {
   /** GRP of this TV campaign. */
   grp?: string | undefined;
-  /** The end date of the TV campaign, inclusive. A string of the format: "yyyy-MM-dd". */
-  endDate?: string | undefined;
+  /** Identifier. Name of this TV campaign. */
+  name?: string | undefined;
   /** "CampaignComponentType" of this TV campaign. */
   type?: TvCampaignSummaryTypeEnum | undefined;
   /** The start date of the TV campaign, inclusive. A string of the format: "yyyy-MM-dd". */
   startDate?: string | undefined;
-  /** ID of this TV campaign. */
-  id?: string | undefined;
-  /** Impressions across the entire TV campaign. */
-  impressions?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#tvCampaignSummary". */
   kind?: string | undefined;
+  /** Impressions across the entire TV campaign. */
+  impressions?: string | undefined;
+  /** The end date of the TV campaign, inclusive. A string of the format: "yyyy-MM-dd". */
+  endDate?: string | undefined;
+  /** ID of this TV campaign. */
+  id?: string | undefined;
   /** Spend across the entire TV campaign. */
   spend?: number | undefined;
-  /** Identifier. Name of this TV campaign. */
-  name?: string | undefined;
 }
 export type TvCampaignSummaryList = Array<TvCampaignSummary>;
 /** Response message for TvCampaignSummariesService.List. */
@@ -6992,7 +7339,10 @@ export interface TvCampaignSummariesListResponse {
   /** List of TV campaign summaries. */
   tvCampaignSummaries?: TvCampaignSummaryList | undefined;
 }
-export interface ListUserProfilesRequest {}
+export interface ListUserProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type UserProfileList_ = Array<UserProfile>;
 /** Represents the list of user profiles. */
 export interface UserProfileList {
@@ -7004,6 +7354,8 @@ export interface UserProfileList {
   etag?: string | undefined;
 }
 export interface ListUserRolePermissionGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -7016,6 +7368,8 @@ export interface UserRolePermissionGroupsListResponse {
   kind?: string | undefined;
 }
 export interface ListUserRolePermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Select only user role permissions with these IDs. */
@@ -7023,256 +7377,316 @@ export interface ListUserRolePermissionsRequest {
 }
 /** User Role Permission List Response */
 export interface UserRolePermissionsListResponse {
-  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#userRolePermissionsListResponse". */
-  kind?: string | undefined;
   /** User role permission collection. */
   userRolePermissions?: UserRolePermissionList | undefined;
+  /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#userRolePermissionsListResponse". */
+  kind?: string | undefined;
 }
 export type ListUserRolesSortOrderEnum = "ASCENDING" | "DESCENDING";
 export type ListUserRolesSortFieldEnum = "ID" | "NAME";
 export interface ListUserRolesRequest {
-  /** Value of the nextPageToken from the previous result page. */
-  pageToken?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
   /** Order of sorted results. */
   sortOrder?: ListUserRolesSortOrderEnum | (string & {}) | undefined;
+  /** Value of the nextPageToken from the previous result page. */
+  pageToken?: string | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
   /** Select only user roles that belong to this subaccount. */
   subaccountId?: string | undefined;
   /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "userrole*2015" will return objects with names like "userrole June 2015", "userrole April 2015", or simply "userrole 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "userrole" will match objects with name "my userrole", "userrole 2015", or simply "userrole". */
   searchString?: string | undefined;
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
-  /** Select only user roles with the specified IDs. */
-  ids?: StringList | undefined;
   /** Field by which to sort the list. */
   sortField?: ListUserRolesSortFieldEnum | (string & {}) | undefined;
-  /** User profile ID associated with this request. */
-  profileId: string;
   /** Select only account level user roles not associated with any specific subaccount. */
   accountUserRoleOnly?: boolean | undefined;
+  /** Select only user roles with the specified IDs. */
+  ids?: StringList | undefined;
 }
 export type UserRoleList = Array<UserRole>;
 /** User Role List Response */
 export interface UserRolesListResponse {
   /** User role collection. */
   userRoles?: UserRoleList | undefined;
-  /** Pagination token to be used for the next list operation. */
-  nextPageToken?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#userRolesListResponse". */
   kind?: string | undefined;
+  /** Pagination token to be used for the next list operation. */
+  nextPageToken?: string | undefined;
 }
 export interface ListVideoFormatsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export type VideoFormatList = Array<VideoFormat>;
 /** Video Format List Response */
 export interface VideoFormatsListResponse {
-  /** Video format collection. */
-  videoFormats?: VideoFormatList | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#videoFormatsListResponse". */
   kind?: string | undefined;
+  /** Video format collection. */
+  videoFormats?: VideoFormatList | undefined;
 }
 export interface PatchAccountsRequest extends Omit<Account, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Required. Account ID. */
   id: string;
 }
 export interface PatchAccountUserProfilesRequest extends Omit<AccountUserProfile, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
   /** Required. AccountUserProfile ID. */
   id: string;
-  /** User profile ID associated with this request. */
-  profileId: string;
 }
 export interface PatchAdsRequest extends Omit<Ad, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
   /** Required. RemarketingList ID. */
   id: string;
-  /** User profile ID associated with this request. */
-  profileId: string;
 }
 export interface PatchAdvertiserGroupsRequest extends Omit<AdvertiserGroup, "id"> {
-  /** User profile ID associated with this request. */
-  profileId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Advertiser Group ID. */
   id: string;
+  /** User profile ID associated with this request. */
+  profileId: string;
 }
 export interface PatchAdvertiserLandingPagesRequest extends Omit<LandingPage, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
   /** Required. Landing Page ID. */
   id: string;
-  /** User profile ID associated with this request. */
-  profileId: string;
 }
 export interface PatchAdvertisersRequest extends Omit<Advertiser, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
   /** Required. Advertiser ID. */
   id: string;
-  /** User profile ID associated with this request. */
-  profileId: string;
 }
 export interface PatchCampaignsRequest extends Omit<Campaign, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
   /** Required. Campaign ID. */
   id: string;
-  /** User profile ID associated with this request. */
-  profileId: string;
 }
 export interface PatchContentCategoriesRequest extends Omit<ContentCategory, "id"> {
-  /** User profile ID associated with this request. */
-  profileId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. ContentCategory ID. */
   id: string;
+  /** User profile ID associated with this request. */
+  profileId: string;
 }
 export interface PatchCreativeFieldsRequest extends Omit<CreativeField, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** CreativeField ID. */
   id: string;
 }
 export interface PatchCreativeFieldValuesRequest extends Omit<CreativeFieldValue, "id"> {
-  /** CreativeFieldValue ID. */
-  id: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
   /** CreativeField ID. */
   creativeFieldId: string;
-  /** User profile ID associated with this request. */
-  profileId: string;
+  /** CreativeFieldValue ID. */
+  id: string;
 }
 export interface PatchCreativeGroupsRequest extends Omit<CreativeGroup, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** User profile ID associated with this request. */
+  profileId: string;
   /** Required. Creative Group ID. */
   id: string;
-  /** User profile ID associated with this request. */
-  profileId: string;
 }
 export interface PatchCreativesRequest extends Omit<Creative, "id"> {
-  /** Required. Creative ID. */
-  id: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
+  /** Required. Creative ID. */
+  id: string;
 }
 export interface PatchEventTagsRequest extends Omit<EventTag, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. EventTag ID. */
   id: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface PatchFloodlightActivitiesRequest extends Omit<FloodlightActivity, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. EventTag ID. */
   id: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface PatchFloodlightActivityGroupsRequest extends Omit<FloodlightActivityGroup, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Required. EventTag ID. */
   id: string;
 }
 export interface PatchFloodlightConfigurationsRequest extends Omit<FloodlightConfiguration, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Required. EventTag ID. */
   id: string;
 }
 export interface PatchPlacementGroupsRequest extends Omit<PlacementGroup, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Placement ID. */
   id: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface PatchPlacementsRequest extends Omit<Placement, "id"> {
-  /** Required. Placement ID. */
-  id: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
+  /** Required. Placement ID. */
+  id: string;
 }
 export interface PatchPlacementStrategiesRequest extends Omit<PlacementStrategy, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. PlacementStrategy ID. */
   id: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface PatchRemarketingListsRequest extends Omit<RemarketingList, "id"> {
-  /** User profile ID associated with this request. */
-  profileId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. RemarketingList ID. */
   id: string;
+  /** User profile ID associated with this request. */
+  profileId: string;
 }
 export interface PatchRemarketingListSharesRequest extends RemarketingListShare {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Required. RemarketingList ID. */
   id: string;
 }
 export interface PatchSitesRequest extends Omit<Site, "id"> {
-  /** Required. Site ID. */
-  id: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
+  /** Required. Site ID. */
+  id: string;
 }
 export interface PatchSubaccountsRequest extends Omit<Subaccount, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Subaccount ID. */
   id: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface PatchTargetingTemplatesRequest extends Omit<TargetingTemplate, "id"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. RemarketingList ID. */
   id: string;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface PatchUserRolesRequest extends Omit<UserRole, "id"> {
-  /** User profile ID associated with this request. */
-  profileId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. UserRole ID. */
   id: string;
+  /** User profile ID associated with this request. */
+  profileId: string;
 }
 export interface PublishDynamicProfilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Dynamic profile ID. */
   dynamicProfileId: string;
 }
 export interface PublishDynamicProfilesResponse {}
 export interface PublishStudioCreativesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Studio creative ID. */
   studioCreativeId: string;
 }
 export interface PublishStudioCreativesResponse {}
 /** Represents a dimension filter. */
 export interface DimensionFilter {
-  /** The value of the dimension to filter. */
-  value?: string | undefined;
   /** The name of the dimension to filter. */
   dimensionName?: string | undefined;
   /** The kind of resource this is, in this case dfareporting#dimensionFilter. */
   kind?: string | undefined;
+  /** The value of the dimension to filter. */
+  value?: string | undefined;
 }
 export type DimensionFilterList = Array<DimensionFilter>;
 /** Represents a DimensionValuesRequest. */
 export interface DimensionValueRequest {
-  startDate?: string | undefined;
-  /** The list of filters by which to filter values. The filters are ANDed. */
-  filters?: DimensionFilterList | undefined;
   /** The kind of request this is, in this case dfareporting#dimensionValueRequest . */
   kind?: string | undefined;
-  endDate?: string | undefined;
+  /** The list of filters by which to filter values. The filters are ANDed. */
+  filters?: DimensionFilterList | undefined;
+  startDate?: string | undefined;
   /** The name of the dimension for which values should be requested. */
   dimensionName?: string | undefined;
+  endDate?: string | undefined;
 }
 export interface QueryDimensionValuesRequest extends DimensionValueRequest {
-  /** Maximum number of results to return. */
-  maxResults?: number | undefined;
-  /** The value of the nextToken from the previous result page. */
-  pageToken?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The Campaign Manager 360 user profile ID. */
   profileId: string;
+  /** The value of the nextToken from the previous result page. */
+  pageToken?: string | undefined;
+  /** Maximum number of results to return. */
+  maxResults?: number | undefined;
 }
 /** Represents the list of DimensionValue resources. */
 export interface DimensionValueList {
-  /** Continuation token used to page through dimension values. To retrieve the next page of results, set the next request's "pageToken" to the value of this field. The page token is only valid for a limited amount of time and should not be persisted. */
-  nextPageToken?: string | undefined;
   /** The kind of list this is, in this case dfareporting#dimensionValueList. */
   kind?: string | undefined;
-  /** The eTag of this response for caching purposes. */
-  etag?: string | undefined;
   /** The dimension values returned in this response. */
   items: DimensionValueList_;
+  /** Continuation token used to page through dimension values. To retrieve the next page of results, set the next request's "pageToken" to the value of this field. The page token is only valid for a limited amount of time and should not be persisted. */
+  nextPageToken?: string | undefined;
+  /** The eTag of this response for caching purposes. */
+  etag?: string | undefined;
 }
 export type SortBySortOrderEnum = "ASCENDING" | "DESCENDING";
 /** Specifies the sort configuration for a specific field in the report. */
@@ -7285,71 +7699,88 @@ export interface SortBy {
 export type SortByList = Array<SortBy>;
 /** The request body containing ad-hoc query parameters. */
 export interface ReportDataQueryRequest {
-  /** Required. The list of metric names to include. */
-  metricNames?: StringList | undefined;
-  /** Optional. The list of dimension names to group by. */
-  dimensionNames?: StringList | undefined;
-  /** Optional. Sort options across either requested dimensions or metrics. */
-  sortBys?: SortByList | undefined;
-  /** Optional. Continuation token for paginating results. */
-  pageToken?: string | undefined;
   /** Optional. The list of dimension values on which report lines are filtered. Utilizes the existing legacy filter message `DimensionValue`. */
   dimensionFilters?: DimensionValueList_ | undefined;
-  /** Optional. The requested date range covering the report duration. */
-  dateRange?: DateRange | undefined;
+  /** Optional. The list of dimension names to group by. */
+  dimensionNames?: StringList | undefined;
   /** Optional. Maximum number of result rows to return per page. The default value is 100. The maximum allowed value is 1000. Values above 1000 will be coerced (clamped) down to 1000. Negative values will be rejected. */
   maxResults?: number | undefined;
+  /** Required. The list of metric names to include. */
+  metricNames?: StringList | undefined;
+  /** Optional. The requested date range covering the report duration. */
+  dateRange?: DateRange | undefined;
+  /** Optional. Continuation token for paginating results. */
+  pageToken?: string | undefined;
+  /** Optional. Sort options across either requested dimensions or metrics. */
+  sortBys?: SortByList | undefined;
 }
 export interface QueryReportDataRequest extends ReportDataQueryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The Campaign Manager 360 user profile ID. */
   profileId: string;
 }
+export type ColumnHeaderTypeEnum = "COLUMN_TYPE_UNSPECIFIED" | "DIMENSION" | "METRIC";
+/** A column header in the report. */
+export interface ColumnHeader {
+  /** Output only. The column name. */
+  name?: string | undefined;
+  /** Output only. The column type. */
+  type?: ColumnHeaderTypeEnum | undefined;
+}
+export type ColumnHeaderList = Array<ColumnHeader>;
 /** A row of report data. */
 export interface ReportDataRow {
   /** Output only. A single sequential list of all cell values matching column_headers indices exactly. - Metric cells that are suppressed due to Minimum Reporting Standard (MRS) privacy protection constraints return "-". */
   values?: StringList | undefined;
 }
 export type ReportDataRowList = Array<ReportDataRow>;
-export type ColumnHeaderTypeEnum = "COLUMN_TYPE_UNSPECIFIED" | "DIMENSION" | "METRIC";
-/** A column header in the report. */
-export interface ColumnHeader {
-  /** Output only. The column type. */
-  type?: ColumnHeaderTypeEnum | undefined;
-  /** Output only. The column name. */
-  name?: string | undefined;
-}
-export type ColumnHeaderList = Array<ColumnHeader>;
 /** Represents a response to report data request. */
 export interface ReportDataResponse {
-  /** Output only. The resulting set of matching data rows. */
-  rows?: ReportDataRowList | undefined;
-  /** Output only. Singular aggregate total row for the entire query matching the criteria. Column headers apply in the exact same order as data rows. In the total_row: - All dimension columns contain an empty string (""), as aggregation does not apply. - Non-summable metric columns (e.g. Reach metrics) contain an empty string (""), as grand total aggregation cannot be mathematically/logically computed for them. */
-  totalRow?: ReportDataRow | undefined;
   /** Output only. Ordered descriptors of the requested column fields. */
   columnHeaders?: ColumnHeaderList | undefined;
   /** Output only. Token to retrieve the next page of rows, or empty if end of results. */
   nextPageToken?: string | undefined;
+  /** Output only. Singular aggregate total row for the entire query matching the criteria. Column headers apply in the exact same order as data rows. In the total_row: - All dimension columns contain an empty string (""), as aggregation does not apply. - Non-summable metric columns (e.g. Reach metrics) contain an empty string (""), as grand total aggregation cannot be mathematically/logically computed for them. */
+  totalRow?: ReportDataRow | undefined;
+  /** Output only. The resulting set of matching data rows. */
+  rows?: ReportDataRowList | undefined;
 }
 export interface QueryReportsCompatibleFieldsRequest extends Report {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The Campaign Manager 360 user profile ID. */
   profileId: string;
 }
-/** Represents a dimension. */
-export interface Dimension {
-  /** The dimension name, e.g. advertiser */
-  name?: string | undefined;
-  /** The kind of resource this is, in this case dfareporting#dimension. */
-  kind?: string | undefined;
-}
-export type DimensionList = Array<Dimension>;
 /** Represents a metric. */
 export interface Metric {
-  /** The kind of resource this is, in this case dfareporting#metric. */
-  kind?: string | undefined;
   /** The metric name, e.g. impressions */
   name?: string | undefined;
+  /** The kind of resource this is, in this case dfareporting#metric. */
+  kind?: string | undefined;
 }
 export type MetricList = Array<Metric>;
+/** Represents a dimension. */
+export interface Dimension {
+  /** The kind of resource this is, in this case dfareporting#dimension. */
+  kind?: string | undefined;
+  /** The dimension name, e.g. advertiser */
+  name?: string | undefined;
+}
+export type DimensionList = Array<Dimension>;
+/** Represents fields that are compatible to be selected for a report of type "STANDARD". */
+export interface ReportCompatibleFields {
+  /** Metrics which are compatible to be selected as activity metrics to pivot on in the "activities" section of the report. */
+  pivotedActivityMetrics?: MetricList | undefined;
+  /** The kind of resource this is, in this case dfareporting#reportCompatibleFields. */
+  kind?: string | undefined;
+  /** Dimensions which are compatible to be selected in the "dimensions" section of the report. */
+  dimensions?: DimensionList | undefined;
+  /** Metrics which are compatible to be selected in the "metricNames" section of the report. */
+  metrics?: MetricList | undefined;
+  /** Dimensions which are compatible to be selected in the "dimensionFilters" section of the report. */
+  dimensionFilters?: DimensionList | undefined;
+}
 /** Represents fields that are compatible to be selected for a report of type "FlOODLIGHT". */
 export interface FloodlightReportCompatibleFields {
   /** Dimensions which are compatible to be selected in the "dimensions" section of the report. */
@@ -7361,211 +7792,262 @@ export interface FloodlightReportCompatibleFields {
   /** Metrics which are compatible to be selected in the "metricNames" section of the report. */
   metrics?: MetricList | undefined;
 }
-/** Represents fields that are compatible to be selected for a report of type "REACH". */
-export interface ReachReportCompatibleFields {
-  /** The kind of resource this is, in this case dfareporting#reachReportCompatibleFields. */
-  kind?: string | undefined;
-  /** Metrics which are compatible to be selected as activity metrics to pivot on in the "activities" section of the report. */
-  pivotedActivityMetrics?: MetricList | undefined;
-  /** Metrics which are compatible to be selected in the "reachByFrequencyMetricNames" section of the report. */
-  reachByFrequencyMetrics?: MetricList | undefined;
-  /** Dimensions which are compatible to be selected in the "dimensions" section of the report. */
-  dimensions?: DimensionList | undefined;
-  /** Dimensions which are compatible to be selected in the "dimensionFilters" section of the report. */
-  dimensionFilters?: DimensionList | undefined;
-  /** Metrics which are compatible to be selected in the "metricNames" section of the report. */
-  metrics?: MetricList | undefined;
-}
 /** Represents fields that are compatible to be selected for a report of type "PATH_TO_CONVERSION". */
 export interface PathToConversionReportCompatibleFields {
-  /** The kind of resource this is, in this case dfareporting#pathToConversionReportCompatibleFields. */
-  kind?: string | undefined;
-  /** Per-interaction dimensions which are compatible to be selected in the "perInteractionDimensions" section of the report. */
-  perInteractionDimensions?: DimensionList | undefined;
   /** Metrics which are compatible to be selected in the "metricNames" section of the report. */
   metrics?: MetricList | undefined;
-  /** Conversion dimensions which are compatible to be selected in the "conversionDimensions" section of the report. */
-  conversionDimensions?: DimensionList | undefined;
+  /** The kind of resource this is, in this case dfareporting#pathToConversionReportCompatibleFields. */
+  kind?: string | undefined;
   /** Custom floodlight variables which are compatible to be selected in the "customFloodlightVariables" section of the report. */
   customFloodlightVariables?: DimensionList | undefined;
+  /** Per-interaction dimensions which are compatible to be selected in the "perInteractionDimensions" section of the report. */
+  perInteractionDimensions?: DimensionList | undefined;
+  /** Conversion dimensions which are compatible to be selected in the "conversionDimensions" section of the report. */
+  conversionDimensions?: DimensionList | undefined;
 }
 /** Represents fields that are compatible to be selected for a report of type "CROSS_DIMENSION_REACH". */
 export interface CrossDimensionReachReportCompatibleFields {
+  /** Metrics which are compatible to be selected in the "overlapMetricNames" section of the report. */
+  overlapMetrics?: MetricList | undefined;
   /** Dimensions which are compatible to be selected in the "breakdown" section of the report. */
   breakdown?: DimensionList | undefined;
   /** Dimensions which are compatible to be selected in the "dimensionFilters" section of the report. */
   dimensionFilters?: DimensionList | undefined;
-  /** Metrics which are compatible to be selected in the "overlapMetricNames" section of the report. */
-  overlapMetrics?: MetricList | undefined;
-  /** The kind of resource this is, in this case dfareporting#crossDimensionReachReportCompatibleFields. */
-  kind?: string | undefined;
   /** Metrics which are compatible to be selected in the "metricNames" section of the report. */
   metrics?: MetricList | undefined;
+  /** The kind of resource this is, in this case dfareporting#crossDimensionReachReportCompatibleFields. */
+  kind?: string | undefined;
 }
 /** Represents fields that are compatible to be selected for a report of type "CROSS_MEDIA_REACH". */
 export interface CrossMediaReachReportCompatibleFields {
-  /** Metrics which are compatible to be selected in the "metricNames" section of the report. */
-  metrics?: MetricList | undefined;
-  /** Dimensions which are compatible to be selected in the "dimensions" section of the report. */
-  dimensions?: DimensionList | undefined;
   /** Dimensions which are compatible to be selected in the "dimensionFilters" section of the report. */
   dimensionFilters?: DimensionList | undefined;
+  /** Dimensions which are compatible to be selected in the "dimensions" section of the report. */
+  dimensions?: DimensionList | undefined;
   /** The kind of resource this is, in this case dfareporting#crossMediaReachReportCompatibleFields. */
   kind?: string | undefined;
-}
-/** Represents fields that are compatible to be selected for a report of type "STANDARD". */
-export interface ReportCompatibleFields {
-  /** Dimensions which are compatible to be selected in the "dimensionFilters" section of the report. */
-  dimensionFilters?: DimensionList | undefined;
-  /** The kind of resource this is, in this case dfareporting#reportCompatibleFields. */
-  kind?: string | undefined;
-  /** Metrics which are compatible to be selected as activity metrics to pivot on in the "activities" section of the report. */
-  pivotedActivityMetrics?: MetricList | undefined;
-  /** Dimensions which are compatible to be selected in the "dimensions" section of the report. */
-  dimensions?: DimensionList | undefined;
   /** Metrics which are compatible to be selected in the "metricNames" section of the report. */
   metrics?: MetricList | undefined;
+}
+/** Represents fields that are compatible to be selected for a report of type "REACH". */
+export interface ReachReportCompatibleFields {
+  /** Dimensions which are compatible to be selected in the "dimensionFilters" section of the report. */
+  dimensionFilters?: DimensionList | undefined;
+  /** Metrics which are compatible to be selected in the "metricNames" section of the report. */
+  metrics?: MetricList | undefined;
+  /** Metrics which are compatible to be selected as activity metrics to pivot on in the "activities" section of the report. */
+  pivotedActivityMetrics?: MetricList | undefined;
+  /** The kind of resource this is, in this case dfareporting#reachReportCompatibleFields. */
+  kind?: string | undefined;
+  /** Metrics which are compatible to be selected in the "reachByFrequencyMetricNames" section of the report. */
+  reachByFrequencyMetrics?: MetricList | undefined;
+  /** Dimensions which are compatible to be selected in the "dimensions" section of the report. */
+  dimensions?: DimensionList | undefined;
 }
 /** Represents a response to the queryCompatibleFields method. Next ID: 10 */
 export interface CompatibleFields {
+  /** The kind of resource this is, in this case dfareporting#compatibleFields. */
+  kind?: string | undefined;
+  /** Contains items that are compatible to be selected for a report of type "STANDARD". */
+  reportCompatibleFields?: ReportCompatibleFields | undefined;
   /** Contains items that are compatible to be selected for a report of type "FLOODLIGHT". */
   floodlightReportCompatibleFields?: FloodlightReportCompatibleFields | undefined;
-  /** Contains items that are compatible to be selected for a report of type "REACH". */
-  reachReportCompatibleFields?: ReachReportCompatibleFields | undefined;
   /** Contains items that are compatible to be selected for a report of type "PATH_TO_CONVERSION". */
   pathToConversionReportCompatibleFields?: PathToConversionReportCompatibleFields | undefined;
   /** Contains items that are compatible to be selected for a report of type "CROSS_DIMENSION_REACH". */
   crossDimensionReachReportCompatibleFields?: CrossDimensionReachReportCompatibleFields | undefined;
-  /** The kind of resource this is, in this case dfareporting#compatibleFields. */
-  kind?: string | undefined;
   /** Contains items that are compatible to be selected for a report of type "CROSS_MEDIA_REACH". */
   crossMediaReachReportCompatibleFields?: CrossMediaReachReportCompatibleFields | undefined;
-  /** Contains items that are compatible to be selected for a report of type "STANDARD". */
-  reportCompatibleFields?: ReportCompatibleFields | undefined;
+  /** Contains items that are compatible to be selected for a report of type "REACH". */
+  reachReportCompatibleFields?: ReachReportCompatibleFields | undefined;
 }
 export interface RetransformDynamicFeedsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Dynamic feed ID. */
   dynamicFeedId: string;
 }
 export interface RunReportsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** The Campaign Manager 360 user profile ID. */
+  profileId: string;
   /** If set and true, tries to run the report synchronously. */
   synchronous?: boolean | undefined;
   /** The ID of the report. */
   reportId: string;
-  /** The Campaign Manager 360 user profile ID. */
-  profileId: string;
 }
 export interface UpdateAccountsRequest extends Account {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateAccountUserProfilesRequest extends AccountUserProfile {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateAdsRequest extends Ad {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateAdvertiserGroupsRequest extends AdvertiserGroup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateAdvertiserLandingPagesRequest extends LandingPage {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateAdvertisersRequest extends Advertiser {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateBillingProfilesRequest extends BillingProfile {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateCampaignsRequest extends Campaign {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateContentCategoriesRequest extends ContentCategory {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateCreativeFieldsRequest extends CreativeField {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateCreativeFieldValuesRequest extends CreativeFieldValue {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
   /** Creative field ID for this creative field value. */
   creativeFieldId: string;
 }
 export interface UpdateCreativeGroupsRequest extends CreativeGroup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateCreativesRequest extends Creative {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
-export interface UpdateDynamicFeedsRequest extends DynamicFeed {}
-export interface UpdateDynamicProfilesRequest extends DynamicProfile {}
+export interface UpdateDynamicFeedsRequest extends DynamicFeed {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
+export interface UpdateDynamicProfilesRequest extends DynamicProfile {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface UpdateEventTagsRequest extends EventTag {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateFloodlightActivitiesRequest extends FloodlightActivity {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateFloodlightActivityGroupsRequest extends FloodlightActivityGroup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateFloodlightConfigurationsRequest extends FloodlightConfiguration {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdatePlacementGroupsRequest extends PlacementGroup {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdatePlacementsRequest extends Placement {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdatePlacementStrategiesRequest extends PlacementStrategy {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateRemarketingListsRequest extends RemarketingList {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateRemarketingListSharesRequest extends RemarketingListShare {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateReportsRequest extends Report {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The Campaign Manager 360 user profile ID. */
   profileId: string;
   /** The ID of the report. */
   reportId: string;
 }
 export interface UpdateSitesRequest extends Site {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateSubaccountsRequest extends Subaccount {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateTargetingTemplatesRequest extends TargetingTemplate {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
 export interface UpdateUserRolesRequest extends UserRole {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** User profile ID associated with this request. */
   profileId: string;
 }
@@ -7583,8 +8065,8 @@ export const batchinsertConversions: API.OperationMethod<
   BatchinsertConversionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7040, __c220, 0) as any as S.Schema<BatchinsertConversionsRequest>,
-  output: __S(7041, __c220, 1) as any as S.Schema<ConversionsBatchInsertResponse>,
+  input: __S(7041, __c220, 1) as any as S.Schema<BatchinsertConversionsRequest>,
+  output: __S(7042, __c220, 2) as any as S.Schema<ConversionsBatchInsertResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7607,8 +8089,8 @@ export const batchupdateConversions: API.OperationMethod<
   BatchupdateConversionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7744, __c242, 0) as any as S.Schema<BatchupdateConversionsRequest>,
-  output: __S(7745, __c242, 1) as any as S.Schema<ConversionsBatchUpdateResponse>,
+  input: __S(7745, __c242, 1) as any as S.Schema<BatchupdateConversionsRequest>,
+  output: __S(7746, __c242, 2) as any as S.Schema<ConversionsBatchUpdateResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8030,7 +8512,7 @@ export type GetAdsError = NotFound | Forbidden | InsufficientScopes | GcpOpError
 export const getAds: API.OperationMethod<GetAdsRequest, Ad, GetAdsError, GcpOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(4640, __c145, 0) as any as S.Schema<GetAdsRequest>,
-    output: __S(5454, __c170, 14) as any as S.Schema<Ad>,
+    output: __S(5486, __c171, 14) as any as S.Schema<Ad>,
     errors: [NotFound, Forbidden, InsufficientScopes],
     serviceErrors: GcpServiceErrors,
     protocol: GcpProtocol,
@@ -8047,8 +8529,8 @@ export const getAdvertiserGroups: API.OperationMethod<
   GetAdvertiserGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5472, __c171, 0) as any as S.Schema<GetAdvertiserGroupsRequest>,
-  output: __S(5504, __c172, 0) as any as S.Schema<AdvertiserGroup>,
+  input: __S(5504, __c172, 0) as any as S.Schema<GetAdvertiserGroupsRequest>,
+  output: __S(5536, __c173, 0) as any as S.Schema<AdvertiserGroup>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8065,8 +8547,8 @@ export const getAdvertiserLandingPages: API.OperationMethod<
   GetAdvertiserLandingPagesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5536, __c173, 0) as any as S.Schema<GetAdvertiserLandingPagesRequest>,
-  output: __S(5602, __c175, 2) as any as S.Schema<LandingPage>,
+  input: __S(5568, __c174, 0) as any as S.Schema<GetAdvertiserLandingPagesRequest>,
+  output: __S(5634, __c176, 2) as any as S.Schema<LandingPage>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8083,8 +8565,8 @@ export const getAdvertisers: API.OperationMethod<
   GetAdvertisersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5632, __c176, 0) as any as S.Schema<GetAdvertisersRequest>,
-  output: __S(5665, __c177, 1) as any as S.Schema<Advertiser>,
+  input: __S(5664, __c177, 0) as any as S.Schema<GetAdvertisersRequest>,
+  output: __S(5697, __c178, 1) as any as S.Schema<Advertiser>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8101,8 +8583,8 @@ export const getBillingProfiles: API.OperationMethod<
   GetBillingProfilesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5696, __c178, 0) as any as S.Schema<GetBillingProfilesRequest>,
-  output: __S(5728, __c179, 0) as any as S.Schema<BillingProfile>,
+  input: __S(5728, __c179, 0) as any as S.Schema<GetBillingProfilesRequest>,
+  output: __S(5760, __c180, 0) as any as S.Schema<BillingProfile>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8119,8 +8601,8 @@ export const getCampaigns: API.OperationMethod<
   GetCampaignsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5760, __c180, 0) as any as S.Schema<GetCampaignsRequest>,
-  output: __S(5802, __c181, 10) as any as S.Schema<Campaign>,
+  input: __S(5792, __c181, 0) as any as S.Schema<GetCampaignsRequest>,
+  output: __S(5834, __c182, 10) as any as S.Schema<Campaign>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8137,8 +8619,8 @@ export const getChangeLogs: API.OperationMethod<
   GetChangeLogsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5824, __c182, 0) as any as S.Schema<GetChangeLogsRequest>,
-  output: __S(5856, __c183, 0) as any as S.Schema<ChangeLog>,
+  input: __S(5856, __c183, 0) as any as S.Schema<GetChangeLogsRequest>,
+  output: __S(5888, __c184, 0) as any as S.Schema<ChangeLog>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8155,7 +8637,7 @@ export const getConnectionTypes: API.OperationMethod<
   GetConnectionTypesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5888, __c184, 0) as any as S.Schema<GetConnectionTypesRequest>,
+  input: __S(5920, __c185, 0) as any as S.Schema<GetConnectionTypesRequest>,
   output: __S(4768, __c149, 0) as any as S.Schema<ConnectionType>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -8173,8 +8655,8 @@ export const getContentCategories: API.OperationMethod<
   GetContentCategoriesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5920, __c185, 0) as any as S.Schema<GetContentCategoriesRequest>,
-  output: __S(5952, __c186, 0) as any as S.Schema<ContentCategory>,
+  input: __S(5952, __c186, 0) as any as S.Schema<GetContentCategoriesRequest>,
+  output: __S(5984, __c187, 0) as any as S.Schema<ContentCategory>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8191,7 +8673,7 @@ export const getCountries: API.OperationMethod<
   GetCountriesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5984, __c187, 0) as any as S.Schema<GetCountriesRequest>,
+  input: __S(6016, __c188, 0) as any as S.Schema<GetCountriesRequest>,
   output: __S(4800, __c150, 0) as any as S.Schema<Country>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -8209,8 +8691,8 @@ export const getCreativeFields: API.OperationMethod<
   GetCreativeFieldsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6016, __c188, 0) as any as S.Schema<GetCreativeFieldsRequest>,
-  output: __S(6048, __c189, 0) as any as S.Schema<CreativeField>,
+  input: __S(6048, __c189, 0) as any as S.Schema<GetCreativeFieldsRequest>,
+  output: __S(6080, __c190, 0) as any as S.Schema<CreativeField>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8227,8 +8709,8 @@ export const getCreativeFieldValues: API.OperationMethod<
   GetCreativeFieldValuesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6080, __c190, 0) as any as S.Schema<GetCreativeFieldValuesRequest>,
-  output: __S(6112, __c191, 0) as any as S.Schema<CreativeFieldValue>,
+  input: __S(6112, __c191, 0) as any as S.Schema<GetCreativeFieldValuesRequest>,
+  output: __S(6144, __c192, 0) as any as S.Schema<CreativeFieldValue>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8245,8 +8727,8 @@ export const getCreativeGroups: API.OperationMethod<
   GetCreativeGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6144, __c192, 0) as any as S.Schema<GetCreativeGroupsRequest>,
-  output: __S(6176, __c193, 0) as any as S.Schema<CreativeGroup>,
+  input: __S(6176, __c193, 0) as any as S.Schema<GetCreativeGroupsRequest>,
+  output: __S(6208, __c194, 0) as any as S.Schema<CreativeGroup>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8263,7 +8745,7 @@ export const getCreatives: API.OperationMethod<
   GetCreativesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6208, __c194, 0) as any as S.Schema<GetCreativesRequest>,
+  input: __S(6240, __c195, 0) as any as S.Schema<GetCreativesRequest>,
   output: __S(6378, __c199, 10) as any as S.Schema<Creative>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
@@ -8430,7 +8912,7 @@ export const getMobileApps: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6944, __c217, 0) as any as S.Schema<GetMobileAppsRequest>,
-  output: __S(5568, __c174, 0) as any as S.Schema<MobileApp>,
+  output: __S(5600, __c175, 0) as any as S.Schema<MobileApp>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8524,7 +9006,7 @@ export const getPlacements: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7264, __c227, 0) as any as S.Schema<GetPlacementsRequest>,
-  output: __S(7336, __c229, 8) as any as S.Schema<Placement>,
+  output: __S(7337, __c229, 9) as any as S.Schema<Placement>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8560,7 +9042,7 @@ export const getPlatformTypes: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7424, __c232, 0) as any as S.Schema<GetPlatformTypesRequest>,
-  output: __S(3968, __c124, 0) as any as S.Schema<PlatformType>,
+  output: __S(4992, __c156, 0) as any as S.Schema<PlatformType>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8578,7 +9060,7 @@ export const getPostalCodes: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7456, __c233, 0) as any as S.Schema<GetPostalCodesRequest>,
-  output: __S(4992, __c156, 0) as any as S.Schema<PostalCode>,
+  output: __S(5024, __c157, 0) as any as S.Schema<PostalCode>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8664,7 +9146,7 @@ export type GetSitesError = NotFound | Forbidden | InsufficientScopes | GcpOpErr
 export const getSites: API.OperationMethod<GetSitesRequest, Site, GetSitesError, GcpOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(7776, __c243, 0) as any as S.Schema<GetSitesRequest>,
-    output: __S(7814, __c244, 6) as any as S.Schema<Site>,
+    output: __S(7815, __c244, 7) as any as S.Schema<Site>,
     errors: [NotFound, Forbidden, InsufficientScopes],
     serviceErrors: GcpServiceErrors,
     protocol: GcpProtocol,
@@ -8910,7 +9392,7 @@ export type InsertAdsError =
 export const insertAds: API.OperationMethod<InsertAdsRequest, Ad, InsertAdsError, GcpOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(8608, __c269, 0) as any as S.Schema<InsertAdsRequest>,
-    output: __S(5454, __c170, 14) as any as S.Schema<Ad>,
+    output: __S(5486, __c171, 14) as any as S.Schema<Ad>,
     errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
     serviceErrors: GcpServiceErrors,
     protocol: GcpProtocol,
@@ -8934,7 +9416,7 @@ export const insertAdvertiserGroups: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8640, __c270, 0) as any as S.Schema<InsertAdvertiserGroupsRequest>,
-  output: __S(5504, __c172, 0) as any as S.Schema<AdvertiserGroup>,
+  output: __S(5536, __c173, 0) as any as S.Schema<AdvertiserGroup>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8958,7 +9440,7 @@ export const insertAdvertiserLandingPages: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8672, __c271, 0) as any as S.Schema<InsertAdvertiserLandingPagesRequest>,
-  output: __S(5602, __c175, 2) as any as S.Schema<LandingPage>,
+  output: __S(5634, __c176, 2) as any as S.Schema<LandingPage>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8982,7 +9464,7 @@ export const insertAdvertisers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8704, __c272, 0) as any as S.Schema<InsertAdvertisersRequest>,
-  output: __S(5665, __c177, 1) as any as S.Schema<Advertiser>,
+  output: __S(5697, __c178, 1) as any as S.Schema<Advertiser>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9054,7 +9536,7 @@ export const insertCampaigns: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8864, __c277, 0) as any as S.Schema<InsertCampaignsRequest>,
-  output: __S(5802, __c181, 10) as any as S.Schema<Campaign>,
+  output: __S(5834, __c182, 10) as any as S.Schema<Campaign>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9078,7 +9560,7 @@ export const insertContentCategories: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8928, __c279, 0) as any as S.Schema<InsertContentCategoriesRequest>,
-  output: __S(5952, __c186, 0) as any as S.Schema<ContentCategory>,
+  output: __S(5984, __c187, 0) as any as S.Schema<ContentCategory>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9126,7 +9608,7 @@ export const insertCreativeFields: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8992, __c281, 0) as any as S.Schema<InsertCreativeFieldsRequest>,
-  output: __S(6048, __c189, 0) as any as S.Schema<CreativeField>,
+  output: __S(6080, __c190, 0) as any as S.Schema<CreativeField>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9150,7 +9632,7 @@ export const insertCreativeFieldValues: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9024, __c282, 0) as any as S.Schema<InsertCreativeFieldValuesRequest>,
-  output: __S(6112, __c191, 0) as any as S.Schema<CreativeFieldValue>,
+  output: __S(6144, __c192, 0) as any as S.Schema<CreativeFieldValue>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9174,7 +9656,7 @@ export const insertCreativeGroups: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9056, __c283, 0) as any as S.Schema<InsertCreativeGroupsRequest>,
-  output: __S(6176, __c193, 0) as any as S.Schema<CreativeGroup>,
+  output: __S(6208, __c194, 0) as any as S.Schema<CreativeGroup>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9414,7 +9896,7 @@ export const insertPlacements: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9440, __c295, 0) as any as S.Schema<InsertPlacementsRequest>,
-  output: __S(7336, __c229, 8) as any as S.Schema<Placement>,
+  output: __S(7337, __c229, 9) as any as S.Schema<Placement>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9510,7 +9992,7 @@ export const insertSites: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9568, __c299, 0) as any as S.Schema<InsertSitesRequest>,
-  output: __S(7814, __c244, 6) as any as S.Schema<Site>,
+  output: __S(7815, __c244, 7) as any as S.Schema<Site>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9676,7 +10158,7 @@ export const listAccountPermissionGroups: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<ListAccountPermissionGroupsRequest>,
-  output: __S(193, __c6, 1) as any as S.Schema<AccountPermissionGroupsListResponse>,
+  output: __S(194, __c6, 2) as any as S.Schema<AccountPermissionGroupsListResponse>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10844,7 +11326,7 @@ export type PatchAdsError =
 export const patchAds: API.OperationMethod<PatchAdsRequest, Ad, PatchAdsError, GcpOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(2304, __c72, 0) as any as S.Schema<PatchAdsRequest>,
-    output: __S(5454, __c170, 14) as any as S.Schema<Ad>,
+    output: __S(5486, __c171, 14) as any as S.Schema<Ad>,
     errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
     serviceErrors: GcpServiceErrors,
     protocol: GcpProtocol,
@@ -10868,7 +11350,7 @@ export const patchAdvertiserGroups: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2336, __c73, 0) as any as S.Schema<PatchAdvertiserGroupsRequest>,
-  output: __S(5504, __c172, 0) as any as S.Schema<AdvertiserGroup>,
+  output: __S(5536, __c173, 0) as any as S.Schema<AdvertiserGroup>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10892,7 +11374,7 @@ export const patchAdvertiserLandingPages: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2368, __c74, 0) as any as S.Schema<PatchAdvertiserLandingPagesRequest>,
-  output: __S(5602, __c175, 2) as any as S.Schema<LandingPage>,
+  output: __S(5634, __c176, 2) as any as S.Schema<LandingPage>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10916,7 +11398,7 @@ export const patchAdvertisers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2400, __c75, 0) as any as S.Schema<PatchAdvertisersRequest>,
-  output: __S(5665, __c177, 1) as any as S.Schema<Advertiser>,
+  output: __S(5697, __c178, 1) as any as S.Schema<Advertiser>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10940,7 +11422,7 @@ export const patchCampaigns: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2432, __c76, 0) as any as S.Schema<PatchCampaignsRequest>,
-  output: __S(5802, __c181, 10) as any as S.Schema<Campaign>,
+  output: __S(5834, __c182, 10) as any as S.Schema<Campaign>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10964,7 +11446,7 @@ export const patchContentCategories: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2464, __c77, 0) as any as S.Schema<PatchContentCategoriesRequest>,
-  output: __S(5952, __c186, 0) as any as S.Schema<ContentCategory>,
+  output: __S(5984, __c187, 0) as any as S.Schema<ContentCategory>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10988,7 +11470,7 @@ export const patchCreativeFields: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2528, __c79, 0) as any as S.Schema<PatchCreativeFieldsRequest>,
-  output: __S(6048, __c189, 0) as any as S.Schema<CreativeField>,
+  output: __S(6080, __c190, 0) as any as S.Schema<CreativeField>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11012,7 +11494,7 @@ export const patchCreativeFieldValues: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2560, __c80, 0) as any as S.Schema<PatchCreativeFieldValuesRequest>,
-  output: __S(6112, __c191, 0) as any as S.Schema<CreativeFieldValue>,
+  output: __S(6144, __c192, 0) as any as S.Schema<CreativeFieldValue>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11036,7 +11518,7 @@ export const patchCreativeGroups: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2592, __c81, 0) as any as S.Schema<PatchCreativeGroupsRequest>,
-  output: __S(6176, __c193, 0) as any as S.Schema<CreativeGroup>,
+  output: __S(6208, __c194, 0) as any as S.Schema<CreativeGroup>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11204,7 +11686,7 @@ export const patchPlacements: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2816, __c88, 0) as any as S.Schema<PatchPlacementsRequest>,
-  output: __S(7336, __c229, 8) as any as S.Schema<Placement>,
+  output: __S(7337, __c229, 9) as any as S.Schema<Placement>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11300,7 +11782,7 @@ export const patchSites: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2976, __c93, 0) as any as S.Schema<PatchSitesRequest>,
-  output: __S(7814, __c244, 6) as any as S.Schema<Site>,
+  output: __S(7815, __c244, 7) as any as S.Schema<Site>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11470,7 +11952,7 @@ export const queryReportData: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3267, __c102, 3) as any as S.Schema<QueryReportDataRequest>,
-  output: __S(3271, __c102, 7) as any as S.Schema<ReportDataResponse>,
+  output: __S(3272, __c102, 8) as any as S.Schema<ReportDataResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11610,7 +12092,7 @@ export type UpdateAdsError =
 export const updateAds: API.OperationMethod<UpdateAdsRequest, Ad, UpdateAdsError, GcpOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(3456, __c108, 0) as any as S.Schema<UpdateAdsRequest>,
-    output: __S(5454, __c170, 14) as any as S.Schema<Ad>,
+    output: __S(5486, __c171, 14) as any as S.Schema<Ad>,
     errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
     serviceErrors: GcpServiceErrors,
     protocol: GcpProtocol,
@@ -11634,7 +12116,7 @@ export const updateAdvertiserGroups: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3488, __c109, 0) as any as S.Schema<UpdateAdvertiserGroupsRequest>,
-  output: __S(5504, __c172, 0) as any as S.Schema<AdvertiserGroup>,
+  output: __S(5536, __c173, 0) as any as S.Schema<AdvertiserGroup>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11658,7 +12140,7 @@ export const updateAdvertiserLandingPages: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3520, __c110, 0) as any as S.Schema<UpdateAdvertiserLandingPagesRequest>,
-  output: __S(5602, __c175, 2) as any as S.Schema<LandingPage>,
+  output: __S(5634, __c176, 2) as any as S.Schema<LandingPage>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11682,7 +12164,7 @@ export const updateAdvertisers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3552, __c111, 0) as any as S.Schema<UpdateAdvertisersRequest>,
-  output: __S(5665, __c177, 1) as any as S.Schema<Advertiser>,
+  output: __S(5697, __c178, 1) as any as S.Schema<Advertiser>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11706,7 +12188,7 @@ export const updateBillingProfiles: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3616, __c113, 0) as any as S.Schema<UpdateBillingProfilesRequest>,
-  output: __S(5728, __c179, 0) as any as S.Schema<BillingProfile>,
+  output: __S(5760, __c180, 0) as any as S.Schema<BillingProfile>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11730,7 +12212,7 @@ export const updateCampaigns: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3648, __c114, 0) as any as S.Schema<UpdateCampaignsRequest>,
-  output: __S(5802, __c181, 10) as any as S.Schema<Campaign>,
+  output: __S(5834, __c182, 10) as any as S.Schema<Campaign>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11754,7 +12236,7 @@ export const updateContentCategories: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3680, __c115, 0) as any as S.Schema<UpdateContentCategoriesRequest>,
-  output: __S(5952, __c186, 0) as any as S.Schema<ContentCategory>,
+  output: __S(5984, __c187, 0) as any as S.Schema<ContentCategory>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11778,7 +12260,7 @@ export const updateCreativeFields: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3712, __c116, 0) as any as S.Schema<UpdateCreativeFieldsRequest>,
-  output: __S(6048, __c189, 0) as any as S.Schema<CreativeField>,
+  output: __S(6080, __c190, 0) as any as S.Schema<CreativeField>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11802,7 +12284,7 @@ export const updateCreativeFieldValues: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3744, __c117, 0) as any as S.Schema<UpdateCreativeFieldValuesRequest>,
-  output: __S(6112, __c191, 0) as any as S.Schema<CreativeFieldValue>,
+  output: __S(6144, __c192, 0) as any as S.Schema<CreativeFieldValue>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11826,7 +12308,7 @@ export const updateCreativeGroups: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3776, __c118, 0) as any as S.Schema<UpdateCreativeGroupsRequest>,
-  output: __S(6176, __c193, 0) as any as S.Schema<CreativeGroup>,
+  output: __S(6208, __c194, 0) as any as S.Schema<CreativeGroup>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12042,7 +12524,7 @@ export const updatePlacements: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4128, __c129, 0) as any as S.Schema<UpdatePlacementsRequest>,
-  output: __S(7336, __c229, 8) as any as S.Schema<Placement>,
+  output: __S(7337, __c229, 9) as any as S.Schema<Placement>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12162,7 +12644,7 @@ export const updateSites: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4288, __c134, 0) as any as S.Schema<UpdateSitesRequest>,
-  output: __S(7814, __c244, 6) as any as S.Schema<Site>,
+  output: __S(7815, __c244, 7) as any as S.Schema<Site>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12249,9 +12731,10 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          creativeFieldId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          creativeFieldId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -12267,9 +12750,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          studioCreativeId: S.optional(S.String),
           studioAccountId: S.optional(S.String),
           studioAdvertiserId: S.optional(S.String),
+          studioCreativeId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DfareportingStudioCreativeAssetsInsertRequest" });
     case 1:
@@ -12277,6 +12760,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
           }),
@@ -12304,15 +12788,15 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          studioAdvertiserId: S.optional(S.String),
+          filesize: S.optional(S.String),
+          studioCreativeId: S.optional(S.String),
+          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
           filename: S.optional(S.String),
           videoProcessingData: S.optional(__S(34, __c1, 2)),
           id: S.optional(S.String),
           studioAccountId: S.optional(S.String),
-          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
           createInfo: S.optional(__S(4704, __c147, 0)),
-          studioCreativeId: S.optional(S.String),
-          filesize: S.optional(S.String),
+          studioAdvertiserId: S.optional(S.String),
         }),
       ).annotate({ identifier: "StudioCreativeAsset" });
     case 4:
@@ -12329,7 +12813,12 @@ function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(7905, __c247, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(7905, __c247, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "studio/creatives",
@@ -12346,6 +12835,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(7968, __c249, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -12365,6 +12855,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(8096, __c253, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -12384,6 +12875,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(8480, __c265, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -12401,6 +12893,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -12411,9 +12904,11 @@ function __c6(j: number): any {
         ),
       ).annotate({ identifier: "ListAccountPermissionGroupsRequest" });
     case 1:
+      return S.Array(__S(3968, __c124, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          accountPermissionGroups: S.optional(__S(5024, __c157, 0)),
+          accountPermissionGroups: S.optional(__S(193, __c6, 1)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccountPermissionGroupsListResponse" });
@@ -12424,6 +12919,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -12449,14 +12945,15 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          active: S.optional(S.Boolean.pipe(T.Query())),
-          sortField: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          searchString: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          sortField: S.optional(S.String.pipe(T.Query())),
+          active: S.optional(S.Boolean.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
+          searchString: S.optional(S.String.pipe(T.Query())),
+          profileId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12470,9 +12967,9 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           accounts: S.optional(__S(257, __c8, 1)),
           kind: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccountsListResponse" });
   }
@@ -12482,16 +12979,17 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sortOrder: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          subaccountId: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
-          active: S.optional(S.Boolean.pipe(T.Query())),
-          userRoleId: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
-          sortField: S.optional(S.String.pipe(T.Query())),
+          subaccountId: S.optional(S.String.pipe(T.Query())),
           ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
+          userRoleId: S.optional(S.String.pipe(T.Query())),
+          active: S.optional(S.Boolean.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          sortField: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12517,30 +13015,31 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sslRequired: S.optional(S.Boolean.pipe(T.Query())),
-          audienceSegmentIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          remarketingListIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          landingPageIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          creativeIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          overriddenEventTagId: S.optional(S.String.pipe(T.Query())),
-          advertiserId: S.optional(S.String.pipe(T.Query())),
-          dynamicClickTracker: S.optional(S.Boolean.pipe(T.Query())),
-          type: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
-          sslCompliant: S.optional(S.Boolean.pipe(T.Query())),
-          compatibility: S.optional(S.String.pipe(T.Query())),
-          placementIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          active: S.optional(S.Boolean.pipe(T.Query())),
-          sortField: S.optional(S.String.pipe(T.Query())),
-          campaignIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          creativeOptimizationConfigurationIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
           sizeIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          archived: S.optional(S.Boolean.pipe(T.Query())),
+          overriddenEventTagId: S.optional(S.String.pipe(T.Query())),
+          compatibility: S.optional(S.String.pipe(T.Query())),
+          sslCompliant: S.optional(S.Boolean.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          sslRequired: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          archived: S.optional(S.Boolean.pipe(T.Query())),
+          dynamicClickTracker: S.optional(S.Boolean.pipe(T.Query())),
+          placementIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          remarketingListIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
+          creativeOptimizationConfigurationIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          landingPageIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          campaignIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          audienceSegmentIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          profileId: S.String.pipe(T.Label()),
+          type: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
+          sortField: S.optional(S.String.pipe(T.Query())),
+          creativeIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          advertiserId: S.optional(S.String.pipe(T.Query())),
+          active: S.optional(S.Boolean.pipe(T.Query())),
+          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12550,13 +13049,13 @@ function __c10(j: number): any {
         ),
       ).annotate({ identifier: "ListAdsRequest" });
     case 1:
-      return S.Array(__S(5454, __c170, 14));
+      return S.Array(__S(5486, __c171, 14));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
           ads: S.optional(__S(321, __c10, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdsListResponse" });
   }
@@ -12566,9 +13065,10 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          objectType: S.String.pipe(T.Query()),
           profileId: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Query()),
-          objectType: S.String.pipe(T.Query()),
           objectId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -12585,13 +13085,14 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          profileId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          sortOrder: S.optional(S.String.pipe(T.Query())),
+          profileId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          sortField: S.optional(S.String.pipe(T.Query())),
           ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          sortField: S.optional(S.String.pipe(T.Query())),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12601,13 +13102,13 @@ function __c12(j: number): any {
         ),
       ).annotate({ identifier: "ListAdvertiserGroupsRequest" });
     case 1:
-      return S.Array(__S(5504, __c172, 0));
+      return S.Array(__S(5536, __c173, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          advertiserGroups: S.optional(__S(385, __c12, 1)),
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
-          advertiserGroups: S.optional(__S(385, __c12, 1)),
         }),
       ).annotate({ identifier: "AdvertiserGroupsListResponse" });
   }
@@ -12617,11 +13118,12 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          advertiserId: S.String.pipe(T.Label()),
-          issueMonth: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          advertiserId: S.String.pipe(T.Label()),
+          profileId: S.String.pipe(T.Label()),
+          issueMonth: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12633,10 +13135,10 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          preTaxAmountMicros: S.optional(S.String),
+          totalAmountMicros: S.optional(S.String),
           campaignId: S.optional(S.String),
           taxAmountMicros: S.optional(S.String),
-          totalAmountMicros: S.optional(S.String),
-          preTaxAmountMicros: S.optional(S.String),
           billingInvoiceCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "CampaignSummary" });
@@ -12645,24 +13147,24 @@ function __c13(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          serviceStartDate: S.optional(S.String),
-          totalAmountMicros: S.optional(S.String),
+          paymentsProfileId: S.optional(S.String),
           replacedInvoiceIds: S.optional(__S(7104, __c222, 0)),
+          totalAmountMicros: S.optional(S.String),
+          invoiceType: S.optional(S.String),
           id: S.optional(S.String),
-          purchaseOrderNumber: S.optional(S.String),
-          kind: S.optional(S.String),
           currencyCode: S.optional(S.String),
           totalTaxAmountMicros: S.optional(S.String),
-          issueDate: S.optional(S.String),
-          serviceEndDate: S.optional(S.String),
-          subtotalAmountMicros: S.optional(S.String),
-          campaign_summaries: S.optional(__S(418, __c13, 2)),
-          correctedInvoiceId: S.optional(S.String),
-          pdfUrl: S.optional(S.String),
+          purchaseOrderNumber: S.optional(S.String),
+          kind: S.optional(S.String),
           paymentsAccountId: S.optional(S.String),
+          issueDate: S.optional(S.String),
+          correctedInvoiceId: S.optional(S.String),
+          campaign_summaries: S.optional(__S(418, __c13, 2)),
+          subtotalAmountMicros: S.optional(S.String),
+          serviceStartDate: S.optional(S.String),
+          serviceEndDate: S.optional(S.String),
+          pdfUrl: S.optional(S.String),
           dueDate: S.optional(S.String),
-          invoiceType: S.optional(S.String),
-          paymentsProfileId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Invoice" });
     case 4:
@@ -12671,8 +13173,8 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          nextPageToken: S.optional(S.String),
           invoices: S.optional(__S(420, __c13, 4)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdvertiserInvoicesListResponse" });
   }
@@ -12682,17 +13184,18 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          campaignIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          sortField: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          sortOrder: S.optional(S.String.pipe(T.Query())),
-          archived: S.optional(S.Boolean.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
+          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          searchString: S.optional(S.String.pipe(T.Query())),
           advertiserIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           subaccountId: S.optional(S.String.pipe(T.Query())),
-          searchString: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          campaignIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          sortField: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
+          archived: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12702,13 +13205,13 @@ function __c14(j: number): any {
         ),
       ).annotate({ identifier: "ListAdvertiserLandingPagesRequest" });
     case 1:
-      return S.Array(__S(5602, __c175, 2));
+      return S.Array(__S(5634, __c176, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
-          kind: S.optional(S.String),
           landingPages: S.optional(__S(449, __c14, 1)),
+          kind: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdvertiserLandingPagesListResponse" });
   }
@@ -12718,19 +13221,20 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          onlyParent: S.optional(S.Boolean.pipe(T.Query())),
-          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          floodlightConfigurationIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          searchString: S.optional(S.String.pipe(T.Query())),
-          includeAdvertisersWithoutGroupsOnly: S.optional(S.Boolean.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          sortOrder: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          subaccountId: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          advertiserGroupIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          profileId: S.String.pipe(T.Label()),
+          searchString: S.optional(S.String.pipe(T.Query())),
+          subaccountId: S.optional(S.String.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
+          floodlightConfigurationIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          onlyParent: S.optional(S.Boolean.pipe(T.Query())),
+          advertiserGroupIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          includeAdvertisersWithoutGroupsOnly: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12740,13 +13244,13 @@ function __c15(j: number): any {
         ),
       ).annotate({ identifier: "ListAdvertisersRequest" });
     case 1:
-      return S.Array(__S(5665, __c177, 1));
+      return S.Array(__S(5697, __c178, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          advertisers: S.optional(__S(481, __c15, 1)),
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
+          advertisers: S.optional(__S(481, __c15, 1)),
         }),
       ).annotate({ identifier: "AdvertisersListResponse" });
   }
@@ -12756,6 +13260,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           billingProfileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -12771,8 +13276,8 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           billingAssignments: S.optional(__S(513, __c16, 1)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "BillingAssignmentsListResponse" });
   }
@@ -12782,17 +13287,18 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           subaccountIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          onlySuggestion: S.optional(S.Boolean.pipe(T.Query())),
-          status: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
-          currency_code: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(S.String.pipe(T.Query())),
           ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          currency_code: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          onlySuggestion: S.optional(S.Boolean.pipe(T.Query())),
+          profileId: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12802,12 +13308,12 @@ function __c17(j: number): any {
         ),
       ).annotate({ identifier: "ListBillingProfilesRequest" });
     case 1:
-      return S.Array(__S(5728, __c179, 0));
+      return S.Array(__S(5760, __c180, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           billingProfiles: S.optional(__S(545, __c17, 1)),
+          kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "BillingProfilesListResponse" });
@@ -12818,6 +13324,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           billingProfileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -12831,9 +13338,9 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          lowValue: S.optional(S.String),
           highValue: S.optional(S.String),
           rateInMicros: S.optional(S.String),
+          lowValue: S.optional(S.String),
         }),
       ).annotate({ identifier: "BillingRateTieredRate" });
     case 2:
@@ -12841,14 +13348,14 @@ function __c18(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          unitOfMeasure: S.optional(S.String),
-          endDate: S.optional(S.String),
-          name: S.optional(S.String),
-          rateInMicros: S.optional(S.String),
-          id: S.optional(S.String),
-          tieredRates: S.optional(__S(578, __c18, 2)),
           currencyCode: S.optional(S.String),
+          endDate: S.optional(S.String),
+          type: S.optional(S.String),
+          rateInMicros: S.optional(S.String),
+          unitOfMeasure: S.optional(S.String),
+          tieredRates: S.optional(__S(578, __c18, 2)),
+          name: S.optional(S.String),
+          id: S.optional(S.String),
           startDate: S.optional(S.String),
         }),
       ).annotate({ identifier: "BillingRate" });
@@ -12858,8 +13365,8 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           billingRates: S.optional(__S(580, __c18, 4)),
-          nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "BillingRatesListResponse" });
   }
@@ -12869,6 +13376,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -12892,11 +13400,12 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           campaignId: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
-          sortOrder: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
+          profileId: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12910,9 +13419,9 @@ function __c20(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          campaignCreativeAssociations: S.optional(__S(641, __c20, 1)),
-          nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
+          campaignCreativeAssociations: S.optional(__S(641, __c20, 1)),
         }),
       ).annotate({ identifier: "CampaignCreativeAssociationsListResponse" });
   }
@@ -12922,20 +13431,21 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          atLeastOneOptimizationActivity: S.optional(S.Boolean.pipe(T.Query())),
-          searchString: S.optional(S.String.pipe(T.Query())),
-          archived: S.optional(S.Boolean.pipe(T.Query())),
-          advertiserIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          subaccountId: S.optional(S.String.pipe(T.Query())),
-          sortOrder: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          sortField: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           excludedIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          overriddenEventTagId: S.optional(S.String.pipe(T.Query())),
-          advertiserGroupIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          subaccountId: S.optional(S.String.pipe(T.Query())),
+          searchString: S.optional(S.String.pipe(T.Query())),
+          advertiserIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          archived: S.optional(S.Boolean.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
+          advertiserGroupIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
+          sortField: S.optional(S.String.pipe(T.Query())),
+          overriddenEventTagId: S.optional(S.String.pipe(T.Query())),
+          atLeastOneOptimizationActivity: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12945,13 +13455,13 @@ function __c21(j: number): any {
         ),
       ).annotate({ identifier: "ListCampaignsRequest" });
     case 1:
-      return S.Array(__S(5802, __c181, 10));
+      return S.Array(__S(5834, __c182, 10));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          campaigns: S.optional(__S(673, __c21, 1)),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
+          campaigns: S.optional(__S(673, __c21, 1)),
         }),
       ).annotate({ identifier: "CampaignsListResponse" });
   }
@@ -12961,8 +13471,9 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -12978,17 +13489,18 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
-          objectType: S.optional(S.String.pipe(T.Query())),
-          maxChangeTime: S.optional(S.String.pipe(T.Query())),
-          minChangeTime: S.optional(S.String.pipe(T.Query())),
-          searchString: S.optional(S.String.pipe(T.Query())),
-          objectIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          action: S.optional(S.String.pipe(T.Query())),
+          searchString: S.optional(S.String.pipe(T.Query())),
+          objectType: S.optional(S.String.pipe(T.Query())),
+          maxChangeTime: S.optional(S.String.pipe(T.Query())),
           userProfileIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          objectIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          action: S.optional(S.String.pipe(T.Query())),
+          minChangeTime: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12998,13 +13510,13 @@ function __c23(j: number): any {
         ),
       ).annotate({ identifier: "ListChangeLogsRequest" });
     case 1:
-      return S.Array(__S(5856, __c183, 0));
+      return S.Array(__S(5888, __c184, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          changeLogs: S.optional(__S(737, __c23, 1)),
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
-          changeLogs: S.optional(__S(737, __c23, 1)),
         }),
       ).annotate({ identifier: "ChangeLogsListResponse" });
   }
@@ -13014,10 +13526,11 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           namePrefix: S.optional(S.String.pipe(T.Query())),
+          dartIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
           regionDartIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
-          dartIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
           countryDartIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -13030,8 +13543,8 @@ function __c24(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           cities: S.optional(__S(5089, __c159, 1)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "CitiesListResponse" });
   }
@@ -13041,6 +13554,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13053,8 +13567,8 @@ function __c25(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           connectionTypes: S.optional(__S(5120, __c160, 0)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConnectionTypesListResponse" });
   }
@@ -13064,13 +13578,14 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          sortField: S.optional(S.String.pipe(T.Query())),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          searchString: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          sortOrder: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          sortField: S.optional(S.String.pipe(T.Query())),
-          searchString: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13080,13 +13595,13 @@ function __c26(j: number): any {
         ),
       ).annotate({ identifier: "ListContentCategoriesRequest" });
     case 1:
-      return S.Array(__S(5952, __c186, 0));
+      return S.Array(__S(5984, __c187, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          contentCategories: S.optional(__S(833, __c26, 1)),
           nextPageToken: S.optional(S.String),
+          contentCategories: S.optional(__S(833, __c26, 1)),
         }),
       ).annotate({ identifier: "ContentCategoriesListResponse" });
   }
@@ -13096,6 +13611,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13108,8 +13624,8 @@ function __c27(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           countries: S.optional(__S(5152, __c161, 0)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "CountriesListResponse" });
   }
@@ -13119,14 +13635,15 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          sortField: S.optional(S.String.pipe(T.Query())),
-          searchString: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          advertiserIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          sortOrder: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          profileId: S.String.pipe(T.Label()),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          searchString: S.optional(S.String.pipe(T.Query())),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
+          sortField: S.optional(S.String.pipe(T.Query())),
+          advertiserIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13136,13 +13653,13 @@ function __c28(j: number): any {
         ),
       ).annotate({ identifier: "ListCreativeFieldsRequest" });
     case 1:
-      return S.Array(__S(6048, __c189, 0));
+      return S.Array(__S(6080, __c190, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          nextPageToken: S.optional(S.String),
           creativeFields: S.optional(__S(897, __c28, 1)),
+          nextPageToken: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreativeFieldsListResponse" });
   }
@@ -13152,14 +13669,15 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
-          creativeFieldId: S.String.pipe(T.Label()),
+          sortField: S.optional(S.String.pipe(T.Query())),
+          searchString: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
-          searchString: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          sortField: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
+          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          creativeFieldId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13169,13 +13687,13 @@ function __c29(j: number): any {
         ),
       ).annotate({ identifier: "ListCreativeFieldValuesRequest" });
     case 1:
-      return S.Array(__S(6112, __c191, 0));
+      return S.Array(__S(6144, __c192, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           creativeFieldValues: S.optional(__S(929, __c29, 1)),
-          kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreativeFieldValuesListResponse" });
   }
@@ -13185,15 +13703,16 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          sortOrder: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
+          groupNumber: S.optional(S.Number.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          sortField: S.optional(S.String.pipe(T.Query())),
+          advertiserIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           searchString: S.optional(S.String.pipe(T.Query())),
-          groupNumber: S.optional(S.Number.pipe(T.Query())),
-          advertiserIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          sortField: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13203,13 +13722,13 @@ function __c30(j: number): any {
         ),
       ).annotate({ identifier: "ListCreativeGroupsRequest" });
     case 1:
-      return S.Array(__S(6176, __c193, 0));
+      return S.Array(__S(6208, __c194, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           creativeGroups: S.optional(__S(961, __c30, 1)),
-          nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreativeGroupsListResponse" });
   }
@@ -13219,23 +13738,24 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          creativeFieldIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
+          archived: S.optional(S.Boolean.pipe(T.Query())),
+          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          sortField: S.optional(S.String.pipe(T.Query())),
+          types: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          searchString: S.optional(S.String.pipe(T.Query())),
+          profileId: S.String.pipe(T.Label()),
           sizeIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
           renderingIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          types: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
-          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          campaignId: S.optional(S.String.pipe(T.Query())),
-          studioCreativeId: S.optional(S.String.pipe(T.Query())),
-          searchString: S.optional(S.String.pipe(T.Query())),
-          active: S.optional(S.Boolean.pipe(T.Query())),
-          archived: S.optional(S.Boolean.pipe(T.Query())),
-          companionCreativeIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.optional(S.String.pipe(T.Query())),
+          campaignId: S.optional(S.String.pipe(T.Query())),
+          companionCreativeIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          active: S.optional(S.Boolean.pipe(T.Query())),
+          studioCreativeId: S.optional(S.String.pipe(T.Query())),
+          creativeFieldIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
-          sortField: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13249,9 +13769,9 @@ function __c31(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          creatives: S.optional(__S(993, __c31, 1)),
-          nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
+          creatives: S.optional(__S(993, __c31, 1)),
         }),
       ).annotate({ identifier: "CreativesListResponse" });
   }
@@ -13261,18 +13781,19 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          acceptsPublisherPaidPlacements: S.optional(S.Boolean.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          dfpNetworkCode: S.optional(S.String.pipe(T.Query())),
-          sortOrder: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          acceptsInterstitialPlacements: S.optional(S.Boolean.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          acceptsInStreamVideoPlacements: S.optional(S.Boolean.pipe(T.Query())),
-          searchString: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
           active: S.optional(S.Boolean.pipe(T.Query())),
+          acceptsInStreamVideoPlacements: S.optional(S.Boolean.pipe(T.Query())),
+          dfpNetworkCode: S.optional(S.String.pipe(T.Query())),
+          searchString: S.optional(S.String.pipe(T.Query())),
+          acceptsInterstitialPlacements: S.optional(S.Boolean.pipe(T.Query())),
+          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          acceptsPublisherPaidPlacements: S.optional(S.Boolean.pipe(T.Query())),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          profileId: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13286,8 +13807,8 @@ function __c32(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          directorySites: S.optional(__S(1025, __c32, 1)),
           kind: S.optional(S.String),
+          directorySites: S.optional(__S(1025, __c32, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "DirectorySitesListResponse" });
@@ -13298,8 +13819,9 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -13315,11 +13837,12 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          advertiserId: S.optional(S.String.pipe(T.Query())),
-          objectType: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           objectId: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           names: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          advertiserId: S.optional(S.String.pipe(T.Query())),
+          objectType: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13344,17 +13867,18 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sortField: S.optional(S.String.pipe(T.Query())),
-          definitionsOnly: S.optional(S.Boolean.pipe(T.Query())),
-          advertiserId: S.optional(S.String.pipe(T.Query())),
-          campaignId: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          adId: S.optional(S.String.pipe(T.Query())),
-          eventTagTypes: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
-          enabled: S.optional(S.Boolean.pipe(T.Query())),
+          adId: S.optional(S.String.pipe(T.Query())),
+          campaignId: S.optional(S.String.pipe(T.Query())),
+          eventTagTypes: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
+          profileId: S.String.pipe(T.Label()),
           searchString: S.optional(S.String.pipe(T.Query())),
+          enabled: S.optional(S.Boolean.pipe(T.Query())),
+          advertiserId: S.optional(S.String.pipe(T.Query())),
+          sortField: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          definitionsOnly: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13368,8 +13892,8 @@ function __c35(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          eventTags: S.optional(__S(1121, __c35, 1)),
           kind: S.optional(S.String),
+          eventTags: S.optional(__S(1121, __c35, 1)),
         }),
       ).annotate({ identifier: "EventTagsListResponse" });
   }
@@ -13379,12 +13903,13 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          scope: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          sortOrder: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
+          scope: S.optional(S.String.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13402,10 +13927,10 @@ function __c37(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1184, __c37, 0),
-          etag: S.optional(S.String),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
+          items: __S(1184, __c37, 0),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "FileList" });
   }
@@ -13415,19 +13940,20 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          floodlightActivityGroupIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          floodlightConfigurationId: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          floodlightActivityGroupName: S.optional(S.String.pipe(T.Query())),
-          advertiserId: S.optional(S.String.pipe(T.Query())),
-          searchString: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           floodlightActivityGroupType: S.optional(S.String.pipe(T.Query())),
+          floodlightConfigurationId: S.optional(S.String.pipe(T.Query())),
+          profileId: S.String.pipe(T.Label()),
+          advertiserId: S.optional(S.String.pipe(T.Query())),
+          floodlightActivityGroupIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
           floodlightActivityGroupTagString: S.optional(S.String.pipe(T.Query())),
-          sortOrder: S.optional(S.String.pipe(T.Query())),
+          floodlightActivityGroupName: S.optional(S.String.pipe(T.Query())),
+          searchString: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
           tagString: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -13442,8 +13968,8 @@ function __c38(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           floodlightActivities: S.optional(__S(1217, __c38, 1)),
+          kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "FloodlightActivitiesListResponse" });
@@ -13454,15 +13980,16 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sortOrder: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          advertiserId: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          searchString: S.optional(S.String.pipe(T.Query())),
-          type: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           floodlightConfigurationId: S.optional(S.String.pipe(T.Query())),
+          searchString: S.optional(S.String.pipe(T.Query())),
+          advertiserId: S.optional(S.String.pipe(T.Query())),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
+          type: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -13477,9 +14004,9 @@ function __c39(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          floodlightActivityGroups: S.optional(__S(1249, __c39, 1)),
-          kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
+          kind: S.optional(S.String),
+          floodlightActivityGroups: S.optional(__S(1249, __c39, 1)),
         }),
       ).annotate({ identifier: "FloodlightActivityGroupsListResponse" });
   }
@@ -13489,8 +14016,9 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
+          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13515,6 +14043,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13538,6 +14067,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13550,8 +14080,8 @@ function __c42(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           metros: S.optional(__S(5217, __c163, 1)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "MetrosListResponse" });
   }
@@ -13561,12 +14091,13 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          searchString: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           directories: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
           ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          searchString: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13576,12 +14107,12 @@ function __c43(j: number): any {
         ),
       ).annotate({ identifier: "ListMobileAppsRequest" });
     case 1:
-      return S.Array(__S(5568, __c174, 0));
+      return S.Array(__S(5600, __c175, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
+          kind: S.optional(S.String),
           mobileApps: S.optional(__S(1377, __c43, 1)),
         }),
       ).annotate({ identifier: "MobileAppsListResponse" });
@@ -13592,6 +14123,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13615,8 +14147,9 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -13632,6 +14165,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13655,6 +14189,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13667,8 +14202,8 @@ function __c47(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           operatingSystemVersions: S.optional(__S(5312, __c166, 0)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "OperatingSystemVersionsListResponse" });
   }
@@ -13678,26 +14213,27 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          minStartDate: S.optional(S.String.pipe(T.Query())),
-          minEndDate: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          placementStrategyIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          advertiserIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          sortOrder: S.optional(S.String.pipe(T.Query())),
-          maxStartDate: S.optional(S.String.pipe(T.Query())),
-          sortField: S.optional(S.String.pipe(T.Query())),
-          maxEndDate: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          directorySiteIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          contentCategoryIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          campaignIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          placementGroupType: S.optional(S.String.pipe(T.Query())),
-          searchString: S.optional(S.String.pipe(T.Query())),
-          siteIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          pricingTypes: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           activeStatus: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
+          siteIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          advertiserIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          maxStartDate: S.optional(S.String.pipe(T.Query())),
+          pricingTypes: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          campaignIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
+          directorySiteIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          minStartDate: S.optional(S.String.pipe(T.Query())),
+          placementGroupType: S.optional(S.String.pipe(T.Query())),
+          maxEndDate: S.optional(S.String.pipe(T.Query())),
+          searchString: S.optional(S.String.pipe(T.Query())),
+          sortField: S.optional(S.String.pipe(T.Query())),
+          placementStrategyIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          minEndDate: S.optional(S.String.pipe(T.Query())),
+          profileId: S.String.pipe(T.Label()),
+          contentCategoryIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13711,9 +14247,9 @@ function __c48(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          placementGroups: S.optional(__S(1537, __c48, 1)),
           nextPageToken: S.optional(S.String),
+          placementGroups: S.optional(__S(1537, __c48, 1)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlacementGroupsListResponse" });
   }
@@ -13723,29 +14259,30 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          profileId: S.String.pipe(T.Label()),
-          maxStartDate: S.optional(S.String.pipe(T.Query())),
-          sortField: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          sortOrder: S.optional(S.String.pipe(T.Query())),
-          groupIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          compatibilities: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           placementStrategyIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          minStartDate: S.optional(S.String.pipe(T.Query())),
-          paymentSource: S.optional(S.String.pipe(T.Query())),
-          pricingTypes: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
-          activeStatus: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
-          minEndDate: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          directorySiteIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          contentCategoryIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          searchString: S.optional(S.String.pipe(T.Query())),
           advertiserIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          campaignIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          maxEndDate: S.optional(S.String.pipe(T.Query())),
-          siteIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          directorySiteIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          searchString: S.optional(S.String.pipe(T.Query())),
+          sortField: S.optional(S.String.pipe(T.Query())),
+          groupIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
           sizeIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          profileId: S.String.pipe(T.Label()),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          maxEndDate: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          siteIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          activeStatus: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
+          paymentSource: S.optional(S.String.pipe(T.Query())),
+          minEndDate: S.optional(S.String.pipe(T.Query())),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
+          minStartDate: S.optional(S.String.pipe(T.Query())),
+          contentCategoryIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          compatibilities: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
+          maxStartDate: S.optional(S.String.pipe(T.Query())),
+          campaignIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          pricingTypes: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13755,13 +14292,13 @@ function __c49(j: number): any {
         ),
       ).annotate({ identifier: "ListPlacementsRequest" });
     case 1:
-      return S.Array(__S(7336, __c229, 8));
+      return S.Array(__S(7337, __c229, 9));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
-          placements: S.optional(__S(1569, __c49, 1)),
           kind: S.optional(S.String),
+          placements: S.optional(__S(1569, __c49, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlacementsListResponse" });
   }
@@ -13771,13 +14308,14 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          profileId: S.String.pipe(T.Label()),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          sortOrder: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13803,6 +14341,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13815,8 +14354,8 @@ function __c51(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          platformTypes: S.optional(__S(5344, __c167, 0)),
           kind: S.optional(S.String),
-          platformTypes: S.optional(__S(5024, __c157, 0)),
         }),
       ).annotate({ identifier: "PlatformTypesListResponse" });
   }
@@ -13826,6 +14365,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13838,8 +14378,8 @@ function __c52(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          postalCodes: S.optional(__S(5344, __c167, 0)),
           kind: S.optional(S.String),
+          postalCodes: S.optional(__S(5376, __c168, 0)),
         }),
       ).annotate({ identifier: "PostalCodesListResponse" });
   }
@@ -13849,6 +14389,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13861,7 +14402,7 @@ function __c53(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          regions: S.optional(__S(5377, __c168, 1)),
+          regions: S.optional(__S(5409, __c169, 1)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "RegionsListResponse" });
@@ -13872,15 +14413,16 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String.pipe(T.Query())),
-          floodlightActivityId: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
+          advertiserId: S.String.pipe(T.Query()),
+          sortField: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          profileId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          floodlightActivityId: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
           active: S.optional(S.Boolean.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          sortField: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          advertiserId: S.String.pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13906,12 +14448,13 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          profileId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          sortOrder: S.optional(S.String.pipe(T.Query())),
-          scope: S.optional(S.String.pipe(T.Query())),
+          profileId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
+          scope: S.optional(S.String.pipe(T.Query())),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13925,9 +14468,9 @@ function __c55(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
           items: __S(1761, __c55, 1),
+          nextPageToken: S.optional(S.String),
           etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReportList" });
@@ -13938,6 +14481,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           reportId: S.String.pipe(T.Label()),
         }).pipe(
@@ -13955,12 +14499,13 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sortField: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
+          reportId: S.String.pipe(T.Label()),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          reportId: S.String.pipe(T.Label()),
-          sortOrder: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
+          sortField: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13976,22 +14521,23 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          acceptsPublisherPaidPlacements: S.optional(S.Boolean.pipe(T.Query())),
+          acceptsInterstitialPlacements: S.optional(S.Boolean.pipe(T.Query())),
+          unmappedSite: S.optional(S.Boolean.pipe(T.Query())),
+          approved: S.optional(S.Boolean.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          sortField: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
-          sortOrder: S.optional(S.String.pipe(T.Query())),
-          campaignIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          approved: S.optional(S.Boolean.pipe(T.Query())),
-          acceptsInterstitialPlacements: S.optional(S.Boolean.pipe(T.Query())),
-          directorySiteIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          acceptsPublisherPaidPlacements: S.optional(S.Boolean.pipe(T.Query())),
           adWordsSite: S.optional(S.Boolean.pipe(T.Query())),
           subaccountId: S.optional(S.String.pipe(T.Query())),
-          unmappedSite: S.optional(S.Boolean.pipe(T.Query())),
           ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
           acceptsInStreamVideoPlacements: S.optional(S.Boolean.pipe(T.Query())),
+          directorySiteIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          sortField: S.optional(S.String.pipe(T.Query())),
+          profileId: S.String.pipe(T.Label()),
+          campaignIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14001,7 +14547,7 @@ function __c58(j: number): any {
         ),
       ).annotate({ identifier: "ListSitesRequest" });
     case 1:
-      return S.Array(__S(7814, __c244, 6));
+      return S.Array(__S(7815, __c244, 7));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -14017,10 +14563,11 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          width: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
+          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
           height: S.optional(S.Number.pipe(T.Query())),
+          width: S.optional(S.Number.pipe(T.Query())),
           iabStandard: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -14034,7 +14581,7 @@ function __c59(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          sizes: S.optional(__S(6240, __c195, 0)),
+          sizes: S.optional(__S(6272, __c196, 0)),
         }),
       ).annotate({ identifier: "SizesListResponse" });
   }
@@ -14044,13 +14591,14 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          sortOrder: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          profileId: S.String.pipe(T.Label()),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14076,13 +14624,14 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sortField: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          sortField: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.String.pipe(T.Query()),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           active: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -14097,8 +14646,8 @@ function __c61(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           targetableRemarketingLists: S.optional(__S(1953, __c61, 1)),
+          kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "TargetableRemarketingListsListResponse" });
@@ -14109,14 +14658,15 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sortOrder: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
           advertiserId: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          profileId: S.String.pipe(T.Label()),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14130,9 +14680,9 @@ function __c62(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
-          targetingTemplates: S.optional(__S(1985, __c62, 1)),
           kind: S.optional(S.String),
+          targetingTemplates: S.optional(__S(1985, __c62, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "TargetingTemplatesListResponse" });
   }
@@ -14142,11 +14692,12 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accountId: S.optional(S.String.pipe(T.Query())),
-          tvDataProvider: S.optional(S.String.pipe(T.Query())),
-          countryDartId: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
+          tvDataProvider: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(S.String.pipe(T.Query())),
+          countryDartId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14159,14 +14710,14 @@ function __c63(j: number): any {
       return S.suspend(() =>
         S.Struct({
           grp: S.optional(S.String),
-          endDate: S.optional(S.String),
+          name: S.optional(S.String),
           type: S.optional(S.String),
           startDate: S.optional(S.String),
-          id: S.optional(S.String),
-          impressions: S.optional(S.String),
           kind: S.optional(S.String),
+          impressions: S.optional(S.String),
+          endDate: S.optional(S.String),
+          id: S.optional(S.String),
           spend: S.optional(S.Number),
-          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "TvCampaignSummary" });
     case 2:
@@ -14184,7 +14735,9 @@ function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "userprofiles",
@@ -14209,6 +14762,7 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14234,6 +14788,7 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
         }).pipe(
@@ -14247,8 +14802,8 @@ function __c66(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           userRolePermissions: S.optional(__S(8448, __c264, 0)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserRolePermissionsListResponse" });
   }
@@ -14258,6 +14813,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -14275,15 +14831,16 @@ function __c68(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          profileId: S.String.pipe(T.Label()),
           subaccountId: S.optional(S.String.pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
           accountUserRoleOnly: S.optional(S.Boolean.pipe(T.Query())),
+          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14298,8 +14855,8 @@ function __c68(j: number): any {
       return S.suspend(() =>
         S.Struct({
           userRoles: S.optional(__S(2177, __c68, 1)),
-          nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserRolesListResponse" });
   }
@@ -14309,6 +14866,7 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14323,8 +14881,8 @@ function __c69(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          videoFormats: S.optional(__S(2209, __c69, 1)),
           kind: S.optional(S.String),
+          videoFormats: S.optional(__S(2209, __c69, 1)),
         }),
       ).annotate({ identifier: "VideoFormatsListResponse" });
   }
@@ -14336,6 +14894,7 @@ function __c70(j: number): any {
         S.Extend(
           __S(4513, __c141, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
             id: S.String.pipe(T.Query()),
           }),
@@ -14356,8 +14915,9 @@ function __c71(j: number): any {
         S.Extend(
           __S(4609, __c144, 1),
           S.Struct({
-            id: S.String.pipe(T.Query()),
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
+            id: S.String.pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -14374,10 +14934,11 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5454, __c170, 14),
+          __S(5486, __c171, 14),
           S.Struct({
-            id: S.String.pipe(T.Query()),
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
+            id: S.String.pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -14394,10 +14955,11 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5504, __c172, 0),
+          __S(5536, __c173, 0),
           S.Struct({
-            profileId: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Query()),
+            profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -14414,10 +14976,11 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5602, __c175, 2),
+          __S(5634, __c176, 2),
           S.Struct({
-            id: S.String.pipe(T.Query()),
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
+            id: S.String.pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -14434,10 +14997,11 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5665, __c177, 1),
+          __S(5697, __c178, 1),
           S.Struct({
-            id: S.String.pipe(T.Query()),
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
+            id: S.String.pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -14454,10 +15018,11 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5802, __c181, 10),
+          __S(5834, __c182, 10),
           S.Struct({
-            id: S.String.pipe(T.Query()),
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
+            id: S.String.pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -14474,10 +15039,11 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5952, __c186, 0),
+          __S(5984, __c187, 0),
           S.Struct({
-            profileId: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Query()),
+            profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -14494,6 +15060,7 @@ function __c78(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dynamicProfileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14516,8 +15083,9 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6048, __c189, 0),
+          __S(6080, __c190, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
             id: S.String.pipe(T.Query()),
           }),
@@ -14536,11 +15104,12 @@ function __c80(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6112, __c191, 0),
+          __S(6144, __c192, 0),
           S.Struct({
-            id: S.String.pipe(T.Query()),
-            creativeFieldId: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
+            creativeFieldId: S.String.pipe(T.Label()),
+            id: S.String.pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -14557,10 +15126,11 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6176, __c193, 0),
+          __S(6208, __c194, 0),
           S.Struct({
-            id: S.String.pipe(T.Query()),
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
+            id: S.String.pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -14579,8 +15149,9 @@ function __c82(j: number): any {
         S.Extend(
           __S(6378, __c199, 10),
           S.Struct({
-            id: S.String.pipe(T.Query()),
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
+            id: S.String.pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -14599,6 +15170,7 @@ function __c83(j: number): any {
         S.Extend(
           __S(6624, __c207, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Query()),
             profileId: S.String.pipe(T.Label()),
           }),
@@ -14619,6 +15191,7 @@ function __c84(j: number): any {
         S.Extend(
           __S(6788, __c212, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Query()),
             profileId: S.String.pipe(T.Label()),
           }),
@@ -14639,6 +15212,7 @@ function __c85(j: number): any {
         S.Extend(
           __S(6848, __c214, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
             id: S.String.pipe(T.Query()),
           }),
@@ -14659,6 +15233,7 @@ function __c86(j: number): any {
         S.Extend(
           __S(6920, __c216, 8),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
             id: S.String.pipe(T.Query()),
           }),
@@ -14679,6 +15254,7 @@ function __c87(j: number): any {
         S.Extend(
           __S(7232, __c226, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Query()),
             profileId: S.String.pipe(T.Label()),
           }),
@@ -14697,10 +15273,11 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7336, __c229, 8),
+          __S(7337, __c229, 9),
           S.Struct({
-            id: S.String.pipe(T.Query()),
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
+            id: S.String.pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -14717,8 +15294,9 @@ function __c89(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          profileId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           floodlightActivityId: S.optional(S.String.pipe(T.Query())),
+          profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -14730,9 +15308,9 @@ function __c89(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          floodlightActivityTag: S.optional(S.String),
           globalSiteTagGlobalSnippet: S.optional(S.String),
           kind: S.optional(S.String),
-          floodlightActivityTag: S.optional(S.String),
         }),
       ).annotate({ identifier: "FloodlightActivitiesGenerateTagResponse" });
   }
@@ -14744,6 +15322,7 @@ function __c90(j: number): any {
         S.Extend(
           __S(7392, __c231, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Query()),
             profileId: S.String.pipe(T.Label()),
           }),
@@ -14764,8 +15343,9 @@ function __c91(j: number): any {
         S.Extend(
           __S(7525, __c235, 5),
           S.Struct({
-            profileId: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Query()),
+            profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -14784,6 +15364,7 @@ function __c92(j: number): any {
         S.Extend(
           __S(7584, __c237, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
             id: S.String.pipe(T.Query()),
           }),
@@ -14802,10 +15383,11 @@ function __c93(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7814, __c244, 6),
+          __S(7815, __c244, 7),
           S.Struct({
-            id: S.String.pipe(T.Query()),
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
+            id: S.String.pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -14824,6 +15406,7 @@ function __c94(j: number): any {
         S.Extend(
           __S(7968, __c249, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Query()),
             profileId: S.String.pipe(T.Label()),
           }),
@@ -14844,6 +15427,7 @@ function __c95(j: number): any {
         S.Extend(
           __S(8096, __c253, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Query()),
             profileId: S.String.pipe(T.Label()),
           }),
@@ -14864,8 +15448,9 @@ function __c96(j: number): any {
         S.Extend(
           __S(8480, __c265, 0),
           S.Struct({
-            profileId: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Query()),
+            profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -14882,6 +15467,7 @@ function __c97(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dynamicProfileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14898,6 +15484,7 @@ function __c98(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           studioCreativeId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -14914,9 +15501,9 @@ function __c99(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
           dimensionName: S.optional(S.String),
           kind: S.optional(S.String),
+          value: S.optional(S.String),
         }),
       ).annotate({ identifier: "DimensionFilter" });
     case 1:
@@ -14924,11 +15511,11 @@ function __c99(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          startDate: S.optional(S.String),
-          filters: S.optional(__S(3169, __c99, 1)),
           kind: S.optional(S.String),
-          endDate: S.optional(S.String),
+          filters: S.optional(__S(3169, __c99, 1)),
+          startDate: S.optional(S.String),
           dimensionName: S.optional(S.String),
+          endDate: S.optional(S.String),
         }),
       ).annotate({ identifier: "DimensionValueRequest" });
     case 3:
@@ -14936,9 +15523,10 @@ function __c99(j: number): any {
         S.Extend(
           __S(3170, __c99, 2),
           S.Struct({
-            maxResults: S.optional(S.Number.pipe(T.Query())),
-            pageToken: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
+            pageToken: S.optional(S.String.pipe(T.Query())),
+            maxResults: S.optional(S.Number.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -14951,10 +15539,10 @@ function __c99(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
-          etag: S.optional(S.String),
           items: __S(7648, __c239, 0),
+          nextPageToken: S.optional(S.String),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "DimensionValueList" });
   }
@@ -14964,13 +15552,14 @@ function __c100(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          placementIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
-          "tagProperties.dcDbmMacroIncluded": S.optional(S.Boolean.pipe(T.Query())),
-          campaignId: S.optional(S.String.pipe(T.Query())),
-          "tagProperties.tcfGdprMacrosIncluded": S.optional(S.Boolean.pipe(T.Query())),
-          tagFormats: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
-          "tagProperties.gppMacrosIncluded": S.optional(S.Boolean.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
+          "tagProperties.gppMacrosIncluded": S.optional(S.Boolean.pipe(T.Query())),
+          "tagProperties.tcfGdprMacrosIncluded": S.optional(S.Boolean.pipe(T.Query())),
+          "tagProperties.dcDbmMacroIncluded": S.optional(S.Boolean.pipe(T.Query())),
+          placementIds: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
+          tagFormats: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
+          campaignId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -14982,10 +15571,10 @@ function __c100(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          creativeId: S.optional(S.String),
           adId: S.optional(S.String),
           clickTag: S.optional(S.String),
           impressionTag: S.optional(S.String),
-          creativeId: S.optional(S.String),
           format: S.optional(S.String),
         }),
       ).annotate({ identifier: "TagData" });
@@ -15029,13 +15618,13 @@ function __c102(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          metricNames: S.optional(__S(7104, __c222, 0)),
-          dimensionNames: S.optional(__S(7104, __c222, 0)),
-          sortBys: S.optional(__S(3265, __c102, 1)),
-          pageToken: S.optional(S.String),
           dimensionFilters: S.optional(__S(7648, __c239, 0)),
-          dateRange: S.optional(__S(6688, __c209, 0)),
+          dimensionNames: S.optional(__S(7104, __c222, 0)),
           maxResults: S.optional(S.Number),
+          metricNames: S.optional(__S(7104, __c222, 0)),
+          dateRange: S.optional(__S(6688, __c209, 0)),
+          pageToken: S.optional(S.String),
+          sortBys: S.optional(__S(3265, __c102, 1)),
         }),
       ).annotate({ identifier: "ReportDataQueryRequest" });
     case 3:
@@ -15043,6 +15632,7 @@ function __c102(j: number): any {
         S.Extend(
           __S(3266, __c102, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15056,20 +15646,27 @@ function __c102(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(7104, __c222, 0)),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ReportDataRow" });
+      ).annotate({ identifier: "ColumnHeader" });
     case 5:
       return S.Array(__S(3268, __c102, 4));
     case 6:
-      return S.Array(__S(6304, __c197, 0));
-    case 7:
       return S.suspend(() =>
         S.Struct({
-          rows: S.optional(__S(3269, __c102, 5)),
-          totalRow: S.optional(__S(3268, __c102, 4)),
-          columnHeaders: S.optional(__S(3270, __c102, 6)),
+          values: S.optional(__S(7104, __c222, 0)),
+        }),
+      ).annotate({ identifier: "ReportDataRow" });
+    case 7:
+      return S.Array(__S(3270, __c102, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          columnHeaders: S.optional(__S(3269, __c102, 5)),
           nextPageToken: S.optional(S.String),
+          totalRow: S.optional(__S(3270, __c102, 6)),
+          rows: S.optional(__S(3271, __c102, 7)),
         }),
       ).annotate({ identifier: "ReportDataResponse" });
   }
@@ -15081,6 +15678,7 @@ function __c103(j: number): any {
         S.Extend(
           __S(7695, __c240, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15097,7 +15695,7 @@ function __c103(j: number): any {
           name: S.optional(S.String),
           kind: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Dimension" });
+      ).annotate({ identifier: "Metric" });
     case 2:
       return S.Array(__S(3297, __c103, 1));
     case 3:
@@ -15106,78 +15704,78 @@ function __c103(j: number): any {
           kind: S.optional(S.String),
           name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Metric" });
+      ).annotate({ identifier: "Dimension" });
     case 4:
       return S.Array(__S(3299, __c103, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          dimensions: S.optional(__S(3298, __c103, 2)),
-          dimensionFilters: S.optional(__S(3298, __c103, 2)),
+          pivotedActivityMetrics: S.optional(__S(3298, __c103, 2)),
           kind: S.optional(S.String),
-          metrics: S.optional(__S(3300, __c103, 4)),
+          dimensions: S.optional(__S(3300, __c103, 4)),
+          metrics: S.optional(__S(3298, __c103, 2)),
+          dimensionFilters: S.optional(__S(3300, __c103, 4)),
         }),
-      ).annotate({ identifier: "FloodlightReportCompatibleFields" });
+      ).annotate({ identifier: "ReportCompatibleFields" });
     case 6:
       return S.suspend(() =>
         S.Struct({
+          dimensions: S.optional(__S(3300, __c103, 4)),
+          dimensionFilters: S.optional(__S(3300, __c103, 4)),
           kind: S.optional(S.String),
-          pivotedActivityMetrics: S.optional(__S(3300, __c103, 4)),
-          reachByFrequencyMetrics: S.optional(__S(3300, __c103, 4)),
-          dimensions: S.optional(__S(3298, __c103, 2)),
-          dimensionFilters: S.optional(__S(3298, __c103, 2)),
-          metrics: S.optional(__S(3300, __c103, 4)),
+          metrics: S.optional(__S(3298, __c103, 2)),
         }),
-      ).annotate({ identifier: "ReachReportCompatibleFields" });
+      ).annotate({ identifier: "FloodlightReportCompatibleFields" });
     case 7:
       return S.suspend(() =>
         S.Struct({
+          metrics: S.optional(__S(3298, __c103, 2)),
           kind: S.optional(S.String),
-          perInteractionDimensions: S.optional(__S(3298, __c103, 2)),
-          metrics: S.optional(__S(3300, __c103, 4)),
-          conversionDimensions: S.optional(__S(3298, __c103, 2)),
-          customFloodlightVariables: S.optional(__S(3298, __c103, 2)),
+          customFloodlightVariables: S.optional(__S(3300, __c103, 4)),
+          perInteractionDimensions: S.optional(__S(3300, __c103, 4)),
+          conversionDimensions: S.optional(__S(3300, __c103, 4)),
         }),
       ).annotate({ identifier: "PathToConversionReportCompatibleFields" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          breakdown: S.optional(__S(3298, __c103, 2)),
-          dimensionFilters: S.optional(__S(3298, __c103, 2)),
-          overlapMetrics: S.optional(__S(3300, __c103, 4)),
+          overlapMetrics: S.optional(__S(3298, __c103, 2)),
+          breakdown: S.optional(__S(3300, __c103, 4)),
+          dimensionFilters: S.optional(__S(3300, __c103, 4)),
+          metrics: S.optional(__S(3298, __c103, 2)),
           kind: S.optional(S.String),
-          metrics: S.optional(__S(3300, __c103, 4)),
         }),
       ).annotate({ identifier: "CrossDimensionReachReportCompatibleFields" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          metrics: S.optional(__S(3300, __c103, 4)),
-          dimensions: S.optional(__S(3298, __c103, 2)),
-          dimensionFilters: S.optional(__S(3298, __c103, 2)),
+          dimensionFilters: S.optional(__S(3300, __c103, 4)),
+          dimensions: S.optional(__S(3300, __c103, 4)),
           kind: S.optional(S.String),
+          metrics: S.optional(__S(3298, __c103, 2)),
         }),
       ).annotate({ identifier: "CrossMediaReachReportCompatibleFields" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          dimensionFilters: S.optional(__S(3298, __c103, 2)),
+          dimensionFilters: S.optional(__S(3300, __c103, 4)),
+          metrics: S.optional(__S(3298, __c103, 2)),
+          pivotedActivityMetrics: S.optional(__S(3298, __c103, 2)),
           kind: S.optional(S.String),
-          pivotedActivityMetrics: S.optional(__S(3300, __c103, 4)),
-          dimensions: S.optional(__S(3298, __c103, 2)),
-          metrics: S.optional(__S(3300, __c103, 4)),
+          reachByFrequencyMetrics: S.optional(__S(3298, __c103, 2)),
+          dimensions: S.optional(__S(3300, __c103, 4)),
         }),
-      ).annotate({ identifier: "ReportCompatibleFields" });
+      ).annotate({ identifier: "ReachReportCompatibleFields" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          floodlightReportCompatibleFields: S.optional(__S(3301, __c103, 5)),
-          reachReportCompatibleFields: S.optional(__S(3302, __c103, 6)),
+          kind: S.optional(S.String),
+          reportCompatibleFields: S.optional(__S(3301, __c103, 5)),
+          floodlightReportCompatibleFields: S.optional(__S(3302, __c103, 6)),
           pathToConversionReportCompatibleFields: S.optional(__S(3303, __c103, 7)),
           crossDimensionReachReportCompatibleFields: S.optional(__S(3304, __c103, 8)),
-          kind: S.optional(S.String),
           crossMediaReachReportCompatibleFields: S.optional(__S(3305, __c103, 9)),
-          reportCompatibleFields: S.optional(__S(3306, __c103, 10)),
+          reachReportCompatibleFields: S.optional(__S(3306, __c103, 10)),
         }),
       ).annotate({ identifier: "CompatibleFields" });
   }
@@ -15187,6 +15785,7 @@ function __c104(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dynamicFeedId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -15203,9 +15802,10 @@ function __c105(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          profileId: S.String.pipe(T.Label()),
           synchronous: S.optional(S.Boolean.pipe(T.Query())),
           reportId: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -15223,6 +15823,7 @@ function __c106(j: number): any {
         S.Extend(
           __S(4513, __c141, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15242,6 +15843,7 @@ function __c107(j: number): any {
         S.Extend(
           __S(4609, __c144, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15259,8 +15861,9 @@ function __c108(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5454, __c170, 14),
+          __S(5486, __c171, 14),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15278,8 +15881,9 @@ function __c109(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5504, __c172, 0),
+          __S(5536, __c173, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15297,8 +15901,9 @@ function __c110(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5602, __c175, 2),
+          __S(5634, __c176, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15316,8 +15921,9 @@ function __c111(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5665, __c177, 1),
+          __S(5697, __c178, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15335,8 +15941,9 @@ function __c112(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          summaryAccountId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
+          summaryAccountId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -15362,8 +15969,9 @@ function __c113(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5728, __c179, 0),
+          __S(5760, __c180, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15381,8 +15989,9 @@ function __c114(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5802, __c181, 10),
+          __S(5834, __c182, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15400,8 +16009,9 @@ function __c115(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5952, __c186, 0),
+          __S(5984, __c187, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15419,8 +16029,9 @@ function __c116(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6048, __c189, 0),
+          __S(6080, __c190, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15438,8 +16049,9 @@ function __c117(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6112, __c191, 0),
+          __S(6144, __c192, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
             creativeFieldId: S.String.pipe(T.Label()),
           }),
@@ -15458,8 +16070,9 @@ function __c118(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6176, __c193, 0),
+          __S(6208, __c194, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15479,6 +16092,7 @@ function __c119(j: number): any {
         S.Extend(
           __S(6378, __c199, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15495,7 +16109,12 @@ function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(6508, __c203, 12), S.Struct({})).pipe(
+        S.Extend(
+          __S(6508, __c203, 12),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "PUT",
             uri: "studio/dynamicFeeds",
@@ -15509,7 +16128,12 @@ function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(6577, __c205, 17), S.Struct({})).pipe(
+        S.Extend(
+          __S(6577, __c205, 17),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "PUT",
             uri: "studio/dynamicProfiles",
@@ -15526,6 +16150,7 @@ function __c122(j: number): any {
         S.Extend(
           __S(6624, __c207, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15543,8 +16168,9 @@ function __c123(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -15560,9 +16186,9 @@ function __c124(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          id: S.optional(S.String),
           kind: S.optional(S.String),
+          id: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccountPermissionGroup" });
   }
@@ -15574,6 +16200,7 @@ function __c125(j: number): any {
         S.Extend(
           __S(6788, __c212, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15593,6 +16220,7 @@ function __c126(j: number): any {
         S.Extend(
           __S(6848, __c214, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15612,6 +16240,7 @@ function __c127(j: number): any {
         S.Extend(
           __S(6920, __c216, 8),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15631,6 +16260,7 @@ function __c128(j: number): any {
         S.Extend(
           __S(7232, __c226, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15648,8 +16278,9 @@ function __c129(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7336, __c229, 8),
+          __S(7337, __c229, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15669,6 +16300,7 @@ function __c130(j: number): any {
         S.Extend(
           __S(7392, __c231, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15688,6 +16320,7 @@ function __c131(j: number): any {
         S.Extend(
           __S(7525, __c235, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15707,6 +16340,7 @@ function __c132(j: number): any {
         S.Extend(
           __S(7584, __c237, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15726,6 +16360,7 @@ function __c133(j: number): any {
         S.Extend(
           __S(7695, __c240, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
             reportId: S.String.pipe(T.Label()),
           }),
@@ -15744,8 +16379,9 @@ function __c134(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7814, __c244, 6),
+          __S(7815, __c244, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15763,6 +16399,7 @@ function __c135(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -15781,10 +16418,10 @@ function __c136(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          accountProfiles: S.optional(__S(3232, __c101, 0)),
-          id: S.optional(S.String),
           permissionGroupId: S.optional(S.String),
+          accountProfiles: S.optional(__S(3232, __c101, 0)),
           kind: S.optional(S.String),
+          id: S.optional(S.String),
           level: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccountPermission" });
@@ -15797,6 +16434,7 @@ function __c137(j: number): any {
         S.Extend(
           __S(7968, __c249, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15816,6 +16454,7 @@ function __c138(j: number): any {
         S.Extend(
           __S(8096, __c253, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15835,6 +16474,7 @@ function __c139(j: number): any {
         S.Extend(
           __S(8480, __c265, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -15852,8 +16492,9 @@ function __c140(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -15869,33 +16510,33 @@ function __c141(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          exposureToConversionEnabled: S.optional(S.Boolean),
           reportGenerationTimeZoneId: S.optional(S.String),
           lookbackConfiguration: S.optional(__S(4544, __c142, 0)),
+          exposureToConversionEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ReportsConfiguration" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          currencyId: S.optional(S.String),
-          accountProfile: S.optional(S.String),
-          maximumImageSize: S.optional(S.String),
-          description: S.optional(S.String),
           nielsenOcrEnabled: S.optional(S.Boolean),
+          description: S.optional(S.String),
+          locale: S.optional(S.String),
+          reportsConfiguration: S.optional(__S(4512, __c141, 0)),
           countryId: S.optional(S.String),
           activeAdsLimitTier: S.optional(S.String),
-          accountPermissionIds: S.optional(__S(7104, __c222, 0)),
-          id: S.optional(S.String),
-          locale: S.optional(S.String),
-          shareReportsWithTwitter: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          active: S.optional(S.Boolean),
-          teaserSizeLimit: S.optional(S.String),
-          reportsConfiguration: S.optional(__S(4512, __c141, 0)),
-          activeViewOptOut: S.optional(S.Boolean),
-          kind: S.optional(S.String),
           availablePermissionIds: S.optional(__S(7104, __c222, 0)),
+          accountProfile: S.optional(S.String),
+          name: S.optional(S.String),
+          currencyId: S.optional(S.String),
+          activeViewOptOut: S.optional(S.Boolean),
+          shareReportsWithTwitter: S.optional(S.Boolean),
+          teaserSizeLimit: S.optional(S.String),
+          kind: S.optional(S.String),
+          maximumImageSize: S.optional(S.String),
+          id: S.optional(S.String),
           defaultCreativeSizeId: S.optional(S.String),
+          accountPermissionIds: S.optional(__S(7104, __c222, 0)),
+          active: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Account" });
   }
@@ -15905,8 +16546,8 @@ function __c142(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          clickDuration: S.optional(S.Number),
           postImpressionActivitiesDuration: S.optional(S.Number),
+          clickDuration: S.optional(S.Number),
         }),
       ).annotate({ identifier: "LookbackConfiguration" });
   }
@@ -15916,8 +16557,9 @@ function __c143(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -15933,30 +16575,30 @@ function __c144(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          objectIds: S.optional(__S(7104, __c222, 0)),
           status: S.optional(S.String),
+          objectIds: S.optional(__S(7104, __c222, 0)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "ObjectFilter" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          siteFilter: S.optional(__S(4608, __c144, 0)),
-          userRoleFilter: S.optional(__S(4608, __c144, 0)),
-          userRoleId: S.optional(S.String),
-          name: S.optional(S.String),
-          subaccountId: S.optional(S.String),
-          traffickerType: S.optional(S.String),
-          locale: S.optional(S.String),
-          kind: S.optional(S.String),
-          comments: S.optional(S.String),
-          advertiserFilter: S.optional(__S(4608, __c144, 0)),
-          active: S.optional(S.Boolean),
-          accountId: S.optional(S.String),
-          id: S.optional(S.String),
-          campaignFilter: S.optional(__S(4608, __c144, 0)),
-          userAccessType: S.optional(S.String),
           email: S.optional(S.String),
+          accountId: S.optional(S.String),
+          comments: S.optional(S.String),
+          active: S.optional(S.Boolean),
+          traffickerType: S.optional(S.String),
+          kind: S.optional(S.String),
+          name: S.optional(S.String),
+          advertiserFilter: S.optional(__S(4608, __c144, 0)),
+          campaignFilter: S.optional(__S(4608, __c144, 0)),
+          subaccountId: S.optional(S.String),
+          userAccessType: S.optional(S.String),
+          userRoleId: S.optional(S.String),
+          userRoleFilter: S.optional(__S(4608, __c144, 0)),
+          locale: S.optional(S.String),
+          id: S.optional(S.String),
+          siteFilter: S.optional(__S(4608, __c144, 0)),
         }),
       ).annotate({ identifier: "AccountUserProfile" });
   }
@@ -15966,6 +16608,7 @@ function __c145(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -15983,12 +16626,12 @@ function __c146(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
-          matchType: S.optional(S.String),
           dimensionName: S.optional(S.String),
-          kind: S.optional(S.String),
           id: S.optional(S.String),
+          kind: S.optional(S.String),
+          matchType: S.optional(S.String),
           value: S.optional(S.String),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "DimensionValue" });
   }
@@ -16008,26 +16651,26 @@ function __c148(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          overrideInheritedSuffix: S.optional(S.Boolean),
-          clickThroughUrlSuffix: S.optional(S.String),
+          overrideInheritedEventTag: S.optional(S.Boolean),
+          defaultClickThroughEventTagId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ClickThroughUrlSuffixProperties" });
+      ).annotate({ identifier: "DefaultClickThroughEventTagProperties" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          id: S.optional(S.String),
+          clickThroughUrlSuffix: S.optional(S.String),
+          overrideInheritedSuffix: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "EventTagOverride" });
+      ).annotate({ identifier: "ClickThroughUrlSuffixProperties" });
     case 2:
-      return S.Array(__S(4737, __c148, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          defaultClickThroughEventTagId: S.optional(S.String),
-          overrideInheritedEventTag: S.optional(S.Boolean),
+          id: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "DefaultClickThroughEventTagProperties" });
+      ).annotate({ identifier: "EventTagOverride" });
+    case 3:
+      return S.Array(__S(4738, __c148, 2));
   }
 }
 function __c149(j: number): any {
@@ -16035,9 +16678,9 @@ function __c149(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
           name: S.optional(S.String),
           kind: S.optional(S.String),
+          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConnectionType" });
   }
@@ -16047,12 +16690,12 @@ function __c150(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dartId: S.optional(S.String),
-          kind: S.optional(S.String),
-          name: S.optional(S.String),
-          sslEnabled: S.optional(S.Boolean),
-          countryCode: S.optional(S.String),
           tvDataProviders: S.optional(__S(3232, __c101, 0)),
+          sslEnabled: S.optional(S.Boolean),
+          kind: S.optional(S.String),
+          dartId: S.optional(S.String),
+          name: S.optional(S.String),
+          countryCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "Country" });
   }
@@ -16062,11 +16705,11 @@ function __c151(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          iab: S.optional(S.Boolean),
           width: S.optional(S.Number),
+          id: S.optional(S.String),
           kind: S.optional(S.String),
           height: S.optional(S.Number),
+          iab: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Size" });
   }
@@ -16082,11 +16725,11 @@ function __c153(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          name: S.optional(S.String),
-          countryCode: S.optional(S.String),
           id: S.optional(S.String),
+          name: S.optional(S.String),
           countryDartId: S.optional(S.String),
+          kind: S.optional(S.String),
+          countryCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "MobileCarrier" });
   }
@@ -16097,10 +16740,10 @@ function __c154(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
+          mobile: S.optional(S.Boolean),
+          dartId: S.optional(S.String),
           name: S.optional(S.String),
           desktop: S.optional(S.Boolean),
-          dartId: S.optional(S.String),
-          mobile: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "OperatingSystem" });
   }
@@ -16110,12 +16753,12 @@ function __c155(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          kind: S.optional(S.String),
           id: S.optional(S.String),
-          minorVersion: S.optional(S.String),
+          kind: S.optional(S.String),
           majorVersion: S.optional(S.String),
+          minorVersion: S.optional(S.String),
           operatingSystem: S.optional(__S(4928, __c154, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "OperatingSystemVersion" });
   }
@@ -16125,19 +16768,25 @@ function __c156(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          countryDartId: S.optional(S.String),
-          kind: S.optional(S.String),
+          name: S.optional(S.String),
           id: S.optional(S.String),
-          countryCode: S.optional(S.String),
-          code: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PostalCode" });
+      ).annotate({ identifier: "PlatformType" });
   }
 }
 function __c157(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(3968, __c124, 0));
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.String),
+          countryCode: S.optional(S.String),
+          kind: S.optional(S.String),
+          id: S.optional(S.String),
+          countryDartId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PostalCode" });
   }
 }
 function __c158(j: number): any {
@@ -16145,12 +16794,12 @@ function __c158(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          majorVersion: S.optional(S.String),
           dartId: S.optional(S.String),
-          minorVersion: S.optional(S.String),
+          name: S.optional(S.String),
           browserVersionId: S.optional(S.String),
           kind: S.optional(S.String),
-          name: S.optional(S.String),
+          majorVersion: S.optional(S.String),
+          minorVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "Browser" });
     case 1:
@@ -16162,15 +16811,15 @@ function __c159(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          countryDartId: S.optional(S.String),
+          metroCode: S.optional(S.String),
           name: S.optional(S.String),
           regionCode: S.optional(S.String),
-          metroCode: S.optional(S.String),
-          kind: S.optional(S.String),
-          countryDartId: S.optional(S.String),
           metroDmaId: S.optional(S.String),
+          dartId: S.optional(S.String),
+          kind: S.optional(S.String),
           countryCode: S.optional(S.String),
           regionDartId: S.optional(S.String),
-          dartId: S.optional(S.String),
         }),
       ).annotate({ identifier: "City" });
     case 1:
@@ -16195,9 +16844,9 @@ function __c162(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
+          kind: S.optional(S.String),
           languageCode: S.optional(S.String),
           name: S.optional(S.String),
-          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "Language" });
     case 1:
@@ -16209,13 +16858,13 @@ function __c163(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
+          dartId: S.optional(S.String),
           countryCode: S.optional(S.String),
           metroCode: S.optional(S.String),
-          countryDartId: S.optional(S.String),
-          dartId: S.optional(S.String),
-          dmaId: S.optional(S.String),
-          name: S.optional(S.String),
           kind: S.optional(S.String),
+          dmaId: S.optional(S.String),
+          countryDartId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Metro" });
     case 1:
@@ -16249,21 +16898,27 @@ function __c167(j: number): any {
 function __c168(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          countryDartId: S.optional(S.String),
-          name: S.optional(S.String),
-          countryCode: S.optional(S.String),
-          kind: S.optional(S.String),
-          regionCode: S.optional(S.String),
-          dartId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Region" });
-    case 1:
-      return S.Array(__S(5376, __c168, 0));
+      return S.Array(__S(5024, __c157, 0));
   }
 }
 function __c169(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.optional(S.String),
+          countryDartId: S.optional(S.String),
+          dartId: S.optional(S.String),
+          countryCode: S.optional(S.String),
+          name: S.optional(S.String),
+          regionCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Region" });
+    case 1:
+      return S.Array(__S(5408, __c169, 0));
+  }
+}
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16274,14 +16929,11 @@ function __c169(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          browsers: S.optional(__S(5057, __c158, 1)),
-          operatingSystems: S.optional(__S(5280, __c165, 0)),
-          operatingSystemVersions: S.optional(__S(5312, __c166, 0)),
-          connectionTypes: S.optional(__S(5120, __c160, 0)),
-          mobileCarriers: S.optional(__S(5248, __c164, 0)),
-          platformTypes: S.optional(__S(5024, __c157, 0)),
+          daysOfWeek: S.optional(__S(3232, __c101, 0)),
+          hoursOfDay: S.optional(__S(4864, __c152, 0)),
+          userLocalTime: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "TechnologyTargeting" });
+      ).annotate({ identifier: "DayPartTargeting" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -16291,178 +16943,39 @@ function __c169(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          postalCodes: S.optional(__S(5344, __c167, 0)),
-          excludeCountries: S.optional(S.Boolean),
-          metros: S.optional(__S(5217, __c163, 1)),
-          cities: S.optional(__S(5089, __c159, 1)),
-          regions: S.optional(__S(5377, __c168, 1)),
-          countries: S.optional(__S(5152, __c161, 0)),
+          browsers: S.optional(__S(5057, __c158, 1)),
+          operatingSystems: S.optional(__S(5280, __c165, 0)),
+          connectionTypes: S.optional(__S(5120, __c160, 0)),
+          operatingSystemVersions: S.optional(__S(5312, __c166, 0)),
+          mobileCarriers: S.optional(__S(5248, __c164, 0)),
+          platformTypes: S.optional(__S(5344, __c167, 0)),
         }),
-      ).annotate({ identifier: "GeoTargeting" });
+      ).annotate({ identifier: "TechnologyTargeting" });
     case 4:
-      return S.suspend(() =>
-        S.Struct({
-          hoursOfDay: S.optional(__S(4864, __c152, 0)),
-          daysOfWeek: S.optional(__S(3232, __c101, 0)),
-          userLocalTime: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "DayPartTargeting" });
-    case 5:
       return S.suspend(() =>
         S.Struct({
           keyword: S.optional(S.String),
         }),
       ).annotate({ identifier: "ContextualKeyword" });
+    case 5:
+      return S.Array(__S(5444, __c170, 4));
     case 6:
-      return S.Array(__S(5413, __c169, 5));
-    case 7:
       return S.suspend(() =>
         S.Struct({
-          keywords: S.optional(__S(5414, __c169, 6)),
+          keywords: S.optional(__S(5445, __c170, 5)),
         }),
       ).annotate({ identifier: "ContextualKeywordTargeting" });
-  }
-}
-function __c170(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          creativeGroupNumber: S.optional(S.String),
-          creativeGroupId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreativeGroupAssignment" });
-    case 1:
-      return S.Array(__S(5440, __c170, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          landingPageId: S.optional(S.String),
-          computedClickThroughUrl: S.optional(S.String),
-          defaultLandingPage: S.optional(S.Boolean),
-          customClickThroughUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClickThroughUrl" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          exitId: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          clickThroughUrl: S.optional(__S(5442, __c170, 2)),
-        }),
-      ).annotate({ identifier: "RichMediaExitOverride" });
-    case 4:
-      return S.Array(__S(5443, __c170, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          creativeId: S.optional(S.String),
-          clickThroughUrl: S.optional(__S(5442, __c170, 2)),
-        }),
-      ).annotate({ identifier: "CompanionClickThroughOverride" });
-    case 6:
-      return S.Array(__S(5445, __c170, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          creativeGroupAssignments: S.optional(__S(5441, __c170, 1)),
-          creativeId: S.optional(S.String),
-          weight: S.optional(S.Number),
-          startTime: S.optional(S.String),
-          richMediaExitOverrides: S.optional(__S(5444, __c170, 4)),
-          clickThroughUrl: S.optional(__S(5442, __c170, 2)),
-          active: S.optional(S.Boolean),
-          companionCreativeOverrides: S.optional(__S(5446, __c170, 6)),
-          applyEventTags: S.optional(S.Boolean),
-          creativeIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          sequence: S.optional(S.Number),
-          sslCompliant: S.optional(S.Boolean),
-          endTime: S.optional(S.String),
+          postalCodes: S.optional(__S(5376, __c168, 0)),
+          countries: S.optional(__S(5152, __c161, 0)),
+          cities: S.optional(__S(5089, __c159, 1)),
+          regions: S.optional(__S(5409, __c169, 1)),
+          excludeCountries: S.optional(S.Boolean),
+          metros: S.optional(__S(5217, __c163, 1)),
         }),
-      ).annotate({ identifier: "CreativeAssignment" });
-    case 8:
-      return S.Array(__S(5447, __c170, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          creativeOptimizationConfigurationId: S.optional(S.String),
-          creativeAssignments: S.optional(__S(5448, __c170, 8)),
-          type: S.optional(S.String),
-          weightCalculationStrategy: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreativeRotation" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          duration: S.optional(S.String),
-          impressions: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FrequencyCap" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          frequencyCap: S.optional(__S(5450, __c170, 10)),
-          impressionRatio: S.optional(S.String),
-          priority: S.optional(S.String),
-          hardCutoff: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "DeliverySchedule" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          sslRequired: S.optional(S.Boolean),
-          active: S.optional(S.Boolean),
-          placementIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          placementId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PlacementAssignment" });
-    case 13:
-      return S.Array(__S(5452, __c170, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          dynamicClickTracker: S.optional(S.Boolean),
-          sslRequired: S.optional(S.Boolean),
-          id: S.optional(S.String),
-          comments: S.optional(S.String),
-          clickThroughUrlSuffixProperties: S.optional(__S(4736, __c148, 0)),
-          createInfo: S.optional(__S(4704, __c147, 0)),
-          kind: S.optional(S.String),
-          idDimensionValue: S.optional(__S(4672, __c146, 0)),
-          campaignIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          name: S.optional(S.String),
-          creativeRotation: S.optional(__S(5449, __c170, 9)),
-          advertiserId: S.optional(S.String),
-          active: S.optional(S.Boolean),
-          campaignId: S.optional(S.String),
-          accountId: S.optional(S.String),
-          sslCompliant: S.optional(S.Boolean),
-          endTime: S.optional(S.String),
-          archived: S.optional(S.Boolean),
-          audienceSegmentId: S.optional(S.String),
-          languageTargeting: S.optional(__S(5408, __c169, 0)),
-          deliverySchedule: S.optional(__S(5451, __c170, 11)),
-          technologyTargeting: S.optional(__S(5409, __c169, 1)),
-          keyValueTargetingExpression: S.optional(__S(5410, __c169, 2)),
-          geoTargeting: S.optional(__S(5411, __c169, 3)),
-          clickThroughUrl: S.optional(__S(5442, __c170, 2)),
-          size: S.optional(__S(4832, __c151, 0)),
-          creativeGroupAssignments: S.optional(__S(5441, __c170, 1)),
-          startTime: S.optional(S.String),
-          placementAssignments: S.optional(__S(5453, __c170, 13)),
-          targetingTemplateId: S.optional(S.String),
-          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
-          eventTagOverrides: S.optional(__S(4738, __c148, 2)),
-          compatibility: S.optional(S.String),
-          type: S.optional(S.String),
-          dayPartTargeting: S.optional(__S(5412, __c169, 4)),
-          contextualKeywordTargeting: S.optional(__S(5415, __c169, 7)),
-          remarketingListExpression: S.optional(__S(5410, __c169, 2)),
-          defaultClickThroughEventTagProperties: S.optional(__S(4739, __c148, 3)),
-          subaccountId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Ad" });
+      ).annotate({ identifier: "GeoTargeting" });
   }
 }
 function __c171(j: number): any {
@@ -16470,8 +16983,151 @@ function __c171(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
+          placementIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          placementId: S.optional(S.String),
+          sslRequired: S.optional(S.Boolean),
+          active: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "PlacementAssignment" });
+    case 1:
+      return S.Array(__S(5472, __c171, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          impressions: S.optional(S.String),
+          duration: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FrequencyCap" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          impressionRatio: S.optional(S.String),
+          priority: S.optional(S.String),
+          hardCutoff: S.optional(S.Boolean),
+          frequencyCap: S.optional(__S(5474, __c171, 2)),
+        }),
+      ).annotate({ identifier: "DeliverySchedule" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          customClickThroughUrl: S.optional(S.String),
+          computedClickThroughUrl: S.optional(S.String),
+          landingPageId: S.optional(S.String),
+          defaultLandingPage: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ClickThroughUrl" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          creativeGroupNumber: S.optional(S.String),
+          creativeGroupId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreativeGroupAssignment" });
+    case 6:
+      return S.Array(__S(5477, __c171, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+          clickThroughUrl: S.optional(__S(5476, __c171, 4)),
+          exitId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RichMediaExitOverride" });
+    case 8:
+      return S.Array(__S(5479, __c171, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          clickThroughUrl: S.optional(__S(5476, __c171, 4)),
+          creativeId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CompanionClickThroughOverride" });
+    case 10:
+      return S.Array(__S(5481, __c171, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          weight: S.optional(S.Number),
+          creativeIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          applyEventTags: S.optional(S.Boolean),
+          creativeGroupAssignments: S.optional(__S(5478, __c171, 6)),
+          sequence: S.optional(S.Number),
+          active: S.optional(S.Boolean),
+          richMediaExitOverrides: S.optional(__S(5480, __c171, 8)),
+          companionCreativeOverrides: S.optional(__S(5482, __c171, 10)),
+          endTime: S.optional(S.String),
+          creativeId: S.optional(S.String),
+          sslCompliant: S.optional(S.Boolean),
+          clickThroughUrl: S.optional(__S(5476, __c171, 4)),
+          startTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreativeAssignment" });
+    case 12:
+      return S.Array(__S(5483, __c171, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          creativeAssignments: S.optional(__S(5484, __c171, 12)),
+          creativeOptimizationConfigurationId: S.optional(S.String),
+          weightCalculationStrategy: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreativeRotation" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          languageTargeting: S.optional(__S(5440, __c170, 0)),
+          dynamicClickTracker: S.optional(S.Boolean),
+          advertiserId: S.optional(S.String),
+          endTime: S.optional(S.String),
+          placementAssignments: S.optional(__S(5473, __c171, 1)),
+          dayPartTargeting: S.optional(__S(5441, __c170, 1)),
+          deliverySchedule: S.optional(__S(5475, __c171, 3)),
+          defaultClickThroughEventTagProperties: S.optional(__S(4736, __c148, 0)),
+          archived: S.optional(S.Boolean),
+          campaignIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          clickThroughUrlSuffixProperties: S.optional(__S(4737, __c148, 1)),
+          eventTagOverrides: S.optional(__S(4739, __c148, 3)),
+          keyValueTargetingExpression: S.optional(__S(5442, __c170, 2)),
+          remarketingListExpression: S.optional(__S(5442, __c170, 2)),
+          accountId: S.optional(S.String),
+          clickThroughUrl: S.optional(__S(5476, __c171, 4)),
+          creativeRotation: S.optional(__S(5485, __c171, 13)),
+          size: S.optional(__S(4832, __c151, 0)),
+          active: S.optional(S.Boolean),
+          kind: S.optional(S.String),
+          technologyTargeting: S.optional(__S(5443, __c170, 3)),
+          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
+          comments: S.optional(S.String),
+          id: S.optional(S.String),
+          creativeGroupAssignments: S.optional(__S(5478, __c171, 6)),
+          contextualKeywordTargeting: S.optional(__S(5446, __c170, 6)),
+          sslRequired: S.optional(S.Boolean),
+          compatibility: S.optional(S.String),
+          audienceSegmentId: S.optional(S.String),
+          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          createInfo: S.optional(__S(4704, __c147, 0)),
+          geoTargeting: S.optional(__S(5447, __c170, 7)),
+          subaccountId: S.optional(S.String),
+          startTime: S.optional(S.String),
+          campaignId: S.optional(S.String),
+          sslCompliant: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          idDimensionValue: S.optional(__S(4672, __c146, 0)),
+          targetingTemplateId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Ad" });
+  }
+}
+function __c172(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -16482,24 +17138,25 @@ function __c171(j: number): any {
       ).annotate({ identifier: "GetAdvertiserGroupsRequest" });
   }
 }
-function __c172(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           accountId: S.optional(S.String),
-          kind: S.optional(S.String),
           id: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdvertiserGroup" });
   }
 }
-function __c173(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -16512,46 +17169,18 @@ function __c173(j: number): any {
       ).annotate({ identifier: "GetAdvertiserLandingPagesRequest" });
   }
 }
-function __c174(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          publisherName: S.optional(S.String),
-          title: S.optional(S.String),
-          kind: S.optional(S.String),
-          id: S.optional(S.String),
-          directory: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MobileApp" });
-  }
-}
 function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          directory: S.optional(S.String),
           kind: S.optional(S.String),
-          appUrl: S.optional(S.String),
-          remarketingListIds: S.optional(__S(7104, __c222, 0)),
-          fallbackUrl: S.optional(S.String),
-          mobileApp: S.optional(__S(5568, __c174, 0)),
-        }),
-      ).annotate({ identifier: "DeepLink" });
-    case 1:
-      return S.Array(__S(5600, __c175, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          url: S.optional(S.String),
-          advertiserId: S.optional(S.String),
-          archived: S.optional(S.Boolean),
+          title: S.optional(S.String),
           id: S.optional(S.String),
-          deepLinks: S.optional(__S(5601, __c175, 1)),
-          kind: S.optional(S.String),
-          name: S.optional(S.String),
+          publisherName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "LandingPage" });
+      ).annotate({ identifier: "MobileApp" });
   }
 }
 function __c176(j: number): any {
@@ -16559,6 +17188,35 @@ function __c176(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          kind: S.optional(S.String),
+          mobileApp: S.optional(__S(5600, __c175, 0)),
+          appUrl: S.optional(S.String),
+          fallbackUrl: S.optional(S.String),
+          remarketingListIds: S.optional(__S(7104, __c222, 0)),
+        }),
+      ).annotate({ identifier: "DeepLink" });
+    case 1:
+      return S.Array(__S(5632, __c176, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          id: S.optional(S.String),
+          url: S.optional(S.String),
+          archived: S.optional(S.Boolean),
+          deepLinks: S.optional(__S(5633, __c176, 1)),
+          advertiserId: S.optional(S.String),
+          kind: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LandingPage" });
+  }
+}
+function __c177(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -16571,47 +17229,48 @@ function __c176(j: number): any {
       ).annotate({ identifier: "GetAdvertisersRequest" });
   }
 }
-function __c177(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          linkStatus: S.optional(S.String),
           partnerAdvertiserId: S.optional(S.String),
+          linkStatus: S.optional(S.String),
           measurementPartner: S.optional(S.String),
         }),
       ).annotate({ identifier: "MeasurementPartnerAdvertiserLink" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          floodlightConfigurationId: S.optional(S.String),
-          accountId: S.optional(S.String),
-          euPoliticalAdsDeclaration: S.optional(S.String),
-          id: S.optional(S.String),
-          advertiserGroupId: S.optional(S.String),
-          name: S.optional(S.String),
-          idDimensionValue: S.optional(__S(4672, __c146, 0)),
-          originalFloodlightConfigurationId: S.optional(S.String),
-          kind: S.optional(S.String),
-          measurementPartnerLink: S.optional(__S(5664, __c177, 0)),
-          suspended: S.optional(S.Boolean),
-          floodlightConfigurationIdDimensionValue: S.optional(__S(4672, __c146, 0)),
           subaccountId: S.optional(S.String),
-          clickThroughUrlSuffix: S.optional(S.String),
           defaultEmail: S.optional(S.String),
+          suspended: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          euPoliticalAdsDeclaration: S.optional(S.String),
+          originalFloodlightConfigurationId: S.optional(S.String),
+          measurementPartnerLink: S.optional(__S(5696, __c178, 0)),
+          advertiserGroupId: S.optional(S.String),
+          floodlightConfigurationIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          idDimensionValue: S.optional(__S(4672, __c146, 0)),
+          accountId: S.optional(S.String),
+          clickThroughUrlSuffix: S.optional(S.String),
           status: S.optional(S.String),
+          id: S.optional(S.String),
+          kind: S.optional(S.String),
           defaultClickThroughEventTagId: S.optional(S.String),
+          floodlightConfigurationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Advertiser" });
   }
 }
-function __c178(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          profileId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
+          profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -16622,35 +17281,36 @@ function __c178(j: number): any {
       ).annotate({ identifier: "GetBillingProfilesRequest" });
   }
 }
-function __c179(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          secondaryPaymentsCustomerId: S.optional(S.String),
-          consolidatedInvoice: S.optional(S.Boolean),
-          purchaseOrder: S.optional(S.String),
-          name: S.optional(S.String),
-          status: S.optional(S.String),
-          isDefault: S.optional(S.Boolean),
-          paymentsCustomerId: S.optional(S.String),
-          countryCode: S.optional(S.String),
-          kind: S.optional(S.String),
-          invoiceLevel: S.optional(S.String),
-          paymentsAccountId: S.optional(S.String),
-          currencyCode: S.optional(S.String),
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BillingProfile" });
-  }
-}
 function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
+          consolidatedInvoice: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          id: S.optional(S.String),
+          secondaryPaymentsCustomerId: S.optional(S.String),
+          paymentsAccountId: S.optional(S.String),
+          isDefault: S.optional(S.Boolean),
+          paymentsCustomerId: S.optional(S.String),
+          purchaseOrder: S.optional(S.String),
+          invoiceLevel: S.optional(S.String),
+          countryCode: S.optional(S.String),
+          currencyCode: S.optional(S.String),
+          status: S.optional(S.String),
+          kind: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BillingProfile" });
+  }
+}
+function __c181(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -16661,105 +17321,106 @@ function __c180(j: number): any {
       ).annotate({ identifier: "GetCampaignsRequest" });
   }
 }
-function __c181(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          weight: S.optional(S.Number),
-          floodlightActivityId: S.optional(S.String),
-          floodlightActivityIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-        }),
-      ).annotate({ identifier: "OptimizationActivity" });
-    case 1:
-      return S.Array(__S(5792, __c181, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          optimizationModel: S.optional(S.String),
-          optimizationActivitys: S.optional(__S(5793, __c181, 1)),
-        }),
-      ).annotate({ identifier: "CreativeOptimizationConfiguration" });
-    case 3:
-      return S.Array(__S(5794, __c181, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "AdBlockingConfiguration" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          allocation: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "AudienceSegment" });
-    case 6:
-      return S.Array(__S(5797, __c181, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          audienceSegments: S.optional(__S(5798, __c181, 6)),
-        }),
-      ).annotate({ identifier: "AudienceSegmentGroup" });
-    case 8:
-      return S.Array(__S(5799, __c181, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          measurementPartner: S.optional(S.String),
-          linkStatus: S.optional(S.String),
-          partnerCampaignId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MeasurementPartnerCampaignLink" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          advertiserId: S.optional(S.String),
-          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
-          creativeGroupIds: S.optional(__S(7104, __c222, 0)),
-          externalId: S.optional(S.String),
-          defaultLandingPageId: S.optional(S.String),
-          billingInvoiceCode: S.optional(S.String),
-          comment: S.optional(S.String),
-          clickThroughUrlSuffixProperties: S.optional(__S(4736, __c148, 0)),
-          additionalCreativeOptimizationConfigurations: S.optional(__S(5795, __c181, 3)),
-          createInfo: S.optional(__S(4704, __c147, 0)),
-          accountId: S.optional(S.String),
-          advertiserGroupId: S.optional(S.String),
-          adBlockingConfiguration: S.optional(__S(5796, __c181, 4)),
-          audienceSegmentGroups: S.optional(__S(5800, __c181, 8)),
-          euPoliticalAdsDeclaration: S.optional(S.String),
-          subaccountId: S.optional(S.String),
-          endDate: S.optional(S.String),
-          eventTagOverrides: S.optional(__S(4738, __c148, 2)),
-          id: S.optional(S.String),
-          creativeOptimizationConfiguration: S.optional(__S(5794, __c181, 2)),
-          kind: S.optional(S.String),
-          name: S.optional(S.String),
-          measurementPartnerLink: S.optional(__S(5801, __c181, 9)),
-          archived: S.optional(S.Boolean),
-          defaultClickThroughEventTagProperties: S.optional(__S(4739, __c148, 3)),
-          idDimensionValue: S.optional(__S(4672, __c146, 0)),
-          startDate: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Campaign" });
-  }
-}
 function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
+          measurementPartner: S.optional(S.String),
+          partnerCampaignId: S.optional(S.String),
+          linkStatus: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MeasurementPartnerCampaignLink" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "AdBlockingConfiguration" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          floodlightActivityIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          weight: S.optional(S.Number),
+          floodlightActivityId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OptimizationActivity" });
+    case 3:
+      return S.Array(__S(5826, __c182, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          optimizationModel: S.optional(S.String),
+          name: S.optional(S.String),
+          optimizationActivitys: S.optional(__S(5827, __c182, 3)),
+        }),
+      ).annotate({ identifier: "CreativeOptimizationConfiguration" });
+    case 5:
+      return S.Array(__S(5828, __c182, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          allocation: S.optional(S.Number),
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AudienceSegment" });
+    case 7:
+      return S.Array(__S(5830, __c182, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          audienceSegments: S.optional(__S(5831, __c182, 7)),
+        }),
+      ).annotate({ identifier: "AudienceSegmentGroup" });
+    case 9:
+      return S.Array(__S(5832, __c182, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          defaultLandingPageId: S.optional(S.String),
+          measurementPartnerLink: S.optional(__S(5824, __c182, 0)),
+          euPoliticalAdsDeclaration: S.optional(S.String),
+          id: S.optional(S.String),
+          accountId: S.optional(S.String),
+          advertiserId: S.optional(S.String),
+          idDimensionValue: S.optional(__S(4672, __c146, 0)),
+          adBlockingConfiguration: S.optional(__S(5825, __c182, 1)),
+          eventTagOverrides: S.optional(__S(4739, __c148, 3)),
+          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
+          createInfo: S.optional(__S(4704, __c147, 0)),
+          advertiserGroupId: S.optional(S.String),
+          billingInvoiceCode: S.optional(S.String),
+          defaultClickThroughEventTagProperties: S.optional(__S(4736, __c148, 0)),
+          archived: S.optional(S.Boolean),
+          additionalCreativeOptimizationConfigurations: S.optional(__S(5829, __c182, 5)),
+          kind: S.optional(S.String),
+          clickThroughUrlSuffixProperties: S.optional(__S(4737, __c148, 1)),
+          audienceSegmentGroups: S.optional(__S(5833, __c182, 9)),
+          endDate: S.optional(S.String),
+          comment: S.optional(S.String),
+          externalId: S.optional(S.String),
+          creativeOptimizationConfiguration: S.optional(__S(5828, __c182, 4)),
+          subaccountId: S.optional(S.String),
+          name: S.optional(S.String),
+          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          creativeGroupIds: S.optional(__S(7104, __c222, 0)),
+          startDate: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Campaign" });
+  }
+}
+function __c183(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -16770,34 +17431,35 @@ function __c182(j: number): any {
       ).annotate({ identifier: "GetChangeLogsRequest" });
   }
 }
-function __c183(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.optional(S.String),
-          fieldName: S.optional(S.String),
-          id: S.optional(S.String),
-          changeTime: S.optional(S.String),
-          objectType: S.optional(S.String),
-          userProfileId: S.optional(S.String),
-          userProfileName: S.optional(S.String),
-          transactionId: S.optional(S.String),
-          objectId: S.optional(S.String),
-          action: S.optional(S.String),
-          accountId: S.optional(S.String),
-          oldValue: S.optional(S.String),
-          newValue: S.optional(S.String),
-          subaccountId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ChangeLog" });
-  }
-}
 function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          transactionId: S.optional(S.String),
+          userProfileId: S.optional(S.String),
+          userProfileName: S.optional(S.String),
+          oldValue: S.optional(S.String),
+          newValue: S.optional(S.String),
+          changeTime: S.optional(S.String),
+          fieldName: S.optional(S.String),
+          action: S.optional(S.String),
+          accountId: S.optional(S.String),
+          objectType: S.optional(S.String),
+          subaccountId: S.optional(S.String),
+          id: S.optional(S.String),
+          kind: S.optional(S.String),
+          objectId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ChangeLog" });
+  }
+}
+function __c185(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -16810,11 +17472,12 @@ function __c184(j: number): any {
       ).annotate({ identifier: "GetConnectionTypesRequest" });
   }
 }
-function __c185(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -16827,24 +17490,25 @@ function __c185(j: number): any {
       ).annotate({ identifier: "GetContentCategoriesRequest" });
   }
 }
-function __c186(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.optional(S.String),
-          kind: S.optional(S.String),
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ContentCategory" });
-  }
-}
 function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
+          kind: S.optional(S.String),
+          accountId: S.optional(S.String),
+          id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ContentCategory" });
+  }
+}
+function __c188(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           dartId: S.String.pipe(T.Label()),
         }).pipe(
@@ -16857,11 +17521,12 @@ function __c187(j: number): any {
       ).annotate({ identifier: "GetCountriesRequest" });
   }
 }
-function __c188(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -16874,27 +17539,28 @@ function __c188(j: number): any {
       ).annotate({ identifier: "GetCreativeFieldsRequest" });
   }
 }
-function __c189(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.optional(S.String),
-          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          name: S.optional(S.String),
-          kind: S.optional(S.String),
-          advertiserId: S.optional(S.String),
-          id: S.optional(S.String),
-          subaccountId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreativeField" });
-  }
-}
 function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.String),
+          kind: S.optional(S.String),
+          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          subaccountId: S.optional(S.String),
+          advertiserId: S.optional(S.String),
+          name: S.optional(S.String),
+          accountId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreativeField" });
+  }
+}
+function __c191(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
           creativeFieldId: S.String.pipe(T.Label()),
@@ -16908,25 +17574,26 @@ function __c190(j: number): any {
       ).annotate({ identifier: "GetCreativeFieldValuesRequest" });
   }
 }
-function __c191(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.optional(S.String),
-          id: S.optional(S.String),
-          value: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreativeFieldValue" });
-  }
-}
 function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
+          value: S.optional(S.String),
+          id: S.optional(S.String),
+          kind: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreativeFieldValue" });
+  }
+}
+function __c193(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -16937,30 +17604,31 @@ function __c192(j: number): any {
       ).annotate({ identifier: "GetCreativeGroupsRequest" });
   }
 }
-function __c193(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.optional(S.String),
-          subaccountId: S.optional(S.String),
-          kind: S.optional(S.String),
-          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          groupNumber: S.optional(S.Number),
-          advertiserId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreativeGroup" });
-  }
-}
 function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          profileId: S.String.pipe(T.Label()),
+          groupNumber: S.optional(S.Number),
+          subaccountId: S.optional(S.String),
+          advertiserId: S.optional(S.String),
+          kind: S.optional(S.String),
+          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          accountId: S.optional(S.String),
+          name: S.optional(S.String),
+          id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreativeGroup" });
+  }
+}
+function __c195(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
+          profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -16971,25 +17639,25 @@ function __c194(j: number): any {
       ).annotate({ identifier: "GetCreativesRequest" });
   }
 }
-function __c195(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(4832, __c151, 0));
   }
 }
-function __c196(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          iconClickThroughUrl: S.optional(S.String),
           yPosition: S.optional(S.String),
-          resourceUrl: S.optional(S.String),
+          program: S.optional(S.String),
+          iconClickThroughUrl: S.optional(S.String),
           iconViewTrackingUrl: S.optional(S.String),
-          iconClickTrackingUrl: S.optional(S.String),
           size: S.optional(__S(4832, __c151, 0)),
           xPosition: S.optional(S.String),
-          program: S.optional(S.String),
+          resourceUrl: S.optional(S.String),
+          iconClickTrackingUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "ObaIcon" });
     case 1:
@@ -17001,74 +17669,70 @@ function __c196(j: number): any {
       ).annotate({ identifier: "VideoOffset" });
   }
 }
-function __c197(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          customClickThroughUrl: S.optional(S.String),
+          landingPageId: S.optional(S.String),
+          computedClickThroughUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreativeClickThroughUrl" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          clickThroughUrl: S.optional(__S(6336, __c198, 0)),
+          name: S.optional(S.String),
+          eventName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClickTag" });
+    case 2:
+      return S.Array(__S(6337, __c198, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          top: S.optional(S.Number),
+          left: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "OffsetPosition" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          dimension: S.optional(__S(4832, __c151, 0)),
+          showToolBar: S.optional(S.Boolean),
+          offset: S.optional(__S(6339, __c198, 3)),
+          showScrollBar: S.optional(S.Boolean),
+          showAddressBar: S.optional(S.Boolean),
+          showStatusBar: S.optional(S.Boolean),
+          showMenuBar: S.optional(S.Boolean),
+          title: S.optional(S.String),
+          positionType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PopupWindowProperties" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          artworkType: S.optional(S.String),
+          popupWindowProperties: S.optional(__S(6340, __c198, 4)),
+          exitClickThroughUrl: S.optional(__S(6336, __c198, 0)),
+          advertiserCustomEventId: S.optional(S.String),
+          id: S.optional(S.String),
+          advertiserCustomEventName: S.optional(S.String),
+          artworkLabel: S.optional(S.String),
+          videoReportingId: S.optional(S.String),
+          targetType: S.optional(S.String),
+          advertiserCustomEventType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreativeCustomEvent" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreativeAssetId" });
-  }
-}
-function __c198(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          computedClickThroughUrl: S.optional(S.String),
-          customClickThroughUrl: S.optional(S.String),
-          landingPageId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreativeClickThroughUrl" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          left: S.optional(S.Number),
-          top: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "OffsetPosition" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          showToolBar: S.optional(S.Boolean),
-          showStatusBar: S.optional(S.Boolean),
-          showMenuBar: S.optional(S.Boolean),
-          offset: S.optional(__S(6337, __c198, 1)),
-          showScrollBar: S.optional(S.Boolean),
-          positionType: S.optional(S.String),
-          showAddressBar: S.optional(S.Boolean),
-          title: S.optional(S.String),
-          dimension: S.optional(__S(4832, __c151, 0)),
-        }),
-      ).annotate({ identifier: "PopupWindowProperties" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          exitClickThroughUrl: S.optional(__S(6336, __c198, 0)),
-          artworkType: S.optional(S.String),
-          popupWindowProperties: S.optional(__S(6338, __c198, 2)),
-          id: S.optional(S.String),
-          artworkLabel: S.optional(S.String),
-          advertiserCustomEventId: S.optional(S.String),
-          advertiserCustomEventName: S.optional(S.String),
-          advertiserCustomEventType: S.optional(S.String),
-          videoReportingId: S.optional(S.String),
-          targetType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreativeCustomEvent" });
-    case 4:
-      return S.Array(__S(6339, __c198, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          clickThroughUrl: S.optional(__S(6336, __c198, 0)),
-          eventName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClickTag" });
-    case 6:
+    case 7:
       return S.Array(__S(6341, __c198, 5));
   }
 }
@@ -17077,182 +17741,182 @@ function __c199(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sslCompliant: S.optional(S.Boolean),
-          offset: S.optional(__S(6337, __c198, 1)),
-          positionLeftUnit: S.optional(S.String),
-          originalBackup: S.optional(S.Boolean),
-          companionCreativeIds: S.optional(__S(7104, __c222, 0)),
-          politeLoad: S.optional(S.Boolean),
-          mimeType: S.optional(S.String),
-          customStartTimeValue: S.optional(S.Number),
-          bitRate: S.optional(S.Number),
-          hideSelectionBoxes: S.optional(S.Boolean),
-          active: S.optional(S.Boolean),
-          progressiveServingUrl: S.optional(S.String),
-          assetIdentifier: S.optional(__S(6304, __c197, 0)),
-          audioBitRate: S.optional(S.Number),
-          childAssetType: S.optional(S.String),
-          horizontallyLocked: S.optional(S.Boolean),
-          duration: S.optional(S.Number),
-          zIndex: S.optional(S.Number),
-          pushdownDuration: S.optional(S.Number),
-          position: S.optional(__S(6337, __c198, 1)),
-          alignment: S.optional(S.String),
-          windowMode: S.optional(S.String),
-          streamingServingUrl: S.optional(S.String),
+          top: S.optional(S.Number),
+          windowWidth: S.optional(S.Number),
+          positionOption: S.optional(S.String),
+          windowHeight: S.optional(S.Number),
+          left: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "FsCommand" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          creativeFieldValueId: S.optional(S.String),
+          creativeFieldId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreativeFieldAssignment" });
+    case 2:
+      return S.Array(__S(6369, __c199, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           displayType: S.optional(S.String),
-          mediaDuration: S.optional(S.Number),
-          actionScript3: S.optional(S.Boolean),
-          backupImageExit: S.optional(__S(6339, __c198, 3)),
-          artworkType: S.optional(S.String),
-          audioSampleRate: S.optional(S.Number),
-          collapsedSize: S.optional(__S(4832, __c151, 0)),
-          size: S.optional(__S(4832, __c151, 0)),
-          transparency: S.optional(S.Boolean),
-          role: S.optional(S.String),
-          idDimensionValue: S.optional(__S(4672, __c146, 0)),
-          flashVersion: S.optional(S.Number),
-          pushdown: S.optional(S.Boolean),
-          zipFilesize: S.optional(S.String),
-          positionTopUnit: S.optional(S.String),
-          additionalSizes: S.optional(__S(6240, __c195, 0)),
+          streamingServingUrl: S.optional(S.String),
           zipFilename: S.optional(S.String),
-          detectedFeatures: S.optional(__S(3232, __c101, 0)),
+          positionLeftUnit: S.optional(S.String),
           hideFlashObjects: S.optional(S.Boolean),
-          frameRate: S.optional(S.Number),
-          durationType: S.optional(S.String),
-          fileSize: S.optional(S.String),
-          orientation: S.optional(S.String),
-          verticallyLocked: S.optional(S.Boolean),
           startTimeType: S.optional(S.String),
+          durationType: S.optional(S.String),
+          bitRate: S.optional(S.Number),
+          verticallyLocked: S.optional(S.Boolean),
+          backupImageExit: S.optional(__S(6341, __c198, 5)),
+          duration: S.optional(S.Number),
+          childAssetType: S.optional(S.String),
+          detectedFeatures: S.optional(__S(3232, __c101, 0)),
+          flashVersion: S.optional(S.Number),
+          orientation: S.optional(S.String),
+          windowMode: S.optional(S.String),
+          sslCompliant: S.optional(S.Boolean),
+          companionCreativeIds: S.optional(__S(7104, __c222, 0)),
+          pushdown: S.optional(S.Boolean),
+          assetIdentifier: S.optional(__S(6342, __c198, 6)),
+          audioBitRate: S.optional(S.Number),
+          positionTopUnit: S.optional(S.String),
+          fileSize: S.optional(S.String),
+          mediaDuration: S.optional(S.Number),
+          active: S.optional(S.Boolean),
+          idDimensionValue: S.optional(__S(4672, __c146, 0)),
+          zipFilesize: S.optional(S.String),
+          collapsedSize: S.optional(__S(4832, __c151, 0)),
           id: S.optional(S.String),
+          customStartTimeValue: S.optional(S.Number),
+          progressiveServingUrl: S.optional(S.String),
+          transparency: S.optional(S.Boolean),
+          pushdownDuration: S.optional(S.Number),
+          position: S.optional(__S(6339, __c198, 3)),
+          actionScript3: S.optional(S.Boolean),
+          offset: S.optional(__S(6339, __c198, 3)),
+          frameRate: S.optional(S.Number),
+          role: S.optional(S.String),
+          horizontallyLocked: S.optional(S.Boolean),
+          size: S.optional(__S(4832, __c151, 0)),
+          alignment: S.optional(S.String),
+          mimeType: S.optional(S.String),
+          politeLoad: S.optional(S.Boolean),
           expandedDimension: S.optional(__S(4832, __c151, 0)),
+          audioSampleRate: S.optional(S.Number),
+          artworkType: S.optional(S.String),
+          zIndex: S.optional(S.Number),
+          hideSelectionBoxes: S.optional(S.Boolean),
+          additionalSizes: S.optional(__S(6272, __c196, 0)),
+          originalBackup: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreativeAsset" });
-    case 1:
-      return S.Array(__S(6368, __c199, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          thirdPartyUrlType: S.optional(S.String),
-          url: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ThirdPartyTrackingUrl" });
-    case 3:
-      return S.Array(__S(6370, __c199, 2));
     case 4:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(S.String),
-          registry: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UniversalAdId" });
+      return S.Array(__S(6371, __c199, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          callToActions: S.optional(__S(7104, __c222, 0)),
-          displayUrl: S.optional(S.String),
-          coverImages: S.optional(__S(6369, __c199, 1)),
+          coverImages: S.optional(__S(6372, __c199, 4)),
           longDescriptions: S.optional(__S(7104, __c222, 0)),
+          displayUrl: S.optional(S.String),
           longHeadlines: S.optional(__S(7104, __c222, 0)),
           headlines: S.optional(__S(7104, __c222, 0)),
+          callToActions: S.optional(__S(7104, __c222, 0)),
           descriptions: S.optional(__S(7104, __c222, 0)),
         }),
       ).annotate({ identifier: "AdditionalAsset" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          creativeFieldId: S.optional(S.String),
-          creativeFieldValueId: S.optional(S.String),
+          registry: S.optional(S.String),
+          value: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CreativeFieldAssignment" });
+      ).annotate({ identifier: "UniversalAdId" });
     case 7:
-      return S.Array(__S(6374, __c199, 6));
-    case 8:
       return S.suspend(() =>
         S.Struct({
-          windowHeight: S.optional(S.Number),
-          positionOption: S.optional(S.String),
-          left: S.optional(S.Number),
-          top: S.optional(S.Number),
-          windowWidth: S.optional(S.Number),
+          thirdPartyUrlType: S.optional(S.String),
+          url: S.optional(S.String),
         }),
-      ).annotate({ identifier: "FsCommand" });
+      ).annotate({ identifier: "ThirdPartyTrackingUrl" });
+    case 8:
+      return S.Array(__S(6375, __c199, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          targetWindowOption: S.optional(S.String),
           customHtml: S.optional(S.String),
+          targetWindowOption: S.optional(S.String),
         }),
       ).annotate({ identifier: "TargetWindow" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          mediaDescription: S.optional(S.String),
-          accountId: S.optional(S.String),
-          convertFlashToHtml5: S.optional(S.Boolean),
-          overrideCss: S.optional(S.String),
-          timerCustomEvents: S.optional(__S(6340, __c198, 4)),
-          creativeAssets: S.optional(__S(6369, __c199, 1)),
-          backupImageClickThroughUrl: S.optional(__S(6336, __c198, 0)),
-          additionalSizes: S.optional(__S(6240, __c195, 0)),
-          authoringTool: S.optional(S.String),
-          redirectUrl: S.optional(S.String),
-          renderingIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          companionCreatives: S.optional(__S(7104, __c222, 0)),
-          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
-          studioTraffickedCreativeId: S.optional(S.String),
-          customKeyValues: S.optional(__S(7104, __c222, 0)),
-          subaccountId: S.optional(S.String),
-          backgroundColor: S.optional(S.String),
-          syntheticContentAttestationStatus: S.optional(S.String),
-          skippable: S.optional(S.Boolean),
-          version: S.optional(S.Number),
-          thirdPartyRichMediaImpressionsUrl: S.optional(S.String),
-          backupImageReportingLabel: S.optional(S.String),
-          idDimensionValue: S.optional(__S(4672, __c146, 0)),
-          htmlCode: S.optional(S.String),
-          id: S.optional(S.String),
           kind: S.optional(S.String),
-          compatibility: S.optional(__S(3232, __c101, 0)),
-          totalFileSize: S.optional(S.String),
-          sslOverride: S.optional(S.Boolean),
-          requiredFlashVersion: S.optional(S.Number),
-          allowScriptAccess: S.optional(S.Boolean),
-          thirdPartyUrls: S.optional(__S(6371, __c199, 3)),
-          universalAdId: S.optional(__S(6372, __c199, 4)),
-          exitCustomEvents: S.optional(__S(6340, __c198, 4)),
           adTagKeys: S.optional(__S(7104, __c222, 0)),
-          mediaDuration: S.optional(S.Number),
-          counterCustomEvents: S.optional(__S(6340, __c198, 4)),
-          adParameters: S.optional(S.String),
-          active: S.optional(S.Boolean),
-          requiredFlashPluginVersion: S.optional(S.String),
-          size: S.optional(__S(4832, __c151, 0)),
-          obaIcon: S.optional(__S(6272, __c196, 0)),
-          skipOffset: S.optional(__S(6273, __c196, 1)),
-          htmlCodeLocked: S.optional(S.Boolean),
-          additionalAsset: S.optional(__S(6373, __c199, 5)),
-          creativeFieldAssignments: S.optional(__S(6375, __c199, 7)),
-          autoAdvanceImages: S.optional(S.Boolean),
-          commercialId: S.optional(S.String),
-          backupImageFeatures: S.optional(__S(3232, __c101, 0)),
+          backupImageClickThroughUrl: S.optional(__S(6336, __c198, 0)),
+          redirectUrl: S.optional(S.String),
           latestTraffickedCreativeId: S.optional(S.String),
-          archived: S.optional(S.Boolean),
-          type: S.optional(S.String),
+          backupImageFeatures: S.optional(__S(3232, __c101, 0)),
+          commercialId: S.optional(S.String),
+          backgroundColor: S.optional(S.String),
+          backupImageReportingLabel: S.optional(S.String),
           name: S.optional(S.String),
-          fsCommand: S.optional(__S(6376, __c199, 8)),
-          studioCreativeId: S.optional(S.String),
-          authoringSource: S.optional(S.String),
-          progressOffset: S.optional(__S(6273, __c196, 1)),
-          sslCompliant: S.optional(S.Boolean),
-          artworkType: S.optional(S.String),
-          clickTags: S.optional(__S(6342, __c198, 6)),
-          thirdPartyBackupImageImpressionsUrl: S.optional(S.String),
-          backupImageTargetWindow: S.optional(__S(6377, __c199, 9)),
-          renderingId: S.optional(S.String),
+          requiredFlashPluginVersion: S.optional(S.String),
+          thirdPartyRichMediaImpressionsUrl: S.optional(S.String),
+          fsCommand: S.optional(__S(6368, __c199, 0)),
+          obaIcon: S.optional(__S(6304, __c197, 0)),
+          authoringTool: S.optional(S.String),
           advertiserId: S.optional(S.String),
+          compatibility: S.optional(__S(3232, __c101, 0)),
+          idDimensionValue: S.optional(__S(4672, __c146, 0)),
+          studioTraffickedCreativeId: S.optional(S.String),
+          overrideCss: S.optional(S.String),
+          additionalSizes: S.optional(__S(6272, __c196, 0)),
+          adParameters: S.optional(S.String),
+          creativeFieldAssignments: S.optional(__S(6370, __c199, 2)),
+          clickTags: S.optional(__S(6338, __c198, 2)),
+          htmlCode: S.optional(S.String),
+          skipOffset: S.optional(__S(6305, __c197, 1)),
+          additionalAsset: S.optional(__S(6373, __c199, 5)),
+          thirdPartyBackupImageImpressionsUrl: S.optional(S.String),
+          mediaDuration: S.optional(S.Number),
+          authoringSource: S.optional(S.String),
+          accountId: S.optional(S.String),
+          requiredFlashVersion: S.optional(S.Number),
+          universalAdId: S.optional(__S(6374, __c199, 6)),
+          mediaDescription: S.optional(S.String),
+          version: S.optional(S.Number),
+          sslCompliant: S.optional(S.Boolean),
+          syntheticContentAttestationStatus: S.optional(S.String),
+          renderingId: S.optional(S.String),
+          studioCreativeId: S.optional(S.String),
+          companionCreatives: S.optional(__S(7104, __c222, 0)),
+          skippable: S.optional(S.Boolean),
+          active: S.optional(S.Boolean),
+          exitCustomEvents: S.optional(__S(6343, __c198, 7)),
+          counterCustomEvents: S.optional(__S(6343, __c198, 7)),
+          subaccountId: S.optional(S.String),
+          timerCustomEvents: S.optional(__S(6343, __c198, 7)),
+          convertFlashToHtml5: S.optional(S.Boolean),
+          type: S.optional(S.String),
+          thirdPartyUrls: S.optional(__S(6376, __c199, 8)),
+          totalFileSize: S.optional(S.String),
+          htmlCodeLocked: S.optional(S.Boolean),
+          sslOverride: S.optional(S.Boolean),
+          autoAdvanceImages: S.optional(S.Boolean),
+          progressOffset: S.optional(__S(6305, __c197, 1)),
+          customKeyValues: S.optional(__S(7104, __c222, 0)),
           studioAdvertiserId: S.optional(S.String),
+          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
+          backupImageTargetWindow: S.optional(__S(6377, __c199, 9)),
+          allowScriptAccess: S.optional(S.Boolean),
+          id: S.optional(S.String),
+          creativeAssets: S.optional(__S(6372, __c199, 4)),
+          archived: S.optional(S.Boolean),
+          artworkType: S.optional(S.String),
+          size: S.optional(__S(4832, __c151, 0)),
+          renderingIdDimensionValue: S.optional(__S(4672, __c146, 0)),
         }),
       ).annotate({ identifier: "Creative" });
   }
@@ -17262,8 +17926,9 @@ function __c200(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          profileId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
+          profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -17279,11 +17944,11 @@ function __c201(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pubPaidPlacementAccepted: S.optional(S.Boolean),
           dfpNetworkCode: S.optional(S.String),
           programmaticPlacementAccepted: S.optional(S.Boolean),
-          dfpNetworkName: S.optional(S.String),
           publisherPortalOnly: S.optional(S.Boolean),
+          dfpNetworkName: S.optional(S.String),
+          pubPaidPlacementAccepted: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DfpSettings" });
     case 1:
@@ -17291,21 +17956,21 @@ function __c201(j: number): any {
         S.Struct({
           interstitialPlacementAccepted: S.optional(S.Boolean),
           activeViewOptOut: S.optional(S.Boolean),
-          instreamVideoPlacementAccepted: S.optional(S.Boolean),
           dfpSettings: S.optional(__S(6432, __c201, 0)),
+          instreamVideoPlacementAccepted: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DirectorySiteSettings" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          settings: S.optional(__S(6433, __c201, 1)),
-          id: S.optional(S.String),
           publisherSpecificationId: S.optional(S.String),
-          inpageTagFormats: S.optional(__S(3232, __c101, 0)),
           kind: S.optional(S.String),
-          url: S.optional(S.String),
           interstitialTagFormats: S.optional(__S(3232, __c101, 0)),
           idDimensionValue: S.optional(__S(4672, __c146, 0)),
+          settings: S.optional(__S(6433, __c201, 1)),
+          inpageTagFormats: S.optional(__S(3232, __c101, 0)),
+          url: S.optional(S.String),
+          id: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "DirectorySite" });
@@ -17316,6 +17981,7 @@ function __c202(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dynamicFeedId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -17332,117 +17998,117 @@ function __c203(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          startMinute: S.optional(S.String),
-          startHour: S.optional(S.String),
-          timeZone: S.optional(S.String),
-          scheduleEnabled: S.optional(S.Boolean),
-          repeatValue: S.optional(S.String),
+          fieldNames: S.optional(__S(7104, __c222, 0)),
+          separator: S.optional(S.String),
+          charset: S.optional(S.String),
+          rowNumber: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "FeedSchedule" });
+      ).annotate({ identifier: "ContentSourceMetaData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          rowNumber: S.optional(S.Number),
-          charset: S.optional(S.String),
-          separator: S.optional(S.String),
-          fieldNames: S.optional(__S(7104, __c222, 0)),
+          metaData: S.optional(__S(6496, __c203, 0)),
+          contentSourceName: S.optional(S.String),
+          createInfo: S.optional(__S(4704, __c147, 0)),
+          resourceType: S.optional(S.String),
+          resourceLink: S.optional(S.String),
+          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
         }),
-      ).annotate({ identifier: "ContentSourceMetaData" });
+      ).annotate({ identifier: "ContentSource" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          resourceLink: S.optional(S.String),
-          metaData: S.optional(__S(6497, __c203, 1)),
-          createInfo: S.optional(__S(4704, __c147, 0)),
-          contentSourceName: S.optional(S.String),
-          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
-          resourceType: S.optional(S.String),
+          numWarningsTotal: S.optional(S.String),
+          numRowsWithErrors: S.optional(S.String),
+          numActiveRows: S.optional(S.String),
+          numRowsTotal: S.optional(S.String),
+          numRowsProcessed: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ContentSource" });
+      ).annotate({ identifier: "IngestionStatus" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          required: S.optional(S.Boolean),
-          filterable: S.optional(S.Boolean),
-          id: S.optional(S.Number),
-          name: S.optional(S.String),
-          defaultValue: S.optional(S.String),
-          renderable: S.optional(S.Boolean),
+          fieldId: S.optional(S.Number),
+          isError: S.optional(S.Boolean),
+          ingestionError: S.optional(S.String),
+          fieldName: S.optional(S.String),
+          fieldValues: S.optional(__S(7104, __c222, 0)),
         }),
-      ).annotate({ identifier: "FeedField" });
+      ).annotate({ identifier: "FieldError" });
     case 4:
       return S.Array(__S(6499, __c203, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          reportingLabelFieldId: S.optional(S.Number),
-          feedFields: S.optional(__S(6500, __c203, 4)),
-          proximityTargetingFieldId: S.optional(S.Number),
-          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
-          endTimestampFieldId: S.optional(S.Number),
-          defaultFieldId: S.optional(S.Number),
-          startTimestampFieldId: S.optional(S.Number),
-          isLocalTimestamp: S.optional(S.Boolean),
-          createInfo: S.optional(__S(4704, __c147, 0)),
-          elementName: S.optional(S.String),
-          activeFieldId: S.optional(S.Number),
-          externalIdFieldId: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Element" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          isError: S.optional(S.Boolean),
-          fieldName: S.optional(S.String),
-          ingestionError: S.optional(S.String),
-          fieldValues: S.optional(__S(7104, __c222, 0)),
-          fieldId: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "FieldError" });
-    case 7:
-      return S.Array(__S(6502, __c203, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          errors: S.optional(__S(6503, __c203, 7)),
+          errors: S.optional(__S(6500, __c203, 4)),
           recordId: S.optional(S.String),
         }),
       ).annotate({ identifier: "IngestionErrorRecord" });
+    case 6:
+      return S.Array(__S(6501, __c203, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          ingestionStatus: S.optional(__S(6498, __c203, 2)),
+          state: S.optional(S.String),
+          ingestionErrorRecords: S.optional(__S(6502, __c203, 6)),
+        }),
+      ).annotate({ identifier: "FeedIngestionStatus" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          renderable: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          defaultValue: S.optional(S.String),
+          filterable: S.optional(S.Boolean),
+          required: S.optional(S.Boolean),
+          type: S.optional(S.String),
+          id: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "FeedField" });
     case 9:
       return S.Array(__S(6504, __c203, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          numRowsTotal: S.optional(S.String),
-          numActiveRows: S.optional(S.String),
-          numRowsWithErrors: S.optional(S.String),
-          numRowsProcessed: S.optional(S.String),
-          numWarningsTotal: S.optional(S.String),
+          createInfo: S.optional(__S(4704, __c147, 0)),
+          isLocalTimestamp: S.optional(S.Boolean),
+          elementName: S.optional(S.String),
+          feedFields: S.optional(__S(6505, __c203, 9)),
+          reportingLabelFieldId: S.optional(S.Number),
+          externalIdFieldId: S.optional(S.Number),
+          activeFieldId: S.optional(S.Number),
+          proximityTargetingFieldId: S.optional(S.Number),
+          defaultFieldId: S.optional(S.Number),
+          startTimestampFieldId: S.optional(S.Number),
+          endTimestampFieldId: S.optional(S.Number),
+          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
         }),
-      ).annotate({ identifier: "IngestionStatus" });
+      ).annotate({ identifier: "Element" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          ingestionErrorRecords: S.optional(__S(6505, __c203, 9)),
-          ingestionStatus: S.optional(__S(6506, __c203, 10)),
+          repeatValue: S.optional(S.String),
+          startHour: S.optional(S.String),
+          scheduleEnabled: S.optional(S.Boolean),
+          timeZone: S.optional(S.String),
+          startMinute: S.optional(S.String),
         }),
-      ).annotate({ identifier: "FeedIngestionStatus" });
+      ).annotate({ identifier: "FeedSchedule" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          feedSchedule: S.optional(__S(6496, __c203, 0)),
-          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
           dynamicFeedId: S.optional(S.String),
-          contentSource: S.optional(__S(6498, __c203, 2)),
           studioAdvertiserId: S.optional(S.String),
+          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
+          contentSource: S.optional(__S(6497, __c203, 1)),
           createInfo: S.optional(__S(4704, __c147, 0)),
-          element: S.optional(__S(6501, __c203, 5)),
-          feedIngestionStatus: S.optional(__S(6507, __c203, 11)),
-          dynamicFeedName: S.optional(S.String),
-          status: S.optional(S.String),
+          feedIngestionStatus: S.optional(__S(6503, __c203, 7)),
           hasPublished: S.optional(S.Boolean),
+          dynamicFeedName: S.optional(S.String),
+          element: S.optional(__S(6506, __c203, 10)),
+          feedSchedule: S.optional(__S(6507, __c203, 11)),
+          status: S.optional(S.String),
         }),
       ).annotate({ identifier: "DynamicFeed" });
   }
@@ -17452,6 +18118,7 @@ function __c204(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dynamicProfileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -17468,96 +18135,96 @@ function __c205(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fieldId: S.optional(S.Number),
+          excludeFromUserAttributeIds: S.optional(__S(7104, __c222, 0)),
+          key: S.optional(S.String),
           userAttributeIds: S.optional(__S(7104, __c222, 0)),
         }),
-      ).annotate({ identifier: "RemarketingValueAttribute" });
+      ).annotate({ identifier: "RequestValue" });
     case 1:
-      return S.Array(__S(6560, __c205, 0));
+      return S.suspend(() =>
+        S.Struct({
+          fieldId: S.optional(S.Number),
+          elementId: S.optional(S.String),
+          dynamicFeedId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DependentFieldValue" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          requestKey: S.optional(S.String),
           fieldId: S.optional(S.Number),
+          requestValue: S.optional(__S(6560, __c205, 0)),
+          stringValue: S.optional(S.String),
+          boolValue: S.optional(S.Boolean),
+          matchType: S.optional(S.String),
+          valueType: S.optional(S.String),
+          dependentFieldValue: S.optional(__S(6561, __c205, 1)),
         }),
-      ).annotate({ identifier: "CustomValueField" });
+      ).annotate({ identifier: "FieldFilter" });
     case 3:
       return S.Array(__S(6562, __c205, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
+          fieldFilter: S.optional(__S(6563, __c205, 3)),
+        }),
+      ).annotate({ identifier: "RuleBlock" });
+    case 5:
+      return S.Array(__S(6564, __c205, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          priority: S.optional(S.Number),
+          ruleBlocks: S.optional(__S(6565, __c205, 5)),
+        }),
+      ).annotate({ identifier: "CustomRule" });
+    case 7:
+      return S.Array(__S(6566, __c205, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
           fieldId: S.optional(S.Number),
+          requestKey: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CustomValueField" });
+    case 9:
+      return S.Array(__S(6568, __c205, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          userAttributeIds: S.optional(__S(7104, __c222, 0)),
+          fieldId: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "RemarketingValueAttribute" });
+    case 11:
+      return S.Array(__S(6570, __c205, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
           radiusBucketType: S.optional(S.String),
+          fieldId: S.optional(S.Number),
           radiusUnitType: S.optional(S.String),
           radiusValue: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ProximityFilter" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          excludeFromUserAttributeIds: S.optional(__S(7104, __c222, 0)),
-          userAttributeIds: S.optional(__S(7104, __c222, 0)),
-          key: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RequestValue" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          dynamicFeedId: S.optional(S.String),
-          elementId: S.optional(S.String),
-          fieldId: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "DependentFieldValue" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          valueType: S.optional(S.String),
-          boolValue: S.optional(S.Boolean),
-          requestValue: S.optional(__S(6565, __c205, 5)),
-          stringValue: S.optional(S.String),
-          dependentFieldValue: S.optional(__S(6566, __c205, 6)),
-          fieldId: S.optional(S.Number),
-          matchType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FieldFilter" });
-    case 8:
-      return S.Array(__S(6567, __c205, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          fieldFilter: S.optional(__S(6568, __c205, 8)),
-        }),
-      ).annotate({ identifier: "RuleBlock" });
-    case 10:
-      return S.Array(__S(6569, __c205, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          ruleBlocks: S.optional(__S(6570, __c205, 10)),
-          priority: S.optional(S.Number),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CustomRule" });
-    case 12:
-      return S.Array(__S(6571, __c205, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          autoTargetedFieldIds: S.optional(__S(4864, __c152, 0)),
-          remarketingValueAttributes: S.optional(__S(6561, __c205, 1)),
-          customValueFields: S.optional(__S(6563, __c205, 3)),
-          proximityFilter: S.optional(__S(6564, __c205, 4)),
           rotationType: S.optional(S.String),
-          weightFieldId: S.optional(S.Number),
-          customRules: S.optional(__S(6572, __c205, 12)),
+          customRules: S.optional(__S(6567, __c205, 7)),
+          customValueFields: S.optional(__S(6569, __c205, 9)),
           ruleType: S.optional(S.String),
+          weightFieldId: S.optional(S.Number),
+          remarketingValueAttributes: S.optional(__S(6571, __c205, 11)),
+          autoTargetedFieldIds: S.optional(__S(4864, __c152, 0)),
+          proximityFilter: S.optional(__S(6572, __c205, 12)),
         }),
       ).annotate({ identifier: "DynamicRules" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          dynamicFeedId: S.optional(S.String),
           dynamicRules: S.optional(__S(6573, __c205, 13)),
+          dynamicFeedId: S.optional(S.String),
           quantity: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DynamicProfileFeedSettings" });
@@ -17573,17 +18240,17 @@ function __c205(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          draft: S.optional(__S(6576, __c205, 16)),
-          createInfo: S.optional(__S(4704, __c147, 0)),
           active: S.optional(__S(6576, __c205, 16)),
+          studioAdvertiserId: S.optional(S.String),
+          draft: S.optional(__S(6576, __c205, 16)),
+          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
+          status: S.optional(S.String),
+          description: S.optional(S.String),
+          kind: S.optional(S.String),
+          dynamicProfileId: S.optional(S.String),
+          createInfo: S.optional(__S(4704, __c147, 0)),
           name: S.optional(S.String),
           archiveStatus: S.optional(S.String),
-          status: S.optional(S.String),
-          dynamicProfileId: S.optional(S.String),
-          studioAdvertiserId: S.optional(S.String),
-          description: S.optional(S.String),
-          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
-          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "DynamicProfile" });
   }
@@ -17593,6 +18260,7 @@ function __c206(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -17610,23 +18278,23 @@ function __c207(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          urlEscapeLevels: S.optional(S.Number),
-          name: S.optional(S.String),
+          enabledByDefault: S.optional(S.Boolean),
+          siteIds: S.optional(__S(7104, __c222, 0)),
+          excludeFromAdxRequests: S.optional(S.Boolean),
+          campaignId: S.optional(S.String),
           advertiserId: S.optional(S.String),
           kind: S.optional(S.String),
-          status: S.optional(S.String),
-          subaccountId: S.optional(S.String),
-          excludeFromAdxRequests: S.optional(S.Boolean),
-          sslCompliant: S.optional(S.Boolean),
-          campaignIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          siteIds: S.optional(__S(7104, __c222, 0)),
-          enabledByDefault: S.optional(S.Boolean),
-          siteFilterType: S.optional(S.String),
-          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
           type: S.optional(S.String),
+          status: S.optional(S.String),
+          campaignIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          siteFilterType: S.optional(S.String),
           accountId: S.optional(S.String),
-          campaignId: S.optional(S.String),
+          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          sslCompliant: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          subaccountId: S.optional(S.String),
           url: S.optional(S.String),
+          urlEscapeLevels: S.optional(S.Number),
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "EventTag" });
@@ -17637,6 +18305,7 @@ function __c208(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           fileId: S.String.pipe(T.Label()),
           reportId: S.String.pipe(T.Label()),
         }).pipe(
@@ -17654,10 +18323,10 @@ function __c209(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          endDate: S.optional(S.String),
           kind: S.optional(S.String),
           relativeDateRange: S.optional(S.String),
           startDate: S.optional(S.String),
+          endDate: S.optional(S.String),
         }),
       ).annotate({ identifier: "DateRange" });
   }
@@ -17667,23 +18336,23 @@ function __c210(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          browserUrl: S.optional(S.String),
           apiUrl: S.optional(S.String),
+          browserUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "FileUrls" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          lastModifiedTime: S.optional(S.String),
-          fileName: S.optional(S.String),
+          status: S.optional(S.String),
+          id: S.optional(S.String),
           urls: S.optional(__S(6720, __c210, 0)),
-          reportId: S.optional(S.String),
           etag: S.optional(S.String),
           kind: S.optional(S.String),
-          format: S.optional(S.String),
-          status: S.optional(S.String),
           dateRange: S.optional(__S(6688, __c209, 0)),
-          id: S.optional(S.String),
+          reportId: S.optional(S.String),
+          fileName: S.optional(S.String),
+          lastModifiedTime: S.optional(S.String),
+          format: S.optional(S.String),
         }),
       ).annotate({ identifier: "File" });
   }
@@ -17693,6 +18362,7 @@ function __c211(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -17710,59 +18380,59 @@ function __c212(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
           id: S.optional(S.String),
           tag: S.optional(S.String),
-          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "FloodlightActivityDynamicTag" });
     case 1:
-      return S.Array(__S(6784, __c212, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          viewThrough: S.optional(S.Boolean),
           siteIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          directorySiteId: S.optional(S.String),
           clickThrough: S.optional(S.Boolean),
-          siteId: S.optional(S.String),
+          directorySiteId: S.optional(S.String),
+          viewThrough: S.optional(S.Boolean),
           dynamicTag: S.optional(__S(6784, __c212, 0)),
+          siteId: S.optional(S.String),
         }),
       ).annotate({ identifier: "FloodlightActivityPublisherDynamicTag" });
+    case 2:
+      return S.Array(__S(6785, __c212, 1));
     case 3:
-      return S.Array(__S(6786, __c212, 2));
+      return S.Array(__S(6784, __c212, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          tagFormat: S.optional(S.String),
-          defaultTags: S.optional(__S(6785, __c212, 1)),
-          sslRequired: S.optional(S.Boolean),
-          subaccountId: S.optional(S.String),
-          kind: S.optional(S.String),
-          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          idDimensionValue: S.optional(__S(4672, __c146, 0)),
+          floodlightActivityGroupName: S.optional(S.String),
+          notes: S.optional(S.String),
           floodlightConfigurationId: S.optional(S.String),
+          publisherTags: S.optional(__S(6786, __c212, 2)),
+          cacheBustingType: S.optional(S.String),
+          accountId: S.optional(S.String),
+          tagFormat: S.optional(S.String),
+          subaccountId: S.optional(S.String),
+          status: S.optional(S.String),
           tagString: S.optional(S.String),
           floodlightActivityGroupTagString: S.optional(S.String),
-          userDefinedVariableTypes: S.optional(__S(3232, __c101, 0)),
-          publisherTags: S.optional(__S(6787, __c212, 3)),
           id: S.optional(S.String),
-          cacheBustingType: S.optional(S.String),
-          floodlightConfigurationIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          advertiserId: S.optional(S.String),
-          expectedUrl: S.optional(S.String),
+          defaultTags: S.optional(__S(6787, __c212, 3)),
+          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
           sslCompliant: S.optional(S.Boolean),
-          floodlightTagType: S.optional(S.String),
-          secure: S.optional(S.Boolean),
-          floodlightActivityGroupName: S.optional(S.String),
+          sslRequired: S.optional(S.Boolean),
+          advertiserId: S.optional(S.String),
+          name: S.optional(S.String),
+          expectedUrl: S.optional(S.String),
           attributionEnabled: S.optional(S.Boolean),
-          notes: S.optional(S.String),
           conversionCategory: S.optional(S.String),
-          idDimensionValue: S.optional(__S(4672, __c146, 0)),
-          floodlightActivityGroupId: S.optional(S.String),
+          userDefinedVariableTypes: S.optional(__S(3232, __c101, 0)),
           floodlightActivityGroupType: S.optional(S.String),
-          accountId: S.optional(S.String),
-          status: S.optional(S.String),
+          secure: S.optional(S.Boolean),
+          floodlightConfigurationIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          kind: S.optional(S.String),
           countingMethod: S.optional(S.String),
+          floodlightActivityGroupId: S.optional(S.String),
+          floodlightTagType: S.optional(S.String),
         }),
       ).annotate({ identifier: "FloodlightActivity" });
   }
@@ -17772,8 +18442,9 @@ function __c213(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -17789,18 +18460,18 @@ function __c214(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          advertiserId: S.optional(S.String),
-          kind: S.optional(S.String),
-          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          accountId: S.optional(S.String),
-          floodlightConfigurationIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          type: S.optional(S.String),
-          subaccountId: S.optional(S.String),
           floodlightConfigurationId: S.optional(S.String),
-          name: S.optional(S.String),
-          id: S.optional(S.String),
           idDimensionValue: S.optional(__S(4672, __c146, 0)),
+          type: S.optional(S.String),
+          id: S.optional(S.String),
+          floodlightConfigurationIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          kind: S.optional(S.String),
           tagString: S.optional(S.String),
+          name: S.optional(S.String),
+          advertiserId: S.optional(S.String),
+          subaccountId: S.optional(S.String),
+          accountId: S.optional(S.String),
+          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
         }),
       ).annotate({ identifier: "FloodlightActivityGroup" });
   }
@@ -17810,6 +18481,7 @@ function __c215(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -17827,44 +18499,44 @@ function __c216(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "ThirdPartyAuthenticationToken" });
-    case 1:
-      return S.Array(__S(6912, __c216, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           reportName: S.optional(S.String),
           variableType: S.optional(S.String),
           dataType: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserDefinedVariableConfiguration" });
-    case 3:
-      return S.Array(__S(6914, __c216, 2));
-    case 4:
+    case 1:
+      return S.Array(__S(6912, __c216, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          omnitureIntegrationEnabled: S.optional(S.Boolean),
           omnitureCostDataEnabled: S.optional(S.Boolean),
+          omnitureIntegrationEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "OmnitureSettings" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ThirdPartyAuthenticationToken" });
+    case 4:
+      return S.Array(__S(6915, __c216, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          timeMillis: S.optional(S.Number),
-          audible: S.optional(S.Boolean),
-          timePercent: S.optional(S.Number),
           viewabilityPercent: S.optional(S.Number),
+          timePercent: S.optional(S.Number),
+          audible: S.optional(S.Boolean),
+          timeMillis: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CustomViewabilityMetricConfiguration" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           configuration: S.optional(__S(6917, __c216, 5)),
-          name: S.optional(S.String),
           id: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomViewabilityMetric" });
     case 7:
@@ -17877,24 +18549,24 @@ function __c216(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          thirdPartyAuthenticationTokens: S.optional(__S(6913, __c216, 1)),
-          userDefinedVariableConfigurations: S.optional(__S(6915, __c216, 3)),
+          id: S.optional(S.String),
+          firstDayOfWeek: S.optional(S.String),
+          naturalSearchConversionAttributionOption: S.optional(S.String),
+          accountId: S.optional(S.String),
           inAppAttributionTrackingEnabled: S.optional(S.Boolean),
+          subaccountId: S.optional(S.String),
+          userDefinedVariableConfigurations: S.optional(__S(6913, __c216, 1)),
+          analyticsDataSharingEnabled: S.optional(S.Boolean),
           kind: S.optional(S.String),
-          omnitureSettings: S.optional(__S(6916, __c216, 4)),
+          omnitureSettings: S.optional(__S(6914, __c216, 2)),
+          idDimensionValue: S.optional(__S(4672, __c146, 0)),
+          lookbackConfiguration: S.optional(__S(4544, __c142, 0)),
+          thirdPartyAuthenticationTokens: S.optional(__S(6916, __c216, 4)),
           exposureToConversionEnabled: S.optional(S.Boolean),
           customViewabilityMetric: S.optional(__S(6918, __c216, 6)),
-          naturalSearchConversionAttributionOption: S.optional(S.String),
-          advertiserId: S.optional(S.String),
-          analyticsDataSharingEnabled: S.optional(S.Boolean),
-          idDimensionValue: S.optional(__S(4672, __c146, 0)),
-          accountId: S.optional(S.String),
-          subaccountId: S.optional(S.String),
-          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          firstDayOfWeek: S.optional(S.String),
-          id: S.optional(S.String),
           tagSettings: S.optional(__S(6919, __c216, 7)),
-          lookbackConfiguration: S.optional(__S(4544, __c142, 0)),
+          advertiserId: S.optional(S.String),
+          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
         }),
       ).annotate({ identifier: "FloodlightConfiguration" });
   }
@@ -17904,6 +18576,7 @@ function __c217(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -17921,6 +18594,7 @@ function __c218(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -17938,6 +18612,7 @@ function __c219(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           dartId: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -17954,9 +18629,18 @@ function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          kind: S.optional(S.String),
+          conversions: S.optional(__S(7081, __c221, 9)),
+          encryptionInfo: S.optional(__S(7082, __c221, 10)),
+        }),
+      ).annotate({ identifier: "ConversionsBatchInsertRequest" });
+    case 1:
+      return S.suspend(() =>
         S.Extend(
-          __S(7083, __c221, 11),
+          __S(7040, __c220, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -17967,11 +18651,11 @@ function __c220(j: number): any {
           }),
         ),
       ).annotate({ identifier: "BatchinsertConversionsRequest" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
+          status: S.optional(__S(7086, __c221, 14)),
           hasFailures: S.optional(S.Boolean),
-          status: S.optional(__S(7087, __c221, 15)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConversionsBatchInsertResponse" });
@@ -17982,121 +18666,113 @@ function __c221(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          encryptionEntityId: S.optional(S.String),
-          encryptionSource: S.optional(S.String),
-          encryptionEntityType: S.optional(S.String),
-          kind: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EncryptionInfo" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          city: S.optional(S.String),
-          state: S.optional(S.String),
-          hashedFirstName: S.optional(S.String),
-          hashedStreetAddress: S.optional(S.String),
-          hashedLastName: S.optional(S.String),
-          countryCode: S.optional(S.String),
-          postalCode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OfflineUserAddressInfo" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          hashedEmail: S.optional(S.String),
-          hashedPhoneNumber: S.optional(S.String),
-          addressInfo: S.optional(__S(7073, __c221, 1)),
-        }),
-      ).annotate({ identifier: "UserIdentifier" });
-    case 3:
-      return S.Array(__S(7074, __c221, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
           type: S.optional(S.String),
           value: S.optional(S.String),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomFloodlightVariable" });
+    case 1:
+      return S.Array(__S(7072, __c221, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(S.String),
+          hashedStreetAddress: S.optional(S.String),
+          hashedLastName: S.optional(S.String),
+          postalCode: S.optional(S.String),
+          hashedFirstName: S.optional(S.String),
+          city: S.optional(S.String),
+          countryCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OfflineUserAddressInfo" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          addressInfo: S.optional(__S(7074, __c221, 2)),
+          hashedEmail: S.optional(S.String),
+          hashedPhoneNumber: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserIdentifier" });
+    case 4:
+      return S.Array(__S(7075, __c221, 3));
     case 5:
-      return S.Array(__S(7076, __c221, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
           unitPrice: S.optional(S.Number),
-          itemId: S.optional(S.String),
           quantity: S.optional(S.Number),
+          itemId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CartDataItem" });
+    case 6:
+      return S.Array(__S(7077, __c221, 5));
     case 7:
-      return S.Array(__S(7078, __c221, 6));
+      return S.suspend(() =>
+        S.Struct({
+          merchantId: S.optional(S.String),
+          merchantFeedLanguage: S.optional(S.String),
+          merchantFeedLabel: S.optional(S.String),
+          items: S.optional(__S(7078, __c221, 6)),
+        }),
+      ).annotate({ identifier: "CartData" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          merchantFeedLabel: S.optional(S.String),
-          items: S.optional(__S(7079, __c221, 7)),
-          merchantFeedLanguage: S.optional(S.String),
-          merchantId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CartData" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          userIdentifiers: S.optional(__S(7075, __c221, 3)),
-          gclid: S.optional(S.String),
-          nonPersonalizedAd: S.optional(S.Boolean),
-          floodlightConfigurationId: S.optional(S.String),
-          customVariables: S.optional(__S(7077, __c221, 5)),
           sessionAttributesEncoded: S.optional(S.String),
-          dclid: S.optional(S.String),
-          floodlightActivityId: S.optional(S.String),
-          adUserDataConsent: S.optional(S.String),
+          gclid: S.optional(S.String),
           timestampMicros: S.optional(S.String),
-          ordinal: S.optional(S.String),
-          encryptedUserId: S.optional(S.String),
-          childDirectedTreatment: S.optional(S.Boolean),
-          matchId: S.optional(S.String),
-          impressionId: S.optional(S.String),
-          mobileDeviceId: S.optional(S.String),
+          customVariables: S.optional(__S(7073, __c221, 1)),
           quantity: S.optional(S.String),
-          kind: S.optional(S.String),
+          mobileDeviceId: S.optional(S.String),
+          adUserDataConsent: S.optional(S.String),
+          dclid: S.optional(S.String),
+          nonPersonalizedAd: S.optional(S.Boolean),
+          floodlightActivityId: S.optional(S.String),
+          userIdentifiers: S.optional(__S(7076, __c221, 4)),
           encryptedUserIdCandidates: S.optional(__S(7104, __c222, 0)),
+          cartData: S.optional(__S(7079, __c221, 7)),
           limitAdTracking: S.optional(S.Boolean),
-          treatmentForUnderage: S.optional(S.Boolean),
-          cartData: S.optional(__S(7080, __c221, 8)),
+          childDirectedTreatment: S.optional(S.Boolean),
+          floodlightConfigurationId: S.optional(S.String),
           value: S.optional(S.Number),
+          ordinal: S.optional(S.String),
+          treatmentForUnderage: S.optional(S.Boolean),
+          kind: S.optional(S.String),
+          encryptedUserId: S.optional(S.String),
+          impressionId: S.optional(S.String),
+          matchId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Conversion" });
+    case 9:
+      return S.Array(__S(7080, __c221, 8));
     case 10:
-      return S.Array(__S(7081, __c221, 9));
+      return S.suspend(() =>
+        S.Struct({
+          encryptionEntityType: S.optional(S.String),
+          encryptionSource: S.optional(S.String),
+          kind: S.optional(S.String),
+          encryptionEntityId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EncryptionInfo" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          encryptionInfo: S.optional(__S(7072, __c221, 0)),
-          conversions: S.optional(__S(7082, __c221, 10)),
-          kind: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ConversionsBatchInsertRequest" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.optional(S.String),
-          code: S.optional(S.String),
           message: S.optional(S.String),
+          code: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConversionError" });
+    case 12:
+      return S.Array(__S(7083, __c221, 11));
     case 13:
-      return S.Array(__S(7084, __c221, 12));
-    case 14:
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          errors: S.optional(__S(7085, __c221, 13)),
-          conversion: S.optional(__S(7081, __c221, 9)),
+          conversion: S.optional(__S(7080, __c221, 8)),
+          errors: S.optional(__S(7084, __c221, 12)),
         }),
       ).annotate({ identifier: "ConversionStatus" });
-    case 15:
-      return S.Array(__S(7086, __c221, 14));
+    case 14:
+      return S.Array(__S(7085, __c221, 13));
   }
 }
 function __c222(j: number): any {
@@ -18110,6 +18786,7 @@ function __c223(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -18127,6 +18804,7 @@ function __c224(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -18144,11 +18822,11 @@ function __c225(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          units: S.optional(S.String),
           startDate: S.optional(S.String),
+          rateOrCostNanos: S.optional(S.String),
           pricingComment: S.optional(S.String),
           endDate: S.optional(S.String),
-          rateOrCostNanos: S.optional(S.String),
-          units: S.optional(S.String),
         }),
       ).annotate({ identifier: "PricingSchedulePricingPeriod" });
     case 1:
@@ -18156,14 +18834,14 @@ function __c225(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          pricingPeriods: S.optional(__S(7201, __c225, 1)),
-          startDate: S.optional(S.String),
           testingStartDate: S.optional(S.String),
-          pricingType: S.optional(S.String),
-          capCostOption: S.optional(S.String),
-          floodlightActivityId: S.optional(S.String),
+          startDate: S.optional(S.String),
           flighted: S.optional(S.Boolean),
           endDate: S.optional(S.String),
+          pricingType: S.optional(S.String),
+          floodlightActivityId: S.optional(S.String),
+          pricingPeriods: S.optional(__S(7201, __c225, 1)),
+          capCostOption: S.optional(S.String),
         }),
       ).annotate({ identifier: "PricingSchedule" });
   }
@@ -18173,32 +18851,32 @@ function __c226(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          comment: S.optional(S.String),
-          campaignId: S.optional(S.String),
-          campaignIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          placementGroupType: S.optional(S.String),
-          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          externalId: S.optional(S.String),
-          directorySiteId: S.optional(S.String),
-          advertiserId: S.optional(S.String),
-          idDimensionValue: S.optional(__S(4672, __c146, 0)),
           createInfo: S.optional(__S(4704, __c147, 0)),
-          id: S.optional(S.String),
-          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
+          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          idDimensionValue: S.optional(__S(4672, __c146, 0)),
           kind: S.optional(S.String),
+          directorySiteId: S.optional(S.String),
+          siteIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          campaignId: S.optional(S.String),
+          primaryPlacementIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          directorySiteIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          siteId: S.optional(S.String),
+          advertiserId: S.optional(S.String),
+          campaignIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          pricingSchedule: S.optional(__S(7202, __c225, 2)),
+          contentCategoryId: S.optional(S.String),
+          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
+          placementStrategyId: S.optional(S.String),
+          name: S.optional(S.String),
+          primaryPlacementId: S.optional(S.String),
+          comment: S.optional(S.String),
+          externalId: S.optional(S.String),
+          subaccountId: S.optional(S.String),
           childPlacementIds: S.optional(__S(7104, __c222, 0)),
           activeStatus: S.optional(S.String),
-          primaryPlacementId: S.optional(S.String),
-          contentCategoryId: S.optional(S.String),
-          directorySiteIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          name: S.optional(S.String),
-          placementStrategyId: S.optional(S.String),
-          pricingSchedule: S.optional(__S(7202, __c225, 2)),
+          id: S.optional(S.String),
           accountId: S.optional(S.String),
-          siteIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          siteId: S.optional(S.String),
-          primaryPlacementIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          subaccountId: S.optional(S.String),
+          placementGroupType: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlacementGroup" });
   }
@@ -18208,8 +18886,9 @@ function __c227(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          profileId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
+          profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -18232,13 +18911,6 @@ function __c228(j: number): any {
           includeClickThroughUrls: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "TagSetting" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          enabledVideoFormats: S.optional(__S(4864, __c152, 0)),
-          kind: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TranscodeSetting" });
   }
 }
 function __c229(j: number): any {
@@ -18246,121 +18918,128 @@ function __c229(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tagWrappingMode: S.optional(S.String),
-          measurementPartner: S.optional(S.String),
-          linkStatus: S.optional(S.String),
-          wrappedTag: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MeasurementPartnerWrappingData" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           conversionDomainValue: S.optional(S.String),
           conversionDomainId: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlacementSingleConversionDomain" });
+    case 1:
+      return S.Array(__S(7328, __c229, 0));
     case 2:
-      return S.Array(__S(7329, __c229, 1));
+      return S.suspend(() =>
+        S.Struct({
+          conversionDomains: S.optional(__S(7329, __c229, 1)),
+        }),
+      ).annotate({ identifier: "PlacementConversionDomainOverride" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          conversionDomains: S.optional(__S(7330, __c229, 2)),
+          wrappedTag: S.optional(S.String),
+          tagWrappingMode: S.optional(S.String),
+          measurementPartner: S.optional(S.String),
+          linkStatus: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PlacementConversionDomainOverride" });
+      ).annotate({ identifier: "MeasurementPartnerWrappingData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          callToActions: S.optional(__S(3232, __c101, 0)),
-          descriptions: S.optional(__S(7104, __c222, 0)),
-          headlines: S.optional(__S(7104, __c222, 0)),
-          longHeadlines: S.optional(__S(7104, __c222, 0)),
           businessLogoCreativeIds: S.optional(__S(7104, __c222, 0)),
+          descriptions: S.optional(__S(7104, __c222, 0)),
+          longHeadlines: S.optional(__S(7104, __c222, 0)),
+          headlines: S.optional(__S(7104, __c222, 0)),
+          callToActions: S.optional(__S(3232, __c101, 0)),
           businessName: S.optional(S.String),
         }),
       ).annotate({ identifier: "YoutubeSettings" });
     case 5:
       return S.suspend(() =>
         S.Struct({
+          skippable: S.optional(S.Boolean),
+          progressOffset: S.optional(__S(6305, __c197, 1)),
           kind: S.optional(S.String),
-          enabledSizes: S.optional(__S(6240, __c195, 0)),
-          imageOnly: S.optional(S.Boolean),
-          companionsDisabled: S.optional(S.Boolean),
+          skipOffset: S.optional(__S(6305, __c197, 1)),
         }),
-      ).annotate({ identifier: "CompanionSetting" });
+      ).annotate({ identifier: "SkippableSetting" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          skippable: S.optional(S.Boolean),
-          skipOffset: S.optional(__S(6273, __c196, 1)),
+          enabledVideoFormats: S.optional(__S(4864, __c152, 0)),
           kind: S.optional(S.String),
-          progressOffset: S.optional(__S(6273, __c196, 1)),
         }),
-      ).annotate({ identifier: "SkippableSetting" });
+      ).annotate({ identifier: "TranscodeSetting" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          obaEnabled: S.optional(S.Boolean),
-          publisherSpecificationId: S.optional(S.String),
-          orientation: S.optional(S.String),
-          durationSeconds: S.optional(S.Number),
+          companionsDisabled: S.optional(S.Boolean),
+          enabledSizes: S.optional(__S(6272, __c196, 0)),
+          imageOnly: S.optional(S.Boolean),
           kind: S.optional(S.String),
-          obaSettings: S.optional(__S(6272, __c196, 0)),
-          companionSettings: S.optional(__S(7333, __c229, 5)),
-          transcodeSettings: S.optional(__S(7297, __c228, 1)),
-          skippableSettings: S.optional(__S(7334, __c229, 6)),
         }),
-      ).annotate({ identifier: "VideoSettings" });
+      ).annotate({ identifier: "CompanionSetting" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          accountId: S.optional(S.String),
-          sslRequired: S.optional(S.Boolean),
+          skippableSettings: S.optional(__S(7333, __c229, 5)),
+          transcodeSettings: S.optional(__S(7334, __c229, 6)),
+          orientation: S.optional(S.String),
+          obaEnabled: S.optional(S.Boolean),
+          durationSeconds: S.optional(S.Number),
+          publisherSpecificationId: S.optional(S.String),
+          kind: S.optional(S.String),
+          companionSettings: S.optional(__S(7335, __c229, 7)),
+          obaSettings: S.optional(__S(6304, __c197, 0)),
+        }),
+      ).annotate({ identifier: "VideoSettings" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          siteServed: S.optional(S.Boolean),
           siteIdDimensionValue: S.optional(__S(4672, __c146, 0)),
           contentCategoryId: S.optional(S.String),
-          compatibility: S.optional(S.String),
-          comment: S.optional(S.String),
-          tagSetting: S.optional(__S(7296, __c228, 0)),
-          placementStrategyId: S.optional(S.String),
-          activeStatus: S.optional(S.String),
-          idDimensionValue: S.optional(__S(4672, __c146, 0)),
-          id: S.optional(S.String),
-          primary: S.optional(S.Boolean),
-          directorySiteId: S.optional(S.String),
-          kind: S.optional(S.String),
-          placementGroupIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          videoActiveViewOptOut: S.optional(S.Boolean),
+          conversionDomainOverride: S.optional(__S(7330, __c229, 2)),
+          pricingSchedule: S.optional(__S(7202, __c225, 2)),
+          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
           subaccountId: S.optional(S.String),
+          adServingPlatformId: S.optional(S.String),
+          idDimensionValue: S.optional(__S(4672, __c146, 0)),
           name: S.optional(S.String),
-          publisherUpdateInfo: S.optional(__S(4704, __c147, 0)),
-          tagFormats: S.optional(__S(3232, __c101, 0)),
-          paymentApproved: S.optional(S.Boolean),
-          additionalSizes: S.optional(__S(6240, __c195, 0)),
-          partnerWrappingData: S.optional(__S(7328, __c229, 0)),
+          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
+          directorySiteId: S.optional(S.String),
+          activeStatus: S.optional(S.String),
+          additionalSizes: S.optional(__S(6272, __c196, 0)),
+          placementStrategyId: S.optional(S.String),
+          kind: S.optional(S.String),
+          wrappingOptOut: S.optional(S.Boolean),
           adBlockingOptOut: S.optional(S.Boolean),
           externalId: S.optional(S.String),
-          siteId: S.optional(S.String),
-          directorySiteIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          conversionDomainOverride: S.optional(__S(7331, __c229, 3)),
-          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          paymentSource: S.optional(S.String),
+          partnerWrappingData: S.optional(__S(7331, __c229, 3)),
+          compatibility: S.optional(S.String),
+          allowOnYoutube: S.optional(S.Boolean),
           keyName: S.optional(S.String),
-          campaignId: S.optional(S.String),
-          status: S.optional(S.String),
-          vpaidAdapterChoice: S.optional(S.String),
+          primary: S.optional(S.Boolean),
+          siteId: S.optional(S.String),
           youtubeSettings: S.optional(__S(7332, __c229, 4)),
           campaignIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          allowOnYoutube: S.optional(S.Boolean),
-          createInfo: S.optional(__S(4704, __c147, 0)),
-          siteServed: S.optional(S.Boolean),
-          lookbackConfiguration: S.optional(__S(4544, __c142, 0)),
-          wrappingOptOut: S.optional(S.Boolean),
-          pricingSchedule: S.optional(__S(7202, __c225, 2)),
-          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
-          advertiserId: S.optional(S.String),
+          accountId: S.optional(S.String),
+          placementGroupIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          status: S.optional(S.String),
+          tagFormats: S.optional(__S(3232, __c101, 0)),
           size: S.optional(__S(4832, __c151, 0)),
-          adServingPlatformId: S.optional(S.String),
-          videoSettings: S.optional(__S(7335, __c229, 7)),
+          tagSetting: S.optional(__S(7296, __c228, 0)),
+          videoActiveViewOptOut: S.optional(S.Boolean),
+          videoSettings: S.optional(__S(7336, __c229, 8)),
+          lookbackConfiguration: S.optional(__S(4544, __c142, 0)),
+          paymentApproved: S.optional(S.Boolean),
+          sslRequired: S.optional(S.Boolean),
+          campaignId: S.optional(S.String),
+          paymentSource: S.optional(S.String),
+          createInfo: S.optional(__S(4704, __c147, 0)),
+          publisherUpdateInfo: S.optional(__S(4704, __c147, 0)),
+          vpaidAdapterChoice: S.optional(S.String),
+          advertiserId: S.optional(S.String),
+          directorySiteIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          id: S.optional(S.String),
           placementGroupId: S.optional(S.String),
+          comment: S.optional(S.String),
         }),
       ).annotate({ identifier: "Placement" });
   }
@@ -18370,6 +19049,7 @@ function __c230(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -18400,8 +19080,9 @@ function __c232(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -18417,8 +19098,9 @@ function __c233(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          profileId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           code: S.String.pipe(T.Label()),
+          profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -18434,6 +19116,7 @@ function __c234(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -18452,13 +19135,13 @@ function __c235(j: number): any {
       return S.suspend(() =>
         S.Struct({
           variableFriendlyName: S.optional(S.String),
-          value: S.optional(S.String),
+          negation: S.optional(S.Boolean),
           variableName: S.optional(S.String),
-          remarketingListId: S.optional(S.String),
-          operator: S.optional(S.String),
           contains: S.optional(S.Boolean),
           type: S.optional(S.String),
-          negation: S.optional(S.Boolean),
+          remarketingListId: S.optional(S.String),
+          operator: S.optional(S.String),
+          value: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListPopulationTerm" });
     case 1:
@@ -18482,19 +19165,19 @@ function __c235(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          active: S.optional(S.Boolean),
           listPopulationRule: S.optional(__S(7524, __c235, 4)),
+          name: S.optional(S.String),
+          active: S.optional(S.Boolean),
+          subaccountId: S.optional(S.String),
+          listSource: S.optional(S.String),
+          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
           description: S.optional(S.String),
           accountId: S.optional(S.String),
-          lifeSpan: S.optional(S.String),
-          subaccountId: S.optional(S.String),
           kind: S.optional(S.String),
-          id: S.optional(S.String),
           advertiserId: S.optional(S.String),
+          id: S.optional(S.String),
           listSize: S.optional(S.String),
-          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          name: S.optional(S.String),
-          listSource: S.optional(S.String),
+          lifeSpan: S.optional(S.String),
         }),
       ).annotate({ identifier: "RemarketingList" });
   }
@@ -18504,6 +19187,7 @@ function __c236(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           remarketingListId: S.String.pipe(T.Label()),
         }).pipe(
@@ -18521,8 +19205,8 @@ function __c237(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sharedAccountIds: S.optional(__S(7104, __c222, 0)),
           kind: S.optional(S.String),
+          sharedAccountIds: S.optional(__S(7104, __c222, 0)),
           remarketingListId: S.optional(S.String),
           sharedAdvertiserIds: S.optional(__S(7104, __c222, 0)),
         }),
@@ -18534,8 +19218,9 @@ function __c238(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          profileId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           reportId: S.String.pipe(T.Label()),
+          profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -18557,23 +19242,23 @@ function __c240(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metricNames: S.optional(__S(7104, __c222, 0)),
           kind: S.optional(S.String),
+          metricNames: S.optional(__S(7104, __c222, 0)),
           filters: S.optional(__S(7648, __c239, 0)),
         }),
       ).annotate({ identifier: "Activities" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           filteredEventIds: S.optional(__S(7648, __c239, 0)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomRichMediaEvents" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sortOrder: S.optional(S.String),
           kind: S.optional(S.String),
+          sortOrder: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "SortedDimension" });
@@ -18582,136 +19267,136 @@ function __c240(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          dateRange: S.optional(__S(6688, __c209, 0)),
-          activities: S.optional(__S(7680, __c240, 0)),
-          customRichMediaEvents: S.optional(__S(7681, __c240, 1)),
-          reachByFrequencyMetricNames: S.optional(__S(7104, __c222, 0)),
-          metricNames: S.optional(__S(7104, __c222, 0)),
-          dimensionFilters: S.optional(__S(7648, __c239, 0)),
-          dimensions: S.optional(__S(7683, __c240, 3)),
-        }),
-      ).annotate({ identifier: "ReportReachCriteria" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          maximumImpressionInteractions: S.optional(S.Number),
-          includeUnattributedIPConversions: S.optional(S.Boolean),
-          impressionsLookbackWindow: S.optional(S.Number),
-          maximumInteractionGap: S.optional(S.Number),
-          includeUnattributedCookieConversions: S.optional(S.Boolean),
-          clicksLookbackWindow: S.optional(S.Number),
-          maximumClickInteractions: S.optional(S.Number),
-          includeAttributedIPConversions: S.optional(S.Boolean),
-          pivotOnInteractionPath: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ReportPathToConversionCriteriaReportProperties" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          activityFilters: S.optional(__S(7648, __c239, 0)),
-          customRichMediaEvents: S.optional(__S(7648, __c239, 0)),
-          reportProperties: S.optional(__S(7685, __c240, 5)),
-          dateRange: S.optional(__S(6688, __c209, 0)),
-          customFloodlightVariables: S.optional(__S(7683, __c240, 3)),
-          metricNames: S.optional(__S(7104, __c222, 0)),
-          floodlightConfigId: S.optional(__S(4672, __c146, 0)),
-          perInteractionDimensions: S.optional(__S(7683, __c240, 3)),
-          conversionDimensions: S.optional(__S(7683, __c240, 3)),
-        }),
-      ).annotate({ identifier: "ReportPathToConversionCriteria" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          metricNames: S.optional(__S(7104, __c222, 0)),
           activities: S.optional(__S(7680, __c240, 0)),
           dimensionFilters: S.optional(__S(7648, __c239, 0)),
           dateRange: S.optional(__S(6688, __c209, 0)),
+          metricNames: S.optional(__S(7104, __c222, 0)),
           customRichMediaEvents: S.optional(__S(7681, __c240, 1)),
           dimensions: S.optional(__S(7683, __c240, 3)),
         }),
       ).annotate({ identifier: "ReportCriteria" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          dimensionFilters: S.optional(__S(7648, __c239, 0)),
+          dimensions: S.optional(__S(7683, __c240, 3)),
+          reachByFrequencyMetricNames: S.optional(__S(7104, __c222, 0)),
+          activities: S.optional(__S(7680, __c240, 0)),
+          dateRange: S.optional(__S(6688, __c209, 0)),
+          customRichMediaEvents: S.optional(__S(7681, __c240, 1)),
+          metricNames: S.optional(__S(7104, __c222, 0)),
+        }),
+      ).annotate({ identifier: "ReportReachCriteria" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          timezone: S.optional(S.String),
+          every: S.optional(S.Number),
+          startDate: S.optional(S.String),
+          expirationDate: S.optional(S.String),
+          repeatsOnWeekDays: S.optional(__S(3232, __c101, 0)),
+          repeats: S.optional(S.String),
+          runsOnDayOfMonth: S.optional(S.String),
+          active: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ReportSchedule" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          includeUnattributedIPConversions: S.optional(S.Boolean),
+          includeAttributedIPConversions: S.optional(S.Boolean),
+          includeUnattributedCookieConversions: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ReportFloodlightCriteriaReportProperties" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          active: S.optional(S.Boolean),
-          repeatsOnWeekDays: S.optional(__S(3232, __c101, 0)),
-          every: S.optional(S.Number),
-          repeats: S.optional(S.String),
-          runsOnDayOfMonth: S.optional(S.String),
-          expirationDate: S.optional(S.String),
-          timezone: S.optional(S.String),
-          startDate: S.optional(S.String),
+          floodlightConfigId: S.optional(__S(4672, __c146, 0)),
+          reportProperties: S.optional(__S(7687, __c240, 7)),
+          dimensionFilters: S.optional(__S(7648, __c239, 0)),
+          metricNames: S.optional(__S(7104, __c222, 0)),
+          dimensions: S.optional(__S(7683, __c240, 3)),
+          customRichMediaEvents: S.optional(__S(7648, __c239, 0)),
+          dateRange: S.optional(__S(6688, __c209, 0)),
         }),
-      ).annotate({ identifier: "ReportSchedule" });
+      ).annotate({ identifier: "ReportFloodlightCriteria" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          dimensionFilters: S.optional(__S(7648, __c239, 0)),
-          metricNames: S.optional(__S(7104, __c222, 0)),
-          dimensions: S.optional(__S(7683, __c240, 3)),
-          dateRange: S.optional(__S(6688, __c209, 0)),
-        }),
-      ).annotate({ identifier: "ReportCrossMediaReachCriteria" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
+          maximumClickInteractions: S.optional(S.Number),
+          pivotOnInteractionPath: S.optional(S.Boolean),
+          clicksLookbackWindow: S.optional(S.Number),
           includeUnattributedCookieConversions: S.optional(S.Boolean),
           includeUnattributedIPConversions: S.optional(S.Boolean),
           includeAttributedIPConversions: S.optional(S.Boolean),
+          maximumImpressionInteractions: S.optional(S.Number),
+          impressionsLookbackWindow: S.optional(S.Number),
+          maximumInteractionGap: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "ReportFloodlightCriteriaReportProperties" });
+      ).annotate({ identifier: "ReportPathToConversionCriteriaReportProperties" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          reportProperties: S.optional(__S(7689, __c240, 9)),
+          conversionDimensions: S.optional(__S(7683, __c240, 3)),
+          dateRange: S.optional(__S(6688, __c209, 0)),
+          perInteractionDimensions: S.optional(__S(7683, __c240, 3)),
+          activityFilters: S.optional(__S(7648, __c239, 0)),
+          customFloodlightVariables: S.optional(__S(7683, __c240, 3)),
+          metricNames: S.optional(__S(7104, __c222, 0)),
+          floodlightConfigId: S.optional(__S(4672, __c146, 0)),
+          customRichMediaEvents: S.optional(__S(7648, __c239, 0)),
+        }),
+      ).annotate({ identifier: "ReportPathToConversionCriteria" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          dateRange: S.optional(__S(6688, __c209, 0)),
-          floodlightConfigId: S.optional(__S(4672, __c146, 0)),
-          customRichMediaEvents: S.optional(__S(7648, __c239, 0)),
-          metricNames: S.optional(__S(7104, __c222, 0)),
-          dimensionFilters: S.optional(__S(7648, __c239, 0)),
-          dimensions: S.optional(__S(7683, __c240, 3)),
-          reportProperties: S.optional(__S(7690, __c240, 10)),
-        }),
-      ).annotate({ identifier: "ReportFloodlightCriteria" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          email: S.optional(S.String),
           kind: S.optional(S.String),
+          email: S.optional(S.String),
           deliveryType: S.optional(S.String),
         }),
       ).annotate({ identifier: "Recipient" });
+    case 12:
+      return S.Array(__S(7691, __c240, 11));
     case 13:
-      return S.Array(__S(7692, __c240, 12));
-    case 14:
       return S.suspend(() =>
         S.Struct({
           emailOwner: S.optional(S.Boolean),
-          recipients: S.optional(__S(7693, __c240, 13)),
-          emailOwnerDeliveryType: S.optional(S.String),
           message: S.optional(S.String),
+          recipients: S.optional(__S(7692, __c240, 12)),
+          emailOwnerDeliveryType: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReportDelivery" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          dimensions: S.optional(__S(7683, __c240, 3)),
+          metricNames: S.optional(__S(7104, __c222, 0)),
+          dimensionFilters: S.optional(__S(7648, __c239, 0)),
+          dateRange: S.optional(__S(6688, __c209, 0)),
+        }),
+      ).annotate({ identifier: "ReportCrossMediaReachCriteria" });
     case 15:
       return S.suspend(() =>
         S.Struct({
+          criteria: S.optional(__S(7684, __c240, 4)),
+          type: S.optional(S.String),
+          reachCriteria: S.optional(__S(7685, __c240, 5)),
+          schedule: S.optional(__S(7686, __c240, 6)),
+          kind: S.optional(S.String),
+          subAccountId: S.optional(S.String),
+          fileName: S.optional(S.String),
+          lastModifiedTime: S.optional(S.String),
+          floodlightCriteria: S.optional(__S(7688, __c240, 8)),
+          pathToConversionCriteria: S.optional(__S(7690, __c240, 10)),
           id: S.optional(S.String),
-          etag: S.optional(S.String),
-          reachCriteria: S.optional(__S(7684, __c240, 4)),
+          delivery: S.optional(__S(7693, __c240, 13)),
+          format: S.optional(S.String),
+          accountId: S.optional(S.String),
+          crossMediaReachCriteria: S.optional(__S(7694, __c240, 14)),
           name: S.optional(S.String),
           ownerProfileId: S.optional(S.String),
-          fileName: S.optional(S.String),
-          pathToConversionCriteria: S.optional(__S(7686, __c240, 6)),
-          criteria: S.optional(__S(7687, __c240, 7)),
-          kind: S.optional(S.String),
-          schedule: S.optional(__S(7688, __c240, 8)),
-          lastModifiedTime: S.optional(S.String),
-          accountId: S.optional(S.String),
-          type: S.optional(S.String),
-          format: S.optional(S.String),
-          crossMediaReachCriteria: S.optional(__S(7689, __c240, 9)),
-          floodlightCriteria: S.optional(__S(7691, __c240, 11)),
-          delivery: S.optional(__S(7694, __c240, 14)),
-          subAccountId: S.optional(S.String),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "Report" });
   }
@@ -18721,6 +19406,7 @@ function __c241(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           reportId: S.String.pipe(T.Label()),
           fileId: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
@@ -18738,9 +19424,18 @@ function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          encryptionInfo: S.optional(__S(7082, __c221, 10)),
+          conversions: S.optional(__S(7081, __c221, 9)),
+          kind: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConversionsBatchUpdateRequest" });
+    case 1:
+      return S.suspend(() =>
         S.Extend(
-          __S(7083, __c221, 11),
+          __S(7744, __c242, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -18751,10 +19446,10 @@ function __c242(j: number): any {
           }),
         ),
       ).annotate({ identifier: "BatchupdateConversionsRequest" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(__S(7087, __c221, 15)),
+          status: S.optional(__S(7086, __c221, 14)),
           kind: S.optional(S.String),
           hasFailures: S.optional(S.Boolean),
         }),
@@ -18766,8 +19461,9 @@ function __c243(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -18783,77 +19479,84 @@ function __c244(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          vpaidAdapterChoiceTemplate: S.optional(S.String),
-          disableNewCookie: S.optional(S.Boolean),
-          adBlockingOptOut: S.optional(S.Boolean),
-          tagSetting: S.optional(__S(7296, __c228, 0)),
-          activeViewOptOut: S.optional(S.Boolean),
-          videoActiveViewOptOutTemplate: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "SiteSettings" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          companionsDisabled: S.optional(S.Boolean),
-          enabledSizes: S.optional(__S(6240, __c195, 0)),
-          kind: S.optional(S.String),
-          imageOnly: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "SiteCompanionSetting" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          progressOffset: S.optional(__S(6273, __c196, 1)),
-          skipOffset: S.optional(__S(6273, __c196, 1)),
-          kind: S.optional(S.String),
-          skippable: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "SiteSkippableSetting" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          obaSettings: S.optional(__S(6272, __c196, 0)),
-          kind: S.optional(S.String),
-          obaEnabled: S.optional(S.Boolean),
-          transcodeSettings: S.optional(__S(7297, __c228, 1)),
-          orientation: S.optional(S.String),
-          companionSettings: S.optional(__S(7809, __c244, 1)),
-          skippableSettings: S.optional(__S(7810, __c244, 2)),
-          publisherSpecificationId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SiteVideoSettings" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          lastName: S.optional(S.String),
+          phone: S.optional(S.String),
           firstName: S.optional(S.String),
+          id: S.optional(S.String),
+          address: S.optional(S.String),
+          lastName: S.optional(S.String),
           email: S.optional(S.String),
           title: S.optional(S.String),
           contactType: S.optional(S.String),
-          address: S.optional(S.String),
-          phone: S.optional(S.String),
         }),
       ).annotate({ identifier: "SiteContact" });
+    case 1:
+      return S.Array(__S(7808, __c244, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          activeViewOptOut: S.optional(S.Boolean),
+          adBlockingOptOut: S.optional(S.Boolean),
+          tagSetting: S.optional(__S(7296, __c228, 0)),
+          videoActiveViewOptOutTemplate: S.optional(S.Boolean),
+          vpaidAdapterChoiceTemplate: S.optional(S.String),
+          disableNewCookie: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "SiteSettings" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.optional(S.String),
+          skipOffset: S.optional(__S(6305, __c197, 1)),
+          progressOffset: S.optional(__S(6305, __c197, 1)),
+          skippable: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "SiteSkippableSetting" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.optional(S.String),
+          enabledVideoFormats: S.optional(__S(4864, __c152, 0)),
+        }),
+      ).annotate({ identifier: "SiteTranscodeSetting" });
     case 5:
-      return S.Array(__S(7812, __c244, 4));
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.optional(S.String),
+          enabledSizes: S.optional(__S(6272, __c196, 0)),
+          imageOnly: S.optional(S.Boolean),
+          companionsDisabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "SiteCompanionSetting" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          approved: S.optional(S.Boolean),
-          id: S.optional(S.String),
-          directorySiteIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          keyName: S.optional(S.String),
-          siteSettings: S.optional(__S(7808, __c244, 0)),
-          adServingPlatformId: S.optional(S.String),
-          videoSettings: S.optional(__S(7811, __c244, 3)),
-          name: S.optional(S.String),
-          directorySiteId: S.optional(S.String),
-          accountId: S.optional(S.String),
-          subaccountId: S.optional(S.String),
-          siteContacts: S.optional(__S(7813, __c244, 5)),
-          idDimensionValue: S.optional(__S(4672, __c146, 0)),
+          skippableSettings: S.optional(__S(7811, __c244, 3)),
+          obaSettings: S.optional(__S(6304, __c197, 0)),
+          obaEnabled: S.optional(S.Boolean),
           kind: S.optional(S.String),
+          transcodeSettings: S.optional(__S(7812, __c244, 4)),
+          companionSettings: S.optional(__S(7813, __c244, 5)),
+          orientation: S.optional(S.String),
+          publisherSpecificationId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SiteVideoSettings" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          directorySiteId: S.optional(S.String),
+          directorySiteIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          kind: S.optional(S.String),
+          siteContacts: S.optional(__S(7809, __c244, 1)),
+          adServingPlatformId: S.optional(S.String),
+          siteSettings: S.optional(__S(7810, __c244, 2)),
+          accountId: S.optional(S.String),
+          keyName: S.optional(S.String),
+          name: S.optional(S.String),
+          idDimensionValue: S.optional(__S(4672, __c146, 0)),
+          videoSettings: S.optional(__S(7814, __c244, 6)),
+          approved: S.optional(S.Boolean),
+          subaccountId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Site" });
   }
@@ -18863,6 +19566,7 @@ function __c245(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -18880,6 +19584,7 @@ function __c246(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           studioCreativeId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -18896,26 +19601,26 @@ function __c247(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          height: S.optional(S.Number),
           width: S.optional(S.Number),
+          height: S.optional(S.Number),
         }),
       ).annotate({ identifier: "StudioCreativeDimension" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           backupImageAssetId: S.optional(S.String),
-          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
+          assetIds: S.optional(__S(7104, __c222, 0)),
+          studioCampaignId: S.optional(S.String),
+          dynamicProfileId: S.optional(S.String),
+          status: S.optional(S.String),
+          studioAccountId: S.optional(S.String),
+          format: S.optional(S.String),
+          createdInfo: S.optional(__S(4704, __c147, 0)),
           studioAdvertiserId: S.optional(S.String),
           dimension: S.optional(__S(7904, __c247, 0)),
-          format: S.optional(S.String),
-          dynamicProfileId: S.optional(S.String),
-          name: S.optional(S.String),
-          studioCampaignId: S.optional(S.String),
-          createdInfo: S.optional(__S(4704, __c147, 0)),
-          studioAccountId: S.optional(S.String),
-          assetIds: S.optional(__S(7104, __c222, 0)),
           id: S.optional(S.String),
-          status: S.optional(S.String),
+          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "StudioCreative" });
   }
@@ -18925,6 +19630,7 @@ function __c248(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -18942,11 +19648,11 @@ function __c249(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accountId: S.optional(S.String),
           id: S.optional(S.String),
           availablePermissionIds: S.optional(__S(7104, __c222, 0)),
           kind: S.optional(S.String),
           name: S.optional(S.String),
+          accountId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Subaccount" });
   }
@@ -18956,8 +19662,9 @@ function __c250(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          profileId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
+          profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -18973,17 +19680,17 @@ function __c251(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lifeSpan: S.optional(S.String),
-          subaccountId: S.optional(S.String),
-          listSize: S.optional(S.String),
-          kind: S.optional(S.String),
           id: S.optional(S.String),
+          listSize: S.optional(S.String),
+          lifeSpan: S.optional(S.String),
+          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          kind: S.optional(S.String),
           description: S.optional(S.String),
           accountId: S.optional(S.String),
-          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          advertiserId: S.optional(S.String),
-          active: S.optional(S.Boolean),
           listSource: S.optional(S.String),
+          active: S.optional(S.Boolean),
+          subaccountId: S.optional(S.String),
+          advertiserId: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "TargetableRemarketingList" });
@@ -18994,6 +19701,7 @@ function __c252(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -19011,20 +19719,20 @@ function __c253(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          keyValueTargetingExpression: S.optional(__S(5410, __c169, 2)),
-          technologyTargeting: S.optional(__S(5409, __c169, 1)),
-          dayPartTargeting: S.optional(__S(5412, __c169, 4)),
-          listTargetingExpression: S.optional(__S(5410, __c169, 2)),
-          geoTargeting: S.optional(__S(5411, __c169, 3)),
-          name: S.optional(S.String),
-          id: S.optional(S.String),
-          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          keyValueTargetingExpression: S.optional(__S(5442, __c170, 2)),
+          geoTargeting: S.optional(__S(5447, __c170, 7)),
           kind: S.optional(S.String),
-          languageTargeting: S.optional(__S(5408, __c169, 0)),
-          advertiserId: S.optional(S.String),
-          accountId: S.optional(S.String),
-          contextualKeywordTargeting: S.optional(__S(5415, __c169, 7)),
+          contextualKeywordTargeting: S.optional(__S(5446, __c170, 6)),
           subaccountId: S.optional(S.String),
+          name: S.optional(S.String),
+          languageTargeting: S.optional(__S(5440, __c170, 0)),
+          accountId: S.optional(S.String),
+          listTargetingExpression: S.optional(__S(5442, __c170, 2)),
+          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          dayPartTargeting: S.optional(__S(5441, __c170, 1)),
+          technologyTargeting: S.optional(__S(5443, __c170, 3)),
+          id: S.optional(S.String),
+          advertiserId: S.optional(S.String),
         }),
       ).annotate({ identifier: "TargetingTemplate" });
   }
@@ -19034,11 +19742,12 @@ function __c254(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           accountId: S.optional(S.String.pipe(T.Query())),
-          countryDartId: S.optional(S.String.pipe(T.Query())),
-          id: S.String.pipe(T.Label()),
           tvDataProvider: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
+          countryDartId: S.optional(S.String.pipe(T.Query())),
+          id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -19050,9 +19759,9 @@ function __c254(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          startDate: S.optional(S.String),
-          dateWindow: S.optional(S.String),
           spend: S.optional(S.Number),
+          dateWindow: S.optional(S.String),
+          startDate: S.optional(S.String),
         }),
       ).annotate({ identifier: "TvCampaignTimepoint" });
     case 2:
@@ -19060,9 +19769,9 @@ function __c254(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           timepoints: S.optional(__S(8130, __c254, 2)),
           id: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "TvCampaignDetail" });
   }
@@ -19072,6 +19781,7 @@ function __c255(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -19088,14 +19798,14 @@ function __c256(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          subAccountName: S.optional(S.String),
-          profileId: S.optional(S.String),
-          kind: S.optional(S.String),
           userName: S.optional(S.String),
-          accountId: S.optional(S.String),
-          subAccountId: S.optional(S.String),
           accountName: S.optional(S.String),
+          kind: S.optional(S.String),
+          subAccountName: S.optional(S.String),
+          subAccountId: S.optional(S.String),
+          profileId: S.optional(S.String),
           etag: S.optional(S.String),
+          accountId: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserProfile" });
   }
@@ -19105,6 +19815,7 @@ function __c257(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
           profileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -19122,9 +19833,9 @@ function __c258(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          kind: S.optional(S.String),
           id: S.optional(S.String),
+          kind: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserRolePermissionGroup" });
   }
@@ -19134,8 +19845,9 @@ function __c259(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -19152,10 +19864,10 @@ function __c260(j: number): any {
       return S.suspend(() =>
         S.Struct({
           permissionGroupId: S.optional(S.String),
-          id: S.optional(S.String),
           name: S.optional(S.String),
-          kind: S.optional(S.String),
+          id: S.optional(S.String),
           availability: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserRolePermission" });
   }
@@ -19165,8 +19877,9 @@ function __c261(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -19190,6 +19903,7 @@ function __c263(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -19213,14 +19927,14 @@ function __c265(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accountId: S.optional(S.String),
           permissions: S.optional(__S(8448, __c264, 0)),
-          subaccountId: S.optional(S.String),
-          parentUserRoleId: S.optional(S.String),
-          id: S.optional(S.String),
+          accountId: S.optional(S.String),
           kind: S.optional(S.String),
+          id: S.optional(S.String),
           defaultUserRole: S.optional(S.Boolean),
+          parentUserRoleId: S.optional(S.String),
           name: S.optional(S.String),
+          subaccountId: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserRole" });
   }
@@ -19230,8 +19944,9 @@ function __c266(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.Number.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
+          id: S.Number.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -19247,11 +19962,11 @@ function __c267(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          targetBitRate: S.optional(S.Number),
+          resolution: S.optional(__S(4832, __c151, 0)),
+          kind: S.optional(S.String),
           id: S.optional(S.Number),
           fileType: S.optional(S.String),
-          kind: S.optional(S.String),
-          resolution: S.optional(__S(4832, __c151, 0)),
+          targetBitRate: S.optional(S.Number),
         }),
       ).annotate({ identifier: "VideoFormat" });
   }
@@ -19263,6 +19978,7 @@ function __c268(j: number): any {
         S.Extend(
           __S(4609, __c144, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19280,8 +19996,9 @@ function __c269(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5454, __c170, 14),
+          __S(5486, __c171, 14),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19299,8 +20016,9 @@ function __c270(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5504, __c172, 0),
+          __S(5536, __c173, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19318,8 +20036,9 @@ function __c271(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5602, __c175, 2),
+          __S(5634, __c176, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19337,8 +20056,9 @@ function __c272(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5665, __c177, 1),
+          __S(5697, __c178, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19358,6 +20078,7 @@ function __c273(j: number): any {
         S.Extend(
           __S(8768, __c274, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             billingProfileId: S.String.pipe(T.Label()),
             profileId: S.String.pipe(T.Label()),
           }),
@@ -19376,11 +20097,11 @@ function __c274(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          advertiserId: S.optional(S.String),
-          subaccountId: S.optional(S.String),
-          accountId: S.optional(S.String),
           campaignId: S.optional(S.String),
+          subaccountId: S.optional(S.String),
+          advertiserId: S.optional(S.String),
+          kind: S.optional(S.String),
+          accountId: S.optional(S.String),
         }),
       ).annotate({ identifier: "BillingAssignment" });
   }
@@ -19392,6 +20113,7 @@ function __c275(j: number): any {
         S.Extend(
           __S(8832, __c276, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
             campaignId: S.String.pipe(T.Label()),
           }),
@@ -19421,8 +20143,9 @@ function __c277(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5802, __c181, 10),
+          __S(5834, __c182, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19440,8 +20163,9 @@ function __c278(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          profileId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
+          profileId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -19457,8 +20181,9 @@ function __c279(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5952, __c186, 0),
+          __S(5984, __c187, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19476,17 +20201,17 @@ function __c280(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          richMedia: S.optional(S.Boolean),
           idDimensionValue: S.optional(__S(4672, __c146, 0)),
-          warnedValidationRules: S.optional(__S(3232, __c101, 0)),
-          assetIdentifier: S.optional(__S(6304, __c197, 0)),
-          counterCustomEvents: S.optional(__S(6340, __c198, 4)),
-          exitCustomEvents: S.optional(__S(6340, __c198, 4)),
-          detectedFeatures: S.optional(__S(3232, __c101, 0)),
+          assetIdentifier: S.optional(__S(6342, __c198, 6)),
+          richMedia: S.optional(S.Boolean),
+          clickTags: S.optional(__S(6338, __c198, 2)),
           kind: S.optional(S.String),
-          clickTags: S.optional(__S(6342, __c198, 6)),
-          timerCustomEvents: S.optional(__S(6340, __c198, 4)),
+          warnedValidationRules: S.optional(__S(3232, __c101, 0)),
+          counterCustomEvents: S.optional(__S(6343, __c198, 7)),
+          exitCustomEvents: S.optional(__S(6343, __c198, 7)),
+          detectedFeatures: S.optional(__S(3232, __c101, 0)),
           id: S.optional(S.String),
+          timerCustomEvents: S.optional(__S(6343, __c198, 7)),
         }),
       ).annotate({ identifier: "CreativeAssetMetadata" });
     case 1:
@@ -19494,8 +20219,9 @@ function __c280(j: number): any {
         S.Extend(
           __S(8960, __c280, 0),
           S.Struct({
-            profileId: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             advertiserId: S.String.pipe(T.Label()),
+            profileId: S.String.pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
           }),
@@ -19519,8 +20245,9 @@ function __c281(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6048, __c189, 0),
+          __S(6080, __c190, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19538,10 +20265,11 @@ function __c282(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6112, __c191, 0),
+          __S(6144, __c192, 0),
           S.Struct({
-            creativeFieldId: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
+            creativeFieldId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -19558,8 +20286,9 @@ function __c283(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6176, __c193, 0),
+          __S(6208, __c194, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19579,6 +20308,7 @@ function __c284(j: number): any {
         S.Extend(
           __S(6378, __c199, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19598,6 +20328,7 @@ function __c285(j: number): any {
         S.Extend(
           __S(6434, __c201, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19621,7 +20352,12 @@ function __c286(j: number): any {
       ).annotate({ identifier: "DynamicFeedsInsertRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(9152, __c286, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(9152, __c286, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "studio/dynamicFeeds",
@@ -19635,7 +20371,12 @@ function __c287(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(6577, __c205, 17), S.Struct({})).pipe(
+        S.Extend(
+          __S(6577, __c205, 17),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "studio/dynamicProfiles",
@@ -19652,6 +20393,7 @@ function __c288(j: number): any {
         S.Extend(
           __S(9248, __c289, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19669,10 +20411,10 @@ function __c289(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          objectType: S.optional(S.String),
-          kind: S.optional(S.String),
           name: S.optional(S.String),
+          objectType: S.optional(S.String),
           objectId: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "DynamicTargetingKey" });
   }
@@ -19682,6 +20424,7 @@ function __c290(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           profileId: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
@@ -19701,6 +20444,7 @@ function __c291(j: number): any {
         S.Extend(
           __S(6624, __c207, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19720,6 +20464,7 @@ function __c292(j: number): any {
         S.Extend(
           __S(6788, __c212, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19739,6 +20484,7 @@ function __c293(j: number): any {
         S.Extend(
           __S(6848, __c214, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19758,6 +20504,7 @@ function __c294(j: number): any {
         S.Extend(
           __S(7232, __c226, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19775,8 +20522,9 @@ function __c295(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7336, __c229, 8),
+          __S(7337, __c229, 9),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19796,6 +20544,7 @@ function __c296(j: number): any {
         S.Extend(
           __S(7392, __c231, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19815,6 +20564,7 @@ function __c297(j: number): any {
         S.Extend(
           __S(7525, __c235, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19834,6 +20584,7 @@ function __c298(j: number): any {
         S.Extend(
           __S(7695, __c240, 15),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19851,8 +20602,9 @@ function __c299(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7814, __c244, 6),
+          __S(7815, __c244, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -19872,6 +20624,7 @@ function __c300(j: number): any {
         S.Extend(
           __S(4832, __c151, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             profileId: S.String.pipe(T.Label()),
           }),
         ).pipe(

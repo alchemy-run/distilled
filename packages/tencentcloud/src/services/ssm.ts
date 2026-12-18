@@ -67,6 +67,7 @@ export interface CreateProductSecretRequest {
   AccountRemark?: string | undefined;
   AccountType?: string | undefined;
   EncryptType?: number | undefined;
+  OwnerUin?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -84,11 +85,12 @@ export interface CreateSecretRequest {
   KmsKeyId?: string | undefined;
   SecretType?: number | undefined;
   SecretBinary?: string | undefined;
-  SecretString?: string | Redacted.Redacted<string> | undefined;
+  SecretString?: Redacted.Redacted<string> | undefined;
   AdditionalConfig?: string | undefined;
   Tags?: TagList | undefined;
   KmsHsmClusterId?: string | undefined;
   EncryptType?: number | undefined;
+  OwnerUin?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -119,6 +121,7 @@ export interface CreateSSHKeyPairSecretRequest {
   SSHKeyName?: string | undefined;
   KmsHsmClusterId?: string | undefined;
   EncryptType?: number | undefined;
+  OwnerUin?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -135,6 +138,7 @@ export interface DeleteSecretRequest {
   RecoveryWindowInDays?: number | undefined;
   CleanSSHKey?: boolean | undefined;
   DeleteMode?: number | undefined;
+  OwnerUin?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -147,6 +151,7 @@ export interface DeleteSecretResponse {
 export interface DeleteSecretVersionRequest {
   SecretName: string;
   VersionId: string;
+  OwnerUin?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -157,6 +162,7 @@ export interface DeleteSecretVersionResponse {
 }
 export interface DescribeAsyncRequestInfoRequest {
   FlowID: number;
+  OwnerUin?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -167,6 +173,7 @@ export interface DescribeAsyncRequestInfoResponse {
 }
 export interface DescribeRotationDetailRequest {
   SecretName: string;
+  OwnerUin?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -179,6 +186,7 @@ export interface DescribeRotationDetailResponse {
 }
 export interface DescribeRotationHistoryRequest {
   SecretName: string;
+  OwnerUin?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -197,8 +205,14 @@ export interface DescribeRotationHistoryResponse {
 }
 export interface DescribeSecretRequest {
   SecretName: string;
+  OwnerUin?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
+}
+export interface SecretAccount {
+  AccountUin?: string | undefined;
+  AccountName?: string | undefined;
+  AccountAppID?: string | undefined;
 }
 export interface DescribeSecretResponse {
   SecretName?: string | undefined;
@@ -224,6 +238,7 @@ export interface DescribeSecretResponse {
   TargetUinString?: string | undefined;
   AccountInfoList?: SecretAccountInfoList | undefined;
   NextRotationTime?: string | undefined;
+  Owner?: SecretAccount | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeSupportedProductsRequest {
@@ -237,6 +252,7 @@ export interface DescribeSupportedProductsResponse {
 }
 export interface DisableSecretRequest {
   SecretName: string;
+  OwnerUin?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -246,6 +262,7 @@ export interface DisableSecretResponse {
 }
 export interface EnableSecretRequest {
   SecretName: string;
+  OwnerUin?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -274,7 +291,7 @@ export interface GetSecretValueResponse {
   SecretName?: string | undefined;
   VersionId?: string | undefined;
   SecretBinary?: string | undefined;
-  SecretString?: string | Redacted.Redacted<string> | undefined;
+  SecretString?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface GetServiceStatusRequest {
@@ -298,13 +315,14 @@ export interface GetServiceStatusResponse {
 export interface GetSSHKeyPairValueRequest {
   SecretName?: string | undefined;
   SSHKeyId?: string | undefined;
+  SecretOwnerAppId?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
 export interface GetSSHKeyPairValueResponse {
   SSHKeyID?: string | undefined;
   PublicKey?: string | undefined;
-  PrivateKey?: string | Redacted.Redacted<string> | undefined;
+  PrivateKey?: Redacted.Redacted<string> | undefined;
   ProjectID?: number | undefined;
   SSHKeyDescription?: string | undefined;
   SSHKeyName?: string | undefined;
@@ -326,6 +344,7 @@ export interface ListSecretsRequest {
   ProductName?: string | undefined;
   EncryptType?: number | undefined;
   InstanceID?: string | undefined;
+  OwnerUinList?: StringList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -353,6 +372,7 @@ export interface SecretMetadata {
   EncryptSwitching?: boolean | undefined;
   CreateUinString?: string | undefined;
   TargetUinString?: string | undefined;
+  Owner?: SecretAccount | undefined;
 }
 export type SecretMetadataList = Array<SecretMetadata>;
 export interface ListSecretsResponse {
@@ -362,6 +382,7 @@ export interface ListSecretsResponse {
 }
 export interface ListSecretVersionIdsRequest {
   SecretName: string;
+  OwnerUin?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -380,8 +401,9 @@ export interface PutSecretValueRequest {
   SecretName: string;
   VersionId?: string | undefined;
   SecretBinary?: string | undefined;
-  SecretString?: string | Redacted.Redacted<string> | undefined;
+  SecretString?: Redacted.Redacted<string> | undefined;
   VersionStage?: string | undefined;
+  OwnerUin?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -392,6 +414,7 @@ export interface PutSecretValueResponse {
 }
 export interface RestoreSecretRequest {
   SecretName: string;
+  OwnerUin?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -401,6 +424,7 @@ export interface RestoreSecretResponse {
 }
 export interface RotateProductSecretRequest {
   SecretName: string;
+  OwnerUin?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -411,6 +435,7 @@ export interface RotateProductSecretResponse {
 export interface UpdateDescriptionRequest {
   SecretName: string;
   Description: string;
+  OwnerUin?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -423,6 +448,7 @@ export interface UpdateRotationStatusRequest {
   EnableRotation: boolean;
   Frequency?: number | undefined;
   RotationBeginTime?: string | undefined;
+  OwnerUin?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -433,8 +459,9 @@ export interface UpdateSecretRequest {
   SecretName: string;
   VersionId: string;
   SecretBinary?: string | undefined;
-  SecretString?: string | Redacted.Redacted<string> | undefined;
+  SecretString?: Redacted.Redacted<string> | undefined;
   VersionStage?: string | undefined;
+  OwnerUin?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -909,6 +936,7 @@ function __c0(j: number): any {
           AccountRemark: S.optional(S.String),
           AccountType: S.optional(S.String),
           EncryptType: S.optional(S.Number),
+          OwnerUin: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "ssm", version: "2019-09-23", action: "CreateProductSecret" })),
       ).annotate({ identifier: "CreateProductSecretRequest" });
@@ -959,6 +987,7 @@ function __c3(j: number): any {
           Tags: S.optional(__S(9, __c1, 1)),
           KmsHsmClusterId: S.optional(S.String),
           EncryptType: S.optional(S.Number),
+          OwnerUin: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "ssm", version: "2019-09-23", action: "CreateSecret" })),
       ).annotate({ identifier: "CreateSecretRequest" });
@@ -1000,6 +1029,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SecretName: S.String,
+          OwnerUin: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "ssm", version: "2019-09-23", action: "DisableSecret" })),
       ).annotate({ identifier: "DisableSecretRequest" });
@@ -1022,6 +1052,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SecretName: S.String,
+          OwnerUin: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "ssm", version: "2019-09-23", action: "EnableSecret" })),
       ).annotate({ identifier: "EnableSecretRequest" });
@@ -1103,6 +1134,7 @@ function __c11(j: number): any {
         S.Struct({
           SecretName: S.optional(S.String),
           SSHKeyId: S.optional(S.String),
+          SecretOwnerAppId: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "ssm", version: "2019-09-23", action: "GetSSHKeyPairValue" })),
       ).annotate({ identifier: "GetSSHKeyPairValueRequest" });
@@ -1144,6 +1176,7 @@ function __c12(j: number): any {
           ProductName: S.optional(S.String),
           EncryptType: S.optional(S.Number),
           InstanceID: S.optional(S.String),
+          OwnerUinList: S.optional(__S(16, __c2, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "ssm", version: "2019-09-23", action: "ListSecrets" })),
       ).annotate({ identifier: "ListSecretsRequest" });
@@ -1173,6 +1206,7 @@ function __c12(j: number): any {
           EncryptSwitching: S.optional(S.Boolean),
           CreateUinString: S.optional(S.String),
           TargetUinString: S.optional(S.String),
+          Owner: S.optional(__S(240, __c30, 0)),
         }),
       ).annotate({ identifier: "SecretMetadata" });
     case 4:
@@ -1193,6 +1227,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SecretName: S.String,
+          OwnerUin: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "ssm", version: "2019-09-23", action: "ListSecretVersionIds" }),
@@ -1228,6 +1263,7 @@ function __c14(j: number): any {
           SecretBinary: S.optional(S.String),
           SecretString: S.optional(S.String.pipe(T.SensitiveValue({}))),
           VersionStage: S.optional(S.String),
+          OwnerUin: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "ssm", version: "2019-09-23", action: "PutSecretValue" })),
       ).annotate({ identifier: "PutSecretValueRequest" });
@@ -1259,6 +1295,7 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SecretName: S.String,
+          OwnerUin: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "ssm", version: "2019-09-23", action: "RestoreSecret" })),
       ).annotate({ identifier: "RestoreSecretRequest" });
@@ -1270,6 +1307,7 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SecretName: S.String,
+          OwnerUin: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "ssm", version: "2019-09-23", action: "RotateProductSecret" })),
       ).annotate({ identifier: "RotateProductSecretRequest" });
@@ -1289,6 +1327,7 @@ function __c18(j: number): any {
         S.Struct({
           SecretName: S.String,
           Description: S.String,
+          OwnerUin: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "ssm", version: "2019-09-23", action: "UpdateDescription" })),
       ).annotate({ identifier: "UpdateDescriptionRequest" });
@@ -1303,6 +1342,7 @@ function __c19(j: number): any {
           EnableRotation: S.Boolean,
           Frequency: S.optional(S.Number),
           RotationBeginTime: S.optional(S.String),
+          OwnerUin: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "ssm", version: "2019-09-23", action: "UpdateRotationStatus" }),
@@ -1326,6 +1366,7 @@ function __c20(j: number): any {
           SecretBinary: S.optional(S.String),
           SecretString: S.optional(S.String.pipe(T.SensitiveValue({}))),
           VersionStage: S.optional(S.String),
+          OwnerUin: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "ssm", version: "2019-09-23", action: "UpdateSecret" })),
       ).annotate({ identifier: "UpdateSecretRequest" });
@@ -1344,6 +1385,7 @@ function __c21(j: number): any {
           SSHKeyName: S.optional(S.String),
           KmsHsmClusterId: S.optional(S.String),
           EncryptType: S.optional(S.Number),
+          OwnerUin: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "ssm", version: "2019-09-23", action: "CreateSSHKeyPairSecret" }),
@@ -1371,6 +1413,7 @@ function __c22(j: number): any {
           RecoveryWindowInDays: S.optional(S.Number),
           CleanSSHKey: S.optional(S.Boolean),
           DeleteMode: S.optional(S.Number),
+          OwnerUin: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "ssm", version: "2019-09-23", action: "DeleteSecret" })),
       ).annotate({ identifier: "DeleteSecretRequest" });
@@ -1392,6 +1435,7 @@ function __c23(j: number): any {
         S.Struct({
           SecretName: S.String,
           VersionId: S.String,
+          OwnerUin: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "ssm", version: "2019-09-23", action: "DeleteSecretVersion" })),
       ).annotate({ identifier: "DeleteSecretVersionRequest" });
@@ -1415,6 +1459,7 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           FlowID: S.Number,
+          OwnerUin: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "ssm", version: "2019-09-23", action: "DescribeAsyncRequestInfo" }),
@@ -1436,6 +1481,7 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SecretName: S.String,
+          OwnerUin: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "ssm", version: "2019-09-23", action: "DescribeRotationDetail" }),
@@ -1459,6 +1505,7 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SecretName: S.String,
+          OwnerUin: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "ssm", version: "2019-09-23", action: "DescribeRotationHistory" }),
@@ -1496,6 +1543,7 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SecretName: S.String,
+          OwnerUin: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "ssm", version: "2019-09-23", action: "DescribeSecret" })),
       ).annotate({ identifier: "DescribeSecretRequest" });
@@ -1525,9 +1573,22 @@ function __c29(j: number): any {
           TargetUinString: S.optional(S.String),
           AccountInfoList: S.optional(__S(225, __c28, 1)),
           NextRotationTime: S.optional(S.String),
+          Owner: S.optional(__S(240, __c30, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSecretResponse" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AccountUin: S.optional(S.String),
+          AccountName: S.optional(S.String),
+          AccountAppID: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SecretAccount" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

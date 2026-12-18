@@ -43,7 +43,8 @@ export type RefreshTokenProtectionLevel =
   | "PROTECTION_LEVEL_UNSPECIFIED"
   | "NO_PROTECTION"
   | "INSECURE_KEY_DPOP"
-  | "SECURE_KEY_DPOP";
+  | "SECURE_KEY_DPOP"
+  | (string & {});
 export interface RefreshToken {
   /** Refresh Token id. */
   id: string;
@@ -82,7 +83,7 @@ export interface RevokeRefreshTokenRequest {
   /** Identifier of the Refresh Token to be revoked. */
   refreshTokenId?: string | undefined;
   /** The Refresh Token to be revoked. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   /** The filter for revoking Refresh Token */
   revokeFilter?: RevokeFilter | undefined;
 }

@@ -17,6 +17,7 @@
  * A service in an alpha or beta package (`v1alpha`, `v2beta`) is marked
  * `smithy.api#unstable`, so generate writes it to src/unstable-services/.
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { clearModels, writeModel } from "@distilled.cloud/dev/codegen/models";

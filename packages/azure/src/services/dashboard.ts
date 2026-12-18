@@ -230,7 +230,7 @@ export interface Smtp {
   /** User of SMTP auth */
   user?: string | undefined;
   /** Password of SMTP auth. If the password contains # or ;, then you have to wrap it with triple quotes */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Address used when sending out emails https://pkg.go.dev/net/mail#Address */
   fromAddress?: string | undefined;
   /** Name to be used when sending out emails. Default is "Azure Managed Grafana Notification" https://pkg.go.dev/net/mail#Address */

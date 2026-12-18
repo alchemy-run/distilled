@@ -42,7 +42,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -55,7 +63,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +84,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -81,31 +105,41 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AcceptTermsOfServiceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account for which to accept the ToS. Format: `accounts/{account}` */
   account?: string | undefined;
-  /** Required. The resource name of the terms of service version. Format: `termsOfService/{version}` */
-  name: string;
   /** Required. Region code as defined by [CLDR](https://cldr.unicode.org/). This is either a country when the ToS applies specifically to that country or 001 when it applies globally. */
   regionCode?: string | undefined;
+  /** Required. The resource name of the terms of service version. Format: `termsOfService/{version}` */
+  name: string;
 }
 /** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
 export interface Merchantapi_Date {
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  month?: number | undefined;
   /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
   year?: number | undefined;
   /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
   day?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
 }
 /** Describes the [accepted terms of service](https://developers.google.com/merchant/api/guides/accounts/manage-tos-agreements#accept-tos). */
 export interface Accepted {
-  /** Required. The account where the acceptance was recorded. This can be the account itself or, in the case of subaccounts, the advanced account. */
-  acceptedBy?: string | undefined;
   /** Required. The accepted termsOfService. */
   termsOfService?: string | undefined;
+  /** Required. The account where the acceptance was recorded. This can be the account itself or, in the case of subaccounts, the advanced account. */
+  acceptedBy?: string | undefined;
   /** Optional. When set, it states that the accepted `TermsOfService` is only valid until the end of this date (in UTC). A new one must be accepted before then. The information of the required `TermsOfService` is found in the `Required` message. */
   validUntil?: Merchantapi_Date | undefined;
 }
@@ -125,12 +159,12 @@ export interface TermsOfServiceAgreementState {
   accepted?: Accepted | undefined;
   /** Optional. The required terms of service */
   required?: Required | undefined;
-  /** Identifier. The resource name of the terms of service version. Format: `accounts/{account}/termsOfServiceAgreementState/{identifier}` The identifier format is: `{TermsOfServiceKind}-{country}` For example, an identifier could be: `MERCHANT_CENTER-EU` or `MERCHANT_CENTER-US`. */
-  name?: string | undefined;
   /** Required. Region code as defined by https://cldr.unicode.org/. This is the country the current state applies to. */
   regionCode?: string | undefined;
   /** Required. Terms of Service kind associated with the particular version. */
   termsOfServiceKind?: TermsOfServiceAgreementStateTermsOfServiceKindEnum | undefined;
+  /** Identifier. The resource name of the terms of service version. Format: `accounts/{account}/termsOfServiceAgreementState/{identifier}` The identifier format is: `{TermsOfServiceKind}-{country}` For example, an identifier could be: `MERCHANT_CENTER-EU` or `MERCHANT_CENTER-US`. */
+  name?: string | undefined;
 }
 /** Response message for the `AcceptTermsOfService` method. */
 export interface AcceptTermsOfServiceResponse {
@@ -140,79 +174,81 @@ export interface AcceptTermsOfServiceResponse {
 /** Request to approve an account service. */
 export interface ApproveAccountServiceRequest {}
 export interface ApproveAccountsServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the account service to approve. Format: `accounts/{account}/services/{service}` */
   name: string;
   /** Request body */
   body?: ApproveAccountServiceRequest | undefined;
 }
-/** `ComparisonShopping` payload. */
-export type ComparisonShopping = ApproveAccountServiceRequest;
-export type HandshakeActorEnum = "ACTOR_UNSPECIFIED" | "ACCOUNT" | "OTHER_PARTY";
-export type HandshakeApprovalStateEnum =
-  | "APPROVAL_STATE_UNSPECIFIED"
-  | "PENDING"
-  | "WAITING"
-  | "ESTABLISHED"
-  | "REJECTED";
-/** The current status of establishing of the service. (for example, pending approval, approved, established). */
-export interface Handshake {
-  /** Output only. The most recent account to modify the account service's `approval_status`. */
-  actor?: HandshakeActorEnum | (string & {}) | undefined;
-  /** Output only. The approval state of this handshake. */
-  approvalState?: HandshakeApprovalStateEnum | (string & {}) | undefined;
-}
+/** `AccountManagement` payload. */
+export type AccountManagement = ApproveAccountServiceRequest;
+/** `CampaignManagement` payload. */
+export type CampaignsManagement = ApproveAccountServiceRequest;
 /** `LocalListingManagement` payload. */
 export type LocalListingManagement = ApproveAccountServiceRequest;
 /** `ProductsManagement` payload. */
 export type ProductsManagement = ApproveAccountServiceRequest;
 /** `AccountAggregation` payload. */
 export type AccountAggregation = ApproveAccountServiceRequest;
-/** `AccountManagement` payload. */
-export type AccountManagement = ApproveAccountServiceRequest;
-/** `CampaignManagement` payload. */
-export type CampaignsManagement = ApproveAccountServiceRequest;
+export type HandshakeApprovalStateEnum =
+  | "APPROVAL_STATE_UNSPECIFIED"
+  | "PENDING"
+  | "WAITING"
+  | "ESTABLISHED"
+  | "REJECTED";
+export type HandshakeActorEnum = "ACTOR_UNSPECIFIED" | "ACCOUNT" | "OTHER_PARTY";
+/** The current status of establishing of the service. (for example, pending approval, approved, established). */
+export interface Handshake {
+  /** Output only. The approval state of this handshake. */
+  approvalState?: HandshakeApprovalStateEnum | (string & {}) | undefined;
+  /** Output only. The most recent account to modify the account service's `approval_status`. */
+  actor?: HandshakeActorEnum | (string & {}) | undefined;
+}
 export type AccountServiceMutabilityEnum = "MUTABILITY_UNSPECIFIED" | "MUTABLE" | "IMMUTABLE";
+/** `ComparisonShopping` payload. */
+export type ComparisonShopping = ApproveAccountServiceRequest;
 /** The `AccountService` message represents a specific service that a provider account offers to a Merchant Center account. `AccountService` defines the permissions and capabilities granted to the provider, allowing for operations such as product management or campaign management. The lifecycle of an `AccountService` involves a proposal phase, where one party suggests the service, and an approval phase, where the other party accepts or rejects it. This handshake mechanism ensures mutual consent before any access is granted. This mechanism safeguards both parties by ensuring that access rights are granted appropriately and that both the business and provider are aware of the services enabled. In scenarios where a user is an admin of both accounts, the approval can happen automatically. The mutability of a service is also managed through `AccountService`. Some services might be immutable, for example, if they were established through other systems or APIs, and you cannot alter them through this API. For more information, see [Account relationships](https://developers.google.com/merchant/api/guides/accounts/relationships) and [Account service changes](https://developers.google.com/merchant/api/guides/notifications/account-service-changes). */
 export interface AccountService {
-  /** Immutable. An optional, immutable identifier that Google uses to refer to this account when communicating with the provider. This should be the unique account ID within the provider's system (for example, your shop ID in Shopify). If you have multiple accounts with the same provider - for instance, different accounts for various regions -- the `external_account_id` differentiates between them, ensuring accurate linking and integration between Google and the provider. */
-  externalAccountId?: string | undefined;
-  /** Identifier. The resource name of the account service. Format: `accounts/{account}/services/{service}` */
-  name?: string | undefined;
-  /** Service type for comparison shopping. The provider is a CSS (Comparison Shopping Service) managing the account. See https://support.google.com/merchants/answer/12653197 */
-  comparisonShopping?: ApproveAccountServiceRequest | undefined;
-  /** Output only. Information about the state of the service in terms of establishing it (e.g. is it pending approval or approved). */
-  handshake?: Handshake | undefined;
-  /** Service type for local listings management. The business group associated with the external account id will be used to provide local inventory to this Merchant Center account. */
-  localListingManagement?: ApproveAccountServiceRequest | undefined;
-  /** Service type for managing products. This allows the provider to handle product data on behalf of the business, including reading and writing product listings. It's commonly used when the provider offers inventory management or catalog synchronization services to keep the business's product information up-to-date across platforms. */
-  productsManagement?: ApproveAccountServiceRequest | undefined;
-  /** Service type for account aggregation. This enables the provider, which is a multi-client advanced account, to manage multiple sub-accounts (client accounts). Through this service, the service provider can perform administrative and operational tasks across all linked sub-accounts. This is used by store builders (ecommerce platforms), channel partners, marketplaces, multi-brand retailers, and international retailers that need centralized control over sub-accounts in Merchant Center. */
-  accountAggregation?: ApproveAccountServiceRequest | undefined;
+  /** Output only. The human-readable display name of the provider account. */
+  providerDisplayName?: string | undefined;
   /** Service type for account management. Enables the provider to perform administrative actions on the business's account, such as configuring account settings, managing users, or updating business information. */
   accountManagement?: ApproveAccountServiceRequest | undefined;
   /** Service type for managing advertising campaigns. Grants the provider access to create and manage the business's ad campaigns, including setting up campaigns, adjusting bids, and optimizing performance. */
   campaignsManagement?: ApproveAccountServiceRequest | undefined;
+  /** Service type for local listings management. The business group associated with the external account id will be used to provide local inventory to this Merchant Center account. */
+  localListingManagement?: ApproveAccountServiceRequest | undefined;
+  /** Identifier. The resource name of the account service. Format: `accounts/{account}/services/{service}` */
+  name?: string | undefined;
+  /** Service type for managing products. This allows the provider to handle product data on behalf of the business, including reading and writing product listings. It's commonly used when the provider offers inventory management or catalog synchronization services to keep the business's product information up-to-date across platforms. */
+  productsManagement?: ApproveAccountServiceRequest | undefined;
+  /** Service type for account aggregation. This enables the provider, which is a multi-client advanced account, to manage multiple sub-accounts (client accounts). Through this service, the service provider can perform administrative and operational tasks across all linked sub-accounts. This is used by store builders (ecommerce platforms), channel partners, marketplaces, multi-brand retailers, and international retailers that need centralized control over sub-accounts in Merchant Center. */
+  accountAggregation?: ApproveAccountServiceRequest | undefined;
+  /** Output only. Information about the state of the service in terms of establishing it (e.g. is it pending approval or approved). */
+  handshake?: Handshake | undefined;
+  /** Immutable. An optional, immutable identifier that Google uses to refer to this account when communicating with the provider. This should be the unique account ID within the provider's system (for example, your shop ID in Shopify). If you have multiple accounts with the same provider - for instance, different accounts for various regions -- the `external_account_id` differentiates between them, ensuring accurate linking and integration between Google and the provider. */
+  externalAccountId?: string | undefined;
   /** Output only. Whether the service is mutable (e.g. through Approve / Reject RPCs). A service that was created through another system or API might be immutable. */
   mutability?: AccountServiceMutabilityEnum | (string & {}) | undefined;
-  /** Output only. The human-readable display name of the provider account. */
-  providerDisplayName?: string | undefined;
+  /** Service type for comparison shopping. The provider is a CSS (Comparison Shopping Service) managing the account. See https://support.google.com/merchants/answer/12653197 */
+  comparisonShopping?: ApproveAccountServiceRequest | undefined;
   /** Output only. The provider of the service. Either the reference to an account such as `providers/123` or a well-known service provider (one of `providers/GOOGLE_ADS` or `providers/GOOGLE_BUSINESS_PROFILE`). */
   provider?: string | undefined;
 }
 /** A range of postal codes that defines the region area. */
 export interface PostalCodeRange {
-  /** Required. A postal code or a pattern of the form prefix* denoting the inclusive lower bound of the range defining the area. Examples values: `94108`, `9410*`, `9*`. */
-  begin?: string | undefined;
   /** Optional. A postal code or a pattern of the form `prefix*` denoting the inclusive upper bound of the range defining the area. It must have the same length as postalCodeRangeBegin: if postalCodeRangeBegin is a postal code then postalCodeRangeEnd must be a postal code too; if postalCodeRangeBegin is a pattern then postalCodeRangeEnd must be a pattern with the same prefix length. Optional: if not set, then the area is defined as being all the postal codes matching postalCodeRangeBegin. */
   end?: string | undefined;
+  /** Required. A postal code or a pattern of the form prefix* denoting the inclusive lower bound of the range defining the area. Examples values: `94108`, `9410*`, `9*`. */
+  begin?: string | undefined;
 }
 export type PostalCodeRangeList = Array<PostalCodeRange>;
 /** A list of postal codes that defines the region area. Note: All regions defined using postal codes are accessible through the account's `ShippingSettings.postalCodeGroups` resource. */
 export interface PostalCodeArea {
-  /** Required. A range of postal codes. */
-  postalCodes?: PostalCodeRangeList | undefined;
   /** Required. [CLDR territory code](http://www.unicode.org/repos/cldr/tags/latest/common/main/en.xml) or the country the postal code group applies to. */
   regionCode?: string | undefined;
+  /** Required. A range of postal codes. */
+  postalCodes?: PostalCodeRangeList | undefined;
 }
 /** An object that represents a latitude/longitude pair. This is expressed as a pair of doubles to represent degrees latitude and degrees longitude. Unless specified otherwise, this object must conform to the WGS84 standard. Values must be within normalized ranges. */
 export interface LatLng {
@@ -241,18 +277,18 @@ export interface GeoTargetArea {
 }
 /** Represents a geographic region that you can use as a target with both the `RegionalInventory` and `ShippingSettings` services. You can define regions as collections of either postal codes, radius areas or, in some countries, using predefined geotargets. A region must be defined by specifying exactly one of `postal_code_area`, `geotarget_area`, or `radius_area`. For more information, see [Set up regions ](https://support.google.com/merchants/answer/7410946#zippy=%2Ccreate-a-new-region), [Create and update regions](https://developers.google.com/merchant/api/guides/accounts/regions), and [Manage region batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching). */
 export interface Region {
+  /** Optional. The display name of the region. */
+  displayName?: string | undefined;
   /** Optional. A list of postal codes that defines the region area. */
   postalCodeArea?: PostalCodeArea | undefined;
-  /** Identifier. The resource name of the region. Format: `accounts/{account}/regions/{region}` */
-  name?: string | undefined;
-  /** Optional. A radius area that defines the region area. */
-  radiusArea?: RadiusArea | undefined;
   /** Output only. Indicates if the region is eligible for use in the Shipping Services configuration. */
   shippingEligible?: boolean | undefined;
   /** Output only. Indicates if the region is eligible for use in the Regional Inventory configuration. */
   regionalInventoryEligible?: boolean | undefined;
-  /** Optional. The display name of the region. */
-  displayName?: string | undefined;
+  /** Optional. A radius area that defines the region area. */
+  radiusArea?: RadiusArea | undefined;
+  /** Identifier. The resource name of the region. Format: `accounts/{account}/regions/{region}` */
+  name?: string | undefined;
   /** Optional. A list of geotargets that defines the region area. */
   geotargetArea?: GeoTargetArea | undefined;
 }
@@ -260,10 +296,10 @@ export interface Region {
 export interface CreateRegionRequest {
   /** Required. The region to create. */
   region?: Region | undefined;
-  /** Required. The identifier for the region, unique over all regions of the same account. */
-  regionId?: string | undefined;
   /** Required. The account to create a region for. Format: `accounts/{account}` */
   parent?: string | undefined;
+  /** Required. The identifier for the region, unique over all regions of the same account. */
+  regionId?: string | undefined;
 }
 export type CreateRegionRequestList = Array<CreateRegionRequest>;
 /** Request message for the `BatchCreateRegions` method. */
@@ -272,6 +308,8 @@ export interface BatchCreateRegionsRequest {
   requests?: CreateRegionRequestList | undefined;
 }
 export interface BatchCreateAccountsRegionsRequest extends BatchCreateRegionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account to create one or more regions for. Format: `accounts/{account}` */
   parent: string;
 }
@@ -293,6 +331,8 @@ export interface BatchDeleteRegionsRequest {
   requests?: DeleteRegionRequestList | undefined;
 }
 export interface BatchDeleteAccountsRegionsRequest extends BatchDeleteRegionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account to delete one or more regions from. Format: `accounts/{account}` */
   parent: string;
 }
@@ -312,6 +352,8 @@ export interface BatchUpdateRegionsRequest {
   requests?: UpdateRegionRequestList | undefined;
 }
 export interface BatchUpdateAccountsRegionsRequest extends BatchUpdateRegionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account to update one or more regions for. Format: `accounts/{account}` */
   parent: string;
 }
@@ -326,17 +368,97 @@ export interface ClaimHomepageRequest {
   overwrite?: boolean | undefined;
 }
 export interface ClaimAccountsHomepageRequest extends ClaimHomepageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the homepage to claim. Format: `accounts/{account}/homepage` */
   name: string;
 }
 /** The `Homepage` message represents a business's store homepage within the system. A business's homepage is the primary domain where customers interact with their store. The homepage can be claimed and verified as a proof of ownership and allows the business to unlock features that require a verified website. For more information, see [Understanding online store URL verification](//support.google.com/merchants/answer/176793). For step-by-step instructions, see [Manage homepage settings](https://developers.google.com/merchant/api/guides/accounts/manage-homepage-settings). */
 export interface Homepage {
-  /** Identifier. The resource name of the store's homepage. Format: `accounts/{account}/homepage` */
-  name?: string | undefined;
-  /** Required. The URI (typically a URL) of the store's homepage. */
-  uri?: string | undefined;
   /** Output only. Whether the homepage is claimed. See [About online store URL verification](https://support.google.com/merchants/answer/176793). This field is also `true` if the account inherits the claim from its advanced account, or if the account is exempted from claiming, even when the homepage isn't claimed directly on the account. */
   claimed?: boolean | undefined;
+  /** Required. The URI (typically a URL) of the store's homepage. */
+  uri?: string | undefined;
+  /** Identifier. The resource name of the store's homepage. Format: `accounts/{account}/homepage` */
+  name?: string | undefined;
+}
+export type InventoryVerificationContactStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "ACTIVE"
+  | "FAILED"
+  | "RUNNING"
+  | "ACTION_REQUIRED";
+export type InventoryVerificationStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "ACTION_REQUIRED"
+  | "INACTIVE"
+  | "RUNNING"
+  | "SUCCEEDED"
+  | "SUSPENDED";
+/** Collection of information related to [inventory verification](https://support.google.com/merchants/answer/14684499?ref_topic=15145634&sjid=6892280366904591178-NC). */
+export interface InventoryVerification {
+  /** Output only. The state of the contact verification. */
+  contactState?: InventoryVerificationContactStateEnum | (string & {}) | undefined;
+  /** Required. The email address of the contact for the inventory verification process. */
+  contactEmail?: string | undefined;
+  /** Required. The name of the contact for the inventory verification process. */
+  contact?: string | undefined;
+  /** Output only. The state of the inventory verification process. */
+  state?: InventoryVerificationStateEnum | (string & {}) | undefined;
+}
+export type InStockStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "ACTIVE"
+  | "FAILED"
+  | "RUNNING"
+  | "ACTION_REQUIRED";
+/** Collection of information related to InStock. */
+export interface InStock {
+  /** Optional. Product landing page URI. It is only used for the review of MHLSF in-stock serving. This URI domain should match with the business's homepage. Required to be empty if the lsf_type is GHLSF, and required when the lsf_type is MHLSF_FULL or MHLSF_BASIC. */
+  uri?: string | undefined;
+  /** Output only. The state of the in-stock serving. */
+  state?: InStockStateEnum | (string & {}) | undefined;
+}
+export type OnDisplayToOrderStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "ACTIVE"
+  | "FAILED"
+  | "RUNNING"
+  | "ACTION_REQUIRED";
+/** Collection of information related to the on display to order ([ODO](https://support.google.com/merchants/answer/14615056?ref_topic=15145747&sjid=6892280366904591178-NC)). */
+export interface OnDisplayToOrder {
+  /** Output only. The state of the URI. */
+  state?: OnDisplayToOrderStateEnum | (string & {}) | undefined;
+  /** Required. The on display to order (ODO) policy URI. */
+  uri?: string | undefined;
+}
+export type LfpLinkStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "ACTIVE"
+  | "FAILED"
+  | "RUNNING"
+  | "ACTION_REQUIRED";
+/** Collection of information related to the LFP link. */
+export interface LfpLink {
+  /** Required. The resource name of the LFP provider. Format: `lfpProviders/{lfp_provider}` */
+  lfpProvider?: string | undefined;
+  /** Output only. The state of the LFP link. */
+  state?: LfpLinkStateEnum | (string & {}) | undefined;
+  /** Required. The account ID by which this merchant is known to the LFP provider. */
+  externalAccountId?: string | undefined;
+}
+export type AboutStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "ACTIVE"
+  | "FAILED"
+  | "RUNNING"
+  | "ACTION_REQUIRED";
+/** Collection of information related to the about page ([impressum](https://support.google.com/merchants/answer/14675634?ref_topic=15145634&sjid=6892280366904591178-NC)). */
+export interface About {
+  /** Output only. The state of the URI. */
+  state?: AboutStateEnum | (string & {}) | undefined;
+  /** Required. The about page URI. */
+  uri?: string | undefined;
 }
 export type PickupStateEnum =
   | "STATE_UNSPECIFIED"
@@ -356,155 +478,52 @@ export type OmnichannelSettingLsfTypeEnum =
   | "GHLSF"
   | "MHLSF_BASIC"
   | "MHLSF_FULL";
-export type AboutStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "ACTIVE"
-  | "FAILED"
-  | "RUNNING"
-  | "ACTION_REQUIRED";
-/** Collection of information related to the about page ([impressum](https://support.google.com/merchants/answer/14675634?ref_topic=15145634&sjid=6892280366904591178-NC)). */
-export interface About {
-  /** Required. The about page URI. */
-  uri?: string | undefined;
-  /** Output only. The state of the URI. */
-  state?: AboutStateEnum | (string & {}) | undefined;
-}
-export type OnDisplayToOrderStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "ACTIVE"
-  | "FAILED"
-  | "RUNNING"
-  | "ACTION_REQUIRED";
-/** Collection of information related to the on display to order ([ODO](https://support.google.com/merchants/answer/14615056?ref_topic=15145747&sjid=6892280366904591178-NC)). */
-export interface OnDisplayToOrder {
-  /** Output only. The state of the URI. */
-  state?: OnDisplayToOrderStateEnum | (string & {}) | undefined;
-  /** Required. The on display to order (ODO) policy URI. */
-  uri?: string | undefined;
-}
-export type InStockStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "ACTIVE"
-  | "FAILED"
-  | "RUNNING"
-  | "ACTION_REQUIRED";
-/** Collection of information related to InStock. */
-export interface InStock {
-  /** Optional. Product landing page URI. It is only used for the review of MHLSF in-stock serving. This URI domain should match with the business's homepage. Required to be empty if the lsf_type is GHLSF, and required when the lsf_type is MHLSF_FULL or MHLSF_BASIC. */
-  uri?: string | undefined;
-  /** Output only. The state of the in-stock serving. */
-  state?: InStockStateEnum | (string & {}) | undefined;
-}
-export type InventoryVerificationStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "ACTION_REQUIRED"
-  | "INACTIVE"
-  | "RUNNING"
-  | "SUCCEEDED"
-  | "SUSPENDED";
-export type InventoryVerificationContactStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "ACTIVE"
-  | "FAILED"
-  | "RUNNING"
-  | "ACTION_REQUIRED";
-/** Collection of information related to [inventory verification](https://support.google.com/merchants/answer/14684499?ref_topic=15145634&sjid=6892280366904591178-NC). */
-export interface InventoryVerification {
-  /** Required. The name of the contact for the inventory verification process. */
-  contact?: string | undefined;
-  /** Output only. The state of the inventory verification process. */
-  state?: InventoryVerificationStateEnum | (string & {}) | undefined;
-  /** Required. The email address of the contact for the inventory verification process. */
-  contactEmail?: string | undefined;
-  /** Output only. The state of the contact verification. */
-  contactState?: InventoryVerificationContactStateEnum | (string & {}) | undefined;
-}
-export type LfpLinkStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "ACTIVE"
-  | "FAILED"
-  | "RUNNING"
-  | "ACTION_REQUIRED";
-/** Collection of information related to the LFP link. */
-export interface LfpLink {
-  /** Required. The resource name of the LFP provider. Format: `lfpProviders/{lfp_provider}` */
-  lfpProvider?: string | undefined;
-  /** Required. The account ID by which this merchant is known to the LFP provider. */
-  externalAccountId?: string | undefined;
-  /** Output only. The state of the LFP link. */
-  state?: LfpLinkStateEnum | (string & {}) | undefined;
-}
 /** Collection of information related to the omnichannel settings of a merchant. For more information, see [Manage omnichannel settings](https://developers.google.com/merchant/api/guides/accounts/manage-omnichannel-settings). */
 export interface OmnichannelSetting {
+  /** Optional. The inventory verification contact and state for this country. */
+  inventoryVerification?: InventoryVerification | undefined;
+  /** Optional. The InStock URI and state for this country. */
+  inStock?: InStock | undefined;
+  /** Identifier. The resource name of the omnichannel setting. Format: `accounts/{account}/omnichannelSettings/{omnichannel_setting}` */
+  name?: string | undefined;
+  /** Optional. The On Display to Order (ODO) policy URI and state for this country. */
+  odo?: OnDisplayToOrder | undefined;
+  /** Output only. The established link to a LFP provider. */
+  lfpLink?: LfpLink | undefined;
+  /** Optional. The about page URI and state for this country. */
+  about?: About | undefined;
+  /** Required. Immutable. Region code defined by [CLDR](https://cldr.unicode.org/). Must be provided in the Create method, and is immutable. */
+  regionCode?: string | undefined;
   /** Optional. The Pickup URI and state for this country. */
   pickup?: Pickup | undefined;
   /** Required. The Local Store Front type for this country. */
   lsfType?: OmnichannelSettingLsfTypeEnum | (string & {}) | undefined;
-  /** Optional. The about page URI and state for this country. */
-  about?: About | undefined;
-  /** Optional. The On Display to Order (ODO) policy URI and state for this country. */
-  odo?: OnDisplayToOrder | undefined;
-  /** Optional. The InStock URI and state for this country. */
-  inStock?: InStock | undefined;
-  /** Optional. The inventory verification contact and state for this country. */
-  inventoryVerification?: InventoryVerification | undefined;
-  /** Required. Immutable. Region code defined by [CLDR](https://cldr.unicode.org/). Must be provided in the Create method, and is immutable. */
-  regionCode?: string | undefined;
-  /** Identifier. The resource name of the omnichannel setting. Format: `accounts/{account}/omnichannelSettings/{omnichannel_setting}` */
-  name?: string | undefined;
-  /** Output only. The established link to a LFP provider. */
-  lfpLink?: LfpLink | undefined;
 }
 export interface CreateAccountsOmnichannelSettingsRequest extends OmnichannelSetting {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource where this omnichannel setting will be created. Format: `accounts/{account}` */
   parent: string;
 }
-export type OnlineReturnPolicyReturnMethodsItemEnum =
-  | "RETURN_METHOD_UNSPECIFIED"
-  | "BY_MAIL"
-  | "IN_STORE"
-  | "AT_A_KIOSK";
-export type OnlineReturnPolicyReturnMethodsItemEnumList = Array<
-  OnlineReturnPolicyReturnMethodsItemEnum | (string & {})
->;
-export type PolicyTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "NUMBER_OF_DAYS_AFTER_DELIVERY"
-  | "NO_RETURNS"
-  | "LIFETIME_RETURNS";
-/** The available policies. */
-export interface Policy {
-  /** Policy type. */
-  type?: PolicyTypeEnum | (string & {}) | undefined;
-  /** The number of days items can be returned after delivery, where one day is defined as 24 hours after the delivery timestamp. Required for `NUMBER_OF_DAYS_AFTER_DELIVERY` returns. */
-  days?: string | undefined;
-}
-export type OnlineReturnPolicyItemConditionsItemEnum =
-  | "ITEM_CONDITION_UNSPECIFIED"
-  | "NEW"
-  | "USED";
-export type OnlineReturnPolicyItemConditionsItemEnumList = Array<
-  OnlineReturnPolicyItemConditionsItemEnum | (string & {})
->;
 export interface SeasonalOverride {
-  /** Required. Display name of this seasonal override in Merchant Center. */
-  label?: string | undefined;
+  /** Required. seasonal override end date (inclusive). */
+  endDate?: Merchantapi_Date | undefined;
   /** Fixed end date until which the product can be returned. */
   returnUntilDate?: Merchantapi_Date | undefined;
+  /** Required. Display name of this seasonal override in Merchant Center. */
+  label?: string | undefined;
   /** Required. Defines the date range when this seasonal override applies. Both start_date and end_date are inclusive. The dates of the seasonal overrides should not overlap. */
   startDate?: Merchantapi_Date | undefined;
   /** Number of days (from the delivery date) that the product can be returned. */
   returnDays?: number | undefined;
-  /** Required. seasonal override end date (inclusive). */
-  endDate?: Merchantapi_Date | undefined;
 }
 export type SeasonalOverrideList = Array<SeasonalOverride>;
 /** The price represented as a number and currency. */
 export interface Price {
-  /** The currency of the price using three-letter acronyms according to [ISO 4217](http://en.wikipedia.org/wiki/ISO_4217). */
-  currencyCode?: string | undefined;
   /** The price represented as a number in micros (1 million micros is an equivalent to one's currency standard unit, for example, 1 USD = 1000000 micros). */
   amountMicros?: string | undefined;
+  /** The currency of the price using three-letter acronyms according to [ISO 4217](http://en.wikipedia.org/wiki/ISO_4217). */
+  currencyCode?: string | undefined;
 }
 /** The restocking fee. This can be a flat fee or a micro percent. */
 export interface RestockingFee {
@@ -513,78 +532,92 @@ export interface RestockingFee {
   /** Fixed restocking fee. */
   fixedFee?: Price | undefined;
 }
-export type ReturnShippingFeeTypeEnum = "TYPE_UNSPECIFIED" | "FIXED" | "CUSTOMER_PAYING_ACTUAL_FEE";
-/** The return shipping fee. This can either be a fixed fee or a boolean to indicate that the customer pays the actual shipping cost. */
-export interface ReturnShippingFee {
-  /** Required. Type of return shipping fee. */
-  type?: ReturnShippingFeeTypeEnum | (string & {}) | undefined;
-  /** Fixed return shipping fee amount. This value is only applicable when type is `FIXED`. We will treat the return shipping fee as free if type is `FIXED` and this value is not set. */
-  fixedFee?: Price | undefined;
+export type PolicyTypeEnum =
+  | "TYPE_UNSPECIFIED"
+  | "NUMBER_OF_DAYS_AFTER_DELIVERY"
+  | "NO_RETURNS"
+  | "LIFETIME_RETURNS";
+/** The available policies. */
+export interface Policy {
+  /** The number of days items can be returned after delivery, where one day is defined as 24 hours after the delivery timestamp. Required for `NUMBER_OF_DAYS_AFTER_DELIVERY` returns. */
+  days?: string | undefined;
+  /** Policy type. */
+  type?: PolicyTypeEnum | (string & {}) | undefined;
 }
 export type OnlineReturnPolicyReturnLabelSourceEnum =
   | "RETURN_LABEL_SOURCE_UNSPECIFIED"
   | "DOWNLOAD_AND_PRINT"
   | "IN_THE_PACKAGE"
   | "CUSTOMER_RESPONSIBILITY";
+export type ReturnShippingFeeTypeEnum = "TYPE_UNSPECIFIED" | "FIXED" | "CUSTOMER_PAYING_ACTUAL_FEE";
+/** The return shipping fee. This can either be a fixed fee or a boolean to indicate that the customer pays the actual shipping cost. */
+export interface ReturnShippingFee {
+  /** Fixed return shipping fee amount. This value is only applicable when type is `FIXED`. We will treat the return shipping fee as free if type is `FIXED` and this value is not set. */
+  fixedFee?: Price | undefined;
+  /** Required. Type of return shipping fee. */
+  type?: ReturnShippingFeeTypeEnum | (string & {}) | undefined;
+}
+export type OnlineReturnPolicyItemConditionsItemEnum =
+  | "ITEM_CONDITION_UNSPECIFIED"
+  | "NEW"
+  | "USED";
+export type OnlineReturnPolicyItemConditionsItemEnumList = Array<
+  OnlineReturnPolicyItemConditionsItemEnum | (string & {})
+>;
+export type OnlineReturnPolicyReturnMethodsItemEnum =
+  | "RETURN_METHOD_UNSPECIFIED"
+  | "BY_MAIL"
+  | "IN_STORE"
+  | "AT_A_KIOSK";
+export type OnlineReturnPolicyReturnMethodsItemEnumList = Array<
+  OnlineReturnPolicyReturnMethodsItemEnum | (string & {})
+>;
 /** [Online return policy](https://support.google.com/merchants/answer/10220642) object. This is currently used to represent return policies for ads and free listings programs. For more information, see [Manage your online return policies](https://developers.google.com/merchant/api/guides/online-return-policies/overview). */
 export interface OnlineReturnPolicy {
-  /** Optional. The return methods of how customers can return an item. This value is required to not be empty unless the type of return policy is noReturns. */
-  returnMethods?: OnlineReturnPolicyReturnMethodsItemEnumList | undefined;
-  /** Required. The return policy uri. This can used by Google to do a sanity check for the policy. It must be a valid URL. */
-  returnPolicyUri?: string | undefined;
+  /** Optional. The field specifies the number of days it takes for business to process refunds. */
+  processRefundDays?: number | undefined;
   /** Required. Immutable. The countries of sale where the return policy applies. The values must be a valid 2 letter ISO 3166 code. */
   countries?: StringList | undefined;
   /** Optional. This field specifies if business only accepts defective products for returns. */
   acceptDefectiveOnly?: boolean | undefined;
-  /** Optional. Immutable. This field represents the unique user-defined label of the return policy for the given country. It is important to note that the same label cannot be used in different return policies for the same country. If not given, policies will be automatically treated as the 'default' for the country. When using label, you are creating an exception policy in that country to assign a custom return policy to certain product groups, follow the instructions provided in the [Return policy label] (https://support.google.com/merchants/answer/9445425). The label can contain up to 50 characters. */
-  label?: string | undefined;
-  /** Optional. The return policy. */
-  policy?: Policy | undefined;
-  /** Identifier. The name of the `OnlineReturnPolicy` resource. Format: `accounts/{account}/onlineReturnPolicies/{return_policy}` */
-  name?: string | undefined;
-  /** Output only. Return policy ID generated by Google. */
-  returnPolicyId?: string | undefined;
-  /** Optional. The item conditions accepted for returns must not be empty unless the type of return policy is 'noReturns'. */
-  itemConditions?: OnlineReturnPolicyItemConditionsItemEnumList | undefined;
-  /** Optional. The field specifies the number of days it takes for business to process refunds. */
-  processRefundDays?: number | undefined;
   /** Optional. Overrides to the general policy for orders placed during a specific set of time intervals. */
   seasonalOverrides?: SeasonalOverrideList | undefined;
   /** Optional. The restocking fee that applies to all return reason categories. This would be treated as a free restocking fee if the value is not set. */
   restockingFee?: RestockingFee | undefined;
-  /** Optional. This field specifies if business allows customers to exchange products. */
-  acceptExchange?: boolean | undefined;
-  /** Optional. The return shipping fee. Should be set only when customer need to download and print the return label. */
-  returnShippingFee?: ReturnShippingFee | undefined;
+  /** Optional. The return policy. */
+  policy?: Policy | undefined;
   /** Optional. The field specifies the return label source. */
   returnLabelSource?: OnlineReturnPolicyReturnLabelSourceEnum | (string & {}) | undefined;
+  /** Identifier. The name of the `OnlineReturnPolicy` resource. Format: `accounts/{account}/onlineReturnPolicies/{return_policy}` */
+  name?: string | undefined;
+  /** Optional. This field specifies if business allows customers to exchange products. */
+  acceptExchange?: boolean | undefined;
+  /** Output only. Return policy ID generated by Google. */
+  returnPolicyId?: string | undefined;
+  /** Optional. The return shipping fee. Should be set only when customer need to download and print the return label. */
+  returnShippingFee?: ReturnShippingFee | undefined;
+  /** Required. The return policy uri. This can used by Google to do a sanity check for the policy. It must be a valid URL. */
+  returnPolicyUri?: string | undefined;
+  /** Optional. The item conditions accepted for returns must not be empty unless the type of return policy is 'noReturns'. */
+  itemConditions?: OnlineReturnPolicyItemConditionsItemEnumList | undefined;
+  /** Optional. Immutable. This field represents the unique user-defined label of the return policy for the given country. It is important to note that the same label cannot be used in different return policies for the same country. If not given, policies will be automatically treated as the 'default' for the country. When using label, you are creating an exception policy in that country to assign a custom return policy to certain product groups, follow the instructions provided in the [Return policy label] (https://support.google.com/merchants/answer/9445425). The label can contain up to 50 characters. */
+  label?: string | undefined;
+  /** Optional. The return methods of how customers can return an item. This value is required to not be empty unless the type of return policy is noReturns. */
+  returnMethods?: OnlineReturnPolicyReturnMethodsItemEnumList | undefined;
 }
 export interface CreateAccountsOnlineReturnPoliciesRequest extends OnlineReturnPolicy {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The Merchant Center account for which the return policy will be created. Format: `accounts/{account}` */
   parent: string;
 }
 /** URL settings for cart or checkout URL. */
 export interface UriSettings {
-  /** Cart URL template. When the placeholders are expanded will redirect the buyer to the cart page on the merchant website with the selected item in cart. For more details, check the [help center doc](https://support.google.com/merchants/answer/13945960#method1&zippy=%2Cproduct-level-url-formatting%2Caccount-level-url-formatting) */
-  cartUriTemplate?: string | undefined;
   /** Checkout URL template. When the placeholders are expanded will redirect the buyer to the merchant checkout page with the item in the cart. For more details, check the [help center doc](https://support.google.com/merchants/answer/13945960#method1&zippy=%2Cproduct-level-url-formatting%2Caccount-level-url-formatting) */
   checkoutUriTemplate?: string | undefined;
+  /** Cart URL template. When the placeholders are expanded will redirect the buyer to the cart page on the merchant website with the selected item in cart. For more details, check the [help center doc](https://support.google.com/merchants/answer/13945960#method1&zippy=%2Cproduct-level-url-formatting%2Caccount-level-url-formatting) */
+  cartUriTemplate?: string | undefined;
 }
-export type CheckoutSettingsEffectiveReviewStateEnum =
-  | "CHECKOUT_REVIEW_STATE_UNSPECIFIED"
-  | "IN_REVIEW"
-  | "APPROVED"
-  | "DISAPPROVED";
-export type CheckoutSettingsReviewStateEnum =
-  | "CHECKOUT_REVIEW_STATE_UNSPECIFIED"
-  | "IN_REVIEW"
-  | "APPROVED"
-  | "DISAPPROVED";
-export type CheckoutSettingsEnrollmentStateEnum =
-  | "CHECKOUT_ENROLLMENT_STATE_UNSPECIFIED"
-  | "INACTIVE"
-  | "ENROLLED"
-  | "OPTED_OUT";
 export type CheckoutSettingsEligibleDestinationsItemEnum =
   | "DESTINATION_ENUM_UNSPECIFIED"
   | "SHOPPING_ADS"
@@ -603,42 +636,296 @@ export type CheckoutSettingsEligibleDestinationsItemEnum =
 export type CheckoutSettingsEligibleDestinationsItemEnumList = Array<
   CheckoutSettingsEligibleDestinationsItemEnum | (string & {})
 >;
+export type CheckoutSettingsEffectiveReviewStateEnum =
+  | "CHECKOUT_REVIEW_STATE_UNSPECIFIED"
+  | "IN_REVIEW"
+  | "APPROVED"
+  | "DISAPPROVED";
 export type CheckoutSettingsEffectiveEnrollmentStateEnum =
+  | "CHECKOUT_ENROLLMENT_STATE_UNSPECIFIED"
+  | "INACTIVE"
+  | "ENROLLED"
+  | "OPTED_OUT";
+export type CheckoutSettingsReviewStateEnum =
+  | "CHECKOUT_REVIEW_STATE_UNSPECIFIED"
+  | "IN_REVIEW"
+  | "APPROVED"
+  | "DISAPPROVED";
+export type CheckoutSettingsEnrollmentStateEnum =
   | "CHECKOUT_ENROLLMENT_STATE_UNSPECIFIED"
   | "INACTIVE"
   | "ENROLLED"
   | "OPTED_OUT";
 /** [CheckoutSettings](https://support.google.com/merchants/answer/13945960) for a specific merchant. For more information, see [Add a checkout link for your products](https://support.google.com/merchants/answer/13945960) and [Manage checkout settings](https://developers.google.com/merchant/api/guides/products/checkout-settings). */
 export interface CheckoutSettings {
-  /** Output only. The effective value of `uri_settings` for a given merchant. If account level settings are present then this value will be a copy of url settings. Otherwise, it will have the value of the parent account (for only marketplace sellers). */
-  effectiveUriSettings?: UriSettings | undefined;
-  /** Output only. The effective value of `review_state` for a given merchant ID. If account level settings are present then this value will be a copy of the account level settings. Otherwise, it will have the value of the parent account (for only marketplace sellers). */
-  effectiveReviewState?: CheckoutSettingsEffectiveReviewStateEnum | (string & {}) | undefined;
-  /** Output only. Reflects the merchant review state in `Checkout` program. This is set based on the data quality reviews of the URL provided by the merchant. A merchant with enrollment state as `ENROLLED` can be in the following review states: `IN_REVIEW`, `APPROVED` or `DISAPPROVED`. A merchant must be in an `enrollment_state` of `ENROLLED` before a review can begin for the merchant.For more details, check the help center doc. */
-  reviewState?: CheckoutSettingsReviewStateEnum | (string & {}) | undefined;
   /** Identifier. The resource name of the program configuration settings. Format: `accounts/{account}/programs/{program}/checkoutSettings` */
   name?: string | undefined;
-  /** Output only. Reflects the merchant enrollment state in `Checkout` program. */
-  enrollmentState?: CheckoutSettingsEnrollmentStateEnum | (string & {}) | undefined;
+  /** URI settings for cart or checkout URL. */
+  uriSettings?: UriSettings | undefined;
   /** Optional. Required for the create operation. The destinations (also known as [Marketing methods](https://support.google.com/merchants/answer/15130232)) to which the checkout program applies. Valid destination values are `SHOPPING_ADS` and `FREE_LISTINGS`. */
   eligibleDestinations?: CheckoutSettingsEligibleDestinationsItemEnumList | undefined;
+  /** Output only. The effective value of `review_state` for a given merchant ID. If account level settings are present then this value will be a copy of the account level settings. Otherwise, it will have the value of the parent account (for only marketplace sellers). */
+  effectiveReviewState?: CheckoutSettingsEffectiveReviewStateEnum | (string & {}) | undefined;
   /** Output only. The effective value of enrollment_state for a given merchant ID. If account level settings are present then this value will be a copy of the account level settings. Otherwise, it will have the value of the parent account (for only marketplace sellers). */
   effectiveEnrollmentState?:
     | CheckoutSettingsEffectiveEnrollmentStateEnum
     | (string & {})
     | undefined;
-  /** URI settings for cart or checkout URL. */
-  uriSettings?: UriSettings | undefined;
+  /** Output only. Reflects the merchant review state in `Checkout` program. This is set based on the data quality reviews of the URL provided by the merchant. A merchant with enrollment state as `ENROLLED` can be in the following review states: `IN_REVIEW`, `APPROVED` or `DISAPPROVED`. A merchant must be in an `enrollment_state` of `ENROLLED` before a review can begin for the merchant.For more details, check the help center doc. */
+  reviewState?: CheckoutSettingsReviewStateEnum | (string & {}) | undefined;
+  /** Output only. Reflects the merchant enrollment state in `Checkout` program. */
+  enrollmentState?: CheckoutSettingsEnrollmentStateEnum | (string & {}) | undefined;
+  /** Output only. The effective value of `uri_settings` for a given merchant. If account level settings are present then this value will be a copy of url settings. Otherwise, it will have the value of the parent account (for only marketplace sellers). */
+  effectiveUriSettings?: UriSettings | undefined;
 }
 export interface CreateAccountsProgramsCheckoutSettingsRequest extends CheckoutSettings {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The merchant account for which the `CheckoutSettings` will be created. */
   parent: string;
 }
+/** Represents an amount of money with its currency type. */
+export interface Money {
+  /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
+  nanos?: number | undefined;
+  /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
+  units?: string | undefined;
+  /** The three-letter currency code defined in ISO 4217. */
+  currencyCode?: string | undefined;
+}
+export type MembershipCostFrequencyEnum =
+  | "CALENDAR_PERIOD_UNSPECIFIED"
+  | "DAY"
+  | "WEEK"
+  | "FORTNIGHT"
+  | "MONTH"
+  | "QUARTER"
+  | "HALF"
+  | "YEAR";
+/** Membership cost required to join a particular tier. */
+export interface MembershipCost {
+  /** Required. The amount required to pay or spend for the given frequency to qualify as a member of the tier. */
+  amount?: Money | undefined;
+  /** Optional. The frequency of the payment or spending requirement. Example: per year, per month. If unset, a one-time payment is assumed. */
+  frequency?: MembershipCostFrequencyEnum | (string & {}) | undefined;
+}
+export type LoyaltyPointsFrequencyEnum =
+  | "CALENDAR_PERIOD_UNSPECIFIED"
+  | "DAY"
+  | "WEEK"
+  | "FORTNIGHT"
+  | "MONTH"
+  | "QUARTER"
+  | "HALF"
+  | "YEAR";
+/** Points required to reach or maintain a particular tier. */
+export interface LoyaltyPoints {
+  /** Optional. The earning frequency of the points, for example per year, per month. The field does not need to be set if the points are total accumulated or lifetime points. */
+  frequency?: LoyaltyPointsFrequencyEnum | (string & {}) | undefined;
+  /** Required. Number of points required. */
+  pointAmount?: string | undefined;
+}
+export type PlacedOrdersFrequencyEnum =
+  | "CALENDAR_PERIOD_UNSPECIFIED"
+  | "DAY"
+  | "WEEK"
+  | "FORTNIGHT"
+  | "MONTH"
+  | "QUARTER"
+  | "HALF"
+  | "YEAR";
+/** Requirement to place a certain number of orders. */
+export interface PlacedOrders {
+  /** Optional. The cadence/frequency for placing these orders, if applicable. For example, orders placed per year. The field does not need to be set if the orders are lifetime orders. */
+  frequency?: PlacedOrdersFrequencyEnum | (string & {}) | undefined;
+  /** Required. Number of orders required. */
+  orderCount?: string | undefined;
+}
+/** Requirement to have a branded credit card. */
+export interface BrandedCard {
+  /** Required. Specifies the name of the card (e.g. "Target RedCard") for display purposes. */
+  cardName?: string | undefined;
+}
+/** The requirements to join a particular tier of a `LoyaltyProgram`. */
+export interface LoyaltyProgramTierRequirements {
+  /** Requirement to pay a membership fee in order to qualify as a member of the tier. */
+  membershipFee?: MembershipCost | undefined;
+  /** Requirement to spend with the merchant in order to qualify as a member of the tier. */
+  purchaseSpending?: MembershipCost | undefined;
+  /** Whether the tier is free to join or not. */
+  freeToJoin?: boolean | undefined;
+  /** Requirement to have a certain number of points to qualify as a member of the tier. */
+  loyaltyPointAccumulation?: LoyaltyPoints | undefined;
+  /** Requirement to place a certain number of orders to qualify as a member of the tier. */
+  orderPlacement?: PlacedOrders | undefined;
+  /** Requirement to have a branded card to join the tier and use it during checkout to receive benefits. */
+  brandedCard?: BrandedCard | undefined;
+}
+/** Pricing benefit provided to the user. */
+export interface PriceBenefit {
+  /** Required. Indicates whether this tier has a price benefit. This does not indicate whether the merchant has configured loyalty prices. Setting this to true will create a reminder in the Merchant Center UI that a price benefit should be configured. */
+  hasPriceBenefit?: boolean | undefined;
+}
+/** Reward that can be redeemed with points when the conditions are met. */
+export interface RedemptionReward {
+  /** Percentage discount. For example, 15 for 15% off. */
+  percentOff?: number | undefined;
+  /** Fixed currency amount (e.g., $5.00 off) */
+  amountOff?: Money | undefined;
+}
+/** Fixed reward rule for points redemption, where a certain number of points can be redeemed for a fixed reward (e.g., $5.00 off with 500 points). */
+export interface FixedRewardRule {
+  /** Optional. The number of points required to redeem the reward. */
+  requiredPoints?: string | undefined;
+  /** Optional. The reward to be redeemed when the required points are met. Can be a fixed currency amount (e.g., $5.00 off) or a percentage discount (e.g., 15 for 15% off). */
+  reward?: RedemptionReward | undefined;
+}
+/** Redemption rules for points redemption. */
+export interface PointsRedemptionBenefit {
+  /** Optional. Spending thresholds for the points redemption rule. */
+  minimumOrderValue?: Money | undefined;
+  /** Optional. Maximum discount value (e.g., 30% off with 10K points, max $50 discount). */
+  maxDiscountValue?: Money | undefined;
+  /** Strategy where a fixed amount of points can redeem a fixed reward. For example, 500 points can redeem $5.00 off. */
+  fixedRewardRule?: FixedRewardRule | undefined;
+}
+/** Benefit provided to the user which relates to shipping. */
+export interface ShippingBenefit {
+  /** Required. Indicate whether or not that this tier has a shipping benefit. */
+  hasShippingBenefit?: boolean | undefined;
+}
+/** Structured metadata for point benefit annotation. For example, $points_earned points per $amount_spent spent. */
+export interface PointsEarningBenefitAnnotation {
+  /** Required. The points earned for each $amount_spent spent. If the calculated amount of points is not an integer, the points will be rounded down to the nearest integer. */
+  pointsEarned?: number | undefined;
+  /** Required. The amount spent to earn $points_earned points. */
+  amountSpent?: Money | undefined;
+}
+/** Benefit that gives points to the user. If `minimum_money_spent` is set, then the benefit will only be applied to orders larger than the `minimum_money_spent`. The rate at which points are earned is determined by the `points_earning_benefit_annotation`. */
+export interface PointsEarningBenefit {
+  /** Optional. The amount of money required to spend in order to earn points. For example, a value of $25.00 means point earnings are only applied to orders over $25.00. */
+  minimumMoneySpent?: Money | undefined;
+  /** Required. Annotation for the point benefit. */
+  pointsEarningBenefitAnnotation?: PointsEarningBenefitAnnotation | undefined;
+  /** Optional. By default, the `points_earning_benefit` will be applied to all products. When this field is true, the `points_earning_benefit` will only be applied to eligible products. */
+  disableGlobalApplicability?: boolean | undefined;
+  /** Optional. Optionally, define the tax rate for accurate points calculation. */
+  taxRate?: number | undefined;
+}
+/** Benefit of a `LoyaltyProgram` tier in a structured form. */
+export interface StructuredBenefit {
+  /** Price benefit. */
+  priceBenefit?: PriceBenefit | undefined;
+  /** Points redemption benefit. */
+  pointsRedemptionBenefit?: PointsRedemptionBenefit | undefined;
+  /** Shipping benefit. */
+  shippingBenefit?: ShippingBenefit | undefined;
+  /** Points earning benefit. */
+  pointsEarningBenefit?: PointsEarningBenefit | undefined;
+  /** Optional. Merchant-provided identifier for the benefit rule. */
+  customId?: string | undefined;
+}
+/** A benefit for a `LoyaltyProgramTier`. Each tier must have at least 1 benefit. */
+export interface TierBenefit {
+  /** A specific benefit which is described using metadata rather than a free-form string. For example, a shipping benefit or a points benefit. */
+  structuredBenefit?: StructuredBenefit | undefined;
+  /** A benefit that is described using a free-form string. Free-form benefits have a maximum length of 39 characters. For example: "Free gift on your birthday". */
+  otherBenefit?: string | undefined;
+}
+export type TierBenefitList = Array<TierBenefit>;
+/** A tier of a `LoyaltyProgram`. */
+export interface LoyaltyProgramTier {
+  /** Required. Requirements to join/advance to the given membership tier. */
+  requirements?: LoyaltyProgramTierRequirements | undefined;
+  /** Required. The label of the tier. The label may not contain any spaces and can have a max length of 25 characters. */
+  tierLabel?: string | undefined;
+  /** Required. A list of benefits for the `LoyaltyProgramTier`. Each benefit is either structured or a free-form string. All tier benefits will be displayed to users as a list. Structured benefits will be used to generate a description of the benefit. For example, a `points_earning_benefit` with a `points_earning_benefit_annotation` of 5 points per $1 spent will be displayed to users as "5 points earned per $1 spent". Each tier allows the following benefits: - One `points_earning_benefit` - One `shipping_benefit` - One `price_benefit` - Up to 10 `points_redemption_benefit` items Free-form strings will be displayed to users as-is. A maximum of 10 free-form string benefits are allowed per tier. These constraints are enforced during API requests. */
+  tierBenefits?: TierBenefitList | undefined;
+  /** Optional. Signup URL for the tier. If this optional field is not provided, the program-level signup URL will be used as a default. */
+  signupUrl?: string | undefined;
+  /** Required. The name displayed to users for the tier. The `tier_name` can have a max length of 25 characters. */
+  tierName?: string | undefined;
+}
+export type LoyaltyProgramTierList = Array<LoyaltyProgramTier>;
+export type ReviewResultReviewStatusEnum =
+  | "STATE_UNSPECIFIED"
+  | "UNDER_REVIEW"
+  | "APPROVED"
+  | "REJECTED";
+export type ReviewResultRejectReasonEnum =
+  | "REJECT_REASON_UNSPECIFIED"
+  | "BROKEN_PROGRAM_LEVEL_URL"
+  | "BROKEN_PROGRAM_URL"
+  | "NUMBER_OF_PROGRAM_LEVEL_DOES_NOT_MATCH_WEBSITE"
+  | "PROGRAM_DESCRIPTION_DOES_NOT_MATCH_WEBSITE"
+  | "PROGRAM_DESCRIPTION_DOES_NOT_MEET_STANDARDS"
+  | "PROGRAM_LABEL_DOES_NOT_MEET_STANDARDS"
+  | "PROGRAM_LEVEL_BENEFIT_DOES_NOT_MATCH_WEBSITE"
+  | "PROGRAM_LEVEL_BENEFIT_DOES_NOT_MEET_STANDARDS"
+  | "PROGRAM_LEVEL_LABEL_DOES_NOT_MEET_STANDARDS"
+  | "PROGRAM_LEVEL_NAME_DOES_NOT_MATCH_WEBSITE"
+  | "PROGRAM_LEVEL_NAME_DOES_NOT_MEET_STANDARDS"
+  | "PROGRAM_NAME_DOES_NOT_MATCH_WEBSITE"
+  | "PROGRAM_NAME_DOES_NOT_MEET_STANDARDS"
+  | "MEMBER_PRICE_BENEFIT_MISMATCH"
+  | "MEMBER_SHIPPING_BENEFIT_MISMATCH"
+  | "RESTRICTED_PARTICIPATION"
+  | "UNSUPPORTED_COUNTRY"
+  | "UNSTRUCTURED_PROGRAM"
+  | "PROMOTIONAL_OFFER_NOT_PROGRAM";
+/** Indicates the review result of the `LoyaltyProgram`. */
+export interface ReviewResult {
+  /** Output only. Indicates the review status of the `LoyaltyProgram`. */
+  reviewStatus?: ReviewResultReviewStatusEnum | (string & {}) | undefined;
+  /** Output only. Provides a `reject_reason` to indicate the reason the `LoyaltyProgram` was rejected. */
+  rejectReason?: ReviewResultRejectReasonEnum | (string & {}) | undefined;
+}
+/** Settings that control the behavior of the `LoyaltyProgram`, such as where it is shown. */
+export interface AdvancedSettings {
+  /** Optional. Controls whether your `LoyaltyProgram` benefits are hidden from users who are matched to the member lists you have shared with Google. If this optional value is not provided, your loyalty benefits are displayed to these users. This setting, currently, only works for paid listings. */
+  hideDisplayFromMembers?: boolean | undefined;
+  /** Optional. Controls whether your `LoyaltyProgram` benefits are hidden from users who are not matched to any member lists you have shared with Google. If this optional value is not provided, your loyalty benefits will be displayed to these users. This setting, currently, only works for paid listings. */
+  hideDisplayFromNonMembers?: boolean | undefined;
+}
+/** A loyalty program for a merchant. For more information, see [Manage loyalty programs](https://developers.google.com/merchant/api/guides/loyalty/loyalty-programs). */
+export interface AccountLoyaltyProgram {
+  /** Required. The countries where you want to showcase `LoyaltyProgram`. The countries are represented as CLDR region codes (e.g., "US", "CH"). */
+  regionCodes?: StringList | undefined;
+  /** Identifier. The resource name of the `LoyaltyProgram`. Format: `accounts/{account}/programs/{program}/loyaltyPrograms/{loyalty_program}` For example, `accounts/123456/programs/loyalty/loyaltyPrograms/my_loyalty_program`. */
+  name?: string | undefined;
+  /** Required. The name of the `LoyaltyProgram` that will be displayed to users. The `program_name` can have a max length of 25 characters. */
+  programName?: string | undefined;
+  /** Required. Tiers of the `LoyaltyProgram`. A loyalty program must have at least 1 tier and can have up to 7 tiers. */
+  tiers?: LoyaltyProgramTierList | undefined;
+  /** Required. Signup URL for the `LoyaltyProgram`. When the Signup URL from the tier level is missing, this program-level one will be used as a default. This must be a valid URL pattern to be acceptable. */
+  signupUrl?: string | undefined;
+  /** Output only. Review result of the `LoyaltyProgram`. After submitting a new or updated `LoyaltyProgram`, the review process will begin and the review status will be UNDER_REVIEW. The `LoyaltyProgram` will be updated to APPROVED or REJECTED once the review is complete. */
+  reviewResult?: ReviewResult | undefined;
+  /** Optional. The settings controlling the behavior of the `LoyaltyProgram`. This includes whether targeted and untargeted loyalty prices are displayed. */
+  advancedSettings?: AdvancedSettings | undefined;
+  /** Required. A list of free-form string descriptions for the `LoyaltyProgram`. A `program_description` should not exceed a length of 39 characters. Only the first program description will be displayed to users. */
+  programDescriptions?: StringList | undefined;
+}
+/** Request message for `CreateLoyaltyProgram`. */
+export interface CreateLoyaltyProgramRequest {
+  /** Required. The `LoyaltyProgram` to create. */
+  loyaltyProgram?: AccountLoyaltyProgram | undefined;
+  /** Required. A unique identifier for the `LoyaltyProgram`. This `program_label` will not be displayed to users. The `program_label` must not contain spaces. This identifier can have a max length of 25 characters. The `program_label` cannot be changed once set. This `program_label` will be used to generate `loyalty_program.name`, which will have the format: `accounts/{account}/programs/{program}/loyaltyPrograms/{program_label}`. */
+  programLabel?: string | undefined;
+}
+export interface CreateAccountsProgramsLoyaltyProgramsRequest extends CreateLoyaltyProgramRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Required. The account and program which owns the `LoyaltyProgram`. Format: `accounts/{account}/programs/{program}`. */
+  parent: string;
+}
 export interface CreateAccountsRegionsRequest extends Region {
-  /** Required. The identifier for the region, unique over all regions of the same account. */
-  regionId?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account to create a region for. Format: `accounts/{account}` */
   parent: string;
+  /** Required. The identifier for the region, unique over all regions of the same account. */
+  regionId?: string | undefined;
 }
 export type UserStateEnum = "STATE_UNSPECIFIED" | "PENDING" | "VERIFIED";
 export type UserAccessRightsItemEnum =
@@ -651,69 +938,37 @@ export type UserAccessRightsItemEnum =
 export type UserAccessRightsItemEnumList = Array<UserAccessRightsItemEnum | (string & {})>;
 /** The `User` resource represents a user associated with a Merchant Center account. It is used to manage user permissions and access rights within the account. For more information, see [Frequently asked questions about people and access levels](//support.google.com/merchants/answer/12160472) and [Control access to your account](https://developers.google.com/merchant/api/guides/accounts/control-access). */
 export interface User {
-  /** Identifier. The resource name of the user. Format: `accounts/{account}/user/{email}` Use `me` to refer to your own email address, for example `accounts/{account}/users/me`. */
-  name?: string | undefined;
   /** Output only. The state of the user. */
   state?: UserStateEnum | (string & {}) | undefined;
+  /** Identifier. The resource name of the user. Format: `accounts/{account}/user/{email}` Use `me` to refer to your own email address, for example `accounts/{account}/users/me`. */
+  name?: string | undefined;
   /** Required. The [access rights](https://support.google.com/merchants/answer/12160472#accesstypes) the user has. */
   accessRights?: UserAccessRightsItemEnumList | undefined;
 }
 export interface CreateAccountsUsersRequest extends User {
-  /** Required. The resource name of the account for which a user will be created. Format: `accounts/{account}` */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The email address of the user (for example, `john.doe@gmail.com`). */
   userId?: string | undefined;
-}
-/** Set an alias for a relationship between a provider and the account to be created. */
-export interface SetAliasForRelationship {
-  /** Required. The unique ID of this account in the provider's system. The value must be unique across all accounts on the platform for this provider. */
-  accountIdAlias?: string | undefined;
-  /** Required. The provider of the service. This is a reference to an account such as `providers/123` or `accounts/123`. The same provider must be specified in at least one of the `service` fields. */
-  provider?: string | undefined;
-}
-export type SetAliasForRelationshipList = Array<SetAliasForRelationship>;
-/** Represents a time zone from the [IANA Time Zone Database](https://www.iana.org/time-zones). */
-export interface TimeZone {
-  /** Optional. IANA Time Zone Database version number. For example "2019a". */
-  version?: string | undefined;
-  /** IANA Time Zone Database time zone. For example "America/New_York". */
-  id?: string | undefined;
-}
-/** The `Account` message represents a business's account within Merchant Center. It's the primary entity for managing product data, settings, and interactions with Google's services and external providers. Accounts can operate as standalone entities or be part of a advanced account structure. In an advanced account setup the parent account manages multiple sub-accounts. Establishing an account involves configuring attributes like the account name, time zone, and language preferences. The `Account` message is the parent entity for many other resources, for example, `AccountRelationship`, `Homepage`, `BusinessInfo` and so on. For more information, see [Sign up for Merchant Center](https://support.google.com/merchants/answer/188924), [Manage accounts and settings](https://developers.google.com/merchant/api/guides/accounts/overview), [Create accounts](https://developers.google.com/merchant/api/guides/accounts/create-accounts), [Create test accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts), and [Filter accounts you can access](https://developers.google.com/merchant/api/guides/accounts/filter). */
-export interface Account {
-  /** Required. A human-readable name of the account. Don't use punctuation, capitalization, or non-alphanumeric symbols such as the "/" or "_" symbols. See [Adding a business name](https://support.google.com/merchants/answer/12159159) for more information. */
-  accountName?: string | undefined;
-  /** Output only. Whether this is a test account. */
-  testAccount?: boolean | undefined;
-  /** Required. The account's [BCP-47 language code](https://tools.ietf.org/html/bcp47), such as `en-US` or `sr-Latn`. */
-  languageCode?: string | undefined;
-  /** Required. The time zone of the account. On writes, `time_zone` sets both the `reporting_time_zone` and the `display_time_zone`. For reads, `time_zone` always returns the `display_time_zone`. If `display_time_zone` doesn't exist for your account, `time_zone` is empty. The `version` field is not supported, won't be set in responses and will be silently ignored if specified in requests. */
-  timeZone?: TimeZone | undefined;
-  /** Output only. URI (typically a URL) of the store's homepage. */
-  homePageUri?: string | undefined;
-  /** Identifier. The resource name of the account. Format: `accounts/{account}` */
-  name?: string | undefined;
-  /** Optional. Whether this account contains adult content. */
-  adultContent?: boolean | undefined;
-  /** Output only. The ID of the account. */
-  accountId?: string | undefined;
+  /** Required. The resource name of the account for which a user will be created. Format: `accounts/{account}` */
+  parent: string;
 }
 /** Additional instructions to add account services during creation of the account. */
 export interface AddAccountService {
-  /** The provider manages this account. Payload for service type Account Management. */
-  accountManagement?: ApproveAccountServiceRequest | undefined;
+  /** Required. The provider of the service. Either the reference to an account such as `providers/123` or a well-known service provider (one of `providers/GOOGLE_ADS` or `providers/GOOGLE_BUSINESS_PROFILE`). */
+  provider?: string | undefined;
   /** The provider is an [aggregator](https://support.google.com/merchants/answer/188487) for the account. Payload for service type Account Aggregation. */
   accountAggregation?: ApproveAccountServiceRequest | undefined;
   /** The provider manages products for this account. Payload for service type products management. */
   productsManagement?: ApproveAccountServiceRequest | undefined;
-  /** Required. The provider of the service. Either the reference to an account such as `providers/123` or a well-known service provider (one of `providers/GOOGLE_ADS` or `providers/GOOGLE_BUSINESS_PROFILE`). */
-  provider?: string | undefined;
+  /** Immutable. An optional, immutable identifier that Google uses to refer to this account when communicating with the provider. This should be the unique account ID within the provider's system (for example, your shop ID in Shopify). If you have multiple accounts with the same provider - for instance, different accounts for various regions -- the `external_account_id` differentiates between them, ensuring accurate linking and integration between Google and the provider. The external account ID must be specified for the campaigns management service type. The external account ID must not be specified for the account aggregation service type. The external account ID is optional / may be specified for all other service types. */
+  externalAccountId?: string | undefined;
   /** The provider manages campaigns for this account. Payload for service type campaigns management. */
   campaignsManagement?: ApproveAccountServiceRequest | undefined;
   /** The provider is a CSS (Comparison Shopping Service) of this account. Payload for service type Comparison Shopping. */
   comparisonShopping?: ApproveAccountServiceRequest | undefined;
-  /** Immutable. An optional, immutable identifier that Google uses to refer to this account when communicating with the provider. This should be the unique account ID within the provider's system (for example, your shop ID in Shopify). If you have multiple accounts with the same provider - for instance, different accounts for various regions -- the `external_account_id` differentiates between them, ensuring accurate linking and integration between Google and the provider. The external account ID must be specified for the campaigns management service type. The external account ID must not be specified for the account aggregation service type. The external account ID is optional / may be specified for all other service types. */
-  externalAccountId?: string | undefined;
+  /** The provider manages this account. Payload for service type Account Management. */
+  accountManagement?: ApproveAccountServiceRequest | undefined;
 }
 export type AddAccountServiceList = Array<AddAccountService>;
 export type VerificationMailSettingsVerificationMailModeEnum =
@@ -738,47 +993,104 @@ export interface AddUser {
   user?: User | undefined;
 }
 export type AddUserList = Array<AddUser>;
+/** Set an alias for a relationship between a provider and the account to be created. */
+export interface SetAliasForRelationship {
+  /** Required. The provider of the service. This is a reference to an account such as `providers/123` or `accounts/123`. The same provider must be specified in at least one of the `service` fields. */
+  provider?: string | undefined;
+  /** Required. The unique ID of this account in the provider's system. The value must be unique across all accounts on the platform for this provider. */
+  accountIdAlias?: string | undefined;
+}
+export type SetAliasForRelationshipList = Array<SetAliasForRelationship>;
+/** Represents a time zone from the [IANA Time Zone Database](https://www.iana.org/time-zones). */
+export interface TimeZone {
+  /** IANA Time Zone Database time zone. For example "America/New_York". */
+  id?: string | undefined;
+  /** Optional. IANA Time Zone Database version number. For example "2019a". */
+  version?: string | undefined;
+}
+/** The `Account` message represents a business's account within Merchant Center. It's the primary entity for managing product data, settings, and interactions with Google's services and external providers. Accounts can operate as standalone entities or be part of a advanced account structure. In an advanced account setup the parent account manages multiple sub-accounts. Establishing an account involves configuring attributes like the account name, time zone, and language preferences. The `Account` message is the parent entity for many other resources, for example, `AccountRelationship`, `Homepage`, `BusinessInfo` and so on. For more information, see [Sign up for Merchant Center](https://support.google.com/merchants/answer/188924), [Manage accounts and settings](https://developers.google.com/merchant/api/guides/accounts/overview), [Create accounts](https://developers.google.com/merchant/api/guides/accounts/create-accounts), [Create test accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts), and [Filter accounts you can access](https://developers.google.com/merchant/api/guides/accounts/filter). */
+export interface Account {
+  /** Required. The account's [BCP-47 language code](https://tools.ietf.org/html/bcp47), such as `en-US` or `sr-Latn`. */
+  languageCode?: string | undefined;
+  /** Identifier. The resource name of the account. Format: `accounts/{account}` */
+  name?: string | undefined;
+  /** Required. The time zone of the account. On writes, `time_zone` sets both the `reporting_time_zone` and the `display_time_zone`. For reads, `time_zone` always returns the `display_time_zone`. If `display_time_zone` doesn't exist for your account, `time_zone` is empty. The `version` field is not supported, won't be set in responses and will be silently ignored if specified in requests. */
+  timeZone?: TimeZone | undefined;
+  /** Output only. Whether this is a test account. */
+  testAccount?: boolean | undefined;
+  /** Output only. The ID of the account. */
+  accountId?: string | undefined;
+  /** Required. A human-readable name of the account. Don't use punctuation, capitalization, or non-alphanumeric symbols such as the "/" or "_" symbols. See [Adding a business name](https://support.google.com/merchants/answer/12159159) for more information. */
+  accountName?: string | undefined;
+  /** Output only. URI (typically a URL) of the store's homepage. */
+  homePageUri?: string | undefined;
+  /** Optional. Whether this account contains adult content. */
+  adultContent?: boolean | undefined;
+}
 /** Request message for the `CreateAndConfigureAccount` method. */
 export interface CreateAndConfigureAccountRequest {
-  /** Optional. If a relationship is created with a provider, you can set an alias for it with this field. The calling user must be an admin on the provider to be able to set an alias. */
-  setAlias?: SetAliasForRelationshipList | undefined;
-  /** Required. The account to be created. */
-  account?: Account | undefined;
   /** Required. An account service between the account to be created and the provider account is initialized as part of the creation. At least one such service needs to be provided. Currently exactly one of these needs to be `account_aggregation` and `accounts.createAndConfigure` method can be used to create a sub-account under an existing advanced account through this method. Additional `account_management` or `products_management` services may be provided. */
   service?: AddAccountServiceList | undefined;
   /** Optional. Users to be added to the account. */
   user?: AddUserList | undefined;
+  /** Optional. If a relationship is created with a provider, you can set an alias for it with this field. The calling user must be an admin on the provider to be able to set an alias. */
+  setAlias?: SetAliasForRelationshipList | undefined;
+  /** Required. The account to be created. */
+  account?: Account | undefined;
 }
-export interface CreateAndConfigureAccountsRequest extends CreateAndConfigureAccountRequest {}
+export interface CreateAndConfigureAccountsRequest extends CreateAndConfigureAccountRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface CreateTestAccountAccountsRequest extends Account {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account resource name to create the test account under. Format: accounts/{account} */
   parent: string;
 }
 export interface DeleteAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If set to `true`, the account is deleted even if it provides services to other accounts or has processed offers. */
   force?: boolean | undefined;
   /** Required. The name of the account to delete. Format: `accounts/{account}` */
   name: string;
 }
 export interface DeleteAccountsOnlineReturnPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the return policy to delete. Format: `accounts/{account}/onlineReturnPolicies/{return_policy}` */
   name: string;
 }
+export interface DeleteAccountsProgramsLoyaltyProgramsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Required. The name of the `LoyaltyProgram` to delete. Format: `accounts/{account}/programs/{program}/loyaltyPrograms/{loyalty_program}` */
+  name: string;
+}
 export interface DeleteAccountsRegionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the region to delete. Format: `accounts/{account}/regions/{region}` */
   name: string;
 }
 export interface DeleteAccountsUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the user to delete. Format: `accounts/{account}/users/{email}` It is also possible to delete the user corresponding to the caller by using `me` rather than an email address as in `accounts/{account}/users/me`. */
   name: string;
 }
 export interface DeleteCheckoutSettingsAccountsProgramsCheckoutSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name/identifier of the merchant account. Format: `accounts/{account}/programs/{program}/checkoutSettings` */
   name: string;
 }
 /** Request message for the DisableProgram method. */
 export type DisableProgramRequest = ApproveAccountServiceRequest;
 export interface DisableAccountsProgramsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the program for which to disable participation for the given account. Format: `accounts/{account}/programs/{program}`. For example, `accounts/123456/programs/free-listings`. */
   name: string;
   /** Request body */
@@ -786,23 +1098,23 @@ export interface DisableAccountsProgramsRequest {
 }
 /** Defines a requirement specified for participation in the program. */
 export interface Requirement {
-  /** Output only. The regions that are currently affected by this requirement not being met. Region codes are defined by [CLDR](https://cldr.unicode.org/). This is either a country where the program applies specifically to that country or `001` when the program applies globally. */
-  affectedRegionCodes?: StringList | undefined;
-  /** Output only. Name of the requirement. */
-  title?: string | undefined;
   /** Output only. The URL of a help page describing the requirement. */
   documentationUri?: string | undefined;
+  /** Output only. Name of the requirement. */
+  title?: string | undefined;
+  /** Output only. The regions that are currently affected by this requirement not being met. Region codes are defined by [CLDR](https://cldr.unicode.org/). This is either a country where the program applies specifically to that country or `001` when the program applies globally. */
+  affectedRegionCodes?: StringList | undefined;
 }
 export type RequirementList = Array<Requirement>;
 export type ProgramStateEnum = "STATE_UNSPECIFIED" | "NOT_ELIGIBLE" | "ELIGIBLE" | "ENABLED";
 /** Defines participation in a given program for the specified account. Programs provide a mechanism for adding functionality to a Merchant Center accounts. A typical example of this is the [Free product listings](https://support.google.com/merchants/answer/13889434) program, which enables products from a business's store to be shown across Google for free. For more information, see [Manage programs](https://developers.google.com/merchant/api/guides/programs/overview). The following list is the available set of program resource IDs accessible through the API: * [`checkout`](https://developers.google.com/merchant/api/guides/products/checkout-settings) * `free-listings` * [`loyalty`](https://developers.google.com/merchant/api/guides/loyalty/loyalty-programs) * `product-ratings` * `shopping-ads` * [`ucp-integration` (limited access)](https://developers.google.com/merchant/api/reference/rest/accounts_v1alpha/accounts.programs.ucpSettings) * [`youtube-affiliate`](https://support.google.com/merchants/answer/14815513) * `youtube-shopping-checkout` */
 export interface Program {
+  /** Output only. The regions in which the account is actively participating in the program. Active regions are defined as those where all program requirements affecting the regions have been met. Region codes are defined by [CLDR](https://cldr.unicode.org/). This is either a country where the program applies specifically to that country or `001` when the program applies globally. */
+  activeRegionCodes?: StringList | undefined;
   /** Output only. The requirements that the account has not yet satisfied that are affecting participation in the program. */
   unmetRequirements?: RequirementList | undefined;
   /** Output only. The URL of a Merchant Center help page describing the program. */
   documentationUri?: string | undefined;
-  /** Output only. The regions in which the account is actively participating in the program. Active regions are defined as those where all program requirements affecting the regions have been met. Region codes are defined by [CLDR](https://cldr.unicode.org/). This is either a country where the program applies specifically to that country or `001` when the program applies globally. */
-  activeRegionCodes?: StringList | undefined;
   /** Output only. The participation state of the account in the program. */
   state?: ProgramStateEnum | undefined;
   /** Identifier. The resource name of the program. Format: `accounts/{account}/programs/{program}` */
@@ -811,27 +1123,31 @@ export interface Program {
 /** Request message for the EnableProgram method. */
 export type EnableProgramRequest = ApproveAccountServiceRequest;
 export interface EnableAccountsProgramsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the program for which to enable participation for the given account. Format: `accounts/{account}/programs/{program}`. For example, `accounts/123456/programs/free-listings`. */
   name: string;
   /** Request body */
   body?: ApproveAccountServiceRequest | undefined;
 }
 export interface FindAccountsOmnichannelSettingsLfpProvidersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the parent resource under which the LFP providers are found. Format: `accounts/{account}/omnichannelSettings/{omnichannel_setting}`. */
   parent: string;
-  /** Optional. The maximum number of `LfpProvider` resources to return. The service returns fewer than this value if the number of lfp providers is less that than the `pageSize`. The default value is 50. The maximum value is 1000; If a value higher than the maximum is specified, then the `pageSize` will default to the maximum. */
-  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `FindLfpProviders` call. Provide the page token to retrieve the subsequent page. When paginating, all other parameters provided to `FindLfpProviders` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Optional. The maximum number of `LfpProvider` resources to return. The service returns fewer than this value if the number of lfp providers is less that than the `pageSize`. The default value is 50. The maximum value is 1000; If a value higher than the maximum is specified, then the `pageSize` will default to the maximum. */
+  pageSize?: number | undefined;
 }
 /** Collection of information related to a Local Feed Partnership (LFP) provider. For more information, see [Manage Local Feeds Partnership (LFP) providers](https://developers.google.com/merchant/api/guides/accounts/manage-lfp-providers) and [Manage local feeds partnership](https://developers.google.com/merchant/api/guides/local-feeds-partnership/overview). */
 export interface LfpProvider {
+  /** The display name of the LFP provider. */
+  displayName?: string | undefined;
   /** Identifier. The resource name of the LFP provider. Format: `accounts/{account}/omnichannelSettings/{omnichannel_setting}/lfpProviders/{lfp_provider}` */
   name?: string | undefined;
   /** Output only. Region code defined by [CLDR](https://cldr.unicode.org/). */
   regionCode?: string | undefined;
-  /** The display name of the LFP provider. */
-  displayName?: string | undefined;
 }
 export type LfpProviderList = Array<LfpProvider>;
 /** Response message for the FindLfpProviders method. */
@@ -841,99 +1157,106 @@ export interface FindLfpProvidersResponse {
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
 }
-export interface GetAccountForGcpRegistrationAccountsDeveloperRegistrationRequest {}
+export interface GetAccountForGcpRegistrationAccountsDeveloperRegistrationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response message for the GetAccountForGcpRegistration method. */
 export interface GetAccountForGcpRegistrationResponse {
   /** The name of the merchant account id that the GCP is registered with. */
   name?: string | undefined;
 }
 export interface GetAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the account to retrieve. Format: `accounts/{account}` */
   name: string;
 }
 export interface GetAccountsOmnichannelSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the omnichannel setting to retrieve. Format: `accounts/{account}/omnichannelSettings/{omnichannel_setting}` */
   name: string;
 }
 export interface GetAccountsOnlineReturnPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the return policy to retrieve. Format: `accounts/{account}/onlineReturnPolicies/{return_policy}` */
   name: string;
 }
 export interface GetAccountsProgramsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the program to retrieve. Format: `accounts/{account}/programs/{program}`. For example, `accounts/123456/programs/free-listings`. */
   name: string;
 }
+export interface GetAccountsProgramsLoyaltyProgramsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Required. The `LoyaltyProgram` to be retrieved. Format: `accounts/{account}/programs/{program}/loyaltyPrograms/{loyalty_program}`. */
+  name: string;
+}
 export interface GetAccountsRegionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the region to retrieve. Format: `accounts/{account}/regions/{region}` */
   name: string;
 }
 export interface GetAccountsRelationshipsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the account relationship to get. Format: `accounts/{account}/relationships/{relationship}`. For example, `accounts/123456/relationships/567890`. */
   name: string;
 }
 /** The `AccountRelationship` message defines a formal connection between a merchant's account and a service provider's account. This relationship enables the provider to offer specific services to the business, such as product management or campaign management. It specifies the access rights and permissions to the business's data relevant to those services. Establishing an account relationship involves linking the merchant's account with a provider's account. The provider could be another Google account (like Google Ads or Google My Business) or a third-party platform (such as Shopify or WooCommerce). For more information, see [Account relationships](https://developers.google.com/merchant/api/guides/accounts/relationships). */
 export interface AccountRelationship {
-  /** Identifier. The resource name of the account relationship. Format: `accounts/{account}/relationships/{relationship}`. For example, `accounts/123456/relationships/567890`. */
-  name?: string | undefined;
-  /** Immutable. The provider of the service. Either the reference to an account such as `providers/123` or a well-known service provider (one of `providers/GOOGLE_ADS` or `providers/GOOGLE_BUSINESS_PROFILE`). */
-  provider?: string | undefined;
   /** Optional. An optional alias you can assign to this account relationship. This alias acts as a convenient identifier for your own reference and management. It must be unique among all your account relationships with the same provider. For example, you might use `account_id_alias` to assign a friendly name to this relationship for easier identification in your systems. */
   accountIdAlias?: string | undefined;
+  /** Immutable. The provider of the service. Either the reference to an account such as `providers/123` or a well-known service provider (one of `providers/GOOGLE_ADS` or `providers/GOOGLE_BUSINESS_PROFILE`). */
+  provider?: string | undefined;
+  /** Identifier. The resource name of the account relationship. Format: `accounts/{account}/relationships/{relationship}`. For example, `accounts/123456/relationships/567890`. */
+  name?: string | undefined;
   /** Output only. The human-readable display name of the provider account. */
   providerDisplayName?: string | undefined;
 }
 export interface GetAccountsServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the account service to get. Format: `accounts/{account}/services/{service}` */
   name: string;
 }
 export interface GetAccountsTermsOfServiceAgreementStatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the terms of service version. Format: `accounts/{account}/termsOfServiceAgreementStates/{identifier}` The identifier format is: `{TermsOfServiceKind}-{country}` */
   name: string;
 }
 export interface GetAccountsUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the user to retrieve. Format: `accounts/{account}/users/{email}` It is also possible to retrieve the user corresponding to the caller by using `me` rather than an email address as in `accounts/{account}/users/me`. */
   name: string;
 }
 export interface GetAutofeedSettingsAccountsAutofeedSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the autofeed settings. Format: `accounts/{account}/autofeedSettings` */
   name: string;
 }
 /** Collection of information related to the [autofeed](https://support.google.com/merchants/answer/7538732) settings. For more information, see [Configure Autofeed settings](https://developers.google.com/merchant/api/guides/data-sources/manage-various-data-sources#autofeed-settings). */
 export interface AutofeedSettings {
-  /** Required. Enables or disables product crawling through the autofeed for the given account. Autofeed accounts must meet [certain conditions](https://support.google.com/merchants/answer/7538732#Configure_automated_feeds_Standard_Experience), which can be checked through the `eligible` field. The account must **not** be a marketplace. When the autofeed is enabled for the first time, the products usually appear instantly. When re-enabling, it might take up to 24 hours for products to appear. */
-  enableProducts?: boolean | undefined;
   /** Identifier. The resource name of the autofeed settings. Format: `accounts/{account}/autofeedSettings`. */
   name?: string | undefined;
   /** Output only. Determines whether the business is eligible for being enrolled into an autofeed. */
   eligible?: boolean | undefined;
+  /** Required. Enables or disables product crawling through the autofeed for the given account. Autofeed accounts must meet [certain conditions](https://support.google.com/merchants/answer/7538732#Configure_automated_feeds_Standard_Experience), which can be checked through the `eligible` field. The account must **not** be a marketplace. When the autofeed is enabled for the first time, the products usually appear instantly. When re-enabling, it might take up to 24 hours for products to appear. */
+  enableProducts?: boolean | undefined;
 }
 export interface GetAutomaticImprovementsAccountsAutomaticImprovementsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the automatic improvements. Format: `accounts/{account}/automaticImprovements` */
   name: string;
-}
-/** Settings for the Automatic Item Updates. */
-export interface ItemUpdatesAccountLevelSettings {
-  /** If price updates are enabled, Google always updates the active price with the crawled information. */
-  allowPriceUpdates?: boolean | undefined;
-  /** If availability updates are enabled, any previous availability values get overwritten if Google finds an out-of-stock annotation on the offer's page. If additionally `allow_strict_availability_updates` field is set to true, values get overwritten if Google finds an in-stock annotation on the offer's page. */
-  allowAvailabilityUpdates?: boolean | undefined;
-  /** If condition updates are enabled, Google always updates item condition with the condition detected from the details of your product. */
-  allowConditionUpdates?: boolean | undefined;
-  /** If `allow_availability_updates` is enabled, items are automatically updated in all your Shopping target countries. By default, availability updates will only be applied to items that are 'out of stock' on your website but 'in stock' on Shopping. Set this to true to also update items that are 'in stock' on your website, but 'out of stock' on Google Shopping. In order for this field to have an effect, you must also set `allow_availability_updates`. */
-  allowStrictAvailabilityUpdates?: boolean | undefined;
-}
-/** Turning on [item updates](https://support.google.com/merchants/answer/3246284) allows Google to automatically update items for you. When item updates are on, Google uses the structured data markup on the website and advanced data extractors to update the price and availability of the items. When the item updates are off, items with mismatched data aren't shown. */
-export interface AutomaticItemUpdates {
-  /** Output only. The effective value of allow_condition_updates. If account_item_updates_settings is present, then this value is the same. Otherwise, it represents the inherited value of the parent account. The default value is true if no settings are present. Read-only. */
-  effectiveAllowConditionUpdates?: boolean | undefined;
-  /** Optional. Determines which attributes of the items should be automatically updated. If this field is not present and provided in the update mask, then the settings will be deleted. If there are no settings for subaccount, they are inherited from aggregator. */
-  accountItemUpdatesSettings?: ItemUpdatesAccountLevelSettings | undefined;
-  /** Output only. The effective value of allow_price_updates. If account_item_updates_settings is present, then this value is the same. Otherwise, it represents the inherited value of the parent account. The default value is true if no settings are present. Read-only. */
-  effectiveAllowPriceUpdates?: boolean | undefined;
-  /** Output only. The effective value of allow_strict_availability_updates. If account_item_updates_settings is present, then this value is the same. Otherwise, it represents the inherited value of the parent account. The default value is true if no settings are present. Read-only. */
-  effectiveAllowStrictAvailabilityUpdates?: boolean | undefined;
-  /** Output only. The effective value of allow_availability_updates. If account_item_updates_settings is present, then this value is the same. Otherwise, it represents the inherited value of the parent account. The default value is true if no settings are present. Read-only. */
-  effectiveAllowAvailabilityUpdates?: boolean | undefined;
 }
 /** Settings for the Automatic Image Improvements. */
 export interface ImageImprovementsAccountLevelSettings {
@@ -947,6 +1270,30 @@ export interface AutomaticImageImprovements {
   /** Optional. Determines how the images should be automatically updated. If this field is not present and provided in the update mask, then the settings will be deleted. If there are no settings for subaccount, they are inherited from aggregator. */
   accountImageImprovementsSettings?: ImageImprovementsAccountLevelSettings | undefined;
 }
+/** Settings for the Automatic Item Updates. */
+export interface ItemUpdatesAccountLevelSettings {
+  /** If `allow_availability_updates` is enabled, items are automatically updated in all your Shopping target countries. By default, availability updates will only be applied to items that are 'out of stock' on your website but 'in stock' on Shopping. Set this to true to also update items that are 'in stock' on your website, but 'out of stock' on Google Shopping. In order for this field to have an effect, you must also set `allow_availability_updates`. */
+  allowStrictAvailabilityUpdates?: boolean | undefined;
+  /** If price updates are enabled, Google always updates the active price with the crawled information. */
+  allowPriceUpdates?: boolean | undefined;
+  /** If condition updates are enabled, Google always updates item condition with the condition detected from the details of your product. */
+  allowConditionUpdates?: boolean | undefined;
+  /** If availability updates are enabled, any previous availability values get overwritten if Google finds an out-of-stock annotation on the offer's page. If additionally `allow_strict_availability_updates` field is set to true, values get overwritten if Google finds an in-stock annotation on the offer's page. */
+  allowAvailabilityUpdates?: boolean | undefined;
+}
+/** Turning on [item updates](https://support.google.com/merchants/answer/3246284) allows Google to automatically update items for you. When item updates are on, Google uses the structured data markup on the website and advanced data extractors to update the price and availability of the items. When the item updates are off, items with mismatched data aren't shown. */
+export interface AutomaticItemUpdates {
+  /** Output only. The effective value of allow_price_updates. If account_item_updates_settings is present, then this value is the same. Otherwise, it represents the inherited value of the parent account. The default value is true if no settings are present. Read-only. */
+  effectiveAllowPriceUpdates?: boolean | undefined;
+  /** Output only. The effective value of allow_condition_updates. If account_item_updates_settings is present, then this value is the same. Otherwise, it represents the inherited value of the parent account. The default value is true if no settings are present. Read-only. */
+  effectiveAllowConditionUpdates?: boolean | undefined;
+  /** Output only. The effective value of allow_availability_updates. If account_item_updates_settings is present, then this value is the same. Otherwise, it represents the inherited value of the parent account. The default value is true if no settings are present. Read-only. */
+  effectiveAllowAvailabilityUpdates?: boolean | undefined;
+  /** Optional. Determines which attributes of the items should be automatically updated. If this field is not present and provided in the update mask, then the settings will be deleted. If there are no settings for subaccount, they are inherited from aggregator. */
+  accountItemUpdatesSettings?: ItemUpdatesAccountLevelSettings | undefined;
+  /** Output only. The effective value of allow_strict_availability_updates. If account_item_updates_settings is present, then this value is the same. Otherwise, it represents the inherited value of the parent account. The default value is true if no settings are present. Read-only. */
+  effectiveAllowStrictAvailabilityUpdates?: boolean | undefined;
+}
 /** Not available for [advanced accounts](https://support.google.com/merchants/answer/188487). By turning on [automatic shipping improvements](https://support.google.com/merchants/answer/10027038), you are allowing Google to improve the accuracy of your delivery times shown to shoppers using Google. More accurate delivery times, especially when faster, typically lead to better conversion rates. Google will improve your estimated delivery times based on various factors: * Delivery address of an order * Current handling time and shipping time settings * Estimated weekdays or business days * Parcel tracking data */
 export interface AutomaticShippingImprovements {
   /** Enables automatic shipping improvements. */
@@ -954,16 +1301,18 @@ export interface AutomaticShippingImprovements {
 }
 /** Collection of information related to the [automatic improvements](https://support.google.com/merchants/answer/12157888) of an account. For more information, see [Enable automatic improvements](https://developers.google.com/merchant/api/guides/automatic-improvements/overview). */
 export interface AutomaticImprovements {
-  /** Turning on [item updates](https://support.google.com/merchants/answer/3246284) allows Google to automatically update items for you. When item updates are on, Google uses the structured data markup on the website and advanced data extractors to update the price and availability of the items. When the item updates are off, items with mismatched data aren't shown. This field is only updated (cleared) if provided in the update mask. */
-  itemUpdates?: AutomaticItemUpdates | undefined;
   /** This improvement will attempt to automatically correct submitted images if they don't meet the [image requirements](https://support.google.com/merchants/answer/6324350), for example, removing overlays. If successful, the image will be replaced and approved. This improvement is only applied to images of disapproved offers. For more information see: [Automatic image improvements](https://support.google.com/merchants/answer/9242973) This field is only updated (cleared) if provided in the update mask. */
   imageImprovements?: AutomaticImageImprovements | undefined;
   /** Identifier. The resource name of the automatic improvements. Format: `accounts/{account}/automaticImprovements`. */
   name?: string | undefined;
+  /** Turning on [item updates](https://support.google.com/merchants/answer/3246284) allows Google to automatically update items for you. When item updates are on, Google uses the structured data markup on the website and advanced data extractors to update the price and availability of the items. When the item updates are off, items with mismatched data aren't shown. This field is only updated (cleared) if provided in the update mask. */
+  itemUpdates?: AutomaticItemUpdates | undefined;
   /** Not available for [advanced accounts](https://support.google.com/merchants/answer/188487). By turning on [automatic shipping improvements](https://support.google.com/merchants/answer/10027038), you are allowing Google to improve the accuracy of your delivery times shown to shoppers using Google. More accurate delivery times, especially when faster, typically lead to better conversion rates. Google will improve your estimated delivery times based on various factors: * Delivery address of an order * Current handling time and shipping time settings * Estimated weekdays or business days * Parcel tracking data This field is only updated (cleared) if provided in the update mask. */
   shippingImprovements?: AutomaticShippingImprovements | undefined;
 }
 export interface GetBusinessIdentityAccountsBusinessIdentityRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the business identity. Format: `accounts/{account}/businessIdentity`. For example, `accounts/123456/businessIdentity`. */
   name: string;
 }
@@ -982,53 +1331,26 @@ export type BusinessIdentityPromotionsConsentEnum =
   | "PROMOTIONS_CONSENT_DENIED";
 /** Collection of information related to the [identity of a business](https://support.google.com/merchants/answer/12564247). For more information, see [Manage business identity](https://developers.google.com/merchant/api/guides/accounts/business-identity). */
 export interface BusinessIdentity {
-  /** Optional. Specifies whether the business identifies itself as being black-owned. This optional field will only be available for businesses with the business country set to `US`. It is also not applicable for marketplaces or marketplace sellers. */
-  blackOwned?: IdentityAttribute | undefined;
   /** Identifier. The resource name of the business identity. Format: `accounts/{account}/businessIdentity` */
   name?: string | undefined;
   /** Optional. Specifies whether the business identifies itself as a small business. This optional field will only be available for businesses with a business country set to `US`. It is also not applicable for marketplaces. */
   smallBusiness?: IdentityAttribute | undefined;
   /** Required. Whether the identity attributes may be used for promotions. */
   promotionsConsent?: BusinessIdentityPromotionsConsentEnum | (string & {}) | undefined;
-  /** Optional. Specifies whether the business identifies itself as being veteran-owned. This optional field will only be available for businesses with a business country set to `US`. It is also not applicable for marketplaces or marketplace sellers. */
-  veteranOwned?: IdentityAttribute | undefined;
   /** Optional. Specifies whether the business identifies itself as being women-owned. This optional field will only be available for businesses with a business country set to `US`. It is also not applicable for marketplaces or marketplace sellers. */
   womenOwned?: IdentityAttribute | undefined;
+  /** Optional. Specifies whether the business identifies itself as being black-owned. This optional field will only be available for businesses with the business country set to `US`. It is also not applicable for marketplaces or marketplace sellers. */
+  blackOwned?: IdentityAttribute | undefined;
+  /** Optional. Specifies whether the business identifies itself as being veteran-owned. This optional field will only be available for businesses with a business country set to `US`. It is also not applicable for marketplaces or marketplace sellers. */
+  veteranOwned?: IdentityAttribute | undefined;
   /** Optional. Specifies whether the business identifies itself as being latino-owned. This optional field will only be available for businesses with the business country set to `US`. It is also not applicable for marketplaces or marketplace sellers. */
   latinoOwned?: IdentityAttribute | undefined;
 }
 export interface GetBusinessInfoAccountsBusinessInfoRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the business info. Format: `accounts/{account}/businessInfo`. For example, `accounts/123456/businessInfo`. */
   name: string;
-}
-export type BusinessInfoPhoneVerificationStateEnum =
-  | "PHONE_VERIFICATION_STATE_UNSPECIFIED"
-  | "PHONE_VERIFICATION_STATE_VERIFIED"
-  | "PHONE_VERIFICATION_STATE_UNVERIFIED";
-/** Represents a postal address, such as for postal delivery or payments addresses. With a postal address, a postal service can deliver items to a premise, P.O. box, or similar. A postal address is not intended to model geographical locations like roads, towns, or mountains. In typical usage, an address would be created by user input or from importing existing data, depending on the type of process. Advice on address input or editing: - Use an internationalization-ready address widget such as https://github.com/google/libaddressinput. - Users should not be presented with UI elements for input or editing of fields outside countries where that field is used. For more guidance on how to use this schema, see: https://support.google.com/business/answer/6397478. */
-export interface PostalAddress {
-  /** Required. CLDR region code of the country/region of the address. This is never inferred and it is up to the user to ensure the value is correct. See https://cldr.unicode.org/ and https://www.unicode.org/cldr/charts/30/supplemental/territory_information.html for details. Example: "CH" for Switzerland. */
-  regionCode?: string | undefined;
-  /** Optional. BCP-47 language code of the contents of this address (if known). This is often the UI language of the input form or is expected to match one of the languages used in the address' country/region, or their transliterated equivalents. This can affect formatting in certain countries, but is not critical to the correctness of the data and will never affect any validation or other non-formatting related operations. If this value is not known, it should be omitted (rather than specifying a possibly incorrect default). Examples: "zh-Hant", "ja", "ja-Latn", "en". */
-  languageCode?: string | undefined;
-  /** Unstructured address lines describing the lower levels of an address. Because values in `address_lines` do not have type information and may sometimes contain multiple values in a single field (for example, "Austin, TX"), it is important that the line order is clear. The order of address lines should be "envelope order" for the country or region of the address. In places where this can vary (for example, Japan), `address_language` is used to make it explicit (for example, "ja" for large-to-small ordering and "ja-Latn" or "en" for small-to-large). In this way, the most specific line of an address can be selected based on the language. The minimum permitted structural representation of an address consists of a `region_code` with all remaining information placed in the `address_lines`. It would be possible to format such an address very approximately without geocoding, but no semantic reasoning could be made about any of the address components until it was at least partially resolved. Creating an address only containing a `region_code` and `address_lines` and then geocoding is the recommended way to handle completely unstructured addresses (as opposed to guessing which parts of the address should be localities or administrative areas). */
-  addressLines?: StringList | undefined;
-  /** Optional. The name of the organization at the address. */
-  organization?: string | undefined;
-  /** Optional. Postal code of the address. Not all countries use or require postal codes to be present, but where they are used, they may trigger additional validation with other parts of the address (for example, state or zip code validation in the United States). */
-  postalCode?: string | undefined;
-  /** The schema revision of the `PostalAddress`. This must be set to 0, which is the latest revision. All new revisions **must** be backward compatible with old revisions. */
-  revision?: number | undefined;
-  /** Optional. Generally refers to the city or town portion of the address. Examples: US city, IT comune, UK post town. In regions of the world where localities are not well defined or do not fit into this structure well, leave `locality` empty and use `address_lines`. */
-  locality?: string | undefined;
-  /** Optional. Sublocality of the address. For example, this can be a neighborhood, borough, or district. */
-  sublocality?: string | undefined;
-  /** Optional. The recipient at the address. This field may, under certain circumstances, contain multiline information. For example, it might contain "care of" information. */
-  recipients?: StringList | undefined;
-  /** Optional. Additional, country-specific, sorting code. This is not used in most regions. Where it is used, the value is either a string like "CEDEX", optionally followed by a number (for example, "CEDEX 7"), or just a number alone, representing the "sector code" (Jamaica), "delivery area indicator" (Malawi) or "post office indicator" (Côte d'Ivoire). */
-  sortingCode?: string | undefined;
-  /** Optional. Highest administrative subdivision which is used for postal addresses of a country or region. For example, this can be a state, a province, an oblast, or a prefecture. For Spain, this is the province and not the autonomous community (for example, "Barcelona" and not "Catalonia"). Many countries don't use an administrative area in postal addresses. For example, in Switzerland, this should be left unpopulated. */
-  administrativeArea?: string | undefined;
 }
 /** An object representing a short code, which is a phone number that is typically much shorter than regular phone numbers and can be used to address messages in MMS and SMS systems, as well as for abbreviated dialing (For example "Text 611 to see how many minutes you have remaining on your plan."). Short codes are restricted to a region and are not internationally dialable, which means the same short code can exist in different regions, with different usage and pricing, even if those regions share the same country calling code (For example: US and CA). */
 export interface ShortCode {
@@ -1039,53 +1361,88 @@ export interface ShortCode {
 }
 /** An object representing a phone number, suitable as an API wire format. This representation: - should not be used for locale-specific formatting of a phone number, such as "+1 (650) 253-0000 ext. 123" - is not designed for efficient storage - may not be suitable for dialing - specialized libraries (see references) should be used to parse the number for that purpose To do something meaningful with this number, such as format it for various use-cases, convert it to an `i18n.phonenumbers.PhoneNumber` object first. For instance, in Java this would be: com.google.type.PhoneNumber wireProto = com.google.type.PhoneNumber.newBuilder().build(); com.google.i18n.phonenumbers.Phonenumber.PhoneNumber phoneNumber = PhoneNumberUtil.getInstance().parse(wireProto.getE164Number(), "ZZ"); if (!wireProto.getExtension().isEmpty()) { phoneNumber.setExtension(wireProto.getExtension()); } Reference(s): - https://github.com/google/libphonenumber */
 export interface PhoneNumber {
-  /** The phone number, represented as a leading plus sign ('+'), followed by a phone number that uses a relaxed ITU E.164 format consisting of the country calling code (1 to 3 digits) and the subscriber number, with no additional spaces or formatting. For example: - correct: "+15552220123" - incorrect: "+1 (555) 222-01234 x123" The ITU E.164 format limits the latter to 12 digits, but in practice not all countries respect that, so we relax that restriction here. National-only numbers are not allowed. References: - https://www.itu.int/rec/T-REC-E.164-201011-I - https://en.wikipedia.org/wiki/E.164. - https://en.wikipedia.org/wiki/List_of_country_calling_codes */
-  e164Number?: string | undefined;
-  /** The phone number's extension. The extension is not standardized in ITU recommendations, except for being defined as a series of numbers with a maximum length of 40 digits. Other than digits, some other dialing characters such as ',' (indicating a wait) or '#' may be stored here. Note that no regions currently use extensions with short codes, so this field is normally only set in conjunction with an E.164 number. It is held separately from the E.164 number to allow for short code extensions in the future. */
-  extension?: string | undefined;
   /** A short code. Reference(s): - https://wikipedia.org/wiki/Short_code */
   shortCode?: ShortCode | undefined;
+  /** The phone number's extension. The extension is not standardized in ITU recommendations, except for being defined as a series of numbers with a maximum length of 40 digits. Other than digits, some other dialing characters such as ',' (indicating a wait) or '#' may be stored here. Note that no regions currently use extensions with short codes, so this field is normally only set in conjunction with an E.164 number. It is held separately from the E.164 number to allow for short code extensions in the future. */
+  extension?: string | undefined;
+  /** The phone number, represented as a leading plus sign ('+'), followed by a phone number that uses a relaxed ITU E.164 format consisting of the country calling code (1 to 3 digits) and the subscriber number, with no additional spaces or formatting. For example: - correct: "+15552220123" - incorrect: "+1 (555) 222-01234 x123" The ITU E.164 format limits the latter to 12 digits, but in practice not all countries respect that, so we relax that restriction here. National-only numbers are not allowed. References: - https://www.itu.int/rec/T-REC-E.164-201011-I - https://en.wikipedia.org/wiki/E.164. - https://en.wikipedia.org/wiki/List_of_country_calling_codes */
+  e164Number?: string | undefined;
+}
+/** Represents a postal address, such as for postal delivery or payments addresses. With a postal address, a postal service can deliver items to a premise, P.O. box, or similar. A postal address is not intended to model geographical locations like roads, towns, or mountains. In typical usage, an address would be created by user input or from importing existing data, depending on the type of process. Advice on address input or editing: - Use an internationalization-ready address widget such as https://github.com/google/libaddressinput. - Users should not be presented with UI elements for input or editing of fields outside countries where that field is used. For more guidance on how to use this schema, see: https://support.google.com/business/answer/6397478. */
+export interface PostalAddress {
+  /** Required. CLDR region code of the country/region of the address. This is never inferred and it is up to the user to ensure the value is correct. See https://cldr.unicode.org/ and https://www.unicode.org/cldr/charts/30/supplemental/territory_information.html for details. Example: "CH" for Switzerland. */
+  regionCode?: string | undefined;
+  /** Optional. Highest administrative subdivision which is used for postal addresses of a country or region. For example, this can be a state, a province, an oblast, or a prefecture. For Spain, this is the province and not the autonomous community (for example, "Barcelona" and not "Catalonia"). Many countries don't use an administrative area in postal addresses. For example, in Switzerland, this should be left unpopulated. */
+  administrativeArea?: string | undefined;
+  /** Optional. Sublocality of the address. For example, this can be a neighborhood, borough, or district. */
+  sublocality?: string | undefined;
+  /** Optional. Additional, country-specific, sorting code. This is not used in most regions. Where it is used, the value is either a string like "CEDEX", optionally followed by a number (for example, "CEDEX 7"), or just a number alone, representing the "sector code" (Jamaica), "delivery area indicator" (Malawi) or "post office indicator" (Côte d'Ivoire). */
+  sortingCode?: string | undefined;
+  /** Optional. BCP-47 language code of the contents of this address (if known). This is often the UI language of the input form or is expected to match one of the languages used in the address' country/region, or their transliterated equivalents. This can affect formatting in certain countries, but is not critical to the correctness of the data and will never affect any validation or other non-formatting related operations. If this value is not known, it should be omitted (rather than specifying a possibly incorrect default). Examples: "zh-Hant", "ja", "ja-Latn", "en". */
+  languageCode?: string | undefined;
+  /** Optional. Generally refers to the city or town portion of the address. Examples: US city, IT comune, UK post town. In regions of the world where localities are not well defined or do not fit into this structure well, leave `locality` empty and use `address_lines`. */
+  locality?: string | undefined;
+  /** Unstructured address lines describing the lower levels of an address. Because values in `address_lines` do not have type information and may sometimes contain multiple values in a single field (for example, "Austin, TX"), it is important that the line order is clear. The order of address lines should be "envelope order" for the country or region of the address. In places where this can vary (for example, Japan), `address_language` is used to make it explicit (for example, "ja" for large-to-small ordering and "ja-Latn" or "en" for small-to-large). In this way, the most specific line of an address can be selected based on the language. The minimum permitted structural representation of an address consists of a `region_code` with all remaining information placed in the `address_lines`. It would be possible to format such an address very approximately without geocoding, but no semantic reasoning could be made about any of the address components until it was at least partially resolved. Creating an address only containing a `region_code` and `address_lines` and then geocoding is the recommended way to handle completely unstructured addresses (as opposed to guessing which parts of the address should be localities or administrative areas). */
+  addressLines?: StringList | undefined;
+  /** Optional. The name of the organization at the address. */
+  organization?: string | undefined;
+  /** The schema revision of the `PostalAddress`. This must be set to 0, which is the latest revision. All new revisions **must** be backward compatible with old revisions. */
+  revision?: number | undefined;
+  /** Optional. Postal code of the address. Not all countries use or require postal codes to be present, but where they are used, they may trigger additional validation with other parts of the address (for example, state or zip code validation in the United States). */
+  postalCode?: string | undefined;
+  /** Optional. The recipient at the address. This field may, under certain circumstances, contain multiline information. For example, it might contain "care of" information. */
+  recipients?: StringList | undefined;
 }
 /** Customer service information. */
 export interface CustomerService {
-  /** Optional. The URI where customer service may be found. */
-  uri?: string | undefined;
-  /** Optional. The email address where customer service may be reached. */
-  email?: string | undefined;
   /** Optional. The phone number where customer service may be called. */
   phone?: PhoneNumber | undefined;
+  /** Optional. The email address where customer service may be reached. */
+  email?: string | undefined;
+  /** Optional. The URI where customer service may be found. */
+  uri?: string | undefined;
 }
+export type BusinessInfoPhoneVerificationStateEnum =
+  | "PHONE_VERIFICATION_STATE_UNSPECIFIED"
+  | "PHONE_VERIFICATION_STATE_VERIFIED"
+  | "PHONE_VERIFICATION_STATE_UNVERIFIED";
 /** The `BusinessInfo` message contains essential information about a business. This message captures key business details such as physical address, customer service contacts, and region-specific identifiers. For more information, see [Add your business information](https://support.google.com/merchants/answer/14286818#add_bus_info) and [Update your business information](https://developers.google.com/merchant/api/guides/accounts/create-accounts#update_your_business_information). */
 export interface BusinessInfo {
-  /** Identifier. The resource name of the business info. Format: `accounts/{account}/businessInfo` */
-  name?: string | undefined;
-  /** Output only. The phone verification state of the business. */
-  phoneVerificationState?: BusinessInfoPhoneVerificationStateEnum | (string & {}) | undefined;
-  /** Optional. The 10-digit [Korean business registration number](https://support.google.com/merchants/answer/9037766) separated with dashes in the format: XXX-XX-XXXXX. */
-  koreanBusinessRegistrationNumber?: string | undefined;
+  /** Output only. The phone number of the business. */
+  phone?: PhoneNumber | undefined;
   /** Optional. The address of the business. Only `region_code`, `address_lines`, `postal_code`, `administrative_area` and `locality` fields are supported. All other fields are ignored. */
   address?: PostalAddress | undefined;
   /** Optional. The customer service of the business. */
   customerService?: CustomerService | undefined;
-  /** Output only. The phone number of the business. */
-  phone?: PhoneNumber | undefined;
+  /** Output only. The phone verification state of the business. */
+  phoneVerificationState?: BusinessInfoPhoneVerificationStateEnum | (string & {}) | undefined;
+  /** Identifier. The resource name of the business info. Format: `accounts/{account}/businessInfo` */
+  name?: string | undefined;
+  /** Optional. The 10-digit [Korean business registration number](https://support.google.com/merchants/answer/9037766) separated with dashes in the format: XXX-XX-XXXXX. */
+  koreanBusinessRegistrationNumber?: string | undefined;
 }
 export interface GetCheckoutSettingsAccountsProgramsCheckoutSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name/identifier of the merchant account. Format: `accounts/{account}/programs/{program}/checkoutSettings` */
   name: string;
 }
 export interface GetDeveloperRegistrationAccountsDeveloperRegistrationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The `name` (ID) of the developer registration. */
   name: string;
 }
 /** Represents a developer registration owned by a Merchant account. For more information, see [Register as a developer](https://developers.google.com/merchant/api/guides/quickstart/registration) and [Manage and transition Google Cloud projects](https://developers.google.com/merchant/api/guides/accounts/manage-transition-gcp-projects). */
 export interface DeveloperRegistration {
-  /** Identifier. The `name` (ID) of the developer registration. Generated upon creation of a new `DeveloperRegistration`. The `account` represents the merchant ID of the merchant that owns the registration. */
-  name?: string | undefined;
   /** Output only. The GCP ids attached to this developer registration */
   gcpIds?: StringList | undefined;
+  /** Identifier. The `name` (ID) of the developer registration. Generated upon creation of a new `DeveloperRegistration`. The `account` represents the merchant ID of the merchant that owns the registration. */
+  name?: string | undefined;
 }
 export interface GetEmailPreferencesAccountsEmailPreferencesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `EmailPreferences` resource. Format: `accounts/{account}/users/{email}/emailPreferences` */
   name: string;
 }
@@ -1102,10 +1459,14 @@ export interface EmailPreferences {
   name?: string | undefined;
 }
 export interface GetForApplicationAccountsTermsOfServiceAgreementStatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account for which to get a TermsOfServiceAgreementState Format: `accounts/{account}` */
   parent: string;
 }
 export interface GetHomepageAccountsHomepageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the homepage to retrieve. Format: `accounts/{account}/homepage` */
   name: string;
 }
@@ -1113,6 +1474,8 @@ export type RetrieveLatestTermsOfServiceKindEnum =
   | "TERMS_OF_SERVICE_KIND_UNSPECIFIED"
   | "MERCHANT_CENTER";
 export interface GetLatestTermsOfServiceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Region code as defined by [CLDR](https://cldr.unicode.org/). This is either a country when the ToS applies specifically to that country or 001 when it applies globally. */
   regionCode?: string | undefined;
   /** Required. The Kind this terms of service version applies to. */
@@ -1121,20 +1484,40 @@ export interface GetLatestTermsOfServiceRequest {
 export type TermsOfServiceKindEnum = "TERMS_OF_SERVICE_KIND_UNSPECIFIED" | "MERCHANT_CENTER";
 /** The `TermsOfService` message represents a specific version of the terms of service that merchants must accept to access certain features or services. For more information, see [Terms of Service](https://support.google.com/merchants/answer/160173). This message is important for the onboarding process, ensuring that merchants agree to the necessary legal agreements for using the service. Merchants can retrieve the latest terms of service for a given `kind` and `region` through `RetrieveLatestTermsOfService`, and accept them as required through `AcceptTermsOfService`. For step-by-step instructions, see [Manage Terms of Service](https://developers.google.com/merchant/api/guides/accounts/manage-tos-agreements). */
 export interface TermsOfService {
+  /** Whether this terms of service version is external. External terms of service versions can only be agreed through external processes and not directly by the merchant through UI or API. */
+  external?: boolean | undefined;
   /** Identifier. The resource name of the terms of service version. Format: `termsOfService/{version}` */
   name?: string | undefined;
-  /** The Kind this terms of service version applies to. */
-  kind?: TermsOfServiceKindEnum | undefined;
   /** Region code as defined by [CLDR](https://cldr.unicode.org/). This is either a country where the ToS applies specifically to that country or `001` when the same `TermsOfService` can be signed in any country. However note that when signing a ToS that applies globally we still expect that a specific country is provided (this should be merchant business country or program country of participation). */
   regionCode?: string | undefined;
   /** URI for terms of service file that needs to be displayed to signing users. */
   fileUri?: string | undefined;
-  /** Whether this terms of service version is external. External terms of service versions can only be agreed through external processes and not directly by the merchant through UI or API. */
-  external?: boolean | undefined;
+  /** The Kind this terms of service version applies to. */
+  kind?: TermsOfServiceKindEnum | undefined;
 }
 export interface GetShippingSettingsAccountsShippingSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the shipping setting to retrieve. Format: `accounts/{account}/shippingsettings` */
   name: string;
+}
+export type ServiceShipmentTypeEnum =
+  | "SHIPMENT_TYPE_UNSPECIFIED"
+  | "DELIVERY"
+  | "LOCAL_DELIVERY"
+  | "COLLECTION_POINT";
+/** A list of store code sets sharing the same minimum order value. At least two sets are required and the last one must be empty, which signifies 'MOV for all other stores'. Each store code can only appear once across all the sets. All prices within a service must have the same currency. */
+export interface StoreCodeSetWithMov {
+  /** Optional. A list of unique store codes or empty for the catch all. */
+  storeCodes?: StringList | undefined;
+  /** The minimum order value for the given stores. */
+  value?: Price | undefined;
+}
+export type StoreCodeSetWithMovList = Array<StoreCodeSetWithMov>;
+/** Table of per store minimum order values for the pickup fulfillment type. */
+export interface MinimumOrderValueTable {
+  /** Required. A list of store code sets sharing the same minimum order value (MOV). At least two sets are required and the last one must be empty, which signifies 'MOV for all other stores'. Each store code can only appear once across all the sets. All prices within a service must have the same currency. */
+  storeCodeSetWithMovs?: StoreCodeSetWithMovList | undefined;
 }
 /** Subset of a business's loyalty program. */
 export interface LoyaltyProgramTiers {
@@ -1144,44 +1527,12 @@ export interface LoyaltyProgramTiers {
 export type LoyaltyProgramTiersList = Array<LoyaltyProgramTiers>;
 /** [Loyalty program](https://support.google.com/merchants/answer/12922446) provided by a business. */
 export interface LoyaltyProgram {
-  /** This is the loyalty program label set in your loyalty program settings in Merchant Center. This sub-attribute allows Google to map your loyalty program to eligible offers. */
-  programLabel?: string | undefined;
   /** Optional. Loyalty program tier of this shipping service. */
   loyaltyProgramTiers?: LoyaltyProgramTiersList | undefined;
+  /** This is the loyalty program label set in your loyalty program settings in Merchant Center. This sub-attribute allows Google to map your loyalty program to eligible offers. */
+  programLabel?: string | undefined;
 }
 export type LoyaltyProgramList = Array<LoyaltyProgram>;
-/** Transit time range (min-max) in business days. */
-export interface TransitTimeValue {
-  /** Must be greater than or equal to `min_transit_days`. */
-  maxTransitDays?: number | undefined;
-  /** Minimum transit time range in business days. 0 means same day delivery, 1 means next day delivery. */
-  minTransitDays?: number | undefined;
-}
-export type TransitTimeValueList = Array<TransitTimeValue>;
-/** If there's only one dimension set of `postal_code_group_names` or `transit_time_labels`, there are multiple rows each with one value for that dimension. If there are two dimensions, each row corresponds to a `postal_code_group_names`, and columns (values) to a `transit_time_labels`. */
-export interface TransitTimeRow {
-  /** Required. Transit time range (min-max) in business days. */
-  values?: TransitTimeValueList | undefined;
-}
-export type TransitTimeRowList = Array<TransitTimeRow>;
-/** Transit time table, number of business days spent in transit based on row and column dimensions. Either `min_transit_days`, `max_transit_days` or `transit_time_table` can be set, but not both. */
-export interface TransitTable {
-  /** Required. If there's only one dimension set of `postal_code_group_names` or `transit_time_labels`, there are multiple rows each with one value for that dimension. If there are two dimensions, each row corresponds to a `postal_code_group_names`, and columns (values) to a `transit_time_labels`. */
-  rows?: TransitTimeRowList | undefined;
-  /** Required. A list of transit time labels. The last value can be `"all other labels"`. Example: `["food", "electronics", "all other labels"]`. */
-  transitTimeLabels?: StringList | undefined;
-  /** Required. A list of region names Region.name . The last value can be `"all other locations"`. Example: `["zone 1", "zone 2", "all other locations"]`. The referred postal code groups must match the delivery country of the service. */
-  postalCodeGroupNames?: StringList | undefined;
-}
-/** Business days cutoff time definition. */
-export interface CutoffTime {
-  /** Required. Minute of the cutoff time until which an order has to be placed to be processed in the same day. */
-  minute?: number | undefined;
-  /** Required. [Timezone identifier](https://developers.google.com/adwords/api/docs/appendix/codes-formats#timezone-ids) For example "Europe/Zurich". */
-  timeZone?: string | undefined;
-  /** Required. Hour of the cutoff time until which an order has to be placed to be processed in the same day. */
-  hour?: number | undefined;
-}
 /** Indicates that the delivery time should be calculated per warehouse (shipping origin location) based on the settings of the selected carrier. When set, no other transit time related field in `delivery_time` should be set. */
 export interface WarehouseBasedDeliveryTime {
   /** Required. Warehouse name. This should match warehouse. */
@@ -1192,6 +1543,38 @@ export interface WarehouseBasedDeliveryTime {
   carrierService?: string | undefined;
 }
 export type WarehouseBasedDeliveryTimeList = Array<WarehouseBasedDeliveryTime>;
+/** Business days cutoff time definition. */
+export interface CutoffTime {
+  /** Required. Hour of the cutoff time until which an order has to be placed to be processed in the same day. */
+  hour?: number | undefined;
+  /** Required. [Timezone identifier](https://developers.google.com/adwords/api/docs/appendix/codes-formats#timezone-ids) For example "Europe/Zurich". */
+  timeZone?: string | undefined;
+  /** Required. Minute of the cutoff time until which an order has to be placed to be processed in the same day. */
+  minute?: number | undefined;
+}
+/** Transit time range (min-max) in business days. */
+export interface TransitTimeValue {
+  /** Minimum transit time range in business days. 0 means same day delivery, 1 means next day delivery. */
+  minTransitDays?: number | undefined;
+  /** Must be greater than or equal to `min_transit_days`. */
+  maxTransitDays?: number | undefined;
+}
+export type TransitTimeValueList = Array<TransitTimeValue>;
+/** If there's only one dimension set of `postal_code_group_names` or `transit_time_labels`, there are multiple rows each with one value for that dimension. If there are two dimensions, each row corresponds to a `postal_code_group_names`, and columns (values) to a `transit_time_labels`. */
+export interface TransitTimeRow {
+  /** Required. Transit time range (min-max) in business days. */
+  values?: TransitTimeValueList | undefined;
+}
+export type TransitTimeRowList = Array<TransitTimeRow>;
+/** Transit time table, number of business days spent in transit based on row and column dimensions. Either `min_transit_days`, `max_transit_days` or `transit_time_table` can be set, but not both. */
+export interface TransitTable {
+  /** Required. A list of transit time labels. The last value can be `"all other labels"`. Example: `["food", "electronics", "all other labels"]`. */
+  transitTimeLabels?: StringList | undefined;
+  /** Required. If there's only one dimension set of `postal_code_group_names` or `transit_time_labels`, there are multiple rows each with one value for that dimension. If there are two dimensions, each row corresponds to a `postal_code_group_names`, and columns (values) to a `transit_time_labels`. */
+  rows?: TransitTimeRowList | undefined;
+  /** Required. A list of region names Region.name . The last value can be `"all other locations"`. Example: `["zone 1", "zone 2", "all other locations"]`. The referred postal code groups must match the delivery country of the service. */
+  postalCodeGroupNames?: StringList | undefined;
+}
 export type BusinessDayConfigBusinessDaysItemEnum =
   | "WEEKDAY_UNSPECIFIED"
   | "MONDAY"
@@ -1211,81 +1594,33 @@ export interface BusinessDayConfig {
 }
 /** Time spent in various aspects from order to the delivery of the product. */
 export interface DeliveryTime {
-  /** Transit time table, number of business days spent in transit based on row and column dimensions. Either `min_transit_days`, `max_transit_days` or `transit_time_table` can be set, but not both. */
-  transitTimeTable?: TransitTable | undefined;
-  /** Business days cutoff time definition. If not configured the cutoff time will be defaulted to 8AM PST. */
-  cutoffTime?: CutoffTime | undefined;
-  /** Minimum number of business days that is spent in transit. 0 means same day delivery, 1 means next day delivery. Either `min_transit_days`, `max_transit_days` or `transit_time_table` must be set, but not both. */
-  minTransitDays?: number | undefined;
   /** Optional. Indicates that the delivery time should be calculated per warehouse (shipping origin location) based on the settings of the selected carrier. When set, no other transit time related field in delivery time should be set. */
   warehouseBasedDeliveryTimes?: WarehouseBasedDeliveryTimeList | undefined;
+  /** Minimum number of business days spent before an order is shipped. 0 means same day shipped, 1 means next day shipped. 'min_handling_days' and 'max_handling_days' should be either set or not set at the same time. */
+  minHandlingDays?: number | undefined;
+  /** Business days cutoff time definition. If not configured the cutoff time will be defaulted to 8AM PST. */
+  cutoffTime?: CutoffTime | undefined;
+  /** Transit time table, number of business days spent in transit based on row and column dimensions. Either `min_transit_days`, `max_transit_days` or `transit_time_table` can be set, but not both. */
+  transitTimeTable?: TransitTable | undefined;
+  /** Minimum number of business days that is spent in transit. 0 means same day delivery, 1 means next day delivery. Either `min_transit_days`, `max_transit_days` or `transit_time_table` must be set, but not both. */
+  minTransitDays?: number | undefined;
+  /** Maximum number of business days that is spent in transit. 0 means same day delivery, 1 means next day delivery. Must be greater than or equal to `min_transit_days`. */
+  maxTransitDays?: number | undefined;
   /** Maximum number of business days spent before an order is shipped. 0 means same day shipped, 1 means next day shipped. Must be greater than or equal to `min_handling_days`. 'min_handling_days' and 'max_handling_days' should be either set or not set at the same time. */
   maxHandlingDays?: number | undefined;
   /** The business days during which orders can be handled. If not provided, Monday to Friday business days will be assumed. */
   handlingBusinessDayConfig?: BusinessDayConfig | undefined;
-  /** Maximum number of business days that is spent in transit. 0 means same day delivery, 1 means next day delivery. Must be greater than or equal to `min_transit_days`. */
-  maxTransitDays?: number | undefined;
   /** The business days during which orders can be in-transit. If not provided, Monday to Friday business days will be assumed. */
   transitBusinessDayConfig?: BusinessDayConfig | undefined;
-  /** Minimum number of business days spent before an order is shipped. 0 means same day shipped, 1 means next day shipped. 'min_handling_days' and 'max_handling_days' should be either set or not set at the same time. */
-  minHandlingDays?: number | undefined;
 }
-/** A list of store code sets sharing the same minimum order value. At least two sets are required and the last one must be empty, which signifies 'MOV for all other stores'. Each store code can only appear once across all the sets. All prices within a service must have the same currency. */
-export interface StoreCodeSetWithMov {
-  /** The minimum order value for the given stores. */
-  value?: Price | undefined;
-  /** Optional. A list of unique store codes or empty for the catch all. */
-  storeCodes?: StringList | undefined;
-}
-export type StoreCodeSetWithMovList = Array<StoreCodeSetWithMov>;
-/** Table of per store minimum order values for the pickup fulfillment type. */
-export interface MinimumOrderValueTable {
-  /** Required. A list of store code sets sharing the same minimum order value (MOV). At least two sets are required and the last one must be empty, which signifies 'MOV for all other stores'. Each store code can only appear once across all the sets. All prices within a service must have the same currency. */
-  storeCodeSetWithMovs?: StoreCodeSetWithMovList | undefined;
-}
-/** A list of carrier rates that can be referred to by `main_table` or `single_value`. Supported carrier services are defined in https://support.google.com/merchants/answer/12577710?ref_topic=12570808&sjid=10662598224319463032-NC#zippy=%2Cdelivery-cost-rate-type%2Ccarrier-rate-au-de-uk-and-us-only. */
-export interface CarrierRate {
-  /** Optional. Multiplicative shipping rate modifier as a number in decimal notation. Can be negative. For example `"5.4"` increases the rate by 5.4%, `"-3"` decreases the rate by 3%. */
-  percentageAdjustment?: string | undefined;
-  /** Required. Shipping origin for this carrier rate. */
-  originPostalCode?: string | undefined;
-  /** Optional. Additive shipping rate modifier. Can be negative. For example `{ "amount_micros": 1, "currency_code" : "USD" }` adds $1 to the rate, `{ "amount_micros": -3, "currency_code" : "USD" }` removes $3 from the rate. */
-  flatAdjustment?: Price | undefined;
-  /** Required. Carrier service, such as `"ground"` or `"2 days"`. */
-  carrierService?: string | undefined;
-  /** Required. Name of the carrier rate. Must be unique per rate group. */
-  name?: string | undefined;
-  /** Required. Carrier service, such as `"UPS"` or `"Fedex"`. */
-  carrier?: string | undefined;
-}
-export type CarrierRateList = Array<CarrierRate>;
-/** The single value of a rate group or the value of a rate group table's cell. Exactly one of `no_shipping`, `flat_rate`, `price_percentage`, `carrier_rateName`, `subtable_name` must be set. */
-export interface Value {
-  /** The name of a subtable. Can only be set in table cells (For example, not for single values), and only if all other fields are not set. */
-  subtable?: string | undefined;
-  /** A flat rate. Can only be set if all other fields are not set. */
-  flatRate?: Price | undefined;
-  /** The name of a carrier rate referring to a carrier rate defined in the same rate group. Can only be set if all other fields are not set. */
-  carrierRate?: string | undefined;
-  /** A percentage of the price represented as a number in decimal notation (For example, `"5.4"`). Can only be set if all other fields are not set. */
-  pricePercentage?: string | undefined;
-  /** If true, then the product can't be shipped. Must be true when set, can only be set if all other fields are not set. */
-  noShipping?: boolean | undefined;
-}
-export type ValueList = Array<Value>;
-/** Include a list of cells. */
-export interface Row {
-  /** Required. The list of cells that constitute the row. Must have the same length as `columnHeaders` for two-dimensional tables, a length of 1 for one-dimensional tables. */
-  cells?: ValueList | undefined;
-}
-export type RowList = Array<Row>;
+export type PriceList = Array<Price>;
 export type WeightUnitEnum = "WEIGHT_UNIT_UNSPECIFIED" | "POUND" | "KILOGRAM";
 /** The weight represented as the value in string and the unit. */
 export interface Weight {
-  /** Required. The weight unit. Acceptable values are: kg and lb */
-  unit?: WeightUnitEnum | (string & {}) | undefined;
   /** Required. The weight represented as a number in micros (1 million micros is an equivalent to one's currency standard unit, for example, 1 kg = 1000000 micros). This field can also be set as infinity by setting to -1. This field only support -1 and positive value. */
   amountMicros?: string | undefined;
+  /** Required. The weight unit. Acceptable values are: kg and lb */
+  unit?: WeightUnitEnum | (string & {}) | undefined;
 }
 export type WeightList = Array<Weight>;
 /** A list of location ID sets. Must be non-empty. Can only be set if all other fields are not set. */
@@ -1294,53 +1629,99 @@ export interface LocationIdSet {
   locationIds?: StringList | undefined;
 }
 export type LocationIdSetList = Array<LocationIdSet>;
-export type PriceList = Array<Price>;
 /** A non-empty list of row or column headers for a table. Exactly one of `prices`, `weights`, `num_items`, `postal_code_group_names`, or `location` must be set. */
 export interface Headers {
   /** Required. A list of inclusive number of items upper bounds. The last value can be `"infinity"`. For example `["10", "50", "infinity"]` represents the headers "<= 10 items", "<= 50 items", and "> 50 items". Must be non-empty. Can only be set if all other fields are not set. */
   numberOfItems?: StringList | undefined;
-  /** Required. A list of inclusive order weight upper bounds. The last weight's value can be infinity by setting price amount_micros = -1. For example `[{"amount_micros": 10000000, "unit": "kg"}, {"amount_micros": 50000000, "unit": "kg"}, {"amount_micros": -1, "unit": "kg"}]` represents the headers "<= 10kg", "<= 50kg", and "> 50kg". All weights within a service must have the same unit. Must be non-empty. Must be positive except -1. Can only be set if all other fields are not set. */
-  weights?: WeightList | undefined;
-  /** Required. A list of postal group names. The last value can be `"all other locations"`. Example: `["zone 1", "zone 2", "all other locations"]`. The referred postal code groups must match the delivery country of the service. Must be non-empty. Can only be set if all other fields are not set. */
-  postalCodeGroupNames?: StringList | undefined;
-  /** Required. A list of location ID sets. Must be non-empty. Can only be set if all other fields are not set. */
-  locations?: LocationIdSetList | undefined;
   /** Required. A list of inclusive order price upper bounds. The last price's value can be infinity by setting price amount_micros = -1. For example `[{"amount_micros": 10000000, "currency_code": "USD"}, {"amount_micros": 500000000, "currency_code": "USD"}, {"amount_micros": -1, "currency_code": "USD"}]` represents the headers "<= $10", "<= $500", and "> $500". All prices within a service must have the same currency. Must be non-empty. Must be positive except -1. Can only be set if all other fields are not set. */
   prices?: PriceList | undefined;
+  /** Required. A list of inclusive order weight upper bounds. The last weight's value can be infinity by setting price amount_micros = -1. For example `[{"amount_micros": 10000000, "unit": "kg"}, {"amount_micros": 50000000, "unit": "kg"}, {"amount_micros": -1, "unit": "kg"}]` represents the headers "<= 10kg", "<= 50kg", and "> 50kg". All weights within a service must have the same unit. Must be non-empty. Must be positive except -1. Can only be set if all other fields are not set. */
+  weights?: WeightList | undefined;
+  /** Required. A list of location ID sets. Must be non-empty. Can only be set if all other fields are not set. */
+  locations?: LocationIdSetList | undefined;
+  /** Required. A list of postal group names. The last value can be `"all other locations"`. Example: `["zone 1", "zone 2", "all other locations"]`. The referred postal code groups must match the delivery country of the service. Must be non-empty. Can only be set if all other fields are not set. */
+  postalCodeGroupNames?: StringList | undefined;
 }
+/** The single value of a rate group or the value of a rate group table's cell. Exactly one of `no_shipping`, `flat_rate`, `price_percentage`, `carrier_rateName`, `subtable_name` must be set. */
+export interface Value {
+  /** A percentage of the price represented as a number in decimal notation (For example, `"5.4"`). Can only be set if all other fields are not set. */
+  pricePercentage?: string | undefined;
+  /** If true, then the product can't be shipped. Must be true when set, can only be set if all other fields are not set. */
+  noShipping?: boolean | undefined;
+  /** The name of a carrier rate referring to a carrier rate defined in the same rate group. Can only be set if all other fields are not set. */
+  carrierRate?: string | undefined;
+  /** A flat rate. Can only be set if all other fields are not set. */
+  flatRate?: Price | undefined;
+  /** The name of a subtable. Can only be set in table cells (For example, not for single values), and only if all other fields are not set. */
+  subtable?: string | undefined;
+}
+export type ValueList = Array<Value>;
+/** Include a list of cells. */
+export interface Row {
+  /** Required. The list of cells that constitute the row. Must have the same length as `columnHeaders` for two-dimensional tables, a length of 1 for one-dimensional tables. */
+  cells?: ValueList | undefined;
+}
+export type RowList = Array<Row>;
 /** A table defining the rate group, when `single_value` is not expressive enough. */
 export interface Table {
   /** Name of the table. Required for subtables, ignored for the main table. */
   name?: string | undefined;
-  /** Required. The list of rows that constitute the table. Must have the same length as `row_headers`. */
-  rows?: RowList | undefined;
   /** Headers of the table's columns. Optional: if not set then the table has only one dimension. */
   columnHeaders?: Headers | undefined;
   /** Required. Headers of the table's rows. */
   rowHeaders?: Headers | undefined;
+  /** Required. The list of rows that constitute the table. Must have the same length as `row_headers`. */
+  rows?: RowList | undefined;
 }
 export type TableList = Array<Table>;
+/** A list of carrier rates that can be referred to by `main_table` or `single_value`. Supported carrier services are defined in https://support.google.com/merchants/answer/12577710?ref_topic=12570808&sjid=10662598224319463032-NC#zippy=%2Cdelivery-cost-rate-type%2Ccarrier-rate-au-de-uk-and-us-only. */
+export interface CarrierRate {
+  /** Optional. Additive shipping rate modifier. Can be negative. For example `{ "amount_micros": 1, "currency_code" : "USD" }` adds $1 to the rate, `{ "amount_micros": -3, "currency_code" : "USD" }` removes $3 from the rate. */
+  flatAdjustment?: Price | undefined;
+  /** Required. Carrier service, such as `"ground"` or `"2 days"`. */
+  carrierService?: string | undefined;
+  /** Optional. Multiplicative shipping rate modifier as a number in decimal notation. Can be negative. For example `"5.4"` increases the rate by 5.4%, `"-3"` decreases the rate by 3%. */
+  percentageAdjustment?: string | undefined;
+  /** Required. Shipping origin for this carrier rate. */
+  originPostalCode?: string | undefined;
+  /** Required. Name of the carrier rate. Must be unique per rate group. */
+  name?: string | undefined;
+  /** Required. Carrier service, such as `"UPS"` or `"Fedex"`. */
+  carrier?: string | undefined;
+}
+export type CarrierRateList = Array<CarrierRate>;
 /** Shipping rate group definitions. Only the last one is allowed to have an empty `applicable_shipping_labels`, which means "everything else". The other `applicable_shipping_labels` must not overlap. */
 export interface RateGroup {
+  /** Optional. A list of subtables referred to by `main_table`. Can only be set if `main_table` is set. */
+  subtables?: TableList | undefined;
+  /** The value of the rate group (For example flat rate $10). Can only be set if `main_table` and `subtables` are not set. */
+  singleValue?: Value | undefined;
   /** Optional. A list of carrier rates that can be referred to by `main_table` or `single_value`. */
   carrierRates?: CarrierRateList | undefined;
   /** Optional. Name of the rate group. If set has to be unique within shipping service. */
   name?: string | undefined;
-  /** Optional. A list of subtables referred to by `main_table`. Can only be set if `main_table` is set. */
-  subtables?: TableList | undefined;
-  /** Required. A list of [shipping labels](https://support.google.com/merchants/answer/6324504) defining the products to which this rate group applies to. This is a disjunction: only one of the labels has to match for the rate group to apply. May only be empty for the last rate group of a service. */
-  applicableShippingLabels?: StringList | undefined;
   /** A table defining the rate group, when `single_value` is not expressive enough. Can only be set if `single_value` is not set. */
   mainTable?: Table | undefined;
-  /** The value of the rate group (For example flat rate $10). Can only be set if `main_table` and `subtables` are not set. */
-  singleValue?: Value | undefined;
+  /** Required. A list of [shipping labels](https://support.google.com/merchants/answer/6324504) defining the products to which this rate group applies to. This is a disjunction: only one of the labels has to match for the rate group to apply. May only be empty for the last rate group of a service. */
+  applicableShippingLabels?: StringList | undefined;
 }
 export type RateGroupList = Array<RateGroup>;
-export type ServiceShipmentTypeEnum =
-  | "SHIPMENT_TYPE_UNSPECIFIED"
-  | "DELIVERY"
-  | "LOCAL_DELIVERY"
-  | "COLLECTION_POINT";
+/** Time that local delivery ends for the day. */
+export interface LocalCutoffTime {
+  /** Minute local delivery orders must be placed by to process the same day. */
+  minute?: string | undefined;
+  /** Hour local delivery orders must be placed by to process the same day. */
+  hour?: string | undefined;
+}
+/** Configs related to local delivery ends for the day. */
+export interface CutoffConfig {
+  /** Only valid with local delivery fulfillment. Represents cutoff time as the number of hours before store closing. Mutually exclusive with `local_cutoff_time`. */
+  storeCloseOffsetHours?: string | undefined;
+  /** Businesses can opt-out of showing n+1 day local delivery when they have a shipping service configured to n day local delivery. For example, if the shipping service defines same-day delivery, and it's past the cut-off, setting this field to `true` results in the calculated shipping service rate returning `NO_DELIVERY_POST_CUTOFF`. In the same example, setting this field to `false` results in the calculated shipping time being one day. This is only for local delivery. */
+  noDeliveryPostCutoff?: boolean | undefined;
+  /** Time that local delivery ends for the day. */
+  localCutoffTime?: LocalCutoffTime | undefined;
+}
 export type DistanceUnitEnum = "UNIT_UNSPECIFIED" | "MILES" | "KILOMETERS";
 /** Maximum delivery radius. This is only required for the local delivery shipment type. */
 export interface Distance {
@@ -1349,113 +1730,101 @@ export interface Distance {
   /** Integer value of distance. */
   value?: string | undefined;
 }
-/** Time that local delivery ends for the day. */
-export interface LocalCutoffTime {
-  /** Hour local delivery orders must be placed by to process the same day. */
-  hour?: string | undefined;
-  /** Minute local delivery orders must be placed by to process the same day. */
-  minute?: string | undefined;
-}
-/** Configs related to local delivery ends for the day. */
-export interface CutoffConfig {
-  /** Time that local delivery ends for the day. */
-  localCutoffTime?: LocalCutoffTime | undefined;
-  /** Businesses can opt-out of showing n+1 day local delivery when they have a shipping service configured to n day local delivery. For example, if the shipping service defines same-day delivery, and it's past the cut-off, setting this field to `true` results in the calculated shipping service rate returning `NO_DELIVERY_POST_CUTOFF`. In the same example, setting this field to `false` results in the calculated shipping time being one day. This is only for local delivery. */
-  noDeliveryPostCutoff?: boolean | undefined;
-  /** Only valid with local delivery fulfillment. Represents cutoff time as the number of hours before store closing. Mutually exclusive with `local_cutoff_time`. */
-  storeCloseOffsetHours?: string | undefined;
-}
 export type StoreConfigStoreServiceTypeEnum =
   | "STORE_SERVICE_TYPE_UNSPECIFIED"
   | "ALL_STORES"
   | "SELECTED_STORES";
 /** A list of stores your products are delivered from. This is only valid for the local delivery shipment type. */
 export interface StoreConfig {
+  /** Configs related to local delivery ends for the day. */
+  cutoffConfig?: CutoffConfig | undefined;
   /** Maximum delivery radius. This is only required for the local delivery shipment type. */
   serviceRadius?: Distance | undefined;
   /** Optional. A list of store codes that provide local delivery. If empty, then `all_stores` must be true. */
   storeCodes?: StringList | undefined;
-  /** Configs related to local delivery ends for the day. */
-  cutoffConfig?: CutoffConfig | undefined;
   /** Indicates whether all stores, or selected stores, listed by this business provide local delivery. */
   storeServiceType?: StoreConfigStoreServiceTypeEnum | (string & {}) | undefined;
 }
 /** Shipping service. */
 export interface Service {
-  /** Required. The CLDR code of the currency to which this service applies. Must match that of the prices in rate groups. */
-  currencyCode?: string | undefined;
-  /** Optional. Loyalty programs that this shipping service is limited to. */
-  loyaltyPrograms?: LoyaltyProgramList | undefined;
+  /** Optional. Type of locations this service ships orders to. */
+  shipmentType?: ServiceShipmentTypeEnum | (string & {}) | undefined;
   /** Required. The CLDR territory code of the countries to which the service applies. */
   deliveryCountries?: StringList | undefined;
-  /** Required. Time spent in various aspects from order to the delivery of the product. */
-  deliveryTime?: DeliveryTime | undefined;
-  /** Required. A boolean exposing the active status of the shipping service. */
-  active?: boolean | undefined;
   /** Optional. Minimum order value for this service. If set, indicates that customers will have to spend at least this amount. All prices within a service must have the same currency. Cannot be set together with `minimum_order_value_table`. */
   minimumOrderValue?: Price | undefined;
   /** Optional. Table of per store minimum order values for the pickup fulfillment type. Cannot be set together with `minimum_order_value`. */
   minimumOrderValueTable?: MinimumOrderValueTable | undefined;
-  /** Optional. Shipping rate group definitions. Only the last one is allowed to have an empty `applicable_shipping_labels`, which means "everything else". The other `applicable_shipping_labels` must not overlap. */
-  rateGroups?: RateGroupList | undefined;
+  /** Required. A boolean exposing the active status of the shipping service. */
+  active?: boolean | undefined;
+  /** Optional. Loyalty programs that this shipping service is limited to. */
+  loyaltyPrograms?: LoyaltyProgramList | undefined;
   /** Required. Free-form name of the service. Must be unique within target account. */
   serviceName?: string | undefined;
-  /** Optional. Type of locations this service ships orders to. */
-  shipmentType?: ServiceShipmentTypeEnum | (string & {}) | undefined;
+  /** Required. The CLDR code of the currency to which this service applies. Must match that of the prices in rate groups. */
+  currencyCode?: string | undefined;
+  /** Required. Time spent in various aspects from order to the delivery of the product. */
+  deliveryTime?: DeliveryTime | undefined;
+  /** Optional. Shipping rate group definitions. Only the last one is allowed to have an empty `applicable_shipping_labels`, which means "everything else". The other `applicable_shipping_labels` must not overlap. At least one rate group is required for each service passed to `InsertShippingSettings`. Omitting `rate_groups` for a service fails with `INVALID_ARGUMENT`. */
+  rateGroups?: RateGroupList | undefined;
   /** A list of stores your products are delivered from. This is only valid for the local delivery shipment type. */
   storeConfig?: StoreConfig | undefined;
 }
 export type ServiceList = Array<Service>;
 /** Shipping address of the warehouse. */
 export interface Address {
-  /** Required. City, town or commune. May also include dependent localities or sublocalities (For example neighborhoods or suburbs). */
-  city?: string | undefined;
   /** Required. Postal code or ZIP (For example "94043"). */
   postalCode?: string | undefined;
   /** Street-level part of the address. For example: `111w 31st Street`. */
   streetAddress?: string | undefined;
   /** Required. Top-level administrative subdivision of the country. For example, a state like California ("CA") or a province like Quebec ("QC"). */
   administrativeArea?: string | undefined;
+  /** Required. City, town or commune. May also include dependent localities or sublocalities (For example neighborhoods or suburbs). */
+  city?: string | undefined;
   /** Required. [CLDR country code](http://www.unicode.org/repos/cldr/tags/latest/common/main/en.xml) (For example "US"). */
   regionCode?: string | undefined;
 }
 /** The latest time of day that an order can be accepted and begin processing. Later orders will be processed in the next day. The time is based on the warehouse postal code. */
 export interface WarehouseCutoffTime {
-  /** Required. Hour of the cutoff time until which an order has to be placed to be processed in the same day by the warehouse. Hour is based on the timezone of warehouse. */
-  hour?: number | undefined;
   /** Required. Minute of the cutoff time until which an order has to be placed to be processed in the same day by the warehouse. Minute is based on the timezone of warehouse. */
   minute?: number | undefined;
+  /** Required. Hour of the cutoff time until which an order has to be placed to be processed in the same day by the warehouse. Hour is based on the timezone of warehouse. */
+  hour?: number | undefined;
 }
 /** A fulfillment warehouse, which stores and handles inventory. */
 export interface Warehouse {
-  /** Required. Shipping address of the warehouse. */
-  shippingAddress?: Address | undefined;
-  /** Required. The latest time of day that an order can be accepted and begin processing. Later orders will be processed in the next day. The time is based on the warehouse postal code. */
-  cutoffTime?: WarehouseCutoffTime | undefined;
   /** Required. The number of days it takes for this warehouse to pack up and ship an item. This is on the warehouse level, but can be overridden on the offer level based on the attributes of an item. */
   handlingDays?: string | undefined;
+  /** Required. Shipping address of the warehouse. */
+  shippingAddress?: Address | undefined;
   /** Required. The name of the warehouse. Must be unique within account. */
   name?: string | undefined;
   /** Business days of the warehouse. If not set, will be Monday to Friday by default. */
   businessDayConfig?: BusinessDayConfig | undefined;
+  /** Required. The latest time of day that an order can be accepted and begin processing. Later orders will be processed in the next day. The time is based on the warehouse postal code. */
+  cutoffTime?: WarehouseCutoffTime | undefined;
 }
 export type WarehouseList = Array<Warehouse>;
 /** The Merchant Center account's [shipping settings](https://support.google.com/merchants/answer/6069284). The `ShippingSettings` resource lets you retrieve and update the shipping settings of your advanced account and all its associated sub-accounts. For more information, see [Manage shipping settings](https://developers.google.com/merchant/api/guides/accounts/manage-shipping-settings). */
 export interface ShippingSettings {
-  /** Identifier. The resource name of the shipping settings. Format: `accounts/{account}/shippingSettings`. For example, `accounts/123456/shippingSettings`. */
-  name?: string | undefined;
   /** Optional. The target account's list of services. */
   services?: ServiceList | undefined;
-  /** Optional. A list of warehouses which can be referred to in `services`. */
-  warehouses?: WarehouseList | undefined;
   /** Required. This field helps avoid async issues. It ensures that the shipping setting data doesn't change between the `get` call and the `insert` call. The user should follow these steps: 1. Set the etag field as an empty string for the initial shipping setting creation. 2. After the initial creation, call the `get` method to obtain an etag and the current shipping setting data before calling `insert`. 3. Modify the shipping setting information. 4. Call the `insert` method with the shipping setting information and the etag obtained in step 2. 5. If the shipping setting data changes between step 2 and step 4, the insert request will fail because the etag changes every time the shipping setting data changes. In this case, the user should repeat steps 2-4 with the new etag. */
   etag?: string | undefined;
+  /** Identifier. The resource name of the shipping settings. Format: `accounts/{account}/shippingSettings`. For example, `accounts/123456/shippingSettings`. */
+  name?: string | undefined;
+  /** Optional. A list of warehouses which can be referred to in `services`. */
+  warehouses?: WarehouseList | undefined;
 }
 export interface GetTermsOfServiceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the terms of service version. Format: `termsOfService/{version}` */
   name: string;
 }
 export interface InsertAccountsShippingSettingsRequest extends ShippingSettings {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The account for which this shipping setting will be inserted. If you are using an advanced account, you must specify the unique identifier of the sub-account for which you want to insert the shipping setting. Format: `accounts/{ACCOUNT_ID}` */
   parent: string;
 }
@@ -1465,6 +1834,8 @@ export interface LinkGbpAccountRequest {
   gbpEmail?: string | undefined;
 }
 export interface LinkGbpAccountAccountsGbpAccountsRequest extends LinkGbpAccountRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the parent resource to which the GBP account is linked. Format: `accounts/{account}`. */
   parent: string;
 }
@@ -1479,6 +1850,8 @@ export interface LinkLfpProviderRequest {
   externalAccountId?: string | undefined;
 }
 export interface LinkLfpProviderAccountsOmnichannelSettingsLfpProvidersRequest extends LinkLfpProviderRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the LFP provider resource to link. Format: `accounts/{account}/omnichannelSettings/{omnichannel_setting}/lfpProviders/{lfp_provider}`. The `lfp_provider` is the LFP provider ID. */
   name: string;
 }
@@ -1488,6 +1861,8 @@ export interface LinkLfpProviderResponse {
   response?: Empty | undefined;
 }
 export interface ListAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `accounts.list` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided in the `accounts.list` request must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. The maximum number of accounts to return. The service may return fewer than this value. If unspecified, at most 250 accounts are returned. The maximum value is 500; values above 500 are coerced to 500. */
@@ -1504,48 +1879,51 @@ export interface ListAccountsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountsGbpAccountsRequest {
-  /** Required. The name of the parent resource under which the GBP accounts are listed. Format: `accounts/{account}`. */
-  parent: string;
-  /** Optional. The maximum number of `GbpAccount` resources to return. The service returns fewer than this value if the number of gbp accounts is less that than the `pageSize`. The default value is 50. The maximum value is 1000; If a value higher than the maximum is specified, then the `pageSize` will default to the maximum. */
-  pageSize?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListGbpAccounts` call. Provide the page token to retrieve the subsequent page. When paginating, all other parameters provided to `ListGbpAccounts` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Optional. The maximum number of `GbpAccount` resources to return. The service returns fewer than this value if the number of gbp accounts is less that than the `pageSize`. The default value is 50. The maximum value is 1000; If a value higher than the maximum is specified, then the `pageSize` will default to the maximum. */
+  pageSize?: number | undefined;
+  /** Required. The name of the parent resource under which the GBP accounts are listed. Format: `accounts/{account}`. */
+  parent: string;
 }
 export type GbpAccountTypeEnum = "TYPE_UNSPECIFIED" | "USER" | "BUSINESS_ACCOUNT";
 /** Collection of information related to a Google Business Profile (GBP) account. For more information, see [Link a Google business profile](https://developers.google.com/merchant/api/guides/accounts/link-business-profile). */
 export interface GbpAccount {
-  /** Identifier. The resource name of the GBP account. Format: `accounts/{account}/gbpAccount/{gbp_account}` */
-  name?: string | undefined;
   /** The id of the GBP account. */
   gbpAccountId?: string | undefined;
-  /** Number of listings under this account. */
-  listingCount?: string | undefined;
   /** The type of the Business Profile. */
   type?: GbpAccountTypeEnum | undefined;
   /** The name of the Business Profile. For personal accounts: Email id of the owner. For Business accounts: Name of the Business Account. */
   gbpAccountName?: string | undefined;
+  /** Number of listings under this account. */
+  listingCount?: string | undefined;
+  /** Identifier. The resource name of the GBP account. Format: `accounts/{account}/gbpAccount/{gbp_account}` */
+  name?: string | undefined;
 }
 export type GbpAccountList = Array<GbpAccount>;
 /** Response message for the ListGbpAccounts method. */
 export interface ListGbpAccountsResponse {
-  /** The GBP accounts from the specified merchant in the specified country. */
-  gbpAccounts?: GbpAccountList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The GBP accounts from the specified merchant in the specified country. */
+  gbpAccounts?: GbpAccountList | undefined;
 }
 export interface ListAccountsIssuesRequest {
-  /** Optional. A page token, received from a previous `ListAccountIssues` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAccountIssues` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Optional. The issues in the response will have human-readable fields in the given language. The format is [BCP-47](https://tools.ietf.org/html/bcp47), such as `en-US` or `sr-Latn`. If not value is provided, `en-US` will be used. */
-  languageCode?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of issues to return. The service may return fewer than this value. If unspecified, at most 50 issues will be returned. The maximum value is 100; values above 100 will be coerced to 100 */
   pageSize?: number | undefined;
-  /** Optional. The [IANA](https://www.iana.org/time-zones) timezone used to localize times in human-readable fields. For example 'America/Los_Angeles'. If not set, 'America/Los_Angeles' will be used. */
-  timeZone?: string | undefined;
+  /** Optional. The issues in the response will have human-readable fields in the given language. The format is [BCP-47](https://tools.ietf.org/html/bcp47), such as `en-US` or `sr-Latn`. If not value is provided, `en-US` will be used. */
+  languageCode?: string | undefined;
+  /** Optional. A page token, received from a previous `ListAccountIssues` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAccountIssues` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Required. The parent, which owns this collection of issues. Format: `accounts/{account}` */
   parent: string;
+  /** Optional. The [IANA](https://www.iana.org/time-zones) timezone used to localize times in human-readable fields. For example 'America/Los_Angeles'. If not set, 'America/Los_Angeles' will be used. */
+  timeZone?: string | undefined;
 }
-export type AccountIssueSeverityEnum = "SEVERITY_UNSPECIFIED" | "CRITICAL" | "ERROR" | "SUGGESTION";
 export type ImpactedDestinationReportingContextEnum =
   | "REPORTING_CONTEXT_ENUM_UNSPECIFIED"
   | "SHOPPING_ADS"
@@ -1571,10 +1949,10 @@ export type ImpactedDestinationReportingContextEnum =
 export type ImpactSeverityEnum = "SEVERITY_UNSPECIFIED" | "CRITICAL" | "ERROR" | "SUGGESTION";
 /** The impact of the issue on a region. */
 export interface Impact {
-  /** The [CLDR region code](https://cldr.unicode.org/) where this issue applies. */
-  regionCode?: string | undefined;
   /** The severity of the issue on the destination and region. */
   severity?: ImpactSeverityEnum | undefined;
+  /** The [CLDR region code](https://cldr.unicode.org/) where this issue applies. */
+  regionCode?: string | undefined;
 }
 export type ImpactList = Array<Impact>;
 /** The impact of the issue on a destination. */
@@ -1585,36 +1963,39 @@ export interface ImpactedDestination {
   impacts?: ImpactList | undefined;
 }
 export type ImpactedDestinationList = Array<ImpactedDestination>;
+export type AccountIssueSeverityEnum = "SEVERITY_UNSPECIFIED" | "CRITICAL" | "ERROR" | "SUGGESTION";
 /** Issues with your Merchant Center account that can impact all your products. For more information, see [Account-level issues in Merchant Center](https://support.google.com/merchants/answer/12153802#account) and [View account issues](https://developers.google.com/merchant/api/guides/accounts/view-issues). */
 export interface AccountIssue {
   /** Link to Merchant Center Help Center providing further information about the issue and how to fix it. */
   documentationUri?: string | undefined;
-  /** The overall severity of the issue. */
-  severity?: AccountIssueSeverityEnum | undefined;
-  /** The localized title of the issue. */
-  title?: string | undefined;
-  /** The impact this issue has on various destinations. */
-  impactedDestinations?: ImpactedDestinationList | undefined;
   /** Identifier. The resource name of the account issue. Format: `accounts/{account}/issues/{id}`. For example, `accounts/123456/issues/misrepresentation-of-self-or-products-unacceptable-business-practice-policy`. */
   name?: string | undefined;
   /** Further localized details about the issue. */
   detail?: string | undefined;
+  /** The impact this issue has on various destinations. */
+  impactedDestinations?: ImpactedDestinationList | undefined;
+  /** The localized title of the issue. */
+  title?: string | undefined;
+  /** The overall severity of the issue. */
+  severity?: AccountIssueSeverityEnum | undefined;
 }
 export type AccountIssueList = Array<AccountIssue>;
 /** Response message for the `ListAccountIssues` method. */
 export interface ListAccountIssuesResponse {
-  /** The issues from the specified account. */
-  accountIssues?: AccountIssueList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The issues from the specified account. */
+  accountIssues?: AccountIssueList | undefined;
 }
 export interface ListAccountsOmnichannelSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent, which owns this collection of omnichannel settings. Format: `accounts/{account}` */
   parent: string;
-  /** Optional. The maximum number of omnichannel settings to return. The service may return fewer than this value. If unspecified, at most 50 omnichannel settings will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListOmnichannelSettings` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListOmnichannelSettings` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Optional. The maximum number of omnichannel settings to return. The service may return fewer than this value. If unspecified, at most 50 omnichannel settings will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
 }
 export type OmnichannelSettingList = Array<OmnichannelSetting>;
 /** Response message for the ListOmnichannelSettings method. */
@@ -1625,22 +2006,26 @@ export interface ListOmnichannelSettingsResponse {
   omnichannelSettings?: OmnichannelSettingList | undefined;
 }
 export interface ListAccountsOnlineReturnPoliciesRequest {
-  /** Optional. A page token, received from a previous `ListOnlineReturnPolicies` call. Provide the page token to retrieve the subsequent page. When paginating, all other parameters provided to `ListOnlineReturnPolicies` must match the call that provided the page token. The token returned as nextPageToken in the response to the previous request. */
-  pageToken?: string | undefined;
-  /** Required. The Merchant Center account for which to list return policies. Format: `accounts/{account}` */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of `OnlineReturnPolicy` resources to return. The service returns fewer than this value if the number of return policies for the given business is less that than the `pageSize`. The default value is 10. The maximum value is 100; If a value higher than the maximum is specified, then the `pageSize` will default to the maximum */
   pageSize?: number | undefined;
+  /** Required. The Merchant Center account for which to list return policies. Format: `accounts/{account}` */
+  parent: string;
+  /** Optional. A page token, received from a previous `ListOnlineReturnPolicies` call. Provide the page token to retrieve the subsequent page. When paginating, all other parameters provided to `ListOnlineReturnPolicies` must match the call that provided the page token. The token returned as nextPageToken in the response to the previous request. */
+  pageToken?: string | undefined;
 }
 export type OnlineReturnPolicyList = Array<OnlineReturnPolicy>;
 /** Response message for the `ListOnlineReturnPolicies` method. */
 export interface ListOnlineReturnPoliciesResponse {
-  /** The retrieved return policies. */
-  onlineReturnPolicies?: OnlineReturnPolicyList | undefined;
   /** A token, which can be sent as `pageToken` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The retrieved return policies. */
+  onlineReturnPolicies?: OnlineReturnPolicyList | undefined;
 }
 export interface ListAccountsProgramsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the account for which to retrieve all programs. Format: `accounts/{account}` */
   parent: string;
   /** Optional. A continuation token, received from a previous `ListPrograms` call. Provide this to retrieve the next page. */
@@ -1651,65 +2036,91 @@ export interface ListAccountsProgramsRequest {
 export type ProgramList = Array<Program>;
 /** Response message for the ListPrograms method. */
 export interface ListProgramsResponse {
-  /** The programs for the given account. */
-  programs?: ProgramList | undefined;
   /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The programs for the given account. */
+  programs?: ProgramList | undefined;
+}
+export interface ListAccountsProgramsLoyaltyProgramsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Optional. The maximum number of `LoyaltyProgram` per page to return. The service may return fewer than this value. If unspecified, a list of 50 `LoyaltyProgram` will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListLoyaltyPrograms` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListLoyaltyPrograms` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Required. The account and program which owns the list of `LoyaltyProgram`. Format: `accounts/{account}/programs/{program}`. */
+  parent: string;
+}
+export type AccountLoyaltyProgramList = Array<AccountLoyaltyProgram>;
+/** Response message for `ListLoyaltyPrograms`. */
+export interface ListLoyaltyProgramsResponse {
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
+  /** The `LoyaltyProgram` list for the merchant. */
+  loyaltyPrograms?: AccountLoyaltyProgramList | undefined;
 }
 export interface ListAccountsRegionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Optional. A page token, received from a previous `ListRegions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListRegions` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Required. The account to list regions for. Format: `accounts/{account}` */
   parent: string;
   /** Optional. The maximum number of regions to return. The service may return fewer than this value. If unspecified, at most 50 regions will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous `ListRegions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListRegions` must match the call that provided the page token. */
-  pageToken?: string | undefined;
 }
 /** Response message for the `ListRegions` method. */
 export interface ListRegionsResponse {
-  /** The regions from the specified business. */
-  regions?: RegionList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The regions from the specified business. */
+  regions?: RegionList | undefined;
 }
 export interface ListAccountsRelationshipsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of elements to return in the response. Use for paging. If no `page_size` is specified, `100` is used as the default value. The maximum allowed value is `1000`. */
   pageSize?: number | undefined;
-  /** Required. The parent account of the account relationship to filter by. Format: `accounts/{account}` */
-  parent: string;
   /** Optional. The token returned by the previous `list` request. */
   pageToken?: string | undefined;
+  /** Required. The parent account of the account relationship to filter by. Format: `accounts/{account}` */
+  parent: string;
 }
 export type AccountRelationshipList = Array<AccountRelationship>;
 /** Response after trying to list account relationships. */
 export interface ListAccountRelationshipsResponse {
-  /** The account relationships that match your filter. */
-  accountRelationships?: AccountRelationshipList | undefined;
   /** A page token. You can send the `page_token` to get the next page. Only included in the `list` response if there are more pages. */
   nextPageToken?: string | undefined;
+  /** The account relationships that match your filter. */
+  accountRelationships?: AccountRelationshipList | undefined;
 }
 export interface ListAccountsServicesRequest {
-  /** Optional. The token returned by the previous `list` request. */
-  pageToken?: string | undefined;
-  /** Required. The parent account of the account service to filter by. Format: `accounts/{account}` */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of elements to return in the response. Use for paging. If no `page_size` is specified, `100` is used as the default value. The maximum allowed value is `1000`. */
   pageSize?: number | undefined;
+  /** Required. The parent account of the account service to filter by. Format: `accounts/{account}` */
+  parent: string;
+  /** Optional. The token returned by the previous `list` request. */
+  pageToken?: string | undefined;
 }
 export type AccountServiceList = Array<AccountService>;
 /** Response after trying to list account services. */
 export interface ListAccountServicesResponse {
-  /** The account services that match your filter. */
-  accountServices?: AccountServiceList | undefined;
   /** A page token. You can send the `page_token` to get the next page. Only included in the `list` response if there are more pages. */
   nextPageToken?: string | undefined;
+  /** The account services that match your filter. */
+  accountServices?: AccountServiceList | undefined;
 }
 export interface ListAccountsUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListUsers` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListUsers` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Required. The parent, which owns this collection of users. Format: `accounts/{account}` */
-  parent: string;
   /** Optional. The maximum number of users to return. The service may return fewer than this value. If unspecified, at most 50 users will be returned. The maximum value is 100; values above 100 will be coerced to 100 */
   pageSize?: number | undefined;
+  /** Required. The parent, which owns this collection of users. Format: `accounts/{account}` */
+  parent: string;
 }
 export type UserList = Array<User>;
 /** Response message for the `ListUsers` method. */
@@ -1720,58 +2131,83 @@ export interface ListUsersResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListSubaccountsAccountsRequest {
-  /** Optional. The maximum number of accounts to return. The service may return fewer than this value. If unspecified, at most 250 accounts are returned. The maximum value is 500; values above 500 are coerced to 500. */
-  pageSize?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The aggregation service provider. Format: `accounts/{accountId}` */
   provider: string;
   /** Optional. A page token, received from a previous `accounts.list` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided in the `accounts.list` request must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Optional. The maximum number of accounts to return. The service may return fewer than this value. If unspecified, at most 250 accounts are returned. The maximum value is 500; values above 500 are coerced to 500. */
+  pageSize?: number | undefined;
 }
 /** Response message for the `ListSubAccounts` method. */
 export interface ListSubAccountsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The accounts for which the given parent account is an aggregator. */
   accounts?: AccountList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface PatchAccountsRequest extends Omit<Account, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. List of fields being updated. The following fields are supported (in both `snake_case` and `lowerCamelCase`): - `account_name` - `adult_content` - `language_code` - `time_zone` */
   updateMask?: string | undefined;
   /** Identifier. The resource name of the account. Format: `accounts/{account}` */
   name: string;
 }
 export interface PatchAccountsOmnichannelSettingsRequest extends Omit<OmnichannelSetting, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Required. The list of fields to be updated. The following fields are supported in snake_case only: - `lsf_type` - `in_stock` - `pickup` - `odo` - `about` - `inventory_verification` Full replacement with wildcard `*`is supported, while empty/implied update mask is not. */
+  updateMask?: string | undefined;
   /** Identifier. The resource name of the omnichannel setting. Format: `accounts/{account}/omnichannelSettings/{omnichannel_setting}` */
   name: string;
-  /** Required. The list of fields to be updated. The following fields are supported in snake_case only: - `lsf_type` - `in_stock` - `pickup` - `odo` - `about` - `inventory_verification` Full replacement with wildcard `*`is supported, while empty/implied update mask is not. */
+}
+export interface PatchAccountsProgramsLoyaltyProgramsRequest extends Omit<
+  AccountLoyaltyProgram,
+  "name"
+> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Identifier. The resource name of the `LoyaltyProgram`. Format: `accounts/{account}/programs/{program}/loyaltyPrograms/{loyalty_program}` For example, `accounts/123456/programs/loyalty/loyaltyPrograms/my_loyalty_program`. */
+  name: string;
+  /** Optional. The comma-separated field mask indicating the fields to update. If unset, a full replacement will be performed. Otherwise, a partial update will be performed. For example, an `update_mask` of `"program_name,signup_url"` would only update the `program_name` and `signup_url` fields of the `LoyaltyProgram`. Both snake_case and camelCase are supported. For repeated fields that need to be updated, the entire repeated field will be replaced. It is recommended to do a GET request on the `LoyaltyProgram` first to get the current values of the repeated fields. */
   updateMask?: string | undefined;
 }
 export interface PatchAccountsRegionsRequest extends Omit<Region, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the region. Format: `accounts/{account}/regions/{region}` */
   name: string;
   /** Optional. The comma-separated field mask indicating the fields to update. Example: `"displayName,postalCodeArea.regionCode"`. */
   updateMask?: string | undefined;
 }
 export interface PatchAccountsRelationshipsRequest extends Omit<AccountRelationship, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. List of fields being updated. The following fields are supported (in both `snake_case` and `lowerCamelCase`): - `account_id_alias` */
   updateMask?: string | undefined;
   /** Identifier. The resource name of the account relationship. Format: `accounts/{account}/relationships/{relationship}`. For example, `accounts/123456/relationships/567890`. */
   name: string;
 }
 export interface PatchAccountsUsersRequest extends Omit<User, "name"> {
-  /** Optional. List of fields being updated. The following fields are supported (in both `snake_case` and `lowerCamelCase`): - `access_rights` */
-  updateMask?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the user. Format: `accounts/{account}/user/{email}` Use `me` to refer to your own email address, for example `accounts/{account}/users/me`. */
   name: string;
+  /** Optional. List of fields being updated. The following fields are supported (in both `snake_case` and `lowerCamelCase`): - `access_rights` */
+  updateMask?: string | undefined;
 }
 /** Request to propose an account service. */
 export interface ProposeAccountServiceRequest {
-  /** Required. The account service to propose. */
-  accountService?: AccountService | undefined;
   /** Required. The provider of the service. Either the reference to an account such as `providers/123` or a well-known service provider (one of `providers/GOOGLE_ADS` or `providers/GOOGLE_BUSINESS_PROFILE`). */
   provider?: string | undefined;
+  /** Required. The account service to propose. */
+  accountService?: AccountService | undefined;
 }
 export interface ProposeAccountsServicesRequest extends ProposeAccountServiceRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the parent account for the service. Format: `accounts/{account}` */
   parent: string;
 }
@@ -1781,12 +2217,16 @@ export interface RegisterGcpRequest {
   developerEmail?: string | undefined;
 }
 export interface RegisterGcpAccountsDeveloperRegistrationRequest extends RegisterGcpRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the developer registration to be created for the merchant account that the GCP will be registered with. Format: `accounts/{account}/developerRegistration` The {account} used must be the same account where user calling this API method is directly added to. Note: The account used must be a production account (can't be a [test account](https://developers.google.com/merchant/api/guides/accounts/test-accounts)) and must have a [verified website](https://support.google.com/merchants/answer/11586344) in Merchant Center. */
   name: string;
 }
 /** Request to reject an account service. */
 export type RejectAccountServiceRequest = ApproveAccountServiceRequest;
 export interface RejectAccountsServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the account service to reject. Format: `accounts/{account}/services/{service}` */
   name: string;
   /** Request body */
@@ -1795,6 +2235,8 @@ export interface RejectAccountsServicesRequest {
 /** Request message for the RequestInventoryVerification method. */
 export type RequestInventoryVerificationRequest = ApproveAccountServiceRequest;
 export interface RequestInventoryVerificationAccountsOmnichannelSettingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the omnichannel setting to request inventory verification. Format: `accounts/{account}/omnichannelSettings/{omnichannel_setting}` */
   name: string;
   /** Request body */
@@ -1808,6 +2250,8 @@ export interface RequestInventoryVerificationResponse {
 /** Request message for the `UnclaimHomepage` method. */
 export type UnclaimHomepageRequest = ApproveAccountServiceRequest;
 export interface UnclaimAccountsHomepageRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the homepage to unclaim. Format: `accounts/{account}/homepage` */
   name: string;
   /** Request body */
@@ -1816,6 +2260,8 @@ export interface UnclaimAccountsHomepageRequest {
 /** Request message for the UnregisterGCP method. */
 export type UnregisterGcpRequest = ApproveAccountServiceRequest;
 export interface UnregisterGcpAccountsDeveloperRegistrationRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the developer registration to be created for the merchant account that the GCP will be registered with. Format: `accounts/{account}/developerRegistration` */
   name: string;
   /** Request body */
@@ -1825,30 +2271,38 @@ export interface UpdateAutofeedSettingsAccountsAutofeedSettingsRequest extends O
   AutofeedSettings,
   "name"
 > {
-  /** Required. List of fields being updated. */
-  updateMask?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the autofeed settings. Format: `accounts/{account}/autofeedSettings`. */
   name: string;
+  /** Required. List of fields being updated. */
+  updateMask?: string | undefined;
 }
 export interface UpdateAutomaticImprovementsAccountsAutomaticImprovementsRequest extends Omit<
   AutomaticImprovements,
   "name"
 > {
-  /** Identifier. The resource name of the automatic improvements. Format: `accounts/{account}/automaticImprovements`. */
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. List of fields being updated. The following fields are supported (in both `snake_case` and `lowerCamelCase`): - `item_updates` - `item_updates.account_level_settings` - `image_improvements` - `image_improvements.account_level_settings` - `shipping_improvements` - `shipping_improvements.allow_shipping_improvements` */
   updateMask?: string | undefined;
+  /** Identifier. The resource name of the automatic improvements. Format: `accounts/{account}/automaticImprovements`. */
+  name: string;
 }
 export interface UpdateBusinessIdentityAccountsBusinessIdentityRequest extends Omit<
   BusinessIdentity,
   "name"
 > {
-  /** Optional. List of fields being updated. The following fields are supported (in both `snake_case` and `lowerCamelCase`): - `black_owned` - `latino_owned` - `promotions_consent` - `small_business` - `veteran_owned` - `women_owned` */
-  updateMask?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the business identity. Format: `accounts/{account}/businessIdentity` */
   name: string;
+  /** Optional. List of fields being updated. The following fields are supported (in both `snake_case` and `lowerCamelCase`): - `black_owned` - `latino_owned` - `promotions_consent` - `small_business` - `veteran_owned` - `women_owned` */
+  updateMask?: string | undefined;
 }
 export interface UpdateBusinessInfoAccountsBusinessInfoRequest extends Omit<BusinessInfo, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the business info. Format: `accounts/{account}/businessInfo` */
   name: string;
   /** Optional. List of fields being updated. The following fields are supported (in both `snake_case` and `lowerCamelCase`): - `address` - `customer_service` - `korean_business_registration_number` */
@@ -1858,6 +2312,8 @@ export interface UpdateCheckoutSettingsAccountsProgramsCheckoutSettingsRequest e
   CheckoutSettings,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the program configuration settings. Format: `accounts/{account}/programs/{program}/checkoutSettings` */
   name: string;
   /** Required. List of fields being updated. The following fields are supported (in both `snake_case` and `lowerCamelCase`): - `eligible_destinations` - `uri_settings` */
@@ -1867,12 +2323,16 @@ export interface UpdateEmailPreferencesAccountsEmailPreferencesRequest extends O
   EmailPreferences,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. List of fields being updated. The following fields are supported (in both `snake_case` and `lowerCamelCase`): - `news_and_tips` */
   updateMask?: string | undefined;
   /** Identifier. The name of the EmailPreferences. The endpoint is only supported for the authenticated user. */
   name: string;
 }
 export interface UpdateHomepageAccountsHomepageRequest extends Omit<Homepage, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The resource name of the store's homepage. Format: `accounts/{account}/homepage` */
   name: string;
   /** Optional. List of fields being updated. The following fields are supported (in both `snake_case` and `lowerCamelCase`): - `uri` */
@@ -1881,6 +2341,8 @@ export interface UpdateHomepageAccountsHomepageRequest extends Omit<Homepage, "n
 /** Request message for the `VerifySelf` method. */
 export type VerifySelfRequest = ApproveAccountServiceRequest;
 export interface VerifySelfAccountsUsersMeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the account under which the caller is a user. Format: `accounts/{account}` */
   account: string;
   /** Request body */
@@ -1894,8 +2356,8 @@ export const acceptTermsOfService: API.OperationMethod<
   AcceptTermsOfServiceError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<AcceptTermsOfServiceRequest>,
-  output: __S(1377, __c43, 1) as any as S.Schema<AcceptTermsOfServiceResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<AcceptTermsOfServiceRequest>,
+  output: __S(1345, __c42, 1) as any as S.Schema<AcceptTermsOfServiceResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1940,8 +2402,8 @@ export const batchCreateAccountsRegions: API.OperationMethod<
   BatchCreateAccountsRegionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2435, __c76, 3) as any as S.Schema<BatchCreateAccountsRegionsRequest>,
-  output: __S(2464, __c77, 0) as any as S.Schema<BatchCreateRegionsResponse>,
+  input: __S(2467, __c77, 3) as any as S.Schema<BatchCreateAccountsRegionsRequest>,
+  output: __S(2496, __c78, 0) as any as S.Schema<BatchCreateRegionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1963,7 +2425,7 @@ export const batchDeleteAccountsRegions: API.OperationMethod<
   BatchDeleteAccountsRegionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2914, __c91, 2) as any as S.Schema<BatchDeleteAccountsRegionsRequest>,
+  input: __S(2946, __c92, 2) as any as S.Schema<BatchDeleteAccountsRegionsRequest>,
   output: __S(2048, __c64, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -1986,8 +2448,8 @@ export const batchUpdateAccountsRegions: API.OperationMethod<
   BatchUpdateAccountsRegionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3299, __c103, 3) as any as S.Schema<BatchUpdateAccountsRegionsRequest>,
-  output: __S(2464, __c77, 0) as any as S.Schema<BatchUpdateRegionsResponse>,
+  input: __S(3331, __c104, 3) as any as S.Schema<BatchUpdateAccountsRegionsRequest>,
+  output: __S(2496, __c78, 0) as any as S.Schema<BatchUpdateRegionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2004,8 +2466,8 @@ export const claimAccountsHomepage: API.OperationMethod<
   ClaimAccountsHomepageError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3329, __c104, 1) as any as S.Schema<ClaimAccountsHomepageRequest>,
-  output: __S(3360, __c105, 0) as any as S.Schema<Homepage>,
+  input: __S(3521, __c110, 1) as any as S.Schema<ClaimAccountsHomepageRequest>,
+  output: __S(3552, __c111, 0) as any as S.Schema<Homepage>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2083,6 +2545,29 @@ export const createAccountsProgramsCheckoutSettings: API.OperationMethod<
   span: "CreateAccountsProgramsCheckoutSettings",
 }));
 
+export type CreateAccountsProgramsLoyaltyProgramsError =
+  | NotFound
+  | Forbidden
+  | BadRequest
+  | Conflict
+  | GcpOpError;
+/** Creates a new `LoyaltyProgram`. */
+export const createAccountsProgramsLoyaltyPrograms: API.OperationMethod<
+  CreateAccountsProgramsLoyaltyProgramsRequest,
+  AccountLoyaltyProgram,
+  CreateAccountsProgramsLoyaltyProgramsError,
+  GcpOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(257, __c8, 1) as any as S.Schema<CreateAccountsProgramsLoyaltyProgramsRequest>,
+  output: __S(308, __c9, 20) as any as S.Schema<AccountLoyaltyProgram>,
+  errors: [NotFound, Forbidden, BadRequest, Conflict],
+  serviceErrors: GcpServiceErrors,
+  protocol: GcpProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAccountsProgramsLoyaltyPrograms",
+}));
+
 export type CreateAccountsRegionsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Creates a region definition in your Merchant Center account. Executing this method requires admin access. */
 export const createAccountsRegions: API.OperationMethod<
@@ -2091,8 +2576,8 @@ export const createAccountsRegions: API.OperationMethod<
   CreateAccountsRegionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<CreateAccountsRegionsRequest>,
-  output: __S(2534, __c79, 6) as any as S.Schema<Region>,
+  input: __S(320, __c10, 0) as any as S.Schema<CreateAccountsRegionsRequest>,
+  output: __S(2566, __c80, 6) as any as S.Schema<Region>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2109,8 +2594,8 @@ export const createAccountsUsers: API.OperationMethod<
   CreateAccountsUsersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<CreateAccountsUsersRequest>,
-  output: __S(320, __c10, 0) as any as S.Schema<User>,
+  input: __S(352, __c11, 0) as any as S.Schema<CreateAccountsUsersRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<User>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2132,8 +2617,8 @@ export const createAndConfigureAccounts: API.OperationMethod<
   CreateAndConfigureAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(360, __c11, 8) as any as S.Schema<CreateAndConfigureAccountsRequest>,
-  output: __S(385, __c12, 1) as any as S.Schema<Account>,
+  input: __S(424, __c13, 8) as any as S.Schema<CreateAndConfigureAccountsRequest>,
+  output: __S(449, __c14, 1) as any as S.Schema<Account>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2155,8 +2640,8 @@ export const createTestAccountAccounts: API.OperationMethod<
   CreateTestAccountAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<CreateTestAccountAccountsRequest>,
-  output: __S(385, __c12, 1) as any as S.Schema<Account>,
+  input: __S(480, __c15, 0) as any as S.Schema<CreateTestAccountAccountsRequest>,
+  output: __S(449, __c14, 1) as any as S.Schema<Account>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2173,7 +2658,7 @@ export const deleteAccounts: API.OperationMethod<
   DeleteAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<DeleteAccountsRequest>,
+  input: __S(512, __c16, 0) as any as S.Schema<DeleteAccountsRequest>,
   output: __S(2048, __c64, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -2196,7 +2681,7 @@ export const deleteAccountsOnlineReturnPolicies: API.OperationMethod<
   DeleteAccountsOnlineReturnPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<DeleteAccountsOnlineReturnPoliciesRequest>,
+  input: __S(544, __c17, 0) as any as S.Schema<DeleteAccountsOnlineReturnPoliciesRequest>,
   output: __S(2048, __c64, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -2204,6 +2689,29 @@ export const deleteAccountsOnlineReturnPolicies: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteAccountsOnlineReturnPolicies",
+}));
+
+export type DeleteAccountsProgramsLoyaltyProgramsError =
+  | NotFound
+  | Forbidden
+  | BadRequest
+  | Conflict
+  | GcpOpError;
+/** Deletes the `LoyaltyProgram` matching the requested name. */
+export const deleteAccountsProgramsLoyaltyPrograms: API.OperationMethod<
+  DeleteAccountsProgramsLoyaltyProgramsRequest,
+  Empty,
+  DeleteAccountsProgramsLoyaltyProgramsError,
+  GcpOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(576, __c18, 0) as any as S.Schema<DeleteAccountsProgramsLoyaltyProgramsRequest>,
+  output: __S(2048, __c64, 0) as any as S.Schema<Empty>,
+  errors: [NotFound, Forbidden, BadRequest, Conflict],
+  serviceErrors: GcpServiceErrors,
+  protocol: GcpProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteAccountsProgramsLoyaltyPrograms",
 }));
 
 export type DeleteAccountsRegionsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
@@ -2214,7 +2722,7 @@ export const deleteAccountsRegions: API.OperationMethod<
   DeleteAccountsRegionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<DeleteAccountsRegionsRequest>,
+  input: __S(608, __c19, 0) as any as S.Schema<DeleteAccountsRegionsRequest>,
   output: __S(2048, __c64, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -2232,7 +2740,7 @@ export const deleteAccountsUsers: API.OperationMethod<
   DeleteAccountsUsersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<DeleteAccountsUsersRequest>,
+  input: __S(640, __c20, 0) as any as S.Schema<DeleteAccountsUsersRequest>,
   output: __S(2048, __c64, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -2256,8 +2764,8 @@ export const deleteCheckoutSettingsAccountsProgramsCheckoutSettings: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    576,
-    __c18,
+    672,
+    __c21,
     0,
   ) as any as S.Schema<DeleteCheckoutSettingsAccountsProgramsCheckoutSettingsRequest>,
   output: __S(2048, __c64, 0) as any as S.Schema<Empty>,
@@ -2282,8 +2790,8 @@ export const disableAccountsPrograms: API.OperationMethod<
   DisableAccountsProgramsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<DisableAccountsProgramsRequest>,
-  output: __S(642, __c20, 2) as any as S.Schema<Program>,
+  input: __S(704, __c22, 0) as any as S.Schema<DisableAccountsProgramsRequest>,
+  output: __S(738, __c23, 2) as any as S.Schema<Program>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2293,15 +2801,15 @@ export const disableAccountsPrograms: API.OperationMethod<
 }));
 
 export type EnableAccountsProgramsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
-/** Enable participation in the specified program for the account. */
+/** Enable participation in the specified program for the account. Executing this method requires administrator access. If the program is already enabled, this method returns the current Program without making changes. Before calling this method, check eligibility with GetProgram. If the account isn't eligible to participate in the program (for example, state is `NOT_ELIGIBLE`), this method returns a `FAILED_PRECONDITION` error. For more information about error response formats and error reasons, see [Handle error responses](https://developers.google.com/merchant/api/guides/error-handling) and [Error messages](https://developers.google.com/merchant/api/guides/error-messages). */
 export const enableAccountsPrograms: API.OperationMethod<
   EnableAccountsProgramsRequest,
   Program,
   EnableAccountsProgramsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<EnableAccountsProgramsRequest>,
-  output: __S(642, __c20, 2) as any as S.Schema<Program>,
+  input: __S(768, __c24, 0) as any as S.Schema<EnableAccountsProgramsRequest>,
+  output: __S(738, __c23, 2) as any as S.Schema<Program>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2319,8 +2827,8 @@ export const findAccountsOmnichannelSettingsLfpProviders: API.PaginatedOperation
   GcpOpContext,
   FindLfpProvidersResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<FindAccountsOmnichannelSettingsLfpProvidersRequest>,
-  output: __S(707, __c22, 3) as any as S.Schema<FindLfpProvidersResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<FindAccountsOmnichannelSettingsLfpProvidersRequest>,
+  output: __S(803, __c25, 3) as any as S.Schema<FindLfpProvidersResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2342,11 +2850,11 @@ export const getAccountForGcpRegistrationAccountsDeveloperRegistration: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    736,
-    __c23,
+    832,
+    __c26,
     0,
   ) as any as S.Schema<GetAccountForGcpRegistrationAccountsDeveloperRegistrationRequest>,
-  output: __S(2944, __c92, 0) as any as S.Schema<GetAccountForGcpRegistrationResponse>,
+  output: __S(2976, __c93, 0) as any as S.Schema<GetAccountForGcpRegistrationResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2363,8 +2871,8 @@ export const getAccounts: API.OperationMethod<
   GetAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<GetAccountsRequest>,
-  output: __S(385, __c12, 1) as any as S.Schema<Account>,
+  input: __S(864, __c27, 0) as any as S.Schema<GetAccountsRequest>,
+  output: __S(449, __c14, 1) as any as S.Schema<Account>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2381,7 +2889,7 @@ export const getAccountsOmnichannelSettings: API.OperationMethod<
   GetAccountsOmnichannelSettingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<GetAccountsOmnichannelSettingsRequest>,
+  input: __S(896, __c28, 0) as any as S.Schema<GetAccountsOmnichannelSettingsRequest>,
   output: __S(36, __c1, 4) as any as S.Schema<OmnichannelSetting>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -2399,7 +2907,7 @@ export const getAccountsOnlineReturnPolicies: API.OperationMethod<
   GetAccountsOnlineReturnPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<GetAccountsOnlineReturnPoliciesRequest>,
+  input: __S(928, __c29, 0) as any as S.Schema<GetAccountsOnlineReturnPoliciesRequest>,
   output: __S(165, __c5, 5) as any as S.Schema<OnlineReturnPolicy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -2417,14 +2925,32 @@ export const getAccountsPrograms: API.OperationMethod<
   GetAccountsProgramsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<GetAccountsProgramsRequest>,
-  output: __S(642, __c20, 2) as any as S.Schema<Program>,
+  input: __S(960, __c30, 0) as any as S.Schema<GetAccountsProgramsRequest>,
+  output: __S(738, __c23, 2) as any as S.Schema<Program>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAccountsPrograms",
+}));
+
+export type GetAccountsProgramsLoyaltyProgramsError = NotFound | Forbidden | GcpOpError;
+/** Retrieves a `LoyaltyProgram` matching the requested name. */
+export const getAccountsProgramsLoyaltyPrograms: API.OperationMethod<
+  GetAccountsProgramsLoyaltyProgramsRequest,
+  AccountLoyaltyProgram,
+  GetAccountsProgramsLoyaltyProgramsError,
+  GcpOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(992, __c31, 0) as any as S.Schema<GetAccountsProgramsLoyaltyProgramsRequest>,
+  output: __S(308, __c9, 20) as any as S.Schema<AccountLoyaltyProgram>,
+  errors: [NotFound, Forbidden],
+  serviceErrors: GcpServiceErrors,
+  protocol: GcpProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAccountsProgramsLoyaltyPrograms",
 }));
 
 export type GetAccountsRegionsError = NotFound | Forbidden | GcpOpError;
@@ -2435,8 +2961,8 @@ export const getAccountsRegions: API.OperationMethod<
   GetAccountsRegionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<GetAccountsRegionsRequest>,
-  output: __S(2534, __c79, 6) as any as S.Schema<Region>,
+  input: __S(1024, __c32, 0) as any as S.Schema<GetAccountsRegionsRequest>,
+  output: __S(2566, __c80, 6) as any as S.Schema<Region>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2453,8 +2979,8 @@ export const getAccountsRelationships: API.OperationMethod<
   GetAccountsRelationshipsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<GetAccountsRelationshipsRequest>,
-  output: __S(960, __c30, 0) as any as S.Schema<AccountRelationship>,
+  input: __S(1056, __c33, 0) as any as S.Schema<GetAccountsRelationshipsRequest>,
+  output: __S(1088, __c34, 0) as any as S.Schema<AccountRelationship>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2471,7 +2997,7 @@ export const getAccountsServices: API.OperationMethod<
   GetAccountsServicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<GetAccountsServicesRequest>,
+  input: __S(1120, __c35, 0) as any as S.Schema<GetAccountsServicesRequest>,
   output: __S(2017, __c63, 1) as any as S.Schema<AccountService>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -2489,8 +3015,8 @@ export const getAccountsTermsOfServiceAgreementStates: API.OperationMethod<
   GetAccountsTermsOfServiceAgreementStatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<GetAccountsTermsOfServiceAgreementStatesRequest>,
-  output: __S(1442, __c45, 2) as any as S.Schema<TermsOfServiceAgreementState>,
+  input: __S(1152, __c36, 0) as any as S.Schema<GetAccountsTermsOfServiceAgreementStatesRequest>,
+  output: __S(1410, __c44, 2) as any as S.Schema<TermsOfServiceAgreementState>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2507,8 +3033,8 @@ export const getAccountsUsers: API.OperationMethod<
   GetAccountsUsersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<GetAccountsUsersRequest>,
-  output: __S(320, __c10, 0) as any as S.Schema<User>,
+  input: __S(1184, __c37, 0) as any as S.Schema<GetAccountsUsersRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<User>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2525,8 +3051,8 @@ export const getAutofeedSettingsAccountsAutofeedSettings: API.OperationMethod<
   GetAutofeedSettingsAccountsAutofeedSettingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<GetAutofeedSettingsAccountsAutofeedSettingsRequest>,
-  output: __S(1120, __c35, 0) as any as S.Schema<AutofeedSettings>,
+  input: __S(1216, __c38, 0) as any as S.Schema<GetAutofeedSettingsAccountsAutofeedSettingsRequest>,
+  output: __S(1248, __c39, 0) as any as S.Schema<AutofeedSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2547,11 +3073,11 @@ export const getAutomaticImprovementsAccountsAutomaticImprovements: API.Operatio
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1152,
-    __c36,
+    1280,
+    __c40,
     0,
   ) as any as S.Schema<GetAutomaticImprovementsAccountsAutomaticImprovementsRequest>,
-  output: __S(1189, __c37, 5) as any as S.Schema<AutomaticImprovements>,
+  output: __S(1317, __c41, 5) as any as S.Schema<AutomaticImprovements>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2568,8 +3094,8 @@ export const getBusinessIdentityAccountsBusinessIdentity: API.OperationMethod<
   GetBusinessIdentityAccountsBusinessIdentityError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<GetBusinessIdentityAccountsBusinessIdentityRequest>,
-  output: __S(1249, __c39, 1) as any as S.Schema<BusinessIdentity>,
+  input: __S(1440, __c45, 0) as any as S.Schema<GetBusinessIdentityAccountsBusinessIdentityRequest>,
+  output: __S(1473, __c46, 1) as any as S.Schema<BusinessIdentity>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2586,8 +3112,8 @@ export const getBusinessInfoAccountsBusinessInfo: API.OperationMethod<
   GetBusinessInfoAccountsBusinessInfoError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<GetBusinessInfoAccountsBusinessInfoRequest>,
-  output: __S(1316, __c41, 4) as any as S.Schema<BusinessInfo>,
+  input: __S(1504, __c47, 0) as any as S.Schema<GetBusinessInfoAccountsBusinessInfoRequest>,
+  output: __S(1540, __c48, 4) as any as S.Schema<BusinessInfo>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2608,8 +3134,8 @@ export const getCheckoutSettingsAccountsProgramsCheckoutSettings: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1344,
-    __c42,
+    1568,
+    __c49,
     0,
   ) as any as S.Schema<GetCheckoutSettingsAccountsProgramsCheckoutSettingsRequest>,
   output: __S(225, __c7, 1) as any as S.Schema<CheckoutSettings>,
@@ -2633,11 +3159,11 @@ export const getDeveloperRegistrationAccountsDeveloperRegistration: API.Operatio
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1472,
-    __c46,
+    1600,
+    __c50,
     0,
   ) as any as S.Schema<GetDeveloperRegistrationAccountsDeveloperRegistrationRequest>,
-  output: __S(1504, __c47, 0) as any as S.Schema<DeveloperRegistration>,
+  output: __S(1632, __c51, 0) as any as S.Schema<DeveloperRegistration>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2654,8 +3180,8 @@ export const getEmailPreferencesAccountsEmailPreferences: API.OperationMethod<
   GetEmailPreferencesAccountsEmailPreferencesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<GetEmailPreferencesAccountsEmailPreferencesRequest>,
-  output: __S(1568, __c49, 0) as any as S.Schema<EmailPreferences>,
+  input: __S(1664, __c52, 0) as any as S.Schema<GetEmailPreferencesAccountsEmailPreferencesRequest>,
+  output: __S(1696, __c53, 0) as any as S.Schema<EmailPreferences>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2676,11 +3202,11 @@ export const getForApplicationAccountsTermsOfServiceAgreementStates: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1600,
-    __c50,
+    1728,
+    __c54,
     0,
   ) as any as S.Schema<GetForApplicationAccountsTermsOfServiceAgreementStatesRequest>,
-  output: __S(1442, __c45, 2) as any as S.Schema<TermsOfServiceAgreementState>,
+  output: __S(1410, __c44, 2) as any as S.Schema<TermsOfServiceAgreementState>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2697,8 +3223,8 @@ export const getHomepageAccountsHomepage: API.OperationMethod<
   GetHomepageAccountsHomepageError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<GetHomepageAccountsHomepageRequest>,
-  output: __S(3360, __c105, 0) as any as S.Schema<Homepage>,
+  input: __S(1760, __c55, 0) as any as S.Schema<GetHomepageAccountsHomepageRequest>,
+  output: __S(3552, __c111, 0) as any as S.Schema<Homepage>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2715,8 +3241,8 @@ export const getLatestTermsOfService: API.OperationMethod<
   GetLatestTermsOfServiceError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<GetLatestTermsOfServiceRequest>,
-  output: __S(1696, __c53, 0) as any as S.Schema<TermsOfService>,
+  input: __S(1792, __c56, 0) as any as S.Schema<GetLatestTermsOfServiceRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<TermsOfService>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2733,8 +3259,8 @@ export const getShippingSettingsAccountsShippingSettings: API.OperationMethod<
   GetShippingSettingsAccountsShippingSettingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<GetShippingSettingsAccountsShippingSettingsRequest>,
-  output: __S(1803, __c56, 11) as any as S.Schema<ShippingSettings>,
+  input: __S(1856, __c58, 0) as any as S.Schema<GetShippingSettingsAccountsShippingSettingsRequest>,
+  output: __S(1931, __c60, 11) as any as S.Schema<ShippingSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2751,8 +3277,8 @@ export const getTermsOfService: API.OperationMethod<
   GetTermsOfServiceError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<GetTermsOfServiceRequest>,
-  output: __S(1696, __c53, 0) as any as S.Schema<TermsOfService>,
+  input: __S(1952, __c61, 0) as any as S.Schema<GetTermsOfServiceRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<TermsOfService>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2774,8 +3300,8 @@ export const insertAccountsShippingSettings: API.OperationMethod<
   InsertAccountsShippingSettingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<InsertAccountsShippingSettingsRequest>,
-  output: __S(1803, __c56, 11) as any as S.Schema<ShippingSettings>,
+  input: __S(2080, __c65, 0) as any as S.Schema<InsertAccountsShippingSettingsRequest>,
+  output: __S(1931, __c60, 11) as any as S.Schema<ShippingSettings>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2797,8 +3323,8 @@ export const linkGbpAccountAccountsGbpAccounts: API.OperationMethod<
   LinkGbpAccountAccountsGbpAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1889, __c59, 1) as any as S.Schema<LinkGbpAccountAccountsGbpAccountsRequest>,
-  output: __S(1920, __c60, 0) as any as S.Schema<LinkGbpAccountResponse>,
+  input: __S(2113, __c66, 1) as any as S.Schema<LinkGbpAccountAccountsGbpAccountsRequest>,
+  output: __S(2144, __c67, 0) as any as S.Schema<LinkGbpAccountResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2821,11 +3347,11 @@ export const linkLfpProviderAccountsOmnichannelSettingsLfpProviders: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1953,
-    __c61,
+    2177,
+    __c68,
     1,
   ) as any as S.Schema<LinkLfpProviderAccountsOmnichannelSettingsLfpProvidersRequest>,
-  output: __S(1920, __c60, 0) as any as S.Schema<LinkLfpProviderResponse>,
+  output: __S(2144, __c67, 0) as any as S.Schema<LinkLfpProviderResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2843,8 +3369,8 @@ export const listAccounts: API.PaginatedOperationMethod<
   GcpOpContext,
   ListAccountsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<ListAccountsRequest>,
-  output: __S(2081, __c65, 1) as any as S.Schema<ListAccountsResponse>,
+  input: __S(2208, __c69, 0) as any as S.Schema<ListAccountsRequest>,
+  output: __S(2241, __c70, 1) as any as S.Schema<ListAccountsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2863,8 +3389,8 @@ export const listAccountsGbpAccounts: API.PaginatedOperationMethod<
   GcpOpContext,
   ListGbpAccountsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<ListAccountsGbpAccountsRequest>,
-  output: __S(2147, __c67, 3) as any as S.Schema<ListGbpAccountsResponse>,
+  input: __S(2272, __c71, 0) as any as S.Schema<ListAccountsGbpAccountsRequest>,
+  output: __S(2275, __c71, 3) as any as S.Schema<ListGbpAccountsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2883,8 +3409,8 @@ export const listAccountsIssues: API.PaginatedOperationMethod<
   GcpOpContext,
   ListAccountIssuesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<ListAccountsIssuesRequest>,
-  output: __S(2183, __c68, 7) as any as S.Schema<ListAccountIssuesResponse>,
+  input: __S(2304, __c72, 0) as any as S.Schema<ListAccountsIssuesRequest>,
+  output: __S(2311, __c72, 7) as any as S.Schema<ListAccountIssuesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2903,8 +3429,8 @@ export const listAccountsOmnichannelSettings: API.PaginatedOperationMethod<
   GcpOpContext,
   ListOmnichannelSettingsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<ListAccountsOmnichannelSettingsRequest>,
-  output: __S(2210, __c69, 2) as any as S.Schema<ListOmnichannelSettingsResponse>,
+  input: __S(2336, __c73, 0) as any as S.Schema<ListAccountsOmnichannelSettingsRequest>,
+  output: __S(2338, __c73, 2) as any as S.Schema<ListOmnichannelSettingsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2923,8 +3449,8 @@ export const listAccountsOnlineReturnPolicies: API.PaginatedOperationMethod<
   GcpOpContext,
   ListOnlineReturnPoliciesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<ListAccountsOnlineReturnPoliciesRequest>,
-  output: __S(2242, __c70, 2) as any as S.Schema<ListOnlineReturnPoliciesResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<ListAccountsOnlineReturnPoliciesRequest>,
+  output: __S(2370, __c74, 2) as any as S.Schema<ListOnlineReturnPoliciesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2943,14 +3469,34 @@ export const listAccountsPrograms: API.PaginatedOperationMethod<
   GcpOpContext,
   ListProgramsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<ListAccountsProgramsRequest>,
-  output: __S(2274, __c71, 2) as any as S.Schema<ListProgramsResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<ListAccountsProgramsRequest>,
+  output: __S(2402, __c75, 2) as any as S.Schema<ListProgramsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsPrograms",
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
+
+export type ListAccountsProgramsLoyaltyProgramsError = NotFound | Forbidden | GcpOpError;
+/** Retrieves a list of `LoyaltyProgram` for the account. */
+export const listAccountsProgramsLoyaltyPrograms: API.PaginatedOperationMethod<
+  ListAccountsProgramsLoyaltyProgramsRequest,
+  ListLoyaltyProgramsResponse,
+  ListAccountsProgramsLoyaltyProgramsError,
+  GcpOpContext,
+  ListLoyaltyProgramsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(2432, __c76, 0) as any as S.Schema<ListAccountsProgramsLoyaltyProgramsRequest>,
+  output: __S(2434, __c76, 2) as any as S.Schema<ListLoyaltyProgramsResponse>,
+  errors: [NotFound, Forbidden],
+  serviceErrors: GcpServiceErrors,
+  protocol: GcpProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListAccountsProgramsLoyaltyPrograms",
   pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
 })) as any;
 
@@ -2963,8 +3509,8 @@ export const listAccountsRegions: API.PaginatedOperationMethod<
   GcpOpContext,
   ListRegionsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<ListAccountsRegionsRequest>,
-  output: __S(2305, __c72, 1) as any as S.Schema<ListRegionsResponse>,
+  input: __S(2624, __c82, 0) as any as S.Schema<ListAccountsRegionsRequest>,
+  output: __S(2625, __c82, 1) as any as S.Schema<ListRegionsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2983,8 +3529,8 @@ export const listAccountsRelationships: API.PaginatedOperationMethod<
   GcpOpContext,
   ListAccountRelationshipsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<ListAccountsRelationshipsRequest>,
-  output: __S(2338, __c73, 2) as any as S.Schema<ListAccountRelationshipsResponse>,
+  input: __S(2656, __c83, 0) as any as S.Schema<ListAccountsRelationshipsRequest>,
+  output: __S(2658, __c83, 2) as any as S.Schema<ListAccountRelationshipsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3003,8 +3549,8 @@ export const listAccountsServices: API.PaginatedOperationMethod<
   GcpOpContext,
   ListAccountServicesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<ListAccountsServicesRequest>,
-  output: __S(2370, __c74, 2) as any as S.Schema<ListAccountServicesResponse>,
+  input: __S(2688, __c84, 0) as any as S.Schema<ListAccountsServicesRequest>,
+  output: __S(2690, __c84, 2) as any as S.Schema<ListAccountServicesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3023,8 +3569,8 @@ export const listAccountsUsers: API.PaginatedOperationMethod<
   GcpOpContext,
   ListUsersResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<ListAccountsUsersRequest>,
-  output: __S(2402, __c75, 2) as any as S.Schema<ListUsersResponse>,
+  input: __S(2720, __c85, 0) as any as S.Schema<ListAccountsUsersRequest>,
+  output: __S(2722, __c85, 2) as any as S.Schema<ListUsersResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3043,8 +3589,8 @@ export const listSubaccountsAccounts: API.PaginatedOperationMethod<
   GcpOpContext,
   ListSubAccountsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<ListSubaccountsAccountsRequest>,
-  output: __S(2593, __c81, 1) as any as S.Schema<ListSubAccountsResponse>,
+  input: __S(2752, __c86, 0) as any as S.Schema<ListSubaccountsAccountsRequest>,
+  output: __S(2241, __c70, 1) as any as S.Schema<ListSubAccountsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3062,8 +3608,8 @@ export const patchAccounts: API.OperationMethod<
   PatchAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<PatchAccountsRequest>,
-  output: __S(385, __c12, 1) as any as S.Schema<Account>,
+  input: __S(2784, __c87, 0) as any as S.Schema<PatchAccountsRequest>,
+  output: __S(449, __c14, 1) as any as S.Schema<Account>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3085,7 +3631,7 @@ export const patchAccountsOmnichannelSettings: API.OperationMethod<
   PatchAccountsOmnichannelSettingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<PatchAccountsOmnichannelSettingsRequest>,
+  input: __S(2816, __c88, 0) as any as S.Schema<PatchAccountsOmnichannelSettingsRequest>,
   output: __S(36, __c1, 4) as any as S.Schema<OmnichannelSetting>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -3093,6 +3639,29 @@ export const patchAccountsOmnichannelSettings: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PatchAccountsOmnichannelSettings",
+}));
+
+export type PatchAccountsProgramsLoyaltyProgramsError =
+  | NotFound
+  | Forbidden
+  | BadRequest
+  | Conflict
+  | GcpOpError;
+/** Updates the `LoyaltyProgram` matching the requested name. */
+export const patchAccountsProgramsLoyaltyPrograms: API.OperationMethod<
+  PatchAccountsProgramsLoyaltyProgramsRequest,
+  AccountLoyaltyProgram,
+  PatchAccountsProgramsLoyaltyProgramsError,
+  GcpOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2848, __c89, 0) as any as S.Schema<PatchAccountsProgramsLoyaltyProgramsRequest>,
+  output: __S(308, __c9, 20) as any as S.Schema<AccountLoyaltyProgram>,
+  errors: [NotFound, Forbidden, BadRequest, Conflict],
+  serviceErrors: GcpServiceErrors,
+  protocol: GcpProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PatchAccountsProgramsLoyaltyPrograms",
 }));
 
 export type PatchAccountsRegionsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
@@ -3103,8 +3672,8 @@ export const patchAccountsRegions: API.OperationMethod<
   PatchAccountsRegionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<PatchAccountsRegionsRequest>,
-  output: __S(2534, __c79, 6) as any as S.Schema<Region>,
+  input: __S(2880, __c90, 0) as any as S.Schema<PatchAccountsRegionsRequest>,
+  output: __S(2566, __c80, 6) as any as S.Schema<Region>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3126,8 +3695,8 @@ export const patchAccountsRelationships: API.OperationMethod<
   PatchAccountsRelationshipsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<PatchAccountsRelationshipsRequest>,
-  output: __S(960, __c30, 0) as any as S.Schema<AccountRelationship>,
+  input: __S(2912, __c91, 0) as any as S.Schema<PatchAccountsRelationshipsRequest>,
+  output: __S(1088, __c34, 0) as any as S.Schema<AccountRelationship>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3144,8 +3713,8 @@ export const patchAccountsUsers: API.OperationMethod<
   PatchAccountsUsersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<PatchAccountsUsersRequest>,
-  output: __S(320, __c10, 0) as any as S.Schema<User>,
+  input: __S(3008, __c94, 0) as any as S.Schema<PatchAccountsUsersRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<User>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3167,7 +3736,7 @@ export const proposeAccountsServices: API.OperationMethod<
   ProposeAccountsServicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2785, __c87, 1) as any as S.Schema<ProposeAccountsServicesRequest>,
+  input: __S(3041, __c95, 1) as any as S.Schema<ProposeAccountsServicesRequest>,
   output: __S(2017, __c63, 1) as any as S.Schema<AccountService>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -3190,8 +3759,8 @@ export const registerGcpAccountsDeveloperRegistration: API.OperationMethod<
   RegisterGcpAccountsDeveloperRegistrationError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2817, __c88, 1) as any as S.Schema<RegisterGcpAccountsDeveloperRegistrationRequest>,
-  output: __S(1504, __c47, 0) as any as S.Schema<DeveloperRegistration>,
+  input: __S(3073, __c96, 1) as any as S.Schema<RegisterGcpAccountsDeveloperRegistrationRequest>,
+  output: __S(1632, __c51, 0) as any as S.Schema<DeveloperRegistration>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3208,7 +3777,7 @@ export const rejectAccountsServices: API.OperationMethod<
   RejectAccountsServicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<RejectAccountsServicesRequest>,
+  input: __S(3104, __c97, 0) as any as S.Schema<RejectAccountsServicesRequest>,
   output: __S(2048, __c64, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -3232,11 +3801,11 @@ export const requestInventoryVerificationAccountsOmnichannelSettings: API.Operat
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2880,
-    __c90,
+    3136,
+    __c98,
     0,
   ) as any as S.Schema<RequestInventoryVerificationAccountsOmnichannelSettingsRequest>,
-  output: __S(2881, __c90, 1) as any as S.Schema<RequestInventoryVerificationResponse>,
+  output: __S(3137, __c98, 1) as any as S.Schema<RequestInventoryVerificationResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3258,8 +3827,8 @@ export const unclaimAccountsHomepage: API.OperationMethod<
   UnclaimAccountsHomepageError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<UnclaimAccountsHomepageRequest>,
-  output: __S(3360, __c105, 0) as any as S.Schema<Homepage>,
+  input: __S(3168, __c99, 0) as any as S.Schema<UnclaimAccountsHomepageRequest>,
+  output: __S(3552, __c111, 0) as any as S.Schema<Homepage>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3281,7 +3850,7 @@ export const unregisterGcpAccountsDeveloperRegistration: API.OperationMethod<
   UnregisterGcpAccountsDeveloperRegistrationError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<UnregisterGcpAccountsDeveloperRegistrationRequest>,
+  input: __S(3200, __c100, 0) as any as S.Schema<UnregisterGcpAccountsDeveloperRegistrationRequest>,
   output: __S(2048, __c64, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -3305,11 +3874,11 @@ export const updateAutofeedSettingsAccountsAutofeedSettings: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3040,
-    __c95,
+    3232,
+    __c101,
     0,
   ) as any as S.Schema<UpdateAutofeedSettingsAccountsAutofeedSettingsRequest>,
-  output: __S(1120, __c35, 0) as any as S.Schema<AutofeedSettings>,
+  output: __S(1248, __c39, 0) as any as S.Schema<AutofeedSettings>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3332,11 +3901,11 @@ export const updateAutomaticImprovementsAccountsAutomaticImprovements: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3072,
-    __c96,
+    3264,
+    __c102,
     0,
   ) as any as S.Schema<UpdateAutomaticImprovementsAccountsAutomaticImprovementsRequest>,
-  output: __S(1189, __c37, 5) as any as S.Schema<AutomaticImprovements>,
+  output: __S(1317, __c41, 5) as any as S.Schema<AutomaticImprovements>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3359,11 +3928,11 @@ export const updateBusinessIdentityAccountsBusinessIdentity: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3104,
-    __c97,
+    3296,
+    __c103,
     0,
   ) as any as S.Schema<UpdateBusinessIdentityAccountsBusinessIdentityRequest>,
-  output: __S(1249, __c39, 1) as any as S.Schema<BusinessIdentity>,
+  output: __S(1473, __c46, 1) as any as S.Schema<BusinessIdentity>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3385,8 +3954,8 @@ export const updateBusinessInfoAccountsBusinessInfo: API.OperationMethod<
   UpdateBusinessInfoAccountsBusinessInfoError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<UpdateBusinessInfoAccountsBusinessInfoRequest>,
-  output: __S(1316, __c41, 4) as any as S.Schema<BusinessInfo>,
+  input: __S(3360, __c105, 0) as any as S.Schema<UpdateBusinessInfoAccountsBusinessInfoRequest>,
+  output: __S(1540, __c48, 4) as any as S.Schema<BusinessInfo>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3409,8 +3978,8 @@ export const updateCheckoutSettingsAccountsProgramsCheckoutSettings: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3168,
-    __c99,
+    3392,
+    __c106,
     0,
   ) as any as S.Schema<UpdateCheckoutSettingsAccountsProgramsCheckoutSettingsRequest>,
   output: __S(225, __c7, 1) as any as S.Schema<CheckoutSettings>,
@@ -3436,11 +4005,11 @@ export const updateEmailPreferencesAccountsEmailPreferences: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3200,
-    __c100,
+    3424,
+    __c107,
     0,
   ) as any as S.Schema<UpdateEmailPreferencesAccountsEmailPreferencesRequest>,
-  output: __S(1568, __c49, 0) as any as S.Schema<EmailPreferences>,
+  output: __S(1696, __c53, 0) as any as S.Schema<EmailPreferences>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3462,8 +4031,8 @@ export const updateHomepageAccountsHomepage: API.OperationMethod<
   UpdateHomepageAccountsHomepageError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<UpdateHomepageAccountsHomepageRequest>,
-  output: __S(3360, __c105, 0) as any as S.Schema<Homepage>,
+  input: __S(3456, __c108, 0) as any as S.Schema<UpdateHomepageAccountsHomepageRequest>,
+  output: __S(3552, __c111, 0) as any as S.Schema<Homepage>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3485,8 +4054,8 @@ export const verifySelfAccountsUsersMe: API.OperationMethod<
   VerifySelfAccountsUsersMeError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<VerifySelfAccountsUsersMeRequest>,
-  output: __S(320, __c10, 0) as any as S.Schema<User>,
+  input: __S(3488, __c109, 0) as any as S.Schema<VerifySelfAccountsUsersMeRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<User>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3503,6 +4072,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(36, __c1, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3520,46 +4090,46 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          contactState: S.optional(S.String),
+          contactEmail: S.optional(S.String),
+          contact: S.optional(S.String),
           state: S.optional(S.String),
-          uri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Pickup" });
+      ).annotate({ identifier: "InventoryVerification" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           uri: S.optional(S.String),
           state: S.optional(S.String),
         }),
-      ).annotate({ identifier: "About" });
+      ).annotate({ identifier: "InStock" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          contact: S.optional(S.String),
           state: S.optional(S.String),
-          contactEmail: S.optional(S.String),
-          contactState: S.optional(S.String),
+          uri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "InventoryVerification" });
+      ).annotate({ identifier: "OnDisplayToOrder" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           lfpProvider: S.optional(S.String),
-          externalAccountId: S.optional(S.String),
           state: S.optional(S.String),
+          externalAccountId: S.optional(S.String),
         }),
       ).annotate({ identifier: "LfpLink" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          pickup: S.optional(__S(32, __c1, 0)),
-          lsfType: S.optional(S.String),
-          about: S.optional(__S(33, __c1, 1)),
-          odo: S.optional(__S(32, __c1, 0)),
+          inventoryVerification: S.optional(__S(32, __c1, 0)),
           inStock: S.optional(__S(33, __c1, 1)),
-          inventoryVerification: S.optional(__S(34, __c1, 2)),
-          regionCode: S.optional(S.String),
           name: S.optional(S.String),
+          odo: S.optional(__S(34, __c1, 2)),
           lfpLink: S.optional(__S(35, __c1, 3)),
+          about: S.optional(__S(34, __c1, 2)),
+          regionCode: S.optional(S.String),
+          pickup: S.optional(__S(34, __c1, 2)),
+          lsfType: S.optional(S.String),
         }),
       ).annotate({ identifier: "OmnichannelSetting" });
   }
@@ -3571,6 +4141,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(165, __c5, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3594,8 +4165,8 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          currencyCode: S.optional(S.String),
           amountMicros: S.optional(S.String),
+          currencyCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "Price" });
   }
@@ -3605,54 +4176,54 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          days: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Policy" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
+          endDate: S.optional(__S(1376, __c43, 0)),
+          returnUntilDate: S.optional(__S(1376, __c43, 0)),
           label: S.optional(S.String),
-          returnUntilDate: S.optional(__S(1408, __c44, 0)),
-          startDate: S.optional(__S(1408, __c44, 0)),
+          startDate: S.optional(__S(1376, __c43, 0)),
           returnDays: S.optional(S.Number),
-          endDate: S.optional(__S(1408, __c44, 0)),
         }),
       ).annotate({ identifier: "SeasonalOverride" });
+    case 1:
+      return S.Array(__S(160, __c5, 0));
     case 2:
-      return S.Array(__S(161, __c5, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           microPercent: S.optional(S.Number),
           fixedFee: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "RestockingFee" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          days: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Policy" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
           fixedFee: S.optional(__S(128, __c4, 0)),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReturnShippingFee" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          returnMethods: S.optional(__S(96, __c3, 0)),
-          returnPolicyUri: S.optional(S.String),
-          countries: S.optional(__S(2496, __c78, 0)),
-          acceptDefectiveOnly: S.optional(S.Boolean),
-          label: S.optional(S.String),
-          policy: S.optional(__S(160, __c5, 0)),
-          name: S.optional(S.String),
-          returnPolicyId: S.optional(S.String),
-          itemConditions: S.optional(__S(96, __c3, 0)),
           processRefundDays: S.optional(S.Number),
-          seasonalOverrides: S.optional(__S(162, __c5, 2)),
-          restockingFee: S.optional(__S(163, __c5, 3)),
-          acceptExchange: S.optional(S.Boolean),
-          returnShippingFee: S.optional(__S(164, __c5, 4)),
+          countries: S.optional(__S(2528, __c79, 0)),
+          acceptDefectiveOnly: S.optional(S.Boolean),
+          seasonalOverrides: S.optional(__S(161, __c5, 1)),
+          restockingFee: S.optional(__S(162, __c5, 2)),
+          policy: S.optional(__S(163, __c5, 3)),
           returnLabelSource: S.optional(S.String),
+          name: S.optional(S.String),
+          acceptExchange: S.optional(S.Boolean),
+          returnPolicyId: S.optional(S.String),
+          returnShippingFee: S.optional(__S(164, __c5, 4)),
+          returnPolicyUri: S.optional(S.String),
+          itemConditions: S.optional(__S(96, __c3, 0)),
+          label: S.optional(S.String),
+          returnMethods: S.optional(__S(96, __c3, 0)),
         }),
       ).annotate({ identifier: "OnlineReturnPolicy" });
   }
@@ -3664,6 +4235,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(225, __c7, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3681,21 +4253,21 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cartUriTemplate: S.optional(S.String),
           checkoutUriTemplate: S.optional(S.String),
+          cartUriTemplate: S.optional(S.String),
         }),
       ).annotate({ identifier: "UriSettings" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          effectiveUriSettings: S.optional(__S(224, __c7, 0)),
-          effectiveReviewState: S.optional(S.String),
-          reviewState: S.optional(S.String),
           name: S.optional(S.String),
-          enrollmentState: S.optional(S.String),
-          eligibleDestinations: S.optional(__S(96, __c3, 0)),
-          effectiveEnrollmentState: S.optional(S.String),
           uriSettings: S.optional(__S(224, __c7, 0)),
+          eligibleDestinations: S.optional(__S(96, __c3, 0)),
+          effectiveReviewState: S.optional(S.String),
+          effectiveEnrollmentState: S.optional(S.String),
+          reviewState: S.optional(S.String),
+          enrollmentState: S.optional(S.String),
+          effectiveUriSettings: S.optional(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "CheckoutSettings" });
   }
@@ -3704,11 +4276,197 @@ function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          loyaltyProgram: S.optional(__S(308, __c9, 20)),
+          programLabel: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateLoyaltyProgramRequest" });
+    case 1:
+      return S.suspend(() =>
         S.Extend(
-          __S(2534, __c79, 6),
+          __S(256, __c8, 0),
           S.Struct({
-            regionId: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "accounts/v1/{+parent}/loyaltyPrograms",
+            baseUrl: "https://merchantapi.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "CreateAccountsProgramsLoyaltyProgramsRequest" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          nanos: S.optional(S.Number),
+          units: S.optional(S.String),
+          currencyCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Money" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          amount: S.optional(__S(288, __c9, 0)),
+          frequency: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MembershipCost" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          frequency: S.optional(S.String),
+          pointAmount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LoyaltyPoints" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          frequency: S.optional(S.String),
+          orderCount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PlacedOrders" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          cardName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BrandedCard" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          membershipFee: S.optional(__S(289, __c9, 1)),
+          purchaseSpending: S.optional(__S(289, __c9, 1)),
+          freeToJoin: S.optional(S.Boolean),
+          loyaltyPointAccumulation: S.optional(__S(290, __c9, 2)),
+          orderPlacement: S.optional(__S(291, __c9, 3)),
+          brandedCard: S.optional(__S(292, __c9, 4)),
+        }),
+      ).annotate({ identifier: "LoyaltyProgramTierRequirements" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          hasPriceBenefit: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "PriceBenefit" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          percentOff: S.optional(S.Number),
+          amountOff: S.optional(__S(288, __c9, 0)),
+        }),
+      ).annotate({ identifier: "RedemptionReward" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          requiredPoints: S.optional(S.String),
+          reward: S.optional(__S(295, __c9, 7)),
+        }),
+      ).annotate({ identifier: "FixedRewardRule" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          minimumOrderValue: S.optional(__S(288, __c9, 0)),
+          maxDiscountValue: S.optional(__S(288, __c9, 0)),
+          fixedRewardRule: S.optional(__S(296, __c9, 8)),
+        }),
+      ).annotate({ identifier: "PointsRedemptionBenefit" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          hasShippingBenefit: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ShippingBenefit" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          pointsEarned: S.optional(S.Number),
+          amountSpent: S.optional(__S(288, __c9, 0)),
+        }),
+      ).annotate({ identifier: "PointsEarningBenefitAnnotation" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          minimumMoneySpent: S.optional(__S(288, __c9, 0)),
+          pointsEarningBenefitAnnotation: S.optional(__S(299, __c9, 11)),
+          disableGlobalApplicability: S.optional(S.Boolean),
+          taxRate: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "PointsEarningBenefit" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          priceBenefit: S.optional(__S(294, __c9, 6)),
+          pointsRedemptionBenefit: S.optional(__S(297, __c9, 9)),
+          shippingBenefit: S.optional(__S(298, __c9, 10)),
+          pointsEarningBenefit: S.optional(__S(300, __c9, 12)),
+          customId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "StructuredBenefit" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          structuredBenefit: S.optional(__S(301, __c9, 13)),
+          otherBenefit: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TierBenefit" });
+    case 15:
+      return S.Array(__S(302, __c9, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          requirements: S.optional(__S(293, __c9, 5)),
+          tierLabel: S.optional(S.String),
+          tierBenefits: S.optional(__S(303, __c9, 15)),
+          signupUrl: S.optional(S.String),
+          tierName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LoyaltyProgramTier" });
+    case 17:
+      return S.Array(__S(304, __c9, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          reviewStatus: S.optional(S.String),
+          rejectReason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ReviewResult" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          hideDisplayFromMembers: S.optional(S.Boolean),
+          hideDisplayFromNonMembers: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "AdvancedSettings" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          regionCodes: S.optional(__S(2528, __c79, 0)),
+          name: S.optional(S.String),
+          programName: S.optional(S.String),
+          tiers: S.optional(__S(305, __c9, 17)),
+          signupUrl: S.optional(S.String),
+          reviewResult: S.optional(__S(306, __c9, 18)),
+          advancedSettings: S.optional(__S(307, __c9, 19)),
+          programDescriptions: S.optional(__S(2528, __c79, 0)),
+        }),
+      ).annotate({ identifier: "AccountLoyaltyProgram" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(2566, __c80, 6),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
+            regionId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3720,15 +4478,16 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateAccountsRegionsRequest" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(320, __c10, 0),
+          __S(384, __c12, 0),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             userId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3740,71 +4499,76 @@ function __c9(j: number): any {
       ).annotate({ identifier: "CreateAccountsUsersRequest" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           state: S.optional(S.String),
+          name: S.optional(S.String),
           accessRights: S.optional(__S(96, __c3, 0)),
         }),
       ).annotate({ identifier: "User" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accountIdAlias: S.optional(S.String),
           provider: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SetAliasForRelationship" });
-    case 1:
-      return S.Array(__S(352, __c11, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          accountManagement: S.optional(__S(2048, __c64, 0)),
           accountAggregation: S.optional(__S(2048, __c64, 0)),
           productsManagement: S.optional(__S(2048, __c64, 0)),
-          provider: S.optional(S.String),
+          externalAccountId: S.optional(S.String),
           campaignsManagement: S.optional(__S(2048, __c64, 0)),
           comparisonShopping: S.optional(__S(2048, __c64, 0)),
-          externalAccountId: S.optional(S.String),
+          accountManagement: S.optional(__S(2048, __c64, 0)),
         }),
       ).annotate({ identifier: "AddAccountService" });
-    case 3:
-      return S.Array(__S(354, __c11, 2));
-    case 4:
+    case 1:
+      return S.Array(__S(416, __c13, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           verificationMailMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "VerificationMailSettings" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          verificationMailSettings: S.optional(__S(418, __c13, 2)),
+          userId: S.optional(S.String),
+          user: S.optional(__S(384, __c12, 0)),
+        }),
+      ).annotate({ identifier: "AddUser" });
+    case 4:
+      return S.Array(__S(419, __c13, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          verificationMailSettings: S.optional(__S(356, __c11, 4)),
-          userId: S.optional(S.String),
-          user: S.optional(__S(320, __c10, 0)),
+          provider: S.optional(S.String),
+          accountIdAlias: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AddUser" });
+      ).annotate({ identifier: "SetAliasForRelationship" });
     case 6:
-      return S.Array(__S(357, __c11, 5));
+      return S.Array(__S(421, __c13, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          setAlias: S.optional(__S(353, __c11, 1)),
-          account: S.optional(__S(385, __c12, 1)),
-          service: S.optional(__S(355, __c11, 3)),
-          user: S.optional(__S(358, __c11, 6)),
+          service: S.optional(__S(417, __c13, 1)),
+          user: S.optional(__S(420, __c13, 4)),
+          setAlias: S.optional(__S(422, __c13, 6)),
+          account: S.optional(__S(449, __c14, 1)),
         }),
       ).annotate({ identifier: "CreateAndConfigureAccountRequest" });
     case 8:
       return S.suspend(() =>
-        S.Extend(__S(359, __c11, 7), S.Struct({})).pipe(
+        S.Extend(
+          __S(423, __c13, 7),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "accounts/v1/accounts:createAndConfigure",
@@ -3814,37 +4578,38 @@ function __c11(j: number): any {
       ).annotate({ identifier: "CreateAndConfigureAccountsRequest" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
           id: S.optional(S.String),
+          version: S.optional(S.String),
         }),
       ).annotate({ identifier: "TimeZone" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accountName: S.optional(S.String),
-          testAccount: S.optional(S.Boolean),
           languageCode: S.optional(S.String),
-          timeZone: S.optional(__S(384, __c12, 0)),
-          homePageUri: S.optional(S.String),
           name: S.optional(S.String),
-          adultContent: S.optional(S.Boolean),
+          timeZone: S.optional(__S(448, __c14, 0)),
+          testAccount: S.optional(S.Boolean),
           accountId: S.optional(S.String),
+          accountName: S.optional(S.String),
+          homePageUri: S.optional(S.String),
+          adultContent: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Account" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(385, __c12, 1),
+          __S(449, __c14, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3857,11 +4622,12 @@ function __c13(j: number): any {
       ).annotate({ identifier: "CreateTestAccountAccountsRequest" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -3874,11 +4640,12 @@ function __c14(j: number): any {
       ).annotate({ identifier: "DeleteAccountsRequest" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3890,11 +4657,29 @@ function __c15(j: number): any {
       ).annotate({ identifier: "DeleteAccountsOnlineReturnPoliciesRequest" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "accounts/v1/{+name}",
+            baseUrl: "https://merchantapi.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteAccountsProgramsLoyaltyProgramsRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3906,11 +4691,12 @@ function __c16(j: number): any {
       ).annotate({ identifier: "DeleteAccountsRegionsRequest" });
   }
 }
-function __c17(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3922,11 +4708,12 @@ function __c17(j: number): any {
       ).annotate({ identifier: "DeleteAccountsUsersRequest" });
   }
 }
-function __c18(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3938,11 +4725,12 @@ function __c18(j: number): any {
       ).annotate({ identifier: "DeleteCheckoutSettingsAccountsProgramsCheckoutSettingsRequest" });
   }
 }
-function __c19(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -3955,35 +4743,36 @@ function __c19(j: number): any {
       ).annotate({ identifier: "DisableAccountsProgramsRequest" });
   }
 }
-function __c20(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          affectedRegionCodes: S.optional(__S(2496, __c78, 0)),
-          title: S.optional(S.String),
           documentationUri: S.optional(S.String),
+          title: S.optional(S.String),
+          affectedRegionCodes: S.optional(__S(2528, __c79, 0)),
         }),
       ).annotate({ identifier: "Requirement" });
     case 1:
-      return S.Array(__S(640, __c20, 0));
+      return S.Array(__S(736, __c23, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unmetRequirements: S.optional(__S(641, __c20, 1)),
+          activeRegionCodes: S.optional(__S(2528, __c79, 0)),
+          unmetRequirements: S.optional(__S(737, __c23, 1)),
           documentationUri: S.optional(S.String),
-          activeRegionCodes: S.optional(__S(2496, __c78, 0)),
           state: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Program" });
   }
 }
-function __c21(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -3996,14 +4785,15 @@ function __c21(j: number): any {
       ).annotate({ identifier: "EnableAccountsProgramsRequest" });
   }
 }
-function __c22(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4015,27 +4805,29 @@ function __c22(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          displayName: S.optional(S.String),
           name: S.optional(S.String),
           regionCode: S.optional(S.String),
-          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "LfpProvider" });
     case 2:
-      return S.Array(__S(705, __c22, 1));
+      return S.Array(__S(801, __c25, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          lfpProviders: S.optional(__S(706, __c22, 2)),
+          lfpProviders: S.optional(__S(802, __c25, 2)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "FindLfpProvidersResponse" });
   }
 }
-function __c23(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "accounts/v1/accounts:getAccountForGcpRegistration",
@@ -4047,11 +4839,12 @@ function __c23(j: number): any {
       });
   }
 }
-function __c24(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4063,11 +4856,12 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetAccountsRequest" });
   }
 }
-function __c25(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4079,11 +4873,12 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetAccountsOmnichannelSettingsRequest" });
   }
 }
-function __c26(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4095,11 +4890,12 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetAccountsOnlineReturnPoliciesRequest" });
   }
 }
-function __c27(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4111,11 +4907,29 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetAccountsProgramsRequest" });
   }
 }
-function __c28(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "accounts/v1/{+name}",
+            baseUrl: "https://merchantapi.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "GetAccountsProgramsLoyaltyProgramsRequest" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4127,11 +4941,12 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetAccountsRegionsRequest" });
   }
 }
-function __c29(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4143,24 +4958,25 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetAccountsRelationshipsRequest" });
   }
 }
-function __c30(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          provider: S.optional(S.String),
           accountIdAlias: S.optional(S.String),
+          provider: S.optional(S.String),
+          name: S.optional(S.String),
           providerDisplayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccountRelationship" });
   }
 }
-function __c31(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4172,11 +4988,12 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetAccountsServicesRequest" });
   }
 }
-function __c32(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4188,11 +5005,12 @@ function __c32(j: number): any {
       ).annotate({ identifier: "GetAccountsTermsOfServiceAgreementStatesRequest" });
   }
 }
-function __c33(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4204,11 +5022,12 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetAccountsUsersRequest" });
   }
 }
-function __c34(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4220,23 +5039,24 @@ function __c34(j: number): any {
       ).annotate({ identifier: "GetAutofeedSettingsAccountsAutofeedSettingsRequest" });
   }
 }
-function __c35(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          enableProducts: S.optional(S.Boolean),
           name: S.optional(S.String),
           eligible: S.optional(S.Boolean),
+          enableProducts: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AutofeedSettings" });
   }
 }
-function __c36(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4248,40 +5068,40 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetAutomaticImprovementsAccountsAutomaticImprovementsRequest" });
   }
 }
-function __c37(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          allowPriceUpdates: S.optional(S.Boolean),
-          allowAvailabilityUpdates: S.optional(S.Boolean),
-          allowConditionUpdates: S.optional(S.Boolean),
-          allowStrictAvailabilityUpdates: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ItemUpdatesAccountLevelSettings" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          effectiveAllowConditionUpdates: S.optional(S.Boolean),
-          accountItemUpdatesSettings: S.optional(__S(1184, __c37, 0)),
-          effectiveAllowPriceUpdates: S.optional(S.Boolean),
-          effectiveAllowStrictAvailabilityUpdates: S.optional(S.Boolean),
-          effectiveAllowAvailabilityUpdates: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "AutomaticItemUpdates" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           allowAutomaticImageImprovements: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ImageImprovementsAccountLevelSettings" });
-    case 3:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           effectiveAllowAutomaticImageImprovements: S.optional(S.Boolean),
-          accountImageImprovementsSettings: S.optional(__S(1186, __c37, 2)),
+          accountImageImprovementsSettings: S.optional(__S(1312, __c41, 0)),
         }),
       ).annotate({ identifier: "AutomaticImageImprovements" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          allowStrictAvailabilityUpdates: S.optional(S.Boolean),
+          allowPriceUpdates: S.optional(S.Boolean),
+          allowConditionUpdates: S.optional(S.Boolean),
+          allowAvailabilityUpdates: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ItemUpdatesAccountLevelSettings" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          effectiveAllowPriceUpdates: S.optional(S.Boolean),
+          effectiveAllowConditionUpdates: S.optional(S.Boolean),
+          effectiveAllowAvailabilityUpdates: S.optional(S.Boolean),
+          accountItemUpdatesSettings: S.optional(__S(1314, __c41, 2)),
+          effectiveAllowStrictAvailabilityUpdates: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "AutomaticItemUpdates" });
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -4291,120 +5111,12 @@ function __c37(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          itemUpdates: S.optional(__S(1185, __c37, 1)),
-          imageImprovements: S.optional(__S(1187, __c37, 3)),
+          imageImprovements: S.optional(__S(1313, __c41, 1)),
           name: S.optional(S.String),
-          shippingImprovements: S.optional(__S(1188, __c37, 4)),
+          itemUpdates: S.optional(__S(1315, __c41, 3)),
+          shippingImprovements: S.optional(__S(1316, __c41, 4)),
         }),
       ).annotate({ identifier: "AutomaticImprovements" });
-  }
-}
-function __c38(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "accounts/v1/{+name}",
-            baseUrl: "https://merchantapi.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetBusinessIdentityAccountsBusinessIdentityRequest" });
-  }
-}
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          identityDeclaration: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "IdentityAttribute" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          blackOwned: S.optional(__S(1248, __c39, 0)),
-          name: S.optional(S.String),
-          smallBusiness: S.optional(__S(1248, __c39, 0)),
-          promotionsConsent: S.optional(S.String),
-          veteranOwned: S.optional(__S(1248, __c39, 0)),
-          womenOwned: S.optional(__S(1248, __c39, 0)),
-          latinoOwned: S.optional(__S(1248, __c39, 0)),
-        }),
-      ).annotate({ identifier: "BusinessIdentity" });
-  }
-}
-function __c40(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "accounts/v1/{+name}",
-            baseUrl: "https://merchantapi.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetBusinessInfoAccountsBusinessInfoRequest" });
-  }
-}
-function __c41(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          regionCode: S.optional(S.String),
-          languageCode: S.optional(S.String),
-          addressLines: S.optional(__S(2496, __c78, 0)),
-          organization: S.optional(S.String),
-          postalCode: S.optional(S.String),
-          revision: S.optional(S.Number),
-          locality: S.optional(S.String),
-          sublocality: S.optional(S.String),
-          recipients: S.optional(__S(2496, __c78, 0)),
-          sortingCode: S.optional(S.String),
-          administrativeArea: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PostalAddress" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          regionCode: S.optional(S.String),
-          number: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ShortCode" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          e164Number: S.optional(S.String),
-          extension: S.optional(S.String),
-          shortCode: S.optional(__S(1313, __c41, 1)),
-        }),
-      ).annotate({ identifier: "PhoneNumber" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          uri: S.optional(S.String),
-          email: S.optional(S.String),
-          phone: S.optional(__S(1314, __c41, 2)),
-        }),
-      ).annotate({ identifier: "CustomerService" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          phoneVerificationState: S.optional(S.String),
-          koreanBusinessRegistrationNumber: S.optional(S.String),
-          address: S.optional(__S(1312, __c41, 0)),
-          customerService: S.optional(__S(1315, __c41, 3)),
-          phone: S.optional(__S(1314, __c41, 2)),
-        }),
-      ).annotate({ identifier: "BusinessInfo" });
   }
 }
 function __c42(j: number): any {
@@ -4412,25 +5124,10 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "accounts/v1/{+name}",
-            baseUrl: "https://merchantapi.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetCheckoutSettingsAccountsProgramsCheckoutSettingsRequest" });
-  }
-}
-function __c43(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           account: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           regionCode: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4442,9 +5139,21 @@ function __c43(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          termsOfServiceAgreementState: S.optional(__S(1442, __c45, 2)),
+          termsOfServiceAgreementState: S.optional(__S(1410, __c44, 2)),
         }),
       ).annotate({ identifier: "AcceptTermsOfServiceResponse" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          year: S.optional(S.Number),
+          day: S.optional(S.Number),
+          month: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Merchantapi_Date" });
   }
 }
 function __c44(j: number): any {
@@ -4452,21 +5161,9 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          month: S.optional(S.Number),
-          year: S.optional(S.Number),
-          day: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Merchantapi_Date" });
-  }
-}
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          acceptedBy: S.optional(S.String),
           termsOfService: S.optional(S.String),
-          validUntil: S.optional(__S(1408, __c44, 0)),
+          acceptedBy: S.optional(S.String),
+          validUntil: S.optional(__S(1376, __c43, 0)),
         }),
       ).annotate({ identifier: "Accepted" });
     case 1:
@@ -4479,13 +5176,30 @@ function __c45(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          accepted: S.optional(__S(1440, __c45, 0)),
-          required: S.optional(__S(1441, __c45, 1)),
-          name: S.optional(S.String),
+          accepted: S.optional(__S(1408, __c44, 0)),
+          required: S.optional(__S(1409, __c44, 1)),
           regionCode: S.optional(S.String),
           termsOfServiceKind: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "TermsOfServiceAgreementState" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "accounts/v1/{+name}",
+            baseUrl: "https://merchantapi.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "GetBusinessIdentityAccountsBusinessIdentityRequest" });
   }
 }
 function __c46(j: number): any {
@@ -4493,6 +5207,117 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          identityDeclaration: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IdentityAttribute" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          smallBusiness: S.optional(__S(1472, __c46, 0)),
+          promotionsConsent: S.optional(S.String),
+          womenOwned: S.optional(__S(1472, __c46, 0)),
+          blackOwned: S.optional(__S(1472, __c46, 0)),
+          veteranOwned: S.optional(__S(1472, __c46, 0)),
+          latinoOwned: S.optional(__S(1472, __c46, 0)),
+        }),
+      ).annotate({ identifier: "BusinessIdentity" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "accounts/v1/{+name}",
+            baseUrl: "https://merchantapi.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "GetBusinessInfoAccountsBusinessInfoRequest" });
+  }
+}
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          regionCode: S.optional(S.String),
+          number: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ShortCode" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          shortCode: S.optional(__S(1536, __c48, 0)),
+          extension: S.optional(S.String),
+          e164Number: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PhoneNumber" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          regionCode: S.optional(S.String),
+          administrativeArea: S.optional(S.String),
+          sublocality: S.optional(S.String),
+          sortingCode: S.optional(S.String),
+          languageCode: S.optional(S.String),
+          locality: S.optional(S.String),
+          addressLines: S.optional(__S(2528, __c79, 0)),
+          organization: S.optional(S.String),
+          revision: S.optional(S.Number),
+          postalCode: S.optional(S.String),
+          recipients: S.optional(__S(2528, __c79, 0)),
+        }),
+      ).annotate({ identifier: "PostalAddress" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          phone: S.optional(__S(1537, __c48, 1)),
+          email: S.optional(S.String),
+          uri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CustomerService" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          phone: S.optional(__S(1537, __c48, 1)),
+          address: S.optional(__S(1538, __c48, 2)),
+          customerService: S.optional(__S(1539, __c48, 3)),
+          phoneVerificationState: S.optional(S.String),
+          name: S.optional(S.String),
+          koreanBusinessRegistrationNumber: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BusinessInfo" });
+  }
+}
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "accounts/v1/{+name}",
+            baseUrl: "https://merchantapi.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "GetCheckoutSettingsAccountsProgramsCheckoutSettingsRequest" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4504,22 +5329,23 @@ function __c46(j: number): any {
       ).annotate({ identifier: "GetDeveloperRegistrationAccountsDeveloperRegistrationRequest" });
   }
 }
-function __c47(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          gcpIds: S.optional(__S(2528, __c79, 0)),
           name: S.optional(S.String),
-          gcpIds: S.optional(__S(2496, __c78, 0)),
         }),
       ).annotate({ identifier: "DeveloperRegistration" });
   }
 }
-function __c48(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4531,7 +5357,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "GetEmailPreferencesAccountsEmailPreferencesRequest" });
   }
 }
-function __c49(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4542,11 +5368,12 @@ function __c49(j: number): any {
       ).annotate({ identifier: "EmailPreferences" });
   }
 }
-function __c50(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4558,11 +5385,12 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetForApplicationAccountsTermsOfServiceAgreementStatesRequest" });
   }
 }
-function __c51(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4574,11 +5402,12 @@ function __c51(j: number): any {
       ).annotate({ identifier: "GetHomepageAccountsHomepageRequest" });
   }
 }
-function __c52(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           regionCode: S.optional(S.String.pipe(T.Query())),
           kind: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -4591,25 +5420,26 @@ function __c52(j: number): any {
       ).annotate({ identifier: "GetLatestTermsOfServiceRequest" });
   }
 }
-function __c53(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          external: S.optional(S.Boolean),
           name: S.optional(S.String),
-          kind: S.optional(S.String),
           regionCode: S.optional(S.String),
           fileUri: S.optional(S.String),
-          external: S.optional(S.Boolean),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "TermsOfService" });
   }
 }
-function __c54(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4621,59 +5451,41 @@ function __c54(j: number): any {
       ).annotate({ identifier: "GetShippingSettingsAccountsShippingSettingsRequest" });
   }
 }
-function __c55(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          storeCodes: S.optional(__S(2528, __c79, 0)),
+          value: S.optional(__S(128, __c4, 0)),
+        }),
+      ).annotate({ identifier: "StoreCodeSetWithMov" });
+    case 1:
+      return S.Array(__S(1888, __c59, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          storeCodeSetWithMovs: S.optional(__S(1889, __c59, 1)),
+        }),
+      ).annotate({ identifier: "MinimumOrderValueTable" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           tierLabel: S.optional(S.String),
         }),
       ).annotate({ identifier: "LoyaltyProgramTiers" });
-    case 1:
-      return S.Array(__S(1760, __c55, 0));
-    case 2:
+    case 4:
+      return S.Array(__S(1891, __c59, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
+          loyaltyProgramTiers: S.optional(__S(1892, __c59, 4)),
           programLabel: S.optional(S.String),
-          loyaltyProgramTiers: S.optional(__S(1761, __c55, 1)),
         }),
       ).annotate({ identifier: "LoyaltyProgram" });
-    case 3:
-      return S.Array(__S(1762, __c55, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          maxTransitDays: S.optional(S.Number),
-          minTransitDays: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "TransitTimeValue" });
-    case 5:
-      return S.Array(__S(1764, __c55, 4));
     case 6:
-      return S.suspend(() =>
-        S.Struct({
-          values: S.optional(__S(1765, __c55, 5)),
-        }),
-      ).annotate({ identifier: "TransitTimeRow" });
+      return S.Array(__S(1893, __c59, 5));
     case 7:
-      return S.Array(__S(1766, __c55, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          rows: S.optional(__S(1767, __c55, 7)),
-          transitTimeLabels: S.optional(__S(2496, __c78, 0)),
-          postalCodeGroupNames: S.optional(__S(2496, __c78, 0)),
-        }),
-      ).annotate({ identifier: "TransitTable" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          minute: S.optional(S.Number),
-          timeZone: S.optional(S.String),
-          hour: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "CutoffTime" });
-    case 10:
       return S.suspend(() =>
         S.Struct({
           warehouse: S.optional(S.String),
@@ -4681,227 +5493,246 @@ function __c55(j: number): any {
           carrierService: S.optional(S.String),
         }),
       ).annotate({ identifier: "WarehouseBasedDeliveryTime" });
+    case 8:
+      return S.Array(__S(1895, __c59, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          hour: S.optional(S.Number),
+          timeZone: S.optional(S.String),
+          minute: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CutoffTime" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          minTransitDays: S.optional(S.Number),
+          maxTransitDays: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "TransitTimeValue" });
     case 11:
-      return S.Array(__S(1770, __c55, 10));
+      return S.Array(__S(1898, __c59, 10));
     case 12:
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(1899, __c59, 11)),
+        }),
+      ).annotate({ identifier: "TransitTimeRow" });
+    case 13:
+      return S.Array(__S(1900, __c59, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          transitTimeLabels: S.optional(__S(2528, __c79, 0)),
+          rows: S.optional(__S(1901, __c59, 13)),
+          postalCodeGroupNames: S.optional(__S(2528, __c79, 0)),
+        }),
+      ).annotate({ identifier: "TransitTable" });
+    case 15:
       return S.suspend(() =>
         S.Struct({
           businessDays: S.optional(__S(96, __c3, 0)),
         }),
       ).annotate({ identifier: "BusinessDayConfig" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          transitTimeTable: S.optional(__S(1768, __c55, 8)),
-          cutoffTime: S.optional(__S(1769, __c55, 9)),
-          minTransitDays: S.optional(S.Number),
-          warehouseBasedDeliveryTimes: S.optional(__S(1771, __c55, 11)),
-          maxHandlingDays: S.optional(S.Number),
-          handlingBusinessDayConfig: S.optional(__S(1772, __c55, 12)),
-          maxTransitDays: S.optional(S.Number),
-          transitBusinessDayConfig: S.optional(__S(1772, __c55, 12)),
-          minHandlingDays: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "DeliveryTime" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(__S(128, __c4, 0)),
-          storeCodes: S.optional(__S(2496, __c78, 0)),
-        }),
-      ).annotate({ identifier: "StoreCodeSetWithMov" });
-    case 15:
-      return S.Array(__S(1774, __c55, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
-          storeCodeSetWithMovs: S.optional(__S(1775, __c55, 15)),
+          warehouseBasedDeliveryTimes: S.optional(__S(1896, __c59, 8)),
+          minHandlingDays: S.optional(S.Number),
+          cutoffTime: S.optional(__S(1897, __c59, 9)),
+          transitTimeTable: S.optional(__S(1902, __c59, 14)),
+          minTransitDays: S.optional(S.Number),
+          maxTransitDays: S.optional(S.Number),
+          maxHandlingDays: S.optional(S.Number),
+          handlingBusinessDayConfig: S.optional(__S(1903, __c59, 15)),
+          transitBusinessDayConfig: S.optional(__S(1903, __c59, 15)),
         }),
-      ).annotate({ identifier: "MinimumOrderValueTable" });
+      ).annotate({ identifier: "DeliveryTime" });
     case 17:
+      return S.Array(__S(128, __c4, 0));
+    case 18:
       return S.suspend(() =>
         S.Struct({
-          percentageAdjustment: S.optional(S.String),
-          originPostalCode: S.optional(S.String),
+          amountMicros: S.optional(S.String),
+          unit: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Weight" });
+    case 19:
+      return S.Array(__S(1906, __c59, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          locationIds: S.optional(__S(2528, __c79, 0)),
+        }),
+      ).annotate({ identifier: "LocationIdSet" });
+    case 21:
+      return S.Array(__S(1908, __c59, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          numberOfItems: S.optional(__S(2528, __c79, 0)),
+          prices: S.optional(__S(1905, __c59, 17)),
+          weights: S.optional(__S(1907, __c59, 19)),
+          locations: S.optional(__S(1909, __c59, 21)),
+          postalCodeGroupNames: S.optional(__S(2528, __c79, 0)),
+        }),
+      ).annotate({ identifier: "Headers" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          pricePercentage: S.optional(S.String),
+          noShipping: S.optional(S.Boolean),
+          carrierRate: S.optional(S.String),
+          flatRate: S.optional(__S(128, __c4, 0)),
+          subtable: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Value" });
+    case 24:
+      return S.Array(__S(1911, __c59, 23));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          cells: S.optional(__S(1912, __c59, 24)),
+        }),
+      ).annotate({ identifier: "Row" });
+    case 26:
+      return S.Array(__S(1913, __c59, 25));
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          columnHeaders: S.optional(__S(1910, __c59, 22)),
+          rowHeaders: S.optional(__S(1910, __c59, 22)),
+          rows: S.optional(__S(1914, __c59, 26)),
+        }),
+      ).annotate({ identifier: "Table" });
+    case 28:
+      return S.Array(__S(1915, __c59, 27));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
           flatAdjustment: S.optional(__S(128, __c4, 0)),
           carrierService: S.optional(S.String),
+          percentageAdjustment: S.optional(S.String),
+          originPostalCode: S.optional(S.String),
           name: S.optional(S.String),
           carrier: S.optional(S.String),
         }),
       ).annotate({ identifier: "CarrierRate" });
-    case 18:
-      return S.Array(__S(1777, __c55, 17));
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          subtable: S.optional(S.String),
-          flatRate: S.optional(__S(128, __c4, 0)),
-          carrierRate: S.optional(S.String),
-          pricePercentage: S.optional(S.String),
-          noShipping: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "Value" });
-    case 20:
-      return S.Array(__S(1779, __c55, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          cells: S.optional(__S(1780, __c55, 20)),
-        }),
-      ).annotate({ identifier: "Row" });
-    case 22:
-      return S.Array(__S(1781, __c55, 21));
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          unit: S.optional(S.String),
-          amountMicros: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Weight" });
-    case 24:
-      return S.Array(__S(1783, __c55, 23));
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          locationIds: S.optional(__S(2496, __c78, 0)),
-        }),
-      ).annotate({ identifier: "LocationIdSet" });
-    case 26:
-      return S.Array(__S(1785, __c55, 25));
-    case 27:
-      return S.Array(__S(128, __c4, 0));
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          numberOfItems: S.optional(__S(2496, __c78, 0)),
-          weights: S.optional(__S(1784, __c55, 24)),
-          postalCodeGroupNames: S.optional(__S(2496, __c78, 0)),
-          locations: S.optional(__S(1786, __c55, 26)),
-          prices: S.optional(__S(1787, __c55, 27)),
-        }),
-      ).annotate({ identifier: "Headers" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          rows: S.optional(__S(1782, __c55, 22)),
-          columnHeaders: S.optional(__S(1788, __c55, 28)),
-          rowHeaders: S.optional(__S(1788, __c55, 28)),
-        }),
-      ).annotate({ identifier: "Table" });
     case 30:
-      return S.Array(__S(1789, __c55, 29));
+      return S.Array(__S(1917, __c59, 29));
     case 31:
       return S.suspend(() =>
         S.Struct({
-          carrierRates: S.optional(__S(1778, __c55, 18)),
+          subtables: S.optional(__S(1916, __c59, 28)),
+          singleValue: S.optional(__S(1911, __c59, 23)),
+          carrierRates: S.optional(__S(1918, __c59, 30)),
           name: S.optional(S.String),
-          subtables: S.optional(__S(1790, __c55, 30)),
-          applicableShippingLabels: S.optional(__S(2496, __c78, 0)),
-          mainTable: S.optional(__S(1789, __c55, 29)),
-          singleValue: S.optional(__S(1779, __c55, 19)),
+          mainTable: S.optional(__S(1915, __c59, 27)),
+          applicableShippingLabels: S.optional(__S(2528, __c79, 0)),
         }),
       ).annotate({ identifier: "RateGroup" });
   }
 }
-function __c56(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1791, __c55, 31));
+      return S.Array(__S(1919, __c59, 31));
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          minute: S.optional(S.String),
+          hour: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LocalCutoffTime" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          storeCloseOffsetHours: S.optional(S.String),
+          noDeliveryPostCutoff: S.optional(S.Boolean),
+          localCutoffTime: S.optional(__S(1921, __c60, 1)),
+        }),
+      ).annotate({ identifier: "CutoffConfig" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           unit: S.optional(S.String),
           value: S.optional(S.String),
         }),
       ).annotate({ identifier: "Distance" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          hour: S.optional(S.String),
-          minute: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LocalCutoffTime" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          localCutoffTime: S.optional(__S(1794, __c56, 2)),
-          noDeliveryPostCutoff: S.optional(S.Boolean),
-          storeCloseOffsetHours: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CutoffConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          serviceRadius: S.optional(__S(1793, __c56, 1)),
-          storeCodes: S.optional(__S(2496, __c78, 0)),
-          cutoffConfig: S.optional(__S(1795, __c56, 3)),
+          cutoffConfig: S.optional(__S(1922, __c60, 2)),
+          serviceRadius: S.optional(__S(1923, __c60, 3)),
+          storeCodes: S.optional(__S(2528, __c79, 0)),
           storeServiceType: S.optional(S.String),
         }),
       ).annotate({ identifier: "StoreConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          currencyCode: S.optional(S.String),
-          loyaltyPrograms: S.optional(__S(1763, __c55, 3)),
-          deliveryCountries: S.optional(__S(2496, __c78, 0)),
-          deliveryTime: S.optional(__S(1773, __c55, 13)),
-          active: S.optional(S.Boolean),
-          minimumOrderValue: S.optional(__S(128, __c4, 0)),
-          minimumOrderValueTable: S.optional(__S(1776, __c55, 16)),
-          rateGroups: S.optional(__S(1792, __c56, 0)),
-          serviceName: S.optional(S.String),
           shipmentType: S.optional(S.String),
-          storeConfig: S.optional(__S(1796, __c56, 4)),
+          deliveryCountries: S.optional(__S(2528, __c79, 0)),
+          minimumOrderValue: S.optional(__S(128, __c4, 0)),
+          minimumOrderValueTable: S.optional(__S(1890, __c59, 2)),
+          active: S.optional(S.Boolean),
+          loyaltyPrograms: S.optional(__S(1894, __c59, 6)),
+          serviceName: S.optional(S.String),
+          currencyCode: S.optional(S.String),
+          deliveryTime: S.optional(__S(1904, __c59, 16)),
+          rateGroups: S.optional(__S(1920, __c60, 0)),
+          storeConfig: S.optional(__S(1924, __c60, 4)),
         }),
       ).annotate({ identifier: "Service" });
     case 6:
-      return S.Array(__S(1797, __c56, 5));
+      return S.Array(__S(1925, __c60, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          city: S.optional(S.String),
           postalCode: S.optional(S.String),
           streetAddress: S.optional(S.String),
           administrativeArea: S.optional(S.String),
+          city: S.optional(S.String),
           regionCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "Address" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          hour: S.optional(S.Number),
           minute: S.optional(S.Number),
+          hour: S.optional(S.Number),
         }),
       ).annotate({ identifier: "WarehouseCutoffTime" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          shippingAddress: S.optional(__S(1799, __c56, 7)),
-          cutoffTime: S.optional(__S(1800, __c56, 8)),
           handlingDays: S.optional(S.String),
+          shippingAddress: S.optional(__S(1927, __c60, 7)),
           name: S.optional(S.String),
-          businessDayConfig: S.optional(__S(1772, __c55, 12)),
+          businessDayConfig: S.optional(__S(1903, __c59, 15)),
+          cutoffTime: S.optional(__S(1928, __c60, 8)),
         }),
       ).annotate({ identifier: "Warehouse" });
     case 10:
-      return S.Array(__S(1801, __c56, 9));
+      return S.Array(__S(1929, __c60, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          services: S.optional(__S(1798, __c56, 6)),
-          warehouses: S.optional(__S(1802, __c56, 10)),
+          services: S.optional(__S(1926, __c60, 6)),
           etag: S.optional(S.String),
+          name: S.optional(S.String),
+          warehouses: S.optional(__S(1930, __c60, 10)),
         }),
       ).annotate({ identifier: "ShippingSettings" });
   }
 }
-function __c57(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4913,90 +5744,12 @@ function __c57(j: number): any {
       ).annotate({ identifier: "GetTermsOfServiceRequest" });
   }
 }
-function __c58(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(1803, __c56, 11),
-          S.Struct({
-            parent: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "accounts/v1/{+parent}/shippingSettings:insert",
-            baseUrl: "https://merchantapi.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "InsertAccountsShippingSettingsRequest" });
-  }
-}
-function __c59(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          gbpEmail: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LinkGbpAccountRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Extend(
-          __S(1888, __c59, 0),
-          S.Struct({
-            parent: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "accounts/v1/{+parent}/gbpAccounts:linkGbpAccount",
-            baseUrl: "https://merchantapi.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "LinkGbpAccountAccountsGbpAccountsRequest" });
-  }
-}
-function __c60(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          response: S.optional(__S(2048, __c64, 0)),
-        }),
-      ).annotate({ identifier: "LinkGbpAccountResponse" });
-  }
-}
-function __c61(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          externalAccountId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LinkLfpProviderRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Extend(
-          __S(1952, __c61, 0),
-          S.Struct({
-            name: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "accounts/v1/{+name}:linkLfpProvider",
-            baseUrl: "https://merchantapi.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "LinkLfpProviderAccountsOmnichannelSettingsLfpProvidersRequest" });
-  }
-}
 function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -5014,24 +5767,24 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          actor: S.optional(S.String),
           approvalState: S.optional(S.String),
+          actor: S.optional(S.String),
         }),
       ).annotate({ identifier: "Handshake" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          externalAccountId: S.optional(S.String),
-          name: S.optional(S.String),
-          comparisonShopping: S.optional(__S(2048, __c64, 0)),
-          handshake: S.optional(__S(2016, __c63, 0)),
-          localListingManagement: S.optional(__S(2048, __c64, 0)),
-          productsManagement: S.optional(__S(2048, __c64, 0)),
-          accountAggregation: S.optional(__S(2048, __c64, 0)),
+          providerDisplayName: S.optional(S.String),
           accountManagement: S.optional(__S(2048, __c64, 0)),
           campaignsManagement: S.optional(__S(2048, __c64, 0)),
+          localListingManagement: S.optional(__S(2048, __c64, 0)),
+          name: S.optional(S.String),
+          productsManagement: S.optional(__S(2048, __c64, 0)),
+          accountAggregation: S.optional(__S(2048, __c64, 0)),
+          handshake: S.optional(__S(2016, __c63, 0)),
+          externalAccountId: S.optional(S.String),
           mutability: S.optional(S.String),
-          providerDisplayName: S.optional(S.String),
+          comparisonShopping: S.optional(__S(2048, __c64, 0)),
           provider: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccountService" });
@@ -5047,7 +5800,90 @@ function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Extend(
+          __S(1931, __c60, 11),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "accounts/v1/{+parent}/shippingSettings:insert",
+            baseUrl: "https://merchantapi.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "InsertAccountsShippingSettingsRequest" });
+  }
+}
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({
+          gbpEmail: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LinkGbpAccountRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Extend(
+          __S(2112, __c66, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "accounts/v1/{+parent}/gbpAccounts:linkGbpAccount",
+            baseUrl: "https://merchantapi.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "LinkGbpAccountAccountsGbpAccountsRequest" });
+  }
+}
+function __c67(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          response: S.optional(__S(2048, __c64, 0)),
+        }),
+      ).annotate({ identifier: "LinkGbpAccountResponse" });
+  }
+}
+function __c68(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          externalAccountId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LinkLfpProviderRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Extend(
+          __S(2176, __c68, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "accounts/v1/{+name}:linkLfpProvider",
+            baseUrl: "https://merchantapi.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "LinkLfpProviderAccountsOmnichannelSettingsLfpProvidersRequest" });
+  }
+}
+function __c69(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -5059,29 +5895,30 @@ function __c65(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListAccountsRequest" });
+  }
+}
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(449, __c14, 1));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accounts: S.optional(__S(2112, __c66, 0)),
+          accounts: S.optional(__S(2240, __c70, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAccountsResponse" });
   }
 }
-function __c66(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(385, __c12, 1));
-  }
-}
-function __c67(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5093,34 +5930,35 @@ function __c67(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           gbpAccountId: S.optional(S.String),
-          listingCount: S.optional(S.String),
           type: S.optional(S.String),
           gbpAccountName: S.optional(S.String),
+          listingCount: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GbpAccount" });
     case 2:
-      return S.Array(__S(2145, __c67, 1));
+      return S.Array(__S(2273, __c71, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          gbpAccounts: S.optional(__S(2146, __c67, 2)),
           nextPageToken: S.optional(S.String),
+          gbpAccounts: S.optional(__S(2274, __c71, 2)),
         }),
       ).annotate({ identifier: "ListGbpAccountsResponse" });
   }
 }
-function __c68(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          languageCode: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          timeZone: S.optional(S.String.pipe(T.Query())),
+          languageCode: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          timeZone: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5132,51 +5970,52 @@ function __c68(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          regionCode: S.optional(S.String),
           severity: S.optional(S.String),
+          regionCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "Impact" });
     case 2:
-      return S.Array(__S(2177, __c68, 1));
+      return S.Array(__S(2305, __c72, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           reportingContext: S.optional(S.String),
-          impacts: S.optional(__S(2178, __c68, 2)),
+          impacts: S.optional(__S(2306, __c72, 2)),
         }),
       ).annotate({ identifier: "ImpactedDestination" });
     case 4:
-      return S.Array(__S(2179, __c68, 3));
+      return S.Array(__S(2307, __c72, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           documentationUri: S.optional(S.String),
-          severity: S.optional(S.String),
-          title: S.optional(S.String),
-          impactedDestinations: S.optional(__S(2180, __c68, 4)),
           name: S.optional(S.String),
           detail: S.optional(S.String),
+          impactedDestinations: S.optional(__S(2308, __c72, 4)),
+          title: S.optional(S.String),
+          severity: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccountIssue" });
     case 6:
-      return S.Array(__S(2181, __c68, 5));
+      return S.Array(__S(2309, __c72, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          accountIssues: S.optional(__S(2182, __c68, 6)),
           nextPageToken: S.optional(S.String),
+          accountIssues: S.optional(__S(2310, __c72, 6)),
         }),
       ).annotate({ identifier: "ListAccountIssuesResponse" });
   }
 }
-function __c69(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5191,19 +6030,20 @@ function __c69(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          omnichannelSettings: S.optional(__S(2209, __c69, 1)),
+          omnichannelSettings: S.optional(__S(2337, __c73, 1)),
         }),
       ).annotate({ identifier: "ListOmnichannelSettingsResponse" });
   }
 }
-function __c70(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5217,17 +6057,18 @@ function __c70(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          onlineReturnPolicies: S.optional(__S(2241, __c70, 1)),
           nextPageToken: S.optional(S.String),
+          onlineReturnPolicies: S.optional(__S(2369, __c74, 1)),
         }),
       ).annotate({ identifier: "ListOnlineReturnPoliciesResponse" });
   }
 }
-function __c71(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -5240,120 +6081,14 @@ function __c71(j: number): any {
         ),
       ).annotate({ identifier: "ListAccountsProgramsRequest" });
     case 1:
-      return S.Array(__S(642, __c20, 2));
+      return S.Array(__S(738, __c23, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          programs: S.optional(__S(2273, __c71, 1)),
           nextPageToken: S.optional(S.String),
+          programs: S.optional(__S(2401, __c75, 1)),
         }),
       ).annotate({ identifier: "ListProgramsResponse" });
-  }
-}
-function __c72(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "accounts/v1/{+parent}/regions",
-            baseUrl: "https://merchantapi.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ListAccountsRegionsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          regions: S.optional(__S(2560, __c80, 0)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListRegionsResponse" });
-  }
-}
-function __c73(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "accounts/v1/{+parent}/relationships",
-            baseUrl: "https://merchantapi.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ListAccountsRelationshipsRequest" });
-    case 1:
-      return S.Array(__S(960, __c30, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          accountRelationships: S.optional(__S(2337, __c73, 1)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListAccountRelationshipsResponse" });
-  }
-}
-function __c74(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "accounts/v1/{+parent}/services",
-            baseUrl: "https://merchantapi.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ListAccountsServicesRequest" });
-    case 1:
-      return S.Array(__S(2017, __c63, 1));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          accountServices: S.optional(__S(2369, __c74, 1)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListAccountServicesResponse" });
-  }
-}
-function __c75(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "accounts/v1/{+parent}/users",
-            baseUrl: "https://merchantapi.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ListAccountsUsersRequest" });
-    case 1:
-      return S.Array(__S(320, __c10, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          users: S.optional(__S(2401, __c75, 1)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListUsersResponse" });
   }
 }
 function __c76(j: number): any {
@@ -5361,24 +6096,53 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          region: S.optional(__S(2534, __c79, 6)),
-          regionId: S.optional(S.String),
-          parent: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateRegionRequest" });
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "accounts/v1/{+parent}/loyaltyPrograms",
+            baseUrl: "https://merchantapi.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListAccountsProgramsLoyaltyProgramsRequest" });
     case 1:
-      return S.Array(__S(2432, __c76, 0));
+      return S.Array(__S(308, __c9, 20));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          requests: S.optional(__S(2433, __c76, 1)),
+          nextPageToken: S.optional(S.String),
+          loyaltyPrograms: S.optional(__S(2433, __c76, 1)),
+        }),
+      ).annotate({ identifier: "ListLoyaltyProgramsResponse" });
+  }
+}
+function __c77(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          region: S.optional(__S(2566, __c80, 6)),
+          parent: S.optional(S.String),
+          regionId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRegionRequest" });
+    case 1:
+      return S.Array(__S(2464, __c77, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          requests: S.optional(__S(2465, __c77, 1)),
         }),
       ).annotate({ identifier: "BatchCreateRegionsRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(2434, __c76, 2),
+          __S(2466, __c77, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5391,38 +6155,38 @@ function __c76(j: number): any {
       ).annotate({ identifier: "BatchCreateAccountsRegionsRequest" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          regions: S.optional(__S(2560, __c80, 0)),
+          regions: S.optional(__S(2592, __c81, 0)),
         }),
       ).annotate({ identifier: "BatchCreateRegionsResponse" });
-  }
-}
-function __c78(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
   }
 }
 function __c79(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+  }
+}
+function __c80(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          begin: S.optional(S.String),
           end: S.optional(S.String),
+          begin: S.optional(S.String),
         }),
       ).annotate({ identifier: "PostalCodeRange" });
     case 1:
-      return S.Array(__S(2528, __c79, 0));
+      return S.Array(__S(2560, __c80, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          postalCodes: S.optional(__S(2529, __c79, 1)),
           regionCode: S.optional(S.String),
+          postalCodes: S.optional(__S(2561, __c80, 1)),
         }),
       ).annotate({ identifier: "PostalCodeArea" });
     case 3:
@@ -5437,44 +6201,155 @@ function __c79(j: number): any {
         S.Struct({
           regionCode: S.optional(S.String),
           radius: S.optional(S.Number),
-          latLng: S.optional(__S(2531, __c79, 3)),
+          latLng: S.optional(__S(2563, __c80, 3)),
           radiusUnits: S.optional(S.String),
         }),
       ).annotate({ identifier: "RadiusArea" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          geotargetCriteriaIds: S.optional(__S(2496, __c78, 0)),
+          geotargetCriteriaIds: S.optional(__S(2528, __c79, 0)),
         }),
       ).annotate({ identifier: "GeoTargetArea" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          postalCodeArea: S.optional(__S(2530, __c79, 2)),
-          name: S.optional(S.String),
-          radiusArea: S.optional(__S(2532, __c79, 4)),
+          displayName: S.optional(S.String),
+          postalCodeArea: S.optional(__S(2562, __c80, 2)),
           shippingEligible: S.optional(S.Boolean),
           regionalInventoryEligible: S.optional(S.Boolean),
-          displayName: S.optional(S.String),
-          geotargetArea: S.optional(__S(2533, __c79, 5)),
+          radiusArea: S.optional(__S(2564, __c80, 4)),
+          name: S.optional(S.String),
+          geotargetArea: S.optional(__S(2565, __c80, 5)),
         }),
       ).annotate({ identifier: "Region" });
-  }
-}
-function __c80(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(2534, __c79, 6));
   }
 }
 function __c81(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(2566, __c80, 6));
+  }
+}
+function __c82(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "accounts/v1/{+parent}/regions",
+            baseUrl: "https://merchantapi.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListAccountsRegionsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          regions: S.optional(__S(2592, __c81, 0)),
+        }),
+      ).annotate({ identifier: "ListRegionsResponse" });
+  }
+}
+function __c83(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "accounts/v1/{+parent}/relationships",
+            baseUrl: "https://merchantapi.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListAccountsRelationshipsRequest" });
+    case 1:
+      return S.Array(__S(1088, __c34, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          accountRelationships: S.optional(__S(2657, __c83, 1)),
+        }),
+      ).annotate({ identifier: "ListAccountRelationshipsResponse" });
+  }
+}
+function __c84(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "accounts/v1/{+parent}/services",
+            baseUrl: "https://merchantapi.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListAccountsServicesRequest" });
+    case 1:
+      return S.Array(__S(2017, __c63, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          accountServices: S.optional(__S(2689, __c84, 1)),
+        }),
+      ).annotate({ identifier: "ListAccountServicesResponse" });
+  }
+}
+function __c85(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "accounts/v1/{+parent}/users",
+            baseUrl: "https://merchantapi.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListAccountsUsersRequest" });
+    case 1:
+      return S.Array(__S(384, __c12, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          users: S.optional(__S(2721, __c85, 1)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListUsersResponse" });
+  }
+}
+function __c86(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           provider: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5483,22 +6358,16 @@ function __c81(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListSubaccountsAccountsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.String),
-          accounts: S.optional(__S(2112, __c66, 0)),
-        }),
-      ).annotate({ identifier: "ListSubAccountsResponse" });
   }
 }
-function __c82(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(385, __c12, 1),
+          __S(449, __c14, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -5512,15 +6381,16 @@ function __c82(j: number): any {
       ).annotate({ identifier: "PatchAccountsRequest" });
   }
 }
-function __c83(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
           __S(36, __c1, 4),
           S.Struct({
-            name: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5532,13 +6402,35 @@ function __c83(j: number): any {
       ).annotate({ identifier: "PatchAccountsOmnichannelSettingsRequest" });
   }
 }
-function __c84(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2534, __c79, 6),
+          __S(308, __c9, 20),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "accounts/v1/{+name}",
+            baseUrl: "https://merchantapi.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "PatchAccountsProgramsLoyaltyProgramsRequest" });
+  }
+}
+function __c90(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(2566, __c80, 6),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5552,13 +6444,14 @@ function __c84(j: number): any {
       ).annotate({ identifier: "PatchAccountsRegionsRequest" });
   }
 }
-function __c85(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(960, __c30, 0),
+          __S(1088, __c34, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -5572,15 +6465,54 @@ function __c85(j: number): any {
       ).annotate({ identifier: "PatchAccountsRelationshipsRequest" });
   }
 }
-function __c86(j: number): any {
+function __c92(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(2976, __c93, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          requests: S.optional(__S(2944, __c92, 0)),
+        }),
+      ).annotate({ identifier: "BatchDeleteRegionsRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Extend(
+          __S(2945, __c92, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "accounts/v1/{+parent}/regions:batchDelete",
+            baseUrl: "https://merchantapi.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "BatchDeleteAccountsRegionsRequest" });
+  }
+}
+function __c93(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeleteRegionRequest" });
+  }
+}
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(320, __c10, 0),
+          __S(384, __c12, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5592,20 +6524,21 @@ function __c86(j: number): any {
       ).annotate({ identifier: "PatchAccountsUsersRequest" });
   }
 }
-function __c87(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accountService: S.optional(__S(2017, __c63, 1)),
           provider: S.optional(S.String),
+          accountService: S.optional(__S(2017, __c63, 1)),
         }),
       ).annotate({ identifier: "ProposeAccountServiceRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(2784, __c87, 0),
+          __S(3040, __c95, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5618,7 +6551,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "ProposeAccountsServicesRequest" });
   }
 }
-function __c88(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5629,8 +6562,9 @@ function __c88(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(2816, __c88, 0),
+          __S(3072, __c96, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5643,11 +6577,12 @@ function __c88(j: number): any {
       ).annotate({ identifier: "RegisterGcpAccountsDeveloperRegistrationRequest" });
   }
 }
-function __c89(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -5660,11 +6595,12 @@ function __c89(j: number): any {
       ).annotate({ identifier: "RejectAccountsServicesRequest" });
   }
 }
-function __c90(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -5683,48 +6619,12 @@ function __c90(j: number): any {
       ).annotate({ identifier: "RequestInventoryVerificationResponse" });
   }
 }
-function __c91(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(2944, __c92, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          requests: S.optional(__S(2912, __c91, 0)),
-        }),
-      ).annotate({ identifier: "BatchDeleteRegionsRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Extend(
-          __S(2913, __c91, 1),
-          S.Struct({
-            parent: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "accounts/v1/{+parent}/regions:batchDelete",
-            baseUrl: "https://merchantapi.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "BatchDeleteAccountsRegionsRequest" });
-  }
-}
-function __c92(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeleteRegionRequest" });
-  }
-}
-function __c93(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -5737,11 +6637,12 @@ function __c93(j: number): any {
       ).annotate({ identifier: "UnclaimAccountsHomepageRequest" });
   }
 }
-function __c94(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -5754,15 +6655,16 @@ function __c94(j: number): any {
       ).annotate({ identifier: "UnregisterGcpAccountsDeveloperRegistrationRequest" });
   }
 }
-function __c95(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1120, __c35, 0),
+          __S(1248, __c39, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5774,15 +6676,16 @@ function __c95(j: number): any {
       ).annotate({ identifier: "UpdateAutofeedSettingsAccountsAutofeedSettingsRequest" });
   }
 }
-function __c96(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1189, __c37, 5),
+          __S(1317, __c41, 5),
           S.Struct({
-            name: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5794,15 +6697,16 @@ function __c96(j: number): any {
       ).annotate({ identifier: "UpdateAutomaticImprovementsAccountsAutomaticImprovementsRequest" });
   }
 }
-function __c97(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1249, __c39, 1),
+          __S(1473, __c46, 1),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5814,13 +6718,49 @@ function __c97(j: number): any {
       ).annotate({ identifier: "UpdateBusinessIdentityAccountsBusinessIdentityRequest" });
   }
 }
-function __c98(j: number): any {
+function __c104(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          updateMask: S.optional(S.String),
+          region: S.optional(__S(2566, __c80, 6)),
+        }),
+      ).annotate({ identifier: "UpdateRegionRequest" });
+    case 1:
+      return S.Array(__S(3328, __c104, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          requests: S.optional(__S(3329, __c104, 1)),
+        }),
+      ).annotate({ identifier: "BatchUpdateRegionsRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Extend(
+          __S(3330, __c104, 2),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "accounts/v1/{+parent}/regions:batchUpdate",
+            baseUrl: "https://merchantapi.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "BatchUpdateAccountsRegionsRequest" });
+  }
+}
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1316, __c41, 4),
+          __S(1540, __c48, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5834,13 +6774,14 @@ function __c98(j: number): any {
       ).annotate({ identifier: "UpdateBusinessInfoAccountsBusinessInfoRequest" });
   }
 }
-function __c99(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
           __S(225, __c7, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5854,13 +6795,14 @@ function __c99(j: number): any {
       ).annotate({ identifier: "UpdateCheckoutSettingsAccountsProgramsCheckoutSettingsRequest" });
   }
 }
-function __c100(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1568, __c49, 0),
+          __S(1696, __c53, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -5874,13 +6816,14 @@ function __c100(j: number): any {
       ).annotate({ identifier: "UpdateEmailPreferencesAccountsEmailPreferencesRequest" });
   }
 }
-function __c101(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3360, __c105, 0),
+          __S(3552, __c111, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5894,11 +6837,12 @@ function __c101(j: number): any {
       ).annotate({ identifier: "UpdateHomepageAccountsHomepageRequest" });
   }
 }
-function __c102(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           account: S.String.pipe(T.Label()),
           body: S.optional(__S(2048, __c64, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -5911,41 +6855,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "VerifySelfAccountsUsersMeRequest" });
   }
 }
-function __c103(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          updateMask: S.optional(S.String),
-          region: S.optional(__S(2534, __c79, 6)),
-        }),
-      ).annotate({ identifier: "UpdateRegionRequest" });
-    case 1:
-      return S.Array(__S(3296, __c103, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          requests: S.optional(__S(3297, __c103, 1)),
-        }),
-      ).annotate({ identifier: "BatchUpdateRegionsRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.Extend(
-          __S(3298, __c103, 2),
-          S.Struct({
-            parent: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "accounts/v1/{+parent}/regions:batchUpdate",
-            baseUrl: "https://merchantapi.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "BatchUpdateAccountsRegionsRequest" });
-  }
-}
-function __c104(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5956,8 +6866,9 @@ function __c104(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3328, __c104, 0),
+          __S(3520, __c110, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5970,14 +6881,14 @@ function __c104(j: number): any {
       ).annotate({ identifier: "ClaimAccountsHomepageRequest" });
   }
 }
-function __c105(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          uri: S.optional(S.String),
           claimed: S.optional(S.Boolean),
+          uri: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Homepage" });
   }

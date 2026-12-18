@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -71,7 +77,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -87,7 +96,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface GetAppInstallationRequest {
@@ -114,6 +126,10 @@ export interface AppSummary {
   /** App display name. */
   name: string;
 }
+export type AppInstallationAppScriptAllowedAppIdsList = Array<string>;
+export interface AppInstallationAppScript {
+  allowed_app_ids: AppInstallationAppScriptAllowedAppIdsList;
+}
 /** String keys and values your app stores about this installation, such as a sync cursor or the ID of the linked account in another system. Empty until your app sets a key, and kept if the account removes the app and installs it again. At most 50 keys; keys are at most 100 characters and values at most 500. Only the app can change it. Only the app and its developer see it; for the account the app is installed on it is always `null`. */
 export type AppInstallationMetadataMap = { [key: string]: string | undefined };
 export interface AppInstallation {
@@ -121,6 +137,8 @@ export interface AppInstallation {
   account: AccountSummary;
   /** App that is installed. */
   app: AppSummary;
+  /** The account's website apps this app's script is allowed to load on. `null` when the app adds no script. */
+  app_script: AppInstallationAppScript | null;
   /** When the app was first installed on the account, as an ISO 8601 timestamp. Installing the app again later keeps the original time. */
   created_at: string;
   /** Your app's own identifier for this installation, such as the ID of the linked account in another system, or `null` when none is set. At most 255 characters and unique across your app's installations, so you can find an installation with `GET /app_installations?external_id=`; setting one another installation already has returns a `409`. Only the app and its developer see it; for the account the app is installed on it is always `null`. */
@@ -189,11 +207,20 @@ export interface ListAppInstallationsResponse {
   data: ListAppInstallationsResponseDataList;
   page_info: ListAppInstallationsResponsePageInfo;
 }
+/** The account's website apps the app's script is allowed to load on, prefixed `app_`. These are website apps, not the installed app. Empty when none. */
+export type UpdateAppInstallationRequestAppScriptAllowedAppIdsList = Array<string>;
+/** The account's choice of website apps the app's script is allowed to load on. Only a signed-in team member of the account can change it, not the app. */
+export interface UpdateAppInstallationRequestAppScript {
+  /** The account's website apps the app's script is allowed to load on, prefixed `app_`. These are website apps, not the installed app. Empty when none. */
+  allowed_app_ids: UpdateAppInstallationRequestAppScriptAllowedAppIdsList;
+}
 /** Metadata keys to set, as string values. A key set to `null` is removed and keys you leave out don't change; an empty object clears every key. At most 50 keys; keys are at most 100 characters and values at most 500. */
 export type UpdateAppInstallationRequestMetadataMap = { [key: string]: string | null | undefined };
 export interface UpdateAppInstallationRequest {
   /** App installation ID, prefixed `aag_`. */
   id: string;
+  /** The account's choice of website apps the app's script is allowed to load on. Only a signed-in team member of the account can change it, not the app. */
+  app_script?: UpdateAppInstallationRequestAppScript | undefined;
   /** Your app's own identifier for this installation, such as the ID of the linked account in another system, or `null` when none is set. At most 255 characters and unique across your app's installations, so you can find an installation with `GET /app_installations?external_id=`; setting one another installation already has returns a `409`. Only the app and its developer see it; for the account the app is installed on it is always `null`. */
   external_id?: string | null | undefined;
   /** Metadata keys to set, as string values. A key set to `null` is removed and keys you leave out don't change; an empty object clears every key. At most 50 keys; keys are at most 100 characters and values at most 500. */
@@ -219,7 +246,7 @@ export const getAppInstallation: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<GetAppInstallationRequest>,
-  output: __S(20, __c2, 4) as any as S.Schema<AppInstallation>,
+  output: __S(22, __c2, 6) as any as S.Schema<AppInstallation>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -267,7 +294,7 @@ export const updateAppInstallation: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(33, __c4, 1) as any as S.Schema<UpdateAppInstallationRequest>,
-  output: __S(20, __c2, 4) as any as S.Schema<AppInstallation>,
+  output: __S(22, __c2, 6) as any as S.Schema<AppInstallation>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -330,16 +357,25 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "AppSummary" });
     case 3:
-      return S.Record(S.String, S.String);
+      return S.Array(S.String);
     case 4:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_app_ids: __S(19, __c2, 3),
+        }),
+      ).annotate({ identifier: "AppInstallationAppScript" });
+    case 5:
+      return S.Record(S.String, S.String);
+    case 6:
       return S.suspend(() =>
         S.Struct({
           account: __S(16, __c2, 0),
           app: __S(18, __c2, 2),
+          app_script: S.NullOr(__S(20, __c2, 4)),
           created_at: S.String,
           external_id: S.NullOr(S.String),
           id: S.String,
-          metadata: S.NullOr(__S(19, __c2, 3)),
+          metadata: S.NullOr(__S(21, __c2, 5)),
           requesting_reauthorization: S.Boolean,
           updated_at: S.String,
         }),
@@ -368,7 +404,7 @@ function __c3(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/app_installations", code: 200 })),
       ).annotate({ identifier: "ListAppInstallationsRequest" });
     case 1:
-      return S.Array(__S(20, __c2, 4));
+      return S.Array(__S(22, __c2, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -397,6 +433,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          app_script: S.optional(__S(20, __c2, 4)),
           external_id: S.optional(S.NullOr(S.String)),
           metadata: S.optional(__S(32, __c4, 0)),
         }).pipe(T.Http({ method: "PATCH", uri: "/app_installations/{id}", code: 200 })),

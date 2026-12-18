@@ -35,7 +35,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -46,7 +52,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AlertRouteMatcher {
   /** Name of an alert label, such as team. */
@@ -140,7 +152,7 @@ export interface AlertReceiver {
   /** ID of the incident.io HTTP alert source the events go to. */
   incident_io_alert_source_config_id?: string | undefined;
   /** incident.io alert source secret reduced to its last four characters. */
-  incident_io_secret?: string | Redacted.Redacted<string> | undefined;
+  incident_io_secret?: Redacted.Redacted<string> | undefined;
 }
 export interface AlertRouteMatch {
   /** A route these labels match. */

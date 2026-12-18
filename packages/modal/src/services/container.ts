@@ -32,12 +32,13 @@ export type FileDescriptor =
   | "FILE_DESCRIPTOR_UNSPECIFIED"
   | "FILE_DESCRIPTOR_STDOUT"
   | "FILE_DESCRIPTOR_STDERR"
-  | "FILE_DESCRIPTOR_INFO";
+  | "FILE_DESCRIPTOR_INFO"
+  | (string & {});
 export interface ContainerExecGetOutputRequest {
   execId?: string | undefined;
   timeout?: number | undefined;
   lastBatchIndex?: string | undefined;
-  fileDescriptor?: FileDescriptor | (string & {}) | undefined;
+  fileDescriptor?: FileDescriptor | undefined;
   /** Old clients (up to 0.65.39) expect string output. Newer clients stream raw bytes */
   getRawBytes?: boolean | undefined;
 }
@@ -109,19 +110,20 @@ export type TaskState =
   | "TASK_STATE_IDLE"
   | "TASK_STATE_PREEMPTIBLE"
   | "TASK_STATE_PREEMPTED"
-  | "TASK_STATE_LOADING_CHECKPOINT_IMAGE";
-export type ProgressType = "IMAGE_SNAPSHOT_UPLOAD" | "FUNCTION_QUEUED";
+  | "TASK_STATE_LOADING_CHECKPOINT_IMAGE"
+  | (string & {});
+export type ProgressType = "IMAGE_SNAPSHOT_UPLOAD" | "FUNCTION_QUEUED" | (string & {});
 export interface TaskProgress {
   len?: string | undefined;
   pos?: string | undefined;
-  progressType?: ProgressType | (string & {}) | undefined;
+  progressType?: ProgressType | undefined;
   description?: string | undefined;
 }
 export interface TaskLogs {
   data?: string | undefined;
-  taskState?: TaskState | (string & {}) | undefined;
+  taskState?: TaskState | undefined;
   timestamp?: number | undefined;
-  fileDescriptor?: FileDescriptor | (string & {}) | undefined;
+  fileDescriptor?: FileDescriptor | undefined;
   taskProgress?: TaskProgress | undefined;
   functionCallId?: string | undefined;
   inputId?: string | undefined;
@@ -140,7 +142,11 @@ export interface ContainerReloadVolumesRequest {
 export interface ContainerReloadVolumesResponse {}
 export interface ContainerServerLifecycleReadyRequest {}
 export interface ContainerServerLifecycleReadyResponse {}
-export type PTYInfoPTYType = "PTY_TYPE_UNSPECIFIED" | "PTY_TYPE_FUNCTION" | "PTY_TYPE_SHELL";
+export type PTYInfoPTYType =
+  | "PTY_TYPE_UNSPECIFIED"
+  | "PTY_TYPE_FUNCTION"
+  | "PTY_TYPE_SHELL"
+  | (string & {});
 export interface PTYInfo {
   /** Soon deprecated */
   enabled?: boolean | undefined;
@@ -149,14 +155,15 @@ export interface PTYInfo {
   envTerm?: string | undefined;
   envColorterm?: string | undefined;
   envTermProgram?: string | undefined;
-  ptyType?: PTYInfoPTYType | (string & {}) | undefined;
+  ptyType?: PTYInfoPTYType | undefined;
   noTerminateOnIdleStdin?: boolean | undefined;
 }
 export type ExecOutputOption =
   | "EXEC_OUTPUT_OPTION_UNSPECIFIED"
   | "EXEC_OUTPUT_OPTION_DEVNULL"
   | "EXEC_OUTPUT_OPTION_PIPE"
-  | "EXEC_OUTPUT_OPTION_STDOUT";
+  | "EXEC_OUTPUT_OPTION_STDOUT"
+  | (string & {});
 export interface ExecContainerRequest {
   taskId?: string | undefined;
   command?: StringList | undefined;
@@ -166,8 +173,8 @@ export interface ExecContainerRequest {
   terminateContainerOnExit?: boolean | undefined;
   /** For internal debugging use only. */
   runtimeDebug?: boolean | undefined;
-  stdoutOutput?: ExecOutputOption | (string & {}) | undefined;
-  stderrOutput?: ExecOutputOption | (string & {}) | undefined;
+  stdoutOutput?: ExecOutputOption | undefined;
+  stderrOutput?: ExecOutputOption | undefined;
   timeoutSecs?: number | undefined;
   workdir?: string | undefined;
   secretIds?: StringList | undefined;
@@ -193,11 +200,11 @@ export interface ContainerFileFlushRequest {
   fileDescriptor?: string | undefined;
 }
 export type ContainerFileReadLineRequest = ContainerFileFlushRequest;
-export type SeekWhence = "SEEK_SET" | "SEEK_CUR" | "SEEK_END";
+export type SeekWhence = "SEEK_SET" | "SEEK_CUR" | "SEEK_END" | (string & {});
 export interface ContainerFileSeekRequest {
   fileDescriptor?: string | undefined;
   offset?: number | undefined;
-  whence?: SeekWhence | (string & {}) | undefined;
+  whence?: SeekWhence | undefined;
 }
 export interface ContainerFileDeleteBytesRequest {
   fileDescriptor?: string | undefined;

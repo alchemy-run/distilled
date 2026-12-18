@@ -490,7 +490,7 @@ export interface ResourceHydrationAccount {
   /** The max child resource consistency job limit. */
   maxChildResourceConsistencyJobLimit?: number | undefined;
   /** The encrypted key. */
-  encryptedKey?: string | Redacted.Redacted<string> | undefined;
+  encryptedKey?: Redacted.Redacted<string> | undefined;
   /** The account name. */
   accountName?: string | undefined;
   /** The subscription id. */

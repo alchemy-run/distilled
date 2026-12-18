@@ -1110,7 +1110,7 @@ export interface RegisterPushRequest {
   /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */
   atprotoProxy?: string | undefined;
   serviceDid: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   platform: string;
   appId: string;
   /** Set to true when the actor is age restricted */
@@ -1121,7 +1121,7 @@ export interface UnregisterPushRequest {
   /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */
   atprotoProxy?: string | undefined;
   serviceDid: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   platform: string;
   appId: string;
 }

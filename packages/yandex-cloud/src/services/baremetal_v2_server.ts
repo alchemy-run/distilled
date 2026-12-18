@@ -45,7 +45,8 @@ export type ServerState =
   | "QUARANTINED"
   | "RUNNING"
   | "ASSEMBLING"
-  | "MAINTENANCE";
+  | "MAINTENANCE"
+  | (string & {});
 export interface LockboxSecret {
   /** The unique identifier for the lockbox secret that contains the user password. */
   secretId?: string | undefined;
@@ -60,10 +61,11 @@ export type StoragePartitionType =
   | "EXT4"
   | "SWAP"
   | "EXT3"
-  | "XFS";
+  | "XFS"
+  | (string & {});
 export interface StoragePartition {
   /** Partition type. */
-  type?: StoragePartitionType | (string & {}) | undefined;
+  type?: StoragePartitionType | undefined;
   /** Size of the storage partition. */
   sizeBytes?: string | undefined;
   /** Storage mount point. */
@@ -71,23 +73,23 @@ export interface StoragePartition {
 }
 export type StoragePartitionList = Array<StoragePartition>;
 /** Disk drive type. */
-export type DiskDriveType = "DISK_DRIVE_TYPE_UNSPECIFIED" | "HDD" | "SSD" | "NVME";
+export type DiskDriveType = "DISK_DRIVE_TYPE_UNSPECIFIED" | "HDD" | "SSD" | "NVME" | (string & {});
 /** Disk. */
 export interface Disk {
   /** ID of the disk. */
   id?: string | undefined;
   /** Type of the disk drive. */
-  type?: DiskDriveType | (string & {}) | undefined;
+  type?: DiskDriveType | undefined;
   /** Size of the disk. */
   sizeBytes?: string | undefined;
 }
 /** RaidType represents different RAID configurations. */
-export type RaidType = "RAID_TYPE_UNSPECIFIED" | "RAID0" | "RAID1" | "RAID10";
+export type RaidType = "RAID_TYPE_UNSPECIFIED" | "RAID0" | "RAID1" | "RAID10" | (string & {});
 export type DiskList = Array<Disk>;
 /** RAID storage. */
 export interface Raid {
   /** RAID type. */
-  type?: RaidType | (string & {}) | undefined;
+  type?: RaidType | undefined;
   /** Array of disks in the RAID configuration. */
   disks?: DiskList | undefined;
 }
@@ -111,9 +113,9 @@ export interface OsSettings {
   /** ID of the user SSH key to use for the server. Input only field. To get the user SSH key ID, use a [yandex.cloud.organizationmanager.v1.UserSshKeyService.List] request. */
   userSshId?: string | undefined;
   /** Raw password. Input only field. */
-  passwordPlainText?: string | Redacted.Redacted<string> | undefined;
+  passwordPlainText?: Redacted.Redacted<string> | undefined;
   /** Reference to the Lockbox secret used to obtain the password. Input only field. */
-  passwordLockboxSecret?: string | Redacted.Redacted<string> | undefined;
+  passwordLockboxSecret?: LockboxSecret | undefined;
   /** List of storages. If not specified, the default value based on the selected configuration will be used as the field value. */
   storages?: StorageList | undefined;
 }
@@ -136,7 +138,11 @@ export interface PrivateNetworkInterface {
   /** Array of VLAN subinterfaces. Additional tagged subnets for the interface. */
   vlanSubinterfaces?: VLANSubinterfaceList | undefined;
 }
-export type InternetTrafficPlan = "INTERNET_TRAFFIC_PLAN_UNSPECIFIED" | "PLAN_10TB" | "PLAN_100TB";
+export type InternetTrafficPlan =
+  | "INTERNET_TRAFFIC_PLAN_UNSPECIFIED"
+  | "PLAN_10TB"
+  | "PLAN_100TB"
+  | (string & {});
 /** Configuration for using existing native subnet. */
 export interface PublicNetworkInterfaceNativeSubnet {
   /** ID of the existing public subnet. */
@@ -146,11 +152,12 @@ export interface PublicNetworkInterfaceNativeSubnet {
 export type PublicNetworkInterfaceNewNativeSubnetAddressingType =
   | "ADDRESSING_TYPE_UNSPECIFIED"
   | "DHCP"
-  | "STATIC";
+  | "STATIC"
+  | (string & {});
 /** Configuration for creating new native subnet. */
 export interface PublicNetworkInterfaceNewNativeSubnet {
   /** Addressing type (DHCP | Static). */
-  addressingType?: PublicNetworkInterfaceNewNativeSubnetAddressingType | (string & {}) | undefined;
+  addressingType?: PublicNetworkInterfaceNewNativeSubnetAddressingType | undefined;
 }
 export interface PublicNetworkInterface {
   /** IPv4 address that is assigned to the server for this network interface. */
@@ -160,7 +167,7 @@ export interface PublicNetworkInterface {
   /** Limit of MAC addresses in the native subnet. */
   macLimit?: string | undefined;
   /** Internet traffic plan. Defines how much data can be transfered with server interface. */
-  internetTrafficPlan?: InternetTrafficPlan | (string & {}) | undefined;
+  internetTrafficPlan?: InternetTrafficPlan | undefined;
   /** Use existing native subnet. */
   nativeSubnet?: PublicNetworkInterfaceNativeSubnet | undefined;
   /** Create new native subnet. */
@@ -183,7 +190,8 @@ export type NetworkInterfaceList = Array<NetworkInterface>;
 export type ServerProlongationState =
   | "PROLONGATION_STATE_UNSPECIFIED"
   | "AUTO_RENEW"
-  | "NON_RENEWAL";
+  | "NON_RENEWAL"
+  | (string & {});
 /** CPU configuration. */
 export interface UserCPU {
   /** ID of the CPU from configurator. */
@@ -203,7 +211,7 @@ export interface UserCPU {
 }
 export interface DiskDriveConfiguration {
   /** Type of the disk drive. */
-  type?: DiskDriveType | (string & {}) | undefined;
+  type?: DiskDriveType | undefined;
   /** Number of disk drives. */
   count?: string | undefined;
   /** Size of a single disk drive. */
@@ -220,10 +228,10 @@ export interface UserRAM {
 export type ConfigurationNetworkInterfaceInterfaceMode =
   | "INTERFACE_MODE_UNSPECIFIED"
   | "PRIVATE"
-  | "PUBLIC";
-export type ConfigurationNetworkInterfaceInterfaceModeList = Array<
-  ConfigurationNetworkInterfaceInterfaceMode | (string & {})
->;
+  | "PUBLIC"
+  | (string & {});
+export type ConfigurationNetworkInterfaceInterfaceModeList =
+  Array<ConfigurationNetworkInterfaceInterfaceMode>;
 /** MC-LAG aggregation options for the network interface. */
 export interface ConfigurationNetworkInterfaceMCLagAggregationOptions {
   /** Number of interfaces in the MC-LAG aggregation. */
@@ -243,18 +251,20 @@ export interface ConfigurationNetworkInterface {
   /** MC-LAG configuration options for aggregated interfaces */
   mcLagOptions?: ConfigurationNetworkInterfaceMCLagAggregationOptions | undefined;
   /** Primary mode of the network interface. */
-  mainMode?: ConfigurationNetworkInterfaceInterfaceMode | (string & {}) | undefined;
+  mainMode?: ConfigurationNetworkInterfaceInterfaceMode | undefined;
 }
 export type ConfigurationNetworkInterfaceList = Array<ConfigurationNetworkInterface>;
 export type MountingAvailability =
   | "MOUNTING_AVAILABILITY_UNSPECIFIED"
   | "AVAILABLE"
-  | "UNAVAILABLE";
+  | "UNAVAILABLE"
+  | (string & {});
 /** Type of servers represented by a configuration. */
 export type ServerType =
   | "SERVER_TYPE_UNSPECIFIED"
   | "SERVER_TYPE_BAREMETAL"
-  | "SERVER_TYPE_MAC_MINI";
+  | "SERVER_TYPE_MAC_MINI"
+  | (string & {});
 /** Device orders are identified by device_id and server_type. Physical characteristics may be absent; separate component selections must not accompany device_id. */
 export interface UserConfiguration {
   /** ID of the configuration. */
@@ -270,11 +280,11 @@ export interface UserConfiguration {
   /** Network interfaces of the custom configuration. */
   networkInterfaces?: ConfigurationNetworkInterfaceList | undefined;
   /** Availability of boot image mounting for this configuration. */
-  mountingAvailability?: MountingAvailability | (string & {}) | undefined;
+  mountingAvailability?: MountingAvailability | undefined;
   /** Selects one device instead of CPU, RAM, disks, NIC, PSU and GPU components. */
   deviceId?: string | undefined;
   /** Type of server determined by the selected configuration. Ignored on input. */
-  serverType?: ServerType | (string & {}) | undefined;
+  serverType?: ServerType | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
 /** A Server resource. */
@@ -292,7 +302,7 @@ export interface Server {
   /** ID of the hardware pool that the server belongs to. */
   hardwarePoolId?: string | undefined;
   /** State of the server. */
-  state?: ServerState | (string & {}) | undefined;
+  state?: ServerState | undefined;
   /** Operating system specific settings of the server. Optional, will be empty if the server is provisioned without an operating system. */
   osSettings?: OsSettings | undefined;
   /** Timestamp indicating the start date and time of the server's rental period. Optional, may be unset initially and should be set when the rental actually starts. */
@@ -306,7 +316,7 @@ export interface Server {
   /** Array of network interfaces that are attached to the instance. */
   networkInterfaces?: NetworkInterfaceList | undefined;
   /** Prolongation state of the server's rent. */
-  prolongationState?: ServerProlongationState | (string & {}) | undefined;
+  prolongationState?: ServerProlongationState | undefined;
   /** Array of disks that are attached to the server. */
   disks?: DiskList | undefined;
   /** Custom configuration. */
@@ -620,7 +630,7 @@ export interface PowerOnServerResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type RebootMode = "REBOOT_MODE_UNSPECIFIED" | "NETWORK" | "CDROM" | "BIOS";
+export type RebootMode = "REBOOT_MODE_UNSPECIFIED" | "NETWORK" | "CDROM" | "BIOS" | (string & {});
 export interface RebootServerRequest {
   /** ID of the parent cloud. To get the cloud ID, use a [yandex.cloud.resourcemanager.v1.CloudService.List] request. */
   cloudId: string;
@@ -629,7 +639,7 @@ export interface RebootServerRequest {
   /** ID of the server to reboot. To get the server ID, use a [ServerService.List] request. */
   serverId: string;
   /** Boot mode to use after reboot. */
-  rebootMode?: RebootMode | (string & {}) | undefined;
+  rebootMode?: RebootMode | undefined;
 }
 export interface RebootServerResponse {
   /** ID of the operation. */
@@ -761,10 +771,14 @@ export interface SkipQuarantineServerResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }

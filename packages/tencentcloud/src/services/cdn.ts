@@ -61,7 +61,7 @@ export interface ServerCert {
   CertId?: string | null | undefined;
   CertName?: string | null | undefined;
   Certificate?: string | null | undefined;
-  PrivateKey?: string | Redacted.Redacted<string> | null | undefined;
+  PrivateKey?: Redacted.Redacted<string> | null | undefined;
   ExpireTime?: string | null | undefined;
   DeployTime?: string | null | undefined;
   Message?: string | null | undefined;
@@ -352,37 +352,37 @@ export interface Https {
   TlsVersion?: StringList | null | undefined;
 }
 export interface AuthenticationTypeA {
-  SecretKey: string | Redacted.Redacted<string> | null;
+  SecretKey: Redacted.Redacted<string> | null;
   SignParam: string;
   ExpireTime: number;
   FileExtensions: StringList;
   FilterType: string;
-  BackupSecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  BackupSecretKey?: Redacted.Redacted<string> | null | undefined;
 }
 export interface AuthenticationTypeB {
-  SecretKey: string | Redacted.Redacted<string> | null;
+  SecretKey: Redacted.Redacted<string> | null;
   ExpireTime: number;
   FileExtensions: StringList;
   FilterType: string;
-  BackupSecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  BackupSecretKey?: Redacted.Redacted<string> | null | undefined;
 }
 export interface AuthenticationTypeC {
-  SecretKey: string | Redacted.Redacted<string> | null;
+  SecretKey: Redacted.Redacted<string> | null;
   ExpireTime: number;
   FileExtensions: StringList;
   FilterType: string;
   TimeFormat?: string | null | undefined;
-  BackupSecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  BackupSecretKey?: Redacted.Redacted<string> | null | undefined;
 }
 export interface AuthenticationTypeD {
-  SecretKey: string | Redacted.Redacted<string> | null;
+  SecretKey: Redacted.Redacted<string> | null;
   ExpireTime: number;
   FileExtensions: StringList;
   FilterType: string;
   SignParam: string;
   TimeParam: string;
   TimeFormat: string;
-  BackupSecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  BackupSecretKey?: Redacted.Redacted<string> | null | undefined;
 }
 export interface Authentication {
   Switch: string;
@@ -431,7 +431,7 @@ export type Ipv6 = SchemeKey;
 export interface AwsPrivateAccess {
   Switch: string;
   AccessKey?: string | null | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  SecretKey?: Redacted.Redacted<string> | null | undefined;
   Region?: string | null | undefined;
   Bucket?: string | null | undefined;
 }
@@ -439,13 +439,13 @@ export type OssPrivateAccess = AwsPrivateAccess;
 export interface HwPrivateAccess {
   Switch: string;
   AccessKey?: string | null | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  SecretKey?: Redacted.Redacted<string> | null | undefined;
   Bucket?: string | null | undefined;
 }
 export interface QnPrivateAccess {
   Switch: string;
   AccessKey?: string | null | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
 }
 export interface MainlandConfig {
   Authentication?: Authentication | null | undefined;
@@ -897,7 +897,7 @@ export interface UrlRedirect {
   PathRules?: UrlRedirectRuleList | null | undefined;
 }
 export interface AdvancedAuthenticationTypeA {
-  SecretKey: string | Redacted.Redacted<string>;
+  SecretKey: Redacted.Redacted<string>;
   SignParam: string;
   TimeParam: string;
   ExpireTime: number;
@@ -923,18 +923,18 @@ export interface AdvancedAuthenticationTypeB {
 }
 export interface AdvancedAuthenticationTypeC {
   AccessKey: string;
-  SecretKey: string | Redacted.Redacted<string>;
+  SecretKey: Redacted.Redacted<string>;
 }
 export interface AdvancedAuthenticationTypeD {
-  SecretKey: string | Redacted.Redacted<string>;
-  BackupSecretKey: string | Redacted.Redacted<string>;
+  SecretKey: Redacted.Redacted<string>;
+  BackupSecretKey: Redacted.Redacted<string>;
   SignParam: string;
   TimeParam: string;
   ExpireTime: number;
   TimeFormat: string;
 }
 export interface AdvancedAuthenticationTypeE {
-  SecretKey: string | Redacted.Redacted<string> | null;
+  SecretKey: Redacted.Redacted<string> | null;
   SignParam: string | null;
   AclSignParam: string | null;
   StartTimeParam: string | null;
@@ -945,8 +945,8 @@ export interface AdvancedAuthenticationTypeF {
   SignParam: string | null;
   TimeParam: string | null;
   TransactionParam: string | null;
-  SecretKey: string | Redacted.Redacted<string> | null;
-  BackupSecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  SecretKey: Redacted.Redacted<string> | null;
+  BackupSecretKey?: Redacted.Redacted<string> | null | undefined;
 }
 export interface AdvancedAuthentication {
   Switch: string;
@@ -958,7 +958,7 @@ export interface AdvancedAuthentication {
   TypeF?: AdvancedAuthenticationTypeF | null | undefined;
 }
 export interface OriginAuthenticationTypeA {
-  SecretKey: string | Redacted.Redacted<string> | null;
+  SecretKey: Redacted.Redacted<string> | null;
 }
 export interface OriginAuthentication {
   Switch: string | null;

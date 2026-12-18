@@ -36,7 +36,8 @@ export type PrivateCloudConnectionState =
   | "READY"
   | "ERROR"
   | "DELETING"
-  | "UPDATING";
+  | "UPDATING"
+  | (string & {});
 /** A Private cloud connection resource. */
 export interface PrivateCloudConnection {
   /** ID of the private cloud connection. */
@@ -50,7 +51,7 @@ export interface PrivateCloudConnection {
   /** ID of Cloud Router Routing Instance. */
   routingInstanceId?: string | undefined;
   /** State of the private cloud connection. */
-  state?: PrivateCloudConnectionState | (string & {}) | undefined;
+  state?: PrivateCloudConnectionState | undefined;
   /** Name of the private cloud connection. */
   name?: string | undefined;
   /** Creation timestamp. */

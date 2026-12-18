@@ -1,0 +1,13 @@
+{
+  "description": "Align page_shield#CookiesList with distilled cloudflare/page-shield listCookies",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.client_side_security#ListCookies/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

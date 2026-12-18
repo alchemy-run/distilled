@@ -165,7 +165,7 @@ export interface CollectorOutputInstance {
   Type: string;
   InstanceId: string;
   ESUserName?: string | undefined;
-  ESUserPasswd?: string | Redacted.Redacted<string> | undefined;
+  ESUserPasswd?: Redacted.Redacted<string> | undefined;
   EnableMonitoring?: number | undefined;
   EnableDashboard?: number | undefined;
   KafkaEndpoint?: string | undefined;
@@ -175,7 +175,7 @@ export interface CollectorOutputInstance {
   SesTopicName?: string | undefined;
   SesTopicAddress?: string | undefined;
   SesTopicUserName?: string | undefined;
-  SesTopicPasswd?: string | Redacted.Redacted<string> | undefined;
+  SesTopicPasswd?: Redacted.Redacted<string> | undefined;
   LogstashListenPort?: number | undefined;
   SesSpaceId?: string | undefined;
 }
@@ -258,7 +258,7 @@ export interface CreateIndexRequest {
   IndexName: string;
   IndexMetaJson: string;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -293,7 +293,7 @@ export interface CreateInstanceRequest {
   EsVersion: string;
   VpcId: string;
   SubnetId: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   InstanceName?: string | undefined;
   NodeNum?: number | undefined;
   ChargeType?: string | undefined;
@@ -405,7 +405,7 @@ export interface CreateServerlessInstanceRequest {
   IndexMetaJson?: string | undefined;
   SpaceId?: string | undefined;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   ServerlessDi?: ServerlessDi | undefined;
   AutoGetIp?: number | undefined;
   TagList?: TagInfoList | undefined;
@@ -466,7 +466,7 @@ export interface DeleteIndexRequest {
   IndexType: string;
   IndexName: string;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   BackingIndexName?: string | undefined;
   IndexPhrase?: string | undefined;
   IndexNames?: StringList | undefined;
@@ -819,7 +819,7 @@ export interface DescribeIndexListRequest {
   InstanceId?: string | undefined;
   IndexName?: string | undefined;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Offset?: number | undefined;
   Limit?: number | undefined;
   OrderBy?: string | undefined;
@@ -903,7 +903,7 @@ export interface DescribeIndexMetaRequest {
   IndexType: string;
   IndexName: string;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -986,6 +986,21 @@ export interface TaskDetail {
   ProcessInfo?: ProcessDetail | null | undefined;
 }
 export type TaskDetailList = Array<TaskDetail>;
+export interface GrayNodeState {
+  NodeId?: string | undefined;
+  Status?: string | undefined;
+}
+export type GrayNodeStateList = Array<GrayNodeState>;
+export interface GrayBatch {
+  BatchIndex?: number | undefined;
+  Nodes?: GrayNodeStateList | undefined;
+}
+export type GrayBatchList = Array<GrayBatch>;
+export interface GrayUpgradeOperation {
+  Status?: string | undefined;
+  AvailableActions?: StringList | undefined;
+  Batches?: GrayBatchList | undefined;
+}
 export interface Operation {
   Id?: number | undefined;
   StartTime?: string | undefined;
@@ -998,6 +1013,7 @@ export interface Operation {
   SubAccountUin?: string | null | undefined;
   AutoScaleTag?: number | undefined;
   SuspendedReason?: string | undefined;
+  GrayUpgrade?: GrayUpgradeOperation | undefined;
 }
 export type OperationList = Array<Operation>;
 export interface DescribeInstanceOperationsResponse {
@@ -1429,7 +1445,7 @@ export interface ServerlessIndexNetworkField {
   VpcUid?: string | null | undefined;
   SubnetUid?: string | null | undefined;
   Username?: string | null | undefined;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
 }
 export interface ServerlessIndexMetaField {
   AppId?: number | null | undefined;
@@ -1583,7 +1599,7 @@ export interface DescribeServerlessSpaceUserRequest {
 }
 export interface ServerlessSpaceUser {
   Username?: string | null | undefined;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
   CreateTime?: string | null | undefined;
   Status?: number | null | undefined;
   IndicesScope?: StringList | null | undefined;
@@ -1614,7 +1630,7 @@ export interface DescribeSpaceKibanaToolsRequest {
   region?: string | undefined;
 }
 export interface DescribeSpaceKibanaToolsResponse {
-  KibanaToken?: string | Redacted.Redacted<string> | undefined;
+  KibanaToken?: Redacted.Redacted<string> | undefined;
   ExpireTime?: number | undefined;
   RequestId?: string | undefined;
 }
@@ -2085,6 +2101,8 @@ export interface RestartInstanceRequest {
   ForceRestart?: boolean | undefined;
   RestartMode?: number | undefined;
   UpgradeKernel?: boolean | undefined;
+  EnableGrayUpgrade?: boolean | undefined;
+  AcceptUnhealthyRisk?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2131,7 +2149,7 @@ export interface RestoreClusterSnapshotRequest {
   RepositoryName: string;
   SnapshotName: string;
   TargetInstanceId: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   IndexSettings?: string | undefined;
   IncludeGlobalState?: StringList | undefined;
   Indices?: string | undefined;
@@ -2226,7 +2244,7 @@ export interface UpdateIndexRequest {
   IndexName: string;
   UpdateMetaJson?: string | undefined;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   RolloverBackingIndex?: boolean | undefined;
   MountIndex?: boolean | undefined;
   IndexUuid?: string | undefined;
@@ -2254,7 +2272,7 @@ export interface UpdateInstanceRequest {
   InstanceName?: string | undefined;
   NodeNum?: number | undefined;
   EsConfig?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   EsAcl?: EsAcl | undefined;
   DiskSize?: number | undefined;
   NodeType?: string | undefined;
@@ -2310,7 +2328,7 @@ export interface UpdateInstancePublicAccessRequest {
   InstanceName?: string | undefined;
   NodeNum?: number | undefined;
   EsConfig?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   EsAcl?: EsAcl | undefined;
   DiskSize?: number | undefined;
   NodeType?: string | undefined;
@@ -2371,7 +2389,7 @@ export interface UpdateJdkResponse {
 export interface LogstashBindedES {
   ESInstanceId: string;
   ESUserName: string;
-  ESPassword: string | Redacted.Redacted<string>;
+  ESPassword: Redacted.Redacted<string>;
 }
 export interface UpdateLogstashInstanceRequest {
   InstanceId: string;
@@ -2423,13 +2441,28 @@ export interface UpdateRequestTargetNodeTypesRequest {
 export interface UpdateRequestTargetNodeTypesResponse {
   RequestId?: string | undefined;
 }
+export interface DiSinkServerless {
+  ServerlessId: string | null;
+}
+export interface UpdateServerlessDiRequest {
+  DiId: string;
+  DiSourceCvm?: DiSourceCvm | undefined;
+  DiSourceTke?: DiSourceTke | undefined;
+  DiSinkServerless?: DiSinkServerless | undefined;
+  ServerlessId?: string | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface UpdateServerlessDiResponse {
+  RequestId?: string | undefined;
+}
 export interface KibanaPublicAcl {
   WhiteIpList?: StringList | undefined;
 }
 export interface UpdateServerlessInstanceRequest {
   InstanceId: string;
   UpdateMetaJson?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   KibanaPrivateAccess?: string | undefined;
   KibanaPublicAccess?: string | undefined;
   KibanaPublicAcl?: KibanaPublicAcl | undefined;
@@ -2465,6 +2498,8 @@ export interface UpgradeInstanceRequest {
   ShardAllocationBytes?: number | undefined;
   EnableScheduleRecoverGroup?: boolean | undefined;
   EnableScheduleOperationDuration?: EnableScheduleOperationDuration | undefined;
+  EnableGrayUpgrade?: boolean | undefined;
+  AcceptUnhealthyRisk?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2645,7 +2680,7 @@ export const createServerlessInstance: API.OperationMethod<
   CreateServerlessInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1893, __c118, 5) as any as S.Schema<CreateServerlessInstanceRequest>,
+  input: __S(1889, __c118, 1) as any as S.Schema<CreateServerlessInstanceRequest>,
   output: __S(1488, __c93, 0) as any as S.Schema<CreateServerlessInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3037,7 +3072,7 @@ export const describeInstanceOperations: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(608, __c38, 0) as any as S.Schema<DescribeInstanceOperationsRequest>,
-  output: __S(632, __c39, 8) as any as S.Schema<DescribeInstanceOperationsResponse>,
+  output: __S(637, __c39, 13) as any as S.Schema<DescribeInstanceOperationsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3105,7 +3140,7 @@ export const describeLogstashInstanceOperations: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(736, __c46, 0) as any as S.Schema<DescribeLogstashInstanceOperationsRequest>,
-  output: __S(632, __c39, 8) as any as S.Schema<DescribeLogstashInstanceOperationsResponse>,
+  output: __S(637, __c39, 13) as any as S.Schema<DescribeLogstashInstanceOperationsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3964,6 +3999,23 @@ export const updateRequestTargetNodeTypes: API.OperationMethod<
   span: "UpdateRequestTargetNodeTypes",
 }));
 
+export type UpdateServerlessDiError = TencentCloudOpError;
+export const updateServerlessDi: API.OperationMethod<
+  UpdateServerlessDiRequest,
+  UpdateServerlessDiResponse,
+  UpdateServerlessDiError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1841, __c115, 1) as any as S.Schema<UpdateServerlessDiRequest>,
+  output: __S(1216, __c76, 0) as any as S.Schema<UpdateServerlessDiResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateServerlessDi",
+}));
+
 export type UpdateServerlessInstanceError = TencentCloudOpError;
 export const updateServerlessInstance: API.OperationMethod<
   UpdateServerlessInstanceRequest,
@@ -3971,7 +4023,7 @@ export const updateServerlessInstance: API.OperationMethod<
   UpdateServerlessInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1841, __c115, 1) as any as S.Schema<UpdateServerlessInstanceRequest>,
+  input: __S(1857, __c116, 1) as any as S.Schema<UpdateServerlessInstanceRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<UpdateServerlessInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3988,7 +4040,7 @@ export const updateServerlessSpace: API.OperationMethod<
   UpdateServerlessSpaceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c116, 0) as any as S.Schema<UpdateServerlessSpaceRequest>,
+  input: __S(1872, __c117, 0) as any as S.Schema<UpdateServerlessSpaceRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<UpdateServerlessSpaceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4005,7 +4057,7 @@ export const upgradeInstance: API.OperationMethod<
   UpgradeInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1872, __c117, 0) as any as S.Schema<UpgradeInstanceRequest>,
+  input: __S(1920, __c120, 0) as any as S.Schema<UpgradeInstanceRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<UpgradeInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4022,7 +4074,7 @@ export const upgradeLicense: API.OperationMethod<
   UpgradeLicenseError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1904, __c119, 0) as any as S.Schema<UpgradeLicenseRequest>,
+  input: __S(1936, __c121, 0) as any as S.Schema<UpgradeLicenseRequest>,
   output: __S(1680, __c105, 0) as any as S.Schema<UpgradeLicenseResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5144,6 +5196,32 @@ function __c39(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
+          NodeId: S.optional(S.String),
+          Status: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GrayNodeState" });
+    case 7:
+      return S.Array(__S(630, __c39, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          BatchIndex: S.optional(S.Number),
+          Nodes: S.optional(__S(631, __c39, 7)),
+        }),
+      ).annotate({ identifier: "GrayBatch" });
+    case 9:
+      return S.Array(__S(632, __c39, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          Status: S.optional(S.String),
+          AvailableActions: S.optional(__S(16, __c1, 0)),
+          Batches: S.optional(__S(633, __c39, 9)),
+        }),
+      ).annotate({ identifier: "GrayUpgradeOperation" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
           Id: S.optional(S.Number),
           StartTime: S.optional(S.String),
           Type: S.optional(S.String),
@@ -5155,15 +5233,16 @@ function __c39(j: number): any {
           SubAccountUin: S.optional(S.NullOr(S.String)),
           AutoScaleTag: S.optional(S.Number),
           SuspendedReason: S.optional(S.String),
+          GrayUpgrade: S.optional(__S(634, __c39, 10)),
         }),
       ).annotate({ identifier: "Operation" });
-    case 7:
-      return S.Array(__S(630, __c39, 6));
-    case 8:
+    case 12:
+      return S.Array(__S(635, __c39, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Operations: S.optional(__S(631, __c39, 7)),
+          Operations: S.optional(__S(636, __c39, 12)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeInstanceOperationsResponse" });
@@ -6927,6 +7006,8 @@ function __c85(j: number): any {
           ForceRestart: S.optional(S.Boolean),
           RestartMode: S.optional(S.Number),
           UpgradeKernel: S.optional(S.Boolean),
+          EnableGrayUpgrade: S.optional(S.Boolean),
+          AcceptUnhealthyRisk: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "es", version: "2018-04-16", action: "RestartInstance" })),
       ).annotate({ identifier: "RestartInstanceRequest" });
@@ -7545,6 +7626,27 @@ function __c115(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          ServerlessId: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "DiSinkServerless" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          DiId: S.String,
+          DiSourceCvm: S.optional(__S(1904, __c119, 0)),
+          DiSourceTke: S.optional(__S(1907, __c119, 3)),
+          DiSinkServerless: S.optional(__S(1840, __c115, 0)),
+          ServerlessId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "es", version: "2018-04-16", action: "UpdateServerlessDi" })),
+      ).annotate({ identifier: "UpdateServerlessDiRequest" });
+  }
+}
+function __c116(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           WhiteIpList: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "KibanaPublicAcl" });
@@ -7556,7 +7658,7 @@ function __c115(j: number): any {
           Password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           KibanaPrivateAccess: S.optional(S.String),
           KibanaPublicAccess: S.optional(S.String),
-          KibanaPublicAcl: S.optional(__S(1840, __c115, 0)),
+          KibanaPublicAcl: S.optional(__S(1856, __c116, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "es", version: "2018-04-16", action: "UpdateServerlessInstance" }),
@@ -7564,7 +7666,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "UpdateServerlessInstanceRequest" });
   }
 }
-function __c116(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7581,30 +7683,39 @@ function __c116(j: number): any {
       ).annotate({ identifier: "UpdateServerlessSpaceRequest" });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          InstanceId: S.String,
-          EsVersion: S.String,
-          CheckOnly: S.optional(S.Boolean),
-          LicenseType: S.optional(S.String),
-          BasicSecurityType: S.optional(S.Number),
-          UpgradeMode: S.optional(S.String),
-          CosBackup: S.optional(S.Boolean),
-          SkipCheckForceRestart: S.optional(S.Boolean),
-          CvmDelayOnlineTime: S.optional(S.Number),
-          ShardAllocationConcurrents: S.optional(S.Number),
-          ShardAllocationBytes: S.optional(S.Number),
-          EnableScheduleRecoverGroup: S.optional(S.Boolean),
-          EnableScheduleOperationDuration: S.optional(__S(1440, __c90, 0)),
+          DiSourceType: S.optional(S.String),
+          DiSourceCvm: S.optional(__S(1904, __c119, 0)),
+          DiSourceTke: S.optional(__S(1907, __c119, 3)),
+        }),
+      ).annotate({ identifier: "ServerlessDi" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          IndexName: S.String,
+          Zone: S.optional(S.String),
+          VpcId: S.optional(S.String),
+          SubnetId: S.optional(S.String),
+          IndexMetaJson: S.optional(S.String),
+          SpaceId: S.optional(S.String),
+          Username: S.optional(S.String),
+          Password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          ServerlessDi: S.optional(__S(1888, __c118, 0)),
+          AutoGetIp: S.optional(S.Number),
+          TagList: S.optional(__S(833, __c52, 1)),
+          KibanaWhiteIpList: S.optional(__S(16, __c1, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "es", version: "2018-04-16", action: "UpgradeInstance" })),
-      ).annotate({ identifier: "UpgradeInstanceRequest" });
+        }).pipe(
+          T.Action({ service: "es", version: "2018-04-16", action: "CreateServerlessInstance" }),
+        ),
+      ).annotate({ identifier: "CreateServerlessInstanceRequest" });
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7622,7 +7733,7 @@ function __c118(j: number): any {
         }),
       ).annotate({ identifier: "DiSourceTkePodLabel" });
     case 2:
-      return S.Array(__S(1889, __c118, 1));
+      return S.Array(__S(1905, __c119, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -7633,42 +7744,39 @@ function __c118(j: number): any {
           ContainerName: S.optional(S.String),
           LogFilters: S.optional(S.String),
           ConfigContent: S.optional(S.String),
-          PodLabel: S.optional(__S(1890, __c118, 2)),
+          PodLabel: S.optional(__S(1906, __c119, 2)),
           InputType: S.optional(S.String),
           InputPath: S.optional(S.String),
         }),
       ).annotate({ identifier: "DiSourceTke" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          DiSourceType: S.optional(S.String),
-          DiSourceCvm: S.optional(__S(1888, __c118, 0)),
-          DiSourceTke: S.optional(__S(1891, __c118, 3)),
-        }),
-      ).annotate({ identifier: "ServerlessDi" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          IndexName: S.String,
-          Zone: S.optional(S.String),
-          VpcId: S.optional(S.String),
-          SubnetId: S.optional(S.String),
-          IndexMetaJson: S.optional(S.String),
-          SpaceId: S.optional(S.String),
-          Username: S.optional(S.String),
-          Password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          ServerlessDi: S.optional(__S(1892, __c118, 4)),
-          AutoGetIp: S.optional(S.Number),
-          TagList: S.optional(__S(833, __c52, 1)),
-          KibanaWhiteIpList: S.optional(__S(16, __c1, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "es", version: "2018-04-16", action: "CreateServerlessInstance" }),
-        ),
-      ).annotate({ identifier: "CreateServerlessInstanceRequest" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String,
+          EsVersion: S.String,
+          CheckOnly: S.optional(S.Boolean),
+          LicenseType: S.optional(S.String),
+          BasicSecurityType: S.optional(S.Number),
+          UpgradeMode: S.optional(S.String),
+          CosBackup: S.optional(S.Boolean),
+          SkipCheckForceRestart: S.optional(S.Boolean),
+          CvmDelayOnlineTime: S.optional(S.Number),
+          ShardAllocationConcurrents: S.optional(S.Number),
+          ShardAllocationBytes: S.optional(S.Number),
+          EnableScheduleRecoverGroup: S.optional(S.Boolean),
+          EnableScheduleOperationDuration: S.optional(__S(1440, __c90, 0)),
+          EnableGrayUpgrade: S.optional(S.Boolean),
+          AcceptUnhealthyRisk: S.optional(S.Boolean),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "es", version: "2018-04-16", action: "UpgradeInstance" })),
+      ).annotate({ identifier: "UpgradeInstanceRequest" });
+  }
+}
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

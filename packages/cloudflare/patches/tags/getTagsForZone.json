@@ -1,0 +1,17 @@
+{
+  "description": "Align resource_tagging#ZoneTagsGet with distilled cloudflare/resource-tagging getZoneTag",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.tags#TagsZoneGet/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.tags#ZoneTagResourceNotFound"
+        },
+        {
+          "target": "com.cloudflare.tags#Forbidden"
+        }
+      ]
+    }
+  ]
+}

@@ -247,11 +247,11 @@ export class UnprocessableEntityException
     },
     /*@__PURE__*/ T.HttpError(422),
   ).pipe(C.withBadRequestError) {}
-export type E164PhoneNumber = string | redacted.Redacted<string>;
+export type E164PhoneNumber = redacted.Redacted<string>;
 export interface AssociatePhoneNumberWithUserRequest {
   AccountId: string;
   UserId: string;
-  E164PhoneNumber: string | redacted.Redacted<string>;
+  E164PhoneNumber: redacted.Redacted<string>;
 }
 export interface AssociatePhoneNumberWithUserResponse {}
 export type NonEmptyString = string;
@@ -340,11 +340,11 @@ export type PhoneNumberProductType =
   | "VoiceConnector"
   | "SipMediaApplicationDialIn"
   | (string & {});
-export type CallingName = string | redacted.Redacted<string>;
+export type CallingName = redacted.Redacted<string>;
 export interface UpdatePhoneNumberRequestItem {
   PhoneNumberId: string;
   ProductType?: PhoneNumberProductType | undefined;
-  CallingName?: string | redacted.Redacted<string> | undefined;
+  CallingName?: redacted.Redacted<string> | undefined;
 }
 export type UpdatePhoneNumberRequestItemList = UpdatePhoneNumberRequestItem[];
 export interface BatchUpdatePhoneNumberRequest {
@@ -355,10 +355,10 @@ export interface BatchUpdatePhoneNumberResponse {
 }
 export type License = "Basic" | "Plus" | "Pro" | "ProTrial" | (string & {});
 export type UserType = "PrivateUser" | "SharedDevice" | (string & {});
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export interface AlexaForBusinessMetadata {
   IsAlexaForBusinessEnabled?: boolean | undefined;
-  AlexaForBusinessRoomArn?: string | redacted.Redacted<string> | undefined;
+  AlexaForBusinessRoomArn?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateUserRequestItem {
   UserId: string;
@@ -403,39 +403,39 @@ export interface CreateAccountResponse {
 }
 export interface CreateBotRequest {
   AccountId: string;
-  DisplayName: string | redacted.Redacted<string>;
+  DisplayName: redacted.Redacted<string>;
   Domain?: string | undefined;
 }
 export type BotType = "ChatBot" | (string & {});
 export interface Bot {
   BotId?: string | undefined;
   UserId?: string | undefined;
-  DisplayName?: string | redacted.Redacted<string> | undefined;
+  DisplayName?: redacted.Redacted<string> | undefined;
   BotType?: BotType | undefined;
   Disabled?: boolean | undefined;
   CreatedTimestamp?: Date | undefined;
   UpdatedTimestamp?: Date | undefined;
-  BotEmail?: string | redacted.Redacted<string> | undefined;
-  SecurityToken?: string | redacted.Redacted<string> | undefined;
+  BotEmail?: redacted.Redacted<string> | undefined;
+  SecurityToken?: redacted.Redacted<string> | undefined;
 }
 export interface CreateBotResponse {
   Bot?: Bot | undefined;
 }
 export type GuidString = string;
-export type JoinTokenString = string | redacted.Redacted<string>;
+export type JoinTokenString = redacted.Redacted<string>;
 export interface CreateMeetingDialOutRequest {
   MeetingId: string;
-  FromPhoneNumber: string | redacted.Redacted<string>;
-  ToPhoneNumber: string | redacted.Redacted<string>;
-  JoinToken: string | redacted.Redacted<string>;
+  FromPhoneNumber: redacted.Redacted<string>;
+  ToPhoneNumber: redacted.Redacted<string>;
+  JoinToken: redacted.Redacted<string>;
 }
 export interface CreateMeetingDialOutResponse {
   TransactionId?: string | undefined;
 }
-export type E164PhoneNumberList = (string | redacted.Redacted<string>)[];
+export type E164PhoneNumberList = redacted.Redacted<string>[];
 export interface CreatePhoneNumberOrderRequest {
   ProductType: PhoneNumberProductType;
-  E164PhoneNumbers: (string | redacted.Redacted<string>)[];
+  E164PhoneNumbers: redacted.Redacted<string>[];
 }
 export type PhoneNumberOrderStatus =
   | "Processing"
@@ -445,7 +445,7 @@ export type PhoneNumberOrderStatus =
   | (string & {});
 export type OrderedPhoneNumberStatus = "Processing" | "Acquired" | "Failed" | (string & {});
 export interface OrderedPhoneNumber {
-  E164PhoneNumber?: string | redacted.Redacted<string> | undefined;
+  E164PhoneNumber?: redacted.Redacted<string> | undefined;
   Status?: OrderedPhoneNumberStatus | undefined;
 }
 export type OrderedPhoneNumberList = OrderedPhoneNumber[];
@@ -460,15 +460,15 @@ export interface PhoneNumberOrder {
 export interface CreatePhoneNumberOrderResponse {
   PhoneNumberOrder?: PhoneNumberOrder | undefined;
 }
-export type ClientRequestToken = string | redacted.Redacted<string>;
+export type ClientRequestToken = redacted.Redacted<string>;
 export interface CreateRoomRequest {
   AccountId: string;
-  Name: string | redacted.Redacted<string>;
-  ClientRequestToken?: string | redacted.Redacted<string> | undefined;
+  Name: redacted.Redacted<string>;
+  ClientRequestToken?: redacted.Redacted<string> | undefined;
 }
 export interface Room {
   RoomId?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   AccountId?: string | undefined;
   CreatedBy?: string | undefined;
   CreatedTimestamp?: Date | undefined;
@@ -487,8 +487,8 @@ export type MemberType = "User" | "Bot" | "Webhook" | (string & {});
 export interface Member {
   MemberId?: string | undefined;
   MemberType?: MemberType | undefined;
-  Email?: string | redacted.Redacted<string> | undefined;
-  FullName?: string | redacted.Redacted<string> | undefined;
+  Email?: redacted.Redacted<string> | undefined;
+  FullName?: redacted.Redacted<string> | undefined;
   AccountId?: string | undefined;
 }
 export interface RoomMembership {
@@ -501,11 +501,11 @@ export interface RoomMembership {
 export interface CreateRoomMembershipResponse {
   RoomMembership?: RoomMembership | undefined;
 }
-export type EmailAddress = string | redacted.Redacted<string>;
+export type EmailAddress = redacted.Redacted<string>;
 export interface CreateUserRequest {
   AccountId: string;
   Username?: string | undefined;
-  Email?: string | redacted.Redacted<string> | undefined;
+  Email?: redacted.Redacted<string> | undefined;
   UserType?: UserType | undefined;
 }
 export type RegistrationStatus = "Unregistered" | "Registered" | "Suspended" | (string & {});
@@ -513,9 +513,9 @@ export type InviteStatus = "Pending" | "Accepted" | "Failed" | (string & {});
 export interface User {
   UserId: string;
   AccountId?: string | undefined;
-  PrimaryEmail?: string | redacted.Redacted<string> | undefined;
-  PrimaryProvisionedNumber?: string | redacted.Redacted<string> | undefined;
-  DisplayName?: string | redacted.Redacted<string> | undefined;
+  PrimaryEmail?: redacted.Redacted<string> | undefined;
+  PrimaryProvisionedNumber?: redacted.Redacted<string> | undefined;
+  DisplayName?: redacted.Redacted<string> | undefined;
   LicenseType?: License | undefined;
   UserType?: UserType | undefined;
   UserRegistrationStatus?: RegistrationStatus | undefined;
@@ -591,8 +591,8 @@ export interface GetEventsConfigurationRequest {
 }
 export interface EventsConfiguration {
   BotId?: string | undefined;
-  OutboundEventsHTTPSEndpoint?: string | redacted.Redacted<string> | undefined;
-  LambdaFunctionArn?: string | redacted.Redacted<string> | undefined;
+  OutboundEventsHTTPSEndpoint?: redacted.Redacted<string> | undefined;
+  LambdaFunctionArn?: redacted.Redacted<string> | undefined;
 }
 export interface GetEventsConfigurationResponse {
   EventsConfiguration?: EventsConfiguration | undefined;
@@ -652,14 +652,14 @@ export type CallingNameStatus =
   | (string & {});
 export interface PhoneNumber {
   PhoneNumberId?: string | undefined;
-  E164PhoneNumber?: string | redacted.Redacted<string> | undefined;
+  E164PhoneNumber?: redacted.Redacted<string> | undefined;
   Country?: string | undefined;
   Type?: PhoneNumberType | undefined;
   ProductType?: PhoneNumberProductType | undefined;
   Status?: PhoneNumberStatus | undefined;
   Capabilities?: PhoneNumberCapabilities | undefined;
   Associations?: PhoneNumberAssociation[] | undefined;
-  CallingName?: string | redacted.Redacted<string> | undefined;
+  CallingName?: redacted.Redacted<string> | undefined;
   CallingNameStatus?: CallingNameStatus | undefined;
   CreatedTimestamp?: Date | undefined;
   UpdatedTimestamp?: Date | undefined;
@@ -676,7 +676,7 @@ export interface GetPhoneNumberOrderResponse {
 }
 export interface GetPhoneNumberSettingsRequest {}
 export interface GetPhoneNumberSettingsResponse {
-  CallingName?: string | redacted.Redacted<string> | undefined;
+  CallingName?: redacted.Redacted<string> | undefined;
   CallingNameUpdatedTimestamp?: Date | undefined;
 }
 export interface GetRetentionSettingsRequest {
@@ -726,17 +726,17 @@ export interface UserSettings {
 export interface GetUserSettingsResponse {
   UserSettings?: UserSettings | undefined;
 }
-export type UserEmailList = (string | redacted.Redacted<string>)[];
+export type UserEmailList = redacted.Redacted<string>[];
 export interface InviteUsersRequest {
   AccountId: string;
-  UserEmailList: (string | redacted.Redacted<string>)[];
+  UserEmailList: redacted.Redacted<string>[];
   UserType?: UserType | undefined;
 }
 export type EmailStatus = "NotSent" | "Sent" | "Failed" | (string & {});
 export interface Invite {
   InviteId?: string | undefined;
   Status?: InviteStatus | undefined;
-  EmailAddress?: string | redacted.Redacted<string> | undefined;
+  EmailAddress?: redacted.Redacted<string> | undefined;
   EmailStatus?: EmailStatus | undefined;
 }
 export type InviteList = Invite[];
@@ -746,7 +746,7 @@ export interface InviteUsersResponse {
 export type ProfileServiceMaxResults = number;
 export interface ListAccountsRequest {
   Name?: string | undefined;
-  UserEmail?: string | redacted.Redacted<string> | undefined;
+  UserEmail?: redacted.Redacted<string> | undefined;
   NextToken?: string | undefined;
   MaxResults?: number | undefined;
 }
@@ -824,7 +824,7 @@ export interface ListSupportedPhoneNumberCountriesResponse {
 }
 export interface ListUsersRequest {
   AccountId: string;
-  UserEmail?: string | redacted.Redacted<string> | undefined;
+  UserEmail?: redacted.Redacted<string> | undefined;
   UserType?: UserType | undefined;
   MaxResults?: number | undefined;
   NextToken?: string | undefined;
@@ -842,8 +842,8 @@ export interface LogoutUserResponse {}
 export interface PutEventsConfigurationRequest {
   AccountId: string;
   BotId: string;
-  OutboundEventsHTTPSEndpoint?: string | redacted.Redacted<string> | undefined;
-  LambdaFunctionArn?: string | redacted.Redacted<string> | undefined;
+  OutboundEventsHTTPSEndpoint?: redacted.Redacted<string> | undefined;
+  LambdaFunctionArn?: redacted.Redacted<string> | undefined;
 }
 export interface PutEventsConfigurationResponse {
   EventsConfiguration?: EventsConfiguration | undefined;
@@ -901,7 +901,7 @@ export interface SearchAvailablePhoneNumbersRequest {
   NextToken?: string | undefined;
 }
 export interface SearchAvailablePhoneNumbersResponse {
-  E164PhoneNumbers?: (string | redacted.Redacted<string>)[] | undefined;
+  E164PhoneNumbers?: redacted.Redacted<string>[] | undefined;
   NextToken?: string | undefined;
 }
 export interface UpdateAccountRequest {
@@ -933,19 +933,19 @@ export interface UpdateGlobalSettingsResponse {}
 export interface UpdatePhoneNumberRequest {
   PhoneNumberId: string;
   ProductType?: PhoneNumberProductType | undefined;
-  CallingName?: string | redacted.Redacted<string> | undefined;
+  CallingName?: redacted.Redacted<string> | undefined;
 }
 export interface UpdatePhoneNumberResponse {
   PhoneNumber?: PhoneNumber | undefined;
 }
 export interface UpdatePhoneNumberSettingsRequest {
-  CallingName: string | redacted.Redacted<string>;
+  CallingName: redacted.Redacted<string>;
 }
 export interface UpdatePhoneNumberSettingsResponse {}
 export interface UpdateRoomRequest {
   AccountId: string;
   RoomId: string;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateRoomResponse {
   Room?: Room | undefined;

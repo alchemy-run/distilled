@@ -65,7 +65,7 @@ another user, `admin.createApiToken`, for a user that has only the permissions i
 Every call is a `POST` with a form-encoded body, so parameters such as passwords stay out of URLs
 and access logs. Parameter types come from the server's request handlers, and enum values from
 the documentation. Passwords, tokens, TSIG and SSO secrets, private keys and the 2FA secret are
-sensitive: inputs accept strings or `Redacted` values, and outputs are `Redacted`.
+sensitive: they are `Redacted`, in inputs and in outputs.
 
 Response types come from the documentation's example responses. Their members are optional unless
 a patch marks them required. The patches add the members of records, of their record data

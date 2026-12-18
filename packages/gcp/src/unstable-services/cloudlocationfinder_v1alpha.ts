@@ -42,7 +42,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -55,9 +63,19 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name for the location. */
   name: string;
 }
@@ -65,32 +83,22 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type StringMap = { [key: string]: string | undefined };
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
 }
 export interface GetProjectsLocationsCloudLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the resource. */
   name: string;
-}
-export type CloudLocationCloudLocationTypeEnum =
-  | "CLOUD_LOCATION_TYPE_UNSPECIFIED"
-  | "CLOUD_LOCATION_TYPE_REGION"
-  | "CLOUD_LOCATION_TYPE_ZONE"
-  | "CLOUD_LOCATION_TYPE_GDCC_ZONE"
-  | "CLOUD_LOCATION_TYPE_GLOBAL";
-export type GcpAttributesZoneTypeEnum = "GCP_ZONE_TYPE_UNSPECIFIED" | "GENERAL_PURPOSE" | "AI_ZONE";
-/** GCP-specific attributes. */
-export interface GcpAttributes {
-  /** Optional. The type of the cloud zone. */
-  zoneType?: GcpAttributesZoneTypeEnum | undefined;
 }
 export type CloudLocationCloudProviderEnum =
   | "CLOUD_PROVIDER_UNSPECIFIED"
@@ -98,37 +106,51 @@ export type CloudLocationCloudProviderEnum =
   | "CLOUD_PROVIDER_AWS"
   | "CLOUD_PROVIDER_AZURE"
   | "CLOUD_PROVIDER_OCI";
+export type GcpAttributesZoneTypeEnum = "GCP_ZONE_TYPE_UNSPECIFIED" | "GENERAL_PURPOSE" | "AI_ZONE";
+/** GCP-specific attributes. */
+export interface GcpAttributes {
+  /** Optional. The type of the cloud zone. */
+  zoneType?: GcpAttributesZoneTypeEnum | undefined;
+}
+export type CloudLocationCloudLocationTypeEnum =
+  | "CLOUD_LOCATION_TYPE_UNSPECIFIED"
+  | "CLOUD_LOCATION_TYPE_REGION"
+  | "CLOUD_LOCATION_TYPE_ZONE"
+  | "CLOUD_LOCATION_TYPE_GDCC_ZONE"
+  | "CLOUD_LOCATION_TYPE_GLOBAL";
 /** Represents resource cloud locations. */
 export interface CloudLocation {
-  /** Output only. The containing cloud location in the strict nesting hierarchy. For example, the containing cloud location of a zone is a region. */
-  containingCloudLocation?: string | undefined;
-  /** Optional. The human-readable name of the cloud location. Example: us-east-2, us-east1. */
-  displayName?: string | undefined;
-  /** Optional. The carbon free energy percentage of the cloud location. This represents the average percentage of time customers' application will be running on carbon-free energy. See https://cloud.google.com/sustainability/region-carbon for more details. There is a difference between default value 0 and unset value. 0 means the carbon free energy percentage is 0%, while unset value means the carbon footprint data is not available. */
-  carbonFreeEnergyPercentage?: number | undefined;
-  /** Optional. The two-letter ISO 3166-1 alpha-2 code of the cloud location. Examples: US, JP, KR. */
-  territoryCode?: string | undefined;
-  /** Identifier. Name of the cloud location. Unique name of the cloud location including project and location using the form: `projects/{project_id}/locations/{location}/cloudLocations/{cloud_location}` */
-  name?: string | undefined;
-  /** Optional. The type of the cloud location. */
-  cloudLocationType?: CloudLocationCloudLocationTypeEnum | undefined;
-  /** Optional. GCP-specific attributes. */
-  gcpAttributes?: GcpAttributes | undefined;
   /** Optional. The provider of the cloud location. Values can be Google Cloud or third-party providers, including AWS, Azure, or Oracle Cloud Infrastructure. */
   cloudProvider?: CloudLocationCloudProviderEnum | undefined;
+  /** Optional. GCP-specific attributes. */
+  gcpAttributes?: GcpAttributes | undefined;
+  /** Identifier. Name of the cloud location. Unique name of the cloud location including project and location using the form: `projects/{project_id}/locations/{location}/cloudLocations/{cloud_location}` */
+  name?: string | undefined;
+  /** Optional. The carbon free energy percentage of the cloud location. This represents the average percentage of time customers' application will be running on carbon-free energy. See https://cloud.google.com/sustainability/region-carbon for more details. There is a difference between default value 0 and unset value. 0 means the carbon free energy percentage is 0%, while unset value means the carbon footprint data is not available. */
+  carbonFreeEnergyPercentage?: number | undefined;
+  /** Optional. The human-readable name of the cloud location. Example: us-east-2, us-east1. */
+  displayName?: string | undefined;
+  /** Optional. The two-letter ISO 3166-1 alpha-2 code of the cloud location. Examples: US, JP, KR. */
+  territoryCode?: string | undefined;
+  /** Optional. The type of the cloud location. */
+  cloudLocationType?: CloudLocationCloudLocationTypeEnum | undefined;
+  /** Output only. The containing cloud location in the strict nesting hierarchy. For example, the containing cloud location of a zone is a region. */
+  containingCloudLocation?: string | undefined;
 }
 export type StringList = Array<string>;
 export interface ListProjectsLocationsRequest {
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
-  filter?: string | undefined;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
+  filter?: string | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
@@ -139,41 +161,45 @@ export interface ListLocationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsCloudLocationsRequest {
-  /** Optional. A token identifying a page of results the server should return. Provide page token returned by a previous 'ListCloudLocations' call to retrieve the next page of results. When paginating, all other parameters provided to 'ListCloudLocations' must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Optional. The maximum number of cloud locations to return per page. The service might return fewer cloud locations than this value. If unspecified, at most 500 cloud locations will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent, which owns this collection of cloud locations. Format: projects/{project}/locations/{location} */
   parent: string;
   /** Optional. A filter expression that filters resources listed in the response. The expression is in the form of field=value. For example, 'cloud_location_type=CLOUD_LOCATION_TYPE_REGION'. Multiple filter queries are space-separated. For example, 'cloud_location_type=CLOUD_LOCATION_TYPE_REGION territory_code="US"' By default, each expression is an AND expression. However, you can include AND and OR expressions explicitly. */
   filter?: string | undefined;
+  /** Optional. A token identifying a page of results the server should return. Provide page token returned by a previous 'ListCloudLocations' call to retrieve the next page of results. When paginating, all other parameters provided to 'ListCloudLocations' must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Optional. The maximum number of cloud locations to return per page. The service might return fewer cloud locations than this value. If unspecified, at most 500 cloud locations will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
 }
 export type CloudLocationList = Array<CloudLocation>;
 /** Message for response to listing cloud locations. */
 export interface ListCloudLocationsResponse {
-  /** Output only. List of cloud locations. */
-  cloudLocations?: CloudLocationList | undefined;
   /** Output only. The continuation token, used to page through large result sets. Provide this value in a subsequent request as page_token in subsequent requests to retrieve the next page. If this field is not present, there are no subsequent results. */
   nextPageToken?: string | undefined;
+  /** Output only. List of cloud locations. */
+  cloudLocations?: CloudLocationList | undefined;
 }
 export interface SearchProjectsLocationsCloudLocationsRequest {
-  /** Required. The source cloud location to search from. Example search can be searching nearby cloud locations from the source cloud location by latency. */
-  sourceCloudLocation?: string | undefined;
-  /** Optional. A token identifying a page of results the server should return. Provide Page token returned by a previous 'ListCloudLocations' call to retrieve the next page of results. When paginating, all other parameters provided to 'ListCloudLocations' must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Optional. The query string in search query syntax. While filter is used to filter the search results by attributes, query is used to specify the search requirements. */
-  query?: string | undefined;
-  /** Required. The parent, which owns this collection of cloud locations. Format: projects/{project}/locations/{location} */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum number of cloud locations to return. The service might return fewer cloud locations than this value. If unspecified, at most 500 cloud locations will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
+  /** Optional. The query string in search query syntax. While filter is used to filter the search results by attributes, query is used to specify the search requirements. */
+  query?: string | undefined;
+  /** Optional. A token identifying a page of results the server should return. Provide Page token returned by a previous 'ListCloudLocations' call to retrieve the next page of results. When paginating, all other parameters provided to 'ListCloudLocations' must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Required. The parent, which owns this collection of cloud locations. Format: projects/{project}/locations/{location} */
+  parent: string;
+  /** Required. The source cloud location to search from. Example search can be searching nearby cloud locations from the source cloud location by latency. */
+  sourceCloudLocation?: string | undefined;
 }
 /** Message for response to searching cloud locations. */
 export interface SearchCloudLocationsResponse {
-  /** Output only. List of cloud locations. */
-  cloudLocations?: CloudLocationList | undefined;
   /** Output only. The continuation token, used to page through large result sets. Provide this value in a subsequent request as page_token in subsequent requests to retrieve the next page. If this field is not present, there are no subsequent results. */
   nextPageToken?: string | undefined;
+  /** Output only. List of cloud locations. */
+  cloudLocations?: CloudLocationList | undefined;
 }
 export type GetProjectsLocationsError = NotFound | Forbidden | GcpOpError;
 /** Gets information about a location. */
@@ -277,6 +303,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -297,11 +324,11 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           metadata: S.optional(__S(4, __c1, 0)),
-          labels: S.optional(__S(5, __c1, 1)),
-          locationId: S.optional(S.String),
           displayName: S.optional(S.String),
+          name: S.optional(S.String),
+          locationId: S.optional(S.String),
+          labels: S.optional(__S(5, __c1, 1)),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -311,6 +338,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -333,14 +361,14 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          containingCloudLocation: S.optional(S.String),
-          displayName: S.optional(S.String),
-          carbonFreeEnergyPercentage: S.optional(S.Number),
-          territoryCode: S.optional(S.String),
-          name: S.optional(S.String),
-          cloudLocationType: S.optional(S.String),
-          gcpAttributes: S.optional(__S(12, __c3, 0)),
           cloudProvider: S.optional(S.String),
+          gcpAttributes: S.optional(__S(12, __c3, 0)),
+          name: S.optional(S.String),
+          carbonFreeEnergyPercentage: S.optional(S.Number),
+          displayName: S.optional(S.String),
+          territoryCode: S.optional(S.String),
+          cloudLocationType: S.optional(S.String),
+          containingCloudLocation: S.optional(S.String),
         }),
       ).annotate({ identifier: "CloudLocation" });
   }
@@ -352,11 +380,12 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           extraLocationTypes: S.optional(__S(16, __c4, 0).pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -381,10 +410,11 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -402,8 +432,8 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          cloudLocations: S.optional(__S(24, __c6, 0)),
           nextPageToken: S.optional(S.String),
+          cloudLocations: S.optional(__S(24, __c6, 0)),
         }),
       ).annotate({ identifier: "ListCloudLocationsResponse" });
   }
@@ -413,11 +443,12 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sourceCloudLocation: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          query: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          query: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          sourceCloudLocation: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",

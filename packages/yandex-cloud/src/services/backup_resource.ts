@@ -77,19 +77,22 @@ export type ResourceStatus =
   | "BACKUPING"
   | "RECOVERING"
   | "FAILED"
-  | "OTHER";
+  | "OTHER"
+  | (string & {});
 export type ResourceInitStatus =
   | "INIT_STATUS_UNSPECIFIED"
   | "REGISTERING"
   | "REGISTRED"
   | "FAILED_REGISTRATION"
-  | "DELETED";
+  | "DELETED"
+  | (string & {});
 export type ResourceType =
   | "RESOURCE_TYPE_UNSPECIFIED"
   | "COMPUTE"
   | "BMS"
   | "EXTERNAL_VM"
-  | "EXTERNAL_SERVER";
+  | "EXTERNAL_SERVER"
+  | (string & {});
 export interface TenantInfo {
   /** Folder ID */
   folderId: string;
@@ -146,7 +149,7 @@ export interface ListResourcesRequest {
   /** Token for the results page. */
   pageToken?: string | undefined;
   /** Type of resource. Could be compute VM or baremetal server. */
-  type?: ResourceType | (string & {}) | undefined;
+  type?: ResourceType | undefined;
 }
 export type ResourceList = Array<Resource>;
 export interface ListResourcesResponse {
@@ -169,7 +172,8 @@ export type TaskType =
   | "RETENTION"
   | "RECOVERY"
   | "APPLY_POLICY"
-  | "REVOKE_POLICY";
+  | "REVOKE_POLICY"
+  | (string & {});
 export interface Progress {
   current: string;
   total: string;
@@ -181,7 +185,8 @@ export type TaskStatus =
   | "ASSIGNED"
   | "STARTED"
   | "PAUSED"
-  | "COMPLETED";
+  | "COMPLETED"
+  | (string & {});
 /** Result code of task */
 export type TaskCode =
   | "CODE_UNSPECIFIED"
@@ -190,7 +195,8 @@ export type TaskCode =
   | "WARNING"
   | "CANCELLED"
   | "ABANDONED"
-  | "TIMEDOUT";
+  | "TIMEDOUT"
+  | (string & {});
 export interface Task {
   /** Task ID. */
   id: string;

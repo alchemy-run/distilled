@@ -51,7 +51,8 @@ export type MaintenanceStatus =
   | "SCHEDULED"
   | "RUNNING"
   | "SUCCEEDED"
-  | "CANCELLED";
+  | "CANCELLED"
+  | (string & {});
 export interface GetMaintenanceResponse {
   /** ID of the maintenance. */
   id: string;
@@ -135,12 +136,13 @@ export type RescheduleMaintenanceRequestType =
   | "TYPE_UNSPECIFIED"
   | "IMMEDIATE"
   | "NEXT_AVAILABLE_WINDOW"
-  | "SPECIFIC_TIME";
+  | "SPECIFIC_TIME"
+  | (string & {});
 export interface RescheduleMaintenanceRequest {
   /** Required. ID of the maintenance. */
   maintenanceId: string;
   /** Required. If `reschedule_type` is "SPECIFIC_TIME", must set up `schedule_time` as well. */
-  rescheduleType?: RescheduleMaintenanceRequestType | (string & {}) | undefined;
+  rescheduleType?: RescheduleMaintenanceRequestType | undefined;
   /** Optional. Timestamp the maintenance shall be rescheduled to, if `reschedule_type` = "SPECIFIC_TIME". Must be in RFC 3339 format (e.g. "2025-11-15T16:19:00.094Z"). */
   scheduledAt?: string | undefined;
 }

@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -71,7 +77,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface ClaimAdCampaignRequest {
@@ -212,6 +221,8 @@ export interface AdCampaign {
   added_to_cart_value: number;
   /** Whop pixel-attributed add-to-cart events, last-click. */
   added_to_carts: number;
+  /** Deprecated: has no effect. An ad that another user adds to this campaign waits for the business's approval. */
+  allows_optimizations: boolean;
   /** The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead. */
   budget_amount: number | null;
   /** The same budget stated in `budget_currency` at today's exchange rate, for display in the account's ads reporting currency. `null` when `budget_amount` is. */
@@ -343,7 +354,7 @@ export interface AdCampaign {
 }
 /** Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Defaults to `ad_group`. */
 export type CreateAdCampaignRequestBudgetOptimization = "ad_campaign" | "ad_group";
-/** Deprecated: lifetime budgets have ended. Every new campaign has a daily budget. `lifetime` returns a `400`. */
+/** Whether the budget is spent per day (`daily`) or over the campaign's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the campaign launches. */
 export type CreateAdCampaignRequestBudgetType = "daily" | "lifetime";
 /** The type of campaign. Defaults to `standard`. It can't change after the campaign is created. */
 export type CreateAdCampaignRequestCampaignType = "standard" | "search" | "physical";
@@ -417,13 +428,15 @@ export type CreateAdCampaignRequestSpecialAdCategoriesList = Array<
 export interface CreateAdCampaignRequest {
   /** The account to create the campaign under. Defaults to the account-scoped key's own account. */
   account_id?: string | undefined;
+  /** Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval. */
+  allows_optimizations?: boolean | undefined;
   /** The campaign's budget in USD, which is what it is stored and billed in. Required when budget_optimization is `ad_campaign` (or send budget_amount_local instead); omit when each ad group sets its own budget. */
   budget_amount?: number | undefined;
   /** The campaign's budget stated in the account's ads reporting currency (`budget_currency` on the response) instead of USD. Converted to USD at the current exchange rate and stored as budget_amount. Provide this or budget_amount, not both. */
   budget_amount_local?: number | undefined;
   /** Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Defaults to `ad_group`. */
   budget_optimization?: CreateAdCampaignRequestBudgetOptimization | (string & {}) | undefined;
-  /** Deprecated: lifetime budgets have ended. Every new campaign has a daily budget. `lifetime` returns a `400`. */
+  /** Whether the budget is spent per day (`daily`) or over the campaign's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the campaign launches. */
   budget_type?: CreateAdCampaignRequestBudgetType | (string & {}) | undefined;
   /** The type of campaign. Defaults to `standard`. It can't change after the campaign is created. */
   campaign_type?: CreateAdCampaignRequestCampaignType | (string & {}) | undefined;
@@ -558,7 +571,7 @@ export interface UnpauseAdCampaignRequest {
 }
 /** Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Only changeable before the campaign launches; switching to `ad_campaign` requires budget_amount in the same request, and switching to `ad_group` clears the campaign budget. */
 export type UpdateAdCampaignRequestBudgetOptimization = "ad_campaign" | "ad_group";
-/** Deprecated: lifetime budgets have ended. A draft campaign with a lifetime budget can switch to `daily`. Send `budget_amount` in the same request. A switch to `lifetime` returns a `400`. */
+/** Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`). You can change it only while the campaign is a draft. Send `budget_amount` in the same request, or the switch clears the budget. */
 export type UpdateAdCampaignRequestBudgetType = "daily" | "lifetime";
 /** Accepted only when it matches the campaign's current type, so a read can be sent back unchanged. The type is fixed at creation. */
 export type UpdateAdCampaignRequestCampaignType = "standard" | "search" | "physical";
@@ -628,13 +641,15 @@ export type UpdateAdCampaignRequestStatus = "active";
 export interface UpdateAdCampaignRequest {
   /** The ad campaign ID. */
   id: string;
+  /** Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval. */
+  allows_optimizations?: boolean | undefined;
   /** The campaign budget in USD, which is what it is stored and billed in. Spent per day, or over the campaign's full run when its `budget_type` is `lifetime`. */
   budget_amount?: number | undefined;
   /** The campaign budget stated in the account's ads reporting currency (`budget_currency` on the response) instead of USD. Converted to USD at the current exchange rate and stored as budget_amount; an amount equal to the current budget_amount_local keeps the stored USD budget as is. Provide this or budget_amount, not both. */
   budget_amount_local?: number | undefined;
   /** Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Only changeable before the campaign launches; switching to `ad_campaign` requires budget_amount in the same request, and switching to `ad_group` clears the campaign budget. */
   budget_optimization?: UpdateAdCampaignRequestBudgetOptimization | (string & {}) | undefined;
-  /** Deprecated: lifetime budgets have ended. A draft campaign with a lifetime budget can switch to `daily`. Send `budget_amount` in the same request. A switch to `lifetime` returns a `400`. */
+  /** Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`). You can change it only while the campaign is a draft. Send `budget_amount` in the same request, or the switch clears the budget. */
   budget_type?: UpdateAdCampaignRequestBudgetType | (string & {}) | undefined;
   /** Accepted only when it matches the campaign's current type, so a read can be sent back unchanged. The type is fixed at creation. */
   campaign_type?: UpdateAdCampaignRequestCampaignType | (string & {}) | undefined;
@@ -665,7 +680,7 @@ export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
 export type ClaimAdCampaignError = Conflict | WhopOpError;
-/** Claim an Ad Campaign Attributes the whole campaign and its daily budget to the calling user as its runner. One runner holds a campaign at a time. Takes the runner's Whop session, or a user API key with `ad_campaign:update`. The caller also needs active access to the open advertising supply protocol. Everyone else gets a 404. Returns 403 until the caller has verified their identity and added a phone number and a social account. Returns 409 when another user holds the campaign. Changes nothing when the caller already holds it. Returns 429 when the caller already claimed the campaign in the last hour: a runner can claim each campaign once an hour. */
+/** Claim an Ad Campaign Claims an ad campaign or the next available budget share of a split campaign for the calling user. Multiple users can hold shares of a split campaign at the same time. Returns the campaign with the caller's held daily budget as `budget_amount`. Requires a user API key with `ad_campaign:update` and active access to the open advertising supply protocol. Returns 404 when the caller lacks access or the campaign is not open to claim. Returns 403 until the caller verifies their identity and adds a phone number and a social account. Returns 409 when no share is available to claim. Calling again while holding a campaign claims another open share when one is available, or returns the current claim unchanged. Returns 429 when the caller claimed the campaign in the last hour, except during a holder priority window. */
 export const claimAdCampaign: API.OperationMethod<
   ClaimAdCampaignRequest,
   AdCampaign,
@@ -719,7 +734,7 @@ export const deleteAdCampaign: API.OperationMethod<
 }));
 
 export type DuplicateAdCampaignError = BadRequest | NotFound | Conflict | WhopOpError;
-/** Duplicate an Ad Campaign Creates copies of the campaign in `duplicating` status and returns them. Each copy moves to `draft` when duplication completes. Poll each returned campaign until it leaves `duplicating`. A copy that could not be completed is deleted and returns 404. A campaign with a lifetime budget, or with an ad group on one, can't be duplicated. */
+/** Duplicate an Ad Campaign Creates copies of the campaign in `duplicating` status and returns them. Each copy moves to `draft` when duplication completes. Poll each returned campaign until it leaves `duplicating`. A copy that could not be completed is deleted and returns 404. */
 export const duplicateAdCampaign: API.OperationMethod<
   DuplicateAdCampaignRequest,
   DuplicateAdCampaignResponse,
@@ -755,7 +770,7 @@ export const getAdCampaign: API.OperationMethod<
 }));
 
 export type ListAdCampaignsError = BadRequest | WhopOpError;
-/** List Ad Campaigns Lists the ad campaigns for an account, with stats over the requested window. */
+/** List Ad Campaigns Lists the ad campaigns for an account, with stats over the requested window. Each caller can list campaigns 90 times in a minute. A caller past that limit gets 429 until the next minute. */
 export const listAdCampaigns: API.PaginatedOperationMethod<
   ListAdCampaignsRequest,
   ListAdCampaignsResponse,
@@ -876,6 +891,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          allows_optimizations: S.optional(S.Boolean),
           budget_amount: S.optional(S.Number),
           budget_amount_local: S.optional(S.Number),
           budget_optimization: S.optional(S.String),
@@ -974,6 +990,7 @@ function __c4(j: number): any {
           account_ads_certifications: __S(67, __c4, 3),
           added_to_cart_value: S.Number,
           added_to_carts: S.Number,
+          allows_optimizations: S.Boolean,
           budget_amount: S.NullOr(S.Number),
           budget_amount_local: S.NullOr(S.Number),
           budget_currency: S.String,
@@ -1049,6 +1066,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           account_id: S.optional(S.String),
+          allows_optimizations: S.optional(S.Boolean),
           budget_amount: S.optional(S.Number),
           budget_amount_local: S.optional(S.Number),
           budget_optimization: S.optional(S.String),

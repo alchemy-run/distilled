@@ -36,7 +36,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -47,7 +53,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -58,10 +70,15 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type CreateWebhookRequestEventsItem =
-  | "budget.reached"
   | "domain.created"
   | "domain.dns.records.changed"
   | "domain.transfer-in.started"
@@ -100,6 +117,7 @@ export type CreateWebhookRequestEventsItem =
   | "function.archival-required"
   | "function.removal-required"
   | "alerts.triggered"
+  | "alert.action_triggered"
   | "integration-configuration.permission-upgraded"
   | "integration-configuration.removed"
   | "integration-configuration.scope-change-confirmed"
@@ -112,6 +130,9 @@ export type CreateWebhookRequestEventsItem =
   | "project.created"
   | "project.removed"
   | "project.renamed"
+  | "project.connection.created"
+  | "project.connection.updated"
+  | "project.connection.deleted"
   | "project.env-variable.created"
   | "project.env-variable.updated"
   | "project.env-variable.deleted"
@@ -199,6 +220,7 @@ export type CreateWebhookResponseEventsItem =
   | "ai-gateway.auto-reload.limit-reached"
   | "ai-gateway.balance-depleted"
   | "ai-gateway.budget.updated"
+  | "alert.action_triggered"
   | "alerts.triggered"
   | "botid.anomaly"
   | "budget.reached"
@@ -295,6 +317,9 @@ export type CreateWebhookResponseEventsItem =
   | "page-integrity.script.detected"
   | "project-created"
   | "project-removed"
+  | "project.connection.created"
+  | "project.connection.deleted"
+  | "project.connection.updated"
   | "project.created"
   | "project.domain.created"
   | "project.domain.deleted"
@@ -334,7 +359,7 @@ export interface CreateWebhookResponse {
   /** The ID of the projects the webhook is associated with */
   projectIds?: CreateWebhookResponseProjectIdsList | undefined;
   /** The webhook secret used to sign the payload */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** A number containing the date when the webhook was updated in in milliseconds */
   updatedAt: number;
   /** A string with the URL of the webhook */
@@ -361,6 +386,7 @@ export type GetWebhookResponseEventsItem =
   | "ai-gateway.auto-reload.limit-reached"
   | "ai-gateway.balance-depleted"
   | "ai-gateway.budget.updated"
+  | "alert.action_triggered"
   | "alerts.triggered"
   | "botid.anomaly"
   | "budget.reached"
@@ -457,6 +483,9 @@ export type GetWebhookResponseEventsItem =
   | "page-integrity.script.detected"
   | "project-created"
   | "project-removed"
+  | "project.connection.created"
+  | "project.connection.deleted"
+  | "project.connection.updated"
   | "project.created"
   | "project.domain.created"
   | "project.domain.deleted"
@@ -513,6 +542,7 @@ export type GetWebhooksResponseBodyCase0ItemEventsItem =
   | "ai-gateway.auto-reload.limit-reached"
   | "ai-gateway.balance-depleted"
   | "ai-gateway.budget.updated"
+  | "alert.action_triggered"
   | "alerts.triggered"
   | "botid.anomaly"
   | "budget.reached"
@@ -609,6 +639,9 @@ export type GetWebhooksResponseBodyCase0ItemEventsItem =
   | "page-integrity.script.detected"
   | "project-created"
   | "project-removed"
+  | "project.connection.created"
+  | "project.connection.deleted"
+  | "project.connection.updated"
   | "project.created"
   | "project.domain.created"
   | "project.domain.deleted"
@@ -744,6 +777,7 @@ export type GetWebhooksResponseBodyCase1ItemEventsItem =
   | "ai-gateway.auto-reload.limit-reached"
   | "ai-gateway.balance-depleted"
   | "ai-gateway.budget.updated"
+  | "alert.action_triggered"
   | "alerts.triggered"
   | "botid.anomaly"
   | "budget.reached"
@@ -840,6 +874,9 @@ export type GetWebhooksResponseBodyCase1ItemEventsItem =
   | "page-integrity.script.detected"
   | "project-created"
   | "project-removed"
+  | "project.connection.created"
+  | "project.connection.deleted"
+  | "project.connection.updated"
   | "project.created"
   | "project.domain.created"
   | "project.domain.deleted"

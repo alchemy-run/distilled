@@ -1,4 +1,3 @@
-import { readFile } from "node:fs/promises";
 /**
  * Application Default Credentials (AIP-4110), the lookup every Google
  * library performs:
@@ -17,6 +16,8 @@ import { readFile } from "node:fs/promises";
  *
  * Node only: it reads files.
  */
+
+import { readFile } from "node:fs/promises";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";

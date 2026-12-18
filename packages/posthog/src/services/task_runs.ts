@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: TaskRunErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: TaskRunErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -71,7 +77,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: TaskRunErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -83,7 +92,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** * `http` - http * `sse` - sse */
 export type ImportedMcpServerTypeEnum = "http" | "sse";
@@ -185,7 +200,7 @@ export interface CreateTasksRunRequest {
   /** Enable fast mode for models that support it. */
   fast_mode?: boolean | null | undefined;
   /** Ephemeral GitHub user token from PostHog Desktop for user-authored cloud pull requests. */
-  github_user_token?: string | Redacted.Redacted<string> | undefined;
+  github_user_token?: Redacted.Redacted<string> | undefined;
   /** Initial permission mode for the agent session. Claude runtimes accept PostHog permission presets like 'plan'. Codex runtimes accept native Codex modes like 'plan', 'auto', and 'read-only'. * `default` - default * `acceptEdits` - acceptEdits * `plan` - plan * `bypassPermissions` - bypassPermissions * `auto` - auto * `read-only` - read-only * `full-access` - full-access */
   initial_permission_mode?:
     | TaskRunBootstrapCreateRequestInitialPermissionModeEnum
@@ -602,7 +617,7 @@ export interface CreateTasksRunsSubscriptionTokenRequest {
 }
 export interface TaskRunSubscriptionTokenResponse {
   /** ChatGPT access token for the Codex app-server. It can stay valid for several days. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** ChatGPT account the access token belongs to */
   account_id: string;
   /** ChatGPT plan of the account, when known */
@@ -669,7 +684,7 @@ export interface GetTasksRunsConnectionTokenRequest {
 /** Response containing a JWT token for direct sandbox connection */
 export interface ConnectionTokenResponse {
   /** JWT token for authenticating with the sandbox */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export type GetTasksRunsLogEntryRequestOutput = "jsonl" | "json";
 export type GetTasksRunsLogEntryRequestScope = "chain" | "run";
@@ -738,7 +753,7 @@ export interface GetTasksRunsStreamTokenRequest {
 /** Response containing a JWT token (and resolved base URL) for reading a task run's live event stream */
 export interface StreamReadTokenResponse {
   /** Run-scoped JWT the browser presents to the agent-proxy to read this run's live event stream */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Base URL of the agent-proxy to read the stream from when routing via the proxy is enabled for this user. Null means read from the Django endpoint directly (same-origin). The client appends the run's stream path and sends the token as a Bearer header when this is set. */
   stream_base_url: string | null;
 }
@@ -1017,7 +1032,7 @@ export type UpdateTasksRunsPartialRequestStateMap = { [key: string]: unknown | u
 export type UpdateTasksRunsPartialRequestStateRemoveKeysList = Array<string>;
 /** State keys whose value to append to the list stored at that key, atomically under the row lock. Use instead of sending the whole list back through `state`, which loses concurrent appends to a read-modify-write race. */
 export type UpdateTasksRunsPartialRequestStateAppendMap = { [key: string]: unknown | undefined };
-/** * `agent_reported` - agent_reported * `agent_server_crash` - agent_server_crash * `agent_declined` - agent_declined * `output_parse_failed` - output_parse_failed * `poll_timeout` - poll_timeout * `pi_runtime_error` - pi_runtime_error * `upstream_stream_terminated` - upstream_stream_terminated * `upstream_connection_error` - upstream_connection_error * `upstream_timeout` - upstream_timeout * `upstream_provider_failure` - upstream_provider_failure * `upstream_rate_limited` - upstream_rate_limited * `upstream_request_rejected` - upstream_request_rejected * `content_block_rejection` - content_block_rejection * `turn_ended_without_response` - turn_ended_without_response * `subscription_usage_limit` - subscription_usage_limit * `task_spend_limit` - task_spend_limit * `agent_error` - agent_error * `ActiveSessionCapError` - ActiveSessionCapError */
+/** * `agent_reported` - agent_reported * `agent_server_crash` - agent_server_crash * `agent_declined` - agent_declined * `output_parse_failed` - output_parse_failed * `poll_timeout` - poll_timeout * `pi_runtime_error` - pi_runtime_error * `upstream_stream_terminated` - upstream_stream_terminated * `upstream_connection_error` - upstream_connection_error * `upstream_timeout` - upstream_timeout * `upstream_provider_failure` - upstream_provider_failure * `upstream_rate_limited` - upstream_rate_limited * `upstream_request_rejected` - upstream_request_rejected * `content_block_rejection` - content_block_rejection * `turn_ended_without_response` - turn_ended_without_response * `subscription_usage_limit` - subscription_usage_limit * `task_spend_limit` - task_spend_limit * `gateway_usage_limit` - gateway_usage_limit * `agent_error` - agent_error * `ActiveSessionCapError` - ActiveSessionCapError */
 export type ErrorTypeEnum =
   | "agent_reported"
   | "agent_server_crash"
@@ -1035,6 +1050,7 @@ export type ErrorTypeEnum =
   | "turn_ended_without_response"
   | "subscription_usage_limit"
   | "task_spend_limit"
+  | "gateway_usage_limit"
   | "agent_error"
   | "ActiveSessionCapError";
 export interface UpdateTasksRunsPartialRequest {
@@ -1058,7 +1074,7 @@ export interface UpdateTasksRunsPartialRequest {
   state_append?: UpdateTasksRunsPartialRequestStateAppendMap | undefined;
   /** Error message if execution failed */
   error_message?: string | null | undefined;
-  /** Why the run failed, set by the caller that marked it failed. * `agent_reported` - agent_reported * `agent_server_crash` - agent_server_crash * `agent_declined` - agent_declined * `output_parse_failed` - output_parse_failed * `poll_timeout` - poll_timeout * `pi_runtime_error` - pi_runtime_error * `upstream_stream_terminated` - upstream_stream_terminated * `upstream_connection_error` - upstream_connection_error * `upstream_timeout` - upstream_timeout * `upstream_provider_failure` - upstream_provider_failure * `upstream_rate_limited` - upstream_rate_limited * `upstream_request_rejected` - upstream_request_rejected * `content_block_rejection` - content_block_rejection * `turn_ended_without_response` - turn_ended_without_response * `subscription_usage_limit` - subscription_usage_limit * `task_spend_limit` - task_spend_limit * `agent_error` - agent_error * `ActiveSessionCapError` - ActiveSessionCapError */
+  /** Why the run failed, set by the caller that marked it failed. * `agent_reported` - agent_reported * `agent_server_crash` - agent_server_crash * `agent_declined` - agent_declined * `output_parse_failed` - output_parse_failed * `poll_timeout` - poll_timeout * `pi_runtime_error` - pi_runtime_error * `upstream_stream_terminated` - upstream_stream_terminated * `upstream_connection_error` - upstream_connection_error * `upstream_timeout` - upstream_timeout * `upstream_provider_failure` - upstream_provider_failure * `upstream_rate_limited` - upstream_rate_limited * `upstream_request_rejected` - upstream_request_rejected * `content_block_rejection` - content_block_rejection * `turn_ended_without_response` - turn_ended_without_response * `subscription_usage_limit` - subscription_usage_limit * `task_spend_limit` - task_spend_limit * `gateway_usage_limit` - gateway_usage_limit * `agent_error` - agent_error * `ActiveSessionCapError` - ActiveSessionCapError */
   error_type?: ErrorTypeEnum | (string & {}) | null | undefined;
 }
 export interface UpdateTasksRunsSetOutputPartialRequest {
@@ -1099,7 +1115,7 @@ export interface TaskRunErrorResponse {
   /** Machine-readable error code */
   code?: string | undefined;
   /** After confirmed warm startup nondelivery, echo this token in X-PostHog-Warm-Retry to retry the same run and message within 60 seconds. */
-  retry_token?: string | Redacted.Redacted<string> | undefined;
+  retry_token?: Redacted.Redacted<string> | undefined;
   /** Why PostHog Desktop access was denied, when applicable. * `startup_plan` - startup_plan * `prepaid_credits` - prepaid_credits */
   reason?: DesktopAccessReasonEnum | undefined;
   /** Request field associated with the error */

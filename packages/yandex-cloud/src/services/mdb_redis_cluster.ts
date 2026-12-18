@@ -133,7 +133,11 @@ export interface BackupClusterResponse {
 }
 export type StringMap = { [key: string]: string | undefined };
 /** Deployment environment. */
-export type ClusterEnvironment = "ENVIRONMENT_UNSPECIFIED" | "PRODUCTION" | "PRESTABLE";
+export type ClusterEnvironment =
+  | "ENVIRONMENT_UNSPECIFIED"
+  | "PRODUCTION"
+  | "PRESTABLE"
+  | (string & {});
 export type RedisConfig5_0MaxmemoryPolicy =
   | "MAXMEMORY_POLICY_UNSPECIFIED"
   | "VOLATILE_LRU"
@@ -143,7 +147,8 @@ export type RedisConfig5_0MaxmemoryPolicy =
   | "VOLATILE_RANDOM"
   | "ALLKEYS_RANDOM"
   | "VOLATILE_TTL"
-  | "NOEVICTION";
+  | "NOEVICTION"
+  | (string & {});
 export interface RedisConfig5_0ClientOutputBufferLimit {
   /** Total limit in bytes. */
   hardLimit?: string | undefined;
@@ -155,11 +160,11 @@ export interface RedisConfig5_0ClientOutputBufferLimit {
 /** Fields and structure of `RedisConfig` reflect Valkey configuration file parameters. */
 export interface RedisConfig5_0 {
   /** Valkey key eviction policy for a dataset that reaches maximum memory, available to the host. Valkey maxmemory setting depends on Managed Service for Valkey [host class](/docs/managed-redis/concepts/instance-types). All policies are described in detail in [Redis documentation](https://redis.io/topics/lru-cache). */
-  maxmemoryPolicy?: RedisConfig5_0MaxmemoryPolicy | (string & {}) | undefined;
+  maxmemoryPolicy?: RedisConfig5_0MaxmemoryPolicy | undefined;
   /** Time that Valkey keeps the connection open while the client is idle. If no new command is sent during that time, the connection is closed. */
   timeout?: string | undefined;
   /** Authentication password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Number of database buckets on a single redis-server process. */
   databases?: string | undefined;
   /** Threshold for logging slow requests to server in microseconds (log only slower than it). */
@@ -182,16 +187,17 @@ export type RedisConfig6_0MaxmemoryPolicy =
   | "VOLATILE_RANDOM"
   | "ALLKEYS_RANDOM"
   | "VOLATILE_TTL"
-  | "NOEVICTION";
+  | "NOEVICTION"
+  | (string & {});
 export type RedisConfig6_0ClientOutputBufferLimit = RedisConfig5_0ClientOutputBufferLimit;
 /** Fields and structure of `RedisConfig` reflect Valkey configuration file parameters. */
 export interface RedisConfig6_0 {
   /** Valkey key eviction policy for a dataset that reaches maximum memory, available to the host. Valkey maxmemory setting depends on Managed Service for Valkey [host class](/docs/managed-redis/concepts/instance-types). All policies are described in detail in [Redis documentation](https://redis.io/topics/lru-cache). */
-  maxmemoryPolicy?: RedisConfig6_0MaxmemoryPolicy | (string & {}) | undefined;
+  maxmemoryPolicy?: RedisConfig6_0MaxmemoryPolicy | undefined;
   /** Time that Valkey keeps the connection open while the client is idle. If no new command is sent during that time, the connection is closed. */
   timeout?: string | undefined;
   /** Authentication password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Number of database buckets on a single redis-server process. */
   databases?: string | undefined;
   /** Threshold for logging slow requests to server in microseconds (log only slower than it). */
@@ -214,16 +220,17 @@ export type RedisConfig6_2MaxmemoryPolicy =
   | "VOLATILE_RANDOM"
   | "ALLKEYS_RANDOM"
   | "VOLATILE_TTL"
-  | "NOEVICTION";
+  | "NOEVICTION"
+  | (string & {});
 export type RedisConfig6_2ClientOutputBufferLimit = RedisConfig5_0ClientOutputBufferLimit;
 /** Fields and structure of `RedisConfig` reflect Valkey configuration file parameters. */
 export interface RedisConfig6_2 {
   /** Valkey key eviction policy for a dataset that reaches maximum memory, available to the host. Valkey maxmemory setting depends on Managed Service for Valkey [host class](/docs/managed-redis/concepts/instance-types). All policies are described in detail in [Redis documentation](https://redis.io/topics/lru-cache). */
-  maxmemoryPolicy?: RedisConfig6_2MaxmemoryPolicy | (string & {}) | undefined;
+  maxmemoryPolicy?: RedisConfig6_2MaxmemoryPolicy | undefined;
   /** Time that Valkey keeps the connection open while the client is idle. If no new command is sent during that time, the connection is closed. */
   timeout?: string | undefined;
   /** Authentication password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Number of database buckets on a single redis-server process. */
   databases?: string | undefined;
   /** Threshold for logging slow requests to server in microseconds (log only slower than it). */
@@ -248,16 +255,17 @@ export type RedisConfig7_0MaxmemoryPolicy =
   | "VOLATILE_RANDOM"
   | "ALLKEYS_RANDOM"
   | "VOLATILE_TTL"
-  | "NOEVICTION";
+  | "NOEVICTION"
+  | (string & {});
 export type RedisConfig7_0ClientOutputBufferLimit = RedisConfig5_0ClientOutputBufferLimit;
 /** Fields and structure of `RedisConfig` reflect Valkey configuration file parameters. */
 export interface RedisConfig7_0 {
   /** Valkey key eviction policy for a dataset that reaches maximum memory, available to the host. Valkey maxmemory setting depends on Managed Service for Valkey [host class](/docs/managed-redis/concepts/instance-types). All policies are described in detail in [Redis documentation](https://redis.io/topics/lru-cache). */
-  maxmemoryPolicy?: RedisConfig7_0MaxmemoryPolicy | (string & {}) | undefined;
+  maxmemoryPolicy?: RedisConfig7_0MaxmemoryPolicy | undefined;
   /** Time that Valkey keeps the connection open while the client is idle. If no new command is sent during that time, the connection is closed. */
   timeout?: string | undefined;
   /** Authentication password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Number of database buckets on a single redis-server process. */
   databases?: string | undefined;
   /** Threshold for logging slow requests to server in microseconds (log only slower than it). */
@@ -307,16 +315,17 @@ export type RedisConfigMaxmemoryPolicy =
   | "VOLATILE_RANDOM"
   | "ALLKEYS_RANDOM"
   | "VOLATILE_TTL"
-  | "NOEVICTION";
+  | "NOEVICTION"
+  | (string & {});
 export type RedisConfigClientOutputBufferLimit = RedisConfig5_0ClientOutputBufferLimit;
 /** Fields and structure of `RedisConfig` reflect Valkey configuration file parameters. */
 export interface RedisConfig {
   /** Valkey key eviction policy for a dataset that reaches maximum memory, available to the host. Valkey maxmemory setting depends on Managed Service for Valkey [host class](/docs/managed-redis/concepts/instance-types). All policies are described in detail in [Redis documentation](https://redis.io/topics/lru-cache). */
-  maxmemoryPolicy?: RedisConfigMaxmemoryPolicy | (string & {}) | undefined;
+  maxmemoryPolicy?: RedisConfigMaxmemoryPolicy | undefined;
   /** Time that Valkey keeps the connection open while the client is idle. If no new command is sent during that time, the connection is closed. */
   timeout?: string | undefined;
   /** Authentication password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Number of database buckets on a single redis-server process. */
   databases?: string | undefined;
   /** Threshold for logging slow requests to server in microseconds (log only slower than it). */
@@ -475,7 +484,7 @@ export interface ConfigSpec {
   moniumLogs?: MoniumLogs | undefined;
 }
 export type StringList = Array<string>;
-export type ClusterPersistenceMode = "ON" | "OFF" | "ON_REPLICAS";
+export type ClusterPersistenceMode = "ON" | "OFF" | "ON_REPLICAS" | (string & {});
 export interface AnytimeMaintenanceWindow {}
 export type WeeklyMaintenanceWindowWeekDay =
   | "WEEK_DAY_UNSPECIFIED"
@@ -485,11 +494,12 @@ export type WeeklyMaintenanceWindowWeekDay =
   | "THU"
   | "FRI"
   | "SAT"
-  | "SUN";
+  | "SUN"
+  | (string & {});
 /** Weelky maintenance window settings. */
 export interface WeeklyMaintenanceWindow {
   /** Day of the week (in `DDD` format). */
-  day?: WeeklyMaintenanceWindowWeekDay | (string & {}) | undefined;
+  day?: WeeklyMaintenanceWindowWeekDay | undefined;
   /** Hour of the day in UTC (in `HH` format). */
   hour?: string | undefined;
 }
@@ -514,20 +524,24 @@ export interface Permissions {
   /** Databases parameter. */
   databases?: string | undefined;
 }
-export type AuthType = "AUTH_TYPE_UNSPECIFIED" | "AUTH_TYPE_PASSWORD" | "AUTH_TYPE_IAM";
+export type AuthType =
+  | "AUTH_TYPE_UNSPECIFIED"
+  | "AUTH_TYPE_PASSWORD"
+  | "AUTH_TYPE_IAM"
+  | (string & {});
 export interface UserSpec {
   /** Name of the Valkey user. */
   name?: string | undefined;
   /** Password of the Valkey user. */
-  passwords?: string | Redacted.Redacted<string> | undefined;
+  passwords?: StringList | undefined;
   /** Set of permissions to grant to the user. */
   permissions?: Permissions | undefined;
   /** Is Valkey user enabled */
   enabled?: boolean | undefined;
   /** Generate password using Connection Manager */
-  generatePassword?: string | Redacted.Redacted<string> | undefined;
+  generatePassword?: boolean | undefined;
   /** Authentication type for the user */
-  authType?: AuthType | (string & {}) | undefined;
+  authType?: AuthType | undefined;
 }
 export type UserSpecList = Array<UserSpec>;
 export type AnytimeMaintenanceWindow2 = AnytimeMaintenanceWindow;
@@ -540,10 +554,11 @@ export type DayOfWeek =
   | "THURSDAY"
   | "FRIDAY"
   | "SATURDAY"
-  | "SUNDAY";
+  | "SUNDAY"
+  | (string & {});
 export interface MaintenanceWindowSlot {
   /** Day of the week. */
-  day?: DayOfWeek | (string & {}) | undefined;
+  day?: DayOfWeek | undefined;
   /** Start time in UTC. */
   startTime?: TimeOfDay | undefined;
   /** Slot duration. */
@@ -573,7 +588,7 @@ export interface CreateClusterRequest {
   /** Custom labels for the Valkey cluster as `key:value` pairs. Maximum 64 per cluster. For example, "project": "mvp" or "source": "dictionary". */
   labels?: StringMap | undefined;
   /** Deployment environment of the Valkey cluster. */
-  environment?: ClusterEnvironment | (string & {}) | undefined;
+  environment?: ClusterEnvironment | undefined;
   /** Configuration and resources for hosts that should be created for the Valkey cluster. */
   configSpec?: ConfigSpec | undefined;
   /** Individual configurations for hosts that should be created for the Valkey cluster. */
@@ -589,7 +604,7 @@ export interface CreateClusterRequest {
   /** Deletion Protection inhibits deletion of the cluster */
   deletionProtection?: boolean | undefined;
   /** Persistence mode */
-  persistenceMode?: ClusterPersistenceMode | (string & {}) | undefined;
+  persistenceMode?: ClusterPersistenceMode | undefined;
   /** Enable FQDN instead of ip */
   announceHostnames?: boolean | undefined;
   /** Deprecated. Use maintenance_windows instead. Window of maintenance operations. */
@@ -811,7 +826,7 @@ export interface ClusterConfig {
   /** Monium logs shipping settings */
   moniumLogs?: MoniumLogs | undefined;
 }
-export type ClusterHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED";
+export type ClusterHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED" | (string & {});
 export type ClusterStatus =
   | "STATUS_UNKNOWN"
   | "CREATING"
@@ -820,7 +835,8 @@ export type ClusterStatus =
   | "UPDATING"
   | "STOPPING"
   | "STOPPED"
-  | "STARTING";
+  | "STARTING"
+  | (string & {});
 /** A planned maintenance operation. */
 export interface MaintenanceOperation {
   /** Information about this maintenance operation. */
@@ -930,7 +946,7 @@ export interface ListBackupsRequest {
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterBackupsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
-export type BackupBackupType = "BACKUP_TYPE_UNSPECIFIED" | "AUTOMATED" | "MANUAL";
+export type BackupBackupType = "BACKUP_TYPE_UNSPECIFIED" | "AUTOMATED" | "MANUAL" | (string & {});
 /** Description of a Valkey backup. For more information, see the Managed Service for Valkey [documentation](/docs/managed-redis/concepts/backup). */
 export interface Backup {
   /** ID of the backup. */
@@ -1031,10 +1047,15 @@ export interface ListHostsRequest {
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterHostsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
-export type HostRole = "ROLE_UNKNOWN" | "MASTER" | "REPLICA";
-export type HostHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED";
-export type ServiceType = "TYPE_UNSPECIFIED" | "REDIS" | "ARBITER" | "REDIS_CLUSTER";
-export type ServiceHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD";
+export type HostRole = "ROLE_UNKNOWN" | "MASTER" | "REPLICA" | (string & {});
+export type HostHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED" | (string & {});
+export type ServiceType =
+  | "TYPE_UNSPECIFIED"
+  | "REDIS"
+  | "ARBITER"
+  | "REDIS_CLUSTER"
+  | (string & {});
+export type ServiceHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | (string & {});
 export interface Service {
   /** Type of the service provided by the host. If the field has default value, it is not returned in the response. */
   type: ServiceType;
@@ -1076,14 +1097,15 @@ export interface ListHostsResponse {
 export type ListClusterLogsRequestServiceType =
   | "SERVICE_TYPE_UNSPECIFIED"
   | "REDIS"
-  | "VALKEY_AUDIT";
+  | "VALKEY_AUDIT"
+  | (string & {});
 export interface ListLogsRequest {
   /** ID of the Valkey cluster to request logs for. To get the Valkey cluster ID use a [ClusterService.List] request. */
   clusterId: string;
   /** Columns from the logs table to request. If no columns are specified, entire log records are returned. */
   columnFilter?: StringList | undefined;
   /** Type of the service to request logs about. */
-  serviceType?: ListClusterLogsRequestServiceType | (string & {}) | undefined;
+  serviceType?: ListClusterLogsRequestServiceType | undefined;
   /** Start timestamp for the logs request, in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
   fromTime?: string | undefined;
   /** End timestamp for the logs request, in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
@@ -1225,12 +1247,13 @@ export type RescheduleMaintenanceRequestRescheduleType =
   | "RESCHEDULE_TYPE_UNSPECIFIED"
   | "IMMEDIATE"
   | "NEXT_AVAILABLE_WINDOW"
-  | "SPECIFIC_TIME";
+  | "SPECIFIC_TIME"
+  | (string & {});
 export interface RescheduleMaintenanceRequest {
   /** ID of the Valkey cluster to reschedule the maintenance operation for. */
   clusterId: string;
   /** The type of reschedule request. */
-  rescheduleType?: RescheduleMaintenanceRequestRescheduleType | (string & {}) | undefined;
+  rescheduleType?: RescheduleMaintenanceRequestRescheduleType | undefined;
   /** The time until which this maintenance operation should be delayed. The value should be ahead of the first time when the maintenance operation has been scheduled for no more than two weeks. The value can also point to the past moment of time if [reschedule_type.IMMEDIATE] reschedule type is chosen. */
   delayedUntil?: string | undefined;
 }
@@ -1290,7 +1313,7 @@ export interface RestoreClusterRequest {
   /** Custom labels for the Valkey cluster as `` key:value `` pairs. Maximum 64 per cluster. For example, "project": "mvp" or "source": "dictionary". */
   labels?: StringMap | undefined;
   /** Deployment environment of the new Valkey cluster. */
-  environment?: ClusterEnvironment | (string & {}) | undefined;
+  environment?: ClusterEnvironment | undefined;
   /** Configuration for the Valkey cluster to be created. */
   configSpec?: ConfigSpec | undefined;
   /** Configurations for Valkey hosts that should be created for the cluster that is being created from the backup. If left empty, the hosts are taken from the source cluster of the backup. */
@@ -1304,7 +1327,7 @@ export interface RestoreClusterRequest {
   /** TLS port and functionality on\off */
   tlsEnabled?: boolean | undefined;
   /** Persistence mode */
-  persistenceMode?: ClusterPersistenceMode | (string & {}) | undefined;
+  persistenceMode?: ClusterPersistenceMode | undefined;
   /** Deletion Protection inhibits deletion of the cluster */
   deletionProtection?: boolean | undefined;
   /** Enable FQDN instead of ip */
@@ -1396,14 +1419,15 @@ export type StartClusterFailoverRequestFailoverType =
   | "FAILOVER_TYPE_UNSPECIFIED"
   | "SWITCH_TO_HOSTNAMES"
   | "SWITCH_FROM_HOSTNAMES"
-  | "SWITCH_FROM_ZONE";
+  | "SWITCH_FROM_ZONE"
+  | (string & {});
 export interface StartFailoverRequest {
   /** ID of the Valkey cluster to start failover on. */
   clusterId: string;
   /** List of hostnames. Can be empty for sentinel clusters or can contain multiple hosts for sharded clusters. */
   hostNames?: StringList | undefined;
   /** The type of failover request. */
-  failoverType?: StartClusterFailoverRequestFailoverType | (string & {}) | undefined;
+  failoverType?: StartClusterFailoverRequestFailoverType | undefined;
   /** ZoneID to switch hosts from. */
   zoneId?: string | undefined;
 }
@@ -1451,10 +1475,14 @@ export interface StopClusterResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }
@@ -1505,7 +1533,7 @@ export interface UpdateClusterRequest {
   /** Deletion Protection inhibits deletion of the cluster */
   deletionProtection?: boolean | undefined;
   /** Persistence mode */
-  persistenceMode?: ClusterPersistenceMode | (string & {}) | undefined;
+  persistenceMode?: ClusterPersistenceMode | undefined;
   /** ID of the network to move the cluster to. */
   networkId?: string | undefined;
   /** Enable FQDN instead of ip */

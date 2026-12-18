@@ -36,7 +36,8 @@ export type CloudProvider =
   | "CLOUD_PROVIDER_AWS"
   | "CLOUD_PROVIDER_GCP"
   | "CLOUD_PROVIDER_AUTO"
-  | "CLOUD_PROVIDER_OCI";
+  | "CLOUD_PROVIDER_OCI"
+  | (string & {});
 export interface SharedVolumeListItem {
   /** app name of object entity app */
   label: string;
@@ -63,11 +64,12 @@ export type ObjectCreationType =
   | "OBJECT_CREATION_TYPE_CREATE_FAIL_IF_EXISTS"
   | "OBJECT_CREATION_TYPE_CREATE_OVERWRITE_IF_EXISTS"
   | "OBJECT_CREATION_TYPE_ANONYMOUS_OWNED_BY_APP"
-  | "OBJECT_CREATION_TYPE_EPHEMERAL";
+  | "OBJECT_CREATION_TYPE_EPHEMERAL"
+  | (string & {});
 export interface SharedVolumeGetOrCreateRequest {
   deploymentName?: string | undefined;
   environmentName?: string | undefined;
-  objectCreationType?: ObjectCreationType | (string & {}) | undefined;
+  objectCreationType?: ObjectCreationType | undefined;
   /** only used with OBJECT_CREATION_TYPE_ANONYMOUS_OWNED_BY_APP */
   appId?: string | undefined;
 }
@@ -88,7 +90,8 @@ export type FileEntryFileType =
   | "DIRECTORY"
   | "SYMLINK"
   | "FIFO"
-  | "SOCKET";
+  | "SOCKET"
+  | (string & {});
 /** A file entry when listing files in a volume or network file system. */
 export interface FileEntry {
   path: string;

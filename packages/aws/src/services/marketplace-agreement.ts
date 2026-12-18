@@ -181,7 +181,7 @@ export class ValidationException
         }),
       ),
       fields: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.suspend(() => __S(1505, __c47, 1)).annotate({
+        /*@__PURE__*/ S.suspend(() => __S(1537, __c48, 1)).annotate({
           identifier: "ValidationExceptionFieldList",
         }),
       ),
@@ -196,12 +196,12 @@ export interface AgreementApprovalPurchaseOrder {
   purchaseOrderReference?: string | undefined;
 }
 export type AgreementApprovalPurchaseOrders = AgreementApprovalPurchaseOrder[];
-export type AgreementApprovalNote = string | redacted.Redacted<string>;
+export type AgreementApprovalNote = redacted.Redacted<string>;
 export type ApproverOutcomeId = string;
 export interface BuyerAgreementApprovalApproverInput {
   agreementApprovalId: string;
   purchaseOrders?: AgreementApprovalPurchaseOrder[] | undefined;
-  note?: string | redacted.Redacted<string> | undefined;
+  note?: redacted.Redacted<string> | undefined;
   approverOutcomeIdToOverride?: string | undefined;
 }
 export interface AcceptAgreementApprovalInput {
@@ -231,13 +231,13 @@ export type AgreementCancellationRequestReasonCode =
   | "BUYER_DISSATISFACTION"
   | "OTHER"
   | (string & {});
-export type AgreementCancellationRequestDescription = string | redacted.Redacted<string>;
+export type AgreementCancellationRequestDescription = redacted.Redacted<string>;
 export interface AcceptAgreementCancellationRequestOutput {
   agreementId?: string | undefined;
   agreementCancellationRequestId?: string | undefined;
   status?: AgreementCancellationRequestStatus | undefined;
   reasonCode?: AgreementCancellationRequestReasonCode | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
 }
@@ -256,7 +256,7 @@ export type PaymentRequestStatus =
   | "CANCELLED"
   | (string & {});
 export type PaymentRequestName = string;
-export type PaymentRequestDescription = string | redacted.Redacted<string>;
+export type PaymentRequestDescription = redacted.Redacted<string>;
 export type PositiveAmountUpto8Decimals = string;
 export type CurrencyCode = string;
 export interface AcceptAgreementPaymentRequestOutput {
@@ -264,7 +264,7 @@ export interface AcceptAgreementPaymentRequestOutput {
   agreementId?: string | undefined;
   status?: PaymentRequestStatus | undefined;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   chargeAmount?: string | undefined;
   currencyCode?: string | undefined;
   createdAt?: Date | undefined;
@@ -297,7 +297,7 @@ export type BillingAdjustmentReasonCode =
   | "BUYER_DISSATISFACTION"
   | "OTHER"
   | (string & {});
-export type BillingAdjustmentDescription = string | redacted.Redacted<string>;
+export type BillingAdjustmentDescription = redacted.Redacted<string>;
 export type ClientToken = string;
 export interface BatchCreateBillingAdjustmentRequestEntry {
   agreementId: string;
@@ -305,7 +305,7 @@ export interface BatchCreateBillingAdjustmentRequestEntry {
   adjustmentAmount: string;
   currencyCode: string;
   adjustmentReasonCode: BillingAdjustmentReasonCode;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   clientToken: string;
 }
 export type BatchCreateBillingAdjustmentRequestEntryList =
@@ -339,18 +339,18 @@ export interface CancelAgreementInput {
   agreementId: string;
 }
 export interface CancelAgreementOutput {}
-export type AgreementCancellationRequestCancellationReason = string | redacted.Redacted<string>;
+export type AgreementCancellationRequestCancellationReason = redacted.Redacted<string>;
 export interface CancelAgreementCancellationRequestInput {
   agreementId: string;
   agreementCancellationRequestId: string;
-  cancellationReason: string | redacted.Redacted<string>;
+  cancellationReason: redacted.Redacted<string>;
 }
 export type AgreementCancellationRequestStatusMessage = string;
 export interface CancelAgreementCancellationRequestOutput {
   agreementCancellationRequestId?: string | undefined;
   agreementId?: string | undefined;
   reasonCode?: AgreementCancellationRequestReasonCode | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status?: AgreementCancellationRequestStatus | undefined;
   statusMessage?: string | undefined;
   createdAt?: Date | undefined;
@@ -365,7 +365,7 @@ export interface CancelAgreementPaymentRequestOutput {
   agreementId?: string | undefined;
   status?: PaymentRequestStatus | undefined;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   chargeAmount?: string | undefined;
   currencyCode?: string | undefined;
   createdAt?: Date | undefined;
@@ -394,6 +394,7 @@ export interface RenewalTermConfiguration {
 export type PaymentRequestApprovalStrategy =
   | "AUTO_APPROVE_ON_EXPIRATION"
   | "WAIT_FOR_APPROVAL"
+  | "AUTO_APPROVE_ON_CREATION"
   | (string & {});
 export type ISO8601Duration = string;
 export interface VariablePaymentTermConfiguration {
@@ -426,15 +427,15 @@ export type TaxEstimation = "DISABLED" | "ENABLED" | (string & {});
 export interface TaxConfiguration {
   taxEstimation?: TaxEstimation | undefined;
 }
-export type PersonName = string | redacted.Redacted<string>;
-export type EmailAddress = string | redacted.Redacted<string>;
-export type ContactCompanyName = string | redacted.Redacted<string>;
+export type PersonName = redacted.Redacted<string>;
+export type EmailAddress = redacted.Redacted<string>;
+export type ContactCompanyName = redacted.Redacted<string>;
 export type CountryCode = string;
 export interface AcceptorContact {
-  firstName: string | redacted.Redacted<string>;
-  lastName: string | redacted.Redacted<string>;
-  emailAddress: string | redacted.Redacted<string>;
-  companyName: string | redacted.Redacted<string>;
+  firstName: redacted.Redacted<string>;
+  lastName: redacted.Redacted<string>;
+  emailAddress: redacted.Redacted<string>;
+  companyName: redacted.Redacted<string>;
   countryCode: string;
 }
 export interface CreateAgreementRequestInput {
@@ -533,10 +534,12 @@ export interface Resource {
 export type Resources = Resource[];
 export type OfferId = string;
 export type OfferSetId = string;
+export type PrincipalOfferId = string;
 export interface ProposalSummary {
   resources?: Resource[] | undefined;
   offerId?: string | undefined;
   offerSetId?: string | undefined;
+  principalOfferId?: string | undefined;
 }
 export type AgreementStatus =
   | "ACTIVE"
@@ -609,32 +612,32 @@ export type ApproverOutcomeStatus =
   | "EXPIRED"
   | "SKIPPED"
   | (string & {});
-export type ApproverName = string | redacted.Redacted<string>;
+export type ApproverName = redacted.Redacted<string>;
 export type PrincipalArn = string;
 export interface CallerIdentity {
   principalArn: string;
 }
 export interface EmailApproverOutcome {
-  note?: string | redacted.Redacted<string> | undefined;
+  note?: redacted.Redacted<string> | undefined;
   status: ApproverOutcomeStatus;
   updatedAt: Date;
   approverOutcomeId?: string | undefined;
-  emailAddress: string | redacted.Redacted<string>;
-  name?: string | redacted.Redacted<string> | undefined;
+  emailAddress: redacted.Redacted<string>;
+  name?: redacted.Redacted<string> | undefined;
   purchaseOrders?: AgreementApprovalPurchaseOrder[] | undefined;
   overriddenBy?: CallerIdentity | undefined;
 }
 export interface ProcurementToolApproverOutcome {
-  note?: string | redacted.Redacted<string> | undefined;
+  note?: redacted.Redacted<string> | undefined;
   status: ApproverOutcomeStatus;
   updatedAt: Date;
   approverOutcomeId?: string | undefined;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   purchaseOrders?: AgreementApprovalPurchaseOrder[] | undefined;
   overriddenBy?: CallerIdentity | undefined;
 }
 export interface AwsOrganizationApproverOutcome {
-  note?: string | redacted.Redacted<string> | undefined;
+  note?: redacted.Redacted<string> | undefined;
   status: ApproverOutcomeStatus;
   updatedAt: Date;
   approverOutcomeId?: string | undefined;
@@ -670,7 +673,7 @@ export type BuyerAgreementApprovalLevels = BuyerAgreementApprovalLevel[];
 export type AgreementApprovalPlanReference = string;
 export interface BuyerAgreementApprovalPlanInput {
   planReference: string;
-  requesterNote?: string | redacted.Redacted<string> | undefined;
+  requesterNote?: redacted.Redacted<string> | undefined;
 }
 export type ProposerLegalName = string;
 export interface AgreementApprovalProposer {
@@ -725,7 +728,7 @@ export interface GetAgreementCancellationRequestOutput {
   agreementCancellationRequestId?: string | undefined;
   agreementId?: string | undefined;
   reasonCode?: AgreementCancellationRequestReasonCode | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status?: AgreementCancellationRequestStatus | undefined;
   statusMessage?: string | undefined;
   createdAt?: Date | undefined;
@@ -745,7 +748,7 @@ export interface GetAgreementEntitlementsInput {
   nextToken?: string | undefined;
 }
 export type EntitlementType = string;
-export type RegistrationToken = string | redacted.Redacted<string>;
+export type RegistrationToken = redacted.Redacted<string>;
 export type AgreementEntitlementStatus =
   | "PROVISIONED"
   | "SCHEDULED"
@@ -763,12 +766,13 @@ export type AgreementEntitlementStatusReasonCode =
   | "AGREEMENT_INACTIVE"
   | "AGREEMENT_ACTIVE"
   | "PRODUCT_RESTRICTED"
+  | "DEPROVISIONING_IN_PROGRESS"
   | (string & {});
 export type AwsArn = string;
 export interface AgreementEntitlement {
   resource?: Resource | undefined;
   type?: string | undefined;
-  registrationToken?: string | redacted.Redacted<string> | undefined;
+  registrationToken?: redacted.Redacted<string> | undefined;
   status?: AgreementEntitlementStatus | undefined;
   statusReasonCode?: AgreementEntitlementStatusReasonCode | undefined;
   licenseArn?: string | undefined;
@@ -783,16 +787,19 @@ export interface GetAgreementPaymentRequestInput {
   agreementId: string;
 }
 export type PaymentRequestStatusMessage = string;
+export type InvoiceDescription = redacted.Redacted<string>;
 export interface GetAgreementPaymentRequestOutput {
   paymentRequestId?: string | undefined;
   agreementId?: string | undefined;
   status?: PaymentRequestStatus | undefined;
   statusMessage?: string | undefined;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
+  invoiceDescription?: redacted.Redacted<string> | undefined;
   chargeId?: string | undefined;
   chargeAmount?: string | undefined;
   currencyCode?: string | undefined;
+  invoiceId?: string | undefined;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
 }
@@ -818,11 +825,11 @@ export interface GetAgreementRequestApprovalPlansInput {
 }
 export type AgreementApprovalPlanName = string;
 export interface EmailApprover {
-  emailAddress: string | redacted.Redacted<string>;
-  name?: string | redacted.Redacted<string> | undefined;
+  emailAddress: redacted.Redacted<string>;
+  name?: redacted.Redacted<string> | undefined;
 }
 export interface ProcurementToolApprover {
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
 }
 export type OrganizationId = string;
 export interface AwsOrganizationAdminApprover {
@@ -855,10 +862,23 @@ export interface BuyerAgreementApprovalPlanLevel {
   groups: BuyerAgreementApprovalPlanGroup[];
 }
 export type BuyerAgreementApprovalPlanLevels = BuyerAgreementApprovalPlanLevel[];
+export type BuyerAgreementApprovalPolicyId = string;
+export type BuyerAgreementApprovalPolicyRevision = number;
+export type BuyerAgreementApprovalPolicyRuleName = string;
+export interface BuyerAgreementApprovalPolicyRule {
+  name: string;
+}
+export type BuyerAgreementApprovalPolicyRules = BuyerAgreementApprovalPolicyRule[];
+export interface BuyerAgreementApprovalPolicySource {
+  approvalPolicyId: string;
+  approvalPolicyRevision?: number | undefined;
+  matchedRules: BuyerAgreementApprovalPolicyRule[];
+}
 export interface BuyerAgreementApprovalPlan {
   planReference: string;
   name?: string | undefined;
   levels: BuyerAgreementApprovalPlanLevel[];
+  policySource?: BuyerAgreementApprovalPolicySource | undefined;
 }
 export type AgreementApprovalPlan = { buyerAgreementApprovalPlan: BuyerAgreementApprovalPlan };
 export type AgreementApprovalPlans = AgreementApprovalPlan[];
@@ -1017,17 +1037,52 @@ export interface FixedUpfrontPricingTerm {
   price?: string | undefined;
   grants?: GrantItem[] | undefined;
 }
+export type PaymentRequestApprovalStrategyList = PaymentRequestApprovalStrategy[];
 export interface VariablePaymentTerm {
   type?: string | undefined;
   id?: string | undefined;
   currencyCode?: string | undefined;
   maxTotalChargeAmount?: string | undefined;
   configuration?: VariablePaymentTermConfiguration | undefined;
+  paymentRequestApprovalStrategies?: PaymentRequestApprovalStrategy[] | undefined;
 }
 export interface NetPaymentTerm {
   type?: string | undefined;
   id?: string | undefined;
   paymentDuePeriod?: string | undefined;
+}
+export type DiscountProductId = string;
+export interface DiscountProduct {
+  id?: string | undefined;
+}
+export type ProductList = DiscountProduct[];
+export interface DiscountAppliesTo {
+  products?: DiscountProduct[] | undefined;
+}
+export type DiscountPercentage = string;
+export interface DimensionDiscount {
+  dimensionKey?: string | undefined;
+  discountPercentage?: string | undefined;
+}
+export type DimensionDiscountList = DimensionDiscount[];
+export type PriceProtection = "Enabled" | "Disabled" | (string & {});
+export interface DiscountRule {
+  appliesTo: DiscountAppliesTo;
+  dimensionDiscounts: DimensionDiscount[];
+  priceProtection: PriceProtection;
+}
+export type DiscountRuleList = DiscountRule[];
+export interface DiscountPricingTerm {
+  type: string;
+  id?: string | undefined;
+  discounts?: DiscountRule[] | undefined;
+}
+export type CommitmentAmount = string;
+export interface CommitmentTerm {
+  type: string;
+  id?: string | undefined;
+  totalAmount?: string | undefined;
+  currencyCode?: string | undefined;
 }
 export type AgreementRequestTerm =
   | {
@@ -1044,6 +1099,8 @@ export type AgreementRequestTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1059,6 +1116,8 @@ export type AgreementRequestTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1074,6 +1133,8 @@ export type AgreementRequestTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1089,6 +1150,8 @@ export type AgreementRequestTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1104,6 +1167,8 @@ export type AgreementRequestTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1119,6 +1184,8 @@ export type AgreementRequestTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1134,6 +1201,8 @@ export type AgreementRequestTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1149,6 +1218,8 @@ export type AgreementRequestTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1164,6 +1235,8 @@ export type AgreementRequestTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1179,6 +1252,8 @@ export type AgreementRequestTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1194,6 +1269,8 @@ export type AgreementRequestTerm =
       fixedUpfrontPricingTerm: FixedUpfrontPricingTerm;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1209,6 +1286,8 @@ export type AgreementRequestTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm: VariablePaymentTerm;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1224,6 +1303,42 @@ export type AgreementRequestTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm: NetPaymentTerm;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
+    }
+  | {
+      legalTerm?: undefined;
+      supportTerm?: undefined;
+      renewalTerm?: undefined;
+      usageBasedPricingTerm?: undefined;
+      configurableUpfrontPricingTerm?: undefined;
+      byolPricingTerm?: undefined;
+      recurringPaymentTerm?: undefined;
+      validityTerm?: undefined;
+      paymentScheduleTerm?: undefined;
+      freeTrialPricingTerm?: undefined;
+      fixedUpfrontPricingTerm?: undefined;
+      variablePaymentTerm?: undefined;
+      netPaymentTerm?: undefined;
+      discountPricingTerm: DiscountPricingTerm;
+      commitmentTerm?: undefined;
+    }
+  | {
+      legalTerm?: undefined;
+      supportTerm?: undefined;
+      renewalTerm?: undefined;
+      usageBasedPricingTerm?: undefined;
+      configurableUpfrontPricingTerm?: undefined;
+      byolPricingTerm?: undefined;
+      recurringPaymentTerm?: undefined;
+      validityTerm?: undefined;
+      paymentScheduleTerm?: undefined;
+      freeTrialPricingTerm?: undefined;
+      fixedUpfrontPricingTerm?: undefined;
+      variablePaymentTerm?: undefined;
+      netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm: CommitmentTerm;
     };
 export type AgreementRequestTermList = AgreementRequestTerm[];
 export interface GetAgreementRequestTermsOutput {
@@ -1250,6 +1365,8 @@ export type AcceptedTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1265,6 +1382,8 @@ export type AcceptedTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1280,6 +1399,8 @@ export type AcceptedTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1295,6 +1416,8 @@ export type AcceptedTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1310,6 +1433,8 @@ export type AcceptedTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1325,6 +1450,8 @@ export type AcceptedTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1340,6 +1467,8 @@ export type AcceptedTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1355,6 +1484,8 @@ export type AcceptedTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1370,6 +1501,8 @@ export type AcceptedTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1385,6 +1518,8 @@ export type AcceptedTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1400,6 +1535,8 @@ export type AcceptedTerm =
       fixedUpfrontPricingTerm: FixedUpfrontPricingTerm;
       variablePaymentTerm?: undefined;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1415,6 +1552,8 @@ export type AcceptedTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm: VariablePaymentTerm;
       netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
     }
   | {
       legalTerm?: undefined;
@@ -1430,6 +1569,42 @@ export type AcceptedTerm =
       fixedUpfrontPricingTerm?: undefined;
       variablePaymentTerm?: undefined;
       netPaymentTerm: NetPaymentTerm;
+      discountPricingTerm?: undefined;
+      commitmentTerm?: undefined;
+    }
+  | {
+      legalTerm?: undefined;
+      supportTerm?: undefined;
+      renewalTerm?: undefined;
+      usageBasedPricingTerm?: undefined;
+      configurableUpfrontPricingTerm?: undefined;
+      byolPricingTerm?: undefined;
+      recurringPaymentTerm?: undefined;
+      validityTerm?: undefined;
+      paymentScheduleTerm?: undefined;
+      freeTrialPricingTerm?: undefined;
+      fixedUpfrontPricingTerm?: undefined;
+      variablePaymentTerm?: undefined;
+      netPaymentTerm?: undefined;
+      discountPricingTerm: DiscountPricingTerm;
+      commitmentTerm?: undefined;
+    }
+  | {
+      legalTerm?: undefined;
+      supportTerm?: undefined;
+      renewalTerm?: undefined;
+      usageBasedPricingTerm?: undefined;
+      configurableUpfrontPricingTerm?: undefined;
+      byolPricingTerm?: undefined;
+      recurringPaymentTerm?: undefined;
+      validityTerm?: undefined;
+      paymentScheduleTerm?: undefined;
+      freeTrialPricingTerm?: undefined;
+      fixedUpfrontPricingTerm?: undefined;
+      variablePaymentTerm?: undefined;
+      netPaymentTerm?: undefined;
+      discountPricingTerm?: undefined;
+      commitmentTerm: CommitmentTerm;
     };
 export type AcceptedTermList = AcceptedTerm[];
 export interface GetAgreementTermsOutput {
@@ -1583,6 +1758,7 @@ export interface PaymentRequestSummary {
   chargeId?: string | undefined;
   chargeAmount?: string | undefined;
   currencyCode?: string | undefined;
+  invoiceId?: string | undefined;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
 }
@@ -1639,18 +1815,18 @@ export interface ListBillingAdjustmentRequestsOutput {
 }
 export interface BuyerAgreementApprovalRejectionInput {
   agreementApprovalId: string;
-  note: string | redacted.Redacted<string>;
+  note: redacted.Redacted<string>;
   approverOutcomeIdToOverride?: string | undefined;
 }
 export interface RejectAgreementApprovalInput {
   buyerAgreementApprovalRejectionInput?: BuyerAgreementApprovalRejectionInput | undefined;
 }
 export interface RejectAgreementApprovalOutput {}
-export type AgreementCancellationRequestRejectionReason = string | redacted.Redacted<string>;
+export type AgreementCancellationRequestRejectionReason = redacted.Redacted<string>;
 export interface RejectAgreementCancellationRequestInput {
   agreementId: string;
   agreementCancellationRequestId: string;
-  rejectionReason: string | redacted.Redacted<string>;
+  rejectionReason: redacted.Redacted<string>;
 }
 export interface RejectAgreementCancellationRequestOutput {
   agreementId?: string | undefined;
@@ -1658,7 +1834,7 @@ export interface RejectAgreementCancellationRequestOutput {
   status?: AgreementCancellationRequestStatus | undefined;
   statusMessage?: string | undefined;
   reasonCode?: AgreementCancellationRequestReasonCode | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
 }
@@ -1674,7 +1850,7 @@ export interface RejectAgreementPaymentRequestOutput {
   status?: PaymentRequestStatus | undefined;
   statusMessage?: string | undefined;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   chargeAmount?: string | undefined;
   currencyCode?: string | undefined;
   createdAt?: Date | undefined;
@@ -1734,14 +1910,14 @@ export interface SendAgreementCancellationRequestInput {
   agreementId: string;
   reasonCode: AgreementCancellationRequestReasonCode;
   clientToken?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export interface SendAgreementCancellationRequestOutput {
   agreementId?: string | undefined;
   agreementCancellationRequestId?: string | undefined;
   status?: AgreementCancellationRequestStatus | undefined;
   reasonCode?: AgreementCancellationRequestReasonCode | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
 }
@@ -1751,14 +1927,16 @@ export interface SendAgreementPaymentRequestInput {
   termId: string;
   name: string;
   chargeAmount: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
+  invoiceDescription?: redacted.Redacted<string> | undefined;
 }
 export interface SendAgreementPaymentRequestOutput {
   paymentRequestId?: string | undefined;
   agreementId?: string | undefined;
   status?: PaymentRequestStatus | undefined;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
+  invoiceDescription?: redacted.Redacted<string> | undefined;
   chargeAmount?: string | undefined;
   currencyCode?: string | undefined;
   createdAt?: Date | undefined;
@@ -1925,8 +2103,8 @@ export const acceptAgreementApproval: API.OperationMethod<
   AcceptAgreementApprovalError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1537, __c48, 1) as any as S.Schema<AcceptAgreementApprovalInput>,
-  output: __S(1568, __c49, 0) as any as S.Schema<AcceptAgreementApprovalOutput>,
+  input: __S(1569, __c49, 1) as any as S.Schema<AcceptAgreementApprovalInput>,
+  output: __S(1600, __c50, 0) as any as S.Schema<AcceptAgreementApprovalOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1962,8 +2140,8 @@ export const acceptAgreementCancellationRequest: API.OperationMethod<
   AcceptAgreementCancellationRequestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<AcceptAgreementCancellationRequestInput>,
-  output: __S(1664, __c52, 0) as any as S.Schema<AcceptAgreementCancellationRequestOutput>,
+  input: __S(1664, __c52, 0) as any as S.Schema<AcceptAgreementCancellationRequestInput>,
+  output: __S(1696, __c53, 0) as any as S.Schema<AcceptAgreementCancellationRequestOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1999,8 +2177,8 @@ export const acceptAgreementPaymentRequest: API.OperationMethod<
   AcceptAgreementPaymentRequestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<AcceptAgreementPaymentRequestInput>,
-  output: __S(1728, __c54, 0) as any as S.Schema<AcceptAgreementPaymentRequestOutput>,
+  input: __S(1728, __c54, 0) as any as S.Schema<AcceptAgreementPaymentRequestInput>,
+  output: __S(1760, __c55, 0) as any as S.Schema<AcceptAgreementPaymentRequestOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2107,7 +2285,7 @@ export const cancelAgreement: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<CancelAgreementInput>,
-  output: __S(1568, __c49, 0) as any as S.Schema<CancelAgreementOutput>,
+  output: __S(1600, __c50, 0) as any as S.Schema<CancelAgreementOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2181,7 +2359,7 @@ export const cancelAgreementPaymentRequest: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<CancelAgreementPaymentRequestInput>,
-  output: __S(1728, __c54, 0) as any as S.Schema<CancelAgreementPaymentRequestOutput>,
+  output: __S(1760, __c55, 0) as any as S.Schema<CancelAgreementPaymentRequestOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2216,7 +2394,7 @@ export const cancelAgreementRequest: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<CancelAgreementRequestInput>,
-  output: __S(1568, __c49, 0) as any as S.Schema<CancelAgreementRequestOutput>,
+  output: __S(1600, __c50, 0) as any as S.Schema<CancelAgreementRequestOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2520,7 +2698,7 @@ export type GetAgreementRequestApprovalPlansError =
   | ValidationException
   | CommonErrors;
 /**
- * Retrieves the approval plans that apply to an agreement request. Only the acceptor of the agreement request can call this operation. Each approval plan lists its approval levels and the approvers at each level. Pass the `planReference` of an approval plan to `StartAgreementApprovals` to start an agreement approval for it.
+ * Retrieves the approval plans that apply to an agreement request. The acceptor, or the management account or a delegated administrator of the acceptor's AWS organization, can call this operation. Each approval plan lists its approval levels and the approvers at each level. Pass the `planReference` of an approval plan to `StartAgreementApprovals` to start an agreement approval for it.
  */
 export const getAgreementRequestApprovalPlans: API.PaginatedOperationMethod<
   GetAgreementRequestApprovalPlansInput & RegionInput,
@@ -2530,7 +2708,7 @@ export const getAgreementRequestApprovalPlans: API.PaginatedOperationMethod<
   AgreementApprovalPlan
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(800, __c25, 0) as any as S.Schema<GetAgreementRequestApprovalPlansInput>,
-  output: __S(813, __c25, 13) as any as S.Schema<GetAgreementRequestApprovalPlansOutput>,
+  output: __S(816, __c25, 16) as any as S.Schema<GetAgreementRequestApprovalPlansOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2619,8 +2797,8 @@ export const getAgreementTerms: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AcceptedTerm
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<GetAgreementTermsInput>,
-  output: __S(929, __c29, 1) as any as S.Schema<GetAgreementTermsOutput>,
+  input: __S(960, __c30, 0) as any as S.Schema<GetAgreementTermsInput>,
+  output: __S(961, __c30, 1) as any as S.Schema<GetAgreementTermsOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2658,8 +2836,8 @@ export const getBillingAdjustmentRequest: API.OperationMethod<
   GetBillingAdjustmentRequestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<GetBillingAdjustmentRequestInput>,
-  output: __S(961, __c30, 1) as any as S.Schema<GetBillingAdjustmentRequestOutput>,
+  input: __S(992, __c31, 0) as any as S.Schema<GetBillingAdjustmentRequestInput>,
+  output: __S(993, __c31, 1) as any as S.Schema<GetBillingAdjustmentRequestOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2691,8 +2869,8 @@ export const listAgreementApprovals: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AgreementApprovalSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<ListAgreementApprovalsInput>,
-  output: __S(993, __c31, 1) as any as S.Schema<ListAgreementApprovalsOutput>,
+  input: __S(1024, __c32, 0) as any as S.Schema<ListAgreementApprovalsInput>,
+  output: __S(1025, __c32, 1) as any as S.Schema<ListAgreementApprovalsOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2731,8 +2909,8 @@ export const listAgreementCancellationRequests: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AgreementCancellationRequestSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<ListAgreementCancellationRequestsInput>,
-  output: __S(1059, __c33, 3) as any as S.Schema<ListAgreementCancellationRequestsOutput>,
+  input: __S(1088, __c34, 0) as any as S.Schema<ListAgreementCancellationRequestsInput>,
+  output: __S(1091, __c34, 3) as any as S.Schema<ListAgreementCancellationRequestsOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2769,8 +2947,8 @@ export const listAgreementCharges: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Charge
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<ListAgreementChargesInput>,
-  output: __S(1091, __c34, 3) as any as S.Schema<ListAgreementChargesOutput>,
+  input: __S(1120, __c35, 0) as any as S.Schema<ListAgreementChargesInput>,
+  output: __S(1123, __c35, 3) as any as S.Schema<ListAgreementChargesOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2810,8 +2988,8 @@ export const listAgreementInvoiceLineItems: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AgreementInvoiceLineItemGroupSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1121, __c35, 1) as any as S.Schema<ListAgreementInvoiceLineItemsInput>,
-  output: __S(1125, __c35, 5) as any as S.Schema<ListAgreementInvoiceLineItemsOutput>,
+  input: __S(1153, __c36, 1) as any as S.Schema<ListAgreementInvoiceLineItemsInput>,
+  output: __S(1157, __c36, 5) as any as S.Schema<ListAgreementInvoiceLineItemsOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2851,8 +3029,8 @@ export const listAgreementPaymentRequests: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PaymentRequestSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<ListAgreementPaymentRequestsInput>,
-  output: __S(1155, __c36, 3) as any as S.Schema<ListAgreementPaymentRequestsOutput>,
+  input: __S(1184, __c37, 0) as any as S.Schema<ListAgreementPaymentRequestsInput>,
+  output: __S(1187, __c37, 3) as any as S.Schema<ListAgreementPaymentRequestsOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2889,8 +3067,8 @@ export const listAgreementRequests: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AgreementRequestSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<ListAgreementRequestsInput>,
-  output: __S(1187, __c37, 3) as any as S.Schema<ListAgreementRequestsOutput>,
+  input: __S(1216, __c38, 0) as any as S.Schema<ListAgreementRequestsInput>,
+  output: __S(1219, __c38, 3) as any as S.Schema<ListAgreementRequestsOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2927,8 +3105,8 @@ export const listBillingAdjustmentRequests: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   BillingAdjustmentSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<ListBillingAdjustmentRequestsInput>,
-  output: __S(1219, __c38, 3) as any as S.Schema<ListBillingAdjustmentRequestsOutput>,
+  input: __S(1248, __c39, 0) as any as S.Schema<ListBillingAdjustmentRequestsInput>,
+  output: __S(1251, __c39, 3) as any as S.Schema<ListBillingAdjustmentRequestsOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2966,8 +3144,8 @@ export const rejectAgreementApproval: API.OperationMethod<
   RejectAgreementApprovalError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1249, __c39, 1) as any as S.Schema<RejectAgreementApprovalInput>,
-  output: __S(1568, __c49, 0) as any as S.Schema<RejectAgreementApprovalOutput>,
+  input: __S(1281, __c40, 1) as any as S.Schema<RejectAgreementApprovalInput>,
+  output: __S(1600, __c50, 0) as any as S.Schema<RejectAgreementApprovalOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3003,8 +3181,8 @@ export const rejectAgreementCancellationRequest: API.OperationMethod<
   RejectAgreementCancellationRequestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<RejectAgreementCancellationRequestInput>,
-  output: __S(1281, __c40, 1) as any as S.Schema<RejectAgreementCancellationRequestOutput>,
+  input: __S(1312, __c41, 0) as any as S.Schema<RejectAgreementCancellationRequestInput>,
+  output: __S(1313, __c41, 1) as any as S.Schema<RejectAgreementCancellationRequestOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3040,8 +3218,8 @@ export const rejectAgreementPaymentRequest: API.OperationMethod<
   RejectAgreementPaymentRequestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<RejectAgreementPaymentRequestInput>,
-  output: __S(1313, __c41, 1) as any as S.Schema<RejectAgreementPaymentRequestOutput>,
+  input: __S(1344, __c42, 0) as any as S.Schema<RejectAgreementPaymentRequestInput>,
+  output: __S(1345, __c42, 1) as any as S.Schema<RejectAgreementPaymentRequestOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3074,8 +3252,8 @@ export const searchAgreements: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AgreementViewSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1348, __c42, 4) as any as S.Schema<SearchAgreementsInput>,
-  output: __S(1354, __c42, 10) as any as S.Schema<SearchAgreementsOutput>,
+  input: __S(1380, __c43, 4) as any as S.Schema<SearchAgreementsInput>,
+  output: __S(1385, __c43, 9) as any as S.Schema<SearchAgreementsOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3113,8 +3291,8 @@ export const sendAgreementCancellationRequest: API.OperationMethod<
   SendAgreementCancellationRequestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<SendAgreementCancellationRequestInput>,
-  output: __S(1664, __c52, 0) as any as S.Schema<SendAgreementCancellationRequestOutput>,
+  input: __S(1408, __c44, 0) as any as S.Schema<SendAgreementCancellationRequestInput>,
+  output: __S(1696, __c53, 0) as any as S.Schema<SendAgreementCancellationRequestOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3150,8 +3328,8 @@ export const sendAgreementPaymentRequest: API.OperationMethod<
   SendAgreementPaymentRequestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<SendAgreementPaymentRequestInput>,
-  output: __S(1409, __c44, 1) as any as S.Schema<SendAgreementPaymentRequestOutput>,
+  input: __S(1440, __c45, 0) as any as S.Schema<SendAgreementPaymentRequestInput>,
+  output: __S(1441, __c45, 1) as any as S.Schema<SendAgreementPaymentRequestOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3185,8 +3363,8 @@ export const startAgreementApprovals: API.OperationMethod<
   StartAgreementApprovalsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1442, __c45, 2) as any as S.Schema<StartAgreementApprovalsInput>,
-  output: __S(1443, __c45, 3) as any as S.Schema<StartAgreementApprovalsOutput>,
+  input: __S(1474, __c46, 2) as any as S.Schema<StartAgreementApprovalsInput>,
+  output: __S(1475, __c46, 3) as any as S.Schema<StartAgreementApprovalsOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3220,8 +3398,8 @@ export const updatePurchaseOrders: API.OperationMethod<
   UpdatePurchaseOrdersError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<UpdatePurchaseOrdersInput>,
-  output: __S(1568, __c49, 0) as any as S.Schema<UpdatePurchaseOrdersOutput>,
+  input: __S(1504, __c47, 0) as any as S.Schema<UpdatePurchaseOrdersInput>,
+  output: __S(1600, __c50, 0) as any as S.Schema<UpdatePurchaseOrdersOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3580,6 +3758,7 @@ function __c15(j: number): any {
           resources: S.optional(__S(480, __c15, 0)),
           offerId: S.optional(S.String),
           offerSetId: S.optional(S.String),
+          principalOfferId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProposalSummary" });
   }
@@ -3617,7 +3796,7 @@ function __c17(j: number): any {
           approverOutcomeId: S.optional(S.String),
           emailAddress: SensitiveString,
           name: S.optional(SensitiveString),
-          purchaseOrders: S.optional(__S(1601, __c50, 1)),
+          purchaseOrders: S.optional(__S(1633, __c51, 1)),
           overriddenBy: S.optional(__S(546, __c17, 2)),
         }),
       ).annotate({ identifier: "EmailApproverOutcome" });
@@ -3629,7 +3808,7 @@ function __c17(j: number): any {
           updatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           approverOutcomeId: S.optional(S.String),
           name: SensitiveString,
-          purchaseOrders: S.optional(__S(1601, __c50, 1)),
+          purchaseOrders: S.optional(__S(1633, __c51, 1)),
           overriddenBy: S.optional(__S(546, __c17, 2)),
         }),
       ).annotate({ identifier: "ProcurementToolApproverOutcome" });
@@ -3640,7 +3819,7 @@ function __c17(j: number): any {
           status: S.String,
           updatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           approverOutcomeId: S.optional(S.String),
-          purchaseOrders: S.optional(__S(1601, __c50, 1)),
+          purchaseOrders: S.optional(__S(1633, __c51, 1)),
         }),
       ).annotate({ identifier: "AwsOrganizationApproverOutcome" });
     case 6:
@@ -3802,9 +3981,11 @@ function __c23(j: number): any {
           statusMessage: S.optional(S.String),
           name: S.optional(S.String),
           description: S.optional(SensitiveString),
+          invoiceDescription: S.optional(SensitiveString),
           chargeId: S.optional(S.String),
           chargeAmount: S.optional(S.String),
           currencyCode: S.optional(S.String),
+          invoiceId: S.optional(S.String),
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           updatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
@@ -3879,20 +4060,35 @@ function __c25(j: number): any {
     case 9:
       return S.Array(__S(808, __c25, 8));
     case 10:
+      return S.suspend(() => S.Struct({ name: S.String })).annotate({
+        identifier: "BuyerAgreementApprovalPolicyRule",
+      });
+    case 11:
+      return S.Array(__S(810, __c25, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          approvalPolicyId: S.String,
+          approvalPolicyRevision: S.optional(S.Number),
+          matchedRules: __S(811, __c25, 11),
+        }),
+      ).annotate({ identifier: "BuyerAgreementApprovalPolicySource" });
+    case 13:
       return S.suspend(() =>
         S.Struct({
           planReference: S.String,
           name: S.optional(S.String),
           levels: __S(809, __c25, 9),
+          policySource: S.optional(__S(812, __c25, 12)),
         }),
       ).annotate({ identifier: "BuyerAgreementApprovalPlan" });
-    case 11:
-      return S.Union([/*@__PURE__*/ S.Struct({ buyerAgreementApprovalPlan: __S(810, __c25, 10) })]);
-    case 12:
-      return S.Array(__S(811, __c25, 11));
-    case 13:
+    case 14:
+      return S.Union([/*@__PURE__*/ S.Struct({ buyerAgreementApprovalPlan: __S(813, __c25, 13) })]);
+    case 15:
+      return S.Array(__S(814, __c25, 14));
+    case 16:
       return S.suspend(() =>
-        S.Struct({ items: __S(812, __c25, 12), nextToken: S.optional(S.String) }),
+        S.Struct({ items: __S(815, __c25, 15), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "GetAgreementRequestApprovalPlansOutput" });
   }
 }
@@ -3908,7 +4104,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetAgreementRequestTermsInput" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ terms: __S(902, __c28, 6), nextToken: S.optional(S.String) }),
+        S.Struct({ terms: __S(911, __c28, 15), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "GetAgreementRequestTermsOutput" });
   }
 }
@@ -4130,6 +4326,7 @@ function __c28(j: number): any {
           currencyCode: S.optional(S.String),
           maxTotalChargeAmount: S.optional(S.String),
           configuration: S.optional(__S(388, __c12, 4)),
+          paymentRequestApprovalStrategies: S.optional(__S(928, __c29, 0)),
         }),
       ).annotate({ identifier: "VariablePaymentTerm" });
     case 4:
@@ -4141,6 +4338,49 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "NetPaymentTerm" });
     case 5:
+      return S.suspend(() => S.Struct({ id: S.optional(S.String) })).annotate({
+        identifier: "DiscountProduct",
+      });
+    case 6:
+      return S.Array(__S(901, __c28, 5));
+    case 7:
+      return S.suspend(() => S.Struct({ products: S.optional(__S(902, __c28, 6)) })).annotate({
+        identifier: "DiscountAppliesTo",
+      });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({ dimensionKey: S.optional(S.String), discountPercentage: S.optional(S.String) }),
+      ).annotate({ identifier: "DimensionDiscount" });
+    case 9:
+      return S.Array(__S(904, __c28, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          appliesTo: __S(903, __c28, 7),
+          dimensionDiscounts: __S(905, __c28, 9),
+          priceProtection: S.String,
+        }),
+      ).annotate({ identifier: "DiscountRule" });
+    case 11:
+      return S.Array(__S(906, __c28, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.optional(S.String),
+          discounts: S.optional(__S(907, __c28, 11)),
+        }),
+      ).annotate({ identifier: "DiscountPricingTerm" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.optional(S.String),
+          totalAmount: S.optional(S.String),
+          currencyCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CommitmentTerm" });
+    case 14:
       return S.Union([
         /*@__PURE__*/ S.Struct({ legalTerm: __S(866, __c27, 2) }),
         /*@__PURE__*/ S.Struct({ supportTerm: __S(867, __c27, 3) }),
@@ -4155,12 +4395,20 @@ function __c28(j: number): any {
         /*@__PURE__*/ S.Struct({ fixedUpfrontPricingTerm: __S(898, __c28, 2) }),
         /*@__PURE__*/ S.Struct({ variablePaymentTerm: __S(899, __c28, 3) }),
         /*@__PURE__*/ S.Struct({ netPaymentTerm: __S(900, __c28, 4) }),
+        /*@__PURE__*/ S.Struct({ discountPricingTerm: __S(908, __c28, 12) }),
+        /*@__PURE__*/ S.Struct({ commitmentTerm: __S(909, __c28, 13) }),
       ]);
-    case 6:
-      return S.Array(__S(901, __c28, 5));
+    case 15:
+      return S.Array(__S(910, __c28, 14));
   }
 }
 function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4173,13 +4421,13 @@ function __c29(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          acceptedTerms: S.optional(__S(902, __c28, 6)),
+          acceptedTerms: S.optional(__S(911, __c28, 15)),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetAgreementTermsOutput" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4205,7 +4453,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "GetBillingAdjustmentRequestOutput" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4221,11 +4469,11 @@ function __c31(j: number): any {
       ).annotate({ identifier: "ListAgreementApprovalsInput" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ items: __S(1025, __c32, 1), nextToken: S.optional(S.String) }),
+        S.Struct({ items: __S(1057, __c33, 1), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListAgreementApprovalsOutput" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4243,10 +4491,10 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "AgreementApprovalSummary" });
     case 1:
-      return S.Array(__S(1024, __c32, 0));
+      return S.Array(__S(1056, __c33, 0));
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4274,14 +4522,14 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "AgreementCancellationRequestSummary" });
     case 2:
-      return S.Array(__S(1057, __c33, 1));
+      return S.Array(__S(1089, __c34, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ nextToken: S.optional(S.String), items: S.optional(__S(1058, __c33, 2)) }),
+        S.Struct({ nextToken: S.optional(S.String), items: S.optional(__S(1090, __c34, 2)) }),
       ).annotate({ identifier: "ListAgreementCancellationRequestsOutput" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4307,14 +4555,14 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "Charge" });
     case 2:
-      return S.Array(__S(1089, __c34, 1));
+      return S.Array(__S(1121, __c35, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ items: S.optional(__S(1090, __c34, 2)), nextToken: S.optional(S.String) }),
+        S.Struct({ items: S.optional(__S(1122, __c35, 2)), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListAgreementChargesOutput" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ month: S.Number, year: S.Number })).annotate({
@@ -4327,7 +4575,7 @@ function __c35(j: number): any {
           groupBy: S.String,
           invoiceId: S.optional(S.String),
           invoiceType: S.optional(S.String),
-          invoiceBillingPeriod: S.optional(__S(1120, __c35, 0)),
+          invoiceBillingPeriod: S.optional(__S(1152, __c36, 0)),
           beforeIssuedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           afterIssuedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           maxResults: S.optional(S.Number),
@@ -4347,25 +4595,25 @@ function __c35(j: number): any {
         S.Struct({
           agreementId: S.optional(S.String),
           invoiceId: S.optional(S.String),
-          pricingCurrencyAmount: S.optional(__S(1122, __c35, 2)),
-          invoiceBillingPeriod: S.optional(__S(1120, __c35, 0)),
+          pricingCurrencyAmount: S.optional(__S(1154, __c36, 2)),
+          invoiceBillingPeriod: S.optional(__S(1152, __c36, 0)),
           issuedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           invoiceType: S.optional(S.String),
           invoicingEntity: S.optional(__S(352, __c11, 0)),
         }),
       ).annotate({ identifier: "AgreementInvoiceLineItemGroupSummary" });
     case 4:
-      return S.Array(__S(1123, __c35, 3));
+      return S.Array(__S(1155, __c36, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          agreementInvoiceLineItemGroupSummaries: S.optional(__S(1124, __c35, 4)),
+          agreementInvoiceLineItemGroupSummaries: S.optional(__S(1156, __c36, 4)),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAgreementInvoiceLineItemsOutput" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4389,19 +4637,20 @@ function __c36(j: number): any {
           chargeId: S.optional(S.String),
           chargeAmount: S.optional(S.String),
           currencyCode: S.optional(S.String),
+          invoiceId: S.optional(S.String),
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           updatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "PaymentRequestSummary" });
     case 2:
-      return S.Array(__S(1153, __c36, 1));
+      return S.Array(__S(1185, __c37, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ nextToken: S.optional(S.String), items: __S(1154, __c36, 2) }),
+        S.Struct({ nextToken: S.optional(S.String), items: __S(1186, __c37, 2) }),
       ).annotate({ identifier: "ListAgreementPaymentRequestsOutput" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4424,14 +4673,14 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "AgreementRequestSummary" });
     case 2:
-      return S.Array(__S(1185, __c37, 1));
+      return S.Array(__S(1217, __c38, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ items: S.optional(__S(1186, __c37, 2)), nextToken: S.optional(S.String) }),
+        S.Struct({ items: S.optional(__S(1218, __c38, 2)), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListAgreementRequestsOutput" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4462,14 +4711,14 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "BillingAdjustmentSummary" });
     case 2:
-      return S.Array(__S(1217, __c38, 1));
+      return S.Array(__S(1249, __c39, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ nextToken: S.optional(S.String), items: __S(1218, __c38, 2) }),
+        S.Struct({ nextToken: S.optional(S.String), items: __S(1250, __c39, 2) }),
       ).annotate({ identifier: "ListBillingAdjustmentRequestsOutput" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4481,13 +4730,13 @@ function __c39(j: number): any {
       ).annotate({ identifier: "BuyerAgreementApprovalRejectionInput" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ buyerAgreementApprovalRejectionInput: S.optional(__S(1248, __c39, 0)) }).pipe(
+        S.Struct({ buyerAgreementApprovalRejectionInput: S.optional(__S(1280, __c40, 0)) }).pipe(
           T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "RejectAgreementApprovalInput" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4512,7 +4761,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "RejectAgreementCancellationRequestOutput" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4539,16 +4788,16 @@ function __c41(j: number): any {
       ).annotate({ identifier: "RejectAgreementPaymentRequestOutput" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
     case 1:
       return S.suspend(() =>
-        S.Struct({ name: S.optional(S.String), values: S.optional(__S(1344, __c42, 0)) }),
+        S.Struct({ name: S.optional(S.String), values: S.optional(__S(1376, __c43, 0)) }),
       ).annotate({ identifier: "Filter" });
     case 2:
-      return S.Array(__S(1345, __c42, 1));
+      return S.Array(__S(1377, __c43, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({ sortBy: S.optional(S.String), sortOrder: S.optional(S.String) }),
@@ -4557,8 +4806,8 @@ function __c42(j: number): any {
       return S.suspend(() =>
         S.Struct({
           catalog: S.optional(S.String),
-          filters: S.optional(__S(1346, __c42, 2)),
-          sort: S.optional(__S(1347, __c42, 3)),
+          filters: S.optional(__S(1378, __c43, 2)),
+          sort: S.optional(__S(1379, __c43, 3)),
           maxResults: S.optional(S.Number),
           nextToken: S.optional(S.String),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
@@ -4568,10 +4817,8 @@ function __c42(j: number): any {
         identifier: "Entitlement",
       });
     case 6:
-      return S.Array(__S(1349, __c42, 5));
+      return S.Array(__S(1381, __c43, 5));
     case 7:
-      return S.Array(S.String);
-    case 8:
       return S.suspend(() =>
         S.Struct({
           agreementId: S.optional(S.String),
@@ -4584,26 +4831,26 @@ function __c42(j: number): any {
           proposer: S.optional(__S(512, __c16, 0)),
           proposalSummary: S.optional(__S(481, __c15, 1)),
           status: S.optional(S.String),
-          entitlements: S.optional(__S(1350, __c42, 6)),
+          entitlements: S.optional(__S(1382, __c43, 6)),
           initialAgreementId: S.optional(S.String),
           endTimeBehaviorType: S.optional(S.String),
           endTimeBehaviorReasonCode: S.optional(S.String),
           freeTrialEndTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          includesContactOfType: S.optional(__S(1351, __c42, 7)),
+          includesContactOfType: S.optional(__S(928, __c29, 0)),
         }),
       ).annotate({ identifier: "AgreementViewSummary" });
+    case 8:
+      return S.Array(__S(1383, __c43, 7));
     case 9:
-      return S.Array(__S(1352, __c42, 8));
-    case 10:
       return S.suspend(() =>
         S.Struct({
-          agreementViewSummaries: S.optional(__S(1353, __c42, 9)),
+          agreementViewSummaries: S.optional(__S(1384, __c43, 8)),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchAgreementsOutput" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4616,7 +4863,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "SendAgreementCancellationRequestInput" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4627,6 +4874,7 @@ function __c44(j: number): any {
           name: S.String,
           chargeAmount: S.String,
           description: S.optional(SensitiveString),
+          invoiceDescription: S.optional(SensitiveString),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "SendAgreementPaymentRequestInput" });
     case 1:
@@ -4637,6 +4885,7 @@ function __c44(j: number): any {
           status: S.optional(S.String),
           name: S.optional(S.String),
           description: S.optional(SensitiveString),
+          invoiceDescription: S.optional(SensitiveString),
           chargeAmount: S.optional(S.String),
           currencyCode: S.optional(S.String),
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -4644,29 +4893,29 @@ function __c44(j: number): any {
       ).annotate({ identifier: "SendAgreementPaymentRequestOutput" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.Union([
         /*@__PURE__*/ S.Struct({ buyerAgreementApprovalPlanInput: __S(608, __c19, 0) }),
       ]);
     case 1:
-      return S.Array(__S(1440, __c45, 0));
+      return S.Array(__S(1472, __c46, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           agreementRequestId: S.String,
-          planInputs: __S(1441, __c45, 1),
-          purchaseOrders: S.optional(__S(1601, __c50, 1)),
+          planInputs: __S(1473, __c46, 1),
+          purchaseOrders: S.optional(__S(1633, __c51, 1)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "StartAgreementApprovalsInput" });
     case 3:
-      return S.suspend(() => S.Struct({ approvalSummaries: __S(1025, __c32, 1) })).annotate({
+      return S.suspend(() => S.Struct({ approvalSummaries: __S(1057, __c33, 1) })).annotate({
         identifier: "StartAgreementApprovalsOutput",
       });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4676,36 +4925,36 @@ function __c46(j: number): any {
       ).annotate({ identifier: "UpdatePurchaseOrdersInput" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ name: S.String, message: S.String })).annotate({
         identifier: "ValidationExceptionField",
       });
     case 1:
-      return S.Array(__S(1504, __c47, 0));
+      return S.Array(__S(1536, __c48, 0));
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           agreementApprovalId: S.String,
-          purchaseOrders: S.optional(__S(1601, __c50, 1)),
+          purchaseOrders: S.optional(__S(1633, __c51, 1)),
           note: S.optional(SensitiveString),
           approverOutcomeIdToOverride: S.optional(S.String),
         }),
       ).annotate({ identifier: "BuyerAgreementApprovalApproverInput" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ buyerAgreementApprovalApproverInput: S.optional(__S(1536, __c48, 0)) }).pipe(
+        S.Struct({ buyerAgreementApprovalApproverInput: S.optional(__S(1568, __c49, 0)) }).pipe(
           T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "AcceptAgreementApprovalInput" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -4713,17 +4962,17 @@ function __c49(j: number): any {
       });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ chargeId: S.String, purchaseOrderReference: S.optional(S.String) }),
       ).annotate({ identifier: "AgreementApprovalPurchaseOrder" });
     case 1:
-      return S.Array(__S(1600, __c50, 0));
+      return S.Array(__S(1632, __c51, 0));
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4733,7 +4982,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "AcceptAgreementCancellationRequestInput" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4749,7 +4998,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "AcceptAgreementCancellationRequestOutput" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4761,7 +5010,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "AcceptAgreementPaymentRequestInput" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

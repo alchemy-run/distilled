@@ -12,6 +12,7 @@
  * the consts can name them at import); their bodies run only on first use,
  * after the module has finished evaluating.
  */
+
 import { parseAst } from "rolldown/parseAst";
 import { applyEdits, type Edit } from "./edits.ts";
 import { valueRefs } from "./privatize.ts";

@@ -1,0 +1,17 @@
+{
+  "description": "Align schema_validation#SchemasList with distilled cloudflare/schema-validation listSchemas",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.api_security#ListSchemaValidationSchemas/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.api_security#ZonePurged"
+        },
+        {
+          "target": "com.cloudflare.api_security#Forbidden"
+        }
+      ]
+    }
+  ]
+}

@@ -206,7 +206,7 @@ export interface AssignTapePoolOutput {
   TapeARN?: string | undefined;
 }
 export type DomainUserName = string;
-export type DomainUserPassword = string | redacted.Redacted<string>;
+export type DomainUserPassword = redacted.Redacted<string>;
 export type ClientToken = string;
 export type FileSystemLocationARN = string;
 export type AuditDestinationARN = string;
@@ -221,7 +221,7 @@ export interface EndpointNetworkConfiguration {
 }
 export interface AssociateFileSystemInput {
   UserName: string;
-  Password: string | redacted.Redacted<string>;
+  Password: redacted.Redacted<string>;
   ClientToken: string;
   GatewayARN: string;
   LocationARN: string;
@@ -668,12 +668,12 @@ export interface DescribeCacheReportOutput {
 export interface DescribeChapCredentialsInput {
   TargetARN: string;
 }
-export type ChapSecret = string | redacted.Redacted<string>;
+export type ChapSecret = redacted.Redacted<string>;
 export interface ChapInfo {
   TargetARN?: string | undefined;
-  SecretToAuthenticateInitiator?: string | redacted.Redacted<string> | undefined;
+  SecretToAuthenticateInitiator?: redacted.Redacted<string> | undefined;
   InitiatorName?: string | undefined;
-  SecretToAuthenticateTarget?: string | redacted.Redacted<string> | undefined;
+  SecretToAuthenticateTarget?: redacted.Redacted<string> | undefined;
 }
 export type ChapCredentials = ChapInfo[];
 export interface DescribeChapCredentialsOutput {
@@ -876,6 +876,19 @@ export type SMBSecurityStrategy =
 export interface SMBLocalGroups {
   GatewayAdmins?: string[] | undefined;
 }
+export type LdapTransport = "LDAP" | "LDAPS" | (string & {});
+export type SMBLdapsCertificateName = string;
+export interface SMBLdapsCertificateInfo {
+  CommonName?: string | undefined;
+  Issuer?: string | undefined;
+  ExpiresAt?: Date | undefined;
+  ImportedAt?: Date | undefined;
+}
+export type SMBLdapsCertificateInfoList = SMBLdapsCertificateInfo[];
+export interface SMBLdapsSettings {
+  Transport?: LdapTransport | undefined;
+  Certificates?: SMBLdapsCertificateInfo[] | undefined;
+}
 export interface DescribeSMBSettingsOutput {
   GatewayARN?: string | undefined;
   DomainName?: string | undefined;
@@ -884,6 +897,7 @@ export interface DescribeSMBSettingsOutput {
   SMBSecurityStrategy?: SMBSecurityStrategy | undefined;
   FileSharesVisible?: boolean | undefined;
   SMBLocalGroups?: SMBLocalGroups | undefined;
+  SMBLdapsSettings?: SMBLdapsSettings | undefined;
 }
 export interface DescribeSnapshotScheduleInput {
   VolumeARN: string;
@@ -1081,7 +1095,7 @@ export interface JoinDomainInput {
   DomainControllers?: string[] | undefined;
   TimeoutInSeconds?: number | undefined;
   UserName: string;
-  Password: string | redacted.Redacted<string>;
+  Password: redacted.Redacted<string>;
 }
 export interface JoinDomainOutput {
   GatewayARN?: string | undefined;
@@ -1335,18 +1349,18 @@ export interface RetrieveTapeRecoveryPointInput {
 export interface RetrieveTapeRecoveryPointOutput {
   TapeARN?: string | undefined;
 }
-export type LocalConsolePassword = string | redacted.Redacted<string>;
+export type LocalConsolePassword = redacted.Redacted<string>;
 export interface SetLocalConsolePasswordInput {
   GatewayARN: string;
-  LocalConsolePassword: string | redacted.Redacted<string>;
+  LocalConsolePassword: redacted.Redacted<string>;
 }
 export interface SetLocalConsolePasswordOutput {
   GatewayARN?: string | undefined;
 }
-export type SMBGuestPassword = string | redacted.Redacted<string>;
+export type SMBGuestPassword = redacted.Redacted<string>;
 export interface SetSMBGuestPasswordInput {
   GatewayARN: string;
-  Password: string | redacted.Redacted<string>;
+  Password: redacted.Redacted<string>;
 }
 export interface SetSMBGuestPasswordOutput {
   GatewayARN?: string | undefined;
@@ -1407,9 +1421,9 @@ export interface UpdateBandwidthRateLimitScheduleOutput {
 }
 export interface UpdateChapCredentialsInput {
   TargetARN: string;
-  SecretToAuthenticateInitiator: string | redacted.Redacted<string>;
+  SecretToAuthenticateInitiator: redacted.Redacted<string>;
   InitiatorName: string;
-  SecretToAuthenticateTarget?: string | redacted.Redacted<string> | undefined;
+  SecretToAuthenticateTarget?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateChapCredentialsOutput {
   TargetARN?: string | undefined;
@@ -1418,7 +1432,7 @@ export interface UpdateChapCredentialsOutput {
 export interface UpdateFileSystemAssociationInput {
   FileSystemAssociationARN: string;
   UserName?: string | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   AuditDestinationARN?: string | undefined;
   CacheAttributes?: CacheAttributes | undefined;
 }
@@ -1436,11 +1450,14 @@ export interface UpdateGatewayInformationOutput {
   GatewayARN?: string | undefined;
   GatewayName?: string | undefined;
 }
+export type TargetSoftwareVersion = string;
 export interface UpdateGatewaySoftwareNowInput {
   GatewayARN: string;
+  TargetSoftwareVersion?: string | undefined;
 }
 export interface UpdateGatewaySoftwareNowOutput {
   GatewayARN?: string | undefined;
+  TargetSoftwareVersion?: string | undefined;
 }
 export interface UpdateMaintenanceStartTimeInput {
   GatewayARN: string;
@@ -1504,6 +1521,15 @@ export interface UpdateSMBFileShareVisibilityInput {
   FileSharesVisible: boolean;
 }
 export interface UpdateSMBFileShareVisibilityOutput {
+  GatewayARN?: string | undefined;
+}
+export type LdapsCaCertificateBundle = redacted.Redacted<string>;
+export interface UpdateSMBLdapsSettingsInput {
+  GatewayARN: string;
+  Transport: LdapTransport;
+  LdapsCaCertificateBundle?: redacted.Redacted<string> | undefined;
+}
+export interface UpdateSMBLdapsSettingsOutput {
   GatewayARN?: string | undefined;
 }
 export interface UpdateSMBLocalGroupsInput {
@@ -1571,6 +1597,9 @@ export type ErrorCode =
   | "LunAlreadyAllocated "
   | "LunInvalid"
   | "JoinDomainInProgress"
+  | "LdapsCertificateExpired"
+  | "LdapsCertificateInvalid"
+  | "LdapsCertificateNotFound"
   | "MaximumContentLengthExceeded"
   | "MaximumTapeCartridgeCountExceeded"
   | "MaximumVolumeCountExceeded"
@@ -2905,7 +2934,7 @@ export const describeSMBSettings: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(432, __c54, 0) as any as S.Schema<DescribeSMBSettingsInput>,
-  output: __S(433, __c54, 1) as any as S.Schema<DescribeSMBSettingsOutput>,
+  output: __S(436, __c54, 4) as any as S.Schema<DescribeSMBSettingsOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4326,7 +4355,15 @@ export type UpdateGatewaySoftwareNowError =
   | CommonErrors;
 /**
  * Updates the gateway virtual machine (VM) software. The request immediately triggers the
- * software update.
+ * software update. By default, the gateway updates to the latest software version that is
+ * available to it. To update the gateway to a specific software version that was already made available to it instead, specify
+ * `TargetSoftwareVersion`. You can't specify
+ * `TargetSoftwareVersion` for Amazon FSx File Gateway.
+ *
+ * For information about the software versions for each gateway type, see the release
+ * notes in the Amazon S3 File Gateway User Guide, the Volume Gateway User Guide,
+ * or the Tape
+ * Gateway User Guide.
  *
  * When you make this request, you get a `200 OK` success response
  * immediately. However, it might take some time for the update to complete. You can call
@@ -4345,7 +4382,7 @@ export const updateGatewaySoftwareNow: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(888, __c111, 0) as any as S.Schema<UpdateGatewaySoftwareNowInput>,
-  output: __S(232, __c29, 0) as any as S.Schema<UpdateGatewaySoftwareNowOutput>,
+  output: __S(889, __c111, 1) as any as S.Schema<UpdateGatewaySoftwareNowOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4498,6 +4535,97 @@ export const updateSMBFileShareVisibility: API.OperationMethod<
   span: "UpdateSMBFileShareVisibility",
 }));
 
+export type UpdateSMBLdapsSettingsError =
+  | InternalServerError
+  | InvalidGatewayRequestException
+  | CommonErrors;
+/**
+ * Sets the transport that an Amazon S3 file gateway uses to communicate with your
+ * Active Directory domain controllers, and optionally sets the certificate authority (CA)
+ * certificates that the gateway trusts for LDAPS. With `LDAPS`, the gateway sends
+ * LDAP traffic to the domain controller over TCP port 636 and no longer needs port 389. It
+ * checks that each domain controller's certificate chains to a CA certificate in the
+ * bundle and contains the domain controller's fully qualified domain name (FQDN). It
+ * doesn't check whether a certificate has been revoked. To stop trusting a CA, replace
+ * the bundle with one that doesn't contain it. This action is only supported for
+ * Amazon S3 file gateways.
+ *
+ * You can call this operation before or after the gateway joins the domain. If your
+ * network blocks port 389, set `LDAPS` before you join the gateway to the domain.
+ * A join over LDAP needs port 389. Applying a change doesn't require you to join the
+ * gateway to the domain again.
+ *
+ * On a joined gateway, setting `LDAPS` or switching from `LDAPS` to
+ * `LDAP` briefly restarts the gateway service that looks up Active Directory
+ * users and groups. Existing SMB connections stay open.
+ *
+ * `UpdateSMBLdapsSettings` doesn't test the connection to your domain
+ * controllers. If the bundle doesn't contain the CA that issued their certificates, the
+ * call succeeds, but the gateway can't look up Active Directory users and groups over
+ * LDAPS, and a later `JoinDomain` fails.
+ *
+ * The CA certificate bundle is replace-only. If you specify
+ * `LdapsCaCertificateBundle`, it replaces the bundle that the gateway stores.
+ * If you omit it, the gateway keeps the stored bundle. Switching the transport to
+ * `LDAP` keeps the stored bundle, so you can switch back to `LDAPS`
+ * later without supplying it again. The gateway reuses the stored bundle as it is and
+ * doesn't check whether its certificates have expired. To rotate CA certificates, first
+ * specify a bundle that contains both the old and the new CA certificates. After all your
+ * domain controllers use certificates from the new CA, specify a bundle that contains only
+ * the new CA certificates.
+ *
+ * Supply the certificates of the root CA and of every intermediate CA that issued your
+ * domain controllers' certificates, not a domain controller's own certificate.
+ * If a domain controller uses a self-signed certificate, supply that certificate. If your
+ * domain controller certificates were issued by AWS Private CA, use the
+ * `Certificate` value and, if it is present, the
+ * `CertificateChain` value that the
+ * `GetCertificateAuthorityCertificate` operation returns. Don't use a
+ * domain controller certificate that `GetCertificate` returns. LDAPS stops
+ * working when that certificate is renewed.
+ *
+ * This operation can return the following `errorCode` values in a
+ * StorageGatewayError:
+ *
+ * - `LdapsCertificateInvalid`: The bundle isn't in PEM format, contains
+ * no certificate or more than 10 certificates, contains a certificate that can't be
+ * parsed, or contains a private key or another block that isn't a certificate.
+ * Nothing is changed.
+ *
+ * - `LdapsCertificateExpired`: At least one certificate in the bundle has
+ * expired. Nothing is changed.
+ *
+ * - `LdapsCertificateNotFound`: You specified `LDAPS`, but the
+ * request has no bundle and the gateway has none stored. Nothing is changed.
+ *
+ * - `OutdatedGateway` or `NotSupported`: The gateway software
+ * version doesn't support LDAPS. Update the gateway software. Nothing is
+ * changed.
+ *
+ * If the call fails with an `InternalServerError`, the change might be partly
+ * applied. Call `UpdateSMBLdapsSettings` again with the same parameters.
+ *
+ * For information about the network ports that LDAPS requires, see Use LDAPS with
+ * Active Directory in the Amazon S3 File Gateway User
+ * Guide.
+ */
+export const updateSMBLdapsSettings: API.OperationMethod<
+  UpdateSMBLdapsSettingsInput & RegionInput,
+  UpdateSMBLdapsSettingsOutput,
+  UpdateSMBLdapsSettingsError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(928, __c116, 0) as any as S.Schema<UpdateSMBLdapsSettingsInput>,
+  output: __S(232, __c29, 0) as any as S.Schema<UpdateSMBLdapsSettingsOutput>,
+  errors: [InternalServerError, InvalidGatewayRequestException],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "UpdateSMBLdapsSettings",
+  telemetry: TELEMETRY,
+  span: "UpdateSMBLdapsSettings",
+}));
+
 export type UpdateSMBLocalGroupsError =
   | InternalServerError
   | InvalidGatewayRequestException
@@ -4512,7 +4640,7 @@ export const updateSMBLocalGroups: API.OperationMethod<
   UpdateSMBLocalGroupsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c116, 0) as any as S.Schema<UpdateSMBLocalGroupsInput>,
+  input: __S(936, __c117, 0) as any as S.Schema<UpdateSMBLocalGroupsInput>,
   output: __S(232, __c29, 0) as any as S.Schema<UpdateSMBLocalGroupsOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
   serviceErrors: AwsServiceErrors,
@@ -4543,7 +4671,7 @@ export const updateSMBSecurityStrategy: API.OperationMethod<
   UpdateSMBSecurityStrategyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(936, __c117, 0) as any as S.Schema<UpdateSMBSecurityStrategyInput>,
+  input: __S(944, __c118, 0) as any as S.Schema<UpdateSMBSecurityStrategyInput>,
   output: __S(232, __c29, 0) as any as S.Schema<UpdateSMBSecurityStrategyOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
   serviceErrors: AwsServiceErrors,
@@ -4576,7 +4704,7 @@ export const updateSnapshotSchedule: API.OperationMethod<
   UpdateSnapshotScheduleError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c118, 0) as any as S.Schema<UpdateSnapshotScheduleInput>,
+  input: __S(952, __c119, 0) as any as S.Schema<UpdateSnapshotScheduleInput>,
   output: __S(216, __c27, 0) as any as S.Schema<UpdateSnapshotScheduleOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
   serviceErrors: AwsServiceErrors,
@@ -4603,8 +4731,8 @@ export const updateVTLDeviceType: API.OperationMethod<
   UpdateVTLDeviceTypeError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(952, __c119, 0) as any as S.Schema<UpdateVTLDeviceTypeInput>,
-  output: __S(953, __c119, 1) as any as S.Schema<UpdateVTLDeviceTypeOutput>,
+  input: __S(960, __c120, 0) as any as S.Schema<UpdateVTLDeviceTypeInput>,
+  output: __S(961, __c120, 1) as any as S.Schema<UpdateVTLDeviceTypeOutput>,
   errors: [InternalServerError, InvalidGatewayRequestException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -5531,6 +5659,21 @@ function __c54(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          CommonName: S.optional(S.String),
+          Issuer: S.optional(S.String),
+          ExpiresAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          ImportedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+        }),
+      ).annotate({ identifier: "SMBLdapsCertificateInfo" });
+    case 2:
+      return S.Array(__S(433, __c54, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({ Transport: S.optional(S.String), Certificates: S.optional(__S(434, __c54, 2)) }),
+      ).annotate({ identifier: "SMBLdapsSettings" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           GatewayARN: S.optional(S.String),
           DomainName: S.optional(S.String),
           ActiveDirectoryStatus: S.optional(S.String),
@@ -5538,6 +5681,7 @@ function __c54(j: number): any {
           SMBSecurityStrategy: S.optional(S.String),
           FileSharesVisible: S.optional(S.Boolean),
           SMBLocalGroups: S.optional(__S(440, __c55, 0)),
+          SMBLdapsSettings: S.optional(__S(435, __c54, 3)),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeSMBSettingsOutput" });
   }
@@ -6528,10 +6672,17 @@ function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ GatewayARN: S.String }).pipe(
+        S.Struct({ GatewayARN: S.String, TargetSoftwareVersion: S.optional(S.String) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "UpdateGatewaySoftwareNowInput" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          GatewayARN: S.optional(S.String),
+          TargetSoftwareVersion: S.optional(S.String),
+        }).pipe(ns),
+      ).annotate({ identifier: "UpdateGatewaySoftwareNowOutput" });
   }
 }
 function __c112(j: number): any {
@@ -6617,13 +6768,25 @@ function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          GatewayARN: S.String,
+          Transport: S.String,
+          LdapsCaCertificateBundle: S.optional(SensitiveString),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "UpdateSMBLdapsSettingsInput" });
+  }
+}
+function __c117(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({ GatewayARN: S.String, SMBLocalGroups: __S(440, __c55, 0) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "UpdateSMBLocalGroupsInput" });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6633,7 +6796,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "UpdateSMBSecurityStrategyInput" });
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6647,7 +6810,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "UpdateSnapshotScheduleInput" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

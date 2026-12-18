@@ -1,6 +1,3 @@
-import { TooManyRequests, Unauthorized } from "@distilled.cloud/core/errors";
-import type { ErrorOf, Operation, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * Viber protocol -- the shared REST protocol with Viber's status envelope.
  *
@@ -18,6 +15,10 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  *             Python bot libraries read the answer the same way.
  *             A non-2xx answer maps through core's status classes.
  */
+
+import { TooManyRequests, Unauthorized } from "@distilled.cloud/core/errors";
+import type { ErrorOf, Operation, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";

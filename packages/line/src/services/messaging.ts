@@ -41,7 +41,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -57,7 +60,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -73,7 +79,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -89,7 +98,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -105,7 +117,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Type of message */
@@ -263,7 +278,7 @@ export interface TextMessage {
   text: string;
   emojis?: TextMessageEmojisList | undefined;
   /** Quote token of the message you want to quote. */
-  quoteToken?: string | Redacted.Redacted<string> | undefined;
+  quoteToken?: Redacted.Redacted<string> | undefined;
 }
 /** Type of message */
 export type TextMessageV2Type = "textV2";
@@ -311,7 +326,7 @@ export interface TextMessageV2 {
   /** A mapping that specifies substitutions for parts enclosed in {} within the `text` field. */
   substitution?: TextMessageV2SubstitutionMap | undefined;
   /** Quote token of the message you want to quote. */
-  quoteToken?: string | Redacted.Redacted<string> | undefined;
+  quoteToken?: Redacted.Redacted<string> | undefined;
 }
 /** Type of message */
 export type StickerMessageType = "sticker";
@@ -323,7 +338,7 @@ export interface StickerMessage {
   packageId: string;
   stickerId: string;
   /** Quote token of the message you want to quote. */
-  quoteToken?: string | Redacted.Redacted<string> | undefined;
+  quoteToken?: Redacted.Redacted<string> | undefined;
 }
 /** Type of message */
 export type ImageMessageType = "image";
@@ -1608,7 +1623,7 @@ export interface IssueLinkTokenRequest {
 }
 export interface IssueLinkTokenResponse {
   /** Link token. Link tokens are valid for 10 minutes and can only be used once. */
-  linkToken: string | Redacted.Redacted<string>;
+  linkToken: Redacted.Redacted<string>;
 }
 export interface LeaveGroupRequest {
   /** Group ID */
@@ -1673,7 +1688,7 @@ export interface MarkMessagesAsReadRequest {
 export interface MarkMessagesAsReadResponse {}
 export interface MarkMessagesAsReadByTokenRequest {
   /** Token used to mark messages as read. */
-  markAsReadToken: string | Redacted.Redacted<string>;
+  markAsReadToken: Redacted.Redacted<string>;
 }
 export interface MarkMessagesAsReadByTokenResponse {}
 /** Messages to send */
@@ -1944,7 +1959,7 @@ export interface SentMessage {
   /** ID of the sent message. */
   id: string;
   /** Quote token of the message. Only included when a message object that can be specified as a quote target was sent as a push or reply message. */
-  quoteToken?: string | Redacted.Redacted<string> | undefined;
+  quoteToken?: Redacted.Redacted<string> | undefined;
 }
 /** Array of sent messages. */
 export type PushMessageResponseSentMessagesList = Array<SentMessage>;
@@ -2014,7 +2029,7 @@ export interface PushTemplatedMessagesByPhoneResponse {}
 export type ReplyMessageRequestMessagesList = Array<Message>;
 export interface ReplyMessageRequest {
   /** replyToken received via webhook. */
-  replyToken: string | Redacted.Redacted<string>;
+  replyToken: Redacted.Redacted<string>;
   /** List of messages. */
   messages: ReplyMessageRequestMessagesList;
   notificationDisabled?: boolean | undefined;
@@ -4710,6 +4725,7 @@ function __c73(j: number): any {
             method: "POST",
             uri: "/v2/bot/richmenu/{richMenuId}/content",
             code: 200,
+            bodyMediaType: "application/octet-stream",
             server: "data",
           }),
         ),

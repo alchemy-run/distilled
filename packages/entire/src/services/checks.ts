@@ -29,7 +29,7 @@ export type GetBranchChecksRequestCommitsList = Array<string>;
 export interface GetBranchChecksRequest {
   /** Repository ULID */
   id: string;
-  /** Bare repository group ULID; entire-api workload only */
+  /** Bare repository group ULID; internal workloads only */
   repo_group_id?: string | undefined;
   /** Branch name, or a refs/heads/... ref */
   branch?: string | undefined;
@@ -73,7 +73,7 @@ export interface BranchChecksSnapshot {
 export interface GetChecksRequest {
   /** Repository ULID */
   id: string;
-  /** Bare repository group ULID; entire-api workload only */
+  /** Bare repository group ULID; internal workloads only */
   repo_group_id?: string | undefined;
   /** Commit SHA the checks report on */
   commit?: string | undefined;
@@ -154,7 +154,7 @@ export interface ChecksSnapshot {
   [key: string]: unknown;
 }
 export type GetBranchChecksError = EntireOpError;
-/** Newest finished CI build per required check on a branch Every check the branch requires, with the newest build on the branch at any commit that ran to an answer (passed, failed, or blocked at a block step, which reads as success; canceled, skipped and not_run builds are passed over), normalized to GitHub check-run semantics. Takes the caller's own account access token, authorized against repo#pull or repo#manage_ci. */
+/** Newest finished CI build per required check on a branch Every check the branch requires, with the newest build on the branch at any commit that ran to an answer (passed, failed, or blocked at a block step, which reads as success; canceled, skipped and not_run builds are passed over), normalized to GitHub check-run semantics. Takes the caller's own account access token, authorized against repo#pull or repo#manage_ci. An anonymous-access service workload may also read, when the anonymous subject can pull the repo and, if repo_group_id is sent, the repo group. */
 export const getBranchChecks: API.OperationMethod<
   GetBranchChecksRequest,
   BranchChecksSnapshot,
@@ -172,7 +172,7 @@ export const getBranchChecks: API.OperationMethod<
 }));
 
 export type GetChecksError = EntireOpError;
-/** Normalized CI checks for a commit on a branch Every check the branch requires, with the newest attempt at the commit, normalized to GitHub check-run semantics. Takes the caller's own account access token, authorized against repo#pull or repo#manage_ci. */
+/** Normalized CI checks for a commit on a branch Every check the branch requires, with the newest attempt at the commit, normalized to GitHub check-run semantics. Takes the caller's own account access token, authorized against repo#pull or repo#manage_ci. An anonymous-access service workload may also read, when the anonymous subject can pull the repo and, if repo_group_id is sent, the repo group. */
 export const getChecks: API.OperationMethod<
   GetChecksRequest,
   ChecksSnapshot,
@@ -198,7 +198,7 @@ function __c0(j: number): any {
           id: S.String.pipe(T.Label()),
           repo_group_id: S.optional(S.String.pipe(T.Query())),
           branch: S.optional(S.String.pipe(T.Query())),
-          commits: S.optional(__S(8, __c1, 0).pipe(T.Query())),
+          commits: S.optional(__S(8, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/ci/repos/{id}/branch-checks", code: 200 })),
       ).annotate({ identifier: "GetBranchChecksRequest" });
     case 1:

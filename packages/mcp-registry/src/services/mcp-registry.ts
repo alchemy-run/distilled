@@ -327,7 +327,7 @@ export interface ExchangeDnsTokenRequest {
 }
 export interface TokenResponse {
   expires_at: number;
-  registry_token: string | Redacted.Redacted<string>;
+  registry_token: Redacted.Redacted<string>;
 }
 export interface ExchangeDnsTokenV0Request {
   /** Domain name */
@@ -339,19 +339,19 @@ export interface ExchangeDnsTokenV0Request {
 }
 export interface ExchangeGithubOidcTokenRequest {
   /** GitHub Actions OIDC token */
-  oidc_token: string | Redacted.Redacted<string>;
+  oidc_token: Redacted.Redacted<string>;
 }
 export interface ExchangeGithubOidcTokenV0Request {
   /** GitHub Actions OIDC token */
-  oidc_token: string | Redacted.Redacted<string>;
+  oidc_token: Redacted.Redacted<string>;
 }
 export interface ExchangeGithubTokenRequest {
   /** GitHub OAuth token */
-  github_token: string | Redacted.Redacted<string>;
+  github_token: Redacted.Redacted<string>;
 }
 export interface ExchangeGithubTokenV0Request {
   /** GitHub OAuth token */
-  github_token: string | Redacted.Redacted<string>;
+  github_token: Redacted.Redacted<string>;
 }
 export interface ExchangeHttpTokenRequest {
   /** Domain name */
@@ -371,11 +371,11 @@ export interface ExchangeHttpTokenV0Request {
 }
 export interface ExchangeOidcTokenRequest {
   /** OIDC ID token from any provider */
-  oidc_token: string | Redacted.Redacted<string>;
+  oidc_token: Redacted.Redacted<string>;
 }
 export interface ExchangeOidcTokenV0Request {
   /** OIDC ID token from any provider */
-  oidc_token: string | Redacted.Redacted<string>;
+  oidc_token: Redacted.Redacted<string>;
 }
 export interface GetHealthRequest {}
 export interface HealthBody {

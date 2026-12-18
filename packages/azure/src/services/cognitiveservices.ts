@@ -1017,15 +1017,15 @@ export interface ApiProperties {
   /** (QnAMaker Only) The runtime endpoint of QnAMaker. */
   qnaRuntimeEndpoint?: string | undefined;
   /** (QnAMaker Only) The Azure Search endpoint key of QnAMaker. */
-  qnaAzureSearchEndpointKey?: string | Redacted.Redacted<string> | undefined;
+  qnaAzureSearchEndpointKey?: Redacted.Redacted<string> | undefined;
   /** (QnAMaker Only) The Azure Search endpoint id of QnAMaker. */
   qnaAzureSearchEndpointId?: string | undefined;
   /** (Bing Search Only) The flag to enable statistics of Bing Search. */
   statisticsEnabled?: boolean | undefined;
   /** (Personalization Only) The flag to enable statistics of Bing Search. */
-  eventHubConnectionString?: string | Redacted.Redacted<string> | undefined;
+  eventHubConnectionString?: Redacted.Redacted<string> | undefined;
   /** (Personalization Only) The storage account connection string. */
-  storageAccountConnectionString?: string | Redacted.Redacted<string> | undefined;
+  storageAccountConnectionString?: Redacted.Redacted<string> | undefined;
   /** (Metrics Advisor Only) The Azure AD Client Id (Application Id). */
   aadClientId?: string | undefined;
   /** (Metrics Advisor Only) The Azure AD Tenant Id. */
@@ -1102,7 +1102,7 @@ export type AccountPropertiesInputTrustedCertificateSourcesList = Array<TrustedC
 /** Properties of Cognitive Services account. */
 export interface AccountPropertiesInput {
   /** Resource migration token. */
-  migrationToken?: string | Redacted.Redacted<string> | undefined;
+  migrationToken?: Redacted.Redacted<string> | undefined;
   /** Optional subdomain name used for token-based authentication. */
   customSubDomainName?: string | undefined;
   /** A collection of rules governing the accessibility from specific network locations. */
@@ -1620,8 +1620,8 @@ export type AccessKeyAuthTypeConnectionPropertiesInputMetadataMap = {
 };
 export type AccessKeyAuthTypeConnectionPropertiesInputSharedUserListList = Array<string>;
 export interface ConnectionAccessKey {
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
-  secretAccessKey?: string | Redacted.Redacted<string> | undefined;
+  accessKeyId?: Redacted.Redacted<string> | undefined;
+  secretAccessKey?: Redacted.Redacted<string> | undefined;
 }
 /** Connection property base schema. */
 export interface AccessKeyAuthTypeConnectionPropertiesInput {
@@ -1654,7 +1654,7 @@ export type AccountKeyAuthTypeConnectionPropertiesInputMetadataMap = {
 export type AccountKeyAuthTypeConnectionPropertiesInputSharedUserListList = Array<string>;
 /** Account key object for connection credential. */
 export interface ConnectionAccountKey {
-  key?: string | Redacted.Redacted<string> | undefined;
+  key?: Redacted.Redacted<string> | undefined;
 }
 /** This connection type covers the account key connection for Azure storage */
 export interface AccountKeyAuthTypeConnectionPropertiesInput {
@@ -1715,7 +1715,7 @@ export type CustomKeysConnectionPropertiesInputAuthType = "CustomKeys";
 export type CustomKeysConnectionPropertiesInputMetadataMap = { [key: string]: string | undefined };
 export type CustomKeysConnectionPropertiesInputSharedUserListList = Array<string>;
 /** Dictionary of <string> */
-export type CustomKeysKeysMap = { [key: string]: string | Redacted.Redacted<string> | undefined };
+export type CustomKeysKeysMap = { [key: string]: Redacted.Redacted<string> | undefined };
 /** Custom Keys credential object */
 export interface CustomKeys {
   /** Dictionary of <string> */
@@ -1818,12 +1818,12 @@ export interface ConnectionOAuth2 {
   authUrl?: string | undefined;
   /** Client id in the format of UUID */
   clientId?: string | undefined;
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Required by GoogleAdWords connection category */
-  developerToken?: string | Redacted.Redacted<string> | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  developerToken?: Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Required by GoogleBigQuery, GoogleAdWords, Hubspot, QuickBooks, Square, Xero, Zoho where user needs to get RefreshToken offline */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   /** Required by QuickBooks and Xero connection categories */
   tenantId?: string | undefined;
   /** Concur, ServiceNow auth server AccessToken grant type is 'Password' which requires UsernamePassword */
@@ -1858,7 +1858,7 @@ export type PATAuthTypeConnectionPropertiesInputAuthType = "PAT";
 export type PATAuthTypeConnectionPropertiesInputMetadataMap = { [key: string]: string | undefined };
 export type PATAuthTypeConnectionPropertiesInputSharedUserListList = Array<string>;
 export interface ConnectionPersonalAccessToken {
-  pat?: string | Redacted.Redacted<string> | undefined;
+  pat?: Redacted.Redacted<string> | undefined;
 }
 /** Connection property base schema. */
 export interface PATAuthTypeConnectionPropertiesInput {
@@ -1888,7 +1888,7 @@ export type SASAuthTypeConnectionPropertiesInputAuthType = "SAS";
 export type SASAuthTypeConnectionPropertiesInputMetadataMap = { [key: string]: string | undefined };
 export type SASAuthTypeConnectionPropertiesInputSharedUserListList = Array<string>;
 export interface ConnectionSharedAccessSignature {
-  sas?: string | Redacted.Redacted<string> | undefined;
+  sas?: Redacted.Redacted<string> | undefined;
 }
 /** Connection property base schema. */
 export interface SASAuthTypeConnectionPropertiesInput {
@@ -1921,7 +1921,7 @@ export type ServicePrincipalAuthTypeConnectionPropertiesInputMetadataMap = {
 export type ServicePrincipalAuthTypeConnectionPropertiesInputSharedUserListList = Array<string>;
 export interface ConnectionServicePrincipal {
   clientId?: string | undefined;
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   tenantId?: string | undefined;
 }
 /** Connection property base schema. */
@@ -1954,9 +1954,9 @@ export type UsernamePasswordAuthTypeConnectionPropertiesInputMetadataMap = {
 };
 export type UsernamePasswordAuthTypeConnectionPropertiesInputSharedUserListList = Array<string>;
 export interface ConnectionUsernamePassword {
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional, required by connections like SalesForce for extra security in addition to UsernamePassword */
-  securityToken?: string | Redacted.Redacted<string> | undefined;
+  securityToken?: Redacted.Redacted<string> | undefined;
   username?: string | undefined;
 }
 /** Connection property base schema. */
@@ -2055,7 +2055,7 @@ export type AccessKeyAuthTypeConnectionPropertiesReadSharedUserListList = Array<
 export type AccessKeyAuthTypeConnectionPropertiesReadAuthType = "AccessKey";
 /** Access key identifier returned without the secret access key. */
 export interface ConnectionAccessKeyRead {
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  accessKeyId?: Redacted.Redacted<string> | undefined;
 }
 /** Access key connection properties returned by ordinary resource operations. */
 export interface AccessKeyAuthTypeConnectionPropertiesRead {
@@ -4280,7 +4280,7 @@ export interface RaiEgressSecretRef {
   /** Identifier of the secret to inject. */
   secretId: string;
   /** Optional key within the secret. */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** Optional format for the resolved value; "{value}" is the placeholder, e.g. "Bearer {value}". */
   format?: string | undefined;
 }
@@ -4305,7 +4305,7 @@ export interface RaiEgressHeaderTransform {
   /** The HTTP header name (e.g., "Authorization", "X-Custom-Auth"). */
   name: string;
   /** A static header value. Write-only: accepted on create/update, never returned on read. If omitted on update, the existing value is preserved. Use this for non-sensitive values; for credentials, use valueRef instead. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** A dynamic header value resolved at request time from a secret or managed identity. */
   valueRef?: RaiEgressHeaderValueRef | undefined;
 }
@@ -4644,9 +4644,9 @@ export interface ListAccountKeysRequest {
 /** The access keys for the cognitive services account. */
 export interface ApiKeys {
   /** Gets the value of key 1. */
-  key1?: string | Redacted.Redacted<string> | undefined;
+  key1?: Redacted.Redacted<string> | undefined;
   /** Gets the value of key 2. */
-  key2?: string | Redacted.Redacted<string> | undefined;
+  key2?: Redacted.Redacted<string> | undefined;
 }
 export interface ListAccountModelsRequest {
   /** The ID of the target subscription. */

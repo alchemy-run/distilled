@@ -14,11 +14,6 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workers#CreateAssetUpload/traits/smithy.api#http/contentType",
-      "value": "multipart"
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.cloudflare.workers#CreateAssetUploadBodyMap",
       "value": {
         "type": "map",

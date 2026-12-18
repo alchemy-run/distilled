@@ -34,7 +34,13 @@ export class ImageNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 5 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface DeleteImageRequest {
   imageId?: string | undefined;
@@ -113,10 +119,11 @@ export type GPUType =
   | "GPU_TYPE_L4"
   | "GPU_TYPE_H100"
   | "GPU_TYPE_L40S"
-  | "GPU_TYPE_H200";
+  | "GPU_TYPE_H200"
+  | (string & {});
 export interface GPUConfig {
   /** Deprecated, at some point */
-  type?: GPUType | (string & {}) | undefined;
+  type?: GPUType | undefined;
   count?: number | undefined;
   gpuType?: string | undefined;
 }
@@ -125,9 +132,10 @@ export type RegistryAuthType =
   | "REGISTRY_AUTH_TYPE_AWS"
   | "REGISTRY_AUTH_TYPE_GCP"
   | "REGISTRY_AUTH_TYPE_PUBLIC"
-  | "REGISTRY_AUTH_TYPE_STATIC_CREDS";
+  | "REGISTRY_AUTH_TYPE_STATIC_CREDS"
+  | (string & {});
 export interface ImageRegistryConfig {
-  registryAuthType?: RegistryAuthType | (string & {}) | undefined;
+  registryAuthType?: RegistryAuthType | undefined;
   secretId?: string | undefined;
 }
 /** Which data format a binary message is encoded with. */
@@ -136,14 +144,15 @@ export type DataFormat =
   | "DATA_FORMAT_PICKLE"
   | "DATA_FORMAT_ASGI"
   | "DATA_FORMAT_GENERATOR_DONE"
-  | "DATA_FORMAT_CBOR";
+  | "DATA_FORMAT_CBOR"
+  | (string & {});
 export interface FunctionInput {
   /** serialized (args, kwargs). */
   args?: string | undefined;
   argsBlobId?: string | undefined;
   finalInput?: boolean | undefined;
   /** For args_oneof. */
-  dataFormat?: DataFormat | (string & {}) | undefined;
+  dataFormat?: DataFormat | undefined;
   /** specifies which method to call when calling a class/object function */
   methodName?: string | undefined;
 }
@@ -161,9 +170,9 @@ export interface VolumeMount {
 }
 export type VolumeMountList = Array<VolumeMount>;
 /** CPU architecture an image is built for and must run on. */
-export type Arch = "ARCH_UNSPECIFIED" | "ARCH_X86_64" | "ARCH_AARCH64";
+export type Arch = "ARCH_UNSPECIFIED" | "ARCH_X86_64" | "ARCH_AARCH64" | (string & {});
 /** OS that an image is built for and runs on. */
-export type Os = "OS_UNSPECIFIED" | "OS_LINUX" | "OS_WINDOWS_SERVER" | "OS_DARWIN";
+export type Os = "OS_UNSPECIFIED" | "OS_LINUX" | "OS_WINDOWS_SERVER" | "OS_DARWIN" | (string & {});
 export interface Image {
   baseImages?: BaseImageList | undefined;
   dockerfileCommands?: StringList | undefined;
@@ -188,16 +197,19 @@ export interface Image {
   /** Volume mount for RUN commands */
   volumeMounts?: VolumeMountList | undefined;
   /** CPU architecture the image is built for. Images with an unspecified arch predate this field and are treated as x86_64. */
-  arch?: Arch | (string & {}) | undefined;
+  arch?: Arch | undefined;
   /** OS_UNSPECIFIED means Linux. */
-  os?: Os | (string & {}) | undefined;
+  os?: Os | undefined;
   /** OCI platform "<os>/<arch>", e.g. "linux/arm64". The server parses it into os and arch and clears it. */
   platform?: string | undefined;
+  /** Do not set default CFLAGS or CPPFLAGS environment variables during image builds. */
+  omitDefaultCompilerFlags?: boolean | undefined;
 }
 export type DeploymentNamespace =
   | "DEPLOYMENT_NAMESPACE_UNSPECIFIED"
   | "DEPLOYMENT_NAMESPACE_WORKSPACE"
-  | "DEPLOYMENT_NAMESPACE_GLOBAL";
+  | "DEPLOYMENT_NAMESPACE_GLOBAL"
+  | (string & {});
 export interface ImageGetOrCreateRequest {
   image?: Image | undefined;
   appId?: string | undefined;
@@ -205,7 +217,7 @@ export interface ImageGetOrCreateRequest {
   existingImageId?: string | undefined;
   buildFunctionId?: string | undefined;
   forceBuild?: boolean | undefined;
-  namespace?: DeploymentNamespace | (string & {}) | undefined;
+  namespace?: DeploymentNamespace | undefined;
   builderVersion?: string | undefined;
   /** Only admins can publish global images, but this provides an extra failsafe */
   allowGlobalDeployment?: boolean | undefined;
@@ -223,7 +235,8 @@ export type GenericResultGenericStatus =
   | "GENERIC_STATUS_IDLE_TIMEOUT"
   | "GENERIC_STATUS_MEMORY_MANAGER_EVICTION"
   | "GENERIC_STATUS_MEMORY_THRASHING_EVICTION"
-  | "GENERIC_STATUS_KERNEL_OOM_KILL";
+  | "GENERIC_STATUS_KERNEL_OOM_KILL"
+  | (string & {});
 /** Used for both tasks and function outputs */
 export interface GenericResult {
   /** Status of the task or function output. */
@@ -253,6 +266,22 @@ export interface ImageGetOrCreateResponse {
   /** image metadata - only set if the image has built successfully */
   metadata?: ImageMetadata | undefined;
 }
+export interface MountFile {
+  filename?: string | undefined;
+  /** SHA-256 checksum of the file. */
+  sha256Hex?: string | undefined;
+  /** Size of the file in bytes -- ignored in MountBuild(). */
+  size?: string | undefined;
+  /** Unix file permission bits `st_mode`. */
+  mode?: number | undefined;
+}
+export type MountFileList = Array<MountFile>;
+export interface ImageImportWindowsServerDiskRequest {
+  files?: MountFileList | undefined;
+}
+export interface ImageImportWindowsServerDiskResponse {
+  imageId: string;
+}
 export interface ImageJoinStreamingRequest {
   imageId?: string | undefined;
   timeout?: number | undefined;
@@ -271,13 +300,15 @@ export type TaskState =
   | "TASK_STATE_IDLE"
   | "TASK_STATE_PREEMPTIBLE"
   | "TASK_STATE_PREEMPTED"
-  | "TASK_STATE_LOADING_CHECKPOINT_IMAGE";
+  | "TASK_STATE_LOADING_CHECKPOINT_IMAGE"
+  | (string & {});
 export type FileDescriptor =
   | "FILE_DESCRIPTOR_UNSPECIFIED"
   | "FILE_DESCRIPTOR_STDOUT"
   | "FILE_DESCRIPTOR_STDERR"
-  | "FILE_DESCRIPTOR_INFO";
-export type ProgressType = "IMAGE_SNAPSHOT_UPLOAD" | "FUNCTION_QUEUED";
+  | "FILE_DESCRIPTOR_INFO"
+  | (string & {});
+export type ProgressType = "IMAGE_SNAPSHOT_UPLOAD" | "FUNCTION_QUEUED" | (string & {});
 export interface TaskProgress {
   len: string;
   pos: string;
@@ -394,7 +425,7 @@ export const deleteImageName: API.OperationMethod<
   DeleteImageNameError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<DeleteImageNameRequest>,
+  input: __S(64, __c4, 0) as any as S.Schema<DeleteImageNameRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<DeleteImageNameResponse>,
   errors: [ImageNotFound],
   serviceErrors: ModalServiceErrors,
@@ -412,8 +443,8 @@ export const getImageBuildChain: API.OperationMethod<
   GetImageBuildChainError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<GetImageBuildChainRequest>,
-  output: __S(67, __c4, 3) as any as S.Schema<GetImageBuildChainResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<GetImageBuildChainRequest>,
+  output: __S(83, __c5, 3) as any as S.Schema<GetImageBuildChainResponse>,
   errors: [ImageNotFound],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -429,8 +460,8 @@ export const imageFromId: API.OperationMethod<
   ImageFromIdError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<ImageFromIdRequest>,
-  output: __S(81, __c5, 1) as any as S.Schema<ImageFromIdResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<ImageFromIdRequest>,
+  output: __S(97, __c6, 1) as any as S.Schema<ImageFromIdResponse>,
   errors: [ImageNotFound],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -446,8 +477,8 @@ export const imageGetByTag: API.OperationMethod<
   ImageGetByTagError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<ImageGetByTagRequest>,
-  output: __S(113, __c7, 1) as any as S.Schema<ImageGetByTagResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<ImageGetByTagRequest>,
+  output: __S(144, __c9, 0) as any as S.Schema<ImageGetByTagResponse>,
   errors: [ImageNotFound],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -463,14 +494,31 @@ export const imageGetOrCreate: API.OperationMethod<
   ImageGetOrCreateError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(139, __c8, 11) as any as S.Schema<ImageGetOrCreateRequest>,
-  output: __S(140, __c8, 12) as any as S.Schema<ImageGetOrCreateResponse>,
+  input: __S(171, __c10, 11) as any as S.Schema<ImageGetOrCreateRequest>,
+  output: __S(172, __c10, 12) as any as S.Schema<ImageGetOrCreateResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ImageGetOrCreate",
+}));
+
+export type ImageImportWindowsServerDiskError = ModalOpError;
+export const imageImportWindowsServerDisk: API.OperationMethod<
+  ImageImportWindowsServerDiskRequest & MaxMessageBytesInput,
+  ImageImportWindowsServerDiskResponse,
+  ImageImportWindowsServerDiskError,
+  ModalOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(194, __c12, 2) as any as S.Schema<ImageImportWindowsServerDiskRequest>,
+  output: __S(144, __c9, 0) as any as S.Schema<ImageImportWindowsServerDiskResponse>,
+  errors: [],
+  serviceErrors: ModalServiceErrors,
+  protocol: ModalProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ImageImportWindowsServerDisk",
 }));
 
 export type ImageJoinStreamingError = ImageNotFound | ModalOpError;
@@ -480,8 +528,8 @@ export const imageJoinStreaming: API.StreamingOperationMethod<
   ImageJoinStreamingError,
   ModalOpContext
 > = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<ImageJoinStreamingRequest>,
-  output: __S(166, __c10, 6) as any as S.Schema<ImageJoinStreamingStream>,
+  input: __S(208, __c13, 0) as any as S.Schema<ImageJoinStreamingRequest>,
+  output: __S(214, __c13, 6) as any as S.Schema<ImageJoinStreamingStream>,
   errors: [ImageNotFound],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -498,8 +546,8 @@ export const imageListTags: API.PaginatedOperationMethod<
   ModalOpContext,
   ImageListTagsItem
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<ImageListTagsRequest>,
-  output: __S(179, __c11, 3) as any as S.Schema<ImageListTagsResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<ImageListTagsRequest>,
+  output: __S(227, __c14, 3) as any as S.Schema<ImageListTagsResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -523,8 +571,8 @@ export const imageTagRevisions: API.PaginatedOperationMethod<
   ModalOpContext,
   ImageTagRevisionsItem
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<ImageTagRevisionsRequest>,
-  output: __S(195, __c12, 3) as any as S.Schema<ImageTagRevisionsResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<ImageTagRevisionsRequest>,
+  output: __S(35, __c2, 3) as any as S.Schema<ImageTagRevisionsResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -547,8 +595,8 @@ export const publishImage: API.OperationMethod<
   PublishImageError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<PublishImageRequest>,
-  output: __S(33, __c2, 1) as any as S.Schema<PublishImageResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<PublishImageRequest>,
+  output: __S(49, __c3, 1) as any as S.Schema<PublishImageResponse>,
   errors: [ImageNotFound],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -581,6 +629,41 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          tag: S.optional(S.String),
+          environmentName: S.optional(S.String),
+          maxObjects: S.optional(S.Number),
+          pageToken: S.optional(S.String),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/modal.client.ModalClient/ImageTagRevisions", code: 200 }),
+        ),
+      ).annotate({ identifier: "ImageTagRevisionsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          imageId: S.String,
+          revisionId: S.String,
+          createdAt: S.Number,
+          publishedBy: S.String,
+        }),
+      ).annotate({ identifier: "ImageTagRevisionsItem" });
+    case 2:
+      return S.Array(__S(33, __c2, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(34, __c2, 2),
+          nextPageToken: S.String,
+          tag: S.String,
+          environmentName: S.String,
+        }),
+      ).annotate({ identifier: "ImageTagRevisionsResponse" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           imageId: S.optional(S.String),
           tag: S.optional(S.String),
           environmentName: S.optional(S.String),
@@ -598,7 +681,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "PublishImageResponse" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -610,7 +693,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "DeleteImageNameRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -635,16 +718,16 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "ImageBuildStep" });
     case 2:
-      return S.Array(__S(65, __c4, 1));
+      return S.Array(__S(81, __c5, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          buildSteps: __S(66, __c4, 2),
+          buildSteps: __S(82, __c5, 2),
         }),
       ).annotate({ identifier: "GetImageBuildChainResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -658,12 +741,12 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           imageId: S.String,
-          metadata: S.optional(__S(98, __c6, 2)),
+          metadata: S.optional(__S(114, __c7, 2)),
         }),
       ).annotate({ identifier: "ImageFromIdResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
@@ -673,17 +756,17 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pythonVersionInfo: S.optional(S.String),
-          pythonPackages: __S(96, __c6, 0),
+          pythonPackages: __S(112, __c7, 0),
           workdir: S.optional(S.String),
           libcVersionInfo: S.optional(S.String),
           imageBuilderVersion: S.optional(S.String),
-          entrypoint: __S(97, __c6, 1),
-          cmd: __S(97, __c6, 1),
+          entrypoint: __S(113, __c7, 1),
+          cmd: __S(113, __c7, 1),
         }),
       ).annotate({ identifier: "ImageMetadata" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -694,7 +777,11 @@ function __c7(j: number): any {
           T.Http({ method: "POST", uri: "/modal.client.ModalClient/ImageGetByTag", code: 200 }),
         ),
       ).annotate({ identifier: "ImageGetByTagRequest" });
-    case 1:
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           imageId: S.String,
@@ -702,7 +789,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "ImageGetByTagResponse" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -712,7 +799,7 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "BaseImage" });
     case 1:
-      return S.Array(__S(128, __c8, 0));
+      return S.Array(__S(160, __c10, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -721,7 +808,7 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "ImageContextFile" });
     case 3:
-      return S.Array(__S(130, __c8, 2));
+      return S.Array(__S(162, __c10, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -752,7 +839,7 @@ function __c8(j: number): any {
         S.Struct({
           definition: S.optional(S.String),
           globals: S.optional(S.String),
-          input: S.optional(__S(134, __c8, 6)),
+          input: S.optional(__S(166, __c10, 6)),
         }),
       ).annotate({ identifier: "BuildFunction" });
     case 8:
@@ -766,34 +853,35 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "VolumeMount" });
     case 9:
-      return S.Array(__S(136, __c8, 8));
+      return S.Array(__S(168, __c10, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          baseImages: S.optional(__S(129, __c8, 1)),
-          dockerfileCommands: S.optional(__S(97, __c6, 1)),
-          contextFiles: S.optional(__S(131, __c8, 3)),
+          baseImages: S.optional(__S(161, __c10, 1)),
+          dockerfileCommands: S.optional(__S(113, __c7, 1)),
+          contextFiles: S.optional(__S(163, __c10, 3)),
           version: S.optional(S.String),
-          secretIds: S.optional(__S(97, __c6, 1)),
+          secretIds: S.optional(__S(113, __c7, 1)),
           contextMountId: S.optional(S.String),
-          gpuConfig: S.optional(__S(132, __c8, 4)),
-          imageRegistryConfig: S.optional(__S(133, __c8, 5)),
+          gpuConfig: S.optional(__S(164, __c10, 4)),
+          imageRegistryConfig: S.optional(__S(165, __c10, 5)),
           buildFunctionDef: S.optional(S.String),
           buildFunctionGlobals: S.optional(S.String),
           runtime: S.optional(S.String),
           runtimeDebug: S.optional(S.Boolean),
-          buildFunction: S.optional(__S(135, __c8, 7)),
-          buildArgs: S.optional(__S(96, __c6, 0)),
-          volumeMounts: S.optional(__S(137, __c8, 9)),
+          buildFunction: S.optional(__S(167, __c10, 7)),
+          buildArgs: S.optional(__S(112, __c7, 0)),
+          volumeMounts: S.optional(__S(169, __c10, 9)),
           arch: S.optional(S.String),
           os: S.optional(S.String),
           platform: S.optional(S.String),
+          omitDefaultCompilerFlags: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Image" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          image: S.optional(__S(138, __c8, 10)),
+          image: S.optional(__S(170, __c10, 10)),
           appId: S.optional(S.String),
           existingImageId: S.optional(S.String),
           buildFunctionId: S.optional(S.String),
@@ -810,13 +898,13 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           imageId: S.String,
-          result: S.optional(__S(144, __c9, 0)),
-          metadata: S.optional(__S(98, __c6, 2)),
+          result: S.optional(__S(176, __c11, 0)),
+          metadata: S.optional(__S(114, __c7, 2)),
         }),
       ).annotate({ identifier: "ImageGetOrCreateResponse" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -834,7 +922,34 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GenericResult" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          filename: S.optional(S.String),
+          sha256Hex: S.optional(S.String),
+          size: S.optional(S.String),
+          mode: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "MountFile" });
+    case 1:
+      return S.Array(__S(192, __c12, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          files: S.optional(__S(193, __c12, 1)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/modal.client.ModalClient/ImageImportWindowsServerDisk",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ImageImportWindowsServerDiskRequest" });
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -867,7 +982,7 @@ function __c10(j: number): any {
           taskState: S.String,
           timestamp: S.Number,
           fileDescriptor: S.String,
-          taskProgress: S.optional(__S(161, __c10, 1)),
+          taskProgress: S.optional(__S(209, __c13, 1)),
           functionCallId: S.String,
           inputId: S.String,
           timestampNs: S.String,
@@ -876,28 +991,28 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "TaskLogs" });
     case 3:
-      return S.Array(__S(162, __c10, 2));
+      return S.Array(__S(210, __c13, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(144, __c9, 0)),
-          taskLogs: __S(163, __c10, 3),
+          result: S.optional(__S(176, __c11, 0)),
+          taskLogs: __S(211, __c13, 3),
           entryId: S.String,
           eof: S.Boolean,
-          metadata: S.optional(__S(98, __c6, 2)),
+          metadata: S.optional(__S(114, __c7, 2)),
         }),
       ).annotate({ identifier: "ImageJoinStreamingResponse" });
     case 5:
-      return S.Array(__S(164, __c10, 4));
+      return S.Array(__S(212, __c13, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          items: __S(165, __c10, 5),
+          items: __S(213, __c13, 5),
         }),
       ).annotate({ identifier: "ImageJoinStreamingStream" });
   }
 }
-function __c11(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -923,50 +1038,15 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "ImageListTagsItem" });
     case 2:
-      return S.Array(__S(177, __c11, 1));
+      return S.Array(__S(225, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(178, __c11, 2),
+          items: __S(226, __c14, 2),
           nextPageToken: S.String,
           environmentName: S.String,
         }),
       ).annotate({ identifier: "ImageListTagsResponse" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          tag: S.optional(S.String),
-          environmentName: S.optional(S.String),
-          maxObjects: S.optional(S.Number),
-          pageToken: S.optional(S.String),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/modal.client.ModalClient/ImageTagRevisions", code: 200 }),
-        ),
-      ).annotate({ identifier: "ImageTagRevisionsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          imageId: S.String,
-          revisionId: S.String,
-          createdAt: S.Number,
-          publishedBy: S.String,
-        }),
-      ).annotate({ identifier: "ImageTagRevisionsItem" });
-    case 2:
-      return S.Array(__S(193, __c12, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          items: __S(194, __c12, 2),
-          nextPageToken: S.String,
-          tag: S.String,
-          environmentName: S.String,
-        }),
-      ).annotate({ identifier: "ImageTagRevisionsResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

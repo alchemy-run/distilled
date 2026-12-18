@@ -36,7 +36,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -47,7 +53,13 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -58,7 +70,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +87,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface ActivateKmsSigningKeyRequest {
   /** The ID of the issuer. */
@@ -135,7 +159,7 @@ export type CreateKmsIssuerRequestClaimsSchemaMap = { [key: string]: unknown | u
 export type CreateKmsIssuerRequestPolicyCase0Kind = "project-grant";
 /** The environments for the project grant policy. Each entry is a system environment (production, preview, development) or a custom environment ID (env_...). */
 export type CreateKmsIssuerRequestPolicyCase0EnvironmentsList = Array<string>;
-/** The claims that KMS should include in signed JWTs for this policy. */
+/** The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON. */
 export type CreateKmsIssuerRequestPolicyCase0TokenClaimsMap = {
   [key: string]: unknown | undefined;
 };
@@ -147,11 +171,11 @@ export interface CreateKmsIssuerRequestPolicyCase0 {
   projectId: string;
   /** The environments for the project grant policy. Each entry is a system environment (production, preview, development) or a custom environment ID (env_...). */
   environments: CreateKmsIssuerRequestPolicyCase0EnvironmentsList;
-  /** The claims that KMS should include in signed JWTs for this policy. */
+  /** The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON. */
   tokenClaims?: CreateKmsIssuerRequestPolicyCase0TokenClaimsMap | undefined;
 }
 export type CreateKmsIssuerRequestPolicyCase1Kind = "connex-grant";
-/** The claims that KMS should include in signed JWTs for this policy. */
+/** The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON. */
 export type CreateKmsIssuerRequestPolicyCase1TokenClaimsMap = {
   [key: string]: unknown | undefined;
 };
@@ -159,11 +183,11 @@ export interface CreateKmsIssuerRequestPolicyCase1 {
   kind: CreateKmsIssuerRequestPolicyCase1Kind;
   /** The Connex client ID for the Connex grant policy. */
   clientId: string;
-  /** The claims that KMS should include in signed JWTs for this policy. */
+  /** The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON. */
   tokenClaims?: CreateKmsIssuerRequestPolicyCase1TokenClaimsMap | undefined;
 }
 export type CreateKmsIssuerRequestPolicyCase2Kind = "integration-tokens-grant";
-/** The claims that KMS should include in signed JWTs for this policy. */
+/** The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON. */
 export type CreateKmsIssuerRequestPolicyCase2TokenClaimsMap = {
   [key: string]: unknown | undefined;
 };
@@ -171,7 +195,7 @@ export interface CreateKmsIssuerRequestPolicyCase2 {
   kind: CreateKmsIssuerRequestPolicyCase2Kind;
   /** The marketplace integration ID for the integration tokens grant policy. */
   integrationId: string;
-  /** The claims that KMS should include in signed JWTs for this policy. */
+  /** The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON. */
   tokenClaims?: CreateKmsIssuerRequestPolicyCase2TokenClaimsMap | undefined;
 }
 export type CreateKmsIssuerRequestPolicy =
@@ -252,6 +276,12 @@ export type CreateKmsIssuerResponsePoliciesItem =
   | CreateKmsIssuerResponsePoliciesItemCase1
   | CreateKmsIssuerResponsePoliciesItemCase2;
 export type CreateKmsIssuerResponsePoliciesList = Array<CreateKmsIssuerResponsePoliciesItem>;
+export interface CreateKmsIssuerResponseRotationPolicy {
+  activationDelayHours: number;
+  intervalHours: number;
+  nextRotationAt: string;
+  revokePreviousAfterHours: number;
+}
 export type CreateKmsIssuerResponseSigningKeysItemPublicKeyKeyOpsList = Array<string>;
 /** The X.509 certificate chain (RFC 7517 §4.7). Each entry is the base64 DER (not base64url) of a certificate. For keys minted with a stored certificate this holds the single self-signed cert as `[x5c]`. */
 export type CreateKmsIssuerResponseSigningKeysItemPublicKeyX5cList = Array<string>;
@@ -300,13 +330,14 @@ export interface CreateKmsIssuerResponse {
   origin: CreateKmsIssuerResponseOrigin;
   ownerId: string;
   policies: CreateKmsIssuerResponsePoliciesList;
+  rotationPolicy?: CreateKmsIssuerResponseRotationPolicy | undefined;
   signingKeys: CreateKmsIssuerResponseSigningKeysList;
   updatedAt: string;
 }
 export type CreateKmsIssuerPolicyRequestKind = "project-grant";
 /** The environments for the project grant policy. Each entry is a system environment (production, preview, development) or a custom environment ID (env_...). */
 export type CreateKmsIssuerPolicyRequestEnvironmentsList = Array<string>;
-/** The claims that KMS should include in signed JWTs for this policy. */
+/** The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON. */
 export type CreateKmsIssuerPolicyRequestTokenClaimsMap = { [key: string]: unknown | undefined };
 export interface CreateKmsIssuerPolicyRequest {
   /** The ID of the issuer. */
@@ -320,7 +351,7 @@ export interface CreateKmsIssuerPolicyRequest {
   projectId: string;
   /** The environments for the project grant policy. Each entry is a system environment (production, preview, development) or a custom environment ID (env_...). */
   environments: CreateKmsIssuerPolicyRequestEnvironmentsList;
-  /** The claims that KMS should include in signed JWTs for this policy. */
+  /** The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON. */
   tokenClaims?: CreateKmsIssuerPolicyRequestTokenClaimsMap | undefined;
 }
 /** Environments whose OIDC tokens this grant authorizes. Each entry is either a system environment slug (`production`, `preview`, `development`) or a custom environment ID (prefixed `env_`). Custom environments are matched against the token's `custom_environment_id` claim (the stable ID); system environments against its `environment` claim. */
@@ -438,13 +469,14 @@ export interface DeleteKmsIssuerResponse {}
 export type DeleteKmsIssuerPolicyRequestKind =
   | "project-grant"
   | "connex-grant"
+  | "oidc-grant"
   | "integration-tokens-grant";
 export interface DeleteKmsIssuerPolicyRequest {
   /** The ID of the issuer. */
   issuerId: string;
   /** The issuer policy kind. */
   kind: DeleteKmsIssuerPolicyRequestKind | (string & {});
-  /** The policy identifier. */
+  /** The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId. */
   policyKey: string;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
@@ -517,6 +549,7 @@ export type GetKmsIssuerResponsePoliciesItem =
   | GetKmsIssuerResponsePoliciesItemCase1
   | GetKmsIssuerResponsePoliciesItemCase2;
 export type GetKmsIssuerResponsePoliciesList = Array<GetKmsIssuerResponsePoliciesItem>;
+export type GetKmsIssuerResponseRotationPolicy = CreateKmsIssuerResponseRotationPolicy;
 export type GetKmsIssuerResponseSigningKeysItemPublicKeyKeyOpsList = Array<string>;
 /** The X.509 certificate chain (RFC 7517 §4.7). Each entry is the base64 DER (not base64url) of a certificate. For keys minted with a stored certificate this holds the single self-signed cert as `[x5c]`. */
 export type GetKmsIssuerResponseSigningKeysItemPublicKeyX5cList = Array<string>;
@@ -565,6 +598,7 @@ export interface GetKmsIssuerResponse {
   origin: GetKmsIssuerResponseOrigin;
   ownerId: string;
   policies: GetKmsIssuerResponsePoliciesList;
+  rotationPolicy?: CreateKmsIssuerResponseRotationPolicy | undefined;
   signingKeys: GetKmsIssuerResponseSigningKeysList;
   updatedAt: string;
 }
@@ -638,6 +672,7 @@ export type ListKmsIssuersResponseIssuersItemPoliciesItem =
   | ListKmsIssuersResponseIssuersItemPoliciesItemCase2;
 export type ListKmsIssuersResponseIssuersItemPoliciesList =
   Array<ListKmsIssuersResponseIssuersItemPoliciesItem>;
+export type ListKmsIssuersResponseIssuersItemRotationPolicy = CreateKmsIssuerResponseRotationPolicy;
 export type ListKmsIssuersResponseIssuersItemSigningKeysItemPublicKeyKeyOpsList = Array<string>;
 /** The X.509 certificate chain (RFC 7517 §4.7). Each entry is the base64 DER (not base64url) of a certificate. For keys minted with a stored certificate this holds the single self-signed cert as `[x5c]`. */
 export type ListKmsIssuersResponseIssuersItemSigningKeysItemPublicKeyX5cList = Array<string>;
@@ -690,6 +725,7 @@ export interface ListKmsIssuersResponseIssuersItem {
   origin: ListKmsIssuersResponseIssuersItemOrigin;
   ownerId: string;
   policies: ListKmsIssuersResponseIssuersItemPoliciesList;
+  rotationPolicy?: CreateKmsIssuerResponseRotationPolicy | undefined;
   signingKeys: ListKmsIssuersResponseIssuersItemSigningKeysList;
   updatedAt: string;
 }
@@ -770,6 +806,7 @@ export type RevokeKmsSigningKeyResponsePoliciesItem =
   | RevokeKmsSigningKeyResponsePoliciesItemCase2;
 export type RevokeKmsSigningKeyResponsePoliciesList =
   Array<RevokeKmsSigningKeyResponsePoliciesItem>;
+export type RevokeKmsSigningKeyResponseRotationPolicy = CreateKmsIssuerResponseRotationPolicy;
 export type RevokeKmsSigningKeyResponseSigningKeysItemPublicKeyKeyOpsList = Array<string>;
 /** The X.509 certificate chain (RFC 7517 §4.7). Each entry is the base64 DER (not base64url) of a certificate. For keys minted with a stored certificate this holds the single self-signed cert as `[x5c]`. */
 export type RevokeKmsSigningKeyResponseSigningKeysItemPublicKeyX5cList = Array<string>;
@@ -819,6 +856,7 @@ export interface RevokeKmsSigningKeyResponse {
   origin: RevokeKmsSigningKeyResponseOrigin;
   ownerId: string;
   policies: RevokeKmsSigningKeyResponsePoliciesList;
+  rotationPolicy?: CreateKmsIssuerResponseRotationPolicy | undefined;
   signingKeys: RevokeKmsSigningKeyResponseSigningKeysList;
   updatedAt: string;
 }
@@ -856,7 +894,7 @@ export interface SignKmsTokenResponse {
   /** Key id of the signing key. Matches the JWKS `kid` so verifiers can select the key after rotation without trial-verifying every published key. */
   keyId: string;
   /** Compact JWT signed by the issuer's active signing key. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** A JSON Schema used to validate the resolved token claims when signing tokens for this issuer. Pass null to remove it. */
 export type UpdateKmsIssuerRequestClaimsSchemaMap = { [key: string]: unknown | undefined };
@@ -929,6 +967,7 @@ export type UpdateKmsIssuerResponsePoliciesItem =
   | UpdateKmsIssuerResponsePoliciesItemCase1
   | UpdateKmsIssuerResponsePoliciesItemCase2;
 export type UpdateKmsIssuerResponsePoliciesList = Array<UpdateKmsIssuerResponsePoliciesItem>;
+export type UpdateKmsIssuerResponseRotationPolicy = CreateKmsIssuerResponseRotationPolicy;
 export type UpdateKmsIssuerResponseSigningKeysItemPublicKeyKeyOpsList = Array<string>;
 /** The X.509 certificate chain (RFC 7517 §4.7). Each entry is the base64 DER (not base64url) of a certificate. For keys minted with a stored certificate this holds the single self-signed cert as `[x5c]`. */
 export type UpdateKmsIssuerResponseSigningKeysItemPublicKeyX5cList = Array<string>;
@@ -977,21 +1016,22 @@ export interface UpdateKmsIssuerResponse {
   origin: UpdateKmsIssuerResponseOrigin;
   ownerId: string;
   policies: UpdateKmsIssuerResponsePoliciesList;
+  rotationPolicy?: CreateKmsIssuerResponseRotationPolicy | undefined;
   signingKeys: UpdateKmsIssuerResponseSigningKeysList;
   updatedAt: string;
 }
 /** The issuer policy kind. */
-export type UpdateKmsIssuerPolicyRequestKind = "project-grant";
+export type UpdateKmsIssuerPolicyRequestKind = "project-grant" | "oidc-grant";
 /** The environments for the project grant policy. Each entry is a system environment (production, preview, development) or a custom environment ID (env_...). */
 export type UpdateKmsIssuerPolicyRequestEnvironmentsList = Array<string>;
-/** The claims that KMS should include in signed JWTs for this policy. Pass null to remove them. */
+/** The claims that KMS should include in signed JWTs for this policy, at most 16 KiB as JSON. Pass null to remove them. */
 export type UpdateKmsIssuerPolicyRequestTokenClaimsMap = { [key: string]: unknown | undefined };
 export interface UpdateKmsIssuerPolicyRequest {
   /** The ID of the issuer. */
   issuerId: string;
   /** The issuer policy kind. */
   kind: UpdateKmsIssuerPolicyRequestKind | (string & {});
-  /** The policy identifier. */
+  /** The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId. */
   policyKey: string;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
@@ -999,7 +1039,7 @@ export interface UpdateKmsIssuerPolicyRequest {
   slug?: string | undefined;
   /** The environments for the project grant policy. Each entry is a system environment (production, preview, development) or a custom environment ID (env_...). */
   environments?: UpdateKmsIssuerPolicyRequestEnvironmentsList | undefined;
-  /** The claims that KMS should include in signed JWTs for this policy. Pass null to remove them. */
+  /** The claims that KMS should include in signed JWTs for this policy, at most 16 KiB as JSON. Pass null to remove them. */
   tokenClaims?: UpdateKmsIssuerPolicyRequestTokenClaimsMap | null | undefined;
 }
 /** Environments whose OIDC tokens this grant authorizes. Each entry is either a system environment slug (`production`, `preview`, `development`) or a custom environment ID (prefixed `env_`). Custom environments are matched against the token's `custom_environment_id` claim (the stable ID); system environments against its `environment` claim. */
@@ -1087,8 +1127,13 @@ export const createKmsIssuer: API.OperationMethod<
   span: "CreateKmsIssuer",
 }));
 
-export type CreateKmsIssuerPolicyError = BadRequest | Forbidden | NotFound | VercelOpError;
-/** Create an issuer policy Attach a policy to a KMS issuer that grants a project's deployments permission to sign with it. */
+export type CreateKmsIssuerPolicyError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VercelOpError;
+/** Create an issuer policy Attach a policy to a KMS issuer. A project grant lets a project's deployments sign with the issuer using their Vercel OIDC token; an OIDC grant lets workloads holding a token from an external OIDC issuer sign with it when the token's claims match. */
 export const createKmsIssuerPolicy: API.OperationMethod<
   CreateKmsIssuerPolicyRequest,
   CreateKmsIssuerPolicyResponse,
@@ -1097,7 +1142,7 @@ export const createKmsIssuerPolicy: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(104, __c13, 0) as any as S.Schema<CreateKmsIssuerPolicyRequest>,
   output: __S(105, __c13, 1) as any as S.Schema<CreateKmsIssuerPolicyResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -1123,7 +1168,7 @@ export const createKmsSigningKey: API.OperationMethod<
   span: "CreateKmsSigningKey",
 }));
 
-export type DeleteKmsIssuerError = BadRequest | Forbidden | NotFound | VercelOpError;
+export type DeleteKmsIssuerError = BadRequest | Forbidden | NotFound | Conflict | VercelOpError;
 /** Delete an issuer Delete a KMS issuer and its signing keys. */
 export const deleteKmsIssuer: API.OperationMethod<
   DeleteKmsIssuerRequest,
@@ -1133,7 +1178,7 @@ export const deleteKmsIssuer: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(120, __c15, 0) as any as S.Schema<DeleteKmsIssuerRequest>,
   output: __S(128, __c16, 0) as any as S.Schema<DeleteKmsIssuerResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -1141,7 +1186,12 @@ export const deleteKmsIssuer: API.OperationMethod<
   span: "DeleteKmsIssuer",
 }));
 
-export type DeleteKmsIssuerPolicyError = BadRequest | Forbidden | NotFound | VercelOpError;
+export type DeleteKmsIssuerPolicyError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VercelOpError;
 /** Delete an issuer policy Remove a policy from a KMS issuer. */
 export const deleteKmsIssuerPolicy: API.OperationMethod<
   DeleteKmsIssuerPolicyRequest,
@@ -1151,7 +1201,7 @@ export const deleteKmsIssuerPolicy: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(136, __c17, 0) as any as S.Schema<DeleteKmsIssuerPolicyRequest>,
   output: __S(128, __c16, 0) as any as S.Schema<DeleteKmsIssuerPolicyResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -1249,7 +1299,7 @@ export const signKmsToken: API.OperationMethod<
   span: "SignKmsToken",
 }));
 
-export type UpdateKmsIssuerError = BadRequest | Forbidden | NotFound | VercelOpError;
+export type UpdateKmsIssuerError = BadRequest | Forbidden | NotFound | Conflict | VercelOpError;
 /** Update an issuer Update a KMS issuer's name or claims schema. */
 export const updateKmsIssuer: API.OperationMethod<
   UpdateKmsIssuerRequest,
@@ -1259,7 +1309,7 @@ export const updateKmsIssuer: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<UpdateKmsIssuerRequest>,
   output: __S(42, __c5, 2) as any as S.Schema<UpdateKmsIssuerResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -1267,8 +1317,13 @@ export const updateKmsIssuer: API.OperationMethod<
   span: "UpdateKmsIssuer",
 }));
 
-export type UpdateKmsIssuerPolicyError = BadRequest | Forbidden | NotFound | VercelOpError;
-/** Update an issuer policy Update an existing KMS issuer policy's environments or token claims. */
+export type UpdateKmsIssuerPolicyError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VercelOpError;
+/** Update an issuer policy Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and either kind's token claims can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create. */
 export const updateKmsIssuerPolicy: API.OperationMethod<
   UpdateKmsIssuerPolicyRequest,
   UpdateKmsIssuerPolicyResponse,
@@ -1277,7 +1332,7 @@ export const updateKmsIssuerPolicy: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<UpdateKmsIssuerPolicyRequest>,
   output: __S(49, __c6, 1) as any as S.Schema<UpdateKmsIssuerPolicyResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -1311,7 +1366,8 @@ function __c0(j: number): any {
           origin: S.String,
           ownerId: S.String,
           policies: __S(1, __c0, 1),
-          signingKeys: __S(88, __c11, 0),
+          rotationPolicy: S.optional(__S(88, __c11, 0)),
+          signingKeys: __S(89, __c11, 1),
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "GetKmsIssuerResponse" });
@@ -1343,7 +1399,8 @@ function __c1(j: number): any {
           origin: S.String,
           ownerId: S.String,
           policies: __S(9, __c1, 1),
-          signingKeys: __S(88, __c11, 0),
+          rotationPolicy: S.optional(__S(88, __c11, 0)),
+          signingKeys: __S(89, __c11, 1),
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "ListKmsIssuersResponseIssuersItem" });
@@ -1397,7 +1454,8 @@ function __c2(j: number): any {
           origin: S.String,
           ownerId: S.String,
           policies: __S(17, __c2, 1),
-          signingKeys: __S(88, __c11, 0),
+          rotationPolicy: S.optional(__S(88, __c11, 0)),
+          signingKeys: __S(89, __c11, 1),
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "RevokeKmsSigningKeyResponse" });
@@ -1476,7 +1534,8 @@ function __c5(j: number): any {
           origin: S.String,
           ownerId: S.String,
           policies: __S(41, __c5, 1),
-          signingKeys: __S(88, __c11, 0),
+          rotationPolicy: S.optional(__S(88, __c11, 0)),
+          signingKeys: __S(89, __c11, 1),
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "UpdateKmsIssuerResponse" });
@@ -1599,7 +1658,8 @@ function __c10(j: number): any {
           origin: S.String,
           ownerId: S.String,
           policies: __S(81, __c10, 1),
-          signingKeys: __S(88, __c11, 0),
+          rotationPolicy: S.optional(__S(88, __c11, 0)),
+          signingKeys: __S(89, __c11, 1),
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "CreateKmsIssuerResponse" });
@@ -1608,6 +1668,15 @@ function __c10(j: number): any {
 function __c11(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          activationDelayHours: S.Number,
+          intervalHours: S.Number,
+          nextRotationAt: S.String,
+          revokePreviousAfterHours: S.Number,
+        }),
+      ).annotate({ identifier: "CreateKmsIssuerResponseRotationPolicy" });
+    case 1:
       return S.Array(__S(73, __c9, 1));
   }
 }

@@ -814,10 +814,10 @@ export interface AttachUserPolicyRequest {
   PolicyArn: string;
 }
 export interface AttachUserPolicyResponse {}
-export type PasswordType = string | redacted.Redacted<string>;
+export type PasswordType = redacted.Redacted<string>;
 export interface ChangePasswordRequest {
-  OldPassword: string | redacted.Redacted<string>;
-  NewPassword: string | redacted.Redacted<string>;
+  OldPassword: redacted.Redacted<string>;
+  NewPassword: redacted.Redacted<string>;
 }
 export interface ChangePasswordResponse {}
 export interface CreateAccessKeyRequest {
@@ -825,12 +825,12 @@ export interface CreateAccessKeyRequest {
 }
 export type AccessKeyIdType = string;
 export type StatusType = "Active" | "Inactive" | "Expired" | (string & {});
-export type AccessKeySecretType = string | redacted.Redacted<string>;
+export type AccessKeySecretType = redacted.Redacted<string>;
 export interface AccessKey {
   UserName: string;
   AccessKeyId: string;
   Status: StatusType;
-  SecretAccessKey: string | redacted.Redacted<string>;
+  SecretAccessKey: redacted.Redacted<string>;
   CreateDate?: Date | undefined;
 }
 export interface CreateAccessKeyResponse {
@@ -912,7 +912,7 @@ export interface CreateInstanceProfileResponse {
 }
 export interface CreateLoginProfileRequest {
   UserName?: string | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   PasswordResetRequired?: boolean | undefined;
   MaxSigninSessionDuration?: number | undefined;
 }
@@ -1015,13 +1015,13 @@ export interface CreateRoleResponse {
 export type SAMLMetadataDocumentType = string;
 export type SAMLProviderNameType = string;
 export type AssertionEncryptionModeType = "Required" | "Allowed" | (string & {});
-export type PrivateKeyType = string | redacted.Redacted<string>;
+export type PrivateKeyType = redacted.Redacted<string>;
 export interface CreateSAMLProviderRequest {
   SAMLMetadataDocument: string;
   Name: string;
   Tags?: Tag[] | undefined;
   AssertionEncryptionMode?: AssertionEncryptionModeType | undefined;
-  AddPrivateKey?: string | redacted.Redacted<string> | undefined;
+  AddPrivateKey?: redacted.Redacted<string> | undefined;
   ContextProvider?: ContextProvider | undefined;
   IdentityCenterInstanceArn?: string | undefined;
 }
@@ -1046,18 +1046,18 @@ export interface CreateServiceSpecificCredentialRequest {
   CredentialAgeDays?: number | undefined;
 }
 export type ServiceUserName = string;
-export type ServicePassword = string | redacted.Redacted<string>;
+export type ServicePassword = redacted.Redacted<string>;
 export type ServiceCredentialAlias = string;
-export type ServiceCredentialSecret = string | redacted.Redacted<string>;
+export type ServiceCredentialSecret = redacted.Redacted<string>;
 export type ServiceSpecificCredentialId = string;
 export interface ServiceSpecificCredential {
   CreateDate: Date;
   ExpirationDate?: Date | undefined;
   ServiceName: string;
   ServiceUserName?: string | undefined;
-  ServicePassword?: string | redacted.Redacted<string> | undefined;
+  ServicePassword?: redacted.Redacted<string> | undefined;
   ServiceCredentialAlias?: string | undefined;
-  ServiceCredentialSecret?: string | redacted.Redacted<string> | undefined;
+  ServiceCredentialSecret?: redacted.Redacted<string> | undefined;
   ServiceSpecificCredentialId: string;
   UserName: string;
   Status: StatusType;
@@ -1091,11 +1091,11 @@ export interface CreateVirtualMFADeviceRequest {
   Tags?: Tag[] | undefined;
 }
 export type SerialNumberType = string;
-export type BootstrapDatum = Uint8Array | redacted.Redacted<Uint8Array>;
+export type BootstrapDatum = redacted.Redacted<Uint8Array>;
 export interface VirtualMFADevice {
   SerialNumber: string;
-  Base32StringSeed?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
-  QRCodePNG?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  Base32StringSeed?: redacted.Redacted<Uint8Array> | undefined;
+  QRCodePNG?: redacted.Redacted<Uint8Array> | undefined;
   User?: User | undefined;
   EnableDate?: Date | undefined;
   Tags?: Tag[] | undefined;
@@ -1763,6 +1763,7 @@ export interface GetMFADeviceResponse {
 export interface GetOpenIDConnectProviderRequest {
   OpenIDConnectProviderArn: string;
 }
+export type IdentityStoreArnType = string;
 export interface GetOpenIDConnectProviderResponse {
   Url?: string | undefined;
   ClientIDList?: string[] | undefined;
@@ -3056,7 +3057,7 @@ export interface UpdateGroupRequest {
 export interface UpdateGroupResponse {}
 export interface UpdateLoginProfileRequest {
   UserName: string;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   PasswordResetRequired?: boolean | undefined;
   MaxSigninSessionDuration?: number | undefined;
   ResetMaxSigninSessionDuration?: boolean | undefined;
@@ -3094,7 +3095,7 @@ export interface UpdateSAMLProviderRequest {
   SAMLMetadataDocument?: string | undefined;
   SAMLProviderArn: string;
   AssertionEncryptionMode?: AssertionEncryptionModeType | undefined;
-  AddPrivateKey?: string | redacted.Redacted<string> | undefined;
+  AddPrivateKey?: redacted.Redacted<string> | undefined;
   RemovePrivateKey?: string | undefined;
   ContextProvider?: ContextProvider | undefined;
   IdentityCenterInstanceArn?: string | undefined;
@@ -3144,7 +3145,7 @@ export interface UploadServerCertificateRequest {
   Path?: string | undefined;
   ServerCertificateName: string;
   CertificateBody: string;
-  PrivateKey: string | redacted.Redacted<string>;
+  PrivateKey: redacted.Redacted<string>;
   CertificateChain?: string | undefined;
   Tags?: Tag[] | undefined;
 }

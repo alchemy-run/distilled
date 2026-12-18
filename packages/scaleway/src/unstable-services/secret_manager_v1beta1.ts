@@ -49,7 +49,7 @@ export interface AccessSecretVersionResponse {
   /** Version number. The first version of the secret is numbered 1, and all subsequent revisions augment by 1. */
   revision?: number | undefined;
   /** The base64-encoded secret payload of the version. */
-  data?: string | Redacted.Redacted<string> | undefined;
+  data?: Redacted.Redacted<string> | undefined;
   /** The CRC32 checksum of the data as a base-10 integer. This field is only available if a CRC32 was supplied during the creation of the version. */
   data_crc32?: number | null | undefined;
   /** Type of the secret. See the `Secret.Type` enum for a description of values. */
@@ -123,6 +123,8 @@ export interface Secret {
   id?: string | undefined;
   /** The SRN of the secret. */
   srn?: string | undefined;
+  /** ID of the Organization containing the secret. (UUID format) */
+  organization_id?: string | undefined;
   /** ID of the Project containing the secret. (UUID format) */
   project_id?: string | undefined;
   /** Name of the secret. */
@@ -165,7 +167,7 @@ export interface CreateSecretVersionRequest {
   /** ID of the secret. (UUID format) */
   secret_id: string;
   /** The base64-encoded secret payload of the version. */
-  data?: string | Redacted.Redacted<string> | undefined;
+  data?: Redacted.Redacted<string> | undefined;
   /** Description of the version. */
   description?: string | null | undefined;
   /** Disable the previous secret version. (Optional.) If there is no previous version or if the previous version was already disabled, does nothing. */
@@ -1084,6 +1086,7 @@ function __c16(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           srn: S.optional(S.String),
+          organization_id: S.optional(S.String),
           project_id: S.optional(S.String),
           name: S.optional(S.String),
           status: S.optional(S.String),

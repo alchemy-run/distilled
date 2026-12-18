@@ -55,7 +55,13 @@ export class AdvancedCertificateManagerRequired
       },
     ),
     [{ code: 1450 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class CustomTrustStoreNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -66,7 +72,13 @@ export class CustomTrustStoreNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -77,7 +89,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidObjectIdentifier
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -88,7 +106,13 @@ export class InvalidObjectIdentifier
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7003 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NoStateChange
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -99,7 +123,13 @@ export class NoStateChange
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1467 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PreviousJobInProgress
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -110,7 +140,13 @@ export class PreviousJobInProgress
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1482 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateCustomTrustStoreRequest {
   /** Identifier. */
@@ -118,31 +154,31 @@ export interface CreateCustomTrustStoreRequest {
   /** The root CA certificate in PEM format. Only root CA certificates are accepted; intermediate and leaf certificates are not supported. */
   certificate: string;
 }
-export type CustomTrustStoreCreateResponseStatus =
+/** Status of the zone's custom SSL. */
+export type TlsCertificatesAndHostnamesStatus =
   | "initializing"
   | "pending_deployment"
   | "active"
   | "pending_deletion"
   | "deleted"
   | "expired";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateCustomTrustStoreResponse {
-  /** Certificate identifier tag. */
-  id: string;
   /** The root CA certificate in PEM format. Only root CA certificates are accepted; intermediate and leaf certificates are not supported. */
   certificate: string;
   /** When the certificate expires. */
   expiresOn: string;
+  /** Certificate identifier tag. */
+  id: string;
   /** The certificate authority that issued the certificate. */
   issuer: string;
   /** The type of hash used for the certificate. */
   signature: string;
   /** Status of the zone's custom SSL. */
-  status: CustomTrustStoreCreateResponseStatus;
-  /** When the certificate was uploaded to Cloudflare. */
-  uploadedOn: string;
+  status: TlsCertificatesAndHostnamesStatus;
   /** When the certificate was last modified. Only returned when uploading a certificate. */
   updatedAt?: string | null | undefined;
+  /** When the certificate was uploaded to Cloudflare. */
+  uploadedOn: string;
 }
 export interface DeleteCustomTrustStoreRequest {
   /** Identifier. */
@@ -150,10 +186,29 @@ export interface DeleteCustomTrustStoreRequest {
   /** Certificate identifier tag. */
   customOriginTrustStoreId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteCustomTrustStoreResponse {
   /** Certificate identifier tag. */
   id?: string | null | undefined;
+}
+/** The Certificate Authority that Total TLS certificates will be issued through. Not returned in responses when Total TLS is disabled. */
+export type CertificateAuthority = "google" | "lets_encrypt" | "ssl_com";
+export interface EditTotalTlsRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** The Certificate Authority that Total TLS certificates will be issued through. Not returned in responses when Total TLS is disabled. */
+  certificateAuthority?: CertificateAuthority | (string & {}) | undefined;
+  /** If enabled, Total TLS will order a hostname specific TLS certificate for any proxied A, AAAA, or CNAME record in your zone. */
+  enabled: boolean;
+}
+/** The validity period in days for the certificates ordered via Total TLS. Not returned when Total TLS is disabled. */
+export type ValidityPeriod = 90;
+export interface EditTotalTlsResponse {
+  /** The Certificate Authority that Total TLS certificates will be issued through. Not returned in responses when Total TLS is disabled. */
+  certificateAuthority?: CertificateAuthority | null | undefined;
+  /** If enabled, Total TLS will order a hostname specific TLS certificate for any proxied A, AAAA, or CNAME record in your zone. */
+  enabled?: boolean | null | undefined;
+  /** The validity period in days for the certificates ordered via Total TLS. Not returned when Total TLS is disabled. */
+  validityPeriod?: ValidityPeriod | null | undefined;
 }
 export interface GetCustomTrustStoreRequest {
   /** Identifier. */
@@ -161,145 +216,86 @@ export interface GetCustomTrustStoreRequest {
   /** Certificate identifier tag. */
   customOriginTrustStoreId: string;
 }
-export type CustomTrustStoreGetResponseStatus =
-  | "initializing"
-  | "pending_deployment"
-  | "active"
-  | "pending_deletion"
-  | "deleted"
-  | "expired";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetCustomTrustStoreResponse {
-  /** Certificate identifier tag. */
-  id: string;
   /** The root CA certificate in PEM format. Only root CA certificates are accepted; intermediate and leaf certificates are not supported. */
   certificate: string;
   /** When the certificate expires. */
   expiresOn: string;
+  /** Certificate identifier tag. */
+  id: string;
   /** The certificate authority that issued the certificate. */
   issuer: string;
   /** The type of hash used for the certificate. */
   signature: string;
   /** Status of the zone's custom SSL. */
-  status: CustomTrustStoreGetResponseStatus;
-  /** When the certificate was uploaded to Cloudflare. */
-  uploadedOn: string;
+  status: TlsCertificatesAndHostnamesStatus;
   /** When the certificate was last modified. Only returned when uploading a certificate. */
   updatedAt?: string | null | undefined;
+  /** When the certificate was uploaded to Cloudflare. */
+  uploadedOn: string;
 }
-export interface GetTotalTlRequest {
+export interface GetTotalTlsRequest {
   /** Identifier. */
   zoneId: string;
 }
-export type TotalTlsGetResponseCertificateAuthority = "google" | "lets_encrypt" | "ssl_com";
-export type TotalTlsGetResponseValidityPeriod = 90;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetTotalTlResponse {
+export interface GetTotalTlsResponse {
   /** The Certificate Authority that Total TLS certificates will be issued through. Not returned in responses when Total TLS is disabled. */
-  certificateAuthority?: TotalTlsGetResponseCertificateAuthority | null | undefined;
+  certificateAuthority?: CertificateAuthority | null | undefined;
   /** If enabled, Total TLS will order a hostname specific TLS certificate for any proxied A, AAAA, or CNAME record in your zone. */
   enabled?: boolean | null | undefined;
   /** The validity period in days for the certificates ordered via Total TLS. Not returned when Total TLS is disabled. */
-  validityPeriod?: TotalTlsGetResponseValidityPeriod | null | undefined;
+  validityPeriod?: ValidityPeriod | null | undefined;
 }
-export interface ListCustomTrustStoresRequest {
+export interface ListCustomTrustStoreRequest {
   /** Identifier. */
   zoneId: string;
-  /** Limit to the number of records returned. */
-  limit?: number | undefined;
-  /** Offset the results. */
-  offset?: number | undefined;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Number of records per page. */
   perPage?: number | undefined;
+  /** Limit to the number of records returned. */
+  limit?: number | undefined;
+  /** Offset the results. */
+  offset?: number | undefined;
 }
-export type CustomTrustStoreListResultItemStatus =
-  | "initializing"
-  | "pending_deployment"
-  | "active"
-  | "pending_deletion"
-  | "deleted"
-  | "expired";
-export interface CustomTrustStoreListResultItem {
-  /** Certificate identifier tag. */
-  id: string;
+export interface CustomTrustStore {
   /** The root CA certificate in PEM format. Only root CA certificates are accepted; intermediate and leaf certificates are not supported. */
   certificate: string;
   /** When the certificate expires. */
   expiresOn: string;
+  /** Certificate identifier tag. */
+  id: string;
   /** The certificate authority that issued the certificate. */
   issuer: string;
   /** The type of hash used for the certificate. */
   signature: string;
   /** Status of the zone's custom SSL. */
-  status: CustomTrustStoreListResultItemStatus;
-  /** When the certificate was uploaded to Cloudflare. */
-  uploadedOn: string;
+  status: TlsCertificatesAndHostnamesStatus;
   /** When the certificate was last modified. Only returned when uploading a certificate. */
   updatedAt?: string | null | undefined;
+  /** When the certificate was uploaded to Cloudflare. */
+  uploadedOn: string;
 }
-export type CustomTrustStoreListResultList = Array<CustomTrustStoreListResultItem>;
-export interface ListCustomTrustStoresResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: CustomTrustStoreListResultList;
+export type ListCustomTrustStoreResponseResult = Array<CustomTrustStore>;
+export interface ListCustomTrustStoreResponse {
+  result: ListCustomTrustStoreResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
-}
-export type TotalTlsEditRequestCertificateAuthority = "google" | "lets_encrypt" | "ssl_com";
-export interface UpdateTotalTlRequest {
-  /** Identifier. */
-  zoneId: string;
-  /** If enabled, Total TLS will order a hostname specific TLS certificate for any proxied A, AAAA, or CNAME record in your zone. */
-  enabled: boolean;
-  /** The Certificate Authority that Total TLS certificates will be issued through. Not returned in responses when Total TLS is disabled. */
-  certificateAuthority?: TotalTlsEditRequestCertificateAuthority | (string & {}) | undefined;
-}
-export type TotalTlsEditResponseCertificateAuthority = "google" | "lets_encrypt" | "ssl_com";
-export type TotalTlsEditResponseValidityPeriod = 90;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface UpdateTotalTlResponse {
-  /** The Certificate Authority that Total TLS certificates will be issued through. Not returned in responses when Total TLS is disabled. */
-  certificateAuthority?: TotalTlsEditResponseCertificateAuthority | null | undefined;
-  /** If enabled, Total TLS will order a hostname specific TLS certificate for any proxied A, AAAA, or CNAME record in your zone. */
-  enabled?: boolean | null | undefined;
-  /** The validity period in days for the certificates ordered via Total TLS. Not returned when Total TLS is disabled. */
-  validityPeriod?: TotalTlsEditResponseValidityPeriod | null | undefined;
-}
-export type UpdateTotalTlsRequestCertificateAuthority = "google" | "lets_encrypt" | "ssl_com";
-export interface UpdateTotalTlsRequest {
-  /** Identifier. */
-  zoneId: string;
-  /** If enabled, Total TLS will order a hostname specific TLS certificate for any proxied A, AAAA, or CNAME record in your zone. */
-  enabled: boolean;
-  /** The Certificate Authority that Total TLS certificates will be issued through. Not returned in responses when Total TLS is disabled. */
-  certificateAuthority?: UpdateTotalTlsRequestCertificateAuthority | (string & {}) | undefined;
-}
-export type UpdateTotalTlsResponseCertificateAuthority = "google" | "lets_encrypt" | "ssl_com";
-export type UpdateTotalTlsResponseValidityPeriod = 90;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface UpdateTotalTlsResponse {
-  /** The Certificate Authority that Total TLS certificates will be issued through. Not returned in responses when Total TLS is disabled. */
-  certificateAuthority?: UpdateTotalTlsResponseCertificateAuthority | null | undefined;
-  /** If enabled, Total TLS will order a hostname specific TLS certificate for any proxied A, AAAA, or CNAME record in your zone. */
-  enabled?: boolean | null | undefined;
-  /** The validity period in days for the certificates ordered via Total TLS. Not returned when Total TLS is disabled. */
-  validityPeriod?: UpdateTotalTlsResponseValidityPeriod | null | undefined;
 }
 export type CreateCustomTrustStoreError =
   | InvalidObjectIdentifier
   | AdvancedCertificateManagerRequired
   | Forbidden
   | CloudflareOpError;
-/** Upload a root CA certificate to the Custom Origin Trust Store for a Zone. Only root CA certificates are accepted. */
+/** Upload Custom Origin Trust Store Upload a root CA certificate to the Custom Origin Trust Store for a Zone. Only root CA certificates are accepted. */
 export const createCustomTrustStore: API.OperationMethod<
   CreateCustomTrustStoreRequest,
   CreateCustomTrustStoreResponse,
   CreateCustomTrustStoreError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<CreateCustomTrustStoreRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<CreateCustomTrustStoreResponse>,
+  input: __S(8, __c2, 0) as any as S.Schema<CreateCustomTrustStoreRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<CreateCustomTrustStoreResponse>,
   errors: [InvalidObjectIdentifier, AdvancedCertificateManagerRequired, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -314,15 +310,15 @@ export type DeleteCustomTrustStoreError =
   | CustomTrustStoreNotFound
   | Forbidden
   | CloudflareOpError;
-/** Removes a root CA certificate from the custom origin trust store. Origins using certificates signed by this CA will no longer be trusted. */
+/** Delete Custom Origin Trust Store Removes a root CA certificate from the custom origin trust store. Origins using certificates signed by this CA will no longer be trusted. */
 export const deleteCustomTrustStore: API.OperationMethod<
   DeleteCustomTrustStoreRequest,
   DeleteCustomTrustStoreResponse,
   DeleteCustomTrustStoreError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<DeleteCustomTrustStoreRequest>,
-  output: __S(21, __c5, 1) as any as S.Schema<DeleteCustomTrustStoreResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<DeleteCustomTrustStoreRequest>,
+  output: __S(17, __c4, 1) as any as S.Schema<DeleteCustomTrustStoreResponse>,
   errors: [
     InvalidObjectIdentifier,
     AdvancedCertificateManagerRequired,
@@ -336,21 +332,51 @@ export const deleteCustomTrustStore: API.OperationMethod<
   span: "DeleteCustomTrustStore",
 }));
 
+export type EditTotalTlsError =
+  | InvalidObjectIdentifier
+  | AdvancedCertificateManagerRequired
+  | NoStateChange
+  | PreviousJobInProgress
+  | Forbidden
+  | CloudflareOpError;
+/** Enable or Disable Total TLS Set Total TLS Settings or disable the feature for a Zone. */
+export const editTotalTls: API.OperationMethod<
+  EditTotalTlsRequest,
+  EditTotalTlsResponse,
+  EditTotalTlsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(20, __c5, 0) as any as S.Schema<EditTotalTlsRequest>,
+  output: __S(24, __c6, 0) as any as S.Schema<EditTotalTlsResponse>,
+  errors: [
+    InvalidObjectIdentifier,
+    AdvancedCertificateManagerRequired,
+    NoStateChange,
+    PreviousJobInProgress,
+    Forbidden,
+  ],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditTotalTls",
+}));
+
 export type GetCustomTrustStoreError =
   | InvalidObjectIdentifier
   | AdvancedCertificateManagerRequired
   | CustomTrustStoreNotFound
   | Forbidden
   | CloudflareOpError;
-/** Retrieves details about a specific root CA certificate in the custom origin trust store, including expiration and subject information. */
+/** Custom Origin Trust Store Details Retrieves details about a specific root CA certificate in the custom origin trust store, including expiration and subject information. */
 export const getCustomTrustStore: API.OperationMethod<
   GetCustomTrustStoreRequest,
   GetCustomTrustStoreResponse,
   GetCustomTrustStoreError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<GetCustomTrustStoreRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<GetCustomTrustStoreResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<GetCustomTrustStoreRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<GetCustomTrustStoreResponse>,
   errors: [
     InvalidObjectIdentifier,
     AdvancedCertificateManagerRequired,
@@ -364,49 +390,49 @@ export const getCustomTrustStore: API.OperationMethod<
   span: "GetCustomTrustStore",
 }));
 
-export type GetTotalTlError =
+export type GetTotalTlsError =
   | InvalidObjectIdentifier
   | AdvancedCertificateManagerRequired
   | Forbidden
   | CloudflareOpError;
-/** Get Total TLS Settings for a Zone. */
-export const getTotalTl: API.OperationMethod<
-  GetTotalTlRequest,
-  GetTotalTlResponse,
-  GetTotalTlError,
+/** Total TLS Settings Details Get Total TLS Settings for a Zone. */
+export const getTotalTls: API.OperationMethod<
+  GetTotalTlsRequest,
+  GetTotalTlsResponse,
+  GetTotalTlsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<GetTotalTlRequest>,
-  output: __S(32, __c8, 0) as any as S.Schema<GetTotalTlResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<GetTotalTlsRequest>,
+  output: __S(24, __c6, 0) as any as S.Schema<GetTotalTlsResponse>,
   errors: [InvalidObjectIdentifier, AdvancedCertificateManagerRequired, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetTotalTl",
+  span: "GetTotalTls",
 }));
 
-export type ListCustomTrustStoresError =
+export type ListCustomTrustStoreError =
   | AdvancedCertificateManagerRequired
   | Forbidden
   | CloudflareOpError;
-/** Get Custom Origin Trust Store for a Zone. */
-export const listCustomTrustStores: API.PaginatedOperationMethod<
-  ListCustomTrustStoresRequest,
-  ListCustomTrustStoresResponse,
-  ListCustomTrustStoresError,
+/** List Custom Origin Trust Store Details Get Custom Origin Trust Store for a Zone. */
+export const listCustomTrustStore: API.PaginatedOperationMethod<
+  ListCustomTrustStoreRequest,
+  ListCustomTrustStoreResponse,
+  ListCustomTrustStoreError,
   CloudflareOpContext,
-  CustomTrustStoreListResultItem
+  CustomTrustStore
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(0, __c0, 0) as any as S.Schema<ListCustomTrustStoresRequest>,
-    output: __S(3, __c0, 3) as any as S.Schema<ListCustomTrustStoresResponse>,
+    input: __S(4, __c1, 0) as any as S.Schema<ListCustomTrustStoreRequest>,
+    output: __S(7, __c1, 3) as any as S.Schema<ListCustomTrustStoreResponse>,
     errors: [AdvancedCertificateManagerRequired, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "ListCustomTrustStores",
+    span: "ListCustomTrustStore",
     pagination: {
       mode: "page",
       inputToken: "page",
@@ -418,72 +444,6 @@ export const listCustomTrustStores: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type UpdateTotalTlError =
-  | InvalidObjectIdentifier
-  | AdvancedCertificateManagerRequired
-  | NoStateChange
-  | PreviousJobInProgress
-  | Forbidden
-  | CloudflareOpError;
-/** Set Total TLS Settings or disable the feature for a Zone. */
-export const updateTotalTl: API.OperationMethod<
-  UpdateTotalTlRequest,
-  UpdateTotalTlResponse,
-  UpdateTotalTlError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<UpdateTotalTlRequest>,
-  output: __S(32, __c8, 0) as any as S.Schema<UpdateTotalTlResponse>,
-  errors: [
-    InvalidObjectIdentifier,
-    AdvancedCertificateManagerRequired,
-    NoStateChange,
-    PreviousJobInProgress,
-    Forbidden,
-  ],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "UpdateTotalTl",
-}));
-
-export type UpdateTotalTlsError =
-  | InvalidObjectIdentifier
-  | AdvancedCertificateManagerRequired
-  | NoStateChange
-  | PreviousJobInProgress
-  | Forbidden
-  | CloudflareOpError;
-/** Set Total TLS Settings or disable the feature for a Zone. */
-export const updateTotalTls: API.OperationMethod<
-  UpdateTotalTlsRequest,
-  UpdateTotalTlsResponse,
-  UpdateTotalTlsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<UpdateTotalTlsRequest>,
-  output: __S(32, __c8, 0) as any as S.Schema<UpdateTotalTlsResponse>,
-  errors: [
-    InvalidObjectIdentifier,
-    AdvancedCertificateManagerRequired,
-    NoStateChange,
-    PreviousJobInProgress,
-    Forbidden,
-  ],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "UpdateTotalTls",
-}));
-
-// Alias of updateTotalTl (same route, alternate export name upstream).
-export const editTotalTl = updateTotalTl;
-export type EditTotalTlRequest = UpdateTotalTlRequest;
-export type EditTotalTlResponse = UpdateTotalTlResponse;
-export type EditTotalTlError = UpdateTotalTlError;
-
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
   switch (j) {
@@ -491,38 +451,10 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
         })
-          .pipe(
-            T.Http({ method: "GET", uri: "/zones/{zone_id}/acm/custom_trust_store", code: 200 }),
-          )
+          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/acm/total_tls", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListCustomTrustStoresRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          certificate: S.String,
-          expiresOn: S.String.pipe(T.Body("expires_on")),
-          issuer: S.String,
-          signature: S.String,
-          status: S.String,
-          uploadedOn: S.String.pipe(T.Body("uploaded_on")),
-          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-        }),
-      ).annotate({ identifier: "CustomTrustStoreListResultItem" });
-    case 2:
-      return S.Array(__S(1, __c0, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(2, __c0, 2).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListCustomTrustStoresResponse" });
+      ).annotate({ identifier: "GetTotalTlsRequest" });
   }
 }
 function __c1(j: number): any {
@@ -531,29 +463,41 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          enabled: S.Boolean,
-          certificateAuthority: S.optional(S.String.pipe(T.Body("certificate_authority"))),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
         })
-          .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/acm/total_tls", code: 200 }))
+          .pipe(
+            T.Http({ method: "GET", uri: "/zones/{zone_id}/acm/custom_trust_store", code: 200 }),
+          )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateTotalTlRequest" });
+      ).annotate({ identifier: "ListCustomTrustStoreRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          certificate: S.String,
+          expiresOn: S.String.pipe(T.Body("expires_on")),
+          id: S.String,
+          issuer: S.String,
+          signature: S.String,
+          status: S.String,
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
+          uploadedOn: S.String.pipe(T.Body("uploaded_on")),
+        }),
+      ).annotate({ identifier: "CustomTrustStore" });
+    case 2:
+      return S.Array(__S(5, __c1, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(6, __c1, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListCustomTrustStoreResponse" });
   }
 }
 function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          enabled: S.Boolean,
-          certificateAuthority: S.optional(S.String.pipe(T.Body("certificate_authority"))),
-        })
-          .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/acm/total_tls", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateTotalTlsRequest" });
-  }
-}
-function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -568,24 +512,24 @@ function __c3(j: number): any {
       ).annotate({ identifier: "CreateCustomTrustStoreRequest" });
   }
 }
-function __c4(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
           certificate: S.String,
           expiresOn: S.String.pipe(T.Body("expires_on")),
+          id: S.String,
           issuer: S.String,
           signature: S.String,
           status: S.String,
-          uploadedOn: S.String.pipe(T.Body("uploaded_on")),
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
+          uploadedOn: S.String.pipe(T.Body("uploaded_on")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateCustomTrustStoreResponse" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -610,7 +554,35 @@ function __c5(j: number): any {
       ).annotate({ identifier: "DeleteCustomTrustStoreResponse" });
   }
 }
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          certificateAuthority: S.optional(S.String.pipe(T.Body("certificate_authority"))),
+          enabled: S.Boolean,
+        })
+          .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/acm/total_tls", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditTotalTlsRequest" });
+  }
+}
 function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          certificateAuthority: S.optional(
+            S.NullOr(S.String).pipe(T.Body("certificate_authority")),
+          ),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          validityPeriod: S.optional(S.NullOr(S.Number).pipe(T.Body("validity_period"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditTotalTlsResponse" });
+  }
+}
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -627,32 +599,6 @@ function __c6(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetCustomTrustStoreRequest" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/acm/total_tls", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetTotalTlRequest" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          certificateAuthority: S.optional(
-            S.NullOr(S.String).pipe(T.Body("certificate_authority")),
-          ),
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          validityPeriod: S.optional(S.NullOr(S.Number).pipe(T.Body("validity_period"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetTotalTlResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

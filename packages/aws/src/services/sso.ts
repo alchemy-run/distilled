@@ -121,20 +121,20 @@ export class UnauthorizedException
   ).pipe(C.withAuthError) {}
 export type RoleNameType = string;
 export type AccountIdType = string;
-export type AccessTokenType = string | redacted.Redacted<string>;
+export type AccessTokenType = redacted.Redacted<string>;
 export interface GetRoleCredentialsRequest {
   roleName: string;
   accountId: string;
-  accessToken: string | redacted.Redacted<string>;
+  accessToken: redacted.Redacted<string>;
 }
 export type AccessKeyType = string;
-export type SecretAccessKeyType = string | redacted.Redacted<string>;
-export type SessionTokenType = string | redacted.Redacted<string>;
+export type SecretAccessKeyType = redacted.Redacted<string>;
+export type SessionTokenType = redacted.Redacted<string>;
 export type ExpirationTimestampType = number;
 export interface RoleCredentials {
   accessKeyId?: string | undefined;
-  secretAccessKey?: string | redacted.Redacted<string> | undefined;
-  sessionToken?: string | redacted.Redacted<string> | undefined;
+  secretAccessKey?: redacted.Redacted<string> | undefined;
+  sessionToken?: redacted.Redacted<string> | undefined;
   expiration?: number | undefined;
 }
 export interface GetRoleCredentialsResponse {
@@ -145,7 +145,7 @@ export type MaxResultType = number;
 export interface ListAccountRolesRequest {
   nextToken?: string | undefined;
   maxResults?: number | undefined;
-  accessToken: string | redacted.Redacted<string>;
+  accessToken: redacted.Redacted<string>;
   accountId: string;
 }
 export interface RoleInfo {
@@ -160,7 +160,7 @@ export interface ListAccountRolesResponse {
 export interface ListAccountsRequest {
   nextToken?: string | undefined;
   maxResults?: number | undefined;
-  accessToken: string | redacted.Redacted<string>;
+  accessToken: redacted.Redacted<string>;
 }
 export type AccountNameType = string;
 export type EmailAddressType = string;
@@ -175,7 +175,7 @@ export interface ListAccountsResponse {
   accountList?: AccountInfo[] | undefined;
 }
 export interface LogoutRequest {
-  accessToken: string | redacted.Redacted<string>;
+  accessToken: redacted.Redacted<string>;
 }
 export interface LogoutResponse {}
 export type ErrorDescription = string;
@@ -344,6 +344,7 @@ function __c0(j: number): any {
             proto,
             ver,
             rules,
+            T.NoAuth(),
           ),
         ),
       ).annotate({ identifier: "GetRoleCredentialsRequest" });
@@ -372,7 +373,15 @@ function __c1(j: number): any {
           accessToken: SensitiveString.pipe(T.HttpHeader("x-amz-sso_bearer_token")),
           accountId: S.String.pipe(T.HttpQuery("account_id")),
         }).pipe(
-          T.all(T.Http({ method: "GET", uri: "/assignment/roles" }), svc, auth, proto, ver, rules),
+          T.all(
+            T.Http({ method: "GET", uri: "/assignment/roles" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+            T.NoAuth(),
+          ),
         ),
       ).annotate({ identifier: "ListAccountRolesRequest" });
     case 1:
@@ -403,6 +412,7 @@ function __c2(j: number): any {
             proto,
             ver,
             rules,
+            T.NoAuth(),
           ),
         ),
       ).annotate({ identifier: "ListAccountsRequest" });
@@ -428,7 +438,17 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accessToken: SensitiveString.pipe(T.HttpHeader("x-amz-sso_bearer_token")),
-        }).pipe(T.all(T.Http({ method: "POST", uri: "/logout" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/logout" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+            T.NoAuth(),
+          ),
+        ),
       ).annotate({ identifier: "LogoutRequest" });
     case 1:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "LogoutResponse" });

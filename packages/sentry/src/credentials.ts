@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Sentry credentials -- hand-written.
  *
@@ -13,6 +12,8 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * (`https://sentry.io`, a regional host like `https://us.sentry.io`, or a
  * self-hosted Sentry URL).
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

@@ -210,14 +210,14 @@ export interface AssociateVirtualMachinesToExadbVmClusterOutput {
   exadbVmClusterId: string;
 }
 export type ResourceDisplayName = string;
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export type DbWorkload = "OLTP" | "AJD" | "APEX" | "LH" | (string & {});
 export type LicenseModel = "BRING_YOUR_OWN_LICENSE" | "LICENSE_INCLUDED" | (string & {});
 export type DatabaseEdition = "STANDARD_EDITION" | "ENTERPRISE_EDITION" | (string & {});
 export type StandbyAllowlistedIpsSource = "PRIMARY" | "SEPARATE" | "NOT_APPLICABLE" | (string & {});
 export type AutonomousMaintenanceScheduleType = "EARLY" | "REGULAR" | (string & {});
 export interface CustomerContact {
-  email?: string | redacted.Redacted<string> | undefined;
+  email?: redacted.Redacted<string> | undefined;
 }
 export type CustomerContacts = CustomerContact[];
 export interface ResourcePoolSummary {
@@ -384,7 +384,7 @@ export interface CreateAutonomousDatabaseInput {
   odbNetworkId?: string | undefined;
   displayName?: string | undefined;
   dbName?: string | undefined;
-  adminPassword?: string | redacted.Redacted<string> | undefined;
+  adminPassword?: redacted.Redacted<string> | undefined;
   computeCount?: number | undefined;
   dataStorageSizeInTBs?: number | undefined;
   dataStorageSizeInGBs?: number | undefined;
@@ -477,14 +477,14 @@ export type WalletPasswordSourceConfigurationInput = {
 export interface CreateAutonomousDatabaseWalletInput {
   autonomousDatabaseId: string;
   walletType?: WalletType | undefined;
-  password?: string | redacted.Redacted<string> | undefined;
+  password?: redacted.Redacted<string> | undefined;
   passwordSource?: WalletPasswordSource | undefined;
   passwordSourceConfiguration?: WalletPasswordSourceConfigurationInput | undefined;
   clientToken?: string | undefined;
 }
-export type AutonomousDatabaseWalletFile = Uint8Array | redacted.Redacted<Uint8Array>;
+export type AutonomousDatabaseWalletFile = redacted.Redacted<Uint8Array>;
 export interface CreateAutonomousDatabaseWalletOutput {
-  autonomousDatabaseWalletFile: Uint8Array | redacted.Redacted<Uint8Array>;
+  autonomousDatabaseWalletFile: redacted.Redacted<Uint8Array>;
 }
 export type DaysOfWeek = DayOfWeek[];
 export type HoursOfDay = number[];
@@ -1280,7 +1280,7 @@ export interface ExadataIormConfig {
   lifecycleState?: IormLifecycleState | undefined;
   objective?: Objective | undefined;
 }
-export type SensitiveStringList = (string | redacted.Redacted<string>)[];
+export type SensitiveStringList = redacted.Redacted<string>[];
 export interface CloudVmCluster {
   cloudVmClusterId: string;
   displayName?: string | undefined;
@@ -1320,7 +1320,7 @@ export interface CloudVmCluster {
   scanDnsRecordId?: string | undefined;
   scanIpIds?: string[] | undefined;
   shape?: string | undefined;
-  sshPublicKeys?: (string | redacted.Redacted<string>)[] | undefined;
+  sshPublicKeys?: redacted.Redacted<string>[] | undefined;
   storageSizeInGBs?: number | undefined;
   systemVersion?: string | undefined;
   createdAt?: Date | undefined;
@@ -2089,7 +2089,7 @@ export interface CloudVmClusterSummary {
   scanDnsRecordId?: string | undefined;
   scanIpIds?: string[] | undefined;
   shape?: string | undefined;
-  sshPublicKeys?: (string | redacted.Redacted<string>)[] | undefined;
+  sshPublicKeys?: redacted.Redacted<string>[] | undefined;
   storageSizeInGBs?: number | undefined;
   systemVersion?: string | undefined;
   createdAt?: Date | undefined;
@@ -2555,7 +2555,7 @@ export interface UntagResourceRequest {
 export interface UntagResourceResponse {}
 export interface UpdateAutonomousDatabaseInput {
   autonomousDatabaseId: string;
-  adminPassword?: string | redacted.Redacted<string> | undefined;
+  adminPassword?: redacted.Redacted<string> | undefined;
   computeCount?: number | undefined;
   cpuCoreCount?: number | undefined;
   dataStorageSizeInTBs?: number | undefined;

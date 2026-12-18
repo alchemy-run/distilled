@@ -51,6 +51,8 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error400Body3
     | Error400Body2
@@ -58,6 +60,7 @@ export class BadRequest
     | Error400Body5
     | Error400Body4
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The manifest names asset blobs that are not uploaded. `body.missing` lists up to 100 of their digests, `body.missing_count` how many there are. Upload them with `putAssetBlob`, then the manifest again. */
@@ -73,7 +76,9 @@ export class BlobsMissing
     [{ status: 409, body: { "/reason": "blobs-missing" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: ErrorBlobsMissing | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -83,10 +88,12 @@ export class Conflict
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(272, __c17, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(304, __c19, 0)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => __S(272, __c17, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(304, __c19, 0)),
           /*@__PURE__*/ S.suspend(() => __S(288, __c18, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(320, __c20, 0)),
+          /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => __S(16, __c1, 0)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
@@ -98,15 +105,20 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | ErrorHostClaimed
-    | Error409Body
-    | ErrorDomainInUse
-    | ErrorRouteTaken
-    | ErrorBlobsMissing
-    | Error409Body3
     | Error409Body2
+    | ErrorDomainInUse
+    | ErrorSecretRequired
+    | ErrorRouteTaken
+    | Error409Body
+    | ErrorBlobsMissing
+    | Error409Body4
+    | Error409Body3
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** An app of the team still routes this domain. Remove those routes with `patchRoutes`, then release the domain. */
@@ -115,14 +127,16 @@ export class DomainInUse
     /*@__PURE__*/ S.TaggedError<DomainInUse>()("DomainInUse", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(272, __c17, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(304, __c19, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, body: { "/reason": "domain-in-use" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: ErrorDomainInUse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -132,7 +146,7 @@ export class Forbidden
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(688, __c43, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(720, __c45, 0)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
@@ -144,7 +158,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorForbidden | Error403Body2 | Error403Body3 | Error403Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** A route is neither under the team's own `<name>.<team slug>.sproutboat.app` nor on a custom domain the team has verified. */
@@ -165,7 +182,9 @@ export class HostNotYours
     [{ status: 403, body: { "/reason": "host-not-yours" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error403Body2 | Error403Body3 | Error403Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** `module.sha256` is neither the module the app runs nor one the team's builds produced. A team key cannot place other modules; ship new code with `createBuild`. */
@@ -181,7 +200,9 @@ export class ModuleUploadDisabled
     [{ status: 403, body: { "/error": "module-upload-disabled" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error403Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -191,7 +212,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(912, __c57, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(960, __c60, 0)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           S.String,
@@ -202,7 +223,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | Error404Body2 | Error404Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class PayloadTooLarge
@@ -223,7 +247,10 @@ export class PayloadTooLarge
     [{ status: 413 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error413Body | Error413Body2 | Error413Body3 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Another app of the team (or of another team) already holds one of the routes. Remove it there first, or pick another route. */
@@ -234,7 +261,8 @@ export class RouteTaken
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => __S(288, __c18, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(320, __c20, 0)),
+          /*@__PURE__*/ S.suspend(() => S.Unknown),
           S.String,
         ]),
       ),
@@ -243,7 +271,9 @@ export class RouteTaken
     [{ status: 409, body: { "/reason": "route-taken" } }],
   )
 {
-  declare readonly body?: Error409Body | ErrorRouteTaken | string;
+  declare readonly message: string;
+  declare readonly body?: Error409Body2 | ErrorRouteTaken | Error409Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The build names a `source_sha256` that is not uploaded. Upload it with `putSource`, then start the build again. */
@@ -259,7 +289,9 @@ export class SourceMissing
     [{ status: 409, body: { "/reason": "source-missing" } }],
   )
 {
-  declare readonly body?: Error409Body | string;
+  declare readonly message: string;
+  declare readonly body?: Error409Body2 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -268,14 +300,17 @@ export class UnprocessableEntity
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(272, __c17, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(304, __c19, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorMemoryLimit | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AddDomainRequest {
@@ -313,6 +348,14 @@ export interface CancelBuildRequest {
   /** A build id (a UUID, from `POST /v1/apps/{project}/builds`). */
   id: string;
 }
+export type WarningCode = "reused-name-storage";
+export interface Warning {
+  code: WarningCode;
+  /** Plain text for the person deploying; the CLI prints it as it is. */
+  message: string;
+}
+/** Only in the reply to `POST /v1/apps/{project}/builds`: the app name has storage left by a deleted app of the same team and name, and the build reattaches it (`reused-name-storage`). */
+export type BuildWarningsList = Array<Warning>;
 export type BuildState = "queued" | "building" | "ready" | "failed" | "canceled";
 /** Set when `failed` or `canceled`. `code` is one of `prepare_failed`, `prepare_timeout`, `compile_failed`, `compile_timeout`, `abi_rejected`, `input_invalid`, `timeout`, `resource_exceeded`, `canceled`, `builder_error`, `apply_failed`, `queue_timeout`, `builder_lost`; `message` is the build output's reason. */
 export interface BuildError {
@@ -334,6 +377,8 @@ export interface BuildStats {
 export interface Build {
   id: string;
   project: string;
+  /** Only in the reply to `POST /v1/apps/{project}/builds`: the app name has storage left by a deleted app of the same team and name, and the build reattaches it (`reused-name-storage`). */
+  warnings?: BuildWarningsList | undefined;
   state: BuildState;
   /** True when the result came from an identical earlier build. */
   cached?: boolean | undefined;
@@ -451,6 +496,8 @@ export interface Limits {
   ops_per_sec?: number | null | undefined;
   egress_bytes_per_day?: number | null | undefined;
 }
+/** Wrangler's `secrets.required`: secrets the version cannot run without. A write that would leave one unset is 409 `required-secrets-missing`; deleting one is 409 `secret-required`. Omitted on `PUT`, the stored list is kept; on a build's `spec` every deploy states it (omitted clears). */
+export type SpecSharedRequiredSecretsList = Array<string>;
 export interface SpecShared {
   active?: boolean | undefined;
   /** The app's whole route list. Exclusive with `hosts_patch`. */
@@ -462,6 +509,8 @@ export interface SpecShared {
   crons?: SpecSharedCronsList | undefined;
   queue_consumers?: SpecSharedQueueConsumersList | undefined;
   limits?: Limits | undefined;
+  /** Wrangler's `secrets.required`: secrets the version cannot run without. A write that would leave one unset is 409 `required-secrets-missing`; deleting one is 409 `secret-required`. Omitted on `PUT`, the stored list is kept; on a build's `spec` every deploy states it (omitted clears). */
+  required_secrets?: SpecSharedRequiredSecretsList | undefined;
   egress_policy_ref?: string | null | undefined;
   /** `assets/<sha256 of the uploaded manifest>`. The manifest must be uploaded first. */
   assets_manifest_ref?: string | null | undefined;
@@ -545,6 +594,8 @@ export interface GetAppRequest {
   /** The app's name, unique within the team. 3 to 51 characters (or 1), lowercase letters, digits and dashes, not starting or ending with a dash. */
   project: string;
 }
+/** Wrangler's `secrets.required` of the live version: the secrets that cannot be deleted while it is live. Null without `secret:list`, like `spec.secrets` (the `names` of a 409 are left as they are: they are what the caller's own write was refused for). */
+export type AppRequiredSecretsList = Array<string>;
 /** The app's whole route list. Exclusive with `hosts_patch`. */
 export type AppSpecHostsList = Array<string>;
 export type AppSpecBindingsList = Array<Binding>;
@@ -552,6 +603,8 @@ export type AppSpecBindingsList = Array<Binding>;
 export type AppSpecServicesMap = { [key: string]: string | undefined };
 export type AppSpecCronsList = Array<string>;
 export type AppSpecQueueConsumersList = Array<QueueConsumer>;
+/** Wrangler's `secrets.required`: secrets the version cannot run without. A write that would leave one unset is 409 `required-secrets-missing`; deleting one is 409 `secret-required`. Omitted on `PUT`, the stored list is kept; on a build's `spec` every deploy states it (omitted clears). */
+export type AppSpecRequiredSecretsList = Array<string>;
 export interface AppSpecModule {
   sha256?: string | undefined;
   vid?: string | undefined;
@@ -570,6 +623,8 @@ export interface AppSpec {
   crons?: AppSpecCronsList | undefined;
   queue_consumers?: AppSpecQueueConsumersList | undefined;
   limits?: Limits | undefined;
+  /** Wrangler's `secrets.required`: secrets the version cannot run without. A write that would leave one unset is 409 `required-secrets-missing`; deleting one is 409 `secret-required`. Omitted on `PUT`, the stored list is kept; on a build's `spec` every deploy states it (omitted clears). */
+  required_secrets?: AppSpecRequiredSecretsList | undefined;
   egress_policy_ref?: string | null | undefined;
   /** `assets/<sha256 of the uploaded manifest>`. The manifest must be uploaded first. */
   assets_manifest_ref?: string | null | undefined;
@@ -618,6 +673,8 @@ export interface App {
   project?: string | undefined;
   /** Increases with every write to the app. */
   record_generation?: number | undefined;
+  /** Wrangler's `secrets.required` of the live version: the secrets that cannot be deleted while it is live. Null without `secret:list`, like `spec.secrets` (the `names` of a 409 are left as they are: they are what the caller's own write was refused for). */
+  required_secrets?: AppRequiredSecretsList | null | undefined;
   spec?: AppSpec | undefined;
   routes?: AppRoutesList | undefined;
   /** Where the app runs. `region` is informational; other fields should be ignored. */
@@ -881,7 +938,9 @@ export interface GetLimitsResponseLimits {
   apps?: number | null | undefined;
   /** MiB per app. */
   memory_mb?: number | null | undefined;
-  /** Builds that compile in a rolling 24 hours; cached builds are free. */
+  /** Builds that compile in a rolling hour (429 `team-hourly-limit` over it); cached builds are free. Added 2026-12-01; it replaces a fixed 20 an hour that no override could lift. */
+  builds_per_hour?: number | null | undefined;
+  /** Builds that compile in a rolling 24 hours (429 `quota-builds` over it); cached builds are free. */
   builds_per_day?: number | null | undefined;
   /** MiB: the ceiling for `limits.storage_mb`, and the team's static assets together. */
   storage_mb?: number | null | undefined;
@@ -903,6 +962,7 @@ export interface GetLimitsResponseLimits {
 export type GetLimitsResponseOverriddenItem =
   | "apps"
   | "memory_mb"
+  | "builds_per_hour"
   | "builds_per_day"
   | "storage_mb"
   | "cpu_ms"
@@ -924,9 +984,11 @@ export interface GetLimitsResponseUsage {
   apps?: number | undefined;
   /** Custom domains the team holds (against `limits.domains`). */
   domains?: number | undefined;
+  /** Builds that compiled in the last hour (against `limits.builds_per_hour`); cache hits and prebuilds are free. Added 2026-12-01. */
+  builds_1h?: number | undefined;
   /** Builds that compiled in the last 24 hours (against `limits.builds_per_day`); cache hits and prebuilds are free. */
   builds_24h?: number | undefined;
-  /** Seconds until the oldest counted build is 24 hours old and frees one build (never under 60; the `retry_after_s` of a 429 `quota-builds`). Null when no build counts. Room comes back one build at a time, not at a fixed hour. */
+  /** When the team gets a build back, in seconds (never under 60). When a build limit is full it is that limit's slot, as `retry_after_s` of the 429 (the longer of the two if both are full); with room it is when the oldest counted build leaves the longest limited window. Null when no build counts against a limit that applies, or when both limits are unlimited (an unlimited limit has no slot; before 2026-12-01 this was about 84,000 for such a team). Room comes back one build at a time, not at a fixed hour. */
   builds_next_slot_s?: number | null | undefined;
   /** MiB of static assets across the team's apps. */
   assets_mb?: number | undefined;
@@ -934,6 +996,8 @@ export interface GetLimitsResponseUsage {
   sources_mb_24h?: number | undefined;
   /** MiB of new asset blobs the team uploaded in the last 24 hours (against `limits.asset_mb_per_day`). */
   assets_mb_24h?: number | undefined;
+  /** MiB charged for deleted apps whose KV, D1, R2, queue and Durable Object data is still on a host: a fixed 10 MiB each, until hosts report real sizes. It counts against `limits.storage_mb` and does not expire. */
+  storage_left_mb?: number | undefined;
 }
 export interface GetLimitsResponse {
   /** False when this Cloud enforces no quotas. */
@@ -1187,9 +1251,7 @@ export interface PatchRoutesResponse {
   hosts: PatchRoutesResponseHostsList;
 }
 /** Secret name to value. The values are secrets: never returned by any route, keep them out of logs. */
-export type PatchSecretsRequestSetMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
-};
+export type PatchSecretsRequestSetMap = { [key: string]: Redacted.Redacted<string> | undefined };
 export type PatchSecretsRequestDeleteList = Array<string>;
 export interface PatchSecretsRequest {
   /** The app's name, unique within the team. 3 to 51 characters (or 1), lowercase letters, digits and dashes, not starting or ending with a dash. */
@@ -1212,16 +1274,16 @@ export type PutAppRequestBindingsList = Array<Binding>;
 export type PutAppRequestServicesMap = { [key: string]: string | undefined };
 export type PutAppRequestCronsList = Array<string>;
 export type PutAppRequestQueueConsumersList = Array<QueueConsumer>;
+/** Wrangler's `secrets.required`: secrets the version cannot run without. A write that would leave one unset is 409 `required-secrets-missing`; deleting one is 409 `secret-required`. Omitted on `PUT`, the stored list is kept; on a build's `spec` every deploy states it (omitted clears). */
+export type PutAppRequestRequiredSecretsList = Array<string>;
 /** The module the app runs, or one your team's builds produced. Take `module_sha256` from a build. */
 export interface PutAppRequestModule {
   sha256: string;
 }
 /** Secret name to value. The values are secrets: never returned by any route, keep them out of logs. */
-export type PutAppRequestSecretsMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
-};
+export type PutAppRequestSecretsMap = { [key: string]: Redacted.Redacted<string> | undefined };
 /** Secret name to value. The values are secrets: never returned by any route, keep them out of logs. */
-export type SecretsPatchSetMap = { [key: string]: string | Redacted.Redacted<string> | undefined };
+export type SecretsPatchSetMap = { [key: string]: Redacted.Redacted<string> | undefined };
 export type SecretsPatchDeleteList = Array<string>;
 export interface SecretsPatch {
   /** Secret name to value. The values are secrets: never returned by any route, keep them out of logs. */
@@ -1241,6 +1303,8 @@ export interface PutAppRequest {
   crons?: PutAppRequestCronsList | undefined;
   queue_consumers?: PutAppRequestQueueConsumersList | undefined;
   limits?: Limits | undefined;
+  /** Wrangler's `secrets.required`: secrets the version cannot run without. A write that would leave one unset is 409 `required-secrets-missing`; deleting one is 409 `secret-required`. Omitted on `PUT`, the stored list is kept; on a build's `spec` every deploy states it (omitted clears). */
+  required_secrets?: PutAppRequestRequiredSecretsList | undefined;
   egress_policy_ref?: string | null | undefined;
   /** `assets/<sha256 of the uploaded manifest>`. The manifest must be uploaded first. */
   assets_manifest_ref?: string | null | undefined;
@@ -1250,17 +1314,21 @@ export interface PutAppRequest {
   secrets?: PutAppRequestSecretsMap | null | undefined;
   secrets_patch?: SecretsPatch | undefined;
 }
+/** Present when the write reattaches the storage a deleted app of the same name left (`reused-name-storage`). */
+export type GenerationWrittenWarningsList = Array<Warning>;
 /** Other fields may be present and should be ignored. */
 export interface GenerationWritten {
   app_id: string;
   /** Wait for `apply.applied_generation` of the app to reach this. */
   record_generation: number;
+  /** Present when the write reattaches the storage a deleted app of the same name left (`reused-name-storage`). */
+  warnings?: GenerationWrittenWarningsList | undefined;
   [key: string]: unknown;
 }
 export interface PutAssetBlobRequest {
   /** Lowercase hex SHA-256 of the exact bytes of the body. */
   sha256: string;
-  /** The file's bytes, at most 64 MiB. `sha256` must be the SHA-256 of exactly these bytes. */
+  /** The whole request body is the file's bytes: at most 64 MiB. Send it with `Content-Type: application/octet-stream`; `sha256` in the path must be the SHA-256 of exactly these bytes. */
   body: RawBody;
 }
 export interface Stored {
@@ -1319,7 +1387,7 @@ export interface PutR2ObjectRequest {
   bucket: string;
   /** The object key, the rest of the path after `/objects/`. It spans path segments: each `/` in the key is a literal `/` in the URL (`assets/logo.png` is `/objects/assets/logo.png`), and every segment is percent-encoded on its own. A key is 1 to 1024 bytes of UTF-8 with no control character, backslash, empty segment or `.` or `..` segment; a percent-encoded dot, slash or backslash in the path is refused (400 `invalid`, `path: key`). OpenAPI has no way to mark a path parameter as spanning segments (`allowReserved` is formally for query parameters); a generator that does not read it as such needs a rest-of-path label (`{key+}`) for this one parameter. */
   key: string;
-  /** The object's bytes, at most 64 MiB. */
+  /** The whole request body is the object's bytes: at most 64 MiB. Send it with `Content-Type: application/octet-stream` and declare the length (`Content-Length`, or `X-Declared-Length` for a chunked body). */
   body: RawBody;
 }
 export interface PutR2ObjectResponse {
@@ -1332,12 +1400,12 @@ export interface PutSecretRequest {
   project: string;
   name: string;
   /** The secret's value. Never returned by any route; keep it out of logs. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export interface PutSourceRequest {
   /** Lowercase hex SHA-256 of the exact bytes of the body. */
   sha256: string;
-  /** The app's generated JavaScript: at most 8 MiB, non-empty, valid UTF-8. `sha256` must be the SHA-256 of exactly these bytes. */
+  /** The whole request body is one module's source text (or the generated JavaScript of a `generated` build): at most 8 MiB, non-empty, valid UTF-8. Send it with `Content-Type: application/octet-stream`; `sha256` in the path must be the SHA-256 of exactly these bytes. */
   body: RawBody;
 }
 export type QueryD1RequestStatementsItemParamsList = Array<unknown | null>;
@@ -1370,6 +1438,122 @@ export interface QueryD1Response {
 export interface RevokeSelfRequest {}
 export interface RevokeSelfResponse {
   revoked: boolean;
+}
+export interface StreamBuildEventsRequest {
+  /** A build id (a UUID, from `POST /v1/apps/{project}/builds`). */
+  id: string;
+  /** Replay only log chunks with a larger sequence number. Default 0. */
+  after?: number | undefined;
+}
+export type BuildEventStateEvent = "state";
+export type BuildEventStateDataState = "queued" | "building" | "ready" | "failed" | "canceled";
+export interface BuildEventStateData {
+  state: BuildEventStateDataState;
+  /** Place in the queue while `queued`. */
+  position: number | null;
+  /** Why a queued build is held back. Not a failure. */
+  waiting: string | null;
+  expected_s: number | null;
+  estimated_start_s: number | null;
+  starved: boolean;
+}
+/** The build's state or queue position changed. */
+export interface BuildEventState {
+  event: BuildEventStateEvent;
+  /** The stream's last `id:`, as an SSE client keeps it. Present once a `log` message has set it. */
+  id?: string | undefined;
+  data: BuildEventStateData;
+}
+export type BuildEventStepsEvent = "steps";
+export type BuildEventStepsDataStepsItemKey =
+  | "init"
+  | "clone"
+  | "install"
+  | "build"
+  | "compile"
+  | "deploy";
+export type BuildEventStepsDataStepsItemState =
+  | "pending"
+  | "running"
+  | "done"
+  | "failed"
+  | "canceled"
+  | "skipped";
+export interface BuildEventStepsDataStepsItem {
+  key: BuildEventStepsDataStepsItemKey;
+  label: string;
+  state: BuildEventStepsDataStepsItemState;
+  started_at: string | null;
+  ms: number | null;
+}
+export type BuildEventStepsDataStepsList = Array<BuildEventStepsDataStepsItem>;
+export interface BuildEventStepsData {
+  steps: BuildEventStepsDataStepsList;
+}
+/** The build's named steps, sent whenever one changes. */
+export interface BuildEventSteps {
+  event: BuildEventStepsEvent;
+  /** The stream's last `id:`, as an SSE client keeps it. Present once a `log` message has set it. */
+  id?: string | undefined;
+  data: BuildEventStepsData;
+}
+export type BuildEventLogEvent = "log";
+/** The step the line belongs to. */
+export type BuildEventLogDataPartsItemStep =
+  | "init"
+  | "clone"
+  | "install"
+  | "build"
+  | "compile"
+  | "deploy";
+export interface BuildEventLogDataPartsItem {
+  /** The step the line belongs to. */
+  step: BuildEventLogDataPartsItemStep;
+  text: string;
+}
+export type BuildEventLogDataPartsList = Array<BuildEventLogDataPartsItem>;
+export interface BuildEventLogData {
+  /** The lines, newline-terminated, for a client that only prints them. */
+  text: string;
+  parts: BuildEventLogDataPartsList;
+}
+/** The lines one stored log row yields. `id` is the row's sequence number; the closing lines of a finished build have no stored row, so they carry the last `id` on. */
+export interface BuildEventLog {
+  event: BuildEventLogEvent;
+  /** The row's sequence number. */
+  id?: string | undefined;
+  data: BuildEventLogData;
+}
+export type BuildEventDoneEvent = "done";
+/** Once, when the build ended: the final build object. The stream then ends. */
+export interface BuildEventDone {
+  event: BuildEventDoneEvent;
+  /** The stream's last `id:`, as an SSE client keeps it. Present once a `log` message has set it. */
+  id?: string | undefined;
+  data: Build;
+}
+export type BuildEventErrorEvent = "error";
+export interface BuildEventErrorData {
+  error: string;
+}
+/** The stream could not go on (no such build, or a failure on the server); it then ends. */
+export interface BuildEventError {
+  event: BuildEventErrorEvent;
+  /** The stream's last `id:`, as an SSE client keeps it. Present once a `log` message has set it. */
+  id?: string | undefined;
+  data: BuildEventErrorData;
+}
+/** One message of `GET /v1/builds/{id}/events`: `event` is the name on its `event:` line, `data` its `data:` line read as JSON, and `id` the last `id:` the stream sent, as an SSE client keeps it (a `log` message sets it to the stored row's sequence number, to resume with `after`; a later message carries it on). `: keepalive` comments are not messages. */
+export type BuildStreamEvent =
+  | BuildEventState
+  | BuildEventSteps
+  | BuildEventLog
+  | BuildEventDone
+  | BuildEventError;
+export type StreamBuildEventsResponseItemsList = Array<BuildStreamEvent>;
+export interface StreamBuildEventsResponse {
+  /** Every message of the stream, in order, as the server wrote them. */
+  items: StreamBuildEventsResponseItemsList;
 }
 export type TailAppRequestStatusList = Array<string>;
 export type TailAppRequestMethodList = Array<string>;
@@ -1549,7 +1733,16 @@ export interface ErrorRouteTaken {
   reason: ErrorRouteTakenReason;
   path: ErrorRouteTakenPath;
 }
-export type Error409Body = ErrorSourceMissing | ErrorRouteTaken;
+export type ErrorRequiredSecretsMissingReason = "required-secrets-missing";
+export type ErrorRequiredSecretsMissingNamesList = Array<string>;
+/** The deploy would leave secrets listed in `required_secrets` (Wrangler's `secrets.required`) unset. `names` are the missing ones. Set them first (`PATCH /v1/apps/{project}/secrets`), or supply them in the deploy; a new app supplies them as `secret_text` values in the bundle. */
+export interface ErrorRequiredSecretsMissing {
+  /** A message for people. Do not parse it. */
+  error: string;
+  reason: ErrorRequiredSecretsMissingReason;
+  names: ErrorRequiredSecretsMissingNamesList;
+}
+export type Error409Body2 = ErrorSourceMissing | ErrorRouteTaken | ErrorRequiredSecretsMissing;
 export type ErrorDomainInUseReason = "domain-in-use";
 /** An app of the team still routes this hostname. Remove those routes (`PATCH /v1/apps/{project}/routes`) first. */
 export interface ErrorDomainInUse {
@@ -1557,6 +1750,16 @@ export interface ErrorDomainInUse {
   error: string;
   reason: ErrorDomainInUseReason;
 }
+export type ErrorSecretRequiredReason = "secret-required";
+export type ErrorSecretRequiredNamesList = Array<string>;
+/** The delete would leave secrets the live version lists in `required_secrets` unset. `names` are the ones it would break. */
+export interface ErrorSecretRequired {
+  /** A message for people. Do not parse it. */
+  error: string;
+  reason: ErrorSecretRequiredReason;
+  names: ErrorSecretRequiredNamesList;
+}
+export type Error409Body = ErrorRouteTaken | ErrorRequiredSecretsMissing;
 export type ErrorCaptureActiveReason = "capture-active";
 /** D1: remote writes are not available for a database with backup capture on; write through the app. */
 export interface ErrorCaptureActive {
@@ -1571,7 +1774,7 @@ export interface ErrorBadDatabase {
   error: string;
   reason: ErrorBadDatabaseReason;
 }
-export type Error409Body3 = ErrorCaptureActive | ErrorBadDatabase;
+export type Error409Body4 = ErrorCaptureActive | ErrorBadDatabase;
 export type ErrorClaimChangedReason = "claim-changed";
 /** The claim changed while it was being checked. Try again. */
 export interface ErrorClaimChanged {
@@ -1579,7 +1782,7 @@ export interface ErrorClaimChanged {
   error: string;
   reason: ErrorClaimChangedReason;
 }
-export type Error409Body2 = ErrorHostClaimed | ErrorClaimChanged;
+export type Error409Body3 = ErrorHostClaimed | ErrorClaimChanged;
 export type ErrorForbiddenReason = "forbidden";
 /** The key lacks a grant, or may not do this (a key with only `app:delete_own` deleting an app it did not create). `need` is the grant to ask for. */
 export interface ErrorForbidden {
@@ -1597,6 +1800,17 @@ export interface ErrorHostNotYours {
   error: string;
   reason: ErrorHostNotYoursReason;
   path: ErrorHostNotYoursPath;
+}
+export type ErrorQuotaAppsReason = "quota-apps";
+/** Free alpha quota: the team already has its maximum number of apps. Delete one, or ask for more. */
+export interface ErrorQuotaApps {
+  /** A message for people. Do not parse it. */
+  error: string;
+  reason: ErrorQuotaAppsReason;
+  /** Apps allowed. */
+  limit: number;
+  /** Apps the team has. */
+  used: number;
 }
 export type ErrorQuotaMemoryReason = "quota-memory";
 /** Free alpha quota: `limits.memory_mb` is over the ceiling per app. The write is refused, never clamped. */
@@ -1665,6 +1879,7 @@ export interface ErrorQuotaOps {
 export type Error403Body2 =
   | ErrorForbidden
   | ErrorHostNotYours
+  | ErrorQuotaApps
   | ErrorQuotaMemory
   | ErrorQuotaStorage
   | ErrorQuotaCpu
@@ -1673,21 +1888,12 @@ export type Error403Body2 =
   | ErrorQuotaOps;
 export type Error403Body3 = ErrorForbidden | ErrorHostNotYours;
 export type ErrorModuleUploadDisabledError = "module-upload-disabled";
-/** 403 from `PUT /v1/apps/{project}`: the module is neither the one the app runs nor one your team's builds produced. The one error without a `reason`: the machine-readable name is in `error`. */
+export type ErrorModuleUploadDisabledReason = "module-upload-disabled";
+/** 403 from `PUT /v1/apps/{project}`: the module is neither the one the app runs nor one your team's builds produced. Branch on `reason`; `error` carries the same value, kept for clients that read it before `reason` was added. */
 export interface ErrorModuleUploadDisabled {
   error: ErrorModuleUploadDisabledError;
+  reason: ErrorModuleUploadDisabledReason;
   message: string;
-}
-export type ErrorQuotaAppsReason = "quota-apps";
-/** Free alpha quota: the team already has its maximum number of apps. Delete one, or ask for more. */
-export interface ErrorQuotaApps {
-  /** A message for people. Do not parse it. */
-  error: string;
-  reason: ErrorQuotaAppsReason;
-  /** Apps allowed. */
-  limit: number;
-  /** Apps the team has. */
-  used: number;
 }
 export type Error403Body =
   | ErrorForbidden
@@ -1812,14 +2018,14 @@ export type CreateBuildError =
   | RouteTaken
   | SourceMissing
   | SproutboatOpError;
-/** Start a build Validates the request, then either answers from the cache (HTTP 200, a `ready` build with `cached: true`) or queues a build (HTTP 202, `state: queued`). When the build finishes the Cloud writes the app with the new module and `spec`, and sets `record_generation` on the build; a host then applies it (see `GET /v1/apps/{project}`). A newer build of the same project cancels an older queued one. `spec` takes the same keys as `PUT /v1/apps/{project}` **except** `module`, `secrets` and `secrets_patch` (400 `invalid`, `path: spec.<key>`): it is stored in plain text, so set secrets with `PATCH /v1/apps/{project}/secrets` after the build is `ready`. Use `hosts_patch` rather than `hosts` to leave an app's other routes alone. Route ownership and conflicts are checked up front, and again when the build lands, and so are the `limits` the spec asks for against the account's ceilings (403 `quota-*`, as for `PUT /v1/apps/{project}`). The source must be one this team uploaded (a digest another team holds is 409 `source-missing`). The build quota is 429 `quota-builds`. `kind` is `bundle` (what a new client sends) or `generated` (the default when `kind` is absent). With `bundle`, name the uploaded modules and send the script-upload metadata in `bundle`; every module must already be uploaded (409 `source-missing`, with `missing` listing the names and digests). The Cloud checks the bundle before it queues anything: the metadata (400, in Cloudflare's `{success: false, errors}` shape beside `error`, `reason` and `path`; reasons such as `binding-type-unsupported`, `flag-unsupported`, `compat-date-invalid`, `migration-unsupported`, `module-type-unsupported`, `syntax-error`, `no-such-module`) and its size (413 `limit-exceeded`: 4 MiB of code). Bindings the Cloud does not offer (`ai`, `browser`, `hyperdrive`, `vectorize`, `workflow`) and `wasm` and Python modules are refused by name. `spec` may not carry `bindings`, `crons`, `queue_consumers` or `services` with this kind: they come from the metadata. A bundle that carries `secret_text` values needs `secret:write` as well as `app:write` (403 `forbidden`, also when the answer would come from the cache). A `503` with `no-bundle-builder` means no builder can take bundles right now. With `generated`, `source_sha256` names one uploaded file of generated JavaScript (409 `source-missing`). `build` is `{"v": 1, "name": "<project>", "cli": {"version": "...", "runtime": "...", "toolchain": "..."}}` (a bundle client may send `client: {name, version}` instead of `cli`); `name` must equal the project. */
+/** Start a build Validates the request, then either answers from the cache (HTTP 200, a `ready` build with `cached: true`) or queues a build (HTTP 202, `state: queued`). When the build finishes the Cloud writes the app with the new module and `spec`, and sets `record_generation` on the build; a host then applies it (see `GET /v1/apps/{project}`). A newer build of the same project cancels an older queued one. `spec` takes the same keys as `PUT /v1/apps/{project}` **except** `module`, `secrets` and `secrets_patch` (400 `invalid`, `path: spec.<key>`): it is stored in plain text, so set secrets with `PATCH /v1/apps/{project}/secrets` after the build is `ready`. Use `hosts_patch` rather than `hosts` to leave an app's other routes alone. Route ownership and conflicts are checked up front, and again when the build lands, and so are the `limits` the spec asks for against the account's ceilings (403 `quota-*`, as for `PUT /v1/apps/{project}`). The source must be one this team uploaded (a digest another team holds is 409 `source-missing`). The build quota is 429 `quota-builds`. `spec.required_secrets` is Wrangler's `secrets.required`. Every deploy states it: a spec without the key clears the app's list. A name that is not a stored secret (and not a `secret_text` value of the same bundle) is 409 `required-secrets-missing` before anything is queued, and the landing checks again under the app's lock, so a secret deleted while the build ran fails the build with `apply_failed` instead of going live without it. A new app has no secrets to put yet: give them in the bundle's `secret_text` bindings. `kind` is `bundle` (what a new client sends) or `generated` (the default when `kind` is absent). With `bundle`, name the uploaded modules and send the script-upload metadata in `bundle`; every module must already be uploaded (409 `source-missing`, with `missing` listing the names and digests). The Cloud checks the bundle before it queues anything: the metadata (400, in Cloudflare's `{success: false, errors}` shape beside `error`, `reason` and `path`; reasons such as `binding-type-unsupported`, `flag-unsupported`, `compat-date-invalid`, `migration-unsupported`, `module-type-unsupported`, `syntax-error`, `no-such-module`) and its size (413 `limit-exceeded`: 4 MiB of code). Bindings the Cloud does not offer (`ai`, `browser`, `hyperdrive`, `vectorize`, `workflow`) and `wasm` and Python modules are refused by name. `spec` may not carry `bindings`, `crons`, `queue_consumers` or `services` with this kind: they come from the metadata. A bundle that carries `secret_text` values needs `secret:write` as well as `app:write` (403 `forbidden`, also when the answer would come from the cache). A `503` with `no-bundle-builder` means no builder can take bundles right now. With `generated`, `source_sha256` names one uploaded file of generated JavaScript (409 `source-missing`). `build` is `{"v": 1, "name": "<project>", "cli": {"version": "...", "runtime": "...", "toolchain": "..."}}` (a bundle client may send `client: {name, version}` instead of `cli`); `name` must equal the project. */
 export const createBuild: API.OperationMethod<
   CreateBuildRequest,
   Build,
   CreateBuildError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(101, __c6, 5) as any as S.Schema<CreateBuildRequest>,
+  input: __S(117, __c7, 5) as any as S.Schema<CreateBuildRequest>,
   output: __S(83, __c5, 3) as any as S.Schema<Build>,
   errors: [
     BadRequest,
@@ -1838,15 +2044,15 @@ export const createBuild: API.OperationMethod<
 }));
 
 export type DeleteAppError = Forbidden | NotFound | SproutboatOpError;
-/** Delete an app Marks the app deleted; the Cloud then removes it from its host, so it stops serving shortly after. A key with `app:delete` may delete any app of the team; a key with only `app:delete_own` may delete the apps that very key created (an app made by another key, or before creator tracking, is 403 `forbidden`, `need: app:delete`). Deleting an app that is already gone is 404. Not undoable. */
+/** Delete an app Marks the app deleted; the Cloud then removes it from its host, so it stops serving shortly after. A key with `app:delete` may delete any app of the team; a key with only `app:delete_own` may delete the apps that very key created (an app made by another key, or before creator tracking, is 403 `forbidden`, `need: app:delete`). Deleting an app that is already gone is 404. Not undoable. The app's KV, D1, R2, queue and Durable Object data is **kept** on the host and found again by a new app of the same team and name; a fixed 10 MiB per deleted app keeps counting against the team's `limits.storage_mb` (`usage.storage_left_mb` in `GET /v1/limits`) and does not expire. A deploy that reattaches it carries a `reused-name-storage` warning. */
 export const deleteApp: API.OperationMethod<
   DeleteAppRequest,
   DeleteAppResponse,
   DeleteAppError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<DeleteAppRequest>,
-  output: __S(145, __c9, 1) as any as S.Schema<DeleteAppResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<DeleteAppRequest>,
+  output: __S(161, __c10, 1) as any as S.Schema<DeleteAppResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -1863,8 +2069,8 @@ export const deleteDomain: API.OperationMethod<
   DeleteDomainError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<DeleteDomainRequest>,
-  output: __S(161, __c10, 1) as any as S.Schema<DeleteDomainResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<DeleteDomainRequest>,
+  output: __S(177, __c11, 1) as any as S.Schema<DeleteDomainResponse>,
   errors: [Forbidden, NotFound, Conflict, DomainInUse],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -1881,8 +2087,8 @@ export const deleteR2Object: API.OperationMethod<
   DeleteR2ObjectError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<DeleteR2ObjectRequest>,
-  output: __S(177, __c11, 1) as any as S.Schema<DeleteR2ObjectResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<DeleteR2ObjectRequest>,
+  output: __S(193, __c12, 1) as any as S.Schema<DeleteR2ObjectResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -1891,17 +2097,17 @@ export const deleteR2Object: API.OperationMethod<
   span: "DeleteR2Object",
 }));
 
-export type DeleteSecretError = Forbidden | NotFound | SproutboatOpError;
-/** Delete one secret 404 `no such secret` when the app has no secret by that name (nothing is written then). */
+export type DeleteSecretError = Forbidden | NotFound | Conflict | SproutboatOpError;
+/** Delete one secret 404 `no such secret` when the app has no secret by that name (nothing is written then). 409 `secret-required` when the live version lists the name in `required_secrets` (Wrangler's `secrets.required`): deploy a version that does not require it first. */
 export const deleteSecret: API.OperationMethod<
   DeleteSecretRequest,
   SecretWritten,
   DeleteSecretError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<DeleteSecretRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<SecretWritten>,
-  errors: [Forbidden, NotFound],
+  input: __S(208, __c13, 0) as any as S.Schema<DeleteSecretRequest>,
+  output: __S(240, __c15, 0) as any as S.Schema<SecretWritten>,
+  errors: [Forbidden, NotFound, Conflict],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
   retry: Retry.Retry,
@@ -1917,8 +2123,8 @@ export const findMissingAssets: API.OperationMethod<
   FindMissingAssetsError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<FindMissingAssetsRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<MissingList>,
+  input: __S(256, __c16, 0) as any as S.Schema<FindMissingAssetsRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<MissingList>,
   errors: [BadRequest, Forbidden, PayloadTooLarge],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -1935,8 +2141,8 @@ export const findMissingSources: API.OperationMethod<
   FindMissingSourcesError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<FindMissingSourcesRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<MissingList>,
+  input: __S(336, __c21, 0) as any as S.Schema<FindMissingSourcesRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<MissingList>,
   errors: [BadRequest, Forbidden, PayloadTooLarge],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -1949,8 +2155,8 @@ export type GetAppError = Forbidden | NotFound | SproutboatOpError;
 /** Read an app The app's stored spec (secrets as sorted names, or null without `secret:list`), its routes with certificate state, runtime state, the build that is live and the one before it, and `apply`, which says whether a host has applied a `record_generation`. This is the "is it live" call: see *Deploy flow*, step 8. */
 export const getApp: API.OperationMethod<GetAppRequest, App, GetAppError, SproutboatOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(320, __c20, 0) as any as S.Schema<GetAppRequest>,
-    output: __S(327, __c20, 7) as any as S.Schema<App>,
+    input: __S(352, __c22, 0) as any as S.Schema<GetAppRequest>,
+    output: __S(359, __c22, 7) as any as S.Schema<App>,
     errors: [Forbidden, NotFound],
     serviceErrors: SproutboatServiceErrors,
     protocol: SproutboatProtocol,
@@ -1960,15 +2166,15 @@ export const getApp: API.OperationMethod<GetAppRequest, App, GetAppError, Sprout
   }));
 
 export type GetAppEventsError = BadRequest | Forbidden | NotFound | SproutboatOpError;
-/** Recent exceptions and triggers The last 20 events of a kind (40 without `kind`), newest first. This is **not** a log stream: it holds uncaught exceptions and cron or queue triggers with their status and duration, kept in a small ring. */
+/** App exceptions The last 20 events of a kind (40 without `kind`), newest first. This is **not** a log stream: it holds uncaught exceptions and cron or queue triggers with their status and duration, kept in a small ring. */
 export const getAppEvents: API.OperationMethod<
   GetAppEventsRequest,
   GetAppEventsResponse,
   GetAppEventsError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<GetAppEventsRequest>,
-  output: __S(355, __c22, 3) as any as S.Schema<GetAppEventsResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<GetAppEventsRequest>,
+  output: __S(387, __c24, 3) as any as S.Schema<GetAppEventsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -1978,15 +2184,15 @@ export const getAppEvents: API.OperationMethod<
 }));
 
 export type GetAppLogsError = BadRequest | Forbidden | NotFound | SproutboatOpError;
-/** Recent log lines of a running app The last lines of what the app printed (`console.log`, `console.error`, uncaught errors) and of the host's own lines about it (a request line per request, a worker that stopped), oldest first, as plain text lines. The control plane stores none of it: the lines come from the app's host, which keeps up to about 16 MiB or 7 days of output per app (`retention` in the answer). Lines have **no level** here (the host does not record one) and no time in their text; `times` has the time each line was stored, in the same order (the live stream has times too). What is removed before a line is returned: the query string of every request URL in the host's request lines, and every value of the app's secrets of 8 characters or more (also URL-encoded, JSON-escaped, base64 and hex), replaced by `[redacted]`. Redaction is best effort: a secret the app slices, hashes or re-encodes is not matched, and a value shorter than 8 characters never is. A line over 16 KiB is cut with an ellipsis. */
+/** App logs The last lines of what the app printed (`console.log`, `console.error`, uncaught errors) and of the host's own lines about it (a request line per request, a worker that stopped), oldest first, as plain text lines. The control plane stores none of it: the lines come from the app's host, which keeps up to about 16 MiB or 7 days of output per app (`retention` in the answer). Lines have **no level** here (the host does not record one) and no time in their text; `times` has the time each line was stored, in the same order (the live stream has times too). What is removed before a line is returned: the query string of every request URL in the host's request lines, and every value of the app's secrets of 8 characters or more (also URL-encoded, JSON-escaped, base64 and hex), replaced by `[redacted]`. Redaction is best effort: a secret the app slices, hashes or re-encodes is not matched, and a value shorter than 8 characters never is. A line over 16 KiB is cut with an ellipsis. */
 export const getAppLogs: API.OperationMethod<
   GetAppLogsRequest,
   GetAppLogsResponse,
   GetAppLogsError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<GetAppLogsRequest>,
-  output: __S(370, __c23, 2) as any as S.Schema<GetAppLogsResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<GetAppLogsRequest>,
+  output: __S(402, __c25, 2) as any as S.Schema<GetAppLogsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -2003,8 +2209,8 @@ export const getAppMetrics: API.OperationMethod<
   GetAppMetricsError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<GetAppMetricsRequest>,
-  output: __S(391, __c24, 7) as any as S.Schema<AppMetrics>,
+  input: __S(416, __c26, 0) as any as S.Schema<GetAppMetricsRequest>,
+  output: __S(423, __c26, 7) as any as S.Schema<AppMetrics>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -2021,8 +2227,8 @@ export const getAssetManifest: API.OperationMethod<
   GetAssetManifestError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<GetAssetManifestRequest>,
-  output: __S(401, __c25, 1) as any as S.Schema<AssetManifest>,
+  input: __S(432, __c27, 0) as any as S.Schema<GetAssetManifestRequest>,
+  output: __S(433, __c27, 1) as any as S.Schema<AssetManifest>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -2039,7 +2245,7 @@ export const getBuild: API.OperationMethod<
   GetBuildError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<GetBuildRequest>,
+  input: __S(464, __c29, 0) as any as S.Schema<GetBuildRequest>,
   output: __S(83, __c5, 3) as any as S.Schema<Build>,
   errors: [Forbidden, NotFound],
   serviceErrors: SproutboatServiceErrors,
@@ -2057,8 +2263,8 @@ export const getDomainStatus: API.OperationMethod<
   GetDomainStatusError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<GetDomainStatusRequest>,
-  output: __S(450, __c28, 2) as any as S.Schema<GetDomainStatusResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<GetDomainStatusRequest>,
+  output: __S(482, __c30, 2) as any as S.Schema<GetDomainStatusResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -2075,8 +2281,8 @@ export const getHealth: API.OperationMethod<
   GetHealthError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<GetHealthRequest>,
-  output: __S(465, __c29, 1) as any as S.Schema<GetHealthResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<GetHealthRequest>,
+  output: __S(497, __c31, 1) as any as S.Schema<GetHealthResponse>,
   errors: [],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -2086,15 +2292,15 @@ export const getHealth: API.OperationMethod<
 }));
 
 export type GetLimitsError = Forbidden | SproutboatOpError;
-/** Get the team's limits and usage The free alpha limits that apply to the team (defaults, with any limit raised for this team) and what it uses now. `null` is unlimited. Builds and uploads are counted over a rolling 24 hours: nothing resets at midnight. Memory, CPU, wall time, request rate and operations are ceilings on what an app may ask for in `limits`, so they have no usage. */
+/** Limits and usage The free alpha limits that apply to the team (defaults, with any limit raised for this team) and what it uses now. `null` is unlimited. Builds and uploads are counted over a rolling 24 hours: nothing resets at midnight. Memory, CPU, wall time, request rate and operations are ceilings on what an app may ask for in `limits`, so they have no usage. */
 export const getLimits: API.OperationMethod<
   GetLimitsRequest,
   GetLimitsResponse,
   GetLimitsError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<GetLimitsRequest>,
-  output: __S(484, __c30, 4) as any as S.Schema<GetLimitsResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<GetLimitsRequest>,
+  output: __S(516, __c32, 4) as any as S.Schema<GetLimitsResponse>,
   errors: [Forbidden],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -2111,8 +2317,8 @@ export const getR2Object: API.OperationMethod<
   GetR2ObjectError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<GetR2ObjectRequest>,
-  output: __S(513, __c32, 1) as any as S.Schema<GetR2ObjectResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<GetR2ObjectRequest>,
+  output: __S(545, __c34, 1) as any as S.Schema<GetR2ObjectResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -2129,8 +2335,8 @@ export const getWhoami: API.OperationMethod<
   GetWhoamiError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<GetWhoamiRequest>,
-  output: __S(532, __c33, 4) as any as S.Schema<Whoami>,
+  input: __S(560, __c35, 0) as any as S.Schema<GetWhoamiRequest>,
+  output: __S(564, __c35, 4) as any as S.Schema<Whoami>,
   errors: [],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -2140,15 +2346,15 @@ export const getWhoami: API.OperationMethod<
 }));
 
 export type ListAppInvocationsError = BadRequest | Forbidden | NotFound | SproutboatOpError;
-/** Recent runs of a running app, one per request What the Logs tab shows: the app's last stored output grouped into **invocations**, newest first. One invocation is one run of a handler: a request (`handler: fetch`), a cron run (`scheduled`), a queue or alarm delivery or other background wake-up (`trigger`), or output no run claimed (`system`: a line printed with no request after it, a worker that stopped). The Logs tab shows `scheduled` runs by default and hides `trigger` ones. The control plane stores none of it: the lines come from the app's host (`retention` in the answer). Field names follow OpenTelemetry's semantic conventions where they map: `attributes` carry `http.request.method`, `url.path`, `url.scheme`, `server.address`, `http.response.status_code` and `faas.trigger` (`http`, `timer` or `other`; a cron run has no HTTP attributes), each exception `exception.type`, `exception.message` and `exception.stacktrace`, each console line `severity_number` and `severity_text`. `trace_id`, `span_id` and `faas.invocation_id` will appear when the runtime tags lines with a request id; they are absent today. **Console lines are matched to a request by order** (`logs_matched_by: order`): the host records no request id on a line, so the lines seen since the previous run are attached to the next one. When requests overlap, a line can land under the wrong one. A host from logs step 2 on stamps every stored line with the time it read it and reports each request's **CPU time** (`cpu_ms`) and a cron run's expression (`attributes["faas.cron"]`). A host before that records none: `time` is `null`, `cpu_ms` is `null` and a cron run has no `faas.cron`, and the answer is otherwise the same. The host still records no **level** (`severity_number` is 0 on a console line; a stack trace has frames only if the runtime printed them). **Time range.** `from` and `to` keep the runs that finished in that range (epoch milliseconds or an ISO 8601 date-time with a zone; `to` is optional). On a host with the time window the range is read from the host in full, newest first, up to 10,000 lines or about 10 MiB in all (`window.windowed` true; `window.truncated` says when the range holds more and older runs are left out). On a host from before it, the range is cut from the host's last `lines` stored lines (1000 at most), so a busy app's old runs may lie beyond it: `window.truncated` says so. A run with no time (a line an older host stored) cannot be placed in a range and is left out of it (`window.untimed` counts them); on a host that records no times (`window.times` false) a range therefore answers an empty list. `window` says what the answer covers. Removed before an invocation is returned, exactly as in `GET /v1/apps/{project}/logs`: the query string, the `http://` scheme (shown `https://`), and every secret value of 8 characters or more (also URL-encoded, JSON-escaped, base64 and hex), replaced by `[redacted]`. A message over 16 KiB is cut. */
+/** List invocations What the Logs tab shows: the app's last stored output grouped into **invocations**, newest first. One invocation is one run of a handler: a request (`handler: fetch`), a cron run (`scheduled`), a queue or alarm delivery or other background wake-up (`trigger`), or output no run claimed (`system`: a line printed with no request after it, a worker that stopped). The Logs tab shows `scheduled` runs by default and hides `trigger` ones. The control plane stores none of it: the lines come from the app's host (`retention` in the answer). Field names follow OpenTelemetry's semantic conventions where they map: `attributes` carry `http.request.method`, `url.path`, `url.scheme`, `server.address`, `http.response.status_code` and `faas.trigger` (`http`, `timer` or `other`; a cron run has no HTTP attributes), each exception `exception.type`, `exception.message` and `exception.stacktrace`, each console line `severity_number` and `severity_text`. `trace_id`, `span_id` and `faas.invocation_id` will appear when the runtime tags lines with a request id; they are absent today. **Console lines are matched to a request by order** (`logs_matched_by: order`): the host records no request id on a line, so the lines seen since the previous run are attached to the next one. When requests overlap, a line can land under the wrong one. A host from logs step 2 on stamps every stored line with the time it read it and reports each request's **CPU time** (`cpu_ms`) and a cron run's expression (`attributes["faas.cron"]`). A host before that records none: `time` is `null`, `cpu_ms` is `null` and a cron run has no `faas.cron`, and the answer is otherwise the same. The host still records no **level** (`severity_number` is 0 on a console line; a stack trace has frames only if the runtime printed them). **Time range.** `from` and `to` keep the runs that finished in that range (epoch milliseconds or an ISO 8601 date-time with a zone; `to` is optional). On a host with the time window the range is read from the host in full, newest first, up to 10,000 lines or about 10 MiB in all (`window.windowed` true; `window.truncated` says when the range holds more and older runs are left out). On a host from before it, the range is cut from the host's last `lines` stored lines (1000 at most), so a busy app's old runs may lie beyond it: `window.truncated` says so. A run with no time (a line an older host stored) cannot be placed in a range and is left out of it (`window.untimed` counts them); on a host that records no times (`window.times` false) a range therefore answers an empty list. `window` says what the answer covers. Removed before an invocation is returned, exactly as in `GET /v1/apps/{project}/logs`: the query string, the `http://` scheme (shown `https://`), and every secret value of 8 characters or more (also URL-encoded, JSON-escaped, base64 and hex), replaced by `[redacted]`. A message over 16 KiB is cut. */
 export const listAppInvocations: API.OperationMethod<
   ListAppInvocationsRequest,
   ListAppInvocationsResponse,
   ListAppInvocationsError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<ListAppInvocationsRequest>,
-  output: __S(552, __c34, 8) as any as S.Schema<ListAppInvocationsResponse>,
+  input: __S(576, __c36, 0) as any as S.Schema<ListAppInvocationsRequest>,
+  output: __S(584, __c36, 8) as any as S.Schema<ListAppInvocationsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -2165,8 +2371,8 @@ export const listApps: API.OperationMethod<
   ListAppsError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<ListAppsRequest>,
-  output: __S(563, __c35, 3) as any as S.Schema<ListAppsResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<ListAppsRequest>,
+  output: __S(595, __c37, 3) as any as S.Schema<ListAppsResponse>,
   errors: [Forbidden],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -2183,8 +2389,8 @@ export const listBuilds: API.OperationMethod<
   ListBuildsError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<ListBuildsRequest>,
-  output: __S(578, __c36, 2) as any as S.Schema<ListBuildsResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<ListBuildsRequest>,
+  output: __S(610, __c38, 2) as any as S.Schema<ListBuildsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -2194,15 +2400,15 @@ export const listBuilds: API.OperationMethod<
 }));
 
 export type ListDomainsError = Forbidden | SproutboatOpError;
-/** List the team's custom domains */
+/** List domains */
 export const listDomains: API.OperationMethod<
   ListDomainsRequest,
   ListDomainsResponse,
   ListDomainsError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<ListDomainsRequest>,
-  output: __S(594, __c37, 2) as any as S.Schema<ListDomainsResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<ListDomainsRequest>,
+  output: __S(626, __c39, 2) as any as S.Schema<ListDomainsResponse>,
   errors: [Forbidden],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -2219,8 +2425,8 @@ export const listNotices: API.OperationMethod<
   ListNoticesError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<ListNoticesRequest>,
-  output: __S(611, __c38, 3) as any as S.Schema<ListNoticesResponse>,
+  input: __S(640, __c40, 0) as any as S.Schema<ListNoticesRequest>,
+  output: __S(643, __c40, 3) as any as S.Schema<ListNoticesResponse>,
   errors: [Forbidden],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -2237,8 +2443,8 @@ export const listSecrets: API.OperationMethod<
   ListSecretsError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<ListSecretsRequest>,
-  output: __S(625, __c39, 1) as any as S.Schema<ListSecretsResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<ListSecretsRequest>,
+  output: __S(657, __c41, 1) as any as S.Schema<ListSecretsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -2263,8 +2469,8 @@ export const patchRoutes: API.OperationMethod<
   PatchRoutesError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<PatchRoutesRequest>,
-  output: __S(641, __c40, 1) as any as S.Schema<PatchRoutesResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<PatchRoutesRequest>,
+  output: __S(673, __c42, 1) as any as S.Schema<PatchRoutesResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, PayloadTooLarge, HostNotYours, RouteTaken],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -2277,18 +2483,19 @@ export type PatchSecretsError =
   | BadRequest
   | Forbidden
   | NotFound
+  | Conflict
   | PayloadTooLarge
   | SproutboatOpError;
-/** Patch secrets Deletes first, then sets, in one write that bumps `record_generation`. Deleting a name that is not there is not an error here. A name you set that the app's `bindings` do not declare as a `secret` is stored, but the Worker's `env` does not carry it: the answer lists it in `warnings` (`code: secret-not-declared`, with the `fix`) and the status is still 200. Declare it in the deploy's `bindings` and the value goes live with that deploy. Names match `[A-Za-z_][A-Za-z0-9_]*`, at most 128 characters; at most 128 secrets per app and 64 KiB of values in total. Values are strings. */
+/** Patch secrets Deletes first, then sets, in one write that bumps `record_generation`. Deleting a name that is not there is not an error here. A name you set that the app's `bindings` do not declare as a `secret` is stored, but the Worker's `env` does not carry it: the answer lists it in `warnings` (`code: secret-not-declared`, with the `fix`) and the status is still 200. Declare it in the deploy's `bindings` and the value goes live with that deploy. Names match `[A-Za-z_][A-Za-z0-9_]*`, at most 128 characters; at most 128 secrets per app and 64 KiB of values in total. Values are strings. A name the live version lists in `required_secrets` cannot be deleted (409 `secret-required`, with `names`; nothing is written): deploy a version without it first. Judged on what is left, so a patch that deletes and sets the same name is accepted. */
 export const patchSecrets: API.OperationMethod<
   PatchSecretsRequest,
   PatchSecretsResponse,
   PatchSecretsError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<PatchSecretsRequest>,
-  output: __S(657, __c41, 1) as any as S.Schema<PatchSecretsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, PayloadTooLarge],
+  input: __S(688, __c43, 0) as any as S.Schema<PatchSecretsRequest>,
+  output: __S(689, __c43, 1) as any as S.Schema<PatchSecretsResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, PayloadTooLarge],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
   retry: Retry.Retry,
@@ -2305,15 +2512,15 @@ export type PutAppError =
   | ModuleUploadDisabled
   | RouteTaken
   | SproutboatOpError;
-/** Replace an app's spec Writes the whole spec of an app and bumps its `record_generation`. A team key cannot place a module directly: `module.sha256` must be the module the app already runs, or one your own team's builds produced; anything else is 403 `module-upload-disabled`. So this route changes **configuration** (bindings, crons, limits, routes, assets) of an existing app, or moves it to an earlier module of yours. To create an app or ship new code, use `POST /v1/apps/{project}/builds`. **PUT replaces.** Omitted `hosts`, `bindings`, `services`, `crons`, `queue_consumers` and `limits` become empty and `active` becomes true. Send everything you want to keep, or use `hosts_patch` and `secrets_patch` to leave routes and secrets alone. Omitting `secrets` keeps the stored secrets; `secrets: null` clears them; an object replaces the whole set. Setting any secret needs `secret:write` in addition to `app:write`. Unknown keys are refused by name (400, `reason: invalid`, `path`). Every value of `limits` the team may set is checked against the account's ceilings (`GET /v1/limits`): over one is 403 `quota-memory`, `quota-storage`, `quota-cpu`, `quota-wall`, `quota-rate` or `quota-ops`, never clamped, and a new app over the app quota is 403 `quota-apps`. An app already over a ceiling keeps its value and can be lowered or redeployed, not raised. Route keys: a team may add only `<name>.<team slug>.sproutboat.app` (any path under it) or a hostname it has verified as a custom domain; another route is 403 `host-not-yours`. A route another app holds is 409 `route-taken`. */
+/** Replace an app's spec Writes the whole spec of an app and bumps its `record_generation`. A team key cannot place a module directly: `module.sha256` must be the module the app already runs, or one your own team's builds produced; anything else is 403 `module-upload-disabled`. So this route changes **configuration** (bindings, crons, limits, routes, assets) of an existing app, or moves it to an earlier module of yours. To create an app or ship new code, use `POST /v1/apps/{project}/builds`. **PUT replaces.** Omitted `hosts`, `bindings`, `services`, `crons`, `queue_consumers` and `limits` become empty and `active` becomes true. Send everything you want to keep, or use `hosts_patch` and `secrets_patch` to leave routes and secrets alone. Omitting `secrets` keeps the stored secrets; `secrets: null` clears them; an object replaces the whole set. Setting any secret needs `secret:write` in addition to `app:write`. Unknown keys are refused by name (400, `reason: invalid`, `path`). Every value of `limits` the team may set is checked against the account's ceilings (`GET /v1/limits`): over one is 403 `quota-memory`, `quota-storage`, `quota-cpu`, `quota-wall`, `quota-rate` or `quota-ops`, never clamped, and a new app over the app quota is 403 `quota-apps`. An app already over a ceiling keeps its value and can be lowered or redeployed, not raised. Route keys: a team may add only `<name>.<team slug>.sproutboat.app` (any path under it) or a hostname it has verified as a custom domain; another route is 403 `host-not-yours`. A route another app holds is 409 `route-taken`. `required_secrets` is Wrangler's `secrets.required`: the secrets the version cannot run without. A write that would leave one of them unset (not stored, and not set by this same write) is 409 `required-secrets-missing`, with `names`. Omitted, the stored list is kept; `[]` clears it. */
 export const putApp: API.OperationMethod<
   PutAppRequest,
   GenerationWritten,
   PutAppError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(706, __c44, 2) as any as S.Schema<PutAppRequest>,
-  output: __S(707, __c44, 3) as any as S.Schema<GenerationWritten>,
+  input: __S(738, __c46, 2) as any as S.Schema<PutAppRequest>,
+  output: __S(739, __c46, 3) as any as S.Schema<GenerationWritten>,
   errors: [
     BadRequest,
     Forbidden,
@@ -2338,8 +2545,8 @@ export const putAssetBlob: API.OperationMethod<
   PutAssetBlobError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<PutAssetBlobRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<Stored>,
+  input: __S(752, __c47, 0) as any as S.Schema<PutAssetBlobRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<Stored>,
   errors: [BadRequest, Forbidden, PayloadTooLarge],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -2362,8 +2569,8 @@ export const putAssetManifest: API.OperationMethod<
   PutAssetManifestError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<PutAssetManifestRequest>,
-  output: __S(753, __c47, 1) as any as S.Schema<PutAssetManifestResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<PutAssetManifestRequest>,
+  output: __S(785, __c49, 1) as any as S.Schema<PutAssetManifestResponse>,
   errors: [BadRequest, Forbidden, Conflict, PayloadTooLarge, BlobsMissing],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -2385,8 +2592,8 @@ export const putR2Object: API.OperationMethod<
   PutR2ObjectError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<PutR2ObjectRequest>,
-  output: __S(769, __c48, 1) as any as S.Schema<PutR2ObjectResponse>,
+  input: __S(800, __c50, 0) as any as S.Schema<PutR2ObjectRequest>,
+  output: __S(801, __c50, 1) as any as S.Schema<PutR2ObjectResponse>,
   errors: [BadRequest, Forbidden, NotFound, PayloadTooLarge],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -2408,8 +2615,8 @@ export const putSecret: API.OperationMethod<
   PutSecretError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<PutSecretRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<SecretWritten>,
+  input: __S(816, __c51, 0) as any as S.Schema<PutSecretRequest>,
+  output: __S(240, __c15, 0) as any as S.Schema<SecretWritten>,
   errors: [BadRequest, Forbidden, NotFound, PayloadTooLarge],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -2419,15 +2626,15 @@ export const putSecret: API.OperationMethod<
 }));
 
 export type PutSourceError = BadRequest | Forbidden | PayloadTooLarge | SproutboatOpError;
-/** Upload a module or a source The bytes of one module of a bundle build (or of the generated JavaScript of a `generated` build), as `application/octet-stream`. At most 8 MiB, non-empty, valid UTF-8, and `sha256` must be the lowercase hex SHA-256 of exactly these bytes (else 400 `digest mismatch`). Idempotent. Not tied to an app until a build names it. The source belongs to the uploading team: another team's build cannot name it. New bytes count against the team's 24-hour budget (429 `quota-upload`), and uploads are rate-limited per team (429 `upload-rate`). A source no build used is deleted after a grace period of at least 48 hours. */
+/** Upload a module or a source The bytes of one module of a bundle build (or of the generated JavaScript of a `generated` build), as `application/octet-stream`. At most 8 MiB, non-empty, valid UTF-8, and `sha256` must be the lowercase hex SHA-256 of exactly these bytes (else 400 `digest mismatch`). Idempotent. Not tied to an app until a build names it. The source belongs to the uploading team: another team's build cannot name it. New bytes count against the team's 24-hour budget (429 `quota-upload`), and uploads are rate-limited per team (429 `upload-rate`). A source no build used is deleted after a grace period of at least 48 hours. The bytes are stored (sealed) in object storage before the call answers; if the store does not confirm, nothing is saved and the answer is 503 `source-store-unavailable` with `Retry-After`: send the same upload again. */
 export const putSource: API.OperationMethod<
   PutSourceRequest,
   Stored,
   PutSourceError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<PutSourceRequest>,
-  output: __S(736, __c46, 0) as any as S.Schema<Stored>,
+  input: __S(832, __c52, 0) as any as S.Schema<PutSourceRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<Stored>,
   errors: [BadRequest, Forbidden, PayloadTooLarge],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -2451,8 +2658,8 @@ export const queryD1: API.OperationMethod<
   QueryD1Error,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(819, __c51, 3) as any as S.Schema<QueryD1Request>,
-  output: __S(823, __c51, 7) as any as S.Schema<QueryD1Response>,
+  input: __S(851, __c53, 3) as any as S.Schema<QueryD1Request>,
+  output: __S(855, __c53, 7) as any as S.Schema<QueryD1Response>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, PayloadTooLarge, UnprocessableEntity],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -2469,8 +2676,8 @@ export const revokeSelf: API.OperationMethod<
   RevokeSelfError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<RevokeSelfRequest>,
-  output: __S(833, __c52, 1) as any as S.Schema<RevokeSelfResponse>,
+  input: __S(864, __c54, 0) as any as S.Schema<RevokeSelfRequest>,
+  output: __S(865, __c54, 1) as any as S.Schema<RevokeSelfResponse>,
   errors: [],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -2479,16 +2686,35 @@ export const revokeSelf: API.OperationMethod<
   span: "RevokeSelf",
 }));
 
+export type StreamBuildEventsError = Forbidden | NotFound | SproutboatOpError;
+/** Stream a build's log `text/event-stream`. Frames: `state` (state or queue position changed), `steps` (the build's named steps, each `{key, label, state, started_at, ms}` with `state` one of pending, running, done, failed, canceled, skipped, whenever one changes: Initializing build environment, then for a Git build Cloning git repository, Installing dependencies and Building application, then Compiling and Deploying), `log` (the lines one stored row yields: `text`, newline-terminated, and `parts`, each line as `{step, text}`; `id` is the stored row's sequence number, one frame per row, and a row that shows nothing sends none), `done` (once, the final build object; the stream then ends) and `error`. The lines are the team's view of the log: your own install and build output as it was written (scratch paths made repo-relative), the step durations, and where the sprout is live; the builder's name, the compiler's verdict and memory numbers stay in the operator's record. A finished build replays all of it. The closing "Deployed" line has no stored row, so it comes again on a resume. A `: keepalive` comment arrives every few seconds. Past logs are replayed from `after`, so to reconnect after a drop pass the last `id` you saw as `after` (or as `Last-Event-ID`). The stream is closed by the server after 20 minutes whatever the state: reconnect, or fall back to polling `GET /v1/builds/{id}`. The log of a build is kept to 256 KiB and ends with `[log truncated at 256 KiB]` beyond that. */
+export const streamBuildEvents: API.StreamingOperationMethod<
+  StreamBuildEventsRequest,
+  StreamBuildEventsResponse,
+  StreamBuildEventsError,
+  SproutboatOpContext
+> = /*@__PURE__*/ API.makeStreaming(() => ({
+  input: __S(880, __c55, 0) as any as S.Schema<StreamBuildEventsRequest>,
+  output: __S(882, __c55, 2) as any as S.Schema<StreamBuildEventsResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: SproutboatServiceErrors,
+  protocol: SproutboatProtocol,
+  retry: Retry.Retry,
+  framing: T.sseEvents,
+  telemetry: TELEMETRY,
+  span: "StreamBuildEvents",
+}));
+
 export type TailAppError = BadRequest | Forbidden | NotFound | SproutboatOpError;
-/** Stream a running app's events live `text/event-stream`, the frames `sproutboat tail` reads. Each `data:` line is one JSON object with a `type`: - `ready`, once, first. - `event`, with an `event` object shaped like a `wrangler tail` event: `scriptName`, `outcome` (`ok`, `exception`, `exceededCpu`, `exceededWallTime`, `canceled`, `rateLimited`, ...), `eventTimestamp` (ms), `event` (`{request: {url, method}, response: {status}}` for a request, `null` otherwise), `handler` (`fetch`, `scheduled` or `trigger`: which handler ran; an addition to the Wrangler shape), `cpuTime` (always `null`), `wallTime` (ms), `logs` (`[{level, message: [string], timestamp}]`) and `exceptions` (`[{name, message, timestamp, stack?}]`). A request, a console line and an error are **separate events**: the host cannot tell which request printed a line, so lines are not grouped under their request, and their `level` is always `log`. `url` is the full request URL **without its query string**. - `dropped`, with `count` (events) or `bytes`, and `reason` (`rate`: over 100 events a second after the filters; `backlog`: the client or the host fell behind and output was skipped). - `closed`, with a `reason` (`time`: the session cap; `host`: the host closed its side; `gone`: the app was deleted). The stream then ends. A client reconnects. A `: keepalive` comment arrives every 15 seconds. A session lasts at most 10 minutes; reconnect after `closed`. Events are live only: nothing is replayed (use `GET /v1/apps/{project}/logs` for what was printed before). Limits: 5 live viewers per app, 10 per team, and a bounded number per host (a 429 `tail-viewers` says which `scope`). Secret values of 8 characters or more are removed as in `GET /v1/apps/{project}/logs`. The `status`, `method`, `outcome` and `sampling-rate` filters apply to request events; console lines and errors always pass them, so the lines of a failing request are not hidden. `search` applies to every event. */
+/** Live events `text/event-stream`, the frames `sproutboat tail` reads. Each `data:` line is one JSON object with a `type`: - `ready`, once, first. - `event`, with an `event` object shaped like a `wrangler tail` event: `scriptName`, `outcome` (`ok`, `exception`, `exceededCpu`, `exceededWallTime`, `canceled`, `rateLimited`, ...), `eventTimestamp` (ms), `event` (`{request: {url, method}, response: {status}}` for a request, `null` otherwise), `handler` (`fetch`, `scheduled` or `trigger`: which handler ran; an addition to the Wrangler shape), `cpuTime` (always `null`), `wallTime` (ms), `logs` (`[{level, message: [string], timestamp}]`) and `exceptions` (`[{name, message, timestamp, stack?}]`). A request, a console line and an error are **separate events**: the host cannot tell which request printed a line, so lines are not grouped under their request, and their `level` is always `log`. `url` is the full request URL **without its query string**. - `dropped`, with `count` (events) or `bytes`, and `reason` (`rate`: over 100 events a second after the filters; `backlog`: the client or the host fell behind and output was skipped). - `closed`, with a `reason` (`time`: the session cap; `host`: the host closed its side; `gone`: the app was deleted). The stream then ends. A client reconnects. A `: keepalive` comment arrives every 15 seconds. A session lasts at most 10 minutes; reconnect after `closed`. Events are live only: nothing is replayed (use `GET /v1/apps/{project}/logs` for what was printed before). Limits: 5 live viewers per app, 10 per team, and a bounded number per host (a 429 `tail-viewers` says which `scope`). Secret values of 8 characters or more are removed as in `GET /v1/apps/{project}/logs`. The `status`, `method`, `outcome` and `sampling-rate` filters apply to request events; console lines and errors always pass them, so the lines of a failing request are not hidden. `search` applies to every event. */
 export const tailApp: API.OperationMethod<
   TailAppRequest,
   TailAppResponse,
   TailAppError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<TailAppRequest>,
-  output: __S(864, __c54, 0) as any as S.Schema<TailAppResponse>,
+  input: __S(896, __c56, 0) as any as S.Schema<TailAppRequest>,
+  output: __S(912, __c57, 0) as any as S.Schema<TailAppResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -2498,15 +2724,15 @@ export const tailApp: API.OperationMethod<
 }));
 
 export type TailAppInvocationsError = BadRequest | Forbidden | NotFound | SproutboatOpError;
-/** Stream a running app's runs live, one per request `text/event-stream`, the live counterpart of `GET /v1/apps/{project}/invocations`. Each `data:` line is one JSON object with a `type`: - `ready`, once, first. - `invocation`, with an `invocation` object (the same shape as in the list) when a run finishes. It carries the console lines and the error that came with it, matched by order. `time` is the host's time when it finished. Lines no run claims within about 2 seconds arrive on their own as a `system` invocation. A request that runs longer than that can therefore show its early lines apart from it. - `dropped`, `closed` and the `: keepalive` comment: as in `GET /v1/apps/{project}/tail`. The viewer limits, the 10 minute session and the rate cap (100 invocations a second after the filters) are the same, and share the same slots. `GET /v1/apps/{project}/tail` is unchanged: the Wrangler-shaped events `sproutboat tail` reads. Query strings and secret values are removed as in the list. */
+/** Tail invocations `text/event-stream`, the live counterpart of `GET /v1/apps/{project}/invocations`. Each `data:` line is one JSON object with a `type`: - `ready`, once, first. - `invocation`, with an `invocation` object (the same shape as in the list) when a run finishes. It carries the console lines and the error that came with it, matched by order. `time` is the host's time when it finished. Lines no run claims within about 2 seconds arrive on their own as a `system` invocation. A request that runs longer than that can therefore show its early lines apart from it. - `dropped`, `closed` and the `: keepalive` comment: as in `GET /v1/apps/{project}/tail`. The viewer limits, the 10 minute session and the rate cap (100 invocations a second after the filters) are the same, and share the same slots. `GET /v1/apps/{project}/tail` is unchanged: the Wrangler-shaped events `sproutboat tail` reads. Query strings and secret values are removed as in the list. */
 export const tailAppInvocations: API.OperationMethod<
   TailAppInvocationsRequest,
   TailAppInvocationsResponse,
   TailAppInvocationsError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<TailAppInvocationsRequest>,
-  output: __S(864, __c54, 0) as any as S.Schema<TailAppInvocationsResponse>,
+  input: __S(928, __c58, 0) as any as S.Schema<TailAppInvocationsRequest>,
+  output: __S(912, __c57, 0) as any as S.Schema<TailAppInvocationsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: SproutboatServiceErrors,
   protocol: SproutboatProtocol,
@@ -2523,7 +2749,7 @@ export const verifyDomain: API.OperationMethod<
   VerifyDomainError,
   SproutboatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<VerifyDomainRequest>,
+  input: __S(944, __c59, 0) as any as S.Schema<VerifyDomainRequest>,
   output: __S(51, __c3, 3) as any as S.Schema<DomainClaim>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: SproutboatServiceErrors,
@@ -2641,6 +2867,7 @@ function __c5(j: number): any {
           S.Struct({
             id: S.String,
             project: S.String,
+            warnings: S.optional(__S(97, __c6, 1)),
             state: S.String,
             cached: S.optional(S.Boolean),
             position: S.optional(S.NullOr(S.Number)),
@@ -2669,19 +2896,32 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          code: S.String,
+          message: S.String,
+        }),
+      ).annotate({ identifier: "Warning" });
+    case 1:
+      return S.Array(__S(96, __c6, 0));
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           name: S.String,
           type: S.String,
           sha256: S.String,
         }),
       ).annotate({ identifier: "CreateBuildRequestBundleModulesItem" });
     case 1:
-      return S.Array(__S(96, __c6, 0));
+      return S.Array(__S(112, __c7, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           main_module: S.String,
-          modules: __S(97, __c6, 1),
-          metadata: __S(112, __c7, 0),
+          modules: __S(113, __c7, 1),
+          metadata: __S(128, __c8, 0),
         }),
       ).annotate({ identifier: "CreateBuildRequestBundle" });
     case 3:
@@ -2689,8 +2929,8 @@ function __c6(j: number): any {
         S.Struct({
           v: S.Number,
           name: S.String,
-          cli: S.optional(__S(112, __c7, 0)),
-          client: S.optional(__S(112, __c7, 0)),
+          cli: S.optional(__S(128, __c8, 0)),
+          client: S.optional(__S(128, __c8, 0)),
         }),
       ).annotate({ identifier: "CreateBuildRequestBuild" });
     case 4:
@@ -2698,12 +2938,13 @@ function __c6(j: number): any {
         S.Struct({
           active: S.optional(S.Boolean),
           hosts: S.optional(__S(0, __c0, 0)),
-          hosts_patch: S.optional(__S(128, __c8, 0)),
-          bindings: S.optional(__S(130, __c8, 2)),
-          services: S.optional(__S(131, __c8, 3)),
+          hosts_patch: S.optional(__S(144, __c9, 0)),
+          bindings: S.optional(__S(146, __c9, 2)),
+          services: S.optional(__S(147, __c9, 3)),
           crons: S.optional(__S(0, __c0, 0)),
-          queue_consumers: S.optional(__S(133, __c8, 5)),
-          limits: S.optional(__S(134, __c8, 6)),
+          queue_consumers: S.optional(__S(149, __c9, 5)),
+          limits: S.optional(__S(150, __c9, 6)),
+          required_secrets: S.optional(__S(0, __c0, 0)),
           egress_policy_ref: S.optional(S.NullOr(S.String)),
           assets_manifest_ref: S.optional(S.NullOr(S.String)),
         }),
@@ -2714,20 +2955,20 @@ function __c6(j: number): any {
           project: S.String.pipe(T.Label()),
           kind: S.optional(S.String),
           source_sha256: S.optional(S.String),
-          bundle: S.optional(__S(98, __c6, 2)),
-          build: __S(99, __c6, 3),
-          spec: S.optional(__S(100, __c6, 4)),
+          bundle: S.optional(__S(114, __c7, 2)),
+          build: __S(115, __c7, 3),
+          spec: S.optional(__S(116, __c7, 4)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/apps/{project}/builds", code: 200 })),
       ).annotate({ identifier: "CreateBuildRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2742,11 +2983,11 @@ function __c8(j: number): any {
           name: S.String,
           kind: S.String,
           resource_id: S.NullOr(S.String),
-          config: __S(112, __c7, 0),
+          config: __S(128, __c8, 0),
         }),
       ).annotate({ identifier: "Binding" });
     case 2:
-      return S.Array(__S(129, __c8, 1));
+      return S.Array(__S(145, __c9, 1));
     case 3:
       return S.Record(S.String, S.String);
     case 4:
@@ -2760,7 +3001,7 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "QueueConsumer" });
     case 5:
-      return S.Array(__S(132, __c8, 4));
+      return S.Array(__S(148, __c9, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -2776,7 +3017,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "Limits" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2792,7 +3033,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "DeleteAppResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2808,7 +3049,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "DeleteDomainResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2833,7 +3074,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "DeleteR2ObjectResponse" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2844,7 +3085,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DeleteSecretRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2856,10 +3097,10 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "SecretWarning" });
     case 1:
-      return S.Array(__S(208, __c13, 0));
+      return S.Array(__S(224, __c14, 0));
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2867,12 +3108,12 @@ function __c14(j: number): any {
           app_id: S.String,
           record_generation: S.Number,
           name: S.String,
-          warnings: __S(209, __c13, 1),
+          warnings: __S(225, __c14, 1),
         }),
       ).annotate({ identifier: "SecretWritten" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2882,7 +3123,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "FindMissingAssetsRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2892,7 +3133,19 @@ function __c16(j: number): any {
       ).annotate({ identifier: "MissingList" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          error: S.String,
+          reason: S.String,
+          names: __S(0, __c0, 0),
+        }),
+      ).annotate({ identifier: "ErrorRequiredSecretsMissing" });
+  }
+}
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2903,7 +3156,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "ErrorInvalidHost" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2915,7 +3168,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "ErrorRouteTaken" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2925,7 +3178,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "FindMissingSourcesRequest" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2946,15 +3199,16 @@ function __c20(j: number): any {
         S.Struct({
           active: S.optional(S.Boolean),
           hosts: S.optional(__S(0, __c0, 0)),
-          hosts_patch: S.optional(__S(128, __c8, 0)),
-          bindings: S.optional(__S(130, __c8, 2)),
-          services: S.optional(__S(131, __c8, 3)),
+          hosts_patch: S.optional(__S(144, __c9, 0)),
+          bindings: S.optional(__S(146, __c9, 2)),
+          services: S.optional(__S(147, __c9, 3)),
           crons: S.optional(__S(0, __c0, 0)),
-          queue_consumers: S.optional(__S(133, __c8, 5)),
-          limits: S.optional(__S(134, __c8, 6)),
+          queue_consumers: S.optional(__S(149, __c9, 5)),
+          limits: S.optional(__S(150, __c9, 6)),
+          required_secrets: S.optional(__S(0, __c0, 0)),
           egress_policy_ref: S.optional(S.NullOr(S.String)),
           assets_manifest_ref: S.optional(S.NullOr(S.String)),
-          module: S.optional(__S(321, __c20, 1)),
+          module: S.optional(__S(353, __c22, 1)),
           secrets: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "AppSpec" });
@@ -2973,11 +3227,11 @@ function __c20(j: number): any {
           host: S.optional(S.String),
           path: S.optional(S.String),
           kind: S.optional(S.String),
-          cert: S.optional(S.NullOr(__S(323, __c20, 3))),
+          cert: S.optional(S.NullOr(__S(355, __c22, 3))),
         }),
       ).annotate({ identifier: "RouteView" });
     case 5:
-      return S.Array(__S(324, __c20, 4));
+      return S.Array(__S(356, __c22, 4));
     case 6:
       return S.suspend(() =>
         S.StructWithRest(
@@ -2993,11 +3247,12 @@ function __c20(j: number): any {
           app_id: S.optional(S.String),
           project: S.optional(S.String),
           record_generation: S.optional(S.Number),
-          spec: S.optional(__S(322, __c20, 2)),
-          routes: S.optional(__S(325, __c20, 5)),
-          placement: S.optional(S.NullOr(__S(326, __c20, 6))),
-          runtime: S.optional(S.NullOr(__S(112, __c7, 0))),
-          apply: S.optional(S.NullOr(__S(336, __c21, 0))),
+          required_secrets: S.optional(S.NullOr(__S(0, __c0, 0))),
+          spec: S.optional(__S(354, __c22, 2)),
+          routes: S.optional(__S(357, __c22, 5)),
+          placement: S.optional(S.NullOr(__S(358, __c22, 6))),
+          runtime: S.optional(S.NullOr(__S(128, __c8, 0))),
+          apply: S.optional(S.NullOr(__S(368, __c23, 0))),
           live_build: S.optional(S.NullOr(__S(83, __c5, 3))),
           previous_build: S.optional(S.NullOr(__S(83, __c5, 3))),
           latest_build: S.optional(S.NullOr(__S(83, __c5, 3))),
@@ -3006,7 +3261,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "App" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3024,7 +3279,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "ApplyState" });
   }
 }
-function __c22(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3045,16 +3300,16 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "GetAppEventsResponseEventsItem" });
     case 2:
-      return S.Array(__S(353, __c22, 1));
+      return S.Array(__S(385, __c24, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          events: __S(354, __c22, 2),
+          events: __S(386, __c24, 2),
         }),
       ).annotate({ identifier: "GetAppEventsResponse" });
   }
 }
-function __c23(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3070,13 +3325,13 @@ function __c23(j: number): any {
         S.Struct({
           project: S.String,
           lines: __S(0, __c0, 0),
-          times: S.optional(__S(369, __c23, 1)),
+          times: S.optional(__S(401, __c25, 1)),
           retention: S.String,
         }),
       ).annotate({ identifier: "GetAppLogsResponse" });
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3098,7 +3353,7 @@ function __c24(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          hist: __S(386, __c24, 2),
+          hist: __S(418, __c26, 2),
           p50_ms: S.NullOr(S.Number),
           p95_ms: S.NullOr(S.Number),
           p99_ms: S.NullOr(S.Number),
@@ -3109,46 +3364,46 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           requests: S.Number,
-          status: __S(386, __c24, 2),
-          outcomes: __S(386, __c24, 2),
-          dur: __S(386, __c24, 2),
+          status: __S(418, __c26, 2),
+          outcomes: __S(418, __c26, 2),
+          dur: __S(418, __c26, 2),
           p50_ms: S.optional(S.NullOr(S.Number)),
           p95_ms: S.optional(S.NullOr(S.Number)),
           p99_ms: S.optional(S.NullOr(S.Number)),
-          trig: __S(386, __c24, 2),
+          trig: __S(418, __c26, 2),
           wakes: S.Number,
           sleeps: S.Number,
           cpu_us: S.Number,
           oom_kills: S.Number,
           crashes: S.Number,
-          request_cpu: S.optional(__S(387, __c24, 3)),
+          request_cpu: S.optional(__S(419, __c26, 3)),
           t: S.String,
           dur_us: S.Number,
-          wake_dur: __S(386, __c24, 2),
+          wake_dur: __S(418, __c26, 2),
           wake_us: S.Number,
           mem_peak: S.NullOr(S.Number),
           mem_cur: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "MetricsPoint" });
     case 5:
-      return S.Array(__S(388, __c24, 4));
+      return S.Array(__S(420, __c26, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           requests: S.Number,
-          status: __S(386, __c24, 2),
-          outcomes: __S(386, __c24, 2),
-          dur: __S(386, __c24, 2),
+          status: __S(418, __c26, 2),
+          outcomes: __S(418, __c26, 2),
+          dur: __S(418, __c26, 2),
           p50_ms: S.optional(S.NullOr(S.Number)),
           p95_ms: S.optional(S.NullOr(S.Number)),
           p99_ms: S.optional(S.NullOr(S.Number)),
-          trig: __S(386, __c24, 2),
+          trig: __S(418, __c26, 2),
           wakes: S.Number,
           sleeps: S.Number,
           cpu_us: S.Number,
           oom_kills: S.Number,
           crashes: S.Number,
-          request_cpu: S.optional(__S(387, __c24, 3)),
+          request_cpu: S.optional(__S(419, __c26, 3)),
           errors_5xx: S.Number,
           mem_peak: S.NullOr(S.Number),
         }),
@@ -3160,17 +3415,17 @@ function __c24(j: number): any {
           step_seconds: S.Number,
           from: S.String,
           to: S.String,
-          retention: __S(385, __c24, 1),
-          duration_bounds_ms: __S(386, __c24, 2),
+          retention: __S(417, __c26, 1),
+          duration_bounds_ms: __S(418, __c26, 2),
           outcome_names: __S(0, __c0, 0),
           memory_limit_bytes: S.NullOr(S.Number),
-          points: __S(389, __c24, 5),
-          totals: __S(390, __c24, 6),
+          points: __S(421, __c26, 5),
+          totals: __S(422, __c26, 6),
         }),
       ).annotate({ identifier: "AppMetrics" });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3183,14 +3438,14 @@ function __c25(j: number): any {
         S.Struct({
           notFound: S.String,
           runSproutFirst: S.Unknown,
-          files: __S(418, __c26, 2),
-          headers: S.optional(__S(422, __c26, 6)),
-          redirects: S.optional(__S(424, __c26, 8)),
+          files: __S(450, __c28, 2),
+          headers: S.optional(__S(454, __c28, 6)),
+          redirects: S.optional(__S(456, __c28, 8)),
         }),
       ).annotate({ identifier: "AssetManifest" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3205,26 +3460,26 @@ function __c26(j: number): any {
           hash: S.String,
           size: S.Number,
           type: S.String,
-          br: S.optional(__S(416, __c26, 0)),
-          gz: S.optional(__S(416, __c26, 0)),
+          br: S.optional(__S(448, __c28, 0)),
+          gz: S.optional(__S(448, __c28, 0)),
         }),
       ).annotate({ identifier: "AssetManifestFilesValue" });
     case 2:
-      return S.Record(S.String, __S(417, __c26, 1));
+      return S.Record(S.String, __S(449, __c28, 1));
     case 3:
       return S.Array(S.Unknown);
     case 4:
-      return S.Array(__S(419, __c26, 3));
+      return S.Array(__S(451, __c28, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           pattern: S.String,
-          set: __S(420, __c26, 4),
+          set: __S(452, __c28, 4),
           unset: __S(0, __c0, 0),
         }),
       ).annotate({ identifier: "AssetManifestHeadersItem" });
     case 6:
-      return S.Array(__S(421, __c26, 5));
+      return S.Array(__S(453, __c28, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -3234,10 +3489,10 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "AssetManifestRedirectsItem" });
     case 8:
-      return S.Array(__S(423, __c26, 7));
+      return S.Array(__S(455, __c28, 7));
   }
 }
-function __c27(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3247,7 +3502,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetBuildRequest" });
   }
 }
-function __c28(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3261,20 +3516,20 @@ function __c28(j: number): any {
         S.Struct({
           points_here: S.optional(S.String),
           detail: S.optional(S.String),
-          ingress: S.optional(__S(112, __c7, 0)),
+          ingress: S.optional(__S(128, __c8, 0)),
         }),
       ).annotate({ identifier: "GetDomainStatusResponseDns" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           domain: __S(51, __c3, 3),
-          dns: __S(449, __c28, 1),
-          certificate: S.NullOr(__S(112, __c7, 0)),
+          dns: __S(481, __c30, 1),
+          certificate: S.NullOr(__S(128, __c8, 0)),
         }),
       ).annotate({ identifier: "GetDomainStatusResponse" });
   }
 }
-function __c29(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3288,7 +3543,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetHealthResponse" });
   }
 }
-function __c30(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3299,6 +3554,7 @@ function __c30(j: number): any {
         S.Struct({
           apps: S.optional(S.NullOr(S.Number)),
           memory_mb: S.optional(S.NullOr(S.Number)),
+          builds_per_hour: S.optional(S.NullOr(S.Number)),
           builds_per_day: S.optional(S.NullOr(S.Number)),
           storage_mb: S.optional(S.NullOr(S.Number)),
           cpu_ms: S.optional(S.NullOr(S.Number)),
@@ -3322,33 +3578,35 @@ function __c30(j: number): any {
         S.Struct({
           apps: S.optional(S.Number),
           domains: S.optional(S.Number),
+          builds_1h: S.optional(S.Number),
           builds_24h: S.optional(S.Number),
           builds_next_slot_s: S.optional(S.NullOr(S.Number)),
           assets_mb: S.optional(S.Number),
           sources_mb_24h: S.optional(S.Number),
           assets_mb_24h: S.optional(S.Number),
+          storage_left_mb: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GetLimitsResponseUsage" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
-          limits: __S(481, __c30, 1),
-          overridden: __S(496, __c31, 0),
+          limits: __S(513, __c32, 1),
+          overridden: __S(528, __c33, 0),
           contact: S.String,
-          new_app_refusal: S.NullOr(__S(482, __c30, 2)),
-          usage: __S(483, __c30, 3),
+          new_app_refusal: S.NullOr(__S(514, __c32, 2)),
+          usage: __S(515, __c32, 3),
         }),
       ).annotate({ identifier: "GetLimitsResponse" });
   }
 }
-function __c31(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c32(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3373,7 +3631,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "GetR2ObjectResponse" });
   }
 }
-function __c33(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3387,7 +3645,7 @@ function __c33(j: number): any {
           id: S.optional(S.String),
           name: S.optional(S.NullOr(S.String)),
           start: S.optional(S.NullOr(S.String)),
-          permissions: S.optional(S.NullOr(__S(529, __c33, 1))),
+          permissions: S.optional(S.NullOr(__S(561, __c35, 1))),
           expires_at: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "WhoamiKey" });
@@ -3406,13 +3664,13 @@ function __c33(j: number): any {
           organization: S.String,
           organization_slug: S.optional(S.NullOr(S.String)),
           organization_name: S.optional(S.NullOr(S.String)),
-          key: S.optional(__S(530, __c33, 2)),
-          created_by: S.optional(S.NullOr(__S(531, __c33, 3))),
+          key: S.optional(__S(562, __c35, 2)),
+          created_by: S.optional(S.NullOr(__S(563, __c35, 3))),
         }),
       ).annotate({ identifier: "Whoami" });
   }
 }
-function __c34(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3421,7 +3679,7 @@ function __c34(j: number): any {
           lines: S.optional(S.Number.pipe(T.Query())),
           status: S.optional(__S(0, __c0, 0).pipe(T.Query())),
           method: S.optional(__S(0, __c0, 0).pipe(T.Query())),
-          handler: S.optional(__S(496, __c31, 0).pipe(T.Query())),
+          handler: S.optional(__S(528, __c33, 0).pipe(T.Query())),
           path: S.optional(S.String.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
           level: S.optional(S.String.pipe(T.Query())),
@@ -3439,7 +3697,7 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "InvocationExceptionsItem" });
     case 2:
-      return S.Array(__S(545, __c34, 1));
+      return S.Array(__S(577, __c36, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3451,7 +3709,7 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "InvocationLogsItem" });
     case 4:
-      return S.Array(__S(547, __c34, 3));
+      return S.Array(__S(579, __c36, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -3462,15 +3720,15 @@ function __c34(j: number): any {
           status_code: S.String,
           duration_ms: S.NullOr(S.Number),
           cpu_ms: S.NullOr(S.Number),
-          attributes: __S(112, __c7, 0),
-          exceptions: __S(546, __c34, 2),
-          logs: __S(548, __c34, 4),
+          attributes: __S(128, __c8, 0),
+          exceptions: __S(578, __c36, 2),
+          logs: __S(580, __c36, 4),
           logs_matched_by: S.String,
           logs_dropped: S.Number,
         }),
       ).annotate({ identifier: "Invocation" });
     case 6:
-      return S.Array(__S(549, __c34, 5));
+      return S.Array(__S(581, __c36, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -3491,16 +3749,16 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project: S.String,
-          invocations: __S(550, __c34, 6),
+          invocations: __S(582, __c36, 6),
           retention: S.String,
           logs_matched_by: S.String,
-          window: __S(551, __c34, 7),
+          window: __S(583, __c36, 7),
           total: S.Number,
         }),
       ).annotate({ identifier: "ListAppInvocationsResponse" });
   }
 }
-function __c35(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3516,20 +3774,20 @@ function __c35(j: number): any {
           hosts: S.optional(__S(0, __c0, 0)),
           created_by: S.optional(S.NullOr(S.String)),
           secrets: S.optional(S.NullOr(__S(0, __c0, 0))),
-          apply: S.optional(S.NullOr(__S(336, __c21, 0))),
+          apply: S.optional(S.NullOr(__S(368, __c23, 0))),
         }),
       ).annotate({ identifier: "AppSummary" });
     case 2:
-      return S.Array(__S(561, __c35, 1));
+      return S.Array(__S(593, __c37, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          apps: __S(562, __c35, 2),
+          apps: __S(594, __c37, 2),
         }),
       ).annotate({ identifier: "ListAppsResponse" });
   }
 }
-function __c36(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3543,12 +3801,12 @@ function __c36(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          builds: __S(577, __c36, 1),
+          builds: __S(609, __c38, 1),
         }),
       ).annotate({ identifier: "ListBuildsResponse" });
   }
 }
-function __c37(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3559,12 +3817,12 @@ function __c37(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          domains: __S(593, __c37, 1),
+          domains: __S(625, __c39, 1),
         }),
       ).annotate({ identifier: "ListDomainsResponse" });
   }
 }
-function __c38(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3579,22 +3837,22 @@ function __c38(j: number): any {
           project: S.optional(S.String),
           kind: S.optional(S.String),
           title: S.optional(S.String),
-          body: S.optional(__S(112, __c7, 0)),
+          body: S.optional(__S(128, __c8, 0)),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListNoticesResponseNoticesItem" });
     case 2:
-      return S.Array(__S(609, __c38, 1));
+      return S.Array(__S(641, __c40, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          notices: __S(610, __c38, 2),
+          notices: __S(642, __c40, 2),
         }),
       ).annotate({ identifier: "ListNoticesResponse" });
   }
 }
-function __c39(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3610,7 +3868,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "ListSecretsResponse" });
   }
 }
-function __c40(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3630,13 +3888,13 @@ function __c40(j: number): any {
       ).annotate({ identifier: "PatchRoutesResponse" });
   }
 }
-function __c41(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project: S.String.pipe(T.Label()),
-          set: S.optional(__S(672, __c42, 0)),
+          set: S.optional(__S(704, __c44, 0)),
           delete: S.optional(__S(0, __c0, 0)),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/apps/{project}/secrets", code: 200 })),
       ).annotate({ identifier: "PatchSecretsRequest" });
@@ -3646,18 +3904,18 @@ function __c41(j: number): any {
           app_id: S.String,
           record_generation: S.Number,
           names: __S(0, __c0, 0),
-          warnings: __S(209, __c13, 1),
+          warnings: __S(225, __c14, 1),
         }),
       ).annotate({ identifier: "PatchSecretsResponse" });
   }
 }
-function __c42(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
   }
 }
-function __c43(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3669,7 +3927,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "ErrorForbidden" });
   }
 }
-function __c44(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3680,7 +3938,7 @@ function __c44(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          set: S.optional(__S(672, __c42, 0)),
+          set: S.optional(__S(704, __c44, 0)),
           delete: S.optional(__S(0, __c0, 0)),
         }),
       ).annotate({ identifier: "SecretsPatch" });
@@ -3690,17 +3948,18 @@ function __c44(j: number): any {
           project: S.String.pipe(T.Label()),
           active: S.optional(S.Boolean),
           hosts: S.optional(__S(0, __c0, 0)),
-          hosts_patch: S.optional(__S(128, __c8, 0)),
-          bindings: S.optional(__S(130, __c8, 2)),
-          services: S.optional(__S(131, __c8, 3)),
+          hosts_patch: S.optional(__S(144, __c9, 0)),
+          bindings: S.optional(__S(146, __c9, 2)),
+          services: S.optional(__S(147, __c9, 3)),
           crons: S.optional(__S(0, __c0, 0)),
-          queue_consumers: S.optional(__S(133, __c8, 5)),
-          limits: S.optional(__S(134, __c8, 6)),
+          queue_consumers: S.optional(__S(149, __c9, 5)),
+          limits: S.optional(__S(150, __c9, 6)),
+          required_secrets: S.optional(__S(0, __c0, 0)),
           egress_policy_ref: S.optional(S.NullOr(S.String)),
           assets_manifest_ref: S.optional(S.NullOr(S.String)),
-          module: __S(704, __c44, 0),
-          secrets: S.optional(S.NullOr(__S(672, __c42, 0))),
-          secrets_patch: S.optional(__S(705, __c44, 1)),
+          module: __S(736, __c46, 0),
+          secrets: S.optional(S.NullOr(__S(704, __c44, 0))),
+          secrets_patch: S.optional(__S(737, __c46, 1)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/apps/{project}", code: 200 })),
       ).annotate({ identifier: "PutAppRequest" });
     case 3:
@@ -3709,13 +3968,14 @@ function __c44(j: number): any {
           S.Struct({
             app_id: S.String,
             record_generation: S.Number,
+            warnings: S.optional(__S(97, __c6, 1)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "GenerationWritten" });
   }
 }
-function __c45(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3733,7 +3993,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "PutAssetBlobRequest" });
   }
 }
-function __c46(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3745,7 +4005,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "Stored" });
   }
 }
-function __c47(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3753,9 +4013,9 @@ function __c47(j: number): any {
           sha256: S.String.pipe(T.Label()),
           notFound: S.String,
           runSproutFirst: S.Unknown,
-          files: __S(418, __c26, 2),
-          headers: S.optional(__S(422, __c26, 6)),
-          redirects: S.optional(__S(424, __c26, 8)),
+          files: __S(450, __c28, 2),
+          headers: S.optional(__S(454, __c28, 6)),
+          redirects: S.optional(__S(456, __c28, 8)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/assets/manifests/{sha256}", code: 200 })),
       ).annotate({ identifier: "PutAssetManifestRequest" });
     case 1:
@@ -3770,7 +4030,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "PutAssetManifestResponse" });
   }
 }
-function __c48(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3798,7 +4058,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "PutR2ObjectResponse" });
   }
 }
-function __c49(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3810,7 +4070,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "PutSecretRequest" });
   }
 }
-function __c50(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3828,7 +4088,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "PutSourceRequest" });
   }
 }
-function __c51(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.Array(/*@__PURE__*/ S.NullOr(S.Unknown));
@@ -3836,46 +4096,46 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sql: S.String,
-          params: S.optional(__S(816, __c51, 0)),
+          params: S.optional(__S(848, __c53, 0)),
         }),
       ).annotate({ identifier: "QueryD1RequestStatementsItem" });
     case 2:
-      return S.Array(__S(817, __c51, 1));
+      return S.Array(__S(849, __c53, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           project: S.String.pipe(T.Label()),
           binding: S.String.pipe(T.Label()),
-          statements: __S(818, __c51, 2),
+          statements: __S(850, __c53, 2),
           transaction: S.optional(S.Boolean),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/apps/{project}/d1/{binding}/query", code: 200 }),
         ),
       ).annotate({ identifier: "QueryD1Request" });
     case 4:
-      return S.Array(__S(112, __c7, 0));
+      return S.Array(__S(128, __c8, 0));
     case 5:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             success: S.optional(S.Boolean),
-            results: S.optional(__S(820, __c51, 4)),
-            meta: S.optional(__S(112, __c7, 0)),
+            results: S.optional(__S(852, __c53, 4)),
+            meta: S.optional(__S(128, __c8, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "QueryD1ResponseResultsItem" });
     case 6:
-      return S.Array(__S(821, __c51, 5));
+      return S.Array(__S(853, __c53, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(822, __c51, 6)),
+          results: S.optional(__S(854, __c53, 6)),
         }),
       ).annotate({ identifier: "QueryD1Response" });
   }
 }
-function __c52(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3889,7 +4149,26 @@ function __c52(j: number): any {
       ).annotate({ identifier: "RevokeSelfResponse" });
   }
 }
-function __c53(j: number): any {
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          after: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/builds/{id}/events", code: 200 })),
+      ).annotate({ identifier: "StreamBuildEventsRequest" });
+    case 1:
+      return S.Array(S.Unknown);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(881, __c55, 1),
+        }),
+      ).annotate({ identifier: "StreamBuildEventsResponse" });
+  }
+}
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3904,13 +4183,13 @@ function __c53(j: number): any {
       ).annotate({ identifier: "TailAppRequest" });
   }
 }
-function __c54(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "TailAppResponse" });
   }
 }
-function __c55(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3918,7 +4197,7 @@ function __c55(j: number): any {
           project: S.String.pipe(T.Label()),
           status: S.optional(__S(0, __c0, 0).pipe(T.Query())),
           method: S.optional(__S(0, __c0, 0).pipe(T.Query())),
-          handler: S.optional(__S(496, __c31, 0).pipe(T.Query())),
+          handler: S.optional(__S(528, __c33, 0).pipe(T.Query())),
           path: S.optional(S.String.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
           level: S.optional(S.String.pipe(T.Query())),
@@ -3926,7 +4205,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "TailAppInvocationsRequest" });
   }
 }
-function __c56(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3936,7 +4215,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "VerifyDomainRequest" });
   }
 }
-function __c57(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

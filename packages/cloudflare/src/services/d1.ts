@@ -72,7 +72,13 @@ export class DatabaseAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7502 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DatabaseNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -83,7 +89,13 @@ export class DatabaseNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InternalError
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -94,7 +106,13 @@ export class InternalError
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7500 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidObjectIdentifier
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -105,7 +123,13 @@ export class InvalidObjectIdentifier
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7003 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidProperty
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -116,7 +140,13 @@ export class InvalidProperty
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidRequest
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -127,7 +157,13 @@ export class InvalidRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NoHistoryAvailable
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -138,7 +174,13 @@ export class NoHistoryAvailable
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7500 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class TimestampTooOld
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -149,7 +191,13 @@ export class TimestampTooOld
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UnknownError
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -160,125 +208,215 @@ export class UnknownError
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 0 }],
-  ) {}
-
-export type DatabaseCreateRequestJurisdiction = "eu" | "fedramp" | "us";
-export type DatabaseCreateRequestPrimaryLocationHint =
-  | "wnam"
-  | "enam"
-  | "weur"
-  | "eeur"
-  | "apac"
-  | "oc";
-export type DatabaseCreateRequestReadReplicationMode = "auto" | "disabled";
-export interface DatabaseCreateRequestReadReplication {
-  /** The read replication mode for the database. Use 'auto' to create replicas and allow D1 automatically place them around the world, or 'disabled' to not use any database replicas (it can take a few hours for all replicas to be deleted). */
-  mode: DatabaseCreateRequestReadReplicationMode | (string & {});
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
 }
-export interface CreateDatabaseRequest {
+
+/** Specify the location to restrict the D1 database to run and store data. If this option is present, the location hint is ignored. */
+export type D1Jurisdiction = "eu" | "fedramp" | "us";
+/** Specify the region to create the D1 primary, if available. If this option is omitted, the D1 will be created as close as possible to the current user. */
+export type PrimaryLocationHint = "wnam" | "enam" | "weur" | "eeur" | "apac" | "oc";
+/** The read replication mode for the database. Use 'auto' to create replicas and allow D1 automatically place them around the world, or 'disabled' to not use any database replicas (it can take a few hours for all replicas to be deleted). */
+export type ReadReplicationDetailsForRequestMode = "auto" | "disabled";
+/** Configuration for D1 read replication. */
+export interface ReadReplicationDetailsForRequest {
+  /** The read replication mode for the database. Use 'auto' to create replicas and allow D1 automatically place them around the world, or 'disabled' to not use any database replicas (it can take a few hours for all replicas to be deleted). */
+  mode: ReadReplicationDetailsForRequestMode | (string & {});
+}
+export interface CreateD1Request {
   /** Account identifier tag. */
   accountId: string;
+  /** Specify the location to restrict the D1 database to run and store data. If this option is present, the location hint is ignored. */
+  jurisdiction?: D1Jurisdiction | (string & {}) | undefined;
   /** D1 database name. */
   name: string;
-  /** Specify the location to restrict the D1 database to run and store data. If this option is present, the location hint is ignored. */
-  jurisdiction?: DatabaseCreateRequestJurisdiction | (string & {}) | undefined;
   /** Specify the region to create the D1 primary, if available. If this option is omitted, the D1 will be created as close as possible to the current user. */
-  primaryLocationHint?: DatabaseCreateRequestPrimaryLocationHint | (string & {}) | undefined;
+  primaryLocationHint?: PrimaryLocationHint | (string & {}) | undefined;
   /** Configuration for D1 read replication. */
-  readReplication?: DatabaseCreateRequestReadReplication | undefined;
+  readReplication?: ReadReplicationDetailsForRequest | undefined;
 }
-export type DatabaseCreateResponseJurisdiction = "eu" | "fedramp" | "us";
-export type DatabaseCreateResponseReadReplicationMode = "auto" | "disabled";
-export interface DatabaseCreateResponseReadReplication {
+/** Specify the location to restrict the D1 database to run and store data. If this option is present, the location hint is ignored. */
+export type JurisdictionNullable = "eu" | "fedramp" | "us";
+/** The read replication mode for the database. Mode 'auto' denotes that D1 creates replicas and automatically places them around the world. Mode 'disabled' denotes that no database replicas are used. */
+export type ReadReplicationDetailsForResponseMode = "auto" | "disabled";
+/** Configuration for D1 read replication. */
+export interface ReadReplicationDetailsForResponse {
   /** The read replication mode for the database. Mode 'auto' denotes that D1 creates replicas and automatically places them around the world. Mode 'disabled' denotes that no database replicas are used. */
-  mode: DatabaseCreateResponseReadReplicationMode;
+  mode: ReadReplicationDetailsForResponseMode;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface CreateDatabaseResponse {
+export interface CreateD1Response {
   /** Specifies the timestamp the resource was created as an ISO8601 string. */
   createdAt?: string | null | undefined;
   /** The D1 database's size, in bytes. */
   fileSize?: number | null | undefined;
   /** Specify the location to restrict the D1 database to run and store data. If this option is present, the location hint is ignored. */
-  jurisdiction?: DatabaseCreateResponseJurisdiction | null | undefined;
+  jurisdiction?: JurisdictionNullable | null | undefined;
   /** D1 database name. */
   name?: string | null | undefined;
   /** The number of tables in the D1 database. This count is no longer accurate and should not be relied upon. */
   numTables?: number | null | undefined;
   /** Configuration for D1 read replication. */
-  readReplication?: DatabaseCreateResponseReadReplication | null | undefined;
+  readReplication?: ReadReplicationDetailsForResponse | null | undefined;
   /** D1 database identifier (UUID). */
   uuid?: string | null | undefined;
   version?: string | null | undefined;
 }
-export interface DeleteDatabaseRequest {
+export type D1Params = Array<unknown>;
+/** A single query with or without parameters */
+export interface SingleQuery {
+  params?: D1Params | undefined;
+  /** Your SQL query. Supports multiple statements, joined by semicolons, which will be executed as a batch. */
+  sql: string;
+}
+export type CreateD1RawRequestBatch = Array<SingleQuery>;
+export interface CreateD1RawRequest {
+  /** Account identifier tag. */
+  accountId: string;
+  /** D1 database identifier (UUID). */
+  databaseId: string;
+  params?: D1Params | undefined;
+  /** Your SQL query. Supports multiple statements, joined by semicolons, which will be executed as a batch. */
+  sql?: string | undefined;
+  batch?: CreateD1RawRequestBatch | undefined;
+}
+/** Region location hint of the database instance that handled the query. */
+export type ServedByRegion = "WNAM" | "ENAM" | "WEUR" | "EEUR" | "APAC" | "OC";
+/** Various durations for the query. */
+export interface QueryMetaTimings {
+  /** The duration of the SQL query execution inside the database. Does not include any network communication. */
+  sqlDurationMs?: number | null | undefined;
+}
+export interface QueryMeta {
+  /** Denotes if the database has been altered in some way, like deleting rows. */
+  changedDb?: boolean | null | undefined;
+  /** Rough indication of how many rows were modified by the query, as provided by SQLite's `sqlite3_total_changes()`. */
+  changes?: number | null | undefined;
+  /** The duration of the SQL query execution inside the database. Does not include any network communication. */
+  duration?: number | null | undefined;
+  /** The row ID of the last inserted row in a table with an `INTEGER PRIMARY KEY` as provided by SQLite. Tables created with `WITHOUT ROWID` do not populate this. */
+  lastRowId?: number | null | undefined;
+  /** Number of rows read during the SQL query execution, including indices (not all rows are necessarily returned). */
+  rowsRead?: number | null | undefined;
+  /** Number of rows written during the SQL query execution, including indices. */
+  rowsWritten?: number | null | undefined;
+  /** The three letters airport code of the colo that handled the query. */
+  servedByColo?: string | null | undefined;
+  /** Denotes if the query has been handled by the database primary instance. */
+  servedByPrimary?: boolean | null | undefined;
+  /** Region location hint of the database instance that handled the query. */
+  servedByRegion?: ServedByRegion | null | undefined;
+  /** Size of the database after the query committed, in bytes. */
+  sizeAfter?: number | null | undefined;
+  /** Various durations for the query. */
+  timings?: QueryMetaTimings | null | undefined;
+}
+export type RawResultResponseResultsColumns = Array<string>;
+export type RawResultResponseResultsRowItem = number | string | unknown;
+export type RawResultResponseResultsRow = Array<RawResultResponseResultsRowItem>;
+export type RawResultResponseResultsRows = Array<RawResultResponseResultsRow>;
+export interface RawResultResponseResults {
+  columns?: RawResultResponseResultsColumns | null | undefined;
+  rows?: RawResultResponseResultsRows | null | undefined;
+}
+export interface RawResultResponse {
+  meta?: QueryMeta | null | undefined;
+  results?: RawResultResponseResults | null | undefined;
+  success?: boolean | null | undefined;
+}
+export type CreateD1RawResponseResult = Array<RawResultResponse>;
+export interface CreateD1RawResponse {
+  result: CreateD1RawResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface DeleteD1Request {
   /** Account identifier tag. */
   accountId: string;
   /** D1 database identifier (UUID). */
   databaseId: string;
 }
-export type DeleteDatabaseResponse = unknown;
-export type DatabaseExportRequestOutputFormat = "polling";
-export type DatabaseExportRequestDumpOptionsCompatibility = "d1" | "sqlite3_cli_only";
-export type DatabaseExportRequestDumpOptionsTablesList = Array<string>;
-export interface DatabaseExportRequestDumpOptions {
+export type DeleteD1Response = unknown | null;
+export interface EditD1Request {
+  /** Account identifier tag. */
+  accountId: string;
+  /** D1 database identifier (UUID). */
+  databaseId: string;
+  /** Configuration for D1 read replication. */
+  readReplication?: ReadReplicationDetailsForRequest | undefined;
+}
+export interface EditD1Response {
+  /** Specifies the timestamp the resource was created as an ISO8601 string. */
+  createdAt?: string | null | undefined;
+  /** The D1 database's size, in bytes. */
+  fileSize?: number | null | undefined;
+  /** Specify the location to restrict the D1 database to run and store data. If this option is present, the location hint is ignored. */
+  jurisdiction?: JurisdictionNullable | null | undefined;
+  /** D1 database name. */
+  name?: string | null | undefined;
+  /** The number of tables in the D1 database. This count is no longer accurate and should not be relied upon. */
+  numTables?: number | null | undefined;
+  /** Configuration for D1 read replication. */
+  readReplication?: ReadReplicationDetailsForResponse | null | undefined;
+  /** D1 database identifier (UUID). */
+  uuid?: string | null | undefined;
+  version?: string | null | undefined;
+}
+/** Dump format. `d1` (the default) gives a dump that D1 can import. `sqlite3_cli_only` matches the output of the `sqlite3 .dump` command, including virtual tables such as FTS5 or R*Tree tables, but cannot be imported back into D1. */
+export type ExportD1RequestDumpOptionsCompatibility = "d1" | "sqlite3_cli_only";
+/** Filter the export to just one or more tables. Passing an empty array is the same as not passing anything and means: export all tables. */
+export type ExportD1RequestDumpOptionsTables = Array<string>;
+export interface ExportD1RequestDumpOptions {
   /** Dump format. `d1` (the default) gives a dump that D1 can import. `sqlite3_cli_only` matches the output of the `sqlite3 .dump` command, including virtual tables such as FTS5 or R*Tree tables, but cannot be imported back into D1. */
-  compatibility?: DatabaseExportRequestDumpOptionsCompatibility | (string & {}) | undefined;
+  compatibility?: ExportD1RequestDumpOptionsCompatibility | (string & {}) | undefined;
   /** Export only the table definitions, not their contents */
   noData?: boolean | undefined;
   /** Export only each table's contents, not its definition */
   noSchema?: boolean | undefined;
   /** Filter the export to just one or more tables. Passing an empty array is the same as not passing anything and means: export all tables. */
-  tables?: DatabaseExportRequestDumpOptionsTablesList | undefined;
+  tables?: ExportD1RequestDumpOptionsTables | undefined;
 }
-export interface ExportDatabaseRequest {
+/** Specifies that you will poll this endpoint until the export completes */
+export type ExportD1RequestOutputFormat = "polling";
+export interface ExportD1Request {
   /** Account identifier tag. */
   accountId: string;
   /** D1 database identifier (UUID). */
   databaseId: string;
-  /** Specifies that you will poll this endpoint until the export completes */
-  outputFormat: DatabaseExportRequestOutputFormat | (string & {});
   /** To poll an in-progress export, provide the current bookmark (returned by your first polling response) */
   currentBookmark?: string | undefined;
-  dumpOptions?: DatabaseExportRequestDumpOptions | undefined;
+  dumpOptions?: ExportD1RequestDumpOptions | undefined;
+  /** Specifies that you will poll this endpoint until the export completes */
+  outputFormat: ExportD1RequestOutputFormat | (string & {});
 }
-export type DatabaseExportResponseMessagesList = Array<string>;
-export interface DatabaseExportResponseResult {
+/** Logs since the last time you polled */
+export type ExportD1ResponseMessages = Array<string>;
+/** Only present when status = 'complete' */
+export interface ExportD1ResponseResult {
   /** The generated SQL filename. */
   filename?: string | null | undefined;
   /** The URL to download the exported SQL. Available for one hour. */
   signedUrl?: string | null | undefined;
 }
-export type DatabaseExportResponseStatus = "complete" | "error";
-export type DatabaseExportResponseType = "export";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface ExportDatabaseResponse {
+export type ExportD1ResponseStatus = "complete" | "error";
+export type ExportD1ResponseType = "export";
+export interface ExportD1Response {
   /** The current time-travel bookmark for your D1, used to poll for updates. Will not change for the duration of the export task. */
   atBookmark?: string | null | undefined;
   /** Only present when status = 'error'. Contains the error message. */
   error?: string | null | undefined;
   /** Logs since the last time you polled */
-  messages?: DatabaseExportResponseMessagesList | null | undefined;
+  messages?: ExportD1ResponseMessages | null | undefined;
   /** Only present when status = 'complete' */
-  result?: DatabaseExportResponseResult | null | undefined;
-  status?: DatabaseExportResponseStatus | null | undefined;
+  result?: ExportD1ResponseResult | null | undefined;
+  status?: ExportD1ResponseStatus | null | undefined;
   success?: boolean | null | undefined;
-  type?: DatabaseExportResponseType | null | undefined;
+  type?: ExportD1ResponseType | null | undefined;
 }
-export interface GetBookmarkDatabaseTimeTravelRequest {
-  /** Account identifier tag. */
-  accountId: string;
-  /** D1 database identifier (UUID). */
-  databaseId: string;
-  /** An optional ISO 8601 timestamp. If provided, returns the nearest available bookmark at or before this timestamp. If omitted, returns the current bookmark. */
-  timestamp?: string | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetBookmarkDatabaseTimeTravelResponse {
-  /** A bookmark representing a specific state of the database at a specific point in time. */
-  bookmark?: string | null | undefined;
-}
-export type DatabaseGetRequestFields =
+export type GetD1RequestField =
   | "uuid"
   | "name"
   | "created_at"
@@ -288,47 +426,52 @@ export type DatabaseGetRequestFields =
   | "file_size"
   | "running_in_region"
   | "read_replication";
-export type DatabaseGetRequestFieldsList = Array<DatabaseGetRequestFields | (string & {})>;
-export interface GetDatabaseRequest {
+export type GetD1RequestFields = Array<GetD1RequestField | (string & {})>;
+export interface GetD1Request {
   /** Account identifier tag. */
   accountId: string;
-  /** D1 database identifier (UUID). */
   databaseId: string;
   /** Comma-separated list of fields to include in the response. When omitted, all fields are returned. */
-  fields?: DatabaseGetRequestFieldsList | undefined;
+  fields?: GetD1RequestFields | undefined;
 }
-export type DatabaseGetResponseJurisdiction = "eu" | "fedramp" | "us";
-export type DatabaseGetResponseReadReplicationMode = "auto" | "disabled";
-export interface DatabaseGetResponseReadReplication {
-  /** The read replication mode for the database. Mode 'auto' denotes that D1 creates replicas and automatically places them around the world. Mode 'disabled' denotes that no database replicas are used. */
-  mode: DatabaseGetResponseReadReplicationMode;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetDatabaseResponse {
+export interface GetD1Response {
   /** Specifies the timestamp the resource was created as an ISO8601 string. */
   createdAt?: string | null | undefined;
   /** The D1 database's size, in bytes. */
   fileSize?: number | null | undefined;
   /** Specify the location to restrict the D1 database to run and store data. If this option is present, the location hint is ignored. */
-  jurisdiction?: DatabaseGetResponseJurisdiction | null | undefined;
+  jurisdiction?: JurisdictionNullable | null | undefined;
   /** D1 database name. */
   name?: string | null | undefined;
   /** The number of tables in the D1 database. This count is no longer accurate and should not be relied upon. */
   numTables?: number | null | undefined;
   /** Configuration for D1 read replication. */
-  readReplication?: DatabaseGetResponseReadReplication | null | undefined;
+  readReplication?: ReadReplicationDetailsForResponse | null | undefined;
   /** D1 database identifier (UUID). */
   uuid?: string | null | undefined;
   version?: string | null | undefined;
 }
-export type DatabaseImportRequestAction = "init" | "ingest" | "poll";
-export interface ImportDatabaseRequest {
+export interface GetTimeTravelBookmarkRequest {
+  /** Account identifier tag. */
+  accountId: string;
+  /** D1 database identifier (UUID). */
+  databaseId: string;
+  /** An optional ISO 8601 timestamp. If provided, returns the nearest available bookmark at or before this timestamp. If omitted, returns the current bookmark. */
+  timestamp?: string | undefined;
+}
+export interface GetTimeTravelBookmarkResponse {
+  /** A bookmark representing a specific state of the database at a specific point in time. */
+  bookmark?: string | null | undefined;
+}
+/** Indicates you have a new SQL file to upload. */
+export type ImportD1RequestAction = "init" | "ingest" | "poll";
+export interface ImportD1Request {
   /** Account identifier tag. */
   accountId: string;
   /** D1 database identifier (UUID). */
   databaseId: string;
   /** Indicates you have a new SQL file to upload. */
-  action: DatabaseImportRequestAction | (string & {});
+  action?: ImportD1RequestAction | (string & {}) | undefined;
   /** Required when action is 'init' or 'ingest'. An md5 hash of the file you're uploading. Used to check if it already exists, and validate its contents before ingesting. */
   etag?: string | undefined;
   /** The filename you have successfully uploaded. */
@@ -336,53 +479,19 @@ export interface ImportDatabaseRequest {
   /** This identifies the currently-running import, checking its status. */
   currentBookmark?: string | undefined;
 }
-export type DatabaseImportResponseMessagesList = Array<string>;
-export type DatabaseImportResponseResultMetaServedByRegion =
-  | "WNAM"
-  | "ENAM"
-  | "WEUR"
-  | "EEUR"
-  | "APAC"
-  | "OC";
-export interface DatabaseImportResponseResultMetaTimings {
-  /** The duration of the SQL query execution inside the database. Does not include any network communication. */
-  sqlDurationMs?: number | null | undefined;
-}
-export interface DatabaseImportResponseResultMeta {
-  /** Denotes if the database has been altered in some way, like deleting rows. */
-  changedDb?: boolean | null | undefined;
-  /** Rough indication of how many rows were modified by the query, as provided by SQLite's `sqlite3_total_changes()`. */
-  changes?: number | null | undefined;
-  /** The duration of the SQL query execution inside the database. Does not include any network communication. */
-  duration?: number | null | undefined;
-  /** The row ID of the last inserted row in a table with an `INTEGER PRIMARY KEY` as provided by SQLite. Tables created with `WITHOUT ROWID` do not populate this. */
-  lastRowId?: number | null | undefined;
-  /** Number of rows read during the SQL query execution, including indices (not all rows are necessarily returned). */
-  rowsRead?: number | null | undefined;
-  /** Number of rows written during the SQL query execution, including indices. */
-  rowsWritten?: number | null | undefined;
-  /** The three letters airport code of the colo that handled the query. */
-  servedByColo?: string | null | undefined;
-  /** Denotes if the query has been handled by the database primary instance. */
-  servedByPrimary?: boolean | null | undefined;
-  /** Region location hint of the database instance that handled the query. */
-  servedByRegion?: DatabaseImportResponseResultMetaServedByRegion | null | undefined;
-  /** Size of the database after the query committed, in bytes. */
-  sizeAfter?: number | null | undefined;
-  /** Various durations for the query. */
-  timings?: DatabaseImportResponseResultMetaTimings | null | undefined;
-}
-export interface DatabaseImportResponseResult {
+/** Logs since the last time you polled */
+export type ImportD1ResponseMessages = Array<string>;
+/** Only present when status = 'complete' */
+export interface ImportD1ResponseResult {
   /** The time-travel bookmark if you need restore your D1 to directly after the import succeeded. */
   finalBookmark?: string | null | undefined;
-  meta?: DatabaseImportResponseResultMeta | null | undefined;
+  meta?: QueryMeta | null | undefined;
   /** The total number of queries that were executed during the import. */
   numQueries?: number | null | undefined;
 }
-export type DatabaseImportResponseStatus = "complete" | "error";
-export type DatabaseImportResponseType = "import";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface ImportDatabaseResponse {
+export type ImportD1ResponseStatus = "complete" | "error";
+export type ImportD1ResponseType = "import";
+export interface ImportD1Response {
   /** The current time-travel bookmark for your D1, used to poll for updates. Will not change for the duration of the import. Only returned if an import process is currently running or recently finished. */
   atBookmark?: string | null | undefined;
   /** Only present when status = 'error'. Contains the error message that prevented the import from succeeding. */
@@ -390,16 +499,16 @@ export interface ImportDatabaseResponse {
   /** Derived from the database ID and etag, to use in avoiding repeated uploads. Only returned when for the 'init' action. */
   filename?: string | null | undefined;
   /** Logs since the last time you polled */
-  messages?: DatabaseImportResponseMessagesList | null | undefined;
+  messages?: ImportD1ResponseMessages | null | undefined;
   /** Only present when status = 'complete' */
-  result?: DatabaseImportResponseResult | null | undefined;
-  status?: DatabaseImportResponseStatus | null | undefined;
+  result?: ImportD1ResponseResult | null | undefined;
+  status?: ImportD1ResponseStatus | null | undefined;
   success?: boolean | null | undefined;
-  type?: DatabaseImportResponseType | null | undefined;
+  type?: ImportD1ResponseType | null | undefined;
   /** The R2 presigned URL to use for uploading. Only returned when for the 'init' action. */
   uploadUrl?: string | null | undefined;
 }
-export type DatabaseListRequestFields =
+export type ListD1RequestField =
   | "uuid"
   | "name"
   | "created_at"
@@ -408,213 +517,66 @@ export type DatabaseListRequestFields =
   | "num_tables"
   | "file_size"
   | "recommendation_count";
-export type DatabaseListRequestFieldsList = Array<DatabaseListRequestFields | (string & {})>;
-export interface ListDatabasesRequest {
+export type ListD1RequestFields = Array<ListD1RequestField | (string & {})>;
+export interface ListD1Request {
   /** Account identifier tag. */
   accountId: string;
-  /** Comma-separated list of fields to include for each database. When omitted, every field except `recommendation_count` is returned. */
-  fields?: DatabaseListRequestFieldsList | undefined;
   /** a database name to search for. */
   name?: string | undefined;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Number of items per page. */
   perPage?: number | undefined;
+  /** Comma-separated list of fields to include for each database. When omitted, every field except `recommendation_count` is returned. */
+  fields?: ListD1RequestFields | undefined;
 }
-export type DatabaseListResultItemJurisdiction = "eu" | "fedramp" | "us";
-export interface DatabaseListResultItem {
+export interface DatabaseResponse {
   /** Specifies the timestamp the resource was created as an ISO8601 string. */
   createdAt?: string | null | undefined;
   /** The D1 database's size, in bytes. */
   fileSize?: number | null | undefined;
   /** Specify the location to restrict the D1 database to run and store data. If this option is present, the location hint is ignored. */
-  jurisdiction?: DatabaseListResultItemJurisdiction | null | undefined;
+  jurisdiction?: JurisdictionNullable | null | undefined;
   /** D1 database name. */
   name?: string | null | undefined;
   /** The number of tables in the D1 database. This count is no longer accurate and should not be relied upon. */
   numTables?: number | null | undefined;
-  /** Number of current index recommendations for the database. To list them, use `GET /accounts/{account_id}/d1/insights/recommendations?database_id={database_id}`. */
+  /** Number of current index recommendations for the database. To list them, use `GET /accounts/{account_id}/d1/insights/recommendations?database_id={database_id}`. Only returned when requested with `fields`. Left out of every database when D1 Insights is turned off for the account, or when the count is unavailable, so a missing value means unknown, not `0`. */
   recommendationCount?: number | null | undefined;
   /** D1 database identifier (UUID). */
   uuid?: string | null | undefined;
   version?: string | null | undefined;
 }
-export type DatabaseListResultList = Array<DatabaseListResultItem>;
-export interface ListDatabasesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: DatabaseListResultList;
+export type ListD1ResponseResult = Array<DatabaseResponse>;
+export interface ListD1Response {
+  result: ListD1ResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type DatabaseEditRequestReadReplicationMode = "auto" | "disabled";
-export interface DatabaseEditRequestReadReplication {
-  /** The read replication mode for the database. Use 'auto' to create replicas and allow D1 automatically place them around the world, or 'disabled' to not use any database replicas (it can take a few hours for all replicas to be deleted). */
-  mode: DatabaseEditRequestReadReplicationMode | (string & {});
-}
-export interface PatchDatabaseRequest {
+export type QueryD1RequestBatch = Array<SingleQuery>;
+export interface QueryD1Request {
   /** Account identifier tag. */
   accountId: string;
   /** D1 database identifier (UUID). */
   databaseId: string;
-  /** Configuration for D1 read replication. */
-  readReplication?: DatabaseEditRequestReadReplication | undefined;
-}
-export type DatabaseEditResponseJurisdiction = "eu" | "fedramp" | "us";
-export type DatabaseEditResponseReadReplicationMode = "auto" | "disabled";
-export interface DatabaseEditResponseReadReplication {
-  /** The read replication mode for the database. Mode 'auto' denotes that D1 creates replicas and automatically places them around the world. Mode 'disabled' denotes that no database replicas are used. */
-  mode: DatabaseEditResponseReadReplicationMode;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface PatchDatabaseResponse {
-  /** Specifies the timestamp the resource was created as an ISO8601 string. */
-  createdAt?: string | null | undefined;
-  /** The D1 database's size, in bytes. */
-  fileSize?: number | null | undefined;
-  /** Specify the location to restrict the D1 database to run and store data. If this option is present, the location hint is ignored. */
-  jurisdiction?: DatabaseEditResponseJurisdiction | null | undefined;
-  /** D1 database name. */
-  name?: string | null | undefined;
-  /** The number of tables in the D1 database. This count is no longer accurate and should not be relied upon. */
-  numTables?: number | null | undefined;
-  /** Configuration for D1 read replication. */
-  readReplication?: DatabaseEditResponseReadReplication | null | undefined;
-  /** D1 database identifier (UUID). */
-  uuid?: string | null | undefined;
-  version?: string | null | undefined;
-}
-export type DatabaseQueryRequestParamsList = Array<unknown>;
-export type DatabaseQueryRequestBatchItemParamsList = Array<unknown>;
-export interface DatabaseQueryRequestBatchItem {
-  /** Your SQL query. Supports multiple statements, joined by semicolons, which will be executed as a batch. */
-  sql: string;
-  params?: DatabaseQueryRequestBatchItemParamsList | undefined;
-}
-export type DatabaseQueryRequestBatchList = Array<DatabaseQueryRequestBatchItem>;
-export interface QueryDatabaseRequest {
-  /** Account identifier tag. */
-  accountId: string;
-  /** D1 database identifier (UUID). */
-  databaseId: string;
+  params?: D1Params | undefined;
   /** Your SQL query. Supports multiple statements, joined by semicolons, which will be executed as a batch. */
   sql?: string | undefined;
-  params?: DatabaseQueryRequestParamsList | undefined;
-  batch?: DatabaseQueryRequestBatchList | undefined;
+  batch?: QueryD1RequestBatch | undefined;
 }
-export type DatabaseQueryResultItemMetaServedByRegion =
-  | "WNAM"
-  | "ENAM"
-  | "WEUR"
-  | "EEUR"
-  | "APAC"
-  | "OC";
-export type DatabaseQueryResultItemMetaTimings = DatabaseImportResponseResultMetaTimings;
-export interface DatabaseQueryResultItemMeta {
-  /** Denotes if the database has been altered in some way, like deleting rows. */
-  changedDb?: boolean | null | undefined;
-  /** Rough indication of how many rows were modified by the query, as provided by SQLite's `sqlite3_total_changes()`. */
-  changes?: number | null | undefined;
-  /** The duration of the SQL query execution inside the database. Does not include any network communication. */
-  duration?: number | null | undefined;
-  /** The row ID of the last inserted row in a table with an `INTEGER PRIMARY KEY` as provided by SQLite. Tables created with `WITHOUT ROWID` do not populate this. */
-  lastRowId?: number | null | undefined;
-  /** Number of rows read during the SQL query execution, including indices (not all rows are necessarily returned). */
-  rowsRead?: number | null | undefined;
-  /** Number of rows written during the SQL query execution, including indices. */
-  rowsWritten?: number | null | undefined;
-  /** The three letters airport code of the colo that handled the query. */
-  servedByColo?: string | null | undefined;
-  /** Denotes if the query has been handled by the database primary instance. */
-  servedByPrimary?: boolean | null | undefined;
-  /** Region location hint of the database instance that handled the query. */
-  servedByRegion?: DatabaseQueryResultItemMetaServedByRegion | null | undefined;
-  /** Size of the database after the query committed, in bytes. */
-  sizeAfter?: number | null | undefined;
-  /** Various durations for the query. */
-  timings?: DatabaseImportResponseResultMetaTimings | null | undefined;
-}
-export type DatabaseQueryResultItemResultsList = Array<unknown>;
-export interface DatabaseQueryResultItem {
-  meta?: DatabaseQueryResultItemMeta | null | undefined;
-  results?: DatabaseQueryResultItemResultsList | null | undefined;
+export type QueryResultResponseResults = Array<unknown>;
+export interface QueryResultResponse {
+  meta?: QueryMeta | null | undefined;
+  results?: QueryResultResponseResults | null | undefined;
   success?: boolean | null | undefined;
 }
-export type DatabaseQueryResultList = Array<DatabaseQueryResultItem>;
-export interface QueryDatabaseResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: DatabaseQueryResultList;
+export type QueryD1ResponseResult = Array<QueryResultResponse>;
+export interface QueryD1Response {
+  result: QueryD1ResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type DatabaseRawRequestParamsList = Array<unknown>;
-export type DatabaseRawRequestBatchItemParamsList = Array<unknown>;
-export interface DatabaseRawRequestBatchItem {
-  /** Your SQL query. Supports multiple statements, joined by semicolons, which will be executed as a batch. */
-  sql: string;
-  params?: DatabaseRawRequestBatchItemParamsList | undefined;
-}
-export type DatabaseRawRequestBatchList = Array<DatabaseRawRequestBatchItem>;
-export interface RawDatabaseRequest {
-  /** Account identifier tag. */
-  accountId: string;
-  /** D1 database identifier (UUID). */
-  databaseId: string;
-  /** Your SQL query. Supports multiple statements, joined by semicolons, which will be executed as a batch. */
-  sql?: string | undefined;
-  params?: DatabaseRawRequestParamsList | undefined;
-  batch?: DatabaseRawRequestBatchList | undefined;
-}
-export type DatabaseRawResultItemMetaServedByRegion =
-  | "WNAM"
-  | "ENAM"
-  | "WEUR"
-  | "EEUR"
-  | "APAC"
-  | "OC";
-export type DatabaseRawResultItemMetaTimings = DatabaseImportResponseResultMetaTimings;
-export interface DatabaseRawResultItemMeta {
-  /** Denotes if the database has been altered in some way, like deleting rows. */
-  changedDb?: boolean | null | undefined;
-  /** Rough indication of how many rows were modified by the query, as provided by SQLite's `sqlite3_total_changes()`. */
-  changes?: number | null | undefined;
-  /** The duration of the SQL query execution inside the database. Does not include any network communication. */
-  duration?: number | null | undefined;
-  /** The row ID of the last inserted row in a table with an `INTEGER PRIMARY KEY` as provided by SQLite. Tables created with `WITHOUT ROWID` do not populate this. */
-  lastRowId?: number | null | undefined;
-  /** Number of rows read during the SQL query execution, including indices (not all rows are necessarily returned). */
-  rowsRead?: number | null | undefined;
-  /** Number of rows written during the SQL query execution, including indices. */
-  rowsWritten?: number | null | undefined;
-  /** The three letters airport code of the colo that handled the query. */
-  servedByColo?: string | null | undefined;
-  /** Denotes if the query has been handled by the database primary instance. */
-  servedByPrimary?: boolean | null | undefined;
-  /** Region location hint of the database instance that handled the query. */
-  servedByRegion?: DatabaseRawResultItemMetaServedByRegion | null | undefined;
-  /** Size of the database after the query committed, in bytes. */
-  sizeAfter?: number | null | undefined;
-  /** Various durations for the query. */
-  timings?: DatabaseImportResponseResultMetaTimings | null | undefined;
-}
-export type DatabaseRawResultItemResultsColumnsList = Array<string>;
-export type DatabaseRawResultItemResultsRowsList = Array<unknown>;
-export interface DatabaseRawResultItemResults {
-  columns?: DatabaseRawResultItemResultsColumnsList | null | undefined;
-  rows?: DatabaseRawResultItemResultsRowsList | null | undefined;
-}
-export interface DatabaseRawResultItem {
-  meta?: DatabaseRawResultItemMeta | null | undefined;
-  results?: DatabaseRawResultItemResults | null | undefined;
-  success?: boolean | null | undefined;
-}
-export type DatabaseRawResultList = Array<DatabaseRawResultItem>;
-export interface RawDatabaseResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: DatabaseRawResultList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export interface RestoreDatabaseTimeTravelRequest {
+export interface RestoreTimeTravelRequest {
   /** Account identifier tag. */
   accountId: string;
   /** D1 database identifier (UUID). */
@@ -624,8 +586,7 @@ export interface RestoreDatabaseTimeTravelRequest {
   /** An ISO 8601 timestamp to restore the database to. Required if `bookmark` is not provided. */
   timestamp?: string | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface RestoreDatabaseTimeTravelResponse {
+export interface RestoreTimeTravelResponse {
   /** The new bookmark representing the state of the database after the restore operation. */
   bookmark?: string | null | undefined;
   /** A message describing the result of the restore operation. */
@@ -633,7 +594,7 @@ export interface RestoreDatabaseTimeTravelResponse {
   /** The bookmark representing the state of the database before the restore operation. Can be used to undo the restore if needed. */
   previousBookmark?: string | null | undefined;
 }
-export interface UndeleteDatabaseRequest {
+export interface UndeleteD1Request {
   /** Account identifier tag. */
   accountId: string;
   /** D1 database identifier (UUID). */
@@ -641,214 +602,240 @@ export interface UndeleteDatabaseRequest {
   /** Restore the database with this name instead of the name it had when it was deleted. Required if another database in the account already uses that name. */
   newName?: string | undefined;
 }
-export type UndeleteDatabaseResponseJurisdiction = "eu" | "fedramp" | "us";
-export type UndeleteDatabaseResponseReadReplicationMode = "auto" | "disabled";
-export interface UndeleteDatabaseResponseReadReplication {
-  /** The read replication mode for the database. Mode 'auto' denotes that D1 creates replicas and automatically places them around the world. Mode 'disabled' denotes that no database replicas are used. */
-  mode: UndeleteDatabaseResponseReadReplicationMode;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface UndeleteDatabaseResponse {
+export interface UndeleteD1Response {
   /** Specifies the timestamp the resource was created as an ISO8601 string. */
   createdAt?: string | null | undefined;
   /** The D1 database's size, in bytes. */
   fileSize?: number | null | undefined;
   /** Specify the location to restrict the D1 database to run and store data. If this option is present, the location hint is ignored. */
-  jurisdiction?: UndeleteDatabaseResponseJurisdiction | null | undefined;
+  jurisdiction?: JurisdictionNullable | null | undefined;
   /** D1 database name. */
   name?: string | null | undefined;
   /** The number of tables in the D1 database. This count is no longer accurate and should not be relied upon. */
   numTables?: number | null | undefined;
   /** Configuration for D1 read replication. */
-  readReplication?: UndeleteDatabaseResponseReadReplication | null | undefined;
+  readReplication?: ReadReplicationDetailsForResponse | null | undefined;
   /** D1 database identifier (UUID). */
   uuid?: string | null | undefined;
   version?: string | null | undefined;
 }
-export type DatabaseUpdateRequestReadReplicationMode = "auto" | "disabled";
-export interface DatabaseUpdateRequestReadReplication {
-  /** The read replication mode for the database. Use 'auto' to create replicas and allow D1 automatically place them around the world, or 'disabled' to not use any database replicas (it can take a few hours for all replicas to be deleted). */
-  mode: DatabaseUpdateRequestReadReplicationMode | (string & {});
-}
-export interface UpdateDatabaseRequest {
+export interface UpdateD1Request {
   /** Account identifier tag. */
   accountId: string;
   /** D1 database identifier (UUID). */
   databaseId: string;
   /** Configuration for D1 read replication. */
-  readReplication: DatabaseUpdateRequestReadReplication;
+  readReplication: ReadReplicationDetailsForRequest;
 }
-export type DatabaseUpdateResponseJurisdiction = "eu" | "fedramp" | "us";
-export type DatabaseUpdateResponseReadReplicationMode = "auto" | "disabled";
-export interface DatabaseUpdateResponseReadReplication {
-  /** The read replication mode for the database. Mode 'auto' denotes that D1 creates replicas and automatically places them around the world. Mode 'disabled' denotes that no database replicas are used. */
-  mode: DatabaseUpdateResponseReadReplicationMode;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface UpdateDatabaseResponse {
+export interface UpdateD1Response {
   /** Specifies the timestamp the resource was created as an ISO8601 string. */
   createdAt?: string | null | undefined;
   /** The D1 database's size, in bytes. */
   fileSize?: number | null | undefined;
   /** Specify the location to restrict the D1 database to run and store data. If this option is present, the location hint is ignored. */
-  jurisdiction?: DatabaseUpdateResponseJurisdiction | null | undefined;
+  jurisdiction?: JurisdictionNullable | null | undefined;
   /** D1 database name. */
   name?: string | null | undefined;
   /** The number of tables in the D1 database. This count is no longer accurate and should not be relied upon. */
   numTables?: number | null | undefined;
   /** Configuration for D1 read replication. */
-  readReplication?: DatabaseUpdateResponseReadReplication | null | undefined;
+  readReplication?: ReadReplicationDetailsForResponse | null | undefined;
   /** D1 database identifier (UUID). */
   uuid?: string | null | undefined;
   version?: string | null | undefined;
 }
-export type CreateDatabaseError =
+export type CreateD1Error =
   | InvalidObjectIdentifier
   | InvalidProperty
   | DatabaseAlreadyExists
   | CloudflareOpError;
-/** Create a new D1 database in your account. */
-export const createDatabase: API.OperationMethod<
-  CreateDatabaseRequest,
-  CreateDatabaseResponse,
-  CreateDatabaseError,
+/** Create D1 Database Create a new D1 database in your account. */
+export const createD1: API.OperationMethod<
+  CreateD1Request,
+  CreateD1Response,
+  CreateD1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<CreateDatabaseRequest>,
-  output: __S(137, __c17, 1) as any as S.Schema<CreateDatabaseResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<CreateD1Request>,
+  output: __S(137, __c17, 1) as any as S.Schema<CreateD1Response>,
   errors: [InvalidObjectIdentifier, InvalidProperty, DatabaseAlreadyExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateDatabase",
+  span: "CreateD1",
 }));
 
-export type DeleteDatabaseError =
-  | InvalidObjectIdentifier
-  | DatabaseNotFound
-  | UnknownError
-  | CloudflareOpError;
-/** Delete a D1 database. */
-export const deleteDatabase: API.OperationMethod<
-  DeleteDatabaseRequest,
-  DeleteDatabaseResponse,
-  DeleteDatabaseError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<DeleteDatabaseRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<DeleteDatabaseResponse>,
-  errors: [InvalidObjectIdentifier, DatabaseNotFound, UnknownError],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteDatabase",
-}));
-
-export type ExportDatabaseError =
-  | InvalidObjectIdentifier
-  | InvalidRequest
-  | DatabaseNotFound
-  | CloudflareOpError;
-/** Export the SQL contents of a D1 database and return a URL where they can be downloaded. Note: this process may take some time for larger DBs, during which your D1 will be unavailable to serve queries. To avoid blocking your DB unnecessarily, an in-progress export must be continually polled or will automatically cancel. */
-export const exportDatabase: API.OperationMethod<
-  ExportDatabaseRequest,
-  ExportDatabaseResponse,
-  ExportDatabaseError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(9, __c1, 1) as any as S.Schema<ExportDatabaseRequest>,
-  output: __S(11, __c1, 3) as any as S.Schema<ExportDatabaseResponse>,
-  errors: [InvalidObjectIdentifier, InvalidRequest, DatabaseNotFound],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ExportDatabase",
-}));
-
-export type GetBookmarkDatabaseTimeTravelError =
-  | InvalidObjectIdentifier
-  | NoHistoryAvailable
-  | TimestampTooOld
-  | DatabaseNotFound
-  | CloudflareOpError;
-/** Retrieve the current bookmark, or the nearest bookmark at or before a provided timestamp. Bookmarks can be used with the restore endpoint to revert the database to a previous point in time. */
-export const getBookmarkDatabaseTimeTravel: API.OperationMethod<
-  GetBookmarkDatabaseTimeTravelRequest,
-  GetBookmarkDatabaseTimeTravelResponse,
-  GetBookmarkDatabaseTimeTravelError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<GetBookmarkDatabaseTimeTravelRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<GetBookmarkDatabaseTimeTravelResponse>,
-  errors: [InvalidObjectIdentifier, NoHistoryAvailable, TimestampTooOld, DatabaseNotFound],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetBookmarkDatabaseTimeTravel",
-}));
-
-export type GetDatabaseError =
-  | InvalidObjectIdentifier
-  | DatabaseNotFound
-  | UnknownError
-  | CloudflareOpError;
-/** Get details for a specific D1 database. */
-export const getDatabase: API.OperationMethod<
-  GetDatabaseRequest,
-  GetDatabaseResponse,
-  GetDatabaseError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetDatabaseRequest>,
-  output: __S(137, __c17, 1) as any as S.Schema<GetDatabaseResponse>,
-  errors: [InvalidObjectIdentifier, DatabaseNotFound, UnknownError],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetDatabase",
-}));
-
-export type ImportDatabaseError = InvalidObjectIdentifier | CloudflareOpError;
-/** Generate a temporary URL for uploading an SQL file to, then instruct the D1 to import it and poll it for status updates. Imports block the D1 for their duration. */
-export const importDatabase: API.OperationMethod<
-  ImportDatabaseRequest,
-  ImportDatabaseResponse,
-  ImportDatabaseError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<ImportDatabaseRequest>,
-  output: __S(50, __c6, 2) as any as S.Schema<ImportDatabaseResponse>,
-  errors: [InvalidObjectIdentifier],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ImportDatabase",
-}));
-
-export type ListDatabasesError = CloudflareOpError;
-/** List D1 databases in your account. */
-export const listDatabases: API.PaginatedOperationMethod<
-  ListDatabasesRequest,
-  ListDatabasesResponse,
-  ListDatabasesError,
+export type CreateD1RawError = CloudflareOpError;
+/** Raw D1 Database query Execute a SQL query against a D1 database and return result rows as arrays rather than objects. This is a performance-optimized version of the /query endpoint. */
+export const createD1Raw: API.PaginatedOperationMethod<
+  CreateD1RawRequest,
+  CreateD1RawResponse,
+  CreateD1RawError,
   CloudflareOpContext,
-  DatabaseListResultItem
+  RawResultResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(64, __c8, 0) as any as S.Schema<ListDatabasesRequest>,
-    output: __S(67, __c8, 3) as any as S.Schema<ListDatabasesResponse>,
+    input: __S(0, __c0, 0) as any as S.Schema<CreateD1RawRequest>,
+    output: __S(7, __c0, 7) as any as S.Schema<CreateD1RawResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "ListDatabases",
+    span: "CreateD1Raw",
+    pagination: { mode: "single", items: "result" } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type DeleteD1Error =
+  | InvalidObjectIdentifier
+  | DatabaseNotFound
+  | UnknownError
+  | CloudflareOpError;
+/** Delete D1 Database Delete a D1 database. */
+export const deleteD1: API.OperationMethod<
+  DeleteD1Request,
+  DeleteD1Response,
+  DeleteD1Error,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c4, 0) as any as S.Schema<DeleteD1Request>,
+  output: __S(33, __c4, 1) as any as S.Schema<DeleteD1Response>,
+  errors: [InvalidObjectIdentifier, DatabaseNotFound, UnknownError],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteD1",
+}));
+
+export type EditD1Error =
+  | InvalidObjectIdentifier
+  | InternalError
+  | DatabaseNotFound
+  | CloudflareOpError;
+/** Update D1 Database partially Partially update a D1 database's configuration. */
+export const editD1: API.OperationMethod<
+  EditD1Request,
+  EditD1Response,
+  EditD1Error,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(40, __c5, 0) as any as S.Schema<EditD1Request>,
+  output: __S(137, __c17, 1) as any as S.Schema<EditD1Response>,
+  errors: [InvalidObjectIdentifier, InternalError, DatabaseNotFound],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditD1",
+}));
+
+export type ExportD1Error =
+  | InvalidObjectIdentifier
+  | InvalidRequest
+  | DatabaseNotFound
+  | CloudflareOpError;
+/** Export D1 Database as SQL Export the SQL contents of a D1 database and return a URL where they can be downloaded. Note: this process may take some time for larger DBs, during which your D1 will be unavailable to serve queries. To avoid blocking your DB unnecessarily, an in-progress export must be continually polled or will automatically cancel. */
+export const exportD1: API.OperationMethod<
+  ExportD1Request,
+  ExportD1Response,
+  ExportD1Error,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(49, __c6, 1) as any as S.Schema<ExportD1Request>,
+  output: __S(51, __c6, 3) as any as S.Schema<ExportD1Response>,
+  errors: [InvalidObjectIdentifier, InvalidRequest, DatabaseNotFound],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ExportD1",
+}));
+
+export type GetD1Error =
+  | InvalidObjectIdentifier
+  | DatabaseNotFound
+  | UnknownError
+  | CloudflareOpError;
+/** Get D1 Database Get details for a specific D1 database. */
+export const getD1: API.OperationMethod<
+  GetD1Request,
+  GetD1Response,
+  GetD1Error,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(56, __c7, 0) as any as S.Schema<GetD1Request>,
+  output: __S(137, __c17, 1) as any as S.Schema<GetD1Response>,
+  errors: [InvalidObjectIdentifier, DatabaseNotFound, UnknownError],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetD1",
+}));
+
+export type GetTimeTravelBookmarkError =
+  | InvalidObjectIdentifier
+  | NoHistoryAvailable
+  | TimestampTooOld
+  | DatabaseNotFound
+  | CloudflareOpError;
+/** Get D1 database bookmark Retrieve the current bookmark, or the nearest bookmark at or before a provided timestamp. Bookmarks can be used with the restore endpoint to revert the database to a previous point in time. */
+export const getTimeTravelBookmark: API.OperationMethod<
+  GetTimeTravelBookmarkRequest,
+  GetTimeTravelBookmarkResponse,
+  GetTimeTravelBookmarkError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(72, __c9, 0) as any as S.Schema<GetTimeTravelBookmarkRequest>,
+  output: __S(73, __c9, 1) as any as S.Schema<GetTimeTravelBookmarkResponse>,
+  errors: [InvalidObjectIdentifier, NoHistoryAvailable, TimestampTooOld, DatabaseNotFound],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetTimeTravelBookmark",
+}));
+
+export type ImportD1Error = InvalidObjectIdentifier | CloudflareOpError;
+/** Import SQL into your D1 Database Generate a temporary URL for uploading an SQL file to, then instruct the D1 to import it and poll it for status updates. Imports block the D1 for their duration. */
+export const importD1: API.OperationMethod<
+  ImportD1Request,
+  ImportD1Response,
+  ImportD1Error,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(80, __c10, 0) as any as S.Schema<ImportD1Request>,
+  output: __S(82, __c10, 2) as any as S.Schema<ImportD1Response>,
+  errors: [InvalidObjectIdentifier],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ImportD1",
+}));
+
+export type ListD1Error = CloudflareOpError;
+/** List D1 Databases List D1 databases in your account. */
+export const listD1: API.PaginatedOperationMethod<
+  ListD1Request,
+  ListD1Response,
+  ListD1Error,
+  CloudflareOpContext,
+  DatabaseResponse
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(88, __c11, 0) as any as S.Schema<ListD1Request>,
+    output: __S(91, __c11, 3) as any as S.Schema<ListD1Response>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListD1",
     pagination: {
       mode: "page",
       inputToken: "page",
@@ -860,139 +847,193 @@ export const listDatabases: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type PatchDatabaseError =
-  | InvalidObjectIdentifier
-  | InternalError
-  | DatabaseNotFound
-  | CloudflareOpError;
-/** Partially update a D1 database's configuration. */
-export const patchDatabase: API.OperationMethod<
-  PatchDatabaseRequest,
-  PatchDatabaseResponse,
-  PatchDatabaseError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<PatchDatabaseRequest>,
-  output: __S(137, __c17, 1) as any as S.Schema<PatchDatabaseResponse>,
-  errors: [InvalidObjectIdentifier, InternalError, DatabaseNotFound],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchDatabase",
-}));
-
-export type QueryDatabaseError = CloudflareOpError;
-/** Execute a SQL query against a D1 database and return results as objects. */
-export const queryDatabase: API.PaginatedOperationMethod<
-  QueryDatabaseRequest,
-  QueryDatabaseResponse,
-  QueryDatabaseError,
+export type QueryD1Error = CloudflareOpError;
+/** Query D1 Database Execute a SQL query against a D1 database and return results as objects. */
+export const queryD1: API.PaginatedOperationMethod<
+  QueryD1Request,
+  QueryD1Response,
+  QueryD1Error,
   CloudflareOpContext,
-  DatabaseQueryResultItem
+  QueryResultResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(80, __c10, 0) as any as S.Schema<QueryDatabaseRequest>,
-    output: __S(83, __c10, 3) as any as S.Schema<QueryDatabaseResponse>,
+    input: __S(96, __c12, 0) as any as S.Schema<QueryD1Request>,
+    output: __S(99, __c12, 3) as any as S.Schema<QueryD1Response>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "QueryDatabase",
+    span: "QueryD1",
     pagination: { mode: "single", items: "result" } as const,
   }),
   cloudflarePaginate,
 ) as any;
 
-export type RawDatabaseError = CloudflareOpError;
-/** Execute a SQL query against a D1 database and return result rows as arrays rather than objects. This is a performance-optimized version of the /query endpoint. */
-export const rawDatabase: API.PaginatedOperationMethod<
-  RawDatabaseRequest,
-  RawDatabaseResponse,
-  RawDatabaseError,
-  CloudflareOpContext,
-  DatabaseRawResultItem
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(96, __c12, 0) as any as S.Schema<RawDatabaseRequest>,
-    output: __S(100, __c12, 4) as any as S.Schema<RawDatabaseResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "RawDatabase",
-    pagination: { mode: "single", items: "result" } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
-export type RestoreDatabaseTimeTravelError =
+export type RestoreTimeTravelError =
   | InvalidObjectIdentifier
   | NoHistoryAvailable
   | DatabaseNotFound
   | InvalidProperty
   | CloudflareOpError;
-/** Restore a D1 database to a previous point in time either via a bookmark or a timestamp. */
-export const restoreDatabaseTimeTravel: API.OperationMethod<
-  RestoreDatabaseTimeTravelRequest,
-  RestoreDatabaseTimeTravelResponse,
-  RestoreDatabaseTimeTravelError,
+/** Restore D1 Database to a bookmark or point in time Restore a D1 database to a previous point in time either via a bookmark or a timestamp. */
+export const restoreTimeTravel: API.OperationMethod<
+  RestoreTimeTravelRequest,
+  RestoreTimeTravelResponse,
+  RestoreTimeTravelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<RestoreDatabaseTimeTravelRequest>,
-  output: __S(105, __c13, 1) as any as S.Schema<RestoreDatabaseTimeTravelResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<RestoreTimeTravelRequest>,
+  output: __S(105, __c13, 1) as any as S.Schema<RestoreTimeTravelResponse>,
   errors: [InvalidObjectIdentifier, NoHistoryAvailable, DatabaseNotFound, InvalidProperty],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "RestoreDatabaseTimeTravel",
+  span: "RestoreTimeTravel",
 }));
 
-export type UndeleteDatabaseError = CloudflareOpError;
-/** Restore a deleted D1 database. The database is restored with the name it had when it was deleted, unless `new_name` is provided. The restored database counts against the account's limits. Undeleting a database that is not deleted succeeds without changes, unless `new_name` differs from its current name which errors. A database can only be undeleted within 7 days (7 * 24 hours) of its deletion. Once a database is undeleted, Time Travel (point-in-time recovery) cannot restore it to a bookmark or timestamp at or before the undeletion. Only states after the undeletion can be restored. */
-export const undeleteDatabase: API.OperationMethod<
-  UndeleteDatabaseRequest,
-  UndeleteDatabaseResponse,
-  UndeleteDatabaseError,
+export type UndeleteD1Error = CloudflareOpError;
+/** Undelete D1 Database Restore a deleted D1 database. The database is restored with the name it had when it was deleted, unless `new_name` is provided. The restored database counts against the account's limits. Undeleting a database that is not deleted succeeds without changes, unless `new_name` differs from its current name which errors. A database can only be undeleted within 7 days (7 * 24 hours) of its deletion. Once a database is undeleted, Time Travel (point-in-time recovery) cannot restore it to a bookmark or timestamp at or before the undeletion. Only states after the undeletion can be restored. */
+export const undeleteD1: API.OperationMethod<
+  UndeleteD1Request,
+  UndeleteD1Response,
+  UndeleteD1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<UndeleteDatabaseRequest>,
-  output: __S(137, __c17, 1) as any as S.Schema<UndeleteDatabaseResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<UndeleteD1Request>,
+  output: __S(137, __c17, 1) as any as S.Schema<UndeleteD1Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "UndeleteDatabase",
+  span: "UndeleteD1",
 }));
 
-export type UpdateDatabaseError =
+export type UpdateD1Error =
   | InvalidObjectIdentifier
   | InternalError
   | DatabaseNotFound
   | CloudflareOpError;
-/** Update a D1 database's configuration. */
-export const updateDatabase: API.OperationMethod<
-  UpdateDatabaseRequest,
-  UpdateDatabaseResponse,
-  UpdateDatabaseError,
+/** Update D1 Database Update a D1 database's configuration. */
+export const updateD1: API.OperationMethod<
+  UpdateD1Request,
+  UpdateD1Response,
+  UpdateD1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<UpdateDatabaseRequest>,
-  output: __S(137, __c17, 1) as any as S.Schema<UpdateDatabaseResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<UpdateD1Request>,
+  output: __S(137, __c17, 1) as any as S.Schema<UpdateD1Response>,
   errors: [InvalidObjectIdentifier, InternalError, DatabaseNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "UpdateDatabase",
+  span: "UpdateD1",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          databaseId: S.String.pipe(T.Label("database_id")),
+          params: S.optional(__S(24, __c3, 0)),
+          sql: S.optional(S.String),
+          batch: S.optional(__S(26, __c3, 2)),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/d1/database/{database_id}/raw",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateD1RawRequest" });
+    case 1:
+      return S.Union([S.Number, S.String, S.Unknown]);
+    case 2:
+      return S.Array(__S(1, __c0, 1));
+    case 3:
+      return S.Array(__S(2, __c0, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          columns: S.optional(S.NullOr(__S(8, __c1, 0))),
+          rows: S.optional(S.NullOr(__S(3, __c0, 3))),
+        }),
+      ).annotate({ identifier: "RawResultResponseResults" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          meta: S.optional(S.NullOr(__S(17, __c2, 1))),
+          results: S.optional(S.NullOr(__S(4, __c0, 4))),
+          success: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "RawResultResponse" });
+    case 6:
+      return S.Array(__S(5, __c0, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(6, __c0, 6).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateD1RawResponse" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sqlDurationMs: S.optional(S.NullOr(S.Number).pipe(T.Body("sql_duration_ms"))),
+        }),
+      ).annotate({ identifier: "QueryMetaTimings" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          changedDb: S.optional(S.NullOr(S.Boolean).pipe(T.Body("changed_db"))),
+          changes: S.optional(S.NullOr(S.Number)),
+          duration: S.optional(S.NullOr(S.Number)),
+          lastRowId: S.optional(S.NullOr(S.Number).pipe(T.Body("last_row_id"))),
+          rowsRead: S.optional(S.NullOr(S.Number).pipe(T.Body("rows_read"))),
+          rowsWritten: S.optional(S.NullOr(S.Number).pipe(T.Body("rows_written"))),
+          servedByColo: S.optional(S.NullOr(S.String).pipe(T.Body("served_by_colo"))),
+          servedByPrimary: S.optional(S.NullOr(S.Boolean).pipe(T.Body("served_by_primary"))),
+          servedByRegion: S.optional(S.NullOr(S.String).pipe(T.Body("served_by_region"))),
+          sizeAfter: S.optional(S.NullOr(S.Number).pipe(T.Body("size_after"))),
+          timings: S.optional(S.NullOr(__S(16, __c2, 0))),
+        }),
+      ).annotate({ identifier: "QueryMeta" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          params: S.optional(__S(24, __c3, 0)),
+          sql: S.String,
+        }),
+      ).annotate({ identifier: "SingleQuery" });
+    case 2:
+      return S.Array(__S(25, __c3, 1));
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1008,231 +1049,14 @@ function __c0(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteDatabaseRequest" });
+      ).annotate({ identifier: "DeleteD1Request" });
     case 1:
       return S.suspend(() =>
-        S.Unknown.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteDatabaseResponse" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          compatibility: S.optional(S.String),
-          noData: S.optional(S.Boolean.pipe(T.Body("no_data"))),
-          noSchema: S.optional(S.Boolean.pipe(T.Body("no_schema"))),
-          tables: S.optional(__S(16, __c2, 0)),
-        }),
-      ).annotate({ identifier: "DatabaseExportRequestDumpOptions" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          databaseId: S.String.pipe(T.Label("database_id")),
-          outputFormat: S.String.pipe(T.Body("output_format")),
-          currentBookmark: S.optional(S.String.pipe(T.Body("current_bookmark"))),
-          dumpOptions: S.optional(__S(8, __c1, 0).pipe(T.Body("dump_options"))),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/d1/database/{database_id}/export",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ExportDatabaseRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          filename: S.optional(S.NullOr(S.String)),
-          signedUrl: S.optional(S.NullOr(S.String).pipe(T.Body("signed_url"))),
-        }),
-      ).annotate({ identifier: "DatabaseExportResponseResult" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          atBookmark: S.optional(S.NullOr(S.String).pipe(T.Body("at_bookmark"))),
-          error: S.optional(S.NullOr(S.String)),
-          messages: S.optional(S.NullOr(__S(16, __c2, 0))),
-          result: S.optional(S.NullOr(__S(10, __c1, 2))),
-          status: S.optional(S.NullOr(S.String)),
-          success: S.optional(S.NullOr(S.Boolean)),
-          type: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ExportDatabaseResponse" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          databaseId: S.String.pipe(T.Label("database_id")),
-          timestamp: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/d1/database/{database_id}/time_travel/bookmark",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetBookmarkDatabaseTimeTravelRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          bookmark: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetBookmarkDatabaseTimeTravelResponse" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          databaseId: S.String.pipe(T.Label("database_id")),
-          fields: S.optional(__S(40, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/d1/database/{database_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDatabaseRequest" });
+        S.NullOr(S.Unknown).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteD1Response" });
   }
 }
 function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          databaseId: S.String.pipe(T.Label("database_id")),
-          action: S.String,
-          etag: S.optional(S.String),
-          filename: S.optional(S.String),
-          currentBookmark: S.optional(S.String.pipe(T.Body("current_bookmark"))),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/d1/database/{database_id}/import",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ImportDatabaseRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          finalBookmark: S.optional(S.NullOr(S.String).pipe(T.Body("final_bookmark"))),
-          meta: S.optional(S.NullOr(__S(57, __c7, 1))),
-          numQueries: S.optional(S.NullOr(S.Number).pipe(T.Body("num_queries"))),
-        }),
-      ).annotate({ identifier: "DatabaseImportResponseResult" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          atBookmark: S.optional(S.NullOr(S.String).pipe(T.Body("at_bookmark"))),
-          error: S.optional(S.NullOr(S.String)),
-          filename: S.optional(S.NullOr(S.String)),
-          messages: S.optional(S.NullOr(__S(16, __c2, 0))),
-          result: S.optional(S.NullOr(__S(49, __c6, 1))),
-          status: S.optional(S.NullOr(S.String)),
-          success: S.optional(S.NullOr(S.Boolean)),
-          type: S.optional(S.NullOr(S.String)),
-          uploadUrl: S.optional(S.NullOr(S.String).pipe(T.Body("upload_url"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ImportDatabaseResponse" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sqlDurationMs: S.optional(S.NullOr(S.Number).pipe(T.Body("sql_duration_ms"))),
-        }),
-      ).annotate({ identifier: "DatabaseImportResponseResultMetaTimings" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          changedDb: S.optional(S.NullOr(S.Boolean).pipe(T.Body("changed_db"))),
-          changes: S.optional(S.NullOr(S.Number)),
-          duration: S.optional(S.NullOr(S.Number)),
-          lastRowId: S.optional(S.NullOr(S.Number).pipe(T.Body("last_row_id"))),
-          rowsRead: S.optional(S.NullOr(S.Number).pipe(T.Body("rows_read"))),
-          rowsWritten: S.optional(S.NullOr(S.Number).pipe(T.Body("rows_written"))),
-          servedByColo: S.optional(S.NullOr(S.String).pipe(T.Body("served_by_colo"))),
-          servedByPrimary: S.optional(S.NullOr(S.Boolean).pipe(T.Body("served_by_primary"))),
-          servedByRegion: S.optional(S.NullOr(S.String).pipe(T.Body("served_by_region"))),
-          sizeAfter: S.optional(S.NullOr(S.Number).pipe(T.Body("size_after"))),
-          timings: S.optional(S.NullOr(__S(56, __c7, 0))),
-        }),
-      ).annotate({ identifier: "DatabaseImportResponseResultMeta" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          fields: S.optional(__S(40, __c5, 0).pipe(T.Query())),
-          name: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/d1/database", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListDatabasesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          fileSize: S.optional(S.NullOr(S.Number).pipe(T.Body("file_size"))),
-          jurisdiction: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          numTables: S.optional(S.NullOr(S.Number).pipe(T.Body("num_tables"))),
-          recommendationCount: S.optional(S.NullOr(S.Number).pipe(T.Body("recommendation_count"))),
-          uuid: S.optional(S.NullOr(S.String)),
-          version: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "DatabaseListResultItem" });
-    case 2:
-      return S.Array(__S(65, __c8, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(66, __c8, 2).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListDatabasesResponse" });
-  }
-}
-function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1249,7 +1073,109 @@ function __c9(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchDatabaseRequest" });
+      ).annotate({ identifier: "EditD1Request" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          compatibility: S.optional(S.String),
+          noData: S.optional(S.Boolean.pipe(T.Body("no_data"))),
+          noSchema: S.optional(S.Boolean.pipe(T.Body("no_schema"))),
+          tables: S.optional(__S(8, __c1, 0)),
+        }),
+      ).annotate({ identifier: "ExportD1RequestDumpOptions" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          databaseId: S.String.pipe(T.Label("database_id")),
+          currentBookmark: S.optional(S.String.pipe(T.Body("current_bookmark"))),
+          dumpOptions: S.optional(__S(48, __c6, 0).pipe(T.Body("dump_options"))),
+          outputFormat: S.String.pipe(T.Body("output_format")),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/d1/database/{database_id}/export",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ExportD1Request" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          filename: S.optional(S.NullOr(S.String)),
+          signedUrl: S.optional(S.NullOr(S.String).pipe(T.Body("signed_url"))),
+        }),
+      ).annotate({ identifier: "ExportD1ResponseResult" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          atBookmark: S.optional(S.NullOr(S.String).pipe(T.Body("at_bookmark"))),
+          error: S.optional(S.NullOr(S.String)),
+          messages: S.optional(S.NullOr(__S(8, __c1, 0))),
+          result: S.optional(S.NullOr(__S(50, __c6, 2))),
+          status: S.optional(S.NullOr(S.String)),
+          success: S.optional(S.NullOr(S.Boolean)),
+          type: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ExportD1Response" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          databaseId: S.String.pipe(T.Label("database_id")),
+          fields: S.optional(__S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/d1/database/{database_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetD1Request" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          databaseId: S.String.pipe(T.Label("database_id")),
+          timestamp: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/d1/database/{database_id}/time_travel/bookmark",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetTimeTravelBookmarkRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          bookmark: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetTimeTravelBookmarkResponse" });
   }
 }
 function __c10(j: number): any {
@@ -1259,51 +1185,80 @@ function __c10(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           databaseId: S.String.pipe(T.Label("database_id")),
-          sql: S.optional(S.String),
-          params: S.optional(__S(88, __c11, 0)),
-          batch: S.optional(__S(90, __c11, 2)),
+          action: S.optional(S.String),
+          etag: S.optional(S.String),
+          filename: S.optional(S.String),
+          currentBookmark: S.optional(S.String.pipe(T.Body("current_bookmark"))),
         })
           .pipe(
             T.Http({
               method: "POST",
-              uri: "/accounts/{account_id}/d1/database/{database_id}/query",
+              uri: "/accounts/{account_id}/d1/database/{database_id}/import",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "QueryDatabaseRequest" });
+      ).annotate({ identifier: "ImportD1Request" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          meta: S.optional(S.NullOr(__S(57, __c7, 1))),
-          results: S.optional(S.NullOr(__S(88, __c11, 0))),
-          success: S.optional(S.NullOr(S.Boolean)),
+          finalBookmark: S.optional(S.NullOr(S.String).pipe(T.Body("final_bookmark"))),
+          meta: S.optional(S.NullOr(__S(17, __c2, 1))),
+          numQueries: S.optional(S.NullOr(S.Number).pipe(T.Body("num_queries"))),
         }),
-      ).annotate({ identifier: "DatabaseQueryResultItem" });
+      ).annotate({ identifier: "ImportD1ResponseResult" });
     case 2:
-      return S.Array(__S(81, __c10, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(82, __c10, 2).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+          atBookmark: S.optional(S.NullOr(S.String).pipe(T.Body("at_bookmark"))),
+          error: S.optional(S.NullOr(S.String)),
+          filename: S.optional(S.NullOr(S.String)),
+          messages: S.optional(S.NullOr(__S(8, __c1, 0))),
+          result: S.optional(S.NullOr(__S(81, __c10, 1))),
+          status: S.optional(S.NullOr(S.String)),
+          success: S.optional(S.NullOr(S.Boolean)),
+          type: S.optional(S.NullOr(S.String)),
+          uploadUrl: S.optional(S.NullOr(S.String).pipe(T.Body("upload_url"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "QueryDatabaseResponse" });
+      ).annotate({ identifier: "ImportD1Response" });
   }
 }
 function __c11(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          name: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          fields: S.optional(__S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/d1/database", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListD1Request" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sql: S.String,
-          params: S.optional(__S(88, __c11, 0)),
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          fileSize: S.optional(S.NullOr(S.Number).pipe(T.Body("file_size"))),
+          jurisdiction: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          numTables: S.optional(S.NullOr(S.Number).pipe(T.Body("num_tables"))),
+          recommendationCount: S.optional(S.NullOr(S.Number).pipe(T.Body("recommendation_count"))),
+          uuid: S.optional(S.NullOr(S.String)),
+          version: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "DatabaseQueryRequestBatchItem" });
+      ).annotate({ identifier: "DatabaseResponse" });
     case 2:
       return S.Array(__S(89, __c11, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(90, __c11, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListD1Response" });
   }
 }
 function __c12(j: number): any {
@@ -1313,43 +1268,36 @@ function __c12(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           databaseId: S.String.pipe(T.Label("database_id")),
+          params: S.optional(__S(24, __c3, 0)),
           sql: S.optional(S.String),
-          params: S.optional(__S(88, __c11, 0)),
-          batch: S.optional(__S(90, __c11, 2)),
+          batch: S.optional(__S(26, __c3, 2)),
         })
           .pipe(
             T.Http({
               method: "POST",
-              uri: "/accounts/{account_id}/d1/database/{database_id}/raw",
+              uri: "/accounts/{account_id}/d1/database/{database_id}/query",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "RawDatabaseRequest" });
+      ).annotate({ identifier: "QueryD1Request" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          columns: S.optional(S.NullOr(__S(16, __c2, 0))),
-          rows: S.optional(S.NullOr(__S(88, __c11, 0))),
-        }),
-      ).annotate({ identifier: "DatabaseRawResultItemResults" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          meta: S.optional(S.NullOr(__S(57, __c7, 1))),
-          results: S.optional(S.NullOr(__S(97, __c12, 1))),
+          meta: S.optional(S.NullOr(__S(17, __c2, 1))),
+          results: S.optional(S.NullOr(__S(24, __c3, 0))),
           success: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "DatabaseRawResultItem" });
+      ).annotate({ identifier: "QueryResultResponse" });
+    case 2:
+      return S.Array(__S(97, __c12, 1));
     case 3:
-      return S.Array(__S(98, __c12, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          result: __S(99, __c12, 3).pipe(T.EnvelopePayload()),
+          result: __S(98, __c12, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "RawDatabaseResponse" });
+      ).annotate({ identifier: "QueryD1Response" });
   }
 }
 function __c13(j: number): any {
@@ -1370,7 +1318,7 @@ function __c13(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "RestoreDatabaseTimeTravelRequest" });
+      ).annotate({ identifier: "RestoreTimeTravelRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -1378,7 +1326,7 @@ function __c13(j: number): any {
           message: S.optional(S.NullOr(S.String)),
           previousBookmark: S.optional(S.NullOr(S.String).pipe(T.Body("previous_bookmark"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "RestoreDatabaseTimeTravelResponse" });
+      ).annotate({ identifier: "RestoreTimeTravelResponse" });
   }
 }
 function __c14(j: number): any {
@@ -1398,7 +1346,7 @@ function __c14(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UndeleteDatabaseRequest" });
+      ).annotate({ identifier: "UndeleteD1Request" });
   }
 }
 function __c15(j: number): any {
@@ -1418,7 +1366,7 @@ function __c15(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateDatabaseRequest" });
+      ).annotate({ identifier: "UpdateD1Request" });
   }
 }
 function __c16(j: number): any {
@@ -1427,14 +1375,14 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          name: S.String,
           jurisdiction: S.optional(S.String),
+          name: S.String,
           primaryLocationHint: S.optional(S.String.pipe(T.Body("primary_location_hint"))),
           readReplication: S.optional(__S(136, __c17, 0).pipe(T.Body("read_replication"))),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/d1/database", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateDatabaseRequest" });
+      ).annotate({ identifier: "CreateD1Request" });
   }
 }
 function __c17(j: number): any {
@@ -1444,7 +1392,7 @@ function __c17(j: number): any {
         S.Struct({
           mode: S.String,
         }),
-      ).annotate({ identifier: "DatabaseCreateRequestReadReplication" });
+      ).annotate({ identifier: "ReadReplicationDetailsForRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -1459,7 +1407,7 @@ function __c17(j: number): any {
           uuid: S.optional(S.NullOr(S.String)),
           version: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateDatabaseResponse" });
+      ).annotate({ identifier: "CreateD1Response" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

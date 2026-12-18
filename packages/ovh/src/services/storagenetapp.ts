@@ -59,7 +59,7 @@ export interface ConfirmStorageNetappTerminationRequest {
   /** All reasons you can provide for a service termination */
   reason?: ServiceTerminationReasonEnum | (string & {}) | undefined;
   /** The termination token sent by email to the admin contact */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type ConfirmStorageNetappTerminationResponse = string;
 export interface CreateStorageNetappChangeContactRequest {
@@ -358,7 +358,7 @@ export interface StorageMetricsToken {
   /** Token expiration date */
   expiry?: string | undefined;
   /** Generated token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetStorageNetappNetworkRequest {
   /** Service name */
@@ -1895,7 +1895,7 @@ function __c25(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          iamTags: S.optional(__S(201, __c25, 1).pipe(T.Query())),
+          iamTags: S.optional(__S(201, __c25, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/storage/netapp", code: 200 })),
       ).annotate({ identifier: "ListStorageNetappRequest" });
     case 3:

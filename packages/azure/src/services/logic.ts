@@ -597,7 +597,7 @@ export interface X12SecuritySettings {
   /** The security qualifier. */
   securityQualifier: string;
   /** The password value. */
-  passwordValue?: string | Redacted.Redacted<string> | undefined;
+  passwordValue?: Redacted.Redacted<string> | undefined;
 }
 /** The X12 processing settings. */
 export interface X12ProcessingSettings {
@@ -803,9 +803,9 @@ export interface EdifactEnvelopeSettings {
   /** The value indicating whether to enable default group headers. */
   enableDefaultGroupHeaders: boolean;
   /** The recipient reference password value. */
-  recipientReferencePasswordValue?: string | Redacted.Redacted<string> | undefined;
+  recipientReferencePasswordValue?: Redacted.Redacted<string> | undefined;
   /** The recipient reference password qualifier. */
-  recipientReferencePasswordQualifier?: string | Redacted.Redacted<string> | undefined;
+  recipientReferencePasswordQualifier?: Redacted.Redacted<string> | undefined;
   /** The application reference id. */
   applicationReferenceId?: string | undefined;
   /** The processing priority code. */
@@ -851,7 +851,7 @@ export interface EdifactEnvelopeSettings {
   /** The group application sender id. */
   groupApplicationSenderId?: string | undefined;
   /** The group application password. */
-  groupApplicationPassword?: string | Redacted.Redacted<string> | undefined;
+  groupApplicationPassword?: Redacted.Redacted<string> | undefined;
   /** The value indicating whether to overwrite existing transaction set control number. */
   overwriteExistingTransactionSetControlNumber: boolean;
   /** The transaction set control number prefix. */
@@ -946,7 +946,7 @@ export interface EdifactEnvelopeOverride {
   /** The association assigned code. */
   associationAssignedCode?: string | undefined;
   /** The application password. */
-  applicationPassword?: string | Redacted.Redacted<string> | undefined;
+  applicationPassword?: Redacted.Redacted<string> | undefined;
 }
 /** The EDIFACT envelope override settings. */
 export type EdifactProtocolSettingsEnvelopeOverridesList = Array<EdifactEnvelopeOverride>;

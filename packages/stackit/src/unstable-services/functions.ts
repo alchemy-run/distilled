@@ -88,7 +88,7 @@ export interface CreatePullCredentialRequest {
   /** Unique name for the OCI registry pull credential. */
   name?: string | undefined;
   /** The password for the OCI registry pull-credentials. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** The username for the OCI registry pull-credentials. */
   username: string;
 }
@@ -102,7 +102,7 @@ export interface PullCredential {
   /** Unique name for the OCI registry pull credential. */
   name?: string | undefined;
   /** The password for the OCI registry pull-credentials. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** The username for the OCI registry pull-credentials. */
   username: string;
 }
@@ -187,6 +187,8 @@ export interface Revision {
   oci_pull_credential_id?: string | undefined;
   /** OCI reference for the revision. */
   oci_reference: string;
+  /** Pinned OCI reference used for the revision. */
+  pinned_oci_reference?: string | undefined;
   /** Status of this revision. */
   state?: RevisionState | undefined;
   /** Error message related to this revision. */
@@ -303,7 +305,7 @@ export interface UpdatePullCredentialRequest {
   /** Unique name for the OCI registry pull secret. */
   name?: string | undefined;
   /** The password for the OCI registry pull-credentials. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The username for the OCI registry pull-credentials. */
   username?: string | undefined;
 }
@@ -864,6 +866,7 @@ function __c11(j: number): any {
           name: S.optional(S.String),
           oci_pull_credential_id: S.optional(S.String),
           oci_reference: S.String,
+          pinned_oci_reference: S.optional(S.String),
           state: S.optional(S.String),
           state_error: S.optional(S.String),
           updated_at: S.optional(S.String),

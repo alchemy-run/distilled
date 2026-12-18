@@ -35,30 +35,6 @@ const TELEMETRY = {
 
 /** Resource tags. */
 export type AccountsCreateOrUpdateRequestTagsMap = { [key: string]: string | undefined };
-/** The name of the SKU, in standard format (such as S0). */
-export type SkuInputName = "S0" | "S1" | "G2";
-/** The SKU of the Maps Account. */
-export interface SkuInput {
-  /** The name of the SKU, in standard format (such as S0). */
-  name: SkuInputName | (string & {});
-}
-/** The Kind of the Maps Account. */
-export type Kind = "Gen1" | "Gen2";
-/** Type of managed service identity (where both SystemAssigned and UserAssigned types are allowed). */
-export type ManagedServiceIdentityType =
-  | "None"
-  | "SystemAssigned"
-  | "UserAssigned"
-  | "SystemAssigned, UserAssigned";
-/** User assigned identity properties */
-export interface UserAssignedIdentityInput {}
-/** The set of user assigned identities associated with the resource. The userAssignedIdentities dictionary keys will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}. The dictionary values can be empty objects ({}) in requests. */
-export type UserAssignedIdentitiesInput = { [key: string]: UserAssignedIdentityInput | undefined };
-/** Managed service identity (system assigned and/or user assigned identities) */
-export interface AccountsCreateOrUpdateRequestIdentity {
-  type: ManagedServiceIdentityType | (string & {});
-  userAssignedIdentities?: UserAssignedIdentitiesInput | undefined;
-}
 /** Linked resource is reference to a resource deployed in an Azure subscription, add the linked resource `uniqueName` value as an optional parameter for operations on Azure Maps Geospatial REST APIs. */
 export interface LinkedResource {
   /** A provided name which uniquely identifies the linked resource. */
@@ -66,8 +42,8 @@ export interface LinkedResource {
   /** ARM resource id in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/accounts/{storageName}'. */
   id: string;
 }
-/** The array of associated resources to the Map account. Linked resource in the array cannot individually update, you must update all linked resources in the array together. These resources may be used on operations on the Azure Maps REST API. Access is controlled by the Map Account Managed Identity(s) permissions to those resource(s). */
-export type LinkedResources = Array<LinkedResource>;
+/** The array of associated resources to the Maps account. Linked resource in the array cannot individually update, you must update all linked resources in the array together. These resources may be used on operations on the Azure Maps REST API. Access is controlled by the Maps Account Managed Identity(s) permissions to those resource(s). */
+export type MapsAccountPropertiesInputLinkedResourcesList = Array<LinkedResource>;
 /** Required if CorsRule element is present. A list of origin domains that will be allowed via CORS, or "*" to allow all domains */
 export type CorsRuleAllowedOriginsList = Array<string>;
 /** Specifies a CORS rule for the Map Account. */
@@ -82,54 +58,93 @@ export interface CorsRules {
   /** The list of CORS rules. You can include up to five CorsRule elements in the request. */
   corsRules?: CorsRulesCorsRulesList | undefined;
 }
-/** Values are enabled and disabled. */
-export type MapsAccountPropertiesInputEncryptionInfrastructureEncryption = "enabled" | "disabled";
-/** Values can be systemAssignedIdentity or userAssignedIdentity */
-export type CustomerManagedKeyEncryptionKeyEncryptionKeyIdentityIdentityType =
+/** (Optional) Discouraged to include in resource definition. Only needed where it is possible to disable platform (AKA infrastructure) encryption. Azure SQL TDE is an example of this. Values are enabled and disabled. */
+export type InfrastructureEncryption = "enabled" | "disabled";
+/** The type of identity to use. */
+export type KeyEncryptionKeyIdentityType =
   | "systemAssignedIdentity"
   | "userAssignedIdentity"
   | "delegatedResourceIdentity";
 /** All identity configuration for Customer-managed key settings defining which identity should be used to auth to Key Vault. */
-export interface CustomerManagedKeyEncryptionKeyEncryptionKeyIdentity {
-  /** Values can be systemAssignedIdentity or userAssignedIdentity */
-  identityType?:
-    | CustomerManagedKeyEncryptionKeyEncryptionKeyIdentityIdentityType
-    | (string & {})
-    | undefined;
-  /** user assigned identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity and delegatedResourceIdentity. */
+export interface KeyEncryptionKeyIdentity {
+  /** The type of identity to use. Values can be systemAssignedIdentity, userAssignedIdentity, or delegatedResourceIdentity. */
+  identityType?: KeyEncryptionKeyIdentityType | (string & {}) | undefined;
+  /** User assigned identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity. */
   userAssignedIdentityResourceId?: string | undefined;
+  /** application client identity to use for accessing key encryption key Url in a different tenant. Ex: f83c6b1b-4d34-47e4-bb34-9d83df58b540 */
+  federatedClientId?: string | undefined;
   /** delegated identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity and userAssignedIdentity - internal use only. */
   delegatedIdentityClientId?: string | undefined;
 }
-/** All Customer-managed key encryption properties for the resource. */
+/** Customer-managed key encryption properties for the resource. */
 export interface CustomerManagedKeyEncryption {
   /** All identity configuration for Customer-managed key settings defining which identity should be used to auth to Key Vault. */
-  keyEncryptionKeyIdentity?: CustomerManagedKeyEncryptionKeyEncryptionKeyIdentity | undefined;
+  keyEncryptionKeyIdentity?: KeyEncryptionKeyIdentity | undefined;
   /** key encryption key Url, versioned or non-versioned. Ex: https://contosovault.vault.azure.net/keys/contosokek/562a4bb76b524a1493a6afe8e536ee78 or https://contosovault.vault.azure.net/keys/contosokek. */
   keyEncryptionKeyUrl?: string | undefined;
 }
 /** (Optional) Discouraged to include in resource definition. Only needed where it is possible to disable platform (AKA infrastructure) encryption. Azure SQL TDE is an example of this. Values are enabled and disabled. */
-export interface MapsAccountPropertiesInputEncryption {
+export interface Encryption {
   /** Values are enabled and disabled. */
-  infrastructureEncryption?:
-    | MapsAccountPropertiesInputEncryptionInfrastructureEncryption
-    | (string & {})
-    | undefined;
+  infrastructureEncryption?: InfrastructureEncryption | (string & {}) | undefined;
   /** All Customer-managed key encryption properties for the resource. */
   customerManagedKeyEncryption?: CustomerManagedKeyEncryption | undefined;
 }
-/** Additional Map account properties */
+/** Data processing location. */
+export interface LocationsItem {
+  /** The location name. */
+  locationName: string;
+}
+/** List of additional data processing regions for the Maps Account, which may result in requests being processed in another geography. Some features or results may be restricted to specific regions. By default, Maps REST APIs process requests according to the account location or the [geographic scope](https://learn.microsoft.com/azure/azure-maps/geographic-scope). */
+export type MapsAccountPropertiesInputLocationsList = Array<LocationsItem>;
+/** Property to specify whether the Maps Account will accept traffic from public internet. If set to 'disabled' all traffic except private endpoint traffic and that that originates from trusted services will be blocked. */
+export type PublicNetworkAccess = "enabled" | "disabled";
+/** Additional Maps account properties */
 export interface MapsAccountPropertiesInput {
   /** Allows toggle functionality on Azure Policy to disable Azure Maps local authentication support. This will disable Shared Keys and Shared Access Signature Token authentication from any usage. */
   disableLocalAuth?: boolean | undefined;
-  linkedResources?: LinkedResources | undefined;
+  /** The array of associated resources to the Maps account. Linked resource in the array cannot individually update, you must update all linked resources in the array together. These resources may be used on operations on the Azure Maps REST API. Access is controlled by the Maps Account Managed Identity(s) permissions to those resource(s). */
+  linkedResources?: MapsAccountPropertiesInputLinkedResourcesList | undefined;
   /** Specifies CORS rules for the Blob service. You can include up to five CorsRule elements in the request. If no CorsRule elements are included in the request body, all CORS rules will be deleted, and CORS will be disabled for the Blob service. */
   cors?: CorsRules | undefined;
-  /** (Optional) Discouraged to include in resource definition. Only needed where it is possible to disable platform (AKA infrastructure) encryption. Azure SQL TDE is an example of this. Values are enabled and disabled. */
-  encryption?: MapsAccountPropertiesInputEncryption | undefined;
+  /** All encryption configuration for a resource. */
+  encryption?: Encryption | undefined;
+  /** List of additional data processing regions for the Maps Account, which may result in requests being processed in another geography. Some features or results may be restricted to specific regions. By default, Maps REST APIs process requests according to the account location or the [geographic scope](https://learn.microsoft.com/azure/azure-maps/geographic-scope). */
+  locations?: MapsAccountPropertiesInputLocationsList | undefined;
+  /** Property to specify whether the Maps Account will accept traffic from public internet. If set to 'disabled' all traffic except private endpoint traffic and that that originates from trusted services will be blocked. */
+  publicNetworkAccess?: PublicNetworkAccess | (string & {}) | undefined;
+}
+/** The name of the SKU, in standard format (such as G2). */
+export type Name = "G2";
+/** The SKU of the Maps Account. */
+export interface SkuInput {
+  /** The name of the SKU, in standard format (such as G2). */
+  name: Name | (string & {});
+}
+/** The Kind of the Maps Account. */
+export type Kind = "Gen2";
+/** Type of managed service identity (where both SystemAssigned and UserAssigned types are allowed). */
+export type ManagedServiceIdentityType =
+  | "None"
+  | "SystemAssigned"
+  | "UserAssigned"
+  | "SystemAssigned,UserAssigned";
+/** User assigned identity properties */
+export interface UserAssignedIdentityInput {}
+/** The set of user assigned identities associated with the resource. The userAssignedIdentities dictionary keys will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}. The dictionary values can be empty objects ({}) in requests. */
+export type AccountsCreateOrUpdateRequestIdentityUserAssignedIdentitiesMap = {
+  [key: string]: UserAssignedIdentityInput | null | undefined;
+};
+/** Managed service identity (system assigned and/or user assigned identities) */
+export interface AccountsCreateOrUpdateRequestIdentity {
+  type: ManagedServiceIdentityType | (string & {});
+  /** The set of user assigned identities associated with the resource. The userAssignedIdentities dictionary keys will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}. The dictionary values can be empty objects ({}) in requests. */
+  userAssignedIdentities?:
+    | AccountsCreateOrUpdateRequestIdentityUserAssignedIdentitiesMap
+    | undefined;
 }
 export interface AccountsCreateOrUpdateRequest {
-  /** The ID of the target subscription. */
+  /** The ID of the target subscription. The value must be an UUID. */
   subscriptionId: string;
   /** The name of the resource group. The name is case insensitive. */
   resourceGroupName: string;
@@ -139,52 +154,120 @@ export interface AccountsCreateOrUpdateRequest {
   tags?: AccountsCreateOrUpdateRequestTagsMap | undefined;
   /** The geo-location where the resource lives */
   location: string;
+  /** The map account properties. */
+  properties?: MapsAccountPropertiesInput | undefined;
   /** The SKU of this account. */
   sku: SkuInput;
   /** Get or Set Kind property. */
   kind?: Kind | (string & {}) | undefined;
   /** Managed service identity (system assigned and/or user assigned identities) */
   identity?: AccountsCreateOrUpdateRequestIdentity | undefined;
-  /** The map account properties. */
-  properties?: MapsAccountPropertiesInput | undefined;
-}
-/** Resource tags. */
-export type AccountsCreateOrUpdateResponseTagsMap = { [key: string]: string | undefined };
-/** The name of the SKU, in standard format (such as S0). */
-export type SkuName = "S0" | "S1" | "G2";
-/** The SKU of the Maps Account. */
-export interface Sku {
-  /** The name of the SKU, in standard format (such as S0). */
-  name: SkuName;
-  /** Gets the sku tier. This is based on the SKU name. */
-  tier?: string | undefined;
 }
 /** The type of identity that created the resource. */
-export type AccountsCreateOrUpdateResponseSystemDataCreatedByType =
-  | "User"
-  | "Application"
-  | "ManagedIdentity"
-  | "Key";
+export type SystemDataCreatedByType = "User" | "Application" | "ManagedIdentity" | "Key";
 /** The type of identity that last modified the resource. */
-export type AccountsCreateOrUpdateResponseSystemDataLastModifiedByType =
-  | "User"
-  | "Application"
-  | "ManagedIdentity"
-  | "Key";
+export type SystemDataLastModifiedByType = "User" | "Application" | "ManagedIdentity" | "Key";
 /** Metadata pertaining to creation and last modification of the resource. */
-export interface AccountsCreateOrUpdateResponseSystemData {
+export interface SystemData {
   /** The identity that created the resource. */
   createdBy?: string | undefined;
   /** The type of identity that created the resource. */
-  createdByType?: AccountsCreateOrUpdateResponseSystemDataCreatedByType | undefined;
+  createdByType?: SystemDataCreatedByType | undefined;
   /** The timestamp of resource creation (UTC). */
   createdAt?: string | undefined;
   /** The identity that last modified the resource. */
   lastModifiedBy?: string | undefined;
   /** The type of identity that last modified the resource. */
-  lastModifiedByType?: AccountsCreateOrUpdateResponseSystemDataLastModifiedByType | undefined;
+  lastModifiedByType?: SystemDataLastModifiedByType | undefined;
   /** The timestamp of resource last modification (UTC) */
   lastModifiedAt?: string | undefined;
+}
+/** Resource tags. */
+export type AccountsCreateOrUpdateResponseTagsMap = { [key: string]: string | undefined };
+/** The provisioning state of a resource type. */
+export type AzureResourceManagerResourceProvisioningState = "Succeeded" | "Failed" | "Canceled";
+/** The array of associated resources to the Maps account. Linked resource in the array cannot individually update, you must update all linked resources in the array together. These resources may be used on operations on the Azure Maps REST API. Access is controlled by the Maps Account Managed Identity(s) permissions to those resource(s). */
+export type MapsAccountPropertiesLinkedResourcesList = Array<LinkedResource>;
+/** List of additional data processing regions for the Maps Account, which may result in requests being processed in another geography. Some features or results may be restricted to specific regions. By default, Maps REST APIs process requests according to the account location or the [geographic scope](https://learn.microsoft.com/azure/azure-maps/geographic-scope). */
+export type MapsAccountPropertiesLocationsList = Array<LocationsItem>;
+/** The group ids for the private endpoint resource. */
+export type PrivateEndpointConnectionPropertiesGroupIdsList = Array<string>;
+/** The private endpoint resource. */
+export interface PrivateEndpoint {
+  /** The ARM identifier for private endpoint. */
+  id?: string | undefined;
+}
+/** The private endpoint connection status. */
+export type PrivateEndpointServiceConnectionStatus = "Pending" | "Approved" | "Rejected";
+/** A collection of information about the state of the connection between service consumer and provider. */
+export interface PrivateLinkServiceConnectionState {
+  /** Indicates whether the connection has been Approved/Rejected/Removed by the owner of the service. */
+  status?: PrivateEndpointServiceConnectionStatus | (string & {}) | undefined;
+  /** The reason for approval/rejection of the connection. */
+  description?: string | undefined;
+  /** A message indicating if changes on the service provider require any updates on the consumer. */
+  actionsRequired?: string | undefined;
+}
+/** The current provisioning state. */
+export type PrivateEndpointConnectionProvisioningState =
+  | "Succeeded"
+  | "Creating"
+  | "Deleting"
+  | "Failed";
+/** Properties of the private endpoint connection. */
+export interface PrivateEndpointConnectionProperties {
+  /** The group ids for the private endpoint resource. */
+  groupIds?: PrivateEndpointConnectionPropertiesGroupIdsList | undefined;
+  /** The private endpoint resource. */
+  privateEndpoint?: PrivateEndpoint | undefined;
+  /** A collection of information about the state of the connection between service consumer and provider. */
+  privateLinkServiceConnectionState: PrivateLinkServiceConnectionState;
+  /** The provisioning state of the private endpoint connection resource. */
+  provisioningState?: PrivateEndpointConnectionProvisioningState | undefined;
+}
+/** The private endpoint connection resource. */
+export interface MapsAccountPropertiesPrivateEndpointConnectionsItem {
+  /** Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}" */
+  id?: string | undefined;
+  /** The name of the resource */
+  name?: string | undefined;
+  /** The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts" */
+  type?: string | undefined;
+  /** Azure Resource Manager metadata containing createdBy and modifiedBy information. */
+  systemData?: SystemData | undefined;
+  /** Resource properties. */
+  properties?: PrivateEndpointConnectionProperties | undefined;
+}
+/** List of private endpoint connections associated with the Maps Account. */
+export type MapsAccountPropertiesPrivateEndpointConnectionsList =
+  Array<MapsAccountPropertiesPrivateEndpointConnectionsItem>;
+/** Additional Maps account properties */
+export interface MapsAccountProperties {
+  /** A unique identifier for the Maps Account */
+  uniqueId?: string | undefined;
+  /** Allows toggle functionality on Azure Policy to disable Azure Maps local authentication support. This will disable Shared Keys and Shared Access Signature Token authentication from any usage. */
+  disableLocalAuth?: boolean | undefined;
+  /** The provisioning state of the Maps account resource, Account updates can only be performed on terminal states. Terminal states: `Succeeded` and `Failed` */
+  provisioningState?: AzureResourceManagerResourceProvisioningState | undefined;
+  /** The array of associated resources to the Maps account. Linked resource in the array cannot individually update, you must update all linked resources in the array together. These resources may be used on operations on the Azure Maps REST API. Access is controlled by the Maps Account Managed Identity(s) permissions to those resource(s). */
+  linkedResources?: MapsAccountPropertiesLinkedResourcesList | undefined;
+  /** Specifies CORS rules for the Blob service. You can include up to five CorsRule elements in the request. If no CorsRule elements are included in the request body, all CORS rules will be deleted, and CORS will be disabled for the Blob service. */
+  cors?: CorsRules | undefined;
+  /** All encryption configuration for a resource. */
+  encryption?: Encryption | undefined;
+  /** List of additional data processing regions for the Maps Account, which may result in requests being processed in another geography. Some features or results may be restricted to specific regions. By default, Maps REST APIs process requests according to the account location or the [geographic scope](https://learn.microsoft.com/azure/azure-maps/geographic-scope). */
+  locations?: MapsAccountPropertiesLocationsList | undefined;
+  /** List of private endpoint connections associated with the Maps Account. */
+  privateEndpointConnections?: MapsAccountPropertiesPrivateEndpointConnectionsList | undefined;
+  /** Property to specify whether the Maps Account will accept traffic from public internet. If set to 'disabled' all traffic except private endpoint traffic and that that originates from trusted services will be blocked. */
+  publicNetworkAccess?: PublicNetworkAccess | undefined;
+}
+/** The SKU of the Maps Account. */
+export interface Sku {
+  /** The name of the SKU, in standard format (such as G2). */
+  name: Name;
+  /** Gets the sku tier. This is based on the SKU name. */
+  tier?: string | undefined;
 }
 /** User assigned identity properties */
 export interface UserAssignedIdentity {
@@ -194,7 +277,9 @@ export interface UserAssignedIdentity {
   clientId?: string | undefined;
 }
 /** The set of user assigned identities associated with the resource. The userAssignedIdentities dictionary keys will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}. The dictionary values can be empty objects ({}) in requests. */
-export type UserAssignedIdentities = { [key: string]: UserAssignedIdentity | undefined };
+export type AccountsCreateOrUpdateResponseIdentityUserAssignedIdentitiesMap = {
+  [key: string]: UserAssignedIdentity | null | undefined;
+};
 /** Managed service identity (system assigned and/or user assigned identities) */
 export interface AccountsCreateOrUpdateResponseIdentity {
   /** The service principal ID of the system assigned identity. This property will only be provided for a system assigned identity. */
@@ -202,150 +287,114 @@ export interface AccountsCreateOrUpdateResponseIdentity {
   /** The tenant ID of the system assigned identity. This property will only be provided for a system assigned identity. */
   tenantId?: string | undefined;
   type: ManagedServiceIdentityType;
-  userAssignedIdentities?: UserAssignedIdentities | undefined;
-}
-/** Values are enabled and disabled. */
-export type MapsAccountPropertiesEncryptionInfrastructureEncryption = "enabled" | "disabled";
-/** (Optional) Discouraged to include in resource definition. Only needed where it is possible to disable platform (AKA infrastructure) encryption. Azure SQL TDE is an example of this. Values are enabled and disabled. */
-export interface MapsAccountPropertiesEncryption {
-  /** Values are enabled and disabled. */
-  infrastructureEncryption?: MapsAccountPropertiesEncryptionInfrastructureEncryption | undefined;
-  /** All Customer-managed key encryption properties for the resource. */
-  customerManagedKeyEncryption?: CustomerManagedKeyEncryption | undefined;
-}
-/** Additional Map account properties */
-export interface MapsAccountProperties {
-  /** A unique identifier for the maps account */
-  uniqueId?: string | undefined;
-  /** Allows toggle functionality on Azure Policy to disable Azure Maps local authentication support. This will disable Shared Keys and Shared Access Signature Token authentication from any usage. */
-  disableLocalAuth?: boolean | undefined;
-  /** The provisioning state of the Map account resource, Account updates can only be performed on terminal states. Terminal states: `Succeeded` and `Failed` */
-  provisioningState?: string | undefined;
-  linkedResources?: LinkedResources | undefined;
-  /** Specifies CORS rules for the Blob service. You can include up to five CorsRule elements in the request. If no CorsRule elements are included in the request body, all CORS rules will be deleted, and CORS will be disabled for the Blob service. */
-  cors?: CorsRules | undefined;
-  /** (Optional) Discouraged to include in resource definition. Only needed where it is possible to disable platform (AKA infrastructure) encryption. Azure SQL TDE is an example of this. Values are enabled and disabled. */
-  encryption?: MapsAccountPropertiesEncryption | undefined;
+  /** The set of user assigned identities associated with the resource. The userAssignedIdentities dictionary keys will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}. The dictionary values can be empty objects ({}) in requests. */
+  userAssignedIdentities?:
+    | AccountsCreateOrUpdateResponseIdentityUserAssignedIdentitiesMap
+    | undefined;
 }
 export interface AccountsCreateOrUpdateResponse {
-  /** Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName} */
+  /** Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}" */
   id?: string | undefined;
   /** The name of the resource */
   name?: string | undefined;
   /** The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts" */
   type?: string | undefined;
+  /** Azure Resource Manager metadata containing createdBy and modifiedBy information. */
+  systemData?: SystemData | undefined;
   /** Resource tags. */
   tags?: AccountsCreateOrUpdateResponseTagsMap | undefined;
   /** The geo-location where the resource lives */
   location: string;
+  /** The map account properties. */
+  properties?: MapsAccountProperties | undefined;
   /** The SKU of this account. */
   sku: Sku;
   /** Get or Set Kind property. */
   kind?: Kind | undefined;
-  /** Metadata pertaining to creation and last modification of the resource. */
-  systemData?: AccountsCreateOrUpdateResponseSystemData | undefined;
   /** Managed service identity (system assigned and/or user assigned identities) */
   identity?: AccountsCreateOrUpdateResponseIdentity | undefined;
-  /** The map account properties. */
-  properties?: MapsAccountProperties | undefined;
+  /** A link to the status monitor */
+  azureAsyncOperation?: string | undefined;
+  /** The Location header contains the URL where the status of the long running operation can be checked. */
+  locationHeader?: string | undefined;
+  /** The Retry-After header can indicate how long the client should wait before polling the operation status. */
+  retryAfter?: number | undefined;
 }
-/** Resource tags. */
-export type CreatorsCreateOrUpdateRequestTagsMap = { [key: string]: string | undefined };
-/** Creator resource properties */
-export interface CreatorPropertiesInput {
-  /** The storage units to be allocated. Integer values from 1 to 100, inclusive. */
-  storageUnits: number;
+/** The private endpoint resource. */
+export type PrivateEndpointInput = UserAssignedIdentityInput;
+/** Properties of the private endpoint connection. */
+export interface PrivateEndpointConnectionPropertiesInput {
+  /** The private endpoint resource. */
+  privateEndpoint?: UserAssignedIdentityInput | undefined;
+  /** A collection of information about the state of the connection between service consumer and provider. */
+  privateLinkServiceConnectionState: PrivateLinkServiceConnectionState;
 }
-export interface CreatorsCreateOrUpdateRequest {
-  /** The ID of the target subscription. */
+export interface CreatePrivateEndpointConnectionRequest {
+  /** The ID of the target subscription. The value must be an UUID. */
   subscriptionId: string;
   /** The name of the resource group. The name is case insensitive. */
   resourceGroupName: string;
   /** The name of the Maps Account. */
   accountName: string;
-  /** The name of the Maps Creator instance. */
-  creatorName: string;
-  /** Resource tags. */
-  tags?: CreatorsCreateOrUpdateRequestTagsMap | undefined;
-  /** The geo-location where the resource lives */
-  location: string;
-  /** The Creator resource properties. */
-  properties: CreatorPropertiesInput;
+  /** The name of the private endpoint connection associated with the Azure resource. */
+  privateEndpointConnectionName: string;
+  /** Resource properties. */
+  properties?: PrivateEndpointConnectionPropertiesInput | undefined;
 }
-/** Resource tags. */
-export type CreatorsCreateOrUpdateResponseTagsMap = { [key: string]: string | undefined };
-/** Creator resource properties */
-export interface CreatorProperties {
-  /** The state of the resource provisioning, terminal states: Succeeded, Failed, Canceled */
-  provisioningState?: string | undefined;
-  /** The storage units to be allocated. Integer values from 1 to 100, inclusive. */
-  storageUnits: number;
-}
-/** The type of identity that created the resource. */
-export type CreatorsCreateOrUpdateResponseSystemDataCreatedByType =
-  | "User"
-  | "Application"
-  | "ManagedIdentity"
-  | "Key";
-/** The type of identity that last modified the resource. */
-export type CreatorsCreateOrUpdateResponseSystemDataLastModifiedByType =
-  | "User"
-  | "Application"
-  | "ManagedIdentity"
-  | "Key";
-/** Metadata pertaining to creation and last modification of the resource. */
-export interface CreatorsCreateOrUpdateResponseSystemData {
-  /** The identity that created the resource. */
-  createdBy?: string | undefined;
-  /** The type of identity that created the resource. */
-  createdByType?: CreatorsCreateOrUpdateResponseSystemDataCreatedByType | undefined;
-  /** The timestamp of resource creation (UTC). */
-  createdAt?: string | undefined;
-  /** The identity that last modified the resource. */
-  lastModifiedBy?: string | undefined;
-  /** The type of identity that last modified the resource. */
-  lastModifiedByType?: CreatorsCreateOrUpdateResponseSystemDataLastModifiedByType | undefined;
-  /** The timestamp of resource last modification (UTC) */
-  lastModifiedAt?: string | undefined;
-}
-export interface CreatorsCreateOrUpdateResponse {
-  /** Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName} */
+export interface CreatePrivateEndpointConnectionResponse {
+  /** Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}" */
   id?: string | undefined;
   /** The name of the resource */
   name?: string | undefined;
   /** The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts" */
   type?: string | undefined;
-  /** Resource tags. */
-  tags?: CreatorsCreateOrUpdateResponseTagsMap | undefined;
-  /** The geo-location where the resource lives */
-  location: string;
-  /** The Creator resource properties. */
-  properties: CreatorProperties;
-  /** Metadata pertaining to creation and last modification of the resource. */
-  systemData?: CreatorsCreateOrUpdateResponseSystemData | undefined;
+  /** Azure Resource Manager metadata containing createdBy and modifiedBy information. */
+  systemData?: SystemData | undefined;
+  /** Resource properties. */
+  properties?: PrivateEndpointConnectionProperties | undefined;
+  /** A link to the status monitor */
+  azureAsyncOperation?: string | undefined;
+  /** The Location header contains the URL where the status of the long running operation can be checked. */
+  location?: string | undefined;
+  /** The Retry-After header can indicate how long the client should wait before polling the operation status. */
+  retryAfter?: number | undefined;
 }
 export interface DeleteAccountRequest {
-  /** The ID of the target subscription. */
+  /** The ID of the target subscription. The value must be an UUID. */
   subscriptionId: string;
   /** The name of the resource group. The name is case insensitive. */
   resourceGroupName: string;
   /** The name of the Maps Account. */
   accountName: string;
 }
-export interface DeleteAccountResponse {}
-export interface DeleteCreatorRequest {
-  /** The ID of the target subscription. */
+export interface DeleteAccountResponse {
+  /** A link to the status monitor */
+  azureAsyncOperation?: string | undefined;
+  /** The Location header contains the URL where the status of the long running operation can be checked. */
+  location?: string | undefined;
+  /** The Retry-After header can indicate how long the client should wait before polling the operation status. */
+  retryAfter?: number | undefined;
+}
+export interface DeletePrivateEndpointConnectionRequest {
+  /** The ID of the target subscription. The value must be an UUID. */
   subscriptionId: string;
   /** The name of the resource group. The name is case insensitive. */
   resourceGroupName: string;
   /** The name of the Maps Account. */
   accountName: string;
-  /** The name of the Maps Creator instance. */
-  creatorName: string;
+  /** The name of the private endpoint connection associated with the Azure resource. */
+  privateEndpointConnectionName: string;
 }
-export interface DeleteCreatorResponse {}
+export interface DeletePrivateEndpointConnectionResponse {
+  /** A link to the status monitor */
+  azureAsyncOperation?: string | undefined;
+  /** The Location header contains the URL where the status of the long running operation can be checked. */
+  location?: string | undefined;
+  /** The Retry-After header can indicate how long the client should wait before polling the operation status. */
+  retryAfter?: number | undefined;
+}
 export interface GetAccountRequest {
-  /** The ID of the target subscription. */
+  /** The ID of the target subscription. The value must be an UUID. */
   subscriptionId: string;
   /** The name of the resource group. The name is case insensitive. */
   resourceGroupName: string;
@@ -354,114 +403,178 @@ export interface GetAccountRequest {
 }
 /** Resource tags. */
 export type GetAccountResponseTagsMap = { [key: string]: string | undefined };
-/** The type of identity that created the resource. */
-export type GetAccountResponseSystemDataCreatedByType =
-  | "User"
-  | "Application"
-  | "ManagedIdentity"
-  | "Key";
-/** The type of identity that last modified the resource. */
-export type GetAccountResponseSystemDataLastModifiedByType =
-  | "User"
-  | "Application"
-  | "ManagedIdentity"
-  | "Key";
-/** Metadata pertaining to creation and last modification of the resource. */
-export interface GetAccountResponseSystemData {
-  /** The identity that created the resource. */
-  createdBy?: string | undefined;
-  /** The type of identity that created the resource. */
-  createdByType?: GetAccountResponseSystemDataCreatedByType | undefined;
-  /** The timestamp of resource creation (UTC). */
-  createdAt?: string | undefined;
-  /** The identity that last modified the resource. */
-  lastModifiedBy?: string | undefined;
-  /** The type of identity that last modified the resource. */
-  lastModifiedByType?: GetAccountResponseSystemDataLastModifiedByType | undefined;
-  /** The timestamp of resource last modification (UTC) */
-  lastModifiedAt?: string | undefined;
-}
+/** The set of user assigned identities associated with the resource. The userAssignedIdentities dictionary keys will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}. The dictionary values can be empty objects ({}) in requests. */
+export type GetAccountResponseIdentityUserAssignedIdentitiesMap = {
+  [key: string]: UserAssignedIdentity | null | undefined;
+};
 /** Managed service identity (system assigned and/or user assigned identities) */
-export type GetAccountResponseIdentity = AccountsCreateOrUpdateResponseIdentity;
+export interface GetAccountResponseIdentity {
+  /** The service principal ID of the system assigned identity. This property will only be provided for a system assigned identity. */
+  principalId?: string | undefined;
+  /** The tenant ID of the system assigned identity. This property will only be provided for a system assigned identity. */
+  tenantId?: string | undefined;
+  type: ManagedServiceIdentityType;
+  /** The set of user assigned identities associated with the resource. The userAssignedIdentities dictionary keys will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}. The dictionary values can be empty objects ({}) in requests. */
+  userAssignedIdentities?: GetAccountResponseIdentityUserAssignedIdentitiesMap | undefined;
+}
 export interface GetAccountResponse {
-  /** Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName} */
+  /** Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}" */
   id?: string | undefined;
   /** The name of the resource */
   name?: string | undefined;
   /** The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts" */
   type?: string | undefined;
+  /** Azure Resource Manager metadata containing createdBy and modifiedBy information. */
+  systemData?: SystemData | undefined;
   /** Resource tags. */
   tags?: GetAccountResponseTagsMap | undefined;
   /** The geo-location where the resource lives */
   location: string;
+  /** The map account properties. */
+  properties?: MapsAccountProperties | undefined;
   /** The SKU of this account. */
   sku: Sku;
   /** Get or Set Kind property. */
   kind?: Kind | undefined;
-  /** Metadata pertaining to creation and last modification of the resource. */
-  systemData?: GetAccountResponseSystemData | undefined;
   /** Managed service identity (system assigned and/or user assigned identities) */
-  identity?: AccountsCreateOrUpdateResponseIdentity | undefined;
-  /** The map account properties. */
-  properties?: MapsAccountProperties | undefined;
+  identity?: GetAccountResponseIdentity | undefined;
 }
-export interface GetCreatorRequest {
-  /** The ID of the target subscription. */
+export interface GetOperationStatusRequest {
+  /** The ID of the target subscription. The value must be an UUID. */
+  subscriptionId: string;
+  /** The name of the Azure region. */
+  location: string;
+  /** The ID of an ongoing async operation. */
+  operationId: string;
+}
+/** The operations list. */
+export type OperationStatusResultOperationsList = Array<OperationStatusResult>;
+/** The error details. */
+export type ErrorDetailDetailsList = Array<ErrorDetail>;
+/** The resource management error additional info. */
+export interface ErrorAdditionalInfo {
+  /** The additional info type. */
+  type?: string | undefined;
+  /** The additional info. */
+  info?: unknown | undefined;
+}
+/** The error additional info. */
+export type ErrorDetailAdditionalInfoList = Array<ErrorAdditionalInfo>;
+/** The error detail. */
+export interface ErrorDetail {
+  /** The error code. */
+  code?: string | undefined;
+  /** The error message. */
+  message?: string | undefined;
+  /** The error target. */
+  target?: string | undefined;
+  /** The error details. */
+  details?: ErrorDetailDetailsList | undefined;
+  /** The error additional info. */
+  additionalInfo?: ErrorDetailAdditionalInfoList | undefined;
+}
+/** The current status of an async operation. */
+export interface OperationStatusResult {
+  /** Fully qualified ID for the async operation. */
+  id?: string | undefined;
+  /** Fully qualified ID of the resource against which the original async operation was started. */
+  resourceId?: string | undefined;
+  /** Name of the async operation. */
+  name?: string | undefined;
+  /** Operation status. */
+  status: string;
+  /** Percent of the operation that is complete. */
+  percentComplete?: number | undefined;
+  /** The start time of the operation. */
+  startTime?: string | undefined;
+  /** The end time of the operation. */
+  endTime?: string | undefined;
+  /** The operations list. */
+  operations?: OperationStatusResultOperationsList | undefined;
+  /** If present, details of the operation error. */
+  error?: ErrorDetail | undefined;
+}
+/** The operations list. */
+export type GetOperationStatusResponseOperationsList = Array<OperationStatusResult>;
+export interface GetOperationStatusResponse {
+  /** Fully qualified ID for the async operation. */
+  id?: string | undefined;
+  /** Fully qualified ID of the resource against which the original async operation was started. */
+  resourceId?: string | undefined;
+  /** Name of the async operation. */
+  name?: string | undefined;
+  /** Operation status. */
+  status: string;
+  /** Percent of the operation that is complete. */
+  percentComplete?: number | undefined;
+  /** The start time of the operation. */
+  startTime?: string | undefined;
+  /** The end time of the operation. */
+  endTime?: string | undefined;
+  /** The operations list. */
+  operations?: GetOperationStatusResponseOperationsList | undefined;
+  /** If present, details of the operation error. */
+  error?: ErrorDetail | undefined;
+}
+export interface GetPrivateEndpointConnectionRequest {
+  /** The ID of the target subscription. The value must be an UUID. */
   subscriptionId: string;
   /** The name of the resource group. The name is case insensitive. */
   resourceGroupName: string;
   /** The name of the Maps Account. */
   accountName: string;
-  /** The name of the Maps Creator instance. */
-  creatorName: string;
+  /** The name of the private endpoint connection associated with the Azure resource. */
+  privateEndpointConnectionName: string;
 }
-/** Resource tags. */
-export type GetCreatorResponseTagsMap = { [key: string]: string | undefined };
-/** The type of identity that created the resource. */
-export type GetCreatorResponseSystemDataCreatedByType =
-  | "User"
-  | "Application"
-  | "ManagedIdentity"
-  | "Key";
-/** The type of identity that last modified the resource. */
-export type GetCreatorResponseSystemDataLastModifiedByType =
-  | "User"
-  | "Application"
-  | "ManagedIdentity"
-  | "Key";
-/** Metadata pertaining to creation and last modification of the resource. */
-export interface GetCreatorResponseSystemData {
-  /** The identity that created the resource. */
-  createdBy?: string | undefined;
-  /** The type of identity that created the resource. */
-  createdByType?: GetCreatorResponseSystemDataCreatedByType | undefined;
-  /** The timestamp of resource creation (UTC). */
-  createdAt?: string | undefined;
-  /** The identity that last modified the resource. */
-  lastModifiedBy?: string | undefined;
-  /** The type of identity that last modified the resource. */
-  lastModifiedByType?: GetCreatorResponseSystemDataLastModifiedByType | undefined;
-  /** The timestamp of resource last modification (UTC) */
-  lastModifiedAt?: string | undefined;
-}
-export interface GetCreatorResponse {
-  /** Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName} */
+export interface GetPrivateEndpointConnectionResponse {
+  /** Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}" */
   id?: string | undefined;
   /** The name of the resource */
   name?: string | undefined;
   /** The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts" */
   type?: string | undefined;
-  /** Resource tags. */
-  tags?: GetCreatorResponseTagsMap | undefined;
-  /** The geo-location where the resource lives */
-  location: string;
-  /** The Creator resource properties. */
-  properties: CreatorProperties;
-  /** Metadata pertaining to creation and last modification of the resource. */
-  systemData?: GetCreatorResponseSystemData | undefined;
+  /** Azure Resource Manager metadata containing createdBy and modifiedBy information. */
+  systemData?: SystemData | undefined;
+  /** Resource properties. */
+  properties?: PrivateEndpointConnectionProperties | undefined;
+}
+export interface GetPrivateLinkResourceRequest {
+  /** The ID of the target subscription. The value must be an UUID. */
+  subscriptionId: string;
+  /** The name of the resource group. The name is case insensitive. */
+  resourceGroupName: string;
+  /** The name of the Maps Account. */
+  accountName: string;
+  /** The name of the private link resource. */
+  privateLinkResourceName: string;
+}
+/** The private link resource required member names. */
+export type GetPrivateLinkResourceResponsePropertiesRequiredMembersList = Array<string>;
+/** The private link resource private link DNS zone name. */
+export type GetPrivateLinkResourceResponsePropertiesRequiredZoneNamesList = Array<string>;
+/** Properties of a private link resource. */
+export interface GetPrivateLinkResourceResponseProperties {
+  /** The private link resource group id. */
+  groupId?: string | undefined;
+  /** The private link resource required member names. */
+  requiredMembers?: GetPrivateLinkResourceResponsePropertiesRequiredMembersList | undefined;
+  /** The private link resource private link DNS zone name. */
+  requiredZoneNames?: GetPrivateLinkResourceResponsePropertiesRequiredZoneNamesList | undefined;
+}
+export interface GetPrivateLinkResourceResponse {
+  /** Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}" */
+  id?: string | undefined;
+  /** The name of the resource */
+  name?: string | undefined;
+  /** The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts" */
+  type?: string | undefined;
+  /** Azure Resource Manager metadata containing createdBy and modifiedBy information. */
+  systemData?: SystemData | undefined;
+  /** Properties of a private link resource. */
+  properties?: GetPrivateLinkResourceResponseProperties | undefined;
 }
 export interface ListAccountByResourceGroupRequest {
-  /** The ID of the target subscription. */
+  /** The ID of the target subscription. The value must be an UUID. */
   subscriptionId: string;
   /** The name of the resource group. The name is case insensitive. */
   resourceGroupName: string;
@@ -470,71 +583,60 @@ export interface ListAccountByResourceGroupRequest {
 }
 /** Resource tags. */
 export type MapsAccountTagsMap = { [key: string]: string | undefined };
-/** The type of identity that created the resource. */
-export type MapsAccountSystemDataCreatedByType = "User" | "Application" | "ManagedIdentity" | "Key";
-/** The type of identity that last modified the resource. */
-export type MapsAccountSystemDataLastModifiedByType =
-  | "User"
-  | "Application"
-  | "ManagedIdentity"
-  | "Key";
-/** Metadata pertaining to creation and last modification of the resource. */
-export interface MapsAccountSystemData {
-  /** The identity that created the resource. */
-  createdBy?: string | undefined;
-  /** The type of identity that created the resource. */
-  createdByType?: MapsAccountSystemDataCreatedByType | undefined;
-  /** The timestamp of resource creation (UTC). */
-  createdAt?: string | undefined;
-  /** The identity that last modified the resource. */
-  lastModifiedBy?: string | undefined;
-  /** The type of identity that last modified the resource. */
-  lastModifiedByType?: MapsAccountSystemDataLastModifiedByType | undefined;
-  /** The timestamp of resource last modification (UTC) */
-  lastModifiedAt?: string | undefined;
-}
+/** The set of user assigned identities associated with the resource. The userAssignedIdentities dictionary keys will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}. The dictionary values can be empty objects ({}) in requests. */
+export type MapsAccountIdentityUserAssignedIdentitiesMap = {
+  [key: string]: UserAssignedIdentity | null | undefined;
+};
 /** Managed service identity (system assigned and/or user assigned identities) */
-export type MapsAccountIdentity = AccountsCreateOrUpdateResponseIdentity;
+export interface MapsAccountIdentity {
+  /** The service principal ID of the system assigned identity. This property will only be provided for a system assigned identity. */
+  principalId?: string | undefined;
+  /** The tenant ID of the system assigned identity. This property will only be provided for a system assigned identity. */
+  tenantId?: string | undefined;
+  type: ManagedServiceIdentityType;
+  /** The set of user assigned identities associated with the resource. The userAssignedIdentities dictionary keys will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}. The dictionary values can be empty objects ({}) in requests. */
+  userAssignedIdentities?: MapsAccountIdentityUserAssignedIdentitiesMap | undefined;
+}
 /** An Azure resource which represents access to a suite of Maps REST APIs. */
 export interface MapsAccount {
-  /** Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName} */
+  /** Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}" */
   id?: string | undefined;
   /** The name of the resource */
   name?: string | undefined;
   /** The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts" */
   type?: string | undefined;
+  /** Azure Resource Manager metadata containing createdBy and modifiedBy information. */
+  systemData?: SystemData | undefined;
   /** Resource tags. */
   tags?: MapsAccountTagsMap | undefined;
   /** The geo-location where the resource lives */
   location: string;
+  /** The map account properties. */
+  properties?: MapsAccountProperties | undefined;
   /** The SKU of this account. */
   sku: Sku;
   /** Get or Set Kind property. */
   kind?: Kind | undefined;
-  /** Metadata pertaining to creation and last modification of the resource. */
-  systemData?: MapsAccountSystemData | undefined;
   /** Managed service identity (system assigned and/or user assigned identities) */
-  identity?: AccountsCreateOrUpdateResponseIdentity | undefined;
-  /** The map account properties. */
-  properties?: MapsAccountProperties | undefined;
+  identity?: MapsAccountIdentity | undefined;
 }
-/** a Maps Account. */
+/** The MapsAccount items on this page */
 export type MapsAccountsValueList = Array<MapsAccount>;
 /** A list of Maps Accounts. */
 export interface MapsAccounts {
-  /** a Maps Account. */
+  /** The MapsAccount items on this page */
   value: MapsAccountsValueList;
-  /** URL client should use to fetch the next page (per server side paging). It's null for now, added for future use. */
+  /** The link to the next page of items */
   nextLink?: string | undefined;
 }
 export interface ListAccountBySubscriptionRequest {
-  /** The ID of the target subscription. */
+  /** The ID of the target subscription. The value must be an UUID. */
   subscriptionId: string;
   /** The absolute URL of a page returned by a previous call; when set, every other member is ignored. */
   nextLink?: string | undefined;
 }
 export interface ListAccountKeysRequest {
-  /** The ID of the target subscription. */
+  /** The ID of the target subscription. The value must be an UUID. */
   subscriptionId: string;
   /** The name of the resource group. The name is case insensitive. */
   resourceGroupName: string;
@@ -546,26 +648,26 @@ export interface MapsAccountKeys {
   /** The last updated date and time of the primary key. */
   primaryKeyLastUpdated?: string | undefined;
   /** The primary key for accessing the Maps REST APIs. */
-  primaryKey?: string | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** The secondary key for accessing the Maps REST APIs. */
-  secondaryKey?: string | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
   /** The last updated date and time of the secondary key. */
   secondaryKeyLastUpdated?: string | undefined;
 }
-/** The Map account key to use for signing. Picking `primaryKey` or `secondaryKey` will use the Map account Shared Keys, and using `managedIdentity` will use the auto-renewed private key to sign the SAS. */
-export type ListAccountSasRequestSigningKey = "primaryKey" | "secondaryKey" | "managedIdentity";
+/** The Maps account key to use for signing. Picking `primaryKey` or `secondaryKey` will use the Maps account Shared Keys, and using `managedIdentity` will use the auto-renewed private key to sign the SAS. */
+export type SigningKey = "primaryKey" | "secondaryKey" | "managedIdentity";
 /** Optional, allows control of which region locations are permitted access to Azure Maps REST APIs with the SAS token. Example: "eastus", "westus2". Omitting this parameter will allow all region locations to be accessible. */
 export type ListAccountSasRequestRegionsList = Array<string>;
 export interface ListAccountSasRequest {
-  /** The ID of the target subscription. */
+  /** The ID of the target subscription. The value must be an UUID. */
   subscriptionId: string;
   /** The name of the resource group. The name is case insensitive. */
   resourceGroupName: string;
   /** The name of the Maps Account. */
   accountName: string;
-  /** The Map account key to use for signing. Picking `primaryKey` or `secondaryKey` will use the Map account Shared Keys, and using `managedIdentity` will use the auto-renewed private key to sign the SAS. */
-  signingKey: ListAccountSasRequestSigningKey | (string & {});
-  /** The principal Id also known as the object Id of a User Assigned Managed Identity currently assigned to the Map Account. To assign a Managed Identity of the account, use operation Create or Update an assign a User Assigned Identity resource Id. */
+  /** The Maps account key to use for signing. Picking `primaryKey` or `secondaryKey` will use the Maps account Shared Keys, and using `managedIdentity` will use the auto-renewed private key to sign the SAS. */
+  signingKey: SigningKey | (string & {});
+  /** The principal Id also known as the object Id of a User Assigned Managed Identity currently assigned to the Maps Account. To assign a Managed Identity of the account, use operation Create or Update an assign a User Assigned Identity resource Id. */
   principalId: string;
   /** Optional, allows control of which region locations are permitted access to Azure Maps REST APIs with the SAS token. Example: "eastus", "westus2". Omitting this parameter will allow all region locations to be accessible. */
   regions?: ListAccountSasRequestRegionsList | undefined;
@@ -579,10 +681,50 @@ export interface ListAccountSasRequest {
 /** A new Sas token which can be used to access the Maps REST APIs and is controlled by the specified Managed identity permissions on Azure (IAM) Role Based Access Control. */
 export interface MapsAccountSasToken {
   /** The shared access signature access token. */
-  accountSasToken?: string | Redacted.Redacted<string> | undefined;
+  accountSasToken?: Redacted.Redacted<string> | undefined;
 }
-export interface ListCreatorByAccountRequest {
-  /** The ID of the target subscription. */
+export interface ListMapOperationsRequest {
+  /** The absolute URL of a page returned by a previous call; when set, every other member is ignored. */
+  nextLink?: string | undefined;
+}
+/** Localized display information for this particular operation. */
+export interface OperationDisplay {
+  /** The localized friendly form of the resource provider name, e.g. "Microsoft Monitoring Insights" or "Microsoft Compute". */
+  provider?: string | undefined;
+  /** The localized friendly name of the resource type related to this operation. E.g. "Virtual Machines" or "Job Schedule Collections". */
+  resource?: string | undefined;
+  /** The concise, localized friendly name for the operation; suitable for dropdowns. E.g. "Create or Update Virtual Machine", "Restart Virtual Machine". */
+  operation?: string | undefined;
+  /** The short, localized friendly description of the operation; suitable for tool tips and detailed views. */
+  description?: string | undefined;
+}
+/** The intended executor of the operation; as in Resource Based Access Control (RBAC) and audit logs UX. Default value is "user,system" */
+export type OperationOrigin = "user" | "system" | "user,system";
+/** Enum. Indicates the action type. "Internal" refers to actions that are for internal only APIs. */
+export type OperationActionType = "Internal";
+/** Details of a REST API operation, returned from the Resource Provider Operations API */
+export interface Operation {
+  /** The name of the operation, as per Resource-Based Access Control (RBAC). Examples: "Microsoft.Compute/virtualMachines/write", "Microsoft.Compute/virtualMachines/capture/action" */
+  name?: string | undefined;
+  /** Whether the operation applies to data-plane. This is "true" for data-plane operations and "false" for ARM/control-plane operations. */
+  isDataAction?: boolean | undefined;
+  /** Localized display information for this particular operation. */
+  display?: OperationDisplay | undefined;
+  /** The intended executor of the operation; as in Resource Based Access Control (RBAC) and audit logs UX. Default value is "user,system" */
+  origin?: OperationOrigin | undefined;
+  /** Enum. Indicates the action type. "Internal" refers to actions that are for internal only APIs. */
+  actionType?: OperationActionType | undefined;
+}
+/** List of operations supported by the resource provider */
+export type ListMapOperationsResponseValueList = Array<Operation>;
+export interface ListMapOperationsResponse {
+  /** List of operations supported by the resource provider */
+  value: ListMapOperationsResponseValueList;
+  /** URL to get the next set of operation list results (if there are any). */
+  nextLink?: string | undefined;
+}
+export interface ListPrivateEndpointConnectionByAccountRequest {
+  /** The ID of the target subscription. The value must be an UUID. */
   subscriptionId: string;
   /** The name of the resource group. The name is case insensitive. */
   resourceGroupName: string;
@@ -591,307 +733,173 @@ export interface ListCreatorByAccountRequest {
   /** The absolute URL of a page returned by a previous call; when set, every other member is ignored. */
   nextLink?: string | undefined;
 }
-/** Resource tags. */
-export type CreatorTagsMap = { [key: string]: string | undefined };
-/** The type of identity that created the resource. */
-export type CreatorSystemDataCreatedByType = "User" | "Application" | "ManagedIdentity" | "Key";
-/** The type of identity that last modified the resource. */
-export type CreatorSystemDataLastModifiedByType =
-  | "User"
-  | "Application"
-  | "ManagedIdentity"
-  | "Key";
-/** Metadata pertaining to creation and last modification of the resource. */
-export interface CreatorSystemData {
-  /** The identity that created the resource. */
-  createdBy?: string | undefined;
-  /** The type of identity that created the resource. */
-  createdByType?: CreatorSystemDataCreatedByType | undefined;
-  /** The timestamp of resource creation (UTC). */
-  createdAt?: string | undefined;
-  /** The identity that last modified the resource. */
-  lastModifiedBy?: string | undefined;
-  /** The type of identity that last modified the resource. */
-  lastModifiedByType?: CreatorSystemDataLastModifiedByType | undefined;
-  /** The timestamp of resource last modification (UTC) */
-  lastModifiedAt?: string | undefined;
+/** The private endpoint connection resource. */
+export type PrivateEndpointConnectionListValueItem =
+  MapsAccountPropertiesPrivateEndpointConnectionsItem;
+/** The PrivateEndpointConnection items on this page */
+export type PrivateEndpointConnectionListValueList =
+  Array<MapsAccountPropertiesPrivateEndpointConnectionsItem>;
+/** A list of private endpoint connections */
+export interface PrivateEndpointConnectionList {
+  /** The PrivateEndpointConnection items on this page */
+  value: PrivateEndpointConnectionListValueList;
+  /** The link to the next page of items */
+  nextLink?: string | undefined;
 }
-/** An Azure resource which represents Maps Creator product and provides ability to manage private location data. */
-export interface Creator {
-  /** Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName} */
+export interface ListPrivateLinkResourceByAccountRequest {
+  /** The ID of the target subscription. The value must be an UUID. */
+  subscriptionId: string;
+  /** The name of the resource group. The name is case insensitive. */
+  resourceGroupName: string;
+  /** The name of the Maps Account. */
+  accountName: string;
+  /** The absolute URL of a page returned by a previous call; when set, every other member is ignored. */
+  nextLink?: string | undefined;
+}
+/** The private link resource required member names. */
+export type PrivateLinkResourcePropertiesRequiredMembersList = Array<string>;
+/** The private link resource private link DNS zone name. */
+export type PrivateLinkResourcePropertiesRequiredZoneNamesList = Array<string>;
+/** Properties of a private link resource. */
+export interface PrivateLinkResourceProperties {
+  /** The private link resource group id. */
+  groupId?: string | undefined;
+  /** The private link resource required member names. */
+  requiredMembers?: PrivateLinkResourcePropertiesRequiredMembersList | undefined;
+  /** The private link resource private link DNS zone name. */
+  requiredZoneNames?: PrivateLinkResourcePropertiesRequiredZoneNamesList | undefined;
+}
+/** A private link resource. */
+export interface PrivateLinkResource {
+  /** Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}" */
   id?: string | undefined;
   /** The name of the resource */
   name?: string | undefined;
   /** The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts" */
   type?: string | undefined;
-  /** Resource tags. */
-  tags?: CreatorTagsMap | undefined;
-  /** The geo-location where the resource lives */
-  location: string;
-  /** The Creator resource properties. */
-  properties: CreatorProperties;
-  /** Metadata pertaining to creation and last modification of the resource. */
-  systemData?: CreatorSystemData | undefined;
+  /** Azure Resource Manager metadata containing createdBy and modifiedBy information. */
+  systemData?: SystemData | undefined;
+  /** Properties of a private link resource. */
+  properties?: PrivateLinkResourceProperties | undefined;
 }
-/** a Creator account. */
-export type CreatorListValueList = Array<Creator>;
-/** A list of Creator resources. */
-export interface CreatorList {
-  /** a Creator account. */
-  value: CreatorListValueList;
-  /** URL client should use to fetch the next page (per server side paging). It's null for now, added for future use. */
-  nextLink?: string | undefined;
-}
-export interface ListMapOperationsRequest {
-  /** The absolute URL of a page returned by a previous call; when set, every other member is ignored. */
-  nextLink?: string | undefined;
-}
-/** Operation display payload */
-export interface OperationDisplay {
-  /** Resource provider of the operation */
-  provider?: string | undefined;
-  /** Resource of the operation */
-  resource?: string | undefined;
-  /** Localized friendly name for the operation */
-  operation?: string | undefined;
-  /** Localized friendly description for the operation */
-  description?: string | undefined;
-}
-/** Dimension of map account, for example API Category, Api Name, Result Type, and Response Code. */
-export interface Dimension {
-  /** Display name of dimension. */
-  name?: string | undefined;
-  /** Display name of dimension. */
-  displayName?: string | undefined;
-  /** Internal name of the dimension. */
-  internalName?: string | undefined;
-  /** Internal metric name of the dimension. */
-  internalMetricName?: string | undefined;
-  /** Source Mdm Namespace of the dimension. */
-  sourceMdmNamespace?: string | undefined;
-  /** Flag to indicate exporting to Azure Monitor. */
-  toBeExportedToShoebox?: boolean | undefined;
-}
-/** Dimensions of map account. */
-export type MetricSpecificationDimensionsList = Array<Dimension>;
-/** Metric specification of operation. */
-export interface MetricSpecification {
-  /** Name of metric specification. */
-  name?: string | undefined;
-  /** Display name of metric specification. */
-  displayName?: string | undefined;
-  /** Display description of metric specification. */
-  displayDescription?: string | undefined;
-  /** Unit could be Count. */
-  unit?: string | undefined;
-  /** Dimensions of map account. */
-  dimensions?: MetricSpecificationDimensionsList | undefined;
-  /** Aggregation type could be Average. */
-  aggregationType?: string | undefined;
-  /** The property to decide fill gap with zero or not. */
-  fillGapWithZero?: boolean | undefined;
-  /** The category this metric specification belong to, could be Capacity. */
-  category?: string | undefined;
-  /** Account Resource Id. */
-  resourceIdDimensionNameOverride?: string | undefined;
-  /** Source metrics account. */
-  sourceMdmAccount?: string | undefined;
-  /** Internal metric name. */
-  internalMetricName?: string | undefined;
-  /** Lock aggregation type for metrics. */
-  lockAggregationType?: string | undefined;
-  /** Metrics namespace. */
-  sourceMdmNamespace?: string | undefined;
-  /** Allowed aggregation types for metrics. */
-  supportedAggregationTypes?: string | undefined;
-}
-/** Metric specifications of operation. */
-export type ServiceSpecificationMetricSpecificationsList = Array<MetricSpecification>;
-/** One property of operation, include metric specifications. */
-export interface ServiceSpecification {
-  /** Metric specifications of operation. */
-  metricSpecifications?: ServiceSpecificationMetricSpecificationsList | undefined;
-}
-/** Properties of operation, include metric specifications. */
-export interface OperationProperties {
-  /** One property of operation, include metric specifications. */
-  serviceSpecification?: ServiceSpecification | undefined;
-}
-/** Operation detail payload */
-export interface OperationDetail {
-  /** Name of the operation */
-  name?: string | undefined;
-  /** Indicates whether the operation is a data action */
-  isDataAction?: boolean | undefined;
-  /** Display of the operation */
-  display?: OperationDisplay | undefined;
-  /** Origin of the operation */
-  origin?: string | undefined;
-  /** Properties of the operation */
-  properties?: OperationProperties | undefined;
-}
-/** An operation available for Maps. */
-export type MapsOperationsValueList = Array<OperationDetail>;
-/** The set of operations available for Maps. */
-export interface MapsOperations {
-  /** An operation available for Maps. */
-  value: MapsOperationsValueList;
-  /** URL client should use to fetch the next page (per server side paging). It's null for now, added for future use. */
-  nextLink?: string | undefined;
-}
-export interface ListMapSubscriptionOperationsRequest {
-  /** The ID of the target subscription. */
-  subscriptionId: string;
-  /** The absolute URL of a page returned by a previous call; when set, every other member is ignored. */
+/** The PrivateLinkResource items on this page */
+export type PrivateLinkResourceListValueList = Array<PrivateLinkResource>;
+/** A list of private link resources for a Maps Account resource type. */
+export interface PrivateLinkResourceList {
+  /** The PrivateLinkResource items on this page */
+  value: PrivateLinkResourceListValueList;
+  /** The link to the next page of items */
   nextLink?: string | undefined;
 }
 /** Whether the operation refers to the primary or secondary key. */
-export type RegenerateAccountKeysRequestKeyType = "primary" | "secondary";
+export type KeyType = "primary" | "secondary";
 export interface RegenerateAccountKeysRequest {
-  /** The ID of the target subscription. */
+  /** The ID of the target subscription. The value must be an UUID. */
   subscriptionId: string;
   /** The name of the resource group. The name is case insensitive. */
   resourceGroupName: string;
   /** The name of the Maps Account. */
   accountName: string;
   /** Whether the operation refers to the primary or secondary key. */
-  keyType: RegenerateAccountKeysRequestKeyType | (string & {});
+  keyType: KeyType | (string & {});
 }
-/** Gets or sets a list of key value pairs that describe the resource. These tags can be used in viewing and grouping this resource (across resource groups). A maximum of 15 tags can be provided for a resource. Each tag must have a key no greater than 128 characters and value no greater than 256 characters. */
+/** Gets or sets a list of key value pairs that describe the resource. These tags can be used in viewing and grouping this resource across resource groups. */
 export type UpdateAccountRequestTagsMap = { [key: string]: string | undefined };
+/** SKU properties that can be updated on a Maps account. */
+export interface SkuUpdate {
+  /** The name of the SKU, in standard format (such as G2). */
+  name?: Name | (string & {}) | undefined;
+}
+/** The set of user assigned identities associated with the resource. The userAssignedIdentities dictionary keys will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}. The dictionary values can be empty objects ({}) in requests. */
+export type UpdateAccountRequestIdentityUserAssignedIdentitiesMap = {
+  [key: string]: UserAssignedIdentityInput | null | undefined;
+};
 /** Managed service identity (system assigned and/or user assigned identities) */
-export type UpdateAccountRequestIdentity = AccountsCreateOrUpdateRequestIdentity;
+export interface UpdateAccountRequestIdentity {
+  type: ManagedServiceIdentityType | (string & {});
+  /** The set of user assigned identities associated with the resource. The userAssignedIdentities dictionary keys will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}. The dictionary values can be empty objects ({}) in requests. */
+  userAssignedIdentities?: UpdateAccountRequestIdentityUserAssignedIdentitiesMap | undefined;
+}
+/** The array of associated resources to the Maps account. Linked resource in the array cannot individually update, you must update all linked resources in the array together. These resources may be used on operations on the Azure Maps REST API. Access is controlled by the Maps Account Managed Identity(s) permissions to those resource(s). */
+export type MapsAccountUpdatePropertiesInputLinkedResourcesList = Array<LinkedResource>;
+/** List of additional data processing regions for the Maps Account, which may result in requests being processed in another geography. Some features or results may be restricted to specific regions. By default, Maps REST APIs process requests according to the account location or the [geographic scope](https://learn.microsoft.com/azure/azure-maps/geographic-scope). */
+export type MapsAccountUpdatePropertiesInputLocationsList = Array<LocationsItem>;
+/** Maps account properties that can be updated without applying creation defaults. */
+export interface MapsAccountUpdatePropertiesInput {
+  /** Allows toggle functionality on Azure Policy to disable Azure Maps local authentication support. This will disable Shared Keys and Shared Access Signature Token authentication from any usage. */
+  disableLocalAuth?: boolean | undefined;
+  /** The array of associated resources to the Maps account. Linked resource in the array cannot individually update, you must update all linked resources in the array together. These resources may be used on operations on the Azure Maps REST API. Access is controlled by the Maps Account Managed Identity(s) permissions to those resource(s). */
+  linkedResources?: MapsAccountUpdatePropertiesInputLinkedResourcesList | undefined;
+  /** Specifies CORS rules for the Blob service. You can include up to five CorsRule elements in the request. If no CorsRule elements are included in the request body, all CORS rules will be deleted, and CORS will be disabled for the Blob service. */
+  cors?: CorsRules | undefined;
+  /** All encryption configuration for a resource. */
+  encryption?: Encryption | undefined;
+  /** List of additional data processing regions for the Maps Account, which may result in requests being processed in another geography. Some features or results may be restricted to specific regions. By default, Maps REST APIs process requests according to the account location or the [geographic scope](https://learn.microsoft.com/azure/azure-maps/geographic-scope). */
+  locations?: MapsAccountUpdatePropertiesInputLocationsList | undefined;
+  /** Property to specify whether the Maps Account will accept traffic from public internet. If set to 'disabled' all traffic except private endpoint traffic and that that originates from trusted services will be blocked. */
+  publicNetworkAccess?: PublicNetworkAccess | (string & {}) | undefined;
+}
 export interface UpdateAccountRequest {
-  /** The ID of the target subscription. */
+  /** The ID of the target subscription. The value must be an UUID. */
   subscriptionId: string;
   /** The name of the resource group. The name is case insensitive. */
   resourceGroupName: string;
   /** The name of the Maps Account. */
   accountName: string;
-  /** Gets or sets a list of key value pairs that describe the resource. These tags can be used in viewing and grouping this resource (across resource groups). A maximum of 15 tags can be provided for a resource. Each tag must have a key no greater than 128 characters and value no greater than 256 characters. */
+  /** Gets or sets a list of key value pairs that describe the resource. These tags can be used in viewing and grouping this resource across resource groups. */
   tags?: UpdateAccountRequestTagsMap | undefined;
   /** Get or Set Kind property. */
   kind?: Kind | (string & {}) | undefined;
   /** The SKU of this account. */
-  sku?: SkuInput | undefined;
+  sku?: SkuUpdate | undefined;
   /** Managed service identity (system assigned and/or user assigned identities) */
-  identity?: AccountsCreateOrUpdateRequestIdentity | undefined;
+  identity?: UpdateAccountRequestIdentity | undefined;
   /** The map account properties. */
-  properties?: MapsAccountPropertiesInput | undefined;
+  properties?: MapsAccountUpdatePropertiesInput | undefined;
 }
 /** Resource tags. */
 export type UpdateAccountResponseTagsMap = { [key: string]: string | undefined };
-/** The type of identity that created the resource. */
-export type UpdateAccountResponseSystemDataCreatedByType =
-  | "User"
-  | "Application"
-  | "ManagedIdentity"
-  | "Key";
-/** The type of identity that last modified the resource. */
-export type UpdateAccountResponseSystemDataLastModifiedByType =
-  | "User"
-  | "Application"
-  | "ManagedIdentity"
-  | "Key";
-/** Metadata pertaining to creation and last modification of the resource. */
-export interface UpdateAccountResponseSystemData {
-  /** The identity that created the resource. */
-  createdBy?: string | undefined;
-  /** The type of identity that created the resource. */
-  createdByType?: UpdateAccountResponseSystemDataCreatedByType | undefined;
-  /** The timestamp of resource creation (UTC). */
-  createdAt?: string | undefined;
-  /** The identity that last modified the resource. */
-  lastModifiedBy?: string | undefined;
-  /** The type of identity that last modified the resource. */
-  lastModifiedByType?: UpdateAccountResponseSystemDataLastModifiedByType | undefined;
-  /** The timestamp of resource last modification (UTC) */
-  lastModifiedAt?: string | undefined;
-}
+/** The set of user assigned identities associated with the resource. The userAssignedIdentities dictionary keys will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}. The dictionary values can be empty objects ({}) in requests. */
+export type UpdateAccountResponseIdentityUserAssignedIdentitiesMap = {
+  [key: string]: UserAssignedIdentity | null | undefined;
+};
 /** Managed service identity (system assigned and/or user assigned identities) */
-export type UpdateAccountResponseIdentity = AccountsCreateOrUpdateResponseIdentity;
+export interface UpdateAccountResponseIdentity {
+  /** The service principal ID of the system assigned identity. This property will only be provided for a system assigned identity. */
+  principalId?: string | undefined;
+  /** The tenant ID of the system assigned identity. This property will only be provided for a system assigned identity. */
+  tenantId?: string | undefined;
+  type: ManagedServiceIdentityType;
+  /** The set of user assigned identities associated with the resource. The userAssignedIdentities dictionary keys will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}. The dictionary values can be empty objects ({}) in requests. */
+  userAssignedIdentities?: UpdateAccountResponseIdentityUserAssignedIdentitiesMap | undefined;
+}
 export interface UpdateAccountResponse {
-  /** Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName} */
+  /** Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}" */
   id?: string | undefined;
   /** The name of the resource */
   name?: string | undefined;
   /** The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts" */
   type?: string | undefined;
+  /** Azure Resource Manager metadata containing createdBy and modifiedBy information. */
+  systemData?: SystemData | undefined;
   /** Resource tags. */
   tags?: UpdateAccountResponseTagsMap | undefined;
   /** The geo-location where the resource lives */
   location: string;
+  /** The map account properties. */
+  properties?: MapsAccountProperties | undefined;
   /** The SKU of this account. */
   sku: Sku;
   /** Get or Set Kind property. */
   kind?: Kind | undefined;
-  /** Metadata pertaining to creation and last modification of the resource. */
-  systemData?: UpdateAccountResponseSystemData | undefined;
   /** Managed service identity (system assigned and/or user assigned identities) */
-  identity?: AccountsCreateOrUpdateResponseIdentity | undefined;
-  /** The map account properties. */
-  properties?: MapsAccountProperties | undefined;
-}
-/** Gets or sets a list of key value pairs that describe the resource. These tags can be used in viewing and grouping this resource (across resource groups). A maximum of 15 tags can be provided for a resource. Each tag must have a key no greater than 128 characters and value no greater than 256 characters. */
-export type UpdateCreatorRequestTagsMap = { [key: string]: string | undefined };
-export interface UpdateCreatorRequest {
-  /** The ID of the target subscription. */
-  subscriptionId: string;
-  /** The name of the resource group. The name is case insensitive. */
-  resourceGroupName: string;
-  /** The name of the Maps Account. */
-  accountName: string;
-  /** The name of the Maps Creator instance. */
-  creatorName: string;
-  /** Gets or sets a list of key value pairs that describe the resource. These tags can be used in viewing and grouping this resource (across resource groups). A maximum of 15 tags can be provided for a resource. Each tag must have a key no greater than 128 characters and value no greater than 256 characters. */
-  tags?: UpdateCreatorRequestTagsMap | undefined;
-  /** Creator resource properties. */
-  properties?: CreatorPropertiesInput | undefined;
-}
-/** Resource tags. */
-export type UpdateCreatorResponseTagsMap = { [key: string]: string | undefined };
-/** The type of identity that created the resource. */
-export type UpdateCreatorResponseSystemDataCreatedByType =
-  | "User"
-  | "Application"
-  | "ManagedIdentity"
-  | "Key";
-/** The type of identity that last modified the resource. */
-export type UpdateCreatorResponseSystemDataLastModifiedByType =
-  | "User"
-  | "Application"
-  | "ManagedIdentity"
-  | "Key";
-/** Metadata pertaining to creation and last modification of the resource. */
-export interface UpdateCreatorResponseSystemData {
-  /** The identity that created the resource. */
-  createdBy?: string | undefined;
-  /** The type of identity that created the resource. */
-  createdByType?: UpdateCreatorResponseSystemDataCreatedByType | undefined;
-  /** The timestamp of resource creation (UTC). */
-  createdAt?: string | undefined;
-  /** The identity that last modified the resource. */
-  lastModifiedBy?: string | undefined;
-  /** The type of identity that last modified the resource. */
-  lastModifiedByType?: UpdateCreatorResponseSystemDataLastModifiedByType | undefined;
-  /** The timestamp of resource last modification (UTC) */
-  lastModifiedAt?: string | undefined;
-}
-export interface UpdateCreatorResponse {
-  /** Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName} */
-  id?: string | undefined;
-  /** The name of the resource */
-  name?: string | undefined;
-  /** The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts" */
-  type?: string | undefined;
-  /** Resource tags. */
-  tags?: UpdateCreatorResponseTagsMap | undefined;
-  /** The geo-location where the resource lives */
-  location: string;
-  /** The Creator resource properties. */
-  properties: CreatorProperties;
-  /** Metadata pertaining to creation and last modification of the resource. */
-  systemData?: UpdateCreatorResponseSystemData | undefined;
+  identity?: UpdateAccountResponseIdentity | undefined;
+  /** A link to the status monitor */
+  azureAsyncOperation?: string | undefined;
+  /** The Location header contains the URL where the status of the long running operation can be checked. */
+  locationHeader?: string | undefined;
+  /** The Retry-After header can indicate how long the client should wait before polling the operation status. */
+  retryAfter?: number | undefined;
 }
 export type AccountsCreateOrUpdateError = AzureOpError;
 /** Create or update a Maps Account. A Maps Account holds the keys which allow access to the Maps REST APIs. */
@@ -901,8 +909,8 @@ export const AccountsCreateOrUpdate: API.OperationMethod<
   AccountsCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<AccountsCreateOrUpdateRequest>,
-  output: __S(77, __c4, 13) as any as S.Schema<AccountsCreateOrUpdateResponse>,
+  input: __S(1, __c0, 1) as any as S.Schema<AccountsCreateOrUpdateRequest>,
+  output: __S(83, __c5, 3) as any as S.Schema<AccountsCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -911,22 +919,22 @@ export const AccountsCreateOrUpdate: API.OperationMethod<
   span: "AccountsCreateOrUpdate",
 }));
 
-export type CreatorsCreateOrUpdateError = AzureOpError;
-/** Create or update a Maps Creator resource. Creator resource will manage Azure resources required to populate a custom set of mapping data. It requires an account to exist before it can be created. */
-export const CreatorsCreateOrUpdate: API.OperationMethod<
-  CreatorsCreateOrUpdateRequest,
-  CreatorsCreateOrUpdateResponse,
-  CreatorsCreateOrUpdateError,
+export type CreatePrivateEndpointConnectionError = AzureOpError;
+/** Create or update the state of specified private endpoint connection associated with the Maps account. */
+export const CreatePrivateEndpointConnection: API.OperationMethod<
+  CreatePrivateEndpointConnectionRequest,
+  CreatePrivateEndpointConnectionResponse,
+  CreatePrivateEndpointConnectionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<CreatorsCreateOrUpdateRequest>,
-  output: __S(129, __c8, 1) as any as S.Schema<CreatorsCreateOrUpdateResponse>,
+  input: __S(145, __c9, 1) as any as S.Schema<CreatePrivateEndpointConnectionRequest>,
+  output: __S(146, __c9, 2) as any as S.Schema<CreatePrivateEndpointConnectionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreatorsCreateOrUpdate",
+  span: "CreatePrivateEndpointConnection",
 }));
 
 export type DeleteAccountError = AzureOpError;
@@ -937,8 +945,8 @@ export const DeleteAccount: API.OperationMethod<
   DeleteAccountError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<DeleteAccountRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<DeleteAccountResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<DeleteAccountRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<DeleteAccountResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -947,22 +955,22 @@ export const DeleteAccount: API.OperationMethod<
   span: "DeleteAccount",
 }));
 
-export type DeleteCreatorError = AzureOpError;
-/** Delete a Maps Creator resource. */
-export const DeleteCreator: API.OperationMethod<
-  DeleteCreatorRequest,
-  DeleteCreatorResponse,
-  DeleteCreatorError,
+export type DeletePrivateEndpointConnectionError = AzureOpError;
+/** Deletes the specified private endpoint connection associated with the Maps Account. */
+export const DeletePrivateEndpointConnection: API.OperationMethod<
+  DeletePrivateEndpointConnectionRequest,
+  DeletePrivateEndpointConnectionResponse,
+  DeletePrivateEndpointConnectionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<DeleteCreatorRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<DeleteCreatorResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<DeletePrivateEndpointConnectionRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<DeletePrivateEndpointConnectionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteCreator",
+  span: "DeletePrivateEndpointConnection",
 }));
 
 export type GetAccountError = AzureOpError;
@@ -973,8 +981,8 @@ export const GetAccount: API.OperationMethod<
   GetAccountError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<GetAccountRequest>,
-  output: __S(77, __c4, 13) as any as S.Schema<GetAccountResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<GetAccountRequest>,
+  output: __S(352, __c22, 0) as any as S.Schema<GetAccountResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -983,22 +991,58 @@ export const GetAccount: API.OperationMethod<
   span: "GetAccount",
 }));
 
-export type GetCreatorError = AzureOpError;
-/** Get a Maps Creator resource. */
-export const GetCreator: API.OperationMethod<
-  GetCreatorRequest,
-  GetCreatorResponse,
-  GetCreatorError,
+export type GetOperationStatusError = AzureOpError;
+/** Get the status of a long running azure asynchronous operation. */
+export const GetOperationStatus: API.OperationMethod<
+  GetOperationStatusRequest,
+  GetOperationStatusResponse,
+  GetOperationStatusError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<GetCreatorRequest>,
-  output: __S(129, __c8, 1) as any as S.Schema<GetCreatorResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<GetOperationStatusRequest>,
+  output: __S(376, __c23, 8) as any as S.Schema<GetOperationStatusResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetCreator",
+  span: "GetOperationStatus",
+}));
+
+export type GetPrivateEndpointConnectionError = AzureOpError;
+/** Gets the specified private endpoint connection associated with the Maps Account. */
+export const GetPrivateEndpointConnection: API.OperationMethod<
+  GetPrivateEndpointConnectionRequest,
+  GetPrivateEndpointConnectionResponse,
+  GetPrivateEndpointConnectionError,
+  AzureOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(384, __c24, 0) as any as S.Schema<GetPrivateEndpointConnectionRequest>,
+  output: __S(96, __c6, 0) as any as S.Schema<GetPrivateEndpointConnectionResponse>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPrivateEndpointConnection",
+}));
+
+export type GetPrivateLinkResourceError = AzureOpError;
+/** Gets a private link resource by name which can be used for the Maps Account. */
+export const GetPrivateLinkResource: API.OperationMethod<
+  GetPrivateLinkResourceRequest,
+  GetPrivateLinkResourceResponse,
+  GetPrivateLinkResourceError,
+  AzureOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(400, __c25, 0) as any as S.Schema<GetPrivateLinkResourceRequest>,
+  output: __S(417, __c26, 1) as any as S.Schema<GetPrivateLinkResourceResponse>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPrivateLinkResource",
 }));
 
 export type ListAccountByResourceGroupError = AzureOpError;
@@ -1010,8 +1054,8 @@ export const ListAccountByResourceGroup: API.PaginatedOperationMethod<
   AzureOpContext,
   MapsAccount
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<ListAccountByResourceGroupRequest>,
-  output: __S(337, __c21, 1) as any as S.Schema<MapsAccounts>,
+  input: __S(432, __c27, 0) as any as S.Schema<ListAccountByResourceGroupRequest>,
+  output: __S(449, __c28, 1) as any as S.Schema<MapsAccounts>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -1035,8 +1079,8 @@ export const ListAccountBySubscription: API.PaginatedOperationMethod<
   AzureOpContext,
   MapsAccount
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<ListAccountBySubscriptionRequest>,
-  output: __S(337, __c21, 1) as any as S.Schema<MapsAccounts>,
+  input: __S(464, __c29, 0) as any as S.Schema<ListAccountBySubscriptionRequest>,
+  output: __S(449, __c28, 1) as any as S.Schema<MapsAccounts>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -1059,8 +1103,8 @@ export const ListAccountKeys: API.OperationMethod<
   ListAccountKeysError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<ListAccountKeysRequest>,
-  output: __S(384, __c24, 0) as any as S.Schema<MapsAccountKeys>,
+  input: __S(160, __c10, 0) as any as S.Schema<ListAccountKeysRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<MapsAccountKeys>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -1070,15 +1114,15 @@ export const ListAccountKeys: API.OperationMethod<
 }));
 
 export type ListAccountSasError = AzureOpError;
-/** Create and list an account shared access signature token. Use this SAS token for authentication to Azure Maps REST APIs through various Azure Maps SDKs. As prerequisite to create a SAS Token. Prerequisites: 1. Create or have an existing User Assigned Managed Identity in the same Azure region as the account. 2. Create or update an Azure Map account with the same Azure region as the User Assigned Managed Identity is placed. */
+/** Create and list an account shared access signature token. Use this SAS token for authentication to Azure Maps REST APIs through various Azure Maps SDKs. As prerequisite to create a SAS Token. Prerequisites: 1. Create or have an existing User Assigned Managed Identity in the same Azure region as the account. 2. Create or update an Azure Maps account with the same Azure region as the User Assigned Managed Identity is placed. */
 export const ListAccountSas: API.OperationMethod<
   ListAccountSasRequest,
   MapsAccountSasToken,
   ListAccountSasError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<ListAccountSasRequest>,
-  output: __S(401, __c25, 1) as any as S.Schema<MapsAccountSasToken>,
+  input: __S(192, __c12, 0) as any as S.Schema<ListAccountSasRequest>,
+  output: __S(193, __c12, 1) as any as S.Schema<MapsAccountSasToken>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -1087,42 +1131,17 @@ export const ListAccountSas: API.OperationMethod<
   span: "ListAccountSas",
 }));
 
-export type ListCreatorByAccountError = AzureOpError;
-/** Get all Creator instances for an Azure Maps Account */
-export const ListCreatorByAccount: API.PaginatedOperationMethod<
-  ListCreatorByAccountRequest,
-  CreatorList,
-  ListCreatorByAccountError,
-  AzureOpContext,
-  Creator
-> = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<ListCreatorByAccountRequest>,
-  output: __S(146, __c9, 2) as any as S.Schema<CreatorList>,
-  errors: [],
-  serviceErrors: AzureServiceErrors,
-  protocol: AzureProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListCreatorByAccount",
-  pagination: {
-    mode: "cursor",
-    inputToken: "nextLink",
-    outputToken: "nextLink",
-    items: "value",
-  } as const,
-})) as any;
-
 export type ListMapOperationsError = AzureOpError;
 /** List operations available for the Maps Resource Provider */
 export const ListMapOperations: API.PaginatedOperationMethod<
   ListMapOperationsRequest,
-  MapsOperations,
+  ListMapOperationsResponse,
   ListMapOperationsError,
   AzureOpContext,
-  OperationDetail
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<ListMapOperationsRequest>,
-  output: __S(185, __c11, 9) as any as S.Schema<MapsOperations>,
+  input: __S(208, __c13, 0) as any as S.Schema<ListMapOperationsRequest>,
+  output: __S(212, __c13, 4) as any as S.Schema<ListMapOperationsResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -1137,23 +1156,48 @@ export const ListMapOperations: API.PaginatedOperationMethod<
   } as const,
 })) as any;
 
-export type ListMapSubscriptionOperationsError = AzureOpError;
-/** List operations available for the Maps Resource Provider */
-export const ListMapSubscriptionOperations: API.PaginatedOperationMethod<
-  ListMapSubscriptionOperationsRequest,
-  MapsOperations,
-  ListMapSubscriptionOperationsError,
+export type ListPrivateEndpointConnectionByAccountError = AzureOpError;
+/** Get a private endpoint connections on the Maps Account. */
+export const ListPrivateEndpointConnectionByAccount: API.PaginatedOperationMethod<
+  ListPrivateEndpointConnectionByAccountRequest,
+  PrivateEndpointConnectionList,
+  ListPrivateEndpointConnectionByAccountError,
   AzureOpContext,
-  OperationDetail
+  MapsAccountPropertiesPrivateEndpointConnectionsItem
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<ListMapSubscriptionOperationsRequest>,
-  output: __S(185, __c11, 9) as any as S.Schema<MapsOperations>,
+  input: __S(224, __c14, 0) as any as S.Schema<ListPrivateEndpointConnectionByAccountRequest>,
+  output: __S(225, __c14, 1) as any as S.Schema<PrivateEndpointConnectionList>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ListMapSubscriptionOperations",
+  span: "ListPrivateEndpointConnectionByAccount",
+  pagination: {
+    mode: "cursor",
+    inputToken: "nextLink",
+    outputToken: "nextLink",
+    items: "value",
+  } as const,
+})) as any;
+
+export type ListPrivateLinkResourceByAccountError = AzureOpError;
+/** Gets the private link resources that are available to be used for the Maps Account. */
+export const ListPrivateLinkResourceByAccount: API.PaginatedOperationMethod<
+  ListPrivateLinkResourceByAccountRequest,
+  PrivateLinkResourceList,
+  ListPrivateLinkResourceByAccountError,
+  AzureOpContext,
+  PrivateLinkResource
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(240, __c15, 0) as any as S.Schema<ListPrivateLinkResourceByAccountRequest>,
+  output: __S(242, __c15, 2) as any as S.Schema<PrivateLinkResourceList>,
+  errors: [],
+  serviceErrors: AzureServiceErrors,
+  protocol: AzureProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListPrivateLinkResourceByAccount",
   pagination: {
     mode: "cursor",
     inputToken: "nextLink",
@@ -1170,8 +1214,8 @@ export const RegenerateAccountKeys: API.OperationMethod<
   RegenerateAccountKeysError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<RegenerateAccountKeysRequest>,
-  output: __S(384, __c24, 0) as any as S.Schema<MapsAccountKeys>,
+  input: __S(256, __c16, 0) as any as S.Schema<RegenerateAccountKeysRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<MapsAccountKeys>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -1188,8 +1232,8 @@ export const UpdateAccount: API.OperationMethod<
   UpdateAccountError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<UpdateAccountRequest>,
-  output: __S(77, __c4, 13) as any as S.Schema<UpdateAccountResponse>,
+  input: __S(273, __c17, 1) as any as S.Schema<UpdateAccountRequest>,
+  output: __S(83, __c5, 3) as any as S.Schema<UpdateAccountResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -1198,45 +1242,33 @@ export const UpdateAccount: API.OperationMethod<
   span: "UpdateAccount",
 }));
 
-export type UpdateCreatorError = AzureOpError;
-/** Updates the Maps Creator resource. Only a subset of the parameters may be updated after creation, such as Tags. */
-export const UpdateCreator: API.OperationMethod<
-  UpdateCreatorRequest,
-  UpdateCreatorResponse,
-  UpdateCreatorError,
-  AzureOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<UpdateCreatorRequest>,
-  output: __S(129, __c8, 1) as any as S.Schema<UpdateCreatorResponse>,
-  errors: [],
-  serviceErrors: AzureServiceErrors,
-  protocol: AzureProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "UpdateCreator",
-}));
-
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.String,
+        }),
+      ).annotate({ identifier: "SkuInput" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           accountName: S.String.pipe(T.Label()),
-          tags: S.optional(__S(16, __c1, 0)),
+          tags: S.optional(__S(128, __c8, 0)),
           location: S.String,
-          sku: __S(32, __c2, 0),
+          properties: S.optional(__S(80, __c5, 0)),
+          sku: __S(0, __c0, 0),
           kind: S.optional(S.String),
-          identity: S.optional(__S(34, __c2, 2)),
-          properties: S.optional(__S(35, __c2, 3)),
+          identity: S.optional(__S(82, __c5, 2)),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Maps/accounts/{accountName}",
             code: 200,
-            apiVersion: "2023-06-01",
+            apiVersion: "2026-12-01",
           }),
         ),
       ).annotate({ identifier: "AccountsCreateOrUpdateRequest" });
@@ -1245,8 +1277,18 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
-    case 1:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "UserAssignedIdentityInput" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           createdBy: S.optional(S.String),
@@ -1256,41 +1298,7 @@ function __c1(j: number): any {
           lastModifiedByType: S.optional(S.String),
           lastModifiedAt: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AccountsCreateOrUpdateResponseSystemData" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-        }),
-      ).annotate({ identifier: "SkuInput" });
-    case 1:
-      return S.Record(S.String, __S(48, __c3, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          userAssignedIdentities: S.optional(__S(33, __c2, 1)),
-        }),
-      ).annotate({ identifier: "AccountsCreateOrUpdateRequestIdentity" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          disableLocalAuth: S.optional(S.Boolean),
-          linkedResources: S.optional(__S(65, __c4, 1)),
-          cors: S.optional(__S(68, __c4, 4)),
-          encryption: S.optional(__S(71, __c4, 7)),
-        }),
-      ).annotate({ identifier: "MapsAccountPropertiesInput" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "UserAssignedIdentityInput" });
+      ).annotate({ identifier: "SystemData" });
   }
 }
 function __c4(j: number): any {
@@ -1298,105 +1306,68 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          uniqueName: S.String,
-          id: S.String,
+          id: S.optional(S.String),
         }),
-      ).annotate({ identifier: "LinkedResource" });
+      ).annotate({ identifier: "PrivateEndpoint" });
     case 1:
-      return S.Array(__S(64, __c4, 0));
+      return S.suspend(() =>
+        S.Struct({
+          status: S.optional(S.String),
+          description: S.optional(S.String),
+          actionsRequired: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PrivateLinkServiceConnectionState" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          allowedOrigins: __S(80, __c5, 0),
-        }),
-      ).annotate({ identifier: "CorsRule" });
-    case 3:
-      return S.Array(__S(66, __c4, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          corsRules: S.optional(__S(67, __c4, 3)),
-        }),
-      ).annotate({ identifier: "CorsRules" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          identityType: S.optional(S.String),
-          userAssignedIdentityResourceId: S.optional(S.String),
-          delegatedIdentityClientId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CustomerManagedKeyEncryptionKeyEncryptionKeyIdentity" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          keyEncryptionKeyIdentity: S.optional(__S(69, __c4, 5)),
-          keyEncryptionKeyUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CustomerManagedKeyEncryption" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          infrastructureEncryption: S.optional(S.String),
-          customerManagedKeyEncryption: S.optional(__S(70, __c4, 6)),
-        }),
-      ).annotate({ identifier: "MapsAccountPropertiesInputEncryption" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          tier: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Sku" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          principalId: S.optional(S.String),
-          clientId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UserAssignedIdentity" });
-    case 10:
-      return S.Record(S.String, __S(73, __c4, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          principalId: S.optional(S.String),
-          tenantId: S.optional(S.String),
-          type: S.String,
-          userAssignedIdentities: S.optional(__S(74, __c4, 10)),
-        }),
-      ).annotate({ identifier: "AccountsCreateOrUpdateResponseIdentity" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          uniqueId: S.optional(S.String),
-          disableLocalAuth: S.optional(S.Boolean),
+          groupIds: S.optional(__S(32, __c2, 0)),
+          privateEndpoint: S.optional(__S(64, __c4, 0)),
+          privateLinkServiceConnectionState: __S(65, __c4, 1),
           provisioningState: S.optional(S.String),
-          linkedResources: S.optional(__S(65, __c4, 1)),
-          cors: S.optional(__S(68, __c4, 4)),
-          encryption: S.optional(__S(71, __c4, 7)),
         }),
-      ).annotate({ identifier: "MapsAccountProperties" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          type: S.optional(S.String),
-          tags: S.optional(__S(16, __c1, 0)),
-          location: S.String,
-          sku: __S(72, __c4, 8),
-          kind: S.optional(S.String),
-          systemData: S.optional(__S(17, __c1, 1)),
-          identity: S.optional(__S(75, __c4, 11)),
-          properties: S.optional(__S(76, __c4, 12)),
-        }),
-      ).annotate({ identifier: "AccountsCreateOrUpdateResponse" });
+      ).annotate({ identifier: "PrivateEndpointConnectionProperties" });
   }
 }
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          disableLocalAuth: S.optional(S.Boolean),
+          linkedResources: S.optional(__S(130, __c8, 2)),
+          cors: S.optional(__S(133, __c8, 5)),
+          encryption: S.optional(__S(136, __c8, 8)),
+          locations: S.optional(__S(138, __c8, 10)),
+          publicNetworkAccess: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MapsAccountPropertiesInput" });
+    case 1:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(16, __c1, 0)));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          userAssignedIdentities: S.optional(__S(81, __c5, 1)),
+        }),
+      ).annotate({ identifier: "AccountsCreateOrUpdateRequestIdentity" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          systemData: S.optional(__S(48, __c3, 0)),
+          tags: S.optional(__S(128, __c8, 0)),
+          location: S.String,
+          properties: S.optional(__S(139, __c8, 11)),
+          sku: __S(140, __c8, 12),
+          kind: S.optional(S.String),
+          identity: S.optional(__S(143, __c8, 15)),
+          azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
+          locationHeader: S.optional(S.String.pipe(T.Header("Location"))),
+          retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
+        }),
+      ).annotate({ identifier: "AccountsCreateOrUpdateResponse" });
   }
 }
 function __c6(j: number): any {
@@ -1404,55 +1375,118 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          accountName: S.String.pipe(T.Label()),
-          creatorName: S.String.pipe(T.Label()),
-          tags: S.optional(__S(16, __c1, 0)),
-          location: S.String,
-          properties: __S(112, __c7, 0),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Maps/accounts/{accountName}/creators/{creatorName}",
-            code: 200,
-            apiVersion: "2023-06-01",
-          }),
-        ),
-      ).annotate({ identifier: "CreatorsCreateOrUpdateRequest" });
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          systemData: S.optional(__S(48, __c3, 0)),
+          properties: S.optional(__S(66, __c4, 2)),
+        }),
+      ).annotate({ identifier: "MapsAccountPropertiesPrivateEndpointConnectionsItem" });
   }
 }
 function __c7(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          storageUnits: S.Number,
-        }),
-      ).annotate({ identifier: "CreatorPropertiesInput" });
+      return S.Array(__S(96, __c6, 0));
   }
 }
 function __c8(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          provisioningState: S.optional(S.String),
-          storageUnits: S.Number,
-        }),
-      ).annotate({ identifier: "CreatorProperties" });
+      return S.Record(S.String, S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          type: S.optional(S.String),
-          tags: S.optional(__S(16, __c1, 0)),
-          location: S.String,
-          properties: __S(128, __c8, 0),
-          systemData: S.optional(__S(17, __c1, 1)),
+          uniqueName: S.String,
+          id: S.String,
         }),
-      ).annotate({ identifier: "CreatorsCreateOrUpdateResponse" });
+      ).annotate({ identifier: "LinkedResource" });
+    case 2:
+      return S.Array(__S(129, __c8, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          allowedOrigins: __S(32, __c2, 0),
+        }),
+      ).annotate({ identifier: "CorsRule" });
+    case 4:
+      return S.Array(__S(131, __c8, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          corsRules: S.optional(__S(132, __c8, 4)),
+        }),
+      ).annotate({ identifier: "CorsRules" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          identityType: S.optional(S.String),
+          userAssignedIdentityResourceId: S.optional(S.String),
+          federatedClientId: S.optional(S.String),
+          delegatedIdentityClientId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "KeyEncryptionKeyIdentity" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          keyEncryptionKeyIdentity: S.optional(__S(134, __c8, 6)),
+          keyEncryptionKeyUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CustomerManagedKeyEncryption" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          infrastructureEncryption: S.optional(S.String),
+          customerManagedKeyEncryption: S.optional(__S(135, __c8, 7)),
+        }),
+      ).annotate({ identifier: "Encryption" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          locationName: S.String,
+        }),
+      ).annotate({ identifier: "LocationsItem" });
+    case 10:
+      return S.Array(__S(137, __c8, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          uniqueId: S.optional(S.String),
+          disableLocalAuth: S.optional(S.Boolean),
+          provisioningState: S.optional(S.String),
+          linkedResources: S.optional(__S(130, __c8, 2)),
+          cors: S.optional(__S(133, __c8, 5)),
+          encryption: S.optional(__S(136, __c8, 8)),
+          locations: S.optional(__S(138, __c8, 10)),
+          privateEndpointConnections: S.optional(__S(112, __c7, 0)),
+          publicNetworkAccess: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MapsAccountProperties" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          tier: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Sku" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          principalId: S.optional(S.String),
+          clientId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserAssignedIdentity" });
+    case 14:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(141, __c8, 13)));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          principalId: S.optional(S.String),
+          tenantId: S.optional(S.String),
+          type: S.String,
+          userAssignedIdentities: S.optional(__S(142, __c8, 14)),
+        }),
+      ).annotate({ identifier: "AccountsCreateOrUpdateResponseIdentity" });
   }
 }
 function __c9(j: number): any {
@@ -1460,32 +1494,106 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          privateEndpoint: S.optional(__S(16, __c1, 0)),
+          privateLinkServiceConnectionState: __S(65, __c4, 1),
+        }),
+      ).annotate({ identifier: "PrivateEndpointConnectionPropertiesInput" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           accountName: S.String.pipe(T.Label()),
-          nextLink: S.optional(S.String),
+          privateEndpointConnectionName: S.String.pipe(T.Label()),
+          properties: S.optional(__S(144, __c9, 0)),
         }).pipe(
           T.Http({
-            method: "GET",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Maps/accounts/{accountName}/creators",
+            method: "PUT",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Maps/accounts/{accountName}/privateEndpointConnections/{privateEndpointConnectionName}",
             code: 200,
-            apiVersion: "2023-06-01",
-            nextLink: "nextLink",
+            apiVersion: "2026-12-01",
           }),
         ),
-      ).annotate({ identifier: "ListCreatorByAccountRequest" });
-    case 1:
-      return S.Array(__S(129, __c8, 1));
+      ).annotate({ identifier: "CreatePrivateEndpointConnectionRequest" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: __S(145, __c9, 1),
-          nextLink: S.optional(S.String),
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          systemData: S.optional(__S(48, __c3, 0)),
+          properties: S.optional(__S(66, __c4, 2)),
+          azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
+          location: S.optional(S.String.pipe(T.Header("Location"))),
+          retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
         }),
-      ).annotate({ identifier: "CreatorList" });
+      ).annotate({ identifier: "CreatePrivateEndpointConnectionResponse" });
   }
 }
 function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          accountName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Maps/accounts/{accountName}/listKeys",
+            code: 200,
+            apiVersion: "2026-12-01",
+          }),
+        ),
+      ).annotate({ identifier: "ListAccountKeysRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          primaryKeyLastUpdated: S.optional(S.String),
+          primaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          secondaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          secondaryKeyLastUpdated: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MapsAccountKeys" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          accountName: S.String.pipe(T.Label()),
+          signingKey: S.String,
+          principalId: S.String,
+          regions: S.optional(__S(32, __c2, 0)),
+          maxRatePerSecond: S.Number,
+          start: S.String,
+          expiry: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Maps/accounts/{accountName}/listSas",
+            code: 200,
+            apiVersion: "2026-12-01",
+          }),
+        ),
+      ).annotate({ identifier: "ListAccountSasRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accountSasToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "MapsAccountSasToken" });
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1496,16 +1604,12 @@ function __c10(j: number): any {
             method: "GET",
             uri: "/providers/Microsoft.Maps/operations",
             code: 200,
-            apiVersion: "2023-06-01",
+            apiVersion: "2026-12-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListMapOperationsRequest" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           provider: S.optional(S.String),
@@ -1514,93 +1618,86 @@ function __c11(j: number): any {
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "OperationDisplay" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
-          internalName: S.optional(S.String),
-          internalMetricName: S.optional(S.String),
-          sourceMdmNamespace: S.optional(S.String),
-          toBeExportedToShoebox: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "Dimension" });
     case 2:
-      return S.Array(__S(177, __c11, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
-          displayDescription: S.optional(S.String),
-          unit: S.optional(S.String),
-          dimensions: S.optional(__S(178, __c11, 2)),
-          aggregationType: S.optional(S.String),
-          fillGapWithZero: S.optional(S.Boolean),
-          category: S.optional(S.String),
-          resourceIdDimensionNameOverride: S.optional(S.String),
-          sourceMdmAccount: S.optional(S.String),
-          internalMetricName: S.optional(S.String),
-          lockAggregationType: S.optional(S.String),
-          sourceMdmNamespace: S.optional(S.String),
-          supportedAggregationTypes: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MetricSpecification" });
-    case 4:
-      return S.Array(__S(179, __c11, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          metricSpecifications: S.optional(__S(180, __c11, 4)),
-        }),
-      ).annotate({ identifier: "ServiceSpecification" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          serviceSpecification: S.optional(__S(181, __c11, 5)),
-        }),
-      ).annotate({ identifier: "OperationProperties" });
-    case 7:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           isDataAction: S.optional(S.Boolean),
-          display: S.optional(__S(176, __c11, 0)),
+          display: S.optional(__S(209, __c13, 1)),
           origin: S.optional(S.String),
-          properties: S.optional(__S(182, __c11, 6)),
+          actionType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OperationDetail" });
-    case 8:
-      return S.Array(__S(183, __c11, 7));
-    case 9:
+      ).annotate({ identifier: "Operation" });
+    case 3:
+      return S.Array(__S(210, __c13, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          value: __S(184, __c11, 8),
+          value: __S(211, __c13, 3),
           nextLink: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MapsOperations" });
+      ).annotate({ identifier: "ListMapOperationsResponse" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          accountName: S.String.pipe(T.Label()),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "/subscriptions/{subscriptionId}/providers/Microsoft.Maps/operations",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Maps/accounts/{accountName}/privateEndpointConnections",
             code: 200,
-            apiVersion: "2023-06-01",
+            apiVersion: "2026-12-01",
             nextLink: "nextLink",
           }),
         ),
-      ).annotate({ identifier: "ListMapSubscriptionOperationsRequest" });
+      ).annotate({ identifier: "ListPrivateEndpointConnectionByAccountRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          value: __S(112, __c7, 0),
+          nextLink: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PrivateEndpointConnectionList" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          accountName: S.String.pipe(T.Label()),
+          nextLink: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Maps/accounts/{accountName}/privateLinkResources",
+            code: 200,
+            apiVersion: "2026-12-01",
+            nextLink: "nextLink",
+          }),
+        ),
+      ).annotate({ identifier: "ListPrivateLinkResourceByAccountRequest" });
+    case 1:
+      return S.Array(__S(417, __c26, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          value: __S(241, __c15, 1),
+          nextLink: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PrivateLinkResourceList" });
+  }
+}
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1614,75 +1711,10 @@ function __c13(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Maps/accounts/{accountName}/regenerateKey",
             code: 200,
-            apiVersion: "2023-06-01",
+            apiVersion: "2026-12-01",
           }),
         ),
       ).annotate({ identifier: "RegenerateAccountKeysRequest" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          accountName: S.String.pipe(T.Label()),
-          tags: S.optional(__S(16, __c1, 0)),
-          kind: S.optional(S.String),
-          sku: S.optional(__S(32, __c2, 0)),
-          identity: S.optional(__S(34, __c2, 2)),
-          properties: S.optional(__S(35, __c2, 3)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Maps/accounts/{accountName}",
-            code: 200,
-            apiVersion: "2023-06-01",
-          }),
-        ),
-      ).annotate({ identifier: "UpdateAccountRequest" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          accountName: S.String.pipe(T.Label()),
-          creatorName: S.String.pipe(T.Label()),
-          tags: S.optional(__S(16, __c1, 0)),
-          properties: S.optional(__S(112, __c7, 0)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Maps/accounts/{accountName}/creators/{creatorName}",
-            code: 200,
-            apiVersion: "2023-06-01",
-          }),
-        ),
-      ).annotate({ identifier: "UpdateCreatorRequest" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          accountName: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Maps/accounts/{accountName}",
-            code: 200,
-            apiVersion: "2023-06-01",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteAccountRequest" });
   }
 }
 function __c17(j: number): any {
@@ -1690,19 +1722,29 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SkuUpdate" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           accountName: S.String.pipe(T.Label()),
-          creatorName: S.String.pipe(T.Label()),
+          tags: S.optional(__S(128, __c8, 0)),
+          kind: S.optional(S.String),
+          sku: S.optional(__S(272, __c17, 0)),
+          identity: S.optional(__S(82, __c5, 2)),
+          properties: S.optional(__S(80, __c5, 0)),
         }).pipe(
           T.Http({
-            method: "DELETE",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Maps/accounts/{accountName}/creators/{creatorName}",
+            method: "PATCH",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Maps/accounts/{accountName}",
             code: 200,
-            apiVersion: "2023-06-01",
+            apiVersion: "2026-12-01",
           }),
         ),
-      ).annotate({ identifier: "DeleteCreatorRequest" });
+      ).annotate({ identifier: "UpdateAccountRequest" });
   }
 }
 function __c18(j: number): any {
@@ -1715,13 +1757,13 @@ function __c18(j: number): any {
           accountName: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
-            method: "GET",
+            method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Maps/accounts/{accountName}",
             code: 200,
-            apiVersion: "2023-06-01",
+            apiVersion: "2026-12-01",
           }),
         ),
-      ).annotate({ identifier: "GetAccountRequest" });
+      ).annotate({ identifier: "DeleteAccountRequest" });
   }
 }
 function __c19(j: number): any {
@@ -1729,22 +1771,206 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          accountName: S.String.pipe(T.Label()),
-          creatorName: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Maps/accounts/{accountName}/creators/{creatorName}",
-            code: 200,
-            apiVersion: "2023-06-01",
-          }),
-        ),
-      ).annotate({ identifier: "GetCreatorRequest" });
+          azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
+          location: S.optional(S.String.pipe(T.Header("Location"))),
+          retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
+        }),
+      ).annotate({ identifier: "DeleteAccountResponse" });
   }
 }
 function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          accountName: S.String.pipe(T.Label()),
+          privateEndpointConnectionName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Maps/accounts/{accountName}/privateEndpointConnections/{privateEndpointConnectionName}",
+            code: 200,
+            apiVersion: "2026-12-01",
+          }),
+        ),
+      ).annotate({ identifier: "DeletePrivateEndpointConnectionRequest" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          accountName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Maps/accounts/{accountName}",
+            code: 200,
+            apiVersion: "2026-12-01",
+          }),
+        ),
+      ).annotate({ identifier: "GetAccountRequest" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          systemData: S.optional(__S(48, __c3, 0)),
+          tags: S.optional(__S(128, __c8, 0)),
+          location: S.String,
+          properties: S.optional(__S(139, __c8, 11)),
+          sku: __S(140, __c8, 12),
+          kind: S.optional(S.String),
+          identity: S.optional(__S(143, __c8, 15)),
+        }),
+      ).annotate({ identifier: "GetAccountResponse" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          location: S.String.pipe(T.Label()),
+          operationId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/subscriptions/{subscriptionId}/providers/Microsoft.Maps/locations/{location}/operationStatuses/{operationId}",
+            code: 200,
+            apiVersion: "2026-12-01",
+          }),
+        ),
+      ).annotate({ identifier: "GetOperationStatusRequest" });
+    case 1:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(374, __c23, 6)));
+    case 2:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(373, __c23, 5)));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          info: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "ErrorAdditionalInfo" });
+    case 4:
+      return S.Array(__S(371, __c23, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.String),
+          message: S.optional(S.String),
+          target: S.optional(S.String),
+          details: S.optional(__S(370, __c23, 2)),
+          additionalInfo: S.optional(__S(372, __c23, 4)),
+        }),
+      ).annotate({ identifier: "ErrorDetail" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          resourceId: S.optional(S.String),
+          name: S.optional(S.String),
+          status: S.String,
+          percentComplete: S.optional(S.Number),
+          startTime: S.optional(S.String),
+          endTime: S.optional(S.String),
+          operations: S.optional(__S(369, __c23, 1)),
+          error: S.optional(__S(373, __c23, 5)),
+        }),
+      ).annotate({ identifier: "OperationStatusResult" });
+    case 7:
+      return S.Array(__S(374, __c23, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          resourceId: S.optional(S.String),
+          name: S.optional(S.String),
+          status: S.String,
+          percentComplete: S.optional(S.Number),
+          startTime: S.optional(S.String),
+          endTime: S.optional(S.String),
+          operations: S.optional(__S(375, __c23, 7)),
+          error: S.optional(__S(373, __c23, 5)),
+        }),
+      ).annotate({ identifier: "GetOperationStatusResponse" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          accountName: S.String.pipe(T.Label()),
+          privateEndpointConnectionName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Maps/accounts/{accountName}/privateEndpointConnections/{privateEndpointConnectionName}",
+            code: 200,
+            apiVersion: "2026-12-01",
+          }),
+        ),
+      ).annotate({ identifier: "GetPrivateEndpointConnectionRequest" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          accountName: S.String.pipe(T.Label()),
+          privateLinkResourceName: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Maps/accounts/{accountName}/privateLinkResources/{privateLinkResourceName}",
+            code: 200,
+            apiVersion: "2026-12-01",
+          }),
+        ),
+      ).annotate({ identifier: "GetPrivateLinkResourceRequest" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          groupId: S.optional(S.String),
+          requiredMembers: S.optional(__S(32, __c2, 0)),
+          requiredZoneNames: S.optional(__S(32, __c2, 0)),
+        }),
+      ).annotate({ identifier: "GetPrivateLinkResourceResponseProperties" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          systemData: S.optional(__S(48, __c3, 0)),
+          properties: S.optional(__S(416, __c26, 0)),
+        }),
+      ).annotate({ identifier: "GetPrivateLinkResourceResponse" });
+  }
+}
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1757,27 +1983,27 @@ function __c20(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Maps/accounts",
             code: 200,
-            apiVersion: "2023-06-01",
+            apiVersion: "2026-12-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListAccountByResourceGroupRequest" });
   }
 }
-function __c21(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(77, __c4, 13));
+      return S.Array(__S(352, __c22, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(336, __c21, 0),
+          value: __S(448, __c28, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "MapsAccounts" });
   }
 }
-function __c22(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1789,74 +2015,11 @@ function __c22(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/providers/Microsoft.Maps/accounts",
             code: 200,
-            apiVersion: "2023-06-01",
+            apiVersion: "2026-12-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListAccountBySubscriptionRequest" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          accountName: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Maps/accounts/{accountName}/listKeys",
-            code: 200,
-            apiVersion: "2023-06-01",
-          }),
-        ),
-      ).annotate({ identifier: "ListAccountKeysRequest" });
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          primaryKeyLastUpdated: S.optional(S.String),
-          primaryKey: S.optional(S.String),
-          secondaryKey: S.optional(S.String),
-          secondaryKeyLastUpdated: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MapsAccountKeys" });
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          accountName: S.String.pipe(T.Label()),
-          signingKey: S.String,
-          principalId: S.String,
-          regions: S.optional(__S(80, __c5, 0)),
-          maxRatePerSecond: S.Number,
-          start: S.String,
-          expiry: S.String,
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Maps/accounts/{accountName}/listSas",
-            code: 200,
-            apiVersion: "2023-06-01",
-          }),
-        ),
-      ).annotate({ identifier: "ListAccountSasRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accountSasToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "MapsAccountSasToken" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

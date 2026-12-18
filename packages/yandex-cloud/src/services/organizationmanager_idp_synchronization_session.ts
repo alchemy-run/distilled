@@ -72,7 +72,7 @@ export interface GetSessionRequest {
   sessionId: string;
 }
 /** Synchronization mode. */
-export type SyncMode = "SYNC_MODE_UNSPECIFIED" | "FULL_SYNC" | "DELTA";
+export type SyncMode = "SYNC_MODE_UNSPECIFIED" | "FULL_SYNC" | "DELTA" | (string & {});
 /** Status of a synchronization session. */
 export type SessionStatus =
   | "SESSION_STATUS_UNSPECIFIED"
@@ -80,9 +80,15 @@ export type SessionStatus =
   | "PENDING"
   | "COMPLETED"
   | "FAILED"
-  | "EXPIRED";
+  | "EXPIRED"
+  | (string & {});
 /** Type of object related to synchronization. */
-export type RelatedObjectType = "RELATED_OBJECT_TYPE_UNSPECIFIED" | "USER" | "GROUP" | "MEMBERSHIP";
+export type RelatedObjectType =
+  | "RELATED_OBJECT_TYPE_UNSPECIFIED"
+  | "USER"
+  | "GROUP"
+  | "MEMBERSHIP"
+  | (string & {});
 /** Type of change during synchronization. */
 export type ChangeType =
   | "CHANGE_TYPE_UNSPECIFIED"
@@ -91,11 +97,12 @@ export type ChangeType =
   | "DELETE"
   | "ACTIVATE"
   | "DEACTIVATE"
-  | "PASSWORD_HASH_UPDATE";
+  | "PASSWORD_HASH_UPDATE"
+  | (string & {});
 /** Information about changes during synchronization. */
 export interface ChangeInfo {
   /** Type of change. */
-  changeType?: ChangeType | (string & {}) | undefined;
+  changeType?: ChangeType | undefined;
   /** Number of successful changes. */
   successful?: string | undefined;
   /** Number of failed changes. */
@@ -105,7 +112,7 @@ export type ChangeInfoList = Array<ChangeInfo>;
 /** Progress entry for synchronization. */
 export interface ProgressEntry {
   /** Type of object being synchronized. */
-  objectType?: RelatedObjectType | (string & {}) | undefined;
+  objectType?: RelatedObjectType | undefined;
   /** List of change information. */
   changeInfo?: ChangeInfoList | undefined;
 }
@@ -116,7 +123,8 @@ export type SessionType =
   | "AD_SYNC"
   | "AD_PASSWORD_HASH"
   | "AD_USER_CONTROL"
-  | "LDAP_SYNC";
+  | "LDAP_SYNC"
+  | (string & {});
 /** Synchronization session information. */
 export interface SynchronizationSession {
   /** Unique identifier of the session. */
@@ -191,7 +199,7 @@ export interface OpenSessionRequest {
   /** ID of the agent opening the session. */
   agentId?: string | undefined;
   /** Type of synchronization session. */
-  sessionType?: SessionType | (string & {}) | undefined;
+  sessionType?: SessionType | undefined;
 }
 export interface OpenSessionResponse {
   /** ID of the operation. */

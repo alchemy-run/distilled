@@ -1,5 +1,5 @@
 {
-  "description": "Errors shared by the workers_for_platforms operations. Declared once here rather than repeated in every operation's patch file (#421); each operation still lists the ones it returns in its own `errors` array.",
+  "description": "Errors shared by the workers_for_platforms operations, declared once here; each operation lists the ones it returns in its own `errors` array (#421).",
   "patches": [
     {
       "op": "add",
@@ -464,6 +464,33 @@
               "code": 100402,
               "message": {
                 "includes": "tombstone_renamed_to_occupied"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#ScriptStartupCpuLimitExceeded",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The Worker's top-level code used more CPU at startup than Cloudflare allows. Cloudflare measures startup CPU on every upload and the reading varies between uploads of one bundle, so a Worker near the limit can pass on another upload.",
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "code": 10021,
+              "message": {
+                "includes": "exceeded CPU time limit"
               }
             }
           ]

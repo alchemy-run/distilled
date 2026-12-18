@@ -42,7 +42,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -55,7 +63,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +84,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -81,71 +105,80 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface ClearTasksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Task list identifier. */
   tasklist: string;
 }
 export interface ClearTasksResponse {}
 export interface DeleteTasklistsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Task list identifier. The default task list cannot be deleted. */
   tasklist: string;
 }
 export interface DeleteTasklistsResponse {}
 export interface DeleteTasksRequest {
-  /** Task list identifier. */
-  tasklist: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Task identifier. */
   task: string;
+  /** Task list identifier. */
+  tasklist: string;
 }
 export interface DeleteTasksResponse {}
 export interface GetTasklistsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Task list identifier. Use "@default" to get the authenticated user's default task list. */
   tasklist: string;
 }
 /** A list of tasks. */
 export interface TaskList {
-  /** Output only. Last modification time of the task list (as a RFC 3339 timestamp). */
-  updated?: string | undefined;
+  /** ETag of the resource. */
+  etag?: string | undefined;
   /** Output only. URL pointing to this task list. Used to retrieve, update, or delete this task list. */
   selfLink?: string | undefined;
   /** Output only. Type of the resource. This is always "tasks#taskList". */
   kind?: string | undefined;
   /** Task list identifier. In requests, the authenticated user's default task list can also be referred to as "@default". */
   id?: string | undefined;
-  /** Title of the task list. Maximum length allowed: 1024 characters. */
+  /** Output only. Last modification time of the task list (as a RFC 3339 timestamp). */
+  updated?: string | undefined;
+  /** Optional. Title of the task list. Maximum length allowed: 1024 characters. */
   title?: string | undefined;
-  /** ETag of the resource. */
-  etag?: string | undefined;
 }
 export interface GetTasksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Task identifier. */
   task: string;
   /** Task list identifier. */
   tasklist: string;
-}
-export interface TaskLinksItem {
-  /** Type of the link, e.g. "email", "generic", "chat_message", "keep_note". */
-  type?: string | undefined;
-  /** The URL. */
-  link?: string | undefined;
-  /** The description (might be empty). */
-  description?: string | undefined;
-}
-export type TaskLinksItemList = Array<TaskLinksItem>;
-/** Information about the Drive resource where a task was assigned from (the document, sheet, etc.). */
-export interface DriveResourceInfo {
-  /** Output only. Identifier of the file in the Drive API. */
-  driveFileId?: string | undefined;
-  /** Output only. Resource key required to access files shared via a shared link. Not required for all files. See also https://developers.google.com/drive/api/guides/resource-keys. */
-  resourceKey?: string | undefined;
 }
 export type AssignmentInfoSurfaceTypeEnum =
   | "CONTEXT_TYPE_UNSPECIFIED"
   | "GMAIL"
   | "DOCUMENT"
   | "SPACE";
+/** Information about the Drive resource where a task was assigned from (the document, sheet, etc.). */
+export interface DriveResourceInfo {
+  /** Output only. Resource key required to access files shared via a shared link. Not required for all files. See also https://developers.google.com/drive/api/guides/resource-keys. */
+  resourceKey?: string | undefined;
+  /** Output only. Identifier of the file in the Drive API. */
+  driveFileId?: string | undefined;
+}
 /** Information about the Chat Space where a task was assigned from. */
 export interface SpaceInfo {
   /** Output only. The Chat space where this task originates from. The format is "spaces/{space}". */
@@ -153,54 +186,84 @@ export interface SpaceInfo {
 }
 /** Information about the source of the task assignment (Document, Chat Space). */
 export interface AssignmentInfo {
-  /** Output only. Information about the Drive file where this task originates from. Currently, the Drive file can only be a document. This field is read-only. */
-  driveResourceInfo?: DriveResourceInfo | undefined;
   /** Output only. An absolute link to the original task in the surface of assignment (Docs, Chat spaces, etc.). */
   linkToTask?: string | undefined;
   /** Output only. The type of surface this assigned task originates from. Currently limited to DOCUMENT or SPACE. */
   surfaceType?: AssignmentInfoSurfaceTypeEnum | (string & {}) | undefined;
+  /** Output only. Information about the Drive file where this task originates from. Currently, the Drive file can only be a document. This field is read-only. */
+  driveResourceInfo?: DriveResourceInfo | undefined;
   /** Output only. Information about the Chat Space where this task originates from. This field is read-only. */
   spaceInfo?: SpaceInfo | undefined;
 }
+/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
+export interface Tasks_Date {
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  day?: number | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
+}
+/** Deadline information for a task. */
+export interface Deadline {
+  /** Optional. The deadline date: a calendar date without a time zone. */
+  date?: Tasks_Date | undefined;
+}
+export interface TaskLinksItem {
+  /** The description (might be empty). */
+  description?: string | undefined;
+  /** The URL. */
+  link?: string | undefined;
+  /** Type of the link, e.g. "email", "generic", "chat_message", "keep_note". */
+  type?: string | undefined;
+}
+export type TaskLinksItemList = Array<TaskLinksItem>;
 /** A task in a task list. */
 export interface Task {
-  /** Output only. An absolute link to the task in the Google Tasks Web UI. */
-  webViewLink?: string | undefined;
-  /** Completion date of the task (as a RFC 3339 timestamp). This field is omitted if the task has not been completed. */
-  completed?: string | undefined;
-  /** Output only. URL pointing to this task. Used to retrieve, update, or delete this task. */
-  selfLink?: string | undefined;
   /** Output only. Last modification time of the task (as a RFC 3339 timestamp). */
   updated?: string | undefined;
-  /** Output only. Collection of links. This collection is read-only. */
-  links?: TaskLinksItemList | undefined;
-  /** ETag of the resource. */
-  etag?: string | undefined;
-  /** Flag indicating whether the task has been deleted. For assigned tasks this field is read-only. They can only be deleted by calling tasks.delete, in which case both the assigned task and the original task (in Docs or Chat Spaces) are deleted. To delete the assigned task only, navigate to the assignment surface and unassign the task from there. The default is False. */
-  deleted?: boolean | undefined;
-  /** Scheduled date for the task (as an RFC 3339 timestamp). Optional. This represents the day that the task should be done, or that the task is visible on the calendar grid. It doesn't represent the deadline of the task. Only date information is recorded; the time portion of the timestamp is discarded when setting this field. It isn't possible to read or write the time that a task is scheduled for using the API. */
-  due?: string | undefined;
-  /** Output only. Parent task identifier. This field is omitted if it is a top-level task. Use the "move" method to move the task under a different parent or to the top level. A parent task can never be an assigned task (from Chat Spaces, Docs). This field is read-only. */
-  parent?: string | undefined;
-  /** Output only. Type of the resource. This is always "tasks#task". */
-  kind?: string | undefined;
   /** Task identifier. */
   id?: string | undefined;
-  /** Notes describing the task. Tasks assigned from Google Docs cannot have notes. Optional. Maximum length allowed: 8192 characters. */
-  notes?: string | undefined;
-  /** Status of the task. This is either "needsAction" or "completed". */
+  /** Output only. Type of the resource. This is always "tasks#task". */
+  kind?: string | undefined;
+  /** Optional. Status of the task. This is either "needsAction" or "completed". */
   status?: string | undefined;
-  /** Title of the task. Maximum length allowed: 1024 characters. */
-  title?: string | undefined;
-  /** Flag indicating whether the task is hidden. This is the case if the task had been marked completed when the task list was last cleared. The default is False. This field is read-only. */
-  hidden?: boolean | undefined;
   /** Output only. Context information for assigned tasks. A task can be assigned to a user, currently possible from surfaces like Docs and Chat Spaces. This field is populated for tasks assigned to the current user and identifies where the task was assigned from. This field is read-only. */
   assignmentInfo?: AssignmentInfo | undefined;
   /** Output only. String indicating the position of the task among its sibling tasks under the same parent task or at the top level. If this string is greater than another task's corresponding position string according to lexicographical ordering, the task is positioned after the other task under the same parent task (or at the top level). Use the "move" method to move the task to another position. */
   position?: string | undefined;
+  /** Optional. The date by which the task should be completed. Not permitted to be set on recurring tasks. In `tasks.update`, omitting `deadline` leaves an existing deadline unchanged; to clear it, pass an empty `deadline` object (`{}`). Clearing or omitting it never fails. */
+  deadline?: Deadline | undefined;
+  /** Optional. Completion date of the task (as a RFC 3339 timestamp). This field is omitted if the task has not been completed. */
+  completed?: string | undefined;
+  /** Optional. Scheduled date for the task (as an RFC 3339 timestamp). This represents the day that the task should be done, or that the task is visible on the calendar grid. It doesn't represent the deadline of the task; use `deadline` for that. Only date information is recorded; the time portion of the timestamp is discarded when setting this field. It isn't possible to read or write the time that a task is scheduled for using the API. */
+  due?: string | undefined;
+  /** Output only. Collection of links. This collection is read-only. */
+  links?: TaskLinksItemList | undefined;
+  /** Output only. URL pointing to this task. Used to retrieve, update, or delete this task. */
+  selfLink?: string | undefined;
+  /** Optional. Notes describing the task. Tasks assigned from Google Docs cannot have notes. Maximum length allowed: 8192 characters. */
+  notes?: string | undefined;
+  /** Flag indicating whether the task is hidden. This is the case if the task had been marked completed when the task list was last cleared. The default is False. This field is read-only. */
+  hidden?: boolean | undefined;
+  /** Optional. Title of the task. Maximum length allowed: 1024 characters. */
+  title?: string | undefined;
+  /** Optional. Flag indicating whether the task has been deleted. For assigned tasks this field is read-only. They can only be deleted by calling tasks.delete, in which case both the assigned task and the original task (in Docs or Chat Spaces) are deleted. To delete the assigned task only, navigate to the assignment surface and unassign the task from there. The default is False. */
+  deleted?: boolean | undefined;
+  /** ETag of the resource. */
+  etag?: string | undefined;
+  /** Output only. An absolute link to the task in the Google Tasks Web UI. */
+  webViewLink?: string | undefined;
+  /** Output only. Parent task identifier. This field is omitted if it is a top-level task. Use the "move" method to move the task under a different parent or to the top level. A parent task can never be an assigned task (from Chat Spaces, Docs). This field is read-only. */
+  parent?: string | undefined;
 }
-export interface InsertTasklistsRequest extends TaskList {}
+export interface InsertTasklistsRequest extends TaskList {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface InsertTasksRequest extends Omit<Task, "parent"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Task list identifier. */
   tasklist: string;
   /** Optional. Previous sibling task identifier. If the task is created at the first position among its siblings, this parameter is omitted. */
@@ -209,92 +272,106 @@ export interface InsertTasksRequest extends Omit<Task, "parent"> {
   parent?: string | undefined;
 }
 export interface ListTasklistsRequest {
-  /** Optional. Maximum number of task lists returned on one page. The default is 1000 (max allowed: 1000). */
-  maxResults?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Token specifying the result page to return. */
   pageToken?: string | undefined;
+  /** Optional. Maximum number of task lists returned on one page. The default is 1000 (max allowed: 1000). */
+  maxResults?: number | undefined;
 }
 export type TaskListList = Array<TaskList>;
 /** A page of task lists. */
 export interface TaskLists {
-  /** Collection of task lists. */
-  items: TaskListList;
-  /** ETag of the resource. */
-  etag?: string | undefined;
   /** Type of the resource. This is always "tasks#taskLists". */
   kind?: string | undefined;
+  /** Collection of task lists. */
+  items: TaskListList;
   /** Token that can be used to request the next page of this result. */
   nextPageToken?: string | undefined;
+  /** ETag of the resource. */
+  etag?: string | undefined;
 }
 export interface ListTasksRequest {
-  /** Optional. Lower bound for a task's last modification time (as a RFC 3339 timestamp) to filter by. The default is not to filter by last modification time. */
-  updatedMin?: string | undefined;
-  /** Optional. Lower bound for a task's completion date (as a RFC 3339 timestamp) to filter by. The default is not to filter by completion date. */
-  completedMin?: string | undefined;
-  /** Optional. Flag indicating whether deleted tasks are returned in the result. The default is False. */
-  showDeleted?: boolean | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Optional. Flag indicating whether tasks assigned to the current user are returned in the result. The default is False. */
+  showAssigned?: boolean | undefined;
+  /** Optional. Maximum number of tasks returned on one page. The default is 20 (max allowed: 100). */
+  maxResults?: number | undefined;
+  /** Optional. Flag indicating whether hidden tasks are returned in the result. The default is False. */
+  showHidden?: boolean | undefined;
+  /** Optional. Flag indicating whether completed tasks are returned in the result. Note that showHidden must also be True to show tasks completed in first party clients, such as the web UI and Google's mobile apps. The default is True. */
+  showCompleted?: boolean | undefined;
+  /** Optional. Token specifying the result page to return. */
+  pageToken?: string | undefined;
+  /** Optional. Lower bound for a task's due date (as a RFC 3339 timestamp) to filter by. The default is not to filter by due date. */
+  dueMin?: string | undefined;
+  /** Optional. Upper bound for a task's due date (as a RFC 3339 timestamp) to filter by. The default is not to filter by due date. */
+  dueMax?: string | undefined;
   /** Optional. Upper bound for a task's completion date (as a RFC 3339 timestamp) to filter by. The default is not to filter by completion date. */
   completedMax?: string | undefined;
   /** Task list identifier. */
   tasklist: string;
-  /** Optional. Maximum number of tasks returned on one page. The default is 20 (max allowed: 100). */
-  maxResults?: number | undefined;
-  /** Optional. Upper bound for a task's due date (as a RFC 3339 timestamp) to filter by. The default is not to filter by due date. */
-  dueMax?: string | undefined;
-  /** Optional. Flag indicating whether completed tasks are returned in the result. Note that showHidden must also be True to show tasks completed in first party clients, such as the web UI and Google's mobile apps. The default is True. */
-  showCompleted?: boolean | undefined;
-  /** Optional. Flag indicating whether hidden tasks are returned in the result. The default is False. */
-  showHidden?: boolean | undefined;
-  /** Optional. Lower bound for a task's due date (as a RFC 3339 timestamp) to filter by. The default is not to filter by due date. */
-  dueMin?: string | undefined;
-  /** Optional. Token specifying the result page to return. */
-  pageToken?: string | undefined;
-  /** Optional. Flag indicating whether tasks assigned to the current user are returned in the result. The default is False. */
-  showAssigned?: boolean | undefined;
+  /** Optional. Flag indicating whether deleted tasks are returned in the result. The default is False. */
+  showDeleted?: boolean | undefined;
+  /** Optional. Lower bound for a task's completion date (as a RFC 3339 timestamp) to filter by. The default is not to filter by completion date. */
+  completedMin?: string | undefined;
+  /** Optional. Lower bound for a task's last modification time (as a RFC 3339 timestamp) to filter by. The default is not to filter by last modification time. */
+  updatedMin?: string | undefined;
 }
 export type TaskList_ = Array<Task>;
 /** A page of tasks. */
 export interface Tasks {
+  /** Type of the resource. This is always "tasks#tasks". */
+  kind?: string | undefined;
   /** Token used to access the next page of this result. */
   nextPageToken?: string | undefined;
   /** ETag of the resource. */
   etag?: string | undefined;
-  /** Type of the resource. This is always "tasks#tasks". */
-  kind?: string | undefined;
   /** Collection of tasks. */
   items: TaskList_;
 }
 export interface MoveTasksRequest {
-  /** Optional. New parent task identifier. If the task is moved to the top level, this parameter is omitted. The task set as parent must exist in the task list and can not be hidden. Exceptions: 1. Assigned and repeating tasks cannot be set as parent tasks (have subtasks), or be moved under a parent task (become subtasks). 2. Tasks that are both completed and hidden cannot be nested, so the parent field must be empty. */
-  parent?: string | undefined;
-  /** Task list identifier. */
-  tasklist: string;
-  /** Task identifier. */
-  task: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. New previous sibling task identifier. If the task is moved to the first position among its siblings, this parameter is omitted. The task set as previous must exist in the task list and can not be hidden. Exceptions: 1. Tasks that are both completed and hidden can only be moved to position 0, so the previous field must be empty. */
   previous?: string | undefined;
+  /** Task identifier. */
+  task: string;
+  /** Task list identifier. */
+  tasklist: string;
   /** Optional. Destination task list identifier. If set, the task is moved from tasklist to the destinationTasklist list. Otherwise the task is moved within its current list. */
   destinationTasklist?: string | undefined;
+  /** Optional. New parent task identifier. If the task is moved to the top level, this parameter is omitted. The task set as parent must exist in the task list and can not be hidden. Exceptions: 1. Assigned and repeating tasks cannot be set as parent tasks (have subtasks), or be moved under a parent task (become subtasks). 2. Tasks that are both completed and hidden cannot be nested, so the parent field must be empty. */
+  parent?: string | undefined;
 }
 export interface PatchTasklistsRequest extends TaskList {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Task list identifier. */
   tasklist: string;
 }
 export interface PatchTasksRequest extends Task {
-  /** Task identifier. */
-  task: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Task list identifier. */
   tasklist: string;
+  /** Task identifier. */
+  task: string;
 }
 export interface UpdateTasklistsRequest extends TaskList {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Task list identifier. */
   tasklist: string;
 }
 export interface UpdateTasksRequest extends Task {
-  /** Task list identifier. */
-  tasklist: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Task identifier. */
   task: string;
+  /** Task list identifier. */
+  tasklist: string;
 }
 export type ClearTasksError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Clears all completed tasks from the specified task list. The affected tasks will be marked as 'hidden' and no longer be returned by default when retrieving all tasks for a task list. */
@@ -373,7 +450,7 @@ export type GetTasksError = NotFound | Forbidden | GcpOpError;
 export const getTasks: API.OperationMethod<GetTasksRequest, Task, GetTasksError, GcpOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(112, __c14, 0) as any as S.Schema<GetTasksRequest>,
-    output: __S(125, __c15, 5) as any as S.Schema<Task>,
+    output: __S(127, __c15, 7) as any as S.Schema<Task>,
     errors: [NotFound, Forbidden],
     serviceErrors: GcpServiceErrors,
     protocol: GcpProtocol,
@@ -409,7 +486,7 @@ export const insertTasks: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<InsertTasksRequest>,
-  output: __S(125, __c15, 5) as any as S.Schema<Task>,
+  output: __S(127, __c15, 7) as any as S.Schema<Task>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -463,7 +540,7 @@ export type MoveTasksError = NotFound | Forbidden | BadRequest | Conflict | GcpO
 export const moveTasks: API.OperationMethod<MoveTasksRequest, Task, MoveTasksError, GcpOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(24, __c3, 0) as any as S.Schema<MoveTasksRequest>,
-    output: __S(125, __c15, 5) as any as S.Schema<Task>,
+    output: __S(127, __c15, 7) as any as S.Schema<Task>,
     errors: [NotFound, Forbidden, BadRequest, Conflict],
     serviceErrors: GcpServiceErrors,
     protocol: GcpProtocol,
@@ -499,7 +576,7 @@ export const patchTasks: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<PatchTasksRequest>,
-  output: __S(125, __c15, 5) as any as S.Schema<Task>,
+  output: __S(127, __c15, 7) as any as S.Schema<Task>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -535,7 +612,7 @@ export const updateTasks: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<UpdateTasksRequest>,
-  output: __S(125, __c15, 5) as any as S.Schema<Task>,
+  output: __S(127, __c15, 7) as any as S.Schema<Task>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -550,8 +627,9 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(125, __c15, 5),
+          __S(127, __c15, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             tasklist: S.String.pipe(T.Label()),
             previous: S.optional(S.String.pipe(T.Query())),
             parent: S.optional(S.String.pipe(T.Query())),
@@ -571,8 +649,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          maxResults: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -586,10 +665,10 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(9, __c1, 1),
-          etag: S.optional(S.String),
           kind: S.optional(S.String),
+          items: __S(9, __c1, 1),
           nextPageToken: S.optional(S.String),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "TaskLists" });
   }
@@ -599,18 +678,19 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updatedMin: S.optional(S.String.pipe(T.Query())),
-          completedMin: S.optional(S.String.pipe(T.Query())),
-          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
+          showAssigned: S.optional(S.Boolean.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          showHidden: S.optional(S.Boolean.pipe(T.Query())),
+          showCompleted: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          dueMin: S.optional(S.String.pipe(T.Query())),
+          dueMax: S.optional(S.String.pipe(T.Query())),
           completedMax: S.optional(S.String.pipe(T.Query())),
           tasklist: S.String.pipe(T.Label()),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          dueMax: S.optional(S.String.pipe(T.Query())),
-          showCompleted: S.optional(S.Boolean.pipe(T.Query())),
-          showHidden: S.optional(S.Boolean.pipe(T.Query())),
-          dueMin: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          showAssigned: S.optional(S.Boolean.pipe(T.Query())),
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
+          completedMin: S.optional(S.String.pipe(T.Query())),
+          updatedMin: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -620,13 +700,13 @@ function __c2(j: number): any {
         ),
       ).annotate({ identifier: "ListTasksRequest" });
     case 1:
-      return S.Array(__S(125, __c15, 5));
+      return S.Array(__S(127, __c15, 7));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           etag: S.optional(S.String),
-          kind: S.optional(S.String),
           items: __S(17, __c2, 1),
         }),
       ).annotate({ identifier: "Tasks" });
@@ -637,11 +717,12 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.optional(S.String.pipe(T.Query())),
-          tasklist: S.String.pipe(T.Label()),
-          task: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           previous: S.optional(S.String.pipe(T.Query())),
+          task: S.String.pipe(T.Label()),
+          tasklist: S.String.pipe(T.Label()),
           destinationTasklist: S.optional(S.String.pipe(T.Query())),
+          parent: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -659,6 +740,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(104, __c13, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             tasklist: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -676,10 +758,11 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(125, __c15, 5),
+          __S(127, __c15, 7),
           S.Struct({
-            task: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             tasklist: S.String.pipe(T.Label()),
+            task: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -698,6 +781,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(104, __c13, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             tasklist: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -715,10 +799,11 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(125, __c15, 5),
+          __S(127, __c15, 7),
           S.Struct({
-            tasklist: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             task: S.String.pipe(T.Label()),
+            tasklist: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -735,6 +820,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           tasklist: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -757,6 +843,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           tasklist: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -773,8 +860,9 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tasklist: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           task: S.String.pipe(T.Label()),
+          tasklist: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -790,6 +878,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           tasklist: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -806,12 +895,12 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updated: S.optional(S.String),
+          etag: S.optional(S.String),
           selfLink: S.optional(S.String),
           kind: S.optional(S.String),
           id: S.optional(S.String),
+          updated: S.optional(S.String),
           title: S.optional(S.String),
-          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "TaskList" });
   }
@@ -821,6 +910,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           task: S.String.pipe(T.Label()),
           tasklist: S.String.pipe(T.Label()),
         }).pipe(
@@ -838,55 +928,70 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          link: S.optional(S.String),
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TaskLinksItem" });
-    case 1:
-      return S.Array(__S(120, __c15, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          driveFileId: S.optional(S.String),
           resourceKey: S.optional(S.String),
+          driveFileId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DriveResourceInfo" });
-    case 3:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           space: S.optional(S.String),
         }),
       ).annotate({ identifier: "SpaceInfo" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          linkToTask: S.optional(S.String),
+          surfaceType: S.optional(S.String),
+          driveResourceInfo: S.optional(__S(120, __c15, 0)),
+          spaceInfo: S.optional(__S(121, __c15, 1)),
+        }),
+      ).annotate({ identifier: "AssignmentInfo" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          day: S.optional(S.Number),
+          year: S.optional(S.Number),
+          month: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Tasks_Date" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          driveResourceInfo: S.optional(__S(122, __c15, 2)),
-          linkToTask: S.optional(S.String),
-          surfaceType: S.optional(S.String),
-          spaceInfo: S.optional(__S(123, __c15, 3)),
+          date: S.optional(__S(123, __c15, 3)),
         }),
-      ).annotate({ identifier: "AssignmentInfo" });
+      ).annotate({ identifier: "Deadline" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          webViewLink: S.optional(S.String),
-          completed: S.optional(S.String),
-          selfLink: S.optional(S.String),
+          description: S.optional(S.String),
+          link: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TaskLinksItem" });
+    case 6:
+      return S.Array(__S(125, __c15, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
           updated: S.optional(S.String),
-          links: S.optional(__S(121, __c15, 1)),
-          etag: S.optional(S.String),
-          deleted: S.optional(S.Boolean),
-          due: S.optional(S.String),
-          parent: S.optional(S.String),
-          kind: S.optional(S.String),
           id: S.optional(S.String),
-          notes: S.optional(S.String),
+          kind: S.optional(S.String),
           status: S.optional(S.String),
-          title: S.optional(S.String),
-          hidden: S.optional(S.Boolean),
-          assignmentInfo: S.optional(__S(124, __c15, 4)),
+          assignmentInfo: S.optional(__S(122, __c15, 2)),
           position: S.optional(S.String),
+          deadline: S.optional(__S(124, __c15, 4)),
+          completed: S.optional(S.String),
+          due: S.optional(S.String),
+          links: S.optional(__S(126, __c15, 6)),
+          selfLink: S.optional(S.String),
+          notes: S.optional(S.String),
+          hidden: S.optional(S.Boolean),
+          title: S.optional(S.String),
+          deleted: S.optional(S.Boolean),
+          etag: S.optional(S.String),
+          webViewLink: S.optional(S.String),
+          parent: S.optional(S.String),
         }),
       ).annotate({ identifier: "Task" });
   }
@@ -895,7 +1000,12 @@ function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(104, __c13, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(104, __c13, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "tasks/v1/users/@me/lists",

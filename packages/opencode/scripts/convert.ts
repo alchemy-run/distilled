@@ -15,6 +15,7 @@
  * `smithy.api#unstable`, so generate writes it to `unstable/opencode` and
  * the other operations to the stable `opencode` module.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 
@@ -38,6 +39,8 @@ await runOpenApiConvert({
     namespace: "com.opencode.api",
     serviceName: "Opencode",
     skipDeprecated: true,
+    // `GET /api/event` and the session log answer `text/event-stream`.
+    serverStreaming: true,
     unstableOperation: isExperimental,
     operationNames: {
       // `provider.auth` would emit a `ProviderAuthError` union alias that

@@ -330,7 +330,7 @@ export interface QuoteConstraint {
 export type QuoteConstraintList = QuoteConstraint[];
 export type PaymentOptionList = PaymentOption[];
 export type PaymentTermList = PaymentTerm[];
-export type QuoteDescription = string | redacted.Redacted<string>;
+export type QuoteDescription = redacted.Redacted<string>;
 export interface CreateQuoteInput {
   OutpostIdentifier?: string | undefined;
   CountryCode: string;
@@ -338,7 +338,7 @@ export interface CreateQuoteInput {
   RequestedConstraints?: QuoteConstraint[] | undefined;
   RequestedPaymentOptions?: PaymentOption[] | undefined;
   RequestedPaymentTerms?: PaymentTerm[] | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
 }
 export type QuoteId = string;
 export type AccountId = string;
@@ -459,7 +459,7 @@ export interface Quote {
   SubmittedOrderId?: string | undefined;
   CreatedDate?: Date | undefined;
   ExpirationDate?: Date | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
 }
 export interface CreateQuoteOutput {
   Quote?: Quote | undefined;
@@ -1028,7 +1028,7 @@ export interface QuoteSummary {
   SubmittedOrderId?: string | undefined;
   CreatedDate?: Date | undefined;
   ExpirationDate?: Date | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
 }
 export type QuoteSummaryListDefinition = QuoteSummary[];
 export interface ListQuotesOutput {
@@ -1143,7 +1143,7 @@ export interface UpdateQuoteInput {
   RequestedConstraints?: QuoteConstraint[] | undefined;
   RequestedPaymentOptions?: PaymentOption[] | undefined;
   RequestedPaymentTerms?: PaymentTerm[] | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateQuoteOutput {
   Quote?: Quote | undefined;

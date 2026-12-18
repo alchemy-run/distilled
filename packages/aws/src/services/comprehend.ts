@@ -206,10 +206,10 @@ export class UnsupportedLanguageException
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
-export type CustomerInputString = string | redacted.Redacted<string>;
-export type CustomerInputStringList = (string | redacted.Redacted<string>)[];
+export type CustomerInputString = redacted.Redacted<string>;
+export type CustomerInputStringList = redacted.Redacted<string>[];
 export interface BatchDetectDominantLanguageRequest {
-  TextList: (string | redacted.Redacted<string>)[];
+  TextList: redacted.Redacted<string>[];
 }
 export interface DominantLanguage {
   LanguageCode?: string | undefined;
@@ -246,7 +246,7 @@ export type LanguageCode =
   | "zh-TW"
   | (string & {});
 export interface BatchDetectEntitiesRequest {
-  TextList: (string | redacted.Redacted<string>)[];
+  TextList: redacted.Redacted<string>[];
   LanguageCode: LanguageCode;
 }
 export type EntityType =
@@ -292,7 +292,7 @@ export interface BatchDetectEntitiesResponse {
   ErrorList: BatchItemError[];
 }
 export interface BatchDetectKeyPhrasesRequest {
-  TextList: (string | redacted.Redacted<string>)[];
+  TextList: redacted.Redacted<string>[];
   LanguageCode: LanguageCode;
 }
 export interface KeyPhrase {
@@ -312,7 +312,7 @@ export interface BatchDetectKeyPhrasesResponse {
   ErrorList: BatchItemError[];
 }
 export interface BatchDetectSentimentRequest {
-  TextList: (string | redacted.Redacted<string>)[];
+  TextList: redacted.Redacted<string>[];
   LanguageCode: LanguageCode;
 }
 export type SentimentType = "POSITIVE" | "NEGATIVE" | "NEUTRAL" | "MIXED" | (string & {});
@@ -334,7 +334,7 @@ export interface BatchDetectSentimentResponse {
 }
 export type SyntaxLanguageCode = "en" | "es" | "fr" | "de" | "it" | "pt" | (string & {});
 export interface BatchDetectSyntaxRequest {
-  TextList: (string | redacted.Redacted<string>)[];
+  TextList: redacted.Redacted<string>[];
   LanguageCode: SyntaxLanguageCode;
 }
 export type PartOfSpeechTagType =
@@ -379,7 +379,7 @@ export interface BatchDetectSyntaxResponse {
   ErrorList: BatchItemError[];
 }
 export interface BatchDetectTargetedSentimentRequest {
-  TextList: (string | redacted.Redacted<string>)[];
+  TextList: redacted.Redacted<string>[];
   LanguageCode: LanguageCode;
 }
 export type ListOfDescriptiveMentionIndices = number[];
@@ -445,7 +445,7 @@ export interface DocumentReaderConfig {
   FeatureTypes?: DocumentReadFeatureTypes[] | undefined;
 }
 export interface ClassifyDocumentRequest {
-  Text?: string | redacted.Redacted<string> | undefined;
+  Text?: redacted.Redacted<string> | undefined;
   EndpointArn: string;
   Bytes?: Uint8Array | undefined;
   DocumentReaderConfig?: DocumentReaderConfig | undefined;
@@ -1270,14 +1270,14 @@ export interface DescribeTopicsDetectionJobResponse {
   TopicsDetectionJobProperties?: TopicsDetectionJobProperties | undefined;
 }
 export interface DetectDominantLanguageRequest {
-  Text: string | redacted.Redacted<string>;
+  Text: redacted.Redacted<string>;
 }
 export interface DetectDominantLanguageResponse {
   Languages?: DominantLanguage[] | undefined;
 }
 export type EntityRecognizerEndpointArn = string;
 export interface DetectEntitiesRequest {
-  Text?: string | redacted.Redacted<string> | undefined;
+  Text?: redacted.Redacted<string> | undefined;
   LanguageCode?: LanguageCode | undefined;
   EndpointArn?: string | undefined;
   Bytes?: Uint8Array | undefined;
@@ -1323,7 +1323,7 @@ export interface DetectEntitiesResponse {
   Errors?: ErrorsListItem[] | undefined;
 }
 export interface DetectKeyPhrasesRequest {
-  Text: string | redacted.Redacted<string>;
+  Text: redacted.Redacted<string>;
   LanguageCode: LanguageCode;
 }
 export interface DetectKeyPhrasesResponse {
@@ -1344,7 +1344,7 @@ export interface DetectPiiEntitiesResponse {
   Entities?: PiiEntity[] | undefined;
 }
 export interface DetectSentimentRequest {
-  Text: string | redacted.Redacted<string>;
+  Text: redacted.Redacted<string>;
   LanguageCode: LanguageCode;
 }
 export interface DetectSentimentResponse {
@@ -1352,21 +1352,21 @@ export interface DetectSentimentResponse {
   SentimentScore?: SentimentScore | undefined;
 }
 export interface DetectSyntaxRequest {
-  Text: string | redacted.Redacted<string>;
+  Text: redacted.Redacted<string>;
   LanguageCode: SyntaxLanguageCode;
 }
 export interface DetectSyntaxResponse {
   SyntaxTokens?: SyntaxToken[] | undefined;
 }
 export interface DetectTargetedSentimentRequest {
-  Text: string | redacted.Redacted<string>;
+  Text: redacted.Redacted<string>;
   LanguageCode: LanguageCode;
 }
 export interface DetectTargetedSentimentResponse {
   Entities?: TargetedSentimentEntity[] | undefined;
 }
 export interface TextSegment {
-  Text: string | redacted.Redacted<string>;
+  Text: redacted.Redacted<string>;
 }
 export type ListOfTextSegments = TextSegment[];
 export interface DetectToxicContentRequest {

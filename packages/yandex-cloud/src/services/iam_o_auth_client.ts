@@ -106,7 +106,12 @@ export interface GetOAuthClientRequest {
   /** ID of the OAuthClient resource to return. To get the oauth client ID, use a [OAuthClientService.List] request. */
   oauthClientId: string;
 }
-export type OAuthClientStatus = "STATUS_UNSPECIFIED" | "CREATING" | "ACTIVE" | "DELETING";
+export type OAuthClientStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "DELETING"
+  | (string & {});
 export interface GetOAuthClientResponse {
   /** ID of the oauth client. */
   id: string;

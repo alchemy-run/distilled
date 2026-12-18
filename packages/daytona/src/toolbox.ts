@@ -19,8 +19,11 @@
  * (`Socket.layerWebSocketConstructorGlobal` on any runtime with a global
  * `WebSocket`).
  */
+
+import { toBase64Url } from "@distilled.cloud/core/base64";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
+import { reveal } from "@distilled.cloud/core/redacted";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
 import type * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
@@ -30,7 +33,6 @@ import * as HttpClient from "effect/http/HttpClient";
 import type * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Queue from "effect/Queue";
-import * as Redacted from "effect/Redacted";
 import type * as Scope from "effect/Scope";
 import * as Socket from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
@@ -116,10 +118,7 @@ const socketUrl = Effect.fn(function* (path: string, query: Record<string, strin
   for (const [key, value] of Object.entries(query)) {
     if (value !== undefined) params.set(key, value);
   }
-  params.set(
-    "DAYTONA_SANDBOX_AUTH_KEY",
-    Redacted.isRedacted(token) ? Redacted.value(token) : token,
-  );
+  params.set("DAYTONA_SANDBOX_AUTH_KEY", reveal(token));
   return `${root.replace(/^http/, "ws")}${path}?${params.toString()}`;
 });
 
@@ -414,11 +413,13 @@ export const followSessionCommandLogs = (request: {
   readonly sessionId: string;
   readonly commandId: string;
 }): Stream.Stream<LogOutput, ToolboxSocketOpenError | InvalidInput, ToolboxSocketContext> => {
-  const sessionId = encodeLabel("sessionId", request.sessionId);
-  if (sessionId instanceof InvalidInput) return Stream.fail(sessionId);
-  const commandId = encodeLabel("commandId", request.commandId);
-  if (commandId instanceof InvalidInput) return Stream.fail(commandId);
-  return followLogs(`/process/session/${sessionId}/command/${commandId}/logs`);
+  return Stream.unwrap(
+    Effect.gen(function* () {
+      const sessionId = yield* encodeLabel("sessionId", request.sessionId);
+      const commandId = yield* encodeLabel("commandId", request.commandId);
+      return followLogs(`/process/session/${sessionId}/command/${commandId}/logs`);
+    }),
+  );
 };
 
 /**
@@ -494,12 +495,6 @@ const controlOf = (frame: string): PtyControl | undefined => {
   const value = parseChunk(frame) as PtyControl | undefined;
   return value?.type === "control" ? value : undefined;
 };
-
-const base64Url = (text: string) =>
-  btoa(String.fromCharCode(...new TextEncoder().encode(text)))
-    .replaceAll("+", "-")
-    .replaceAll("/", "_")
-    .replace(/=+$/, "");
 
 const attachPty = Effect.fn(function* (
   sessionId: string,
@@ -601,7 +596,7 @@ export const createPty = (
     protocols:
       request.envs && Object.keys(request.envs).length > 0
         ? // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `envs` is the caller's `Record<string, string>` by its type (`CreatePtyRequest`), which always serializes
-          [`X-Daytona-Pty-Envs~${base64Url(JSON.stringify(request.envs))}`]
+          [`X-Daytona-Pty-Envs~${toBase64Url(JSON.stringify(request.envs))}`]
         : [],
   });
 
@@ -612,10 +607,9 @@ export const createPty = (
 export const connectPty = (request: {
   readonly sessionId: string;
 }): Effect.Effect<PtyConnection, PtyError | InvalidInput, ToolboxSocketContext | Scope.Scope> => {
-  const sessionId = encodeLabel("sessionId", request.sessionId);
-  return sessionId instanceof InvalidInput
-    ? Effect.fail(sessionId)
-    : attachPty(request.sessionId, `/process/pty/${sessionId}/connect`, {});
+  return Effect.flatMap(encodeLabel("sessionId", request.sessionId), (sessionId) =>
+    attachPty(request.sessionId, `/process/pty/${sessionId}/connect`, {}),
+  );
 };
 
 // ---------------------------------------------------------------------------

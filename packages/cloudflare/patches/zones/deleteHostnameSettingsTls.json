@@ -1,0 +1,20 @@
+{
+  "description": "Align hostnames#SettingsTlsDelete with distilled cloudflare/hostnames deleteSettingTls",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zones#DeleteHostnameSettingsTls/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.zones#AdvancedCertificateManagerRequired"
+        },
+        {
+          "target": "com.cloudflare.zones#HostnameTlsSettingNotFound"
+        },
+        {
+          "target": "com.cloudflare.zones#Forbidden"
+        }
+      ]
+    }
+  ]
+}

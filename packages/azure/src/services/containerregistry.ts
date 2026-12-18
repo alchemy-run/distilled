@@ -353,7 +353,7 @@ export interface AuthCredential {
   /** KeyVault Secret URI for accessing the username. */
   usernameSecretIdentifier?: string | undefined;
   /** KeyVault Secret URI for accessing the password. */
-  passwordSecretIdentifier?: string | Redacted.Redacted<string> | undefined;
+  passwordSecretIdentifier?: Redacted.Redacted<string> | undefined;
   /** This provides data pertaining to the health of the auth credential. */
   credentialHealth?: CredentialHealth | undefined;
 }
@@ -987,7 +987,7 @@ export interface DockerBuildStepInput {
   /** The URL(absolute or relative) of the source context for the task step. */
   contextPath?: string | undefined;
   /** The token (git PAT or SAS token of storage account blob) associated with the context for a step. */
-  contextAccessToken?: string | Redacted.Redacted<string> | undefined;
+  contextAccessToken?: Redacted.Redacted<string> | undefined;
   /** The fully qualified image names including the repository and tag. */
   imageNames?: DockerBuildStepInputImageNamesList | undefined;
   /** The value of this property indicates whether the image built should be pushed to the registry or not. */
@@ -1021,7 +1021,7 @@ export interface FileTaskStepInput {
   /** The URL(absolute or relative) of the source context for the task step. */
   contextPath?: string | undefined;
   /** The token (git PAT or SAS token of storage account blob) associated with the context for a step. */
-  contextAccessToken?: string | Redacted.Redacted<string> | undefined;
+  contextAccessToken?: Redacted.Redacted<string> | undefined;
   /** The task template/definition file path relative to the source context. */
   taskFilePath: string;
   /** The task values/parameters file path relative to the source context. */
@@ -1040,7 +1040,7 @@ export interface EncodedTaskStepInput {
   /** The URL(absolute or relative) of the source context for the task step. */
   contextPath?: string | undefined;
   /** The token (git PAT or SAS token of storage account blob) associated with the context for a step. */
-  contextAccessToken?: string | Redacted.Redacted<string> | undefined;
+  contextAccessToken?: Redacted.Redacted<string> | undefined;
   /** Base64 encoded value of the template/definition file content. */
   encodedTaskContent: string;
   /** Base64 encoded value of the parameters/values file content. */
@@ -1075,9 +1075,9 @@ export interface AuthInfo {
   /** The type of Auth token. */
   tokenType: AuthInfoTokenType | (string & {});
   /** The access token used to access the source control provider. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The refresh token used to refresh the access token. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   /** The scope of the access token. */
   scope?: string | undefined;
   /** Time in seconds that the token remains valid */
@@ -1148,7 +1148,7 @@ export type SecretObjectType = "Opaque" | "Vaultsecret";
 /** Describes the properties of a secret object value. */
 export interface SecretObject {
   /** The value of the secret. The format of this value will be determined based on the type of the secret object. If the type is Opaque, the value will be used as is without any modification. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** The type of the secret object which determines how the value of the secret object has to be interpreted. */
   type?: SecretObjectType | (string & {}) | undefined;
 }
@@ -1251,7 +1251,7 @@ export interface DockerBuildStep {
   /** The URL(absolute or relative) of the source context for the task step. */
   contextPath?: string | undefined;
   /** The token (git PAT or SAS token of storage account blob) associated with the context for a step. */
-  contextAccessToken?: string | Redacted.Redacted<string> | undefined;
+  contextAccessToken?: Redacted.Redacted<string> | undefined;
   /** The fully qualified image names including the repository and tag. */
   imageNames?: DockerBuildStepImageNamesList | undefined;
   /** The value of this property indicates whether the image built should be pushed to the registry or not. */
@@ -1280,7 +1280,7 @@ export interface FileTaskStep {
   /** The URL(absolute or relative) of the source context for the task step. */
   contextPath?: string | undefined;
   /** The token (git PAT or SAS token of storage account blob) associated with the context for a step. */
-  contextAccessToken?: string | Redacted.Redacted<string> | undefined;
+  contextAccessToken?: Redacted.Redacted<string> | undefined;
   /** The task template/definition file path relative to the source context. */
   taskFilePath: string;
   /** The task values/parameters file path relative to the source context. */
@@ -1303,7 +1303,7 @@ export interface EncodedTaskStep {
   /** The URL(absolute or relative) of the source context for the task step. */
   contextPath?: string | undefined;
   /** The token (git PAT or SAS token of storage account blob) associated with the context for a step. */
-  contextAccessToken?: string | Redacted.Redacted<string> | undefined;
+  contextAccessToken?: Redacted.Redacted<string> | undefined;
   /** Base64 encoded value of the template/definition file content. */
   encodedTaskContent: string;
   /** Base64 encoded value of the parameters/values file content. */
@@ -1412,7 +1412,7 @@ export interface TokenPassword {
   /** The password name "password1" or "password2" */
   name?: TokenPasswordName | undefined;
   /** The password value. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export type TokenCredentialsPropertiesPasswordsList = Array<TokenPassword>;
 /** The properties of the credentials that can be used for authenticating the token. */
@@ -1453,7 +1453,7 @@ export interface CreateTokenResponse {
 export type CreateWebhookRequestTagsMap = { [key: string]: string | undefined };
 /** Custom headers that will be added to the webhook notifications. */
 export type WebhookPropertiesCreateParametersCustomHeadersMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 /** The status of the webhook at the time the operation was called. */
 export type WebhookStatus = "enabled" | "disabled";
@@ -1463,7 +1463,7 @@ export type WebhookPropertiesCreateParametersActionsList = Array<WebhookAction |
 /** The parameters for creating the properties of a webhook. */
 export interface WebhookPropertiesCreateParameters {
   /** The service URI for the webhook to post notifications. */
-  serviceUri: string | Redacted.Redacted<string>;
+  serviceUri: Redacted.Redacted<string>;
   /** Custom headers that will be added to the webhook notifications. */
   customHeaders?: WebhookPropertiesCreateParametersCustomHeadersMap | undefined;
   /** The status of the webhook at the time the operation was called. */
@@ -2199,7 +2199,7 @@ export interface ImportSourceCredentials {
   /** The username to authenticate with the source registry. */
   username?: string | undefined;
   /** The password used to authenticate with the source registry. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface ImportSource {
   /** The resource identifier of the source Azure Container Registry. */
@@ -2500,7 +2500,7 @@ export interface RegistryPassword {
   /** The password name. */
   name?: PasswordName | undefined;
   /** The password value. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 /** The list of passwords for a container registry. */
 export type RegistryListCredentialsResultPasswordsList = Array<RegistryPassword>;
@@ -3444,7 +3444,7 @@ export interface DockerBuildStepUpdateParameters {
   /** The URL(absolute or relative) of the source context for the task step. */
   contextPath?: string | undefined;
   /** The token (git PAT or SAS token of storage account blob) associated with the context for a step. */
-  contextAccessToken?: string | Redacted.Redacted<string> | undefined;
+  contextAccessToken?: Redacted.Redacted<string> | undefined;
   /** The fully qualified image names including the repository and tag. */
   imageNames?: DockerBuildStepUpdateParametersImageNamesList | undefined;
   /** The value of this property indicates whether the image built should be pushed to the registry or not. */
@@ -3469,7 +3469,7 @@ export interface FileTaskStepUpdateParameters {
   /** The URL(absolute or relative) of the source context for the task step. */
   contextPath?: string | undefined;
   /** The token (git PAT or SAS token of storage account blob) associated with the context for a step. */
-  contextAccessToken?: string | Redacted.Redacted<string> | undefined;
+  contextAccessToken?: Redacted.Redacted<string> | undefined;
   /** The task template/definition file path relative to the source context. */
   taskFilePath?: string | undefined;
   /** The values/parameters file path relative to the source context. */
@@ -3488,7 +3488,7 @@ export interface EncodedTaskStepUpdateParameters {
   /** The URL(absolute or relative) of the source context for the task step. */
   contextPath?: string | undefined;
   /** The token (git PAT or SAS token of storage account blob) associated with the context for a step. */
-  contextAccessToken?: string | Redacted.Redacted<string> | undefined;
+  contextAccessToken?: Redacted.Redacted<string> | undefined;
   /** Base64 encoded value of the template/definition file content. */
   encodedTaskContent?: string | undefined;
   /** Base64 encoded value of the parameters/values file content. */
@@ -3523,9 +3523,9 @@ export interface AuthInfoUpdateParameters {
   /** The type of Auth token. */
   tokenType?: AuthInfoUpdateParametersTokenType | (string & {}) | undefined;
   /** The access token used to access the source control provider. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** The refresh token used to refresh the access token. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   /** The scope of the access token. */
   scope?: string | undefined;
   /** Time in seconds that the token remains valid */
@@ -3681,14 +3681,14 @@ export interface UpdateTokenResponse {
 export type UpdateWebhookRequestTagsMap = { [key: string]: string | undefined };
 /** Custom headers that will be added to the webhook notifications. */
 export type WebhookPropertiesUpdateParametersCustomHeadersMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 /** The list of actions that trigger the webhook to post notifications. */
 export type WebhookPropertiesUpdateParametersActionsList = Array<WebhookAction | (string & {})>;
 /** The parameters for updating the properties of a webhook. */
 export interface WebhookPropertiesUpdateParameters {
   /** The service URI for the webhook to post notifications. */
-  serviceUri?: string | Redacted.Redacted<string> | undefined;
+  serviceUri?: Redacted.Redacted<string> | undefined;
   /** Custom headers that will be added to the webhook notifications. */
   customHeaders?: WebhookPropertiesUpdateParametersCustomHeadersMap | undefined;
   /** The status of the webhook at the time the operation was called. */

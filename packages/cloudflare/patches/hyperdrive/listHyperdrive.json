@@ -1,0 +1,17 @@
+{
+  "description": "Align hyperdrive#ConfigsList with distilled cloudflare/hyperdrive listConfigs. The endpoint pages its results (20 per page by default, `result_info.page` / `total_pages`; observed 2026-10-06 on an account with 387 configs), so it paginates by page rather than returning a single page.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.hyperdrive#ListHyperdrive/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.hyperdrive#PrivateHostNotAllowed"
+        },
+        {
+          "target": "com.cloudflare.hyperdrive#InvalidObjectIdentifier"
+        }
+      ]
+    }
+  ]
+}

@@ -34,34 +34,31 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export interface DayReportAsnRequest {
-  /** Identifier. */
-  accountId: string;
-  asnId: number;
-  date?: string | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface DayReportAsnResponse {
-  cidr?: string | null | undefined;
-  date?: string | null | undefined;
-  offenseCount?: number | null | undefined;
-}
 export interface DeleteConfigAsnRequest {
   /** Identifier. */
   accountId: string;
   asnId: number;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteConfigAsnResponse {
   asn?: number | null | undefined;
 }
-export interface FullReportAsnRequest {
+export interface GetAsnDayReportRequest {
+  /** Identifier. */
+  accountId: string;
+  asnId: number;
+  date?: string | undefined;
+}
+export interface GetAsnDayReportResponse {
+  cidr?: string | null | undefined;
+  date?: string | null | undefined;
+  offenseCount?: number | null | undefined;
+}
+export interface GetAsnFullReportRequest {
   /** Identifier. */
   accountId: string;
   asnId: number;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface FullReportAsnResponse {
+export interface GetAsnFullReportResponse {
   cidr?: string | null | undefined;
   date?: string | null | undefined;
   offenseCount?: number | null | undefined;
@@ -70,38 +67,19 @@ export interface GetConfigAsnRequest {
   /** Identifier. */
   accountId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetConfigAsnResponse {
   asn?: number | null | undefined;
 }
-export type DayReportAsnError = CloudflareOpError;
-/** Gets all the data the botnet tracking database has for a given ASN registered to user account for given date. If no date is given, it will return results for the previous day. */
-export const dayReportAsn: API.OperationMethod<
-  DayReportAsnRequest,
-  DayReportAsnResponse,
-  DayReportAsnError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<DayReportAsnRequest>,
-  output: __S(2, __c1, 0) as any as S.Schema<DayReportAsnResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DayReportAsn",
-}));
-
 export type DeleteConfigAsnError = CloudflareOpError;
-/** Delete an ASN from botnet threat feed for a given user. */
+/** Delete an ASN Delete an ASN from botnet threat feed for a given user. */
 export const deleteConfigAsn: API.OperationMethod<
   DeleteConfigAsnRequest,
   DeleteConfigAsnResponse,
   DeleteConfigAsnError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c2, 0) as any as S.Schema<DeleteConfigAsnRequest>,
-  output: __S(6, __c3, 0) as any as S.Schema<DeleteConfigAsnResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<DeleteConfigAsnRequest>,
+  output: __S(2, __c1, 0) as any as S.Schema<DeleteConfigAsnResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -110,26 +88,44 @@ export const deleteConfigAsn: API.OperationMethod<
   span: "DeleteConfigAsn",
 }));
 
-export type FullReportAsnError = CloudflareOpError;
-/** Gets all the data the botnet threat feed tracking database has for a given ASN registered to user account. */
-export const fullReportAsn: API.OperationMethod<
-  FullReportAsnRequest,
-  FullReportAsnResponse,
-  FullReportAsnError,
+export type GetAsnDayReportError = CloudflareOpError;
+/** Get daily report Gets all the data the botnet tracking database has for a given ASN registered to user account for given date. If no date is given, it will return results for the previous day. */
+export const getAsnDayReport: API.OperationMethod<
+  GetAsnDayReportRequest,
+  GetAsnDayReportResponse,
+  GetAsnDayReportError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c4, 0) as any as S.Schema<FullReportAsnRequest>,
-  output: __S(2, __c1, 0) as any as S.Schema<FullReportAsnResponse>,
+  input: __S(4, __c2, 0) as any as S.Schema<GetAsnDayReportRequest>,
+  output: __S(6, __c3, 0) as any as S.Schema<GetAsnDayReportResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "FullReportAsn",
+  span: "GetAsnDayReport",
+}));
+
+export type GetAsnFullReportError = CloudflareOpError;
+/** Get full report Gets all the data the botnet threat feed tracking database has for a given ASN registered to user account. */
+export const getAsnFullReport: API.OperationMethod<
+  GetAsnFullReportRequest,
+  GetAsnFullReportResponse,
+  GetAsnFullReportError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(8, __c4, 0) as any as S.Schema<GetAsnFullReportRequest>,
+  output: __S(6, __c3, 0) as any as S.Schema<GetAsnFullReportResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAsnFullReport",
 }));
 
 export type GetConfigAsnError = CloudflareOpError;
-/** Gets a list of all ASNs registered for a user for the DDoS Botnet Feed API. */
+/** Get list of ASNs Gets a list of all ASNs registered for a user for the DDoS Botnet Feed API. */
 export const getConfigAsn: API.OperationMethod<
   GetConfigAsnRequest,
   GetConfigAsnResponse,
@@ -137,7 +133,7 @@ export const getConfigAsn: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10, __c5, 0) as any as S.Schema<GetConfigAsnRequest>,
-  output: __S(6, __c3, 0) as any as S.Schema<GetConfigAsnResponse>,
+  output: __S(2, __c1, 0) as any as S.Schema<GetConfigAsnResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -148,38 +144,6 @@ export const getConfigAsn: API.OperationMethod<
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          asnId: S.Number.pipe(T.Label("asn_id")),
-          date: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/botnet_feed/asn/{asn_id}/day_report",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DayReportAsnRequest" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          cidr: S.optional(S.NullOr(S.String)),
-          date: S.optional(S.NullOr(S.String)),
-          offenseCount: S.optional(S.NullOr(S.Number).pipe(T.Body("offense_count"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DayReportAsnResponse" });
-  }
-}
-function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -198,7 +162,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "DeleteConfigAsnRequest" });
   }
 }
-function __c3(j: number): any {
+function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -206,6 +170,38 @@ function __c3(j: number): any {
           asn: S.optional(S.NullOr(S.Number)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteConfigAsnResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          asnId: S.Number.pipe(T.Label("asn_id")),
+          date: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/botnet_feed/asn/{asn_id}/day_report",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetAsnDayReportRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cidr: S.optional(S.NullOr(S.String)),
+          date: S.optional(S.NullOr(S.String)),
+          offenseCount: S.optional(S.NullOr(S.Number).pipe(T.Body("offense_count"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetAsnDayReportResponse" });
   }
 }
 function __c4(j: number): any {
@@ -224,7 +220,7 @@ function __c4(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "FullReportAsnRequest" });
+      ).annotate({ identifier: "GetAsnFullReportRequest" });
   }
 }
 function __c5(j: number): any {

@@ -43,7 +43,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,7 +64,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +85,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -82,40 +106,50 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
-export type KeyVariantEnum = "VARIANT_UNSPECIFIED" | "VARIANT_CPU" | "VARIANT_GPU" | "VARIANT_TPU";
 export type KeyShapeEnum = "SHAPE_UNSPECIFIED" | "SHAPE_STANDARD" | "SHAPE_HIGHMEM";
+export type KeyVariantEnum = "VARIANT_UNSPECIFIED" | "VARIANT_CPU" | "VARIANT_GPU" | "VARIANT_TPU";
 /** Key fields that uniquely identify a runtime spec. */
 export interface Key {
-  /** Required. Runtime variant. */
-  variant?: KeyVariantEnum | (string & {}) | undefined;
-  /** Required. Runtime accelerator model name (e.g., "T4", "L4", "A100"). For CPU runtime specs, this field will be "NONE". */
-  accelerator?: string | undefined;
   /** Required. Runtime shape. */
   shape?: KeyShapeEnum | (string & {}) | undefined;
+  /** Required. Runtime accelerator model name (e.g., "T4", "L4", "A100"). For CPU runtime specs, this field will be "NONE". */
+  accelerator?: string | undefined;
+  /** Required. Runtime variant. */
+  variant?: KeyVariantEnum | (string & {}) | undefined;
 }
 /** Connection info used to authenticate to the runtime. */
 export interface ConnectionInfo {
+  /** Required. Output only. The runtime proxy token. This is a short-lived credential used to authenticate to the runtime. Clients should set this token as the value of the `X-Colab-Runtime-Proxy-Token` HTTP header when connecting to the runtime, and call the GetRuntime API to refresh this token when approaching `expire_time`. */
+  token?: Redacted.Redacted<string> | undefined;
   /** Required. Output only. The authenticated URL that can be used to connect to the runtime. */
   url?: string | undefined;
-  /** Required. Output only. The runtime proxy token. This is a short-lived credential used to authenticate to the runtime. Clients should set this token as the value of the `X-Colab-Runtime-Proxy-Token` HTTP header when connecting to the runtime, and call the GetRuntime API to refresh this token when approaching `expire_time`. */
-  token?: string | Redacted.Redacted<string> | undefined;
   /** Required. Output only. The expiration time of the runtime proxy token. */
   expireTime?: string | undefined;
 }
 /** A Colab managed runtime. This is essentially a Jupyter server that runs on Google infrastructure. Clients should use the connection_info provided to connect to the runtime, and leverage the standard Jupyter [REST API](https://jupyter-server.readthedocs.io/en/stable/developers/rest-api.html) and/or [client library](https://jupyter-client.readthedocs.io/en/stable/api/jupyter_client.html) to interact with the runtime. */
 export interface Runtime {
-  /** Optional. The version of the runtime image. See [Colab Runtime Version FAQ](https://research.google.com/colaboratory/runtime-version-faq.html) for supported runtime versions. If omitted (empty), the latest runtime image is used. */
-  version?: string | undefined;
   /** Required. The specification of the runtime. When calling `CreateRuntime`, this field should be set to an eligible runtime spec obtained from the ListRuntimeSpecsResponse. */
   runtimeSpec?: Key | undefined;
-  /** Identifier. The name of the runtime in the format `runtimes/{runtime_id}`, where `runtime_id` is either the value supplied via CreateRuntimeRequest.runtime_id or, if none was supplied, a random ID generated by the backend. */
-  name?: string | undefined;
   /** Output only. The connection info used to authenticate to the runtime. */
   connectionInfo?: ConnectionInfo | undefined;
+  /** Identifier. The name of the runtime in the format `runtimes/{runtime_id}`, where `runtime_id` is either the value supplied via CreateRuntimeRequest.runtime_id or, if none was supplied, a random ID generated by the backend. */
+  name?: string | undefined;
+  /** Optional. The version of the runtime image. See [Colab Runtime Version FAQ](https://research.google.com/colaboratory/runtime-version-faq.html) for supported runtime versions. If omitted (empty), the latest runtime image is used. */
+  version?: string | undefined;
 }
 export interface CreateRuntimesRequest extends Runtime {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A unique identifier for this request. This request is only idempotent if a `request_id` is provided. See [AIP-155](https://google.aip.dev/155) for more details. If provided, the request ID must be in UUID4 format per https://linter.aip.dev/155/request-id-format. */
   requestId?: string | undefined;
   /** Optional. A unique identifier for the runtime. If not supplied, a random ID will be generated. If a runtime with the given ID owned by the requesting user already exists, a completed Operation with an [`ALREADY_EXISTS` (code: 6)](https://github.com/googleapis/googleapis/blob/437254f595a380cd9323111700ce0fcf9d6d2c21/google/rpc/code.proto#L84) error will be returned. See [AIP-133](https://google.aip.dev/133#user-specified-ids) for more details. The ID must conform to [RFC-1034](https://datatracker.ietf.org/doc/html/rfc1034), specifically: - 1 to 63 characters - Lower-case letters, digits, and hyphens - Start with a letter - End with a letter or digit */
@@ -125,27 +159,29 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
 }
 export interface DeleteRuntimesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the runtime to unassign. Format: `runtimes/{runtime_id}`. */
   name: string;
   /** Optional. If set to `true`, and the runtime is not found, the request will succeed but no action will be taken on the server. */
@@ -153,11 +189,21 @@ export interface DeleteRuntimesRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
+export interface GetOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** The name of the operation resource. */
+  name: string;
+}
 export interface GetRuntimesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the runtime to retrieve. Format: `runtimes/{runtime_id}`. */
   name: string;
 }
 export interface GetSubscriptionV1betaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the subscription to retrieve. The only valid value is "subscription". */
   name: string;
 }
@@ -168,19 +214,41 @@ export type SubscriptionTierEnum =
   | "SUBSCRIPTION_TIER_PRO_PLUS";
 /** Colab user subscription information. */
 export interface Subscription {
-  /** Required. User's Colab subscription tier. */
-  tier?: SubscriptionTierEnum | undefined;
   /** Identifier. Name of the subscription. This will always be "subscription". */
   name?: string | undefined;
+  /** Required. User's Colab subscription tier. */
+  tier?: SubscriptionTierEnum | undefined;
 }
-export interface ListRuntimesRequest {}
+export interface ListOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
+}
+export type OperationList = Array<Operation>;
+/** The response message for Operations.ListOperations. */
+export interface ListOperationsResponse {
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
+  /** A list of operations that matches the specified filter in the request. */
+  operations?: OperationList | undefined;
+}
+export interface ListRuntimesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type RuntimeList = Array<Runtime>;
 /** Response message for `ListRuntimes`. */
 export interface ListRuntimesResponse {
   /** The list of runtimes assigned to the requesting user. */
   runtimes?: RuntimeList | undefined;
 }
-export interface ListRuntimespecsRequest {}
+export interface ListRuntimespecsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** A specification of a runtime. */
 export interface RuntimeSpec {
   /** Required. The key of the runtime spec. */
@@ -194,6 +262,14 @@ export interface ListRuntimeSpecsResponse {
   /** The list of runtime specs available to the requesting user. */
   runtimeSpecs?: RuntimeSpecList | undefined;
 }
+export interface WaitOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** The maximum duration to wait before timing out. If left blank, the wait will be at most the time permitted by the underlying HTTP/RPC protocol. If RPC context deadline is also specified, the shorter one will be used. */
+  timeout?: string | undefined;
+  /** The name of the operation resource to wait on. */
+  name: string;
+}
 export type CreateRuntimesError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Creates a Colab runtime assignment. When runtime creation is refused with a [`FAILED_PRECONDITION` (code: 9)](https://github.com/googleapis/googleapis/blob/437254f595a380cd9323111700ce0fcf9d6d2c21/google/rpc/code.proto#L128) error, a more specific error reason will be returned in the details of the Operation error wrapped in google.rpc.ErrorInfo. A requests-per-minute-per-project and a requests-per-minute-per-user quota are enforced on this API. To see the exact limit your project is subject to, after you enable the Colab API, view it in your project's [Quotas & System Limits](https://console.cloud.google.com/apis/api/colaboratory.googleapis.com/quotas) page. Note that there is no usage reporting on the per-user limit and it is not overridable at the individual user level. */
 export const createRuntimes: API.OperationMethod<
@@ -202,8 +278,8 @@ export const createRuntimes: API.OperationMethod<
   CreateRuntimesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateRuntimesRequest>,
-  output: __S(4, __c0, 4) as any as S.Schema<Operation>,
+  input: __S(12, __c3, 0) as any as S.Schema<CreateRuntimesRequest>,
+  output: __S(19, __c4, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -220,14 +296,32 @@ export const deleteRuntimes: API.OperationMethod<
   DeleteRuntimesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<DeleteRuntimesRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<Empty>,
+  input: __S(28, __c7, 0) as any as S.Schema<DeleteRuntimesRequest>,
+  output: __S(29, __c7, 1) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteRuntimes",
+}));
+
+export type GetOperationsError = NotFound | Forbidden | GcpOpError;
+/** Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service. */
+export const getOperations: API.OperationMethod<
+  GetOperationsRequest,
+  Operation,
+  GetOperationsError,
+  GcpOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c8, 0) as any as S.Schema<GetOperationsRequest>,
+  output: __S(19, __c4, 3) as any as S.Schema<Operation>,
+  errors: [NotFound, Forbidden],
+  serviceErrors: GcpServiceErrors,
+  protocol: GcpProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetOperations",
 }));
 
 export type GetRuntimesError = NotFound | Forbidden | GcpOpError;
@@ -238,8 +332,8 @@ export const getRuntimes: API.OperationMethod<
   GetRuntimesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetRuntimesRequest>,
-  output: __S(9, __c1, 1) as any as S.Schema<Runtime>,
+  input: __S(36, __c9, 0) as any as S.Schema<GetRuntimesRequest>,
+  output: __S(21, __c5, 1) as any as S.Schema<Runtime>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -256,8 +350,8 @@ export const getSubscriptionV1beta: API.OperationMethod<
   GetSubscriptionV1betaError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<GetSubscriptionV1betaRequest>,
-  output: __S(41, __c5, 1) as any as S.Schema<Subscription>,
+  input: __S(40, __c10, 0) as any as S.Schema<GetSubscriptionV1betaRequest>,
+  output: __S(41, __c10, 1) as any as S.Schema<Subscription>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -265,6 +359,26 @@ export const getSubscriptionV1beta: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "GetSubscriptionV1beta",
 }));
+
+export type ListOperationsError = NotFound | Forbidden | GcpOpError;
+/** Lists operations that match the specified filter in the request. If the server doesn't support this method, it returns `UNIMPLEMENTED`. */
+export const listOperations: API.PaginatedOperationMethod<
+  ListOperationsRequest,
+  ListOperationsResponse,
+  ListOperationsError,
+  GcpOpContext,
+  ListOperationsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(44, __c11, 0) as any as S.Schema<ListOperationsRequest>,
+  output: __S(46, __c11, 2) as any as S.Schema<ListOperationsResponse>,
+  errors: [NotFound, Forbidden],
+  serviceErrors: GcpServiceErrors,
+  protocol: GcpProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListOperations",
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type ListRuntimesError = NotFound | Forbidden | GcpOpError;
 /** Lists Colab runtimes assigned to the requesting user. */
@@ -274,8 +388,8 @@ export const listRuntimes: API.OperationMethod<
   ListRuntimesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<ListRuntimesRequest>,
-  output: __S(50, __c6, 2) as any as S.Schema<ListRuntimesResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<ListRuntimesRequest>,
+  output: __S(2, __c0, 2) as any as S.Schema<ListRuntimesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -292,8 +406,8 @@ export const listRuntimespecs: API.OperationMethod<
   ListRuntimespecsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<ListRuntimespecsRequest>,
-  output: __S(59, __c7, 3) as any as S.Schema<ListRuntimeSpecsResponse>,
+  input: __S(4, __c1, 0) as any as S.Schema<ListRuntimespecsRequest>,
+  output: __S(7, __c1, 3) as any as S.Schema<ListRuntimeSpecsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -302,14 +416,106 @@ export const listRuntimespecs: API.OperationMethod<
   span: "ListRuntimespecs",
 }));
 
+export type WaitOperationsError = NotFound | Forbidden | GcpOpError;
+/** Waits until the specified long-running operation is done or reaches at most a specified timeout, returning the latest state. If the operation is already done, the latest state is immediately returned. If the timeout specified is greater than the default HTTP/RPC timeout, the HTTP/RPC timeout is used. If the server does not support this method, it returns `google.rpc.Code.UNIMPLEMENTED`. Note that this method is on a best-effort basis. It may return the latest state before the specified timeout (including immediately), meaning even an immediate response is no guarantee that the operation is done. */
+export const waitOperations: API.OperationMethod<
+  WaitOperationsRequest,
+  Operation,
+  WaitOperationsError,
+  GcpOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(8, __c2, 0) as any as S.Schema<WaitOperationsRequest>,
+  output: __S(19, __c4, 3) as any as S.Schema<Operation>,
+  errors: [NotFound, Forbidden],
+  serviceErrors: GcpServiceErrors,
+  protocol: GcpProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "WaitOperations",
+}));
+
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1beta/runtimes",
+            baseUrl: "https://colaboratory.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListRuntimesRequest" });
+    case 1:
+      return S.Array(__S(21, __c5, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          runtimes: S.optional(__S(1, __c0, 1)),
+        }),
+      ).annotate({ identifier: "ListRuntimesResponse" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1beta/runtimespecs",
+            baseUrl: "https://colaboratory.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListRuntimespecsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(__S(24, __c6, 0)),
+          eligible: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "RuntimeSpec" });
+    case 2:
+      return S.Array(__S(5, __c1, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          runtimeSpecs: S.optional(__S(6, __c1, 2)),
+        }),
+      ).annotate({ identifier: "ListRuntimeSpecsResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1beta/{+name}:wait",
+            baseUrl: "https://colaboratory.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "WaitOperationsRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(9, __c1, 1),
+          __S(21, __c5, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             runtimeId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -321,68 +527,73 @@ function __c0(j: number): any {
           }),
         ),
       ).annotate({ identifier: "CreateRuntimesRequest" });
-    case 1:
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
       return S.Record(S.String, S.Unknown);
+    case 1:
+      return S.Array(__S(16, __c4, 0));
     case 2:
-      return S.Array(__S(1, __c0, 1));
+      return S.suspend(() =>
+        S.Struct({
+          details: S.optional(__S(17, __c4, 1)),
+          code: S.optional(S.Number),
+          message: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Status" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(S.String),
-          details: S.optional(__S(2, __c0, 2)),
-          code: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Status" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          done: S.optional(S.Boolean),
-          metadata: S.optional(__S(1, __c0, 1)),
+          response: S.optional(__S(16, __c4, 0)),
+          metadata: S.optional(__S(16, __c4, 0)),
+          error: S.optional(__S(18, __c4, 2)),
           name: S.optional(S.String),
-          error: S.optional(__S(3, __c0, 3)),
-          response: S.optional(__S(1, __c0, 1)),
+          done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Operation" });
   }
 }
-function __c1(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          url: S.optional(S.String),
           expireTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConnectionInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
-          runtimeSpec: S.optional(__S(16, __c2, 0)),
+          runtimeSpec: S.optional(__S(24, __c6, 0)),
+          connectionInfo: S.optional(__S(20, __c5, 0)),
           name: S.optional(S.String),
-          connectionInfo: S.optional(__S(8, __c1, 0)),
+          version: S.optional(S.String),
         }),
       ).annotate({ identifier: "Runtime" });
   }
 }
-function __c2(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          variant: S.optional(S.String),
-          accelerator: S.optional(S.String),
           shape: S.optional(S.String),
+          accelerator: S.optional(S.String),
+          variant: S.optional(S.String),
         }),
       ).annotate({ identifier: "Key" });
   }
 }
-function __c3(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           allowMissing: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -397,11 +608,29 @@ function __c3(j: number): any {
       return S.suspend(() => S.Struct({})).annotate({ identifier: "Empty" });
   }
 }
-function __c4(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1beta/{+name}",
+            baseUrl: "https://colaboratory.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "GetOperationsRequest" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -413,11 +642,12 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetRuntimesRequest" });
   }
 }
-function __c5(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -430,61 +660,37 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          tier: S.optional(S.String),
           name: S.optional(S.String),
+          tier: S.optional(S.String),
         }),
       ).annotate({ identifier: "Subscription" });
   }
 }
-function __c6(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
-            uri: "v1beta/runtimes",
+            uri: "v1beta/operations",
             baseUrl: "https://colaboratory.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "ListRuntimesRequest" });
+      ).annotate({ identifier: "ListOperationsRequest" });
     case 1:
-      return S.Array(__S(9, __c1, 1));
+      return S.Array(__S(19, __c4, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          runtimes: S.optional(__S(49, __c6, 1)),
+          nextPageToken: S.optional(S.String),
+          operations: S.optional(__S(45, __c11, 1)),
         }),
-      ).annotate({ identifier: "ListRuntimesResponse" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1beta/runtimespecs",
-            baseUrl: "https://colaboratory.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ListRuntimespecsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(__S(16, __c2, 0)),
-          eligible: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "RuntimeSpec" });
-    case 2:
-      return S.Array(__S(57, __c7, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          runtimeSpecs: S.optional(__S(58, __c7, 2)),
-        }),
-      ).annotate({ identifier: "ListRuntimeSpecsResponse" });
+      ).annotate({ identifier: "ListOperationsResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

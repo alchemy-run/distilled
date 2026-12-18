@@ -131,12 +131,12 @@ export interface Code {
   TempCosObjectName?: string | undefined;
   GitUrl?: string | undefined;
   GitUserName?: string | undefined;
-  GitPassword?: string | Redacted.Redacted<string> | undefined;
-  GitPasswordSecret?: string | Redacted.Redacted<string> | undefined;
+  GitPassword?: Redacted.Redacted<string> | undefined;
+  GitPasswordSecret?: Redacted.Redacted<string> | undefined;
   GitBranch?: string | undefined;
   GitDirectory?: string | undefined;
   GitCommitId?: string | undefined;
-  GitUserNameSecret?: string | Redacted.Redacted<string> | undefined;
+  GitUserNameSecret?: Redacted.Redacted<string> | undefined;
   ImageConfig?: ImageConfig | undefined;
 }
 export interface Variable {

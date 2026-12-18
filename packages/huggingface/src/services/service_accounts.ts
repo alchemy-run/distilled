@@ -54,6 +54,7 @@ export type CreateServiceAccountTokenRequestPermissionsItem =
   | "collection.write"
   | "resourceGroup.write"
   | "job.write"
+  | "vps.write"
   | "org.serviceAccounts.read"
   | "org.serviceAccounts.write"
   | "org.auditLog.write";
@@ -135,7 +136,7 @@ export interface CreateServiceAccountTokenResponseTokenInfo {
 }
 export interface CreateServiceAccountTokenResponse {
   /** The access token - store this securely, it cannot be retrieved later */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   tokenInfo: CreateServiceAccountTokenResponseTokenInfo;
 }
 export interface CreateServiceAccountTrustedPublisherRequestClaimsValueCase0 {
@@ -304,6 +305,7 @@ export type GetServiceAccountResponseAccessTokensItemPermissionsItem =
   | "collection.write"
   | "resourceGroup.write"
   | "job.write"
+  | "vps.write"
   | "org.serviceAccounts.read"
   | "org.serviceAccounts.write"
   | "org.auditLog.write";
@@ -497,7 +499,7 @@ export interface RotateServiceAccountTokenResponseTokenInfo {
 }
 export interface RotateServiceAccountTokenResponse {
   /** The new access token */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   tokenInfo: RotateServiceAccountTokenResponseTokenInfo;
 }
 export type UpdateServiceAccountTokenRequestPermissionsItem =
@@ -513,6 +515,7 @@ export type UpdateServiceAccountTokenRequestPermissionsItem =
   | "collection.write"
   | "resourceGroup.write"
   | "job.write"
+  | "vps.write"
   | "org.serviceAccounts.read"
   | "org.serviceAccounts.write"
   | "org.auditLog.write";

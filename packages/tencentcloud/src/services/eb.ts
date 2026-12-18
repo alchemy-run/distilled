@@ -86,7 +86,7 @@ export interface CkafkaParams {
 export interface DTSParams {
   ConsumerGroupName: string;
   Account: string;
-  Password: string | Redacted.Redacted<string> | null;
+  Password: Redacted.Redacted<string> | null;
 }
 export interface TDMQParams {
   ClusterType?: string | null | undefined;

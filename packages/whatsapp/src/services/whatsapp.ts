@@ -44,7 +44,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: GraphAPIError | ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -60,7 +63,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: GraphAPIError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -80,7 +86,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: GraphAPIError | ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -96,7 +105,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: GraphAPIError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The recipient is not in the test number's allowed list (Graph error 131030). Add it in the App Dashboard's API Setup before sending from a test number. */
@@ -109,7 +121,13 @@ export class RecipientNotAllowed
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, code: 131030 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** No approved template with this name exists in the requested language (Graph error 132001). */
 export class TemplateNotFound
@@ -121,7 +139,13 @@ export class TemplateNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, code: 132001 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UnprocessableEntity
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -136,7 +160,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: GraphAPIError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AcceptWhatsAppBusinessSolutionRequest {
@@ -1738,7 +1765,7 @@ export interface SipServerInfo {
   /** SIP server port (optional) */
   port?: number | undefined;
   /** SIP password (only included when include_sip_credentials=true) */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** SIP server configuration */
 export type SipSettingsResponseServersList = Array<SipServerInfo>;
@@ -1796,7 +1823,7 @@ export interface PayloadEncryptionSettingsResponse {
   /** Client encryption key fingerprint (when encryption is enabled) */
   client_encryption_key_fingerprint?: string | undefined;
   /** Cloud encryption key (when encryption is enabled) */
-  cloud_encryption_key?: string | Redacted.Redacted<string> | undefined;
+  cloud_encryption_key?: Redacted.Redacted<string> | undefined;
 }
 /** Data storage configuration status */
 export type StorageConfigurationSettingsResponseStatus = "default" | "in_country_storage_enabled";
@@ -1944,7 +1971,7 @@ export interface GetSolutionAccessTokenRequest {
 /** Granular BISU access token response for Multi-Partner Solution partners */
 export interface WhatsAppBusinessSolutionAccessToken {
   /** Granular BISU access token for accessing customer business resources */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** Unix timestamp indicating when the access token expires */
   expires_at: number;
 }
@@ -2617,7 +2644,7 @@ export type RegisterWhatsAppBusinessPhoneNumberRequestMessagingProduct = "whatsa
 /** Backup data for migrating existing WhatsApp Business accounts */
 export interface WhatsAppBusinessAccountBackup {
   /** Backup password for account migration */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Encrypted backup data for account migration */
   data?: string | undefined;
 }
@@ -3434,7 +3461,7 @@ export interface SubscribeToWabaWebhooksRequest {
   /** Custom webhook callback URL to override app default */
   override_callback_uri?: string | undefined;
   /** Verification token for webhook security */
-  verify_token?: string | Redacted.Redacted<string> | undefined;
+  verify_token?: Redacted.Redacted<string> | undefined;
 }
 /** Array containing subscription details */
 export type SubscriptionResponseDataList = Array<SubscribedApp>;
@@ -3643,7 +3670,7 @@ export interface WebhookConfiguration {
   /** Override callback URI for webhook notifications (can be empty string) */
   override_callback_uri: string;
   /** Token used to verify webhook requests */
-  verify_token?: string | Redacted.Redacted<string> | undefined;
+  verify_token?: Redacted.Redacted<string> | undefined;
 }
 export interface UpdatePhoneNumberRequest {
   /** Your WhatsApp Business Account phone number ID (CSID). This ID is provided when you register the phone number and can be found in your WhatsApp Business Manager. */
@@ -3714,7 +3741,7 @@ export interface PayloadEncryptionSettings {
   /** Enable or disable payload encryption */
   status: PayloadEncryptionSettingsStatus | (string & {});
   /** Base64-encoded public key for payload encryption (required when enabling encryption) */
-  client_encryption_key?: string | Redacted.Redacted<string> | undefined;
+  client_encryption_key?: Redacted.Redacted<string> | undefined;
 }
 export interface PayloadEncryptionSettingsRequest {
   payload_encryption: PayloadEncryptionSettings;
@@ -8721,7 +8748,7 @@ function __c95(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Business_ID: S.String.pipe(T.Label()),
-          business_type: S.optional(__S(1936, __c121, 0).pipe(T.Query())),
+          business_type: S.optional(__S(1936, __c121, 0).pipe(T.Query(), T.CommaDelimited())),
           after: S.optional(S.String.pipe(T.Query())),
           first: S.optional(S.Number.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),

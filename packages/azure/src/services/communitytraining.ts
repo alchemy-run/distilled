@@ -48,11 +48,11 @@ export interface IdentityConfigurationProperties {
   /** The clientId of the application registered in the selected identity provider for the Community Training Resource */
   clientId: string;
   /** The client secret of the application registered in the selected identity provider for the Community Training Resource */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   /** The name of the authentication policy registered in ADB2C for the Community Training Resource */
   b2cAuthenticationPolicy?: string | undefined;
   /** The name of the password reset policy registered in ADB2C for the Community Training Resource */
-  b2cPasswordResetPolicy?: string | Redacted.Redacted<string> | undefined;
+  b2cPasswordResetPolicy?: Redacted.Redacted<string> | undefined;
   /** The custom login parameters for the Community Training Resource */
   customLoginParameters?: string | undefined;
 }
@@ -314,11 +314,11 @@ export interface IdentityConfigurationPropertiesUpdate {
   /** The clientId of the application registered in the selected identity provider for the Community Training Resource */
   clientId?: string | undefined;
   /** The client secret of the application registered in the selected identity provider for the Community Training Resource */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** The name of the authentication policy registered in ADB2C for the Community Training Resource */
   b2cAuthenticationPolicy?: string | undefined;
   /** The name of the password reset policy registered in ADB2C for the Community Training Resource */
-  b2cPasswordResetPolicy?: string | Redacted.Redacted<string> | undefined;
+  b2cPasswordResetPolicy?: Redacted.Redacted<string> | undefined;
   /** The custom login parameters for the Community Training Resource */
   customLoginParameters?: string | undefined;
 }

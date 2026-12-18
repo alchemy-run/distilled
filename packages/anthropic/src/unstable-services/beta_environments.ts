@@ -39,7 +39,9 @@ export class EnvironmentKeyRequired
     [{ status: 401, message: { includes: "environment key" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: BetaErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class WorkQueueNotEmpty
@@ -54,10 +56,13 @@ export class WorkQueueNotEmpty
     [{ status: 409, message: { includes: "work queue" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: BetaErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type AnthropicBetaCase1 =
+/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
+export type AnthropicBeta =
   | "computer-use-2024-10-22"
   | "computer-use-2025-01-24"
   | "output-128k-2025-02-19"
@@ -114,12 +119,15 @@ export type AnthropicBetaCase1 =
   | "skills-2025-10-02"
   | "cache-diagnosis-2026-04-07"
   | "ce-user-management-2026-07-13"
+  | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
+  | "ce-connectors-2026-09-16"
+  | "ce-project-tags-2026-10-09"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
-  | "user-profiles-billing-2026-10-01";
-/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
-export type AnthropicBeta = string | AnthropicBetaCase1;
+  | "platform-efs-attestation-2026-11-05"
+  | "user-profiles-billing-2026-10-01"
+  | (string & {});
 /** Optional header to specify the beta version(s) you want to use. */
 export type AcknowledgeWorkRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface AcknowledgeWorkRequest {
@@ -129,7 +137,7 @@ export interface AcknowledgeWorkRequest {
   anthropicBeta?: AcknowledgeWorkRequestAnthropicBetaList | undefined;
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
-  authorization?: string | Redacted.Redacted<string> | undefined;
+  authorization?: Redacted.Redacted<string> | undefined;
 }
 /** Work data for session work items. This resource type is used when work represents a session that needs to be executed in a self-hosted environment. */
 export interface BetaSessionWorkData {
@@ -159,7 +167,7 @@ export interface BetaSelfHostedWork {
   /** User-provided metadata key-value pairs associated with this work item */
   metadata: BetaSelfHostedWorkMetadataMap;
   /** Credential payload used by the environment worker to execute this work item. May be populated when polling for work; null on all other retrieval paths. */
-  secret: string | Redacted.Redacted<string> | null;
+  secret: Redacted.Redacted<string> | null;
   /** RFC 3339 timestamp when work execution started */
   started_at: string | null;
   /** Current state of the work item */
@@ -361,6 +369,8 @@ export interface DeleteEnvironmentRequest {
 /** Response after deleting an environment. */
 export interface BetaEnvironmentDeleteResponse {
   /** Environment identifier */
+  environment_id: string;
+  /** Environment identifier */
   id: string;
   /** The type of response */
   type: string;
@@ -384,7 +394,7 @@ export interface GetEnvironmentStatsRequest {
   anthropicBeta?: GetEnvironmentStatsRequestAnthropicBetaList | undefined;
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
-  authorization?: string | Redacted.Redacted<string> | undefined;
+  authorization?: Redacted.Redacted<string> | undefined;
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
@@ -450,7 +460,7 @@ export interface ListWorkRequest {
   anthropicBeta?: ListWorkRequestAnthropicBetaList | undefined;
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
-  authorization?: string | Redacted.Redacted<string> | undefined;
+  authorization?: Redacted.Redacted<string> | undefined;
 }
 /** List of work items */
 export type BetaSelfHostedWorkListResponseDataList = Array<BetaSelfHostedWork>;
@@ -475,7 +485,7 @@ export interface PollWorkRequest {
   anthropicVersion?: string | undefined;
   /** Unique identifier for the specific worker polling, used to track aggregated environment-level work metrics in Console */
   anthropicWorkerID?: string | undefined;
-  authorization?: string | Redacted.Redacted<string> | undefined;
+  authorization?: Redacted.Redacted<string> | undefined;
 }
 export type PollWorkResponse = BetaSelfHostedWork | null;
 /** Optional header to specify the beta version(s) you want to use. */
@@ -491,7 +501,7 @@ export interface RecordHeartbeatRequest {
   anthropicBeta?: RecordHeartbeatRequestAnthropicBetaList | undefined;
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
-  authorization?: string | Redacted.Redacted<string> | undefined;
+  authorization?: Redacted.Redacted<string> | undefined;
 }
 /** Current state of the work item (active/stopping/stopped) */
 export type BetaSelfHostedWorkHeartbeatResponseState =
@@ -522,7 +532,7 @@ export interface StopWorkRequest {
   anthropicBeta?: StopWorkRequestAnthropicBetaList | undefined;
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
-  authorization?: string | Redacted.Redacted<string> | undefined;
+  authorization?: Redacted.Redacted<string> | undefined;
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
   /** If true, immediately stop work without graceful shutdown */
@@ -607,7 +617,7 @@ export const acknowledgeWork: API.OperationMethod<
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c8, 0) as any as S.Schema<AcknowledgeWorkRequest>,
-  output: __S(48, __c12, 0) as any as S.Schema<BetaSelfHostedWork>,
+  output: __S(45, __c11, 1) as any as S.Schema<BetaSelfHostedWork>,
   errors: [EnvironmentKeyRequired],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -624,8 +634,8 @@ export const archiveEnvironment: API.OperationMethod<
   ArchiveEnvironmentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<ArchiveEnvironmentRequest>,
-  output: __S(56, __c14, 0) as any as S.Schema<BetaEnvironment>,
+  input: __S(48, __c12, 0) as any as S.Schema<ArchiveEnvironmentRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<BetaEnvironment>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -642,8 +652,8 @@ export const createEnvironment: API.OperationMethod<
   CreateEnvironmentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<CreateEnvironmentRequest>,
-  output: __S(56, __c14, 0) as any as S.Schema<BetaEnvironment>,
+  input: __S(56, __c14, 0) as any as S.Schema<CreateEnvironmentRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<BetaEnvironment>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -660,8 +670,8 @@ export const deleteEnvironment: API.OperationMethod<
   DeleteEnvironmentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<DeleteEnvironmentRequest>,
-  output: __S(44, __c11, 0) as any as S.Schema<BetaEnvironmentDeleteResponse>,
+  input: __S(60, __c15, 0) as any as S.Schema<DeleteEnvironmentRequest>,
+  output: __S(61, __c15, 1) as any as S.Schema<BetaEnvironmentDeleteResponse>,
   errors: [WorkQueueNotEmpty],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -678,8 +688,8 @@ export const getEnvironment: API.OperationMethod<
   GetEnvironmentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<GetEnvironmentRequest>,
-  output: __S(56, __c14, 0) as any as S.Schema<BetaEnvironment>,
+  input: __S(64, __c16, 0) as any as S.Schema<GetEnvironmentRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<BetaEnvironment>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -696,8 +706,8 @@ export const getEnvironmentStats: API.OperationMethod<
   GetEnvironmentStatsError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<GetEnvironmentStatsRequest>,
-  output: __S(73, __c18, 1) as any as S.Schema<BetaSelfHostedWorkQueueStats>,
+  input: __S(68, __c17, 0) as any as S.Schema<GetEnvironmentStatsRequest>,
+  output: __S(69, __c17, 1) as any as S.Schema<BetaSelfHostedWorkQueueStats>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -714,8 +724,8 @@ export const getWork: API.OperationMethod<
   GetWorkError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(76, __c19, 0) as any as S.Schema<GetWorkRequest>,
-  output: __S(48, __c12, 0) as any as S.Schema<BetaSelfHostedWork>,
+  input: __S(72, __c18, 0) as any as S.Schema<GetWorkRequest>,
+  output: __S(45, __c11, 1) as any as S.Schema<BetaSelfHostedWork>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -734,8 +744,8 @@ export const listEnvironments: API.PaginatedOperationMethod<
   BetaEnvironment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(80, __c20, 0) as any as S.Schema<ListEnvironmentsRequest>,
-    output: __S(82, __c20, 2) as any as S.Schema<BetaEnvironmentListResponse>,
+    input: __S(76, __c19, 0) as any as S.Schema<ListEnvironmentsRequest>,
+    output: __S(78, __c19, 2) as any as S.Schema<BetaEnvironmentListResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -827,7 +837,7 @@ export const stopWork: API.OperationMethod<
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c4, 0) as any as S.Schema<StopWorkRequest>,
-  output: __S(48, __c12, 0) as any as S.Schema<BetaSelfHostedWork>,
+  output: __S(45, __c11, 1) as any as S.Schema<BetaSelfHostedWork>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -845,7 +855,7 @@ export const updateEnvironment: API.OperationMethod<
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(20, __c5, 0) as any as S.Schema<UpdateEnvironmentRequest>,
-  output: __S(56, __c14, 0) as any as S.Schema<BetaEnvironment>,
+  output: __S(52, __c13, 0) as any as S.Schema<BetaEnvironment>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -863,7 +873,7 @@ export const updateWork: API.OperationMethod<
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(28, __c7, 0) as any as S.Schema<UpdateWorkRequest>,
-  output: __S(48, __c12, 0) as any as S.Schema<BetaSelfHostedWork>,
+  output: __S(45, __c11, 1) as any as S.Schema<BetaSelfHostedWork>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -901,7 +911,7 @@ function __c1(j: number): any {
         ),
       ).annotate({ identifier: "ListWorkRequest" });
     case 1:
-      return S.Array(__S(48, __c12, 0));
+      return S.Array(__S(45, __c11, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -928,7 +938,7 @@ function __c2(j: number): any {
         ),
       ).annotate({ identifier: "PollWorkRequest" });
     case 1:
-      return S.suspend(() => S.NullOr(__S(48, __c12, 0)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(45, __c11, 1)).pipe(T.RawResponseRoot())).annotate({
         identifier: "PollWorkResponse",
       });
   }
@@ -1055,7 +1065,7 @@ function __c8(j: number): any {
 function __c9(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.Array(S.String);
   }
 }
 function __c10(j: number): any {
@@ -1073,11 +1083,7 @@ function __c11(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "BetaSessionWorkData" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           acknowledged_at: S.NullOr(S.String),
@@ -1097,7 +1103,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "BetaSelfHostedWork" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1112,7 +1118,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "ArchiveEnvironmentRequest" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1131,7 +1137,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "BetaEnvironment" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1148,7 +1154,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "CreateEnvironmentRequest" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1160,9 +1166,17 @@ function __c16(j: number): any {
           force: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/v1/environments/{environment_id}", code: 200 })),
       ).annotate({ identifier: "DeleteEnvironmentRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          environment_id: S.String,
+          id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaEnvironmentDeleteResponse" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1175,7 +1189,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetEnvironmentRequest" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1201,7 +1215,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "BetaSelfHostedWorkQueueStats" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1221,7 +1235,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetWorkRequest" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1235,11 +1249,11 @@ function __c20(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/environments", code: 200 })),
       ).annotate({ identifier: "ListEnvironmentsRequest" });
     case 1:
-      return S.Array(__S(56, __c14, 0));
+      return S.Array(__S(52, __c13, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(81, __c20, 1),
+          data: __S(77, __c19, 1),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "BetaEnvironmentListResponse" });

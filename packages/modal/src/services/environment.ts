@@ -34,7 +34,13 @@ export class EnvironmentAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 6 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The workspace's plan doesn't include environment budgets (gRPC PERMISSION_DENIED). */
 export class EnvironmentBudgetsNotEnabled
@@ -46,7 +52,13 @@ export class EnvironmentBudgetsNotEnabled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7, message: { includes: "budgets are not enabled" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The environment doesn't exist (gRPC NOT_FOUND). */
 export class EnvironmentNotFound
@@ -58,7 +70,13 @@ export class EnvironmentNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 5 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Environment-scoped settings, with workspace-level defaults. Note that we use MergeFrom to combine workspace / environment settings, which will *append* any `repeated` fields! */
 export interface EnvironmentSettings {
@@ -73,21 +91,23 @@ export interface EnvironmentSettings {
 export type EnvironmentType =
   | "ENVIRONMENT_TYPE_UNSPECIFIED"
   | "ENVIRONMENT_TYPE_PUBLIC"
-  | "ENVIRONMENT_TYPE_MODAL_ADMINISTERED";
+  | "ENVIRONMENT_TYPE_MODAL_ADMINISTERED"
+  | (string & {});
 export type EnvironmentRole =
   | "ENVIRONMENT_ROLE_UNSPECIFIED"
   | "ENVIRONMENT_ROLE_VIEWER"
   | "ENVIRONMENT_ROLE_CONTRIBUTOR"
   | "ENVIRONMENT_ROLE_NO_ACCESS"
   | "ENVIRONMENT_ROLE_MODAL_ADMINISTERED_OBSERVER"
-  | "ENVIRONMENT_ROLE_CUSTOM";
+  | "ENVIRONMENT_ROLE_CUSTOM"
+  | (string & {});
 export type StringMap = { [key: string]: string | undefined };
 export interface CreateEnvironmentRequest {
   name?: string | undefined;
   isManaged?: boolean | undefined;
   settings?: EnvironmentSettings | undefined;
-  environmentType?: EnvironmentType | (string & {}) | undefined;
-  defaultMemberRole?: EnvironmentRole | (string & {}) | undefined;
+  environmentType?: EnvironmentType | undefined;
+  defaultMemberRole?: EnvironmentRole | undefined;
   /** String representation; parsed when the enum is unspecified. */
   defaultMemberRoleStr?: string | undefined;
   experimentalOptions?: StringMap | undefined;
@@ -126,7 +146,8 @@ export type MemberRole =
   | "MEMBER_ROLE_UNSPECIFIED"
   | "MEMBER_ROLE_USER"
   | "MEMBER_ROLE_MANAGER"
-  | "MEMBER_ROLE_OWNER";
+  | "MEMBER_ROLE_OWNER"
+  | (string & {});
 export interface EnvironmentGetManagedResponsePrincipalEnvRole {
   userId: string;
   serviceUserId: string;
@@ -152,10 +173,11 @@ export type ObjectCreationType =
   | "OBJECT_CREATION_TYPE_CREATE_FAIL_IF_EXISTS"
   | "OBJECT_CREATION_TYPE_CREATE_OVERWRITE_IF_EXISTS"
   | "OBJECT_CREATION_TYPE_ANONYMOUS_OWNED_BY_APP"
-  | "OBJECT_CREATION_TYPE_EPHEMERAL";
+  | "OBJECT_CREATION_TYPE_EPHEMERAL"
+  | (string & {});
 export interface EnvironmentGetOrCreateRequest {
   deploymentName?: string | undefined;
-  objectCreationType?: ObjectCreationType | (string & {}) | undefined;
+  objectCreationType?: ObjectCreationType | undefined;
 }
 export interface EnvironmentMetadata {
   name: string;
@@ -212,13 +234,13 @@ export interface EnvironmentSetBudgetRequest {
 export interface EnvironmentSetBudgetResponse {}
 export interface EnvironmentSetDefaultMemberRoleRequest {
   environmentId?: string | undefined;
-  defaultMemberRole?: EnvironmentRole | (string & {}) | undefined;
+  defaultMemberRole?: EnvironmentRole | undefined;
 }
 export interface EnvironmentSetDefaultMemberRoleResponse {}
 export interface EnvironmentSetManagedRequest {
   environmentId?: string | undefined;
   managed?: boolean | undefined;
-  defaultMemberRole?: EnvironmentRole | (string & {}) | undefined;
+  defaultMemberRole?: EnvironmentRole | undefined;
 }
 export interface EnvironmentSetManagedResponse {}
 export interface ListEnvironmentRequest {}
@@ -247,16 +269,20 @@ export interface EnvironmentListItem {
   createdBy?: string | undefined;
   createdByAvatarUrl?: string | undefined;
   createdByUserId?: string | undefined;
+  isIsolated?: boolean | undefined;
+  /** string repr of default_member_role for use in the client */
+  defaultMemberRoleStr?: string | undefined;
 }
 export type EnvironmentListItemList = Array<EnvironmentListItem>;
 export interface ListEnvironmentResponse {
   items: EnvironmentListItemList;
+  restrictedEnvironmentIsolationExempt: boolean;
 }
 export interface SetEnvironmentRoleRequest {
   environmentId?: string | undefined;
   userId?: string | undefined;
   serviceUserId?: string | undefined;
-  role?: EnvironmentRole | (string & {}) | undefined;
+  role?: EnvironmentRole | undefined;
   /** String representation from the CLI; parsed when role is unspecified */
   roleStr?: string | undefined;
   serviceUserName?: string | undefined;
@@ -271,17 +297,15 @@ export type EnvironmentBlockUnauthenticatedResources =
   | "ENVIRONMENT_BLOCK_UNAUTHENTICATED_RESOURCES_UNSPECIFIED"
   | "ENVIRONMENT_BLOCK_UNAUTHENTICATED_RESOURCES_INHERIT"
   | "ENVIRONMENT_BLOCK_UNAUTHENTICATED_RESOURCES_BLOCK"
-  | "ENVIRONMENT_BLOCK_UNAUTHENTICATED_RESOURCES_ALLOW";
+  | "ENVIRONMENT_BLOCK_UNAUTHENTICATED_RESOURCES_ALLOW"
+  | (string & {});
 export interface UpdateEnvironmentRequest {
   currentName?: string | undefined;
   name?: string | undefined;
   webSuffix?: string | undefined;
   maxConcurrentTasks?: number | undefined;
   maxConcurrentGpus?: number | undefined;
-  blockUnauthenticatedResources?:
-    | EnvironmentBlockUnauthenticatedResources
-    | (string & {})
-    | undefined;
+  blockUnauthenticatedResources?: EnvironmentBlockUnauthenticatedResources | undefined;
   imageBuilderVersion?: string | undefined;
 }
 export interface UpdateEnvironmentResponse {
@@ -309,6 +333,9 @@ export interface UpdateEnvironmentResponse {
   createdBy?: string | undefined;
   createdByAvatarUrl?: string | undefined;
   createdByUserId?: string | undefined;
+  isIsolated?: boolean | undefined;
+  /** string repr of default_member_role for use in the client */
+  defaultMemberRoleStr?: string | undefined;
 }
 export type CreateEnvironmentError = EnvironmentAlreadyExists | ModalOpError;
 export const createEnvironment: API.OperationMethod<
@@ -606,6 +633,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: __S(25, __c3, 1),
+          restrictedEnvironmentIsolationExempt: S.Boolean,
         }),
       ).annotate({ identifier: "ListEnvironmentResponse" });
   }
@@ -638,6 +666,8 @@ function __c4(j: number): any {
           createdBy: S.optional(S.String),
           createdByAvatarUrl: S.optional(S.String),
           createdByUserId: S.optional(S.String),
+          isIsolated: S.optional(S.Boolean),
+          defaultMemberRoleStr: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnvironmentListItem" });
   }

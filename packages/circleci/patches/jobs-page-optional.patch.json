@@ -1,0 +1,9 @@
+{
+  "description": "`GET /api/v3/jobs` returns `page` only when it lists a project's jobs. The spec's own description of the operation (also at https://circleci.com/docs/api/v3/jobs.md) says: \"Only the project list has a page object; the other modes ignore page[limit] and page[cursor].\" The response schema still marks `page` required, so a `filter[workflow_id]` or `filter[number]` call fails response validation. Make `page` optional.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.circleci.api#GetJobsResponse/members/page/traits/smithy.api#required"
+    }
+  ]
+}

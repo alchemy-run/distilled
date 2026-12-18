@@ -42,7 +42,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -55,7 +63,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +84,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -81,11 +105,21 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The request message for Operations.CancelOperation. */
 export interface CancelOperationRequest {}
 export interface CancelProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -93,16 +127,28 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
-export type StringList = Array<string>;
-/** DNS Peering configuration. */
-export interface DnsPeeringConfig {
-  /** Optional. The domains to peer. */
-  domains?: StringList | undefined;
-  /** Optional. Deprecated: Use `domains` instead. The domain to peer. */
-  domain?: string | undefined;
-  /** Optional. The target network resource name for DNS peering. Format: projects/{project}/global/networks/{network_id} */
-  targetNetwork?: string | undefined;
-}
+export type StringMap = { [key: string]: string | undefined };
+export type AgentConnectivityTemplateDeploymentModelEnum =
+  | "DEPLOYMENT_MODEL_UNSPECIFIED"
+  | "CENTRALIZED"
+  | "AMBIENT";
+export type AgentConnectivityTemplateAccessPathEnum =
+  | "ACCESS_PATH_UNSPECIFIED"
+  | "CLIENT_TO_AGENT"
+  | "AGENT_TO_ANYWHERE";
+export type AgentConnectivityTemplateAgentComputeEnum =
+  | "AGENT_COMPUTE_UNSPECIFIED"
+  | "GKE"
+  | "CLOUD_RUN"
+  | "BORG"
+  | "GCE_VM";
+export type AgentConnectivityTemplateAccessTypesItemEnum =
+  | "ACCESS_TYPE_UNSPECIFIED"
+  | "PUBLIC"
+  | "PRIVATE";
+export type AgentConnectivityTemplateAccessTypesItemEnumList = Array<
+  AgentConnectivityTemplateAccessTypesItemEnum | (string & {})
+>;
 export type EgressNetworkConfigVpcEgressEnum =
   | "VPC_EGRESS_UNSPECIFIED"
   | "ALL_TRAFFIC"
@@ -118,67 +164,57 @@ export interface EgressNetworkConfigTlsConfig {
   /** Optional. The trust config resource name. Format: projects/{project}/locations/{location}/trustConfigs/{trust_config} */
   trustConfig?: string | undefined;
 }
+export type StringList = Array<string>;
+/** DNS Peering configuration. */
+export interface DnsPeeringConfig {
+  /** Optional. Deprecated: Use `domains` instead. The domain to peer. */
+  domain?: string | undefined;
+  /** Optional. The target network resource name for DNS peering. Format: projects/{project}/global/networks/{network_id} */
+  targetNetwork?: string | undefined;
+  /** Optional. The domains to peer. */
+  domains?: StringList | undefined;
+}
 /** Egress network config */
 export interface EgressNetworkConfig {
-  /** Optional. Deprecated: Use tls_config instead. The trust config resource name. Format: projects/{project}/locations/{location}/trustConfigs/{trust_config} */
-  trustConfig?: string | undefined;
-  /** Optional. DNS Peering configuration. */
-  dnsPeeringConfig?: DnsPeeringConfig | undefined;
   /** Optional. The VPC egress setting. */
   vpcEgress?: EgressNetworkConfigVpcEgressEnum | (string & {}) | undefined;
   /** Optional. The network attachment resource name. Format: projects/{project}/regions/{region}/networkAttachments/{network_attachment_id} */
   networkAttachment?: string | undefined;
   /** Optional. The TLS configuration for the egress traffic. */
   tlsConfig?: EgressNetworkConfigTlsConfig | undefined;
+  /** Optional. Deprecated: Use tls_config instead. The trust config resource name. Format: projects/{project}/locations/{location}/trustConfigs/{trust_config} */
+  trustConfig?: string | undefined;
+  /** Optional. DNS Peering configuration. */
+  dnsPeeringConfig?: DnsPeeringConfig | undefined;
 }
-export type StringMap = { [key: string]: string | undefined };
-export type AgentConnectivityTemplateDeploymentModelEnum =
-  | "DEPLOYMENT_MODEL_UNSPECIFIED"
-  | "CENTRALIZED"
-  | "AMBIENT";
-export type AgentConnectivityTemplateAccessPathEnum =
-  | "ACCESS_PATH_UNSPECIFIED"
-  | "CLIENT_TO_AGENT"
-  | "AGENT_TO_ANYWHERE";
-export type AgentConnectivityTemplateAccessTypesItemEnum =
-  | "ACCESS_TYPE_UNSPECIFIED"
-  | "PUBLIC"
-  | "PRIVATE";
-export type AgentConnectivityTemplateAccessTypesItemEnumList = Array<
-  AgentConnectivityTemplateAccessTypesItemEnum | (string & {})
->;
-export type AgentConnectivityTemplateAgentComputeEnum =
-  | "AGENT_COMPUTE_UNSPECIFIED"
-  | "GKE"
-  | "CLOUD_RUN"
-  | "BORG"
-  | "GCE_VM";
 /** AgentConnectivityTemplate represents a reusable network configuration. */
 export interface AgentConnectivityTemplate {
-  /** Optional. Configuration for egress network traffic. */
-  egressNetworkConfig?: EgressNetworkConfig | undefined;
   /** Identifier. Name of the AgentConnectivityTemplate resource. It matches pattern `projects/*\/locations/*\/agentConnectivityTemplates/`. */
   name?: string | undefined;
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
   /** Optional. Set of label tags associated with the AgentConnectivityTemplate resource. */
   labels?: StringMap | undefined;
   /** Optional. The deployment model for the gateway. */
   deploymentModel?: AgentConnectivityTemplateDeploymentModelEnum | (string & {}) | undefined;
-  /** Output only. The timestamp when the resource was updated. */
-  updateTime?: string | undefined;
-  /** Optional. Immutable. The path of the access. Maps roughly to ingress/egress, though we keep CLIENT_TO_AGENT and AGENT_TO_ANYWHERE as carryovers from Agent Gateway's original resource model. The path is immutable once set. Exactly one path can be set. */
-  accessPath?: AgentConnectivityTemplateAccessPathEnum | (string & {}) | undefined;
   /** Optional. Etag of the resource. If this is provided, it must match the server's etag. If the provided etag does not match the server's etag, the request will fail with a 409 ABORTED error. */
   etag?: string | undefined;
   /** Optional. A free-text description of the resource. Max length 1024 characters. */
   description?: string | undefined;
-  /** Optional. The types of network access provided to the gateway. Both PUBLIC and PRIVATE can be configured. */
-  accessTypes?: AgentConnectivityTemplateAccessTypesItemEnumList | undefined;
+  /** Optional. Immutable. The path of the access. Maps roughly to ingress/egress, though we keep CLIENT_TO_AGENT and AGENT_TO_ANYWHERE as carryovers from Agent Gateway's original resource model. The path is immutable once set. Exactly one path can be set. */
+  accessPath?: AgentConnectivityTemplateAccessPathEnum | (string & {}) | undefined;
   /** Optional. The compute environment where the agent is hosted. Exactly one type of compute must be chosen. */
   agentCompute?: AgentConnectivityTemplateAgentComputeEnum | (string & {}) | undefined;
+  /** Optional. The types of network access provided to the gateway. Both PUBLIC and PRIVATE can be configured. */
+  accessTypes?: AgentConnectivityTemplateAccessTypesItemEnumList | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was updated. */
+  updateTime?: string | undefined;
+  /** Optional. Configuration for egress network traffic. */
+  egressNetworkConfig?: EgressNetworkConfig | undefined;
 }
 export interface CreateProjectsLocationsAgentConnectivityTemplatesRequest extends AgentConnectivityTemplate {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Short name of the AgentConnectivityTemplate resource to be created. */
   agentConnectivityTemplateId?: string | undefined;
   /** Required. The parent resource of the AgentConnectivityTemplate. Must be in the format `projects/*\/locations/*`. */
@@ -188,10 +224,10 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
 }
@@ -199,51 +235,14 @@ export interface Status {
 export interface Operation {
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
-}
-/** AgentGatewayOutputCard contains informational output-only fields */
-export interface AgentGatewayAgentGatewayOutputCard {
-  /** Output only. Service Account used by Service Extensions to operate. */
-  serviceExtensionsServiceAccount?: string | undefined;
-  /** Output only. Root Certificates for Agents to validate this AgentGateway */
-  rootCertificates?: StringList | undefined;
-  /** Output only. mTLS Endpoint associated with this AgentGateway */
-  mtlsEndpoint?: string | undefined;
-}
-/** Configuration for Self Managed deployment mode. Attach to existing Application Load Balancers or Secure Web Proxies. */
-export interface AgentGatewaySelfManaged {
-  /** Optional. A supported Google Cloud networking proxy in the Project and Location */
-  resourceUri?: string | undefined;
-  /** Optional. List of supported Google Cloud networking proxies in the Project and Location. resource_uris is mutually exclusive with resource_uri. */
-  resourceUris?: StringList | undefined;
-}
-/** DNS peering config for the user VPC network. */
-export interface AgentGatewayNetworkConfigDnsPeeringConfig {
-  /** Required. Domain names for which DNS queries should be forwarded to the target network. */
-  domains?: StringList | undefined;
-  /** Required. Target project ID to which DNS queries should be forwarded to. This can be the same project that contains the AgentGateway or a different project. */
-  targetProject?: string | undefined;
-  /** Required. Target network in 'target project' to which DNS queries should be forwarded to. Must be in format of `projects/{project}/global/networks/{network}`. */
-  targetNetwork?: string | undefined;
-}
-/** Configuration for Egress */
-export interface AgentGatewayNetworkConfigEgress {
-  /** Optional. The URI of the Network Attachment resource. */
-  networkAttachment?: string | undefined;
-}
-/** NetworkConfig contains network configurations for the AgentGateway. */
-export interface AgentGatewayNetworkConfig {
-  /** Optional. Optional DNS peering configuration for connectivity to your private VPC network. */
-  dnsPeeringConfig?: AgentGatewayNetworkConfigDnsPeeringConfig | undefined;
-  /** Optional. Optional PSC-Interface network attachment for connectivity to your private VPCs network. */
-  egress?: AgentGatewayNetworkConfigEgress | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
 }
 export type AgentGatewayGoogleManagedGovernedAccessPathEnum =
   | "GOVERNED_ACCESS_PATH_UNSPECIFIED"
@@ -254,44 +253,83 @@ export interface AgentGatewayGoogleManaged {
   /** Optional. Operating Mode of Agent Gateway. */
   governedAccessPath?: AgentGatewayGoogleManagedGovernedAccessPathEnum | (string & {}) | undefined;
 }
+/** Configuration for Self Managed deployment mode. Attach to existing Application Load Balancers or Secure Web Proxies. */
+export interface AgentGatewaySelfManaged {
+  /** Optional. List of supported Google Cloud networking proxies in the Project and Location. resource_uris is mutually exclusive with resource_uri. */
+  resourceUris?: StringList | undefined;
+  /** Optional. A supported Google Cloud networking proxy in the Project and Location */
+  resourceUri?: string | undefined;
+}
 export type AgentGatewayProtocolsItemEnum = "PROTOCOL_UNSPECIFIED" | "MCP";
 export type AgentGatewayProtocolsItemEnumList = Array<
   AgentGatewayProtocolsItemEnum | (string & {})
 >;
+/** AgentGatewayOutputCard contains informational output-only fields */
+export interface AgentGatewayAgentGatewayOutputCard {
+  /** Output only. Root Certificates for Agents to validate this AgentGateway */
+  rootCertificates?: StringList | undefined;
+  /** Output only. mTLS Endpoint associated with this AgentGateway */
+  mtlsEndpoint?: string | undefined;
+  /** Output only. Service Account used by Service Extensions to operate. */
+  serviceExtensionsServiceAccount?: string | undefined;
+}
+/** Configuration for Egress */
+export interface AgentGatewayNetworkConfigEgress {
+  /** Optional. The URI of the Network Attachment resource. */
+  networkAttachment?: string | undefined;
+}
+/** DNS peering config for the user VPC network. */
+export interface AgentGatewayNetworkConfigDnsPeeringConfig {
+  /** Required. Target project ID to which DNS queries should be forwarded to. This can be the same project that contains the AgentGateway or a different project. */
+  targetProject?: string | undefined;
+  /** Required. Target network in 'target project' to which DNS queries should be forwarded to. Must be in format of `projects/{project}/global/networks/{network}`. */
+  targetNetwork?: string | undefined;
+  /** Required. Domain names for which DNS queries should be forwarded to the target network. */
+  domains?: StringList | undefined;
+}
+/** NetworkConfig contains network configurations for the AgentGateway. */
+export interface AgentGatewayNetworkConfig {
+  /** Optional. Optional PSC-Interface network attachment for connectivity to your private VPCs network. */
+  egress?: AgentGatewayNetworkConfigEgress | undefined;
+  /** Optional. Optional DNS peering configuration for connectivity to your private VPC network. */
+  dnsPeeringConfig?: AgentGatewayNetworkConfigDnsPeeringConfig | undefined;
+}
 /** AgentGateway represents the agent gateway resource. */
 export interface AgentGateway {
-  /** Output only. Field for populated AgentGateway card. */
-  agentGatewayCard?: AgentGatewayAgentGatewayOutputCard | undefined;
-  /** Optional. Attach to existing Application Load Balancers or Secure Web Proxies. */
-  selfManaged?: AgentGatewaySelfManaged | undefined;
-  /** Optional. Network configuration for the AgentGateway. */
-  networkConfig?: AgentGatewayNetworkConfig | undefined;
-  /** Optional. Proxy is orchestrated and managed by GoogleCloud in a tenant project. */
-  googleManaged?: AgentGatewayGoogleManaged | undefined;
   /** Optional. A list of Agent registries containing the agents, MCP servers and tools governed by the Agent Gateway. Note: Currently limited to project-scoped registries Must be of format `//agentregistry.googleapis.com/projects/{project}/locations/{location}/` */
   registries?: StringList | undefined;
-  /** Identifier. Name of the AgentGateway resource. It matches pattern `projects/*\/locations/*\/agentGateways/`. */
-  name?: string | undefined;
-  /** Optional. The resource name of the AgentConnectivityTemplate. Format: projects/{project}/locations/{location}/agentConnectivityTemplates/{template} */
-  agentConnectivityTemplate?: string | undefined;
-  /** Output only. The timestamp when the resource was updated. */
-  updateTime?: string | undefined;
-  /** Optional. Set of label tags associated with the AgentGateway resource. */
-  labels?: StringMap | undefined;
-  /** Optional. Etag of the resource. If this is provided, it must match the server's etag. If the provided etag does not match the server's etag, the request will fail with a 409 ABORTED error. */
-  etag?: string | undefined;
   /** Output only. The timestamp when the resource was created. */
   createTime?: string | undefined;
-  /** Optional. A free-text description of the resource. Max length 1024 characters. */
-  description?: string | undefined;
+  /** Optional. Proxy is orchestrated and managed by GoogleCloud in a tenant project. */
+  googleManaged?: AgentGatewayGoogleManaged | undefined;
+  /** Optional. Attach to existing Application Load Balancers or Secure Web Proxies. */
+  selfManaged?: AgentGatewaySelfManaged | undefined;
   /** Optional. Deprecated. */
   protocols?: AgentGatewayProtocolsItemEnumList | undefined;
+  /** Output only. Field for populated AgentGateway card. */
+  agentGatewayCard?: AgentGatewayAgentGatewayOutputCard | undefined;
+  /** Optional. The resource name of the AgentConnectivityTemplate. Format: projects/{project}/locations/{location}/agentConnectivityTemplates/{template} */
+  agentConnectivityTemplate?: string | undefined;
+  /** Optional. Set of label tags associated with the AgentGateway resource. */
+  labels?: StringMap | undefined;
+  /** Identifier. Name of the AgentGateway resource. It matches pattern `projects/*\/locations/*\/agentGateways/`. */
+  name?: string | undefined;
+  /** Output only. The timestamp when the resource was updated. */
+  updateTime?: string | undefined;
+  /** Optional. Network configuration for the AgentGateway. */
+  networkConfig?: AgentGatewayNetworkConfig | undefined;
+  /** Optional. A free-text description of the resource. Max length 1024 characters. */
+  description?: string | undefined;
+  /** Optional. Etag of the resource. If this is provided, it must match the server's etag. If the provided etag does not match the server's etag, the request will fail with a 409 ABORTED error. */
+  etag?: string | undefined;
 }
 export interface CreateProjectsLocationsAgentGatewaysRequest extends AgentGateway {
-  /** Required. The parent resource of the AgentGateway. Must be in the format `projects/*\/locations/*`. */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Short name of the AgentGateway resource to be created. */
   agentGatewayId?: string | undefined;
+  /** Required. The parent resource of the AgentGateway. Must be in the format `projects/*\/locations/*`. */
+  parent: string;
 }
 export type AuthzExtensionWireFormatEnum =
   | "WIRE_FORMAT_UNSPECIFIED"
@@ -303,52 +341,44 @@ export type AuthzExtensionLoadBalancingSchemeEnum =
   | "EXTERNAL_MANAGED";
 /** `AuthzExtension` is a resource that allows traffic forwarding to a callout backend service to make an authorization decision. */
 export interface AuthzExtension {
-  /** Optional. A human-readable description of the resource. */
-  description?: string | undefined;
-  /** Optional. Determines how the proxy behaves if the call to the extension fails or times out. When set to `TRUE`, request or response processing continues without error. Any subsequent extensions in the extension chain are also executed. When set to `FALSE` or the default setting of `FALSE` is used, one of the following happens: * If response headers have not been delivered to the downstream client, a generic 500 error is returned to the client. The error response can be tailored by configuring a custom error response in the load balancer. * If response headers have been delivered, then the HTTP stream to the downstream client is reset. */
-  failOpen?: boolean | undefined;
-  /** Optional. The `:authority` header in the gRPC request sent from Envoy to the extension service. It is required when the `service` field points to a backend service. */
-  authority?: string | undefined;
-  /** Optional. The metadata provided here is included as part of the `metadata_context` (of type `google.protobuf.Struct`) in the `ProcessingRequest` message sent to the extension server. The metadata is available under the namespace `com.google.authz_extension.`. The following variables are supported in the metadata Struct: `{forwarding_rule_id}` - substituted with the forwarding rule's fully qualified resource name. */
-  metadata?: DocumentMap | undefined;
   /** Optional. The format of communication supported by the callout extension. If not specified, the default value `EXT_PROC_GRPC` is used. */
   wireFormat?: AuthzExtensionWireFormatEnum | (string & {}) | undefined;
-  /** Required. The reference to the service that runs the extension. To configure a callout extension: For a global AuthzExtension, `service` must be a fully qualified reference to a [backend service](https://cloud.google.com/compute/docs/reference/rest/v1/backendServices) in the format: `https://www.googleapis.com/compute/v1/projects/{project}/global/backendServices/{backendService}`. For a regional AuthzExtension, `service` must be a fully qualified reference to one of the following: * A [backend service](https://cloud.google.com/compute/docs/reference/rest/v1/backendServices) in the format: `https://www.googleapis.com/compute/v1/projects/{project}/regions/{region}/backendServices/{backendService}`. * A fully qualified domain name that can be resolved by Cloud DNS. * `iap.googleapis.com` and can be referenced only by an `AuthzPolicy` with the `policyProfile` set to `REQUEST_AUTHZ`. * `modelarmor..rep.googleapis.com` and it can only be referenced by an `AuthzPolicy` with the `policyProfile` set to `CONTENT_AUTHZ`. */
-  service?: string | undefined;
-  /** Optional. Set of labels associated with the `AuthzExtension` resource. The format must comply with [the requirements for labels](/compute/docs/labeling-resources#requirements) for Google Cloud resources. */
-  labels?: StringMap | undefined;
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
-  /** Required. Identifier. Name of the `AuthzExtension` resource in the following format: `projects/{project}/locations/{location}/authzExtensions/{authz_extension}`. */
-  name?: string | undefined;
-  /** Required. Specifies the timeout for each individual message on the stream. The timeout must be between 10-10000 milliseconds. */
-  timeout?: string | undefined;
   /** Output only. The timestamp when the resource was updated. */
   updateTime?: string | undefined;
-  /** Optional. List of the Envoy attributes to forward to the extension server. The attributes provided here are included as part of the `ProcessingRequest.attributes` field (of type `map`), where the keys are the attribute names. Refer to the [documentation](https://cloud.google.com/service-extensions/docs/cel-matcher-language-reference#attributes) for the names of attributes that can be forwarded. If omitted, no attributes are sent. Each element is a string indicating the attribute name. */
-  forwardAttributes?: StringList | undefined;
-  /** Optional. All backend services and forwarding rules referenced by this extension must share the same load balancing scheme. The supported values are `INTERNAL_MANAGED` and `EXTERNAL_MANAGED`. You can omit this field for `AuthzExtensions` resources that don't reference a backend service. For more information, see [Backend services overview](https://cloud.google.com/load-balancing/docs/backend-service). */
-  loadBalancingScheme?: AuthzExtensionLoadBalancingSchemeEnum | (string & {}) | undefined;
+  /** Optional. The metadata provided here is included as part of the `metadata_context` (of type `google.protobuf.Struct`) in the `ProcessingRequest` message sent to the extension server. The metadata is available under the namespace `com.google.authz_extension.`. The following variables are supported in the metadata Struct: `{forwarding_rule_id}` - substituted with the forwarding rule's fully qualified resource name. */
+  metadata?: DocumentMap | undefined;
+  /** Optional. Set of labels associated with the `AuthzExtension` resource. The format must comply with [the requirements for labels](/compute/docs/labeling-resources#requirements) for Google Cloud resources. */
+  labels?: StringMap | undefined;
   /** Optional. List of the HTTP headers to forward to the extension (from the client). If omitted, all headers are sent. Each element is a string indicating the header name. */
   forwardHeaders?: StringList | undefined;
+  /** Optional. All backend services and forwarding rules referenced by this extension must share the same load balancing scheme. The supported values are `INTERNAL_MANAGED` and `EXTERNAL_MANAGED`. You can omit this field for `AuthzExtensions` resources that don't reference a backend service. For more information, see [Backend services overview](https://cloud.google.com/load-balancing/docs/backend-service). */
+  loadBalancingScheme?: AuthzExtensionLoadBalancingSchemeEnum | (string & {}) | undefined;
+  /** Optional. Determines how the proxy behaves if the call to the extension fails or times out. When set to `TRUE`, request or response processing continues without error. Any subsequent extensions in the extension chain are also executed. When set to `FALSE` or the default setting of `FALSE` is used, one of the following happens: * If response headers have not been delivered to the downstream client, a generic 500 error is returned to the client. The error response can be tailored by configuring a custom error response in the load balancer. * If response headers have been delivered, then the HTTP stream to the downstream client is reset. */
+  failOpen?: boolean | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
+  /** Optional. List of the Envoy attributes to forward to the extension server. The attributes provided here are included as part of the `ProcessingRequest.attributes` field (of type `map`), where the keys are the attribute names. Refer to the [documentation](https://cloud.google.com/service-extensions/docs/cel-matcher-language-reference#attributes) for the names of attributes that can be forwarded. If omitted, no attributes are sent. Each element is a string indicating the attribute name. */
+  forwardAttributes?: StringList | undefined;
+  /** Required. Specifies the timeout for each individual message on the stream. The timeout must be between 10-10000 milliseconds. */
+  timeout?: string | undefined;
+  /** Optional. A human-readable description of the resource. */
+  description?: string | undefined;
+  /** Optional. The `:authority` header in the gRPC request sent from Envoy to the extension service. It is required when the `service` field points to a backend service. */
+  authority?: string | undefined;
+  /** Required. Identifier. Name of the `AuthzExtension` resource in the following format: `projects/{project}/locations/{location}/authzExtensions/{authz_extension}`. */
+  name?: string | undefined;
+  /** Required. The reference to the service that runs the extension. To configure a callout extension: For a global AuthzExtension, `service` must be a fully qualified reference to a [backend service](https://cloud.google.com/compute/docs/reference/rest/v1/backendServices) in the format: `https://www.googleapis.com/compute/v1/projects/{project}/global/backendServices/{backendService}`. For a regional AuthzExtension, `service` must be a fully qualified reference to one of the following: * A [backend service](https://cloud.google.com/compute/docs/reference/rest/v1/backendServices) in the format: `https://www.googleapis.com/compute/v1/projects/{project}/regions/{region}/backendServices/{backendService}`. * A fully qualified domain name that can be resolved by Cloud DNS. * `iap.googleapis.com` and can be referenced only by an `AuthzPolicy` with the `policyProfile` set to `REQUEST_AUTHZ`. * `modelarmor..rep.googleapis.com` and it can only be referenced by an `AuthzPolicy` with the `policyProfile` set to `CONTENT_AUTHZ`. */
+  service?: string | undefined;
 }
 export interface CreateProjectsLocationsAuthzExtensionsRequest extends AuthzExtension {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees that for 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server ignores the second request This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Required. The parent resource of the `AuthzExtension` resource. Must be in the format `projects/{project}/locations/{location}`. */
-  parent: string;
   /** Required. User-provided ID of the `AuthzExtension` resource to be created. */
   authzExtensionId?: string | undefined;
-}
-/** Specifies the set of targets to which a `CdnEdgeExtension` will be applied. */
-export interface CdnEdgeExtensionTarget {
-  /** Required. A list of references to the resources that are targeted by `CdnEdgeExtension`. Types of resources supported: `EdgeCacheService`. The format must be the full resource name of an [`EdgeCacheService`](/media-cdn/docs/reference/rest/v1/projects.locations.edgeCacheServices) in the following format: `//networkservices.googleapis.com/projects/{project}/locations/{location}/edgeCacheServices/{edgeCacheService}`. */
-  resources?: StringList | undefined;
-}
-/** Conditions under which this chain is invoked for a request. */
-export interface ExtensionChainMatchCondition {
-  /** Required. A Common Expression Language (CEL) expression that is used to match requests for which the extension chain is executed. For more information, see [CEL matcher language reference](https://cloud.google.com/service-extensions/docs/cel-matcher-language-reference). */
-  celExpression?: string | undefined;
+  /** Required. The parent resource of the `AuthzExtension` resource. Must be in the format `projects/{project}/locations/{location}`. */
+  parent: string;
 }
 export type ExtensionChainExtensionRequestBodySendModeEnum =
   | "BODY_SEND_MODE_UNSPECIFIED"
@@ -371,18 +401,16 @@ export type ExtensionChainExtensionSupportedEventsItemEnumList = Array<
 >;
 /** A single extension in the chain to execute for the matching request. */
 export interface ExtensionChainExtension {
-  /** Optional. Configures the send mode for request body processing. The field can only be set if `supported_events` includes `REQUEST_BODY`. If `supported_events` includes `REQUEST_BODY`, but `request_body_send_mode` is unset, the default value `STREAMED` is used. When this field is set to `FULL_DUPLEX_STREAMED`, `supported_events` must include both `REQUEST_BODY` and `REQUEST_TRAILERS`. This field can be set only for `LbTrafficExtension` and `LbRouteExtension` resources, and only when the `service` field of the extension points to a `BackendService`. Only `FULL_DUPLEX_STREAMED` mode is supported for `LbRouteExtension` resources. */
-  requestBodySendMode?: ExtensionChainExtensionRequestBodySendModeEnum | (string & {}) | undefined;
-  /** Optional. When set to `true`, the calls to the extension backend are performed asynchronously, without pausing the processing of the ongoing request. In this mode, only `STREAMED` (default) body processing is supported. Responses, if any, are ignored. Supported by regional `LbTrafficExtension` and `LbRouteExtension` resources. */
-  observabilityMode?: boolean | undefined;
-  /** Optional. The `:authority` header in the gRPC request sent from Envoy to the extension service. Required for Callout extensions. This field is not supported for plugin extensions. Setting it results in a validation error. */
-  authority?: string | undefined;
-  /** Optional. Determines how the proxy behaves if the call to the extension fails or times out. When set to `TRUE`, request or response processing continues without error. Any subsequent extensions in the extension chain are also executed. When set to `FALSE` or the default setting of `FALSE` is used, one of the following happens: * If response headers have not been delivered to the downstream client, a generic 500 error is returned to the client. The error response can be tailored by configuring a custom error response in the load balancer. * If response headers have been delivered, then the HTTP stream to the downstream client is reset. */
-  failOpen?: boolean | undefined;
-  /** Optional. List of the HTTP headers to forward to the extension (from the client or backend). If omitted, all headers are sent. Each element is a string indicating the header name. */
-  forwardHeaders?: StringList | undefined;
+  /** Optional. The metadata provided here is included as part of the `metadata_context` (of type `google.protobuf.Struct`) in the `ProcessingRequest` message sent to the extension server. For `AuthzExtension` resources, the metadata is available under the namespace `com.google.authz_extension.`. For other types of extensions, the metadata is available under the namespace `com.google....`. For example: `com.google.lb_traffic_extension.lbtrafficextension1.chain1.ext1`. The following variables are supported in the metadata: `{forwarding_rule_id}` - substituted with the forwarding rule's fully qualified resource name. This field must not be set for plugin extensions. Setting it results in a validation error. You can set metadata at either the resource level or the extension level. The extension level metadata is recommended because you can pass a different set of metadata through each extension to the backend. This field is subject to following limitations: * The total size of the metadata must be less than 1KiB. * The total number of keys in the metadata must be less than 16. * The length of each key must be less than 64 characters. * The length of each value must be less than 1024 characters. * All values must be strings. */
+  metadata?: DocumentMap | undefined;
   /** Optional. The name for this extension. The name is logged as part of the HTTP request logs. The name must conform with RFC-1034, is restricted to lower-cased letters, numbers and hyphens, and can have a maximum length of 63 characters. Additionally, the first character must be a letter and the last a letter or a number. This field is required except for AuthzExtension. */
   name?: string | undefined;
+  /** Optional. When set to `true`, the calls to the extension backend are performed asynchronously, without pausing the processing of the ongoing request. In this mode, only `STREAMED` (default) body processing is supported. Responses, if any, are ignored. Supported by regional `LbTrafficExtension` and `LbRouteExtension` resources. */
+  observabilityMode?: boolean | undefined;
+  /** Optional. Configures the send mode for request body processing. The field can only be set if `supported_events` includes `REQUEST_BODY`. If `supported_events` includes `REQUEST_BODY`, but `request_body_send_mode` is unset, the default value `STREAMED` is used. When this field is set to `FULL_DUPLEX_STREAMED`, `supported_events` must include both `REQUEST_BODY` and `REQUEST_TRAILERS`. This field can be set only for `LbTrafficExtension` and `LbRouteExtension` resources, and only when the `service` field of the extension points to a `BackendService`. Only `FULL_DUPLEX_STREAMED` mode is supported for `LbRouteExtension` resources. */
+  requestBodySendMode?: ExtensionChainExtensionRequestBodySendModeEnum | (string & {}) | undefined;
+  /** Optional. The `:authority` header in the gRPC request sent from Envoy to the extension service. Required for Callout extensions. This field is not supported for plugin extensions. Setting it results in a validation error. */
+  authority?: string | undefined;
   /** Optional. Specifies the timeout for each individual message on the stream. The timeout must be between `10`-`10000` milliseconds. Required for callout extensions. This field is not supported for plugin extensions. Setting it results in a validation error. */
   timeout?: string | undefined;
   /** Optional. Configures the send mode for response processing. If unspecified, the default value `STREAMED` is used. The field can only be set if `supported_events` includes `RESPONSE_BODY`. If `supported_events` includes `RESPONSE_BODY`, but `response_body_send_mode` is unset, the default value `STREAMED` is used. When this field is set to `FULL_DUPLEX_STREAMED`, `supported_events` must include both `RESPONSE_BODY` and `RESPONSE_TRAILERS`. This field can be set only for `LbTrafficExtension` resources, and only when the `service` field of the extension points to a `BackendService`. */
@@ -390,55 +418,65 @@ export interface ExtensionChainExtension {
     | ExtensionChainExtensionResponseBodySendModeEnum
     | (string & {})
     | undefined;
+  /** Optional. List of the HTTP headers to forward to the extension (from the client or backend). If omitted, all headers are sent. Each element is a string indicating the header name. */
+  forwardHeaders?: StringList | undefined;
   /** Optional. A set of events during request or response processing for which this extension is called. For the `LbTrafficExtension` resource, this field is required. For the `LbRouteExtension` resource, this field is optional. If unspecified, `REQUEST_HEADERS` event is assumed as supported. For the `LbEdgeExtension` resource, this field is required and must only contain `REQUEST_HEADERS` event. For the `AuthzExtension` resource, this field is optional. `REQUEST_HEADERS` is the only supported event. If unspecified, `REQUEST_HEADERS` event is assumed as supported. For the `CdnEdgeExtension` resource, this field is optional. Eligible values are `REQUEST_HEADERS` and `RESPONSE_HEADERS`. If unspecified, both are assumed as supported. */
   supportedEvents?: ExtensionChainExtensionSupportedEventsItemEnumList | undefined;
-  /** Required. The reference to the service that runs the extension. To configure a callout extension, `service` must be a fully qualified reference to a [backend service](https://cloud.google.com/compute/docs/reference/rest/v1/backendServices) in the format: `https://www.googleapis.com/compute/v1/projects/{project}/regions/{region}/backendServices/{backendService}` or `https://www.googleapis.com/compute/v1/projects/{project}/global/backendServices/{backendService}`. To configure a plugin extension, `service` must be a reference to a [`WasmPlugin` resource](https://cloud.google.com/service-extensions/docs/reference/rest/v1beta1/projects.locations.wasmPlugins) in the format: `projects/{project}/locations/{location}/wasmPlugins/{plugin}` or `//networkservices.googleapis.com/projects/{project}/locations/{location}/wasmPlugins/{wasmPlugin}`. Supports plugin extensions for `LbTrafficExtension`, `LbRouteExtension`, `LbEdgeExtension`, and `CdnEdgeExtension` resources. */
-  service?: string | undefined;
-  /** Optional. The metadata provided here is included as part of the `metadata_context` (of type `google.protobuf.Struct`) in the `ProcessingRequest` message sent to the extension server. For `AuthzExtension` resources, the metadata is available under the namespace `com.google.authz_extension.`. For other types of extensions, the metadata is available under the namespace `com.google....`. For example: `com.google.lb_traffic_extension.lbtrafficextension1.chain1.ext1`. The following variables are supported in the metadata: `{forwarding_rule_id}` - substituted with the forwarding rule's fully qualified resource name. This field must not be set for plugin extensions. Setting it results in a validation error. You can set metadata at either the resource level or the extension level. The extension level metadata is recommended because you can pass a different set of metadata through each extension to the backend. This field is subject to following limitations: * The total size of the metadata must be less than 1KiB. * The total number of keys in the metadata must be less than 16. * The length of each key must be less than 64 characters. * The length of each value must be less than 1024 characters. * All values must be strings. */
-  metadata?: DocumentMap | undefined;
   /** Optional. List of the Envoy attributes to forward to the extension server. The attributes provided here are included as part of the `ProcessingRequest.attributes` field (of type `map`), where the keys are the attribute names. Refer to the [documentation](https://cloud.google.com/service-extensions/docs/cel-matcher-language-reference#attributes) for the names of attributes that can be forwarded. If omitted, no attributes are sent. Each element is a string indicating the attribute name. */
   forwardAttributes?: StringList | undefined;
+  /** Required. The reference to the service that runs the extension. To configure a callout extension, `service` must be a fully qualified reference to a [backend service](https://cloud.google.com/compute/docs/reference/rest/v1/backendServices) in the format: `https://www.googleapis.com/compute/v1/projects/{project}/regions/{region}/backendServices/{backendService}` or `https://www.googleapis.com/compute/v1/projects/{project}/global/backendServices/{backendService}`. To configure a plugin extension, `service` must be a reference to a [`WasmPlugin` resource](https://cloud.google.com/service-extensions/docs/reference/rest/v1beta1/projects.locations.wasmPlugins) in the format: `projects/{project}/locations/{location}/wasmPlugins/{plugin}` or `//networkservices.googleapis.com/projects/{project}/locations/{location}/wasmPlugins/{wasmPlugin}`. Supports plugin extensions for `LbTrafficExtension`, `LbRouteExtension`, `LbEdgeExtension`, and `CdnEdgeExtension` resources. */
+  service?: string | undefined;
+  /** Optional. Determines how the proxy behaves if the call to the extension fails or times out. When set to `TRUE`, request or response processing continues without error. Any subsequent extensions in the extension chain are also executed. When set to `FALSE` or the default setting of `FALSE` is used, one of the following happens: * If response headers have not been delivered to the downstream client, a generic 500 error is returned to the client. The error response can be tailored by configuring a custom error response in the load balancer. * If response headers have been delivered, then the HTTP stream to the downstream client is reset. */
+  failOpen?: boolean | undefined;
 }
 export type ExtensionChainExtensionList = Array<ExtensionChainExtension>;
+/** Conditions under which this chain is invoked for a request. */
+export interface ExtensionChainMatchCondition {
+  /** Required. A Common Expression Language (CEL) expression that is used to match requests for which the extension chain is executed. For more information, see [CEL matcher language reference](https://cloud.google.com/service-extensions/docs/cel-matcher-language-reference). */
+  celExpression?: string | undefined;
+}
 /** A single extension chain wrapper that contains the match conditions and extensions to execute. */
 export interface ExtensionChain {
-  /** Required. Conditions under which this chain is invoked for a request. */
-  matchCondition?: ExtensionChainMatchCondition | undefined;
-  /** Required. A set of extensions to run for the matching request. Up to three extensions can be defined for each extension chain for the `LbTrafficExtension` resource. You can define a maximum of two extensions for each extension chain for the `CdnEdgeExtension` resource. `LbRouteExtension`, `LbEdgeExtension`, and `LbTcpExtension` chains are limited to one extension per extension chain. */
-  extensions?: ExtensionChainExtensionList | undefined;
   /** Required. The name for this extension chain. The name is logged as part of the HTTP request logs. The name must conform with RFC-1034, is restricted to lower-cased letters, numbers and hyphens, and can have a maximum length of 63 characters. Additionally, the first character must be a letter and the last a letter or a number. */
   name?: string | undefined;
+  /** Required. A set of extensions to run for the matching request. Up to three extensions can be defined for each extension chain for the `LbTrafficExtension` resource. You can define a maximum of two extensions for each extension chain for the `CdnEdgeExtension` resource. `LbRouteExtension`, `LbEdgeExtension`, and `LbTcpExtension` chains are limited to one extension per extension chain. */
+  extensions?: ExtensionChainExtensionList | undefined;
+  /** Required. Conditions under which this chain is invoked for a request. */
+  matchCondition?: ExtensionChainMatchCondition | undefined;
 }
 export type ExtensionChainList = Array<ExtensionChain>;
+/** Specifies the set of targets to which a `CdnEdgeExtension` will be applied. */
+export interface CdnEdgeExtensionTarget {
+  /** Required. A list of references to the resources that are targeted by `CdnEdgeExtension`. Types of resources supported: `EdgeCacheService`. The format must be the full resource name of an [`EdgeCacheService`](/media-cdn/docs/reference/rest/v1/projects.locations.edgeCacheServices) in the following format: `//networkservices.googleapis.com/projects/{project}/locations/{location}/edgeCacheServices/{edgeCacheService}`. */
+  resources?: StringList | undefined;
+}
 /** `CdnEdgeExtension` is a resource that lets the extension service modify the headers of both requests to the cache and responses from the cache served by an [`EdgeCacheService`](/media-cdn/docs/reference/rest/v1/projects.locations.edgeCacheServices). */
 export interface CdnEdgeExtension {
-  /** Output only. The timestamp when the resource was updated. */
-  updateTime?: string | undefined;
-  /** Optional. A human-readable description of the resource. */
-  description?: string | undefined;
-  /** Required. Specifies the set of resources to which this extension will be applied. */
-  target?: CdnEdgeExtensionTarget | undefined;
   /** Output only. The timestamp when the resource was created. */
   createTime?: string | undefined;
-  /** Optional. Set of labels associated with the `CdnEdgeExtension` resource. The format must comply with [the requirements for labels](https://cloud.google.com/compute/docs/labeling-resources#requirements) for Google Cloud resources. */
-  labels?: StringMap | undefined;
+  /** Output only. The timestamp when the resource was updated. */
+  updateTime?: string | undefined;
   /** Required. A set of ordered extension chains that contain the match conditions and extensions to execute. Match conditions for each extension chain are evaluated in sequence for a given request. The first extension chain that has a condition that matches the request is executed. Any subsequent extension chains do not execute. Limited to 5 extension chains per resource. */
   extensionChains?: ExtensionChainList | undefined;
   /** Required. Identifier. Name of the `CdnEdgeExtension` resource in the following format: `projects/{project}/locations/{location}/cdnEdgeExtensions/{cdn_edge_extension}`. */
   name?: string | undefined;
+  /** Optional. A human-readable description of the resource. */
+  description?: string | undefined;
+  /** Optional. Set of labels associated with the `CdnEdgeExtension` resource. The format must comply with [the requirements for labels](https://cloud.google.com/compute/docs/labeling-resources#requirements) for Google Cloud resources. */
+  labels?: StringMap | undefined;
+  /** Required. Specifies the set of resources to which this extension will be applied. */
+  target?: CdnEdgeExtensionTarget | undefined;
 }
 export interface CreateProjectsLocationsCdnEdgeExtensionsRequest extends CdnEdgeExtension {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Required. User-provided ID of the `CdnEdgeExtension` resource to be created. */
+  cdnEdgeExtensionId?: string | undefined;
   /** Required. The parent resource of the `CdnEdgeExtension` resource. Must be in the format `projects/{project}/locations/{location}`. */
   parent: string;
   /** Optional. An ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees this behavior for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that the zero UUID isn't supported (`00000000-0000-0000-0000-000000000000`). */
   requestId?: string | undefined;
-  /** Required. User-provided ID of the `CdnEdgeExtension` resource to be created. */
-  cdnEdgeExtensionId?: string | undefined;
 }
-export type EndpointPolicyTypeEnum =
-  | "ENDPOINT_POLICY_TYPE_UNSPECIFIED"
-  | "SIDECAR_PROXY"
-  | "GRPC_SERVER";
 /** Specification of a port-based selector. */
 export interface TrafficPortSelector {
   /** Optional. A list of ports. Can be port numbers or port range (example, [80-90] specifies all ports from 80 to 90, including 80 and 90) or named ports or * to specify all ports. If the list is empty, all ports are selected. */
@@ -472,77 +510,62 @@ export interface EndpointMatcher {
   /** The matcher is based on node metadata presented by xDS clients. */
   metadataLabelMatcher?: EndpointMatcherMetadataLabelMatcher | undefined;
 }
+export type EndpointPolicyTypeEnum =
+  | "ENDPOINT_POLICY_TYPE_UNSPECIFIED"
+  | "SIDECAR_PROXY"
+  | "GRPC_SERVER";
 /** EndpointPolicy is a resource that helps apply desired configuration on the endpoints that match specific criteria. For example, this resource can be used to apply "authentication config" an all endpoints that serve on port 8080. */
 export interface EndpointPolicy {
-  /** Optional. A URL referring to ServerTlsPolicy resource. ServerTlsPolicy is used to determine the authentication policy to be applied to terminate the inbound traffic at the identified backends. If this field is not set, authentication is disabled(open) for this endpoint. */
-  serverTlsPolicy?: string | undefined;
-  /** Optional. This field specifies the URL of AuthorizationPolicy resource that applies authorization policies to the inbound traffic at the matched endpoints. Refer to Authorization. If this field is not specified, authorization is disabled(no authz checks) for this endpoint. */
-  authorizationPolicy?: string | undefined;
-  /** Optional. A free-text description of the resource. Max length 1024 characters. */
-  description?: string | undefined;
-  /** Required. The type of endpoint policy. This is primarily used to validate the configuration. */
-  type?: EndpointPolicyTypeEnum | (string & {}) | undefined;
-  /** Optional. Set of label tags associated with the EndpointPolicy resource. */
-  labels?: StringMap | undefined;
   /** Optional. Port selector for the (matched) endpoints. If no port selector is provided, the matched config is applied to all ports. */
   trafficPortSelector?: TrafficPortSelector | undefined;
-  /** Required. A matcher that selects endpoints to which the policies should be applied. */
-  endpointMatcher?: EndpointMatcher | undefined;
-  /** Output only. The timestamp when the resource was updated. */
-  updateTime?: string | undefined;
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
-  /** Identifier. Name of the EndpointPolicy resource. It matches pattern `projects/{project}/locations/*\/endpointPolicies/{endpoint_policy}`. */
-  name?: string | undefined;
   /** Optional. Deprecated: This field is not used and is a no-op. A URL referring to a ClientTlsPolicy resource. ClientTlsPolicy can be set to specify the authentication for traffic from the proxy to the actual endpoints. More specifically, it is applied to the outgoing traffic from the proxy to the endpoint. This is typically used for sidecar model where the proxy identifies itself as endpoint to the control plane, with the connection between sidecar and endpoint requiring authentication. If this field is not set, authentication is disabled(open). Applicable only when EndpointPolicyType is SIDECAR_PROXY. */
   clientTlsPolicy?: string | undefined;
+  /** Identifier. Name of the EndpointPolicy resource. It matches pattern `projects/{project}/locations/*\/endpointPolicies/{endpoint_policy}`. */
+  name?: string | undefined;
+  /** Required. A matcher that selects endpoints to which the policies should be applied. */
+  endpointMatcher?: EndpointMatcher | undefined;
+  /** Optional. A free-text description of the resource. Max length 1024 characters. */
+  description?: string | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was updated. */
+  updateTime?: string | undefined;
+  /** Optional. Set of label tags associated with the EndpointPolicy resource. */
+  labels?: StringMap | undefined;
+  /** Optional. This field specifies the URL of AuthorizationPolicy resource that applies authorization policies to the inbound traffic at the matched endpoints. Refer to Authorization. If this field is not specified, authorization is disabled(no authz checks) for this endpoint. */
+  authorizationPolicy?: string | undefined;
+  /** Optional. A URL referring to ServerTlsPolicy resource. ServerTlsPolicy is used to determine the authentication policy to be applied to terminate the inbound traffic at the identified backends. If this field is not set, authentication is disabled(open) for this endpoint. */
+  serverTlsPolicy?: string | undefined;
+  /** Required. The type of endpoint policy. This is primarily used to validate the configuration. */
+  type?: EndpointPolicyTypeEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsLocationsEndpointPoliciesRequest extends EndpointPolicy {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the EndpointPolicy. Must be in the format `projects/*\/locations/*`. */
   parent: string;
   /** Required. Short name of the EndpointPolicy resource to be created. E.g. "CustomECS". */
   endpointPolicyId?: string | undefined;
 }
-export type ExtensionBindingTargetScopeResourceTypesItemEnum =
-  | "RESOURCE_TYPE_UNSPECIFIED"
-  | "AI_APPLICATION"
-  | "AGENT_GATEWAY";
-export type ExtensionBindingTargetScopeResourceTypesItemEnumList = Array<
-  ExtensionBindingTargetScopeResourceTypesItemEnum | (string & {})
->;
-/** Specifies the scope of resources to which this binding should attach. */
-export interface ExtensionBindingTargetScope {
-  /** Required. The types of resources to which the binding should attach. Limited to 1 resource type. */
-  resourceTypes?: ExtensionBindingTargetScopeResourceTypesItemEnumList | undefined;
-  /** Required. The parent resource that defines the scope, in the format `projects/{project_number}`. When the scope is a project, the binding applies to the resources that meet all of the following conditions: * The resource belongs to the specified project. * The resource is in the same location as the `ExtensionBinding`. * The resource type is listed in `resource_types`. */
-  parent?: string | undefined;
-}
-/** Specifies a list of targets to which this `ExtensionBinding` should attach. */
-export interface ExtensionBindingTarget {
-  /** Optional. Specifies the scope of resources to which this binding should attach. Exactly one of `resources` or `scope` must be set. */
-  scope?: ExtensionBindingTargetScope | undefined;
-  /** Optional. The references to the target resources to which this binding should attach. Exactly one of `resources` or `scope` must be set. For AI Application resources, specify the full resource name in the format: `projects/{project}/locations/{location}/applications/{application}`. Limited to 1 resource. */
-  resources?: StringList | undefined;
-}
 /** Specifies matching logic for string values. */
 export interface ExtensionBindingMatchConditionStringMatch {
   /** Optional. The input string must contain the substring specified here. An empty substring is not allowed. Examples: * `abc` matches the value `xyz.abc.def`. */
   contains?: string | undefined;
+  /** Optional. The input string must have the prefix specified here. An empty prefix is not allowed. Examples: * `abc` matches the value `abc.xyz`. */
+  prefix?: string | undefined;
   /** Optional. The input string must have the suffix specified here. An empty suffix is not allowed. Examples: * `abc` matches the value `xyz.abc`. */
   suffix?: string | undefined;
   /** Optional. The input string must match exactly the string specified here. Examples: * `abc` matches only the value `abc`. */
   exact?: string | undefined;
-  /** Optional. The input string must have the prefix specified here. An empty prefix is not allowed. Examples: * `abc` matches the value `abc.xyz`. */
-  prefix?: string | undefined;
   /** Optional. If true, the `exact`, `prefix`, `suffix`, or `contains` match is case insensitive. For example, the matcher `data` matches both `Data` and `data` when set to true. */
   ignoreCase?: boolean | undefined;
 }
 /** Determines how an HTTP header should be matched. */
 export interface ExtensionBindingMatchConditionHeaderMatch {
-  /** Optional. Specifies how the header match will be performed. */
-  value?: ExtensionBindingMatchConditionStringMatch | undefined;
   /** Required. Specifies the name of the header in the request. */
   name?: string | undefined;
+  /** Optional. Specifies how the header match will be performed. */
+  value?: ExtensionBindingMatchConditionStringMatch | undefined;
 }
 export type ExtensionBindingMatchConditionHeaderMatchList =
   Array<ExtensionBindingMatchConditionHeaderMatch>;
@@ -566,10 +589,10 @@ export interface ExtensionBindingMatchConditionToDestination {
 }
 /** Describes properties of one or more destinations of a request. */
 export interface ExtensionBindingMatchConditionTo {
-  /** Optional. Describes the negated properties of the request destination. The extension will not be invoked on requests that match the criteria specified in this field. At least one of `destination` or `not_destination` must be specified. */
-  notDestination?: ExtensionBindingMatchConditionToDestination | undefined;
   /** Optional. Describes properties of the destination of a request. A request matches the destination only if it matches every field that is set. Fields that are not set are always considered a match. For example, if only `hosts` and `paths` are set, a request matches when any host matches and any path matches. At least one of `destination` or `not_destination` must be specified. */
   destination?: ExtensionBindingMatchConditionToDestination | undefined;
+  /** Optional. Describes the negated properties of the request destination. The extension will not be invoked on requests that match the criteria specified in this field. At least one of `destination` or `not_destination` must be specified. */
+  notDestination?: ExtensionBindingMatchConditionToDestination | undefined;
 }
 /** Conditions to match against the incoming request. */
 export interface ExtensionBindingMatchCondition {
@@ -577,99 +600,117 @@ export interface ExtensionBindingMatchCondition {
   to?: ExtensionBindingMatchConditionTo | undefined;
 }
 export type ExtensionBindingMatchConditionList = Array<ExtensionBindingMatchCondition>;
+export type ExtensionBindingTargetScopeResourceTypesItemEnum =
+  | "RESOURCE_TYPE_UNSPECIFIED"
+  | "AI_APPLICATION"
+  | "AGENT_GATEWAY";
+export type ExtensionBindingTargetScopeResourceTypesItemEnumList = Array<
+  ExtensionBindingTargetScopeResourceTypesItemEnum | (string & {})
+>;
+/** Specifies the scope of resources to which this binding should attach. */
+export interface ExtensionBindingTargetScope {
+  /** Required. The parent resource that defines the scope, in the format `projects/{project_number}`. When the scope is a project, the binding applies to the resources that meet all of the following conditions: * The resource belongs to the specified project. * The resource is in the same location as the `ExtensionBinding`. * The resource type is listed in `resource_types`. */
+  parent?: string | undefined;
+  /** Required. The types of resources to which the binding should attach. Limited to 1 resource type. */
+  resourceTypes?: ExtensionBindingTargetScopeResourceTypesItemEnumList | undefined;
+}
+/** Specifies a list of targets to which this `ExtensionBinding` should attach. */
+export interface ExtensionBindingTarget {
+  /** Optional. Specifies the scope of resources to which this binding should attach. Exactly one of `resources` or `scope` must be set. */
+  scope?: ExtensionBindingTargetScope | undefined;
+  /** Optional. The references to the target resources to which this binding should attach. Exactly one of `resources` or `scope` must be set. For AI Application resources, specify the full resource name in the format: `projects/{project}/locations/{location}/applications/{application}`. Limited to 1 resource. */
+  resources?: StringList | undefined;
+}
 /** `ExtensionBinding` is a resource representing the attachment of an extension to a service. */
 export interface ExtensionBinding {
+  /** Optional. A list of match conditions to evaluate against the incoming request. The extension is invoked if the request matches at least one condition, or if no match conditions are specified. A request matches a condition only if it matches every field that is set in that condition. Limited to 5 conditions. */
+  matchConditions?: ExtensionBindingMatchConditionList | undefined;
   /** Required. Specifies a target to which this `ExtensionBinding` should be attached. */
   target?: ExtensionBindingTarget | undefined;
-  /** Required. The name of the extension that this binding should attach to target resources. Format: * For Google-provided extensions, specify the service endpoint, for example `modelarmor.us-central1.rep.googleapis.com`. */
-  producerExtension?: string | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was updated. */
+  updateTime?: string | undefined;
   /** Optional. Additional metadata that should be passed to the attached extension with each request. This field is subject to the following limitations: * The total size of the metadata must be less than 1 KiB. * The total number of keys must be less than 16. * The length of each key must be less than 64 characters. * The length of each value must be less than 1024 characters. */
   producerMetadata?: StringMap | undefined;
-  /** Identifier. Name of the `ExtensionBinding` resource in the following format: `projects/{project}/locations/{location}/extensionBindings/{extension_binding}`. */
-  name?: string | undefined;
+  /** Optional. This field is not supported. */
+  priority?: number | undefined;
   /** Optional. Determines the behavior of the extension binding when the call to the extension fails or times out. Default value is `false`. When set to `true`, failures of the extension are silently ignored. */
   failOpen?: boolean | undefined;
   /** Optional. Set of labels associated with the `ExtensionBinding` resource. The format must comply with [the following requirements](https://cloud.google.com/compute/docs/labeling-resources#requirements). */
   labels?: StringMap | undefined;
-  /** Optional. This field is not supported. */
-  priority?: number | undefined;
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
-  /** Output only. The timestamp when the resource was updated. */
-  updateTime?: string | undefined;
-  /** Optional. A human-readable description of the resource. */
-  description?: string | undefined;
-  /** Optional. A list of match conditions to evaluate against the incoming request. The extension is invoked if the request matches at least one condition, or if no match conditions are specified. A request matches a condition only if it matches every field that is set in that condition. Limited to 5 conditions. */
-  matchConditions?: ExtensionBindingMatchConditionList | undefined;
+  /** Identifier. Name of the `ExtensionBinding` resource in the following format: `projects/{project}/locations/{location}/extensionBindings/{extension_binding}`. */
+  name?: string | undefined;
+  /** Required. The name of the extension that this binding should attach to target resources. Format: * For Google-provided extensions, specify the service endpoint, for example `modelarmor.us-central1.rep.googleapis.com`. */
+  producerExtension?: string | undefined;
   /** Optional. Etag of the resource. If provided, it must match the server's etag. If the provided etag does not match the server's etag, the request will fail with a 409 ABORTED error. */
   etag?: string | undefined;
+  /** Optional. A human-readable description of the resource. */
+  description?: string | undefined;
 }
 export interface CreateProjectsLocationsExtensionBindingsRequest extends ExtensionBinding {
-  /** Required. The parent resource of the `ExtensionBinding` resource. Must be in the format `projects/{project}/locations/{location}`. */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Short name of the `ExtensionBinding` resource to be created. */
   extensionBindingId?: string | undefined;
+  /** Required. The parent resource of the `ExtensionBinding` resource. Must be in the format `projects/{project}/locations/{location}`. */
+  parent: string;
 }
 export type GatewayTypeEnum = "TYPE_UNSPECIFIED" | "OPEN_MESH" | "SECURE_WEB_GATEWAY";
-export type IntegerList = Array<number>;
-export type GatewayIpVersionEnum = "IP_VERSION_UNSPECIFIED" | "IPV4" | "IPV6";
 export type GatewayEnvoyHeadersEnum = "ENVOY_HEADERS_UNSPECIFIED" | "NONE" | "DEBUG_HEADERS";
+export type IntegerList = Array<number>;
 export type GatewayRoutingModeEnum = "EXPLICIT_ROUTING_MODE" | "NEXT_HOP_ROUTING_MODE";
+export type GatewayIpVersionEnum = "IP_VERSION_UNSPECIFIED" | "IPV4" | "IPV6";
 /** Gateway represents the configuration for a proxy, typically a load balancer. It captures the ip:port over which the services are exposed by the proxy, along with any policy configurations. Routes have reference to to Gateways to dictate how requests should be routed by this Gateway. */
 export interface Gateway {
   /** Immutable. The type of the customer managed gateway. This field is required. If unspecified, an error is returned. */
   type?: GatewayTypeEnum | (string & {}) | undefined;
-  /** Optional. A fully-qualified Certificates URL reference. The proxy presents a Certificate (selected based on SNI) when establishing a TLS connection. This feature only applies to gateways of type 'SECURE_WEB_GATEWAY'. */
-  certificateUrls?: StringList | undefined;
-  /** Output only. The timestamp when the resource was updated. */
-  updateTime?: string | undefined;
-  /** Optional. A fully-qualified ServerTLSPolicy URL reference. Specifies how TLS traffic is terminated. If empty, TLS termination is disabled. */
-  serverTlsPolicy?: string | undefined;
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
-  /** Required. One or more port numbers (1-65535), on which the Gateway will receive traffic. The proxy binds to the specified ports. Gateways of type 'SECURE_WEB_GATEWAY' are limited to 5 ports. Gateways of type 'OPEN_MESH' listen on 0.0.0.0 for IPv4 and :: for IPv6 and support multiple ports. */
-  ports?: IntegerList | undefined;
-  /** Optional. The relative resource name identifying the subnetwork in which this SWG is allocated. For example: `projects/*\/regions/us-central1/subnetworks/network-1` Currently, this field is specific to gateways of type 'SECURE_WEB_GATEWAY". */
-  subnetwork?: string | undefined;
-  /** Optional. If true, the Gateway will listen on all ports. This is mutually exclusive with the `ports` field. This field only applies to gateways of type 'SECURE_WEB_GATEWAY'. */
-  allPorts?: boolean | undefined;
-  /** Optional. Set of label tags associated with the Gateway resource. */
-  labels?: StringMap | undefined;
-  /** Optional. The IP Version that will be used by this gateway. Valid options are IPV4 or IPV6. Default is IPV4. */
-  ipVersion?: GatewayIpVersionEnum | (string & {}) | undefined;
-  /** Identifier. Name of the Gateway resource. It matches pattern `projects/*\/locations/*\/gateways/`. */
-  name?: string | undefined;
-  /** Optional. A free-text description of the resource. Max length 1024 characters. */
-  description?: string | undefined;
-  /** Output only. Server-defined URL of this resource */
-  selfLink?: string | undefined;
-  /** Optional. A fully-qualified GatewaySecurityPolicy URL reference. Defines how a server should apply security policy to inbound (VM to Proxy) initiated connections. For example: `projects/*\/locations/*\/gatewaySecurityPolicies/swg-policy`. This policy is specific to gateways of type 'SECURE_WEB_GATEWAY'. */
-  gatewaySecurityPolicy?: string | undefined;
-  /** Optional. Zero or one IPv4 or IPv6 address on which the Gateway will receive the traffic. When no address is provided, an IP from the subnetwork is allocated This field only applies to gateways of type 'SECURE_WEB_GATEWAY'. Gateways of type 'OPEN_MESH' listen on 0.0.0.0 for IPv4 and :: for IPv6. */
-  addresses?: StringList | undefined;
   /** Optional. Determines if envoy will insert internal debug headers into upstream requests. Other Envoy headers may still be injected. By default, envoy will not insert any debug headers. */
   envoyHeaders?: GatewayEnvoyHeadersEnum | (string & {}) | undefined;
+  /** Required. One or more port numbers (1-65535), on which the Gateway will receive traffic. The proxy binds to the specified ports. Gateways of type 'SECURE_WEB_GATEWAY' are limited to 5 ports. Gateways of type 'OPEN_MESH' listen on 0.0.0.0 for IPv4 and :: for IPv6 and support multiple ports. */
+  ports?: IntegerList | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
+  /** Optional. A fully-qualified Certificates URL reference. The proxy presents a Certificate (selected based on SNI) when establishing a TLS connection. This feature only applies to gateways of type 'SECURE_WEB_GATEWAY'. */
+  certificateUrls?: StringList | undefined;
+  /** Optional. The relative resource name identifying the subnetwork in which this SWG is allocated. For example: `projects/*\/regions/us-central1/subnetworks/network-1` Currently, this field is specific to gateways of type 'SECURE_WEB_GATEWAY". */
+  subnetwork?: string | undefined;
+  /** Optional. A fully-qualified ServerTLSPolicy URL reference. Specifies how TLS traffic is terminated. If empty, TLS termination is disabled. */
+  serverTlsPolicy?: string | undefined;
   /** Optional. The routing mode of the Gateway. This field is configurable only for gateways of type SECURE_WEB_GATEWAY. This field is required for gateways of type SECURE_WEB_GATEWAY. */
   routingMode?: GatewayRoutingModeEnum | (string & {}) | undefined;
+  /** Optional. A free-text description of the resource. Max length 1024 characters. */
+  description?: string | undefined;
+  /** Optional. If true, the Gateway will listen on all ports. This is mutually exclusive with the `ports` field. This field only applies to gateways of type 'SECURE_WEB_GATEWAY'. */
+  allPorts?: boolean | undefined;
+  /** Optional. Zero or one IPv4 or IPv6 address on which the Gateway will receive the traffic. When no address is provided, an IP from the subnetwork is allocated This field only applies to gateways of type 'SECURE_WEB_GATEWAY'. Gateways of type 'OPEN_MESH' listen on 0.0.0.0 for IPv4 and :: for IPv6. */
+  addresses?: StringList | undefined;
+  /** Optional. Set of label tags associated with the Gateway resource. */
+  labels?: StringMap | undefined;
+  /** Optional. The relative resource name identifying the VPC network that is using this configuration. For example: `projects/*\/global/networks/network-1`. Currently, this field is specific to gateways of type 'SECURE_WEB_GATEWAY'. */
+  network?: string | undefined;
+  /** Identifier. Name of the Gateway resource. It matches pattern `projects/*\/locations/*\/gateways/`. */
+  name?: string | undefined;
   /** Optional. If true, the gateway will allow traffic from clients outside of the region where the gateway is located. This field is configurable only for gateways of type SECURE_WEB_GATEWAY. */
   allowGlobalAccess?: boolean | undefined;
   /** Optional. Scope determines how configuration across multiple Gateway instances are merged. The configuration for multiple Gateway instances with the same scope will be merged as presented as a single configuration to the proxy/load balancer. Max length 64 characters. Scope should start with a letter and can only have letters, numbers, hyphens. */
   scope?: string | undefined;
-  /** Optional. The relative resource name identifying the VPC network that is using this configuration. For example: `projects/*\/global/networks/network-1`. Currently, this field is specific to gateways of type 'SECURE_WEB_GATEWAY'. */
-  network?: string | undefined;
+  /** Output only. The timestamp when the resource was updated. */
+  updateTime?: string | undefined;
+  /** Output only. Server-defined URL of this resource */
+  selfLink?: string | undefined;
+  /** Optional. The IP Version that will be used by this gateway. Valid options are IPV4 or IPV6. Default is IPV4. */
+  ipVersion?: GatewayIpVersionEnum | (string & {}) | undefined;
+  /** Optional. A fully-qualified GatewaySecurityPolicy URL reference. Defines how a server should apply security policy to inbound (VM to Proxy) initiated connections. For example: `projects/*\/locations/*\/gatewaySecurityPolicies/swg-policy`. This policy is specific to gateways of type 'SECURE_WEB_GATEWAY'. */
+  gatewaySecurityPolicy?: string | undefined;
 }
 export interface CreateProjectsLocationsGatewaysRequest extends Gateway {
-  /** Required. Short name of the Gateway resource to be created. */
-  gatewayId?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the Gateway. Must be in the format `projects/*\/locations/*`. */
   parent: string;
-}
-/** The specifications for retries. Specifies one or more conditions for which this retry rule applies. Valid values are: */
-export interface GrpcRouteRetryPolicy {
-  /** - connect-failure: Router will retry on failures connecting to Backend Services, for example due to connection timeouts. - refused-stream: Router will retry if the backend service resets the stream with a REFUSED_STREAM error code. This reset type indicates that it is safe to retry. - cancelled: Router will retry if the gRPC status code in the response header is set to cancelled - deadline-exceeded: Router will retry if the gRPC status code in the response header is set to deadline-exceeded - resource-exhausted: Router will retry if the gRPC status code in the response header is set to resource-exhausted - unavailable: Router will retry if the gRPC status code in the response header is set to unavailable */
-  retryConditions?: StringList | undefined;
-  /** Specifies the allowed number of retries. This number must be > 0. If not specified, default to 1. */
-  numRetries?: number | undefined;
+  /** Required. Short name of the Gateway resource to be created. */
+  gatewayId?: string | undefined;
 }
 /** The destination to which traffic will be routed. */
 export interface GrpcRouteDestination {
@@ -679,19 +720,31 @@ export interface GrpcRouteDestination {
   serviceName?: string | undefined;
 }
 export type GrpcRouteDestinationList = Array<GrpcRouteDestination>;
+/** The specifications for retries. Specifies one or more conditions for which this retry rule applies. Valid values are: */
+export interface GrpcRouteRetryPolicy {
+  /** - connect-failure: Router will retry on failures connecting to Backend Services, for example due to connection timeouts. - refused-stream: Router will retry if the backend service resets the stream with a REFUSED_STREAM error code. This reset type indicates that it is safe to retry. - cancelled: Router will retry if the gRPC status code in the response header is set to cancelled - deadline-exceeded: Router will retry if the gRPC status code in the response header is set to deadline-exceeded - resource-exhausted: Router will retry if the gRPC status code in the response header is set to resource-exhausted - unavailable: Router will retry if the gRPC status code in the response header is set to unavailable */
+  retryConditions?: StringList | undefined;
+  /** Specifies the allowed number of retries. This number must be > 0. If not specified, default to 1. */
+  numRetries?: number | undefined;
+}
+/** The specification for cookie-based stateful session affinity where the date plane supplies a "session cookie" with the name "GSSA" which encodes a specific destination host and each request containing that cookie will be directed to that host as long as the destination host remains up and healthy. The gRPC proxyless mesh library or sidecar proxy will manage the session cookie but the client application code is responsible for copying the cookie from each RPC in the session to the next. */
+export interface GrpcRouteStatefulSessionAffinityPolicy {
+  /** Required. The cookie TTL value for the Set-Cookie header generated by the data plane. The lifetime of the cookie may be set to a value from 0 to 86400 seconds (24 hours) inclusive. Set this to 0s to use a session cookie and disable cookie expiration. */
+  cookieTtl?: string | undefined;
+}
 /** Specification of how client requests are delayed as part of fault injection before being sent to a destination. */
 export interface GrpcRouteFaultInjectionPolicyDelay {
-  /** Specify a fixed delay before forwarding the request. */
-  fixedDelay?: string | undefined;
   /** The percentage of traffic on which delay will be injected. The value must be between [0, 100] */
   percentage?: number | undefined;
+  /** Specify a fixed delay before forwarding the request. */
+  fixedDelay?: string | undefined;
 }
 /** Specification of how client requests are aborted as part of fault injection before being sent to a destination. */
 export interface GrpcRouteFaultInjectionPolicyAbort {
-  /** The percentage of traffic which will be aborted. The value must be between [0, 100] */
-  percentage?: number | undefined;
   /** The HTTP status code used to abort the request. The value must be between 200 and 599 inclusive. */
   httpStatus?: number | undefined;
+  /** The percentage of traffic which will be aborted. The value must be between [0, 100] */
+  percentage?: number | undefined;
 }
 /** The specification for fault injection introduced into traffic to test the resiliency of clients to destination service failure. As part of fault injection, when clients send requests to a destination, delays can be introduced on a percentage of requests before sending those requests to the destination service. Similarly requests from clients can be aborted by for a percentage of requests. */
 export interface GrpcRouteFaultInjectionPolicy {
@@ -700,55 +753,50 @@ export interface GrpcRouteFaultInjectionPolicy {
   /** The specification for aborting to client requests. */
   abort?: GrpcRouteFaultInjectionPolicyAbort | undefined;
 }
-/** The specification for cookie-based stateful session affinity where the date plane supplies a "session cookie" with the name "GSSA" which encodes a specific destination host and each request containing that cookie will be directed to that host as long as the destination host remains up and healthy. The gRPC proxyless mesh library or sidecar proxy will manage the session cookie but the client application code is responsible for copying the cookie from each RPC in the session to the next. */
-export interface GrpcRouteStatefulSessionAffinityPolicy {
-  /** Required. The cookie TTL value for the Set-Cookie header generated by the data plane. The lifetime of the cookie may be set to a value from 0 to 86400 seconds (24 hours) inclusive. Set this to 0s to use a session cookie and disable cookie expiration. */
-  cookieTtl?: string | undefined;
-}
 /** Specifies how to route matched traffic. */
 export interface GrpcRouteRouteAction {
-  /** Optional. Specifies the retry policy associated with this route. */
-  retryPolicy?: GrpcRouteRetryPolicy | undefined;
-  /** Optional. The destination services to which traffic should be forwarded. If multiple destinations are specified, traffic will be split between Backend Service(s) according to the weight field of these destinations. */
-  destinations?: GrpcRouteDestinationList | undefined;
-  /** Optional. The specification for fault injection introduced into traffic to test the resiliency of clients to destination service failure. As part of fault injection, when clients send requests to a destination, delays can be introduced on a percentage of requests before sending those requests to the destination service. Similarly requests from clients can be aborted by for a percentage of requests. timeout and retry_policy will be ignored by clients that are configured with a fault_injection_policy */
-  faultInjectionPolicy?: GrpcRouteFaultInjectionPolicy | undefined;
-  /** Optional. Specifies cookie-based stateful session affinity. */
-  statefulSessionAffinity?: GrpcRouteStatefulSessionAffinityPolicy | undefined;
   /** Optional. Specifies the timeout for selected route. Timeout is computed from the time the request has been fully processed (i.e. end of stream) up until the response has been completely processed. Timeout includes all retries. */
   timeout?: string | undefined;
+  /** Optional. The destination services to which traffic should be forwarded. If multiple destinations are specified, traffic will be split between Backend Service(s) according to the weight field of these destinations. */
+  destinations?: GrpcRouteDestinationList | undefined;
+  /** Optional. Specifies the retry policy associated with this route. */
+  retryPolicy?: GrpcRouteRetryPolicy | undefined;
   /** Optional. Specifies the idle timeout for the selected route. The idle timeout is defined as the period in which there are no bytes sent or received on either the upstream or downstream connection. If not set, the default idle timeout is 1 hour. If set to 0s, the timeout will be disabled. */
   idleTimeout?: string | undefined;
-}
-export type GrpcRouteMethodMatchTypeEnum = "TYPE_UNSPECIFIED" | "EXACT" | "REGULAR_EXPRESSION";
-/** Specifies a match against a method. */
-export interface GrpcRouteMethodMatch {
-  /** Required. Name of the method to match against. If unspecified, will match all methods. */
-  grpcMethod?: string | undefined;
-  /** Optional. Specifies how to match against the name. If not specified, a default value of "EXACT" is used. */
-  type?: GrpcRouteMethodMatchTypeEnum | (string & {}) | undefined;
-  /** Required. Name of the service to match against. If unspecified, will match all services. */
-  grpcService?: string | undefined;
-  /** Optional. Specifies that matches are case sensitive. The default value is true. case_sensitive must not be used with a type of REGULAR_EXPRESSION. */
-  caseSensitive?: boolean | undefined;
+  /** Optional. Specifies cookie-based stateful session affinity. */
+  statefulSessionAffinity?: GrpcRouteStatefulSessionAffinityPolicy | undefined;
+  /** Optional. The specification for fault injection introduced into traffic to test the resiliency of clients to destination service failure. As part of fault injection, when clients send requests to a destination, delays can be introduced on a percentage of requests before sending those requests to the destination service. Similarly requests from clients can be aborted by for a percentage of requests. timeout and retry_policy will be ignored by clients that are configured with a fault_injection_policy */
+  faultInjectionPolicy?: GrpcRouteFaultInjectionPolicy | undefined;
 }
 export type GrpcRouteHeaderMatchTypeEnum = "TYPE_UNSPECIFIED" | "EXACT" | "REGULAR_EXPRESSION";
 /** A match against a collection of headers. */
 export interface GrpcRouteHeaderMatch {
+  /** Required. The key of the header. */
+  key?: string | undefined;
   /** Optional. Specifies how to match against the value of the header. If not specified, a default value of EXACT is used. */
   type?: GrpcRouteHeaderMatchTypeEnum | (string & {}) | undefined;
   /** Required. The value of the header. */
   value?: string | undefined;
-  /** Required. The key of the header. */
-  key?: string | undefined;
 }
 export type GrpcRouteHeaderMatchList = Array<GrpcRouteHeaderMatch>;
+export type GrpcRouteMethodMatchTypeEnum = "TYPE_UNSPECIFIED" | "EXACT" | "REGULAR_EXPRESSION";
+/** Specifies a match against a method. */
+export interface GrpcRouteMethodMatch {
+  /** Required. Name of the service to match against. If unspecified, will match all services. */
+  grpcService?: string | undefined;
+  /** Optional. Specifies how to match against the name. If not specified, a default value of "EXACT" is used. */
+  type?: GrpcRouteMethodMatchTypeEnum | (string & {}) | undefined;
+  /** Required. Name of the method to match against. If unspecified, will match all methods. */
+  grpcMethod?: string | undefined;
+  /** Optional. Specifies that matches are case sensitive. The default value is true. case_sensitive must not be used with a type of REGULAR_EXPRESSION. */
+  caseSensitive?: boolean | undefined;
+}
 /** Criteria for matching traffic. A RouteMatch will be considered to match when all supplied fields match. */
 export interface GrpcRouteRouteMatch {
-  /** Optional. A gRPC method to match against. If this field is empty or omitted, will match all methods. */
-  method?: GrpcRouteMethodMatch | undefined;
   /** Optional. Specifies a collection of headers to match. */
   headers?: GrpcRouteHeaderMatchList | undefined;
+  /** Optional. A gRPC method to match against. If this field is empty or omitted, will match all methods. */
+  method?: GrpcRouteMethodMatch | undefined;
 }
 export type GrpcRouteRouteMatchList = Array<GrpcRouteRouteMatch>;
 /** Describes how to route traffic. */
@@ -761,118 +809,55 @@ export interface GrpcRouteRouteRule {
 export type GrpcRouteRouteRuleList = Array<GrpcRouteRouteRule>;
 /** GrpcRoute is the resource defining how gRPC traffic routed by a Mesh or Gateway resource is routed. */
 export interface GrpcRoute {
-  /** Optional. Set of label tags associated with the GrpcRoute resource. */
-  labels?: StringMap | undefined;
-  /** Optional. Gateways defines a list of gateways this GrpcRoute is attached to, as one of the routing rules to route the requests served by the gateway. Each gateway reference should match the pattern: `projects/*\/locations/*\/gateways/` */
-  gateways?: StringList | undefined;
-  /** Output only. The timestamp when the resource was updated. */
-  updateTime?: string | undefined;
   /** Optional. Meshes defines a list of meshes this GrpcRoute is attached to, as one of the routing rules to route the requests served by the mesh. Each mesh reference should match the pattern: `projects/*\/locations/*\/meshes/` */
   meshes?: StringList | undefined;
-  /** Identifier. Name of the GrpcRoute resource. It matches pattern `projects/*\/locations/*\/grpcRoutes/` */
-  name?: string | undefined;
   /** Required. A list of detailed rules defining how to route traffic. Within a single GrpcRoute, the GrpcRoute.RouteAction associated with the first matching GrpcRoute.RouteRule will be executed. At least one rule must be supplied. */
   rules?: GrpcRouteRouteRuleList | undefined;
-  /** Optional. A free-text description of the resource. Max length 1024 characters. */
-  description?: string | undefined;
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
   /** Output only. Server-defined URL of this resource */
   selfLink?: string | undefined;
+  /** Identifier. Name of the GrpcRoute resource. It matches pattern `projects/*\/locations/*\/grpcRoutes/` */
+  name?: string | undefined;
   /** Required. Service hostnames with an optional port for which this route describes traffic. Format: [:] Hostname is the fully qualified domain name of a network host. This matches the RFC 1123 definition of a hostname with 2 notable exceptions: - IPs are not allowed. - A hostname may be prefixed with a wildcard label (`*.`). The wildcard label must appear by itself as the first label. Hostname can be "precise" which is a domain name without the terminating dot of a network host (e.g. `foo.example.com`) or "wildcard", which is a domain name prefixed with a single wildcard label (e.g. `*.example.com`). Note that as per RFC1035 and RFC1123, a label must consist of lower case alphanumeric characters or '-', and must start and end with an alphanumeric character. No other punctuation is allowed. The routes associated with a Mesh or Gateway must have unique hostnames. If you attempt to attach multiple routes with conflicting hostnames, the configuration will be rejected. For example, while it is acceptable for routes for the hostnames `*.foo.bar.com` and `*.bar.com` to be associated with the same route, it is not possible to associate two routes both with `*.bar.com` or both with `bar.com`. If a port is specified, then gRPC clients must use the channel URI with the port to match this rule (i.e. "xds:///service:123"), otherwise they must supply the URI without a port (i.e. "xds:///service"). */
   hostnames?: StringList | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was updated. */
+  updateTime?: string | undefined;
+  /** Optional. Gateways defines a list of gateways this GrpcRoute is attached to, as one of the routing rules to route the requests served by the gateway. Each gateway reference should match the pattern: `projects/*\/locations/*\/gateways/` */
+  gateways?: StringList | undefined;
+  /** Optional. Set of label tags associated with the GrpcRoute resource. */
+  labels?: StringMap | undefined;
+  /** Optional. A free-text description of the resource. Max length 1024 characters. */
+  description?: string | undefined;
 }
 export interface CreateProjectsLocationsGrpcRoutesRequest extends GrpcRoute {
-  /** Required. The parent resource of the GrpcRoute. Must be in the format `projects/*\/locations/*`. */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Short name of the GrpcRoute resource to be created. */
   grpcRouteId?: string | undefined;
-}
-/** Represents an integer value range. */
-export interface HttpRouteHeaderMatchIntegerRange {
-  /** End of the range (exclusive) */
-  end?: number | undefined;
-  /** Start of the range (inclusive) */
-  start?: number | undefined;
-}
-/** Specifies how to select a route rule based on HTTP request headers. */
-export interface HttpRouteHeaderMatch {
-  /** The value of the header must match the regular expression specified in regex_match. For regular expression grammar, please see: https://github.com/google/re2/wiki/Syntax */
-  regexMatch?: string | undefined;
-  /** The value of the header must end with the contents of suffix_match. */
-  suffixMatch?: string | undefined;
-  /** The name of the HTTP header to match against. */
-  header?: string | undefined;
-  /** A header with header_name must exist. The match takes place whether or not the header has a value. */
-  presentMatch?: boolean | undefined;
-  /** The value of the header should match exactly the content of exact_match. */
-  exactMatch?: string | undefined;
-  /** If specified, the rule will match if the request header value is within the range. */
-  rangeMatch?: HttpRouteHeaderMatchIntegerRange | undefined;
-  /** The value of the header must start with the contents of prefix_match. */
-  prefixMatch?: string | undefined;
-  /** If specified, the match result will be inverted before checking. Default value is set to false. */
-  invertMatch?: boolean | undefined;
-}
-export type HttpRouteHeaderMatchList = Array<HttpRouteHeaderMatch>;
-/** Specifications to match a query parameter in the request. */
-export interface HttpRouteQueryParameterMatch {
-  /** The name of the query parameter to match. */
-  queryParameter?: string | undefined;
-  /** Specifies that the QueryParameterMatcher matches if request contains query parameter, irrespective of whether the parameter has a value or not. Only one of exact_match, regex_match, or present_match must be set. */
-  presentMatch?: boolean | undefined;
-  /** The value of the query parameter must match the regular expression specified by regex_match. For regular expression grammar, please see https://github.com/google/re2/wiki/Syntax Only one of exact_match, regex_match, or present_match must be set. */
-  regexMatch?: string | undefined;
-  /** The value of the query parameter must exactly match the contents of exact_match. Only one of exact_match, regex_match, or present_match must be set. */
-  exactMatch?: string | undefined;
-}
-export type HttpRouteQueryParameterMatchList = Array<HttpRouteQueryParameterMatch>;
-/** RouteMatch defines specifications used to match requests. If multiple match types are set, this RouteMatch will match if ALL type of matches are matched. */
-export interface HttpRouteRouteMatch {
-  /** The HTTP request path value must begin with specified prefix_match. prefix_match must begin with a /. Only one of full_path_match, prefix_match, or regex_match should be used. */
-  prefixMatch?: string | undefined;
-  /** Specifies a list of HTTP request headers to match against. ALL of the supplied headers must be matched. */
-  headers?: HttpRouteHeaderMatchList | undefined;
-  /** Specifies a list of query parameters to match against. ALL of the query parameters must be matched. */
-  queryParameters?: HttpRouteQueryParameterMatchList | undefined;
-  /** The HTTP request path value must satisfy the regular expression specified by regex_match after removing any query parameters and anchor supplied with the original URL. For regular expression grammar, please see https://github.com/google/re2/wiki/Syntax Only one of full_path_match, prefix_match, or regex_match should be used. */
-  regexMatch?: string | undefined;
-  /** Specifies if prefix_match and full_path_match matches are case sensitive. The default value is false. */
-  ignoreCase?: boolean | undefined;
-  /** The HTTP request path value should exactly match this value. Only one of full_path_match, prefix_match, or regex_match should be used. */
-  fullPathMatch?: string | undefined;
-}
-export type HttpRouteRouteMatchList = Array<HttpRouteRouteMatch>;
-/** Static HTTP response object to be returned. */
-export interface HttpRouteHttpDirectResponse {
-  /** Optional. Response body as a string. Maximum body length is 1024 characters. */
-  stringBody?: string | undefined;
-  /** Required. Status to return as part of HTTP Response. Must be a positive integer. */
-  status?: number | undefined;
-  /** Optional. Response body as bytes. Maximum body size is 4096B. */
-  bytesBody?: string | undefined;
+  /** Required. The parent resource of the GrpcRoute. Must be in the format `projects/*\/locations/*`. */
+  parent: string;
 }
 /** The specification for modifying HTTP header in HTTP request and HTTP response. */
 export interface HttpRouteHeaderModifier {
   /** Add the headers with given map where key is the name of the header, value is the value of the header. */
   add?: StringMap | undefined;
-  /** Remove headers (matching by header names) specified in the list. */
-  remove?: StringList | undefined;
   /** Completely overwrite/replace the headers with given map where key is the name of the header, value is the value of the header. */
   set?: StringMap | undefined;
+  /** Remove headers (matching by header names) specified in the list. */
+  remove?: StringList | undefined;
 }
 /** Specifications of a destination to which the request should be routed to. */
 export interface HttpRouteDestination {
-  /** The URL of a BackendService to route traffic to. */
-  serviceName?: string | undefined;
   /** Specifies the proportion of requests forwarded to the backend referenced by the serviceName field. This is computed as: - weight/Sum(weights in this destination list). For non-zero values, there may be some epsilon from the exact proportion defined here depending on the precision an implementation supports. If only one serviceName is specified and it has a weight greater than 0, 100% of the traffic is forwarded to that backend. If weights are specified for any one service name, they need to be specified for all of them. If weights are unspecified for all services, then, traffic is distributed in equal proportions to all of them. */
   weight?: number | undefined;
   /** Optional. The specification for modifying the headers of a response prior to sending the response back to the client. If HeaderModifiers are set on both the Destination and the RouteAction, they will be merged. Conflicts between the two will not be resolved on the configuration. */
   responseHeaderModifier?: HttpRouteHeaderModifier | undefined;
   /** Optional. The specification for modifying the headers of a matching request prior to delivery of the request to the destination. If HeaderModifiers are set on both the Destination and the RouteAction, they will be merged. Conflicts between the two will not be resolved on the configuration. */
   requestHeaderModifier?: HttpRouteHeaderModifier | undefined;
+  /** The URL of a BackendService to route traffic to. */
+  serviceName?: string | undefined;
 }
-export type HttpRouteDestinationList = Array<HttpRouteDestination>;
 /** Specifies the policy on how requests are shadowed to a separate mirrored destination service. The proxy does not wait for responses from the shadow service. Prior to sending traffic to the shadow service, the host/authority header is suffixed with -shadow. Mirroring is currently not supported for Cloud Run destinations. */
 export interface HttpRouteRequestMirrorPolicy {
   /** The destination the requests will be mirrored to. The weight of the destination will be ignored. */
@@ -880,6 +865,33 @@ export interface HttpRouteRequestMirrorPolicy {
   /** Optional. The percentage of requests to get mirrored to the desired destination. */
   mirrorPercent?: number | undefined;
 }
+/** The specifications for retries. */
+export interface HttpRouteRetryPolicy {
+  /** Specifies one or more conditions when this retry policy applies. Valid values are: 5xx: Proxy will attempt a retry if the destination service responds with any 5xx response code, of if the destination service does not respond at all, example: disconnect, reset, read timeout, connection failure and refused streams. gateway-error: Similar to 5xx, but only applies to response codes 502, 503, 504. reset: Proxy will attempt a retry if the destination service does not respond at all (disconnect/reset/read timeout) connect-failure: Proxy will retry on failures connecting to destination for example due to connection timeouts. retriable-4xx: Proxy will retry fro retriable 4xx response codes. Currently the only retriable error supported is 409. refused-stream: Proxy will retry if the destination resets the stream with a REFUSED_STREAM error code. This reset type indicates that it is safe to retry. */
+  retryConditions?: StringList | undefined;
+  /** Specifies the allowed number of retries. This number must be > 0. If not specified, default to 1. */
+  numRetries?: number | undefined;
+  /** Specifies a non-zero timeout per retry attempt. */
+  perTryTimeout?: string | undefined;
+}
+/** Static HTTP response object to be returned. */
+export interface HttpRouteHttpDirectResponse {
+  /** Required. Status to return as part of HTTP Response. Must be a positive integer. */
+  status?: number | undefined;
+  /** Optional. Response body as bytes. Maximum body size is 4096B. */
+  bytesBody?: string | undefined;
+  /** Optional. Response body as a string. Maximum body length is 1024 characters. */
+  stringBody?: string | undefined;
+}
+/** The specification for modifying the URL of the request, prior to forwarding the request to the destination. */
+export interface HttpRouteURLRewrite {
+  /** Prior to forwarding the request to the selected destination, the matching portion of the requests path is replaced by this value. */
+  pathPrefixRewrite?: string | undefined;
+  /** Prior to forwarding the request to the selected destination, the requests host header is replaced by this value. */
+  hostRewrite?: string | undefined;
+}
+/** The specification for cookie-based stateful session affinity where the date plane supplies a "session cookie" with the name "GSSA" which encodes a specific destination host and each request containing that cookie will be directed to that host as long as the destination host remains up and healthy. The gRPC proxyless mesh library or sidecar proxy will manage the session cookie but the client application code is responsible for copying the cookie from each RPC in the session to the next. */
+export type HttpRouteStatefulSessionAffinityPolicy = GrpcRouteStatefulSessionAffinityPolicy;
 export type HttpRouteRedirectResponseCodeEnum =
   | "RESPONSE_CODE_UNSPECIFIED"
   | "MOVED_PERMANENTLY_DEFAULT"
@@ -891,127 +903,182 @@ export type HttpRouteRedirectResponseCodeEnum =
 export interface HttpRouteRedirect {
   /** Indicates that during redirection, the matched prefix (or path) should be swapped with this value. This option allows URLs be dynamically created based on the request. */
   prefixRewrite?: string | undefined;
-  /** If set to true, the URL scheme in the redirected request is set to https. If set to false, the URL scheme of the redirected request will remain the same as that of the request. The default is set to false. */
-  httpsRedirect?: boolean | undefined;
   /** The HTTP Status code to use for the redirect. */
   responseCode?: HttpRouteRedirectResponseCodeEnum | (string & {}) | undefined;
   /** The port that will be used in the redirected request instead of the one that was supplied in the request. */
   portRedirect?: number | undefined;
-  /** The path that will be used in the redirect response instead of the one that was supplied in the request. path_redirect can not be supplied together with prefix_redirect. Supply one alone or neither. If neither is supplied, the path of the original request will be used for the redirect. */
-  pathRedirect?: string | undefined;
-  /** The host that will be used in the redirect response instead of the one that was supplied in the request. */
-  hostRedirect?: string | undefined;
   /** if set to true, any accompanying query portion of the original URL is removed prior to redirecting the request. If set to false, the query portion of the original URL is retained. The default is set to false. */
   stripQuery?: boolean | undefined;
+  /** The path that will be used in the redirect response instead of the one that was supplied in the request. path_redirect can not be supplied together with prefix_redirect. Supply one alone or neither. If neither is supplied, the path of the original request will be used for the redirect. */
+  pathRedirect?: string | undefined;
+  /** If set to true, the URL scheme in the redirected request is set to https. If set to false, the URL scheme of the redirected request will remain the same as that of the request. The default is set to false. */
+  httpsRedirect?: boolean | undefined;
+  /** The host that will be used in the redirect response instead of the one that was supplied in the request. */
+  hostRedirect?: string | undefined;
 }
-/** The specifications for retries. */
-export interface HttpRouteRetryPolicy {
-  /** Specifies one or more conditions when this retry policy applies. Valid values are: 5xx: Proxy will attempt a retry if the destination service responds with any 5xx response code, of if the destination service does not respond at all, example: disconnect, reset, read timeout, connection failure and refused streams. gateway-error: Similar to 5xx, but only applies to response codes 502, 503, 504. reset: Proxy will attempt a retry if the destination service does not respond at all (disconnect/reset/read timeout) connect-failure: Proxy will retry on failures connecting to destination for example due to connection timeouts. retriable-4xx: Proxy will retry fro retriable 4xx response codes. Currently the only retriable error supported is 409. refused-stream: Proxy will retry if the destination resets the stream with a REFUSED_STREAM error code. This reset type indicates that it is safe to retry. */
-  retryConditions?: StringList | undefined;
-  /** Specifies the allowed number of retries. This number must be > 0. If not specified, default to 1. */
-  numRetries?: number | undefined;
-  /** Specifies a non-zero timeout per retry attempt. */
-  perTryTimeout?: string | undefined;
-}
-/** The specification for cookie-based stateful session affinity where the date plane supplies a "session cookie" with the name "GSSA" which encodes a specific destination host and each request containing that cookie will be directed to that host as long as the destination host remains up and healthy. The gRPC proxyless mesh library or sidecar proxy will manage the session cookie but the client application code is responsible for copying the cookie from each RPC in the session to the next. */
-export type HttpRouteStatefulSessionAffinityPolicy = GrpcRouteStatefulSessionAffinityPolicy;
 /** The Specification for allowing client side cross-origin requests. */
 export interface HttpRouteCorsPolicy {
-  /** Specifies the list of origins that will be allowed to do CORS requests. An origin is allowed if it matches either an item in allow_origins or an item in allow_origin_regexes. */
-  allowOrigins?: StringList | undefined;
-  /** Specifies how long result of a preflight request can be cached in seconds. This translates to the Access-Control-Max-Age header. */
-  maxAge?: string | undefined;
+  /** Specifies the content for Access-Control-Allow-Methods header. */
+  allowMethods?: StringList | undefined;
   /** Specifies the content for Access-Control-Expose-Headers header. */
   exposeHeaders?: StringList | undefined;
   /** If true, the CORS policy is disabled. The default value is false, which indicates that the CORS policy is in effect. */
   disabled?: boolean | undefined;
-  /** Specifies the content for Access-Control-Allow-Headers header. */
-  allowHeaders?: StringList | undefined;
   /** Specifies the regular expression patterns that match allowed origins. For regular expression grammar, please see https://github.com/google/re2/wiki/Syntax. */
   allowOriginRegexes?: StringList | undefined;
+  /** Specifies how long result of a preflight request can be cached in seconds. This translates to the Access-Control-Max-Age header. */
+  maxAge?: string | undefined;
+  /** Specifies the content for Access-Control-Allow-Headers header. */
+  allowHeaders?: StringList | undefined;
   /** In response to a preflight request, setting this to true indicates that the actual request can include user credentials. This translates to the Access-Control-Allow-Credentials header. Default value is false. */
   allowCredentials?: boolean | undefined;
-  /** Specifies the content for Access-Control-Allow-Methods header. */
-  allowMethods?: StringList | undefined;
+  /** Specifies the list of origins that will be allowed to do CORS requests. An origin is allowed if it matches either an item in allow_origins or an item in allow_origin_regexes. */
+  allowOrigins?: StringList | undefined;
 }
+export type HttpRouteDestinationList = Array<HttpRouteDestination>;
 /** Specification of how client requests are delayed as part of fault injection before being sent to a destination. */
-export type HttpRouteFaultInjectionPolicyDelay = GrpcRouteFaultInjectionPolicyDelay;
+export interface HttpRouteFaultInjectionPolicyDelay {
+  /** Specify a fixed delay before forwarding the request. */
+  fixedDelay?: string | undefined;
+  /** The percentage of traffic on which delay will be injected. The value must be between [0, 100] */
+  percentage?: number | undefined;
+}
 /** Specification of how client requests are aborted as part of fault injection before being sent to a destination. */
-export type HttpRouteFaultInjectionPolicyAbort = GrpcRouteFaultInjectionPolicyAbort;
+export interface HttpRouteFaultInjectionPolicyAbort {
+  /** The percentage of traffic which will be aborted. The value must be between [0, 100] */
+  percentage?: number | undefined;
+  /** The HTTP status code used to abort the request. The value must be between 200 and 599 inclusive. */
+  httpStatus?: number | undefined;
+}
 /** The specification for fault injection introduced into traffic to test the resiliency of clients to destination service failure. As part of fault injection, when clients send requests to a destination, delays can be introduced by client proxy on a percentage of requests before sending those requests to the destination service. Similarly requests can be aborted by client proxy for a percentage of requests. */
-export type HttpRouteFaultInjectionPolicy = GrpcRouteFaultInjectionPolicy;
-/** The specification for modifying the URL of the request, prior to forwarding the request to the destination. */
-export interface HttpRouteURLRewrite {
-  /** Prior to forwarding the request to the selected destination, the matching portion of the requests path is replaced by this value. */
-  pathPrefixRewrite?: string | undefined;
-  /** Prior to forwarding the request to the selected destination, the requests host header is replaced by this value. */
-  hostRewrite?: string | undefined;
+export interface HttpRouteFaultInjectionPolicy {
+  /** The specification for injecting delay to client requests. */
+  delay?: HttpRouteFaultInjectionPolicyDelay | undefined;
+  /** The specification for aborting to client requests. */
+  abort?: HttpRouteFaultInjectionPolicyAbort | undefined;
 }
 /** The specifications for routing traffic and applying associated policies. */
 export interface HttpRouteRouteAction {
-  /** Optional. Specifies the idle timeout for the selected route. The idle timeout is defined as the period in which there are no bytes sent or received on either the upstream or downstream connection. If not set, the default idle timeout is 1 hour. If set to 0s, the timeout will be disabled. */
-  idleTimeout?: string | undefined;
-  /** Optional. Static HTTP Response object to be returned regardless of the request. */
-  directResponse?: HttpRouteHttpDirectResponse | undefined;
-  /** The specification for modifying the headers of a response prior to sending the response back to the client. If HeaderModifiers are set on both the Destination and the RouteAction, they will be merged. Conflicts between the two will not be resolved on the configuration. */
-  responseHeaderModifier?: HttpRouteHeaderModifier | undefined;
-  /** The destination to which traffic should be forwarded. */
-  destinations?: HttpRouteDestinationList | undefined;
   /** Specifies the policy on how requests intended for the routes destination are shadowed to a separate mirrored destination. Proxy will not wait for the shadow destination to respond before returning the response. Prior to sending traffic to the shadow service, the host/authority header is suffixed with -shadow. */
   requestMirrorPolicy?: HttpRouteRequestMirrorPolicy | undefined;
-  /** If set, the request is directed as configured by this field. */
-  redirect?: HttpRouteRedirect | undefined;
+  /** The specification for modifying the headers of a response prior to sending the response back to the client. If HeaderModifiers are set on both the Destination and the RouteAction, they will be merged. Conflicts between the two will not be resolved on the configuration. */
+  responseHeaderModifier?: HttpRouteHeaderModifier | undefined;
   /** Specifies the retry policy associated with this route. */
   retryPolicy?: HttpRouteRetryPolicy | undefined;
-  /** Optional. Specifies cookie-based stateful session affinity. */
-  statefulSessionAffinity?: GrpcRouteStatefulSessionAffinityPolicy | undefined;
+  /** Optional. Static HTTP Response object to be returned regardless of the request. */
+  directResponse?: HttpRouteHttpDirectResponse | undefined;
+  /** The specification for rewrite URL before forwarding requests to the destination. */
+  urlRewrite?: HttpRouteURLRewrite | undefined;
   /** Specifies the timeout for selected route. Timeout is computed from the time the request has been fully processed (i.e. end of stream) up until the response has been completely processed. Timeout includes all retries. */
   timeout?: string | undefined;
   /** The specification for modifying the headers of a matching request prior to delivery of the request to the destination. If HeaderModifiers are set on both the Destination and the RouteAction, they will be merged. Conflicts between the two will not be resolved on the configuration. */
   requestHeaderModifier?: HttpRouteHeaderModifier | undefined;
+  /** Optional. Specifies cookie-based stateful session affinity. */
+  statefulSessionAffinity?: GrpcRouteStatefulSessionAffinityPolicy | undefined;
+  /** If set, the request is directed as configured by this field. */
+  redirect?: HttpRouteRedirect | undefined;
   /** The specification for allowing client side cross-origin requests. */
   corsPolicy?: HttpRouteCorsPolicy | undefined;
+  /** Optional. Specifies the idle timeout for the selected route. The idle timeout is defined as the period in which there are no bytes sent or received on either the upstream or downstream connection. If not set, the default idle timeout is 1 hour. If set to 0s, the timeout will be disabled. */
+  idleTimeout?: string | undefined;
+  /** The destination to which traffic should be forwarded. */
+  destinations?: HttpRouteDestinationList | undefined;
   /** The specification for fault injection introduced into traffic to test the resiliency of clients to backend service failure. As part of fault injection, when clients send requests to a backend service, delays can be introduced on a percentage of requests before sending those requests to the backend service. Similarly requests from clients can be aborted for a percentage of requests. timeout and retry_policy will be ignored by clients that are configured with a fault_injection_policy */
-  faultInjectionPolicy?: GrpcRouteFaultInjectionPolicy | undefined;
-  /** The specification for rewrite URL before forwarding requests to the destination. */
-  urlRewrite?: HttpRouteURLRewrite | undefined;
+  faultInjectionPolicy?: HttpRouteFaultInjectionPolicy | undefined;
 }
+/** Represents an integer value range. */
+export interface HttpRouteHeaderMatchIntegerRange {
+  /** End of the range (exclusive) */
+  end?: number | undefined;
+  /** Start of the range (inclusive) */
+  start?: number | undefined;
+}
+/** Specifies how to select a route rule based on HTTP request headers. */
+export interface HttpRouteHeaderMatch {
+  /** The value of the header must start with the contents of prefix_match. */
+  prefixMatch?: string | undefined;
+  /** The value of the header must end with the contents of suffix_match. */
+  suffixMatch?: string | undefined;
+  /** If specified, the match result will be inverted before checking. Default value is set to false. */
+  invertMatch?: boolean | undefined;
+  /** If specified, the rule will match if the request header value is within the range. */
+  rangeMatch?: HttpRouteHeaderMatchIntegerRange | undefined;
+  /** The value of the header should match exactly the content of exact_match. */
+  exactMatch?: string | undefined;
+  /** The value of the header must match the regular expression specified in regex_match. For regular expression grammar, please see: https://github.com/google/re2/wiki/Syntax */
+  regexMatch?: string | undefined;
+  /** A header with header_name must exist. The match takes place whether or not the header has a value. */
+  presentMatch?: boolean | undefined;
+  /** The name of the HTTP header to match against. */
+  header?: string | undefined;
+}
+export type HttpRouteHeaderMatchList = Array<HttpRouteHeaderMatch>;
+/** Specifications to match a query parameter in the request. */
+export interface HttpRouteQueryParameterMatch {
+  /** Specifies that the QueryParameterMatcher matches if request contains query parameter, irrespective of whether the parameter has a value or not. Only one of exact_match, regex_match, or present_match must be set. */
+  presentMatch?: boolean | undefined;
+  /** The name of the query parameter to match. */
+  queryParameter?: string | undefined;
+  /** The value of the query parameter must exactly match the contents of exact_match. Only one of exact_match, regex_match, or present_match must be set. */
+  exactMatch?: string | undefined;
+  /** The value of the query parameter must match the regular expression specified by regex_match. For regular expression grammar, please see https://github.com/google/re2/wiki/Syntax Only one of exact_match, regex_match, or present_match must be set. */
+  regexMatch?: string | undefined;
+}
+export type HttpRouteQueryParameterMatchList = Array<HttpRouteQueryParameterMatch>;
+/** RouteMatch defines specifications used to match requests. If multiple match types are set, this RouteMatch will match if ALL type of matches are matched. */
+export interface HttpRouteRouteMatch {
+  /** Specifies a list of HTTP request headers to match against. ALL of the supplied headers must be matched. */
+  headers?: HttpRouteHeaderMatchList | undefined;
+  /** The HTTP request path value must satisfy the regular expression specified by regex_match after removing any query parameters and anchor supplied with the original URL. For regular expression grammar, please see https://github.com/google/re2/wiki/Syntax Only one of full_path_match, prefix_match, or regex_match should be used. */
+  regexMatch?: string | undefined;
+  /** The HTTP request path value should exactly match this value. Only one of full_path_match, prefix_match, or regex_match should be used. */
+  fullPathMatch?: string | undefined;
+  /** Specifies if prefix_match and full_path_match matches are case sensitive. The default value is false. */
+  ignoreCase?: boolean | undefined;
+  /** The HTTP request path value must begin with specified prefix_match. prefix_match must begin with a /. Only one of full_path_match, prefix_match, or regex_match should be used. */
+  prefixMatch?: string | undefined;
+  /** Specifies a list of query parameters to match against. ALL of the query parameters must be matched. */
+  queryParameters?: HttpRouteQueryParameterMatchList | undefined;
+}
+export type HttpRouteRouteMatchList = Array<HttpRouteRouteMatch>;
 /** Specifies how to match traffic and how to route traffic when traffic is matched. */
 export interface HttpRouteRouteRule {
-  /** A list of matches define conditions used for matching the rule against incoming HTTP requests. Each match is independent, i.e. this rule will be matched if ANY one of the matches is satisfied. If no matches field is specified, this rule will unconditionally match traffic. If a default rule is desired to be configured, add a rule with no matches specified to the end of the rules list. */
-  matches?: HttpRouteRouteMatchList | undefined;
   /** The detailed rule defining how to route matched traffic. */
   action?: HttpRouteRouteAction | undefined;
+  /** A list of matches define conditions used for matching the rule against incoming HTTP requests. Each match is independent, i.e. this rule will be matched if ANY one of the matches is satisfied. If no matches field is specified, this rule will unconditionally match traffic. If a default rule is desired to be configured, add a rule with no matches specified to the end of the rules list. */
+  matches?: HttpRouteRouteMatchList | undefined;
 }
 export type HttpRouteRouteRuleList = Array<HttpRouteRouteRule>;
 /** HttpRoute is the resource defining how HTTP traffic should be routed by a Mesh or Gateway resource. */
 export interface HttpRoute {
-  /** Optional. Meshes defines a list of meshes this HttpRoute is attached to, as one of the routing rules to route the requests served by the mesh. Each mesh reference should match the pattern: `projects/*\/locations/*\/meshes/` The attached Mesh should be of a type SIDECAR */
-  meshes?: StringList | undefined;
   /** Required. Hostnames define a set of hosts that should match against the HTTP host header to select a HttpRoute to process the request. Hostname is the fully qualified domain name of a network host, as defined by RFC 1123 with the exception that: - IPs are not allowed. - A hostname may be prefixed with a wildcard label (`*.`). The wildcard label must appear by itself as the first label. Hostname can be "precise" which is a domain name without the terminating dot of a network host (e.g. `foo.example.com`) or "wildcard", which is a domain name prefixed with a single wildcard label (e.g. `*.example.com`). Note that as per RFC1035 and RFC1123, a label must consist of lower case alphanumeric characters or '-', and must start and end with an alphanumeric character. No other punctuation is allowed. The routes associated with a Mesh or Gateways must have unique hostnames. If you attempt to attach multiple routes with conflicting hostnames, the configuration will be rejected. For example, while it is acceptable for routes for the hostnames `*.foo.bar.com` and `*.bar.com` to be associated with the same Mesh (or Gateways under the same scope), it is not possible to associate two routes both with `*.bar.com` or both with `bar.com`. */
   hostnames?: StringList | undefined;
-  /** Optional. A free-text description of the resource. Max length 1024 characters. */
-  description?: string | undefined;
-  /** Output only. Server-defined URL of this resource */
-  selfLink?: string | undefined;
   /** Required. Rules that define how traffic is routed and handled. Rules will be matched sequentially based on the RouteMatch specified for the rule. */
   rules?: HttpRouteRouteRuleList | undefined;
   /** Output only. The timestamp when the resource was created. */
   createTime?: string | undefined;
-  /** Optional. Set of label tags associated with the HttpRoute resource. */
-  labels?: StringMap | undefined;
-  /** Identifier. Name of the HttpRoute resource. It matches pattern `projects/*\/locations/*\/httpRoutes/http_route_name>`. */
-  name?: string | undefined;
-  /** Optional. Gateways defines a list of gateways this HttpRoute is attached to, as one of the routing rules to route the requests served by the gateway. Each gateway reference should match the pattern: `projects/*\/locations/*\/gateways/` */
-  gateways?: StringList | undefined;
   /** Output only. The timestamp when the resource was updated. */
   updateTime?: string | undefined;
+  /** Optional. A free-text description of the resource. Max length 1024 characters. */
+  description?: string | undefined;
+  /** Optional. Gateways defines a list of gateways this HttpRoute is attached to, as one of the routing rules to route the requests served by the gateway. Each gateway reference should match the pattern: `projects/*\/locations/*\/gateways/` */
+  gateways?: StringList | undefined;
+  /** Optional. Meshes defines a list of meshes this HttpRoute is attached to, as one of the routing rules to route the requests served by the mesh. Each mesh reference should match the pattern: `projects/*\/locations/*\/meshes/` The attached Mesh should be of a type SIDECAR */
+  meshes?: StringList | undefined;
+  /** Output only. Server-defined URL of this resource */
+  selfLink?: string | undefined;
+  /** Identifier. Name of the HttpRoute resource. It matches pattern `projects/*\/locations/*\/httpRoutes/http_route_name>`. */
+  name?: string | undefined;
+  /** Optional. Set of label tags associated with the HttpRoute resource. */
+  labels?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsHttpRoutesRequest extends HttpRoute {
-  /** Optional. Idempotent request UUID. */
-  requestId?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the HttpRoute. Must be in the format `projects/*\/locations/*`. */
   parent: string;
+  /** Optional. Idempotent request UUID. */
+  requestId?: string | undefined;
   /** Required. Short name of the HttpRoute resource to be created. */
   httpRouteId?: string | undefined;
 }
@@ -1021,30 +1088,32 @@ export type LbEdgeExtensionLoadBalancingSchemeEnum =
   | "EXTERNAL_MANAGED";
 /** `LbEdgeExtension` is a resource that lets the extension service influence the selection of backend services and Cloud CDN cache keys by modifying request headers. */
 export interface LbEdgeExtension {
-  /** Output only. The timestamp when the resource was updated. */
-  updateTime?: string | undefined;
-  /** Required. A set of ordered extension chains that contain the match conditions and extensions to execute. Match conditions for each extension chain are evaluated in sequence for a given request. The first extension chain that has a condition that matches the request is executed. Any subsequent extension chains do not execute. Limited to 5 extension chains per resource. */
-  extensionChains?: ExtensionChainList | undefined;
+  /** Required. A list of references to the forwarding rules to which this service extension is attached. At least one forwarding rule is required. Only one `LbEdgeExtension` resource can be associated with a forwarding rule. */
+  forwardingRules?: StringList | undefined;
   /** Optional. Set of labels associated with the `LbEdgeExtension` resource. The format must comply with [the requirements for labels](https://cloud.google.com/compute/docs/labeling-resources#requirements) for Google Cloud resources. */
   labels?: StringMap | undefined;
   /** Optional. A human-readable description of the resource. */
   description?: string | undefined;
+  /** Required. A set of ordered extension chains that contain the match conditions and extensions to execute. Match conditions for each extension chain are evaluated in sequence for a given request. The first extension chain that has a condition that matches the request is executed. Any subsequent extension chains do not execute. Limited to 5 extension chains per resource. */
+  extensionChains?: ExtensionChainList | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was updated. */
+  updateTime?: string | undefined;
   /** Required. Identifier. Name of the `LbEdgeExtension` resource in the following format: `projects/{project}/locations/{location}/lbEdgeExtensions/{lb_edge_extension}`. */
   name?: string | undefined;
   /** Required. All forwarding rules referenced by this extension must share the same load balancing scheme. Supported values: `EXTERNAL_MANAGED`. */
   loadBalancingScheme?: LbEdgeExtensionLoadBalancingSchemeEnum | (string & {}) | undefined;
-  /** Required. A list of references to the forwarding rules to which this service extension is attached. At least one forwarding rule is required. Only one `LbEdgeExtension` resource can be associated with a forwarding rule. */
-  forwardingRules?: StringList | undefined;
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsLbEdgeExtensionsRequest extends LbEdgeExtension {
-  /** Required. User-provided ID of the `LbEdgeExtension` resource to be created. */
-  lbEdgeExtensionId?: string | undefined;
-  /** Required. The parent resource of the `LbEdgeExtension` resource. Must be in the format `projects/{project}/locations/{location}`. */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees that for 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server ignores the second request This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The parent resource of the `LbEdgeExtension` resource. Must be in the format `projects/{project}/locations/{location}`. */
+  parent: string;
+  /** Required. User-provided ID of the `LbEdgeExtension` resource to be created. */
+  lbEdgeExtensionId?: string | undefined;
 }
 export type LbRouteExtensionLoadBalancingSchemeEnum =
   | "LOAD_BALANCING_SCHEME_UNSPECIFIED"
@@ -1052,30 +1121,32 @@ export type LbRouteExtensionLoadBalancingSchemeEnum =
   | "EXTERNAL_MANAGED";
 /** `LbRouteExtension` is a resource that lets you control where traffic is routed to for a given request. */
 export interface LbRouteExtension {
-  /** Required. A set of ordered extension chains that contain the match conditions and extensions to execute. Match conditions for each extension chain are evaluated in sequence for a given request. The first extension chain that has a condition that matches the request is executed. Any subsequent extension chains do not execute. Limited to 5 extension chains per resource. */
-  extensionChains?: ExtensionChainList | undefined;
-  /** Output only. The timestamp when the resource was updated. */
-  updateTime?: string | undefined;
-  /** Optional. The metadata provided here is included as part of the `metadata_context` (of type `google.protobuf.Struct`) in the `ProcessingRequest` message sent to the extension server. The metadata applies to all extensions in all extensions chains in this resource. The metadata is available under the key `com.google.lb_route_extension.`. The following variables are supported in the metadata: `{forwarding_rule_id}` - substituted with the forwarding rule's fully qualified resource name. This field must not be set if at least one of the extension chains contains plugin extensions. Setting it results in a validation error. You can set metadata at either the resource level or the extension level. The extension level metadata is recommended because you can pass a different set of metadata through each extension to the backend. */
-  metadata?: DocumentMap | undefined;
-  /** Required. All backend services and forwarding rules referenced by this extension must share the same load balancing scheme. Supported values: `INTERNAL_MANAGED`, `EXTERNAL_MANAGED`. For more information, refer to [Backend services overview](https://cloud.google.com/load-balancing/docs/backend-service). */
-  loadBalancingScheme?: LbRouteExtensionLoadBalancingSchemeEnum | (string & {}) | undefined;
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
   /** Optional. Set of labels associated with the `LbRouteExtension` resource. The format must comply with [the requirements for labels](https://cloud.google.com/compute/docs/labeling-resources#requirements) for Google Cloud resources. */
   labels?: StringMap | undefined;
   /** Required. Identifier. Name of the `LbRouteExtension` resource in the following format: `projects/{project}/locations/{location}/lbRouteExtensions/{lb_route_extension}`. */
   name?: string | undefined;
+  /** Optional. The metadata provided here is included as part of the `metadata_context` (of type `google.protobuf.Struct`) in the `ProcessingRequest` message sent to the extension server. The metadata applies to all extensions in all extensions chains in this resource. The metadata is available under the key `com.google.lb_route_extension.`. The following variables are supported in the metadata: `{forwarding_rule_id}` - substituted with the forwarding rule's fully qualified resource name. This field must not be set if at least one of the extension chains contains plugin extensions. Setting it results in a validation error. You can set metadata at either the resource level or the extension level. The extension level metadata is recommended because you can pass a different set of metadata through each extension to the backend. */
+  metadata?: DocumentMap | undefined;
   /** Required. A list of references to the forwarding rules to which this service extension is attached. At least one forwarding rule is required. Only one `LbRouteExtension` resource can be associated with a forwarding rule. */
   forwardingRules?: StringList | undefined;
+  /** Required. A set of ordered extension chains that contain the match conditions and extensions to execute. Match conditions for each extension chain are evaluated in sequence for a given request. The first extension chain that has a condition that matches the request is executed. Any subsequent extension chains do not execute. Limited to 5 extension chains per resource. */
+  extensionChains?: ExtensionChainList | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was updated. */
+  updateTime?: string | undefined;
   /** Optional. A human-readable description of the resource. */
   description?: string | undefined;
+  /** Required. All backend services and forwarding rules referenced by this extension must share the same load balancing scheme. Supported values: `INTERNAL_MANAGED`, `EXTERNAL_MANAGED`. For more information, refer to [Backend services overview](https://cloud.google.com/load-balancing/docs/backend-service). */
+  loadBalancingScheme?: LbRouteExtensionLoadBalancingSchemeEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsLocationsLbRouteExtensionsRequest extends LbRouteExtension {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees that for 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server ignores the second request This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. User-provided ID of the `LbRouteExtension` resource to be created. */
   lbRouteExtensionId?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees that for 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server ignores the second request This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Required. The parent resource of the `LbRouteExtension` resource. Must be in the format `projects/{project}/locations/{location}`. */
   parent: string;
 }
@@ -1085,54 +1156,58 @@ export type LbTrafficExtensionLoadBalancingSchemeEnum =
   | "EXTERNAL_MANAGED";
 /** `LbTrafficExtension` is a resource that lets the extension service modify the headers and payloads of both requests and responses without impacting the choice of backend services or any other security policies associated with the backend service. */
 export interface LbTrafficExtension {
-  /** Required. A set of ordered extension chains that contain the match conditions and extensions to execute. Match conditions for each extension chain are evaluated in sequence for a given request. The first extension chain that has a condition that matches the request is executed. Any subsequent extension chains do not execute. Limited to 5 extension chains per resource. */
-  extensionChains?: ExtensionChainList | undefined;
-  /** Required. All backend services and forwarding rules referenced by this extension must share the same load balancing scheme. Supported values: `INTERNAL_MANAGED` and `EXTERNAL_MANAGED`. For more information, refer to [Backend services overview](https://cloud.google.com/load-balancing/docs/backend-service). */
-  loadBalancingScheme?: LbTrafficExtensionLoadBalancingSchemeEnum | (string & {}) | undefined;
-  /** Optional. The metadata provided here is included as part of the `metadata_context` (of type `google.protobuf.Struct`) in the `ProcessingRequest` message sent to the extension server. The metadata applies to all extensions in all extensions chains in this resource. The metadata is available under the key `com.google.lb_traffic_extension.`. The following variables are supported in the metadata: `{forwarding_rule_id}` - substituted with the forwarding rule's fully qualified resource name. This field must not be set if at least one of the extension chains contains plugin extensions. Setting it results in a validation error. You can set metadata at either the resource level or the extension level. The extension level metadata is recommended because you can pass a different set of metadata through each extension to the backend. */
-  metadata?: DocumentMap | undefined;
-  /** Optional. A human-readable description of the resource. */
-  description?: string | undefined;
-  /** Output only. The timestamp when the resource was updated. */
-  updateTime?: string | undefined;
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
-  /** Required. Identifier. Name of the `LbTrafficExtension` resource in the following format: `projects/{project}/locations/{location}/lbTrafficExtensions/{lb_traffic_extension}`. */
-  name?: string | undefined;
   /** Optional. A list of references to the forwarding rules to which this service extension is attached. At least one forwarding rule is required. Only one `LbTrafficExtension` resource can be associated with a forwarding rule. */
   forwardingRules?: StringList | undefined;
+  /** Optional. A human-readable description of the resource. */
+  description?: string | undefined;
+  /** Optional. The metadata provided here is included as part of the `metadata_context` (of type `google.protobuf.Struct`) in the `ProcessingRequest` message sent to the extension server. The metadata applies to all extensions in all extensions chains in this resource. The metadata is available under the key `com.google.lb_traffic_extension.`. The following variables are supported in the metadata: `{forwarding_rule_id}` - substituted with the forwarding rule's fully qualified resource name. This field must not be set if at least one of the extension chains contains plugin extensions. Setting it results in a validation error. You can set metadata at either the resource level or the extension level. The extension level metadata is recommended because you can pass a different set of metadata through each extension to the backend. */
+  metadata?: DocumentMap | undefined;
+  /** Required. All backend services and forwarding rules referenced by this extension must share the same load balancing scheme. Supported values: `INTERNAL_MANAGED` and `EXTERNAL_MANAGED`. For more information, refer to [Backend services overview](https://cloud.google.com/load-balancing/docs/backend-service). */
+  loadBalancingScheme?: LbTrafficExtensionLoadBalancingSchemeEnum | (string & {}) | undefined;
+  /** Required. Identifier. Name of the `LbTrafficExtension` resource in the following format: `projects/{project}/locations/{location}/lbTrafficExtensions/{lb_traffic_extension}`. */
+  name?: string | undefined;
+  /** Required. A set of ordered extension chains that contain the match conditions and extensions to execute. Match conditions for each extension chain are evaluated in sequence for a given request. The first extension chain that has a condition that matches the request is executed. Any subsequent extension chains do not execute. Limited to 5 extension chains per resource. */
+  extensionChains?: ExtensionChainList | undefined;
   /** Optional. Set of labels associated with the `LbTrafficExtension` resource. The format must comply with [the requirements for labels](https://cloud.google.com/compute/docs/labeling-resources#requirements) for Google Cloud resources. */
   labels?: StringMap | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was updated. */
+  updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsLbTrafficExtensionsRequest extends LbTrafficExtension {
-  /** Required. The parent resource of the `LbTrafficExtension` resource. Must be in the format `projects/{project}/locations/{location}`. */
-  parent: string;
-  /** Required. User-provided ID of the `LbTrafficExtension` resource to be created. */
-  lbTrafficExtensionId?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees that for 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server ignores the second request This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. User-provided ID of the `LbTrafficExtension` resource to be created. */
+  lbTrafficExtensionId?: string | undefined;
+  /** Required. The parent resource of the `LbTrafficExtension` resource. Must be in the format `projects/{project}/locations/{location}`. */
+  parent: string;
 }
 export type MeshEnvoyHeadersEnum = "ENVOY_HEADERS_UNSPECIFIED" | "NONE" | "DEBUG_HEADERS";
 /** Mesh represents a logical configuration grouping for workload to workload communication within a service mesh. Routes that point to mesh dictate how requests are routed within this logical mesh boundary. */
 export interface Mesh {
-  /** Output only. The timestamp when the resource was updated. */
-  updateTime?: string | undefined;
   /** Optional. Determines if envoy will insert internal debug headers into upstream requests. Other Envoy headers may still be injected. By default, envoy will not insert any debug headers. */
   envoyHeaders?: MeshEnvoyHeadersEnum | (string & {}) | undefined;
   /** Identifier. Name of the Mesh resource. It matches pattern `projects/*\/locations/*\/meshes/`. */
   name?: string | undefined;
-  /** Optional. If set to a valid TCP port (1-65535), instructs the SIDECAR proxy to listen on the specified port of localhost (127.0.0.1) address. The SIDECAR proxy will expect all traffic to be redirected to this port regardless of its actual ip:port destination. If unset, a port '15001' is used as the interception port. This is applicable only for sidecar proxy deployments. */
-  interceptionPort?: number | undefined;
   /** Optional. Set of label tags associated with the Mesh resource. */
   labels?: StringMap | undefined;
-  /** Optional. A free-text description of the resource. Max length 1024 characters. */
-  description?: string | undefined;
-  /** Output only. Server-defined URL of this resource */
-  selfLink?: string | undefined;
+  /** Optional. If set to a valid TCP port (1-65535), instructs the SIDECAR proxy to listen on the specified port of localhost (127.0.0.1) address. The SIDECAR proxy will expect all traffic to be redirected to this port regardless of its actual ip:port destination. If unset, a port '15001' is used as the interception port. This is applicable only for sidecar proxy deployments. */
+  interceptionPort?: number | undefined;
   /** Output only. The timestamp when the resource was created. */
   createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was updated. */
+  updateTime?: string | undefined;
+  /** Output only. Server-defined URL of this resource */
+  selfLink?: string | undefined;
+  /** Optional. A free-text description of the resource. Max length 1024 characters. */
+  description?: string | undefined;
 }
 export interface CreateProjectsLocationsMeshesRequest extends Mesh {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Short name of the Mesh resource to be created. */
   meshId?: string | undefined;
   /** Required. The parent resource of the Mesh. Must be in the format `projects/*\/locations/*`. */
@@ -1159,34 +1234,36 @@ export interface MulticastResourceState {
 }
 /** Multicast consumer association resource. */
 export interface MulticastConsumerAssociation {
-  /** Output only. [Output only] The timestamp when the multicast consumer association was created. */
-  createTime?: string | undefined;
-  /** Output only. [Output only] A Compute Engine (placement policy)[https://cloud.google.com/compute/docs/instances/placement-policies-overview] that can be used to place virtual machine (VM) instances as multicast consumers close to the multicast infrastructure created for this domain, on a best effort basis. */
-  placementPolicy?: string | undefined;
-  /** Output only. [Output only] The Google-generated UUID for the resource. This value is unique across all multicast consumer association resources. If a multicast consumer association is deleted and another with the same name is created, the new multicast consumer association is assigned a different unique_id. */
-  uniqueId?: string | undefined;
   /** Output only. [Deprecated] The resource state of the multicast consumer association. Use the state field instead. */
   resourceState?: MulticastConsumerAssociationResourceStateEnum | (string & {}) | undefined;
+  /** Output only. [Output only] The timestamp when the multicast consumer association was created. */
+  createTime?: string | undefined;
   /** Output only. [Output only] The timestamp when the Multicast Consumer Association was most recently updated. */
   updateTime?: string | undefined;
+  /** Output only. [Output only] A Compute Engine (placement policy)[https://cloud.google.com/compute/docs/instances/placement-policies-overview] that can be used to place virtual machine (VM) instances as multicast consumers close to the multicast infrastructure created for this domain, on a best effort basis. */
+  placementPolicy?: string | undefined;
+  /** Optional. An optional text description of the multicast consumer association. */
+  description?: string | undefined;
+  /** Output only. [Output only] The state of the resource. */
+  state?: MulticastResourceState | undefined;
+  /** Output only. [Output only] The Google-generated UUID for the resource. This value is unique across all multicast consumer association resources. If a multicast consumer association is deleted and another with the same name is created, the new multicast consumer association is assigned a different unique_id. */
+  uniqueId?: string | undefined;
   /** Optional. The resource name of the multicast domain activation that is in the same zone as this multicast consumer association. Use the following format: `projects/*\/locations/*\/multicastDomainActivations/*`. */
   multicastDomainActivation?: string | undefined;
   /** Required. The resource name of the multicast consumer VPC network. Use following format: `projects/{project}/locations/global/networks/{network}`. */
   network?: string | undefined;
   /** Optional. Labels as key-value pairs. */
   labels?: StringMap | undefined;
-  /** Optional. An optional text description of the multicast consumer association. */
-  description?: string | undefined;
   /** Identifier. The resource name of the multicast consumer association. Use the following format: `projects/*\/locations/*\/multicastConsumerAssociations/*`. */
   name?: string | undefined;
-  /** Output only. [Output only] The state of the resource. */
-  state?: MulticastResourceState | undefined;
 }
 export interface CreateProjectsLocationsMulticastConsumerAssociationsRequest extends MulticastConsumerAssociation {
-  /** Required. The parent resource of the multicast consumer association. Use the following format: `projects/*\/locations/*`. */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A unique name for the multicast consumer association. The name is restricted to lower-case letters, numbers, and hyphen, with the first character a lower-case letter, and the last a letter or a number. The name must not exceed 48 characters. */
   multicastConsumerAssociationId?: string | undefined;
+  /** Required. The parent resource of the multicast consumer association. Use the following format: `projects/*\/locations/*`. */
+  parent: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
 }
@@ -1201,60 +1278,40 @@ export interface MulticastLogConfig {
 }
 /** Multicast group consumer activation resource. */
 export interface MulticastGroupConsumerActivation {
-  /** Output only. [Output only] The timestamp when the multicast group consumer activation was most recently updated. */
-  updateTime?: string | undefined;
-  /** Output only. [Output only] The state of the resource. */
-  state?: MulticastResourceState | undefined;
-  /** Identifier. The resource name of the multicast group consumer activation. Use the following format: `projects/*\/locations/*\/multicastGroupConsumerActivations/*`. */
-  name?: string | undefined;
-  /** Required. The resource name of the multicast consumer association that is in the same zone as this multicast group consumer activation. Use the following format: `projects/*\/locations/*\/multicastConsumerAssociations/*`. */
-  multicastConsumerAssociation?: string | undefined;
-  /** Output only. [Output only] The timestamp when the multicast group consumer activation was created. */
-  createTime?: string | undefined;
-  /** Output only. [Deprecated] The resource state of the multicast group consumer activation. Use the state field instead. */
-  resourceState?: MulticastGroupConsumerActivationResourceStateEnum | (string & {}) | undefined;
-  /** Optional. Specifies the logging options for the activities performed related to the multicast group consumer activation. Defaults to false. If logging is enabled, logs are exported to Cloud Logging. */
-  logConfig?: MulticastLogConfig | undefined;
-  /** Optional. An optional text description of the multicast group consumer activation. */
-  description?: string | undefined;
   /** Output only. [Output only] The Google-generated UUID for the resource. This value is unique across all multicast group consumer activation resources. If a multicast group consumer activation is deleted and another with the same name is created, the new multicast group consumer activation is assigned a different unique_id. */
   uniqueId?: string | undefined;
+  /** Identifier. The resource name of the multicast group consumer activation. Use the following format: `projects/*\/locations/*\/multicastGroupConsumerActivations/*`. */
+  name?: string | undefined;
   /** Required. The resource name of the multicast group range activation created by the admin in the same zone as this multicast group consumer activation. Use the following format: `projects/*\/locations/*\/multicastGroupRangeActivations/*`. */
   multicastGroupRangeActivation?: string | undefined;
+  /** Output only. [Deprecated] The resource state of the multicast group consumer activation. Use the state field instead. */
+  resourceState?: MulticastGroupConsumerActivationResourceStateEnum | (string & {}) | undefined;
+  /** Required. The resource name of the multicast consumer association that is in the same zone as this multicast group consumer activation. Use the following format: `projects/*\/locations/*\/multicastConsumerAssociations/*`. */
+  multicastConsumerAssociation?: string | undefined;
+  /** Optional. An optional text description of the multicast group consumer activation. */
+  description?: string | undefined;
+  /** Output only. [Output only] The timestamp when the multicast group consumer activation was created. */
+  createTime?: string | undefined;
+  /** Output only. [Output only] The timestamp when the multicast group consumer activation was most recently updated. */
+  updateTime?: string | undefined;
+  /** Optional. Specifies the logging options for the activities performed related to the multicast group consumer activation. Defaults to false. If logging is enabled, logs are exported to Cloud Logging. */
+  logConfig?: MulticastLogConfig | undefined;
+  /** Output only. [Output only] The state of the resource. */
+  state?: MulticastResourceState | undefined;
   /** Optional. Labels as key-value pairs. */
   labels?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsMulticastGroupConsumerActivationsRequest extends MulticastGroupConsumerActivation {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Required. The parent resource of the multicast group consumer activation. Use the following format: `projects/*\/locations/*`. */
-  parent: string;
   /** Required. A unique name for the multicast group consumer activation. The name is restricted to lower-case letters, numbers, and hyphen, with the first character a lower-case letter, and the last a letter or a number. The name must not exceed 48 characters. */
   multicastGroupConsumerActivationId?: string | undefined;
+  /** Required. The parent resource of the multicast group consumer activation. Use the following format: `projects/*\/locations/*`. */
+  parent: string;
 }
-export type ProducerExtensionExtensionBehaviorResponseBodyActionEnum =
-  | "ACTION_UNSPECIFIED"
-  | "OBSERVER"
-  | "READONLY"
-  | "MUTATOR";
-export type ProducerExtensionExtensionBehaviorRequestBodyActionEnum =
-  | "ACTION_UNSPECIFIED"
-  | "OBSERVER"
-  | "READONLY"
-  | "MUTATOR";
-/** Specifies how the `ProducerExtension` acts on events. This information is required to parallelize the execution of `ProducerExtension` resources. */
-export interface ProducerExtensionExtensionBehavior {
-  /** Optional. Specifies how the `ProducerExtension` acts on the response body event. This can be used to determine whether the `ProducerExtension` can run in parallel with other extensions in the response direction. */
-  responseBodyAction?:
-    | ProducerExtensionExtensionBehaviorResponseBodyActionEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Specifies how the `ProducerExtension` acts on the request body event. This can be used to determine whether the `ProducerExtension` can run in parallel with other extensions in the request direction. */
-  requestBodyAction?:
-    | ProducerExtensionExtensionBehaviorRequestBodyActionEnum
-    | (string & {})
-    | undefined;
-}
+export type ProducerExtensionPhaseEnum = "PHASE_UNSPECIFIED" | "TRAFFIC" | "AUTHZ";
 export type ProducerExtensionExtensionSettingsSupportedEventsItemEnum =
   | "EVENT_TYPE_UNSPECIFIED"
   | "REQUEST_HEADERS"
@@ -1266,40 +1323,64 @@ export type ProducerExtensionExtensionSettingsSupportedEventsItemEnum =
 export type ProducerExtensionExtensionSettingsSupportedEventsItemEnumList = Array<
   ProducerExtensionExtensionSettingsSupportedEventsItemEnum | (string & {})
 >;
+export type ProducerExtensionExtensionBehaviorRequestBodyActionEnum =
+  | "ACTION_UNSPECIFIED"
+  | "OBSERVER"
+  | "READONLY"
+  | "MUTATOR";
+export type ProducerExtensionExtensionBehaviorResponseBodyActionEnum =
+  | "ACTION_UNSPECIFIED"
+  | "OBSERVER"
+  | "READONLY"
+  | "MUTATOR";
+/** Specifies how the `ProducerExtension` acts on events. This information is required to parallelize the execution of `ProducerExtension` resources. */
+export interface ProducerExtensionExtensionBehavior {
+  /** Optional. Specifies how the `ProducerExtension` acts on the request body event. This can be used to determine whether the `ProducerExtension` can run in parallel with other extensions in the request direction. */
+  requestBodyAction?:
+    | ProducerExtensionExtensionBehaviorRequestBodyActionEnum
+    | (string & {})
+    | undefined;
+  /** Optional. Specifies how the `ProducerExtension` acts on the response body event. This can be used to determine whether the `ProducerExtension` can run in parallel with other extensions in the response direction. */
+  responseBodyAction?:
+    | ProducerExtensionExtensionBehaviorResponseBodyActionEnum
+    | (string & {})
+    | undefined;
+}
 /** The configuration for the service that this `ProducerExtension` offers. */
 export interface ProducerExtensionExtensionSettings {
   /** Required. The URI of the Private Service Connect (PSC) attachment. */
   service?: string | undefined;
-  /** Optional. Specifies how the extension is expected to act on events. */
-  extensionBehavior?: ProducerExtensionExtensionBehavior | undefined;
-  /** Optional. The `:authority` header in the request sent to the extension service. */
-  authority?: string | undefined;
   /** Required. The event types supported by the extension. */
   supportedEvents?: ProducerExtensionExtensionSettingsSupportedEventsItemEnumList | undefined;
+  /** Optional. The `:authority` header in the request sent to the extension service. */
+  authority?: string | undefined;
   /** Optional. This field is not supported. */
   observabilityMode?: boolean | undefined;
+  /** Optional. Specifies how the extension is expected to act on events. */
+  extensionBehavior?: ProducerExtensionExtensionBehavior | undefined;
 }
-export type ProducerExtensionPhaseEnum = "PHASE_UNSPECIFIED" | "TRAFFIC" | "AUTHZ";
 /** `ProducerExtension` is a resource that represents a producer-defined configuration for its service extension. */
 export interface ProducerExtension {
   /** Output only. The timestamp when the resource was created. */
   createTime?: string | undefined;
-  /** Required. The configuration for the service that this `ProducerExtension` offers. */
-  extensionSettings?: ProducerExtensionExtensionSettings | undefined;
+  /** Output only. The timestamp when the resource was updated. */
+  updateTime?: string | undefined;
+  /** Optional. ETag of the resource. If this is provided, it must match the server's ETag. If the provided ETag doesn't match the server's ETag, then the request fails with a `409 ABORTED` error. */
+  etag?: string | undefined;
   /** Required. The phase in which this `ProducerExtension` runs. */
   phase?: ProducerExtensionPhaseEnum | (string & {}) | undefined;
   /** Optional. Set of labels associated with the `ProducerExtension` resource. The format must comply with [the following requirements](https://cloud.google.com/compute/docs/labeling-resources#requirements). */
   labels?: StringMap | undefined;
   /** Optional. A human-readable description of the resource. */
   description?: string | undefined;
-  /** Optional. ETag of the resource. If this is provided, it must match the server's ETag. If the provided ETag doesn't match the server's ETag, then the request fails with a `409 ABORTED` error. */
-  etag?: string | undefined;
-  /** Output only. The timestamp when the resource was updated. */
-  updateTime?: string | undefined;
   /** Identifier. Name of the `ProducerExtension` resource in the following format: `projects/{project}/locations/{location}/producerExtensions/{producer_extension}`. */
   name?: string | undefined;
+  /** Required. The configuration for the service that this `ProducerExtension` offers. */
+  extensionSettings?: ProducerExtensionExtensionSettings | undefined;
 }
 export interface CreateProjectsLocationsProducerExtensionsRequest extends ProducerExtension {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the `ProducerExtension` resource. Must be in the format `projects/{project}/locations/{location}`. */
   parent: string;
   /** Required. The short name of the `ProducerExtension` resource to be created. */
@@ -1307,50 +1388,30 @@ export interface CreateProjectsLocationsProducerExtensionsRequest extends Produc
 }
 /** ServiceBinding can be used to: - Bind a Service Directory Service to be used in a BackendService resource. This feature will be deprecated soon. - Bind a Private Service Connect producer service to be used in consumer Cloud Service Mesh or Application Load Balancers. - Bind a Cloud Run service to be used in consumer Cloud Service Mesh or Application Load Balancers. */
 export interface ServiceBinding {
-  /** Optional. Set of label tags associated with the ServiceBinding resource. */
-  labels?: StringMap | undefined;
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
   /** Optional. A free-text description of the resource. Max length 1024 characters. */
   description?: string | undefined;
-  /** Optional. The full Service Directory Service name of the format `projects/*\/locations/*\/namespaces/*\/services/*`. This field is for Service Directory integration which will be deprecated soon. */
-  service?: string | undefined;
-  /** Output only. The timestamp when the resource was updated. */
-  updateTime?: string | undefined;
-  /** Identifier. Name of the ServiceBinding resource. It matches pattern `projects/*\/locations/*\/serviceBindings/`. */
-  name?: string | undefined;
   /** Output only. The unique identifier of the Service Directory Service against which the ServiceBinding resource is validated. This is populated when the Service Binding resource is used in another resource (like Backend Service). This is of the UUID4 format. This field is for Service Directory integration which will be deprecated soon. */
   serviceId?: string | undefined;
+  /** Identifier. Name of the ServiceBinding resource. It matches pattern `projects/*\/locations/*\/serviceBindings/`. */
+  name?: string | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was updated. */
+  updateTime?: string | undefined;
+  /** Optional. The full Service Directory Service name of the format `projects/*\/locations/*\/namespaces/*\/services/*`. This field is for Service Directory integration which will be deprecated soon. */
+  service?: string | undefined;
+  /** Optional. Set of label tags associated with the ServiceBinding resource. */
+  labels?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsServiceBindingsRequest extends ServiceBinding {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees this for 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID version 4 with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Required. Short name of the ServiceBinding resource to be created. */
-  serviceBindingId?: string | undefined;
   /** Required. The parent resource of the ServiceBinding. Must be in the format `projects/*\/locations/*`. */
   parent: string;
-}
-/** Option to specify if an unhealthy IG/NEG should be considered for load balancing and traffic routing. */
-export interface ServiceLbPolicyAutoCapacityDrain {
-  /** Optional. If set to 'True', an unhealthy IG/NEG will be set as drained. - An IG/NEG is considered unhealthy if less than 25% of the instances/endpoints in the IG/NEG are healthy. - This option will never result in draining more than 50% of the configured IGs/NEGs for the Backend Service. */
-  enable?: boolean | undefined;
-}
-export type ServiceLbPolicyIsolationConfigIsolationModeEnum =
-  | "ISOLATION_MODE_UNSPECIFIED"
-  | "NEAREST"
-  | "STRICT";
-export type ServiceLbPolicyIsolationConfigIsolationGranularityEnum =
-  | "ISOLATION_GRANULARITY_UNSPECIFIED"
-  | "REGION";
-/** Configuration to provide isolation support for the associated Backend Service. */
-export interface ServiceLbPolicyIsolationConfig {
-  /** Optional. The isolation mode of the load balancer. */
-  isolationMode?: ServiceLbPolicyIsolationConfigIsolationModeEnum | (string & {}) | undefined;
-  /** Optional. The isolation granularity of the load balancer. */
-  isolationGranularity?:
-    | ServiceLbPolicyIsolationConfigIsolationGranularityEnum
-    | (string & {})
-    | undefined;
+  /** Required. Short name of the ServiceBinding resource to be created. */
+  serviceBindingId?: string | undefined;
 }
 /** Option to specify health based failover behavior. This is not related to Network load balancer FailoverPolicy. */
 export interface ServiceLbPolicyFailoverConfig {
@@ -1363,32 +1424,56 @@ export type ServiceLbPolicyLoadBalancingAlgorithmEnum =
   | "SPRAY_TO_REGION"
   | "WATERFALL_BY_REGION"
   | "WATERFALL_BY_ZONE";
+export type ServiceLbPolicyIsolationConfigIsolationGranularityEnum =
+  | "ISOLATION_GRANULARITY_UNSPECIFIED"
+  | "REGION";
+export type ServiceLbPolicyIsolationConfigIsolationModeEnum =
+  | "ISOLATION_MODE_UNSPECIFIED"
+  | "NEAREST"
+  | "STRICT";
+/** Configuration to provide isolation support for the associated Backend Service. */
+export interface ServiceLbPolicyIsolationConfig {
+  /** Optional. The isolation granularity of the load balancer. */
+  isolationGranularity?:
+    | ServiceLbPolicyIsolationConfigIsolationGranularityEnum
+    | (string & {})
+    | undefined;
+  /** Optional. The isolation mode of the load balancer. */
+  isolationMode?: ServiceLbPolicyIsolationConfigIsolationModeEnum | (string & {}) | undefined;
+}
+/** Option to specify if an unhealthy IG/NEG should be considered for load balancing and traffic routing. */
+export interface ServiceLbPolicyAutoCapacityDrain {
+  /** Optional. If set to 'True', an unhealthy IG/NEG will be set as drained. - An IG/NEG is considered unhealthy if less than 25% of the instances/endpoints in the IG/NEG are healthy. - This option will never result in draining more than 50% of the configured IGs/NEGs for the Backend Service. */
+  enable?: boolean | undefined;
+}
 /** ServiceLbPolicy holds load balancing and traffic distribution configuration that can be applied to a global or regional BackendService. */
 export interface ServiceLbPolicy {
-  /** Optional. Configuration to automatically move traffic away for unhealthy IG/NEG for the associated Backend Service. */
-  autoCapacityDrain?: ServiceLbPolicyAutoCapacityDrain | undefined;
-  /** Optional. Configuration to provide isolation support for the associated Backend Service. */
-  isolationConfig?: ServiceLbPolicyIsolationConfig | undefined;
   /** Optional. Configuration related to health based failover. */
   failoverConfig?: ServiceLbPolicyFailoverConfig | undefined;
-  /** Identifier. Name of the ServiceLbPolicy resource. It matches pattern `projects/{project}/locations/{location}/serviceLbPolicies/{service_lb_policy_name}`. */
-  name?: string | undefined;
-  /** Output only. The timestamp when this resource was last updated. */
-  updateTime?: string | undefined;
-  /** Optional. A free-text description of the resource. Max length 1024 characters. */
-  description?: string | undefined;
   /** Optional. The type of load balancing algorithm to be used. The default behavior is WATERFALL_BY_REGION. */
   loadBalancingAlgorithm?: ServiceLbPolicyLoadBalancingAlgorithmEnum | (string & {}) | undefined;
-  /** Optional. Set of label tags associated with the ServiceLbPolicy resource. */
-  labels?: StringMap | undefined;
+  /** Identifier. Name of the ServiceLbPolicy resource. It matches pattern `projects/{project}/locations/{location}/serviceLbPolicies/{service_lb_policy_name}`. */
+  name?: string | undefined;
+  /** Optional. Configuration to provide isolation support for the associated Backend Service. */
+  isolationConfig?: ServiceLbPolicyIsolationConfig | undefined;
   /** Output only. The timestamp when this resource was created. */
   createTime?: string | undefined;
+  /** Output only. The timestamp when this resource was last updated. */
+  updateTime?: string | undefined;
+  /** Optional. Configuration to automatically move traffic away for unhealthy IG/NEG for the associated Backend Service. */
+  autoCapacityDrain?: ServiceLbPolicyAutoCapacityDrain | undefined;
+  /** Optional. Set of label tags associated with the ServiceLbPolicy resource. */
+  labels?: StringMap | undefined;
+  /** Optional. A free-text description of the resource. Max length 1024 characters. */
+  description?: string | undefined;
 }
 export interface CreateProjectsLocationsServiceLbPoliciesRequest extends ServiceLbPolicy {
-  /** Required. Short name of the ServiceLbPolicy resource to be created. E.g. for resource name `projects/{project}/locations/{location}/serviceLbPolicies/{service_lb_policy_name}`. the id is value of {service_lb_policy_name} */
-  serviceLbPolicyId?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the ServiceLbPolicy. Must be in the format `projects/{project}/locations/{location}`. */
   parent: string;
+  /** Required. Short name of the ServiceLbPolicy resource to be created. E.g. for resource name `projects/{project}/locations/{location}/serviceLbPolicies/{service_lb_policy_name}`. the id is value of {service_lb_policy_name} */
+  serviceLbPolicyId?: string | undefined;
 }
 /** RouteMatch defines the predicate used to match requests to a given action. Multiple match types are "OR"ed for evaluation. If no routeMatch field is specified, this rule will unconditionally match traffic. */
 export interface TcpRouteRouteMatch {
@@ -1425,30 +1510,99 @@ export interface TcpRouteRouteRule {
 export type TcpRouteRouteRuleList = Array<TcpRouteRouteRule>;
 /** TcpRoute is the resource defining how TCP traffic should be routed by a Mesh/Gateway resource. */
 export interface TcpRoute {
-  /** Optional. Set of label tags associated with the TcpRoute resource. */
-  labels?: StringMap | undefined;
-  /** Output only. Server-defined URL of this resource */
-  selfLink?: string | undefined;
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
-  /** Identifier. Name of the TcpRoute resource. It matches pattern `projects/*\/locations/*\/tcpRoutes/tcp_route_name>`. */
-  name?: string | undefined;
-  /** Optional. Meshes defines a list of meshes this TcpRoute is attached to, as one of the routing rules to route the requests served by the mesh. Each mesh reference should match the pattern: `projects/*\/locations/*\/meshes/` The attached Mesh should be of a type SIDECAR */
-  meshes?: StringList | undefined;
-  /** Output only. The timestamp when the resource was updated. */
-  updateTime?: string | undefined;
   /** Optional. A free-text description of the resource. Max length 1024 characters. */
   description?: string | undefined;
   /** Required. Rules that define how traffic is routed and handled. At least one RouteRule must be supplied. If there are multiple rules then the action taken will be the first rule to match. */
   rules?: TcpRouteRouteRuleList | undefined;
+  /** Identifier. Name of the TcpRoute resource. It matches pattern `projects/*\/locations/*\/tcpRoutes/tcp_route_name>`. */
+  name?: string | undefined;
+  /** Optional. Set of label tags associated with the TcpRoute resource. */
+  labels?: StringMap | undefined;
   /** Optional. Gateways defines a list of gateways this TcpRoute is attached to, as one of the routing rules to route the requests served by the gateway. Each gateway reference should match the pattern: `projects/*\/locations/*\/gateways/` */
   gateways?: StringList | undefined;
+  /** Optional. Meshes defines a list of meshes this TcpRoute is attached to, as one of the routing rules to route the requests served by the mesh. Each mesh reference should match the pattern: `projects/*\/locations/*\/meshes/` The attached Mesh should be of a type SIDECAR */
+  meshes?: StringList | undefined;
+  /** Output only. Server-defined URL of this resource */
+  selfLink?: string | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was updated. */
+  updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsTcpRoutesRequest extends TcpRoute {
-  /** Required. Short name of the TcpRoute resource to be created. */
-  tcpRouteId?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the TcpRoute. Must be in the format `projects/*\/locations/*`. */
   parent: string;
+  /** Required. Short name of the TcpRoute resource to be created. */
+  tcpRouteId?: string | undefined;
+}
+/** Specifies the set of targets to which the TelemetryPolicy should be applied. */
+export interface TelemetryTarget {
+  /** Required. Lists references to the resources that are targeted by the policy. Types of resources supported: - `run.googleapis.com/` - `compute.googleapis.com/` - `networkservices.googleapis.com/` The format must be the full resource name of a supported resource. Examples: `//run.googleapis.com/projects/{project}/locations/{location}/services/{service}` `//compute.googleapis.com/projects/my-project/global/forwardingRules/my-fr-1` `//compute.googleapis.com/projects/my-project/regions/us-central1/forwardingRules/my-fr-1` `//networkservices.googleapis.com/projects/my-project/locations/us-central1/gateways/my-secure-web-proxy-gateway` `//networkservices.googleapis.com/projects/my-project/locations/us-east1/agentGateways/my-agent-gateway` */
+  resources?: StringList | undefined;
+}
+/** Key-value pairs for adding context to spans. Supports literal_value (static) and from_header_value (dynamic extraction). Note: literal_value and from_header_value are mutually exclusive, but at least one of them must be set. */
+export interface TracingConfigurationCustomSpanAttribute {
+  /** Required. Defines the key for a custom attribute that is added to the trace spans generated by the Google Cloud Load Balancer (GCLB). */
+  attributeName?: string | undefined;
+  /** Optional. Assigns a static, constant value to the custom trace span attribute defined by the corresponding attribute_name. */
+  literalValue?: string | undefined;
+  /** Optional. Specifies an incoming request header name from which the value for the custom span attribute should be dynamically extracted. Note: the value of the header might be changed during the request processing; in this case the resulting value will be stored. */
+  fromHeaderValue?: string | undefined;
+}
+export type TracingConfigurationCustomSpanAttributeList =
+  Array<TracingConfigurationCustomSpanAttribute>;
+/** Configures honoring a sampled bit in downstream traceparentID headers. */
+export interface TracingConfigurationParentBasedSampling {
+  /** Optional. Specifies the sampling rate to use when the sampled bit is set in the incoming traceparentID header. */
+  samplingRate?: number | undefined;
+  /** Optional. Provides a master switch to respect a sampled bit in incoming traceparentID headers. Default is false. */
+  enabled?: boolean | undefined;
+}
+/** Configuration for tracing collection. */
+export interface TracingConfiguration {
+  /** Optional. Provides key-value pairs for adding context to spans. Supports literalValue (static) and fromHeaderValue (dynamic extraction). */
+  customSpanAttributes?: TracingConfigurationCustomSpanAttributeList | undefined;
+  /** Optional. Specifies the tracing sampling rate. The sampling rate is a float number in the interval [0, 1]. The sampling rate is applied to all requests to the targeted resources. The default value is 0.0. */
+  samplingRate?: number | undefined;
+  /** Optional. Configures honoring a sampled bit in downstream traceparentID headers. */
+  parentBasedSampling?: TracingConfigurationParentBasedSampling | undefined;
+}
+/** Provides a configuration for telemetry. */
+export interface TelemetryPolicy {
+  /** Identifier. Represents the resource name of the policy. Format: `projects/{project}/locations/{location}/telemetryPolicies/{telemetry_policy}` */
+  name?: string | undefined;
+  /** Output only. Specifies the server-assigned unique identifier for the policy. */
+  uid?: string | undefined;
+  /** Provides a mechanism for optimistic concurrency control. If this is provided, it must match the server's etag. If the provided etag does not match the server's etag, the request will fail with a 409 ABORTED error. */
+  etag?: string | undefined;
+  /** Output only. The time when this resource was soft-deleted. Only populated if the resource is in the process of being deleted. */
+  deleteTime?: string | undefined;
+  /** Required. Specifies the set of targets to which this telemetry policy applies. */
+  telemetryTarget?: TelemetryTarget | undefined;
+  /** Optional. Specifies the top-level configuration block within the telemetry policy that contains all the settings for how tracing will be applied to the target resources. */
+  tracingConfiguration?: TracingConfiguration | undefined;
+  /** Optional. User-provided annotations. */
+  annotations?: StringMap | undefined;
+  /** Optional. Provides a human-readable name for the policy. */
+  displayName?: string | undefined;
+  /** Optional. Set of label tags associated with the TelemetryPolicy resource. */
+  labels?: StringMap | undefined;
+  /** Output only. Indicates the timestamp when the resource was created. */
+  createTime?: string | undefined;
+  /** Output only. Indicates the timestamp when the resource was last updated. */
+  updateTime?: string | undefined;
+  /** Output only. If true, the service is currently reconciling the resource to the desired state. */
+  reconciling?: boolean | undefined;
+}
+export interface CreateProjectsLocationsTelemetryPoliciesRequest extends TelemetryPolicy {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Required. The parent resource where this policy will be created. Must be in the format `projects/{project}/locations/{location}`. */
+  parent: string;
+  /** Required. The ID to use for the telemetry policy, which will become the final component of the telemetry policy's resource name. This value must be 4-63 characters long, and match the regular expression `[a-z]([-a-z0-9]{2,61}[a-z0-9])`. */
+  telemetryPolicyId?: string | undefined;
 }
 /** Describe the destination for traffic to be routed to. */
 export interface TlsRouteRouteDestination {
@@ -1467,10 +1621,10 @@ export interface TlsRouteRouteAction {
 }
 /** RouteMatch defines the predicate used to match requests to a given action. Multiple match types are "AND"ed for evaluation. */
 export interface TlsRouteRouteMatch {
-  /** Optional. SNI (server name indicator) to match against. SNI will be matched against all wildcard domains, i.e. `www.example.com` will be first matched against `www.example.com`, then `*.example.com`, then `*.com.` Partial wildcards are not supported, and values like *w.example.com are invalid. At least one of sni_host and alpn is required. Up to 100 sni hosts across all matches can be set. */
-  sniHost?: StringList | undefined;
   /** Optional. ALPN (Application-Layer Protocol Negotiation) to match against. Examples: "http/1.1", "h2". At least one of sni_host and alpn is required. Up to 5 alpns across all matches can be set. */
   alpn?: StringList | undefined;
+  /** Optional. SNI (server name indicator) to match against. SNI will be matched against all wildcard domains, i.e. `www.example.com` will be first matched against `www.example.com`, then `*.example.com`, then `*.com.` Partial wildcards are not supported, and values like *w.example.com are invalid. At least one of sni_host and alpn is required. Up to 100 sni hosts across all matches can be set. */
+  sniHost?: StringList | undefined;
 }
 export type TlsRouteRouteMatchList = Array<TlsRouteRouteMatch>;
 /** Specifies how to match traffic and how to route traffic when traffic is matched. */
@@ -1483,53 +1637,61 @@ export interface TlsRouteRouteRule {
 export type TlsRouteRouteRuleList = Array<TlsRouteRouteRule>;
 /** TlsRoute defines how traffic should be routed based on SNI and other matching L3 attributes. */
 export interface TlsRoute {
-  /** Optional. A free-text description of the resource. Max length 1024 characters. */
-  description?: string | undefined;
-  /** Optional. TargetProxies defines a list of TargetTcpProxies this TlsRoute is attached to, as one of the routing rules to route the requests served by the TargetTcpProxy. Each TargetTcpProxy reference should match the pattern: `projects/*\/locations/*\/targetTcpProxies/` */
-  targetProxies?: StringList | undefined;
-  /** Output only. The timestamp when the resource was updated. */
-  updateTime?: string | undefined;
-  /** Optional. Set of label tags associated with the TlsRoute resource. */
-  labels?: StringMap | undefined;
-  /** Required. Rules that define how traffic is routed and handled. At least one RouteRule must be supplied. If there are multiple rules then the action taken will be the first rule to match. */
-  rules?: TlsRouteRouteRuleList | undefined;
-  /** Identifier. Name of the TlsRoute resource. It matches pattern `projects/*\/locations/*\/tlsRoutes/tls_route_name>`. */
-  name?: string | undefined;
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
-  /** Output only. Server-defined URL of this resource */
-  selfLink?: string | undefined;
-  /** Optional. Meshes defines a list of meshes this TlsRoute is attached to, as one of the routing rules to route the requests served by the mesh. Each mesh reference should match the pattern: `projects/*\/locations/*\/meshes/` The attached Mesh should be of a type SIDECAR */
-  meshes?: StringList | undefined;
   /** Optional. Gateways defines a list of gateways this TlsRoute is attached to, as one of the routing rules to route the requests served by the gateway. Each gateway reference should match the pattern: `projects/*\/locations/*\/gateways/` */
   gateways?: StringList | undefined;
+  /** Optional. Set of label tags associated with the TlsRoute resource. */
+  labels?: StringMap | undefined;
+  /** Identifier. Name of the TlsRoute resource. It matches pattern `projects/*\/locations/*\/tlsRoutes/tls_route_name>`. */
+  name?: string | undefined;
+  /** Optional. Meshes defines a list of meshes this TlsRoute is attached to, as one of the routing rules to route the requests served by the mesh. Each mesh reference should match the pattern: `projects/*\/locations/*\/meshes/` The attached Mesh should be of a type SIDECAR */
+  meshes?: StringList | undefined;
+  /** Optional. TargetProxies defines a list of TargetTcpProxies this TlsRoute is attached to, as one of the routing rules to route the requests served by the TargetTcpProxy. Each TargetTcpProxy reference should match the pattern: `projects/*\/locations/*\/targetTcpProxies/` */
+  targetProxies?: StringList | undefined;
+  /** Optional. A free-text description of the resource. Max length 1024 characters. */
+  description?: string | undefined;
+  /** Output only. Server-defined URL of this resource */
+  selfLink?: string | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was updated. */
+  updateTime?: string | undefined;
+  /** Required. Rules that define how traffic is routed and handled. At least one RouteRule must be supplied. If there are multiple rules then the action taken will be the first rule to match. */
+  rules?: TlsRouteRouteRuleList | undefined;
 }
 export interface CreateProjectsLocationsTlsRoutesRequest extends TlsRoute {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Short name of the TlsRoute resource to be created. */
   tlsRouteId?: string | undefined;
   /** Required. The parent resource of the TlsRoute. Must be in the format `projects/*\/locations/*`. */
   parent: string;
 }
+/** Defines a resource that uses the `WasmPlugin` resource. */
+export interface WasmPluginUsedBy {
+  /** Output only. Full name of the resource https://google.aip.dev/122#full-resource-names, for example `//networkservices.googleapis.com/projects/{project}/locations/{location}/lbRouteExtensions/{extension}` */
+  name?: string | undefined;
+}
+export type WasmPluginUsedByList = Array<WasmPluginUsedBy>;
 /** Details of a `WasmPluginVersion` resource to be inlined in the `WasmPlugin` resource. */
 export interface WasmPluginVersionDetails {
-  /** Optional. URI of the image containing the Wasm module, stored in Artifact Registry. The URI can refer to one of the following repository formats: * Container images: the `image_uri` must point to a container that contains a single file with the name `plugin.wasm`. When a new `WasmPluginVersion` resource is created, the digest of the image is saved in the `image_digest` field. When pulling a container image from Artifact Registry, the digest value is used instead of an image tag. * Generic artifacts: the `image_uri` must be in this format: `projects/{project}/locations/{location}/repositories/{repository}/ genericArtifacts/{package}:{version}`. The specified package and version must contain a file with the name `plugin.wasm`. When a new `WasmPluginVersion` resource is created, the checksum of the contents of the file is saved in the `image_digest` field. */
-  imageUri?: string | undefined;
-  /** Output only. This field holds the digest (usually checksum) value for the plugin image. The value is calculated based on the `image_uri` field. If the `image_uri` field refers to a container image, the digest value is obtained from the container image. If the `image_uri` field refers to a generic artifact, the digest value is calculated based on the contents of the file. */
-  imageDigest?: string | undefined;
-  /** Optional. Set of labels associated with the `WasmPluginVersion` resource. */
-  labels?: StringMap | undefined;
-  /** URI of the plugin configuration stored in the Artifact Registry. The configuration is provided to the plugin at runtime through the `ON_CONFIGURE` callback. The URI can refer to one of the following repository formats: * Container images: the `plugin_config_uri` must point to a container that contains a single file with the name `plugin.config`. When a new `WasmPluginVersion` resource is created, the digest of the image is saved in the `plugin_config_digest` field. When pulling a container image from Artifact Registry, the digest value is used instead of an image tag. * Generic artifacts: the `plugin_config_uri` must be in this format: `projects/{project}/locations/{location}/repositories/{repository}/ genericArtifacts/{package}:{version}`. The specified package and version must contain a file with the name `plugin.config`. When a new `WasmPluginVersion` resource is created, the checksum of the contents of the file is saved in the `plugin_config_digest` field. */
-  pluginConfigUri?: string | undefined;
   /** Output only. The timestamp when the resource was created. */
   createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was updated. */
+  updateTime?: string | undefined;
+  /** Optional. URI of the image containing the Wasm module, stored in Artifact Registry. The URI can refer to one of the following repository formats: * Container images: the `image_uri` must point to a container that contains a single file with the name `plugin.wasm`. When a new `WasmPluginVersion` resource is created, the digest of the image is saved in the `image_digest` field. When pulling a container image from Artifact Registry, the digest value is used instead of an image tag. * Generic artifacts: the `image_uri` must be in this format: `projects/{project}/locations/{location}/repositories/{repository}/ genericArtifacts/{package}:{version}`. The specified package and version must contain a file with the name `plugin.wasm`. When a new `WasmPluginVersion` resource is created, the checksum of the contents of the file is saved in the `image_digest` field. */
+  imageUri?: string | undefined;
+  /** Optional. Set of labels associated with the `WasmPluginVersion` resource. */
+  labels?: StringMap | undefined;
+  /** Optional. A human-readable description of the resource. */
+  description?: string | undefined;
+  /** Output only. This field holds the digest (usually checksum) value for the plugin image. The value is calculated based on the `image_uri` field. If the `image_uri` field refers to a container image, the digest value is obtained from the container image. If the `image_uri` field refers to a generic artifact, the digest value is calculated based on the contents of the file. */
+  imageDigest?: string | undefined;
+  /** URI of the plugin configuration stored in the Artifact Registry. The configuration is provided to the plugin at runtime through the `ON_CONFIGURE` callback. The URI can refer to one of the following repository formats: * Container images: the `plugin_config_uri` must point to a container that contains a single file with the name `plugin.config`. When a new `WasmPluginVersion` resource is created, the digest of the image is saved in the `plugin_config_digest` field. When pulling a container image from Artifact Registry, the digest value is used instead of an image tag. * Generic artifacts: the `plugin_config_uri` must be in this format: `projects/{project}/locations/{location}/repositories/{repository}/ genericArtifacts/{package}:{version}`. The specified package and version must contain a file with the name `plugin.config`. When a new `WasmPluginVersion` resource is created, the checksum of the contents of the file is saved in the `plugin_config_digest` field. */
+  pluginConfigUri?: string | undefined;
   /** Configuration for the plugin. The configuration is provided to the plugin at runtime through the `ON_CONFIGURE` callback. When a new `WasmPluginVersion` version is created, the digest of the contents is saved in the `plugin_config_digest` field. */
   pluginConfigData?: string | undefined;
   /** Output only. This field holds the digest (usually checksum) value for the plugin configuration. The value is calculated based on the contents of `plugin_config_data` field or the image defined by the `plugin_config_uri` field. */
   pluginConfigDigest?: string | undefined;
-  /** Output only. The timestamp when the resource was updated. */
-  updateTime?: string | undefined;
-  /** Optional. A human-readable description of the resource. */
-  description?: string | undefined;
 }
 export type WasmPluginVersionDetailsMap = { [key: string]: WasmPluginVersionDetails | undefined };
 export type WasmPluginLogConfigMinLogLevelEnum =
@@ -1544,220 +1706,253 @@ export type WasmPluginLogConfigMinLogLevelEnum =
 export interface WasmPluginLogConfig {
   /** Optional. Specifies whether to enable logging for activity by this plugin. Defaults to `false`. */
   enable?: boolean | undefined;
-  /** Optional. Non-empty default. Configures the sampling rate of activity logs, where `1.0` means all logged activity is reported and `0.0` means no activity is reported. A floating point value between `0.0` and `1.0` indicates that a percentage of log messages is stored. The default value when logging is enabled is `1.0`. The value of the field must be between `0` and `1` (inclusive). This field can be specified only if logging is enabled for this plugin. */
-  sampleRate?: number | undefined;
   /** Optional. Non-empty default. Specifies the lowest level of the plugin logs that are exported to Cloud Logging. This setting relates to the logs generated by using logging statements in your Wasm code. This field can be set only if logging is enabled for the plugin. If the field is not provided when logging is enabled, it is set to `INFO` by default. */
   minLogLevel?: WasmPluginLogConfigMinLogLevelEnum | (string & {}) | undefined;
+  /** Optional. Non-empty default. Configures the sampling rate of activity logs, where `1.0` means all logged activity is reported and `0.0` means no activity is reported. A floating point value between `0.0` and `1.0` indicates that a percentage of log messages is stored. The default value when logging is enabled is `1.0`. The value of the field must be between `0` and `1` (inclusive). This field can be specified only if logging is enabled for this plugin. */
+  sampleRate?: number | undefined;
 }
-/** Defines a resource that uses the `WasmPlugin` resource. */
-export interface WasmPluginUsedBy {
-  /** Output only. Full name of the resource https://google.aip.dev/122#full-resource-names, for example `//networkservices.googleapis.com/projects/{project}/locations/{location}/lbRouteExtensions/{extension}` */
-  name?: string | undefined;
-}
-export type WasmPluginUsedByList = Array<WasmPluginUsedBy>;
 /** `WasmPlugin` is a resource representing a service executing a customer-provided Wasm module. */
 export interface WasmPlugin {
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
-  /** Optional. Set of labels associated with the `WasmPlugin` resource. The format must comply with [the following requirements](/compute/docs/labeling-resources#requirements). */
-  labels?: StringMap | undefined;
-  /** Optional. The ID of the `WasmPluginVersion` resource that is the currently serving one. The version referred to must be a child of this `WasmPlugin` resource. */
-  mainVersionId?: string | undefined;
-  /** Output only. The timestamp when the resource was updated. */
-  updateTime?: string | undefined;
   /** Optional. The name of the customer-managed [CryptoKey](https://cloud.google.com/kms/docs/reference/rest/v1/projects.locations.keyRings.cryptoKeys) to be used to encrypt the `WasmPlugin` image (provided by image_uri) and configuration (provided by plugin_config_data or plugin_config_uri) that are stored by the `Service Extensions` product at rest. Format: `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}` By default, Google Cloud automatically encrypts all data at rest using Google-owned and Google-managed encryption keys. If you need ownership and control of the keys that protect your data at rest, you can specify a customer-managed encryption key (CMEK) to encrypt your `WasmPlugin` data. For more information, see [Using customer-managed encryption keys](https://cloud.google.com/service-extensions/docs/cmek). */
   kmsKeyName?: string | undefined;
-  /** Optional. A human-readable description of the resource. */
-  description?: string | undefined;
-  /** Optional. All versions of this `WasmPlugin` resource in the key-value format. The key is the resource ID, and the value is the `VersionDetails` object. Lets you create or update a `WasmPlugin` resource and its versions in a single request. When the `main_version_id` field is not empty, it must point to one of the `VersionDetails` objects in the map. If provided in a `PATCH` request, the new versions replace the previous set. Any version omitted from the `versions` field is removed. Because the `WasmPluginVersion` resource is immutable, if a `WasmPluginVersion` resource with the same name already exists and differs, the request fails. Note: In a `GET` request, this field is populated only if the field `GetWasmPluginRequest.view` is set to `WASM_PLUGIN_VIEW_FULL`. */
-  versions?: WasmPluginVersionDetailsMap | undefined;
-  /** Optional. Specifies the logging options for the activity performed by this plugin. If logging is enabled, plugin logs are exported to Cloud Logging. Note that the settings relate to the logs generated by using logging statements in your Wasm code. */
-  logConfig?: WasmPluginLogConfig | undefined;
-  /** Output only. The name of the specific [CryptoKeyVersion](https://cloud.google.com/kms/docs/reference/rest/v1/projects.locations.keyRings.cryptoKeys.cryptoKeyVersions) used to encrypt the `WasmPlugin` data, if the kms_key_name field is set. Format: `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}/cryptoKeyVersions/{version}` This is a read-only field. `WasmPlugin` data is automatically encrypted using the most recent `CryptoKeyVersion` of the `CryptoKey` provided in the `kms_key_name` field. See [Cloud KMS resources](https://cloud.google.com/kms/docs/resource-hierarchy) for more information. */
-  kmsKeyVersion?: string | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was updated. */
+  updateTime?: string | undefined;
   /** Output only. List of all [extensions](https://cloud.google.com/service-extensions/docs/overview) that use this `WasmPlugin` resource. */
   usedBy?: WasmPluginUsedByList | undefined;
   /** Identifier. Name of the `WasmPlugin` resource in the following format: `projects/{project}/locations/{location}/wasmPlugins/{wasm_plugin}`. */
   name?: string | undefined;
+  /** Optional. The ID of the `WasmPluginVersion` resource that is the currently serving one. The version referred to must be a child of this `WasmPlugin` resource. */
+  mainVersionId?: string | undefined;
+  /** Optional. A human-readable description of the resource. */
+  description?: string | undefined;
+  /** Optional. All versions of this `WasmPlugin` resource in the key-value format. The key is the resource ID, and the value is the `VersionDetails` object. Lets you create or update a `WasmPlugin` resource and its versions in a single request. When the `main_version_id` field is not empty, it must point to one of the `VersionDetails` objects in the map. If provided in a `PATCH` request, the new versions replace the previous set. Any version omitted from the `versions` field is removed. Because the `WasmPluginVersion` resource is immutable, if a `WasmPluginVersion` resource with the same name already exists and differs, the request fails. Note: In a `GET` request, this field is populated only if the field `GetWasmPluginRequest.view` is set to `WASM_PLUGIN_VIEW_FULL`. */
+  versions?: WasmPluginVersionDetailsMap | undefined;
+  /** Optional. Set of labels associated with the `WasmPlugin` resource. The format must comply with [the following requirements](/compute/docs/labeling-resources#requirements). */
+  labels?: StringMap | undefined;
+  /** Optional. Specifies the logging options for the activity performed by this plugin. If logging is enabled, plugin logs are exported to Cloud Logging. Note that the settings relate to the logs generated by using logging statements in your Wasm code. */
+  logConfig?: WasmPluginLogConfig | undefined;
+  /** Output only. The name of the specific [CryptoKeyVersion](https://cloud.google.com/kms/docs/reference/rest/v1/projects.locations.keyRings.cryptoKeys.cryptoKeyVersions) used to encrypt the `WasmPlugin` data, if the kms_key_name field is set. Format: `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}/cryptoKeyVersions/{version}` This is a read-only field. `WasmPlugin` data is automatically encrypted using the most recent `CryptoKeyVersion` of the `CryptoKey` provided in the `kms_key_name` field. See [Cloud KMS resources](https://cloud.google.com/kms/docs/resource-hierarchy) for more information. */
+  kmsKeyVersion?: string | undefined;
 }
 export interface CreateProjectsLocationsWasmPluginsRequest extends WasmPlugin {
-  /** Required. User-provided ID of the `WasmPlugin` resource to be created. */
-  wasmPluginId?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the `WasmPlugin` resource. Must be in the format `projects/{project}/locations/global`. */
   parent: string;
+  /** Required. User-provided ID of the `WasmPlugin` resource to be created. */
+  wasmPluginId?: string | undefined;
 }
 /** A single immutable version of a `WasmPlugin` resource. Defines the Wasm module used and optionally its runtime config. */
 export interface WasmPluginVersion {
-  /** Output only. The timestamp when the resource was updated. */
-  updateTime?: string | undefined;
-  /** Identifier. Name of the `WasmPluginVersion` resource in the following format: `projects/{project}/locations/{location}/wasmPlugins/{wasm_plugin}/ versions/{wasm_plugin_version}`. */
-  name?: string | undefined;
-  /** Output only. This field holds the digest (usually checksum) value for the plugin image. The value is calculated based on the `image_uri` field. If the `image_uri` field refers to a container image, the digest value is obtained from the container image. If the `image_uri` field refers to a generic artifact, the digest value is calculated based on the contents of the file. */
-  imageDigest?: string | undefined;
-  /** Output only. The timestamp when the resource was created. */
-  createTime?: string | undefined;
-  /** URI of the plugin configuration stored in the Artifact Registry. The configuration is provided to the plugin at runtime through the `ON_CONFIGURE` callback. The URI can refer to one of the following repository formats: * Container images: the `plugin_config_uri` must point to a container that contains a single file with the name `plugin.config`. When a new `WasmPluginVersion` resource is created, the digest of the image is saved in the `plugin_config_digest` field. When pulling a container image from Artifact Registry, the digest value is used instead of an image tag. * Generic artifacts: the `plugin_config_uri` must be in this format: `projects/{project}/locations/{location}/repositories/{repository}/ genericArtifacts/{package}:{version}`. The specified package and version must contain a file with the name `plugin.config`. When a new `WasmPluginVersion` resource is created, the checksum of the contents of the file is saved in the `plugin_config_digest` field. */
-  pluginConfigUri?: string | undefined;
   /** Configuration for the plugin. The configuration is provided to the plugin at runtime through the `ON_CONFIGURE` callback. When a new `WasmPluginVersion` resource is created, the digest of the contents is saved in the `plugin_config_digest` field. */
   pluginConfigData?: string | undefined;
-  /** Optional. Set of labels associated with the `WasmPluginVersion` resource. */
-  labels?: StringMap | undefined;
   /** Optional. A human-readable description of the resource. */
   description?: string | undefined;
-  /** Optional. URI of the image containing the Wasm module, stored in Artifact Registry. The URI can refer to one of the following repository formats: * Container images: the `image_uri` must point to a container that contains a single file with the name `plugin.wasm`. When a new `WasmPluginVersion` resource is created, the digest of the image is saved in the `image_digest` field. When pulling a container image from Artifact Registry, the digest value is used instead of an image tag. * Generic artifacts: the `image_uri` must be in this format: `projects/{project}/locations/{location}/repositories/{repository}/ genericArtifacts/{package}:{version}`. The specified package and version must contain a file with the name `plugin.wasm`. When a new `WasmPluginVersion` resource is created, the checksum of the contents of the file is saved in the `image_digest` field. */
-  imageUri?: string | undefined;
+  /** Output only. This field holds the digest (usually checksum) value for the plugin image. The value is calculated based on the `image_uri` field. If the `image_uri` field refers to a container image, the digest value is obtained from the container image. If the `image_uri` field refers to a generic artifact, the digest value is calculated based on the contents of the file. */
+  imageDigest?: string | undefined;
+  /** Identifier. Name of the `WasmPluginVersion` resource in the following format: `projects/{project}/locations/{location}/wasmPlugins/{wasm_plugin}/ versions/{wasm_plugin_version}`. */
+  name?: string | undefined;
+  /** Optional. Set of labels associated with the `WasmPluginVersion` resource. */
+  labels?: StringMap | undefined;
   /** Output only. This field holds the digest (usually checksum) value for the plugin configuration. The value is calculated based on the contents of `plugin_config_data` field or the image defined by the `plugin_config_uri` field. */
   pluginConfigDigest?: string | undefined;
+  /** Output only. The timestamp when the resource was created. */
+  createTime?: string | undefined;
+  /** Output only. The timestamp when the resource was updated. */
+  updateTime?: string | undefined;
+  /** Optional. URI of the image containing the Wasm module, stored in Artifact Registry. The URI can refer to one of the following repository formats: * Container images: the `image_uri` must point to a container that contains a single file with the name `plugin.wasm`. When a new `WasmPluginVersion` resource is created, the digest of the image is saved in the `image_digest` field. When pulling a container image from Artifact Registry, the digest value is used instead of an image tag. * Generic artifacts: the `image_uri` must be in this format: `projects/{project}/locations/{location}/repositories/{repository}/ genericArtifacts/{package}:{version}`. The specified package and version must contain a file with the name `plugin.wasm`. When a new `WasmPluginVersion` resource is created, the checksum of the contents of the file is saved in the `image_digest` field. */
+  imageUri?: string | undefined;
+  /** URI of the plugin configuration stored in the Artifact Registry. The configuration is provided to the plugin at runtime through the `ON_CONFIGURE` callback. The URI can refer to one of the following repository formats: * Container images: the `plugin_config_uri` must point to a container that contains a single file with the name `plugin.config`. When a new `WasmPluginVersion` resource is created, the digest of the image is saved in the `plugin_config_digest` field. When pulling a container image from Artifact Registry, the digest value is used instead of an image tag. * Generic artifacts: the `plugin_config_uri` must be in this format: `projects/{project}/locations/{location}/repositories/{repository}/ genericArtifacts/{package}:{version}`. The specified package and version must contain a file with the name `plugin.config`. When a new `WasmPluginVersion` resource is created, the checksum of the contents of the file is saved in the `plugin_config_digest` field. */
+  pluginConfigUri?: string | undefined;
 }
 export interface CreateProjectsLocationsWasmPluginsVersionsRequest extends WasmPluginVersion {
-  /** Required. User-provided ID of the `WasmPluginVersion` resource to be created. */
-  wasmPluginVersionId?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the `WasmPluginVersion` resource. Must be in the format `projects/{project}/locations/global/wasmPlugins/{wasm_plugin}`. */
   parent: string;
+  /** Required. User-provided ID of the `WasmPluginVersion` resource to be created. */
+  wasmPluginVersionId?: string | undefined;
 }
 export interface DeleteProjectsLocationsAgentConnectivityTemplatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the AgentConnectivityTemplate to delete. Must be in the format `projects/*\/locations/*\/agentConnectivityTemplates/*`. */
   name: string;
   /** Optional. The etag of the AgentConnectivityTemplate to delete. */
   etag?: string | undefined;
 }
 export interface DeleteProjectsLocationsAgentGatewaysRequest {
-  /** Required. A name of the AgentGateway to delete. Must be in the format `projects/*\/locations/*\/agentGateways/*`. */
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The etag of the AgentGateway to delete. */
   etag?: string | undefined;
+  /** Required. A name of the AgentGateway to delete. Must be in the format `projects/*\/locations/*\/agentGateways/*`. */
+  name: string;
 }
 export interface DeleteProjectsLocationsAuthzExtensionsRequest {
-  /** Required. The name of the `AuthzExtension` resource to delete. Must be in the format `projects/{project}/locations/{location}/authzExtensions/{authz_extension}`. */
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees that for 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server ignores the second request This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The name of the `AuthzExtension` resource to delete. Must be in the format `projects/{project}/locations/{location}/authzExtensions/{authz_extension}`. */
+  name: string;
 }
 export interface DeleteProjectsLocationsCdnEdgeExtensionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees this behavior for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that the zero UUID isn't supported (`00000000-0000-0000-0000-000000000000`). */
   requestId?: string | undefined;
   /** Required. The name of the `CdnEdgeExtension` resource to delete. Must be in the format `projects/{project}/locations/{location}/cdnEdgeExtensions/{cdn_edge_extension}`. */
   name: string;
 }
 export interface DeleteProjectsLocationsEndpointPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the EndpointPolicy to delete. Must be in the format `projects/*\/locations/*\/endpointPolicies/*`. */
   name: string;
 }
 export interface DeleteProjectsLocationsExtensionBindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `ExtensionBinding` resource to delete. Must be in the format `projects/{project}/locations/{location}/extensionBindings/{extension_binding}`. */
   name: string;
   /** Optional. The ETag of the `ExtensionBinding` to delete. */
   etag?: string | undefined;
 }
 export interface DeleteProjectsLocationsGatewaysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the Gateway to delete. Must be in the format `projects/*\/locations/*\/gateways/*`. */
   name: string;
 }
 export interface DeleteProjectsLocationsGrpcRoutesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the GrpcRoute to delete. Must be in the format `projects/*\/locations/*\/grpcRoutes/*`. */
   name: string;
 }
 export interface DeleteProjectsLocationsHttpRoutesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the HttpRoute to delete. Must be in the format `projects/*\/locations/*\/httpRoutes/*`. */
   name: string;
 }
 export interface DeleteProjectsLocationsLbEdgeExtensionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees that for 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server ignores the second request This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Required. The name of the `LbEdgeExtension` resource to delete. Must be in the format `projects/{project}/locations/{location}/lbEdgeExtensions/{lb_edge_extension}`. */
   name: string;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees that for 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server ignores the second request This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsLbRouteExtensionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees that for 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server ignores the second request This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Required. The name of the `LbRouteExtension` resource to delete. Must be in the format `projects/{project}/locations/{location}/lbRouteExtensions/{lb_route_extension}`. */
   name: string;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees that for 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server ignores the second request This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsLbTrafficExtensionsRequest {
-  /** Required. The name of the `LbTrafficExtension` resource to delete. Must be in the format `projects/{project}/locations/{location}/lbTrafficExtensions/{lb_traffic_extension}`. */
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees that for 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server ignores the second request This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The name of the `LbTrafficExtension` resource to delete. Must be in the format `projects/{project}/locations/{location}/lbTrafficExtensions/{lb_traffic_extension}`. */
+  name: string;
 }
 export interface DeleteProjectsLocationsMeshesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the Mesh to delete. Must be in the format `projects/*\/locations/*\/meshes/*`. */
   name: string;
 }
 export interface DeleteProjectsLocationsMulticastConsumerAssociationsRequest {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the multicast consumer association to delete. Use the following format: `projects/*\/locations/*\/multicastConsumerAssociations/*`. */
   name: string;
-}
-export interface DeleteProjectsLocationsMulticastGroupConsumerActivationsRequest {
-  /** Required. The resource name of the multicast group consumer activation to delete. Use the following format: `projects/*\/locations/*\/multicastGroupConsumerActivations/*`. */
-  name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
 }
+export interface DeleteProjectsLocationsMulticastGroupConsumerActivationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+  /** Required. The resource name of the multicast group consumer activation to delete. Use the following format: `projects/*\/locations/*\/multicastGroupConsumerActivations/*`. */
+  name: string;
+}
 export interface DeleteProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 export interface DeleteProjectsLocationsProducerExtensionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `ProducerExtension` resource to delete. It must be in this format: `projects/{project}/locations/{location}/producerExtensions/{producer_extension}`. */
   name: string;
   /** Optional. The ETag of the `ProducerExtension` to delete. */
   etag?: string | undefined;
 }
 export interface DeleteProjectsLocationsServiceBindingsRequest {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees this for 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID version 4 with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the ServiceBinding to delete. Must be in the format `projects/*\/locations/*\/serviceBindings/*`. */
   name: string;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees this for 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID version 4 with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsServiceLbPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the ServiceLbPolicy to delete. Must be in the format `projects/{project}/locations/{location}/serviceLbPolicies/*`. */
   name: string;
 }
 export interface DeleteProjectsLocationsTcpRoutesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the TcpRoute to delete. Must be in the format `projects/*\/locations/*\/tcpRoutes/*`. */
   name: string;
 }
+export interface DeleteProjectsLocationsTelemetryPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Required. A name of the TelemetryPolicy to delete. Must be in the format `projects/{project}/locations/{location}/telemetryPolicies/{telemetry_policy}`. */
+  name: string;
+  /** Optional. The etag of the TelemetryPolicy. If this is provided, it must match the server's etag. */
+  etag?: string | undefined;
+}
 export interface DeleteProjectsLocationsTlsRoutesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the TlsRoute to delete. Must be in the format `projects/*\/locations/*\/tlsRoutes/*`. */
   name: string;
 }
 export interface DeleteProjectsLocationsWasmPluginsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the `WasmPlugin` resource to delete. Must be in the format `projects/{project}/locations/global/wasmPlugins/{wasm_plugin}`. */
   name: string;
 }
 export interface DeleteProjectsLocationsWasmPluginsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the `WasmPluginVersion` resource to delete. Must be in the format `projects/{project}/locations/global/wasmPlugins/{wasm_plugin}/versions/{wasm_plugin_version}`. */
   name: string;
 }
 export interface GetIamPolicyProjectsLocationsEdgeCacheKeysetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
-/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
-export interface Expr {
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
-}
-/** Associates `members`, or principals, with a `role`. */
-export interface Binding {
-  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  condition?: Expr | undefined;
-  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
-  role?: string | undefined;
-  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
-  members?: StringList | undefined;
-}
-export type BindingList = Array<Binding>;
 export type AuditLogConfigLogTypeEnum =
   | "LOG_TYPE_UNSPECIFIED"
   | "ADMIN_READ"
@@ -1773,167 +1968,246 @@ export interface AuditLogConfig {
 export type AuditLogConfigList = Array<AuditLogConfig>;
 /** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
 export interface AuditConfig {
-  /** Specifies a service that will be enabled for audit logging. For example, `storage.googleapis.com`, `cloudsql.googleapis.com`. `allServices` is a special value that covers all services. */
-  service?: string | undefined;
   /** The configuration for logging of each type of permission. */
   auditLogConfigs?: AuditLogConfigList | undefined;
+  /** Specifies a service that will be enabled for audit logging. For example, `storage.googleapis.com`, `cloudsql.googleapis.com`. `allServices` is a special value that covers all services. */
+  service?: string | undefined;
 }
 export type AuditConfigList = Array<AuditConfig>;
+/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
+export interface Expr {
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
+}
+/** Associates `members`, or principals, with a `role`. */
+export interface Binding {
+  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  condition?: Expr | undefined;
+  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
+  members?: StringList | undefined;
+  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
+  role?: string | undefined;
+}
+export type BindingList = Array<Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
   /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   version?: number | undefined;
-  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
-  bindings?: BindingList | undefined;
-  /** Specifies cloud audit logging configuration for this policy. */
-  auditConfigs?: AuditConfigList | undefined;
   /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
   etag?: string | undefined;
+  /** Specifies cloud audit logging configuration for this policy. */
+  auditConfigs?: AuditConfigList | undefined;
+  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
+  bindings?: BindingList | undefined;
 }
 export interface GetIamPolicyProjectsLocationsEdgeCacheOriginsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
 }
 export interface GetIamPolicyProjectsLocationsEdgeCacheServicesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name for the location. */
   name: string;
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
 }
 export interface GetProjectsLocationsAgentConnectivityTemplatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the AgentConnectivityTemplate to get. Must be in the format `projects/*\/locations/*\/agentConnectivityTemplates/*`. */
   name: string;
 }
 export interface GetProjectsLocationsAgentGatewaysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the AgentGateway to get. Must be in the format `projects/*\/locations/*\/agentGateways/*`. */
   name: string;
 }
 export interface GetProjectsLocationsAuthzExtensionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the `AuthzExtension` resource to get. Must be in the format `projects/{project}/locations/{location}/authzExtensions/{authz_extension}`. */
   name: string;
 }
 export interface GetProjectsLocationsCdnEdgeExtensionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `CdnEdgeExtension` resource to get. It must be in the `projects/{project}/locations/{location}/cdnEdgeExtensions/{cdn_edge_extension}` format. */
   name: string;
 }
 export interface GetProjectsLocationsEndpointPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the EndpointPolicy to get. Must be in the format `projects/*\/locations/*\/endpointPolicies/*`. */
   name: string;
 }
 export interface GetProjectsLocationsExtensionBindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `ExtensionBinding` resource to get. Must be in the format `projects/{project}/locations/{location}/extensionBindings/{extension_binding}`. */
   name: string;
 }
 export interface GetProjectsLocationsGatewaysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the Gateway to get. Must be in the format `projects/*\/locations/*\/gateways/*`. */
   name: string;
 }
 export interface GetProjectsLocationsGatewaysRouteViewsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the GatewayRouteView resource. Formats: projects/{project_number}/locations/{location}/gateways/{gateway}/routeViews/{route_view} */
   name: string;
 }
 /** GatewayRouteView defines view-only resource for Routes to a Gateway */
 export interface GatewayRouteView {
+  /** Output only. The resource id for the route. */
+  routeId?: string | undefined;
+  /** Output only. Location where the route exists. */
+  routeLocation?: string | undefined;
+  /** Output only. Project number where the route exists. */
+  routeProjectNumber?: string | undefined;
   /** Output only. Identifier. Full path name of the GatewayRouteView resource. Format: projects/{project_number}/locations/{location}/gateways/{gateway}/routeViews/{route_view} */
   name?: string | undefined;
   /** Output only. Type of the route: HttpRoute,GrpcRoute,TcpRoute, or TlsRoute */
   routeType?: string | undefined;
-  /** Output only. The resource id for the route. */
-  routeId?: string | undefined;
-  /** Output only. Project number where the route exists. */
-  routeProjectNumber?: string | undefined;
-  /** Output only. Location where the route exists. */
-  routeLocation?: string | undefined;
 }
 export interface GetProjectsLocationsGrpcRoutesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the GrpcRoute to get. Must be in the format `projects/*\/locations/*\/grpcRoutes/*`. */
   name: string;
 }
 export interface GetProjectsLocationsHttpRoutesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the HttpRoute to get. Must be in the format `projects/*\/locations/*\/httpRoutes/*`. */
   name: string;
 }
 export interface GetProjectsLocationsLbEdgeExtensionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the `LbEdgeExtension` resource to get. Must be in the format `projects/{project}/locations/{location}/lbEdgeExtensions/{lb_edge_extension}`. */
   name: string;
 }
 export interface GetProjectsLocationsLbRouteExtensionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the `LbRouteExtension` resource to get. Must be in the format `projects/{project}/locations/{location}/lbRouteExtensions/{lb_route_extension}`. */
   name: string;
 }
 export interface GetProjectsLocationsLbTrafficExtensionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the `LbTrafficExtension` resource to get. Must be in the format `projects/{project}/locations/{location}/lbTrafficExtensions/{lb_traffic_extension}`. */
   name: string;
 }
 export interface GetProjectsLocationsMeshesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the Mesh to get. Must be in the format `projects/*\/locations/*\/meshes/*`. */
   name: string;
 }
 export interface GetProjectsLocationsMeshesRouteViewsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the MeshRouteView resource. Format: projects/{project_number}/locations/{location}/meshes/{mesh}/routeViews/{route_view} */
   name: string;
 }
 /** MeshRouteView defines view-only resource for Routes to a Mesh */
 export interface MeshRouteView {
-  /** Output only. Type of the route: HttpRoute,GrpcRoute,TcpRoute, or TlsRoute */
-  routeType?: string | undefined;
   /** Output only. Identifier. Full path name of the MeshRouteView resource. Format: projects/{project_number}/locations/{location}/meshes/{mesh}/routeViews/{route_view} */
   name?: string | undefined;
-  /** Output only. The resource id for the route. */
-  routeId?: string | undefined;
+  /** Output only. Type of the route: HttpRoute,GrpcRoute,TcpRoute, or TlsRoute */
+  routeType?: string | undefined;
   /** Output only. Project number where the route exists. */
   routeProjectNumber?: string | undefined;
+  /** Output only. The resource id for the route. */
+  routeId?: string | undefined;
   /** Output only. Location where the route exists. */
   routeLocation?: string | undefined;
 }
 export interface GetProjectsLocationsMulticastConsumerAssociationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the multicast consumer association to get. Use the following format: `projects/*\/locations/*\/multicastConsumerAssociations/*`. */
   name: string;
 }
 export interface GetProjectsLocationsMulticastGroupConsumerActivationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the multicast group consumer activation to get. Use the following format: `projects/*\/locations/*\/multicastGroupConsumerActivations/*`. */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsProducerExtensionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the `ProducerExtension` resource to get. It must be in this format: `projects/{project}/locations/{location}/producerExtensions/{producer_extension}`. */
   name: string;
 }
 export interface GetProjectsLocationsServiceBindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the ServiceBinding to get. Must be in the format `projects/*\/locations/*\/serviceBindings/*`. */
   name: string;
 }
 export interface GetProjectsLocationsServiceLbPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the ServiceLbPolicy to get. Must be in the format `projects/{project}/locations/{location}/serviceLbPolicies/*`. */
   name: string;
 }
 export interface GetProjectsLocationsTcpRoutesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the TcpRoute to get. Must be in the format `projects/*\/locations/*\/tcpRoutes/*`. */
   name: string;
 }
+export interface GetProjectsLocationsTelemetryPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Required. A name of the TelemetryPolicy to get. Must be in the format `projects/{project}/locations/{location}/telemetryPolicies/{telemetry_policy}`. */
+  name: string;
+}
 export interface GetProjectsLocationsTlsRoutesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the TlsRoute to get. Must be in the format `projects/*\/locations/*\/tlsRoutes/*`. */
   name: string;
 }
@@ -1942,166 +2216,186 @@ export type GetProjectsLocationsWasmPluginsViewEnum =
   | "WASM_PLUGIN_VIEW_BASIC"
   | "WASM_PLUGIN_VIEW_FULL";
 export interface GetProjectsLocationsWasmPluginsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Determines how much data must be returned in the response. See [AIP-157](https://google.aip.dev/157). */
   view?: GetProjectsLocationsWasmPluginsViewEnum | (string & {}) | undefined;
   /** Required. A name of the `WasmPlugin` resource to get. Must be in the format `projects/{project}/locations/global/wasmPlugins/{wasm_plugin}`. */
   name: string;
 }
 export interface GetProjectsLocationsWasmPluginsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the `WasmPluginVersion` resource to get. Must be in the format `projects/{project}/locations/global/wasmPlugins/{wasm_plugin}/versions/{wasm_plugin_version}`. */
   name: string;
 }
 export interface ListProjectsLocationsRequest {
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** A list of locations that matches the specified filter in the request. */
-  locations?: LocationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** A list of locations that matches the specified filter in the request. */
+  locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsAgentConnectivityTemplatesRequest {
-  /** Optional. If true, allow partial responses for multi-regional Aggregated List requests. Otherwise if one of the locations is down or unreachable, the Aggregated List request will fail. */
-  returnPartialSuccess?: boolean | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The value returned by the last `ListAgentConnectivityTemplatesResponse` Indicates that this is a continuation of a prior `ListAgentConnectivityTemplates` call, and that the system should return the next page of data. */
   pageToken?: string | undefined;
-  /** Required. The project and location from which the AgentConnectivityTemplates should be listed, specified in the format `projects/*\/locations/*`. */
-  parent: string;
   /** Optional. Maximum number of AgentConnectivityTemplates to return per call. */
   pageSize?: number | undefined;
+  /** Required. The project and location from which the AgentConnectivityTemplates should be listed, specified in the format `projects/*\/locations/*`. */
+  parent: string;
+  /** Optional. If true, allow partial responses for multi-regional Aggregated List requests. Otherwise if one of the locations is down or unreachable, the Aggregated List request will fail. */
+  returnPartialSuccess?: boolean | undefined;
 }
 export type AgentConnectivityTemplateList = Array<AgentConnectivityTemplate>;
 /** Response returned by the ListAgentConnectivityTemplates method. */
 export interface ListAgentConnectivityTemplatesResponse {
   /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
   nextPageToken?: string | undefined;
-  /** List of AgentConnectivityTemplate resources. */
-  agentConnectivityTemplates?: AgentConnectivityTemplateList | undefined;
   /** Unordered list. Unreachable resources. Populated when the request attempts to list all resources across all supported locations, while some locations are temporarily unavailable. */
   unreachable?: StringList | undefined;
+  /** List of AgentConnectivityTemplate resources. */
+  agentConnectivityTemplates?: AgentConnectivityTemplateList | undefined;
 }
 export interface ListProjectsLocationsAgentGatewaysRequest {
-  /** Optional. If true, allow partial responses for multi-regional Aggregated List requests. Otherwise if one of the locations is down or unreachable, the Aggregated List request will fail. */
-  returnPartialSuccess?: boolean | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Optional. Maximum number of AgentGateways to return per call. */
+  pageSize?: number | undefined;
   /** Required. The project and location from which the AgentGateways should be listed, specified in the format `projects/*\/locations/*`. */
   parent: string;
   /** Optional. The value returned by the last `ListAgentGatewaysResponse` Indicates that this is a continuation of a prior `ListAgentGateways` call, and that the system should return the next page of data. */
   pageToken?: string | undefined;
-  /** Optional. Maximum number of AgentGateways to return per call. */
-  pageSize?: number | undefined;
+  /** Optional. If true, allow partial responses for multi-regional Aggregated List requests. Otherwise if one of the locations is down or unreachable, the Aggregated List request will fail. */
+  returnPartialSuccess?: boolean | undefined;
   /** Optional. A filter expression to filter the results listed in the response. The expression must follow the syntax described in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
 }
 export type AgentGatewayList = Array<AgentGateway>;
 /** Response returned by the ListAgentGateways method. */
 export interface ListAgentGatewaysResponse {
-  /** Unreachable resources. Populated when the request attempts to list all resources across all supported locations, while some locations are temporarily unavailable. */
-  unreachable?: StringList | undefined;
-  /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
-  nextPageToken?: string | undefined;
   /** List of AgentGateway resources. */
   agentGateways?: AgentGatewayList | undefined;
+  /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
+  nextPageToken?: string | undefined;
+  /** Unreachable resources. Populated when the request attempts to list all resources across all supported locations, while some locations are temporarily unavailable. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsAuthzExtensionsRequest {
-  /** Optional. A token identifying a page of results that the server returns. */
-  pageToken?: string | undefined;
-  /** Optional. Filtering results. */
-  filter?: string | undefined;
-  /** Optional. Hint about how to order the results. */
-  orderBy?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project and location from which the `AuthzExtension` resources are listed. These values are specified in the following format: `projects/{project}/locations/{location}`. */
   parent: string;
   /** Optional. Requested page size. The server might return fewer items than requested. If unspecified, the server picks an appropriate default. */
   pageSize?: number | undefined;
+  /** Optional. Hint about how to order the results. */
+  orderBy?: string | undefined;
+  /** Optional. A token identifying a page of results that the server returns. */
+  pageToken?: string | undefined;
+  /** Optional. Filtering results. */
+  filter?: string | undefined;
 }
 export type AuthzExtensionList = Array<AuthzExtension>;
 /** Message for response to listing `AuthzExtension` resources. */
 export interface ListAuthzExtensionsResponse {
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** The list of `AuthzExtension` resources. */
   authzExtensions?: AuthzExtensionList | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
   /** A token identifying a page of results that the server returns. */
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsCdnEdgeExtensionsRequest {
-  /** Optional. Specifies a filter expression that restricts the resources listed in the response. The expression must be of the form ` `, where `` is a field name (in `snake_case` or `camelCase`) and `` is one of `<`, `>`, `<=`, `>=`, `!=`, `=`, or `:` (the `HAS` operator). Multiple expressions can be combined using `AND`, `OR`, and `NOT`. For example, `extension_chains.name = "my-chain"` or `labels.env = "prod"`. */
-  filter?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project and location from which the `CdnEdgeExtension` resources are listed. These values are specified in the following format: `projects/{project}/locations/{location}`. */
   parent: string;
+  /** Optional. Requested page size. The server might return fewer items than requested. If unspecified, the server picks an appropriate default. */
+  pageSize?: number | undefined;
   /** Optional. Comma-separated list of fields by which you can sort the results. */
   orderBy?: string | undefined;
   /** Optional. A token identifying a page of results that the server returns. */
   pageToken?: string | undefined;
-  /** Optional. Requested page size. The server might return fewer items than requested. If unspecified, the server picks an appropriate default. */
-  pageSize?: number | undefined;
+  /** Optional. Specifies a filter expression that restricts the resources listed in the response. The expression must be of the form ` `, where `` is a field name (in `snake_case` or `camelCase`) and `` is one of `<`, `>`, `<=`, `>=`, `!=`, `=`, or `:` (the `HAS` operator). Multiple expressions can be combined using `AND`, `OR`, and `NOT`. For example, `extension_chains.name = "my-chain"` or `labels.env = "prod"`. */
+  filter?: string | undefined;
 }
 export type CdnEdgeExtensionList = Array<CdnEdgeExtension>;
 /** Contains the response from listing `CdnEdgeExtension` resources. */
 export interface ListCdnEdgeExtensionsResponse {
-  /** The list of `CdnEdgeExtension` resources. */
-  cdnEdgeExtensions?: CdnEdgeExtensionList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** The list of `CdnEdgeExtension` resources. */
+  cdnEdgeExtensions?: CdnEdgeExtensionList | undefined;
   /** A token identifying a page of results that the server returns. */
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsEndpointPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project and location from which the EndpointPolicies should be listed, specified in the format `projects/*\/locations/*`. */
   parent: string;
   /** The value returned by the last `ListEndpointPoliciesResponse` Indicates that this is a continuation of a prior `ListEndpointPolicies` call, and that the system should return the next page of data. */
   pageToken?: string | undefined;
-  /** Optional. If true, allow partial responses for multi-regional Aggregated List requests. Otherwise if one of the locations is down or unreachable, the Aggregated List request will fail. */
-  returnPartialSuccess?: boolean | undefined;
   /** Maximum number of EndpointPolicies to return per call. */
   pageSize?: number | undefined;
+  /** Optional. If true, allow partial responses for multi-regional Aggregated List requests. Otherwise if one of the locations is down or unreachable, the Aggregated List request will fail. */
+  returnPartialSuccess?: boolean | undefined;
 }
 export type EndpointPolicyList = Array<EndpointPolicy>;
 /** Response returned by the ListEndpointPolicies method. */
 export interface ListEndpointPoliciesResponse {
-  /** Unreachable resources. Populated when the request opts into return_partial_success and reading across collections e.g. when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
   /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
   nextPageToken?: string | undefined;
   /** List of EndpointPolicy resources. */
   endpointPolicies?: EndpointPolicyList | undefined;
+  /** Unreachable resources. Populated when the request opts into return_partial_success and reading across collections e.g. when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsExtensionBindingsRequest {
-  /** Optional. Maximum number of `ExtensionBinding` resources to return per call. */
-  pageSize?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project and location from which the `ExtensionBinding` resources should be listed, specified in the format `projects/{project}/locations/{location}`. */
   parent: string;
   /** Optional. The value returned by the last `ListExtensionBindingsResponse`. Indicates that this is a continuation of a prior `ListExtensionBindings` call, and that the system should return the next page of data. */
   pageToken?: string | undefined;
+  /** Optional. Maximum number of `ExtensionBinding` resources to return per call. */
+  pageSize?: number | undefined;
 }
 export type ExtensionBindingList = Array<ExtensionBinding>;
 /** Response returned by the `ListExtensionBindings` method. */
 export interface ListExtensionBindingsResponse {
-  /** Unordered list. Unreachable resources. Populated when the request attempts to list all resources across all supported locations, while some locations are temporarily unavailable. The resource names are in the format `projects/{project}/locations/{location}/extensionBindings/{extension_binding}`. */
-  unreachable?: StringList | undefined;
   /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
   nextPageToken?: string | undefined;
+  /** Unordered list. Unreachable resources. Populated when the request attempts to list all resources across all supported locations, while some locations are temporarily unavailable. The resource names are in the format `projects/{project}/locations/{location}/extensionBindings/{extension_binding}`. */
+  unreachable?: StringList | undefined;
   /** List of `ExtensionBinding` resources. */
   extensionBindings?: ExtensionBindingList | undefined;
 }
 export interface ListProjectsLocationsGatewaysRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of Gateways to return per call. */
   pageSize?: number | undefined;
-  /** The value returned by the last `ListGatewaysResponse` Indicates that this is a continuation of a prior `ListGateways` call, and that the system should return the next page of data. */
-  pageToken?: string | undefined;
   /** Required. The project and location from which the Gateways should be listed, specified in the format `projects/*\/locations/*`. */
   parent: string;
+  /** The value returned by the last `ListGatewaysResponse` Indicates that this is a continuation of a prior `ListGateways` call, and that the system should return the next page of data. */
+  pageToken?: string | undefined;
 }
 export type GatewayList = Array<Gateway>;
 /** Response returned by the ListGateways method. */
@@ -2114,6 +2408,8 @@ export interface ListGatewaysResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsGatewaysRouteViewsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The Gateway to which a Route is associated. Formats: projects/{project_number}/locations/{location}/gateways/{gateway} */
   parent: string;
   /** The value returned by the last `ListGatewayRouteViewsResponse` Indicates that this is a continuation of a prior `ListGatewayRouteViews` call, and that the system should return the next page of data. */
@@ -2124,88 +2420,96 @@ export interface ListProjectsLocationsGatewaysRouteViewsRequest {
 export type GatewayRouteViewList = Array<GatewayRouteView>;
 /** Response returned by the ListGatewayRouteViews method. */
 export interface ListGatewayRouteViewsResponse {
-  /** List of GatewayRouteView resources. */
-  gatewayRouteViews?: GatewayRouteViewList | undefined;
   /** Unreachable resources. Populated when the request attempts to list all resources across all supported locations, while some locations are temporarily unavailable. */
   unreachable?: StringList | undefined;
+  /** List of GatewayRouteView resources. */
+  gatewayRouteViews?: GatewayRouteViewList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsGrpcRoutesRequest {
-  /** Optional. If true, allow partial responses for multi-regional Aggregated List requests. Otherwise if one of the locations is down or unreachable, the Aggregated List request will fail. */
-  returnPartialSuccess?: boolean | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The value returned by the last `ListGrpcRoutesResponse` Indicates that this is a continuation of a prior `ListGrpcRoutes` call, and that the system should return the next page of data. */
   pageToken?: string | undefined;
-  /** Required. The project and location from which the GrpcRoutes should be listed, specified in the format `projects/*\/locations/*`. */
-  parent: string;
+  /** Optional. If true, allow partial responses for multi-regional Aggregated List requests. Otherwise if one of the locations is down or unreachable, the Aggregated List request will fail. */
+  returnPartialSuccess?: boolean | undefined;
   /** Maximum number of GrpcRoutes to return per call. */
   pageSize?: number | undefined;
+  /** Required. The project and location from which the GrpcRoutes should be listed, specified in the format `projects/*\/locations/*`. */
+  parent: string;
 }
 export type GrpcRouteList = Array<GrpcRoute>;
 /** Response returned by the ListGrpcRoutes method. */
 export interface ListGrpcRoutesResponse {
-  /** List of GrpcRoute resources. */
-  grpcRoutes?: GrpcRouteList | undefined;
   /** Unreachable resources. Populated when the request opts into return_partial_success and reading across collections e.g. when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
   /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
   nextPageToken?: string | undefined;
+  /** List of GrpcRoute resources. */
+  grpcRoutes?: GrpcRouteList | undefined;
 }
 export interface ListProjectsLocationsHttpRoutesRequest {
-  /** The value returned by the last `ListHttpRoutesResponse` Indicates that this is a continuation of a prior `ListHttpRoutes` call, and that the system should return the next page of data. */
-  pageToken?: string | undefined;
-  /** Optional. If true, allow partial responses for multi-regional Aggregated List requests. Otherwise if one of the locations is down or unreachable, the Aggregated List request will fail. */
-  returnPartialSuccess?: boolean | undefined;
-  /** Required. The project and location from which the HttpRoutes should be listed, specified in the format `projects/*\/locations/*`. */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Filter expression to restrict the list. */
   filter?: string | undefined;
   /** Maximum number of HttpRoutes to return per call. */
   pageSize?: number | undefined;
+  /** Optional. If true, allow partial responses for multi-regional Aggregated List requests. Otherwise if one of the locations is down or unreachable, the Aggregated List request will fail. */
+  returnPartialSuccess?: boolean | undefined;
+  /** The value returned by the last `ListHttpRoutesResponse` Indicates that this is a continuation of a prior `ListHttpRoutes` call, and that the system should return the next page of data. */
+  pageToken?: string | undefined;
+  /** Required. The project and location from which the HttpRoutes should be listed, specified in the format `projects/*\/locations/*`. */
+  parent: string;
 }
 export type HttpRouteList = Array<HttpRoute>;
 /** Response returned by the ListHttpRoutes method. */
 export interface ListHttpRoutesResponse {
+  /** Unreachable resources. Populated when the request opts into return_partial_success and reading across collections e.g. when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
   /** List of HttpRoute resources. */
   httpRoutes?: HttpRouteList | undefined;
   /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
   nextPageToken?: string | undefined;
-  /** Unreachable resources. Populated when the request opts into return_partial_success and reading across collections e.g. when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsLbEdgeExtensionsRequest {
-  /** Optional. A token identifying a page of results that the server returns. */
-  pageToken?: string | undefined;
-  /** Optional. Requested page size. The server might return fewer items than requested. If unspecified, the server picks an appropriate default. */
-  pageSize?: number | undefined;
-  /** Optional. Hint about how to order the results. */
-  orderBy?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Filtering results. */
   filter?: string | undefined;
+  /** Optional. Requested page size. The server might return fewer items than requested. If unspecified, the server picks an appropriate default. */
+  pageSize?: number | undefined;
+  /** Optional. A token identifying a page of results that the server returns. */
+  pageToken?: string | undefined;
+  /** Optional. Hint about how to order the results. */
+  orderBy?: string | undefined;
   /** Required. The project and location from which the `LbEdgeExtension` resources are listed. These values are specified in the following format: `projects/{project}/locations/{location}`. */
   parent: string;
 }
 export type LbEdgeExtensionList = Array<LbEdgeExtension>;
 /** Message for response to listing `LbEdgeExtension` resources. */
 export interface ListLbEdgeExtensionsResponse {
-  /** A token identifying a page of results that the server returns. */
-  nextPageToken?: string | undefined;
   /** The list of `LbEdgeExtension` resources. */
   lbEdgeExtensions?: LbEdgeExtensionList | undefined;
+  /** A token identifying a page of results that the server returns. */
+  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsLbRouteExtensionsRequest {
-  /** Optional. Hint about how to order the results. */
-  orderBy?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Optional. Filtering results. */
+  filter?: string | undefined;
   /** Optional. Requested page size. The server might return fewer items than requested. If unspecified, the server picks an appropriate default. */
   pageSize?: number | undefined;
   /** Required. The project and location from which the `LbRouteExtension` resources are listed. These values are specified in the following format: `projects/{project}/locations/{location}`. */
   parent: string;
+  /** Optional. Hint about how to order the results. */
+  orderBy?: string | undefined;
   /** Optional. A token identifying a page of results that the server returns. */
   pageToken?: string | undefined;
-  /** Optional. Filtering results. */
-  filter?: string | undefined;
 }
 export type LbRouteExtensionList = Array<LbRouteExtension>;
 /** Message for response to listing `LbRouteExtension` resources. */
@@ -2218,12 +2522,14 @@ export interface ListLbRouteExtensionsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsLbTrafficExtensionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A token identifying a page of results that the server returns. */
   pageToken?: string | undefined;
-  /** Required. The project and location from which the `LbTrafficExtension` resources are listed. These values are specified in the following format: `projects/{project}/locations/{location}`. */
-  parent: string;
   /** Optional. Requested page size. The server might return fewer items than requested. If unspecified, the server picks an appropriate default. */
   pageSize?: number | undefined;
+  /** Required. The project and location from which the `LbTrafficExtension` resources are listed. These values are specified in the following format: `projects/{project}/locations/{location}`. */
+  parent: string;
   /** Optional. Hint about how to order the results. */
   orderBy?: string | undefined;
   /** Optional. Filtering results. */
@@ -2232,96 +2538,106 @@ export interface ListProjectsLocationsLbTrafficExtensionsRequest {
 export type LbTrafficExtensionList = Array<LbTrafficExtension>;
 /** Message for response to listing `LbTrafficExtension` resources. */
 export interface ListLbTrafficExtensionsResponse {
-  /** The list of `LbTrafficExtension` resources. */
-  lbTrafficExtensions?: LbTrafficExtensionList | undefined;
   /** A token identifying a page of results that the server returns. */
   nextPageToken?: string | undefined;
+  /** The list of `LbTrafficExtension` resources. */
+  lbTrafficExtensions?: LbTrafficExtensionList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsMeshesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of Meshes to return per call. */
   pageSize?: number | undefined;
-  /** The value returned by the last `ListMeshesResponse` Indicates that this is a continuation of a prior `ListMeshes` call, and that the system should return the next page of data. */
-  pageToken?: string | undefined;
-  /** Optional. If true, allow partial responses for multi-regional Aggregated List requests. Otherwise if one of the locations is down or unreachable, the Aggregated List request will fail. */
-  returnPartialSuccess?: boolean | undefined;
   /** Required. The project and location from which the Meshes should be listed, specified in the format `projects/*\/locations/*`. */
   parent: string;
+  /** Optional. If true, allow partial responses for multi-regional Aggregated List requests. Otherwise if one of the locations is down or unreachable, the Aggregated List request will fail. */
+  returnPartialSuccess?: boolean | undefined;
+  /** The value returned by the last `ListMeshesResponse` Indicates that this is a continuation of a prior `ListMeshes` call, and that the system should return the next page of data. */
+  pageToken?: string | undefined;
 }
 export type MeshList = Array<Mesh>;
 /** Response returned by the ListMeshes method. */
 export interface ListMeshesResponse {
   /** Unreachable resources. Populated when the request opts into `return_partial_success` and reading across collections e.g. when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
-  /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
-  nextPageToken?: string | undefined;
   /** List of Mesh resources. */
   meshes?: MeshList | undefined;
+  /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsMeshesRouteViewsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of MeshRouteViews to return per call. */
   pageSize?: number | undefined;
-  /** The value returned by the last `ListMeshRouteViewsResponse` Indicates that this is a continuation of a prior `ListMeshRouteViews` call, and that the system should return the next page of data. */
-  pageToken?: string | undefined;
   /** Required. The Mesh to which a Route is associated. Format: projects/{project_number}/locations/{location}/meshes/{mesh} */
   parent: string;
+  /** The value returned by the last `ListMeshRouteViewsResponse` Indicates that this is a continuation of a prior `ListMeshRouteViews` call, and that the system should return the next page of data. */
+  pageToken?: string | undefined;
 }
 export type MeshRouteViewList = Array<MeshRouteView>;
 /** Response returned by the ListMeshRouteViews method. */
 export interface ListMeshRouteViewsResponse {
   /** Unreachable resources. Populated when the request attempts to list all resources across all supported locations, while some locations are temporarily unavailable. */
   unreachable?: StringList | undefined;
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** List of MeshRouteView resources. */
   meshRouteViews?: MeshRouteViewList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsMulticastConsumerAssociationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A filter expression that filters the resources listed in the response. The expression must be of the form ` ` where operators: `<`, `>`, `<=`, `>=`, `!=`, `=`, `:` are supported (colon `:` represents a HAS operator which is roughly synonymous with equality). can refer to a proto or JSON field, or a synthetic field. Field names can be camelCase or snake_case. Examples: * Filter by name: name = "RESOURCE_NAME" * Filter by labels: * Resources that have a key named `foo` labels.foo:* * Resources that have a key named `foo` whose value is `bar` labels.foo = bar */
   filter?: string | undefined;
-  /** Optional. A page token from an earlier query, as returned in `next_page_token`. */
-  pageToken?: string | undefined;
-  /** Required. The parent resource for which to list multicast consumer associations. Use the following format: `projects/*\/locations/*`. */
-  parent: string;
   /** Optional. The maximum number of multicast consumer associations to return per call. */
   pageSize?: number | undefined;
+  /** Optional. A page token from an earlier query, as returned in `next_page_token`. */
+  pageToken?: string | undefined;
   /** Optional. A field used to sort the results by a certain order. */
   orderBy?: string | undefined;
+  /** Required. The parent resource for which to list multicast consumer associations. Use the following format: `projects/*\/locations/*`. */
+  parent: string;
 }
 export type MulticastConsumerAssociationList = Array<MulticastConsumerAssociation>;
 /** Response message for ListMulticastConsumerAssociations. */
 export interface ListMulticastConsumerAssociationsResponse {
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** The list of multicast consumer associations. */
   multicastConsumerAssociations?: MulticastConsumerAssociationList | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
   /** A page token from an earlier query, as returned in `next_page_token`. */
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsMulticastGroupConsumerActivationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token from an earlier query, as returned in `next_page_token`. */
   pageToken?: string | undefined;
   /** Optional. A field used to sort the results by a certain order. */
   orderBy?: string | undefined;
+  /** Optional. A filter expression that filters the resources listed in the response. The expression must be of the form ` ` where operators: `<`, `>`, `<=`, `>=`, `!=`, `=`, `:` are supported (colon `:` represents a HAS operator which is roughly synonymous with equality). can refer to a proto or JSON field, or a synthetic field. Field names can be camelCase or snake_case. Examples: * Filter by name: name = "RESOURCE_NAME" * Filter by labels: * Resources that have a key named `foo` labels.foo:* * Resources that have a key named `foo` whose value is `bar` labels.foo = bar */
+  filter?: string | undefined;
   /** Optional. The maximum number of multicast group consumer activations to return per call. */
   pageSize?: number | undefined;
   /** Required. The parent resource for which to list multicast group consumer activations. Use the following format: `projects/*\/locations/*`. */
   parent: string;
-  /** Optional. A filter expression that filters the resources listed in the response. The expression must be of the form ` ` where operators: `<`, `>`, `<=`, `>=`, `!=`, `=`, `:` are supported (colon `:` represents a HAS operator which is roughly synonymous with equality). can refer to a proto or JSON field, or a synthetic field. Field names can be camelCase or snake_case. Examples: * Filter by name: name = "RESOURCE_NAME" * Filter by labels: * Resources that have a key named `foo` labels.foo:* * Resources that have a key named `foo` whose value is `bar` labels.foo = bar */
-  filter?: string | undefined;
 }
 export type MulticastGroupConsumerActivationList = Array<MulticastGroupConsumerActivation>;
 /** Response message for ListMulticastGroupConsumerActivations. */
 export interface ListMulticastGroupConsumerActivationsResponse {
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
   /** The list of multicast group consumer activations. */
   multicastGroupConsumerActivations?: MulticastGroupConsumerActivationList | undefined;
   /** A page token from an earlier query, as returned in `next_page_token`. */
   nextPageToken?: string | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
   /** The standard list page token. */
@@ -2336,14 +2652,16 @@ export interface ListProjectsLocationsOperationsRequest {
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
-  /** A list of operations that matches the specified filter in the request. */
-  operations?: OperationList | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
+  /** A list of operations that matches the specified filter in the request. */
+  operations?: OperationList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsProducerExtensionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Maximum number of `ProducerExtension` resources to return per call. */
   pageSize?: number | undefined;
   /** Required. The project and location from which the `ProducerExtension` resources should be listed, specified in this format: `projects/{project}/locations/{location}`. */
@@ -2354,58 +2672,64 @@ export interface ListProjectsLocationsProducerExtensionsRequest {
 export type ProducerExtensionList = Array<ProducerExtension>;
 /** Response returned by the `ListProducerExtensions` method. */
 export interface ListProducerExtensionsResponse {
-  /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
-  nextPageToken?: string | undefined;
-  /** List of `ProducerExtension` resources. */
-  producerExtensions?: ProducerExtensionList | undefined;
   /** Unordered list. Unreachable resources. Populated when the request attempts to list all resources across all supported locations, while some locations are temporarily unavailable. The resource names are in the format: `projects/{project}/locations/{location}/producerExtensions/{producer_extension}`. */
   unreachable?: StringList | undefined;
+  /** List of `ProducerExtension` resources. */
+  producerExtensions?: ProducerExtensionList | undefined;
+  /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsServiceBindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project and location from which the ServiceBindings should be listed, specified in the format `projects/*\/locations/*`. */
   parent: string;
-  /** The value returned by the last `ListServiceBindingsResponse` Indicates that this is a continuation of a prior `ListRouters` call, and that the system should return the next page of data. */
-  pageToken?: string | undefined;
   /** Maximum number of ServiceBindings to return per call. */
   pageSize?: number | undefined;
+  /** The value returned by the last `ListServiceBindingsResponse` Indicates that this is a continuation of a prior `ListRouters` call, and that the system should return the next page of data. */
+  pageToken?: string | undefined;
 }
 export type ServiceBindingList = Array<ServiceBinding>;
 /** Response returned by the ListServiceBindings method. */
 export interface ListServiceBindingsResponse {
-  /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
-  nextPageToken?: string | undefined;
-  /** List of ServiceBinding resources. */
-  serviceBindings?: ServiceBindingList | undefined;
   /** Unreachable resources. Populated when the request attempts to list all resources across all supported locations, while some locations are temporarily unavailable. */
   unreachable?: StringList | undefined;
+  /** List of ServiceBinding resources. */
+  serviceBindings?: ServiceBindingList | undefined;
+  /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsServiceLbPoliciesRequest {
-  /** Required. The project and location from which the ServiceLbPolicies should be listed, specified in the format `projects/{project}/locations/{location}`. */
-  parent: string;
-  /** The value returned by the last `ListServiceLbPoliciesResponse` Indicates that this is a continuation of a prior `ListRouters` call, and that the system should return the next page of data. */
-  pageToken?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of ServiceLbPolicies to return per call. */
   pageSize?: number | undefined;
+  /** The value returned by the last `ListServiceLbPoliciesResponse` Indicates that this is a continuation of a prior `ListRouters` call, and that the system should return the next page of data. */
+  pageToken?: string | undefined;
+  /** Required. The project and location from which the ServiceLbPolicies should be listed, specified in the format `projects/{project}/locations/{location}`. */
+  parent: string;
 }
 export type ServiceLbPolicyList = Array<ServiceLbPolicy>;
 /** Response returned by the ListServiceLbPolicies method. */
 export interface ListServiceLbPoliciesResponse {
   /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
   nextPageToken?: string | undefined;
-  /** List of ServiceLbPolicy resources. */
-  serviceLbPolicies?: ServiceLbPolicyList | undefined;
   /** Unreachable resources. Populated when the request attempts to list all resources across all supported locations, while some locations are temporarily unavailable. */
   unreachable?: StringList | undefined;
+  /** List of ServiceLbPolicy resources. */
+  serviceLbPolicies?: ServiceLbPolicyList | undefined;
 }
 export interface ListProjectsLocationsTcpRoutesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Maximum number of TcpRoutes to return per call. */
+  pageSize?: number | undefined;
+  /** Required. The project and location from which the TcpRoutes should be listed, specified in the format `projects/*\/locations/*`. */
+  parent: string;
   /** Optional. If true, allow partial responses for multi-regional Aggregated List requests. Otherwise if one of the locations is down or unreachable, the Aggregated List request will fail. */
   returnPartialSuccess?: boolean | undefined;
   /** The value returned by the last `ListTcpRoutesResponse` Indicates that this is a continuation of a prior `ListTcpRoutes` call, and that the system should return the next page of data. */
   pageToken?: string | undefined;
-  /** Required. The project and location from which the TcpRoutes should be listed, specified in the format `projects/*\/locations/*`. */
-  parent: string;
-  /** Maximum number of TcpRoutes to return per call. */
-  pageSize?: number | undefined;
 }
 export type TcpRouteList = Array<TcpRoute>;
 /** Response returned by the ListTcpRoutes method. */
@@ -2417,33 +2741,57 @@ export interface ListTcpRoutesResponse {
   /** Unreachable resources. Populated when the request opts into return_partial_success and reading across collections e.g. when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
 }
-export interface ListProjectsLocationsTlsRoutesRequest {
-  /** The value returned by the last `ListTlsRoutesResponse` Indicates that this is a continuation of a prior `ListTlsRoutes` call, and that the system should return the next page of data. */
+export interface ListProjectsLocationsTelemetryPoliciesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Optional. The maximum number of policies to return. The service may return fewer than this value. If unspecified, at most 50 policies will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
+  /** Required. The project and location from which the TelemetryPolicies should be listed, specified in the format `projects/{project}/locations/{location}`. */
+  parent: string;
+  /** Optional. A page token, received from a previous `ListTelemetryPolicies` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
+}
+export type TelemetryPolicyList = Array<TelemetryPolicy>;
+/** Response returned by the ListTelemetryPolicies method. */
+export interface ListTelemetryPoliciesResponse {
+  /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
+  nextPageToken?: string | undefined;
+  /** List of TelemetryPolicy resources. */
+  telemetryPolicies?: TelemetryPolicyList | undefined;
+  /** Unreachable resources. Populated when the request attempts to list all resources across all supported locations, while some locations are temporarily unavailable. */
+  unreachable?: StringList | undefined;
+}
+export interface ListProjectsLocationsTlsRoutesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Maximum number of TlsRoutes to return per call. */
   pageSize?: number | undefined;
   /** Required. The project and location from which the TlsRoutes should be listed, specified in the format `projects/*\/locations/*`. */
   parent: string;
+  /** The value returned by the last `ListTlsRoutesResponse` Indicates that this is a continuation of a prior `ListTlsRoutes` call, and that the system should return the next page of data. */
+  pageToken?: string | undefined;
   /** Optional. If true, allow partial responses for multi-regional Aggregated List requests. Otherwise if one of the locations is down or unreachable, the Aggregated List request will fail. */
   returnPartialSuccess?: boolean | undefined;
 }
 export type TlsRouteList = Array<TlsRoute>;
 /** Response returned by the ListTlsRoutes method. */
 export interface ListTlsRoutesResponse {
-  /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
-  nextPageToken?: string | undefined;
   /** List of TlsRoute resources. */
   tlsRoutes?: TlsRouteList | undefined;
   /** Unreachable resources. Populated when the request opts into return_partial_success and reading across collections e.g. when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
+  /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsWasmPluginsRequest {
-  /** Optional. The value returned by the last `ListWasmPluginsResponse` call. Indicates that this is a continuation of a prior `ListWasmPlugins` call, and that the next page of data is to be returned. */
-  pageToken?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project and location from which the `WasmPlugin` resources are listed, specified in the following format: `projects/{project}/locations/global`. */
   parent: string;
   /** Optional. Maximum number of `WasmPlugin` resources to return per call. If not specified, at most 50 `WasmPlugin` resources are returned. The maximum value is 1000; values above 1000 are coerced to 1000. */
   pageSize?: number | undefined;
+  /** Optional. The value returned by the last `ListWasmPluginsResponse` call. Indicates that this is a continuation of a prior `ListWasmPlugins` call, and that the next page of data is to be returned. */
+  pageToken?: string | undefined;
 }
 export type WasmPluginList = Array<WasmPlugin>;
 /** Response returned by the `ListWasmPlugins` method. */
@@ -2456,6 +2804,8 @@ export interface ListWasmPluginsResponse {
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsWasmPluginsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Maximum number of `WasmPluginVersion` resources to return per call. If not specified, at most 50 `WasmPluginVersion` resources are returned. The maximum value is 1000; values above 1000 are coerced to 1000. */
   pageSize?: number | undefined;
   /** Optional. The value returned by the last `ListWasmPluginVersionsResponse` call. Indicates that this is a continuation of a prior `ListWasmPluginVersions` call, and that the next page of data is to be returned. */
@@ -2466,44 +2816,52 @@ export interface ListProjectsLocationsWasmPluginsVersionsRequest {
 export type WasmPluginVersionList = Array<WasmPluginVersion>;
 /** Response returned by the `ListWasmPluginVersions` method. */
 export interface ListWasmPluginVersionsResponse {
-  /** Unreachable resources. Populated when the request attempts to list all resources across all supported locations, while some locations are temporarily unavailable. */
-  unreachable?: StringList | undefined;
   /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
   nextPageToken?: string | undefined;
   /** List of `WasmPluginVersion` resources. */
   wasmPluginVersions?: WasmPluginVersionList | undefined;
+  /** Unreachable resources. Populated when the request attempts to list all resources across all supported locations, while some locations are temporarily unavailable. */
+  unreachable?: StringList | undefined;
 }
 export interface PatchProjectsLocationsAgentConnectivityTemplatesRequest extends Omit<
   AgentConnectivityTemplate,
   "name"
 > {
-  /** Identifier. Name of the AgentConnectivityTemplate resource. It matches pattern `projects/*\/locations/*\/agentConnectivityTemplates/`. */
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Field mask is used to specify the fields to be overwritten in the AgentConnectivityTemplate resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
+  /** Identifier. Name of the AgentConnectivityTemplate resource. It matches pattern `projects/*\/locations/*\/agentConnectivityTemplates/`. */
+  name: string;
 }
 export interface PatchProjectsLocationsAgentGatewaysRequest extends Omit<AgentGateway, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Field mask is used to specify the fields to be overwritten in the AgentGateway resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
   /** Identifier. Name of the AgentGateway resource. It matches pattern `projects/*\/locations/*\/agentGateways/`. */
   name: string;
 }
 export interface PatchProjectsLocationsAuthzExtensionsRequest extends Omit<AuthzExtension, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Required. Identifier. Name of the `AuthzExtension` resource in the following format: `projects/{project}/locations/{location}/authzExtensions/{authz_extension}`. */
+  name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees that for 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server ignores the second request This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Optional. Used to specify the fields to be overwritten in the `AuthzExtension` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field is overwritten if it is in the mask. If the user does not specify a mask, then all fields are overwritten. */
   updateMask?: string | undefined;
-  /** Required. Identifier. Name of the `AuthzExtension` resource in the following format: `projects/{project}/locations/{location}/authzExtensions/{authz_extension}`. */
-  name: string;
 }
 export interface PatchProjectsLocationsCdnEdgeExtensionsRequest extends Omit<
   CdnEdgeExtension,
   "name"
 > {
-  /** Optional. Used to specify the fields to be overwritten in the `CdnEdgeExtension` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field is overwritten if it is in the mask. If the user does not specify a mask, then all fields are overwritten. */
-  updateMask?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees this behavior for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that the zero UUID isn't supported (`00000000-0000-0000-0000-000000000000`). */
   requestId?: string | undefined;
+  /** Optional. Used to specify the fields to be overwritten in the `CdnEdgeExtension` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field is overwritten if it is in the mask. If the user does not specify a mask, then all fields are overwritten. */
+  updateMask?: string | undefined;
   /** Required. Identifier. Name of the `CdnEdgeExtension` resource in the following format: `projects/{project}/locations/{location}/cdnEdgeExtensions/{cdn_edge_extension}`. */
   name: string;
 }
@@ -2511,6 +2869,8 @@ export interface PatchProjectsLocationsEndpointPoliciesRequest extends Omit<
   EndpointPolicy,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Field mask is used to specify the fields to be overwritten in the EndpointPolicy resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
   /** Identifier. Name of the EndpointPolicy resource. It matches pattern `projects/{project}/locations/*\/endpointPolicies/{endpoint_policy}`. */
@@ -2520,24 +2880,32 @@ export interface PatchProjectsLocationsExtensionBindingsRequest extends Omit<
   ExtensionBinding,
   "name"
 > {
-  /** Identifier. Name of the `ExtensionBinding` resource in the following format: `projects/{project}/locations/{location}/extensionBindings/{extension_binding}`. */
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Field mask is used to specify the fields to be overwritten in the `ExtensionBinding` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field is overwritten if it is in the mask. If the user does not provide a mask then all fields are overwritten. */
   updateMask?: string | undefined;
+  /** Identifier. Name of the `ExtensionBinding` resource in the following format: `projects/{project}/locations/{location}/extensionBindings/{extension_binding}`. */
+  name: string;
 }
 export interface PatchProjectsLocationsGatewaysRequest extends Omit<Gateway, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Field mask is used to specify the fields to be overwritten in the Gateway resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
   /** Identifier. Name of the Gateway resource. It matches pattern `projects/*\/locations/*\/gateways/`. */
   name: string;
 }
 export interface PatchProjectsLocationsGrpcRoutesRequest extends Omit<GrpcRoute, "name"> {
-  /** Optional. Field mask is used to specify the fields to be overwritten in the GrpcRoute resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
-  updateMask?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. Name of the GrpcRoute resource. It matches pattern `projects/*\/locations/*\/grpcRoutes/` */
   name: string;
+  /** Optional. Field mask is used to specify the fields to be overwritten in the GrpcRoute resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsHttpRoutesRequest extends Omit<HttpRoute, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. Name of the HttpRoute resource. It matches pattern `projects/*\/locations/*\/httpRoutes/http_route_name>`. */
   name: string;
   /** Optional. Field mask is used to specify the fields to be overwritten in the HttpRoute resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
@@ -2547,17 +2915,21 @@ export interface PatchProjectsLocationsLbEdgeExtensionsRequest extends Omit<
   LbEdgeExtension,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Used to specify the fields to be overwritten in the `LbEdgeExtension` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field is overwritten if it is in the mask. If the user does not specify a mask, then all fields are overwritten. */
   updateMask?: string | undefined;
-  /** Required. Identifier. Name of the `LbEdgeExtension` resource in the following format: `projects/{project}/locations/{location}/lbEdgeExtensions/{lb_edge_extension}`. */
-  name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees that for 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server ignores the second request This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. Identifier. Name of the `LbEdgeExtension` resource in the following format: `projects/{project}/locations/{location}/lbEdgeExtensions/{lb_edge_extension}`. */
+  name: string;
 }
 export interface PatchProjectsLocationsLbRouteExtensionsRequest extends Omit<
   LbRouteExtension,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Identifier. Name of the `LbRouteExtension` resource in the following format: `projects/{project}/locations/{location}/lbRouteExtensions/{lb_route_extension}`. */
   name: string;
   /** Optional. Used to specify the fields to be overwritten in the `LbRouteExtension` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field is overwritten if it is in the mask. If the user does not specify a mask, then all fields are overwritten. */
@@ -2569,14 +2941,18 @@ export interface PatchProjectsLocationsLbTrafficExtensionsRequest extends Omit<
   LbTrafficExtension,
   "name"
 > {
-  /** Optional. Used to specify the fields to be overwritten in the `LbTrafficExtension` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field is overwritten if it is in the mask. If the user does not specify a mask, then all fields are overwritten. */
-  updateMask?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees that for 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server ignores the second request This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. Identifier. Name of the `LbTrafficExtension` resource in the following format: `projects/{project}/locations/{location}/lbTrafficExtensions/{lb_traffic_extension}`. */
   name: string;
+  /** Optional. Used to specify the fields to be overwritten in the `LbTrafficExtension` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field is overwritten if it is in the mask. If the user does not specify a mask, then all fields are overwritten. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsMeshesRequest extends Omit<Mesh, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. Name of the Mesh resource. It matches pattern `projects/*\/locations/*\/meshes/`. */
   name: string;
   /** Optional. Field mask is used to specify the fields to be overwritten in the Mesh resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
@@ -2586,75 +2962,108 @@ export interface PatchProjectsLocationsMulticastConsumerAssociationsRequest exte
   MulticastConsumerAssociation,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Identifier. The resource name of the multicast consumer association. Use the following format: `projects/*\/locations/*\/multicastConsumerAssociations/*`. */
+  name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Optional. Field mask is used to specify the fields to be overwritten in the MulticastConsumerAssociation resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all mutable fields present in the request will be overwritten. */
   updateMask?: string | undefined;
-  /** Identifier. The resource name of the multicast consumer association. Use the following format: `projects/*\/locations/*\/multicastConsumerAssociations/*`. */
-  name: string;
 }
 export interface PatchProjectsLocationsMulticastGroupConsumerActivationsRequest extends Omit<
   MulticastGroupConsumerActivation,
   "name"
 > {
-  /** Identifier. The resource name of the multicast group consumer activation. Use the following format: `projects/*\/locations/*\/multicastGroupConsumerActivations/*`. */
-  name: string;
-  /** Optional. Field mask is used to specify the fields to be overwritten in the MulticastGroupConsumerActivation resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all mutable fields present in the request will be overwritten. */
-  updateMask?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Optional. Field mask is used to specify the fields to be overwritten in the MulticastGroupConsumerActivation resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all mutable fields present in the request will be overwritten. */
+  updateMask?: string | undefined;
+  /** Identifier. The resource name of the multicast group consumer activation. Use the following format: `projects/*\/locations/*\/multicastGroupConsumerActivations/*`. */
+  name: string;
 }
 export interface PatchProjectsLocationsServiceBindingsRequest extends Omit<ServiceBinding, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Optional. Field mask is used to specify the fields to be overwritten in the ServiceBinding resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
+  updateMask?: string | undefined;
   /** Identifier. Name of the ServiceBinding resource. It matches pattern `projects/*\/locations/*\/serviceBindings/`. */
   name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees this for 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID version 4 with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Optional. Field mask is used to specify the fields to be overwritten in the ServiceBinding resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
-  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsServiceLbPoliciesRequest extends Omit<
   ServiceLbPolicy,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Field mask is used to specify the fields to be overwritten in the ServiceLbPolicy resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
   /** Identifier. Name of the ServiceLbPolicy resource. It matches pattern `projects/{project}/locations/{location}/serviceLbPolicies/{service_lb_policy_name}`. */
   name: string;
 }
 export interface PatchProjectsLocationsTcpRoutesRequest extends Omit<TcpRoute, "name"> {
-  /** Identifier. Name of the TcpRoute resource. It matches pattern `projects/*\/locations/*\/tcpRoutes/tcp_route_name>`. */
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Field mask is used to specify the fields to be overwritten in the TcpRoute resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
+  /** Identifier. Name of the TcpRoute resource. It matches pattern `projects/*\/locations/*\/tcpRoutes/tcp_route_name>`. */
+  name: string;
+}
+export interface PatchProjectsLocationsTelemetryPoliciesRequest extends Omit<
+  TelemetryPolicy,
+  "name"
+> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Optional. Field mask is used to specify the fields to be overwritten in the TelemetryPolicy resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the `update_mask` is not provided, the service will treat it as an implied field mask equivalent to all fields provided in the request message. This means that only the fields populated in the `telemetry_policy` field will be updated. The special value `*` can be used to indicate full replacement. */
+  updateMask?: string | undefined;
+  /** Optional. If set to true, and the telemetry policy is not found, a new telemetry policy will be created. In this situation, `update_mask` is ignored. */
+  allowMissing?: boolean | undefined;
+  /** Identifier. Represents the resource name of the policy. Format: `projects/{project}/locations/{location}/telemetryPolicies/{telemetry_policy}` */
+  name: string;
 }
 export interface PatchProjectsLocationsTlsRoutesRequest extends Omit<TlsRoute, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. Name of the TlsRoute resource. It matches pattern `projects/*\/locations/*\/tlsRoutes/tls_route_name>`. */
   name: string;
   /** Optional. Field mask is used to specify the fields to be overwritten in the TlsRoute resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsWasmPluginsRequest extends Omit<WasmPlugin, "name"> {
-  /** Optional. Used to specify the fields to be overwritten in the `WasmPlugin` resource by the update. The fields specified in the `update_mask` field are relative to the resource, not the full request. An omitted `update_mask` field is treated as an implied `update_mask` field equivalent to all fields that are populated (that have a non-empty value). The `update_mask` field supports a special value `*`, which means that each field in the given `WasmPlugin` resource (including the empty ones) replaces the current value. */
-  updateMask?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. Name of the `WasmPlugin` resource in the following format: `projects/{project}/locations/{location}/wasmPlugins/{wasm_plugin}`. */
   name: string;
+  /** Optional. Used to specify the fields to be overwritten in the `WasmPlugin` resource by the update. The fields specified in the `update_mask` field are relative to the resource, not the full request. An omitted `update_mask` field is treated as an implied `update_mask` field equivalent to all fields that are populated (that have a non-empty value). The `update_mask` field supports a special value `*`, which means that each field in the given `WasmPlugin` resource (including the empty ones) replaces the current value. */
+  updateMask?: string | undefined;
 }
 /** Request message for `SetIamPolicy` method. */
 export interface SetIamPolicyRequest {
-  /** REQUIRED: The complete policy to be applied to the `resource`. The size of the policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Google Cloud services (such as Projects) might reject them. */
-  policy?: Policy | undefined;
   /** OPTIONAL: A FieldMask specifying which fields of the policy to modify. Only the fields in the mask will be modified. If no mask is provided, the following default mask is used: `paths: "bindings, etag"` */
   updateMask?: string | undefined;
+  /** REQUIRED: The complete policy to be applied to the `resource`. The size of the policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Google Cloud services (such as Projects) might reject them. */
+  policy?: Policy | undefined;
 }
 export interface SetIamPolicyProjectsLocationsEdgeCacheKeysetsRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyProjectsLocationsEdgeCacheOriginsRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface SetIamPolicyProjectsLocationsEdgeCacheServicesRequest extends SetIamPolicyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy is being specified. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -2664,6 +3073,8 @@ export interface TestIamPermissionsRequest {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsLocationsEdgeCacheKeysetsRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -2673,10 +3084,14 @@ export interface TestIamPermissionsResponse {
   permissions?: StringList | undefined;
 }
 export interface TestIamPermissionsProjectsLocationsEdgeCacheOriginsRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
 export interface TestIamPermissionsProjectsLocationsEdgeCacheServicesRequest extends TestIamPermissionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** REQUIRED: The resource for which the policy detail is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
@@ -2693,8 +3108,8 @@ export const cancelProjectsLocationsOperations: API.OperationMethod<
   CancelProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<CancelProjectsLocationsOperationsRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<Empty>,
+  input: __S(2848, __c89, 0) as any as S.Schema<CancelProjectsLocationsOperationsRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2717,11 +3132,11 @@ export const createProjectsLocationsAgentConnectivityTemplates: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3040,
-    __c95,
+    3232,
+    __c101,
     0,
   ) as any as S.Schema<CreateProjectsLocationsAgentConnectivityTemplatesRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2743,8 +3158,8 @@ export const createProjectsLocationsAgentGateways: API.OperationMethod<
   CreateProjectsLocationsAgentGatewaysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<CreateProjectsLocationsAgentGatewaysRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(3840, __c120, 0) as any as S.Schema<CreateProjectsLocationsAgentGatewaysRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2766,8 +3181,8 @@ export const createProjectsLocationsAuthzExtensions: API.OperationMethod<
   CreateProjectsLocationsAuthzExtensionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c128, 0) as any as S.Schema<CreateProjectsLocationsAuthzExtensionsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(4256, __c133, 0) as any as S.Schema<CreateProjectsLocationsAuthzExtensionsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2789,8 +3204,8 @@ export const createProjectsLocationsCdnEdgeExtensions: API.OperationMethod<
   CreateProjectsLocationsCdnEdgeExtensionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<CreateProjectsLocationsCdnEdgeExtensionsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(4672, __c146, 0) as any as S.Schema<CreateProjectsLocationsCdnEdgeExtensionsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2812,8 +3227,8 @@ export const createProjectsLocationsEndpointPolicies: API.OperationMethod<
   CreateProjectsLocationsEndpointPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<CreateProjectsLocationsEndpointPoliciesRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(5120, __c160, 0) as any as S.Schema<CreateProjectsLocationsEndpointPoliciesRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2836,7 +3251,7 @@ export const createProjectsLocationsExtensionBindings: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateProjectsLocationsExtensionBindingsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2859,7 +3274,7 @@ export const createProjectsLocationsGateways: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<CreateProjectsLocationsGatewaysRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2882,7 +3297,7 @@ export const createProjectsLocationsGrpcRoutes: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(768, __c24, 0) as any as S.Schema<CreateProjectsLocationsGrpcRoutesRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2904,8 +3319,8 @@ export const createProjectsLocationsHttpRoutes: API.OperationMethod<
   CreateProjectsLocationsHttpRoutesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<CreateProjectsLocationsHttpRoutesRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(1216, __c38, 0) as any as S.Schema<CreateProjectsLocationsHttpRoutesRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2927,8 +3342,8 @@ export const createProjectsLocationsLbEdgeExtensions: API.OperationMethod<
   CreateProjectsLocationsLbEdgeExtensionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<CreateProjectsLocationsLbEdgeExtensionsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(1536, __c48, 0) as any as S.Schema<CreateProjectsLocationsLbEdgeExtensionsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2950,8 +3365,8 @@ export const createProjectsLocationsLbRouteExtensions: API.OperationMethod<
   CreateProjectsLocationsLbRouteExtensionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<CreateProjectsLocationsLbRouteExtensionsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(1600, __c50, 0) as any as S.Schema<CreateProjectsLocationsLbRouteExtensionsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2973,8 +3388,8 @@ export const createProjectsLocationsLbTrafficExtensions: API.OperationMethod<
   CreateProjectsLocationsLbTrafficExtensionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<CreateProjectsLocationsLbTrafficExtensionsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(1664, __c52, 0) as any as S.Schema<CreateProjectsLocationsLbTrafficExtensionsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2996,8 +3411,8 @@ export const createProjectsLocationsMeshes: API.OperationMethod<
   CreateProjectsLocationsMeshesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<CreateProjectsLocationsMeshesRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(1728, __c54, 0) as any as S.Schema<CreateProjectsLocationsMeshesRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3020,11 +3435,11 @@ export const createProjectsLocationsMulticastConsumerAssociations: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1632,
-    __c51,
+    1792,
+    __c56,
     0,
   ) as any as S.Schema<CreateProjectsLocationsMulticastConsumerAssociationsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3047,11 +3462,11 @@ export const createProjectsLocationsMulticastGroupConsumerActivations: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1728,
-    __c54,
+    1888,
+    __c59,
     0,
   ) as any as S.Schema<CreateProjectsLocationsMulticastGroupConsumerActivationsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3073,8 +3488,8 @@ export const createProjectsLocationsProducerExtensions: API.OperationMethod<
   CreateProjectsLocationsProducerExtensionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<CreateProjectsLocationsProducerExtensionsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(1952, __c61, 0) as any as S.Schema<CreateProjectsLocationsProducerExtensionsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3096,8 +3511,8 @@ export const createProjectsLocationsServiceBindings: API.OperationMethod<
   CreateProjectsLocationsServiceBindingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<CreateProjectsLocationsServiceBindingsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(2016, __c63, 0) as any as S.Schema<CreateProjectsLocationsServiceBindingsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3119,8 +3534,8 @@ export const createProjectsLocationsServiceLbPolicies: API.OperationMethod<
   CreateProjectsLocationsServiceLbPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<CreateProjectsLocationsServiceLbPoliciesRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(2080, __c65, 0) as any as S.Schema<CreateProjectsLocationsServiceLbPoliciesRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3142,14 +3557,37 @@ export const createProjectsLocationsTcpRoutes: API.OperationMethod<
   CreateProjectsLocationsTcpRoutesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<CreateProjectsLocationsTcpRoutesRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(2144, __c67, 0) as any as S.Schema<CreateProjectsLocationsTcpRoutesRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateProjectsLocationsTcpRoutes",
+}));
+
+export type CreateProjectsLocationsTelemetryPoliciesError =
+  | NotFound
+  | Forbidden
+  | BadRequest
+  | Conflict
+  | GcpOpError;
+/** Creates a new TelemetryPolicy in a given project and location. */
+export const createProjectsLocationsTelemetryPolicies: API.OperationMethod<
+  CreateProjectsLocationsTelemetryPoliciesRequest,
+  Operation,
+  CreateProjectsLocationsTelemetryPoliciesError,
+  GcpOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2208, __c69, 0) as any as S.Schema<CreateProjectsLocationsTelemetryPoliciesRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
+  errors: [NotFound, Forbidden, BadRequest, Conflict],
+  serviceErrors: GcpServiceErrors,
+  protocol: GcpProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateProjectsLocationsTelemetryPolicies",
 }));
 
 export type CreateProjectsLocationsTlsRoutesError =
@@ -3165,8 +3603,8 @@ export const createProjectsLocationsTlsRoutes: API.OperationMethod<
   CreateProjectsLocationsTlsRoutesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<CreateProjectsLocationsTlsRoutesRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(2272, __c71, 0) as any as S.Schema<CreateProjectsLocationsTlsRoutesRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3188,8 +3626,8 @@ export const createProjectsLocationsWasmPlugins: API.OperationMethod<
   CreateProjectsLocationsWasmPluginsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<CreateProjectsLocationsWasmPluginsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(2336, __c73, 0) as any as S.Schema<CreateProjectsLocationsWasmPluginsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3211,8 +3649,8 @@ export const createProjectsLocationsWasmPluginsVersions: API.OperationMethod<
   CreateProjectsLocationsWasmPluginsVersionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<CreateProjectsLocationsWasmPluginsVersionsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(2400, __c75, 0) as any as S.Schema<CreateProjectsLocationsWasmPluginsVersionsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3235,11 +3673,11 @@ export const deleteProjectsLocationsAgentConnectivityTemplates: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2240,
-    __c70,
+    2464,
+    __c77,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsAgentConnectivityTemplatesRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3261,8 +3699,8 @@ export const deleteProjectsLocationsAgentGateways: API.OperationMethod<
   DeleteProjectsLocationsAgentGatewaysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<DeleteProjectsLocationsAgentGatewaysRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(2496, __c78, 0) as any as S.Schema<DeleteProjectsLocationsAgentGatewaysRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3284,8 +3722,8 @@ export const deleteProjectsLocationsAuthzExtensions: API.OperationMethod<
   DeleteProjectsLocationsAuthzExtensionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<DeleteProjectsLocationsAuthzExtensionsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(2528, __c79, 0) as any as S.Schema<DeleteProjectsLocationsAuthzExtensionsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3307,8 +3745,8 @@ export const deleteProjectsLocationsCdnEdgeExtensions: API.OperationMethod<
   DeleteProjectsLocationsCdnEdgeExtensionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<DeleteProjectsLocationsCdnEdgeExtensionsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(2560, __c80, 0) as any as S.Schema<DeleteProjectsLocationsCdnEdgeExtensionsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3330,8 +3768,8 @@ export const deleteProjectsLocationsEndpointPolicies: API.OperationMethod<
   DeleteProjectsLocationsEndpointPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<DeleteProjectsLocationsEndpointPoliciesRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(2592, __c81, 0) as any as S.Schema<DeleteProjectsLocationsEndpointPoliciesRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3353,8 +3791,8 @@ export const deleteProjectsLocationsExtensionBindings: API.OperationMethod<
   DeleteProjectsLocationsExtensionBindingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<DeleteProjectsLocationsExtensionBindingsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(2624, __c82, 0) as any as S.Schema<DeleteProjectsLocationsExtensionBindingsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3376,8 +3814,8 @@ export const deleteProjectsLocationsGateways: API.OperationMethod<
   DeleteProjectsLocationsGatewaysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<DeleteProjectsLocationsGatewaysRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(2656, __c83, 0) as any as S.Schema<DeleteProjectsLocationsGatewaysRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3399,8 +3837,8 @@ export const deleteProjectsLocationsGrpcRoutes: API.OperationMethod<
   DeleteProjectsLocationsGrpcRoutesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<DeleteProjectsLocationsGrpcRoutesRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(2688, __c84, 0) as any as S.Schema<DeleteProjectsLocationsGrpcRoutesRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3422,8 +3860,8 @@ export const deleteProjectsLocationsHttpRoutes: API.OperationMethod<
   DeleteProjectsLocationsHttpRoutesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<DeleteProjectsLocationsHttpRoutesRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(2720, __c85, 0) as any as S.Schema<DeleteProjectsLocationsHttpRoutesRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3445,8 +3883,8 @@ export const deleteProjectsLocationsLbEdgeExtensions: API.OperationMethod<
   DeleteProjectsLocationsLbEdgeExtensionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<DeleteProjectsLocationsLbEdgeExtensionsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(2752, __c86, 0) as any as S.Schema<DeleteProjectsLocationsLbEdgeExtensionsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3468,8 +3906,8 @@ export const deleteProjectsLocationsLbRouteExtensions: API.OperationMethod<
   DeleteProjectsLocationsLbRouteExtensionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<DeleteProjectsLocationsLbRouteExtensionsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(2784, __c87, 0) as any as S.Schema<DeleteProjectsLocationsLbRouteExtensionsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3491,8 +3929,8 @@ export const deleteProjectsLocationsLbTrafficExtensions: API.OperationMethod<
   DeleteProjectsLocationsLbTrafficExtensionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<DeleteProjectsLocationsLbTrafficExtensionsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(2816, __c88, 0) as any as S.Schema<DeleteProjectsLocationsLbTrafficExtensionsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3514,8 +3952,8 @@ export const deleteProjectsLocationsMeshes: API.OperationMethod<
   DeleteProjectsLocationsMeshesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<DeleteProjectsLocationsMeshesRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(2912, __c91, 0) as any as S.Schema<DeleteProjectsLocationsMeshesRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3538,11 +3976,11 @@ export const deleteProjectsLocationsMulticastConsumerAssociations: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2720,
-    __c85,
+    2944,
+    __c92,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsMulticastConsumerAssociationsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3565,11 +4003,11 @@ export const deleteProjectsLocationsMulticastGroupConsumerActivations: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2752,
-    __c86,
+    2976,
+    __c93,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsMulticastGroupConsumerActivationsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3591,8 +4029,8 @@ export const deleteProjectsLocationsOperations: API.OperationMethod<
   DeleteProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<DeleteProjectsLocationsOperationsRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<Empty>,
+  input: __S(3008, __c94, 0) as any as S.Schema<DeleteProjectsLocationsOperationsRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3614,8 +4052,8 @@ export const deleteProjectsLocationsProducerExtensions: API.OperationMethod<
   DeleteProjectsLocationsProducerExtensionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<DeleteProjectsLocationsProducerExtensionsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(3040, __c95, 0) as any as S.Schema<DeleteProjectsLocationsProducerExtensionsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3637,8 +4075,8 @@ export const deleteProjectsLocationsServiceBindings: API.OperationMethod<
   DeleteProjectsLocationsServiceBindingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<DeleteProjectsLocationsServiceBindingsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(3072, __c96, 0) as any as S.Schema<DeleteProjectsLocationsServiceBindingsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3660,8 +4098,8 @@ export const deleteProjectsLocationsServiceLbPolicies: API.OperationMethod<
   DeleteProjectsLocationsServiceLbPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<DeleteProjectsLocationsServiceLbPoliciesRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(3104, __c97, 0) as any as S.Schema<DeleteProjectsLocationsServiceLbPoliciesRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3683,14 +4121,37 @@ export const deleteProjectsLocationsTcpRoutes: API.OperationMethod<
   DeleteProjectsLocationsTcpRoutesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<DeleteProjectsLocationsTcpRoutesRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(3136, __c98, 0) as any as S.Schema<DeleteProjectsLocationsTcpRoutesRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteProjectsLocationsTcpRoutes",
+}));
+
+export type DeleteProjectsLocationsTelemetryPoliciesError =
+  | NotFound
+  | Forbidden
+  | BadRequest
+  | Conflict
+  | GcpOpError;
+/** Deletes a single TelemetryPolicy. */
+export const deleteProjectsLocationsTelemetryPolicies: API.OperationMethod<
+  DeleteProjectsLocationsTelemetryPoliciesRequest,
+  Operation,
+  DeleteProjectsLocationsTelemetryPoliciesError,
+  GcpOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3168, __c99, 0) as any as S.Schema<DeleteProjectsLocationsTelemetryPoliciesRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
+  errors: [NotFound, Forbidden, BadRequest, Conflict],
+  serviceErrors: GcpServiceErrors,
+  protocol: GcpProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteProjectsLocationsTelemetryPolicies",
 }));
 
 export type DeleteProjectsLocationsTlsRoutesError =
@@ -3706,8 +4167,8 @@ export const deleteProjectsLocationsTlsRoutes: API.OperationMethod<
   DeleteProjectsLocationsTlsRoutesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<DeleteProjectsLocationsTlsRoutesRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(3200, __c100, 0) as any as S.Schema<DeleteProjectsLocationsTlsRoutesRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3729,8 +4190,8 @@ export const deleteProjectsLocationsWasmPlugins: API.OperationMethod<
   DeleteProjectsLocationsWasmPluginsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<DeleteProjectsLocationsWasmPluginsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(3456, __c108, 0) as any as S.Schema<DeleteProjectsLocationsWasmPluginsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3752,8 +4213,8 @@ export const deleteProjectsLocationsWasmPluginsVersions: API.OperationMethod<
   DeleteProjectsLocationsWasmPluginsVersionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<DeleteProjectsLocationsWasmPluginsVersionsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(3488, __c109, 0) as any as S.Schema<DeleteProjectsLocationsWasmPluginsVersionsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3771,11 +4232,11 @@ export const getIamPolicyProjectsLocationsEdgeCacheKeysets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3264,
-    __c102,
+    3520,
+    __c110,
     0,
   ) as any as S.Schema<GetIamPolicyProjectsLocationsEdgeCacheKeysetsRequest>,
-  output: __S(3303, __c103, 7) as any as S.Schema<Policy>,
+  output: __S(3559, __c111, 7) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3793,11 +4254,11 @@ export const getIamPolicyProjectsLocationsEdgeCacheOrigins: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3328,
-    __c104,
+    3584,
+    __c112,
     0,
   ) as any as S.Schema<GetIamPolicyProjectsLocationsEdgeCacheOriginsRequest>,
-  output: __S(3303, __c103, 7) as any as S.Schema<Policy>,
+  output: __S(3559, __c111, 7) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3815,11 +4276,11 @@ export const getIamPolicyProjectsLocationsEdgeCacheServices: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3360,
-    __c105,
+    3616,
+    __c113,
     0,
   ) as any as S.Schema<GetIamPolicyProjectsLocationsEdgeCacheServicesRequest>,
-  output: __S(3303, __c103, 7) as any as S.Schema<Policy>,
+  output: __S(3559, __c111, 7) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3836,8 +4297,8 @@ export const getProjectsLocations: API.OperationMethod<
   GetProjectsLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<GetProjectsLocationsRequest>,
-  output: __S(3424, __c107, 0) as any as S.Schema<Location>,
+  input: __S(3648, __c114, 0) as any as S.Schema<GetProjectsLocationsRequest>,
+  output: __S(3680, __c115, 0) as any as S.Schema<Location>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3855,11 +4316,11 @@ export const getProjectsLocationsAgentConnectivityTemplates: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3456,
-    __c108,
+    3712,
+    __c116,
     0,
   ) as any as S.Schema<GetProjectsLocationsAgentConnectivityTemplatesRequest>,
-  output: __S(3075, __c96, 3) as any as S.Schema<AgentConnectivityTemplate>,
+  output: __S(3267, __c102, 3) as any as S.Schema<AgentConnectivityTemplate>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3876,8 +4337,8 @@ export const getProjectsLocationsAgentGateways: API.OperationMethod<
   GetProjectsLocationsAgentGatewaysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<GetProjectsLocationsAgentGatewaysRequest>,
-  output: __S(3686, __c115, 6) as any as S.Schema<AgentGateway>,
+  input: __S(3744, __c117, 0) as any as S.Schema<GetProjectsLocationsAgentGatewaysRequest>,
+  output: __S(3878, __c121, 6) as any as S.Schema<AgentGateway>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3894,8 +4355,8 @@ export const getProjectsLocationsAuthzExtensions: API.OperationMethod<
   GetProjectsLocationsAuthzExtensionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<GetProjectsLocationsAuthzExtensionsRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<AuthzExtension>,
+  input: __S(3776, __c118, 0) as any as S.Schema<GetProjectsLocationsAuthzExtensionsRequest>,
+  output: __S(4288, __c134, 0) as any as S.Schema<AuthzExtension>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3912,8 +4373,8 @@ export const getProjectsLocationsCdnEdgeExtensions: API.OperationMethod<
   GetProjectsLocationsCdnEdgeExtensionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<GetProjectsLocationsCdnEdgeExtensionsRequest>,
-  output: __S(4545, __c142, 1) as any as S.Schema<CdnEdgeExtension>,
+  input: __S(3808, __c119, 0) as any as S.Schema<GetProjectsLocationsCdnEdgeExtensionsRequest>,
+  output: __S(4768, __c149, 0) as any as S.Schema<CdnEdgeExtension>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3930,8 +4391,8 @@ export const getProjectsLocationsEndpointPolicies: API.OperationMethod<
   GetProjectsLocationsEndpointPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<GetProjectsLocationsEndpointPoliciesRequest>,
-  output: __S(4933, __c154, 5) as any as S.Schema<EndpointPolicy>,
+  input: __S(3904, __c122, 0) as any as S.Schema<GetProjectsLocationsEndpointPoliciesRequest>,
+  output: __S(5157, __c161, 5) as any as S.Schema<EndpointPolicy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3948,7 +4409,7 @@ export const getProjectsLocationsExtensionBindings: API.OperationMethod<
   GetProjectsLocationsExtensionBindingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<GetProjectsLocationsExtensionBindingsRequest>,
+  input: __S(3936, __c123, 0) as any as S.Schema<GetProjectsLocationsExtensionBindingsRequest>,
   output: __S(43, __c1, 11) as any as S.Schema<ExtensionBinding>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -3966,7 +4427,7 @@ export const getProjectsLocationsGateways: API.OperationMethod<
   GetProjectsLocationsGatewaysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<GetProjectsLocationsGatewaysRequest>,
+  input: __S(3968, __c124, 0) as any as S.Schema<GetProjectsLocationsGatewaysRequest>,
   output: __S(417, __c13, 1) as any as S.Schema<Gateway>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -3984,8 +4445,8 @@ export const getProjectsLocationsGatewaysRouteViews: API.OperationMethod<
   GetProjectsLocationsGatewaysRouteViewsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<GetProjectsLocationsGatewaysRouteViewsRequest>,
-  output: __S(3776, __c118, 0) as any as S.Schema<GatewayRouteView>,
+  input: __S(4000, __c125, 0) as any as S.Schema<GetProjectsLocationsGatewaysRouteViewsRequest>,
+  output: __S(4032, __c126, 0) as any as S.Schema<GatewayRouteView>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4002,8 +4463,8 @@ export const getProjectsLocationsGrpcRoutes: API.OperationMethod<
   GetProjectsLocationsGrpcRoutesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<GetProjectsLocationsGrpcRoutesRequest>,
-  output: __S(873, __c27, 9) as any as S.Schema<GrpcRoute>,
+  input: __S(4064, __c127, 0) as any as S.Schema<GetProjectsLocationsGrpcRoutesRequest>,
+  output: __S(876, __c27, 12) as any as S.Schema<GrpcRoute>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4020,8 +4481,8 @@ export const getProjectsLocationsHttpRoutes: API.OperationMethod<
   GetProjectsLocationsHttpRoutesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<GetProjectsLocationsHttpRoutesRequest>,
-  output: __S(1331, __c41, 19) as any as S.Schema<HttpRoute>,
+  input: __S(4096, __c128, 0) as any as S.Schema<GetProjectsLocationsHttpRoutesRequest>,
+  output: __S(1270, __c39, 22) as any as S.Schema<HttpRoute>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4038,8 +4499,8 @@ export const getProjectsLocationsLbEdgeExtensions: API.OperationMethod<
   GetProjectsLocationsLbEdgeExtensionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<GetProjectsLocationsLbEdgeExtensionsRequest>,
-  output: __S(1408, __c44, 0) as any as S.Schema<LbEdgeExtension>,
+  input: __S(4128, __c129, 0) as any as S.Schema<GetProjectsLocationsLbEdgeExtensionsRequest>,
+  output: __S(1568, __c49, 0) as any as S.Schema<LbEdgeExtension>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4056,8 +4517,8 @@ export const getProjectsLocationsLbRouteExtensions: API.OperationMethod<
   GetProjectsLocationsLbRouteExtensionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<GetProjectsLocationsLbRouteExtensionsRequest>,
-  output: __S(1472, __c46, 0) as any as S.Schema<LbRouteExtension>,
+  input: __S(4160, __c130, 0) as any as S.Schema<GetProjectsLocationsLbRouteExtensionsRequest>,
+  output: __S(1632, __c51, 0) as any as S.Schema<LbRouteExtension>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4074,8 +4535,8 @@ export const getProjectsLocationsLbTrafficExtensions: API.OperationMethod<
   GetProjectsLocationsLbTrafficExtensionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<GetProjectsLocationsLbTrafficExtensionsRequest>,
-  output: __S(1536, __c48, 0) as any as S.Schema<LbTrafficExtension>,
+  input: __S(4192, __c131, 0) as any as S.Schema<GetProjectsLocationsLbTrafficExtensionsRequest>,
+  output: __S(1696, __c53, 0) as any as S.Schema<LbTrafficExtension>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4092,8 +4553,8 @@ export const getProjectsLocationsMeshes: API.OperationMethod<
   GetProjectsLocationsMeshesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<GetProjectsLocationsMeshesRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<Mesh>,
+  input: __S(4224, __c132, 0) as any as S.Schema<GetProjectsLocationsMeshesRequest>,
+  output: __S(1760, __c55, 0) as any as S.Schema<Mesh>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4110,8 +4571,8 @@ export const getProjectsLocationsMeshesRouteViews: API.OperationMethod<
   GetProjectsLocationsMeshesRouteViewsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<GetProjectsLocationsMeshesRouteViewsRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<MeshRouteView>,
+  input: __S(4320, __c135, 0) as any as S.Schema<GetProjectsLocationsMeshesRouteViewsRequest>,
+  output: __S(4352, __c136, 0) as any as S.Schema<MeshRouteView>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4132,11 +4593,11 @@ export const getProjectsLocationsMulticastConsumerAssociations: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4064,
-    __c127,
+    4384,
+    __c137,
     0,
   ) as any as S.Schema<GetProjectsLocationsMulticastConsumerAssociationsRequest>,
-  output: __S(1696, __c53, 0) as any as S.Schema<MulticastConsumerAssociation>,
+  output: __S(1856, __c58, 0) as any as S.Schema<MulticastConsumerAssociation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4157,11 +4618,11 @@ export const getProjectsLocationsMulticastGroupConsumerActivations: API.Operatio
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4160,
-    __c130,
+    4416,
+    __c138,
     0,
   ) as any as S.Schema<GetProjectsLocationsMulticastGroupConsumerActivationsRequest>,
-  output: __S(1761, __c55, 1) as any as S.Schema<MulticastGroupConsumerActivation>,
+  output: __S(1921, __c60, 1) as any as S.Schema<MulticastGroupConsumerActivation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4178,8 +4639,8 @@ export const getProjectsLocationsOperations: API.OperationMethod<
   GetProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<GetProjectsLocationsOperationsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(4448, __c139, 0) as any as S.Schema<GetProjectsLocationsOperationsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4196,8 +4657,8 @@ export const getProjectsLocationsProducerExtensions: API.OperationMethod<
   GetProjectsLocationsProducerExtensionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c132, 0) as any as S.Schema<GetProjectsLocationsProducerExtensionsRequest>,
-  output: __S(1826, __c57, 2) as any as S.Schema<ProducerExtension>,
+  input: __S(4480, __c140, 0) as any as S.Schema<GetProjectsLocationsProducerExtensionsRequest>,
+  output: __S(1986, __c62, 2) as any as S.Schema<ProducerExtension>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4214,8 +4675,8 @@ export const getProjectsLocationsServiceBindings: API.OperationMethod<
   GetProjectsLocationsServiceBindingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<GetProjectsLocationsServiceBindingsRequest>,
-  output: __S(1888, __c59, 0) as any as S.Schema<ServiceBinding>,
+  input: __S(4512, __c141, 0) as any as S.Schema<GetProjectsLocationsServiceBindingsRequest>,
+  output: __S(2048, __c64, 0) as any as S.Schema<ServiceBinding>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4232,8 +4693,8 @@ export const getProjectsLocationsServiceLbPolicies: API.OperationMethod<
   GetProjectsLocationsServiceLbPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<GetProjectsLocationsServiceLbPoliciesRequest>,
-  output: __S(1955, __c61, 3) as any as S.Schema<ServiceLbPolicy>,
+  input: __S(4544, __c142, 0) as any as S.Schema<GetProjectsLocationsServiceLbPoliciesRequest>,
+  output: __S(2115, __c66, 3) as any as S.Schema<ServiceLbPolicy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4250,14 +4711,32 @@ export const getProjectsLocationsTcpRoutes: API.OperationMethod<
   GetProjectsLocationsTcpRoutesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<GetProjectsLocationsTcpRoutesRequest>,
-  output: __S(2021, __c63, 5) as any as S.Schema<TcpRoute>,
+  input: __S(4576, __c143, 0) as any as S.Schema<GetProjectsLocationsTcpRoutesRequest>,
+  output: __S(2181, __c68, 5) as any as S.Schema<TcpRoute>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetProjectsLocationsTcpRoutes",
+}));
+
+export type GetProjectsLocationsTelemetryPoliciesError = NotFound | Forbidden | GcpOpError;
+/** Gets details of a single TelemetryPolicy. */
+export const getProjectsLocationsTelemetryPolicies: API.OperationMethod<
+  GetProjectsLocationsTelemetryPoliciesRequest,
+  TelemetryPolicy,
+  GetProjectsLocationsTelemetryPoliciesError,
+  GcpOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4608, __c144, 0) as any as S.Schema<GetProjectsLocationsTelemetryPoliciesRequest>,
+  output: __S(2244, __c70, 4) as any as S.Schema<TelemetryPolicy>,
+  errors: [NotFound, Forbidden],
+  serviceErrors: GcpServiceErrors,
+  protocol: GcpProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetProjectsLocationsTelemetryPolicies",
 }));
 
 export type GetProjectsLocationsTlsRoutesError = NotFound | Forbidden | GcpOpError;
@@ -4268,8 +4747,8 @@ export const getProjectsLocationsTlsRoutes: API.OperationMethod<
   GetProjectsLocationsTlsRoutesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<GetProjectsLocationsTlsRoutesRequest>,
-  output: __S(2085, __c65, 5) as any as S.Schema<TlsRoute>,
+  input: __S(4640, __c145, 0) as any as S.Schema<GetProjectsLocationsTlsRoutesRequest>,
+  output: __S(2309, __c72, 5) as any as S.Schema<TlsRoute>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4286,8 +4765,8 @@ export const getProjectsLocationsWasmPlugins: API.OperationMethod<
   GetProjectsLocationsWasmPluginsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<GetProjectsLocationsWasmPluginsRequest>,
-  output: __S(2149, __c67, 5) as any as S.Schema<WasmPlugin>,
+  input: __S(4800, __c150, 0) as any as S.Schema<GetProjectsLocationsWasmPluginsRequest>,
+  output: __S(2373, __c74, 5) as any as S.Schema<WasmPlugin>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4304,8 +4783,8 @@ export const getProjectsLocationsWasmPluginsVersions: API.OperationMethod<
   GetProjectsLocationsWasmPluginsVersionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<GetProjectsLocationsWasmPluginsVersionsRequest>,
-  output: __S(2208, __c69, 0) as any as S.Schema<WasmPluginVersion>,
+  input: __S(4832, __c151, 0) as any as S.Schema<GetProjectsLocationsWasmPluginsVersionsRequest>,
+  output: __S(2432, __c76, 0) as any as S.Schema<WasmPluginVersion>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4323,8 +4802,8 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   GcpOpContext,
   ListLocationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<ListProjectsLocationsRequest>,
-  output: __S(4450, __c139, 2) as any as S.Schema<ListLocationsResponse>,
+  input: __S(4864, __c152, 0) as any as S.Schema<ListProjectsLocationsRequest>,
+  output: __S(4866, __c152, 2) as any as S.Schema<ListLocationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4347,11 +4826,11 @@ export const listProjectsLocationsAgentConnectivityTemplates: API.PaginatedOpera
   ListAgentConnectivityTemplatesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    4576,
-    __c143,
+    4896,
+    __c153,
     0,
   ) as any as S.Schema<ListProjectsLocationsAgentConnectivityTemplatesRequest>,
-  output: __S(4578, __c143, 2) as any as S.Schema<ListAgentConnectivityTemplatesResponse>,
+  output: __S(4898, __c153, 2) as any as S.Schema<ListAgentConnectivityTemplatesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4370,8 +4849,8 @@ export const listProjectsLocationsAgentGateways: API.PaginatedOperationMethod<
   GcpOpContext,
   ListAgentGatewaysResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4608, __c144, 0) as any as S.Schema<ListProjectsLocationsAgentGatewaysRequest>,
-  output: __S(4610, __c144, 2) as any as S.Schema<ListAgentGatewaysResponse>,
+  input: __S(4928, __c154, 0) as any as S.Schema<ListProjectsLocationsAgentGatewaysRequest>,
+  output: __S(4930, __c154, 2) as any as S.Schema<ListAgentGatewaysResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4390,8 +4869,8 @@ export const listProjectsLocationsAuthzExtensions: API.PaginatedOperationMethod<
   GcpOpContext,
   ListAuthzExtensionsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<ListProjectsLocationsAuthzExtensionsRequest>,
-  output: __S(4642, __c145, 2) as any as S.Schema<ListAuthzExtensionsResponse>,
+  input: __S(4960, __c155, 0) as any as S.Schema<ListProjectsLocationsAuthzExtensionsRequest>,
+  output: __S(4962, __c155, 2) as any as S.Schema<ListAuthzExtensionsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4410,8 +4889,8 @@ export const listProjectsLocationsCdnEdgeExtensions: API.PaginatedOperationMetho
   GcpOpContext,
   ListCdnEdgeExtensionsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4672, __c146, 0) as any as S.Schema<ListProjectsLocationsCdnEdgeExtensionsRequest>,
-  output: __S(4674, __c146, 2) as any as S.Schema<ListCdnEdgeExtensionsResponse>,
+  input: __S(4992, __c156, 0) as any as S.Schema<ListProjectsLocationsCdnEdgeExtensionsRequest>,
+  output: __S(4994, __c156, 2) as any as S.Schema<ListCdnEdgeExtensionsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4430,8 +4909,8 @@ export const listProjectsLocationsEndpointPolicies: API.PaginatedOperationMethod
   GcpOpContext,
   ListEndpointPoliciesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<ListProjectsLocationsEndpointPoliciesRequest>,
-  output: __S(4706, __c147, 2) as any as S.Schema<ListEndpointPoliciesResponse>,
+  input: __S(5024, __c157, 0) as any as S.Schema<ListProjectsLocationsEndpointPoliciesRequest>,
+  output: __S(5026, __c157, 2) as any as S.Schema<ListEndpointPoliciesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4450,8 +4929,8 @@ export const listProjectsLocationsExtensionBindings: API.PaginatedOperationMetho
   GcpOpContext,
   ListExtensionBindingsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4736, __c148, 0) as any as S.Schema<ListProjectsLocationsExtensionBindingsRequest>,
-  output: __S(4738, __c148, 2) as any as S.Schema<ListExtensionBindingsResponse>,
+  input: __S(5056, __c158, 0) as any as S.Schema<ListProjectsLocationsExtensionBindingsRequest>,
+  output: __S(5058, __c158, 2) as any as S.Schema<ListExtensionBindingsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4470,8 +4949,8 @@ export const listProjectsLocationsGateways: API.PaginatedOperationMethod<
   GcpOpContext,
   ListGatewaysResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4768, __c149, 0) as any as S.Schema<ListProjectsLocationsGatewaysRequest>,
-  output: __S(4770, __c149, 2) as any as S.Schema<ListGatewaysResponse>,
+  input: __S(5088, __c159, 0) as any as S.Schema<ListProjectsLocationsGatewaysRequest>,
+  output: __S(5090, __c159, 2) as any as S.Schema<ListGatewaysResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4490,8 +4969,8 @@ export const listProjectsLocationsGatewaysRouteViews: API.PaginatedOperationMeth
   GcpOpContext,
   ListGatewayRouteViewsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<ListProjectsLocationsGatewaysRouteViewsRequest>,
-  output: __S(4802, __c150, 2) as any as S.Schema<ListGatewayRouteViewsResponse>,
+  input: __S(5184, __c162, 0) as any as S.Schema<ListProjectsLocationsGatewaysRouteViewsRequest>,
+  output: __S(5186, __c162, 2) as any as S.Schema<ListGatewayRouteViewsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4510,8 +4989,8 @@ export const listProjectsLocationsGrpcRoutes: API.PaginatedOperationMethod<
   GcpOpContext,
   ListGrpcRoutesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<ListProjectsLocationsGrpcRoutesRequest>,
-  output: __S(4834, __c151, 2) as any as S.Schema<ListGrpcRoutesResponse>,
+  input: __S(5216, __c163, 0) as any as S.Schema<ListProjectsLocationsGrpcRoutesRequest>,
+  output: __S(5218, __c163, 2) as any as S.Schema<ListGrpcRoutesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4530,8 +5009,8 @@ export const listProjectsLocationsHttpRoutes: API.PaginatedOperationMethod<
   GcpOpContext,
   ListHttpRoutesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<ListProjectsLocationsHttpRoutesRequest>,
-  output: __S(4866, __c152, 2) as any as S.Schema<ListHttpRoutesResponse>,
+  input: __S(5248, __c164, 0) as any as S.Schema<ListProjectsLocationsHttpRoutesRequest>,
+  output: __S(5250, __c164, 2) as any as S.Schema<ListHttpRoutesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4550,8 +5029,8 @@ export const listProjectsLocationsLbEdgeExtensions: API.PaginatedOperationMethod
   GcpOpContext,
   ListLbEdgeExtensionsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4960, __c155, 0) as any as S.Schema<ListProjectsLocationsLbEdgeExtensionsRequest>,
-  output: __S(4962, __c155, 2) as any as S.Schema<ListLbEdgeExtensionsResponse>,
+  input: __S(5280, __c165, 0) as any as S.Schema<ListProjectsLocationsLbEdgeExtensionsRequest>,
+  output: __S(5282, __c165, 2) as any as S.Schema<ListLbEdgeExtensionsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4570,8 +5049,8 @@ export const listProjectsLocationsLbRouteExtensions: API.PaginatedOperationMetho
   GcpOpContext,
   ListLbRouteExtensionsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(4992, __c156, 0) as any as S.Schema<ListProjectsLocationsLbRouteExtensionsRequest>,
-  output: __S(4994, __c156, 2) as any as S.Schema<ListLbRouteExtensionsResponse>,
+  input: __S(5312, __c166, 0) as any as S.Schema<ListProjectsLocationsLbRouteExtensionsRequest>,
+  output: __S(5314, __c166, 2) as any as S.Schema<ListLbRouteExtensionsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4590,8 +5069,8 @@ export const listProjectsLocationsLbTrafficExtensions: API.PaginatedOperationMet
   GcpOpContext,
   ListLbTrafficExtensionsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5024, __c157, 0) as any as S.Schema<ListProjectsLocationsLbTrafficExtensionsRequest>,
-  output: __S(5026, __c157, 2) as any as S.Schema<ListLbTrafficExtensionsResponse>,
+  input: __S(5344, __c167, 0) as any as S.Schema<ListProjectsLocationsLbTrafficExtensionsRequest>,
+  output: __S(5346, __c167, 2) as any as S.Schema<ListLbTrafficExtensionsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4610,8 +5089,8 @@ export const listProjectsLocationsMeshes: API.PaginatedOperationMethod<
   GcpOpContext,
   ListMeshesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5056, __c158, 0) as any as S.Schema<ListProjectsLocationsMeshesRequest>,
-  output: __S(5058, __c158, 2) as any as S.Schema<ListMeshesResponse>,
+  input: __S(5376, __c168, 0) as any as S.Schema<ListProjectsLocationsMeshesRequest>,
+  output: __S(5378, __c168, 2) as any as S.Schema<ListMeshesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4630,8 +5109,8 @@ export const listProjectsLocationsMeshesRouteViews: API.PaginatedOperationMethod
   GcpOpContext,
   ListMeshRouteViewsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5088, __c159, 0) as any as S.Schema<ListProjectsLocationsMeshesRouteViewsRequest>,
-  output: __S(5090, __c159, 2) as any as S.Schema<ListMeshRouteViewsResponse>,
+  input: __S(5408, __c169, 0) as any as S.Schema<ListProjectsLocationsMeshesRouteViewsRequest>,
+  output: __S(5410, __c169, 2) as any as S.Schema<ListMeshRouteViewsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4654,11 +5133,11 @@ export const listProjectsLocationsMulticastConsumerAssociations: API.PaginatedOp
   ListMulticastConsumerAssociationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    5120,
-    __c160,
+    5440,
+    __c170,
     0,
   ) as any as S.Schema<ListProjectsLocationsMulticastConsumerAssociationsRequest>,
-  output: __S(5122, __c160, 2) as any as S.Schema<ListMulticastConsumerAssociationsResponse>,
+  output: __S(5442, __c170, 2) as any as S.Schema<ListMulticastConsumerAssociationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4681,11 +5160,11 @@ export const listProjectsLocationsMulticastGroupConsumerActivations: API.Paginat
   ListMulticastGroupConsumerActivationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    5152,
-    __c161,
+    5472,
+    __c171,
     0,
   ) as any as S.Schema<ListProjectsLocationsMulticastGroupConsumerActivationsRequest>,
-  output: __S(5154, __c161, 2) as any as S.Schema<ListMulticastGroupConsumerActivationsResponse>,
+  output: __S(5474, __c171, 2) as any as S.Schema<ListMulticastGroupConsumerActivationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4704,8 +5183,8 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   GcpOpContext,
   ListOperationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5184, __c162, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
-  output: __S(5186, __c162, 2) as any as S.Schema<ListOperationsResponse>,
+  input: __S(64, __c2, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
+  output: __S(66, __c2, 2) as any as S.Schema<ListOperationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4724,8 +5203,8 @@ export const listProjectsLocationsProducerExtensions: API.PaginatedOperationMeth
   GcpOpContext,
   ListProducerExtensionsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5216, __c163, 0) as any as S.Schema<ListProjectsLocationsProducerExtensionsRequest>,
-  output: __S(5218, __c163, 2) as any as S.Schema<ListProducerExtensionsResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<ListProjectsLocationsProducerExtensionsRequest>,
+  output: __S(98, __c3, 2) as any as S.Schema<ListProducerExtensionsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4744,8 +5223,8 @@ export const listProjectsLocationsServiceBindings: API.PaginatedOperationMethod<
   GcpOpContext,
   ListServiceBindingsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5248, __c164, 0) as any as S.Schema<ListProjectsLocationsServiceBindingsRequest>,
-  output: __S(5250, __c164, 2) as any as S.Schema<ListServiceBindingsResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<ListProjectsLocationsServiceBindingsRequest>,
+  output: __S(130, __c4, 2) as any as S.Schema<ListServiceBindingsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4764,8 +5243,8 @@ export const listProjectsLocationsServiceLbPolicies: API.PaginatedOperationMetho
   GcpOpContext,
   ListServiceLbPoliciesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<ListProjectsLocationsServiceLbPoliciesRequest>,
-  output: __S(66, __c2, 2) as any as S.Schema<ListServiceLbPoliciesResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<ListProjectsLocationsServiceLbPoliciesRequest>,
+  output: __S(162, __c5, 2) as any as S.Schema<ListServiceLbPoliciesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4784,14 +5263,34 @@ export const listProjectsLocationsTcpRoutes: API.PaginatedOperationMethod<
   GcpOpContext,
   ListTcpRoutesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<ListProjectsLocationsTcpRoutesRequest>,
-  output: __S(98, __c3, 2) as any as S.Schema<ListTcpRoutesResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<ListProjectsLocationsTcpRoutesRequest>,
+  output: __S(194, __c6, 2) as any as S.Schema<ListTcpRoutesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsTcpRoutes",
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
+
+export type ListProjectsLocationsTelemetryPoliciesError = NotFound | Forbidden | GcpOpError;
+/** Lists TelemetryPolicies in a given project and location. */
+export const listProjectsLocationsTelemetryPolicies: API.PaginatedOperationMethod<
+  ListProjectsLocationsTelemetryPoliciesRequest,
+  ListTelemetryPoliciesResponse,
+  ListProjectsLocationsTelemetryPoliciesError,
+  GcpOpContext,
+  ListTelemetryPoliciesResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(224, __c7, 0) as any as S.Schema<ListProjectsLocationsTelemetryPoliciesRequest>,
+  output: __S(226, __c7, 2) as any as S.Schema<ListTelemetryPoliciesResponse>,
+  errors: [NotFound, Forbidden],
+  serviceErrors: GcpServiceErrors,
+  protocol: GcpProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListProjectsLocationsTelemetryPolicies",
   pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
 })) as any;
 
@@ -4804,8 +5303,8 @@ export const listProjectsLocationsTlsRoutes: API.PaginatedOperationMethod<
   GcpOpContext,
   ListTlsRoutesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<ListProjectsLocationsTlsRoutesRequest>,
-  output: __S(130, __c4, 2) as any as S.Schema<ListTlsRoutesResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<ListProjectsLocationsTlsRoutesRequest>,
+  output: __S(258, __c8, 2) as any as S.Schema<ListTlsRoutesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4824,8 +5323,8 @@ export const listProjectsLocationsWasmPlugins: API.PaginatedOperationMethod<
   GcpOpContext,
   ListWasmPluginsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<ListProjectsLocationsWasmPluginsRequest>,
-  output: __S(162, __c5, 2) as any as S.Schema<ListWasmPluginsResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<ListProjectsLocationsWasmPluginsRequest>,
+  output: __S(290, __c9, 2) as any as S.Schema<ListWasmPluginsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4844,8 +5343,8 @@ export const listProjectsLocationsWasmPluginsVersions: API.PaginatedOperationMet
   GcpOpContext,
   ListWasmPluginVersionsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<ListProjectsLocationsWasmPluginsVersionsRequest>,
-  output: __S(194, __c6, 2) as any as S.Schema<ListWasmPluginVersionsResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<ListProjectsLocationsWasmPluginsVersionsRequest>,
+  output: __S(322, __c10, 2) as any as S.Schema<ListWasmPluginVersionsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4869,11 +5368,11 @@ export const patchProjectsLocationsAgentConnectivityTemplates: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    224,
-    __c7,
+    352,
+    __c11,
     0,
   ) as any as S.Schema<PatchProjectsLocationsAgentConnectivityTemplatesRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4895,8 +5394,8 @@ export const patchProjectsLocationsAgentGateways: API.OperationMethod<
   PatchProjectsLocationsAgentGatewaysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<PatchProjectsLocationsAgentGatewaysRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(448, __c14, 0) as any as S.Schema<PatchProjectsLocationsAgentGatewaysRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4918,8 +5417,8 @@ export const patchProjectsLocationsAuthzExtensions: API.OperationMethod<
   PatchProjectsLocationsAuthzExtensionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<PatchProjectsLocationsAuthzExtensionsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(480, __c15, 0) as any as S.Schema<PatchProjectsLocationsAuthzExtensionsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4941,8 +5440,8 @@ export const patchProjectsLocationsCdnEdgeExtensions: API.OperationMethod<
   PatchProjectsLocationsCdnEdgeExtensionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<PatchProjectsLocationsCdnEdgeExtensionsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(512, __c16, 0) as any as S.Schema<PatchProjectsLocationsCdnEdgeExtensionsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4964,8 +5463,8 @@ export const patchProjectsLocationsEndpointPolicies: API.OperationMethod<
   PatchProjectsLocationsEndpointPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<PatchProjectsLocationsEndpointPoliciesRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(544, __c17, 0) as any as S.Schema<PatchProjectsLocationsEndpointPoliciesRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4987,8 +5486,8 @@ export const patchProjectsLocationsExtensionBindings: API.OperationMethod<
   PatchProjectsLocationsExtensionBindingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<PatchProjectsLocationsExtensionBindingsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(576, __c18, 0) as any as S.Schema<PatchProjectsLocationsExtensionBindingsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5010,8 +5509,8 @@ export const patchProjectsLocationsGateways: API.OperationMethod<
   PatchProjectsLocationsGatewaysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<PatchProjectsLocationsGatewaysRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(608, __c19, 0) as any as S.Schema<PatchProjectsLocationsGatewaysRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5033,8 +5532,8 @@ export const patchProjectsLocationsGrpcRoutes: API.OperationMethod<
   PatchProjectsLocationsGrpcRoutesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<PatchProjectsLocationsGrpcRoutesRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(640, __c20, 0) as any as S.Schema<PatchProjectsLocationsGrpcRoutesRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5056,8 +5555,8 @@ export const patchProjectsLocationsHttpRoutes: API.OperationMethod<
   PatchProjectsLocationsHttpRoutesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<PatchProjectsLocationsHttpRoutesRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(672, __c21, 0) as any as S.Schema<PatchProjectsLocationsHttpRoutesRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5079,8 +5578,8 @@ export const patchProjectsLocationsLbEdgeExtensions: API.OperationMethod<
   PatchProjectsLocationsLbEdgeExtensionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<PatchProjectsLocationsLbEdgeExtensionsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(704, __c22, 0) as any as S.Schema<PatchProjectsLocationsLbEdgeExtensionsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5102,8 +5601,8 @@ export const patchProjectsLocationsLbRouteExtensions: API.OperationMethod<
   PatchProjectsLocationsLbRouteExtensionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<PatchProjectsLocationsLbRouteExtensionsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(736, __c23, 0) as any as S.Schema<PatchProjectsLocationsLbRouteExtensionsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5125,8 +5624,8 @@ export const patchProjectsLocationsLbTrafficExtensions: API.OperationMethod<
   PatchProjectsLocationsLbTrafficExtensionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<PatchProjectsLocationsLbTrafficExtensionsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(896, __c28, 0) as any as S.Schema<PatchProjectsLocationsLbTrafficExtensionsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5148,8 +5647,8 @@ export const patchProjectsLocationsMeshes: API.OperationMethod<
   PatchProjectsLocationsMeshesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<PatchProjectsLocationsMeshesRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(928, __c29, 0) as any as S.Schema<PatchProjectsLocationsMeshesRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5172,11 +5671,11 @@ export const patchProjectsLocationsMulticastConsumerAssociations: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    704,
-    __c22,
+    960,
+    __c30,
     0,
   ) as any as S.Schema<PatchProjectsLocationsMulticastConsumerAssociationsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5199,11 +5698,11 @@ export const patchProjectsLocationsMulticastGroupConsumerActivations: API.Operat
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    736,
-    __c23,
+    992,
+    __c31,
     0,
   ) as any as S.Schema<PatchProjectsLocationsMulticastGroupConsumerActivationsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5225,8 +5724,8 @@ export const patchProjectsLocationsServiceBindings: API.OperationMethod<
   PatchProjectsLocationsServiceBindingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<PatchProjectsLocationsServiceBindingsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(1024, __c32, 0) as any as S.Schema<PatchProjectsLocationsServiceBindingsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5248,8 +5747,8 @@ export const patchProjectsLocationsServiceLbPolicies: API.OperationMethod<
   PatchProjectsLocationsServiceLbPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<PatchProjectsLocationsServiceLbPoliciesRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(1056, __c33, 0) as any as S.Schema<PatchProjectsLocationsServiceLbPoliciesRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5271,14 +5770,37 @@ export const patchProjectsLocationsTcpRoutes: API.OperationMethod<
   PatchProjectsLocationsTcpRoutesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<PatchProjectsLocationsTcpRoutesRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(1088, __c34, 0) as any as S.Schema<PatchProjectsLocationsTcpRoutesRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PatchProjectsLocationsTcpRoutes",
+}));
+
+export type PatchProjectsLocationsTelemetryPoliciesError =
+  | NotFound
+  | Forbidden
+  | BadRequest
+  | Conflict
+  | GcpOpError;
+/** Updates the parameters of a single TelemetryPolicy. */
+export const patchProjectsLocationsTelemetryPolicies: API.OperationMethod<
+  PatchProjectsLocationsTelemetryPoliciesRequest,
+  Operation,
+  PatchProjectsLocationsTelemetryPoliciesError,
+  GcpOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1120, __c35, 0) as any as S.Schema<PatchProjectsLocationsTelemetryPoliciesRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
+  errors: [NotFound, Forbidden, BadRequest, Conflict],
+  serviceErrors: GcpServiceErrors,
+  protocol: GcpProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PatchProjectsLocationsTelemetryPolicies",
 }));
 
 export type PatchProjectsLocationsTlsRoutesError =
@@ -5294,8 +5816,8 @@ export const patchProjectsLocationsTlsRoutes: API.OperationMethod<
   PatchProjectsLocationsTlsRoutesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<PatchProjectsLocationsTlsRoutesRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(1152, __c36, 0) as any as S.Schema<PatchProjectsLocationsTlsRoutesRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5317,8 +5839,8 @@ export const patchProjectsLocationsWasmPlugins: API.OperationMethod<
   PatchProjectsLocationsWasmPluginsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<PatchProjectsLocationsWasmPluginsRequest>,
-  output: __S(3138, __c98, 2) as any as S.Schema<Operation>,
+  input: __S(1184, __c37, 0) as any as S.Schema<PatchProjectsLocationsWasmPluginsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5341,11 +5863,11 @@ export const setIamPolicyProjectsLocationsEdgeCacheKeysets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1056,
-    __c33,
+    1280,
+    __c40,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsEdgeCacheKeysetsRequest>,
-  output: __S(3303, __c103, 7) as any as S.Schema<Policy>,
+  output: __S(3559, __c111, 7) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5368,11 +5890,11 @@ export const setIamPolicyProjectsLocationsEdgeCacheOrigins: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1120,
-    __c35,
+    1344,
+    __c42,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsEdgeCacheOriginsRequest>,
-  output: __S(3303, __c103, 7) as any as S.Schema<Policy>,
+  output: __S(3559, __c111, 7) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5395,11 +5917,11 @@ export const setIamPolicyProjectsLocationsEdgeCacheServices: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1152,
-    __c36,
+    1376,
+    __c43,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsEdgeCacheServicesRequest>,
-  output: __S(3303, __c103, 7) as any as S.Schema<Policy>,
+  output: __S(3559, __c111, 7) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5422,11 +5944,11 @@ export const testIamPermissionsProjectsLocationsEdgeCacheKeysets: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1184,
-    __c37,
+    1408,
+    __c44,
     0,
   ) as any as S.Schema<TestIamPermissionsProjectsLocationsEdgeCacheKeysetsRequest>,
-  output: __S(1216, __c38, 0) as any as S.Schema<TestIamPermissionsResponse>,
+  output: __S(1440, __c45, 0) as any as S.Schema<TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5449,11 +5971,11 @@ export const testIamPermissionsProjectsLocationsEdgeCacheOrigins: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1248,
-    __c39,
+    1472,
+    __c46,
     0,
   ) as any as S.Schema<TestIamPermissionsProjectsLocationsEdgeCacheOriginsRequest>,
-  output: __S(1216, __c38, 0) as any as S.Schema<TestIamPermissionsResponse>,
+  output: __S(1440, __c45, 0) as any as S.Schema<TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5476,11 +5998,11 @@ export const testIamPermissionsProjectsLocationsEdgeCacheServices: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1344,
-    __c42,
+    1504,
+    __c47,
     0,
   ) as any as S.Schema<TestIamPermissionsProjectsLocationsEdgeCacheServicesRequest>,
-  output: __S(1216, __c38, 0) as any as S.Schema<TestIamPermissionsResponse>,
+  output: __S(1440, __c45, 0) as any as S.Schema<TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5497,8 +6019,9 @@ function __c0(j: number): any {
         S.Extend(
           __S(43, __c1, 11),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             extensionBindingId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5515,83 +6038,83 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resourceTypes: S.optional(__S(3232, __c101, 0)),
-          parent: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ExtensionBindingTargetScope" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          scope: S.optional(__S(32, __c1, 0)),
-          resources: S.optional(__S(3200, __c100, 0)),
-        }),
-      ).annotate({ identifier: "ExtensionBindingTarget" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           contains: S.optional(S.String),
+          prefix: S.optional(S.String),
           suffix: S.optional(S.String),
           exact: S.optional(S.String),
-          prefix: S.optional(S.String),
           ignoreCase: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ExtensionBindingMatchConditionStringMatch" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          value: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "ExtensionBindingMatchConditionHeaderMatch" });
+    case 2:
+      return S.Array(__S(33, __c1, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(34, __c1, 2)),
-          name: S.optional(S.String),
+          headers: S.optional(__S(34, __c1, 2)),
         }),
-      ).annotate({ identifier: "ExtensionBindingMatchConditionHeaderMatch" });
+      ).annotate({ identifier: "ExtensionBindingMatchConditionToDestinationHeaderSet" });
     case 4:
-      return S.Array(__S(35, __c1, 3));
+      return S.Array(__S(32, __c1, 0));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          headers: S.optional(__S(36, __c1, 4)),
+          headerSet: S.optional(__S(35, __c1, 3)),
+          resources: S.optional(__S(36, __c1, 4)),
+          hosts: S.optional(__S(36, __c1, 4)),
+          paths: S.optional(__S(36, __c1, 4)),
         }),
-      ).annotate({ identifier: "ExtensionBindingMatchConditionToDestinationHeaderSet" });
+      ).annotate({ identifier: "ExtensionBindingMatchConditionToDestination" });
     case 6:
-      return S.Array(__S(34, __c1, 2));
+      return S.suspend(() =>
+        S.Struct({
+          destination: S.optional(__S(37, __c1, 5)),
+          notDestination: S.optional(__S(37, __c1, 5)),
+        }),
+      ).annotate({ identifier: "ExtensionBindingMatchConditionTo" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          headerSet: S.optional(__S(37, __c1, 5)),
-          resources: S.optional(__S(38, __c1, 6)),
-          hosts: S.optional(__S(38, __c1, 6)),
-          paths: S.optional(__S(38, __c1, 6)),
+          to: S.optional(__S(38, __c1, 6)),
         }),
-      ).annotate({ identifier: "ExtensionBindingMatchConditionToDestination" });
+      ).annotate({ identifier: "ExtensionBindingMatchCondition" });
     case 8:
-      return S.suspend(() =>
-        S.Struct({
-          notDestination: S.optional(__S(39, __c1, 7)),
-          destination: S.optional(__S(39, __c1, 7)),
-        }),
-      ).annotate({ identifier: "ExtensionBindingMatchConditionTo" });
+      return S.Array(__S(39, __c1, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          to: S.optional(__S(40, __c1, 8)),
+          parent: S.optional(S.String),
+          resourceTypes: S.optional(__S(3424, __c107, 0)),
         }),
-      ).annotate({ identifier: "ExtensionBindingMatchCondition" });
+      ).annotate({ identifier: "ExtensionBindingTargetScope" });
     case 10:
-      return S.Array(__S(41, __c1, 9));
+      return S.suspend(() =>
+        S.Struct({
+          scope: S.optional(__S(41, __c1, 9)),
+          resources: S.optional(__S(3392, __c106, 0)),
+        }),
+      ).annotate({ identifier: "ExtensionBindingTarget" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          target: S.optional(__S(33, __c1, 1)),
-          producerExtension: S.optional(S.String),
-          producerMetadata: S.optional(__S(3168, __c99, 0)),
-          name: S.optional(S.String),
-          failOpen: S.optional(S.Boolean),
-          labels: S.optional(__S(3168, __c99, 0)),
-          priority: S.optional(S.Number),
+          matchConditions: S.optional(__S(40, __c1, 8)),
+          target: S.optional(__S(42, __c1, 10)),
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          description: S.optional(S.String),
-          matchConditions: S.optional(__S(42, __c1, 10)),
+          producerMetadata: S.optional(__S(3360, __c105, 0)),
+          priority: S.optional(S.Number),
+          failOpen: S.optional(S.Boolean),
+          labels: S.optional(__S(3360, __c105, 0)),
+          name: S.optional(S.String),
+          producerExtension: S.optional(S.String),
           etag: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExtensionBinding" });
   }
@@ -5601,9 +6124,99 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1/{+name}/operations",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListProjectsLocationsOperationsRequest" });
+    case 1:
+      return S.Array(__S(3330, __c104, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          unreachable: S.optional(__S(3392, __c106, 0)),
+          operations: S.optional(__S(65, __c2, 1)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListOperationsResponse" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1/{+parent}/producerExtensions",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListProjectsLocationsProducerExtensionsRequest" });
+    case 1:
+      return S.Array(__S(1986, __c62, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          unreachable: S.optional(__S(3392, __c106, 0)),
+          producerExtensions: S.optional(__S(97, __c3, 1)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListProducerExtensionsResponse" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1/{+parent}/serviceBindings",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListProjectsLocationsServiceBindingsRequest" });
+    case 1:
+      return S.Array(__S(2048, __c64, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          unreachable: S.optional(__S(3392, __c106, 0)),
+          serviceBindings: S.optional(__S(129, __c4, 1)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListServiceBindingsResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5613,26 +6226,27 @@ function __c2(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsServiceLbPoliciesRequest" });
     case 1:
-      return S.Array(__S(1955, __c61, 3));
+      return S.Array(__S(2115, __c66, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          serviceLbPolicies: S.optional(__S(65, __c2, 1)),
-          unreachable: S.optional(__S(3200, __c100, 0)),
+          unreachable: S.optional(__S(3392, __c106, 0)),
+          serviceLbPolicies: S.optional(__S(161, __c5, 1)),
         }),
       ).annotate({ identifier: "ListServiceLbPoliciesResponse" });
   }
 }
-function __c3(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5642,25 +6256,55 @@ function __c3(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsTcpRoutesRequest" });
     case 1:
-      return S.Array(__S(2021, __c63, 5));
+      return S.Array(__S(2181, __c68, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          tcpRoutes: S.optional(__S(97, __c3, 1)),
+          tcpRoutes: S.optional(__S(193, __c6, 1)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(3200, __c100, 0)),
+          unreachable: S.optional(__S(3392, __c106, 0)),
         }),
       ).annotate({ identifier: "ListTcpRoutesResponse" });
   }
 }
-function __c4(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1/{+parent}/telemetryPolicies",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListProjectsLocationsTelemetryPoliciesRequest" });
+    case 1:
+      return S.Array(__S(2244, __c70, 4));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          telemetryPolicies: S.optional(__S(225, __c7, 1)),
+          unreachable: S.optional(__S(3392, __c106, 0)),
+        }),
+      ).annotate({ identifier: "ListTelemetryPoliciesResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5671,25 +6315,26 @@ function __c4(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsTlsRoutesRequest" });
     case 1:
-      return S.Array(__S(2085, __c65, 5));
+      return S.Array(__S(2309, __c72, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          tlsRoutes: S.optional(__S(257, __c8, 1)),
+          unreachable: S.optional(__S(3392, __c106, 0)),
           nextPageToken: S.optional(S.String),
-          tlsRoutes: S.optional(__S(129, __c4, 1)),
-          unreachable: S.optional(__S(3200, __c100, 0)),
         }),
       ).annotate({ identifier: "ListTlsRoutesResponse" });
   }
 }
-function __c5(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5699,22 +6344,23 @@ function __c5(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsWasmPluginsRequest" });
     case 1:
-      return S.Array(__S(2149, __c67, 5));
+      return S.Array(__S(2373, __c74, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          wasmPlugins: S.optional(__S(161, __c5, 1)),
-          unreachable: S.optional(__S(3200, __c100, 0)),
+          wasmPlugins: S.optional(__S(289, __c9, 1)),
+          unreachable: S.optional(__S(3392, __c106, 0)),
         }),
       ).annotate({ identifier: "ListWasmPluginsResponse" });
   }
 }
-function __c6(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -5727,26 +6373,27 @@ function __c6(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsWasmPluginsVersionsRequest" });
     case 1:
-      return S.Array(__S(2208, __c69, 0));
+      return S.Array(__S(2432, __c76, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(3200, __c100, 0)),
           nextPageToken: S.optional(S.String),
-          wasmPluginVersions: S.optional(__S(193, __c6, 1)),
+          wasmPluginVersions: S.optional(__S(321, __c10, 1)),
+          unreachable: S.optional(__S(3392, __c106, 0)),
         }),
       ).annotate({ identifier: "ListWasmPluginVersionsResponse" });
   }
 }
-function __c7(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3075, __c96, 3),
+          __S(3267, __c102, 3),
           S.Struct({
-            name: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5758,88 +6405,6 @@ function __c7(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsAgentConnectivityTemplatesRequest" });
   }
 }
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(3686, __c115, 6),
-          S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "v1/{+name}",
-            baseUrl: "https://networkservices.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "PatchProjectsLocationsAgentGatewaysRequest" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(4128, __c129, 0),
-          S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "v1/{+name}",
-            baseUrl: "https://networkservices.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "PatchProjectsLocationsAuthzExtensionsRequest" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(4545, __c142, 1),
-          S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "v1/{+name}",
-            baseUrl: "https://networkservices.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "PatchProjectsLocationsCdnEdgeExtensionsRequest" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(4933, __c154, 5),
-          S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "v1/{+name}",
-            baseUrl: "https://networkservices.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "PatchProjectsLocationsEndpointPoliciesRequest" });
-  }
-}
 function __c12(j: number): any {
   switch (j) {
     case 0:
@@ -5847,8 +6412,9 @@ function __c12(j: number): any {
         S.Extend(
           __S(417, __c13, 1),
           S.Struct({
-            gatewayId: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            gatewayId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5868,25 +6434,25 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          certificateUrls: S.optional(__S(3200, __c100, 0)),
-          updateTime: S.optional(S.String),
-          serverTlsPolicy: S.optional(S.String),
-          createTime: S.optional(S.String),
-          ports: S.optional(__S(416, __c13, 0)),
-          subnetwork: S.optional(S.String),
-          allPorts: S.optional(S.Boolean),
-          labels: S.optional(__S(3168, __c99, 0)),
-          ipVersion: S.optional(S.String),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          selfLink: S.optional(S.String),
-          gatewaySecurityPolicy: S.optional(S.String),
-          addresses: S.optional(__S(3200, __c100, 0)),
           envoyHeaders: S.optional(S.String),
+          ports: S.optional(__S(416, __c13, 0)),
+          createTime: S.optional(S.String),
+          certificateUrls: S.optional(__S(3392, __c106, 0)),
+          subnetwork: S.optional(S.String),
+          serverTlsPolicy: S.optional(S.String),
           routingMode: S.optional(S.String),
+          description: S.optional(S.String),
+          allPorts: S.optional(S.Boolean),
+          addresses: S.optional(__S(3392, __c106, 0)),
+          labels: S.optional(__S(3360, __c105, 0)),
+          network: S.optional(S.String),
+          name: S.optional(S.String),
           allowGlobalAccess: S.optional(S.Boolean),
           scope: S.optional(S.String),
-          network: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          selfLink: S.optional(S.String),
+          ipVersion: S.optional(S.String),
+          gatewaySecurityPolicy: S.optional(S.String),
         }),
       ).annotate({ identifier: "Gateway" });
   }
@@ -5896,10 +6462,97 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
+          __S(3878, __c121, 6),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "v1/{+name}",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "PatchProjectsLocationsAgentGatewaysRequest" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(4288, __c134, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "v1/{+name}",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "PatchProjectsLocationsAuthzExtensionsRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(4768, __c149, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "v1/{+name}",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "PatchProjectsLocationsCdnEdgeExtensionsRequest" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(5157, __c161, 5),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "v1/{+name}",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "PatchProjectsLocationsEndpointPoliciesRequest" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
           __S(43, __c1, 11),
           S.Struct({
-            name: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5911,13 +6564,14 @@ function __c14(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsExtensionBindingsRequest" });
   }
 }
-function __c15(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
           __S(417, __c13, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -5931,15 +6585,16 @@ function __c15(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsGatewaysRequest" });
   }
 }
-function __c16(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(873, __c27, 9),
+          __S(876, __c27, 12),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5951,13 +6606,14 @@ function __c16(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsGrpcRoutesRequest" });
   }
 }
-function __c17(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1331, __c41, 19),
+          __S(1270, __c39, 22),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5971,16 +6627,17 @@ function __c17(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsHttpRoutesRequest" });
   }
 }
-function __c18(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1408, __c44, 0),
+          __S(1568, __c49, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5992,13 +6649,14 @@ function __c18(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsLbEdgeExtensionsRequest" });
   }
 }
-function __c19(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1472, __c46, 0),
+          __S(1632, __c51, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
@@ -6013,98 +6671,16 @@ function __c19(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsLbRouteExtensionsRequest" });
   }
 }
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(1536, __c48, 0),
-          S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "v1/{+name}",
-            baseUrl: "https://networkservices.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "PatchProjectsLocationsLbTrafficExtensionsRequest" });
-  }
-}
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(1600, __c50, 0),
-          S.Struct({
-            name: S.String.pipe(T.Label()),
-            updateMask: S.optional(S.String.pipe(T.Query())),
-          }),
-        ).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "v1/{+name}",
-            baseUrl: "https://networkservices.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "PatchProjectsLocationsMeshesRequest" });
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(1696, __c53, 0),
-          S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "v1/{+name}",
-            baseUrl: "https://networkservices.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "PatchProjectsLocationsMulticastConsumerAssociationsRequest" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(1761, __c55, 1),
-          S.Struct({
-            name: S.String.pipe(T.Label()),
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
-          }),
-        ).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "v1/{+name}",
-            baseUrl: "https://networkservices.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "PatchProjectsLocationsMulticastGroupConsumerActivationsRequest" });
-  }
-}
 function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(873, __c27, 9),
+          __S(876, __c27, 12),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             grpcRouteId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -6119,27 +6695,6 @@ function __c24(j: number): any {
 function __c25(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fixedDelay: S.optional(S.String),
-          percentage: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GrpcRouteFaultInjectionPolicyDelay" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          percentage: S.optional(S.Number),
-          httpStatus: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GrpcRouteFaultInjectionPolicyAbort" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          delay: S.optional(__S(800, __c25, 0)),
-          abort: S.optional(__S(801, __c25, 1)),
-        }),
-      ).annotate({ identifier: "GrpcRouteFaultInjectionPolicy" });
-    case 3:
       return S.suspend(() =>
         S.Struct({
           cookieTtl: S.optional(S.String),
@@ -6165,71 +6720,92 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          retryConditions: S.optional(__S(3200, __c100, 0)),
+          retryConditions: S.optional(__S(3392, __c106, 0)),
           numRetries: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GrpcRouteRetryPolicy" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          retryPolicy: S.optional(__S(864, __c27, 0)),
-          destinations: S.optional(__S(833, __c26, 1)),
-          faultInjectionPolicy: S.optional(__S(802, __c25, 2)),
-          statefulSessionAffinity: S.optional(__S(803, __c25, 3)),
-          timeout: S.optional(S.String),
-          idleTimeout: S.optional(S.String),
+          percentage: S.optional(S.Number),
+          fixedDelay: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GrpcRouteRouteAction" });
+      ).annotate({ identifier: "GrpcRouteFaultInjectionPolicyDelay" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          grpcMethod: S.optional(S.String),
-          type: S.optional(S.String),
-          grpcService: S.optional(S.String),
-          caseSensitive: S.optional(S.Boolean),
+          httpStatus: S.optional(S.Number),
+          percentage: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "GrpcRouteMethodMatch" });
+      ).annotate({ identifier: "GrpcRouteFaultInjectionPolicyAbort" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          value: S.optional(S.String),
-          key: S.optional(S.String),
+          delay: S.optional(__S(865, __c27, 1)),
+          abort: S.optional(__S(866, __c27, 2)),
         }),
-      ).annotate({ identifier: "GrpcRouteHeaderMatch" });
+      ).annotate({ identifier: "GrpcRouteFaultInjectionPolicy" });
     case 4:
-      return S.Array(__S(867, __c27, 3));
+      return S.suspend(() =>
+        S.Struct({
+          timeout: S.optional(S.String),
+          destinations: S.optional(__S(833, __c26, 1)),
+          retryPolicy: S.optional(__S(864, __c27, 0)),
+          idleTimeout: S.optional(S.String),
+          statefulSessionAffinity: S.optional(__S(800, __c25, 0)),
+          faultInjectionPolicy: S.optional(__S(867, __c27, 3)),
+        }),
+      ).annotate({ identifier: "GrpcRouteRouteAction" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          method: S.optional(__S(866, __c27, 2)),
-          headers: S.optional(__S(868, __c27, 4)),
+          key: S.optional(S.String),
+          type: S.optional(S.String),
+          value: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GrpcRouteRouteMatch" });
+      ).annotate({ identifier: "GrpcRouteHeaderMatch" });
     case 6:
       return S.Array(__S(869, __c27, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          action: S.optional(__S(865, __c27, 1)),
-          matches: S.optional(__S(870, __c27, 6)),
+          grpcService: S.optional(S.String),
+          type: S.optional(S.String),
+          grpcMethod: S.optional(S.String),
+          caseSensitive: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "GrpcRouteRouteRule" });
+      ).annotate({ identifier: "GrpcRouteMethodMatch" });
     case 8:
-      return S.Array(__S(871, __c27, 7));
-    case 9:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(3168, __c99, 0)),
-          gateways: S.optional(__S(3200, __c100, 0)),
-          updateTime: S.optional(S.String),
-          meshes: S.optional(__S(3200, __c100, 0)),
-          name: S.optional(S.String),
-          rules: S.optional(__S(872, __c27, 8)),
-          description: S.optional(S.String),
-          createTime: S.optional(S.String),
+          headers: S.optional(__S(870, __c27, 6)),
+          method: S.optional(__S(871, __c27, 7)),
+        }),
+      ).annotate({ identifier: "GrpcRouteRouteMatch" });
+    case 9:
+      return S.Array(__S(872, __c27, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(__S(868, __c27, 4)),
+          matches: S.optional(__S(873, __c27, 9)),
+        }),
+      ).annotate({ identifier: "GrpcRouteRouteRule" });
+    case 11:
+      return S.Array(__S(874, __c27, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          meshes: S.optional(__S(3392, __c106, 0)),
+          rules: S.optional(__S(875, __c27, 11)),
           selfLink: S.optional(S.String),
-          hostnames: S.optional(__S(3200, __c100, 0)),
+          name: S.optional(S.String),
+          hostnames: S.optional(__S(3392, __c106, 0)),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          gateways: S.optional(__S(3392, __c106, 0)),
+          labels: S.optional(__S(3360, __c105, 0)),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "GrpcRoute" });
   }
@@ -6239,8 +6815,52 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1888, __c59, 0),
+          __S(1696, __c53, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "v1/{+name}",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "PatchProjectsLocationsLbTrafficExtensionsRequest" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(1760, __c55, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "v1/{+name}",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "PatchProjectsLocationsMeshesRequest" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(1856, __c58, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -6252,16 +6872,61 @@ function __c28(j: number): any {
             baseUrl: "https://networkservices.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "PatchProjectsLocationsServiceBindingsRequest" });
+      ).annotate({ identifier: "PatchProjectsLocationsMulticastConsumerAssociationsRequest" });
   }
 }
-function __c29(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1955, __c61, 3),
+          __S(1921, __c60, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "v1/{+name}",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "PatchProjectsLocationsMulticastGroupConsumerActivationsRequest" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(2048, __c64, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "v1/{+name}",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "PatchProjectsLocationsServiceBindingsRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(2115, __c66, 3),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -6275,15 +6940,16 @@ function __c29(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsServiceLbPoliciesRequest" });
   }
 }
-function __c30(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2021, __c63, 5),
+          __S(2181, __c68, 5),
           S.Struct({
-            name: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -6295,13 +6961,36 @@ function __c30(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsTcpRoutesRequest" });
   }
 }
-function __c31(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2085, __c65, 5),
+          __S(2244, __c70, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "v1/{+name}",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "PatchProjectsLocationsTelemetryPoliciesRequest" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(2309, __c72, 5),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6315,15 +7004,16 @@ function __c31(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsTlsRoutesRequest" });
   }
 }
-function __c32(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2149, __c67, 5),
+          __S(2373, __c74, 5),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -6335,131 +7025,16 @@ function __c32(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsWasmPluginsRequest" });
   }
 }
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(1088, __c34, 0),
-          S.Struct({
-            resource: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "v1/{+resource}:setIamPolicy",
-            baseUrl: "https://networkservices.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "SetIamPolicyProjectsLocationsEdgeCacheKeysetsRequest" });
-  }
-}
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          policy: S.optional(__S(3303, __c103, 7)),
-          updateMask: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SetIamPolicyRequest" });
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(1088, __c34, 0),
-          S.Struct({
-            resource: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "v1/{+resource}:setIamPolicy",
-            baseUrl: "https://networkservices.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "SetIamPolicyProjectsLocationsEdgeCacheOriginsRequest" });
-  }
-}
-function __c36(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(1088, __c34, 0),
-          S.Struct({
-            resource: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "v1/{+resource}:setIamPolicy",
-            baseUrl: "https://networkservices.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "SetIamPolicyProjectsLocationsEdgeCacheServicesRequest" });
-  }
-}
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(1216, __c38, 0),
-          S.Struct({
-            resource: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "v1/{+resource}:testIamPermissions",
-            baseUrl: "https://networkservices.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "TestIamPermissionsProjectsLocationsEdgeCacheKeysetsRequest" });
-  }
-}
 function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          permissions: S.optional(__S(3200, __c100, 0)),
-        }),
-      ).annotate({ identifier: "TestIamPermissionsRequest" });
-  }
-}
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
         S.Extend(
-          __S(1216, __c38, 0),
+          __S(1270, __c39, 22),
           S.Struct({
-            resource: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "v1/{+resource}:testIamPermissions",
-            baseUrl: "https://networkservices.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "TestIamPermissionsProjectsLocationsEdgeCacheOriginsRequest" });
-  }
-}
-function __c40(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(1331, __c41, 19),
-          S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
             httpRouteId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -6472,170 +7047,222 @@ function __c40(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsHttpRoutesRequest" });
   }
 }
-function __c41(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          end: S.optional(S.Number),
-          start: S.optional(S.Number),
+          add: S.optional(__S(3360, __c105, 0)),
+          set: S.optional(__S(3360, __c105, 0)),
+          remove: S.optional(__S(3392, __c106, 0)),
         }),
-      ).annotate({ identifier: "HttpRouteHeaderMatchIntegerRange" });
+      ).annotate({ identifier: "HttpRouteHeaderModifier" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          regexMatch: S.optional(S.String),
-          suffixMatch: S.optional(S.String),
-          header: S.optional(S.String),
-          presentMatch: S.optional(S.Boolean),
-          exactMatch: S.optional(S.String),
-          rangeMatch: S.optional(__S(1312, __c41, 0)),
-          prefixMatch: S.optional(S.String),
-          invertMatch: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "HttpRouteHeaderMatch" });
-    case 2:
-      return S.Array(__S(1313, __c41, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          queryParameter: S.optional(S.String),
-          presentMatch: S.optional(S.Boolean),
-          regexMatch: S.optional(S.String),
-          exactMatch: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "HttpRouteQueryParameterMatch" });
-    case 4:
-      return S.Array(__S(1315, __c41, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          prefixMatch: S.optional(S.String),
-          headers: S.optional(__S(1314, __c41, 2)),
-          queryParameters: S.optional(__S(1316, __c41, 4)),
-          regexMatch: S.optional(S.String),
-          ignoreCase: S.optional(S.Boolean),
-          fullPathMatch: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "HttpRouteRouteMatch" });
-    case 6:
-      return S.Array(__S(1317, __c41, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          stringBody: S.optional(S.String),
-          status: S.optional(S.Number),
-          bytesBody: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "HttpRouteHttpDirectResponse" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          add: S.optional(__S(3168, __c99, 0)),
-          remove: S.optional(__S(3200, __c100, 0)),
-          set: S.optional(__S(3168, __c99, 0)),
-        }),
-      ).annotate({ identifier: "HttpRouteHeaderModifier" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          serviceName: S.optional(S.String),
           weight: S.optional(S.Number),
-          responseHeaderModifier: S.optional(__S(1320, __c41, 8)),
-          requestHeaderModifier: S.optional(__S(1320, __c41, 8)),
+          responseHeaderModifier: S.optional(__S(1248, __c39, 0)),
+          requestHeaderModifier: S.optional(__S(1248, __c39, 0)),
+          serviceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "HttpRouteDestination" });
-    case 10:
-      return S.Array(__S(1321, __c41, 9));
-    case 11:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          destination: S.optional(__S(1321, __c41, 9)),
+          destination: S.optional(__S(1249, __c39, 1)),
           mirrorPercent: S.optional(S.Number),
         }),
       ).annotate({ identifier: "HttpRouteRequestMirrorPolicy" });
-    case 12:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          prefixRewrite: S.optional(S.String),
-          httpsRedirect: S.optional(S.Boolean),
-          responseCode: S.optional(S.String),
-          portRedirect: S.optional(S.Number),
-          pathRedirect: S.optional(S.String),
-          hostRedirect: S.optional(S.String),
-          stripQuery: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "HttpRouteRedirect" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          retryConditions: S.optional(__S(3200, __c100, 0)),
+          retryConditions: S.optional(__S(3392, __c106, 0)),
           numRetries: S.optional(S.Number),
           perTryTimeout: S.optional(S.String),
         }),
       ).annotate({ identifier: "HttpRouteRetryPolicy" });
-    case 14:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          allowOrigins: S.optional(__S(3200, __c100, 0)),
-          maxAge: S.optional(S.String),
-          exposeHeaders: S.optional(__S(3200, __c100, 0)),
-          disabled: S.optional(S.Boolean),
-          allowHeaders: S.optional(__S(3200, __c100, 0)),
-          allowOriginRegexes: S.optional(__S(3200, __c100, 0)),
-          allowCredentials: S.optional(S.Boolean),
-          allowMethods: S.optional(__S(3200, __c100, 0)),
+          status: S.optional(S.Number),
+          bytesBody: S.optional(S.String),
+          stringBody: S.optional(S.String),
         }),
-      ).annotate({ identifier: "HttpRouteCorsPolicy" });
-    case 15:
+      ).annotate({ identifier: "HttpRouteHttpDirectResponse" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
           pathPrefixRewrite: S.optional(S.String),
           hostRewrite: S.optional(S.String),
         }),
       ).annotate({ identifier: "HttpRouteURLRewrite" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          prefixRewrite: S.optional(S.String),
+          responseCode: S.optional(S.String),
+          portRedirect: S.optional(S.Number),
+          stripQuery: S.optional(S.Boolean),
+          pathRedirect: S.optional(S.String),
+          httpsRedirect: S.optional(S.Boolean),
+          hostRedirect: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "HttpRouteRedirect" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          allowMethods: S.optional(__S(3392, __c106, 0)),
+          exposeHeaders: S.optional(__S(3392, __c106, 0)),
+          disabled: S.optional(S.Boolean),
+          allowOriginRegexes: S.optional(__S(3392, __c106, 0)),
+          maxAge: S.optional(S.String),
+          allowHeaders: S.optional(__S(3392, __c106, 0)),
+          allowCredentials: S.optional(S.Boolean),
+          allowOrigins: S.optional(__S(3392, __c106, 0)),
+        }),
+      ).annotate({ identifier: "HttpRouteCorsPolicy" });
+    case 8:
+      return S.Array(__S(1249, __c39, 1));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          fixedDelay: S.optional(S.String),
+          percentage: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "HttpRouteFaultInjectionPolicyDelay" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          percentage: S.optional(S.Number),
+          httpStatus: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "HttpRouteFaultInjectionPolicyAbort" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          delay: S.optional(__S(1257, __c39, 9)),
+          abort: S.optional(__S(1258, __c39, 10)),
+        }),
+      ).annotate({ identifier: "HttpRouteFaultInjectionPolicy" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          requestMirrorPolicy: S.optional(__S(1250, __c39, 2)),
+          responseHeaderModifier: S.optional(__S(1248, __c39, 0)),
+          retryPolicy: S.optional(__S(1251, __c39, 3)),
+          directResponse: S.optional(__S(1252, __c39, 4)),
+          urlRewrite: S.optional(__S(1253, __c39, 5)),
+          timeout: S.optional(S.String),
+          requestHeaderModifier: S.optional(__S(1248, __c39, 0)),
+          statefulSessionAffinity: S.optional(__S(800, __c25, 0)),
+          redirect: S.optional(__S(1254, __c39, 6)),
+          corsPolicy: S.optional(__S(1255, __c39, 7)),
+          idleTimeout: S.optional(S.String),
+          destinations: S.optional(__S(1256, __c39, 8)),
+          faultInjectionPolicy: S.optional(__S(1259, __c39, 11)),
+        }),
+      ).annotate({ identifier: "HttpRouteRouteAction" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          end: S.optional(S.Number),
+          start: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "HttpRouteHeaderMatchIntegerRange" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          prefixMatch: S.optional(S.String),
+          suffixMatch: S.optional(S.String),
+          invertMatch: S.optional(S.Boolean),
+          rangeMatch: S.optional(__S(1261, __c39, 13)),
+          exactMatch: S.optional(S.String),
+          regexMatch: S.optional(S.String),
+          presentMatch: S.optional(S.Boolean),
+          header: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "HttpRouteHeaderMatch" });
+    case 15:
+      return S.Array(__S(1262, __c39, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
-          idleTimeout: S.optional(S.String),
-          directResponse: S.optional(__S(1319, __c41, 7)),
-          responseHeaderModifier: S.optional(__S(1320, __c41, 8)),
-          destinations: S.optional(__S(1322, __c41, 10)),
-          requestMirrorPolicy: S.optional(__S(1323, __c41, 11)),
-          redirect: S.optional(__S(1324, __c41, 12)),
-          retryPolicy: S.optional(__S(1325, __c41, 13)),
-          statefulSessionAffinity: S.optional(__S(803, __c25, 3)),
-          timeout: S.optional(S.String),
-          requestHeaderModifier: S.optional(__S(1320, __c41, 8)),
-          corsPolicy: S.optional(__S(1326, __c41, 14)),
-          faultInjectionPolicy: S.optional(__S(802, __c25, 2)),
-          urlRewrite: S.optional(__S(1327, __c41, 15)),
+          presentMatch: S.optional(S.Boolean),
+          queryParameter: S.optional(S.String),
+          exactMatch: S.optional(S.String),
+          regexMatch: S.optional(S.String),
         }),
-      ).annotate({ identifier: "HttpRouteRouteAction" });
+      ).annotate({ identifier: "HttpRouteQueryParameterMatch" });
     case 17:
+      return S.Array(__S(1264, __c39, 16));
+    case 18:
       return S.suspend(() =>
         S.Struct({
-          matches: S.optional(__S(1318, __c41, 6)),
-          action: S.optional(__S(1328, __c41, 16)),
+          headers: S.optional(__S(1263, __c39, 15)),
+          regexMatch: S.optional(S.String),
+          fullPathMatch: S.optional(S.String),
+          ignoreCase: S.optional(S.Boolean),
+          prefixMatch: S.optional(S.String),
+          queryParameters: S.optional(__S(1265, __c39, 17)),
+        }),
+      ).annotate({ identifier: "HttpRouteRouteMatch" });
+    case 19:
+      return S.Array(__S(1266, __c39, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(__S(1260, __c39, 12)),
+          matches: S.optional(__S(1267, __c39, 19)),
         }),
       ).annotate({ identifier: "HttpRouteRouteRule" });
-    case 18:
-      return S.Array(__S(1329, __c41, 17));
-    case 19:
+    case 21:
+      return S.Array(__S(1268, __c39, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
-          meshes: S.optional(__S(3200, __c100, 0)),
-          hostnames: S.optional(__S(3200, __c100, 0)),
-          description: S.optional(S.String),
-          selfLink: S.optional(S.String),
-          rules: S.optional(__S(1330, __c41, 18)),
+          hostnames: S.optional(__S(3392, __c106, 0)),
+          rules: S.optional(__S(1269, __c39, 21)),
           createTime: S.optional(S.String),
-          labels: S.optional(__S(3168, __c99, 0)),
-          name: S.optional(S.String),
-          gateways: S.optional(__S(3200, __c100, 0)),
           updateTime: S.optional(S.String),
+          description: S.optional(S.String),
+          gateways: S.optional(__S(3392, __c106, 0)),
+          meshes: S.optional(__S(3392, __c106, 0)),
+          selfLink: S.optional(S.String),
+          name: S.optional(S.String),
+          labels: S.optional(__S(3360, __c105, 0)),
         }),
       ).annotate({ identifier: "HttpRoute" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(1312, __c41, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            resource: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "v1/{+resource}:setIamPolicy",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "SetIamPolicyProjectsLocationsEdgeCacheKeysetsRequest" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          updateMask: S.optional(S.String),
+          policy: S.optional(__S(3559, __c111, 7)),
+        }),
+      ).annotate({ identifier: "SetIamPolicyRequest" });
   }
 }
 function __c42(j: number): any {
@@ -6643,8 +7270,99 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1216, __c38, 0),
+          __S(1312, __c41, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            resource: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "v1/{+resource}:setIamPolicy",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "SetIamPolicyProjectsLocationsEdgeCacheOriginsRequest" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(1312, __c41, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            resource: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "v1/{+resource}:setIamPolicy",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "SetIamPolicyProjectsLocationsEdgeCacheServicesRequest" });
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(1440, __c45, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            resource: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "v1/{+resource}:testIamPermissions",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "TestIamPermissionsProjectsLocationsEdgeCacheKeysetsRequest" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          permissions: S.optional(__S(3392, __c106, 0)),
+        }),
+      ).annotate({ identifier: "TestIamPermissionsRequest" });
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(1440, __c45, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            resource: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "v1/{+resource}:testIamPermissions",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "TestIamPermissionsProjectsLocationsEdgeCacheOriginsRequest" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(1440, __c45, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6657,16 +7375,17 @@ function __c42(j: number): any {
       ).annotate({ identifier: "TestIamPermissionsProjectsLocationsEdgeCacheServicesRequest" });
   }
 }
-function __c43(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1408, __c44, 0),
+          __S(1568, __c49, 0),
           S.Struct({
-            lbEdgeExtensionId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
+            lbEdgeExtensionId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -6678,32 +7397,33 @@ function __c43(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsLbEdgeExtensionsRequest" });
   }
 }
-function __c44(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          extensionChains: S.optional(__S(4516, __c141, 4)),
-          labels: S.optional(__S(3168, __c99, 0)),
+          forwardingRules: S.optional(__S(3392, __c106, 0)),
+          labels: S.optional(__S(3360, __c105, 0)),
           description: S.optional(S.String),
+          extensionChains: S.optional(__S(4708, __c147, 4)),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
           name: S.optional(S.String),
           loadBalancingScheme: S.optional(S.String),
-          forwardingRules: S.optional(__S(3200, __c100, 0)),
-          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "LbEdgeExtension" });
   }
 }
-function __c45(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1472, __c46, 0),
+          __S(1632, __c51, 0),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             lbRouteExtensionId: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6716,34 +7436,35 @@ function __c45(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsLbRouteExtensionsRequest" });
   }
 }
-function __c46(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          extensionChains: S.optional(__S(4516, __c141, 4)),
-          updateTime: S.optional(S.String),
-          metadata: S.optional(__S(3104, __c97, 0)),
-          loadBalancingScheme: S.optional(S.String),
-          createTime: S.optional(S.String),
-          labels: S.optional(__S(3168, __c99, 0)),
+          labels: S.optional(__S(3360, __c105, 0)),
           name: S.optional(S.String),
-          forwardingRules: S.optional(__S(3200, __c100, 0)),
+          metadata: S.optional(__S(3296, __c103, 0)),
+          forwardingRules: S.optional(__S(3392, __c106, 0)),
+          extensionChains: S.optional(__S(4708, __c147, 4)),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
           description: S.optional(S.String),
+          loadBalancingScheme: S.optional(S.String),
         }),
       ).annotate({ identifier: "LbRouteExtension" });
   }
 }
-function __c47(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1536, __c48, 0),
+          __S(1696, __c53, 0),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
-            lbTrafficExtensionId: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            lbTrafficExtensionId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -6755,31 +7476,32 @@ function __c47(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsLbTrafficExtensionsRequest" });
   }
 }
-function __c48(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          extensionChains: S.optional(__S(4516, __c141, 4)),
-          loadBalancingScheme: S.optional(S.String),
-          metadata: S.optional(__S(3104, __c97, 0)),
+          forwardingRules: S.optional(__S(3392, __c106, 0)),
           description: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          createTime: S.optional(S.String),
+          metadata: S.optional(__S(3296, __c103, 0)),
+          loadBalancingScheme: S.optional(S.String),
           name: S.optional(S.String),
-          forwardingRules: S.optional(__S(3200, __c100, 0)),
-          labels: S.optional(__S(3168, __c99, 0)),
+          extensionChains: S.optional(__S(4708, __c147, 4)),
+          labels: S.optional(__S(3360, __c105, 0)),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "LbTrafficExtension" });
   }
 }
-function __c49(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1600, __c50, 0),
+          __S(1760, __c55, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             meshId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -6793,32 +7515,33 @@ function __c49(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsMeshesRequest" });
   }
 }
-function __c50(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
           envoyHeaders: S.optional(S.String),
           name: S.optional(S.String),
+          labels: S.optional(__S(3360, __c105, 0)),
           interceptionPort: S.optional(S.Number),
-          labels: S.optional(__S(3168, __c99, 0)),
-          description: S.optional(S.String),
-          selfLink: S.optional(S.String),
           createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          selfLink: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "Mesh" });
   }
 }
-function __c51(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1696, __c53, 0),
+          __S(1856, __c58, 0),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             multicastConsumerAssociationId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -6831,7 +7554,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsMulticastConsumerAssociationsRequest" });
   }
 }
-function __c52(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6841,36 +7564,37 @@ function __c52(j: number): any {
       ).annotate({ identifier: "MulticastResourceState" });
   }
 }
-function __c53(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          placementPolicy: S.optional(S.String),
-          uniqueId: S.optional(S.String),
           resourceState: S.optional(S.String),
+          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
+          placementPolicy: S.optional(S.String),
+          description: S.optional(S.String),
+          state: S.optional(__S(1824, __c57, 0)),
+          uniqueId: S.optional(S.String),
           multicastDomainActivation: S.optional(S.String),
           network: S.optional(S.String),
-          labels: S.optional(__S(3168, __c99, 0)),
-          description: S.optional(S.String),
+          labels: S.optional(__S(3360, __c105, 0)),
           name: S.optional(S.String),
-          state: S.optional(__S(1664, __c52, 0)),
         }),
       ).annotate({ identifier: "MulticastConsumerAssociation" });
   }
 }
-function __c54(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1761, __c55, 1),
+          __S(1921, __c60, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             multicastGroupConsumerActivationId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -6882,7 +7606,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsMulticastGroupConsumerActivationsRequest" });
   }
 }
-function __c55(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6893,28 +7617,29 @@ function __c55(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          state: S.optional(__S(1664, __c52, 0)),
-          name: S.optional(S.String),
-          multicastConsumerAssociation: S.optional(S.String),
-          createTime: S.optional(S.String),
-          resourceState: S.optional(S.String),
-          logConfig: S.optional(__S(1760, __c55, 0)),
-          description: S.optional(S.String),
           uniqueId: S.optional(S.String),
+          name: S.optional(S.String),
           multicastGroupRangeActivation: S.optional(S.String),
-          labels: S.optional(__S(3168, __c99, 0)),
+          resourceState: S.optional(S.String),
+          multicastConsumerAssociation: S.optional(S.String),
+          description: S.optional(S.String),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          logConfig: S.optional(__S(1920, __c60, 0)),
+          state: S.optional(__S(1824, __c57, 0)),
+          labels: S.optional(__S(3360, __c105, 0)),
         }),
       ).annotate({ identifier: "MulticastGroupConsumerActivation" });
   }
 }
-function __c56(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1826, __c57, 2),
+          __S(1986, __c62, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             producerExtensionId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6928,50 +7653,51 @@ function __c56(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsProducerExtensionsRequest" });
   }
 }
-function __c57(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          responseBodyAction: S.optional(S.String),
           requestBodyAction: S.optional(S.String),
+          responseBodyAction: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProducerExtensionExtensionBehavior" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           service: S.optional(S.String),
-          extensionBehavior: S.optional(__S(1824, __c57, 0)),
+          supportedEvents: S.optional(__S(3424, __c107, 0)),
           authority: S.optional(S.String),
-          supportedEvents: S.optional(__S(3232, __c101, 0)),
           observabilityMode: S.optional(S.Boolean),
+          extensionBehavior: S.optional(__S(1984, __c62, 0)),
         }),
       ).annotate({ identifier: "ProducerExtensionExtensionSettings" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           createTime: S.optional(S.String),
-          extensionSettings: S.optional(__S(1825, __c57, 1)),
-          phase: S.optional(S.String),
-          labels: S.optional(__S(3168, __c99, 0)),
-          description: S.optional(S.String),
-          etag: S.optional(S.String),
           updateTime: S.optional(S.String),
+          etag: S.optional(S.String),
+          phase: S.optional(S.String),
+          labels: S.optional(__S(3360, __c105, 0)),
+          description: S.optional(S.String),
           name: S.optional(S.String),
+          extensionSettings: S.optional(__S(1985, __c62, 1)),
         }),
       ).annotate({ identifier: "ProducerExtension" });
   }
 }
-function __c58(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1888, __c59, 0),
+          __S(2048, __c64, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
-            serviceBindingId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            serviceBindingId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -6983,31 +7709,32 @@ function __c58(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsServiceBindingsRequest" });
   }
 }
-function __c59(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(3168, __c99, 0)),
-          createTime: S.optional(S.String),
           description: S.optional(S.String),
-          service: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          name: S.optional(S.String),
           serviceId: S.optional(S.String),
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          service: S.optional(S.String),
+          labels: S.optional(__S(3360, __c105, 0)),
         }),
       ).annotate({ identifier: "ServiceBinding" });
   }
 }
-function __c60(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1955, __c61, 3),
+          __S(2115, __c66, 3),
           S.Struct({
-            serviceLbPolicyId: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            serviceLbPolicyId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7019,52 +7746,53 @@ function __c60(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsServiceLbPoliciesRequest" });
   }
 }
-function __c61(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          enable: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ServiceLbPolicyAutoCapacityDrain" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          isolationMode: S.optional(S.String),
-          isolationGranularity: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ServiceLbPolicyIsolationConfig" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           failoverHealthThreshold: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ServiceLbPolicyFailoverConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          isolationGranularity: S.optional(S.String),
+          isolationMode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ServiceLbPolicyIsolationConfig" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          enable: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ServiceLbPolicyAutoCapacityDrain" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          autoCapacityDrain: S.optional(__S(1952, __c61, 0)),
-          isolationConfig: S.optional(__S(1953, __c61, 1)),
-          failoverConfig: S.optional(__S(1954, __c61, 2)),
-          name: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          description: S.optional(S.String),
+          failoverConfig: S.optional(__S(2112, __c66, 0)),
           loadBalancingAlgorithm: S.optional(S.String),
-          labels: S.optional(__S(3168, __c99, 0)),
+          name: S.optional(S.String),
+          isolationConfig: S.optional(__S(2113, __c66, 1)),
           createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          autoCapacityDrain: S.optional(__S(2114, __c66, 2)),
+          labels: S.optional(__S(3360, __c105, 0)),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "ServiceLbPolicy" });
   }
 }
-function __c62(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2021, __c63, 5),
+          __S(2181, __c68, 5),
           S.Struct({
-            tcpRouteId: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            tcpRouteId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7076,7 +7804,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsTcpRoutesRequest" });
   }
 }
-function __c63(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7086,7 +7814,7 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "TcpRouteRouteMatch" });
     case 1:
-      return S.Array(__S(2016, __c63, 0));
+      return S.Array(__S(2176, __c68, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7098,35 +7826,103 @@ function __c63(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          matches: S.optional(__S(2017, __c63, 1)),
-          action: S.optional(__S(2018, __c63, 2)),
+          matches: S.optional(__S(2177, __c68, 1)),
+          action: S.optional(__S(2178, __c68, 2)),
         }),
       ).annotate({ identifier: "TcpRouteRouteRule" });
     case 4:
-      return S.Array(__S(2019, __c63, 3));
+      return S.Array(__S(2179, __c68, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(3168, __c99, 0)),
+          description: S.optional(S.String),
+          rules: S.optional(__S(2180, __c68, 4)),
+          name: S.optional(S.String),
+          labels: S.optional(__S(3360, __c105, 0)),
+          gateways: S.optional(__S(3392, __c106, 0)),
+          meshes: S.optional(__S(3392, __c106, 0)),
           selfLink: S.optional(S.String),
           createTime: S.optional(S.String),
-          name: S.optional(S.String),
-          meshes: S.optional(__S(3200, __c100, 0)),
           updateTime: S.optional(S.String),
-          description: S.optional(S.String),
-          rules: S.optional(__S(2020, __c63, 4)),
-          gateways: S.optional(__S(3200, __c100, 0)),
         }),
       ).annotate({ identifier: "TcpRoute" });
   }
 }
-function __c64(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2085, __c65, 5),
+          __S(2244, __c70, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
+            telemetryPolicyId: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "v1/{+parent}/telemetryPolicies",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "CreateProjectsLocationsTelemetryPoliciesRequest" });
+  }
+}
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          attributeName: S.optional(S.String),
+          literalValue: S.optional(S.String),
+          fromHeaderValue: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TracingConfigurationCustomSpanAttribute" });
+    case 1:
+      return S.Array(__S(2240, __c70, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          samplingRate: S.optional(S.Number),
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "TracingConfigurationParentBasedSampling" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          customSpanAttributes: S.optional(__S(2241, __c70, 1)),
+          samplingRate: S.optional(S.Number),
+          parentBasedSampling: S.optional(__S(2242, __c70, 2)),
+        }),
+      ).annotate({ identifier: "TracingConfiguration" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          uid: S.optional(S.String),
+          etag: S.optional(S.String),
+          deleteTime: S.optional(S.String),
+          telemetryTarget: S.optional(__S(4736, __c148, 0)),
+          tracingConfiguration: S.optional(__S(2243, __c70, 3)),
+          annotations: S.optional(__S(3360, __c105, 0)),
+          displayName: S.optional(S.String),
+          labels: S.optional(__S(3360, __c105, 0)),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          reconciling: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "TelemetryPolicy" });
+  }
+}
+function __c71(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(2309, __c72, 5),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             tlsRouteId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -7140,7 +7936,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsTlsRoutesRequest" });
   }
 }
-function __c65(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7152,47 +7948,48 @@ function __c65(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sniHost: S.optional(__S(3200, __c100, 0)),
-          alpn: S.optional(__S(3200, __c100, 0)),
+          alpn: S.optional(__S(3392, __c106, 0)),
+          sniHost: S.optional(__S(3392, __c106, 0)),
         }),
       ).annotate({ identifier: "TlsRouteRouteMatch" });
     case 2:
-      return S.Array(__S(2081, __c65, 1));
+      return S.Array(__S(2305, __c72, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          action: S.optional(__S(2080, __c65, 0)),
-          matches: S.optional(__S(2082, __c65, 2)),
+          action: S.optional(__S(2304, __c72, 0)),
+          matches: S.optional(__S(2306, __c72, 2)),
         }),
       ).annotate({ identifier: "TlsRouteRouteRule" });
     case 4:
-      return S.Array(__S(2083, __c65, 3));
+      return S.Array(__S(2307, __c72, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          targetProxies: S.optional(__S(3200, __c100, 0)),
-          updateTime: S.optional(S.String),
-          labels: S.optional(__S(3168, __c99, 0)),
-          rules: S.optional(__S(2084, __c65, 4)),
+          gateways: S.optional(__S(3392, __c106, 0)),
+          labels: S.optional(__S(3360, __c105, 0)),
           name: S.optional(S.String),
-          createTime: S.optional(S.String),
+          meshes: S.optional(__S(3392, __c106, 0)),
+          targetProxies: S.optional(__S(3392, __c106, 0)),
+          description: S.optional(S.String),
           selfLink: S.optional(S.String),
-          meshes: S.optional(__S(3200, __c100, 0)),
-          gateways: S.optional(__S(3200, __c100, 0)),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          rules: S.optional(__S(2308, __c72, 4)),
         }),
       ).annotate({ identifier: "TlsRoute" });
   }
 }
-function __c66(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2149, __c67, 5),
+          __S(2373, __c74, 5),
           S.Struct({
-            wasmPluginId: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            wasmPluginId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7204,67 +8001,68 @@ function __c66(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsWasmPluginsRequest" });
   }
 }
-function __c67(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          imageUri: S.optional(S.String),
-          imageDigest: S.optional(S.String),
-          labels: S.optional(__S(3168, __c99, 0)),
-          pluginConfigUri: S.optional(S.String),
-          createTime: S.optional(S.String),
-          pluginConfigData: S.optional(S.String),
-          pluginConfigDigest: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WasmPluginVersionDetails" });
-    case 1:
-      return S.Record(S.String, __S(2144, __c67, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          enable: S.optional(S.Boolean),
-          sampleRate: S.optional(S.Number),
-          minLogLevel: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WasmPluginLogConfig" });
-    case 3:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "WasmPluginUsedBy" });
-    case 4:
-      return S.Array(__S(2147, __c67, 3));
-    case 5:
+    case 1:
+      return S.Array(__S(2368, __c74, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           createTime: S.optional(S.String),
-          labels: S.optional(__S(3168, __c99, 0)),
-          mainVersionId: S.optional(S.String),
           updateTime: S.optional(S.String),
-          kmsKeyName: S.optional(S.String),
+          imageUri: S.optional(S.String),
+          labels: S.optional(__S(3360, __c105, 0)),
           description: S.optional(S.String),
-          versions: S.optional(__S(2145, __c67, 1)),
-          logConfig: S.optional(__S(2146, __c67, 2)),
-          kmsKeyVersion: S.optional(S.String),
-          usedBy: S.optional(__S(2148, __c67, 4)),
+          imageDigest: S.optional(S.String),
+          pluginConfigUri: S.optional(S.String),
+          pluginConfigData: S.optional(S.String),
+          pluginConfigDigest: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WasmPluginVersionDetails" });
+    case 3:
+      return S.Record(S.String, __S(2370, __c74, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          enable: S.optional(S.Boolean),
+          minLogLevel: S.optional(S.String),
+          sampleRate: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "WasmPluginLogConfig" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          kmsKeyName: S.optional(S.String),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          usedBy: S.optional(__S(2369, __c74, 1)),
           name: S.optional(S.String),
+          mainVersionId: S.optional(S.String),
+          description: S.optional(S.String),
+          versions: S.optional(__S(2371, __c74, 3)),
+          labels: S.optional(__S(3360, __c105, 0)),
+          logConfig: S.optional(__S(2372, __c74, 4)),
+          kmsKeyVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "WasmPlugin" });
   }
 }
-function __c68(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2208, __c69, 0),
+          __S(2432, __c76, 0),
           S.Struct({
-            wasmPluginVersionId: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            wasmPluginVersionId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7276,30 +8074,31 @@ function __c68(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsWasmPluginsVersionsRequest" });
   }
 }
-function __c69(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          name: S.optional(S.String),
-          imageDigest: S.optional(S.String),
-          createTime: S.optional(S.String),
-          pluginConfigUri: S.optional(S.String),
           pluginConfigData: S.optional(S.String),
-          labels: S.optional(__S(3168, __c99, 0)),
           description: S.optional(S.String),
-          imageUri: S.optional(S.String),
+          imageDigest: S.optional(S.String),
+          name: S.optional(S.String),
+          labels: S.optional(__S(3360, __c105, 0)),
           pluginConfigDigest: S.optional(S.String),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          imageUri: S.optional(S.String),
+          pluginConfigUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "WasmPluginVersion" });
   }
 }
-function __c70(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           etag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -7312,13 +8111,14 @@ function __c70(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsAgentConnectivityTemplatesRequest" });
   }
 }
-function __c71(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -7329,13 +8129,14 @@ function __c71(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsAgentGatewaysRequest" });
   }
 }
-function __c72(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -7346,11 +8147,12 @@ function __c72(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsAuthzExtensionsRequest" });
   }
 }
-function __c73(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -7363,11 +8165,12 @@ function __c73(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsCdnEdgeExtensionsRequest" });
   }
 }
-function __c74(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7379,11 +8182,12 @@ function __c74(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsEndpointPoliciesRequest" });
   }
 }
-function __c75(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           etag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -7396,11 +8200,12 @@ function __c75(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsExtensionBindingsRequest" });
   }
 }
-function __c76(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7412,11 +8217,12 @@ function __c76(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsGatewaysRequest" });
   }
 }
-function __c77(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7428,11 +8234,12 @@ function __c77(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsGrpcRoutesRequest" });
   }
 }
-function __c78(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7444,13 +8251,14 @@ function __c78(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsHttpRoutesRequest" });
   }
 }
-function __c79(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -7461,13 +8269,14 @@ function __c79(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsLbEdgeExtensionsRequest" });
   }
 }
-function __c80(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -7478,13 +8287,14 @@ function __c80(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsLbRouteExtensionsRequest" });
   }
 }
-function __c81(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -7495,11 +8305,36 @@ function __c81(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsLbTrafficExtensionsRequest" });
   }
 }
-function __c82(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          body: S.optional(__S(2880, __c90, 0).pipe(T.HttpBody())),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "v1/{+name}:cancel",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "CancelProjectsLocationsOperationsRequest" });
+  }
+}
+function __c90(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "CancelOperationRequest" });
+  }
+}
+function __c91(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7511,36 +8346,14 @@ function __c82(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsMeshesRequest" });
   }
 }
-function __c83(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(2688, __c84, 0).pipe(T.HttpBody())),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "v1/{+name}:cancel",
-            baseUrl: "https://networkservices.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "CancelProjectsLocationsOperationsRequest" });
-  }
-}
-function __c84(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "CancelOperationRequest" });
-  }
-}
-function __c85(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           requestId: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -7551,13 +8364,14 @@ function __c85(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsMulticastConsumerAssociationsRequest" });
   }
 }
-function __c86(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -7568,11 +8382,12 @@ function __c86(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsMulticastGroupConsumerActivationsRequest" });
   }
 }
-function __c87(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7584,11 +8399,12 @@ function __c87(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsOperationsRequest" });
   }
 }
-function __c88(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           etag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -7601,13 +8417,14 @@ function __c88(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsProducerExtensionsRequest" });
   }
 }
-function __c89(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -7618,11 +8435,12 @@ function __c89(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsServiceBindingsRequest" });
   }
 }
-function __c90(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7634,11 +8452,12 @@ function __c90(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsServiceLbPoliciesRequest" });
   }
 }
-function __c91(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7650,11 +8469,30 @@ function __c91(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsTcpRoutesRequest" });
   }
 }
-function __c92(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          etag: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "v1/{+name}",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteProjectsLocationsTelemetryPoliciesRequest" });
+  }
+}
+function __c100(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7666,45 +8504,14 @@ function __c92(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsTlsRoutesRequest" });
   }
 }
-function __c93(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "v1/{+name}",
-            baseUrl: "https://networkservices.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteProjectsLocationsWasmPluginsRequest" });
-  }
-}
-function __c94(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "v1/{+name}",
-            baseUrl: "https://networkservices.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteProjectsLocationsWasmPluginsVersionsRequest" });
-  }
-}
-function __c95(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3075, __c96, 3),
+          __S(3267, __c102, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             agentConnectivityTemplateId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -7718,104 +8525,139 @@ function __c95(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsAgentConnectivityTemplatesRequest" });
   }
 }
-function __c96(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          domains: S.optional(__S(3200, __c100, 0)),
-          domain: S.optional(S.String),
-          targetNetwork: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DnsPeeringConfig" });
-    case 1:
       return S.suspend(() =>
         S.Struct({
           additionalRoots: S.optional(S.String),
           trustConfig: S.optional(S.String),
         }),
       ).annotate({ identifier: "EgressNetworkConfigTlsConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.optional(S.String),
+          targetNetwork: S.optional(S.String),
+          domains: S.optional(__S(3392, __c106, 0)),
+        }),
+      ).annotate({ identifier: "DnsPeeringConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          trustConfig: S.optional(S.String),
-          dnsPeeringConfig: S.optional(__S(3072, __c96, 0)),
           vpcEgress: S.optional(S.String),
           networkAttachment: S.optional(S.String),
-          tlsConfig: S.optional(__S(3073, __c96, 1)),
+          tlsConfig: S.optional(__S(3264, __c102, 0)),
+          trustConfig: S.optional(S.String),
+          dnsPeeringConfig: S.optional(__S(3265, __c102, 1)),
         }),
       ).annotate({ identifier: "EgressNetworkConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          egressNetworkConfig: S.optional(__S(3074, __c96, 2)),
           name: S.optional(S.String),
-          createTime: S.optional(S.String),
-          labels: S.optional(__S(3168, __c99, 0)),
+          labels: S.optional(__S(3360, __c105, 0)),
           deploymentModel: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          accessPath: S.optional(S.String),
           etag: S.optional(S.String),
           description: S.optional(S.String),
-          accessTypes: S.optional(__S(3232, __c101, 0)),
+          accessPath: S.optional(S.String),
           agentCompute: S.optional(S.String),
+          accessTypes: S.optional(__S(3424, __c107, 0)),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          egressNetworkConfig: S.optional(__S(3266, __c102, 2)),
         }),
       ).annotate({ identifier: "AgentConnectivityTemplate" });
   }
 }
-function __c97(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c98(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(3104, __c97, 0));
+      return S.Array(__S(3296, __c103, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(3136, __c98, 0)),
           code: S.optional(S.Number),
+          details: S.optional(__S(3328, __c104, 0)),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(__S(3137, __c98, 1)),
-          done: S.optional(S.Boolean),
+          error: S.optional(__S(3329, __c104, 1)),
+          metadata: S.optional(__S(3296, __c103, 0)),
+          response: S.optional(__S(3296, __c103, 0)),
           name: S.optional(S.String),
-          response: S.optional(__S(3104, __c97, 0)),
-          metadata: S.optional(__S(3104, __c97, 0)),
+          done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Operation" });
   }
 }
-function __c99(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c100(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c101(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c102(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "v1/{+name}",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteProjectsLocationsWasmPluginsRequest" });
+  }
+}
+function __c109(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "v1/{+name}",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteProjectsLocationsWasmPluginsVersionsRequest" });
+  }
+}
+function __c110(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
         }).pipe(
@@ -7828,61 +8670,62 @@ function __c102(j: number): any {
       ).annotate({ identifier: "GetIamPolicyProjectsLocationsEdgeCacheKeysetsRequest" });
   }
 }
-function __c103(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
+          logType: S.optional(S.String),
+          exemptedMembers: S.optional(__S(3392, __c106, 0)),
+        }),
+      ).annotate({ identifier: "AuditLogConfig" });
+    case 1:
+      return S.Array(__S(3552, __c111, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          auditLogConfigs: S.optional(__S(3553, __c111, 1)),
+          service: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AuditConfig" });
+    case 3:
+      return S.Array(__S(3554, __c111, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           location: S.optional(S.String),
           description: S.optional(S.String),
+          title: S.optional(S.String),
           expression: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          condition: S.optional(__S(3296, __c103, 0)),
-          role: S.optional(S.String),
-          members: S.optional(__S(3200, __c100, 0)),
-        }),
-      ).annotate({ identifier: "Binding" });
-    case 2:
-      return S.Array(__S(3297, __c103, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          logType: S.optional(S.String),
-          exemptedMembers: S.optional(__S(3200, __c100, 0)),
-        }),
-      ).annotate({ identifier: "AuditLogConfig" });
-    case 4:
-      return S.Array(__S(3299, __c103, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          service: S.optional(S.String),
-          auditLogConfigs: S.optional(__S(3300, __c103, 4)),
+          condition: S.optional(__S(3556, __c111, 4)),
+          members: S.optional(__S(3392, __c106, 0)),
+          role: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AuditConfig" });
+      ).annotate({ identifier: "Binding" });
     case 6:
-      return S.Array(__S(3301, __c103, 5));
+      return S.Array(__S(3557, __c111, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.Number),
-          bindings: S.optional(__S(3298, __c103, 2)),
-          auditConfigs: S.optional(__S(3302, __c103, 6)),
           etag: S.optional(S.String),
+          auditConfigs: S.optional(__S(3555, __c111, 3)),
+          bindings: S.optional(__S(3558, __c111, 6)),
         }),
       ).annotate({ identifier: "Policy" });
   }
 }
-function __c104(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -7895,11 +8738,12 @@ function __c104(j: number): any {
       ).annotate({ identifier: "GetIamPolicyProjectsLocationsEdgeCacheOriginsRequest" });
   }
 }
-function __c105(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -7912,11 +8756,12 @@ function __c105(j: number): any {
       ).annotate({ identifier: "GetIamPolicyProjectsLocationsEdgeCacheServicesRequest" });
   }
 }
-function __c106(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7928,25 +8773,26 @@ function __c106(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsRequest" });
   }
 }
-function __c107(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          metadata: S.optional(__S(3296, __c103, 0)),
+          labels: S.optional(__S(3360, __c105, 0)),
           displayName: S.optional(S.String),
-          metadata: S.optional(__S(3104, __c97, 0)),
-          labels: S.optional(__S(3168, __c99, 0)),
           locationId: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
 }
-function __c108(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7958,11 +8804,12 @@ function __c108(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsAgentConnectivityTemplatesRequest" });
   }
 }
-function __c109(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7974,11 +8821,12 @@ function __c109(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsAgentGatewaysRequest" });
   }
 }
-function __c110(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7990,11 +8838,12 @@ function __c110(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsAuthzExtensionsRequest" });
   }
 }
-function __c111(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8006,47 +8855,16 @@ function __c111(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsCdnEdgeExtensionsRequest" });
   }
 }
-function __c112(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+name}",
-            baseUrl: "https://networkservices.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetProjectsLocationsEndpointPoliciesRequest" });
-  }
-}
-function __c113(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+name}",
-            baseUrl: "https://networkservices.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetProjectsLocationsExtensionBindingsRequest" });
-  }
-}
-function __c114(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3686, __c115, 6),
+          __S(3878, __c121, 6),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             agentGatewayId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -8058,31 +8876,29 @@ function __c114(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsAgentGatewaysRequest" });
   }
 }
-function __c115(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          serviceExtensionsServiceAccount: S.optional(S.String),
-          rootCertificates: S.optional(__S(3200, __c100, 0)),
-          mtlsEndpoint: S.optional(S.String),
+          governedAccessPath: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AgentGatewayAgentGatewayOutputCard" });
+      ).annotate({ identifier: "AgentGatewayGoogleManaged" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          resourceUris: S.optional(__S(3392, __c106, 0)),
           resourceUri: S.optional(S.String),
-          resourceUris: S.optional(__S(3200, __c100, 0)),
         }),
       ).annotate({ identifier: "AgentGatewaySelfManaged" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          domains: S.optional(__S(3200, __c100, 0)),
-          targetProject: S.optional(S.String),
-          targetNetwork: S.optional(S.String),
+          rootCertificates: S.optional(__S(3392, __c106, 0)),
+          mtlsEndpoint: S.optional(S.String),
+          serviceExtensionsServiceAccount: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AgentGatewayNetworkConfigDnsPeeringConfig" });
+      ).annotate({ identifier: "AgentGatewayAgentGatewayOutputCard" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -8092,41 +8908,78 @@ function __c115(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          dnsPeeringConfig: S.optional(__S(3682, __c115, 2)),
-          egress: S.optional(__S(3683, __c115, 3)),
+          targetProject: S.optional(S.String),
+          targetNetwork: S.optional(S.String),
+          domains: S.optional(__S(3392, __c106, 0)),
         }),
-      ).annotate({ identifier: "AgentGatewayNetworkConfig" });
+      ).annotate({ identifier: "AgentGatewayNetworkConfigDnsPeeringConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          governedAccessPath: S.optional(S.String),
+          egress: S.optional(__S(3875, __c121, 3)),
+          dnsPeeringConfig: S.optional(__S(3876, __c121, 4)),
         }),
-      ).annotate({ identifier: "AgentGatewayGoogleManaged" });
+      ).annotate({ identifier: "AgentGatewayNetworkConfig" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          agentGatewayCard: S.optional(__S(3680, __c115, 0)),
-          selfManaged: S.optional(__S(3681, __c115, 1)),
-          networkConfig: S.optional(__S(3684, __c115, 4)),
-          googleManaged: S.optional(__S(3685, __c115, 5)),
-          registries: S.optional(__S(3200, __c100, 0)),
-          name: S.optional(S.String),
-          agentConnectivityTemplate: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          labels: S.optional(__S(3168, __c99, 0)),
-          etag: S.optional(S.String),
+          registries: S.optional(__S(3392, __c106, 0)),
           createTime: S.optional(S.String),
+          googleManaged: S.optional(__S(3872, __c121, 0)),
+          selfManaged: S.optional(__S(3873, __c121, 1)),
+          protocols: S.optional(__S(3424, __c107, 0)),
+          agentGatewayCard: S.optional(__S(3874, __c121, 2)),
+          agentConnectivityTemplate: S.optional(S.String),
+          labels: S.optional(__S(3360, __c105, 0)),
+          name: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          networkConfig: S.optional(__S(3877, __c121, 5)),
           description: S.optional(S.String),
-          protocols: S.optional(__S(3232, __c101, 0)),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "AgentGateway" });
   }
 }
-function __c116(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1/{+name}",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "GetProjectsLocationsEndpointPoliciesRequest" });
+  }
+}
+function __c123(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1/{+name}",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "GetProjectsLocationsExtensionBindingsRequest" });
+  }
+}
+function __c124(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8138,11 +8991,12 @@ function __c116(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsGatewaysRequest" });
   }
 }
-function __c117(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8154,25 +9008,26 @@ function __c117(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsGatewaysRouteViewsRequest" });
   }
 }
-function __c118(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          routeId: S.optional(S.String),
+          routeLocation: S.optional(S.String),
+          routeProjectNumber: S.optional(S.String),
           name: S.optional(S.String),
           routeType: S.optional(S.String),
-          routeId: S.optional(S.String),
-          routeProjectNumber: S.optional(S.String),
-          routeLocation: S.optional(S.String),
         }),
       ).annotate({ identifier: "GatewayRouteView" });
   }
 }
-function __c119(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8184,11 +9039,12 @@ function __c119(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsGrpcRoutesRequest" });
   }
 }
-function __c120(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8200,11 +9056,12 @@ function __c120(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsHttpRoutesRequest" });
   }
 }
-function __c121(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8216,11 +9073,12 @@ function __c121(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsLbEdgeExtensionsRequest" });
   }
 }
-function __c122(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8232,11 +9090,12 @@ function __c122(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsLbRouteExtensionsRequest" });
   }
 }
-function __c123(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8248,11 +9107,12 @@ function __c123(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsLbTrafficExtensionsRequest" });
   }
 }
-function __c124(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8264,62 +9124,17 @@ function __c124(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsMeshesRequest" });
   }
 }
-function __c125(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+name}",
-            baseUrl: "https://networkservices.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetProjectsLocationsMeshesRouteViewsRequest" });
-  }
-}
-function __c126(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          routeType: S.optional(S.String),
-          name: S.optional(S.String),
-          routeId: S.optional(S.String),
-          routeProjectNumber: S.optional(S.String),
-          routeLocation: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MeshRouteView" });
-  }
-}
-function __c127(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+name}",
-            baseUrl: "https://networkservices.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetProjectsLocationsMulticastConsumerAssociationsRequest" });
-  }
-}
-function __c128(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4128, __c129, 0),
+          __S(4288, __c134, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             authzExtensionId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -8331,34 +9146,83 @@ function __c128(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsAuthzExtensionsRequest" });
   }
 }
-function __c129(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          failOpen: S.optional(S.Boolean),
-          authority: S.optional(S.String),
-          metadata: S.optional(__S(3104, __c97, 0)),
           wireFormat: S.optional(S.String),
-          service: S.optional(S.String),
-          labels: S.optional(__S(3168, __c99, 0)),
-          createTime: S.optional(S.String),
-          name: S.optional(S.String),
-          timeout: S.optional(S.String),
           updateTime: S.optional(S.String),
-          forwardAttributes: S.optional(__S(3200, __c100, 0)),
+          metadata: S.optional(__S(3296, __c103, 0)),
+          labels: S.optional(__S(3360, __c105, 0)),
+          forwardHeaders: S.optional(__S(3392, __c106, 0)),
           loadBalancingScheme: S.optional(S.String),
-          forwardHeaders: S.optional(__S(3200, __c100, 0)),
+          failOpen: S.optional(S.Boolean),
+          createTime: S.optional(S.String),
+          forwardAttributes: S.optional(__S(3392, __c106, 0)),
+          timeout: S.optional(S.String),
+          description: S.optional(S.String),
+          authority: S.optional(S.String),
+          name: S.optional(S.String),
+          service: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuthzExtension" });
   }
 }
-function __c130(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1/{+name}",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "GetProjectsLocationsMeshesRouteViewsRequest" });
+  }
+}
+function __c136(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          routeType: S.optional(S.String),
+          routeProjectNumber: S.optional(S.String),
+          routeId: S.optional(S.String),
+          routeLocation: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MeshRouteView" });
+  }
+}
+function __c137(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1/{+name}",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "GetProjectsLocationsMulticastConsumerAssociationsRequest" });
+  }
+}
+function __c138(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8370,11 +9234,12 @@ function __c130(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsMulticastGroupConsumerActivationsRequest" });
   }
 }
-function __c131(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8386,11 +9251,12 @@ function __c131(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsOperationsRequest" });
   }
 }
-function __c132(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8402,11 +9268,12 @@ function __c132(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsProducerExtensionsRequest" });
   }
 }
-function __c133(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8418,11 +9285,12 @@ function __c133(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsServiceBindingsRequest" });
   }
 }
-function __c134(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8434,11 +9302,12 @@ function __c134(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsServiceLbPoliciesRequest" });
   }
 }
-function __c135(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8450,11 +9319,29 @@ function __c135(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsTcpRoutesRequest" });
   }
 }
-function __c136(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1/{+name}",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "GetProjectsLocationsTelemetryPoliciesRequest" });
+  }
+}
+function __c145(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8466,11 +9353,99 @@ function __c136(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsTlsRoutesRequest" });
   }
 }
-function __c137(j: number): any {
+function __c146(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(4768, __c149, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            cdnEdgeExtensionId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "v1/{+parent}/cdnEdgeExtensions",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "CreateProjectsLocationsCdnEdgeExtensionsRequest" });
+  }
+}
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          metadata: S.optional(__S(3296, __c103, 0)),
+          name: S.optional(S.String),
+          observabilityMode: S.optional(S.Boolean),
+          requestBodySendMode: S.optional(S.String),
+          authority: S.optional(S.String),
+          timeout: S.optional(S.String),
+          responseBodySendMode: S.optional(S.String),
+          forwardHeaders: S.optional(__S(3392, __c106, 0)),
+          supportedEvents: S.optional(__S(3424, __c107, 0)),
+          forwardAttributes: S.optional(__S(3392, __c106, 0)),
+          service: S.optional(S.String),
+          failOpen: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ExtensionChainExtension" });
+    case 1:
+      return S.Array(__S(4704, __c147, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          celExpression: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExtensionChainMatchCondition" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          extensions: S.optional(__S(4705, __c147, 1)),
+          matchCondition: S.optional(__S(4706, __c147, 2)),
+        }),
+      ).annotate({ identifier: "ExtensionChain" });
+    case 4:
+      return S.Array(__S(4707, __c147, 3));
+  }
+}
+function __c148(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          resources: S.optional(__S(3392, __c106, 0)),
+        }),
+      ).annotate({ identifier: "CdnEdgeExtensionTarget" });
+  }
+}
+function __c149(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          extensionChains: S.optional(__S(4708, __c147, 4)),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
+          labels: S.optional(__S(3360, __c105, 0)),
+          target: S.optional(__S(4736, __c148, 0)),
+        }),
+      ).annotate({ identifier: "CdnEdgeExtension" });
+  }
+}
+function __c150(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -8483,11 +9458,12 @@ function __c137(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsWasmPluginsRequest" });
   }
 }
-function __c138(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8499,16 +9475,17 @@ function __c138(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsWasmPluginsVersionsRequest" });
   }
 }
-function __c139(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(3392, __c106, 0).pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          extraLocationTypes: S.optional(__S(3200, __c100, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8518,107 +9495,26 @@ function __c139(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsRequest" });
     case 1:
-      return S.Array(__S(3424, __c107, 0));
+      return S.Array(__S(3680, __c115, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(4449, __c139, 1)),
           nextPageToken: S.optional(S.String),
+          locations: S.optional(__S(4865, __c152, 1)),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
 }
-function __c140(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(4545, __c142, 1),
-          S.Struct({
-            parent: S.String.pipe(T.Label()),
-            requestId: S.optional(S.String.pipe(T.Query())),
-            cdnEdgeExtensionId: S.optional(S.String.pipe(T.Query())),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "v1/{+parent}/cdnEdgeExtensions",
-            baseUrl: "https://networkservices.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "CreateProjectsLocationsCdnEdgeExtensionsRequest" });
-  }
-}
-function __c141(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          celExpression: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ExtensionChainMatchCondition" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          requestBodySendMode: S.optional(S.String),
-          observabilityMode: S.optional(S.Boolean),
-          authority: S.optional(S.String),
-          failOpen: S.optional(S.Boolean),
-          forwardHeaders: S.optional(__S(3200, __c100, 0)),
-          name: S.optional(S.String),
-          timeout: S.optional(S.String),
-          responseBodySendMode: S.optional(S.String),
-          supportedEvents: S.optional(__S(3232, __c101, 0)),
-          service: S.optional(S.String),
-          metadata: S.optional(__S(3104, __c97, 0)),
-          forwardAttributes: S.optional(__S(3200, __c100, 0)),
-        }),
-      ).annotate({ identifier: "ExtensionChainExtension" });
-    case 2:
-      return S.Array(__S(4513, __c141, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          matchCondition: S.optional(__S(4512, __c141, 0)),
-          extensions: S.optional(__S(4514, __c141, 2)),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ExtensionChain" });
-    case 4:
-      return S.Array(__S(4515, __c141, 3));
-  }
-}
-function __c142(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          resources: S.optional(__S(3200, __c100, 0)),
-        }),
-      ).annotate({ identifier: "CdnEdgeExtensionTarget" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          updateTime: S.optional(S.String),
-          description: S.optional(S.String),
-          target: S.optional(__S(4544, __c142, 0)),
-          createTime: S.optional(S.String),
-          labels: S.optional(__S(3168, __c99, 0)),
-          extensionChains: S.optional(__S(4516, __c141, 4)),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CdnEdgeExtension" });
-  }
-}
-function __c143(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8628,26 +9524,27 @@ function __c143(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsAgentConnectivityTemplatesRequest" });
     case 1:
-      return S.Array(__S(3075, __c96, 3));
+      return S.Array(__S(3267, __c102, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          agentConnectivityTemplates: S.optional(__S(4577, __c143, 1)),
-          unreachable: S.optional(__S(3200, __c100, 0)),
+          unreachable: S.optional(__S(3392, __c106, 0)),
+          agentConnectivityTemplates: S.optional(__S(4897, __c153, 1)),
         }),
       ).annotate({ identifier: "ListAgentConnectivityTemplatesResponse" });
   }
 }
-function __c144(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -8658,27 +9555,28 @@ function __c144(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsAgentGatewaysRequest" });
     case 1:
-      return S.Array(__S(3686, __c115, 6));
+      return S.Array(__S(3878, __c121, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(3200, __c100, 0)),
+          agentGateways: S.optional(__S(4929, __c154, 1)),
           nextPageToken: S.optional(S.String),
-          agentGateways: S.optional(__S(4609, __c144, 1)),
+          unreachable: S.optional(__S(3392, __c106, 0)),
         }),
       ).annotate({ identifier: "ListAgentGatewaysResponse" });
   }
 }
-function __c145(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8688,27 +9586,28 @@ function __c145(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsAuthzExtensionsRequest" });
     case 1:
-      return S.Array(__S(4128, __c129, 0));
+      return S.Array(__S(4288, __c134, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(3200, __c100, 0)),
-          authzExtensions: S.optional(__S(4641, __c145, 1)),
+          authzExtensions: S.optional(__S(4961, __c155, 1)),
+          unreachable: S.optional(__S(3392, __c106, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAuthzExtensionsResponse" });
   }
 }
-function __c146(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8718,26 +9617,27 @@ function __c146(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsCdnEdgeExtensionsRequest" });
     case 1:
-      return S.Array(__S(4545, __c142, 1));
+      return S.Array(__S(4768, __c149, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          cdnEdgeExtensions: S.optional(__S(4673, __c146, 1)),
-          unreachable: S.optional(__S(3200, __c100, 0)),
+          unreachable: S.optional(__S(3392, __c106, 0)),
+          cdnEdgeExtensions: S.optional(__S(4993, __c156, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListCdnEdgeExtensionsResponse" });
   }
 }
-function __c147(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8747,25 +9647,26 @@ function __c147(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsEndpointPoliciesRequest" });
     case 1:
-      return S.Array(__S(4933, __c154, 5));
+      return S.Array(__S(5157, __c161, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(3200, __c100, 0)),
           nextPageToken: S.optional(S.String),
-          endpointPolicies: S.optional(__S(4705, __c147, 1)),
+          endpointPolicies: S.optional(__S(5025, __c157, 1)),
+          unreachable: S.optional(__S(3392, __c106, 0)),
         }),
       ).annotate({ identifier: "ListEndpointPoliciesResponse" });
   }
 }
-function __c148(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8779,21 +9680,22 @@ function __c148(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(3200, __c100, 0)),
           nextPageToken: S.optional(S.String),
-          extensionBindings: S.optional(__S(4737, __c148, 1)),
+          unreachable: S.optional(__S(3392, __c106, 0)),
+          extensionBindings: S.optional(__S(5057, __c158, 1)),
         }),
       ).annotate({ identifier: "ListExtensionBindingsResponse" });
   }
 }
-function __c149(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8807,107 +9709,21 @@ function __c149(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          gateways: S.optional(__S(4769, __c149, 1)),
-          unreachable: S.optional(__S(3200, __c100, 0)),
+          gateways: S.optional(__S(5089, __c159, 1)),
+          unreachable: S.optional(__S(3392, __c106, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListGatewaysResponse" });
   }
 }
-function __c150(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+parent}/routeViews",
-            baseUrl: "https://networkservices.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ListProjectsLocationsGatewaysRouteViewsRequest" });
-    case 1:
-      return S.Array(__S(3776, __c118, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          gatewayRouteViews: S.optional(__S(4801, __c150, 1)),
-          unreachable: S.optional(__S(3200, __c100, 0)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListGatewayRouteViewsResponse" });
-  }
-}
-function __c151(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+parent}/grpcRoutes",
-            baseUrl: "https://networkservices.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ListProjectsLocationsGrpcRoutesRequest" });
-    case 1:
-      return S.Array(__S(873, __c27, 9));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          grpcRoutes: S.optional(__S(4833, __c151, 1)),
-          unreachable: S.optional(__S(3200, __c100, 0)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListGrpcRoutesResponse" });
-  }
-}
-function __c152(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+parent}/httpRoutes",
-            baseUrl: "https://networkservices.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ListProjectsLocationsHttpRoutesRequest" });
-    case 1:
-      return S.Array(__S(1331, __c41, 19));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          httpRoutes: S.optional(__S(4865, __c152, 1)),
-          nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(3200, __c100, 0)),
-        }),
-      ).annotate({ identifier: "ListHttpRoutesResponse" });
-  }
-}
-function __c153(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4933, __c154, 5),
+          __S(5157, __c161, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             endpointPolicyId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -8921,12 +9737,12 @@ function __c153(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsEndpointPoliciesRequest" });
   }
 }
-function __c154(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ports: S.optional(__S(3200, __c100, 0)),
+          ports: S.optional(__S(3392, __c106, 0)),
         }),
       ).annotate({ identifier: "TrafficPortSelector" });
     case 1:
@@ -8937,47 +9753,138 @@ function __c154(j: number): any {
         }),
       ).annotate({ identifier: "EndpointMatcherMetadataLabelMatcherMetadataLabels" });
     case 2:
-      return S.Array(__S(4929, __c154, 1));
+      return S.Array(__S(5153, __c161, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          metadataLabels: S.optional(__S(4930, __c154, 2)),
+          metadataLabels: S.optional(__S(5154, __c161, 2)),
           metadataLabelMatchCriteria: S.optional(S.String),
         }),
       ).annotate({ identifier: "EndpointMatcherMetadataLabelMatcher" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          metadataLabelMatcher: S.optional(__S(4931, __c154, 3)),
+          metadataLabelMatcher: S.optional(__S(5155, __c161, 3)),
         }),
       ).annotate({ identifier: "EndpointMatcher" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          serverTlsPolicy: S.optional(S.String),
-          authorizationPolicy: S.optional(S.String),
-          description: S.optional(S.String),
-          type: S.optional(S.String),
-          labels: S.optional(__S(3168, __c99, 0)),
-          trafficPortSelector: S.optional(__S(4928, __c154, 0)),
-          endpointMatcher: S.optional(__S(4932, __c154, 4)),
-          updateTime: S.optional(S.String),
-          createTime: S.optional(S.String),
-          name: S.optional(S.String),
+          trafficPortSelector: S.optional(__S(5152, __c161, 0)),
           clientTlsPolicy: S.optional(S.String),
+          name: S.optional(S.String),
+          endpointMatcher: S.optional(__S(5156, __c161, 4)),
+          description: S.optional(S.String),
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          labels: S.optional(__S(3360, __c105, 0)),
+          authorizationPolicy: S.optional(S.String),
+          serverTlsPolicy: S.optional(S.String),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "EndpointPolicy" });
   }
 }
-function __c155(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1/{+parent}/routeViews",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListProjectsLocationsGatewaysRouteViewsRequest" });
+    case 1:
+      return S.Array(__S(4032, __c126, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          unreachable: S.optional(__S(3392, __c106, 0)),
+          gatewayRouteViews: S.optional(__S(5185, __c162, 1)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListGatewayRouteViewsResponse" });
+  }
+}
+function __c163(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1/{+parent}/grpcRoutes",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListProjectsLocationsGrpcRoutesRequest" });
+    case 1:
+      return S.Array(__S(876, __c27, 12));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          unreachable: S.optional(__S(3392, __c106, 0)),
+          nextPageToken: S.optional(S.String),
+          grpcRoutes: S.optional(__S(5217, __c163, 1)),
+        }),
+      ).annotate({ identifier: "ListGrpcRoutesResponse" });
+  }
+}
+function __c164(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1/{+parent}/httpRoutes",
+            baseUrl: "https://networkservices.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListProjectsLocationsHttpRoutesRequest" });
+    case 1:
+      return S.Array(__S(1270, __c39, 22));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          unreachable: S.optional(__S(3392, __c106, 0)),
+          httpRoutes: S.optional(__S(5249, __c164, 1)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListHttpRoutesResponse" });
+  }
+}
+function __c165(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8988,27 +9895,28 @@ function __c155(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsLbEdgeExtensionsRequest" });
     case 1:
-      return S.Array(__S(1408, __c44, 0));
+      return S.Array(__S(1568, __c49, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          lbEdgeExtensions: S.optional(__S(5281, __c165, 1)),
           nextPageToken: S.optional(S.String),
-          lbEdgeExtensions: S.optional(__S(4961, __c155, 1)),
-          unreachable: S.optional(__S(3200, __c100, 0)),
+          unreachable: S.optional(__S(3392, __c106, 0)),
         }),
       ).annotate({ identifier: "ListLbEdgeExtensionsResponse" });
   }
 }
-function __c156(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9018,25 +9926,26 @@ function __c156(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsLbRouteExtensionsRequest" });
     case 1:
-      return S.Array(__S(1472, __c46, 0));
+      return S.Array(__S(1632, __c51, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          lbRouteExtensions: S.optional(__S(4993, __c156, 1)),
-          unreachable: S.optional(__S(3200, __c100, 0)),
+          lbRouteExtensions: S.optional(__S(5313, __c166, 1)),
+          unreachable: S.optional(__S(3392, __c106, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListLbRouteExtensionsResponse" });
   }
 }
-function __c157(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -9048,26 +9957,27 @@ function __c157(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsLbTrafficExtensionsRequest" });
     case 1:
-      return S.Array(__S(1536, __c48, 0));
+      return S.Array(__S(1696, __c53, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          lbTrafficExtensions: S.optional(__S(5025, __c157, 1)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(3200, __c100, 0)),
+          lbTrafficExtensions: S.optional(__S(5345, __c167, 1)),
+          unreachable: S.optional(__S(3392, __c106, 0)),
         }),
       ).annotate({ identifier: "ListLbTrafficExtensionsResponse" });
   }
 }
-function __c158(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9077,25 +9987,26 @@ function __c158(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsMeshesRequest" });
     case 1:
-      return S.Array(__S(1600, __c50, 0));
+      return S.Array(__S(1760, __c55, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(3200, __c100, 0)),
+          unreachable: S.optional(__S(3392, __c106, 0)),
+          meshes: S.optional(__S(5377, __c168, 1)),
           nextPageToken: S.optional(S.String),
-          meshes: S.optional(__S(5057, __c158, 1)),
         }),
       ).annotate({ identifier: "ListMeshesResponse" });
   }
 }
-function __c159(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9105,27 +10016,28 @@ function __c159(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsMeshesRouteViewsRequest" });
     case 1:
-      return S.Array(__S(4032, __c126, 0));
+      return S.Array(__S(4352, __c136, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(3200, __c100, 0)),
+          unreachable: S.optional(__S(3392, __c106, 0)),
+          meshRouteViews: S.optional(__S(5409, __c169, 1)),
           nextPageToken: S.optional(S.String),
-          meshRouteViews: S.optional(__S(5089, __c159, 1)),
         }),
       ).annotate({ identifier: "ListMeshRouteViewsResponse" });
   }
 }
-function __c160(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9135,27 +10047,28 @@ function __c160(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsMulticastConsumerAssociationsRequest" });
     case 1:
-      return S.Array(__S(1696, __c53, 0));
+      return S.Array(__S(1856, __c58, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(3200, __c100, 0)),
-          multicastConsumerAssociations: S.optional(__S(5121, __c160, 1)),
+          multicastConsumerAssociations: S.optional(__S(5441, __c170, 1)),
+          unreachable: S.optional(__S(3392, __c106, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListMulticastConsumerAssociationsResponse" });
   }
 }
-function __c161(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9165,101 +10078,15 @@ function __c161(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsMulticastGroupConsumerActivationsRequest" });
     case 1:
-      return S.Array(__S(1761, __c55, 1));
+      return S.Array(__S(1921, __c60, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          multicastGroupConsumerActivations: S.optional(__S(5153, __c161, 1)),
+          unreachable: S.optional(__S(3392, __c106, 0)),
+          multicastGroupConsumerActivations: S.optional(__S(5473, __c171, 1)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(3200, __c100, 0)),
         }),
       ).annotate({ identifier: "ListMulticastGroupConsumerActivationsResponse" });
-  }
-}
-function __c162(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+name}/operations",
-            baseUrl: "https://networkservices.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ListProjectsLocationsOperationsRequest" });
-    case 1:
-      return S.Array(__S(3138, __c98, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.String),
-          operations: S.optional(__S(5185, __c162, 1)),
-          unreachable: S.optional(__S(3200, __c100, 0)),
-        }),
-      ).annotate({ identifier: "ListOperationsResponse" });
-  }
-}
-function __c163(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+parent}/producerExtensions",
-            baseUrl: "https://networkservices.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ListProjectsLocationsProducerExtensionsRequest" });
-    case 1:
-      return S.Array(__S(1826, __c57, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.String),
-          producerExtensions: S.optional(__S(5217, __c163, 1)),
-          unreachable: S.optional(__S(3200, __c100, 0)),
-        }),
-      ).annotate({ identifier: "ListProducerExtensionsResponse" });
-  }
-}
-function __c164(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+parent}/serviceBindings",
-            baseUrl: "https://networkservices.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ListProjectsLocationsServiceBindingsRequest" });
-    case 1:
-      return S.Array(__S(1888, __c59, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.String),
-          serviceBindings: S.optional(__S(5249, __c164, 1)),
-          unreachable: S.optional(__S(3200, __c100, 0)),
-        }),
-      ).annotate({ identifier: "ListServiceBindingsResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

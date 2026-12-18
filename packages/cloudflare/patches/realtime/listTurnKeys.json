@@ -1,0 +1,13 @@
+{
+  "description": "Align calls#TurnList with distilled cloudflare/calls listTurns",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#ListTurnKeys/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

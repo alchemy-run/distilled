@@ -300,6 +300,8 @@ export interface TaskRun {
   generative_api_task_run_details?: DefaultTask | null | undefined;
   /** Run iteration of the task (in loop or retry). */
   run_iteration?: number | null | undefined;
+  /** JSON representation of the resolved input of the task, only set when the workflow run was started in verbose mode. */
+  input?: string | null | undefined;
 }
 /** Task runs of the workflow run. */
 export type WorkflowRunTaskRunsList = Array<TaskRun>;
@@ -312,6 +314,8 @@ export interface WorkflowRun {
   workflow_definition_id?: string | undefined;
   /** Name of the workflow definition. */
   workflow_definition_name?: string | undefined;
+  /** Defines whether the workflow run was started in verbose mode. */
+  verbose?: boolean | undefined;
   /** Unique identifier of the workflow version. (UUID format) */
   workflow_version_id?: string | undefined;
   /** Unique identifier of the project. (UUID format) */
@@ -443,6 +447,8 @@ export interface StartWorkflowDefinitionRequest {
   workflow_definition_id: string;
   /** Contextual environment variables for this specific workflow run. */
   environment_variables?: StartWorkflowDefinitionRequestEnvironmentVariablesMap | null | undefined;
+  /** Defines whether to start the workflow run in verbose mode, exposing the input of every task run. */
+  verbose?: boolean | undefined;
 }
 export type TerminateWorkflowRunRequestRegion = "fr-par";
 export interface TerminateWorkflowRunRequest {
@@ -1060,6 +1066,7 @@ function __c12(j: number): any {
           object_storage_task_run_details: S.optional(S.NullOr(__S(99, __c12, 3))),
           generative_api_task_run_details: S.optional(S.NullOr(__S(97, __c12, 1))),
           run_iteration: S.optional(S.NullOr(S.Number)),
+          input: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "TaskRun" });
     case 5:
@@ -1070,6 +1077,7 @@ function __c12(j: number): any {
           id: S.optional(S.String),
           workflow_definition_id: S.optional(S.String),
           workflow_definition_name: S.optional(S.String),
+          verbose: S.optional(S.Boolean),
           workflow_version_id: S.optional(S.String),
           project_id: S.optional(S.String),
           trigger_type: S.optional(S.String),
@@ -1213,6 +1221,7 @@ function __c18(j: number): any {
           region: S.optional(S.String.pipe(T.Label())),
           workflow_definition_id: S.String.pipe(T.Label()),
           environment_variables: S.optional(S.NullOr(__S(8, __c1, 0))),
+          verbose: S.optional(S.Boolean),
         }).pipe(
           T.Http({
             method: "POST",

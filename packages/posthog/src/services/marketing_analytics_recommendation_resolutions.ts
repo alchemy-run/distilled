@@ -24,7 +24,7 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-/** * `budget_constrained` - Budget Constrained * `brand_leak` - Brand Leak * `scale_campaign` - Scale Campaign * `review_campaign` - Review Campaign * `policy_limited` - Policy Limited * `brand_overlap` - Brand Overlap * `content_gap` - Content Gap * `keyword_gap` - Keyword Gap * `spend_without_conversions` - Spend Without Conversions * `striking_distance` - Striking Distance * `keyword_tracking` - Keyword Tracking * `conversion_mismatch` - Conversion Mismatch */
+/** * `budget_constrained` - Budget Constrained * `brand_leak` - Brand Leak * `scale_campaign` - Scale Campaign * `review_campaign` - Review Campaign * `policy_limited` - Policy Limited * `brand_overlap` - Brand Overlap * `content_gap` - Content Gap * `keyword_gap` - Keyword Gap * `spend_without_conversions` - Spend Without Conversions * `striking_distance` - Striking Distance * `keyword_tracking` - Keyword Tracking * `conversion_mismatch` - Conversion Mismatch * `search_settings` - Search Settings * `ad_copy` - Ad Copy * `auto_apply` - Auto Apply * `ad_assets` - Ad Assets * `review_ad_group` - Review Ad Group * `blocked_keywords` - Blocked Keywords */
 export type RecommendationRuleEnum =
   | "budget_constrained"
   | "brand_leak"
@@ -37,11 +37,17 @@ export type RecommendationRuleEnum =
   | "spend_without_conversions"
   | "striking_distance"
   | "keyword_tracking"
-  | "conversion_mismatch";
+  | "conversion_mismatch"
+  | "search_settings"
+  | "ad_copy"
+  | "auto_apply"
+  | "ad_assets"
+  | "review_ad_group"
+  | "blocked_keywords";
 /** * `google_ads` - Google Ads */
 export type RecommendationSourceTypeEnum = "google_ads";
 export interface RecommendationIdentity {
-  /** The rule that produced the recommendation. * `budget_constrained` - Budget Constrained * `brand_leak` - Brand Leak * `scale_campaign` - Scale Campaign * `review_campaign` - Review Campaign * `policy_limited` - Policy Limited * `brand_overlap` - Brand Overlap * `content_gap` - Content Gap * `keyword_gap` - Keyword Gap * `spend_without_conversions` - Spend Without Conversions * `striking_distance` - Striking Distance * `keyword_tracking` - Keyword Tracking * `conversion_mismatch` - Conversion Mismatch */
+  /** The rule that produced the recommendation. * `budget_constrained` - Budget Constrained * `brand_leak` - Brand Leak * `scale_campaign` - Scale Campaign * `review_campaign` - Review Campaign * `policy_limited` - Policy Limited * `brand_overlap` - Brand Overlap * `content_gap` - Content Gap * `keyword_gap` - Keyword Gap * `spend_without_conversions` - Spend Without Conversions * `striking_distance` - Striking Distance * `keyword_tracking` - Keyword Tracking * `conversion_mismatch` - Conversion Mismatch * `search_settings` - Search Settings * `ad_copy` - Ad Copy * `auto_apply` - Auto Apply * `ad_assets` - Ad Assets * `review_ad_group` - Review Ad Group * `blocked_keywords` - Blocked Keywords */
   rule: RecommendationRuleEnum | (string & {});
   /** The ad platform the ids belong to. * `google_ads` - Google Ads */
   source_type: RecommendationSourceTypeEnum | (string & {});

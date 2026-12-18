@@ -34,7 +34,13 @@ export class SandboxNotRunning
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 502 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateWatcherRequest {
   path?: string | undefined;
@@ -56,12 +62,14 @@ export type EventType =
   | "EVENT_TYPE_WRITE"
   | "EVENT_TYPE_REMOVE"
   | "EVENT_TYPE_RENAME"
-  | "EVENT_TYPE_CHMOD";
+  | "EVENT_TYPE_CHMOD"
+  | (string & {});
 export type FileType =
   | "FILE_TYPE_UNSPECIFIED"
   | "FILE_TYPE_FILE"
   | "FILE_TYPE_DIRECTORY"
-  | "FILE_TYPE_SYMLINK";
+  | "FILE_TYPE_SYMLINK"
+  | (string & {});
 export type StringMap = { [key: string]: string | undefined };
 export interface EntryInfo {
   name: string;

@@ -32,7 +32,7 @@ export interface CreateWebhookRequest {
   events: CreateWebhookRequestEventsList;
   enabled?: boolean | undefined;
   /** Secret used to sign the webhook payloads */
-  signatureSecret: string | Redacted.Redacted<string>;
+  signatureSecret: Redacted.Redacted<string>;
 }
 export type WebhookCreationEventsList = Array<string>;
 /** Webhook creation response */
@@ -194,7 +194,7 @@ export interface UpdateWebhookRequest {
   url?: string | undefined;
   events?: UpdateWebhookRequestEventsList | undefined;
   /** Secret used to sign the webhook payloads */
-  signatureSecret?: string | Redacted.Redacted<string> | undefined;
+  signatureSecret?: Redacted.Redacted<string> | undefined;
 }
 export type CreateWebhookError = E2BOpError;
 /** Register events webhook. */
@@ -446,8 +446,8 @@ function __c6(j: number): any {
           orderAsc: S.optional(S.Boolean.pipe(T.Query())),
           start: S.optional(S.String.pipe(T.Query())),
           end: S.optional(S.String.pipe(T.Query())),
-          deliveryStatus: S.optional(__S(48, __c6, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          eventType: S.optional(__S(8, __c1, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          deliveryStatus: S.optional(__S(48, __c6, 0).pipe(T.Query(), T.CommaDelimited())),
+          eventType: S.optional(__S(8, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/events/webhooks/{webhookID}/deliveries", code: 200 }),
         ),

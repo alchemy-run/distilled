@@ -63,7 +63,8 @@ export type AgentDelivery =
   | "AGENT_DELIVERY_STARTED"
   | "AGENT_DELIVERY_QUEUED"
   | "AGENT_DELIVERY_JOINED"
-  | "AGENT_DELIVERY_QUEUED_FALLBACK";
+  | "AGENT_DELIVERY_QUEUED_FALLBACK"
+  | (string & {});
 /** A message the turn received: the one that started it, or one that joined it while it ran. */
 export interface AgentUserMessage {
   text: string;
@@ -87,7 +88,8 @@ export type AgentToolKind =
   | "AGENT_TOOL_KIND_WEB"
   | "AGENT_TOOL_KIND_MCP"
   | "AGENT_TOOL_KIND_COMPUTER"
-  | "AGENT_TOOL_KIND_OTHER";
+  | "AGENT_TOOL_KIND_OTHER"
+  | (string & {});
 export interface AgentToolStarted {
   /** Ties the call's output and end to it. */
   callId: string;
@@ -133,7 +135,8 @@ export type AgentFinishReason =
   | "AGENT_FINISH_REASON_MAX_STEPS"
   | "AGENT_FINISH_REASON_MAX_TOKENS"
   | "AGENT_FINISH_REASON_REFUSED"
-  | "AGENT_FINISH_REASON_FAILED";
+  | "AGENT_FINISH_REASON_FAILED"
+  | (string & {});
 /** The last event of every turn. */
 export interface AgentTurnFinished {
   reason: AgentFinishReason;
@@ -359,7 +362,7 @@ export interface CreateApiKeyRequest {
 export interface CreateApiKeyResponse {
   id: string;
   /** raw key, shown once -- never stored */
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   /** 0 = no expiry */
   expiresAt: string;
 }
@@ -411,7 +414,7 @@ export interface CreateMachineTokenRequest {
 }
 export interface CreateMachineTokenResponse {
   /** starts with "bxdm_"; use it as a bearer token, shown once */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** unix seconds */
   expiresAt: string;
   /** the token's id, for RevokeToken */
@@ -511,7 +514,7 @@ export interface CreateTokenRequest {
   expiresInSecs?: string | undefined;
 }
 export interface CreateTokenResponse {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   expiresAt: string;
 }
 export interface EnvVar {
@@ -966,7 +969,8 @@ export type FsEntryType =
   | "FS_ENTRY_TYPE_FILE"
   | "FS_ENTRY_TYPE_DIRECTORY"
   | "FS_ENTRY_TYPE_SYMLINK"
-  | "FS_ENTRY_TYPE_OTHER";
+  | "FS_ENTRY_TYPE_OTHER"
+  | (string & {});
 /** One file, directory or symlink. Size, mode, owner and times describe what the entry resolves to, so a symlink to a file reports the file's; a dangling symlink reports the link itself. */
 export interface FsEntry {
   /** base name */
@@ -1086,7 +1090,8 @@ export type AgentSessionState =
   | "AGENT_SESSION_STATE_IDLE"
   | "AGENT_SESSION_STATE_RUNNING"
   | "AGENT_SESSION_STATE_CLOSED"
-  | "AGENT_SESSION_STATE_FAILED";
+  | "AGENT_SESSION_STATE_FAILED"
+  | (string & {});
 export interface GetAgentSessionResponse {
   id: string;
   /** the machine's id */
@@ -1302,7 +1307,7 @@ export interface OrgMemberInfo {
 }
 export type OrgMemberInfoList = Array<OrgMemberInfo>;
 export interface OrgInviteInfo {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   email: string;
   acceptUrl: string;
   /** unix epoch seconds */
@@ -1593,7 +1598,7 @@ export interface InviteOrgMemberRequest {
   role?: string | undefined;
 }
 export interface InviteOrgMemberResponse {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   acceptUrl: string;
   /** unix epoch seconds */
   expiresAt: string;
@@ -1733,7 +1738,8 @@ export interface ListBackupsResponse {
 export type BillingActivityGranularity =
   | "BILLING_ACTIVITY_GRANULARITY_UNSPECIFIED"
   | "BILLING_ACTIVITY_GRANULARITY_DAY"
-  | "BILLING_ACTIVITY_GRANULARITY_FIFTEEN_MINUTES";
+  | "BILLING_ACTIVITY_GRANULARITY_FIFTEEN_MINUTES"
+  | (string & {});
 export interface ListBillingActivityRequest {
   /** as GetOrgUsageRequest.org */
   org?: string | undefined;
@@ -1745,7 +1751,7 @@ export interface ListBillingActivityRequest {
   /** Entries per page; 0 = 500, at most 1000. */
   pageSize?: number | undefined;
   /** Usage charge granularity; unspecified defaults to daily (one entry per UTC day). */
-  granularity?: BillingActivityGranularity | (string & {}) | undefined;
+  granularity?: BillingActivityGranularity | undefined;
 }
 export interface BillingActivityEntry {
   entryId: string;
@@ -2187,7 +2193,7 @@ export interface ResetRdpPasswordRequest {
   vmId?: string | undefined;
 }
 export interface ResetRdpPasswordResponse {
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** "Administrator" */
   user: string;
 }
@@ -2225,7 +2231,7 @@ export interface ResumeVmResponse {
   resumeUs: string;
 }
 export interface RevokeOrgInviteRequest {
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface RevokeOrgInviteResponse {}
 export interface RevokeTokenRequest {
@@ -2235,13 +2241,14 @@ export interface RevokeTokenResponse {}
 export type AgentSendWhen =
   | "AGENT_SEND_WHEN_UNSPECIFIED"
   | "AGENT_SEND_WHEN_NEXT"
-  | "AGENT_SEND_WHEN_NOW";
+  | "AGENT_SEND_WHEN_NOW"
+  | (string & {});
 export interface SendToAgentRequest {
   /** machine name or id */
   vmId?: string | undefined;
   sessionId?: string | undefined;
   text?: string | undefined;
-  when?: AgentSendWhen | (string & {}) | undefined;
+  when?: AgentSendWhen | undefined;
   /** For a turn this message starts: interrupt it after this many seconds, or after this many agent steps: calls to the model for Claude Code, tool calls for Codex and Antigravity (which report no model calls). 0: no limit. They don't apply to a running turn the message joins. */
   timeoutSecs?: number | undefined;
   maxSteps?: number | undefined;
@@ -2478,7 +2485,7 @@ export interface SetVarRequest {
   org?: string | undefined;
   kind?: string | undefined;
   name?: string | undefined;
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   scope?: string | undefined;
   domains?: StringList | undefined;
   replaceIn?: StringList | undefined;
@@ -2516,7 +2523,8 @@ export interface StartAgentLoginRequest {
 export type AgentLoginMethod =
   | "AGENT_LOGIN_METHOD_UNSPECIFIED"
   | "AGENT_LOGIN_METHOD_PASTE_CODE"
-  | "AGENT_LOGIN_METHOD_DEVICE_CODE";
+  | "AGENT_LOGIN_METHOD_DEVICE_CODE"
+  | (string & {});
 export interface StartAgentLoginResponse {
   method: AgentLoginMethod;
   /** where to sign in */

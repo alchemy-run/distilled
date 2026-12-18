@@ -167,27 +167,27 @@
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.replay#MinimalPerson/members/id/traits/smithy.api#required"
+      "path": "/shapes/com.posthog.replay#RecordingPersonSchema/members/id/traits/smithy.api#required"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.replay#MinimalPerson/members/name/traits/smithy.api#required"
+      "path": "/shapes/com.posthog.replay#RecordingPersonSchema/members/name/traits/smithy.api#required"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.replay#MinimalPerson/members/distinct_ids/traits"
+      "path": "/shapes/com.posthog.replay#RecordingPersonSchema/members/distinct_ids/traits"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.replay#MinimalPerson/members/created_at/traits/smithy.api#required"
+      "path": "/shapes/com.posthog.replay#RecordingPersonSchema/members/created_at/traits/smithy.api#required"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.replay#MinimalPerson/members/uuid/traits/smithy.api#required"
+      "path": "/shapes/com.posthog.replay#RecordingPersonSchema/members/uuid/traits/smithy.api#required"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.replay#MinimalPerson/members/last_seen_at/traits/smithy.api#required"
+      "path": "/shapes/com.posthog.replay#RecordingPersonSchema/members/properties/traits/smithy.api#required"
     },
     {
       "op": "remove",

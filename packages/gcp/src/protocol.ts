@@ -1,3 +1,33 @@
+/**
+ * GcpProtocol -- hand-written.
+ *
+ * Speaks Google's JSON REST protocol as the distilled gcp client did. The
+ * generic trait helpers live in `@distilled.cloud/core/protocol-http`; this
+ * module supplies what is GCP's own:
+ *
+ *   request:  credentials -> `Authorization: Bearer <access token>`; the
+ *             per-service base URL (rootUrl + servicePath) read from the
+ *             extended `T.Http({ ... baseUrl })` trait; `{+param}`
+ *             path tokens (Google discovery paths like `v1/{+name}` carry
+ *             multi-segment resource names) keep their `/` and `%XX`
+ *             escapes and encode the rest, with core's label checks;
+ *             query params (arrays as repeated `k=v`), plus `alt=json`
+ *             on every request; a single
+ *             `HttpBody()` member as the whole JSON request body; a
+ *             `Media()` member as a file sent to the method's upload URL
+ *             (`./media-upload.ts`), which `call` finishes for a
+ *             resumable upload.
+ *
+ *   response: 2xx JSON body returned as-is (GCP wire names are already the
+ *             TS-facing names). Failures carry the standard GCP error
+ *             envelope `{ error: { code, message, status, details } }` --
+ *             dispatch is per-op matcher classes (`matchTypedError`, which
+ *             reads their declared `status` and `details` under `error`)
+ *             then core's class for the HTTP status, which the service
+ *             declares (`GcpServiceErrors`); every error carries the body
+ *             and headers. Unmatched statuses -> `UnknownGCPError`.
+ */
+
 import { InternalServerError } from "@distilled.cloud/core/errors";
 import type {
   DecodeArgs,
@@ -12,6 +42,8 @@ import {
   getAnn,
   getProps,
   hasPropAnn,
+  checkLabel,
+  InvalidInput,
   matchTypedError,
   nameOf,
   responseErrorFields,
@@ -33,34 +65,6 @@ import {
   labelSymbol,
   querySymbol,
 } from "@distilled.cloud/core/trait";
-/**
- * GcpProtocol -- hand-written.
- *
- * Speaks Google's JSON REST protocol as the distilled gcp client did. The
- * generic trait helpers live in `@distilled.cloud/core/protocol-http`; this
- * module supplies what is GCP's own:
- *
- *   request:  credentials -> `Authorization: Bearer <access token>`; the
- *             per-service base URL (rootUrl + servicePath) read from the
- *             extended `T.Http({ ... baseUrl })` trait; `{+param}`
- *             path tokens (Google discovery paths like `v1/{+name}` carry
- *             multi-segment resource names) keep their `/` and encode
- *             each segment, with core's `encodeLabel` checks;
- *             query params (arrays as repeated `k=v`); a single
- *             `HttpBody()` member as the whole JSON request body; a
- *             `Media()` member as a file sent to the method's upload URL
- *             (`./media-upload.ts`), which `call` finishes for a
- *             resumable upload.
- *
- *   response: 2xx JSON body returned as-is (GCP wire names are already the
- *             TS-facing names). Failures carry the standard GCP error
- *             envelope `{ error: { code, message, status, details } }` --
- *             dispatch is per-op matcher classes (`matchTypedError`, which
- *             reads their declared `status` and `details` under `error`)
- *             then core's class for the HTTP status, which the service
- *             declares (`GcpServiceErrors`); every error carries the body
- *             and headers. Unmatched statuses -> `UnknownGCPError`.
- */
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
@@ -170,6 +174,42 @@ export const authHeaders = Effect.gen(function* () {
   return headers;
 });
 
+/**
+ * Encode a `{+name}` label the way RFC 6570 reserved expansion and Google's
+ * own clients do: keep the `/` separators and any `%XX` escape, encode the
+ * rest of each segment. Google documents IDs that hold a `/` as one escaped
+ * segment, e.g. the quota metric in
+ * `.../consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion`;
+ * encoding that `%` again (`%252F`) addresses another resource.
+ */
+const encodeReservedLabel = Effect.fnUntraced(function* (member: string, value: unknown) {
+  yield* checkLabel(member, value, true);
+  const segments = String(value).replace(/^\/+/, "").split("/");
+  // A URL parser reads `%2e` as `.`, so an escaped dot segment moves up a level too.
+  if (segments.some((s) => /^(\.|%2e){1,2}$/i.test(s))) {
+    return yield* new InvalidInput({
+      member,
+      message: `Input member ${member} cannot be ${JSON.stringify(String(value))}: as a path label it would address another resource`,
+    });
+  }
+  return yield* Effect.try({
+    try: () =>
+      segments
+        .map((segment) =>
+          segment
+            .split(/(%[0-9A-Fa-f]{2})/)
+            .map((part, i) => (i % 2 === 1 ? part : encodeURIComponent(part)))
+            .join(""),
+        )
+        .join("/"),
+    catch: (cause) =>
+      new InvalidInput({
+        member,
+        message: `Input member ${member} cannot be ${JSON.stringify(String(value))}: ${String(cause)}`,
+      }),
+  });
+});
+
 /** The file of a resumable session opened without it (`./resumable-upload.ts`). */
 export interface SessionFile {
   readonly contentType: string;
@@ -193,7 +233,7 @@ export const build = (
         new SdkError({ message: "operation input is missing the Http() trait" }),
       );
     }
-    // Sensitive members accept `string | Redacted<string>`; the wire wants the string.
+    // Sensitive members are `Redacted<string>`; the wire wants the string.
     const inputObj = unwrapRedactedDeep(input ?? {}) as Record<string, unknown>;
 
     const query = new URLSearchParams();
@@ -212,11 +252,12 @@ export const build = (
       if (hasPropAnn(prop, labelSymbol)) {
         const token = nameOf(prop, labelSymbol);
         // `{+name}` is a multi-segment resource name (`projects/p/secrets/s`):
-        // like core's greedy `{name+}`, each segment is encoded and the `/`
-        // kept (google/api/http.proto). Plain `{name}` is fully encoded.
+        // RFC 6570 reserved expansion keeps `/` and `%XX` escapes
+        // (`encodeReservedLabel`). Plain `{name}` is fully encoded.
         const greedy = uri.includes(`{+${token}}`);
-        const label = encodeLabel(String(prop.name), value, greedy);
-        if (typeof label !== "string") return yield* Effect.fail(label);
+        const label = yield* greedy
+          ? encodeReservedLabel(String(prop.name), value)
+          : encodeLabel(String(prop.name), value);
         uri = uri.replace(greedy ? `{+${token}}` : `{${token}}`, () => label);
         // The upload path carries the same tokens.
         mediaUri = mediaUri?.replace(greedy ? `{+${token}}` : `{${token}}`, () => label);
@@ -237,6 +278,10 @@ export const build = (
         hasBodyBag = true;
       }
     }
+    // Ask for JSON: an API whose discovery `alt` defaults to something else
+    // (Groups Settings defaults to `atom`) answers in that format otherwise.
+    // Google's own clients send `alt=json` on every request.
+    if (!query.has("alt")) query.set("alt", "json");
 
     // Optional overrides, read from the calling fiber like Credentials but
     // never listed in an operation's requirements.

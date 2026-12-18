@@ -43,7 +43,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body | Error400Body2 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -65,7 +68,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: DnsRecordConflict | Error409Body | Error409Body2 | Error409Body3 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The environment still has resources and cannot be deleted. */
@@ -77,7 +83,12 @@ export class EnvironmentHasResources
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, message: { includes: "Environment has resources" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** A variable with this key already exists on the resource; update it with PATCH. */
 export class EnvironmentVariableAlreadyExists
@@ -91,7 +102,12 @@ export class EnvironmentVariableAlreadyExists
       },
     ).pipe(C.withConflictError),
     [{ status: 409, message: { includes: "Environment variable already exists" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -112,7 +128,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error403Body | Error403Body2 | Error403Body4 | Error403Body3 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -133,7 +152,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error404Body | Error404Body2 | Error404Body3 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The project still has resources (applications, databases or services) and cannot be deleted. */
@@ -149,7 +171,9 @@ export class ProjectHasResources
     [{ status: 400, message: { includes: "Project has resources" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -159,7 +183,7 @@ export class UnprocessableEntity
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(2817, __c352, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(2857, __c357, 1)),
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           S.String,
         ]),
@@ -169,7 +193,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error422Body | Error422Body2 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AddApplicationDestinationRequest {
@@ -289,7 +316,7 @@ export interface CreateCloudTokenRequest {
   /** The cloud provider. */
   provider: CreateCloudTokenRequestProvider | (string & {});
   /** The API token for the cloud provider. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** A friendly name for the token. */
   name: string;
 }
@@ -357,7 +384,7 @@ export interface CreateDatabaseClickhouseRequest {
   /** Clickhouse admin user */
   clickhouse_admin_user?: string | undefined;
   /** Clickhouse admin password */
-  clickhouse_admin_password?: string | Redacted.Redacted<string> | undefined;
+  clickhouse_admin_password?: Redacted.Redacted<string> | undefined;
   /** Name of the database */
   name?: string | undefined;
   /** Description of the database */
@@ -393,9 +420,9 @@ export interface CreateDatabaseClickhouseResponse {
   /** The database UUID. */
   uuid: string;
   /** Connection URL inside the server's Docker network. Present for tokens with read:sensitive. */
-  internal_db_url?: string | Redacted.Redacted<string> | undefined;
+  internal_db_url?: Redacted.Redacted<string> | undefined;
   /** Public connection URL. Present when the database is public and the token has read:sensitive. */
-  external_db_url?: string | Redacted.Redacted<string> | undefined;
+  external_db_url?: Redacted.Redacted<string> | undefined;
 }
 /** Tags to assign to the database. */
 export type CreateDatabaseDragonflyRequestTagsList = Array<string>;
@@ -411,7 +438,7 @@ export interface CreateDatabaseDragonflyRequest {
   /** UUID of the destination if the server has multiple destinations */
   destination_uuid?: string | undefined;
   /** DragonFly password */
-  dragonfly_password?: string | Redacted.Redacted<string> | undefined;
+  dragonfly_password?: Redacted.Redacted<string> | undefined;
   /** Name of the database */
   name?: string | undefined;
   /** Description of the database */
@@ -447,9 +474,9 @@ export interface CreateDatabaseDragonflyResponse {
   /** The database UUID. */
   uuid: string;
   /** Connection URL inside the server's Docker network. Present for tokens with read:sensitive. */
-  internal_db_url?: string | Redacted.Redacted<string> | undefined;
+  internal_db_url?: Redacted.Redacted<string> | undefined;
   /** Public connection URL. Present when the database is public and the token has read:sensitive. */
-  external_db_url?: string | Redacted.Redacted<string> | undefined;
+  external_db_url?: Redacted.Redacted<string> | undefined;
 }
 export type DatabaseImportRequestCase0Source = "upload";
 export interface DatabaseImportRequestCase0 {
@@ -518,7 +545,7 @@ export interface CreateDatabaseKeydbRequest {
   /** UUID of the destination if the server has multiple destinations */
   destination_uuid?: string | undefined;
   /** KeyDB password */
-  keydb_password?: string | Redacted.Redacted<string> | undefined;
+  keydb_password?: Redacted.Redacted<string> | undefined;
   /** KeyDB conf */
   keydb_conf?: string | undefined;
   /** Name of the database */
@@ -556,9 +583,9 @@ export interface CreateDatabaseKeydbResponse {
   /** The database UUID. */
   uuid: string;
   /** Connection URL inside the server's Docker network. Present for tokens with read:sensitive. */
-  internal_db_url?: string | Redacted.Redacted<string> | undefined;
+  internal_db_url?: Redacted.Redacted<string> | undefined;
   /** Public connection URL. Present when the database is public and the token has read:sensitive. */
-  external_db_url?: string | Redacted.Redacted<string> | undefined;
+  external_db_url?: Redacted.Redacted<string> | undefined;
 }
 /** Tags to assign to the database. */
 export type CreateDatabaseMariadbRequestTagsList = Array<string>;
@@ -576,11 +603,11 @@ export interface CreateDatabaseMariadbRequest {
   /** MariaDB conf */
   mariadb_conf?: string | undefined;
   /** MariaDB root password */
-  mariadb_root_password?: string | Redacted.Redacted<string> | undefined;
+  mariadb_root_password?: Redacted.Redacted<string> | undefined;
   /** MariaDB user */
   mariadb_user?: string | undefined;
   /** MariaDB password */
-  mariadb_password?: string | Redacted.Redacted<string> | undefined;
+  mariadb_password?: Redacted.Redacted<string> | undefined;
   /** MariaDB database */
   mariadb_database?: string | undefined;
   /** Name of the database */
@@ -618,9 +645,9 @@ export interface CreateDatabaseMariadbResponse {
   /** The database UUID. */
   uuid: string;
   /** Connection URL inside the server's Docker network. Present for tokens with read:sensitive. */
-  internal_db_url?: string | Redacted.Redacted<string> | undefined;
+  internal_db_url?: Redacted.Redacted<string> | undefined;
   /** Public connection URL. Present when the database is public and the token has read:sensitive. */
-  external_db_url?: string | Redacted.Redacted<string> | undefined;
+  external_db_url?: Redacted.Redacted<string> | undefined;
 }
 /** Tags to assign to the database. */
 export type CreateDatabaseMongodbRequestTagsList = Array<string>;
@@ -674,9 +701,9 @@ export interface CreateDatabaseMongodbResponse {
   /** The database UUID. */
   uuid: string;
   /** Connection URL inside the server's Docker network. Present for tokens with read:sensitive. */
-  internal_db_url?: string | Redacted.Redacted<string> | undefined;
+  internal_db_url?: Redacted.Redacted<string> | undefined;
   /** Public connection URL. Present when the database is public and the token has read:sensitive. */
-  external_db_url?: string | Redacted.Redacted<string> | undefined;
+  external_db_url?: Redacted.Redacted<string> | undefined;
 }
 /** Tags to assign to the database. */
 export type CreateDatabaseMysqlRequestTagsList = Array<string>;
@@ -692,9 +719,9 @@ export interface CreateDatabaseMysqlRequest {
   /** UUID of the destination if the server has multiple destinations */
   destination_uuid?: string | undefined;
   /** MySQL root password */
-  mysql_root_password?: string | Redacted.Redacted<string> | undefined;
+  mysql_root_password?: Redacted.Redacted<string> | undefined;
   /** MySQL password */
-  mysql_password?: string | Redacted.Redacted<string> | undefined;
+  mysql_password?: Redacted.Redacted<string> | undefined;
   /** MySQL user */
   mysql_user?: string | undefined;
   /** MySQL database */
@@ -736,9 +763,9 @@ export interface CreateDatabaseMysqlResponse {
   /** The database UUID. */
   uuid: string;
   /** Connection URL inside the server's Docker network. Present for tokens with read:sensitive. */
-  internal_db_url?: string | Redacted.Redacted<string> | undefined;
+  internal_db_url?: Redacted.Redacted<string> | undefined;
   /** Public connection URL. Present when the database is public and the token has read:sensitive. */
-  external_db_url?: string | Redacted.Redacted<string> | undefined;
+  external_db_url?: Redacted.Redacted<string> | undefined;
 }
 /** Tags to assign to the database. */
 export type CreateDatabasePostgresqlRequestTagsList = Array<string>;
@@ -754,7 +781,7 @@ export interface CreateDatabasePostgresqlRequest {
   /** PostgreSQL user */
   postgres_user?: string | undefined;
   /** PostgreSQL password */
-  postgres_password?: string | Redacted.Redacted<string> | undefined;
+  postgres_password?: Redacted.Redacted<string> | undefined;
   /** PostgreSQL database */
   postgres_db?: string | undefined;
   /** PostgreSQL initdb args */
@@ -800,9 +827,9 @@ export interface CreateDatabasePostgresqlResponse {
   /** The database UUID. */
   uuid: string;
   /** Connection URL inside the server's Docker network. Present for tokens with read:sensitive. */
-  internal_db_url?: string | Redacted.Redacted<string> | undefined;
+  internal_db_url?: Redacted.Redacted<string> | undefined;
   /** Public connection URL. Present when the database is public and the token has read:sensitive. */
-  external_db_url?: string | Redacted.Redacted<string> | undefined;
+  external_db_url?: Redacted.Redacted<string> | undefined;
 }
 /** Tags to assign to the database. */
 export type CreateDatabaseRedisRequestTagsList = Array<string>;
@@ -818,7 +845,7 @@ export interface CreateDatabaseRedisRequest {
   /** UUID of the destination if the server has multiple destinations */
   destination_uuid?: string | undefined;
   /** Redis password */
-  redis_password?: string | Redacted.Redacted<string> | undefined;
+  redis_password?: Redacted.Redacted<string> | undefined;
   /** Redis conf */
   redis_conf?: string | undefined;
   /** Name of the database */
@@ -856,9 +883,9 @@ export interface CreateDatabaseRedisResponse {
   /** The database UUID. */
   uuid: string;
   /** Connection URL inside the server's Docker network. Present for tokens with read:sensitive. */
-  internal_db_url?: string | Redacted.Redacted<string> | undefined;
+  internal_db_url?: Redacted.Redacted<string> | undefined;
   /** Public connection URL. Present when the database is public and the token has read:sensitive. */
-  external_db_url?: string | Redacted.Redacted<string> | undefined;
+  external_db_url?: Redacted.Redacted<string> | undefined;
 }
 /** Tags to assign to the database. */
 export type CreateDatabaseSqliteRequestTagsList = Array<string>;
@@ -904,9 +931,9 @@ export interface CreateDatabaseSqliteResponse {
   /** The database UUID. */
   uuid: string;
   /** Connection URL inside the server's Docker network. Present for tokens with read:sensitive. */
-  internal_db_url?: string | Redacted.Redacted<string> | undefined;
+  internal_db_url?: Redacted.Redacted<string> | undefined;
   /** Public connection URL. Present when the database is public and the token has read:sensitive. */
-  external_db_url?: string | Redacted.Redacted<string> | undefined;
+  external_db_url?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateDigitaloceanServerRequest {}
 export interface CreateDigitaloceanServerResponse {}
@@ -1072,7 +1099,7 @@ export interface CreateDockerfileApplicationRequest {
   /** Enable GPU support. */
   is_gpu_enabled?: boolean | undefined;
   /** GPU driver name. */
-  gpu_driver?: string | null | undefined;
+  gpu_driver?: string | undefined;
   /** Number of GPUs to allocate. */
   gpu_count?: string | null | undefined;
   /** Comma-separated GPU device IDs. */
@@ -1096,7 +1123,7 @@ export interface CreateDockerfileApplicationRequest {
   /** Username for HTTP Basic Authentication */
   http_basic_auth_username?: string | null | undefined;
   /** Password for HTTP Basic Authentication */
-  http_basic_auth_password?: string | Redacted.Redacted<string> | null | undefined;
+  http_basic_auth_password?: Redacted.Redacted<string> | null | undefined;
   /** Hash algorithm for the HTTP Basic Authentication password. Argon2id needs the Caddy proxy, version 2.11 or newer. */
   http_basic_auth_hash_algorithm?:
     | CreateDockerfileApplicationRequestHttpBasicAuthHashAlgorithm
@@ -1276,7 +1303,7 @@ export interface CreateDockerimageApplicationRequest {
   /** Enable GPU support. */
   is_gpu_enabled?: boolean | undefined;
   /** GPU driver name. */
-  gpu_driver?: string | null | undefined;
+  gpu_driver?: string | undefined;
   /** Number of GPUs to allocate. */
   gpu_count?: string | null | undefined;
   /** Comma-separated GPU device IDs. */
@@ -1300,7 +1327,7 @@ export interface CreateDockerimageApplicationRequest {
   /** Username for HTTP Basic Authentication */
   http_basic_auth_username?: string | null | undefined;
   /** Password for HTTP Basic Authentication */
-  http_basic_auth_password?: string | Redacted.Redacted<string> | null | undefined;
+  http_basic_auth_password?: Redacted.Redacted<string> | null | undefined;
   /** Hash algorithm for the HTTP Basic Authentication password. Argon2id needs the Caddy proxy, version 2.11 or newer. */
   http_basic_auth_hash_algorithm?:
     | CreateDockerimageApplicationRequestHttpBasicAuthHashAlgorithm
@@ -1423,9 +1450,9 @@ export interface CreateGithubAppRequest {
   /** GitHub OAuth App Client ID. */
   client_id: string;
   /** GitHub OAuth App Client Secret. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** Webhook secret for GitHub webhooks. */
-  webhook_secret?: string | Redacted.Redacted<string> | undefined;
+  webhook_secret?: Redacted.Redacted<string> | undefined;
   /** UUID of an existing private key for GitHub App authentication. */
   private_key_uuid: string;
   /** Is this app system-wide (cloud only). */
@@ -1463,9 +1490,9 @@ export interface CreateGitlabAppRequest {
   /** GitLab OAuth Application ID. */
   client_id?: string | null | undefined;
   /** GitLab OAuth Application Secret. */
-  client_secret?: string | Redacted.Redacted<string> | null | undefined;
+  client_secret?: Redacted.Redacted<string> | null | undefined;
   /** Webhook secret token (auto-generated when omitted). */
-  webhook_token?: string | Redacted.Redacted<string> | null | undefined;
+  webhook_token?: Redacted.Redacted<string> | null | undefined;
   /** OAuth redirect URI registered in GitLab. */
   redirect_uri?: string | null | undefined;
   /** Is this app system-wide (non-cloud instances only). */
@@ -1816,7 +1843,7 @@ export interface CreatePrivateDeployKeyApplicationRequest {
   /** Enable GPU support. */
   is_gpu_enabled?: boolean | undefined;
   /** GPU driver name. */
-  gpu_driver?: string | null | undefined;
+  gpu_driver?: string | undefined;
   /** Number of GPUs to allocate. */
   gpu_count?: string | null | undefined;
   /** Comma-separated GPU device IDs. */
@@ -1840,7 +1867,7 @@ export interface CreatePrivateDeployKeyApplicationRequest {
   /** Username for HTTP Basic Authentication */
   http_basic_auth_username?: string | null | undefined;
   /** Password for HTTP Basic Authentication */
-  http_basic_auth_password?: string | Redacted.Redacted<string> | null | undefined;
+  http_basic_auth_password?: Redacted.Redacted<string> | null | undefined;
   /** Hash algorithm for the HTTP Basic Authentication password. Argon2id needs the Caddy proxy, version 2.11 or newer. */
   http_basic_auth_hash_algorithm?:
     | CreatePrivateDeployKeyApplicationRequestHttpBasicAuthHashAlgorithm
@@ -2099,7 +2126,7 @@ export interface CreatePrivateGiteaAppApplicationRequest {
   /** Enable GPU support. */
   is_gpu_enabled?: boolean | undefined;
   /** GPU driver name. */
-  gpu_driver?: string | null | undefined;
+  gpu_driver?: string | undefined;
   /** Number of GPUs to allocate. */
   gpu_count?: string | null | undefined;
   /** Comma-separated GPU device IDs. */
@@ -2123,7 +2150,7 @@ export interface CreatePrivateGiteaAppApplicationRequest {
   /** Username for HTTP Basic Authentication */
   http_basic_auth_username?: string | null | undefined;
   /** Password for HTTP Basic Authentication */
-  http_basic_auth_password?: string | Redacted.Redacted<string> | null | undefined;
+  http_basic_auth_password?: Redacted.Redacted<string> | null | undefined;
   /** Hash algorithm for the HTTP Basic Authentication password. Argon2id needs the Caddy proxy, version 2.11 or newer. */
   http_basic_auth_hash_algorithm?:
     | CreatePrivateGiteaAppApplicationRequestHttpBasicAuthHashAlgorithm
@@ -2382,7 +2409,7 @@ export interface CreatePrivateGithubAppApplicationRequest {
   /** Enable GPU support. */
   is_gpu_enabled?: boolean | undefined;
   /** GPU driver name. */
-  gpu_driver?: string | null | undefined;
+  gpu_driver?: string | undefined;
   /** Number of GPUs to allocate. */
   gpu_count?: string | null | undefined;
   /** Comma-separated GPU device IDs. */
@@ -2406,7 +2433,7 @@ export interface CreatePrivateGithubAppApplicationRequest {
   /** Username for HTTP Basic Authentication */
   http_basic_auth_username?: string | null | undefined;
   /** Password for HTTP Basic Authentication */
-  http_basic_auth_password?: string | Redacted.Redacted<string> | null | undefined;
+  http_basic_auth_password?: Redacted.Redacted<string> | null | undefined;
   /** Hash algorithm for the HTTP Basic Authentication password. Argon2id needs the Caddy proxy, version 2.11 or newer. */
   http_basic_auth_hash_algorithm?:
     | CreatePrivateGithubAppApplicationRequestHttpBasicAuthHashAlgorithm
@@ -2437,7 +2464,7 @@ export interface CreatePrivateGithubAppApplicationResponse {
 export interface CreatePrivateKeyRequest {
   name?: string | undefined;
   description?: string | undefined;
-  private_key: string | Redacted.Redacted<string>;
+  private_key: Redacted.Redacted<string>;
 }
 export interface CreatePrivateKeyResponse {
   uuid?: string | undefined;
@@ -2517,7 +2544,7 @@ export interface CreatePublicApplicationRequest {
   /** Username for HTTPS access to a private repository on a custom Git host (not github.com). */
   git_https_username?: string | null | undefined;
   /** Password or access token for HTTPS access to a private repository on a custom Git host (not github.com). It is stored encrypted and never returned. */
-  git_https_password?: string | Redacted.Redacted<string> | null | undefined;
+  git_https_password?: Redacted.Redacted<string> | null | undefined;
   /** The build pack type. */
   build_pack: CreatePublicApplicationRequestBuildPack | (string & {});
   /** The ports to expose. */
@@ -2693,7 +2720,7 @@ export interface CreatePublicApplicationRequest {
   /** Enable GPU support. */
   is_gpu_enabled?: boolean | undefined;
   /** GPU driver name. */
-  gpu_driver?: string | null | undefined;
+  gpu_driver?: string | undefined;
   /** Number of GPUs to allocate. */
   gpu_count?: string | null | undefined;
   /** Comma-separated GPU device IDs. */
@@ -2717,7 +2744,7 @@ export interface CreatePublicApplicationRequest {
   /** Username for HTTP Basic Authentication */
   http_basic_auth_username?: string | null | undefined;
   /** Password for HTTP Basic Authentication */
-  http_basic_auth_password?: string | Redacted.Redacted<string> | null | undefined;
+  http_basic_auth_password?: Redacted.Redacted<string> | null | undefined;
   /** Hash algorithm for the HTTP Basic Authentication password. Argon2id needs the Caddy proxy, version 2.11 or newer. */
   http_basic_auth_hash_algorithm?:
     | CreatePublicApplicationRequestHttpBasicAuthHashAlgorithm
@@ -2767,7 +2794,7 @@ export interface CreateS3StorageRequest {
   /** S3: the access key. Other types: the username. */
   key: string;
   /** S3: the secret key. Other types: the password. SFTP: not needed with private_key_uuid. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** SFTP only: the UUID of a private key of your team to log in with instead of a password. */
   private_key_uuid?: string | null | undefined;
   /** Whether the storage is marked usable. */
@@ -2860,7 +2887,7 @@ export type CreateSecretManagerIntegrationTokenRequestCapabilitiesList = Array<
 export interface CreateSecretManagerIntegrationTokenRequest {
   provider: CreateSecretManagerIntegrationTokenRequestProvider | (string & {});
   name: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Cloudflare: dns, tunnel (tunnel needs dns). Default: dns. Secret managers: secrets. */
   capabilities?: CreateSecretManagerIntegrationTokenRequestCapabilitiesList | undefined;
   /** Cloudflare only. Create DNS records when a domain is added. Default: true. */
@@ -3440,9 +3467,9 @@ export interface DeleteTeamSharedEnvRequest {
 export interface DeleteTeamSharedEnvResponse {}
 export type DeployByTagOrUuidRequestCancelPrevious = "none" | "queued" | "building";
 export interface DeployByTagOrUuidRequest {
-  /** Tag name(s). Comma separated list is also accepted. */
+  /** Tag name(s). Comma separated list of at most 100 tags is also accepted. */
   tag?: string | undefined;
-  /** Resource UUID(s). Comma separated list is also accepted. */
+  /** Resource UUID(s). Comma separated list of at most 100 UUIDs is also accepted. */
   uuid?: string | undefined;
   /** Force rebuild (without cache) */
   force?: boolean | undefined;
@@ -3532,7 +3559,7 @@ export interface ApplicationSetting {
   is_preview_deployments_enabled?: boolean | undefined;
   is_log_drain_enabled?: boolean | undefined;
   is_gpu_enabled?: boolean | undefined;
-  gpu_driver?: string | null | undefined;
+  gpu_driver?: string | undefined;
   gpu_count?: string | null | undefined;
   gpu_device_ids?: string | null | undefined;
   gpu_options?: string | null | undefined;
@@ -3746,7 +3773,7 @@ export interface Application {
   /** Username for HTTP Basic Authentication */
   http_basic_auth_username?: string | null | undefined;
   /** Password for HTTP Basic Authentication */
-  http_basic_auth_password?: string | Redacted.Redacted<string> | null | undefined;
+  http_basic_auth_password?: Redacted.Redacted<string> | null | undefined;
   /** Hash algorithm for the HTTP Basic Authentication password. Argon2id needs the Caddy proxy, version 2.11 or newer. */
   http_basic_auth_hash_algorithm?: ApplicationHttpBasicAuthHashAlgorithm | undefined;
   /** Bcrypt cost for the HTTP Basic Authentication password. */
@@ -4033,7 +4060,7 @@ export interface ServerSetting {
   is_swarm_worker?: boolean | undefined;
   is_terminal_enabled?: boolean | undefined;
   is_usable?: boolean | undefined;
-  logdrain_axiom_api_key?: string | Redacted.Redacted<string> | undefined;
+  logdrain_axiom_api_key?: Redacted.Redacted<string> | undefined;
   logdrain_axiom_dataset_name?: string | undefined;
   /** Base domain of the Axiom edge deployment, for example us-east-1.aws.edge.axiom.co or eu-central-1.aws.edge.axiom.co. */
   logdrain_axiom_domain?: string | undefined;
@@ -4043,10 +4070,10 @@ export interface ServerSetting {
   logdrain_custom_config?: string | undefined;
   logdrain_custom_config_parser?: string | undefined;
   logdrain_newrelic_base_uri?: string | undefined;
-  logdrain_newrelic_license_key?: string | Redacted.Redacted<string> | undefined;
+  logdrain_newrelic_license_key?: Redacted.Redacted<string> | undefined;
   sentinel_metrics_history_days?: number | undefined;
   sentinel_metrics_refresh_rate_seconds?: number | undefined;
-  sentinel_token?: string | Redacted.Redacted<string> | undefined;
+  sentinel_token?: Redacted.Redacted<string> | undefined;
   docker_cleanup_frequency?: string | undefined;
   docker_cleanup_threshold?: number | undefined;
   server_id?: number | undefined;
@@ -4152,9 +4179,9 @@ export interface Database {
   /** PostgreSQL, MongoDB and MySQL only. */
   ssl_mode?: string | null | undefined;
   /** Connection URL inside the Docker network. Contains the password. Not returned for SQLite. */
-  internal_db_url?: string | Redacted.Redacted<string> | null | undefined;
+  internal_db_url?: Redacted.Redacted<string> | null | undefined;
   /** Public connection URL, when the database is public. Contains the password. Not returned for SQLite. */
-  external_db_url?: string | Redacted.Redacted<string> | null | undefined;
+  external_db_url?: Redacted.Redacted<string> | null | undefined;
   /** PostgreSQL only. */
   init_scripts?: DatabaseInitScriptsList | null | undefined;
   custom_docker_run_options?: string | null | undefined;
@@ -4185,32 +4212,32 @@ export interface Database {
   /** Only returned by GET /databases. The scheduled backups of the database, as returned by GET /databases/{uuid}/backups. */
   backup_configs?: DatabaseBackupConfigsList | undefined;
   postgres_user?: string | undefined;
-  postgres_password?: string | Redacted.Redacted<string> | undefined;
+  postgres_password?: Redacted.Redacted<string> | undefined;
   postgres_db?: string | undefined;
   postgres_initdb_args?: string | null | undefined;
   postgres_host_auth_method?: string | null | undefined;
   postgres_conf?: string | null | undefined;
-  redis_password?: string | Redacted.Redacted<string> | undefined;
+  redis_password?: Redacted.Redacted<string> | undefined;
   redis_conf?: string | null | undefined;
   mongo_initdb_root_username?: string | undefined;
-  mongo_initdb_root_password?: string | Redacted.Redacted<string> | undefined;
+  mongo_initdb_root_password?: Redacted.Redacted<string> | undefined;
   mongo_initdb_database?: string | undefined;
   mongo_conf?: string | null | undefined;
   mysql_user?: string | undefined;
-  mysql_password?: string | Redacted.Redacted<string> | undefined;
-  mysql_root_password?: string | Redacted.Redacted<string> | undefined;
+  mysql_password?: Redacted.Redacted<string> | undefined;
+  mysql_root_password?: Redacted.Redacted<string> | undefined;
   mysql_database?: string | undefined;
   mysql_conf?: string | null | undefined;
   mariadb_user?: string | undefined;
-  mariadb_password?: string | Redacted.Redacted<string> | undefined;
-  mariadb_root_password?: string | Redacted.Redacted<string> | undefined;
+  mariadb_password?: Redacted.Redacted<string> | undefined;
+  mariadb_root_password?: Redacted.Redacted<string> | undefined;
   mariadb_database?: string | undefined;
   mariadb_conf?: string | null | undefined;
-  keydb_password?: string | Redacted.Redacted<string> | undefined;
+  keydb_password?: Redacted.Redacted<string> | undefined;
   keydb_conf?: string | null | undefined;
-  dragonfly_password?: string | Redacted.Redacted<string> | undefined;
+  dragonfly_password?: Redacted.Redacted<string> | undefined;
   clickhouse_admin_user?: string | undefined;
-  clickhouse_admin_password?: string | Redacted.Redacted<string> | undefined;
+  clickhouse_admin_password?: Redacted.Redacted<string> | undefined;
   clickhouse_db?: string | undefined;
   /** Comma-separated SQLite database file names. */
   sqlite_databases?: string | undefined;
@@ -4516,9 +4543,9 @@ export interface User {
   created_at?: string | undefined;
   /** The date when the user was updated. */
   updated_at?: string | undefined;
-  /** The date when the user two factor was confirmed. */
+  /** The date when the user two factor was confirmed. Only returned to team admins and owners. */
   two_factor_confirmed_at?: string | null | undefined;
-  /** The flag to force the user to reset the password. */
+  /** The flag to force the user to reset the password. Only returned to team admins and owners. */
   force_password_reset?: boolean | undefined;
   /** The flag to receive marketing emails. */
   marketing_emails?: boolean | undefined;
@@ -4562,7 +4589,7 @@ export interface PrivateKey {
   uuid?: string | undefined;
   name?: string | undefined;
   description?: string | undefined;
-  private_key?: string | Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
   /** The public key of the private key. */
   public_key?: string | undefined;
   /** The fingerprint of the private key. */
@@ -4724,13 +4751,13 @@ export interface GetServerLogDrainsRequest {
 export interface GetServerLogDrainsResponse {
   is_logdrain_newrelic_enabled?: boolean | undefined;
   /** Only present with read:sensitive. */
-  logdrain_newrelic_license_key?: string | Redacted.Redacted<string> | undefined;
+  logdrain_newrelic_license_key?: Redacted.Redacted<string> | undefined;
   logdrain_newrelic_base_uri?: string | null | undefined;
   is_logdrain_axiom_enabled?: boolean | undefined;
   logdrain_axiom_dataset_name?: string | null | undefined;
   logdrain_axiom_domain?: string | null | undefined;
   /** Only present with read:sensitive. */
-  logdrain_axiom_api_key?: string | Redacted.Redacted<string> | undefined;
+  logdrain_axiom_api_key?: Redacted.Redacted<string> | undefined;
   is_logdrain_custom_enabled?: boolean | undefined;
   /** Only present with read:sensitive. */
   logdrain_custom_config?: string | undefined;
@@ -4770,7 +4797,7 @@ export interface GetServerSentinelResponse {
   is_metrics_enabled?: boolean | undefined;
   is_sentinel_debug_enabled?: boolean | undefined;
   /** Only present with read:sensitive. */
-  sentinel_token?: string | Redacted.Redacted<string> | undefined;
+  sentinel_token?: Redacted.Redacted<string> | undefined;
   sentinel_metrics_refresh_rate_seconds?: number | undefined;
   sentinel_metrics_history_days?: number | undefined;
   sentinel_push_interval_seconds?: number | undefined;
@@ -4786,7 +4813,7 @@ export interface GetServerSentinelResponse {
   /** How Sentinel stores client IPs for the Top IPs breakdown. */
   traffic_ip_mode?: GetServerSentinelResponseTrafficIpMode | undefined;
   /** Only present with read:sensitive. */
-  geoip_maxmind_license_key?: string | Redacted.Redacted<string> | undefined;
+  geoip_maxmind_license_key?: Redacted.Redacted<string> | undefined;
 }
 export interface GetServerTransferStatusRequest {
   uuid: string;
@@ -5031,6 +5058,38 @@ export interface ListApplicationsRequest {
 }
 export type ListApplicationsResponseBodyList = Array<Application>;
 export type ListApplicationsResponse = ListApplicationsResponseBodyList;
+export interface ListApplicationStorageBackupExecutionsRequest {
+  uuid: string;
+  storage_uuid: string;
+  page?: number | undefined;
+  per_page?: number | undefined;
+}
+export type VolumeBackupExecutionListExecutionsItemStatus = "running" | "success" | "failed";
+export interface VolumeBackupExecutionListExecutionsItem {
+  uuid: string;
+  status: VolumeBackupExecutionListExecutionsItemStatus;
+  size: number | null;
+  filename: string | null;
+  s3_uploaded: boolean | null;
+  local_storage_deleted: boolean;
+  s3_storage_deleted: boolean;
+  created_at: string;
+  finished_at: string | null;
+  /** Only with read:sensitive or root. */
+  message?: string | null | undefined;
+}
+export type VolumeBackupExecutionListExecutionsList =
+  Array<VolumeBackupExecutionListExecutionsItem>;
+export interface VolumeBackupExecutionList {
+  /** Backup schedule UUID. */
+  uuid: string;
+  storage_uuid: string;
+  message_included: boolean;
+  executions: VolumeBackupExecutionListExecutionsList;
+  page: number;
+  per_page: number;
+  total: number;
+}
 export type ListAuditEventsRequestSource =
   | "all"
   | "ui"
@@ -5117,6 +5176,12 @@ export type ListCloudTokensResponse = ListCloudTokensResponseBodyList;
 export interface ListDatabasesRequest {}
 export type ListDatabasesResponseBodyList = Array<Database>;
 export type ListDatabasesResponse = ListDatabasesResponseBodyList;
+export interface ListDatabaseStorageBackupExecutionsRequest {
+  uuid: string;
+  storage_uuid: string;
+  page?: number | undefined;
+  per_page?: number | undefined;
+}
 export interface ListDeploymentsRequest {}
 export type ListDeploymentsResponseBodyList = Array<ApplicationDeploymentQueue>;
 export type ListDeploymentsResponse = ListDeploymentsResponseBodyList;
@@ -5173,8 +5238,8 @@ export interface EnvironmentVariable {
   /** If true, the saved value is hidden in the UI and API responses. A lock is permanent: false does not unlock a locked variable, but a new value can still replace the locked one. MCP never returns environment variable values. */
   is_shown_once?: boolean | undefined;
   key?: string | undefined;
-  value?: string | Redacted.Redacted<string> | undefined;
-  real_value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
+  real_value?: Redacted.Redacted<string> | undefined;
   comment?: string | null | undefined;
   version?: string | undefined;
   created_at?: string | undefined;
@@ -5458,6 +5523,12 @@ export type ListServiceDatabasesByServiceUuidResponse =
 export interface ListServicesRequest {}
 export type ListServicesResponseBodyList = Array<Service>;
 export type ListServicesResponse = ListServicesResponseBodyList;
+export interface ListServiceStorageBackupExecutionsRequest {
+  uuid: string;
+  storage_uuid: string;
+  page?: number | undefined;
+  per_page?: number | undefined;
+}
 export interface ListStoragesByApplicationUuidRequest {
   /** UUID of the application. */
   uuid: string;
@@ -5565,7 +5636,7 @@ export interface LoginServerRegistryRequest {
   registry: string;
   username: string;
   /** Password or access token. Never returned. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface LoginServerRegistryResponse {
   message?: string | undefined;
@@ -5601,7 +5672,7 @@ export interface MigrateServerBetweenInstancesRequest {
   uuid: string;
   target_url: string;
   /** API token on the target instance (root or write) */
-  target_token: string | Redacted.Redacted<string>;
+  target_token: Redacted.Redacted<string>;
 }
 export interface MigrateServerBetweenInstancesResponse {}
 export interface MigrateServiceByUuidRequest {
@@ -5891,12 +5962,22 @@ export interface RunApplicationStorageBackupRequest {
   uuid: string;
   storage_uuid: string;
 }
-export interface RunApplicationStorageBackupResponse {}
+export interface RunApplicationStorageBackupResponse {
+  message?: string | undefined;
+  /** Backup schedule UUID. */
+  uuid?: string | undefined;
+  execution_uuid?: string | undefined;
+}
 export interface RunDatabaseStorageBackupRequest {
   uuid: string;
   storage_uuid: string;
 }
-export interface RunDatabaseStorageBackupResponse {}
+export interface RunDatabaseStorageBackupResponse {
+  message?: string | undefined;
+  /** Backup schedule UUID. */
+  uuid?: string | undefined;
+  execution_uuid?: string | undefined;
+}
 export interface RunServerDockerCleanupRequest {
   /** Server UUID */
   uuid: string;
@@ -5910,7 +5991,12 @@ export interface RunServiceStorageBackupRequest {
   uuid: string;
   storage_uuid: string;
 }
-export interface RunServiceStorageBackupResponse {}
+export interface RunServiceStorageBackupResponse {
+  message?: string | undefined;
+  /** Backup schedule UUID. */
+  uuid?: string | undefined;
+  execution_uuid?: string | undefined;
+}
 export interface SaveServerProxyConfigurationRequest {
   /** Server UUID */
   uuid: string;
@@ -6170,7 +6256,7 @@ export interface UpdateApplicationByUuidRequest {
   /** Username for HTTPS access to a private repository on a custom Git host. Send null to remove it. */
   git_https_username?: string | null | undefined;
   /** Password or access token for HTTPS access to a private repository on a custom Git host. It is stored encrypted and never returned. Send null or an empty string to remove the credentials. */
-  git_https_password?: string | Redacted.Redacted<string> | null | undefined;
+  git_https_password?: Redacted.Redacted<string> | null | undefined;
   /** The ports to expose. */
   ports_exposes?: string | undefined;
   /** The build pack type. */
@@ -6353,7 +6439,7 @@ export interface UpdateApplicationByUuidRequest {
   /** Enable GPU support. */
   is_gpu_enabled?: boolean | undefined;
   /** GPU driver name. */
-  gpu_driver?: string | null | undefined;
+  gpu_driver?: string | undefined;
   /** Number of GPUs to allocate. */
   gpu_count?: string | null | undefined;
   /** Comma-separated GPU device IDs. */
@@ -6488,7 +6574,7 @@ export interface UpdateDatabaseByUuidRequest {
   /** PostgreSQL user */
   postgres_user?: string | undefined;
   /** PostgreSQL password */
-  postgres_password?: string | Redacted.Redacted<string> | undefined;
+  postgres_password?: Redacted.Redacted<string> | undefined;
   /** PostgreSQL database */
   postgres_db?: string | undefined;
   /** PostgreSQL initdb args */
@@ -6500,25 +6586,25 @@ export interface UpdateDatabaseByUuidRequest {
   /** Clickhouse admin user */
   clickhouse_admin_user?: string | undefined;
   /** Clickhouse admin password */
-  clickhouse_admin_password?: string | Redacted.Redacted<string> | undefined;
+  clickhouse_admin_password?: Redacted.Redacted<string> | undefined;
   /** DragonFly password */
-  dragonfly_password?: string | Redacted.Redacted<string> | undefined;
+  dragonfly_password?: Redacted.Redacted<string> | undefined;
   /** Redis password */
-  redis_password?: string | Redacted.Redacted<string> | undefined;
+  redis_password?: Redacted.Redacted<string> | undefined;
   /** Redis conf */
   redis_conf?: string | undefined;
   /** KeyDB password */
-  keydb_password?: string | Redacted.Redacted<string> | undefined;
+  keydb_password?: Redacted.Redacted<string> | undefined;
   /** KeyDB conf */
   keydb_conf?: string | undefined;
   /** MariaDB conf */
   mariadb_conf?: string | undefined;
   /** MariaDB root password */
-  mariadb_root_password?: string | Redacted.Redacted<string> | undefined;
+  mariadb_root_password?: Redacted.Redacted<string> | undefined;
   /** MariaDB user */
   mariadb_user?: string | undefined;
   /** MariaDB password */
-  mariadb_password?: string | Redacted.Redacted<string> | undefined;
+  mariadb_password?: Redacted.Redacted<string> | undefined;
   /** MariaDB database */
   mariadb_database?: string | undefined;
   /** Mongo conf */
@@ -6526,13 +6612,13 @@ export interface UpdateDatabaseByUuidRequest {
   /** Mongo initdb root username */
   mongo_initdb_root_username?: string | undefined;
   /** Mongo initdb root password */
-  mongo_initdb_root_password?: string | Redacted.Redacted<string> | undefined;
+  mongo_initdb_root_password?: Redacted.Redacted<string> | undefined;
   /** Mongo initdb init database */
   mongo_initdb_database?: string | undefined;
   /** MySQL root password */
-  mysql_root_password?: string | Redacted.Redacted<string> | undefined;
+  mysql_root_password?: Redacted.Redacted<string> | undefined;
   /** MySQL password */
-  mysql_password?: string | Redacted.Redacted<string> | undefined;
+  mysql_password?: Redacted.Redacted<string> | undefined;
   /** MySQL user */
   mysql_user?: string | undefined;
   /** MySQL database */
@@ -6714,9 +6800,9 @@ export interface UpdateGithubAppRequest {
   /** GitHub Client ID */
   client_id?: string | undefined;
   /** GitHub Client Secret */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** GitHub Webhook Secret */
-  webhook_secret?: string | Redacted.Redacted<string> | undefined;
+  webhook_secret?: Redacted.Redacted<string> | undefined;
   /** Private key UUID */
   private_key_uuid?: string | undefined;
   /** Is system wide (non-cloud instances only) */
@@ -6745,9 +6831,9 @@ export interface UpdateGitlabAppRequest {
   /** OAuth Application ID */
   client_id?: string | null | undefined;
   /** OAuth Application Secret */
-  client_secret?: string | Redacted.Redacted<string> | null | undefined;
+  client_secret?: Redacted.Redacted<string> | null | undefined;
   /** Webhook secret token */
-  webhook_token?: string | Redacted.Redacted<string> | null | undefined;
+  webhook_token?: Redacted.Redacted<string> | null | undefined;
   /** OAuth redirect URI */
   redirect_uri?: string | null | undefined;
   /** Is system wide (non-cloud instances only) */
@@ -6769,7 +6855,7 @@ export interface UpdateIntegrationTokenByUuidRequest {
   uuid: string;
   name?: string | undefined;
   /** New secret. Required when base_url, client_id (Infisical), or namespace (Vault) changes. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   capabilities?: UpdateIntegrationTokenByUuidRequestCapabilitiesList | undefined;
   /** Cloudflare only. */
   automatic_dns?: boolean | undefined;
@@ -6809,7 +6895,7 @@ export interface UpdatePrivateKeyRequest {
   uuid: string;
   name?: string | undefined;
   description?: string | undefined;
-  private_key?: string | Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
 }
 export interface UpdatePrivateKeyResponse {
   uuid?: string | undefined;
@@ -6861,7 +6947,7 @@ export interface UpdateS3StorageByUuidRequest {
   /** S3: the access key. Other types: the username. */
   key?: string | undefined;
   /** S3: the secret key. Other types: the password. SFTP: sending a password switches the login to the password. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** SFTP only: the UUID of a private key of your team to log in with. Null switches the login to the saved password. */
   private_key_uuid?: string | null | undefined;
   /** Whether the storage is marked usable. */
@@ -7027,13 +7113,13 @@ export interface UpdateServerLogDrainsRequest {
   /** Server UUID */
   uuid: string;
   is_logdrain_newrelic_enabled?: boolean | undefined;
-  logdrain_newrelic_license_key?: string | Redacted.Redacted<string> | undefined;
+  logdrain_newrelic_license_key?: Redacted.Redacted<string> | undefined;
   logdrain_newrelic_base_uri?: string | undefined;
   is_logdrain_axiom_enabled?: boolean | undefined;
   logdrain_axiom_dataset_name?: string | undefined;
   /** Base domain of the Axiom edge deployment. Default: us-east-1.aws.edge.axiom.co. Use eu-central-1.aws.edge.axiom.co for EU datasets. */
   logdrain_axiom_domain?: string | undefined;
-  logdrain_axiom_api_key?: string | Redacted.Redacted<string> | undefined;
+  logdrain_axiom_api_key?: Redacted.Redacted<string> | undefined;
   is_logdrain_custom_enabled?: boolean | undefined;
   logdrain_custom_config?: string | undefined;
   logdrain_custom_config_parser?: string | undefined;
@@ -7077,7 +7163,7 @@ export interface UpdateServerSentinelRequest {
   uuid: string;
   is_metrics_enabled?: boolean | undefined;
   is_sentinel_debug_enabled?: boolean | undefined;
-  sentinel_token?: string | Redacted.Redacted<string> | undefined;
+  sentinel_token?: Redacted.Redacted<string> | undefined;
   sentinel_metrics_refresh_rate_seconds?: number | undefined;
   sentinel_metrics_history_days?: number | undefined;
   sentinel_push_interval_seconds?: number | undefined;
@@ -7088,7 +7174,7 @@ export interface UpdateServerSentinelRequest {
   traffic_retention_1d_days?: number | undefined;
   is_geoip_enabled?: boolean | undefined;
   geoip_refresh_days?: number | undefined;
-  geoip_maxmind_license_key?: string | Redacted.Redacted<string> | null | undefined;
+  geoip_maxmind_license_key?: Redacted.Redacted<string> | null | undefined;
   /** How Sentinel stores client IPs: full, anonymized (IPv4 /24, IPv6 /48), or off. */
   traffic_ip_mode?: UpdateServerSentinelRequestTrafficIpMode | (string & {}) | undefined;
 }
@@ -7121,7 +7207,7 @@ export interface UpdateServiceByUuidRequest {
   instant_deploy?: boolean | undefined;
   /** Connect the service to the predefined docker network. */
   connect_to_docker_network?: boolean | undefined;
-  /** The base64 encoded Docker Compose content. */
+  /** The base64 encoded Docker Compose content. New or changed inline content of a file mount (`content`) needs a token with the deploy permission. */
   docker_compose_raw?: string | undefined;
   /** Array of URLs to be applied to containers of a service. */
   urls?: UpdateServiceByUuidRequestUrlsList | undefined;
@@ -7225,6 +7311,21 @@ export interface UpdateTokenTeamRequest {
 export interface UploadDatabaseImportRequest {
   /** UUID of the database. */
   uuid: string;
+  upload_id: string;
+  /** The chunk. The file name must have a supported backup extension. */
+  file: Blob | Uint8Array | ArrayBuffer;
+  /** Ignored. The API uses upload_id as the chunk upload ID. */
+  dzuuid?: string | undefined;
+  /** Zero-based index of the chunk. */
+  dzchunkindex?: number | undefined;
+  /** Number of chunks. */
+  dztotalchunkcount?: number | undefined;
+  /** Chunk size in bytes. */
+  dzchunksize?: number | undefined;
+  /** Byte offset of the chunk in the file. */
+  dzchunkbyteoffset?: number | undefined;
+  /** Total file size in bytes. Required when dztotalchunkcount is more than 1. Uploads above 10 GiB are refused. */
+  dztotalfilesize?: number | undefined;
 }
 export interface UploadDatabaseImportResponse {}
 export interface UploadServiceDatabaseImportRequest {
@@ -7232,6 +7333,21 @@ export interface UploadServiceDatabaseImportRequest {
   uuid: string;
   /** Service database UUID. */
   database_uuid: string;
+  upload_id: string;
+  /** The chunk. The file name must have a supported backup extension. */
+  file: Blob | Uint8Array | ArrayBuffer;
+  /** Ignored. The API uses upload_id as the chunk upload ID. */
+  dzuuid?: string | undefined;
+  /** Zero-based index of the chunk. */
+  dzchunkindex?: number | undefined;
+  /** Number of chunks. */
+  dztotalchunkcount?: number | undefined;
+  /** Chunk size in bytes. */
+  dzchunksize?: number | undefined;
+  /** Byte offset of the chunk in the file. */
+  dzchunkbyteoffset?: number | undefined;
+  /** Total file size in bytes. Required when dztotalchunkcount is more than 1. Uploads above 10 GiB are refused. */
+  dztotalfilesize?: number | undefined;
 }
 export interface UploadServiceDatabaseImportResponse {}
 export interface ValidateCloudTokenByUuidRequest {
@@ -7316,8 +7432,8 @@ export const addApplicationDestination: API.OperationMethod<
   AddApplicationDestinationError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2904, __c363, 0) as any as S.Schema<AddApplicationDestinationRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<AddApplicationDestinationResponse>,
+  input: __S(2944, __c368, 0) as any as S.Schema<AddApplicationDestinationRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<AddApplicationDestinationResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -7339,8 +7455,8 @@ export const addSecretManagerReference: API.OperationMethod<
   AddSecretManagerReferenceError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3000, __c375, 0) as any as S.Schema<AddSecretManagerReferenceRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<AddSecretManagerReferenceResponse>,
+  input: __S(3040, __c380, 0) as any as S.Schema<AddSecretManagerReferenceRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<AddSecretManagerReferenceResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -7426,7 +7542,7 @@ export const cloneDatabaseByUuid: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(368, __c46, 0) as any as S.Schema<CloneDatabaseByUuidRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<CloneDatabaseByUuidResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<CloneDatabaseByUuidResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -7449,7 +7565,7 @@ export const cloneServiceByUuid: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(464, __c58, 0) as any as S.Schema<CloneServiceByUuidRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<CloneServiceByUuidResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<CloneServiceByUuidResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -7467,7 +7583,7 @@ export const completeServerTransfer: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(552, __c69, 0) as any as S.Schema<CompleteServerTransferRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<CompleteServerTransferResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<CompleteServerTransferResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -7489,7 +7605,7 @@ export const configureApplicationSecretManager: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(688, __c86, 0) as any as S.Schema<ConfigureApplicationSecretManagerRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<ConfigureApplicationSecretManagerResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<ConfigureApplicationSecretManagerResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -7531,7 +7647,7 @@ export const createCloudInitScript: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(912, __c114, 0) as any as S.Schema<CreateCloudInitScriptRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<CreateCloudInitScriptResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<CreateCloudInitScriptResponse>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -7589,8 +7705,8 @@ export const createDatabaseClickhouse: API.OperationMethod<
   CreateDatabaseClickhouseError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c152, 0) as any as S.Schema<CreateDatabaseClickhouseRequest>,
-  output: __S(1224, __c153, 0) as any as S.Schema<CreateDatabaseClickhouseResponse>,
+  input: __S(1224, __c153, 0) as any as S.Schema<CreateDatabaseClickhouseRequest>,
+  output: __S(1232, __c154, 0) as any as S.Schema<CreateDatabaseClickhouseResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -7607,8 +7723,8 @@ export const createDatabaseDragonfly: API.OperationMethod<
   CreateDatabaseDragonflyError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c166, 0) as any as S.Schema<CreateDatabaseDragonflyRequest>,
-  output: __S(1224, __c153, 0) as any as S.Schema<CreateDatabaseDragonflyResponse>,
+  input: __S(1336, __c167, 0) as any as S.Schema<CreateDatabaseDragonflyRequest>,
+  output: __S(1232, __c154, 0) as any as S.Schema<CreateDatabaseDragonflyResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -7626,7 +7742,7 @@ export const createDatabaseImport: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1432, __c179, 0) as any as S.Schema<CreateDatabaseImportRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<CreateDatabaseImportResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<CreateDatabaseImportResponse>,
   errors: [Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -7643,8 +7759,8 @@ export const createDatabaseKeydb: API.OperationMethod<
   CreateDatabaseKeydbError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1520, __c190, 0) as any as S.Schema<CreateDatabaseKeydbRequest>,
-  output: __S(1224, __c153, 0) as any as S.Schema<CreateDatabaseKeydbResponse>,
+  input: __S(1528, __c191, 0) as any as S.Schema<CreateDatabaseKeydbRequest>,
+  output: __S(1232, __c154, 0) as any as S.Schema<CreateDatabaseKeydbResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -7661,8 +7777,8 @@ export const createDatabaseMariadb: API.OperationMethod<
   CreateDatabaseMariadbError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1616, __c202, 0) as any as S.Schema<CreateDatabaseMariadbRequest>,
-  output: __S(1224, __c153, 0) as any as S.Schema<CreateDatabaseMariadbResponse>,
+  input: __S(1624, __c203, 0) as any as S.Schema<CreateDatabaseMariadbRequest>,
+  output: __S(1232, __c154, 0) as any as S.Schema<CreateDatabaseMariadbResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -7679,8 +7795,8 @@ export const createDatabaseMongodb: API.OperationMethod<
   CreateDatabaseMongodbError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1712, __c214, 0) as any as S.Schema<CreateDatabaseMongodbRequest>,
-  output: __S(1224, __c153, 0) as any as S.Schema<CreateDatabaseMongodbResponse>,
+  input: __S(1720, __c215, 0) as any as S.Schema<CreateDatabaseMongodbRequest>,
+  output: __S(1232, __c154, 0) as any as S.Schema<CreateDatabaseMongodbResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -7697,8 +7813,8 @@ export const createDatabaseMysql: API.OperationMethod<
   CreateDatabaseMysqlError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1808, __c226, 0) as any as S.Schema<CreateDatabaseMysqlRequest>,
-  output: __S(1224, __c153, 0) as any as S.Schema<CreateDatabaseMysqlResponse>,
+  input: __S(1816, __c227, 0) as any as S.Schema<CreateDatabaseMysqlRequest>,
+  output: __S(1232, __c154, 0) as any as S.Schema<CreateDatabaseMysqlResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -7715,8 +7831,8 @@ export const createDatabasePostgresql: API.OperationMethod<
   CreateDatabasePostgresqlError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1904, __c238, 0) as any as S.Schema<CreateDatabasePostgresqlRequest>,
-  output: __S(1224, __c153, 0) as any as S.Schema<CreateDatabasePostgresqlResponse>,
+  input: __S(1920, __c240, 0) as any as S.Schema<CreateDatabasePostgresqlRequest>,
+  output: __S(1232, __c154, 0) as any as S.Schema<CreateDatabasePostgresqlResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -7733,8 +7849,8 @@ export const createDatabaseRedis: API.OperationMethod<
   CreateDatabaseRedisError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1992, __c249, 0) as any as S.Schema<CreateDatabaseRedisRequest>,
-  output: __S(1224, __c153, 0) as any as S.Schema<CreateDatabaseRedisResponse>,
+  input: __S(2008, __c251, 0) as any as S.Schema<CreateDatabaseRedisRequest>,
+  output: __S(1232, __c154, 0) as any as S.Schema<CreateDatabaseRedisResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -7751,8 +7867,8 @@ export const createDatabaseSqlite: API.OperationMethod<
   CreateDatabaseSqliteError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c260, 0) as any as S.Schema<CreateDatabaseSqliteRequest>,
-  output: __S(1224, __c153, 0) as any as S.Schema<CreateDatabaseSqliteResponse>,
+  input: __S(2096, __c262, 0) as any as S.Schema<CreateDatabaseSqliteRequest>,
+  output: __S(1232, __c154, 0) as any as S.Schema<CreateDatabaseSqliteResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -7769,8 +7885,8 @@ export const createDigitaloceanServer: API.OperationMethod<
   CreateDigitaloceanServerError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2192, __c274, 0) as any as S.Schema<CreateDigitaloceanServerRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<CreateDigitaloceanServerResponse>,
+  input: __S(2208, __c276, 0) as any as S.Schema<CreateDigitaloceanServerRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<CreateDigitaloceanServerResponse>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -7787,7 +7903,7 @@ export const createDockerfileApplication: API.OperationMethod<
   CreateDockerfileApplicationError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2280, __c285, 0) as any as S.Schema<CreateDockerfileApplicationRequest>,
+  input: __S(2296, __c287, 0) as any as S.Schema<CreateDockerfileApplicationRequest>,
   output: __S(1008, __c126, 0) as any as S.Schema<CreateDockerfileApplicationResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: CoolifyServiceErrors,
@@ -7805,7 +7921,7 @@ export const createDockerimageApplication: API.OperationMethod<
   CreateDockerimageApplicationError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c296, 0) as any as S.Schema<CreateDockerimageApplicationRequest>,
+  input: __S(2384, __c298, 0) as any as S.Schema<CreateDockerimageApplicationRequest>,
   output: __S(1008, __c126, 0) as any as S.Schema<CreateDockerimageApplicationResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: CoolifyServiceErrors,
@@ -7827,7 +7943,7 @@ export const createEnvByApplicationUuid: API.OperationMethod<
   CreateEnvByApplicationUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2448, __c306, 0) as any as S.Schema<CreateEnvByApplicationUuidRequest>,
+  input: __S(2480, __c310, 0) as any as S.Schema<CreateEnvByApplicationUuidRequest>,
   output: __S(1008, __c126, 0) as any as S.Schema<CreateEnvByApplicationUuidResponse>,
   errors: [BadRequest, NotFound, EnvironmentVariableAlreadyExists],
   serviceErrors: CoolifyServiceErrors,
@@ -7850,7 +7966,7 @@ export const createEnvByDatabaseUuid: API.OperationMethod<
   CreateEnvByDatabaseUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2456, __c307, 0) as any as S.Schema<CreateEnvByDatabaseUuidRequest>,
+  input: __S(2496, __c312, 0) as any as S.Schema<CreateEnvByDatabaseUuidRequest>,
   output: __S(1008, __c126, 0) as any as S.Schema<CreateEnvByDatabaseUuidResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity, EnvironmentVariableAlreadyExists],
   serviceErrors: CoolifyServiceErrors,
@@ -7873,7 +7989,7 @@ export const createEnvByServiceUuid: API.OperationMethod<
   CreateEnvByServiceUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c308, 0) as any as S.Schema<CreateEnvByServiceUuidRequest>,
+  input: __S(2504, __c313, 0) as any as S.Schema<CreateEnvByServiceUuidRequest>,
   output: __S(1008, __c126, 0) as any as S.Schema<CreateEnvByServiceUuidResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity, EnvironmentVariableAlreadyExists],
   serviceErrors: CoolifyServiceErrors,
@@ -7896,7 +8012,7 @@ export const createEnvironment: API.OperationMethod<
   CreateEnvironmentError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2472, __c309, 0) as any as S.Schema<CreateEnvironmentRequest>,
+  input: __S(2512, __c314, 0) as any as S.Schema<CreateEnvironmentRequest>,
   output: __S(1008, __c126, 0) as any as S.Schema<CreateEnvironmentResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -7918,8 +8034,8 @@ export const createEnvironmentSharedEnv: API.OperationMethod<
   CreateEnvironmentSharedEnvError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2480, __c310, 0) as any as S.Schema<CreateEnvironmentSharedEnvRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<CreateEnvironmentSharedEnvResponse>,
+  input: __S(2520, __c315, 0) as any as S.Schema<CreateEnvironmentSharedEnvRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<CreateEnvironmentSharedEnvResponse>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -7936,8 +8052,8 @@ export const createGithubApp: API.OperationMethod<
   CreateGithubAppError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2488, __c311, 0) as any as S.Schema<CreateGithubAppRequest>,
-  output: __S(2489, __c311, 1) as any as S.Schema<CreateGithubAppResponse>,
+  input: __S(2528, __c316, 0) as any as S.Schema<CreateGithubAppRequest>,
+  output: __S(2529, __c316, 1) as any as S.Schema<CreateGithubAppResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -7954,8 +8070,8 @@ export const createGitlabApp: API.OperationMethod<
   CreateGitlabAppError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c312, 0) as any as S.Schema<CreateGitlabAppRequest>,
-  output: __S(2497, __c312, 1) as any as S.Schema<CreateGitlabAppResponse>,
+  input: __S(2536, __c317, 0) as any as S.Schema<CreateGitlabAppRequest>,
+  output: __S(2537, __c317, 1) as any as S.Schema<CreateGitlabAppResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -7977,8 +8093,8 @@ export const createHetznerServer: API.OperationMethod<
   CreateHetznerServerError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2505, __c313, 1) as any as S.Schema<CreateHetznerServerRequest>,
-  output: __S(2506, __c313, 2) as any as S.Schema<CreateHetznerServerResponse>,
+  input: __S(2545, __c318, 1) as any as S.Schema<CreateHetznerServerRequest>,
+  output: __S(2546, __c318, 2) as any as S.Schema<CreateHetznerServerResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -7995,8 +8111,8 @@ export const createHostingerServer: API.OperationMethod<
   CreateHostingerServerError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2512, __c314, 0) as any as S.Schema<CreateHostingerServerRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<CreateHostingerServerResponse>,
+  input: __S(2552, __c319, 0) as any as S.Schema<CreateHostingerServerRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<CreateHostingerServerResponse>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -8018,8 +8134,8 @@ export const createPreviewDeploymentByApplicationUuid: API.OperationMethod<
   CreatePreviewDeploymentByApplicationUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2520, __c315, 0) as any as S.Schema<CreatePreviewDeploymentByApplicationUuidRequest>,
-  output: __S(2521, __c315, 1) as any as S.Schema<ApplicationPreviewDeployment>,
+  input: __S(2560, __c320, 0) as any as S.Schema<CreatePreviewDeploymentByApplicationUuidRequest>,
+  output: __S(2561, __c320, 1) as any as S.Schema<ApplicationPreviewDeployment>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -8040,7 +8156,7 @@ export const createPrivateDeployKeyApplication: API.OperationMethod<
   CreatePrivateDeployKeyApplicationError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2536, __c317, 0) as any as S.Schema<CreatePrivateDeployKeyApplicationRequest>,
+  input: __S(2576, __c322, 0) as any as S.Schema<CreatePrivateDeployKeyApplicationRequest>,
   output: __S(1008, __c126, 0) as any as S.Schema<CreatePrivateDeployKeyApplicationResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: CoolifyServiceErrors,
@@ -8062,7 +8178,7 @@ export const createPrivateGiteaAppApplication: API.OperationMethod<
   CreatePrivateGiteaAppApplicationError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2552, __c319, 0) as any as S.Schema<CreatePrivateGiteaAppApplicationRequest>,
+  input: __S(2592, __c324, 0) as any as S.Schema<CreatePrivateGiteaAppApplicationRequest>,
   output: __S(1008, __c126, 0) as any as S.Schema<CreatePrivateGiteaAppApplicationResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: CoolifyServiceErrors,
@@ -8084,7 +8200,7 @@ export const createPrivateGithubAppApplication: API.OperationMethod<
   CreatePrivateGithubAppApplicationError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c320, 0) as any as S.Schema<CreatePrivateGithubAppApplicationRequest>,
+  input: __S(2600, __c325, 0) as any as S.Schema<CreatePrivateGithubAppApplicationRequest>,
   output: __S(1008, __c126, 0) as any as S.Schema<CreatePrivateGithubAppApplicationResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: CoolifyServiceErrors,
@@ -8102,7 +8218,7 @@ export const createPrivateKey: API.OperationMethod<
   CreatePrivateKeyError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2568, __c321, 0) as any as S.Schema<CreatePrivateKeyRequest>,
+  input: __S(2608, __c326, 0) as any as S.Schema<CreatePrivateKeyRequest>,
   output: __S(1008, __c126, 0) as any as S.Schema<CreatePrivateKeyResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -8120,7 +8236,7 @@ export const createProject: API.OperationMethod<
   CreateProjectError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2576, __c322, 0) as any as S.Schema<CreateProjectRequest>,
+  input: __S(2616, __c327, 0) as any as S.Schema<CreateProjectRequest>,
   output: __S(1008, __c126, 0) as any as S.Schema<CreateProjectResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -8142,8 +8258,8 @@ export const createProjectSharedEnv: API.OperationMethod<
   CreateProjectSharedEnvError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2584, __c323, 0) as any as S.Schema<CreateProjectSharedEnvRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<CreateProjectSharedEnvResponse>,
+  input: __S(2624, __c328, 0) as any as S.Schema<CreateProjectSharedEnvRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<CreateProjectSharedEnvResponse>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -8160,7 +8276,7 @@ export const createPublicApplication: API.OperationMethod<
   CreatePublicApplicationError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c324, 0) as any as S.Schema<CreatePublicApplicationRequest>,
+  input: __S(2632, __c329, 0) as any as S.Schema<CreatePublicApplicationRequest>,
   output: __S(1008, __c126, 0) as any as S.Schema<CreatePublicApplicationResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: CoolifyServiceErrors,
@@ -8178,7 +8294,7 @@ export const createS3Storage: API.OperationMethod<
   CreateS3StorageError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2600, __c325, 0) as any as S.Schema<CreateS3StorageRequest>,
+  input: __S(2640, __c330, 0) as any as S.Schema<CreateS3StorageRequest>,
   output: __S(1008, __c126, 0) as any as S.Schema<CreateS3StorageResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -8200,8 +8316,8 @@ export const createScheduledTaskByApplicationUuid: API.OperationMethod<
   CreateScheduledTaskByApplicationUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2608, __c326, 0) as any as S.Schema<CreateScheduledTaskByApplicationUuidRequest>,
-  output: __S(2616, __c327, 0) as any as S.Schema<ScheduledTask>,
+  input: __S(2648, __c331, 0) as any as S.Schema<CreateScheduledTaskByApplicationUuidRequest>,
+  output: __S(2656, __c332, 0) as any as S.Schema<ScheduledTask>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -8222,8 +8338,8 @@ export const createScheduledTaskByServiceUuid: API.OperationMethod<
   CreateScheduledTaskByServiceUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c328, 0) as any as S.Schema<CreateScheduledTaskByServiceUuidRequest>,
-  output: __S(2616, __c327, 0) as any as S.Schema<ScheduledTask>,
+  input: __S(2664, __c333, 0) as any as S.Schema<CreateScheduledTaskByServiceUuidRequest>,
+  output: __S(2656, __c332, 0) as any as S.Schema<ScheduledTask>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -8244,7 +8360,7 @@ export const createSecretManagerIntegrationToken: API.OperationMethod<
   CreateSecretManagerIntegrationTokenError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2632, __c329, 0) as any as S.Schema<CreateSecretManagerIntegrationTokenRequest>,
+  input: __S(2672, __c334, 0) as any as S.Schema<CreateSecretManagerIntegrationTokenRequest>,
   output: __S(1008, __c126, 0) as any as S.Schema<CreateSecretManagerIntegrationTokenResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -8262,7 +8378,7 @@ export const createServer: API.OperationMethod<
   CreateServerError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2648, __c331, 0) as any as S.Schema<CreateServerRequest>,
+  input: __S(2688, __c336, 0) as any as S.Schema<CreateServerRequest>,
   output: __S(1008, __c126, 0) as any as S.Schema<CreateServerResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -8284,8 +8400,8 @@ export const createServerDestination: API.OperationMethod<
   CreateServerDestinationError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c332, 0) as any as S.Schema<CreateServerDestinationRequest>,
-  output: __S(2664, __c333, 0) as any as S.Schema<Destination>,
+  input: __S(2696, __c337, 0) as any as S.Schema<CreateServerDestinationRequest>,
+  output: __S(2704, __c338, 0) as any as S.Schema<Destination>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -8302,8 +8418,8 @@ export const createServerSharedEnv: API.OperationMethod<
   CreateServerSharedEnvError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2672, __c334, 0) as any as S.Schema<CreateServerSharedEnvRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<CreateServerSharedEnvResponse>,
+  input: __S(2712, __c339, 0) as any as S.Schema<CreateServerSharedEnvRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<CreateServerSharedEnvResponse>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -8320,8 +8436,8 @@ export const createService: API.OperationMethod<
   CreateServiceError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2680, __c335, 0) as any as S.Schema<CreateServiceRequest>,
-  output: __S(2690, __c336, 2) as any as S.Schema<CreateServiceResponse>,
+  input: __S(2720, __c340, 0) as any as S.Schema<CreateServiceRequest>,
+  output: __S(2730, __c341, 2) as any as S.Schema<CreateServiceResponse>,
   errors: [BadRequest, Conflict, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -8342,8 +8458,8 @@ export const createServiceDatabaseImport: API.OperationMethod<
   CreateServiceDatabaseImportError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2696, __c337, 0) as any as S.Schema<CreateServiceDatabaseImportRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<CreateServiceDatabaseImportResponse>,
+  input: __S(2736, __c342, 0) as any as S.Schema<CreateServiceDatabaseImportRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<CreateServiceDatabaseImportResponse>,
   errors: [Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -8366,7 +8482,7 @@ export const createServiceDnsRecord: API.OperationMethod<
   CreateServiceDnsRecordError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2704, __c338, 0) as any as S.Schema<CreateServiceDnsRecordRequest>,
+  input: __S(2744, __c343, 0) as any as S.Schema<CreateServiceDnsRecordRequest>,
   output: __S(816, __c102, 0) as any as S.Schema<CreateServiceDnsRecordResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -8389,8 +8505,8 @@ export const createStorageByApplicationUuid: API.OperationMethod<
   CreateStorageByApplicationUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2712, __c339, 0) as any as S.Schema<CreateStorageByApplicationUuidRequest>,
-  output: __S(2720, __c340, 0) as any as S.Schema<CreateStorageByApplicationUuidResponse>,
+  input: __S(2752, __c344, 0) as any as S.Schema<CreateStorageByApplicationUuidRequest>,
+  output: __S(2760, __c345, 0) as any as S.Schema<CreateStorageByApplicationUuidResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -8412,8 +8528,8 @@ export const createStorageByDatabaseUuid: API.OperationMethod<
   CreateStorageByDatabaseUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2728, __c341, 0) as any as S.Schema<CreateStorageByDatabaseUuidRequest>,
-  output: __S(2720, __c340, 0) as any as S.Schema<CreateStorageByDatabaseUuidResponse>,
+  input: __S(2768, __c346, 0) as any as S.Schema<CreateStorageByDatabaseUuidRequest>,
+  output: __S(2760, __c345, 0) as any as S.Schema<CreateStorageByDatabaseUuidResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -8435,8 +8551,8 @@ export const createStorageByServiceUuid: API.OperationMethod<
   CreateStorageByServiceUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2736, __c342, 0) as any as S.Schema<CreateStorageByServiceUuidRequest>,
-  output: __S(2720, __c340, 0) as any as S.Schema<CreateStorageByServiceUuidResponse>,
+  input: __S(2776, __c347, 0) as any as S.Schema<CreateStorageByServiceUuidRequest>,
+  output: __S(2760, __c345, 0) as any as S.Schema<CreateStorageByServiceUuidResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -8453,8 +8569,8 @@ export const createTag: API.OperationMethod<
   CreateTagError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2744, __c343, 0) as any as S.Schema<CreateTagRequest>,
-  output: __S(2752, __c344, 0) as any as S.Schema<Tag>,
+  input: __S(2784, __c348, 0) as any as S.Schema<CreateTagRequest>,
+  output: __S(2792, __c349, 0) as any as S.Schema<Tag>,
   errors: [BadRequest, Conflict, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -8475,8 +8591,8 @@ export const createTagByApplicationUuid: API.OperationMethod<
   CreateTagByApplicationUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2760, __c345, 0) as any as S.Schema<CreateTagByApplicationUuidRequest>,
-  output: __S(2769, __c346, 1) as any as S.Schema<CreateTagByApplicationUuidResponse>,
+  input: __S(2800, __c350, 0) as any as S.Schema<CreateTagByApplicationUuidRequest>,
+  output: __S(2809, __c351, 1) as any as S.Schema<CreateTagByApplicationUuidResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -8497,8 +8613,8 @@ export const createTagByDatabaseUuid: API.OperationMethod<
   CreateTagByDatabaseUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2776, __c347, 0) as any as S.Schema<CreateTagByDatabaseUuidRequest>,
-  output: __S(2769, __c346, 1) as any as S.Schema<CreateTagByDatabaseUuidResponse>,
+  input: __S(2816, __c352, 0) as any as S.Schema<CreateTagByDatabaseUuidRequest>,
+  output: __S(2809, __c351, 1) as any as S.Schema<CreateTagByDatabaseUuidResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -8519,8 +8635,8 @@ export const createTagByServiceUuid: API.OperationMethod<
   CreateTagByServiceUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c348, 0) as any as S.Schema<CreateTagByServiceUuidRequest>,
-  output: __S(2769, __c346, 1) as any as S.Schema<CreateTagByServiceUuidResponse>,
+  input: __S(2824, __c353, 0) as any as S.Schema<CreateTagByServiceUuidRequest>,
+  output: __S(2809, __c351, 1) as any as S.Schema<CreateTagByServiceUuidResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -8537,8 +8653,8 @@ export const createTeamSharedEnv: API.OperationMethod<
   CreateTeamSharedEnvError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2792, __c349, 0) as any as S.Schema<CreateTeamSharedEnvRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<CreateTeamSharedEnvResponse>,
+  input: __S(2832, __c354, 0) as any as S.Schema<CreateTeamSharedEnvRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<CreateTeamSharedEnvResponse>,
   errors: [Conflict, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -8555,8 +8671,8 @@ export const createVultrServer: API.OperationMethod<
   CreateVultrServerError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2800, __c350, 0) as any as S.Schema<CreateVultrServerRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<CreateVultrServerResponse>,
+  input: __S(2840, __c355, 0) as any as S.Schema<CreateVultrServerRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<CreateVultrServerResponse>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -8573,7 +8689,7 @@ export const deleteApplication: API.OperationMethod<
   DeleteApplicationError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2824, __c353, 0) as any as S.Schema<DeleteApplicationRequest>,
+  input: __S(2864, __c358, 0) as any as S.Schema<DeleteApplicationRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteApplicationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: CoolifyServiceErrors,
@@ -8595,8 +8711,8 @@ export const deleteApplicationStorageBackupSchedule: API.OperationMethod<
   DeleteApplicationStorageBackupScheduleError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2832, __c354, 0) as any as S.Schema<DeleteApplicationStorageBackupScheduleRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<DeleteApplicationStorageBackupScheduleResponse>,
+  input: __S(2872, __c359, 0) as any as S.Schema<DeleteApplicationStorageBackupScheduleRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<DeleteApplicationStorageBackupScheduleResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -8613,7 +8729,7 @@ export const deleteBackupConfigurationByUuid: API.OperationMethod<
   DeleteBackupConfigurationByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2840, __c355, 0) as any as S.Schema<DeleteBackupConfigurationByUuidRequest>,
+  input: __S(2880, __c360, 0) as any as S.Schema<DeleteBackupConfigurationByUuidRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteBackupConfigurationByUuidResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
@@ -8631,7 +8747,7 @@ export const deleteBackupExecutionByUuid: API.OperationMethod<
   DeleteBackupExecutionByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c356, 0) as any as S.Schema<DeleteBackupExecutionByUuidRequest>,
+  input: __S(2888, __c361, 0) as any as S.Schema<DeleteBackupExecutionByUuidRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteBackupExecutionByUuidResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
@@ -8649,8 +8765,8 @@ export const deleteCloudInitScript: API.OperationMethod<
   DeleteCloudInitScriptError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2856, __c357, 0) as any as S.Schema<DeleteCloudInitScriptRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<DeleteCloudInitScriptResponse>,
+  input: __S(2896, __c362, 0) as any as S.Schema<DeleteCloudInitScriptRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<DeleteCloudInitScriptResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -8667,7 +8783,7 @@ export const deleteCloudToken: API.OperationMethod<
   DeleteCloudTokenError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2864, __c358, 0) as any as S.Schema<DeleteCloudTokenRequest>,
+  input: __S(2904, __c363, 0) as any as S.Schema<DeleteCloudTokenRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteCloudTokenResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: CoolifyServiceErrors,
@@ -8685,7 +8801,7 @@ export const deleteDatabase: API.OperationMethod<
   DeleteDatabaseError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2872, __c359, 0) as any as S.Schema<DeleteDatabaseRequest>,
+  input: __S(2912, __c364, 0) as any as S.Schema<DeleteDatabaseRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteDatabaseResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: CoolifyServiceErrors,
@@ -8707,8 +8823,8 @@ export const deleteDatabaseStorageBackupSchedule: API.OperationMethod<
   DeleteDatabaseStorageBackupScheduleError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c360, 0) as any as S.Schema<DeleteDatabaseStorageBackupScheduleRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<DeleteDatabaseStorageBackupScheduleResponse>,
+  input: __S(2920, __c365, 0) as any as S.Schema<DeleteDatabaseStorageBackupScheduleRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<DeleteDatabaseStorageBackupScheduleResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -8725,7 +8841,7 @@ export const deleteDestination: API.OperationMethod<
   DeleteDestinationError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2888, __c361, 0) as any as S.Schema<DeleteDestinationRequest>,
+  input: __S(2928, __c366, 0) as any as S.Schema<DeleteDestinationRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteDestinationResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: CoolifyServiceErrors,
@@ -8743,7 +8859,7 @@ export const deleteEnvByApplicationUuid: API.OperationMethod<
   DeleteEnvByApplicationUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2896, __c362, 0) as any as S.Schema<DeleteEnvByApplicationUuidRequest>,
+  input: __S(2936, __c367, 0) as any as S.Schema<DeleteEnvByApplicationUuidRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteEnvByApplicationUuidResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
@@ -8761,7 +8877,7 @@ export const deleteEnvByDatabaseUuid: API.OperationMethod<
   DeleteEnvByDatabaseUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2920, __c365, 0) as any as S.Schema<DeleteEnvByDatabaseUuidRequest>,
+  input: __S(2960, __c370, 0) as any as S.Schema<DeleteEnvByDatabaseUuidRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteEnvByDatabaseUuidResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
@@ -8779,7 +8895,7 @@ export const deleteEnvByServiceUuid: API.OperationMethod<
   DeleteEnvByServiceUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2928, __c366, 0) as any as S.Schema<DeleteEnvByServiceUuidRequest>,
+  input: __S(2968, __c371, 0) as any as S.Schema<DeleteEnvByServiceUuidRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteEnvByServiceUuidResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
@@ -8802,7 +8918,7 @@ export const deleteEnvironment: API.OperationMethod<
   DeleteEnvironmentError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2936, __c367, 0) as any as S.Schema<DeleteEnvironmentRequest>,
+  input: __S(2976, __c372, 0) as any as S.Schema<DeleteEnvironmentRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteEnvironmentResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity, EnvironmentHasResources],
   serviceErrors: CoolifyServiceErrors,
@@ -8820,8 +8936,8 @@ export const deleteEnvironmentSharedEnv: API.OperationMethod<
   DeleteEnvironmentSharedEnvError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c368, 0) as any as S.Schema<DeleteEnvironmentSharedEnvRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<DeleteEnvironmentSharedEnvResponse>,
+  input: __S(2984, __c373, 0) as any as S.Schema<DeleteEnvironmentSharedEnvRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<DeleteEnvironmentSharedEnvResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -8838,7 +8954,7 @@ export const deleteGithubApp: API.OperationMethod<
   DeleteGithubAppError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2952, __c369, 0) as any as S.Schema<DeleteGithubAppRequest>,
+  input: __S(2992, __c374, 0) as any as S.Schema<DeleteGithubAppRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteGithubAppResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: CoolifyServiceErrors,
@@ -8856,7 +8972,7 @@ export const deleteGitlabApp: API.OperationMethod<
   DeleteGitlabAppError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2960, __c370, 0) as any as S.Schema<DeleteGitlabAppRequest>,
+  input: __S(3000, __c375, 0) as any as S.Schema<DeleteGitlabAppRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteGitlabAppResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: CoolifyServiceErrors,
@@ -8874,7 +8990,7 @@ export const deleteIntegrationTokenByUuid: API.OperationMethod<
   DeleteIntegrationTokenByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2968, __c371, 0) as any as S.Schema<DeleteIntegrationTokenByUuidRequest>,
+  input: __S(3008, __c376, 0) as any as S.Schema<DeleteIntegrationTokenByUuidRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteIntegrationTokenByUuidResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: CoolifyServiceErrors,
@@ -8897,7 +9013,7 @@ export const deletePreviewDeploymentByPullRequestId: API.OperationMethod<
   DeletePreviewDeploymentByPullRequestIdError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c372, 0) as any as S.Schema<DeletePreviewDeploymentByPullRequestIdRequest>,
+  input: __S(3016, __c377, 0) as any as S.Schema<DeletePreviewDeploymentByPullRequestIdRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeletePreviewDeploymentByPullRequestIdResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -8919,7 +9035,7 @@ export const deletePrivateKeyByUuid: API.OperationMethod<
   DeletePrivateKeyByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2984, __c373, 0) as any as S.Schema<DeletePrivateKeyByUuidRequest>,
+  input: __S(3024, __c378, 0) as any as S.Schema<DeletePrivateKeyByUuidRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeletePrivateKeyByUuidResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -8942,7 +9058,7 @@ export const deleteProject: API.OperationMethod<
   DeleteProjectError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2992, __c374, 0) as any as S.Schema<DeleteProjectRequest>,
+  input: __S(3032, __c379, 0) as any as S.Schema<DeleteProjectRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteProjectResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity, ProjectHasResources],
   serviceErrors: CoolifyServiceErrors,
@@ -8960,8 +9076,8 @@ export const deleteProjectSharedEnv: API.OperationMethod<
   DeleteProjectSharedEnvError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c376, 0) as any as S.Schema<DeleteProjectSharedEnvRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<DeleteProjectSharedEnvResponse>,
+  input: __S(3048, __c381, 0) as any as S.Schema<DeleteProjectSharedEnvRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<DeleteProjectSharedEnvResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -8978,7 +9094,7 @@ export const deleteS3Storage: API.OperationMethod<
   DeleteS3StorageError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3016, __c377, 0) as any as S.Schema<DeleteS3StorageRequest>,
+  input: __S(3056, __c382, 0) as any as S.Schema<DeleteS3StorageRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteS3StorageResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
@@ -8996,7 +9112,7 @@ export const deleteScheduledTaskByApplicationUuid: API.OperationMethod<
   DeleteScheduledTaskByApplicationUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3024, __c378, 0) as any as S.Schema<DeleteScheduledTaskByApplicationUuidRequest>,
+  input: __S(3064, __c383, 0) as any as S.Schema<DeleteScheduledTaskByApplicationUuidRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteScheduledTaskByApplicationUuidResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
@@ -9014,7 +9130,7 @@ export const deleteScheduledTaskByServiceUuid: API.OperationMethod<
   DeleteScheduledTaskByServiceUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3032, __c379, 0) as any as S.Schema<DeleteScheduledTaskByServiceUuidRequest>,
+  input: __S(3072, __c384, 0) as any as S.Schema<DeleteScheduledTaskByServiceUuidRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteScheduledTaskByServiceUuidResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
@@ -9037,7 +9153,7 @@ export const deleteServer: API.OperationMethod<
   DeleteServerError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c380, 0) as any as S.Schema<DeleteServerRequest>,
+  input: __S(3080, __c385, 0) as any as S.Schema<DeleteServerRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteServerResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -9055,8 +9171,8 @@ export const deleteServerSharedEnv: API.OperationMethod<
   DeleteServerSharedEnvError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3048, __c381, 0) as any as S.Schema<DeleteServerSharedEnvRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<DeleteServerSharedEnvResponse>,
+  input: __S(3088, __c386, 0) as any as S.Schema<DeleteServerSharedEnvRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<DeleteServerSharedEnvResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -9078,7 +9194,7 @@ export const deleteService: API.OperationMethod<
   DeleteServiceError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3056, __c382, 0) as any as S.Schema<DeleteServiceRequest>,
+  input: __S(3096, __c387, 0) as any as S.Schema<DeleteServiceRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteServiceResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -9100,8 +9216,8 @@ export const deleteServiceStorageBackupSchedule: API.OperationMethod<
   DeleteServiceStorageBackupScheduleError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3064, __c383, 0) as any as S.Schema<DeleteServiceStorageBackupScheduleRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<DeleteServiceStorageBackupScheduleResponse>,
+  input: __S(3104, __c388, 0) as any as S.Schema<DeleteServiceStorageBackupScheduleRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<DeleteServiceStorageBackupScheduleResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -9122,7 +9238,7 @@ export const deleteStorageByApplicationUuid: API.OperationMethod<
   DeleteStorageByApplicationUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c384, 0) as any as S.Schema<DeleteStorageByApplicationUuidRequest>,
+  input: __S(3112, __c389, 0) as any as S.Schema<DeleteStorageByApplicationUuidRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteStorageByApplicationUuidResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -9144,7 +9260,7 @@ export const deleteStorageByDatabaseUuid: API.OperationMethod<
   DeleteStorageByDatabaseUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3080, __c385, 0) as any as S.Schema<DeleteStorageByDatabaseUuidRequest>,
+  input: __S(3120, __c390, 0) as any as S.Schema<DeleteStorageByDatabaseUuidRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteStorageByDatabaseUuidResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -9203,7 +9319,7 @@ export const deleteTagByApplicationUuid: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<DeleteTagByApplicationUuidRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<DeleteTagByApplicationUuidResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<DeleteTagByApplicationUuidResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -9221,7 +9337,7 @@ export const deleteTagByDatabaseUuid: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<DeleteTagByDatabaseUuidRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<DeleteTagByDatabaseUuidResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<DeleteTagByDatabaseUuidResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -9239,7 +9355,7 @@ export const deleteTagByServiceUuid: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<DeleteTagByServiceUuidRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<DeleteTagByServiceUuidResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<DeleteTagByServiceUuidResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -9257,7 +9373,7 @@ export const deleteTeamSharedEnv: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c8, 0) as any as S.Schema<DeleteTeamSharedEnvRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<DeleteTeamSharedEnvResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<DeleteTeamSharedEnvResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -9333,7 +9449,7 @@ export const disableServerCloudflareTunnel: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c12, 0) as any as S.Schema<DisableServerCloudflareTunnelRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<DisableServerCloudflareTunnelResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<DisableServerCloudflareTunnelResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -9373,7 +9489,7 @@ export const enableServerCloudflareTunnel: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(120, __c15, 0) as any as S.Schema<EnableServerCloudflareTunnelRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<EnableServerCloudflareTunnelResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<EnableServerCloudflareTunnelResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -9391,7 +9507,7 @@ export const executeScheduledTaskByApplicationUuid: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c16, 0) as any as S.Schema<ExecuteScheduledTaskByApplicationUuidRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<ExecuteScheduledTaskByApplicationUuidResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<ExecuteScheduledTaskByApplicationUuidResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -9409,7 +9525,7 @@ export const executeScheduledTaskByServiceUuid: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(136, __c17, 0) as any as S.Schema<ExecuteScheduledTaskByServiceUuidRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<ExecuteScheduledTaskByServiceUuidResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<ExecuteScheduledTaskByServiceUuidResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -9503,7 +9619,7 @@ export const getCloudInitScript: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(216, __c27, 0) as any as S.Schema<GetCloudInitScriptRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<GetCloudInitScriptResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<GetCloudInitScriptResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -9539,7 +9655,7 @@ export const getCurrentTeamDiscordNotifications: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(248, __c31, 0) as any as S.Schema<GetCurrentTeamDiscordNotificationsRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<GetCurrentTeamDiscordNotificationsResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<GetCurrentTeamDiscordNotificationsResponse>,
   errors: [BadRequest],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -9557,7 +9673,7 @@ export const getCurrentTeamEmailNotifications: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c32, 0) as any as S.Schema<GetCurrentTeamEmailNotificationsRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<GetCurrentTeamEmailNotificationsResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<GetCurrentTeamEmailNotificationsResponse>,
   errors: [BadRequest],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -9575,7 +9691,7 @@ export const getCurrentTeamPushoverNotifications: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(264, __c33, 0) as any as S.Schema<GetCurrentTeamPushoverNotificationsRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<GetCurrentTeamPushoverNotificationsResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<GetCurrentTeamPushoverNotificationsResponse>,
   errors: [BadRequest],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -9593,7 +9709,7 @@ export const getCurrentTeamSlackNotifications: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(272, __c34, 0) as any as S.Schema<GetCurrentTeamSlackNotificationsRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<GetCurrentTeamSlackNotificationsResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<GetCurrentTeamSlackNotificationsResponse>,
   errors: [BadRequest],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -9611,7 +9727,7 @@ export const getCurrentTeamTelegramNotifications: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(280, __c35, 0) as any as S.Schema<GetCurrentTeamTelegramNotificationsRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<GetCurrentTeamTelegramNotificationsResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<GetCurrentTeamTelegramNotificationsResponse>,
   errors: [BadRequest],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -9629,7 +9745,7 @@ export const getCurrentTeamWebhookNotifications: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c36, 0) as any as S.Schema<GetCurrentTeamWebhookNotificationsRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<GetCurrentTeamWebhookNotificationsResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<GetCurrentTeamWebhookNotificationsResponse>,
   errors: [BadRequest],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -9759,7 +9875,7 @@ export const getDestination: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(400, __c50, 0) as any as S.Schema<GetDestinationRequest>,
-  output: __S(2664, __c333, 0) as any as S.Schema<Destination>,
+  output: __S(2704, __c338, 0) as any as S.Schema<Destination>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -9777,7 +9893,7 @@ export const getDigitaloceanImages: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(408, __c51, 0) as any as S.Schema<GetDigitaloceanImagesRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<GetDigitaloceanImagesResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<GetDigitaloceanImagesResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -9795,7 +9911,7 @@ export const getDigitaloceanRegions: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c52, 0) as any as S.Schema<GetDigitaloceanRegionsRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<GetDigitaloceanRegionsResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<GetDigitaloceanRegionsResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -9813,7 +9929,7 @@ export const getDigitaloceanSizes: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(424, __c53, 0) as any as S.Schema<GetDigitaloceanSizesRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<GetDigitaloceanSizesResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<GetDigitaloceanSizesResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -9831,7 +9947,7 @@ export const getDigitaloceanSshKeys: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(432, __c54, 0) as any as S.Schema<GetDigitaloceanSshKeysRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<GetDigitaloceanSshKeysResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<GetDigitaloceanSshKeysResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -10015,7 +10131,7 @@ export const getHostingerCatalog: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(520, __c65, 0) as any as S.Schema<GetHostingerCatalogRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<GetHostingerCatalogResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<GetHostingerCatalogResponse>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -10033,7 +10149,7 @@ export const getHostingerDataCenters: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(528, __c66, 0) as any as S.Schema<GetHostingerDataCentersRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<GetHostingerDataCentersResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<GetHostingerDataCentersResponse>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -10051,7 +10167,7 @@ export const getHostingerPostInstallScripts: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(536, __c67, 0) as any as S.Schema<GetHostingerPostInstallScriptsRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<GetHostingerPostInstallScriptsResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<GetHostingerPostInstallScriptsResponse>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -10069,7 +10185,7 @@ export const getHostingerSshKeys: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c68, 0) as any as S.Schema<GetHostingerSshKeysRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<GetHostingerSshKeysResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<GetHostingerSshKeysResponse>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -10087,7 +10203,7 @@ export const getHostingerTemplates: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(560, __c70, 0) as any as S.Schema<GetHostingerTemplatesRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<GetHostingerTemplatesResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<GetHostingerTemplatesResponse>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -10105,7 +10221,7 @@ export const getInstanceEmailSettings: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(568, __c71, 0) as any as S.Schema<GetInstanceEmailSettingsRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<GetInstanceEmailSettingsResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<GetInstanceEmailSettingsResponse>,
   errors: [Forbidden],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -10184,7 +10300,7 @@ export const getPreviewDeploymentByPullRequestId: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(624, __c78, 0) as any as S.Schema<GetPreviewDeploymentByPullRequestIdRequest>,
-  output: __S(2530, __c316, 2) as any as S.Schema<ApplicationPreview>,
+  output: __S(2570, __c321, 2) as any as S.Schema<ApplicationPreview>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -10418,7 +10534,7 @@ export const getServerTransferStatus: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(776, __c97, 0) as any as S.Schema<GetServerTransferStatusRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<GetServerTransferStatusResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<GetServerTransferStatusResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -10454,7 +10570,7 @@ export const getServiceApplicationByServiceAndAppUuid: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(824, __c103, 0) as any as S.Schema<GetServiceApplicationByServiceAndAppUuidRequest>,
-  output: __S(2720, __c340, 0) as any as S.Schema<GetServiceApplicationByServiceAndAppUuidResponse>,
+  output: __S(2760, __c345, 0) as any as S.Schema<GetServiceApplicationByServiceAndAppUuidResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -10502,8 +10618,8 @@ export const getServiceDatabaseByServiceAndDatabaseUuid: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(840, __c105, 0) as any as S.Schema<GetServiceDatabaseByServiceAndDatabaseUuidRequest>,
   output: __S(
-    2720,
-    __c340,
+    2760,
+    __c345,
     0,
   ) as any as S.Schema<GetServiceDatabaseByServiceAndDatabaseUuidResponse>,
   errors: [NotFound],
@@ -10678,7 +10794,7 @@ export const getVultrOperatingSystems: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(928, __c116, 0) as any as S.Schema<GetVultrOperatingSystemsRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<GetVultrOperatingSystemsResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<GetVultrOperatingSystemsResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -10696,7 +10812,7 @@ export const getVultrPlans: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(936, __c117, 0) as any as S.Schema<GetVultrPlansRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<GetVultrPlansResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<GetVultrPlansResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -10714,7 +10830,7 @@ export const getVultrRegions: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(944, __c118, 0) as any as S.Schema<GetVultrRegionsRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<GetVultrRegionsResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<GetVultrRegionsResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -10732,7 +10848,7 @@ export const getVultrSshKeys: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(952, __c119, 0) as any as S.Schema<GetVultrSshKeysRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<GetVultrSshKeysResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<GetVultrSshKeysResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -10750,7 +10866,7 @@ export const healthcheck: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(960, __c120, 0) as any as S.Schema<HealthcheckRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<HealthcheckResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<HealthcheckResponse>,
   errors: [BadRequest],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -10768,7 +10884,7 @@ export const importCheckServer: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(968, __c121, 0) as any as S.Schema<ImportCheckServerRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<ImportCheckServerResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<ImportCheckServerResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -10804,7 +10920,7 @@ export const importServerTransferBundle: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(984, __c123, 0) as any as S.Schema<ImportServerTransferBundleRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<ImportServerTransferBundleResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<ImportServerTransferBundleResponse>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -10822,7 +10938,7 @@ export const listApplicationDestinations: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(992, __c124, 0) as any as S.Schema<ListApplicationDestinationsRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<ListApplicationDestinationsResponse>,
+  output: __S(2952, __c369, 0) as any as S.Schema<ListApplicationDestinationsResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -10867,6 +10983,28 @@ export const listApplications: API.OperationMethod<
   span: "ListApplications",
 }));
 
+export type ListApplicationStorageBackupExecutionsError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | CoolifyOpError;
+/** List application storage backup executions List the runs of the backup schedule of a application storage, newest first. message is returned only for tokens with the read:sensitive or root permission. */
+export const listApplicationStorageBackupExecutions: API.OperationMethod<
+  ListApplicationStorageBackupExecutionsRequest,
+  VolumeBackupExecutionList,
+  ListApplicationStorageBackupExecutionsError,
+  CoolifyOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1032, __c129, 0) as any as S.Schema<ListApplicationStorageBackupExecutionsRequest>,
+  output: __S(1042, __c130, 2) as any as S.Schema<VolumeBackupExecutionList>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: CoolifyServiceErrors,
+  protocol: CoolifyProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListApplicationStorageBackupExecutions",
+}));
+
 export type ListAuditEventsError = Forbidden | UnprocessableEntity | CoolifyOpError;
 /** List List audit events of the team. Only team admins and owners can view audit events. Actor e-mail, token, metadata, changes, IP address, and user agent are returned only for tokens with the read:sensitive or root permission. */
 export const listAuditEvents: API.OperationMethod<
@@ -10875,8 +11013,8 @@ export const listAuditEvents: API.OperationMethod<
   ListAuditEventsError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1032, __c129, 0) as any as S.Schema<ListAuditEventsRequest>,
-  output: __S(1035, __c129, 3) as any as S.Schema<ListAuditEventsResponse>,
+  input: __S(1048, __c131, 0) as any as S.Schema<ListAuditEventsRequest>,
+  output: __S(1051, __c131, 3) as any as S.Schema<ListAuditEventsResponse>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -10893,8 +11031,8 @@ export const listBackupExecutions: API.OperationMethod<
   ListBackupExecutionsError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c130, 0) as any as S.Schema<ListBackupExecutionsRequest>,
-  output: __S(1043, __c130, 3) as any as S.Schema<ListBackupExecutionsResponse>,
+  input: __S(1056, __c132, 0) as any as S.Schema<ListBackupExecutionsRequest>,
+  output: __S(1059, __c132, 3) as any as S.Schema<ListBackupExecutionsResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -10911,8 +11049,8 @@ export const listCloudInitScripts: API.OperationMethod<
   ListCloudInitScriptsError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1048, __c131, 0) as any as S.Schema<ListCloudInitScriptsRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<ListCloudInitScriptsResponse>,
+  input: __S(1064, __c133, 0) as any as S.Schema<ListCloudInitScriptsRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<ListCloudInitScriptsResponse>,
   errors: [Forbidden],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -10929,8 +11067,8 @@ export const listCloudTokens: API.OperationMethod<
   ListCloudTokensError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c132, 0) as any as S.Schema<ListCloudTokensRequest>,
-  output: __S(1059, __c132, 3) as any as S.Schema<ListCloudTokensResponse>,
+  input: __S(1072, __c134, 0) as any as S.Schema<ListCloudTokensRequest>,
+  output: __S(1075, __c134, 3) as any as S.Schema<ListCloudTokensResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -10947,14 +11085,36 @@ export const listDatabases: API.OperationMethod<
   ListDatabasesError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1064, __c133, 0) as any as S.Schema<ListDatabasesRequest>,
-  output: __S(1066, __c133, 2) as any as S.Schema<ListDatabasesResponse>,
+  input: __S(1080, __c135, 0) as any as S.Schema<ListDatabasesRequest>,
+  output: __S(1082, __c135, 2) as any as S.Schema<ListDatabasesResponse>,
   errors: [BadRequest],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDatabases",
+}));
+
+export type ListDatabaseStorageBackupExecutionsError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | CoolifyOpError;
+/** List database storage backup executions List the runs of the backup schedule of a database storage, newest first. message is returned only for tokens with the read:sensitive or root permission. */
+export const listDatabaseStorageBackupExecutions: API.OperationMethod<
+  ListDatabaseStorageBackupExecutionsRequest,
+  VolumeBackupExecutionList,
+  ListDatabaseStorageBackupExecutionsError,
+  CoolifyOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1088, __c136, 0) as any as S.Schema<ListDatabaseStorageBackupExecutionsRequest>,
+  output: __S(1042, __c130, 2) as any as S.Schema<VolumeBackupExecutionList>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: CoolifyServiceErrors,
+  protocol: CoolifyProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListDatabaseStorageBackupExecutions",
 }));
 
 export type ListDeploymentsError = BadRequest | CoolifyOpError;
@@ -10965,8 +11125,8 @@ export const listDeployments: API.OperationMethod<
   ListDeploymentsError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c134, 0) as any as S.Schema<ListDeploymentsRequest>,
-  output: __S(1073, __c134, 1) as any as S.Schema<ListDeploymentsResponse>,
+  input: __S(1096, __c137, 0) as any as S.Schema<ListDeploymentsRequest>,
+  output: __S(1097, __c137, 1) as any as S.Schema<ListDeploymentsResponse>,
   errors: [BadRequest],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -10983,8 +11143,8 @@ export const listDeploymentsByAppUuid: API.OperationMethod<
   ListDeploymentsByAppUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c136, 0) as any as S.Schema<ListDeploymentsByAppUuidRequest>,
-  output: __S(1089, __c136, 1) as any as S.Schema<ListDeploymentsByAppUuidResponse>,
+  input: __S(1120, __c140, 0) as any as S.Schema<ListDeploymentsByAppUuidRequest>,
+  output: __S(1121, __c140, 1) as any as S.Schema<ListDeploymentsByAppUuidResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11001,8 +11161,8 @@ export const listDestinations: API.OperationMethod<
   ListDestinationsError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1096, __c137, 0) as any as S.Schema<ListDestinationsRequest>,
-  output: __S(1105, __c138, 1) as any as S.Schema<ListDestinationsResponse>,
+  input: __S(1128, __c141, 0) as any as S.Schema<ListDestinationsRequest>,
+  output: __S(1137, __c142, 1) as any as S.Schema<ListDestinationsResponse>,
   errors: [],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11019,8 +11179,8 @@ export const listDnsZones: API.OperationMethod<
   ListDnsZonesError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c140, 0) as any as S.Schema<ListDnsZonesRequest>,
-  output: __S(1123, __c140, 3) as any as S.Schema<ListDnsZonesResponse>,
+  input: __S(1144, __c143, 0) as any as S.Schema<ListDnsZonesRequest>,
+  output: __S(1147, __c143, 3) as any as S.Schema<ListDnsZonesResponse>,
   errors: [Forbidden],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11037,8 +11197,8 @@ export const listEnvironmentSharedEnvs: API.OperationMethod<
   ListEnvironmentSharedEnvsError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1128, __c141, 0) as any as S.Schema<ListEnvironmentSharedEnvsRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<ListEnvironmentSharedEnvsResponse>,
+  input: __S(1152, __c144, 0) as any as S.Schema<ListEnvironmentSharedEnvsRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<ListEnvironmentSharedEnvsResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11055,8 +11215,8 @@ export const listEnvsByApplicationUuid: API.OperationMethod<
   ListEnvsByApplicationUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c142, 0) as any as S.Schema<ListEnvsByApplicationUuidRequest>,
-  output: __S(1153, __c144, 1) as any as S.Schema<ListEnvsByApplicationUuidResponse>,
+  input: __S(1160, __c145, 0) as any as S.Schema<ListEnvsByApplicationUuidRequest>,
+  output: __S(1177, __c147, 1) as any as S.Schema<ListEnvsByApplicationUuidResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11073,8 +11233,8 @@ export const listEnvsByDatabaseUuid: API.OperationMethod<
   ListEnvsByDatabaseUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1160, __c145, 0) as any as S.Schema<ListEnvsByDatabaseUuidRequest>,
-  output: __S(1153, __c144, 1) as any as S.Schema<ListEnvsByDatabaseUuidResponse>,
+  input: __S(1184, __c148, 0) as any as S.Schema<ListEnvsByDatabaseUuidRequest>,
+  output: __S(1177, __c147, 1) as any as S.Schema<ListEnvsByDatabaseUuidResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11091,8 +11251,8 @@ export const listEnvsByServiceUuid: API.OperationMethod<
   ListEnvsByServiceUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c146, 0) as any as S.Schema<ListEnvsByServiceUuidRequest>,
-  output: __S(1153, __c144, 1) as any as S.Schema<ListEnvsByServiceUuidResponse>,
+  input: __S(1192, __c149, 0) as any as S.Schema<ListEnvsByServiceUuidRequest>,
+  output: __S(1177, __c147, 1) as any as S.Schema<ListEnvsByServiceUuidResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11109,8 +11269,8 @@ export const listGiteaApps: API.OperationMethod<
   ListGiteaAppsError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1176, __c147, 0) as any as S.Schema<ListGiteaAppsRequest>,
-  output: __S(1179, __c147, 3) as any as S.Schema<ListGiteaAppsResponse>,
+  input: __S(1200, __c150, 0) as any as S.Schema<ListGiteaAppsRequest>,
+  output: __S(1203, __c150, 3) as any as S.Schema<ListGiteaAppsResponse>,
   errors: [BadRequest],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11127,8 +11287,8 @@ export const listGithubApps: API.OperationMethod<
   ListGithubAppsError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c148, 0) as any as S.Schema<ListGithubAppsRequest>,
-  output: __S(1187, __c148, 3) as any as S.Schema<ListGithubAppsResponse>,
+  input: __S(1208, __c151, 0) as any as S.Schema<ListGithubAppsRequest>,
+  output: __S(1211, __c151, 3) as any as S.Schema<ListGithubAppsResponse>,
   errors: [BadRequest],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11145,8 +11305,8 @@ export const listGitlabApps: API.OperationMethod<
   ListGitlabAppsError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1192, __c149, 0) as any as S.Schema<ListGitlabAppsRequest>,
-  output: __S(1195, __c149, 3) as any as S.Schema<ListGitlabAppsResponse>,
+  input: __S(1216, __c152, 0) as any as S.Schema<ListGitlabAppsRequest>,
+  output: __S(1219, __c152, 3) as any as S.Schema<ListGitlabAppsResponse>,
   errors: [BadRequest],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11163,8 +11323,8 @@ export const listIntegrationTokens: API.OperationMethod<
   ListIntegrationTokensError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c150, 0) as any as S.Schema<ListIntegrationTokensRequest>,
-  output: __S(1202, __c150, 2) as any as S.Schema<ListIntegrationTokensResponse>,
+  input: __S(1240, __c155, 0) as any as S.Schema<ListIntegrationTokensRequest>,
+  output: __S(1242, __c155, 2) as any as S.Schema<ListIntegrationTokensResponse>,
   errors: [Forbidden],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11181,8 +11341,8 @@ export const listPreviewDeploymentsByApplicationUuid: API.OperationMethod<
   ListPreviewDeploymentsByApplicationUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1208, __c151, 0) as any as S.Schema<ListPreviewDeploymentsByApplicationUuidRequest>,
-  output: __S(1210, __c151, 2) as any as S.Schema<ListPreviewDeploymentsByApplicationUuidResponse>,
+  input: __S(1248, __c156, 0) as any as S.Schema<ListPreviewDeploymentsByApplicationUuidRequest>,
+  output: __S(1250, __c156, 2) as any as S.Schema<ListPreviewDeploymentsByApplicationUuidResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11199,8 +11359,8 @@ export const listPrivateKeys: API.OperationMethod<
   ListPrivateKeysError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c154, 0) as any as S.Schema<ListPrivateKeysRequest>,
-  output: __S(1234, __c154, 2) as any as S.Schema<ListPrivateKeysResponse>,
+  input: __S(1256, __c157, 0) as any as S.Schema<ListPrivateKeysRequest>,
+  output: __S(1258, __c157, 2) as any as S.Schema<ListPrivateKeysResponse>,
   errors: [BadRequest],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11217,8 +11377,8 @@ export const listProjects: API.OperationMethod<
   ListProjectsError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1240, __c155, 0) as any as S.Schema<ListProjectsRequest>,
-  output: __S(1242, __c155, 2) as any as S.Schema<ListProjectsResponse>,
+  input: __S(1264, __c158, 0) as any as S.Schema<ListProjectsRequest>,
+  output: __S(1266, __c158, 2) as any as S.Schema<ListProjectsResponse>,
   errors: [BadRequest],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11235,8 +11395,8 @@ export const listProjectSharedEnvs: API.OperationMethod<
   ListProjectSharedEnvsError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c156, 0) as any as S.Schema<ListProjectSharedEnvsRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<ListProjectSharedEnvsResponse>,
+  input: __S(1272, __c159, 0) as any as S.Schema<ListProjectSharedEnvsRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<ListProjectSharedEnvsResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11253,8 +11413,8 @@ export const listResources: API.OperationMethod<
   ListResourcesError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1256, __c157, 0) as any as S.Schema<ListResourcesRequest>,
-  output: __S(1259, __c157, 3) as any as S.Schema<ListResourcesResponse>,
+  input: __S(1280, __c160, 0) as any as S.Schema<ListResourcesRequest>,
+  output: __S(1283, __c160, 3) as any as S.Schema<ListResourcesResponse>,
   errors: [BadRequest],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11271,8 +11431,8 @@ export const listS3Storages: API.OperationMethod<
   ListS3StoragesError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c158, 0) as any as S.Schema<ListS3StoragesRequest>,
-  output: __S(1266, __c158, 2) as any as S.Schema<ListS3StoragesResponse>,
+  input: __S(1288, __c161, 0) as any as S.Schema<ListS3StoragesRequest>,
+  output: __S(1290, __c161, 2) as any as S.Schema<ListS3StoragesResponse>,
   errors: [BadRequest],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11290,13 +11450,13 @@ export const listScheduledTaskExecutionsByApplicationUuid: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1272,
-    __c159,
+    1296,
+    __c162,
     0,
   ) as any as S.Schema<ListScheduledTaskExecutionsByApplicationUuidRequest>,
   output: __S(
-    1282,
-    __c160,
+    1306,
+    __c163,
     2,
   ) as any as S.Schema<ListScheduledTaskExecutionsByApplicationUuidResponse>,
   errors: [NotFound],
@@ -11315,8 +11475,8 @@ export const listScheduledTaskExecutionsByServiceUuid: API.OperationMethod<
   ListScheduledTaskExecutionsByServiceUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1288, __c161, 0) as any as S.Schema<ListScheduledTaskExecutionsByServiceUuidRequest>,
-  output: __S(1282, __c160, 2) as any as S.Schema<ListScheduledTaskExecutionsByServiceUuidResponse>,
+  input: __S(1312, __c164, 0) as any as S.Schema<ListScheduledTaskExecutionsByServiceUuidRequest>,
+  output: __S(1306, __c163, 2) as any as S.Schema<ListScheduledTaskExecutionsByServiceUuidResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11333,8 +11493,8 @@ export const listScheduledTasksByApplicationUuid: API.OperationMethod<
   ListScheduledTasksByApplicationUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c162, 0) as any as S.Schema<ListScheduledTasksByApplicationUuidRequest>,
-  output: __S(1305, __c163, 1) as any as S.Schema<ListScheduledTasksByApplicationUuidResponse>,
+  input: __S(1320, __c165, 0) as any as S.Schema<ListScheduledTasksByApplicationUuidRequest>,
+  output: __S(1329, __c166, 1) as any as S.Schema<ListScheduledTasksByApplicationUuidResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11351,8 +11511,8 @@ export const listScheduledTasksByServiceUuid: API.OperationMethod<
   ListScheduledTasksByServiceUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c164, 0) as any as S.Schema<ListScheduledTasksByServiceUuidRequest>,
-  output: __S(1305, __c163, 1) as any as S.Schema<ListScheduledTasksByServiceUuidResponse>,
+  input: __S(1344, __c168, 0) as any as S.Schema<ListScheduledTasksByServiceUuidRequest>,
+  output: __S(1329, __c166, 1) as any as S.Schema<ListScheduledTasksByServiceUuidResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11369,8 +11529,8 @@ export const listSecretManagerKeys: API.OperationMethod<
   ListSecretManagerKeysError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1320, __c165, 0) as any as S.Schema<ListSecretManagerKeysRequest>,
-  output: __S(1321, __c165, 1) as any as S.Schema<ListSecretManagerKeysResponse>,
+  input: __S(1352, __c169, 0) as any as S.Schema<ListSecretManagerKeysRequest>,
+  output: __S(1353, __c169, 1) as any as S.Schema<ListSecretManagerKeysResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11387,8 +11547,8 @@ export const listServerDestinations: API.OperationMethod<
   ListServerDestinationsError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1336, __c167, 0) as any as S.Schema<ListServerDestinationsRequest>,
-  output: __S(1105, __c138, 1) as any as S.Schema<ListServerDestinationsResponse>,
+  input: __S(1360, __c170, 0) as any as S.Schema<ListServerDestinationsRequest>,
+  output: __S(1137, __c142, 1) as any as S.Schema<ListServerDestinationsResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11405,8 +11565,8 @@ export const listServerDockerCleanupExecutions: API.OperationMethod<
   ListServerDockerCleanupExecutionsError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c168, 0) as any as S.Schema<ListServerDockerCleanupExecutionsRequest>,
-  output: __S(1347, __c168, 3) as any as S.Schema<ListServerDockerCleanupExecutionsResponse>,
+  input: __S(1368, __c171, 0) as any as S.Schema<ListServerDockerCleanupExecutionsRequest>,
+  output: __S(1371, __c171, 3) as any as S.Schema<ListServerDockerCleanupExecutionsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11423,8 +11583,8 @@ export const listServerRegistries: API.OperationMethod<
   ListServerRegistriesError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1352, __c169, 0) as any as S.Schema<ListServerRegistriesRequest>,
-  output: __S(1357, __c169, 5) as any as S.Schema<ListServerRegistriesResponse>,
+  input: __S(1376, __c172, 0) as any as S.Schema<ListServerRegistriesRequest>,
+  output: __S(1381, __c172, 5) as any as S.Schema<ListServerRegistriesResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11441,8 +11601,8 @@ export const listServers: API.OperationMethod<
   ListServersError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1360, __c170, 0) as any as S.Schema<ListServersRequest>,
-  output: __S(1362, __c170, 2) as any as S.Schema<ListServersResponse>,
+  input: __S(1384, __c173, 0) as any as S.Schema<ListServersRequest>,
+  output: __S(1386, __c173, 2) as any as S.Schema<ListServersResponse>,
   errors: [BadRequest],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11459,8 +11619,8 @@ export const listServerSharedEnvs: API.OperationMethod<
   ListServerSharedEnvsError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1368, __c171, 0) as any as S.Schema<ListServerSharedEnvsRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<ListServerSharedEnvsResponse>,
+  input: __S(1392, __c174, 0) as any as S.Schema<ListServerSharedEnvsRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<ListServerSharedEnvsResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11477,8 +11637,8 @@ export const listServiceApplicationsByServiceUuid: API.OperationMethod<
   ListServiceApplicationsByServiceUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c172, 0) as any as S.Schema<ListServiceApplicationsByServiceUuidRequest>,
-  output: __S(1384, __c173, 0) as any as S.Schema<ListServiceApplicationsByServiceUuidResponse>,
+  input: __S(1400, __c175, 0) as any as S.Schema<ListServiceApplicationsByServiceUuidRequest>,
+  output: __S(1408, __c176, 0) as any as S.Schema<ListServiceApplicationsByServiceUuidResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11495,8 +11655,8 @@ export const listServiceDatabasesByServiceUuid: API.OperationMethod<
   ListServiceDatabasesByServiceUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1392, __c174, 0) as any as S.Schema<ListServiceDatabasesByServiceUuidRequest>,
-  output: __S(1384, __c173, 0) as any as S.Schema<ListServiceDatabasesByServiceUuidResponse>,
+  input: __S(1416, __c177, 0) as any as S.Schema<ListServiceDatabasesByServiceUuidRequest>,
+  output: __S(1408, __c176, 0) as any as S.Schema<ListServiceDatabasesByServiceUuidResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11513,14 +11673,36 @@ export const listServices: API.OperationMethod<
   ListServicesError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1400, __c175, 0) as any as S.Schema<ListServicesRequest>,
-  output: __S(1402, __c175, 2) as any as S.Schema<ListServicesResponse>,
+  input: __S(1424, __c178, 0) as any as S.Schema<ListServicesRequest>,
+  output: __S(1426, __c178, 2) as any as S.Schema<ListServicesResponse>,
   errors: [BadRequest],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListServices",
+}));
+
+export type ListServiceStorageBackupExecutionsError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | CoolifyOpError;
+/** List service storage backup executions List the runs of the backup schedule of a service storage, newest first. message is returned only for tokens with the read:sensitive or root permission. */
+export const listServiceStorageBackupExecutions: API.OperationMethod<
+  ListServiceStorageBackupExecutionsRequest,
+  VolumeBackupExecutionList,
+  ListServiceStorageBackupExecutionsError,
+  CoolifyOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1440, __c180, 0) as any as S.Schema<ListServiceStorageBackupExecutionsRequest>,
+  output: __S(1042, __c130, 2) as any as S.Schema<VolumeBackupExecutionList>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: CoolifyServiceErrors,
+  protocol: CoolifyProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListServiceStorageBackupExecutions",
 }));
 
 export type ListStoragesByApplicationUuidError = BadRequest | NotFound | CoolifyOpError;
@@ -11531,8 +11713,8 @@ export const listStoragesByApplicationUuid: API.OperationMethod<
   ListStoragesByApplicationUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c176, 0) as any as S.Schema<ListStoragesByApplicationUuidRequest>,
-  output: __S(1416, __c177, 0) as any as S.Schema<ListStoragesByApplicationUuidResponse>,
+  input: __S(1448, __c181, 0) as any as S.Schema<ListStoragesByApplicationUuidRequest>,
+  output: __S(1456, __c182, 0) as any as S.Schema<ListStoragesByApplicationUuidResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11549,8 +11731,8 @@ export const listStoragesByDatabaseUuid: API.OperationMethod<
   ListStoragesByDatabaseUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1424, __c178, 0) as any as S.Schema<ListStoragesByDatabaseUuidRequest>,
-  output: __S(1416, __c177, 0) as any as S.Schema<ListStoragesByDatabaseUuidResponse>,
+  input: __S(1464, __c183, 0) as any as S.Schema<ListStoragesByDatabaseUuidRequest>,
+  output: __S(1456, __c182, 0) as any as S.Schema<ListStoragesByDatabaseUuidResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11567,8 +11749,8 @@ export const listStoragesByServiceUuid: API.OperationMethod<
   ListStoragesByServiceUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c180, 0) as any as S.Schema<ListStoragesByServiceUuidRequest>,
-  output: __S(1416, __c177, 0) as any as S.Schema<ListStoragesByServiceUuidResponse>,
+  input: __S(1472, __c184, 0) as any as S.Schema<ListStoragesByServiceUuidRequest>,
+  output: __S(1456, __c182, 0) as any as S.Schema<ListStoragesByServiceUuidResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11585,8 +11767,8 @@ export const listTags: API.OperationMethod<
   ListTagsError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1448, __c181, 0) as any as S.Schema<ListTagsRequest>,
-  output: __S(2769, __c346, 1) as any as S.Schema<ListTagsResponse>,
+  input: __S(1480, __c185, 0) as any as S.Schema<ListTagsRequest>,
+  output: __S(2809, __c351, 1) as any as S.Schema<ListTagsResponse>,
   errors: [BadRequest],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11603,8 +11785,8 @@ export const listTagsByApplicationUuid: API.OperationMethod<
   ListTagsByApplicationUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c182, 0) as any as S.Schema<ListTagsByApplicationUuidRequest>,
-  output: __S(2769, __c346, 1) as any as S.Schema<ListTagsByApplicationUuidResponse>,
+  input: __S(1488, __c186, 0) as any as S.Schema<ListTagsByApplicationUuidRequest>,
+  output: __S(2809, __c351, 1) as any as S.Schema<ListTagsByApplicationUuidResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11621,8 +11803,8 @@ export const listTagsByDatabaseUuid: API.OperationMethod<
   ListTagsByDatabaseUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1464, __c183, 0) as any as S.Schema<ListTagsByDatabaseUuidRequest>,
-  output: __S(2769, __c346, 1) as any as S.Schema<ListTagsByDatabaseUuidResponse>,
+  input: __S(1496, __c187, 0) as any as S.Schema<ListTagsByDatabaseUuidRequest>,
+  output: __S(2809, __c351, 1) as any as S.Schema<ListTagsByDatabaseUuidResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11639,8 +11821,8 @@ export const listTagsByServiceUuid: API.OperationMethod<
   ListTagsByServiceUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c184, 0) as any as S.Schema<ListTagsByServiceUuidRequest>,
-  output: __S(2769, __c346, 1) as any as S.Schema<ListTagsByServiceUuidResponse>,
+  input: __S(1504, __c188, 0) as any as S.Schema<ListTagsByServiceUuidRequest>,
+  output: __S(2809, __c351, 1) as any as S.Schema<ListTagsByServiceUuidResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11657,8 +11839,8 @@ export const listTeams: API.OperationMethod<
   ListTeamsError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1480, __c185, 0) as any as S.Schema<ListTeamsRequest>,
-  output: __S(1482, __c185, 2) as any as S.Schema<ListTeamsResponse>,
+  input: __S(1512, __c189, 0) as any as S.Schema<ListTeamsRequest>,
+  output: __S(1514, __c189, 2) as any as S.Schema<ListTeamsResponse>,
   errors: [BadRequest],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11675,8 +11857,8 @@ export const listTeamSharedEnvs: API.OperationMethod<
   ListTeamSharedEnvsError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c186, 0) as any as S.Schema<ListTeamSharedEnvsRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<ListTeamSharedEnvsResponse>,
+  input: __S(1520, __c190, 0) as any as S.Schema<ListTeamSharedEnvsRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<ListTeamSharedEnvsResponse>,
   errors: [],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11693,8 +11875,8 @@ export const listVulnerabilities: API.OperationMethod<
   ListVulnerabilitiesError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1496, __c187, 0) as any as S.Schema<ListVulnerabilitiesRequest>,
-  output: __S(1500, __c187, 4) as any as S.Schema<ListVulnerabilitiesResponse>,
+  input: __S(1536, __c192, 0) as any as S.Schema<ListVulnerabilitiesRequest>,
+  output: __S(1540, __c192, 4) as any as S.Schema<ListVulnerabilitiesResponse>,
   errors: [BadRequest],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11711,8 +11893,8 @@ export const loadBranches: API.OperationMethod<
   LoadBranchesError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c188, 0) as any as S.Schema<LoadBranchesRequest>,
-  output: __S(1505, __c188, 1) as any as S.Schema<LoadBranchesResponse>,
+  input: __S(1544, __c193, 0) as any as S.Schema<LoadBranchesRequest>,
+  output: __S(1545, __c193, 1) as any as S.Schema<LoadBranchesResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11729,8 +11911,8 @@ export const loadRepositories: API.OperationMethod<
   LoadRepositoriesError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1512, __c189, 0) as any as S.Schema<LoadRepositoriesRequest>,
-  output: __S(1513, __c189, 1) as any as S.Schema<LoadRepositoriesResponse>,
+  input: __S(1552, __c194, 0) as any as S.Schema<LoadRepositoriesRequest>,
+  output: __S(1553, __c194, 1) as any as S.Schema<LoadRepositoriesResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11752,7 +11934,7 @@ export const loginServerRegistry: API.OperationMethod<
   LoginServerRegistryError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1528, __c191, 0) as any as S.Schema<LoginServerRegistryRequest>,
+  input: __S(1560, __c195, 0) as any as S.Schema<LoginServerRegistryRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<LoginServerRegistryResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -11774,7 +11956,7 @@ export const logoutServerRegistry: API.OperationMethod<
   LogoutServerRegistryError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c192, 0) as any as S.Schema<LogoutServerRegistryRequest>,
+  input: __S(1568, __c196, 0) as any as S.Schema<LogoutServerRegistryRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<LogoutServerRegistryResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -11796,8 +11978,8 @@ export const migrateApplicationByUuid: API.OperationMethod<
   MigrateApplicationByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1544, __c193, 0) as any as S.Schema<MigrateApplicationByUuidRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<MigrateApplicationByUuidResponse>,
+  input: __S(1576, __c197, 0) as any as S.Schema<MigrateApplicationByUuidRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<MigrateApplicationByUuidResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11818,8 +12000,8 @@ export const migrateDatabaseByUuid: API.OperationMethod<
   MigrateDatabaseByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c194, 0) as any as S.Schema<MigrateDatabaseByUuidRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<MigrateDatabaseByUuidResponse>,
+  input: __S(1584, __c198, 0) as any as S.Schema<MigrateDatabaseByUuidRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<MigrateDatabaseByUuidResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11840,8 +12022,8 @@ export const migrateServerBetweenInstances: API.OperationMethod<
   MigrateServerBetweenInstancesError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1560, __c195, 0) as any as S.Schema<MigrateServerBetweenInstancesRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<MigrateServerBetweenInstancesResponse>,
+  input: __S(1592, __c199, 0) as any as S.Schema<MigrateServerBetweenInstancesRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<MigrateServerBetweenInstancesResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11862,8 +12044,8 @@ export const migrateServiceByUuid: API.OperationMethod<
   MigrateServiceByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c196, 0) as any as S.Schema<MigrateServiceByUuidRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<MigrateServiceByUuidResponse>,
+  input: __S(1600, __c200, 0) as any as S.Schema<MigrateServiceByUuidRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<MigrateServiceByUuidResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11884,8 +12066,8 @@ export const moveApplicationByUuid: API.OperationMethod<
   MoveApplicationByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1576, __c197, 0) as any as S.Schema<MoveApplicationByUuidRequest>,
-  output: __S(1584, __c198, 0) as any as S.Schema<MoveApplicationByUuidResponse>,
+  input: __S(1608, __c201, 0) as any as S.Schema<MoveApplicationByUuidRequest>,
+  output: __S(1616, __c202, 0) as any as S.Schema<MoveApplicationByUuidResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11902,8 +12084,8 @@ export const moveDatabaseByUuid: API.OperationMethod<
   MoveDatabaseByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1592, __c199, 0) as any as S.Schema<MoveDatabaseByUuidRequest>,
-  output: __S(1584, __c198, 0) as any as S.Schema<MoveDatabaseByUuidResponse>,
+  input: __S(1632, __c204, 0) as any as S.Schema<MoveDatabaseByUuidRequest>,
+  output: __S(1616, __c202, 0) as any as S.Schema<MoveDatabaseByUuidResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11920,8 +12102,8 @@ export const moveServiceByUuid: API.OperationMethod<
   MoveServiceByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c200, 0) as any as S.Schema<MoveServiceByUuidRequest>,
-  output: __S(1584, __c198, 0) as any as S.Schema<MoveServiceByUuidResponse>,
+  input: __S(1640, __c205, 0) as any as S.Schema<MoveServiceByUuidRequest>,
+  output: __S(1616, __c202, 0) as any as S.Schema<MoveServiceByUuidResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -11942,10 +12124,10 @@ export const patchServiceApplicationByServiceAndAppUuid: API.OperationMethod<
   PatchServiceApplicationByServiceAndAppUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1608, __c201, 0) as any as S.Schema<PatchServiceApplicationByServiceAndAppUuidRequest>,
+  input: __S(1648, __c206, 0) as any as S.Schema<PatchServiceApplicationByServiceAndAppUuidRequest>,
   output: __S(
-    2720,
-    __c340,
+    2760,
+    __c345,
     0,
   ) as any as S.Schema<PatchServiceApplicationByServiceAndAppUuidResponse>,
   errors: [NotFound, Conflict, UnprocessableEntity],
@@ -11970,13 +12152,13 @@ export const patchServiceDatabaseByServiceAndDatabaseUuid: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1624,
-    __c203,
+    1656,
+    __c207,
     0,
   ) as any as S.Schema<PatchServiceDatabaseByServiceAndDatabaseUuidRequest>,
   output: __S(
-    2720,
-    __c340,
+    2760,
+    __c345,
     0,
   ) as any as S.Schema<PatchServiceDatabaseByServiceAndDatabaseUuidResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
@@ -11999,8 +12181,8 @@ export const postRestartServiceApplicationByServiceAndAppUuid: API.OperationMeth
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1632,
-    __c204,
+    1664,
+    __c208,
     0,
   ) as any as S.Schema<PostRestartServiceApplicationByServiceAndAppUuidRequest>,
   output: __S(
@@ -12028,8 +12210,8 @@ export const postServiceApplicationLogsByServiceAndAppUuid: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1640,
-    __c205,
+    1672,
+    __c209,
     0,
   ) as any as S.Schema<PostServiceApplicationLogsByServiceAndAppUuidRequest>,
   output: __S(
@@ -12057,8 +12239,8 @@ export const postStartServiceApplicationByServiceAndAppUuid: API.OperationMethod
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1648,
-    __c206,
+    1680,
+    __c210,
     0,
   ) as any as S.Schema<PostStartServiceApplicationByServiceAndAppUuidRequest>,
   output: __S(
@@ -12086,8 +12268,8 @@ export const postStopServiceApplicationByServiceAndAppUuid: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1656,
-    __c207,
+    1688,
+    __c211,
     0,
   ) as any as S.Schema<PostStopServiceApplicationByServiceAndAppUuidRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<PostStopServiceApplicationByServiceAndAppUuidResponse>,
@@ -12111,8 +12293,8 @@ export const releaseApplicationDnsRecord: API.OperationMethod<
   ReleaseApplicationDnsRecordError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c208, 0) as any as S.Schema<ReleaseApplicationDnsRecordRequest>,
-  output: __S(1672, __c209, 0) as any as S.Schema<ReleaseApplicationDnsRecordResponse>,
+  input: __S(1696, __c212, 0) as any as S.Schema<ReleaseApplicationDnsRecordRequest>,
+  output: __S(1704, __c213, 0) as any as S.Schema<ReleaseApplicationDnsRecordResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -12133,8 +12315,8 @@ export const releaseServiceDnsRecord: API.OperationMethod<
   ReleaseServiceDnsRecordError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1680, __c210, 0) as any as S.Schema<ReleaseServiceDnsRecordRequest>,
-  output: __S(1672, __c209, 0) as any as S.Schema<ReleaseServiceDnsRecordResponse>,
+  input: __S(1712, __c214, 0) as any as S.Schema<ReleaseServiceDnsRecordRequest>,
+  output: __S(1704, __c213, 0) as any as S.Schema<ReleaseServiceDnsRecordResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -12151,8 +12333,8 @@ export const removeApplicationDestination: API.OperationMethod<
   RemoveApplicationDestinationError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1688, __c211, 0) as any as S.Schema<RemoveApplicationDestinationRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<RemoveApplicationDestinationResponse>,
+  input: __S(1728, __c216, 0) as any as S.Schema<RemoveApplicationDestinationRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<RemoveApplicationDestinationResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -12169,8 +12351,8 @@ export const removeSecretManagerSource: API.OperationMethod<
   RemoveSecretManagerSourceError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c212, 0) as any as S.Schema<RemoveSecretManagerSourceRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<RemoveSecretManagerSourceResponse>,
+  input: __S(1736, __c217, 0) as any as S.Schema<RemoveSecretManagerSourceRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<RemoveSecretManagerSourceResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -12192,7 +12374,7 @@ export const replaceApplicationDnsRecord: API.OperationMethod<
   ReplaceApplicationDnsRecordError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1704, __c213, 0) as any as S.Schema<ReplaceApplicationDnsRecordRequest>,
+  input: __S(1744, __c218, 0) as any as S.Schema<ReplaceApplicationDnsRecordRequest>,
   output: __S(816, __c102, 0) as any as S.Schema<ReplaceApplicationDnsRecordResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -12215,7 +12397,7 @@ export const replaceServiceDnsRecord: API.OperationMethod<
   ReplaceServiceDnsRecordError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1720, __c215, 0) as any as S.Schema<ReplaceServiceDnsRecordRequest>,
+  input: __S(1752, __c219, 0) as any as S.Schema<ReplaceServiceDnsRecordRequest>,
   output: __S(816, __c102, 0) as any as S.Schema<ReplaceServiceDnsRecordResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -12238,8 +12420,8 @@ export const resetServerHostKeyByUuid: API.OperationMethod<
   ResetServerHostKeyByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c216, 0) as any as S.Schema<ResetServerHostKeyByUuidRequest>,
-  output: __S(1729, __c216, 1) as any as S.Schema<ResetServerHostKeyByUuidResponse>,
+  input: __S(1760, __c220, 0) as any as S.Schema<ResetServerHostKeyByUuidRequest>,
+  output: __S(1761, __c220, 1) as any as S.Schema<ResetServerHostKeyByUuidResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -12256,8 +12438,8 @@ export const restartApplicationByUuid: API.OperationMethod<
   RestartApplicationByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1736, __c217, 0) as any as S.Schema<RestartApplicationByUuidRequest>,
-  output: __S(1744, __c218, 0) as any as S.Schema<RestartApplicationByUuidResponse>,
+  input: __S(1768, __c221, 0) as any as S.Schema<RestartApplicationByUuidRequest>,
+  output: __S(1776, __c222, 0) as any as S.Schema<RestartApplicationByUuidResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -12279,7 +12461,7 @@ export const restartDatabaseByUuid: API.OperationMethod<
   RestartDatabaseByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1752, __c219, 0) as any as S.Schema<RestartDatabaseByUuidRequest>,
+  input: __S(1784, __c223, 0) as any as S.Schema<RestartDatabaseByUuidRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<RestartDatabaseByUuidResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -12297,7 +12479,7 @@ export const restartServerProxy: API.OperationMethod<
   RestartServerProxyError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c220, 0) as any as S.Schema<RestartServerProxyRequest>,
+  input: __S(1792, __c224, 0) as any as S.Schema<RestartServerProxyRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<RestartServerProxyResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
@@ -12315,7 +12497,7 @@ export const restartServiceByUuid: API.OperationMethod<
   RestartServiceByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1768, __c221, 0) as any as S.Schema<RestartServiceByUuidRequest>,
+  input: __S(1800, __c225, 0) as any as S.Schema<RestartServiceByUuidRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<RestartServiceByUuidResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
@@ -12337,8 +12519,8 @@ export const restartServiceDatabaseByServiceAndDatabaseUuid: API.OperationMethod
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1776,
-    __c222,
+    1808,
+    __c226,
     0,
   ) as any as S.Schema<RestartServiceDatabaseByServiceAndDatabaseUuidRequest>,
   output: __S(
@@ -12366,8 +12548,8 @@ export const rollbackApplicationByUuid: API.OperationMethod<
   RollbackApplicationByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1784, __c223, 0) as any as S.Schema<RollbackApplicationByUuidRequest>,
-  output: __S(1744, __c218, 0) as any as S.Schema<RollbackApplicationByUuidResponse>,
+  input: __S(1824, __c228, 0) as any as S.Schema<RollbackApplicationByUuidRequest>,
+  output: __S(1776, __c222, 0) as any as S.Schema<RollbackApplicationByUuidResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -12384,8 +12566,8 @@ export const runApplicationStorageBackup: API.OperationMethod<
   RunApplicationStorageBackupError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c224, 0) as any as S.Schema<RunApplicationStorageBackupRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<RunApplicationStorageBackupResponse>,
+  input: __S(1832, __c229, 0) as any as S.Schema<RunApplicationStorageBackupRequest>,
+  output: __S(1840, __c230, 0) as any as S.Schema<RunApplicationStorageBackupResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -12402,8 +12584,8 @@ export const runDatabaseStorageBackup: API.OperationMethod<
   RunDatabaseStorageBackupError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1800, __c225, 0) as any as S.Schema<RunDatabaseStorageBackupRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<RunDatabaseStorageBackupResponse>,
+  input: __S(1848, __c231, 0) as any as S.Schema<RunDatabaseStorageBackupRequest>,
+  output: __S(1840, __c230, 0) as any as S.Schema<RunDatabaseStorageBackupResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -12425,7 +12607,7 @@ export const runServerDockerCleanup: API.OperationMethod<
   RunServerDockerCleanupError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1816, __c227, 0) as any as S.Schema<RunServerDockerCleanupRequest>,
+  input: __S(1856, __c232, 0) as any as S.Schema<RunServerDockerCleanupRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<RunServerDockerCleanupResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -12443,8 +12625,8 @@ export const runServiceStorageBackup: API.OperationMethod<
   RunServiceStorageBackupError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c228, 0) as any as S.Schema<RunServiceStorageBackupRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<RunServiceStorageBackupResponse>,
+  input: __S(1864, __c233, 0) as any as S.Schema<RunServiceStorageBackupRequest>,
+  output: __S(1840, __c230, 0) as any as S.Schema<RunServiceStorageBackupResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -12465,8 +12647,8 @@ export const saveServerProxyConfiguration: API.OperationMethod<
   SaveServerProxyConfigurationError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1832, __c229, 0) as any as S.Schema<SaveServerProxyConfigurationRequest>,
-  output: __S(1833, __c229, 1) as any as S.Schema<SaveServerProxyConfigurationResponse>,
+  input: __S(1872, __c234, 0) as any as S.Schema<SaveServerProxyConfigurationRequest>,
+  output: __S(1873, __c234, 1) as any as S.Schema<SaveServerProxyConfigurationResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -12488,8 +12670,8 @@ export const setApplicationStorageBackupSchedule: API.OperationMethod<
   SetApplicationStorageBackupScheduleError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1840, __c230, 0) as any as S.Schema<SetApplicationStorageBackupScheduleRequest>,
-  output: __S(1848, __c231, 0) as any as S.Schema<VolumeBackupScheduleResponse>,
+  input: __S(1880, __c235, 0) as any as S.Schema<SetApplicationStorageBackupScheduleRequest>,
+  output: __S(1888, __c236, 0) as any as S.Schema<VolumeBackupScheduleResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -12511,8 +12693,8 @@ export const setDatabaseStorageBackupSchedule: API.OperationMethod<
   SetDatabaseStorageBackupScheduleError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c232, 0) as any as S.Schema<SetDatabaseStorageBackupScheduleRequest>,
-  output: __S(1848, __c231, 0) as any as S.Schema<VolumeBackupScheduleResponse>,
+  input: __S(1896, __c237, 0) as any as S.Schema<SetDatabaseStorageBackupScheduleRequest>,
+  output: __S(1888, __c236, 0) as any as S.Schema<VolumeBackupScheduleResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -12533,8 +12715,8 @@ export const setSecretManagerSource: API.OperationMethod<
   SetSecretManagerSourceError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1864, __c233, 0) as any as S.Schema<SetSecretManagerSourceRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<SetSecretManagerSourceResponse>,
+  input: __S(1904, __c238, 0) as any as S.Schema<SetSecretManagerSourceRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<SetSecretManagerSourceResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -12556,8 +12738,8 @@ export const setServiceStorageBackupSchedule: API.OperationMethod<
   SetServiceStorageBackupScheduleError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1872, __c234, 0) as any as S.Schema<SetServiceStorageBackupScheduleRequest>,
-  output: __S(1848, __c231, 0) as any as S.Schema<VolumeBackupScheduleResponse>,
+  input: __S(1912, __c239, 0) as any as S.Schema<SetServiceStorageBackupScheduleRequest>,
+  output: __S(1888, __c236, 0) as any as S.Schema<VolumeBackupScheduleResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -12574,8 +12756,8 @@ export const startApplicationByUuid: API.OperationMethod<
   StartApplicationByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1880, __c235, 0) as any as S.Schema<StartApplicationByUuidRequest>,
-  output: __S(1744, __c218, 0) as any as S.Schema<StartApplicationByUuidResponse>,
+  input: __S(1928, __c241, 0) as any as S.Schema<StartApplicationByUuidRequest>,
+  output: __S(1776, __c222, 0) as any as S.Schema<StartApplicationByUuidResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -12597,7 +12779,7 @@ export const startDatabaseByUuid: API.OperationMethod<
   StartDatabaseByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c236, 0) as any as S.Schema<StartDatabaseByUuidRequest>,
+  input: __S(1936, __c242, 0) as any as S.Schema<StartDatabaseByUuidRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<StartDatabaseByUuidResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -12615,7 +12797,7 @@ export const startServiceByUuid: API.OperationMethod<
   StartServiceByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1896, __c237, 0) as any as S.Schema<StartServiceByUuidRequest>,
+  input: __S(1944, __c243, 0) as any as S.Schema<StartServiceByUuidRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<StartServiceByUuidResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
@@ -12637,8 +12819,8 @@ export const startServiceDatabaseByServiceAndDatabaseUuid: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1912,
-    __c239,
+    1952,
+    __c244,
     0,
   ) as any as S.Schema<StartServiceDatabaseByServiceAndDatabaseUuidRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<StartServiceDatabaseByServiceAndDatabaseUuidResponse>,
@@ -12658,7 +12840,7 @@ export const stopApplicationByUuid: API.OperationMethod<
   StopApplicationByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c240, 0) as any as S.Schema<StopApplicationByUuidRequest>,
+  input: __S(1960, __c245, 0) as any as S.Schema<StopApplicationByUuidRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<StopApplicationByUuidResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
@@ -12676,7 +12858,7 @@ export const stopDatabaseByUuid: API.OperationMethod<
   StopDatabaseByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1928, __c241, 0) as any as S.Schema<StopDatabaseByUuidRequest>,
+  input: __S(1968, __c246, 0) as any as S.Schema<StopDatabaseByUuidRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<StopDatabaseByUuidResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
@@ -12694,7 +12876,7 @@ export const stopServiceByUuid: API.OperationMethod<
   StopServiceByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1936, __c242, 0) as any as S.Schema<StopServiceByUuidRequest>,
+  input: __S(1976, __c247, 0) as any as S.Schema<StopServiceByUuidRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<StopServiceByUuidResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
@@ -12716,8 +12898,8 @@ export const stopServiceDatabaseByServiceAndDatabaseUuid: API.OperationMethod<
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1944,
-    __c243,
+    1984,
+    __c248,
     0,
   ) as any as S.Schema<StopServiceDatabaseByServiceAndDatabaseUuidRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<StopServiceDatabaseByServiceAndDatabaseUuidResponse>,
@@ -12742,8 +12924,8 @@ export const syncIntegrationTokenZones: API.OperationMethod<
   SyncIntegrationTokenZonesError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c244, 0) as any as S.Schema<SyncIntegrationTokenZonesRequest>,
-  output: __S(1953, __c244, 1) as any as S.Schema<SyncIntegrationTokenZonesResponse>,
+  input: __S(1992, __c249, 0) as any as S.Schema<SyncIntegrationTokenZonesRequest>,
+  output: __S(1993, __c249, 1) as any as S.Schema<SyncIntegrationTokenZonesResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -12765,7 +12947,7 @@ export const updateApplicationByUuid: API.OperationMethod<
   UpdateApplicationByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1960, __c245, 0) as any as S.Schema<UpdateApplicationByUuidRequest>,
+  input: __S(2000, __c250, 0) as any as S.Schema<UpdateApplicationByUuidRequest>,
   output: __S(1008, __c126, 0) as any as S.Schema<UpdateApplicationByUuidResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: CoolifyServiceErrors,
@@ -12787,8 +12969,8 @@ export const updateCloudInitScriptByUuid: API.OperationMethod<
   UpdateCloudInitScriptByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1968, __c246, 0) as any as S.Schema<UpdateCloudInitScriptByUuidRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<UpdateCloudInitScriptByUuidResponse>,
+  input: __S(2016, __c252, 0) as any as S.Schema<UpdateCloudInitScriptByUuidRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<UpdateCloudInitScriptByUuidResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -12809,7 +12991,7 @@ export const updateCloudTokenByUuid: API.OperationMethod<
   UpdateCloudTokenByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1976, __c247, 0) as any as S.Schema<UpdateCloudTokenByUuidRequest>,
+  input: __S(2024, __c253, 0) as any as S.Schema<UpdateCloudTokenByUuidRequest>,
   output: __S(1008, __c126, 0) as any as S.Schema<UpdateCloudTokenByUuidResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -12831,8 +13013,8 @@ export const updateCurrentTeamDiscordNotifications: API.OperationMethod<
   UpdateCurrentTeamDiscordNotificationsError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c248, 0) as any as S.Schema<UpdateCurrentTeamDiscordNotificationsRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<UpdateCurrentTeamDiscordNotificationsResponse>,
+  input: __S(2032, __c254, 0) as any as S.Schema<UpdateCurrentTeamDiscordNotificationsRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<UpdateCurrentTeamDiscordNotificationsResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -12853,8 +13035,8 @@ export const updateCurrentTeamEmailNotifications: API.OperationMethod<
   UpdateCurrentTeamEmailNotificationsError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2000, __c250, 0) as any as S.Schema<UpdateCurrentTeamEmailNotificationsRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<UpdateCurrentTeamEmailNotificationsResponse>,
+  input: __S(2040, __c255, 0) as any as S.Schema<UpdateCurrentTeamEmailNotificationsRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<UpdateCurrentTeamEmailNotificationsResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -12875,8 +13057,8 @@ export const updateCurrentTeamPushoverNotifications: API.OperationMethod<
   UpdateCurrentTeamPushoverNotificationsError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2008, __c251, 0) as any as S.Schema<UpdateCurrentTeamPushoverNotificationsRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<UpdateCurrentTeamPushoverNotificationsResponse>,
+  input: __S(2048, __c256, 0) as any as S.Schema<UpdateCurrentTeamPushoverNotificationsRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<UpdateCurrentTeamPushoverNotificationsResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -12897,8 +13079,8 @@ export const updateCurrentTeamSlackNotifications: API.OperationMethod<
   UpdateCurrentTeamSlackNotificationsError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c252, 0) as any as S.Schema<UpdateCurrentTeamSlackNotificationsRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<UpdateCurrentTeamSlackNotificationsResponse>,
+  input: __S(2056, __c257, 0) as any as S.Schema<UpdateCurrentTeamSlackNotificationsRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<UpdateCurrentTeamSlackNotificationsResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -12919,8 +13101,8 @@ export const updateCurrentTeamTelegramNotifications: API.OperationMethod<
   UpdateCurrentTeamTelegramNotificationsError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2024, __c253, 0) as any as S.Schema<UpdateCurrentTeamTelegramNotificationsRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<UpdateCurrentTeamTelegramNotificationsResponse>,
+  input: __S(2064, __c258, 0) as any as S.Schema<UpdateCurrentTeamTelegramNotificationsRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<UpdateCurrentTeamTelegramNotificationsResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -12941,8 +13123,8 @@ export const updateCurrentTeamWebhookNotifications: API.OperationMethod<
   UpdateCurrentTeamWebhookNotificationsError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2032, __c254, 0) as any as S.Schema<UpdateCurrentTeamWebhookNotificationsRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<UpdateCurrentTeamWebhookNotificationsResponse>,
+  input: __S(2072, __c259, 0) as any as S.Schema<UpdateCurrentTeamWebhookNotificationsRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<UpdateCurrentTeamWebhookNotificationsResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -12964,8 +13146,8 @@ export const updateDatabaseBackup: API.OperationMethod<
   UpdateDatabaseBackupError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2040, __c255, 0) as any as S.Schema<UpdateDatabaseBackupRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<UpdateDatabaseBackupResponse>,
+  input: __S(2080, __c260, 0) as any as S.Schema<UpdateDatabaseBackupRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<UpdateDatabaseBackupResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -12988,8 +13170,8 @@ export const updateDatabaseByUuid: API.OperationMethod<
   UpdateDatabaseByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c256, 0) as any as S.Schema<UpdateDatabaseByUuidRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<UpdateDatabaseByUuidResponse>,
+  input: __S(2088, __c261, 0) as any as S.Schema<UpdateDatabaseByUuidRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<UpdateDatabaseByUuidResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, Conflict],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13006,8 +13188,8 @@ export const updateDestinationByUuid: API.OperationMethod<
   UpdateDestinationByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2056, __c257, 0) as any as S.Schema<UpdateDestinationByUuidRequest>,
-  output: __S(2664, __c333, 0) as any as S.Schema<Destination>,
+  input: __S(2104, __c263, 0) as any as S.Schema<UpdateDestinationByUuidRequest>,
+  output: __S(2704, __c338, 0) as any as S.Schema<Destination>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13024,8 +13206,8 @@ export const updateEnvByApplicationUuid: API.OperationMethod<
   UpdateEnvByApplicationUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2064, __c258, 0) as any as S.Schema<UpdateEnvByApplicationUuidRequest>,
-  output: __S(1144, __c143, 0) as any as S.Schema<EnvironmentVariable>,
+  input: __S(2112, __c264, 0) as any as S.Schema<UpdateEnvByApplicationUuidRequest>,
+  output: __S(1168, __c146, 0) as any as S.Schema<EnvironmentVariable>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13046,8 +13228,8 @@ export const updateEnvByDatabaseUuid: API.OperationMethod<
   UpdateEnvByDatabaseUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2072, __c259, 0) as any as S.Schema<UpdateEnvByDatabaseUuidRequest>,
-  output: __S(1144, __c143, 0) as any as S.Schema<EnvironmentVariable>,
+  input: __S(2120, __c265, 0) as any as S.Schema<UpdateEnvByDatabaseUuidRequest>,
+  output: __S(1168, __c146, 0) as any as S.Schema<EnvironmentVariable>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13068,8 +13250,8 @@ export const updateEnvByServiceUuid: API.OperationMethod<
   UpdateEnvByServiceUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2088, __c261, 0) as any as S.Schema<UpdateEnvByServiceUuidRequest>,
-  output: __S(1144, __c143, 0) as any as S.Schema<EnvironmentVariable>,
+  input: __S(2128, __c266, 0) as any as S.Schema<UpdateEnvByServiceUuidRequest>,
+  output: __S(1168, __c146, 0) as any as S.Schema<EnvironmentVariable>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13091,8 +13273,8 @@ export const updateEnvironment: API.OperationMethod<
   UpdateEnvironmentError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2096, __c262, 0) as any as S.Schema<UpdateEnvironmentRequest>,
-  output: __S(2104, __c263, 0) as any as S.Schema<UpdateEnvironmentResponse>,
+  input: __S(2136, __c267, 0) as any as S.Schema<UpdateEnvironmentRequest>,
+  output: __S(2144, __c268, 0) as any as S.Schema<UpdateEnvironmentResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13109,8 +13291,8 @@ export const updateEnvironmentSharedEnv: API.OperationMethod<
   UpdateEnvironmentSharedEnvError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c264, 0) as any as S.Schema<UpdateEnvironmentSharedEnvRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<UpdateEnvironmentSharedEnvResponse>,
+  input: __S(2152, __c269, 0) as any as S.Schema<UpdateEnvironmentSharedEnvRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<UpdateEnvironmentSharedEnvResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13127,8 +13309,8 @@ export const updateEnvsByApplicationUuid: API.OperationMethod<
   UpdateEnvsByApplicationUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2122, __c265, 2) as any as S.Schema<UpdateEnvsByApplicationUuidRequest>,
-  output: __S(1153, __c144, 1) as any as S.Schema<UpdateEnvsByApplicationUuidResponse>,
+  input: __S(2162, __c270, 2) as any as S.Schema<UpdateEnvsByApplicationUuidRequest>,
+  output: __S(1177, __c147, 1) as any as S.Schema<UpdateEnvsByApplicationUuidResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13149,8 +13331,8 @@ export const updateEnvsByDatabaseUuid: API.OperationMethod<
   UpdateEnvsByDatabaseUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2128, __c266, 0) as any as S.Schema<UpdateEnvsByDatabaseUuidRequest>,
-  output: __S(1153, __c144, 1) as any as S.Schema<UpdateEnvsByDatabaseUuidResponse>,
+  input: __S(2168, __c271, 0) as any as S.Schema<UpdateEnvsByDatabaseUuidRequest>,
+  output: __S(1177, __c147, 1) as any as S.Schema<UpdateEnvsByDatabaseUuidResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13171,8 +13353,8 @@ export const updateEnvsByServiceUuid: API.OperationMethod<
   UpdateEnvsByServiceUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c268, 0) as any as S.Schema<UpdateEnvsByServiceUuidRequest>,
-  output: __S(1153, __c144, 1) as any as S.Schema<UpdateEnvsByServiceUuidResponse>,
+  input: __S(2184, __c273, 0) as any as S.Schema<UpdateEnvsByServiceUuidRequest>,
+  output: __S(1177, __c147, 1) as any as S.Schema<UpdateEnvsByServiceUuidResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13189,8 +13371,8 @@ export const updateGithubApp: API.OperationMethod<
   UpdateGithubAppError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2152, __c269, 0) as any as S.Schema<UpdateGithubAppRequest>,
-  output: __S(2160, __c270, 0) as any as S.Schema<UpdateGithubAppResponse>,
+  input: __S(2192, __c274, 0) as any as S.Schema<UpdateGithubAppRequest>,
+  output: __S(2200, __c275, 0) as any as S.Schema<UpdateGithubAppResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13207,8 +13389,8 @@ export const updateGitlabApp: API.OperationMethod<
   UpdateGitlabAppError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2168, __c271, 0) as any as S.Schema<UpdateGitlabAppRequest>,
-  output: __S(2160, __c270, 0) as any as S.Schema<UpdateGitlabAppResponse>,
+  input: __S(2216, __c277, 0) as any as S.Schema<UpdateGitlabAppRequest>,
+  output: __S(2200, __c275, 0) as any as S.Schema<UpdateGitlabAppResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13225,8 +13407,8 @@ export const updateInstanceEmailSettings: API.OperationMethod<
   UpdateInstanceEmailSettingsError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c272, 0) as any as S.Schema<UpdateInstanceEmailSettingsRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<UpdateInstanceEmailSettingsResponse>,
+  input: __S(2224, __c278, 0) as any as S.Schema<UpdateInstanceEmailSettingsRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<UpdateInstanceEmailSettingsResponse>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13248,7 +13430,7 @@ export const updateIntegrationTokenByUuid: API.OperationMethod<
   UpdateIntegrationTokenByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2184, __c273, 0) as any as S.Schema<UpdateIntegrationTokenByUuidRequest>,
+  input: __S(2232, __c279, 0) as any as S.Schema<UpdateIntegrationTokenByUuidRequest>,
   output: __S(584, __c73, 0) as any as S.Schema<IntegrationToken>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -13271,8 +13453,8 @@ export const updatePreviewDomainsByPullRequestId: API.OperationMethod<
   UpdatePreviewDomainsByPullRequestIdError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2202, __c275, 2) as any as S.Schema<UpdatePreviewDomainsByPullRequestIdRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<UpdatePreviewDomainsByPullRequestIdResponse>,
+  input: __S(2242, __c280, 2) as any as S.Schema<UpdatePreviewDomainsByPullRequestIdRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<UpdatePreviewDomainsByPullRequestIdResponse>,
   errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13289,7 +13471,7 @@ export const updatePrivateKey: API.OperationMethod<
   UpdatePrivateKeyError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c276, 0) as any as S.Schema<UpdatePrivateKeyRequest>,
+  input: __S(2248, __c281, 0) as any as S.Schema<UpdatePrivateKeyRequest>,
   output: __S(1008, __c126, 0) as any as S.Schema<UpdatePrivateKeyResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -13307,8 +13489,8 @@ export const updateProjectByUuid: API.OperationMethod<
   UpdateProjectByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2216, __c277, 0) as any as S.Schema<UpdateProjectByUuidRequest>,
-  output: __S(2104, __c263, 0) as any as S.Schema<UpdateProjectByUuidResponse>,
+  input: __S(2256, __c282, 0) as any as S.Schema<UpdateProjectByUuidRequest>,
+  output: __S(2144, __c268, 0) as any as S.Schema<UpdateProjectByUuidResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13325,8 +13507,8 @@ export const updateProjectSharedEnv: API.OperationMethod<
   UpdateProjectSharedEnvError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2224, __c278, 0) as any as S.Schema<UpdateProjectSharedEnvRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<UpdateProjectSharedEnvResponse>,
+  input: __S(2264, __c283, 0) as any as S.Schema<UpdateProjectSharedEnvRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<UpdateProjectSharedEnvResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13343,7 +13525,7 @@ export const updateS3StorageByUuid: API.OperationMethod<
   UpdateS3StorageByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2232, __c279, 0) as any as S.Schema<UpdateS3StorageByUuidRequest>,
+  input: __S(2272, __c284, 0) as any as S.Schema<UpdateS3StorageByUuidRequest>,
   output: __S(1008, __c126, 0) as any as S.Schema<UpdateS3StorageByUuidResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -13365,8 +13547,8 @@ export const updateScheduledTaskByApplicationUuid: API.OperationMethod<
   UpdateScheduledTaskByApplicationUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c280, 0) as any as S.Schema<UpdateScheduledTaskByApplicationUuidRequest>,
-  output: __S(2616, __c327, 0) as any as S.Schema<ScheduledTask>,
+  input: __S(2280, __c285, 0) as any as S.Schema<UpdateScheduledTaskByApplicationUuidRequest>,
+  output: __S(2656, __c332, 0) as any as S.Schema<ScheduledTask>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13387,8 +13569,8 @@ export const updateScheduledTaskByServiceUuid: API.OperationMethod<
   UpdateScheduledTaskByServiceUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2248, __c281, 0) as any as S.Schema<UpdateScheduledTaskByServiceUuidRequest>,
-  output: __S(2616, __c327, 0) as any as S.Schema<ScheduledTask>,
+  input: __S(2288, __c286, 0) as any as S.Schema<UpdateScheduledTaskByServiceUuidRequest>,
+  output: __S(2656, __c332, 0) as any as S.Schema<ScheduledTask>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13410,7 +13592,7 @@ export const updateServerByUuid: API.OperationMethod<
   UpdateServerByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2256, __c282, 0) as any as S.Schema<UpdateServerByUuidRequest>,
+  input: __S(2304, __c288, 0) as any as S.Schema<UpdateServerByUuidRequest>,
   output: __S(313, __c39, 1) as any as S.Schema<Server>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -13432,8 +13614,8 @@ export const updateServerCloudflareTunnel: API.OperationMethod<
   UpdateServerCloudflareTunnelError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2264, __c283, 0) as any as S.Schema<UpdateServerCloudflareTunnelRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<UpdateServerCloudflareTunnelResponse>,
+  input: __S(2312, __c289, 0) as any as S.Schema<UpdateServerCloudflareTunnelRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<UpdateServerCloudflareTunnelResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13455,7 +13637,7 @@ export const updateServerDockerCleanup: API.OperationMethod<
   UpdateServerDockerCleanupError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c284, 0) as any as S.Schema<UpdateServerDockerCleanupRequest>,
+  input: __S(2320, __c290, 0) as any as S.Schema<UpdateServerDockerCleanupRequest>,
   output: __S(728, __c91, 0) as any as S.Schema<UpdateServerDockerCleanupResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -13479,8 +13661,8 @@ export const updateServerImageScanning: API.OperationMethod<
   UpdateServerImageScanningError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2288, __c286, 0) as any as S.Schema<UpdateServerImageScanningRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<UpdateServerImageScanningResponse>,
+  input: __S(2328, __c291, 0) as any as S.Schema<UpdateServerImageScanningRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<UpdateServerImageScanningResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13502,8 +13684,8 @@ export const updateServerLogDrains: API.OperationMethod<
   UpdateServerLogDrainsError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2296, __c287, 0) as any as S.Schema<UpdateServerLogDrainsRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<UpdateServerLogDrainsResponse>,
+  input: __S(2336, __c292, 0) as any as S.Schema<UpdateServerLogDrainsRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<UpdateServerLogDrainsResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13518,14 +13700,14 @@ export type UpdateServerProxyError =
   | NotFound
   | UnprocessableEntity
   | CoolifyOpError;
-/** Update server proxy Update proxy redirect settings, exact labels generation, the Traefik certificate resolver, and optionally the proxy type for a team-owned server. Changing proxy_type needs a token with the `write` and `deploy` permissions. */
+/** Update server proxy Update proxy redirect settings, exact labels generation, the Traefik certificate resolver, and optionally the proxy type for a team-owned server. Changing proxy_type, redirect_enabled, redirect_url, proxy_error_page, or traefik_certificate_resolver needs a token with the `write` and `deploy` permissions. */
 export const updateServerProxy: API.OperationMethod<
   UpdateServerProxyRequest,
   UpdateServerProxyResponse,
   UpdateServerProxyError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c288, 0) as any as S.Schema<UpdateServerProxyRequest>,
+  input: __S(2344, __c293, 0) as any as S.Schema<UpdateServerProxyRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<UpdateServerProxyResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -13548,8 +13730,8 @@ export const updateServerSentinel: API.OperationMethod<
   UpdateServerSentinelError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2312, __c289, 0) as any as S.Schema<UpdateServerSentinelRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<UpdateServerSentinelResponse>,
+  input: __S(2352, __c294, 0) as any as S.Schema<UpdateServerSentinelRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<UpdateServerSentinelResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13566,8 +13748,8 @@ export const updateServerSharedEnv: API.OperationMethod<
   UpdateServerSharedEnvError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2320, __c290, 0) as any as S.Schema<UpdateServerSharedEnvRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<UpdateServerSharedEnvResponse>,
+  input: __S(2360, __c295, 0) as any as S.Schema<UpdateServerSharedEnvRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<UpdateServerSharedEnvResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13589,8 +13771,8 @@ export const updateServiceByUuid: API.OperationMethod<
   UpdateServiceByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2328, __c291, 0) as any as S.Schema<UpdateServiceByUuidRequest>,
-  output: __S(2690, __c336, 2) as any as S.Schema<UpdateServiceByUuidResponse>,
+  input: __S(2368, __c296, 0) as any as S.Schema<UpdateServiceByUuidRequest>,
+  output: __S(2730, __c341, 2) as any as S.Schema<UpdateServiceByUuidResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13612,8 +13794,8 @@ export const updateStorageByApplicationUuid: API.OperationMethod<
   UpdateStorageByApplicationUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c292, 0) as any as S.Schema<UpdateStorageByApplicationUuidRequest>,
-  output: __S(2720, __c340, 0) as any as S.Schema<UpdateStorageByApplicationUuidResponse>,
+  input: __S(2376, __c297, 0) as any as S.Schema<UpdateStorageByApplicationUuidRequest>,
+  output: __S(2760, __c345, 0) as any as S.Schema<UpdateStorageByApplicationUuidResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13635,8 +13817,8 @@ export const updateStorageByDatabaseUuid: API.OperationMethod<
   UpdateStorageByDatabaseUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2344, __c293, 0) as any as S.Schema<UpdateStorageByDatabaseUuidRequest>,
-  output: __S(2720, __c340, 0) as any as S.Schema<UpdateStorageByDatabaseUuidResponse>,
+  input: __S(2392, __c299, 0) as any as S.Schema<UpdateStorageByDatabaseUuidRequest>,
+  output: __S(2760, __c345, 0) as any as S.Schema<UpdateStorageByDatabaseUuidResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13658,8 +13840,8 @@ export const updateStorageByServiceUuid: API.OperationMethod<
   UpdateStorageByServiceUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2352, __c294, 0) as any as S.Schema<UpdateStorageByServiceUuidRequest>,
-  output: __S(2720, __c340, 0) as any as S.Schema<UpdateStorageByServiceUuidResponse>,
+  input: __S(2400, __c300, 0) as any as S.Schema<UpdateStorageByServiceUuidRequest>,
+  output: __S(2760, __c345, 0) as any as S.Schema<UpdateStorageByServiceUuidResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13681,8 +13863,8 @@ export const updateTagByUuid: API.OperationMethod<
   UpdateTagByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2360, __c295, 0) as any as S.Schema<UpdateTagByUuidRequest>,
-  output: __S(2752, __c344, 0) as any as S.Schema<Tag>,
+  input: __S(2408, __c301, 0) as any as S.Schema<UpdateTagByUuidRequest>,
+  output: __S(2792, __c349, 0) as any as S.Schema<Tag>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13699,8 +13881,8 @@ export const updateTeamSharedEnv: API.OperationMethod<
   UpdateTeamSharedEnvError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2376, __c297, 0) as any as S.Schema<UpdateTeamSharedEnvRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<UpdateTeamSharedEnvResponse>,
+  input: __S(2416, __c302, 0) as any as S.Schema<UpdateTeamSharedEnvRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<UpdateTeamSharedEnvResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13717,7 +13899,7 @@ export const updateTokenTeam: API.OperationMethod<
   UpdateTokenTeamError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2384, __c298, 0) as any as S.Schema<UpdateTokenTeamRequest>,
+  input: __S(2424, __c303, 0) as any as S.Schema<UpdateTokenTeamRequest>,
   output: __S(896, __c112, 0) as any as S.Schema<Team>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -13735,8 +13917,8 @@ export const uploadDatabaseImport: API.OperationMethod<
   UploadDatabaseImportError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2392, __c299, 0) as any as S.Schema<UploadDatabaseImportRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<UploadDatabaseImportResponse>,
+  input: __S(2432, __c304, 0) as any as S.Schema<UploadDatabaseImportRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<UploadDatabaseImportResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13753,8 +13935,8 @@ export const uploadServiceDatabaseImport: API.OperationMethod<
   UploadServiceDatabaseImportError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c300, 0) as any as S.Schema<UploadServiceDatabaseImportRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<UploadServiceDatabaseImportResponse>,
+  input: __S(2440, __c305, 0) as any as S.Schema<UploadServiceDatabaseImportRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<UploadServiceDatabaseImportResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13771,8 +13953,8 @@ export const validateCloudTokenByUuid: API.OperationMethod<
   ValidateCloudTokenByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2408, __c301, 0) as any as S.Schema<ValidateCloudTokenByUuidRequest>,
-  output: __S(2416, __c302, 0) as any as S.Schema<ValidateCloudTokenByUuidResponse>,
+  input: __S(2448, __c306, 0) as any as S.Schema<ValidateCloudTokenByUuidRequest>,
+  output: __S(2456, __c307, 0) as any as S.Schema<ValidateCloudTokenByUuidResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13789,8 +13971,8 @@ export const validateS3StorageByUuid: API.OperationMethod<
   ValidateS3StorageByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2424, __c303, 0) as any as S.Schema<ValidateS3StorageByUuidRequest>,
-  output: __S(2416, __c302, 0) as any as S.Schema<ValidateS3StorageByUuidResponse>,
+  input: __S(2464, __c308, 0) as any as S.Schema<ValidateS3StorageByUuidRequest>,
+  output: __S(2456, __c307, 0) as any as S.Schema<ValidateS3StorageByUuidResponse>,
   errors: [NotFound],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -13812,7 +13994,7 @@ export const validateServerByUuid: API.OperationMethod<
   ValidateServerByUuidError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c304, 0) as any as S.Schema<ValidateServerByUuidRequest>,
+  input: __S(2472, __c309, 0) as any as S.Schema<ValidateServerByUuidRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<ValidateServerByUuidResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: CoolifyServiceErrors,
@@ -13830,8 +14012,8 @@ export const version: API.OperationMethod<
   VersionError,
   CoolifyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2440, __c305, 0) as any as S.Schema<VersionRequest>,
-  output: __S(2912, __c364, 0) as any as S.Schema<VersionResponse>,
+  input: __S(2488, __c311, 0) as any as S.Schema<VersionRequest>,
+  output: __S(2952, __c369, 0) as any as S.Schema<VersionResponse>,
   errors: [BadRequest],
   serviceErrors: CoolifyServiceErrors,
   protocol: CoolifyProtocol,
@@ -14127,7 +14309,7 @@ function __c19(j: number): any {
           is_preview_deployments_enabled: S.optional(S.Boolean),
           is_log_drain_enabled: S.optional(S.Boolean),
           is_gpu_enabled: S.optional(S.Boolean),
-          gpu_driver: S.optional(S.NullOr(S.String)),
+          gpu_driver: S.optional(S.String),
           gpu_count: S.optional(S.NullOr(S.String)),
           gpu_device_ids: S.optional(S.NullOr(S.String)),
           gpu_options: S.optional(S.NullOr(S.String)),
@@ -14171,7 +14353,7 @@ function __c19(j: number): any {
           uuid: S.optional(S.String),
           name: S.optional(S.String),
           fqdn: S.optional(S.NullOr(S.String)),
-          noindex_domains: S.optional(S.NullOr(__S(2808, __c351, 0))),
+          noindex_domains: S.optional(S.NullOr(__S(2848, __c356, 0))),
           config_hash: S.optional(S.String),
           git_repository: S.optional(S.String),
           git_branch: S.optional(S.String),
@@ -14301,7 +14483,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           default_address: S.optional(S.NullOr(S.String)),
-          public_addresses: S.optional(__S(2808, __c351, 0)),
+          public_addresses: S.optional(__S(2848, __c356, 0)),
           hostnames: S.optional(__S(172, __c21, 4)),
         }),
       ).annotate({ identifier: "ResourceDnsStatus" });
@@ -14368,7 +14550,7 @@ function __c25(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           display_id: S.optional(S.String),
-          aliases: S.optional(__S(2808, __c351, 0)),
+          aliases: S.optional(__S(2848, __c356, 0)),
           title: S.optional(S.String),
           severity: S.optional(S.String),
           package: S.optional(S.String),
@@ -14614,8 +14796,8 @@ function __c39(j: number): any {
           ssh_host_key_pending: S.optional(S.NullOr(S.String)),
           is_ssh_host_key_check_disabled: S.optional(S.Boolean),
           is_ssh_host_key_check_enforced: S.optional(S.Boolean),
-          ssh_host_key_fingerprints: S.optional(__S(2808, __c351, 0)),
-          ssh_host_key_pending_fingerprints: S.optional(__S(2808, __c351, 0)),
+          ssh_host_key_fingerprints: S.optional(__S(2848, __c356, 0)),
+          ssh_host_key_pending_fingerprints: S.optional(__S(2848, __c356, 0)),
           is_sentinel_enabled: S.optional(S.Boolean),
           is_swarm_manager: S.optional(S.Boolean),
           is_swarm_worker: S.optional(S.Boolean),
@@ -14984,7 +15166,7 @@ function __c55(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ip: S.optional(S.String),
-          domains: S.optional(__S(2808, __c351, 0)),
+          domains: S.optional(__S(2848, __c356, 0)),
         }),
       ).annotate({ identifier: "GetDomainsByServerUuidResponseBodyItem" });
     case 2:
@@ -15297,7 +15479,7 @@ function __c73(j: number): any {
           uuid: S.optional(S.String),
           name: S.optional(S.String),
           provider: S.optional(S.String),
-          capabilities: S.optional(__S(2640, __c330, 0)),
+          capabilities: S.optional(__S(2680, __c335, 0)),
           automatic_dns: S.optional(S.Boolean),
           proxied_dns: S.optional(S.Boolean),
           dns_zones_count: S.optional(S.Number),
@@ -16023,10 +16205,10 @@ function __c121(j: number): any {
           port: S.optional(S.Number.pipe(T.Query())),
           schema_version: S.optional(S.Number.pipe(T.Query())),
           system_github_apps__: S.optional(
-            __S(2808, __c351, 0).pipe(T.Query("system_github_apps[]")),
+            __S(2848, __c356, 0).pipe(T.Query("system_github_apps[]")),
           ),
           system_gitlab_apps__: S.optional(
-            __S(2808, __c351, 0).pipe(T.Query("system_gitlab_apps[]")),
+            __S(2848, __c356, 0).pipe(T.Query("system_gitlab_apps[]")),
           ),
         }).pipe(T.Http({ method: "GET", uri: "/servers/import/check", code: 200 })),
       ).annotate({ identifier: "ImportCheckServerRequest" });
@@ -16050,8 +16232,8 @@ function __c122(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          imported: S.optional(__S(2808, __c351, 0)),
-          skipped: S.optional(__S(2808, __c351, 0)),
+          imported: S.optional(__S(2848, __c356, 0)),
+          skipped: S.optional(__S(2848, __c356, 0)),
         }),
       ).annotate({ identifier: "ImportSecretManagerReferencesResponse" });
   }
@@ -16150,6 +16332,58 @@ function __c129(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          uuid: S.String.pipe(T.Label()),
+          storage_uuid: S.String.pipe(T.Label()),
+          page: S.optional(S.Number.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/applications/{uuid}/storages/{storage_uuid}/backups/executions",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListApplicationStorageBackupExecutionsRequest" });
+  }
+}
+function __c130(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String,
+          status: S.String,
+          size: S.NullOr(S.Number),
+          filename: S.NullOr(S.String),
+          s3_uploaded: S.NullOr(S.Boolean),
+          local_storage_deleted: S.Boolean,
+          s3_storage_deleted: S.Boolean,
+          created_at: S.String,
+          finished_at: S.NullOr(S.String),
+          message: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "VolumeBackupExecutionListExecutionsItem" });
+    case 1:
+      return S.Array(__S(1040, __c130, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String,
+          storage_uuid: S.String,
+          message_included: S.Boolean,
+          executions: __S(1041, __c130, 1),
+          page: S.Number,
+          per_page: S.Number,
+          total: S.Number,
+        }),
+      ).annotate({ identifier: "VolumeBackupExecutionList" });
+  }
+}
+function __c131(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           per_page: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
@@ -16177,12 +16411,12 @@ function __c129(j: number): any {
         }),
       ).annotate({ identifier: "ListAuditEventsResponseDataItem" });
     case 2:
-      return S.Array(__S(1033, __c129, 1));
+      return S.Array(__S(1049, __c131, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
-          data: S.optional(__S(1034, __c129, 2)),
+          data: S.optional(__S(1050, __c131, 2)),
           per_page: S.optional(S.Number),
           last_page: S.optional(S.Number),
           total: S.optional(S.Number),
@@ -16190,7 +16424,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "ListAuditEventsResponse" });
   }
 }
-function __c130(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16217,16 +16451,16 @@ function __c130(j: number): any {
         }),
       ).annotate({ identifier: "ListBackupExecutionsResponseExecutionsItem" });
     case 2:
-      return S.Array(__S(1041, __c130, 1));
+      return S.Array(__S(1057, __c132, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          executions: S.optional(__S(1042, __c130, 2)),
+          executions: S.optional(__S(1058, __c132, 2)),
         }),
       ).annotate({ identifier: "ListBackupExecutionsResponse" });
   }
 }
-function __c131(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16234,7 +16468,7 @@ function __c131(j: number): any {
       ).annotate({ identifier: "ListCloudInitScriptsRequest" });
   }
 }
-function __c132(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16253,14 +16487,14 @@ function __c132(j: number): any {
         }),
       ).annotate({ identifier: "ListCloudTokensResponseBodyItem" });
     case 2:
-      return S.Array(__S(1057, __c132, 1));
+      return S.Array(__S(1073, __c134, 1));
     case 3:
-      return S.suspend(() => __S(1058, __c132, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1074, __c134, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListCloudTokensResponse",
       });
   }
 }
-function __c133(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16269,27 +16503,9 @@ function __c133(j: number): any {
     case 1:
       return S.Array(__S(323, __c40, 3));
     case 2:
-      return S.suspend(() => __S(1065, __c133, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1081, __c135, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListDatabasesResponse",
       });
-  }
-}
-function __c134(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/deployments", code: 200 })),
-      ).annotate({ identifier: "ListDeploymentsRequest" });
-    case 1:
-      return S.suspend(() => __S(1080, __c135, 0).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListDeploymentsResponse",
-      });
-  }
-}
-function __c135(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(392, __c49, 0));
   }
 }
 function __c136(j: number): any {
@@ -16298,35 +16514,35 @@ function __c136(j: number): any {
       return S.suspend(() =>
         S.Struct({
           uuid: S.String.pipe(T.Label()),
-          skip: S.optional(S.Number.pipe(T.Query())),
-          take: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/deployments/applications/{uuid}", code: 200 })),
-      ).annotate({ identifier: "ListDeploymentsByAppUuidRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.optional(S.Number),
-          deployments: S.optional(__S(1080, __c135, 0)),
-        }),
-      ).annotate({ identifier: "ListDeploymentsByAppUuidResponse" });
+          storage_uuid: S.String.pipe(T.Label()),
+          page: S.optional(S.Number.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/databases/{uuid}/storages/{storage_uuid}/backups/executions",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListDatabaseStorageBackupExecutionsRequest" });
   }
 }
 function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/destinations", code: 200 })),
-      ).annotate({ identifier: "ListDestinationsRequest" });
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/deployments", code: 200 })),
+      ).annotate({ identifier: "ListDeploymentsRequest" });
+    case 1:
+      return S.suspend(() => __S(1104, __c138, 0).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListDeploymentsResponse",
+      });
   }
 }
 function __c138(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2664, __c333, 0));
-    case 1:
-      return S.suspend(() => __S(1104, __c138, 0).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListDestinationsResponse",
-      });
+      return S.Array(__S(392, __c49, 0));
   }
 }
 function __c139(j: number): any {
@@ -16340,7 +16556,7 @@ function __c139(j: number): any {
           save_s3: S.optional(S.Boolean),
           disable_local_backup: S.optional(S.Boolean),
           s3_storage_uuid: S.optional(S.String),
-          s3_storage_uuids: S.optional(__S(2808, __c351, 0)),
+          s3_storage_uuids: S.optional(__S(2848, __c356, 0)),
           databases_to_backup: S.optional(S.String),
           dump_all: S.optional(S.Boolean),
           backup_now: S.optional(S.Boolean),
@@ -16360,6 +16576,43 @@ function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+          skip: S.optional(S.Number.pipe(T.Query())),
+          take: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/deployments/applications/{uuid}", code: 200 })),
+      ).annotate({ identifier: "ListDeploymentsByAppUuidRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.Number),
+          deployments: S.optional(__S(1104, __c138, 0)),
+        }),
+      ).annotate({ identifier: "ListDeploymentsByAppUuidResponse" });
+  }
+}
+function __c141(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/destinations", code: 200 })),
+      ).annotate({ identifier: "ListDestinationsRequest" });
+  }
+}
+function __c142(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(2704, __c338, 0));
+    case 1:
+      return S.suspend(() => __S(1136, __c142, 0).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListDestinationsResponse",
+      });
+  }
+}
+function __c143(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/dns/zones", code: 200 })),
       ).annotate({ identifier: "ListDnsZonesRequest" });
     case 1:
@@ -16373,14 +16626,14 @@ function __c140(j: number): any {
         }),
       ).annotate({ identifier: "ListDnsZonesResponseBodyItem" });
     case 2:
-      return S.Array(__S(1121, __c140, 1));
+      return S.Array(__S(1145, __c143, 1));
     case 3:
-      return S.suspend(() => __S(1122, __c140, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1146, __c143, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListDnsZonesResponse",
       });
   }
 }
-function __c141(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16397,7 +16650,7 @@ function __c141(j: number): any {
       ).annotate({ identifier: "ListEnvironmentSharedEnvsRequest" });
   }
 }
-function __c142(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16407,7 +16660,7 @@ function __c142(j: number): any {
       ).annotate({ identifier: "ListEnvsByApplicationUuidRequest" });
   }
 }
-function __c143(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16434,17 +16687,17 @@ function __c143(j: number): any {
       ).annotate({ identifier: "EnvironmentVariable" });
   }
 }
-function __c144(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1144, __c143, 0));
+      return S.Array(__S(1168, __c146, 0));
     case 1:
-      return S.suspend(() => __S(1152, __c144, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1176, __c147, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListEnvsByApplicationUuidResponse",
       });
   }
 }
-function __c145(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16454,7 +16707,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "ListEnvsByDatabaseUuidRequest" });
   }
 }
-function __c146(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16464,7 +16717,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "ListEnvsByServiceUuidRequest" });
   }
 }
-function __c147(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16490,14 +16743,14 @@ function __c147(j: number): any {
         }),
       ).annotate({ identifier: "ListGiteaAppsResponseBodyItem" });
     case 2:
-      return S.Array(__S(1177, __c147, 1));
+      return S.Array(__S(1201, __c150, 1));
     case 3:
-      return S.suspend(() => __S(1178, __c147, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1202, __c150, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListGiteaAppsResponse",
       });
   }
 }
-function __c148(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16525,14 +16778,14 @@ function __c148(j: number): any {
         }),
       ).annotate({ identifier: "ListGithubAppsResponseBodyItem" });
     case 2:
-      return S.Array(__S(1185, __c148, 1));
+      return S.Array(__S(1209, __c151, 1));
     case 3:
-      return S.suspend(() => __S(1186, __c148, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1210, __c151, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListGithubAppsResponse",
       });
   }
 }
-function __c149(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16557,46 +16810,14 @@ function __c149(j: number): any {
         }),
       ).annotate({ identifier: "ListGitlabAppsResponseBodyItem" });
     case 2:
-      return S.Array(__S(1193, __c149, 1));
+      return S.Array(__S(1217, __c152, 1));
     case 3:
-      return S.suspend(() => __S(1194, __c149, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1218, __c152, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListGitlabAppsResponse",
       });
   }
 }
-function __c150(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(
-          T.Http({ method: "GET", uri: "/security/integration-tokens", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListIntegrationTokensRequest" });
-    case 1:
-      return S.Array(__S(584, __c73, 0));
-    case 2:
-      return S.suspend(() => __S(1201, __c150, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListIntegrationTokensResponse",
-      });
-  }
-}
-function __c151(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/applications/{uuid}/previews", code: 200 })),
-      ).annotate({ identifier: "ListPreviewDeploymentsByApplicationUuidRequest" });
-    case 1:
-      return S.Array(__S(2530, __c316, 2));
-    case 2:
-      return S.suspend(() => __S(1209, __c151, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListPreviewDeploymentsByApplicationUuidResponse",
-      });
-  }
-}
-function __c152(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16622,12 +16843,12 @@ function __c152(j: number): any {
           limits_cpuset: S.optional(S.String),
           limits_cpu_shares: S.optional(S.Number),
           instant_deploy: S.optional(S.Boolean),
-          tags: S.optional(__S(2808, __c351, 0)),
+          tags: S.optional(__S(2848, __c356, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/databases/clickhouse", code: 200 })),
       ).annotate({ identifier: "CreateDatabaseClickhouseRequest" });
   }
 }
-function __c153(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16639,31 +16860,19 @@ function __c153(j: number): any {
       ).annotate({ identifier: "CreateDatabaseClickhouseResponse" });
   }
 }
-function __c154(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/security/keys", code: 200 })),
-      ).annotate({ identifier: "ListPrivateKeysRequest" });
-    case 1:
-      return S.Array(__S(640, __c80, 0));
-    case 2:
-      return S.suspend(() => __S(1233, __c154, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListPrivateKeysResponse",
-      });
-  }
-}
 function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/projects", code: 200 })),
-      ).annotate({ identifier: "ListProjectsRequest" });
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "/security/integration-tokens", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListIntegrationTokensRequest" });
     case 1:
-      return S.Array(__S(656, __c82, 0));
+      return S.Array(__S(584, __c73, 0));
     case 2:
       return S.suspend(() => __S(1241, __c155, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListProjectsResponse",
+        identifier: "ListIntegrationTokensResponse",
       });
   }
 }
@@ -16673,11 +16882,55 @@ function __c156(j: number): any {
       return S.suspend(() =>
         S.Struct({
           uuid: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/applications/{uuid}/previews", code: 200 })),
+      ).annotate({ identifier: "ListPreviewDeploymentsByApplicationUuidRequest" });
+    case 1:
+      return S.Array(__S(2570, __c321, 2));
+    case 2:
+      return S.suspend(() => __S(1249, __c156, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListPreviewDeploymentsByApplicationUuidResponse",
+      });
+  }
+}
+function __c157(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/security/keys", code: 200 })),
+      ).annotate({ identifier: "ListPrivateKeysRequest" });
+    case 1:
+      return S.Array(__S(640, __c80, 0));
+    case 2:
+      return S.suspend(() => __S(1257, __c157, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListPrivateKeysResponse",
+      });
+  }
+}
+function __c158(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/projects", code: 200 })),
+      ).annotate({ identifier: "ListProjectsRequest" });
+    case 1:
+      return S.Array(__S(656, __c82, 0));
+    case 2:
+      return S.suspend(() => __S(1265, __c158, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListProjectsResponse",
+      });
+  }
+}
+function __c159(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/projects/{uuid}/envs", code: 200 })),
       ).annotate({ identifier: "ListProjectSharedEnvsRequest" });
   }
 }
-function __c157(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16700,14 +16953,14 @@ function __c157(j: number): any {
         ),
       ).annotate({ identifier: "ListResourcesResponseBodyItem" });
     case 2:
-      return S.Array(__S(1257, __c157, 1));
+      return S.Array(__S(1281, __c160, 1));
     case 3:
-      return S.suspend(() => __S(1258, __c157, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1282, __c160, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListResourcesResponse",
       });
   }
 }
-function __c158(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16716,12 +16969,12 @@ function __c158(j: number): any {
     case 1:
       return S.Array(__S(680, __c85, 0));
     case 2:
-      return S.suspend(() => __S(1265, __c158, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1289, __c161, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListS3StoragesResponse",
       });
   }
 }
-function __c159(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16738,7 +16991,7 @@ function __c159(j: number): any {
       ).annotate({ identifier: "ListScheduledTaskExecutionsByApplicationUuidRequest" });
   }
 }
-function __c160(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16755,14 +17008,14 @@ function __c160(j: number): any {
         }),
       ).annotate({ identifier: "ScheduledTaskExecution" });
     case 1:
-      return S.Array(__S(1280, __c160, 0));
+      return S.Array(__S(1304, __c163, 0));
     case 2:
-      return S.suspend(() => __S(1281, __c160, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1305, __c163, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListScheduledTaskExecutionsByApplicationUuidResponse",
       });
   }
 }
-function __c161(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16779,7 +17032,7 @@ function __c161(j: number): any {
       ).annotate({ identifier: "ListScheduledTaskExecutionsByServiceUuidRequest" });
   }
 }
-function __c162(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16789,46 +17042,17 @@ function __c162(j: number): any {
       ).annotate({ identifier: "ListScheduledTasksByApplicationUuidRequest" });
   }
 }
-function __c163(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2616, __c327, 0));
+      return S.Array(__S(2656, __c332, 0));
     case 1:
-      return S.suspend(() => __S(1304, __c163, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1328, __c166, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListScheduledTasksByApplicationUuidResponse",
       });
   }
 }
-function __c164(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/services/{uuid}/scheduled-tasks", code: 200 })),
-      ).annotate({ identifier: "ListScheduledTasksByServiceUuidRequest" });
-  }
-}
-function __c165(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          resource_type: S.String.pipe(T.Label()),
-          uuid: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/{resource_type}/{uuid}/secret-manager/keys", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListSecretManagerKeysRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          keys: S.optional(__S(2808, __c351, 0)),
-        }),
-      ).annotate({ identifier: "ListSecretManagerKeysResponse" });
-  }
-}
-function __c166(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16853,12 +17077,41 @@ function __c166(j: number): any {
           limits_cpuset: S.optional(S.String),
           limits_cpu_shares: S.optional(S.Number),
           instant_deploy: S.optional(S.Boolean),
-          tags: S.optional(__S(2808, __c351, 0)),
+          tags: S.optional(__S(2848, __c356, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/databases/dragonfly", code: 200 })),
       ).annotate({ identifier: "CreateDatabaseDragonflyRequest" });
   }
 }
-function __c167(j: number): any {
+function __c168(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/services/{uuid}/scheduled-tasks", code: 200 })),
+      ).annotate({ identifier: "ListScheduledTasksByServiceUuidRequest" });
+  }
+}
+function __c169(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          resource_type: S.String.pipe(T.Label()),
+          uuid: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/{resource_type}/{uuid}/secret-manager/keys", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListSecretManagerKeysRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          keys: S.optional(__S(2848, __c356, 0)),
+        }),
+      ).annotate({ identifier: "ListSecretManagerKeysResponse" });
+  }
+}
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16868,7 +17121,7 @@ function __c167(j: number): any {
       ).annotate({ identifier: "ListServerDestinationsRequest" });
   }
 }
-function __c168(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16890,14 +17143,14 @@ function __c168(j: number): any {
         }),
       ).annotate({ identifier: "ListServerDockerCleanupExecutionsResponseBodyItem" });
     case 2:
-      return S.Array(__S(1345, __c168, 1));
+      return S.Array(__S(1369, __c171, 1));
     case 3:
-      return S.suspend(() => __S(1346, __c168, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1370, __c171, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListServerDockerCleanupExecutionsResponse",
       });
   }
 }
-function __c169(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16914,7 +17167,7 @@ function __c169(j: number): any {
         }),
       ).annotate({ identifier: "ListServerRegistriesResponseRegistriesItemUsedByItem" });
     case 2:
-      return S.Array(__S(1353, __c169, 1));
+      return S.Array(__S(1377, __c172, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -16922,21 +17175,21 @@ function __c169(j: number): any {
           logged_in: S.optional(S.Boolean),
           source: S.optional(S.NullOr(S.String)),
           username: S.optional(S.NullOr(S.String)),
-          used_by: S.optional(__S(1354, __c169, 2)),
+          used_by: S.optional(__S(1378, __c172, 2)),
         }),
       ).annotate({ identifier: "ListServerRegistriesResponseRegistriesItem" });
     case 4:
-      return S.Array(__S(1355, __c169, 3));
+      return S.Array(__S(1379, __c172, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          registries: S.optional(__S(1356, __c169, 4)),
+          registries: S.optional(__S(1380, __c172, 4)),
           error: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ListServerRegistriesResponse" });
   }
 }
-function __c170(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16945,36 +17198,8 @@ function __c170(j: number): any {
     case 1:
       return S.Array(__S(313, __c39, 1));
     case 2:
-      return S.suspend(() => __S(1361, __c170, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1385, __c173, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListServersResponse",
-      });
-  }
-}
-function __c171(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/servers/{uuid}/envs", code: 200 })),
-      ).annotate({ identifier: "ListServerSharedEnvsRequest" });
-  }
-}
-function __c172(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/services/{uuid}/applications", code: 200 })),
-      ).annotate({ identifier: "ListServiceApplicationsByServiceUuidRequest" });
-  }
-}
-function __c173(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => __S(328, __c41, 0).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListServiceApplicationsByServiceUuidResponse",
       });
   }
 }
@@ -16984,11 +17209,39 @@ function __c174(j: number): any {
       return S.suspend(() =>
         S.Struct({
           uuid: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/servers/{uuid}/envs", code: 200 })),
+      ).annotate({ identifier: "ListServerSharedEnvsRequest" });
+  }
+}
+function __c175(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/services/{uuid}/applications", code: 200 })),
+      ).annotate({ identifier: "ListServiceApplicationsByServiceUuidRequest" });
+  }
+}
+function __c176(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => __S(328, __c41, 0).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListServiceApplicationsByServiceUuidResponse",
+      });
+  }
+}
+function __c177(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/services/{uuid}/databases", code: 200 })),
       ).annotate({ identifier: "ListServiceDatabasesByServiceUuidRequest" });
   }
 }
-function __c175(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16997,40 +17250,9 @@ function __c175(j: number): any {
     case 1:
       return S.Array(__S(792, __c99, 0));
     case 2:
-      return S.suspend(() => __S(1401, __c175, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1425, __c178, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListServicesResponse",
       });
-  }
-}
-function __c176(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/applications/{uuid}/storages", code: 200 })),
-      ).annotate({ identifier: "ListStoragesByApplicationUuidRequest" });
-  }
-}
-function __c177(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          persistent_storages: S.optional(__S(328, __c41, 0)),
-          file_storages: S.optional(__S(328, __c41, 0)),
-        }),
-      ).annotate({ identifier: "ListStoragesByApplicationUuidResponse" });
-  }
-}
-function __c178(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/databases/{uuid}/storages", code: 200 })),
-      ).annotate({ identifier: "ListStoragesByDatabaseUuidRequest" });
   }
 }
 function __c179(j: number): any {
@@ -17050,11 +17272,61 @@ function __c180(j: number): any {
       return S.suspend(() =>
         S.Struct({
           uuid: S.String.pipe(T.Label()),
+          storage_uuid: S.String.pipe(T.Label()),
+          page: S.optional(S.Number.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/services/{uuid}/storages/{storage_uuid}/backups/executions",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListServiceStorageBackupExecutionsRequest" });
+  }
+}
+function __c181(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/applications/{uuid}/storages", code: 200 })),
+      ).annotate({ identifier: "ListStoragesByApplicationUuidRequest" });
+  }
+}
+function __c182(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          persistent_storages: S.optional(__S(328, __c41, 0)),
+          file_storages: S.optional(__S(328, __c41, 0)),
+        }),
+      ).annotate({ identifier: "ListStoragesByApplicationUuidResponse" });
+  }
+}
+function __c183(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/databases/{uuid}/storages", code: 200 })),
+      ).annotate({ identifier: "ListStoragesByDatabaseUuidRequest" });
+  }
+}
+function __c184(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/services/{uuid}/storages", code: 200 })),
       ).annotate({ identifier: "ListStoragesByServiceUuidRequest" });
   }
 }
-function __c181(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17062,7 +17334,7 @@ function __c181(j: number): any {
       ).annotate({ identifier: "ListTagsRequest" });
   }
 }
-function __c182(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17072,7 +17344,7 @@ function __c182(j: number): any {
       ).annotate({ identifier: "ListTagsByApplicationUuidRequest" });
   }
 }
-function __c183(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17082,7 +17354,7 @@ function __c183(j: number): any {
       ).annotate({ identifier: "ListTagsByDatabaseUuidRequest" });
   }
 }
-function __c184(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17092,7 +17364,7 @@ function __c184(j: number): any {
       ).annotate({ identifier: "ListTagsByServiceUuidRequest" });
   }
 }
-function __c185(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17101,12 +17373,12 @@ function __c185(j: number): any {
     case 1:
       return S.Array(__S(896, __c112, 0));
     case 2:
-      return S.suspend(() => __S(1481, __c185, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1513, __c189, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListTeamsResponse",
       });
   }
 }
-function __c186(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17114,87 +17386,7 @@ function __c186(j: number): any {
       ).annotate({ identifier: "ListTeamSharedEnvsRequest" });
   }
 }
-function __c187(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          status: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/vulnerabilities", code: 200 })),
-      ).annotate({ identifier: "ListVulnerabilitiesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          update: S.optional(S.Number),
-          total: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ListVulnerabilitiesResponseResourcesItemImages" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.optional(S.String),
-          name: S.optional(S.String),
-          type: S.optional(S.String),
-          project_uuid: S.optional(S.NullOr(S.String)),
-          environment_uuid: S.optional(S.NullOr(S.String)),
-          server_uuid: S.optional(S.NullOr(S.String)),
-          images: S.optional(__S(1497, __c187, 1)),
-          security: S.optional(__S(210, __c26, 2)),
-        }),
-      ).annotate({ identifier: "ListVulnerabilitiesResponseResourcesItem" });
-    case 3:
-      return S.Array(__S(1498, __c187, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          resources: S.optional(__S(1499, __c187, 3)),
-        }),
-      ).annotate({ identifier: "ListVulnerabilitiesResponse" });
-  }
-}
-function __c188(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          github_app_id: S.Number.pipe(T.Label()),
-          owner: S.String.pipe(T.Label()),
-          repo: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/github-apps/{github_app_id}/repositories/{owner}/{repo}/branches",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "LoadBranchesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          branches: S.optional(__S(328, __c41, 0)),
-        }),
-      ).annotate({ identifier: "LoadBranchesResponse" });
-  }
-}
-function __c189(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          github_app_id: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/github-apps/{github_app_id}/repositories", code: 200 }),
-        ),
-      ).annotate({ identifier: "LoadRepositoriesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          repositories: S.optional(__S(328, __c41, 0)),
-        }),
-      ).annotate({ identifier: "LoadRepositoriesResponse" });
-  }
-}
-function __c190(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17220,12 +17412,92 @@ function __c190(j: number): any {
           limits_cpuset: S.optional(S.String),
           limits_cpu_shares: S.optional(S.Number),
           instant_deploy: S.optional(S.Boolean),
-          tags: S.optional(__S(2808, __c351, 0)),
+          tags: S.optional(__S(2848, __c356, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/databases/keydb", code: 200 })),
       ).annotate({ identifier: "CreateDatabaseKeydbRequest" });
   }
 }
-function __c191(j: number): any {
+function __c192(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/vulnerabilities", code: 200 })),
+      ).annotate({ identifier: "ListVulnerabilitiesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          update: S.optional(S.Number),
+          total: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ListVulnerabilitiesResponseResourcesItemImages" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          project_uuid: S.optional(S.NullOr(S.String)),
+          environment_uuid: S.optional(S.NullOr(S.String)),
+          server_uuid: S.optional(S.NullOr(S.String)),
+          images: S.optional(__S(1537, __c192, 1)),
+          security: S.optional(__S(210, __c26, 2)),
+        }),
+      ).annotate({ identifier: "ListVulnerabilitiesResponseResourcesItem" });
+    case 3:
+      return S.Array(__S(1538, __c192, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          resources: S.optional(__S(1539, __c192, 3)),
+        }),
+      ).annotate({ identifier: "ListVulnerabilitiesResponse" });
+  }
+}
+function __c193(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          github_app_id: S.Number.pipe(T.Label()),
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/github-apps/{github_app_id}/repositories/{owner}/{repo}/branches",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "LoadBranchesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          branches: S.optional(__S(328, __c41, 0)),
+        }),
+      ).annotate({ identifier: "LoadBranchesResponse" });
+  }
+}
+function __c194(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          github_app_id: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/github-apps/{github_app_id}/repositories", code: 200 }),
+        ),
+      ).annotate({ identifier: "LoadRepositoriesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          repositories: S.optional(__S(328, __c41, 0)),
+        }),
+      ).annotate({ identifier: "LoadRepositoriesResponse" });
+  }
+}
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17238,7 +17510,7 @@ function __c191(j: number): any {
       ).annotate({ identifier: "LoginServerRegistryRequest" });
   }
 }
-function __c192(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17251,7 +17523,7 @@ function __c192(j: number): any {
       ).annotate({ identifier: "LogoutServerRegistryRequest" });
   }
 }
-function __c193(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17263,7 +17535,7 @@ function __c193(j: number): any {
       ).annotate({ identifier: "MigrateApplicationByUuidRequest" });
   }
 }
-function __c194(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17275,7 +17547,7 @@ function __c194(j: number): any {
       ).annotate({ identifier: "MigrateDatabaseByUuidRequest" });
   }
 }
-function __c195(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17287,7 +17559,7 @@ function __c195(j: number): any {
       ).annotate({ identifier: "MigrateServerBetweenInstancesRequest" });
   }
 }
-function __c196(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17299,7 +17571,7 @@ function __c196(j: number): any {
       ).annotate({ identifier: "MigrateServiceByUuidRequest" });
   }
 }
-function __c197(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17310,7 +17582,7 @@ function __c197(j: number): any {
       ).annotate({ identifier: "MoveApplicationByUuidRequest" });
   }
 }
-function __c198(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17323,57 +17595,7 @@ function __c198(j: number): any {
       ).annotate({ identifier: "MoveApplicationByUuidResponse" });
   }
 }
-function __c199(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-          environment_uuid: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/databases/{uuid}/move", code: 200 })),
-      ).annotate({ identifier: "MoveDatabaseByUuidRequest" });
-  }
-}
-function __c200(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-          environment_uuid: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/services/{uuid}/move", code: 200 })),
-      ).annotate({ identifier: "MoveServiceByUuidRequest" });
-  }
-}
-function __c201(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-          app_uuid: S.String.pipe(T.Label()),
-          force_domain_override: S.optional(S.Boolean.pipe(T.Query())),
-          url: S.optional(S.NullOr(S.String)),
-          noindex_domains: S.optional(S.NullOr(__S(2808, __c351, 0))),
-          human_name: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.NullOr(S.String)),
-          image: S.optional(S.NullOr(S.String)),
-          exclude_from_status: S.optional(S.NullOr(S.Boolean)),
-          is_log_drain_enabled: S.optional(S.NullOr(S.Boolean)),
-          is_gzip_enabled: S.optional(S.NullOr(S.Boolean)),
-          traefik_certificate_resolver: S.optional(S.NullOr(S.String)),
-          is_stripprefix_enabled: S.optional(S.NullOr(S.Boolean)),
-          is_force_https_enabled: S.optional(S.NullOr(S.Boolean)),
-          is_permanent_redirect_enabled: S.optional(S.NullOr(S.Boolean)),
-          redirect: S.optional(S.String),
-          max_restart_count: S.optional(S.NullOr(S.Number)),
-        }).pipe(
-          T.Http({ method: "PATCH", uri: "/services/{uuid}/applications/{app_uuid}", code: 200 }),
-        ),
-      ).annotate({ identifier: "PatchServiceApplicationByServiceAndAppUuidRequest" });
-  }
-}
-function __c202(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17402,12 +17624,62 @@ function __c202(j: number): any {
           limits_cpuset: S.optional(S.String),
           limits_cpu_shares: S.optional(S.Number),
           instant_deploy: S.optional(S.Boolean),
-          tags: S.optional(__S(2808, __c351, 0)),
+          tags: S.optional(__S(2848, __c356, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/databases/mariadb", code: 200 })),
       ).annotate({ identifier: "CreateDatabaseMariadbRequest" });
   }
 }
-function __c203(j: number): any {
+function __c204(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+          environment_uuid: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/databases/{uuid}/move", code: 200 })),
+      ).annotate({ identifier: "MoveDatabaseByUuidRequest" });
+  }
+}
+function __c205(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+          environment_uuid: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/services/{uuid}/move", code: 200 })),
+      ).annotate({ identifier: "MoveServiceByUuidRequest" });
+  }
+}
+function __c206(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+          app_uuid: S.String.pipe(T.Label()),
+          force_domain_override: S.optional(S.Boolean.pipe(T.Query())),
+          url: S.optional(S.NullOr(S.String)),
+          noindex_domains: S.optional(S.NullOr(__S(2848, __c356, 0))),
+          human_name: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+          image: S.optional(S.NullOr(S.String)),
+          exclude_from_status: S.optional(S.NullOr(S.Boolean)),
+          is_log_drain_enabled: S.optional(S.NullOr(S.Boolean)),
+          is_gzip_enabled: S.optional(S.NullOr(S.Boolean)),
+          traefik_certificate_resolver: S.optional(S.NullOr(S.String)),
+          is_stripprefix_enabled: S.optional(S.NullOr(S.Boolean)),
+          is_force_https_enabled: S.optional(S.NullOr(S.Boolean)),
+          is_permanent_redirect_enabled: S.optional(S.NullOr(S.Boolean)),
+          redirect: S.optional(S.String),
+          max_restart_count: S.optional(S.NullOr(S.Number)),
+        }).pipe(
+          T.Http({ method: "PATCH", uri: "/services/{uuid}/applications/{app_uuid}", code: 200 }),
+        ),
+      ).annotate({ identifier: "PatchServiceApplicationByServiceAndAppUuidRequest" });
+  }
+}
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17428,7 +17700,7 @@ function __c203(j: number): any {
       ).annotate({ identifier: "PatchServiceDatabaseByServiceAndDatabaseUuidRequest" });
   }
 }
-function __c204(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17445,7 +17717,7 @@ function __c204(j: number): any {
       ).annotate({ identifier: "PostRestartServiceApplicationByServiceAndAppUuidRequest" });
   }
 }
-function __c205(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17463,7 +17735,7 @@ function __c205(j: number): any {
       ).annotate({ identifier: "PostServiceApplicationLogsByServiceAndAppUuidRequest" });
   }
 }
-function __c206(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17482,7 +17754,7 @@ function __c206(j: number): any {
       ).annotate({ identifier: "PostStartServiceApplicationByServiceAndAppUuidRequest" });
   }
 }
-function __c207(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17499,7 +17771,7 @@ function __c207(j: number): any {
       ).annotate({ identifier: "PostStopServiceApplicationByServiceAndAppUuidRequest" });
   }
 }
-function __c208(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17513,7 +17785,7 @@ function __c208(j: number): any {
       ).annotate({ identifier: "ReleaseApplicationDnsRecordRequest" });
   }
 }
-function __c209(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17524,7 +17796,7 @@ function __c209(j: number): any {
       ).annotate({ identifier: "ReleaseApplicationDnsRecordResponse" });
   }
 }
-function __c210(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17536,52 +17808,7 @@ function __c210(j: number): any {
       ).annotate({ identifier: "ReleaseServiceDnsRecordRequest" });
   }
 }
-function __c211(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-          destination_uuid: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/applications/{uuid}/destinations/{destination_uuid}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RemoveApplicationDestinationRequest" });
-  }
-}
-function __c212(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          resource_type: S.String.pipe(T.Label()),
-          uuid: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "DELETE", uri: "/{resource_type}/{uuid}/secret-manager", code: 200 }),
-        ),
-      ).annotate({ identifier: "RemoveSecretManagerSourceRequest" });
-  }
-}
-function __c213(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-          hostname: S.String,
-          integration_token_uuid: S.optional(S.String),
-          record_id: S.String,
-          current: S.String,
-          address: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/applications/{uuid}/dns/replace", code: 200 })),
-      ).annotate({ identifier: "ReplaceApplicationDnsRecordRequest" });
-  }
-}
-function __c214(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17607,12 +17834,57 @@ function __c214(j: number): any {
           limits_cpuset: S.optional(S.String),
           limits_cpu_shares: S.optional(S.Number),
           instant_deploy: S.optional(S.Boolean),
-          tags: S.optional(__S(2808, __c351, 0)),
+          tags: S.optional(__S(2848, __c356, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/databases/mongodb", code: 200 })),
       ).annotate({ identifier: "CreateDatabaseMongodbRequest" });
   }
 }
-function __c215(j: number): any {
+function __c216(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+          destination_uuid: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/applications/{uuid}/destinations/{destination_uuid}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RemoveApplicationDestinationRequest" });
+  }
+}
+function __c217(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          resource_type: S.String.pipe(T.Label()),
+          uuid: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "DELETE", uri: "/{resource_type}/{uuid}/secret-manager", code: 200 }),
+        ),
+      ).annotate({ identifier: "RemoveSecretManagerSourceRequest" });
+  }
+}
+function __c218(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+          hostname: S.String,
+          integration_token_uuid: S.optional(S.String),
+          record_id: S.String,
+          current: S.String,
+          address: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/applications/{uuid}/dns/replace", code: 200 })),
+      ).annotate({ identifier: "ReplaceApplicationDnsRecordRequest" });
+  }
+}
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17627,7 +17899,7 @@ function __c215(j: number): any {
       ).annotate({ identifier: "ReplaceServiceDnsRecordRequest" });
   }
 }
-function __c216(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17640,12 +17912,12 @@ function __c216(j: number): any {
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.String),
-          ssh_host_key_fingerprints: S.optional(__S(2808, __c351, 0)),
+          ssh_host_key_fingerprints: S.optional(__S(2848, __c356, 0)),
         }),
       ).annotate({ identifier: "ResetServerHostKeyByUuidResponse" });
   }
 }
-function __c217(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17655,7 +17927,7 @@ function __c217(j: number): any {
       ).annotate({ identifier: "RestartApplicationByUuidRequest" });
   }
 }
-function __c218(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17666,7 +17938,7 @@ function __c218(j: number): any {
       ).annotate({ identifier: "RestartApplicationByUuidResponse" });
   }
 }
-function __c219(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17676,7 +17948,7 @@ function __c219(j: number): any {
       ).annotate({ identifier: "RestartDatabaseByUuidRequest" });
   }
 }
-function __c220(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17686,7 +17958,7 @@ function __c220(j: number): any {
       ).annotate({ identifier: "RestartServerProxyRequest" });
   }
 }
-function __c221(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17697,7 +17969,7 @@ function __c221(j: number): any {
       ).annotate({ identifier: "RestartServiceByUuidRequest" });
   }
 }
-function __c222(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17714,52 +17986,7 @@ function __c222(j: number): any {
       ).annotate({ identifier: "RestartServiceDatabaseByServiceAndDatabaseUuidRequest" });
   }
 }
-function __c223(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-          commit: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/applications/{uuid}/rollback", code: 200 })),
-      ).annotate({ identifier: "RollbackApplicationByUuidRequest" });
-  }
-}
-function __c224(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-          storage_uuid: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/applications/{uuid}/storages/{storage_uuid}/backups/run",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RunApplicationStorageBackupRequest" });
-  }
-}
-function __c225(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-          storage_uuid: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/databases/{uuid}/storages/{storage_uuid}/backups/run",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RunDatabaseStorageBackupRequest" });
-  }
-}
-function __c226(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17788,12 +18015,69 @@ function __c226(j: number): any {
           limits_cpuset: S.optional(S.String),
           limits_cpu_shares: S.optional(S.Number),
           instant_deploy: S.optional(S.Boolean),
-          tags: S.optional(__S(2808, __c351, 0)),
+          tags: S.optional(__S(2848, __c356, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/databases/mysql", code: 200 })),
       ).annotate({ identifier: "CreateDatabaseMysqlRequest" });
   }
 }
-function __c227(j: number): any {
+function __c228(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+          commit: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/applications/{uuid}/rollback", code: 200 })),
+      ).annotate({ identifier: "RollbackApplicationByUuidRequest" });
+  }
+}
+function __c229(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+          storage_uuid: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/applications/{uuid}/storages/{storage_uuid}/backups/run",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RunApplicationStorageBackupRequest" });
+  }
+}
+function __c230(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.optional(S.String),
+          uuid: S.optional(S.String),
+          execution_uuid: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RunApplicationStorageBackupResponse" });
+  }
+}
+function __c231(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+          storage_uuid: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/databases/{uuid}/storages/{storage_uuid}/backups/run",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RunDatabaseStorageBackupRequest" });
+  }
+}
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17805,7 +18089,7 @@ function __c227(j: number): any {
       ).annotate({ identifier: "RunServerDockerCleanupRequest" });
   }
 }
-function __c228(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17822,7 +18106,7 @@ function __c228(j: number): any {
       ).annotate({ identifier: "RunServiceStorageBackupRequest" });
   }
 }
-function __c229(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17846,7 +18130,7 @@ function __c229(j: number): any {
       ).annotate({ identifier: "SaveServerProxyConfigurationResponse" });
   }
 }
-function __c230(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17859,7 +18143,7 @@ function __c230(j: number): any {
           disable_local_backup: S.optional(S.Boolean),
           stop_during_backup: S.optional(S.Boolean),
           s3_storage_uuid: S.optional(S.NullOr(S.String)),
-          s3_storage_uuids: S.optional(__S(2808, __c351, 0)),
+          s3_storage_uuids: S.optional(__S(2848, __c356, 0)),
           retention_amount_locally: S.optional(S.Number),
           retention_days_locally: S.optional(S.Number),
           retention_max_storage_locally: S.optional(S.Number),
@@ -17878,7 +18162,7 @@ function __c230(j: number): any {
       ).annotate({ identifier: "SetApplicationStorageBackupScheduleRequest" });
   }
 }
-function __c231(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17893,7 +18177,7 @@ function __c231(j: number): any {
           disable_local_backup: S.Boolean,
           stop_during_backup: S.Boolean,
           s3_storage_uuid: S.optional(S.NullOr(S.String)),
-          s3_storage_uuids: S.optional(__S(2808, __c351, 0)),
+          s3_storage_uuids: S.optional(__S(2848, __c356, 0)),
           retention_amount_locally: S.Number,
           retention_days_locally: S.Number,
           retention_max_storage_locally: S.Number,
@@ -17906,7 +18190,7 @@ function __c231(j: number): any {
       ).annotate({ identifier: "VolumeBackupScheduleResponse" });
   }
 }
-function __c232(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17919,7 +18203,7 @@ function __c232(j: number): any {
           disable_local_backup: S.optional(S.Boolean),
           stop_during_backup: S.optional(S.Boolean),
           s3_storage_uuid: S.optional(S.NullOr(S.String)),
-          s3_storage_uuids: S.optional(__S(2808, __c351, 0)),
+          s3_storage_uuids: S.optional(__S(2848, __c356, 0)),
           retention_amount_locally: S.optional(S.Number),
           retention_days_locally: S.optional(S.Number),
           retention_max_storage_locally: S.optional(S.Number),
@@ -17938,7 +18222,7 @@ function __c232(j: number): any {
       ).annotate({ identifier: "SetDatabaseStorageBackupScheduleRequest" });
   }
 }
-function __c233(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17953,7 +18237,7 @@ function __c233(j: number): any {
       ).annotate({ identifier: "SetSecretManagerSourceRequest" });
   }
 }
-function __c234(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17966,7 +18250,7 @@ function __c234(j: number): any {
           disable_local_backup: S.optional(S.Boolean),
           stop_during_backup: S.optional(S.Boolean),
           s3_storage_uuid: S.optional(S.NullOr(S.String)),
-          s3_storage_uuids: S.optional(__S(2808, __c351, 0)),
+          s3_storage_uuids: S.optional(__S(2848, __c356, 0)),
           retention_amount_locally: S.optional(S.Number),
           retention_days_locally: S.optional(S.Number),
           retention_max_storage_locally: S.optional(S.Number),
@@ -17985,39 +18269,7 @@ function __c234(j: number): any {
       ).annotate({ identifier: "SetServiceStorageBackupScheduleRequest" });
   }
 }
-function __c235(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-          force: S.optional(S.Boolean.pipe(T.Query())),
-          instant_deploy: S.optional(S.Boolean.pipe(T.Query())),
-        }).pipe(T.Http({ method: "POST", uri: "/applications/{uuid}/start", code: 200 })),
-      ).annotate({ identifier: "StartApplicationByUuidRequest" });
-  }
-}
-function __c236(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "POST", uri: "/databases/{uuid}/start", code: 200 })),
-      ).annotate({ identifier: "StartDatabaseByUuidRequest" });
-  }
-}
-function __c237(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "POST", uri: "/services/{uuid}/start", code: 200 })),
-      ).annotate({ identifier: "StartServiceByUuidRequest" });
-  }
-}
-function __c238(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18047,12 +18299,44 @@ function __c238(j: number): any {
           limits_cpuset: S.optional(S.String),
           limits_cpu_shares: S.optional(S.Number),
           instant_deploy: S.optional(S.Boolean),
-          tags: S.optional(__S(2808, __c351, 0)),
+          tags: S.optional(__S(2848, __c356, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/databases/postgresql", code: 200 })),
       ).annotate({ identifier: "CreateDatabasePostgresqlRequest" });
   }
 }
-function __c239(j: number): any {
+function __c241(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+          force: S.optional(S.Boolean.pipe(T.Query())),
+          instant_deploy: S.optional(S.Boolean.pipe(T.Query())),
+        }).pipe(T.Http({ method: "POST", uri: "/applications/{uuid}/start", code: 200 })),
+      ).annotate({ identifier: "StartApplicationByUuidRequest" });
+  }
+}
+function __c242(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/databases/{uuid}/start", code: 200 })),
+      ).annotate({ identifier: "StartDatabaseByUuidRequest" });
+  }
+}
+function __c243(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/services/{uuid}/start", code: 200 })),
+      ).annotate({ identifier: "StartServiceByUuidRequest" });
+  }
+}
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18071,7 +18355,7 @@ function __c239(j: number): any {
       ).annotate({ identifier: "StartServiceDatabaseByServiceAndDatabaseUuidRequest" });
   }
 }
-function __c240(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18082,7 +18366,7 @@ function __c240(j: number): any {
       ).annotate({ identifier: "StopApplicationByUuidRequest" });
   }
 }
-function __c241(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18093,7 +18377,7 @@ function __c241(j: number): any {
       ).annotate({ identifier: "StopDatabaseByUuidRequest" });
   }
 }
-function __c242(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18104,7 +18388,7 @@ function __c242(j: number): any {
       ).annotate({ identifier: "StopServiceByUuidRequest" });
   }
 }
-function __c243(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18121,7 +18405,7 @@ function __c243(j: number): any {
       ).annotate({ identifier: "StopServiceDatabaseByServiceAndDatabaseUuidRequest" });
   }
 }
-function __c244(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18143,7 +18427,7 @@ function __c244(j: number): any {
       ).annotate({ identifier: "SyncIntegrationTokenZonesResponse" });
   }
 }
-function __c245(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18160,7 +18444,7 @@ function __c245(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           domains: S.optional(S.String),
-          noindex_domains: S.optional(__S(2808, __c351, 0)),
+          noindex_domains: S.optional(__S(2848, __c356, 0)),
           git_commit_sha: S.optional(S.String),
           docker_registry_image_name: S.optional(S.String),
           docker_registry_image_tag: S.optional(S.String),
@@ -18212,7 +18496,7 @@ function __c245(j: number): any {
           docker_compose_location: S.optional(S.String),
           docker_compose_custom_start_command: S.optional(S.String),
           docker_compose_custom_build_command: S.optional(S.String),
-          docker_compose_domains: S.optional(__S(2545, __c318, 1)),
+          docker_compose_domains: S.optional(__S(2585, __c323, 1)),
           watch_paths: S.optional(S.String),
           use_build_server: S.optional(S.NullOr(S.Boolean)),
           use_build_secrets: S.optional(S.Boolean),
@@ -18244,7 +18528,7 @@ function __c245(j: number): any {
           is_raw_compose_deployment_enabled: S.optional(S.Boolean),
           is_log_drain_enabled: S.optional(S.Boolean),
           is_gpu_enabled: S.optional(S.Boolean),
-          gpu_driver: S.optional(S.NullOr(S.String)),
+          gpu_driver: S.optional(S.String),
           gpu_count: S.optional(S.NullOr(S.String)),
           gpu_device_ids: S.optional(S.NullOr(S.String)),
           gpu_options: S.optional(S.NullOr(S.String)),
@@ -18262,38 +18546,7 @@ function __c245(j: number): any {
       ).annotate({ identifier: "UpdateApplicationByUuidRequest" });
   }
 }
-function __c246(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          script: S.optional(S.String),
-        }).pipe(T.Http({ method: "PATCH", uri: "/cloud-init-scripts/{uuid}", code: 200 })),
-      ).annotate({ identifier: "UpdateCloudInitScriptByUuidRequest" });
-  }
-}
-function __c247(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-        }).pipe(T.Http({ method: "PATCH", uri: "/cloud-tokens/{uuid}", code: 200 })),
-      ).annotate({ identifier: "UpdateCloudTokenByUuidRequest" });
-  }
-}
-function __c248(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "PATCH", uri: "/notifications/discord", code: 200 })),
-      ).annotate({ identifier: "UpdateCurrentTeamDiscordNotificationsRequest" });
-  }
-}
-function __c249(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18319,12 +18572,43 @@ function __c249(j: number): any {
           limits_cpuset: S.optional(S.String),
           limits_cpu_shares: S.optional(S.Number),
           instant_deploy: S.optional(S.Boolean),
-          tags: S.optional(__S(2808, __c351, 0)),
+          tags: S.optional(__S(2848, __c356, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/databases/redis", code: 200 })),
       ).annotate({ identifier: "CreateDatabaseRedisRequest" });
   }
 }
-function __c250(j: number): any {
+function __c252(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          script: S.optional(S.String),
+        }).pipe(T.Http({ method: "PATCH", uri: "/cloud-init-scripts/{uuid}", code: 200 })),
+      ).annotate({ identifier: "UpdateCloudInitScriptByUuidRequest" });
+  }
+}
+function __c253(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+        }).pipe(T.Http({ method: "PATCH", uri: "/cloud-tokens/{uuid}", code: 200 })),
+      ).annotate({ identifier: "UpdateCloudTokenByUuidRequest" });
+  }
+}
+function __c254(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "PATCH", uri: "/notifications/discord", code: 200 })),
+      ).annotate({ identifier: "UpdateCurrentTeamDiscordNotificationsRequest" });
+  }
+}
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18332,7 +18616,7 @@ function __c250(j: number): any {
       ).annotate({ identifier: "UpdateCurrentTeamEmailNotificationsRequest" });
   }
 }
-function __c251(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18340,7 +18624,7 @@ function __c251(j: number): any {
       ).annotate({ identifier: "UpdateCurrentTeamPushoverNotificationsRequest" });
   }
 }
-function __c252(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18348,7 +18632,7 @@ function __c252(j: number): any {
       ).annotate({ identifier: "UpdateCurrentTeamSlackNotificationsRequest" });
   }
 }
-function __c253(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18356,7 +18640,7 @@ function __c253(j: number): any {
       ).annotate({ identifier: "UpdateCurrentTeamTelegramNotificationsRequest" });
   }
 }
-function __c254(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18364,7 +18648,7 @@ function __c254(j: number): any {
       ).annotate({ identifier: "UpdateCurrentTeamWebhookNotificationsRequest" });
   }
 }
-function __c255(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18374,7 +18658,7 @@ function __c255(j: number): any {
           save_s3: S.optional(S.Boolean),
           disable_local_backup: S.optional(S.Boolean),
           s3_storage_uuid: S.optional(S.String),
-          s3_storage_uuids: S.optional(__S(2808, __c351, 0)),
+          s3_storage_uuids: S.optional(__S(2848, __c356, 0)),
           backup_now: S.optional(S.Boolean),
           enabled: S.optional(S.Boolean),
           databases_to_backup: S.optional(S.String),
@@ -18398,7 +18682,7 @@ function __c255(j: number): any {
       ).annotate({ identifier: "UpdateDatabaseBackupRequest" });
   }
 }
-function __c256(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18458,49 +18742,7 @@ function __c256(j: number): any {
       ).annotate({ identifier: "UpdateDatabaseByUuidRequest" });
   }
 }
-function __c257(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-        }).pipe(T.Http({ method: "PATCH", uri: "/destinations/{uuid}", code: 200 })),
-      ).annotate({ identifier: "UpdateDestinationByUuidRequest" });
-  }
-}
-function __c258(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-          key: S.String,
-          value: S.String,
-          is_preview: S.optional(S.Boolean),
-          is_literal: S.optional(S.Boolean),
-          is_multiline: S.optional(S.Boolean),
-          is_shown_once: S.optional(S.Boolean),
-        }).pipe(T.Http({ method: "PATCH", uri: "/applications/{uuid}/envs", code: 200 })),
-      ).annotate({ identifier: "UpdateEnvByApplicationUuidRequest" });
-  }
-}
-function __c259(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-          key: S.String,
-          value: S.String,
-          is_literal: S.optional(S.Boolean),
-          is_multiline: S.optional(S.Boolean),
-          is_shown_once: S.optional(S.Boolean),
-        }).pipe(T.Http({ method: "PATCH", uri: "/databases/{uuid}/envs", code: 200 })),
-      ).annotate({ identifier: "UpdateEnvByDatabaseUuidRequest" });
-  }
-}
-function __c260(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18522,12 +18764,54 @@ function __c260(j: number): any {
           limits_cpuset: S.optional(S.String),
           limits_cpu_shares: S.optional(S.Number),
           instant_deploy: S.optional(S.Boolean),
-          tags: S.optional(__S(2808, __c351, 0)),
+          tags: S.optional(__S(2848, __c356, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/databases/sqlite", code: 200 })),
       ).annotate({ identifier: "CreateDatabaseSqliteRequest" });
   }
 }
-function __c261(j: number): any {
+function __c263(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+        }).pipe(T.Http({ method: "PATCH", uri: "/destinations/{uuid}", code: 200 })),
+      ).annotate({ identifier: "UpdateDestinationByUuidRequest" });
+  }
+}
+function __c264(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+          key: S.String,
+          value: S.String,
+          is_preview: S.optional(S.Boolean),
+          is_literal: S.optional(S.Boolean),
+          is_multiline: S.optional(S.Boolean),
+          is_shown_once: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "PATCH", uri: "/applications/{uuid}/envs", code: 200 })),
+      ).annotate({ identifier: "UpdateEnvByApplicationUuidRequest" });
+  }
+}
+function __c265(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+          key: S.String,
+          value: S.String,
+          is_literal: S.optional(S.Boolean),
+          is_multiline: S.optional(S.Boolean),
+          is_shown_once: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "PATCH", uri: "/databases/{uuid}/envs", code: 200 })),
+      ).annotate({ identifier: "UpdateEnvByDatabaseUuidRequest" });
+  }
+}
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18542,7 +18826,7 @@ function __c261(j: number): any {
       ).annotate({ identifier: "UpdateEnvByServiceUuidRequest" });
   }
 }
-function __c262(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18561,7 +18845,7 @@ function __c262(j: number): any {
       ).annotate({ identifier: "UpdateEnvironmentRequest" });
   }
 }
-function __c263(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18573,7 +18857,7 @@ function __c263(j: number): any {
       ).annotate({ identifier: "UpdateEnvironmentResponse" });
   }
 }
-function __c264(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18597,7 +18881,7 @@ function __c264(j: number): any {
       ).annotate({ identifier: "UpdateEnvironmentSharedEnvRequest" });
   }
 }
-function __c265(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18611,28 +18895,28 @@ function __c265(j: number): any {
         }),
       ).annotate({ identifier: "UpdateEnvsByApplicationUuidRequestDataItem" });
     case 1:
-      return S.Array(__S(2120, __c265, 0));
+      return S.Array(__S(2160, __c270, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           uuid: S.String.pipe(T.Label()),
-          data: __S(2121, __c265, 1),
+          data: __S(2161, __c270, 1),
         }).pipe(T.Http({ method: "PATCH", uri: "/applications/{uuid}/envs/bulk", code: 200 })),
       ).annotate({ identifier: "UpdateEnvsByApplicationUuidRequest" });
   }
 }
-function __c266(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           uuid: S.String.pipe(T.Label()),
-          data: __S(2137, __c267, 1),
+          data: __S(2177, __c272, 1),
         }).pipe(T.Http({ method: "PATCH", uri: "/databases/{uuid}/envs/bulk", code: 200 })),
       ).annotate({ identifier: "UpdateEnvsByDatabaseUuidRequest" });
   }
 }
-function __c267(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18645,21 +18929,21 @@ function __c267(j: number): any {
         }),
       ).annotate({ identifier: "UpdateEnvsByDatabaseUuidRequestDataItem" });
     case 1:
-      return S.Array(__S(2136, __c267, 0));
+      return S.Array(__S(2176, __c272, 0));
   }
 }
-function __c268(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           uuid: S.String.pipe(T.Label()),
-          data: __S(2137, __c267, 1),
+          data: __S(2177, __c272, 1),
         }).pipe(T.Http({ method: "PATCH", uri: "/services/{uuid}/envs/bulk", code: 200 })),
       ).annotate({ identifier: "UpdateEnvsByServiceUuidRequest" });
   }
 }
-function __c269(j: number): any {
+function __c274(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18682,7 +18966,7 @@ function __c269(j: number): any {
       ).annotate({ identifier: "UpdateGithubAppRequest" });
   }
 }
-function __c270(j: number): any {
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18693,7 +18977,15 @@ function __c270(j: number): any {
       ).annotate({ identifier: "UpdateGithubAppResponse" });
   }
 }
-function __c271(j: number): any {
+function __c276(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/servers/digitalocean", code: 200 })),
+      ).annotate({ identifier: "CreateDigitaloceanServerRequest" });
+  }
+}
+function __c277(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18714,7 +19006,7 @@ function __c271(j: number): any {
       ).annotate({ identifier: "UpdateGitlabAppRequest" });
   }
 }
-function __c272(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18722,7 +19014,7 @@ function __c272(j: number): any {
       ).annotate({ identifier: "UpdateInstanceEmailSettingsRequest" });
   }
 }
-function __c273(j: number): any {
+function __c279(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18730,7 +19022,7 @@ function __c273(j: number): any {
           uuid: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          capabilities: S.optional(__S(2640, __c330, 0)),
+          capabilities: S.optional(__S(2680, __c335, 0)),
           automatic_dns: S.optional(S.Boolean),
           proxied_dns: S.optional(S.Boolean),
           metadata: S.optional(S.Unknown),
@@ -18738,15 +19030,7 @@ function __c273(j: number): any {
       ).annotate({ identifier: "UpdateIntegrationTokenByUuidRequest" });
   }
 }
-function __c274(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/servers/digitalocean", code: 200 })),
-      ).annotate({ identifier: "CreateDigitaloceanServerRequest" });
-  }
-}
-function __c275(j: number): any {
+function __c280(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18759,14 +19043,14 @@ function __c275(j: number): any {
         identifier: "UpdatePreviewDomainsByPullRequestIdRequestDockerComposeDomainsItem",
       });
     case 1:
-      return S.Array(__S(2200, __c275, 0));
+      return S.Array(__S(2240, __c280, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           uuid: S.String.pipe(T.Label()),
           pull_request_id: S.Number.pipe(T.Label()),
           domains: S.optional(S.NullOr(S.String)),
-          docker_compose_domains: S.optional(S.NullOr(__S(2201, __c275, 1))),
+          docker_compose_domains: S.optional(S.NullOr(__S(2241, __c280, 1))),
           force_domain_override: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -18778,7 +19062,7 @@ function __c275(j: number): any {
       ).annotate({ identifier: "UpdatePreviewDomainsByPullRequestIdRequest" });
   }
 }
-function __c276(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18791,7 +19075,7 @@ function __c276(j: number): any {
       ).annotate({ identifier: "UpdatePrivateKeyRequest" });
   }
 }
-function __c277(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18803,7 +19087,7 @@ function __c277(j: number): any {
       ).annotate({ identifier: "UpdateProjectByUuidRequest" });
   }
 }
-function __c278(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18820,7 +19104,7 @@ function __c278(j: number): any {
       ).annotate({ identifier: "UpdateProjectSharedEnvRequest" });
   }
 }
-function __c279(j: number): any {
+function __c284(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18841,7 +19125,7 @@ function __c279(j: number): any {
       ).annotate({ identifier: "UpdateS3StorageByUuidRequest" });
   }
 }
-function __c280(j: number): any {
+function __c285(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18865,7 +19149,7 @@ function __c280(j: number): any {
       ).annotate({ identifier: "UpdateScheduledTaskByApplicationUuidRequest" });
   }
 }
-function __c281(j: number): any {
+function __c286(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18889,66 +19173,7 @@ function __c281(j: number): any {
       ).annotate({ identifier: "UpdateScheduledTaskByServiceUuidRequest" });
   }
 }
-function __c282(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          ip: S.optional(S.String),
-          port: S.optional(S.Number),
-          user: S.optional(S.String),
-          private_key_uuid: S.optional(S.String),
-          server_role: S.optional(S.String),
-          is_build_server: S.optional(S.Boolean),
-          instant_validate: S.optional(S.Boolean),
-          proxy_type: S.optional(S.String),
-          concurrent_builds: S.optional(S.Number),
-          dynamic_timeout: S.optional(S.Number),
-          deployment_queue_limit: S.optional(S.Number),
-          server_disk_usage_notification_threshold: S.optional(S.Number),
-          server_disk_usage_check_frequency: S.optional(S.String),
-          server_disk_usage_notification_interval_hours: S.optional(S.Number),
-          connection_timeout: S.optional(S.Number),
-          wildcard_domain: S.optional(S.NullOr(S.String)),
-          public_ipv4: S.optional(S.NullOr(S.String)),
-          public_ipv6: S.optional(S.NullOr(S.String)),
-          server_timezone: S.optional(S.String),
-          backup_compression_cpu_percentage: S.optional(S.Number),
-        }).pipe(T.Http({ method: "PATCH", uri: "/servers/{uuid}", code: 200 })),
-      ).annotate({ identifier: "UpdateServerByUuidRequest" });
-  }
-}
-function __c283(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-          is_cloudflare_tunnel: S.optional(S.Boolean),
-        }).pipe(T.Http({ method: "PATCH", uri: "/servers/{uuid}/cloudflare-tunnel", code: 200 })),
-      ).annotate({ identifier: "UpdateServerCloudflareTunnelRequest" });
-  }
-}
-function __c284(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-          docker_cleanup_frequency: S.optional(S.String),
-          docker_cleanup_threshold: S.optional(S.Number),
-          force_docker_cleanup: S.optional(S.Boolean),
-          delete_unused_volumes: S.optional(S.Boolean),
-          delete_unused_networks: S.optional(S.Boolean),
-          disable_application_image_retention: S.optional(S.Boolean),
-        }).pipe(T.Http({ method: "PATCH", uri: "/servers/{uuid}/docker-cleanup", code: 200 })),
-      ).annotate({ identifier: "UpdateServerDockerCleanupRequest" });
-  }
-}
-function __c285(j: number): any {
+function __c287(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18964,7 +19189,7 @@ function __c285(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           domains: S.optional(S.String),
-          noindex_domains: S.optional(__S(2808, __c351, 0)),
+          noindex_domains: S.optional(__S(2848, __c356, 0)),
           docker_registry_image_name: S.optional(S.String),
           docker_registry_image_tag: S.optional(S.String),
           ports_mappings: S.optional(S.String),
@@ -19028,7 +19253,7 @@ function __c285(j: number): any {
           is_raw_compose_deployment_enabled: S.optional(S.Boolean),
           is_log_drain_enabled: S.optional(S.Boolean),
           is_gpu_enabled: S.optional(S.Boolean),
-          gpu_driver: S.optional(S.NullOr(S.String)),
+          gpu_driver: S.optional(S.String),
           gpu_count: S.optional(S.NullOr(S.String)),
           gpu_device_ids: S.optional(S.NullOr(S.String)),
           gpu_options: S.optional(S.NullOr(S.String)),
@@ -19049,12 +19274,71 @@ function __c285(j: number): any {
           force_domain_override: S.optional(S.Boolean),
           autogenerate_domain: S.optional(S.Boolean),
           is_container_label_escape_enabled: S.optional(S.Boolean),
-          tags: S.optional(__S(2808, __c351, 0)),
+          tags: S.optional(__S(2848, __c356, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/applications/dockerfile", code: 200 })),
       ).annotate({ identifier: "CreateDockerfileApplicationRequest" });
   }
 }
-function __c286(j: number): any {
+function __c288(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
+          ip: S.optional(S.String),
+          port: S.optional(S.Number),
+          user: S.optional(S.String),
+          private_key_uuid: S.optional(S.String),
+          server_role: S.optional(S.String),
+          is_build_server: S.optional(S.Boolean),
+          instant_validate: S.optional(S.Boolean),
+          proxy_type: S.optional(S.String),
+          concurrent_builds: S.optional(S.Number),
+          dynamic_timeout: S.optional(S.Number),
+          deployment_queue_limit: S.optional(S.Number),
+          server_disk_usage_notification_threshold: S.optional(S.Number),
+          server_disk_usage_check_frequency: S.optional(S.String),
+          server_disk_usage_notification_interval_hours: S.optional(S.Number),
+          connection_timeout: S.optional(S.Number),
+          wildcard_domain: S.optional(S.NullOr(S.String)),
+          public_ipv4: S.optional(S.NullOr(S.String)),
+          public_ipv6: S.optional(S.NullOr(S.String)),
+          server_timezone: S.optional(S.String),
+          backup_compression_cpu_percentage: S.optional(S.Number),
+        }).pipe(T.Http({ method: "PATCH", uri: "/servers/{uuid}", code: 200 })),
+      ).annotate({ identifier: "UpdateServerByUuidRequest" });
+  }
+}
+function __c289(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+          is_cloudflare_tunnel: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "PATCH", uri: "/servers/{uuid}/cloudflare-tunnel", code: 200 })),
+      ).annotate({ identifier: "UpdateServerCloudflareTunnelRequest" });
+  }
+}
+function __c290(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+          docker_cleanup_frequency: S.optional(S.String),
+          docker_cleanup_threshold: S.optional(S.Number),
+          force_docker_cleanup: S.optional(S.Boolean),
+          delete_unused_volumes: S.optional(S.Boolean),
+          delete_unused_networks: S.optional(S.Boolean),
+          disable_application_image_retention: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "PATCH", uri: "/servers/{uuid}/docker-cleanup", code: 200 })),
+      ).annotate({ identifier: "UpdateServerDockerCleanupRequest" });
+  }
+}
+function __c291(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19069,7 +19353,7 @@ function __c286(j: number): any {
       ).annotate({ identifier: "UpdateServerImageScanningRequest" });
   }
 }
-function __c287(j: number): any {
+function __c292(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19093,7 +19377,7 @@ function __c287(j: number): any {
       ).annotate({ identifier: "UpdateServerLogDrainsRequest" });
   }
 }
-function __c288(j: number): any {
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19109,7 +19393,7 @@ function __c288(j: number): any {
       ).annotate({ identifier: "UpdateServerProxyRequest" });
   }
 }
-function __c289(j: number): any {
+function __c294(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19134,7 +19418,7 @@ function __c289(j: number): any {
       ).annotate({ identifier: "UpdateServerSentinelRequest" });
   }
 }
-function __c290(j: number): any {
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19151,7 +19435,7 @@ function __c290(j: number): any {
       ).annotate({ identifier: "UpdateServerSharedEnvRequest" });
   }
 }
-function __c291(j: number): any {
+function __c296(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19162,7 +19446,7 @@ function __c291(j: number): any {
           instant_deploy: S.optional(S.Boolean),
           connect_to_docker_network: S.optional(S.Boolean),
           docker_compose_raw: S.optional(S.String),
-          urls: S.optional(__S(2689, __c336, 1)),
+          urls: S.optional(__S(2729, __c341, 1)),
           force_domain_override: S.optional(S.Boolean),
           is_container_label_escape_enabled: S.optional(S.Boolean),
           redact_all_env_values_in_logs: S.optional(S.Boolean),
@@ -19171,7 +19455,7 @@ function __c291(j: number): any {
       ).annotate({ identifier: "UpdateServiceByUuidRequest" });
   }
 }
-function __c292(j: number): any {
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19187,50 +19471,7 @@ function __c292(j: number): any {
       ).annotate({ identifier: "UpdateStorageByApplicationUuidRequest" });
   }
 }
-function __c293(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-          id: S.optional(S.Number),
-          type: S.String,
-          is_preview_suffix_enabled: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          mount_path: S.optional(S.String),
-          content: S.optional(S.NullOr(S.String)),
-        }).pipe(T.Http({ method: "PATCH", uri: "/databases/{uuid}/storages", code: 200 })),
-      ).annotate({ identifier: "UpdateStorageByDatabaseUuidRequest" });
-  }
-}
-function __c294(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-          id: S.optional(S.Number),
-          type: S.String,
-          is_preview_suffix_enabled: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          mount_path: S.optional(S.String),
-          content: S.optional(S.NullOr(S.String)),
-        }).pipe(T.Http({ method: "PATCH", uri: "/services/{uuid}/storages", code: 200 })),
-      ).annotate({ identifier: "UpdateStorageByServiceUuidRequest" });
-  }
-}
-function __c295(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.String.pipe(T.Label()),
-          name: S.String,
-        }).pipe(T.Http({ method: "PATCH", uri: "/tags/{uuid}", code: 200 })),
-      ).annotate({ identifier: "UpdateTagByUuidRequest" });
-  }
-}
-function __c296(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19246,7 +19487,7 @@ function __c296(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           domains: S.optional(S.String),
-          noindex_domains: S.optional(__S(2808, __c351, 0)),
+          noindex_domains: S.optional(__S(2848, __c356, 0)),
           ports_mappings: S.optional(S.String),
           health_check_enabled: S.optional(S.Boolean),
           health_check_path: S.optional(S.String),
@@ -19307,7 +19548,7 @@ function __c296(j: number): any {
           is_raw_compose_deployment_enabled: S.optional(S.Boolean),
           is_log_drain_enabled: S.optional(S.Boolean),
           is_gpu_enabled: S.optional(S.Boolean),
-          gpu_driver: S.optional(S.NullOr(S.String)),
+          gpu_driver: S.optional(S.String),
           gpu_count: S.optional(S.NullOr(S.String)),
           gpu_device_ids: S.optional(S.NullOr(S.String)),
           gpu_options: S.optional(S.NullOr(S.String)),
@@ -19328,12 +19569,55 @@ function __c296(j: number): any {
           force_domain_override: S.optional(S.Boolean),
           autogenerate_domain: S.optional(S.Boolean),
           is_container_label_escape_enabled: S.optional(S.Boolean),
-          tags: S.optional(__S(2808, __c351, 0)),
+          tags: S.optional(__S(2848, __c356, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/applications/dockerimage", code: 200 })),
       ).annotate({ identifier: "CreateDockerimageApplicationRequest" });
   }
 }
-function __c297(j: number): any {
+function __c299(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+          id: S.optional(S.Number),
+          type: S.String,
+          is_preview_suffix_enabled: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          mount_path: S.optional(S.String),
+          content: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/databases/{uuid}/storages", code: 200 })),
+      ).annotate({ identifier: "UpdateStorageByDatabaseUuidRequest" });
+  }
+}
+function __c300(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+          id: S.optional(S.Number),
+          type: S.String,
+          is_preview_suffix_enabled: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          mount_path: S.optional(S.String),
+          content: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/services/{uuid}/storages", code: 200 })),
+      ).annotate({ identifier: "UpdateStorageByServiceUuidRequest" });
+  }
+}
+function __c301(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uuid: S.String.pipe(T.Label()),
+          name: S.String,
+        }).pipe(T.Http({ method: "PATCH", uri: "/tags/{uuid}", code: 200 })),
+      ).annotate({ identifier: "UpdateTagByUuidRequest" });
+  }
+}
+function __c302(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19349,7 +19633,7 @@ function __c297(j: number): any {
       ).annotate({ identifier: "UpdateTeamSharedEnvRequest" });
   }
 }
-function __c298(j: number): any {
+function __c303(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19360,34 +19644,58 @@ function __c298(j: number): any {
       ).annotate({ identifier: "UpdateTokenTeamRequest" });
   }
 }
-function __c299(j: number): any {
+function __c304(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           uuid: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "POST", uri: "/databases/{uuid}/imports/uploads", code: 200 })),
+          upload_id: S.String,
+          file: S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)]),
+          dzuuid: S.optional(S.String),
+          dzchunkindex: S.optional(S.Number),
+          dztotalchunkcount: S.optional(S.Number),
+          dzchunksize: S.optional(S.Number),
+          dzchunkbyteoffset: S.optional(S.Number),
+          dztotalfilesize: S.optional(S.Number),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/databases/{uuid}/imports/uploads",
+            code: 200,
+            contentType: "multipart",
+          }),
+        ),
       ).annotate({ identifier: "UploadDatabaseImportRequest" });
   }
 }
-function __c300(j: number): any {
+function __c305(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           uuid: S.String.pipe(T.Label()),
           database_uuid: S.String.pipe(T.Label()),
+          upload_id: S.String,
+          file: S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)]),
+          dzuuid: S.optional(S.String),
+          dzchunkindex: S.optional(S.Number),
+          dztotalchunkcount: S.optional(S.Number),
+          dzchunksize: S.optional(S.Number),
+          dzchunkbyteoffset: S.optional(S.Number),
+          dztotalfilesize: S.optional(S.Number),
         }).pipe(
           T.Http({
             method: "POST",
             uri: "/services/{uuid}/databases/{database_uuid}/imports/uploads",
             code: 200,
+            contentType: "multipart",
           }),
         ),
       ).annotate({ identifier: "UploadServiceDatabaseImportRequest" });
   }
 }
-function __c301(j: number): any {
+function __c306(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19397,7 +19705,7 @@ function __c301(j: number): any {
       ).annotate({ identifier: "ValidateCloudTokenByUuidRequest" });
   }
 }
-function __c302(j: number): any {
+function __c307(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19408,7 +19716,7 @@ function __c302(j: number): any {
       ).annotate({ identifier: "ValidateCloudTokenByUuidResponse" });
   }
 }
-function __c303(j: number): any {
+function __c308(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19418,7 +19726,7 @@ function __c303(j: number): any {
       ).annotate({ identifier: "ValidateS3StorageByUuidRequest" });
   }
 }
-function __c304(j: number): any {
+function __c309(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19429,15 +19737,7 @@ function __c304(j: number): any {
       ).annotate({ identifier: "ValidateServerByUuidRequest" });
   }
 }
-function __c305(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/version", code: 200 })),
-      ).annotate({ identifier: "VersionRequest" });
-  }
-}
-function __c306(j: number): any {
+function __c310(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19453,7 +19753,15 @@ function __c306(j: number): any {
       ).annotate({ identifier: "CreateEnvByApplicationUuidRequest" });
   }
 }
-function __c307(j: number): any {
+function __c311(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/version", code: 200 })),
+      ).annotate({ identifier: "VersionRequest" });
+  }
+}
+function __c312(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19468,7 +19776,7 @@ function __c307(j: number): any {
       ).annotate({ identifier: "CreateEnvByDatabaseUuidRequest" });
   }
 }
-function __c308(j: number): any {
+function __c313(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19483,7 +19791,7 @@ function __c308(j: number): any {
       ).annotate({ identifier: "CreateEnvByServiceUuidRequest" });
   }
 }
-function __c309(j: number): any {
+function __c314(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19494,7 +19802,7 @@ function __c309(j: number): any {
       ).annotate({ identifier: "CreateEnvironmentRequest" });
   }
 }
-function __c310(j: number): any {
+function __c315(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19517,7 +19825,7 @@ function __c310(j: number): any {
       ).annotate({ identifier: "CreateEnvironmentSharedEnvRequest" });
   }
 }
-function __c311(j: number): any {
+function __c316(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19558,7 +19866,7 @@ function __c311(j: number): any {
       ).annotate({ identifier: "CreateGithubAppResponse" });
   }
 }
-function __c312(j: number): any {
+function __c317(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19595,7 +19903,7 @@ function __c312(j: number): any {
       ).annotate({ identifier: "CreateGitlabAppResponse" });
   }
 }
-function __c313(j: number): any {
+function __c318(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
@@ -19612,9 +19920,9 @@ function __c313(j: number): any {
           enable_ipv4: S.optional(S.Boolean),
           enable_ipv6: S.optional(S.Boolean),
           enable_backups: S.optional(S.Boolean),
-          hetzner_ssh_key_ids: S.optional(__S(2504, __c313, 0)),
-          hetzner_firewall_ids: S.optional(__S(2504, __c313, 0)),
-          hetzner_network_ids: S.optional(__S(2504, __c313, 0)),
+          hetzner_ssh_key_ids: S.optional(__S(2544, __c318, 0)),
+          hetzner_firewall_ids: S.optional(__S(2544, __c318, 0)),
+          hetzner_network_ids: S.optional(__S(2544, __c318, 0)),
           cloud_init_script: S.optional(S.String),
           instant_validate: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/servers/hetzner", code: 200 })),
@@ -19629,7 +19937,7 @@ function __c313(j: number): any {
       ).annotate({ identifier: "CreateHetznerServerResponse" });
   }
 }
-function __c314(j: number): any {
+function __c319(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19637,7 +19945,7 @@ function __c314(j: number): any {
       ).annotate({ identifier: "CreateHostingerServerRequest" });
   }
 }
-function __c315(j: number): any {
+function __c320(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19657,12 +19965,12 @@ function __c315(j: number): any {
         S.Struct({
           message: S.optional(S.String),
           deployment_uuid: S.optional(S.NullOr(S.String)),
-          preview: S.optional(__S(2530, __c316, 2)),
+          preview: S.optional(__S(2570, __c321, 2)),
         }),
       ).annotate({ identifier: "ApplicationPreviewDeployment" });
   }
 }
-function __c316(j: number): any {
+function __c321(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19673,7 +19981,7 @@ function __c316(j: number): any {
         }),
       ).annotate({ identifier: "ApplicationPreviewDockerComposeDomainsItem" });
     case 1:
-      return S.Array(__S(2528, __c316, 0));
+      return S.Array(__S(2568, __c321, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -19683,7 +19991,7 @@ function __c316(j: number): any {
           git_type: S.optional(S.NullOr(S.String)),
           status: S.optional(S.String),
           domains: S.optional(S.NullOr(S.String)),
-          docker_compose_domains: S.optional(S.NullOr(__S(2529, __c316, 1))),
+          docker_compose_domains: S.optional(S.NullOr(__S(2569, __c321, 1))),
           domain_port_overrides: S.optional(S.NullOr(S.Unknown)),
           docker_registry_image_tag: S.optional(S.NullOr(S.String)),
           last_online_at: S.optional(S.NullOr(S.String)),
@@ -19693,7 +20001,7 @@ function __c316(j: number): any {
       ).annotate({ identifier: "ApplicationPreview" });
   }
 }
-function __c317(j: number): any {
+function __c322(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19711,7 +20019,7 @@ function __c317(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           domains: S.optional(S.String),
-          noindex_domains: S.optional(__S(2808, __c351, 0)),
+          noindex_domains: S.optional(__S(2848, __c356, 0)),
           git_commit_sha: S.optional(S.String),
           docker_registry_image_name: S.optional(S.String),
           docker_registry_image_tag: S.optional(S.String),
@@ -19764,7 +20072,7 @@ function __c317(j: number): any {
           docker_compose_location: S.optional(S.String),
           docker_compose_custom_start_command: S.optional(S.String),
           docker_compose_custom_build_command: S.optional(S.String),
-          docker_compose_domains: S.optional(__S(2545, __c318, 1)),
+          docker_compose_domains: S.optional(__S(2585, __c323, 1)),
           watch_paths: S.optional(S.String),
           use_build_server: S.optional(S.NullOr(S.Boolean)),
           use_build_secrets: S.optional(S.Boolean),
@@ -19792,7 +20100,7 @@ function __c317(j: number): any {
           is_raw_compose_deployment_enabled: S.optional(S.Boolean),
           is_log_drain_enabled: S.optional(S.Boolean),
           is_gpu_enabled: S.optional(S.Boolean),
-          gpu_driver: S.optional(S.NullOr(S.String)),
+          gpu_driver: S.optional(S.String),
           gpu_count: S.optional(S.NullOr(S.String)),
           gpu_device_ids: S.optional(S.NullOr(S.String)),
           gpu_options: S.optional(S.NullOr(S.String)),
@@ -19813,13 +20121,13 @@ function __c317(j: number): any {
           force_domain_override: S.optional(S.Boolean),
           autogenerate_domain: S.optional(S.Boolean),
           is_container_label_escape_enabled: S.optional(S.Boolean),
-          tags: S.optional(__S(2808, __c351, 0)),
+          tags: S.optional(__S(2848, __c356, 0)),
           is_preserve_repository_enabled: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/applications/private-deploy-key", code: 200 })),
       ).annotate({ identifier: "CreatePrivateDeployKeyApplicationRequest" });
   }
 }
-function __c318(j: number): any {
+function __c323(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19832,10 +20140,10 @@ function __c318(j: number): any {
         identifier: "CreatePrivateDeployKeyApplicationRequestDockerComposeDomainsItem",
       });
     case 1:
-      return S.Array(__S(2544, __c318, 0));
+      return S.Array(__S(2584, __c323, 0));
   }
 }
-function __c319(j: number): any {
+function __c324(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19853,7 +20161,7 @@ function __c319(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           domains: S.optional(S.String),
-          noindex_domains: S.optional(__S(2808, __c351, 0)),
+          noindex_domains: S.optional(__S(2848, __c356, 0)),
           git_commit_sha: S.optional(S.String),
           docker_registry_image_name: S.optional(S.String),
           docker_registry_image_tag: S.optional(S.String),
@@ -19906,7 +20214,7 @@ function __c319(j: number): any {
           docker_compose_location: S.optional(S.String),
           docker_compose_custom_start_command: S.optional(S.String),
           docker_compose_custom_build_command: S.optional(S.String),
-          docker_compose_domains: S.optional(__S(2545, __c318, 1)),
+          docker_compose_domains: S.optional(__S(2585, __c323, 1)),
           watch_paths: S.optional(S.String),
           use_build_server: S.optional(S.NullOr(S.Boolean)),
           use_build_secrets: S.optional(S.Boolean),
@@ -19934,7 +20242,7 @@ function __c319(j: number): any {
           is_raw_compose_deployment_enabled: S.optional(S.Boolean),
           is_log_drain_enabled: S.optional(S.Boolean),
           is_gpu_enabled: S.optional(S.Boolean),
-          gpu_driver: S.optional(S.NullOr(S.String)),
+          gpu_driver: S.optional(S.String),
           gpu_count: S.optional(S.NullOr(S.String)),
           gpu_device_ids: S.optional(S.NullOr(S.String)),
           gpu_options: S.optional(S.NullOr(S.String)),
@@ -19955,13 +20263,13 @@ function __c319(j: number): any {
           force_domain_override: S.optional(S.Boolean),
           autogenerate_domain: S.optional(S.Boolean),
           is_container_label_escape_enabled: S.optional(S.Boolean),
-          tags: S.optional(__S(2808, __c351, 0)),
+          tags: S.optional(__S(2848, __c356, 0)),
           is_preserve_repository_enabled: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/applications/private-gitea-app", code: 200 })),
       ).annotate({ identifier: "CreatePrivateGiteaAppApplicationRequest" });
   }
 }
-function __c320(j: number): any {
+function __c325(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19979,7 +20287,7 @@ function __c320(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           domains: S.optional(S.String),
-          noindex_domains: S.optional(__S(2808, __c351, 0)),
+          noindex_domains: S.optional(__S(2848, __c356, 0)),
           git_commit_sha: S.optional(S.String),
           docker_registry_image_name: S.optional(S.String),
           docker_registry_image_tag: S.optional(S.String),
@@ -20032,7 +20340,7 @@ function __c320(j: number): any {
           docker_compose_location: S.optional(S.String),
           docker_compose_custom_start_command: S.optional(S.String),
           docker_compose_custom_build_command: S.optional(S.String),
-          docker_compose_domains: S.optional(__S(2545, __c318, 1)),
+          docker_compose_domains: S.optional(__S(2585, __c323, 1)),
           watch_paths: S.optional(S.String),
           use_build_server: S.optional(S.NullOr(S.Boolean)),
           use_build_secrets: S.optional(S.Boolean),
@@ -20060,7 +20368,7 @@ function __c320(j: number): any {
           is_raw_compose_deployment_enabled: S.optional(S.Boolean),
           is_log_drain_enabled: S.optional(S.Boolean),
           is_gpu_enabled: S.optional(S.Boolean),
-          gpu_driver: S.optional(S.NullOr(S.String)),
+          gpu_driver: S.optional(S.String),
           gpu_count: S.optional(S.NullOr(S.String)),
           gpu_device_ids: S.optional(S.NullOr(S.String)),
           gpu_options: S.optional(S.NullOr(S.String)),
@@ -20081,13 +20389,13 @@ function __c320(j: number): any {
           force_domain_override: S.optional(S.Boolean),
           autogenerate_domain: S.optional(S.Boolean),
           is_container_label_escape_enabled: S.optional(S.Boolean),
-          tags: S.optional(__S(2808, __c351, 0)),
+          tags: S.optional(__S(2848, __c356, 0)),
           is_preserve_repository_enabled: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/applications/private-github-app", code: 200 })),
       ).annotate({ identifier: "CreatePrivateGithubAppApplicationRequest" });
   }
 }
-function __c321(j: number): any {
+function __c326(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20099,7 +20407,7 @@ function __c321(j: number): any {
       ).annotate({ identifier: "CreatePrivateKeyRequest" });
   }
 }
-function __c322(j: number): any {
+function __c327(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20110,7 +20418,7 @@ function __c322(j: number): any {
       ).annotate({ identifier: "CreateProjectRequest" });
   }
 }
-function __c323(j: number): any {
+function __c328(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20126,7 +20434,7 @@ function __c323(j: number): any {
       ).annotate({ identifier: "CreateProjectSharedEnvRequest" });
   }
 }
-function __c324(j: number): any {
+function __c329(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20145,7 +20453,7 @@ function __c324(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           domains: S.optional(S.String),
-          noindex_domains: S.optional(__S(2808, __c351, 0)),
+          noindex_domains: S.optional(__S(2848, __c356, 0)),
           git_commit_sha: S.optional(S.String),
           docker_registry_image_name: S.optional(S.String),
           docker_registry_image_tag: S.optional(S.String),
@@ -20198,7 +20506,7 @@ function __c324(j: number): any {
           docker_compose_location: S.optional(S.String),
           docker_compose_custom_start_command: S.optional(S.String),
           docker_compose_custom_build_command: S.optional(S.String),
-          docker_compose_domains: S.optional(__S(2545, __c318, 1)),
+          docker_compose_domains: S.optional(__S(2585, __c323, 1)),
           watch_paths: S.optional(S.String),
           use_build_server: S.optional(S.NullOr(S.Boolean)),
           use_build_secrets: S.optional(S.Boolean),
@@ -20226,7 +20534,7 @@ function __c324(j: number): any {
           is_raw_compose_deployment_enabled: S.optional(S.Boolean),
           is_log_drain_enabled: S.optional(S.Boolean),
           is_gpu_enabled: S.optional(S.Boolean),
-          gpu_driver: S.optional(S.NullOr(S.String)),
+          gpu_driver: S.optional(S.String),
           gpu_count: S.optional(S.NullOr(S.String)),
           gpu_device_ids: S.optional(S.NullOr(S.String)),
           gpu_options: S.optional(S.NullOr(S.String)),
@@ -20247,13 +20555,13 @@ function __c324(j: number): any {
           force_domain_override: S.optional(S.Boolean),
           autogenerate_domain: S.optional(S.Boolean),
           is_container_label_escape_enabled: S.optional(S.Boolean),
-          tags: S.optional(__S(2808, __c351, 0)),
+          tags: S.optional(__S(2848, __c356, 0)),
           is_preserve_repository_enabled: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/applications/public", code: 200 })),
       ).annotate({ identifier: "CreatePublicApplicationRequest" });
   }
 }
-function __c325(j: number): any {
+function __c330(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20274,7 +20582,7 @@ function __c325(j: number): any {
       ).annotate({ identifier: "CreateS3StorageRequest" });
   }
 }
-function __c326(j: number): any {
+function __c331(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20291,7 +20599,7 @@ function __c326(j: number): any {
       ).annotate({ identifier: "CreateScheduledTaskByApplicationUuidRequest" });
   }
 }
-function __c327(j: number): any {
+function __c332(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20314,7 +20622,7 @@ function __c327(j: number): any {
       ).annotate({ identifier: "ScheduledTask" });
   }
 }
-function __c328(j: number): any {
+function __c333(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20331,7 +20639,7 @@ function __c328(j: number): any {
       ).annotate({ identifier: "CreateScheduledTaskByServiceUuidRequest" });
   }
 }
-function __c329(j: number): any {
+function __c334(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20339,7 +20647,7 @@ function __c329(j: number): any {
           provider: S.String,
           name: S.String,
           token: S.String.pipe(T.SensitiveValue({})),
-          capabilities: S.optional(__S(2640, __c330, 0)),
+          capabilities: S.optional(__S(2680, __c335, 0)),
           automatic_dns: S.optional(S.Boolean),
           proxied_dns: S.optional(S.Boolean),
           metadata: S.optional(S.Unknown),
@@ -20347,13 +20655,13 @@ function __c329(j: number): any {
       ).annotate({ identifier: "CreateSecretManagerIntegrationTokenRequest" });
   }
 }
-function __c330(j: number): any {
+function __c335(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c331(j: number): any {
+function __c336(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20373,7 +20681,7 @@ function __c331(j: number): any {
       ).annotate({ identifier: "CreateServerRequest" });
   }
 }
-function __c332(j: number): any {
+function __c337(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20386,7 +20694,7 @@ function __c332(j: number): any {
       ).annotate({ identifier: "CreateServerDestinationRequest" });
   }
 }
-function __c333(j: number): any {
+function __c338(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20402,7 +20710,7 @@ function __c333(j: number): any {
       ).annotate({ identifier: "Destination" });
   }
 }
-function __c334(j: number): any {
+function __c339(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20418,7 +20726,7 @@ function __c334(j: number): any {
       ).annotate({ identifier: "CreateServerSharedEnvRequest" });
   }
 }
-function __c335(j: number): any {
+function __c340(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20434,16 +20742,16 @@ function __c335(j: number): any {
           instant_deploy: S.optional(S.Boolean),
           docker_compose_raw: S.optional(S.String),
           connect_to_docker_network: S.optional(S.Boolean),
-          urls: S.optional(__S(2689, __c336, 1)),
+          urls: S.optional(__S(2729, __c341, 1)),
           force_domain_override: S.optional(S.Boolean),
           is_container_label_escape_enabled: S.optional(S.Boolean),
           redact_all_env_values_in_logs: S.optional(S.Boolean),
-          tags: S.optional(__S(2808, __c351, 0)),
+          tags: S.optional(__S(2848, __c356, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/services", code: 200 })),
       ).annotate({ identifier: "CreateServiceRequest" });
   }
 }
-function __c336(j: number): any {
+function __c341(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20453,17 +20761,17 @@ function __c336(j: number): any {
         }),
       ).annotate({ identifier: "CreateServiceRequestUrlsItem" });
     case 1:
-      return S.Array(__S(2688, __c336, 0));
+      return S.Array(__S(2728, __c341, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           uuid: S.optional(S.String),
-          domains: S.optional(__S(2808, __c351, 0)),
+          domains: S.optional(__S(2848, __c356, 0)),
         }),
       ).annotate({ identifier: "CreateServiceResponse" });
   }
 }
-function __c337(j: number): any {
+function __c342(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20481,7 +20789,7 @@ function __c337(j: number): any {
       ).annotate({ identifier: "CreateServiceDatabaseImportRequest" });
   }
 }
-function __c338(j: number): any {
+function __c343(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20494,7 +20802,7 @@ function __c338(j: number): any {
       ).annotate({ identifier: "CreateServiceDnsRecordRequest" });
   }
 }
-function __c339(j: number): any {
+function __c344(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20510,7 +20818,7 @@ function __c339(j: number): any {
       ).annotate({ identifier: "CreateStorageByApplicationUuidRequest" });
   }
 }
-function __c340(j: number): any {
+function __c345(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -20518,7 +20826,7 @@ function __c340(j: number): any {
       });
   }
 }
-function __c341(j: number): any {
+function __c346(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20534,7 +20842,7 @@ function __c341(j: number): any {
       ).annotate({ identifier: "CreateStorageByDatabaseUuidRequest" });
   }
 }
-function __c342(j: number): any {
+function __c347(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20551,7 +20859,7 @@ function __c342(j: number): any {
       ).annotate({ identifier: "CreateStorageByServiceUuidRequest" });
   }
 }
-function __c343(j: number): any {
+function __c348(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20561,7 +20869,7 @@ function __c343(j: number): any {
       ).annotate({ identifier: "CreateTagRequest" });
   }
 }
-function __c344(j: number): any {
+function __c349(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20574,53 +20882,53 @@ function __c344(j: number): any {
       ).annotate({ identifier: "Tag" });
   }
 }
-function __c345(j: number): any {
+function __c350(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           uuid: S.String.pipe(T.Label()),
           tag_name: S.optional(S.String),
-          tag_names: S.optional(__S(2808, __c351, 0)),
+          tag_names: S.optional(__S(2848, __c356, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/applications/{uuid}/tags", code: 200 })),
       ).annotate({ identifier: "CreateTagByApplicationUuidRequest" });
   }
 }
-function __c346(j: number): any {
+function __c351(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2752, __c344, 0));
+      return S.Array(__S(2792, __c349, 0));
     case 1:
-      return S.suspend(() => __S(2768, __c346, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(2808, __c351, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateTagByApplicationUuidResponse",
       });
   }
 }
-function __c347(j: number): any {
+function __c352(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           uuid: S.String.pipe(T.Label()),
           tag_name: S.optional(S.String),
-          tag_names: S.optional(__S(2808, __c351, 0)),
+          tag_names: S.optional(__S(2848, __c356, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/databases/{uuid}/tags", code: 200 })),
       ).annotate({ identifier: "CreateTagByDatabaseUuidRequest" });
   }
 }
-function __c348(j: number): any {
+function __c353(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           uuid: S.String.pipe(T.Label()),
           tag_name: S.optional(S.String),
-          tag_names: S.optional(__S(2808, __c351, 0)),
+          tag_names: S.optional(__S(2848, __c356, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/services/{uuid}/tags", code: 200 })),
       ).annotate({ identifier: "CreateTagByServiceUuidRequest" });
   }
 }
-function __c349(j: number): any {
+function __c354(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20635,7 +20943,7 @@ function __c349(j: number): any {
       ).annotate({ identifier: "CreateTeamSharedEnvRequest" });
   }
 }
-function __c350(j: number): any {
+function __c355(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20643,26 +20951,26 @@ function __c350(j: number): any {
       ).annotate({ identifier: "CreateVultrServerRequest" });
   }
 }
-function __c351(j: number): any {
+function __c356(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c352(j: number): any {
+function __c357(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(2808, __c351, 0));
+      return S.Record(S.String, __S(2848, __c356, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.String),
-          errors: S.optional(__S(2816, __c352, 0)),
+          errors: S.optional(__S(2856, __c357, 0)),
         }),
       ).annotate({ identifier: "Error422Body" });
   }
 }
-function __c353(j: number): any {
+function __c358(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20677,7 +20985,7 @@ function __c353(j: number): any {
       ).annotate({ identifier: "DeleteApplicationRequest" });
   }
 }
-function __c354(j: number): any {
+function __c359(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20694,7 +21002,7 @@ function __c354(j: number): any {
       ).annotate({ identifier: "DeleteApplicationStorageBackupScheduleRequest" });
   }
 }
-function __c355(j: number): any {
+function __c360(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20712,7 +21020,7 @@ function __c355(j: number): any {
       ).annotate({ identifier: "DeleteBackupConfigurationByUuidRequest" });
   }
 }
-function __c356(j: number): any {
+function __c361(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20731,7 +21039,7 @@ function __c356(j: number): any {
       ).annotate({ identifier: "DeleteBackupExecutionByUuidRequest" });
   }
 }
-function __c357(j: number): any {
+function __c362(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20741,7 +21049,7 @@ function __c357(j: number): any {
       ).annotate({ identifier: "DeleteCloudInitScriptRequest" });
   }
 }
-function __c358(j: number): any {
+function __c363(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20751,7 +21059,7 @@ function __c358(j: number): any {
       ).annotate({ identifier: "DeleteCloudTokenRequest" });
   }
 }
-function __c359(j: number): any {
+function __c364(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20766,7 +21074,7 @@ function __c359(j: number): any {
       ).annotate({ identifier: "DeleteDatabaseRequest" });
   }
 }
-function __c360(j: number): any {
+function __c365(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20783,7 +21091,7 @@ function __c360(j: number): any {
       ).annotate({ identifier: "DeleteDatabaseStorageBackupScheduleRequest" });
   }
 }
-function __c361(j: number): any {
+function __c366(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20793,7 +21101,7 @@ function __c361(j: number): any {
       ).annotate({ identifier: "DeleteDestinationRequest" });
   }
 }
-function __c362(j: number): any {
+function __c367(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20806,7 +21114,7 @@ function __c362(j: number): any {
       ).annotate({ identifier: "DeleteEnvByApplicationUuidRequest" });
   }
 }
-function __c363(j: number): any {
+function __c368(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20817,7 +21125,7 @@ function __c363(j: number): any {
       ).annotate({ identifier: "AddApplicationDestinationRequest" });
   }
 }
-function __c364(j: number): any {
+function __c369(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -20825,7 +21133,7 @@ function __c364(j: number): any {
       });
   }
 }
-function __c365(j: number): any {
+function __c370(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20836,7 +21144,7 @@ function __c365(j: number): any {
       ).annotate({ identifier: "DeleteEnvByDatabaseUuidRequest" });
   }
 }
-function __c366(j: number): any {
+function __c371(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20847,7 +21155,7 @@ function __c366(j: number): any {
       ).annotate({ identifier: "DeleteEnvByServiceUuidRequest" });
   }
 }
-function __c367(j: number): any {
+function __c372(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20864,7 +21172,7 @@ function __c367(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentRequest" });
   }
 }
-function __c368(j: number): any {
+function __c373(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20882,7 +21190,7 @@ function __c368(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentSharedEnvRequest" });
   }
 }
-function __c369(j: number): any {
+function __c374(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20892,7 +21200,7 @@ function __c369(j: number): any {
       ).annotate({ identifier: "DeleteGithubAppRequest" });
   }
 }
-function __c370(j: number): any {
+function __c375(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20902,7 +21210,7 @@ function __c370(j: number): any {
       ).annotate({ identifier: "DeleteGitlabAppRequest" });
   }
 }
-function __c371(j: number): any {
+function __c376(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20914,7 +21222,7 @@ function __c371(j: number): any {
       ).annotate({ identifier: "DeleteIntegrationTokenByUuidRequest" });
   }
 }
-function __c372(j: number): any {
+function __c377(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20931,7 +21239,7 @@ function __c372(j: number): any {
       ).annotate({ identifier: "DeletePreviewDeploymentByPullRequestIdRequest" });
   }
 }
-function __c373(j: number): any {
+function __c378(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20941,7 +21249,7 @@ function __c373(j: number): any {
       ).annotate({ identifier: "DeletePrivateKeyByUuidRequest" });
   }
 }
-function __c374(j: number): any {
+function __c379(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20951,7 +21259,7 @@ function __c374(j: number): any {
       ).annotate({ identifier: "DeleteProjectRequest" });
   }
 }
-function __c375(j: number): any {
+function __c380(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20969,7 +21277,7 @@ function __c375(j: number): any {
       ).annotate({ identifier: "AddSecretManagerReferenceRequest" });
   }
 }
-function __c376(j: number): any {
+function __c381(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20980,7 +21288,7 @@ function __c376(j: number): any {
       ).annotate({ identifier: "DeleteProjectSharedEnvRequest" });
   }
 }
-function __c377(j: number): any {
+function __c382(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20990,7 +21298,7 @@ function __c377(j: number): any {
       ).annotate({ identifier: "DeleteS3StorageRequest" });
   }
 }
-function __c378(j: number): any {
+function __c383(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21007,7 +21315,7 @@ function __c378(j: number): any {
       ).annotate({ identifier: "DeleteScheduledTaskByApplicationUuidRequest" });
   }
 }
-function __c379(j: number): any {
+function __c384(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21024,7 +21332,7 @@ function __c379(j: number): any {
       ).annotate({ identifier: "DeleteScheduledTaskByServiceUuidRequest" });
   }
 }
-function __c380(j: number): any {
+function __c385(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21038,7 +21346,7 @@ function __c380(j: number): any {
       ).annotate({ identifier: "DeleteServerRequest" });
   }
 }
-function __c381(j: number): any {
+function __c386(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21049,7 +21357,7 @@ function __c381(j: number): any {
       ).annotate({ identifier: "DeleteServerSharedEnvRequest" });
   }
 }
-function __c382(j: number): any {
+function __c387(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21064,7 +21372,7 @@ function __c382(j: number): any {
       ).annotate({ identifier: "DeleteServiceRequest" });
   }
 }
-function __c383(j: number): any {
+function __c388(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21081,7 +21389,7 @@ function __c383(j: number): any {
       ).annotate({ identifier: "DeleteServiceStorageBackupScheduleRequest" });
   }
 }
-function __c384(j: number): any {
+function __c389(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21098,7 +21406,7 @@ function __c384(j: number): any {
       ).annotate({ identifier: "DeleteStorageByApplicationUuidRequest" });
   }
 }
-function __c385(j: number): any {
+function __c390(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

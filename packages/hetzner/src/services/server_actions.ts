@@ -640,7 +640,7 @@ export interface EnableServerRescueResponseAction {
 }
 export interface EnableServerRescueResponse {
   /** Password that will be set for this Server once the Action succeeds. */
-  root_password?: string | Redacted.Redacted<string> | undefined;
+  root_password?: Redacted.Redacted<string> | undefined;
   action?: EnableServerRescueResponseAction | undefined;
 }
 export interface GetServersActionRequest {
@@ -977,7 +977,7 @@ export interface RebuildServerResponseAction {
 }
 export interface RebuildServerResponse {
   /** New root password when not using SSH keys. */
-  root_password?: string | Redacted.Redacted<string> | null | undefined;
+  root_password?: Redacted.Redacted<string> | null | undefined;
   action?: RebuildServerResponseAction | undefined;
 }
 export interface RemoveServerFromPlacementGroupRequest {
@@ -1050,7 +1050,7 @@ export interface RequestServerConsoleResponse {
   /** URL of websocket proxy to use; this includes a token which is valid for a limited time only. */
   wss_url: string;
   /** VNC password to use for this connection (this password only works in combination with a wss_url with valid token). */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   action: RequestServerConsoleResponseAction;
 }
 export interface ResetServerRequest {
@@ -1120,7 +1120,7 @@ export interface ResetServerPasswordResponseAction {
 }
 export interface ResetServerPasswordResponse {
   /** Password that will be set for this Server once the Action succeeds. */
-  root_password?: string | Redacted.Redacted<string> | undefined;
+  root_password?: Redacted.Redacted<string> | undefined;
   action?: ResetServerPasswordResponseAction | undefined;
 }
 export interface ShutdownServerRequest {

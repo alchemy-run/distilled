@@ -39,28 +39,31 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: PlaidError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AssetReportAuditCopyCreateRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  asset_report_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  asset_report_token: Redacted.Redacted<string>;
   /** The `auditor_id` of the third party with whom you would like to share the Asset Report. */
   auditor_id?: string | undefined;
 }
 /** AssetReportAuditCopyCreateResponse defines the response schema for `/asset_report/audit_copy/create` */
 export interface AssetReportAuditCopyCreateResponse {
   /** A token that can be shared with a third party auditor to allow them to obtain access to the Asset Report. This token should be stored securely. */
-  audit_copy_token: string | Redacted.Redacted<string>;
+  audit_copy_token: Redacted.Redacted<string>;
   request_id: string;
   [key: string]: unknown;
 }
 export interface AssetReportAuditCopyGetRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The `audit_copy_token` granting access to the Audit Copy you would like to get. */
-  audit_copy_token: string | Redacted.Redacted<string>;
+  audit_copy_token: Redacted.Redacted<string>;
 }
 /** The monthly average amount calculated by dividing the total by the number of calendar months in the time period. */
 export interface MonthlyAverage {
@@ -911,7 +914,7 @@ export type PlaidErrorType =
   | "TRANSFER_REFUND_ERROR"
   | "CRA_REPORT_ERROR"
   | "CRA_PARTNER_INSIGHTS_ERROR";
-/** In this product, a request can pertain to more than one Item. If an error is returned for such a request, `causes` will return an array of errors containing a breakdown of these errors on the individual Item level, if any can be identified. `causes` will be provided for the `error_type` `ASSET_REPORT_ERROR` or `CHECK_REPORT_ERROR`, and for the `USER_ERROR` codes `USER_ITEM_ASSOCIATION_FAILED` and `USER_ITEM_REMOVAL_FAILED`. `causes` will also not be populated inside an error nested within a `warning` object. */
+/** In this product, a request can pertain to more than one Item. If an error is returned for such a request, `causes` will return an array of errors containing a breakdown of these errors on the individual Item level, if any can be identified. `causes` will be provided for the `error_type` `ASSET_REPORT_ERROR`, `CHECK_REPORT_ERROR`, or `CRA_REPORT_ERROR`, and for the `USER_ERROR` codes `USER_ITEM_ASSOCIATION_FAILED` and `USER_ITEM_REMOVAL_FAILED`. `causes` will also not be populated inside an error nested within a `warning` object. */
 export type CauseCausesList = Array<unknown>;
 /** A list of the account subtypes that were requested via the `account_filters` parameter in `/link/token/create`. Currently only populated for `NO_ACCOUNTS` errors from Items with `investments_auth` as an enabled product. */
 export type CauseRequiredAccountSubtypesList = Array<string>;
@@ -930,7 +933,7 @@ export interface Cause {
   display_message: string | null;
   /** A unique ID identifying the request, to be used for troubleshooting purposes. This field will be omitted in errors provided by webhooks. */
   request_id?: string | undefined;
-  /** In this product, a request can pertain to more than one Item. If an error is returned for such a request, `causes` will return an array of errors containing a breakdown of these errors on the individual Item level, if any can be identified. `causes` will be provided for the `error_type` `ASSET_REPORT_ERROR` or `CHECK_REPORT_ERROR`, and for the `USER_ERROR` codes `USER_ITEM_ASSOCIATION_FAILED` and `USER_ITEM_REMOVAL_FAILED`. `causes` will also not be populated inside an error nested within a `warning` object. */
+  /** In this product, a request can pertain to more than one Item. If an error is returned for such a request, `causes` will return an array of errors containing a breakdown of these errors on the individual Item level, if any can be identified. `causes` will be provided for the `error_type` `ASSET_REPORT_ERROR`, `CHECK_REPORT_ERROR`, or `CRA_REPORT_ERROR`, and for the `USER_ERROR` codes `USER_ITEM_ASSOCIATION_FAILED` and `USER_ITEM_REMOVAL_FAILED`. `causes` will also not be populated inside an error nested within a `warning` object. */
   causes?: CauseCausesList | undefined;
   /** The HTTP status code associated with the error. This will only be returned in the response body when the error information is provided via a webhook. */
   status?: number | null | undefined;
@@ -971,17 +974,17 @@ export interface AssetReportPDFGetRequestOptions {
 }
 export interface AssetReportAuditCopyPdfGetRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The `audit_copy_token` granting access to the Audit Copy you would like to get as a PDF. */
-  audit_copy_token: string | Redacted.Redacted<string>;
+  audit_copy_token: Redacted.Redacted<string>;
   options?: AssetReportPDFGetRequestOptions | undefined;
 }
 export interface AssetReportAuditCopyPdfGetResponse {}
 export interface AssetReportAuditCopyRemoveRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The `audit_copy_token` granting access to the Audit Copy you would like to revoke. */
-  audit_copy_token: string | Redacted.Redacted<string>;
+  audit_copy_token: Redacted.Redacted<string>;
 }
 /** AssetReportAuditCopyRemoveResponse defines the response schema for `/asset_report/audit_copy/remove` */
 export interface AssetReportAuditCopyRemoveResponse {
@@ -994,14 +997,14 @@ export interface AssetReportAuditCopyRemoveResponse {
 export type AssetReportFilterRequestAccountIdsToExcludeList = Array<string>;
 export interface AssetReportFilterRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  asset_report_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  asset_report_token: Redacted.Redacted<string>;
   /** The accounts to exclude from the Asset Report, identified by `account_id`. */
   account_ids_to_exclude: AssetReportFilterRequestAccountIdsToExcludeList;
 }
 /** AssetReportFilterResponse defines the response schema for `/asset_report/filter` */
 export interface AssetReportFilterResponse {
-  asset_report_token: string | Redacted.Redacted<string>;
+  asset_report_token: Redacted.Redacted<string>;
   asset_report_id: string;
   request_id: string;
   [key: string]: unknown;
@@ -1025,7 +1028,7 @@ export type ReasonCode =
   | "RUTA";
 export interface CancelTransferRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   transfer_id: string;
   /** The Plaid client ID of the transfer originator. Should only be present if `client_id` is a third-party sender (TPS). */
   originator_client_id?: string | null | undefined;
@@ -1038,7 +1041,7 @@ export interface TransferCancelResponse {
 }
 export interface CancelTransferAuthorizationRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   authorization_id: string;
 }
 /** Defines the response schema for `/transfer/authorization/cancel` */
@@ -1048,7 +1051,7 @@ export interface TransferAuthorizationCancelResponse {
 }
 export interface CancelTransferRecurringRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   recurring_transfer_id: string;
 }
 /** Defines the response schema for `/transfer/recurring/cancel` */
@@ -1058,7 +1061,7 @@ export interface TransferRecurringCancelResponse {
 }
 export interface CancelTransferRefundRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   refund_id: string;
 }
 /** Defines the response schema for `/transfer/refund/cancel` */
@@ -1067,7 +1070,7 @@ export interface TransferRefundCancelResponse {
   [key: string]: unknown;
 }
 /** An array of access tokens corresponding to the Items that will be included in the report. The `assets` product must have been initialized for the Items during Link; the Assets product cannot be added after initialization. */
-export type CreateAssetReportRequestAccessTokensList = Array<string | Redacted.Redacted<string>>;
+export type CreateAssetReportRequestAccessTokensList = Array<Redacted.Redacted<string>>;
 /** Additional information that can be included in the asset report. Possible values: `"investments"` */
 export type AssetReportCreateRequestOptionsProductsList = Array<string>;
 /** Add-ons that should be included in the Asset Report. `investments`: The Investments add-on `fast_assets`: The Fast Assets add-on */
@@ -1092,7 +1095,7 @@ export interface AssetReportCreateRequestOptions {
 }
 export interface CreateAssetReportRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** An array of access tokens corresponding to the Items that will be included in the report. The `assets` product must have been initialized for the Items during Link; the Assets product cannot be added after initialization. */
   access_tokens?: CreateAssetReportRequestAccessTokensList | undefined;
   /** The maximum integer number of days of history to include in the Asset Report. If using Fannie Mae Day 1 Certainty, `days_requested` must be at least 61 for new originations or at least 31 for refinancings. An Asset Report requested with "Additional History" (that is, with more than 61 days of transaction history) will incur an Additional History fee. */
@@ -1101,7 +1104,7 @@ export interface CreateAssetReportRequest {
 }
 /** AssetReportCreateResponse defines the response schema for `/asset_report/create` */
 export interface AssetReportCreateResponse {
-  asset_report_token: string | Redacted.Redacted<string>;
+  asset_report_token: Redacted.Redacted<string>;
   asset_report_id: string;
   request_id: string;
   [key: string]: unknown;
@@ -1150,7 +1153,7 @@ export interface CreateBusinessVerificationRequest {
   business: BusinessVerificationCreateRequestBusiness;
   options?: BusinessVerificationCreateRequestOptions | null | undefined;
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 /** Status of the overall business verification */
 export type BusinessVerificationStatusOverall = "active" | "success" | "failed";
@@ -1800,9 +1803,9 @@ export type ConsumerReportPermissiblePurpose =
   | "SECONDARY_INVESTOR";
 export interface CreateCraCheckReportRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   user_id?: string | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
   /** The destination URL to which webhooks will be sent */
   webhook: string;
   /** The number of days of data to request for the report. Maximum is 731; minimum is 180. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. */
@@ -2062,7 +2065,7 @@ export type CreateCraReportRequestProductsList = Array<CraReportProduct>;
 export type CraReportDecisionStage = "PREQUALIFICATION" | "DECISIONING" | "SERVICING";
 export interface CreateCraReportRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   user_id: string;
   /** The Plaid Check products, versions, and options to generate for the report. */
   products: CreateCraReportRequestProductsList;
@@ -2129,7 +2132,7 @@ export type CraSubscriptionProductConfig =
 export type CreateCraServicingSubscriptionRequestProductsList = Array<CraSubscriptionProductConfig>;
 export interface CreateCraServicingSubscriptionRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   user_id: string;
   scope: CraReportScope | (string & {});
   cadence?: CraSubscriptionCadence | (string & {}) | null | undefined;
@@ -2145,10 +2148,10 @@ export interface CraServicingSubscriptionCreateResponse {
   [key: string]: unknown;
 }
 /** List of report token strings, with at most one token of each report type. Currently only Asset Report token is supported. */
-export type CreateCreditRelayRequestReportTokensList = Array<string | Redacted.Redacted<string>>;
+export type CreateCreditRelayRequestReportTokensList = Array<Redacted.Redacted<string>>;
 export interface CreateCreditRelayRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** List of report token strings, with at most one token of each report type. Currently only Asset Report token is supported. */
   report_tokens: CreateCreditRelayRequestReportTokensList;
   /** The `secondary_client_id` is the client id of the third party with whom you would like to share the relay token. */
@@ -2159,7 +2162,7 @@ export interface CreateCreditRelayRequest {
 /** CreditRelayCreateResponse defines the response schema for `/credit/relay/create` */
 export interface CreditRelayCreateResponse {
   /** A token that can be shared with a third party to allow them to access the Asset Report. This token should be stored securely. */
-  relay_token: string | Redacted.Redacted<string>;
+  relay_token: Redacted.Redacted<string>;
   request_id: string;
   [key: string]: unknown;
 }
@@ -2252,7 +2255,7 @@ export interface CreateIdentityVerificationRequest {
   gave_consent: boolean;
   user?: IdentityVerificationCreateRequestUser | null | undefined;
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   is_idempotent?: boolean | null | undefined;
 }
 /** The resource ID and version number of the template configuring the behavior of a given Identity Verification. */
@@ -2961,7 +2964,7 @@ export interface IdentityVerificationCreateResponse {
 export interface CreateIdentityVerificationAutofillRequest {
   identity_verification_id: string;
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 /** A status enum indicating whether autofill succeeded or failed. */
 export type IdentityVerificationAutofillStatus = "success" | "failed";
@@ -3049,7 +3052,7 @@ export type CreateLinkTokenRequestOptionalProductsList = Array<Products | (strin
 /** List of additional Plaid product(s) you wish to collect consent for to support your use case. These products will not be billed until you start using them by calling the relevant endpoints. `balance` is *not* a valid value, the Balance product does not require explicit initialization and will automatically have consent collected. Institutions that do not support these products will still be shown in Link. There should be no overlap between this array and the `products`, `required_if_supported_products`, or `optional_products` arrays. If you include `signal` in `additional_consented_products`, you will need to call [`/signal/prepare`](https://plaid.com/docs/api/products/signal/#signalprepare) before calling `/signal/evaluate` for the first time on an Item in order to get the most accurate results. For more details, see [`/signal/prepare`](https://plaid.com/docs/api/products/signal/#signalprepare). */
 export type CreateLinkTokenRequestAdditionalConsentedProductsList = Array<Products | (string & {})>;
 /** A list of access tokens associated with the items to update in Link update mode for the Assets product. Using this instead of the `access_token` field allows the updating of multiple items at once. This feature is in closed beta, please contact your account manager for more info. */
-export type CreateLinkTokenRequestAccessTokensList = Array<string | Redacted.Redacted<string>>;
+export type CreateLinkTokenRequestAccessTokensList = Array<Redacted.Redacted<string>>;
 /** Enum representing the desired appearance mode for Link, used to force light or dark modes or set Link to change depending on user system settings. Currently in closed beta. */
 export type LinkTokenCreateRequestAppearanceMode = "LIGHT" | "DARK" | "SYSTEM";
 /** A map containing data used to highlight institutions in Link. */
@@ -3209,9 +3212,9 @@ export interface LinkTokenAccountFilters {
   other?: OtherFilter | undefined;
   [key: string]: unknown;
 }
-/** Configuration parameters for EU flows */
+/** Deprecated. Configured Modular Link, which is no longer supported. */
 export interface LinkTokenEUConfig {
-  /** If `true`, open Link without an initial UI. Defaults to `false`. */
+  /** Deprecated. Opened Link in Modular Link mode, without an initial UI. Modular Link is no longer supported. */
   headless?: boolean | undefined;
 }
 /** Specifies options for initializing Link for use with the Pay By Bank flow. This is an optional field to configure the user experience, and currently requires the amount field to be set. */
@@ -3247,7 +3250,7 @@ export interface LinkTokenCreateRequestEmployment {
 }
 /** An array of access tokens corresponding to Items that a user has previously connected with. Data from these institutions will be cross-referenced with document data received during the Document Income flow to help verify that the uploaded documents are accurate. If the `transactions` product was not initialized for these Items during Link, it will be initialized after this Link session. This field should only be used with the `payroll` income source type. */
 export type LinkTokenCreateRequestIncomeVerificationAccessTokensList = Array<
-  string | Redacted.Redacted<string>
+  Redacted.Redacted<string>
 >;
 /** The types of source income data that users should be able to share */
 export type IncomeVerificationSourceType = "bank" | "payroll";
@@ -3419,7 +3422,7 @@ export interface LinkTokenCreateRequestCraReportParameter {
   decision_stage: CraReportDecisionStage | (string & {});
   /** Client-generated identifier, which can be used by lenders to track loan applications. */
   client_report_id?: string | null | undefined;
-  /** The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. */
+  /** The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Required when `consumer_report_permissible_purpose` is set, unless the only Plaid Check product is `cra_network_insights` or the Link token is for update mode. */
   days_requested?: number | null | undefined;
   /** The minimum number of days of data required for the report to be successfully generated. */
   days_required?: number | null | undefined;
@@ -3467,7 +3470,7 @@ export interface LinkTokenCreateRequestTransfer {
   /** The `id` returned by the `/transfer/authorization/create` endpoint. Used to indicate Link session to complete required user action in order to make a decision for the authorization. If set, `access_token` can be omitted. */
   authorization_id?: string | undefined;
   /** The `payment_profile_token` returned by the `/payment_profile/create` endpoint. */
-  payment_profile_token?: string | Redacted.Redacted<string> | undefined;
+  payment_profile_token?: Redacted.Redacted<string> | undefined;
 }
 /** An array of `item_id`s associated with the user to be updated in update mode. If empty or `null`, this field will default to initializing update mode for the most recent unhealthy Item associated with the user. A `user_token` or `user_id` must also be provided, and `update.user` must be `true`. Only one `item_id` may currently be specified. */
 export type LinkTokenCreateRequestUpdateItemIdsList = Array<string>;
@@ -3552,7 +3555,7 @@ export interface LinkTokenCreateIdentity {
 }
 export interface CreateLinkTokenRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The name of your application, as it should be displayed in Link. Maximum length of 30 characters. If a value longer than 30 characters is provided, Link will display "This Application" instead. */
   client_name: string;
   /** The language that Link should be displayed in. When initializing with Identity Verification, this field is not used; for more details, see [Identity Verification supported languages](https://plaid.com/docs/identity-verification/#supported-languages). Supported languages are: - Danish (`'da'`) - Dutch (`'nl'`) - English (`'en'`) - Estonian (`'et'`) - French (`'fr'`) - German (`'de'`) - Haitian Creole (`'ht'`) - Hindi (`'hi'`) - Italian (`'it'`) - Latvian (`'lv'`) - Lithuanian (`'lt'`) - Norwegian Bokmål (`'nb'`) - Polish (`'pl'`) - Portuguese (`'pt'`) - Romanian (`'ro'`) - Spanish (`'es'`) - Swedish (`'sv'`) - Vietnamese (`'vi'`) When using a Link customization, the language configured here must match the setting in the customization, or the customization will not be applied. */
@@ -3579,7 +3582,7 @@ export interface CreateLinkTokenRequest {
   /** The destination URL to which any webhooks should be sent. Note that webhooks for Payment Initiation (e-wallet transactions only), Transfer, Bank Transfer (including Auth micro-deposit notification webhooks), Monitor, and Identity Verification are configured via the Dashboard instead. In update mode, this field will not have an effect; to update the webhook receiver endpoint for an existing Item, use `/item/webhook/update` instead. */
   webhook?: string | undefined;
   /** The `access_token` associated with the Item to update or reference, used when updating, modifying, or accessing an existing `access_token`. Used when launching Link in update mode, when completing the Same-Day Micro-deposit (manual) flow, or (optionally) when initializing Link for a returning user as part of the Transfer UI flow. */
-  access_token?: string | Redacted.Redacted<string> | null | undefined;
+  access_token?: Redacted.Redacted<string> | null | undefined;
   /** A list of access tokens associated with the items to update in Link update mode for the Assets product. Using this instead of the `access_token` field allows the updating of multiple items at once. This feature is in closed beta, please contact your account manager for more info. */
   access_tokens?: CreateLinkTokenRequestAccessTokensList | undefined;
   /** The name of the Link customization from the Plaid Dashboard to be applied to Link. If not specified, the `default` customization will be used. When using a Link customization, the language in the customization must match the language selected via the `language` parameter, and the countries in the customization should match the country codes selected via `country_codes`. */
@@ -3612,7 +3615,7 @@ export interface CreateLinkTokenRequest {
   identity_verification?: LinkTokenCreateRequestIdentityVerification | undefined;
   statements?: LinkTokenCreateRequestStatements | undefined;
   /** A third party user token associated with the current user. */
-  third_party_user_token?: string | Redacted.Redacted<string> | undefined;
+  third_party_user_token?: Redacted.Redacted<string> | undefined;
   investments?: LinkTokenInvestments | undefined;
   investments_auth?: LinkTokenInvestmentsAuth | undefined;
   hosted_link?: LinkTokenCreateHostedLink | undefined;
@@ -3626,12 +3629,12 @@ export interface CreateLinkTokenRequest {
   /** If `true`, enable linking multiple items in the same Link session. Defaults to `false`. */
   enable_multi_item_link?: boolean | undefined;
   /** A user token generated using `/user/create`. Any Item created during the Link session will be associated with the user. Integrations that began using Plaid Protect, Multi-Item Link, or Plaid Check Consumer Report before December 10, 2025 use this field instead of the `user_id`. */
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
 }
 /** LinkTokenCreateResponse defines the response schema for `/link/token/create` */
 export interface LinkTokenCreateResponse {
   /** A `link_token`, which can be supplied to Link in order to initialize it and receive a `public_token`, which can be exchanged for an `access_token`. */
-  link_token: string | Redacted.Redacted<string>;
+  link_token: Redacted.Redacted<string>;
   /** The expiration date and time for the `link_token`, in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format. By default, a `link_token` created to generate a `public_token` that will be exchanged for a new `access_token` expires after 4 hours, and a `link_token` created for an existing Item (such as when updating an existing `access_token` by launching Link in update mode) expires after 30 minutes. If using [Hosted Link](https://plaid.com/docs/link/hosted-link/), the `link_token` will expire at the same time as the Hosted Link URL, and you can customize the duration using the `hosted_link.url_lifetime_seconds` option in the request. If using Link Delivery (beta), the `link_token` will expire by default after 24 hours if sent via SMS and after 7 days if sent via email. If using Identity Verification, Link token expiration will not be enforced; an Identity Verification Link session can be created with an expired Link token. */
   expiration: string;
   request_id: string;
@@ -3680,7 +3683,7 @@ export interface PartnerEndCustomerAssetsUnderManagement {
 export type CreatePartnerCustomerRequestRedirectUrisList = Array<string>;
 export interface CreatePartnerCustomerRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The company name of the end customer being created. This will be used to display the end customer in the Plaid Dashboard. It will not be shown to end users. */
   company_name: string;
   /** Denotes whether or not the partner has completed attestation of diligence for the end customer to be created. */
@@ -3841,7 +3844,7 @@ export interface PaymentInitiationConsentPayerDetails {
 }
 export interface CreatePaymentInitiationConsentRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The ID of the recipient the payment consent is for. The created consent can be used to transfer funds to this recipient only. */
   recipient_id: string;
   /** The `user_id` of the end user the payment consent is for, as returned by [`/user/create`](https://plaid.com/docs/api/users/#usercreate). The user must have a `name` and either an email address or a phone number. Payments created from this consent inherit this `user_id`. Required for new integrations. */
@@ -3902,7 +3905,7 @@ export interface ExternalPaymentOptions {
 }
 export interface CreatePaymentInitiationPaymentRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The ID of the recipient the payment is for. */
   recipient_id: string;
   /** The `user_id` of the end user the payment is initiated for, as returned by [`/user/create`](https://plaid.com/docs/api/users/#usercreate). The user must have a `name` and either an email address or a phone number. Required for new integrations. */
@@ -3927,7 +3930,7 @@ export interface PaymentInitiationPaymentCreateResponse {
 export type RecipientBACSNullable = PaymentInitiationOptionalRestrictionBacs;
 export interface CreatePaymentInitiationRecipientRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The name of the recipient. We recommend using strings of length 18 or less and avoid special characters to ensure compatibility with all institutions. */
   name: string;
   /** The International Bank Account Number (IBAN) for the recipient. If Bacs data is not provided, an IBAN is required. */
@@ -3944,29 +3947,29 @@ export interface PaymentInitiationRecipientCreateResponse {
 }
 export interface CreateProcessorApexProcessorTokenRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
   /** The `account_id` value obtained from the `onSuccess` callback in Link */
   account_id: string;
 }
 /** ProcessorTokenCreateResponse defines the response schema for `/processor/token/create` and `/processor/apex/processor_token/create` */
 export interface ProcessorTokenCreateResponse {
   /** The `processor_token` that can then be used by the Plaid partner to make API requests */
-  processor_token: string | Redacted.Redacted<string>;
+  processor_token: Redacted.Redacted<string>;
   request_id: string;
   [key: string]: unknown;
 }
 export interface CreateProcessorStripeBankAccountTokenRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
   /** The `account_id` value obtained from the `onSuccess` callback in Link */
   account_id: string;
 }
 /** ProcessorStripeBankAccountTokenCreateResponse defines the response schema for `/processor/stripe/bank_account_token/create` */
 export interface ProcessorStripeBankAccountTokenCreateResponse {
   /** A token that can be sent to Stripe for use in making API calls to Plaid */
-  stripe_bank_account_token: string | Redacted.Redacted<string>;
+  stripe_bank_account_token: Redacted.Redacted<string>;
   request_id: string;
   [key: string]: unknown;
 }
@@ -4065,8 +4068,8 @@ export type CreateProcessorTokenRequestProcessor =
   | "whop";
 export interface CreateProcessorTokenRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
   /** The `account_id` value obtained from the `onSuccess` callback in Link */
   account_id: string;
   /** The processor you are integrating with. */
@@ -4104,7 +4107,7 @@ export interface CashAdvanceInfo {
 }
 export interface CreateProtectCashAdvanceDecisionRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   user: ProtectUser;
   /** Your unique identifier for a cash-advance. Required when `is_taken` is `true`. This should be the same identifier provided when recording a repayment. */
   client_advance_id?: string | null | undefined;
@@ -4137,7 +4140,7 @@ export interface CashAdvanceRepayment {
 }
 export interface CreateProtectCashAdvanceRepaymentRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   user: ProtectUser;
   /** The client's unique identifier for the cash-advance. */
   client_advance_id: string;
@@ -4175,7 +4178,7 @@ export interface ProtectIncidentEvent {
   time?: string | null | undefined;
   amount?: ProtectIncidentAmount | null | undefined;
   /** An access token associated with the Item related to this incident. */
-  access_token?: string | Redacted.Redacted<string> | null | undefined;
+  access_token?: Redacted.Redacted<string> | null | undefined;
   /** An `item_id` associated with the Item related to this incident. To identify an Item when creating a report, provide `access_token`. */
   item_id?: string | null | undefined;
   [key: string]: unknown;
@@ -4224,7 +4227,7 @@ export interface ProtectBankAccount {
 }
 export interface CreateProtectReportRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The Plaid User ID associated with the report. This or `client_user_id` can be provided, not both. */
   user_id?: string | null | undefined;
   /** A unique ID representing the end user. Maximum of 128 characters. Typically this will be a user ID number from your application. Personally identifiable information, such as an email address or phone number, should not be used in the `client_user_id`. This or `user_id` can be provided, not both. If a Plaid User does not already exist for this `client_user_id` within your client account, one will be created. */
@@ -4249,11 +4252,11 @@ export interface ProtectReportCreateResponse {
 /** An optional set of options to be used when configuring the Item. If specified, must not be `null`. */
 export interface SandboxProcessorTokenCreateRequestOptions {
   override_username?: string | null | undefined;
-  override_password?: string | Redacted.Redacted<string> | null | undefined;
+  override_password?: Redacted.Redacted<string> | null | undefined;
 }
 export interface CreateSandboxProcessorTokenRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The ID of the institution the Item will be associated with */
   institution_id: string;
   options?: SandboxProcessorTokenCreateRequestOptions | undefined;
@@ -4261,7 +4264,7 @@ export interface CreateSandboxProcessorTokenRequest {
 /** SandboxProcessorTokenCreateResponse defines the response schema for `/sandbox/processor_token/create` */
 export interface SandboxProcessorTokenCreateResponse {
   /** A processor token that can be used to call the `/processor/` endpoints. */
-  processor_token: string | Redacted.Redacted<string>;
+  processor_token: Redacted.Redacted<string>;
   request_id: string;
   [key: string]: unknown;
 }
@@ -4305,20 +4308,20 @@ export interface SandboxPublicTokenCreateRequestOptions {
   /** Specify a webhook to associate with the new Item. */
   webhook?: string | undefined;
   override_username?: string | null | undefined;
-  override_password?: string | Redacted.Redacted<string> | null | undefined;
+  override_password?: Redacted.Redacted<string> | null | undefined;
   transactions?: SandboxPublicTokenCreateRequestOptionsTransactions | null | undefined;
   statements?: SandboxPublicTokenCreateRequestOptionsStatements | null | undefined;
   income_verification?: SandboxPublicTokenCreateRequestOptionsIncomeVerification | undefined;
 }
 export interface CreateSandboxPublicTokenRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The ID of the institution the Item will be associated with */
   institution_id: string;
   /** The products to initially pull for the Item. May be any products that the specified `institution_id` supports. This array may not be empty. */
   initial_products: CreateSandboxPublicTokenRequestInitialProductsList;
   options?: SandboxPublicTokenCreateRequestOptions | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
   user_id?: string | undefined;
 }
 /** SandboxPublicTokenCreateResponse defines the response schema for `/sandbox/public_token/create` */
@@ -4348,8 +4351,8 @@ export interface CustomSandboxTransaction {
 export type CreateSandboxTransactionRequestTransactionsList = Array<CustomSandboxTransaction>;
 export interface CreateSandboxTransactionRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
   /** List of transactions to be added */
   transactions: CreateSandboxTransactionRequestTransactionsList;
 }
@@ -4360,7 +4363,7 @@ export interface SandboxTransactionsCreateResponse {
 }
 export interface CreateSandboxTransferTestClockRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The virtual timestamp on the test clock. If not provided, the current timestamp will be used. This will be of the form `2006-01-02T15:04:05Z`. */
   virtual_time?: string | null | undefined;
 }
@@ -4384,7 +4387,7 @@ export interface SessionTokenCreateRequestUser {
 }
 export interface CreateSessionTokenRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The id of a template defined in Plaid Dashboard */
   template_id: string;
   user?: SessionTokenCreateRequestUser | undefined;
@@ -4398,7 +4401,7 @@ export interface CreateSessionTokenRequest {
 /** Response data for `/session/token/create` intended for use with the Link SDK. */
 export interface SessionTokenCreateResponseLink {
   /** A Link token, which can be supplied to Link in order to initialize it and receive a `public_token`. */
-  link_token: string | Redacted.Redacted<string>;
+  link_token: Redacted.Redacted<string>;
   /** The expiration date for the `link_token`, in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format. A `link_token` created to generate a `public_token` that will be exchanged for a new `access_token` expires after 4 hours. A `link_token` created for an existing Item (such as when updating an existing `access_token` by launching Link in update mode) expires after 30 minutes. */
   expiration: string;
   user_id?: string | undefined;
@@ -4443,9 +4446,9 @@ export interface TransferUserInRequestDeprecated {
 export type TransferMetadata = { [key: string]: string | undefined };
 export interface CreateTransferRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   idempotency_key?: string | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   account_id: string;
   /** Plaid's unique identifier for a transfer authorization. This parameter also serves the purpose of acting as an idempotency identifier. */
   authorization_id: string;
@@ -4668,7 +4671,7 @@ export interface TransferAuthorizationUserInRequest {
   email_address?: string | undefined;
   address?: TransferUserAddressInRequest | undefined;
 }
-/** Information about the device being used to initiate the authorization. These fields are not currently incorporated into the risk check. */
+/** Information about the device being used to initiate the authorization. Plaid sends these fields to its risk evaluation for the authorization, including guarantee decisions. */
 export interface TransferAuthorizationDevice {
   /** The IP address of the device being used to initiate the authorization. */
   ip_address?: string | undefined;
@@ -4676,9 +4679,9 @@ export interface TransferAuthorizationDevice {
   user_agent?: string | undefined;
   [key: string]: unknown;
 }
-/** A free-form map of client-supplied risk-relevant context for this authorization. Plaid may use these attributes to inform future versions of our risk models. The following limitations apply: Keys must match the regular expression `^[A-Za-z0-9_.-]{1,40}$` Values must be strings (no nested objects, arrays, numbers, or booleans allowed; stringify non-string values client-side) Maximum of 50 key/value pairs Maximum value length of 500 characters Do not include personally identifiable information or other sensitive data. */
+/** A free-form map of client-supplied risk-relevant context for this authorization. For guarantee requests, Plaid uses these attributes when evaluating the guarantee. Plaid may also use them to inform future versions of its risk models. The following limitations apply: Keys must match the regular expression `^[A-Za-z0-9_.-]{1,40}$` Values must be strings (no nested objects, arrays, numbers, or booleans allowed; stringify non-string values client-side) Maximum of 50 key/value pairs Maximum value length of 500 characters Do not include personally identifiable information or other sensitive data. */
 export type TransferAuthorizationCustomAttributes = { [key: string]: string | undefined };
-/** Typed attributes of the end user that Plaid models directly in transfer authorization decisioning. Use `custom_attributes` for any other risk-relevant context. */
+/** Typed attributes of the end user that Plaid uses when evaluating a guarantee request. Use `custom_attributes` for any other risk-relevant context. */
 export interface TransferAuthorizationUserAttributes {
   /** The date and time the end user created their account on your platform, in ISO 8601 format (`YYYY-MM-DDTHH:mm:ssZ`). This is the user's account with you, not a Plaid `account_id`. */
   account_created_time?: string | null | undefined;
@@ -4687,13 +4690,13 @@ export interface TransferAuthorizationUserAttributes {
 }
 export interface CreateTransferAuthorizationRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
   account_id: string;
   funding_account_id?: string | null | undefined;
   /** Specify which ledger balance should be used to fund the transfer. You can find a list of `ledger_id`s in the Accounts page of your Plaid Dashboard. If this field is left blank, this will default to the id of the default ledger balance. */
   ledger_id?: string | null | undefined;
-  payment_profile_token?: string | Redacted.Redacted<string> | undefined;
+  payment_profile_token?: Redacted.Redacted<string> | undefined;
   type: TransferType | (string & {});
   network: TransferNetwork | (string & {});
   amount: string;
@@ -4859,7 +4862,7 @@ export interface TransferUserInRequest {
 }
 export interface CreateTransferIntentRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The Plaid `account_id` corresponding to the end-user account that will be debited or credited. */
   account_id?: string | null | undefined;
   funding_account_id?: string | null | undefined;
@@ -4914,7 +4917,7 @@ export interface TransferIntentCreateResponse {
 }
 export interface CreateTransferOriginatorRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The company name of the end customer being created. This will be displayed in public-facing surfaces, e.g. Plaid Dashboard. */
   company_name: string;
 }
@@ -4929,7 +4932,7 @@ export interface TransferOriginatorCreateResponse {
 }
 /** The originator's funding account, linked with Plaid Link or `/transfer/migrate_account`. */
 export interface TransferFundingAccountWithDisplayName {
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The Plaid `account_id` for the newly created Item. */
   account_id: string;
   /** The name for the funding account that is displayed in the Plaid dashboard. */
@@ -4937,7 +4940,7 @@ export interface TransferFundingAccountWithDisplayName {
 }
 export interface CreateTransferOriginatorFundingAccountRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The Plaid client ID of the transfer originator. */
   originator_client_id: string;
   funding_account: TransferFundingAccountWithDisplayName;
@@ -4959,7 +4962,7 @@ export interface TransferPlatformTOSAcceptanceMetadata {
 }
 export interface CreateTransferPlatformOriginatorRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   originator_client_id: string;
   tos_acceptance_metadata: TransferPlatformTOSAcceptanceMetadata;
   /** ISO8601 timestamp indicating the most recent time the platform collected onboarding data from the originator */
@@ -4997,7 +5000,7 @@ export interface TransferPlatformPersonIDNumber {
 }
 export interface CreateTransferPlatformPersonRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   originator_client_id: string;
   name?: IdentityVerificationRequestUserName | undefined;
   /** A valid email address. Must not have leading or trailing spaces. */
@@ -5024,7 +5027,7 @@ export interface TransferPlatformPersonCreateResponse {
 }
 export interface CreateTransferQuestionnaireRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Client ID of the end customer. */
   originator_client_id: string;
   /** URL the end customer will be redirected to after completing questions in Plaid-hosted onboarding flow. */
@@ -5062,8 +5065,8 @@ export interface TransferDevice {
 }
 export interface CreateTransferRecurringRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
   idempotency_key: string;
   account_id: string;
   /** Specify the account used to fund the transfer. Customers can find a list of `funding_account_id`s in the Accounts page of your Plaid Dashboard, under the "Account ID" column. If this field is left blank, it will default to the default `funding_account_id` specified during onboarding. */
@@ -5127,7 +5130,7 @@ export interface TransferRecurringCreateResponse {
 }
 export interface CreateTransferRefundRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   transfer_id: string;
   amount: string;
   idempotency_key: string;
@@ -5224,7 +5227,7 @@ export interface ConsumerReportUserIdentity {
 }
 export interface CreateUserRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** A unique ID representing the end user. Maximum of 128 characters. Typically this will be a user ID number from your application. Personally identifiable information, such as an email address or phone number, should not be used in the `client_user_id`. */
   client_user_id: string;
   identity?: ClientUserIdentity | null | undefined;
@@ -5236,15 +5239,15 @@ export interface CreateUserRequest {
 }
 /** UserCreateResponse defines the response schema for `/user/create` */
 export interface UserCreateResponse {
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
   user_id: string;
   request_id: string;
   [key: string]: unknown;
 }
 export interface CreateUserThirdPartyTokenRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
   /** The Plaid API `client_id` of the third-party client the token will be shared with. The token will only be valid for the specified client. */
   third_party_client_id: string;
   /** The expiration date and time for the third-party user token in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format (`YYYY-MM-DDThh:mm:ssZ`). The expiration is restricted to a maximum of 24 hours from the token's creation time. If not provided, the token will automatically expire after 24 hours. */
@@ -5254,14 +5257,14 @@ export interface CreateUserThirdPartyTokenRequest {
 /** UserThirdPartyTokenCreateResponse defines the response schema for `/user/third_party_token/create` */
 export interface UserThirdPartyTokenCreateResponse {
   request_id: string;
-  third_party_user_token: string | Redacted.Redacted<string>;
+  third_party_user_token: Redacted.Redacted<string>;
   [key: string]: unknown;
 }
 /** An ISO-4217 currency code, used with e-wallets and transactions. */
 export type WalletISOCurrencyCode = "GBP" | "EUR";
 export interface CreateWalletRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   iso_currency_code: WalletISOCurrencyCode | (string & {});
 }
 /** An object representing the e-wallet balance */
@@ -5321,7 +5324,7 @@ export interface CreateWatchlistScreeningEntityRequest {
   search_terms: EntityWatchlistSearchTerms;
   client_user_id?: string | undefined;
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 /** Search terms associated with an entity used for searching against watchlists */
 export interface EntityWatchlistScreeningSearchTerms {
@@ -5369,7 +5372,7 @@ export interface CreateWatchlistScreeningEntityReviewRequest {
   dismissed_hits: CreateWatchlistScreeningEntityReviewRequestDismissedHitsList;
   comment?: string | null | undefined;
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   entity_watchlist_screening_id: string;
 }
 /** Hits marked as a true positive after thorough manual review. These hits will never recur or be updated once confirmed. In most cases, confirmed hits indicate that the customer should be rejected. */
@@ -5400,7 +5403,7 @@ export interface CreateWatchlistScreeningIndividualRequest {
   search_terms: WatchlistScreeningRequestSearchTerms;
   client_user_id?: string | undefined;
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 /** Search terms for creating an individual watchlist screening */
 export interface WatchlistScreeningSearchTerms {
@@ -5435,7 +5438,7 @@ export interface CreateWatchlistScreeningIndividualReviewRequest {
   dismissed_hits: CreateWatchlistScreeningIndividualReviewRequestDismissedHitsList;
   comment?: string | null | undefined;
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   watchlist_screening_id: string;
 }
 /** Hits marked as a true positive after thorough manual review. These hits will never recur or be updated once confirmed. In most cases, confirmed hits indicate that the customer should be rejected. */
@@ -5455,31 +5458,27 @@ export interface WatchlistScreeningIndividualReviewCreateResponse {
   [key: string]: unknown;
 }
 /** List of report tokens; can include at most one VOA/standard Asset Report tokens and one VOE Asset Report Token. */
-export type CreditAuditCopyTokenCreateRequestReportTokensList = Array<
-  string | Redacted.Redacted<string>
->;
+export type CreditAuditCopyTokenCreateRequestReportTokensList = Array<Redacted.Redacted<string>>;
 export interface CreditAuditCopyTokenCreateRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** List of report tokens; can include at most one VOA/standard Asset Report tokens and one VOE Asset Report Token. */
   report_tokens: CreditAuditCopyTokenCreateRequestReportTokensList;
 }
 /** CreditAuditCopyTokenCreateResponse defines the response schema for `/credit/audit_copy_token/create` */
 export interface CreditAuditCopyTokenCreateResponse {
   /** A token that can be shared with a third party auditor, which allows them to fetch the Asset Reports attached to the token. This token should be stored securely. */
-  audit_copy_token: string | Redacted.Redacted<string>;
+  audit_copy_token: Redacted.Redacted<string>;
   request_id: string;
   [key: string]: unknown;
 }
 /** Array of tokens which the specified Audit Copy Token will be updated with. The types of token supported are asset report token and employment report token. There can be at most 1 of each token type in the array. */
-export type CreditAuditCopyTokenUpdateRequestReportTokensList = Array<
-  string | Redacted.Redacted<string>
->;
+export type CreditAuditCopyTokenUpdateRequestReportTokensList = Array<Redacted.Redacted<string>>;
 export interface CreditAuditCopyTokenUpdateRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The `audit_copy_token` you would like to update. */
-  audit_copy_token: string | Redacted.Redacted<string>;
+  audit_copy_token: Redacted.Redacted<string>;
   /** Array of tokens which the specified Audit Copy Token will be updated with. The types of token supported are asset report token and employment report token. There can be at most 1 of each token type in the array. */
   report_tokens: CreditAuditCopyTokenUpdateRequestReportTokensList;
 }
@@ -5492,9 +5491,9 @@ export interface CreditAuditCopyTokenUpdateResponse {
 }
 export interface CreditReportAuditCopyRemoveRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The `audit_copy_token` granting access to the Audit Copy you would like to revoke. */
-  audit_copy_token: string | Redacted.Redacted<string>;
+  audit_copy_token: Redacted.Redacted<string>;
 }
 /** CreditAuditCopyTokenRemoveResponse defines the response schema for `/credit/audit_copy_token/remove` */
 export interface CreditAuditCopyTokenRemoveResponse {
@@ -5505,7 +5504,7 @@ export interface CreditAuditCopyTokenRemoveResponse {
 }
 export interface DeleteCraServicingSubscriptionRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   subscription_id: string;
 }
 /** CraServicingSubscriptionDeleteResponse defines the response schema for `/cra/servicing/subscription/delete`. */
@@ -5515,22 +5514,22 @@ export interface CraServicingSubscriptionDeleteResponse {
   [key: string]: unknown;
 }
 export interface DownloadStatementRequest {
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Plaid's unique identifier for the statement. */
   statement_id: string;
 }
 export interface DownloadStatementResponse {}
 export interface EnablePartnerCustomerRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   end_customer_client_id: string;
 }
 /** Response schema for `/partner/customer/enable`. */
 export interface PartnerCustomerEnableResponse {
   /** The end customer's secret key for the Production environment. */
-  production_secret?: string | Redacted.Redacted<string> | undefined;
+  production_secret?: Redacted.Redacted<string> | undefined;
   request_id?: string | undefined;
   [key: string]: unknown;
 }
@@ -5538,7 +5537,7 @@ export interface PartnerCustomerEnableResponse {
 export type PaymentInitiationConsentProcessingMode = "ASYNC" | "IMMEDIATE";
 export interface ExecutePaymentInitiationConsentPaymentRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The consent ID. */
   consent_id: string;
   amount: PaymentAmount;
@@ -5564,7 +5563,7 @@ export type PaymentInitiationPaymentStatus =
   | "PAYMENT_STATUS_CANCELLED"
   | "PAYMENT_STATUS_ESTABLISHED"
   | "PAYMENT_STATUS_REJECTED";
-/** In this product, a request can pertain to more than one Item. If an error is returned for such a request, `causes` will return an array of errors containing a breakdown of these errors on the individual Item level, if any can be identified. `causes` will be provided for the `error_type` `ASSET_REPORT_ERROR` or `CHECK_REPORT_ERROR`, and for the `USER_ERROR` codes `USER_ITEM_ASSOCIATION_FAILED` and `USER_ITEM_REMOVAL_FAILED`. `causes` will also not be populated inside an error nested within a `warning` object. */
+/** In this product, a request can pertain to more than one Item. If an error is returned for such a request, `causes` will return an array of errors containing a breakdown of these errors on the individual Item level, if any can be identified. `causes` will be provided for the `error_type` `ASSET_REPORT_ERROR`, `CHECK_REPORT_ERROR`, or `CRA_REPORT_ERROR`, and for the `USER_ERROR` codes `USER_ITEM_ASSOCIATION_FAILED` and `USER_ITEM_REMOVAL_FAILED`. `causes` will also not be populated inside an error nested within a `warning` object. */
 export type PlaidErrorCausesList = Array<unknown>;
 /** A list of the account subtypes that were requested via the `account_filters` parameter in `/link/token/create`. Currently only populated for `NO_ACCOUNTS` errors from Items with `investments_auth` as an enabled product. */
 export type PlaidErrorRequiredAccountSubtypesList = Array<string>;
@@ -5583,7 +5582,7 @@ export interface PlaidError {
   display_message: string | null;
   /** A unique ID identifying the request, to be used for troubleshooting purposes. This field will be omitted in errors provided by webhooks. */
   request_id?: string | undefined;
-  /** In this product, a request can pertain to more than one Item. If an error is returned for such a request, `causes` will return an array of errors containing a breakdown of these errors on the individual Item level, if any can be identified. `causes` will be provided for the `error_type` `ASSET_REPORT_ERROR` or `CHECK_REPORT_ERROR`, and for the `USER_ERROR` codes `USER_ITEM_ASSOCIATION_FAILED` and `USER_ITEM_REMOVAL_FAILED`. `causes` will also not be populated inside an error nested within a `warning` object. */
+  /** In this product, a request can pertain to more than one Item. If an error is returned for such a request, `causes` will return an array of errors containing a breakdown of these errors on the individual Item level, if any can be identified. `causes` will be provided for the `error_type` `ASSET_REPORT_ERROR`, `CHECK_REPORT_ERROR`, or `CRA_REPORT_ERROR`, and for the `USER_ERROR` codes `USER_ITEM_ASSOCIATION_FAILED` and `USER_ITEM_REMOVAL_FAILED`. `causes` will also not be populated inside an error nested within a `warning` object. */
   causes?: PlaidErrorCausesList | undefined;
   /** The HTTP status code associated with the error. This will only be returned in the response body when the error information is provided via a webhook. */
   status?: number | null | undefined;
@@ -5653,7 +5652,7 @@ export interface OriginatingFundSource {
 }
 export interface ExecuteWalletTransactionRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   idempotency_key: string;
   /** The ID of the e-wallet to debit from */
   wallet_id: string;
@@ -5812,8 +5811,8 @@ export interface AccountsGetRequestOptions {
 }
 export interface GetAccountRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
   options?: AccountsGetRequestOptions | undefined;
 }
 /** A set of fields describing the balance for an account. For real-time values, use `/accounts/balance/get` or `/signal/evaluate` (with a Balance-only ruleset), which are fetched live from the institution at request time. Values returned by other endpoints may be cached, or adjusted by Plaid to reflect transaction activity received since the last refresh. */
@@ -5968,14 +5967,14 @@ export interface AccountsBalanceGetRequestOptions {
   min_last_updated_datetime?: string | undefined;
 }
 export interface GetAccountsBalanceRequest {
-  access_token: string | Redacted.Redacted<string>;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
   client_id?: string | undefined;
   options?: AccountsBalanceGetRequestOptions | undefined;
 }
 export interface GetApplicationRequest {
   client_id: string;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   application_id: string;
 }
 /** Metadata about the application */
@@ -6019,10 +6018,10 @@ export interface AssetReportGetRequestOptions {
 }
 export interface GetAssetReportRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  asset_report_token?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
+  asset_report_token?: Redacted.Redacted<string> | undefined;
   /** The user token associated with the User for which to create an asset report for. The latest asset report associated with the User will be returned */
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
   /** If `true`, retrieves the Asset Report with Insights. */
   include_insights?: boolean | undefined;
   /** If `true`, retrieves the Fast Asset Report. If `false`, retrieves the Full Asset Report. To set this field to `true`, you must call `/asset_report/create` with `options.add_ons` set to `["fast_assets"]`. */
@@ -6031,8 +6030,8 @@ export interface GetAssetReportRequest {
 }
 export interface GetAssetReportPdfRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  asset_report_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  asset_report_token: Redacted.Redacted<string>;
   options?: AssetReportPDFGetRequestOptions | undefined;
 }
 export interface GetAssetReportPdfResponse {}
@@ -6045,8 +6044,8 @@ export interface AuthGetRequestOptions {
 }
 export interface GetAuthRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
   options?: AuthGetRequestOptions | undefined;
 }
 /** The Item's accounts, or the accounts specified in `options.account_ids`. Accounts that don't support Auth, such as credit, loan, or investment accounts, are included but have no entry in `numbers`. */
@@ -6132,7 +6131,7 @@ export interface AuthGetResponse {
 }
 export interface GetBusinessVerificationRequest {
   business_verification_id: string;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   client_id?: string | undefined;
 }
 /** A business verification represents a check of a business's identity and risk profile, including information collected about the business and results from third-party data providers. */
@@ -6161,8 +6160,8 @@ export interface CashflowReportGetRequestOptions {
 }
 export interface GetCashflowReportRequest {
   client_id?: string | undefined;
-  access_token: string | Redacted.Redacted<string>;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Number of days to retrieve transactions data for (1 to 730) */
   days_requested: number;
   /** Number of transactions to fetch per call */
@@ -6384,8 +6383,8 @@ export interface CashflowReportGetResponse {
 }
 export interface GetCashflowReportInsightRequest {
   client_id?: string | undefined;
-  access_token: string | Redacted.Redacted<string>;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 /** An array containing the `accounts` associated with the Item for which transactions are being returned. Each transaction can be mapped to its corresponding account via the `account_id` field. */
 export type CashflowReportInsightsGetResponseAccountsList = Array<BusinessAccount>;
@@ -6493,8 +6492,8 @@ export interface CashflowReportTransactionsGetRequestOptions {
 }
 export interface GetCashflowReportTransactionRequest {
   client_id?: string | undefined;
-  access_token: string | Redacted.Redacted<string>;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Number of transactions to fetch per call */
   count?: number | undefined;
   /** The cursor value represents the last update requested. Pass in the empty string "" in the first call. */
@@ -6524,8 +6523,8 @@ export interface CashflowReportTransactionsGetResponse {
 }
 export interface GetConsentEventRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
 }
 /** A broad categorization of the consent event. */
 export type ConsentEventType = "CONSENT_GRANTED" | "CONSENT_REVOKED" | "CONSENT_UPDATED";
@@ -6590,8 +6589,8 @@ export interface ConsentEventsGetResponse {
 }
 export interface GetConsumerReportPdfRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  user_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  user_token: Redacted.Redacted<string>;
 }
 export interface GetConsumerReportPdfResponse {}
 /** The Item IDs to include in the Base Report. If not provided, all Items associated with the user will be included. */
@@ -6606,12 +6605,12 @@ export type CraCheckReportPermissiblePurpose =
   | "SECONDARY_INVESTOR";
 export interface GetCraCheckReportBaseReportRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   user_id?: string | undefined;
-  third_party_user_token?: string | Redacted.Redacted<string> | undefined;
+  third_party_user_token?: Redacted.Redacted<string> | undefined;
   /** The Item IDs to include in the Base Report. If not provided, all Items associated with the user will be included. */
   item_ids?: GetCraCheckReportBaseReportRequestItemIdsList | null | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
   user_tier?: CraUserTier | (string & {}) | null | undefined;
   /** The CRA report token (formatted `cra-report-<env>-<uuid>`) identifying a specific consumer report. When provided alongside `consumer_report_permissible_purpose`, pins retrieval to that report and stamps its permissible purpose. If omitted, the most recently generated report for the user is returned. */
   report_id?: string | undefined;
@@ -7070,10 +7069,10 @@ export interface CraCheckReportBaseReportGetResponse {
 export type CraCheckReportCashflowInsightsGetOptions = CraCheckReportCreateCashflowInsightsOptions;
 export interface GetCraCheckReportCashflowInsightRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   user_id?: string | undefined;
-  third_party_user_token?: string | Redacted.Redacted<string> | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  third_party_user_token?: Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
   options?: CraCheckReportCreateCashflowInsightsOptions | null | undefined;
 }
 /** Contains data for the CRA Cashflow Insights Report. */
@@ -7112,9 +7111,9 @@ export interface CraCheckReportCashflowInsightsGetResponse {
 export type CraCheckReportIncomeInsightsGetOptions = CraCheckReportCreateIncomeInsightsOptions;
 export interface GetCraCheckReportIncomeInsightRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
-  third_party_user_token?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
+  third_party_user_token?: Redacted.Redacted<string> | undefined;
   user_id?: string | undefined;
   options?: CraCheckReportCreateIncomeInsightsOptions | null | undefined;
   /** The CRA report token (formatted `cra-report-<env>-<uuid>`) identifying a specific consumer report. When provided alongside `consumer_report_permissible_purpose`, pins retrieval to that report and stamps its permissible purpose. If omitted, the most recently generated report for the user is returned. */
@@ -7544,10 +7543,10 @@ export interface CraCheckReportIncomeInsightsGetResponse {
 export type CraCheckReportLendScoreGetOptions = CraCheckReportCreateLendScoreOptions;
 export interface GetCraCheckReportLendScoreRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   user_id?: string | undefined;
-  third_party_user_token?: string | Redacted.Redacted<string> | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  third_party_user_token?: Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
   options?: CraCheckReportCreateLendScoreOptions | null | undefined;
 }
 /** The reasons for an individual having risk according to the LendScore. For a full list of possible reason codes and a mapping of reason codes to human-readable reasons, contact your Plaid account manager. Different LendScore versions will use different sets of reason codes. */
@@ -7585,11 +7584,11 @@ export interface CraCheckReportLendScoreGetResponse {
 export type CraCheckReportNetworkInsightsGetOptions = CraCheckReportCreateNetworkInsightsOptions;
 export interface GetCraCheckReportNetworkInsightRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   user_id?: string | undefined;
   options?: CraCheckReportCreateNetworkInsightsOptions | null | undefined;
-  third_party_user_token?: string | Redacted.Redacted<string> | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  third_party_user_token?: Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
 }
 /** Contains data about the connected Item. */
 export interface CraNetworkInsightsItem {
@@ -7634,10 +7633,10 @@ export interface CraCheckReportPartnerInsightsGetOptions {
 }
 export interface GetCraCheckReportPartnerInsightRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   user_id?: string | undefined;
-  third_party_user_token?: string | Redacted.Redacted<string> | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  third_party_user_token?: Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
   user_tier?: CraUserTier | (string & {}) | null | undefined;
   partner_insights?: CraCheckReportCreatePartnerInsightsOptions | undefined;
   options?: CraCheckReportPartnerInsightsGetOptions | null | undefined;
@@ -7914,12 +7913,12 @@ export type CraPDFAddOns = "cra_income_insights" | "cra_partner_insights" | "cra
 export type GetCraCheckReportPdfRequestAddOnsList = Array<CraPDFAddOns | (string & {})>;
 export interface GetCraCheckReportPdfRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   user_id?: string | undefined;
-  third_party_user_token?: string | Redacted.Redacted<string> | undefined;
+  third_party_user_token?: Redacted.Redacted<string> | undefined;
   /** Use this field to include the most recent Income Insights, Partner Insights, or LendScore report in the PDF. */
   add_ons?: GetCraCheckReportPdfRequestAddOnsList | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetCraCheckReportPdfResponse {}
 /** Specifies which types of home lending reports are expected in the response */
@@ -7931,12 +7930,12 @@ export type CraCheckReportVerificationGetEmploymentRefreshOptions =
   CraCheckReportCreateEmploymentRefreshOptions;
 export interface GetCraCheckReportVerificationRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   user_id?: string | undefined;
   /** Specifies which types of home lending reports are expected in the response */
   reports_requested: GetCraCheckReportVerificationRequestReportsRequestedList;
   employment_refresh_options?: CraCheckReportCreateEmploymentRefreshOptions | null | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
 }
 /** An object representing a balance held by an account in the past. */
 export interface CraVoaReportAccountHistoricalBalance {
@@ -8249,15 +8248,15 @@ export type GetCraCheckReportVerificationPdfRequestReportsRequestedList = Array<
 >;
 export interface GetCraCheckReportVerificationPdfRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   user_id?: string | undefined;
-  third_party_user_token?: string | Redacted.Redacted<string> | undefined;
+  third_party_user_token?: Redacted.Redacted<string> | undefined;
   report_requested?: unknown | undefined;
   /** Specifies which types of verification reports to include in the returned PDF. Supported combinations are: `[voa]`, `[employment_refresh]`, `[income]`, or `[voa, income]`. Other combinations are not supported. */
   reports_requested?: GetCraCheckReportVerificationPdfRequestReportsRequestedList | undefined;
   /** If `true`, the GSE identifiers (the Report ID and `gse_reference_id`) are omitted from the returned Home Lending Report PDF. Defaults to `false`. These identifiers are always present in the `/cra/check_report/verification/get` JSON response regardless of this field. */
   hide_gse_details?: boolean | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetCraCheckReportVerificationPdfResponse {}
 /** The product type for the credit profile report request. */
@@ -8268,7 +8267,7 @@ export type CraCreditProfileInquiryType = "SOFT_INQUIRY" | "STANDARD_INQUIRY";
 export type CraCreditProfileReportVersion = "v1";
 export interface GetCraCreditProfileReportRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   user_id: string;
   consumer_report_permissible_purpose: ConsumerReportPermissiblePurpose | (string & {});
   /** Client-generated identifier, which can be used by lenders to track loan applications. */
@@ -8354,8 +8353,8 @@ export interface CraCreditProfileReportGetResponse {
 }
 export interface GetCraPartnerInsightRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  user_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  user_token: Redacted.Redacted<string>;
   user_tier?: CraUserTier | (string & {}) | null | undefined;
 }
 export type CraPartnerInsightsGetResponseReportList = Array<CraPartnerInsights>;
@@ -8512,7 +8511,7 @@ export type CraReportGetRequestProduct =
 export type GetCraReportRequestProductsList = Array<CraReportGetRequestProduct>;
 export interface GetCraReportRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   user_id: string;
   /** The requested products and their versions, e.g. `[{"product":"cra_income_insights","version":"V2"}]`. */
   products: GetCraReportRequestProductsList;
@@ -9967,7 +9966,7 @@ export interface CraReportGetResponse {
 }
 export interface GetCraServicingSubscriptionRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   subscription_id: string;
 }
 /** The products this subscription covers, each with the options it is configured with. */
@@ -9992,9 +9991,9 @@ export interface CraServicingSubscriptionGetResponse {
 }
 export interface GetCreditAssetReportFreddieMacRequest {
   /** A token that can be shared with a third party auditor to allow them to obtain access to the Asset Report. This token should be stored securely. */
-  audit_copy_token: string | Redacted.Redacted<string>;
+  audit_copy_token: Redacted.Redacted<string>;
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 /** A value from a MISMO prescribed list that specifies the type of loan identifier. */
 export type LoanIdentifierType = "LenderLoan" | "UniversalLoan";
@@ -10438,8 +10437,8 @@ export interface CreditBankIncomeGetRequestOptions {
 }
 export interface GetCreditBankIncomeRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
   user_id?: string | undefined;
   options?: CreditBankIncomeGetRequestOptions | undefined;
 }
@@ -10618,8 +10617,8 @@ export interface CreditBankIncomeGetResponse {
 }
 export interface GetCreditBankIncomePdfRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
   user_id?: string | undefined;
 }
 export interface GetCreditBankIncomePdfResponse {}
@@ -10632,8 +10631,8 @@ export interface CreditBankStatementsUploadsGetRequestOptions {
 }
 export interface GetCreditBankStatementsUploadRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
   user_id?: string | undefined;
   options?: CreditBankStatementsUploadsGetRequestOptions | undefined;
 }
@@ -10759,8 +10758,8 @@ export interface CreditBankStatementsUploadsGetResponse {
 }
 export interface GetCreditEmploymentRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
   user_id?: string | undefined;
 }
 /** An object containing employer data. */
@@ -10803,7 +10802,7 @@ export interface CreditEmploymentItem {
   item_id: string;
   employments: CreditEmploymentItemEmploymentsList;
   /** Token to represent the underlying Employment data */
-  employment_report_token?: string | Redacted.Redacted<string> | undefined;
+  employment_report_token?: Redacted.Redacted<string> | undefined;
   [key: string]: unknown;
 }
 /** Array of employment items. */
@@ -10817,9 +10816,9 @@ export interface CreditEmploymentGetResponse {
 }
 export interface GetCreditFreddieMacReportRequest {
   /** A token that can be shared with a third party auditor to allow them to obtain access to the Asset Report. This token should be stored securely. */
-  audit_copy_token: string | Redacted.Redacted<string>;
+  audit_copy_token: Redacted.Redacted<string>;
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 export type CreditFreddieMacLoanIdentifiersLOANIDENTIFIERList = Array<LoanIdentifier>;
 /** Collection of current and previous identifiers for this loan. */
@@ -11003,8 +11002,8 @@ export interface CreditPayrollIncomeGetRequestOptions {
 }
 export interface GetCreditPayrollIncomeRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
   user_id?: string | undefined;
   options?: CreditPayrollIncomeGetRequestOptions | undefined;
 }
@@ -11503,8 +11502,8 @@ export interface CreditPayrollIncomeGetResponse {
 }
 export interface GetCreditPayrollIncomeRiskSignalRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
   user_id?: string | undefined;
 }
 /** Status of a document for risk signal analysis */
@@ -11639,25 +11638,25 @@ export interface CreditPayrollIncomeRiskSignalsGetResponse {
 export type ReportType = "asset";
 export interface GetCreditRelayRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The `relay_token` granting access to the report you would like to get. */
-  relay_token: string | Redacted.Redacted<string>;
+  relay_token: Redacted.Redacted<string>;
   report_type: ReportType | (string & {});
   /** `true` if you would like to retrieve the Asset Report with Insights, `false` otherwise. This field defaults to `false` if omitted. */
   include_insights?: boolean | undefined;
 }
 export interface GetCreditRelayPdfRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The `relay_token` granting access to the report you would like to get. */
-  relay_token: string | Redacted.Redacted<string>;
+  relay_token: Redacted.Redacted<string>;
   report_type: ReportType | (string & {});
 }
 export interface GetCreditRelayPdfResponse {}
 export interface GetCreditSessionRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
   user_id?: string | undefined;
 }
 /** The details of an Item add in Link. */
@@ -11778,7 +11777,7 @@ export interface CreditSessionsGetResponse {
 }
 export interface GetDashboardUserRequest {
   dashboard_user_id: string;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   client_id?: string | undefined;
 }
 /** The current status of the user. */
@@ -11880,8 +11879,8 @@ export interface IdentityGetRequestOptions {
 }
 export interface GetIdentityRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
   options?: IdentityGetRequestOptions | undefined;
 }
 /** Indicates an Item's micro-deposit-based verification or database verification status. This field is only populated when using Auth and falling back to micro-deposit or database verification. Possible values are: `pending_automatic_verification`: The Item is pending automatic verification. `pending_manual_verification`: The Item is pending manual micro-deposit verification. Items remain in this state until the user successfully verifies the code. `automatically_verified`: The Item has successfully been automatically verified. `manually_verified`: The Item has successfully been manually verified. `verification_expired`: Plaid was unable to automatically verify the deposit within 7 calendar days and will no longer attempt to validate the Item. Users may retry by submitting their information again through Link. `verification_failed`: The Item failed manual micro-deposit verification because the user exhausted all 3 verification attempts. Users may retry by submitting their information again through Link. `unsent`: The Item is pending micro-deposit verification, but Plaid has not yet sent the micro-deposit. `database_insights_fail`: The Item's numbers have been verified using Plaid's data sources and have signal for being invalid and/or have no signal for being valid. Typically this indicates that the routing number is invalid, the account number does not match the account number format associated with the routing number, or the account has been reported as closed or frozen. Only returned for Auth Items created via Database Auth. `database_insights_pass`: The Item's numbers have been verified using Plaid's data sources: the routing and account number match a routing and account number of an account recognized on the Plaid network, and the account is not known by Plaid to be frozen or closed. Only returned for Auth Items created via Database Auth. `database_insights_pass_with_caution`: The Item's numbers have been verified using Plaid's data sources and have some signal for being valid: the routing and account number were not recognized on the Plaid network, but the routing number is valid and the account number is a potential valid account number for that routing number. Only returned for Auth Items created via Database Auth. `database_matched`: (deprecated) The Item has successfully been verified using Plaid's data sources. Only returned for Auth Items created via Database Match. Omitted or empty string: Neither micro-deposit-based verification nor database verification are being used for the Item. */
@@ -11947,8 +11946,8 @@ export interface IdentityDocumentsUploadsGetRequestOptions {
 }
 export interface GetIdentityDocumentsUploadRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
   options?: IdentityDocumentsUploadsGetRequestOptions | undefined;
 }
 /** Indicates an Item's micro-deposit-based verification or database verification status. This field is only populated when using Auth and falling back to micro-deposit or database verification. Possible values are: `pending_automatic_verification`: The Item is pending automatic verification. `pending_manual_verification`: The Item is pending manual micro-deposit verification. Items remain in this state until the user successfully verifies the code. `automatically_verified`: The Item has successfully been automatically verified. `manually_verified`: The Item has successfully been manually verified. `verification_expired`: Plaid was unable to automatically verify the deposit within 7 calendar days and will no longer attempt to validate the Item. Users may retry by submitting their information again through Link. `verification_failed`: The Item failed manual micro-deposit verification because the user exhausted all 3 verification attempts. Users may retry by submitting their information again through Link. `unsent`: The Item is pending micro-deposit verification, but Plaid has not yet sent the micro-deposit. `database_insights_fail`: The Item's numbers have been verified using Plaid's data sources and have signal for being invalid and/or have no signal for being valid. Typically this indicates that the routing number is invalid, the account number does not match the account number format associated with the routing number, or the account has been reported as closed or frozen. Only returned for Auth Items created via Database Auth. `database_insights_pass`: The Item's numbers have been verified using Plaid's data sources: the routing and account number match a routing and account number of an account recognized on the Plaid network, and the account is not known by Plaid to be frozen or closed. Only returned for Auth Items created via Database Auth. `database_insights_pass_with_caution`: The Item's numbers have been verified using Plaid's data sources and have some signal for being valid: the routing and account number were not recognized on the Plaid network, but the routing number is valid and the account number is a potential valid account number for that routing number. Only returned for Auth Items created via Database Auth. `database_matched`: (deprecated) The Item has successfully been verified using Plaid's data sources. Only returned for Auth Items created via Database Match. Omitted or empty string: Neither micro-deposit-based verification nor database verification are being used for the Item. */
@@ -12060,7 +12059,7 @@ export interface IdentityDocumentsUploadsGetResponse {
 }
 export interface GetIdentityVerificationRequest {
   identity_verification_id: string;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   client_id?: string | undefined;
 }
 /** An identity verification attempt represents a customer's attempt to verify their identity, reflecting the required steps for completing the session, the results for each step, and information collected in the process. */
@@ -12111,7 +12110,7 @@ export interface InstitutionsGetRequestOptions {
 }
 export interface GetInstitutionRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The total number of Institutions to return. */
   count: number;
   /** The number of Institutions to skip. */
@@ -12298,8 +12297,8 @@ export interface InvestmentsAuthGetRequestOptions {
 }
 export interface GetInvestmentsAuthRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
   options?: InvestmentsAuthGetRequestOptions | undefined;
 }
 /** A set of fields describing the balance for an account, including margin loan information for investment accounts. */
@@ -12642,8 +12641,8 @@ export interface InvestmentHoldingsGetRequestOptions {
 }
 export interface GetInvestmentsHoldingRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
   options?: InvestmentHoldingsGetRequestOptions | undefined;
 }
 /** The accounts associated with the Item */
@@ -12681,8 +12680,8 @@ export interface InvestmentsTransactionsGetRequestOptions {
 }
 export interface GetInvestmentsTransactionRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
   /** The earliest date for which to fetch transaction history. Dates should be formatted as YYYY-MM-DD. Plaid returns all investment transaction history stored for the Item (up to 2 years prior to the initial linking of the Item). */
   start_date: string;
   /** The most recent date for which to fetch transaction history. Dates should be formatted as YYYY-MM-DD. */
@@ -12714,7 +12713,7 @@ export interface InvestmentsTransactionsGetResponse {
 }
 export interface GetIssueRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The unique identifier of the issue to retrieve. */
   issue_id: string;
 }
@@ -12755,8 +12754,8 @@ export interface IssuesGetResponse {
 }
 export interface GetItemRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
 }
 /** A list of products available for the Item that have not yet been accessed. The contents of this array will be mutually exclusive with `billed_products`. */
 export type ItemWithConsentFieldsAvailableProductsList = Array<Products>;
@@ -12870,8 +12869,8 @@ export interface LiabilitiesGetRequestOptions {
 }
 export interface GetLiabilityRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
   options?: LiabilitiesGetRequestOptions | undefined;
 }
 /** An array of accounts associated with the Item */
@@ -13246,9 +13245,9 @@ export interface LiabilitiesGetResponse {
 }
 export interface GetLinkTokenRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** A `link_token` from a previous invocation of `/link/token/create` */
-  link_token: string | Redacted.Redacted<string>;
+  link_token: Redacted.Redacted<string>;
 }
 /** An institution object. If the Item was created via Same-Day or Instant micro-deposit verification, `name` and `institution_id` will be omitted. */
 export interface LinkSessionSuccessMetadataInstitution {
@@ -13526,7 +13525,7 @@ export interface LinkTokenGetMetadataResponse {
 /** LinkTokenGetResponse defines the response schema for `/link/token/get` */
 export interface LinkTokenGetResponse {
   /** A `link_token`, which can be supplied to Link in order to initialize it and receive a `public_token`, which can be exchanged for an `access_token`. */
-  link_token: string | Redacted.Redacted<string>;
+  link_token: Redacted.Redacted<string>;
   /** The creation timestamp for the `link_token`, in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format. */
   created_at: string | null;
   /** The expiration timestamp for the `link_token`, in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format. */
@@ -13546,7 +13545,7 @@ export interface NetworkStatusGetUser {
 }
 export interface GetNetworkStatusRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   user: NetworkStatusGetUser;
   /** The id of a template defined in Plaid Dashboard. This field is used if you have additional criteria that you want to check against (e.g. Layer eligibility). */
   template_id?: string | undefined;
@@ -13568,7 +13567,7 @@ export interface NetworkStatusGetResponse {
 }
 export interface GetPartnerCustomerRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   end_customer_client_id: string;
 }
 /** The details for an end customer. */
@@ -13588,7 +13587,7 @@ export interface PartnerCustomerGetResponse {
 }
 export interface GetPartnerCustomerOauthInstitutionRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   end_customer_client_id: string;
 }
 /** The status of the addendum to the Plaid MSA ("flowdown") for the end customer. */
@@ -13641,7 +13640,7 @@ export interface PartnerCustomerOAuthInstitutionsGetResponse {
 }
 export interface GetPaymentInitiationConsentRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The `consent_id` returned from `/payment_initiation/consent/create`. */
   consent_id: string;
 }
@@ -13676,7 +13675,7 @@ export interface GetPaymentInitiationConsentResponse {
 }
 export interface GetPaymentInitiationPaymentRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The `payment_id` returned from `/payment_initiation/payment/create`. */
   payment_id: string;
 }
@@ -13742,7 +13741,7 @@ export interface GetPaymentInitiationPaymentResponse {
 }
 export interface GetPaymentInitiationRecipientRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The ID of the recipient */
   recipient_id: string;
 }
@@ -13759,8 +13758,8 @@ export interface GetPaymentInitiationRecipientResponse {
 }
 export interface GetProcessorAccountRequest {
   client_id?: string | undefined;
-  processor_token: string | Redacted.Redacted<string>;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  processor_token: Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 /** ProcessorAccountGetResponse defines the response schema for `/processor/account/get` */
 export interface ProcessorAccountGetResponse {
@@ -13772,8 +13771,8 @@ export interface ProcessorAccountGetResponse {
 }
 export interface GetProcessorAuthRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  processor_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  processor_token: Redacted.Redacted<string>;
 }
 /** Identifying information for transferring money to or from a US account via ACH or wire transfer. */
 export type NumbersACHNullable = NumbersACH;
@@ -13804,8 +13803,8 @@ export interface ProcessorBalanceGetRequestOptions {
 }
 export interface GetProcessorBalanceRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  processor_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  processor_token: Redacted.Redacted<string>;
   options?: ProcessorBalanceGetRequestOptions | undefined;
 }
 /** ProcessorBalanceGetResponse defines the response schema for `/processor/balance/get` */
@@ -13816,8 +13815,8 @@ export interface ProcessorBalanceGetResponse {
 }
 export interface GetProcessorIdentityRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  processor_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  processor_token: Redacted.Redacted<string>;
 }
 /** ProcessorIdentityGetResponse defines the response schema for `/processor/identity/get` */
 export interface ProcessorIdentityGetResponse {
@@ -13827,8 +13826,8 @@ export interface ProcessorIdentityGetResponse {
 }
 export interface GetProcessorInvestmentsAuthRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  processor_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  processor_token: Redacted.Redacted<string>;
 }
 /** The holdings belonging to the investment account. Details of the securities in the holdings are provided in the `securities` field. */
 export type ProcessorInvestmentsAuthGetResponseHoldingsList = Array<Holding>;
@@ -13859,8 +13858,8 @@ export interface ProcessorInvestmentsAuthGetResponse {
 }
 export interface GetProcessorInvestmentsHoldingRequest {
   client_id?: string | undefined;
-  processor_token: string | Redacted.Redacted<string>;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  processor_token: Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 /** The holdings belonging to investment accounts associated with the Item. Details of the securities in the holdings are provided in the `securities` field. */
 export type ProcessorInvestmentsHoldingsGetResponseHoldingsList = Array<Holding>;
@@ -13881,8 +13880,8 @@ export interface ProcessorInvestmentsHoldingsGetResponse {
 export interface GetProcessorInvestmentsTransactionRequest {
   client_id?: string | undefined;
   options?: InvestmentsTransactionsGetRequestOptions | undefined;
-  processor_token: string | Redacted.Redacted<string>;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  processor_token: Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The earliest date for which data should be returned. Dates should be formatted as YYYY-MM-DD. Plaid returns all investment transaction history stored for the Item (up to 2 years prior to the initial linking of the Item). */
   start_date: string;
   /** The latest date for which data should be returned. Dates should be formatted as YYYY-MM-DD. */
@@ -13909,8 +13908,8 @@ export interface ProcessorInvestmentsTransactionsGetResponse {
 }
 export interface GetProcessorLiabilityRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  processor_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  processor_token: Redacted.Redacted<string>;
 }
 /** ProcessorLiabilitiesGetResponse defines the response schema for `/processor/liabilities/get` */
 export interface ProcessorLiabilitiesGetResponse {
@@ -13921,8 +13920,8 @@ export interface ProcessorLiabilitiesGetResponse {
 }
 export interface GetProcessorTokenPermissionsRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  processor_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  processor_token: Redacted.Redacted<string>;
 }
 /** A list of products the processor token should have access to. An empty list means that the processor has access to all available products, including future products. */
 export type ProcessorTokenPermissionsGetResponseProductsList = Array<Products>;
@@ -13951,8 +13950,8 @@ export interface ProcessorTransactionsGetRequestOptions {
 export interface GetProcessorTransactionRequest {
   client_id?: string | undefined;
   options?: ProcessorTransactionsGetRequestOptions | undefined;
-  processor_token: string | Redacted.Redacted<string>;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  processor_token: Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The earliest date for which data should be returned. Dates should be formatted as YYYY-MM-DD. Plaid returns all transaction history stored for the Item (up to 2 years prior to the initial linking of the Item). */
   start_date: string;
   /** The latest date for which data should be returned. Dates should be formatted as YYYY-MM-DD. */
@@ -14056,8 +14055,8 @@ export interface TransactionsRecurringGetRequestOptions {
 }
 export interface GetProcessorTransactionsRecurringRequest {
   client_id?: string | undefined;
-  processor_token: string | Redacted.Redacted<string>;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  processor_token: Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
   options?: TransactionsRecurringGetRequestOptions | undefined;
 }
 /** A hierarchical array of the categories to which this transaction belongs. See [Categories](https://plaid.com/docs/api/products/transactions/#categoriesget). All implementations are encouraged to use the new `personal_finance_category` instead of `category`. `personal_finance_category` provides more meaningful categorization and greater accuracy. */
@@ -14137,7 +14136,7 @@ export interface ProcessorTransactionsRecurringGetResponse {
 }
 export interface GetProfileNetworkStatusRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   user: NetworkStatusGetUser;
 }
 /** ProfileNetworkStatusGetResponse defines the response schema for `/profile/network_status/get` */
@@ -14148,7 +14147,7 @@ export interface ProfileNetworkStatusGetResponse {
 }
 export interface GetProtectUserInsightRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The Plaid User ID. Either `user_id` or `client_user_id` must be provided. */
   user_id?: string | undefined;
   /** A unique ID representing the end user. Either `user_id` or `client_user_id` must be provided. */
@@ -14254,7 +14253,7 @@ export interface GetRecipientsResponse {
 }
 export interface GetSandboxTransferTestClockRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   test_clock_id: string;
 }
 /** Defines the response schema for `/sandbox/transfer/test_clock/get` */
@@ -14288,8 +14287,8 @@ export interface TransactionsGetRequestOptions {
 export interface GetTransactionRequest {
   client_id?: string | undefined;
   options?: TransactionsGetRequestOptions | undefined;
-  access_token: string | Redacted.Redacted<string>;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The earliest date for which data should be returned. Dates should be formatted as YYYY-MM-DD. Plaid returns all transaction history stored for the Item (up to 2 years prior to the initial linking of the Item). */
   start_date: string;
   /** The latest date for which data should be returned. Dates should be formatted as YYYY-MM-DD. */
@@ -14315,8 +14314,8 @@ export interface TransactionsGetResponse {
 export type GetTransactionsRecurringRequestAccountIdsList = Array<string>;
 export interface GetTransactionsRecurringRequest {
   client_id?: string | undefined;
-  access_token: string | Redacted.Redacted<string>;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
   options?: TransactionsRecurringGetRequestOptions | undefined;
   /** An optional list of `account_ids` to retrieve for the Item. Retrieves all active accounts on item if no `account_id`s are provided. Note: An error will be returned if a provided `account_id` is not associated with the Item. */
   account_ids?: GetTransactionsRecurringRequestAccountIdsList | undefined;
@@ -14339,7 +14338,7 @@ export interface TransactionsRecurringGetResponse {
 }
 export interface GetTransferRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   transfer_id?: string | undefined;
   authorization_id?: string | undefined;
   /** The Plaid client ID of the transfer originator. Should only be present if `client_id` is a third-party sender (TPS). */
@@ -14353,10 +14352,10 @@ export interface TransferGetResponse {
 }
 export interface GetTransferCapabilityRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
   account_id: string;
-  payment_profile_token?: string | Redacted.Redacted<string> | undefined;
+  payment_profile_token?: Redacted.Redacted<string> | undefined;
 }
 /** Contains the supported service types in RTP */
 export interface TransferCapabilitiesGetRTP {
@@ -14388,7 +14387,7 @@ export interface TransferCapabilitiesGetResponse {
 }
 export interface GetTransferConfigurationRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The Plaid client ID of the transfer originator. Should only be present if `client_id` is a [Platform customer](https://plaid.com/docs/transfer/application/#originators-vs-platforms). */
   originator_client_id?: string | null | undefined;
 }
@@ -14417,7 +14416,7 @@ export interface TransferConfigurationGetResponse {
 }
 export interface GetTransferIntentRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Plaid's unique identifier for a transfer intent object. */
   transfer_intent_id: string;
 }
@@ -14474,7 +14473,7 @@ export interface TransferIntentGetResponse {
 }
 export interface GetTransferLedgerRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Specify which ledger balance to get. Customers can find a list of `ledger_id`s in the Accounts page of your Plaid Dashboard. If this field is left blank, this will default to the id of the default ledger balance. */
   ledger_id?: string | null | undefined;
   /** Client ID of the end customer. */
@@ -14502,7 +14501,7 @@ export interface TransferLedgerGetResponse {
 }
 export interface GetTransferMetricsRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The Plaid client ID of the transfer originator. Should only be present if `client_id` is a [Platform customer](https://plaid.com/docs/transfer/application/#originators-vs-platforms). */
   originator_client_id?: string | null | undefined;
 }
@@ -14554,7 +14553,7 @@ export interface TransferMetricsGetResponse {
 }
 export interface GetTransferOriginatorRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Client ID of the end customer (i.e. the originator). */
   originator_client_id: string;
 }
@@ -14595,7 +14594,7 @@ export interface TransferOriginatorGetResponse {
 }
 export interface GetTransferRecurringRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   recurring_transfer_id: string;
 }
 /** The created transfer instances associated with this `recurring_transfer_id`. If the recurring transfer has been newly created, this array will be empty. */
@@ -14637,7 +14636,7 @@ export interface TransferRecurringGetResponse {
 }
 export interface GetTransferRefundRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   refund_id: string;
 }
 /** Defines the response schema for `/transfer/refund/get` */
@@ -14648,7 +14647,7 @@ export interface TransferRefundGetResponse {
 }
 export interface GetTransferSweepRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Plaid's unique identifier for the sweep (UUID) or a shortened form consisting of the first 8 characters of the identifier (8-digit hexadecimal string). */
   sweep_id: string;
 }
@@ -14702,7 +14701,7 @@ export interface TransferSweepGetResponse {
 }
 export interface GetUserRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   user_id: string;
 }
 /** UserGetResponse defines the response schema for `/user/get`. */
@@ -14720,7 +14719,7 @@ export interface UserGetResponse {
 }
 export interface GetUserAccountSessionRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The public token generated by the end user Layer session. */
   public_token: string;
 }
@@ -14766,7 +14765,7 @@ export interface UserAccountIdentity {
 export interface UserAccountItem {
   /** The Plaid Item ID. The `item_id` is always unique; linking the same account at the same institution twice will result in two Items with different `item_id` values. Like all Plaid identifiers, the `item_id` is case-sensitive. */
   item_id?: string | undefined;
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   [key: string]: unknown;
 }
 export type UserAccountSessionGetResponseItemsList = Array<UserAccountItem>;
@@ -14812,8 +14811,8 @@ export interface UserAccountSessionGetResponse {
 }
 export interface GetUserItemRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
   user_id?: string | undefined;
 }
 export type UserItemsGetResponseItemsList = Array<Item>;
@@ -14825,7 +14824,7 @@ export interface UserItemsGetResponse {
 }
 export interface GetUserTransferLimitRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   user_id: string;
 }
 export interface UserGuaranteeLimitsTransactionLimit {
@@ -14853,7 +14852,7 @@ export interface UserTransferLimitsGetResponse {
 }
 export interface GetWalletRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The ID of the e-wallet */
   wallet_id: string;
 }
@@ -14869,7 +14868,7 @@ export interface GetWalletResponse {
 }
 export interface GetWalletTransactionRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The ID of the transaction to fetch */
   transaction_id: string;
 }
@@ -14964,7 +14963,7 @@ export interface GetWalletTransactionResponse {
 }
 export interface GetWatchlistScreeningEntityRequest {
   entity_watchlist_screening_id: string;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   client_id?: string | undefined;
 }
 /** The entity screening object allows you to represent an entity in your system, update its profile, and search for it on various watchlists. Note: Rejected entity screenings will not receive new hits, regardless of entity program configuration. */
@@ -14980,7 +14979,7 @@ export interface WatchlistScreeningEntityGetResponse {
 }
 export interface GetWatchlistScreeningEntityProgramRequest {
   entity_watchlist_program_id: string;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   client_id?: string | undefined;
 }
 /** Shorthand identifier for a specific screening list for entities. `AU_CON`: Australia Department of Foreign Affairs and Trade Consolidated List `CA_CON`: Government of Canada Consolidated List of Sanctions `EU_CON`: European External Action Service Consolidated List `IZ_SOE`: State Owned Enterprise List `IZ_UNC`: United Nations Consolidated Sanctions `IZ_WBK`: World Bank Listing of Ineligible Firms and Individuals `US_CAP`: US OFAC Correspondent Account or Payable-Through Account Sanctions `US_FSE`: US OFAC Foreign Sanctions Evaders `US_MBS`: US Non-SDN Menu-Based Sanctions `US_SDN`: US OFAC Specially Designated Nationals List `US_SSI`: US OFAC Sectoral Sanctions Identifications `US_CMC`: US OFAC Non-SDN Chinese Military-Industrial Complex List `US_UVL`: Bureau of Industry and Security Unverified List `US_SAM`: US System for Award Management Exclusion List `US_TEL`: US Terrorist Exclusion List `UK_HMC`: Foreign, Commonwealth & Development Office UK Sanctions List */
@@ -15022,7 +15021,7 @@ export interface WatchlistScreeningEntityProgramGetResponse {
 }
 export interface GetWatchlistScreeningIndividualRequest {
   watchlist_screening_id: string;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   client_id?: string | undefined;
 }
 /** The screening object allows you to represent a customer in your system, update their profile, and search for them on various watchlists. Note: Rejected customers will not receive new hits, regardless of program configuration. */
@@ -15038,7 +15037,7 @@ export interface WatchlistScreeningIndividualGetResponse {
 }
 export interface GetWatchlistScreeningIndividualProgramRequest {
   watchlist_program_id: string;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   client_id?: string | undefined;
 }
 /** Shorthand identifier for a specific screening list for individuals. `AU_CON`: Australia Department of Foreign Affairs and Trade Consolidated List `CA_CON`: Government of Canada Consolidated List of Sanctions `EU_CON`: European External Action Service Consolidated List `IZ_CIA`: CIA List of Chiefs of State and Cabinet Members `IZ_IPL`: Interpol Red Notices for Wanted Persons List `IZ_PEP`: Politically Exposed Persons List `IZ_UNC`: United Nations Consolidated Sanctions `IZ_WBK`: World Bank Listing of Ineligible Firms and Individuals `UK_HMC`: Foreign, Commonwealth & Development Office UK Sanctions List `US_DPL`: Bureau of Industry and Security Denied Persons List `US_DTC`: US Department of State AECA Debarred `US_FBI`: US Department of Justice FBI Wanted List `US_FSE`: US OFAC Foreign Sanctions Evaders `US_ISN`: US Department of State Nonproliferation Sanctions `US_MBS`: US Non-SDN Menu-Based Sanctions `US_PLC`: US OFAC Palestinian Legislative Council `US_SAM`: US System for Award Management Exclusion List `US_SDN`: US OFAC Specially Designated Nationals List `US_SSI`: US OFAC Sectoral Sanctions Identifications `SG_SOF`: Government of Singapore Terrorists and Terrorist Entities `TR_TWL`: Government of Turkey Terrorist Wanted List `TR_DFD`: Government of Turkey Domestic Freezing Decisions `TR_FOR`: Government of Turkey Foreign Freezing Requests `TR_WMD`: Government of Turkey Weapons of Mass Destruction `TR_CMB`: Government of Turkey Capital Markets Board */
@@ -15088,7 +15087,7 @@ export interface WatchlistScreeningIndividualProgramGetResponse {
 }
 export interface GetWebhookVerificationKeyRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The key ID ( `kid` ) from the JWT header. */
   key_id: string;
 }
@@ -15154,8 +15153,8 @@ export interface IdentityMatchRequestOptions {
 }
 export interface IdentityMatchRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
   user?: IdentityMatchUser | undefined;
   options?: IdentityMatchRequestOptions | undefined;
 }
@@ -15220,7 +15219,7 @@ export interface ItemImportRequestUserAuth {
   /** Your persistent, unique identifier for the customer. */
   user_id: string;
   /** Authorization token used by the legacy Plaid Exchange integration; not required for Permissions Manager callers. */
-  auth_token?: string | Redacted.Redacted<string> | undefined;
+  auth_token?: Redacted.Redacted<string> | undefined;
 }
 /** An optional object to configure `/item/import` request. Retained for the legacy Plaid Exchange integration; not required for Permissions Manager callers. */
 export interface ItemImportRequestOptions {
@@ -15229,7 +15228,7 @@ export interface ItemImportRequestOptions {
 }
 export interface ImportItemRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   institution_id?: string | undefined;
   /** Array of product strings. Sent only by a Plaid-internal caller, the Data Partner Dashboard validation tool; external callers never need it. Not required for Permissions Manager callers, who authenticate with `user_auth.user_id`. */
   products?: ImportItemRequestProductsList | undefined;
@@ -15238,7 +15237,7 @@ export interface ImportItemRequest {
 }
 /** ItemImportResponse defines the response schema for `/item/import` */
 export interface ItemImportResponse {
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   request_id: string;
   [key: string]: unknown;
 }
@@ -15257,7 +15256,7 @@ export interface InstitutionsGetByIdRequestOptions {
 }
 export interface InstitutionsGetByIdRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The ID of the institution to get details about */
   institution_id: string;
   /** Specify which country or countries to include institutions from, using the ISO-3166-1 alpha-2 country code standard. In API versions 2019-05-29 and earlier, the `country_codes` parameter is an optional parameter within the `options` object and will default to `[US]` if it is not supplied. */
@@ -15272,24 +15271,24 @@ export interface InstitutionsGetByIdResponse {
 }
 export interface InvalidateItemAccessTokenRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
 }
 /** ItemAccessTokenInvalidateResponse defines the response schema for `/item/access_token/invalidate` */
 export interface ItemAccessTokenInvalidateResponse {
-  new_access_token: string | Redacted.Redacted<string>;
+  new_access_token: Redacted.Redacted<string>;
   request_id: string;
   [key: string]: unknown;
 }
 export interface ItemPublicTokenExchangeRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Your `public_token`, obtained from the Link `onSuccess` callback or `/sandbox/public_token/create`. */
   public_token: string;
 }
 /** ItemPublicTokenExchangeResponse defines the response schema for `/item/public_token/exchange` */
 export interface ItemPublicTokenExchangeResponse {
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The `item_id` value of the Item associated with the returned `access_token` */
   item_id: string;
   request_id: string;
@@ -15297,14 +15296,14 @@ export interface ItemPublicTokenExchangeResponse {
 }
 export interface LinkOauthCorrelationIdExchangeRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** A `link_correlation_id` from a received OAuth redirect URI callback */
   link_correlation_id: string;
 }
 /** LinkOAuthCorrelationIdExchangeResponse defines the response schema for `/link/oauth/correlation_id/exchange` */
 export interface LinkOAuthCorrelationIdExchangeResponse {
   /** The `link_token` associated to the given `link_correlation_id`, which can be used to re-initialize Link. */
-  link_token: string | Redacted.Redacted<string>;
+  link_token: Redacted.Redacted<string>;
   request_id: string;
   [key: string]: unknown;
 }
@@ -15320,7 +15319,7 @@ export type ListBankTransferEventRequestEventTypesList = Array<
 export type BankTransferEventListDirection = "inbound" | "outbound";
 export interface ListBankTransferEventRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The start datetime of bank transfers to list. This should be in RFC 3339 format (i.e. `2019-12-06T22:35:49Z`) */
   start_date?: string | null | undefined;
   /** The end datetime of bank transfers to list. This should be in RFC 3339 format (i.e. `2019-12-06T22:35:49Z`) */
@@ -15389,7 +15388,7 @@ export interface BankTransferEventListResponse {
 }
 export interface ListCraServicingSubscriptionRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   user_id: string;
 }
 /** All CRA servicing subscriptions for the user, across scopes. */
@@ -15402,7 +15401,7 @@ export interface CraServicingSubscriptionListResponse {
   [key: string]: unknown;
 }
 export interface ListDashboardUserRequest {
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   client_id?: string | undefined;
   cursor?: string | null | undefined;
 }
@@ -15440,7 +15439,7 @@ export interface GetConsentsResponse {
 }
 export interface ListIdentityMatchRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Inclusive start of the query window in RFC 3339 format. On the first request, this cannot be earlier than one calendar year before the current time. */
   start_time: string;
   /** Inclusive end of the query window in RFC 3339 format. Must be on or after `start_time`. */
@@ -15499,7 +15498,7 @@ export interface IdentityMatchListResponse {
   [key: string]: unknown;
 }
 export interface ListIdentityVerificationRequest {
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   client_id?: string | undefined;
   template_id: string;
   client_user_id?: string | undefined;
@@ -15543,8 +15542,8 @@ export interface IdentityVerificationListResponse {
 }
 export interface ListItemActivityRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Cursor used for pagination. */
   cursor?: string | undefined;
   count?: number | undefined;
@@ -15663,8 +15662,8 @@ export interface ItemActivityListResponse {
 }
 export interface ListItemApplicationRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | null | undefined;
 }
 /** Describes the connected application for a particular end user. */
 export interface ConnectedApplication {
@@ -15713,7 +15712,7 @@ export interface ItemApplicationListResponse {
 }
 export interface ListPaymentInitiationPaymentRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The maximum number of payments to return. If `count` is not specified, a maximum of 10 payments will be returned, beginning with the most recent payment before the cursor (if specified). */
   count?: number | null | undefined;
   /** A string in RFC 3339 format (i.e. "2019-12-06T22:35:49Z"). Only payments created before the cursor will be returned. */
@@ -15771,7 +15770,7 @@ export interface PaymentInitiationPaymentListResponse {
 }
 export interface ListPaymentInitiationRecipientRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The maximum number of recipients to return. If `count` is not specified, a maximum of 100 recipients will be returned, beginning with the recipient at the cursor (if specified). */
   count?: number | null | undefined;
   /** A value representing the latest recipient to be included in the response. Set this from `next_cursor` received from the previous `/payment_initiation/recipient/list` request. If provided, the response will only contain that recipient and recipients created before it. If omitted, the response will contain recipients starting from the most recent, and in descending order by the `created_at` time. */
@@ -15803,7 +15802,7 @@ export interface PaymentInitiationRecipientListResponse {
 }
 export interface ListSandboxTransferTestClockRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The start virtual timestamp of test clocks to return. This should be in RFC 3339 format (i.e. `2019-12-06T22:35:49Z`) */
   start_virtual_time?: string | null | undefined;
   /** The end virtual timestamp of test clocks to return. This should be in RFC 3339 format (i.e. `2019-12-06T22:35:49Z`) */
@@ -15821,9 +15820,9 @@ export interface SandboxTransferTestClockListResponse {
   [key: string]: unknown;
 }
 export interface ListStatementsRequest {
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 /** A statement's metadata associated with an account */
 export interface StatementsStatement {
@@ -15872,7 +15871,7 @@ export interface StatementsListResponse {
 }
 export interface ListTransferRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The start `created` datetime of transfers to list. This should be in RFC 3339 format (i.e. `2019-12-06T22:35:49Z`) */
   start_date?: string | null | undefined;
   /** The end `created` datetime of transfers to list. This should be in RFC 3339 format (i.e. `2019-12-06T22:35:49Z`) */
@@ -15932,7 +15931,7 @@ export type TransferEventType =
 export type ListTransferEventRequestEventTypesList = Array<TransferEventType | (string & {})>;
 export interface ListTransferEventRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The start `created` datetime of transfers to list. This should be in RFC 3339 format (i.e. `2019-12-06T22:35:49Z`) */
   start_date?: string | null | undefined;
   /** The end `created` datetime of transfers to list. This should be in RFC 3339 format (i.e. `2019-12-06T22:35:49Z`) */
@@ -16007,7 +16006,7 @@ export interface ListTransferLedgerEventRequest {
   client_id?: string | undefined;
   /** Filter transfer events to only those with the specified originator client. (This field is specifically for resellers. Caller's client ID will be used if this field is not specified.) */
   originator_client_id?: string | null | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The start created datetime of transfers to list. This should be in RFC 3339 format (i.e. 2019-12-06T22:35:49Z) */
   start_date?: string | null | undefined;
   /** The end created datetime of transfers to list. This should be in RFC 3339 format (i.e. 2019-12-06T22:35:49Z) */
@@ -16061,7 +16060,7 @@ export interface TransferLedgerEventListResponse {
 }
 export interface ListTransferOriginatorRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The maximum number of originators to return. */
   count?: number | null | undefined;
   /** The number of originators to skip before returning results. */
@@ -16083,7 +16082,7 @@ export interface TransferOriginatorListResponse {
 }
 export interface ListTransferRecurringRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The start `created` datetime of recurring transfers to list. This should be in RFC 3339 format (i.e. `2019-12-06T22:35:49Z`) */
   start_time?: string | null | undefined;
   /** The end `created` datetime of recurring transfers to list. This should be in RFC 3339 format (i.e. `2019-12-06T22:35:49Z`) */
@@ -16104,7 +16103,7 @@ export interface TransferRecurringListResponse {
 }
 export interface ListTransferRepaymentRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The start `created` datetime of repayments to return (RFC 3339 format). */
   start_date?: string | null | undefined;
   /** The end `created` datetime of repayments to return (RFC 3339 format). */
@@ -16135,7 +16134,7 @@ export interface TransferRepaymentListResponse {
 }
 export interface ListTransferRepaymentReturnRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Identifier of the repayment to query. */
   repayment_id: string;
   /** The maximum number of repayments to return. */
@@ -16165,7 +16164,7 @@ export interface TransferRepaymentReturnListResponse {
 }
 export interface ListTransferSweepRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The start `created` datetime of sweeps to return (RFC 3339 format). */
   start_date?: string | null | undefined;
   /** The end `created` datetime of sweeps to return (RFC 3339 format). */
@@ -16194,7 +16193,7 @@ export interface TransferSweepListResponse {
 }
 export interface ListWalletRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   iso_currency_code?: WalletISOCurrencyCode | (string & {}) | undefined;
   /** A base64 value representing the latest e-wallet that has already been requested. Set this to `next_cursor` received from the previous `/wallet/list` request. If provided, the response will only contain e-wallets created before that e-wallet. If omitted, the response will contain e-wallets starting from the most recent, and in descending order. */
   cursor?: string | undefined;
@@ -16232,7 +16231,7 @@ export interface WalletTransactionListRequestOptions {
 }
 export interface ListWalletTransactionRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The ID of the e-wallet to fetch transactions from */
   wallet_id: string;
   /** A value representing the latest transaction to be included in the response. Set this from `next_cursor` received in the previous `/wallet/transaction/list` request. If provided, the response will only contain that transaction and transactions created before it. If omitted, the response will contain transactions starting from the most recent, and in descending order by the `created_at` time. */
@@ -16294,7 +16293,7 @@ export interface WalletTransactionListResponse {
   [key: string]: unknown;
 }
 export interface ListWatchlistScreeningEntityRequest {
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   client_id?: string | undefined;
   entity_watchlist_program_id: string;
   client_user_id?: string | undefined;
@@ -16324,7 +16323,7 @@ export interface WatchlistScreeningEntityListResponse {
   [key: string]: unknown;
 }
 export interface ListWatchlistScreeningEntityHistoryRequest {
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   client_id?: string | undefined;
   entity_watchlist_screening_id: string;
   cursor?: string | null | undefined;
@@ -16341,7 +16340,7 @@ export interface WatchlistScreeningEntityHistoryListResponse {
   [key: string]: unknown;
 }
 export interface ListWatchlistScreeningEntityHitRequest {
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   client_id?: string | undefined;
   entity_watchlist_screening_id: string;
   cursor?: string | null | undefined;
@@ -16500,7 +16499,7 @@ export interface WatchlistScreeningEntityHitListResponse {
   [key: string]: unknown;
 }
 export interface ListWatchlistScreeningEntityProgramRequest {
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   client_id?: string | undefined;
   cursor?: string | null | undefined;
 }
@@ -16532,7 +16531,7 @@ export interface WatchlistScreeningEntityProgramListResponse {
   [key: string]: unknown;
 }
 export interface ListWatchlistScreeningEntityReviewRequest {
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   client_id?: string | undefined;
   entity_watchlist_screening_id: string;
   cursor?: string | null | undefined;
@@ -16564,7 +16563,7 @@ export interface WatchlistScreeningEntityReviewListResponse {
   [key: string]: unknown;
 }
 export interface ListWatchlistScreeningIndividualRequest {
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   client_id?: string | undefined;
   watchlist_program_id: string;
   client_user_id?: string | undefined;
@@ -16594,7 +16593,7 @@ export interface WatchlistScreeningIndividualListResponse {
   [key: string]: unknown;
 }
 export interface ListWatchlistScreeningIndividualHistoryRequest {
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   client_id?: string | undefined;
   watchlist_screening_id: string;
   cursor?: string | null | undefined;
@@ -16611,7 +16610,7 @@ export interface WatchlistScreeningIndividualHistoryListResponse {
   [key: string]: unknown;
 }
 export interface ListWatchlistScreeningIndividualHitRequest {
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   client_id?: string | undefined;
   watchlist_screening_id: string;
   cursor?: string | null | undefined;
@@ -16730,7 +16729,7 @@ export interface WatchlistScreeningIndividualHitListResponse {
   [key: string]: unknown;
 }
 export interface ListWatchlistScreeningIndividualProgramRequest {
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   client_id?: string | undefined;
   cursor?: string | null | undefined;
 }
@@ -16762,7 +16761,7 @@ export interface WatchlistScreeningIndividualProgramListResponse {
   [key: string]: unknown;
 }
 export interface ListWatchlistScreeningIndividualReviewRequest {
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   client_id?: string | undefined;
   watchlist_screening_id: string;
   cursor?: string | null | undefined;
@@ -16794,10 +16793,10 @@ export interface WatchlistScreeningIndividualReviewListResponse {
   [key: string]: unknown;
 }
 export interface OauthIntrospectRequest {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   client_id?: string | undefined;
-  client_secret?: string | Redacted.Redacted<string> | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 /** OAuth token introspect response */
 export interface OAuthIntrospectResponse {
@@ -16835,22 +16834,22 @@ export type OAuthSubjectTokenType =
 export interface OauthTokenRequest {
   grant_type: OAuthGrantType | (string & {});
   client_id?: string | undefined;
-  client_secret?: string | Redacted.Redacted<string> | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   scope?: string | undefined;
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** URI of the target resource server */
   resource?: string | undefined;
   /** Used when exchanging a token. The meaning depends on the `subject_token_type`: - For `urn:plaid:params:tokens:user`: Must be the same as the `client_id`. - For `urn:plaid:params:oauth:user-token`: The other `client_id` to exchange tokens to. - For `urn:plaid:params:credit:multi-user`: a `client_id` or one of the supported CRA partner URNs: `urn:plaid:params:cra-partner:experian`, `urn:plaid:params:cra-partner:fannie-mae`, or `urn:plaid:params:cra-partner:freddie-mac`. */
   audience?: string | undefined;
   /** Token representing the subject. The meaning depends on the `subject_token_type`. For `urn:plaid:params:tokens:user`, the `subject_token` must be a Plaid-issued user token from the `/user/create` endpoint. For `urn:plaid:params:oauth:user-token`, the `subject_token` must be an OAuth refresh token issued from the `/oauth/token` endpoint. */
-  subject_token?: string | Redacted.Redacted<string> | undefined;
+  subject_token?: Redacted.Redacted<string> | undefined;
   subject_token_type?: OAuthSubjectTokenType | (string & {}) | undefined;
 }
 /** OAuth token grant success response */
 export interface OAuthTokenResponse {
-  access_token: string | Redacted.Redacted<string>;
-  refresh_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   /** The type of the returned token. `Bearer` for OAuth access tokens. */
   token_type: string;
   /** Time remaining in seconds before expiration. */
@@ -16867,7 +16866,7 @@ export interface PaymentAmountToRefund {
 }
 export interface PaymentInitiationPaymentReverseRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The ID of the payment to reverse */
   payment_id: string;
   idempotency_key: string;
@@ -16888,8 +16887,8 @@ export interface PaymentInitiationPaymentReverseResponse {
 }
 export interface ProcessorIdentityMatchRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  processor_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  processor_token: Redacted.Redacted<string>;
   user?: IdentityMatchUser | undefined;
 }
 /** ProcessorIdentityMatchResponse defines the response schema for `/processor/identity/match` */
@@ -16913,8 +16912,8 @@ export type SignalPaymentMethod =
   | "MULTIPLE_PAYMENT_METHODS";
 export interface ProcessorSignalDecisionReportRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  processor_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  processor_token: Redacted.Redacted<string>;
   /** Must be the same as the `client_transaction_id` supplied when calling `/processor/signal/evaluate` */
   client_transaction_id: string;
   /** `true` if the ACH transaction was initiated, `false` otherwise. This field must be returned as a boolean. If formatted incorrectly, this will result in an [`INVALID_FIELD`](https://plaid.com/docs/errors/invalid-request/#invalid_field) error. */
@@ -16976,8 +16975,8 @@ export interface SignalDevice {
 }
 export interface ProcessorSignalEvaluateRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  processor_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  processor_token: Redacted.Redacted<string>;
   /** The unique ID that you would like to use to refer to this transaction. For your convenience mapping your internal data, you could use your internal ID/identifier for this transaction. The max length for this field is 36 characters. */
   client_transaction_id: string;
   /** The transaction amount, in USD (e.g. `102.05`) */
@@ -17207,8 +17206,8 @@ export interface ProcessorSignalEvaluateResponse {
 }
 export interface ProcessorSignalPrepareRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  processor_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  processor_token: Redacted.Redacted<string>;
 }
 /** ProcessorSignalPrepareResponse defines the response schema for `/processor/signal/prepare` */
 export interface ProcessorSignalPrepareResponse {
@@ -17217,8 +17216,8 @@ export interface ProcessorSignalPrepareResponse {
 }
 export interface ProcessorSignalReturnReportRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  processor_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  processor_token: Redacted.Redacted<string>;
   /** Must be the same as the `client_transaction_id` supplied when calling `/processor/signal/evaluate` */
   client_transaction_id: string;
   /** Must be a valid ACH return code (e.g. "R01") If formatted incorrectly, this will result in an [`INVALID_FIELD`](https://plaid.com/docs/errors/invalid-request/#invalid_field) error. */
@@ -17250,7 +17249,7 @@ export interface ProtectModelInputs {
 }
 export interface ProtectComputeRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The name of the Trust Index model to use for scoring. Examples: `ti-link-session-3` or `ti-link-session-3.0` (link-session fraud), `ti-identity-2.0` (identity fraud), and `cash-advance-ongoing-<client>-1.0` (cash advances). Cash-advance models are client-scoped; use the model name issued for your client. The model specified may require certain fields within `model_inputs`; for example, `ti-link-session-2` requires the `link` field. Cash-advance models do not use `model_inputs`. */
   model: string;
   user: ProtectUser;
@@ -17297,8 +17296,8 @@ export interface AssetReportRefreshRequestOptions {
 }
 export interface RefreshAssetReportRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  asset_report_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  asset_report_token: Redacted.Redacted<string>;
   /** The maximum number of days of history to include in the Asset Report. Must be an integer. If not specified, the value from the original call to `/asset_report/create` will be used. */
   days_requested?: number | null | undefined;
   options?: AssetReportRefreshRequestOptions | undefined;
@@ -17306,14 +17305,14 @@ export interface RefreshAssetReportRequest {
 /** AssetReportRefreshResponse defines the response schema for `/asset_report/refresh` */
 export interface AssetReportRefreshResponse {
   asset_report_id: string;
-  asset_report_token: string | Redacted.Redacted<string>;
+  asset_report_token: Redacted.Redacted<string>;
   request_id: string;
   [key: string]: unknown;
 }
 export interface RefreshCashflowReportRequest {
   client_id?: string | undefined;
-  access_token: string | Redacted.Redacted<string>;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Number of days to retrieve transactions data for (1 to 730) */
   days_requested: number;
 }
@@ -17333,8 +17332,8 @@ export interface CreditPayrollIncomeRefreshRequestOptions {
 }
 export interface RefreshCreditPayrollIncomeRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
   user_id?: string | undefined;
   options?: CreditPayrollIncomeRefreshRequestOptions | undefined;
 }
@@ -17346,24 +17345,24 @@ export interface CreditPayrollIncomeRefreshResponse {
 }
 export interface RefreshCreditRelayRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The `relay_token` granting access to the report you would like to refresh. */
-  relay_token: string | Redacted.Redacted<string>;
+  relay_token: Redacted.Redacted<string>;
   report_type: ReportType | (string & {});
   /** The URL registered to receive webhooks when the report of a relay token has been refreshed. */
   webhook?: string | null | undefined;
 }
 /** CreditRelayRefreshResponse defines the response schema for `/credit/relay/refresh` */
 export interface CreditRelayRefreshResponse {
-  relay_token: string | Redacted.Redacted<string>;
+  relay_token: Redacted.Redacted<string>;
   asset_report_id?: string | undefined;
   request_id: string;
   [key: string]: unknown;
 }
 export interface RefreshIdentityRequest {
   client_id?: string | undefined;
-  access_token: string | Redacted.Redacted<string>;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 /** IdentityRefreshResponse defines the response schema for `/identity/refresh` */
 export interface IdentityRefreshResponse {
@@ -17372,8 +17371,8 @@ export interface IdentityRefreshResponse {
 }
 export interface RefreshInvestmentRequest {
   client_id?: string | undefined;
-  access_token: string | Redacted.Redacted<string>;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 /** InvestmentsRefreshResponse defines the response schema for `/investments/refresh` */
 export interface InvestmentsRefreshResponse {
@@ -17382,8 +17381,8 @@ export interface InvestmentsRefreshResponse {
 }
 export interface RefreshProcessorTransactionRequest {
   client_id?: string | undefined;
-  processor_token: string | Redacted.Redacted<string>;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  processor_token: Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 /** ProcessorTransactionsRefreshResponse defines the response schema for `/processor/transactions/refresh` */
 export interface ProcessorTransactionsRefreshResponse {
@@ -17391,9 +17390,9 @@ export interface ProcessorTransactionsRefreshResponse {
   [key: string]: unknown;
 }
 export interface RefreshStatementRequest {
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The start date for statements, in "YYYY-MM-DD" format, e.g. "2023-08-30". To determine whether a statement falls within the specified date range, Plaid will use the statement posted date. The statement posted date is typically either the last day of the statement period, or the following day. */
   start_date: string;
   /** The end date for statements, in "YYYY-MM-DD" format, e.g. "2023-10-30". You can request up to two years of data. To determine whether a statement falls within the specified date range, Plaid will use the statement posted date. The statement posted date is typically either the last day of the statement period, or the following day. */
@@ -17406,8 +17405,8 @@ export interface StatementsRefreshResponse {
 }
 export interface RefreshTransactionRequest {
   client_id?: string | undefined;
-  access_token: string | Redacted.Redacted<string>;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 /** TransactionsRefreshResponse defines the response schema for `/transactions/refresh` */
 export interface TransactionsRefreshResponse {
@@ -17418,7 +17417,7 @@ export interface RefreshUserFinancialDataRequest {
   /** A Plaid-generated ID that identifies the end user. */
   user_id: string;
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 /** RefreshResult represents the result status of a user refresh for a specific item. */
 export interface RefreshResult {
@@ -17442,7 +17441,7 @@ export interface RefreshUserTransactionRequest {
   /** A Plaid-generated ID that identifies the end user. */
   user_id: string;
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 export type UserTransactionsRefreshResponseResultsList = Array<RefreshResult>;
 /** UserTransactionsRefreshResponse defines the response schema for `/user/transactions/refresh` */
@@ -17500,7 +17499,7 @@ export interface CraLoanRegisterApplication {
 }
 /** Contains loan data to register. */
 export interface CraLoanRegister {
-  user_token: string | Redacted.Redacted<string>;
+  user_token: Redacted.Redacted<string>;
   loan_id: string;
   type: CraLoanType | (string & {});
   payment_schedule: CraLoanPaymentSchedule | (string & {});
@@ -17516,7 +17515,7 @@ export interface CraLoanRegister {
 export type RegisterCraLoanRequestLoansList = Array<CraLoanRegister>;
 export interface RegisterCraLoanRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** A list of loans to register. */
   loans: RegisterCraLoanRequestLoansList;
 }
@@ -17529,7 +17528,7 @@ export interface CraLoansRegisterResponse {
 export type CraLoanApplicationDecision = "APPROVED" | "DECLINED" | "OTHER";
 /** Contains loan application data. */
 export interface CraLoanApplication {
-  user_token: string | Redacted.Redacted<string>;
+  user_token: Redacted.Redacted<string>;
   application_id: string;
   type: CraLoanType | (string & {});
   decision: CraLoanApplicationDecision | (string & {});
@@ -17543,7 +17542,7 @@ export interface CraLoanApplication {
 export type RegisterCraLoansApplicationRequestApplicationsList = Array<CraLoanApplication>;
 export interface RegisterCraLoansApplicationRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** A list of loan applications to register. */
   applications: RegisterCraLoansApplicationRequestApplicationsList;
 }
@@ -17554,8 +17553,8 @@ export interface CraLoansApplicationsRegisterResponse {
 }
 export interface RemoveAssetReportRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  asset_report_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  asset_report_token: Redacted.Redacted<string>;
 }
 /** AssetReportRemoveResponse defines the response schema for `/asset_report/remove` */
 export interface AssetReportRemoveResponse {
@@ -17566,9 +17565,9 @@ export interface AssetReportRemoveResponse {
 }
 export interface RemoveCreditRelayRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The `relay_token` you would like to revoke. */
-  relay_token: string | Redacted.Redacted<string>;
+  relay_token: Redacted.Redacted<string>;
 }
 /** CreditRelayRemoveResponse defines the response schema for `/credit/relay/remove` */
 export interface CreditRelayRemoveResponse {
@@ -17587,8 +17586,8 @@ export type ItemRemoveReasonCode =
   | "OTHER";
 export interface RemoveItemRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
   reason_code?: ItemRemoveReasonCode | (string & {}) | null | undefined;
   /** Additional context or details about the reason for removing the Item. Personally identifiable information, such as an email address or phone number, should not be included in the `reason_note`. */
   reason_note?: string | null | undefined;
@@ -17600,7 +17599,7 @@ export interface ItemRemoveResponse {
 }
 export interface RemovePartnerCustomerRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The `client_id` of the end customer to be removed. */
   end_customer_client_id: string;
 }
@@ -17611,9 +17610,9 @@ export interface PartnerCustomerRemoveResponse {
 }
 export interface RemoveUserRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   user_id?: string | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
 }
 /** UserRemoveResponse defines the response schema for `/user/remove` */
 export interface UserRemoveResponse {
@@ -17622,7 +17621,7 @@ export interface UserRemoveResponse {
 }
 export interface RemoveUserIdentityRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   user_id: string;
 }
 /** UserIdentityRemoveResponse defines the response schema for `/user/identity/remove` */
@@ -17634,8 +17633,8 @@ export interface UserIdentityRemoveResponse {
 export type RemoveUserItemRequestItemIdsList = Array<string>;
 export interface RemoveUserItemRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
   user_id?: string | undefined;
   /** An array of `item_id`s to be deleted. All Items for removal must be currently associated with the provided `user_id` or `user_token`. Otherwise, the entire operation will error and no Items will be deleted. */
   item_ids: RemoveUserItemRequestItemIdsList;
@@ -17647,8 +17646,8 @@ export interface UserItemsRemoveResponse {
 }
 export interface RemoveUserThirdPartyTokenRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  third_party_user_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  third_party_user_token: Redacted.Redacted<string>;
 }
 /** UserThirdPartyTokenRemoveResponse defines the response schema for `/user/third_party_token/remove` */
 export interface UserThirdPartyTokenRemoveResponse {
@@ -17689,7 +17688,7 @@ export interface RetryIdentityVerificationRequest {
   /** A flag specifying whether you would like Plaid to expose a shareable URL for the verification being retried. If a value for this flag is not specified, the `is_shareable` setting from the original verification attempt will be used. */
   is_shareable?: boolean | null | undefined;
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 /** An identity verification attempt represents a customer's attempt to verify their identity, reflecting the required steps for completing the session, the results for each step, and information collected in the process. */
 export interface IdentityVerificationRetryResponse {
@@ -17728,10 +17727,10 @@ export interface RevokeFdxConsentRequest {
 }
 export interface RevokeFdxConsentResponse {}
 export interface RevokeOauthRequest {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   client_id?: string | undefined;
-  client_secret?: string | Redacted.Redacted<string> | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 /** Successful OAuth token revoke response */
 export interface OAuthRevokeResponse {
@@ -17740,7 +17739,7 @@ export interface OAuthRevokeResponse {
 }
 export interface RevokePaymentInitiationConsentRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The consent ID. */
   consent_id: string;
 }
@@ -17768,7 +17767,7 @@ export interface SandboxCraServicingSimulateRequestOptions {
 }
 export interface SandboxCraServicingSimulateRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The Servicing subscription to simulate an update for. Upon calling this endpoint, Plaid will simulate a report creation for all products referenced by this subscription ID. */
   subscription_id: string;
   /** The user to simulate an update for, in place of a `subscription_id`. */
@@ -17784,7 +17783,7 @@ export interface SandboxCraServicingSimulateResponse {
 }
 export interface SandboxFdxConsentSeedRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The data provider's identifier for the end user to associate the seeded consent grant with. */
   customer_id: string;
   application_id: string;
@@ -17811,7 +17810,7 @@ export type SandboxIncomeWebhookFireRequestWebhookCode =
   | "USER_INCOME_VERIFICATION_RISK_SIGNALS";
 export interface SandboxIncomeFireWebhookRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The Item ID associated with the verification. */
   item_id: string;
   /** The user identifier to include in the test webhook. For `USER_INCOME_VERIFICATION` and `USER_INCOME_VERIFICATION_RISK_SIGNALS`, use the `user_id` returned by `/user/create`, which begins with `usr_`. For `INCOME_VERIFICATION` and `INCOME_VERIFICATION_RISK_SIGNALS`, use the legacy webhook `user_id` associated with the user token. */
@@ -17832,8 +17831,8 @@ export interface SandboxIncomeFireWebhookResponse {
 }
 export interface SandboxItemApplicationSeedRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
   application_id: string;
 }
 /** SandboxItemApplicationSeedResponse defines the response schema for `/sandbox/item/application/seed` */
@@ -17863,6 +17862,7 @@ export type SandboxItemFireWebhookRequestWebhookCode =
   | "USER_ACCOUNT_REVOKED"
   | "PENDING_DISCONNECT"
   | "CONSENT_UPDATED"
+  | "PENDING_EXPIRATION"
   | "RECURRING_TRANSACTIONS_UPDATE"
   | "LOGIN_REPAIRED"
   | "SYNC_UPDATES_AVAILABLE"
@@ -17875,8 +17875,8 @@ export interface SandboxItemFireWebhookRequestOptions {
 }
 export interface SandboxItemFireWebhookRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
   webhook_type?: WebhookType | (string & {}) | undefined;
   /** The webhook codes that can be fired by this test endpoint. */
   webhook_code: SandboxItemFireWebhookRequestWebhookCode | (string & {});
@@ -17891,8 +17891,8 @@ export interface SandboxItemFireWebhookResponse {
 }
 export interface SandboxItemResetLoginRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
 }
 /** SandboxItemResetLoginResponse defines the response schema for `/sandbox/item/reset_login` */
 export interface SandboxItemResetLoginResponse {
@@ -17907,8 +17907,8 @@ export type SandboxItemSetVerificationStatusRequestVerificationStatus =
   | "verification_expired";
 export interface SandboxItemSetVerificationStatusRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
   /** The `account_id` of the account whose verification status is to be modified */
   account_id: string;
   /** The verification status to set the account to. */
@@ -17929,7 +17929,7 @@ export type SandboxOauthSelectAccountsResponse = { [key: string]: unknown | unde
 export type SandboxOauthSelectAccountsResponse2 = SandboxOauthSelectAccountsResponse;
 export interface SandboxPaymentSimulateRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The ID of the payment to simulate */
   payment_id: string;
   /** The webhook URL to use for any payment events triggered by the simulated status change. Used only if the payment is not yet associated with an Item; otherwise, events are sent to the Item's webhook. */
@@ -17946,7 +17946,7 @@ export interface SandboxPaymentSimulateResponse {
 }
 export interface SandboxTransferFireWebhookRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The URL to which the webhook should be sent. */
   webhook: string;
 }
@@ -17964,7 +17964,7 @@ export type TransferLedgerSweepSimulateEventType =
   | "sweep.funds_available";
 export interface SandboxTransferLedgerDepositSimulateRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   sweep_id: string;
   event_type: TransferLedgerSweepSimulateEventType | (string & {});
   failure_reason?: TransferFailure | null | undefined;
@@ -17976,7 +17976,7 @@ export interface SandboxTransferLedgerDepositSimulateResponse {
 }
 export interface SandboxTransferLedgerSimulateAvailableRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Specify which ledger balance to simulate converting pending balance to available balance. If this field is left blank, pending balance is converted to available balance for all of your ledgers (or all of the given originator's ledgers). */
   ledger_id?: string | null | undefined;
   /** Client ID of the end customer (i.e. the originator). Only applicable to Transfer for Platforms customers. */
@@ -17993,7 +17993,7 @@ export interface SandboxTransferLedgerSimulateAvailableResponse {
 }
 export interface SandboxTransferLedgerWithdrawSimulateRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   sweep_id: string;
   event_type: TransferLedgerSweepSimulateEventType | (string & {});
   failure_reason?: TransferFailure | null | undefined;
@@ -18005,7 +18005,7 @@ export interface SandboxTransferLedgerWithdrawSimulateResponse {
 }
 export interface SandboxTransferRefundSimulateRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   refund_id: string;
   /** Plaid's unique identifier for a test clock. If provided, the event to be simulated is created at the `virtual_time` on the provided `test_clock`. */
   test_clock_id?: string | null | undefined;
@@ -18022,7 +18022,7 @@ export interface SandboxTransferRefundSimulateResponse {
 }
 export interface SandboxTransferSimulateRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   transfer_id: string;
   /** Plaid's unique identifier for a test clock. If provided, the event to be simulated is created at the `virtual_time` on the provided `test_clock`. */
   test_clock_id?: string | null | undefined;
@@ -18039,7 +18039,7 @@ export interface SandboxTransferSimulateResponse {
 }
 export interface SandboxTransferSweepSimulateRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Plaid's unique identifier for a test clock. If provided, the sweep to be simulated is created on the day of the `virtual_time` on the `test_clock`. If the date of `virtual_time` is on weekend or a federal holiday, the next available banking day is used. */
   test_clock_id?: string | null | undefined;
   /** The webhook URL to which a `TRANSFER_EVENTS_UPDATE` webhook should be sent. */
@@ -18055,7 +18055,7 @@ export interface SandboxTransferSweepSimulateResponse {
 }
 export interface SandboxTransferTestClockAdvanceRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   test_clock_id: string;
   new_virtual_time: string;
 }
@@ -18074,9 +18074,9 @@ export type SandboxUserFireWebhookCode =
   | "CHECK_REPORT_FAILED";
 export interface SandboxUserFireWebhookRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   user_id?: string | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
   webhook_type: SandboxUserFireWebhookType | (string & {});
   webhook_code: SandboxUserFireWebhookCode | (string & {});
   /** The destination URL that the test webhook will be sent to. */
@@ -18093,8 +18093,8 @@ export interface SandboxUserFireWebhookResponse {
 export type SandboxUserResetLoginRequestItemIdsList = Array<string>;
 export interface SandboxUserResetLoginRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
   /** An array of `item_id`s associated with the User to be reset. If empty or `null`, this field will default to resetting all Items associated with the User. */
   item_ids?: SandboxUserResetLoginRequestItemIdsList | null | undefined;
   user_id?: string | undefined;
@@ -18129,7 +18129,7 @@ export interface InstitutionsSearchRequestOptions {
 }
 export interface SearchInstitutionRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The search query. Institutions with names matching the query are returned */
   query: string;
   /** Filter the Institutions based on whether they support all products listed in `products`. Provide `null` to get institutions regardless of supported products. Note that when `auth` is specified as a product, if you are enabled for Instant Match or Automated Micro-deposits, institutions that support those products will be returned even if `auth` is not present in their product array. To search for Transfer support, use `auth`; to search for Signal Transaction Scores support, use `balance`. */
@@ -18149,7 +18149,7 @@ export interface InstitutionsSearchResponse {
 }
 export interface SearchIssueRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** A unique identifier for the Plaid Item. */
   item_id?: string | undefined;
   /** A unique identifier for the Link session. */
@@ -18177,7 +18177,7 @@ export interface UserAccountSessionEvent {
 }
 export interface SendUserAccountSessionEventRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Optional cohort identifier for the user session. */
   cohort_id?: string | undefined;
   /** The Link session identifier. */
@@ -18193,8 +18193,8 @@ export interface UserAccountSessionEventSendResponse {
 export type SetProcessorTokenPermissionsRequestProductsList = Array<Products | (string & {})>;
 export interface SetProcessorTokenPermissionsRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  processor_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  processor_token: Redacted.Redacted<string>;
   /** A list of products the processor token should have access to. An empty list will grant access to all products. */
   products: SetProcessorTokenPermissionsRequestProductsList;
 }
@@ -18205,7 +18205,7 @@ export interface ProcessorTokenPermissionsSetResponse {
 }
 export interface SignalDecisionReportRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Must be the same as the `client_transaction_id` supplied when calling `/signal/evaluate` */
   client_transaction_id: string;
   /** `true` if the ACH transaction was initiated, `false` otherwise. This field must be returned as a boolean. If formatted incorrectly, this will result in an [`INVALID_FIELD`](https://plaid.com/docs/errors/invalid-request/#invalid_field) error. */
@@ -18226,8 +18226,8 @@ export interface SignalDecisionReportResponse {
 }
 export interface SignalEvaluateRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
   /** The Plaid `account_id` of the account that is the funding source for the proposed transaction. The `account_id` is returned in the `/accounts/get` endpoint as well as the [`onSuccess`](https://plaid.com/docs/link/ios/#link-ios-onsuccess-linkSuccess-metadata-accounts-id) callback metadata. This will return an [`INVALID_ACCOUNT_ID`](https://plaid.com/docs/errors/invalid-input/#invalid_account_id) error if the account has been removed at the bank or if the `account_id` is no longer valid. */
   account_id: string;
   /** The unique ID that you would like to use to refer to this evaluation attempt - for example, a payment attempt ID. You will use this later to debug this evaluation, and/or report an ACH return, etc. The max length for this field is 36 characters. The `client_transaction_id` also functions as an idempotency key; calling `/signal/evaluate` with a previously used `client_transaction_id` will return the results of the previous evaluation rather than triggering a fresh evaluation. */
@@ -18271,8 +18271,8 @@ export interface SignalEvaluateResponse {
 }
 export interface SignalPrepareRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
 }
 /** SignalPrepareResponse defines the response schema for `/signal/prepare` */
 export interface SignalPrepareResponse {
@@ -18281,7 +18281,7 @@ export interface SignalPrepareResponse {
 }
 export interface SignalReturnReportRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Must be the same as the `client_transaction_id` supplied when calling `/signal/evaluate`. */
   client_transaction_id: string;
   /** Must be a valid ACH return code (e.g. "R01") If formatted incorrectly, this will result in an [`INVALID_FIELD`](https://plaid.com/docs/errors/invalid-request/#invalid_field) error. */
@@ -18301,8 +18301,8 @@ export type SignalScheduleDefaultPaymentMethod =
   | "MULTIPLE_PAYMENT_METHODS";
 export interface SignalScheduleRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
   /** The Plaid `account_id` of the account that is the funding source for the proposed transaction. The `account_id` is returned in the `/accounts/get` endpoint as well as the [`onSuccess`](https://plaid.com/docs/link/ios/#link-ios-onsuccess-linkSuccess-metadata-accounts-id) callback metadata. This will return an [`INVALID_ACCOUNT_ID`](https://plaid.com/docs/errors/invalid-input/#invalid_account_id) error if the account has been removed at the bank or if the `account_id` is no longer valid. */
   account_id: string;
   /** The unique ID that you would like to use to refer to this transaction. For your convenience mapping your internal data, you could use your internal ID/identifier for this transaction. The max length for this field is 36 characters. */
@@ -18388,7 +18388,7 @@ export interface TransferOriginatorAddress {
 }
 /** The originator's funding account, linked with Plaid Link or `/transfer/migrate_account`. */
 export interface TransferFundingAccount {
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The Plaid `account_id` for the newly created Item. */
   account_id: string;
 }
@@ -18409,7 +18409,7 @@ export interface TransferOriginatorDiligence {
 }
 export interface SubmitTransferDiligenceRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Client ID of the originator whose diligence that you want to submit. */
   originator_client_id: string;
   originator_diligence: TransferOriginatorDiligence;
@@ -18433,7 +18433,7 @@ export type SubmitTransferPlatformRequirementRequestRequirementSubmissionsList =
   Array<TransferPlatformRequirementSubmission>;
 export interface SubmitTransferPlatformRequirementRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The client ID of the originator */
   originator_client_id: string;
   /** Use the `/transfer/platform/requirement/submit` endpoint to submit a list of requirement submissions that all relate to the originator. Must contain between 1 and 50 requirement submissions. See [Requirement type schema documentation](https://docs.google.com/document/d/1NEQkTD0sVK50iAQi6xHigrexDUxZ4QxXqSEfV_FFTiU/) for a list of requirements and possible values. */
@@ -18446,7 +18446,7 @@ export interface TransferPlatformRequirementSubmitResponse {
 }
 export interface SubscribeIssueRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The unique identifier of the issue to subscribe to. */
   issue_id: string;
   /** The webhook URL where notifications should be sent when the issue status changes. */
@@ -18459,7 +18459,7 @@ export interface IssuesSubscribeResponse {
 }
 export interface SyncBankTransferEventRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The latest (largest) `event_id` fetched via the sync endpoint, or 0 initially. */
   after_id: number;
   /** The maximum number of bank transfer events to return. */
@@ -18488,8 +18488,8 @@ export interface TransactionsSyncRequestOptions {
 }
 export interface SyncProcessorTransactionRequest {
   client_id?: string | undefined;
-  processor_token: string | Redacted.Redacted<string>;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  processor_token: Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The cursor value represents the last update requested. Providing it will cause the response to only return changes after this update. If omitted, the entire history of updates will be returned, starting with the first-added transactions on the Item. Note: The upper-bound length of this cursor is 256 characters of base64. */
   cursor?: string | undefined;
   /** The number of transaction updates to fetch. */
@@ -18575,8 +18575,8 @@ export interface ProcessorTransactionsSyncResponse {
 }
 export interface SyncTransactionRequest {
   client_id?: string | undefined;
-  access_token: string | Redacted.Redacted<string>;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The cursor value represents the last update requested. Providing it will cause the response to only return changes after this update. If omitted, the entire history of updates will be returned, starting with the first-added transactions on the Item. The cursor also accepts the special value of `"now"`, which can be used to fast-forward the cursor as part of migrating an existing Item from `/transactions/get` to `/transactions/sync`. For more information, see the [Transactions sync migration guide](https://plaid.com/docs/transactions/sync-migration/). Note that using the `"now"` value is not supported for any use case other than migrating existing Items from `/transactions/get`. The upper-bound length of this cursor is 256 characters of base64. */
   cursor?: string | undefined;
   /** The number of transaction updates to fetch. */
@@ -18626,8 +18626,8 @@ export type ProductsTerminateReasonCode =
   | "OTHER";
 export interface TerminateItemProductRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
   reason_code: ProductsTerminateReasonCode | (string & {});
   /** Additional context or details about the reason for terminating products on the Item. Personally identifiable information, such as an email address or phone number, should not be included in the `reason_note`. */
   reason_note?: string | null | undefined;
@@ -18639,7 +18639,7 @@ export interface ItemProductsTerminateResponse {
 }
 export interface TerminateUserProductRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   user_id: string;
   reason_code: ProductsTerminateReasonCode | (string & {});
   /** Additional context or details about the reason for terminating user-based products. Personally identifiable information, such as an email address or phone number, should not be included in the `reason_note`. */
@@ -18704,7 +18704,7 @@ export interface TransactionsEnrichRequestOptions {
 }
 export interface TransactionsEnrichRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The account type for the requested transactions (either `depository` or `credit`). */
   account_type: string;
   /** An array of transaction objects to be enriched by Plaid. Maximum of 100 transactions per request. */
@@ -18795,7 +18795,7 @@ export interface TransactionsEnrichResponse {
 }
 export interface TransferEventSyncRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The latest (largest) `event_id` fetched via the sync endpoint, or 0 initially. */
   after_id: number;
   /** The maximum number of transfer events to return. */
@@ -18814,7 +18814,7 @@ export interface TransferEventSyncResponse {
 export type TransferACHNetwork = "ach" | "same-day-ach";
 export interface TransferLedgerDepositRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   originator_client_id?: string | null | undefined;
   funding_account_id?: string | null | undefined;
   /** Specify which ledger balance to deposit to. Customers can find a list of `ledger_id`s in the Accounts page of your Plaid Dashboard. If this field is left blank, this will default to the id of the default ledger balance. */
@@ -18833,7 +18833,7 @@ export interface TransferLedgerDepositResponse {
 }
 export interface TransferLedgerDistributeRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The Ledger to pull money from. */
   from_ledger_id: string;
   /** The Ledger to credit money to. */
@@ -18851,7 +18851,7 @@ export interface TransferLedgerDistributeResponse {
 }
 export interface TransferLedgerWithdrawRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   originator_client_id?: string | null | undefined;
   funding_account_id?: string | null | undefined;
   /** Specify which ledger balance to withdraw from. Customers can find a list of `ledger_id`s in the Accounts page of your Plaid Dashboard. If this field is left blank, this will default to the id of the default ledger balance. */
@@ -18871,7 +18871,7 @@ export interface TransferLedgerWithdrawResponse {
 }
 export interface TransferMigrateAccountRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The user's account number. */
   account_number: string;
   /** The user's routing number. */
@@ -18884,7 +18884,7 @@ export interface TransferMigrateAccountRequest {
 /** Defines the response schema for `/transfer/migrate_account` */
 export interface TransferMigrateAccountResponse {
   /** The Plaid `access_token` for the newly created Item. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The Plaid `account_id` for the newly created Item. */
   account_id: string;
   request_id: string;
@@ -18892,7 +18892,7 @@ export interface TransferMigrateAccountResponse {
 }
 export interface TransferReturnRecoverRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   transfer_id: string;
   amount: string;
   idempotency_key: string;
@@ -18904,8 +18904,8 @@ export interface TransferReturnRecoverResponse {
 }
 export interface UnlinkItemApplicationRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
   application_id: string;
 }
 /** ItemApplicationUnlinkResponse defines the response schema for `/item/application/unlink` */
@@ -18925,7 +18925,7 @@ export interface CraLoanUnregister {
 export type UnregisterCraLoanRequestLoansList = Array<CraLoanUnregister>;
 export interface UnregisterCraLoanRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** A list of loans to unregister. */
   loans: UnregisterCraLoanRequestLoansList;
 }
@@ -18967,7 +18967,7 @@ export interface CraLoanUpdate {
 export type UpdateCraLoanRequestLoansList = Array<CraLoanUpdate>;
 export interface UpdateCraLoanRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** A list of loans to update. */
   loans: UpdateCraLoanRequestLoansList;
 }
@@ -18986,7 +18986,7 @@ export type CraServicingSubscriptionUpdateRequestResettableFieldList = Array<
 >;
 export interface UpdateCraServicingSubscriptionRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   subscription_id: string;
   /** The URL to which the webhook should be sent. If provided, this will override the URL set in the dashboard. */
   webhook?: string | undefined;
@@ -19006,8 +19006,8 @@ export type UpdateCreditPayrollIncomeParsingConfigRequestParsingConfigList = Arr
 >;
 export interface UpdateCreditPayrollIncomeParsingConfigRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
   user_id?: string | undefined;
   item_id?: string | undefined;
   /** The types of analysis to enable for the document income verification session */
@@ -19030,8 +19030,8 @@ export interface Scopes {
 export type ScopesContext = "ENROLLMENT" | "PORTAL";
 export interface UpdateItemApplicationScopeRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
   application_id: string;
   scopes: Scopes;
   state?: string | undefined;
@@ -19044,8 +19044,8 @@ export interface ItemApplicationScopesUpdateResponse {
 }
 export interface UpdateItemWebhookRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  access_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  access_token: Redacted.Redacted<string>;
   /** The new webhook URL to associate with the Item. To remove a webhook from an Item, set to `null`. */
   webhook?: string | null | undefined;
 }
@@ -19057,8 +19057,8 @@ export interface ItemWebhookUpdateResponse {
 }
 export interface UpdateProcessorTokenWebhookRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  processor_token: string | Redacted.Redacted<string>;
+  secret?: Redacted.Redacted<string> | undefined;
+  processor_token: Redacted.Redacted<string>;
   /** The new webhook URL to associate with the processor token. To remove a webhook from a processor token, set to `null`. */
   webhook: string | null;
 }
@@ -19079,8 +19079,8 @@ export type UpdateSandboxCraCashflowUpdateRequestWebhookCodesList = Array<
 >;
 export interface UpdateSandboxCraCashflowUpdateRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
   /** Webhook codes corresponding to the Cash Flow Updates events to be simulated. */
   webhook_codes?: UpdateSandboxCraCashflowUpdateRequestWebhookCodesList | null | undefined;
   user_id?: string | undefined;
@@ -19092,7 +19092,7 @@ export interface SandboxCraCashflowUpdatesUpdateResponse {
 }
 export interface UpdateTransferOriginatorFundingAccountRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The Plaid client ID of the transfer originator. */
   originator_client_id: string;
   funding_account: TransferFundingAccount;
@@ -19104,10 +19104,10 @@ export interface TransferOriginatorFundingAccountUpdateResponse {
 }
 export interface UpdateUserRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   user_id?: string | undefined;
   identity?: ClientUserIdentity | null | undefined;
-  user_token?: string | Redacted.Redacted<string> | undefined;
+  user_token?: Redacted.Redacted<string> | undefined;
   consumer_report_user_identity?: ConsumerReportUserIdentity | null | undefined;
 }
 /** UserUpdateResponse defines the response schema for `/user/update` */
@@ -19138,7 +19138,7 @@ export interface UpdateWatchlistScreeningEntityRequest {
   status?: WatchlistScreeningStatus | (string & {}) | undefined;
   client_user_id?: string | undefined;
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   reset_fields?: WatchlistScreeningEntityUpdateRequestResettableFieldList | null | undefined;
 }
 /** The entity screening object allows you to represent an entity in your system, update its profile, and search for it on various watchlists. Note: Rejected entity screenings will not receive new hits, regardless of entity program configuration. */
@@ -19173,7 +19173,7 @@ export interface UpdateWatchlistScreeningIndividualRequest {
   status?: WatchlistScreeningStatus | (string & {}) | undefined;
   client_user_id?: string | undefined;
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   reset_fields?: WatchlistScreeningIndividualUpdateRequestResettableFieldList | null | undefined;
 }
 /** The screening object allows you to represent a customer in your system, update their profile, and search for them on various watchlists. Note: Rejected customers will not receive new hits, regardless of program configuration. */
@@ -19219,7 +19219,7 @@ export interface TransferDiligenceDocumentUploadResponse {
 export type UserItemsAssociateRequestItemIdsList = Array<string>;
 export interface UserItemsAssociateRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   user_id: string;
   /** An array of `item_id`s to be associated with the `user_id`. */
   item_ids: UserItemsAssociateRequestItemIdsList;
@@ -19242,7 +19242,7 @@ export interface AuthVerifyRequestNumbers {
 }
 export interface VerifyAuthRequest {
   client_id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Account owner's legal name */
   legal_name?: string | null | undefined;
   numbers: AuthVerifyRequestNumbers;
@@ -23402,7 +23402,7 @@ export const sandboxItemApplicationSeed: API.OperationMethod<
 }));
 
 export type SandboxItemFireWebhookError = PlaidOpError;
-/** Fire a test webhook The `/sandbox/item/fire_webhook` endpoint is used to test that code correctly handles webhooks. This endpoint can trigger the following webhooks: `DEFAULT_UPDATE`: Webhook to be fired for a given Sandbox Item simulating a default update event for the respective product as specified with the `webhook_type` in the request body. Valid Sandbox `DEFAULT_UPDATE` webhook types include: `AUTH`, `IDENTITY`, `TRANSACTIONS`, `INVESTMENTS_TRANSACTIONS`, `LIABILITIES`, `HOLDINGS`. If the Item does not support the product, a `SANDBOX_PRODUCT_NOT_ENABLED` error will result. `NEW_ACCOUNTS_AVAILABLE`: Fired to indicate that a new account is available on the Item and you can launch update mode to request access to it. `SMS_MICRODEPOSITS_VERIFICATION`: Fired when a given Same-Day Micro-deposit Item is verified via SMS verification. `LOGIN_REPAIRED`: Fired when an Item recovers from the `ITEM_LOGIN_REQUIRED` without the user going through update mode in your app. `PENDING_DISCONNECT`: Fired when an Item will stop working in the near future (e.g. due to a planned bank migration) and must be sent through update mode to continue working. `CONSENT_UPDATED`: Fired when the user changes the consent duration at their institution and the Item's `consent_expiration_time` changes. Sandbox Items have no stored consent expiration, so the payload's `consent_expiration_time` is one year from the time the webhook is fired. `RECURRING_TRANSACTIONS_UPDATE`: Recurring Transactions webhook to be fired for a given Sandbox Item. If your client is not enabled for Recurring Transactions, a `SANDBOX_PRODUCT_NOT_ENABLED` error will result. `SYNC_UPDATES_AVAILABLE`: Transactions webhook to be fired for a given Sandbox Item. If your client is not enabled for Transactions, a `SANDBOX_PRODUCT_NOT_ENABLED` error will result. `PRODUCT_READY`: Assets webhook to be fired when a given asset report has been successfully generated. If the Item does not support Assets, a `SANDBOX_PRODUCT_NOT_ENABLED` error will result. `ERROR`: Assets webhook to be fired when asset report generation has failed. If the Item does not support Assets, a `SANDBOX_PRODUCT_NOT_ENABLED` error will result. `USER_PERMISSION_REVOKED`: Indicates an end user has revoked the permission that they previously granted to access an Item. May not always fire upon revocation, as some institutions' consent portals do not trigger this webhook. Upon receiving this webhook, it is recommended to delete any stored data from Plaid associated with the account or Item. `USER_ACCOUNT_REVOKED`: Fired when an end user has revoked access to their account on the Data Provider's portal. This webhook is currently sent only for Chase, PNC, and Truist Items, but may be sent in the future for other financial institutions. Upon receiving this webhook, it is recommended to delete any stored data from Plaid associated with the account or Item. Note that this endpoint is provided for developer ease-of-use and is not required for testing webhooks; webhooks will also fire in Sandbox under the same conditions that they would in Production (except for webhooks of type `TRANSFER`). */
+/** Fire a test webhook The `/sandbox/item/fire_webhook` endpoint is used to test that code correctly handles webhooks. This endpoint can trigger the following webhooks: `DEFAULT_UPDATE`: Webhook to be fired for a given Sandbox Item simulating a default update event for the respective product as specified with the `webhook_type` in the request body. Valid Sandbox `DEFAULT_UPDATE` webhook types include: `AUTH`, `IDENTITY`, `TRANSACTIONS`, `INVESTMENTS_TRANSACTIONS`, `LIABILITIES`, `HOLDINGS`. If the Item does not support the product, a `SANDBOX_PRODUCT_NOT_ENABLED` error will result. `NEW_ACCOUNTS_AVAILABLE`: Fired to indicate that a new account is available on the Item and you can launch update mode to request access to it. `SMS_MICRODEPOSITS_VERIFICATION`: Fired when a given Same-Day Micro-deposit Item is verified via SMS verification. `LOGIN_REPAIRED`: Fired when an Item recovers from the `ITEM_LOGIN_REQUIRED` without the user going through update mode in your app. `PENDING_DISCONNECT`: Fired when an Item will stop working in the near future (e.g. due to a planned bank migration) and must be sent through update mode to continue working. `CONSENT_UPDATED`: Fired when the user changes the consent duration at their institution and the Item's `consent_expiration_time` changes. The payload's `consent_expiration_time` is the Item's, or one year from the time the webhook is fired if the Item has none. `PENDING_EXPIRATION`: Fired when an Item's access consent is expiring in 7 days, for Items at institutions in Europe (including the UK). The payload's `consent_expiration_time` is the Item's, or 7 days from the time the webhook is fired if the Item has none. `RECURRING_TRANSACTIONS_UPDATE`: Recurring Transactions webhook to be fired for a given Sandbox Item. If your client is not enabled for Recurring Transactions, a `SANDBOX_PRODUCT_NOT_ENABLED` error will result. `SYNC_UPDATES_AVAILABLE`: Transactions webhook to be fired for a given Sandbox Item. If your client is not enabled for Transactions, a `SANDBOX_PRODUCT_NOT_ENABLED` error will result. `PRODUCT_READY`: Assets webhook to be fired when a given asset report has been successfully generated. If the Item does not support Assets, a `SANDBOX_PRODUCT_NOT_ENABLED` error will result. `ERROR`: Assets webhook to be fired when asset report generation has failed. If the Item does not support Assets, a `SANDBOX_PRODUCT_NOT_ENABLED` error will result. `USER_PERMISSION_REVOKED`: Indicates an end user has revoked the permission that they previously granted to access an Item. May not always fire upon revocation, as some institutions' consent portals do not trigger this webhook. Upon receiving this webhook, it is recommended to delete any stored data from Plaid associated with the account or Item. `USER_ACCOUNT_REVOKED`: Fired when an end user has revoked access to their account on the Data Provider's portal. This webhook is currently sent only for Chase, PNC, and Truist Items, but may be sent in the future for other financial institutions. Upon receiving this webhook, it is recommended to delete any stored data from Plaid associated with the account or Item. Note that this endpoint is provided for developer ease-of-use and is not required for testing webhooks; webhooks will also fire in Sandbox under the same conditions that they would in Production (except for webhooks of type `TRANSFER`). */
 export const sandboxItemFireWebhook: API.OperationMethod<
   SandboxItemFireWebhookRequest,
   SandboxItemFireWebhookResponse,
@@ -24086,7 +24086,7 @@ export const transferMigrateAccount: API.OperationMethod<
 }));
 
 export type TransferReturnRecoverError = PlaidOpError;
-/** Report a return recovery Use the `/transfer/return/recover` endpoint to notify Plaid that you have recovered some or all of the loss on a returned guaranteed transfer. Recovery can be reported in full or in parts; the sum of recovered amounts across calls cannot exceed the guaranteed amount of the original transfer. */
+/** Report a return recovery Use the `/transfer/return/recover` endpoint to notify Plaid that you have recovered some or all of the loss on a returned guaranteed transfer. Recovery can be reported in full or in parts; the sum of recovered amounts across calls cannot exceed the guaranteed amount of the original transfer. This endpoint is available only if joint return recovery is enabled for your client. To enable it, contact your account manager. */
 export const transferReturnRecover: API.OperationMethod<
   TransferReturnRecoverRequest,
   TransferReturnRecoverResponse,

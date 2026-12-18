@@ -1,12 +1,3 @@
-import { createHash, createPrivateKey, createPublicKey, randomUUID, sign } from "node:crypto";
-import { dirname, join } from "node:path";
-import { toBase64Url } from "@distilled.cloud/core/base64";
-import { loadModule } from "@distilled.cloud/core/sdk-error";
-import * as Effect from "effect/Effect";
-import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientError from "effect/http/HttpClientError";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import * as Redacted from "effect/Redacted";
 /**
  * Credentials cached by `aws login`. The CLI writes a token document under
  * `~/.aws/login/cache`, named after the profile's `login_session`, that
@@ -18,6 +9,17 @@ import * as Redacted from "effect/Redacted";
  * document. Node only -- the cache is a file and the proof needs
  * `node:crypto`.
  */
+
+import { createHash, createPrivateKey, createPublicKey, randomUUID, sign } from "node:crypto";
+import { dirname, join } from "node:path";
+import { toBase64Url } from "@distilled.cloud/core/base64";
+import { reveal } from "@distilled.cloud/core/redacted";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
+import * as Effect from "effect/Effect";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientError from "effect/http/HttpClientError";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as Redacted from "effect/Redacted";
 import type { AwsCredentialIdentity } from "../credentials-service.ts";
 import {
   createLazyProvider,
@@ -137,13 +139,10 @@ const saveToken = (loginSession: string, token: LoginToken) => {
   );
 };
 
-const unredact = (value: string | Redacted.Redacted<string>): string =>
-  Redacted.isRedacted(value) ? Redacted.value(value) : value;
-
 const toCredentials = (token: LoginAccessToken): AwsCredentialIdentity => ({
   accessKeyId: token.accessKeyId,
-  secretAccessKey: token.secretAccessKey,
-  sessionToken: token.sessionToken,
+  secretAccessKey: Redacted.make(token.secretAccessKey),
+  ...(token.sessionToken && { sessionToken: Redacted.make(token.sessionToken) }),
   expiration: new Date(token.expiresAt),
   ...(token.accountId && { accountId: token.accountId }),
 });
@@ -299,12 +298,17 @@ const refresh = (
       tokenInput: {
         clientId: token.clientId,
         grantType: "refresh_token",
-        refreshToken: token.refreshToken,
+        refreshToken: Redacted.make(token.refreshToken),
       },
     }).pipe(
       Effect.provideService(
         Credentials,
-        Effect.succeed(fromAwsCredentialIdentity({ accessKeyId: "", secretAccessKey: "" }, region)),
+        Effect.succeed(
+          fromAwsCredentialIdentity(
+            { accessKeyId: "", secretAccessKey: Redacted.make("") },
+            region,
+          ),
+        ),
       ),
       withDpop(proof),
       withHttpClient,
@@ -316,9 +320,8 @@ const refresh = (
         const accessToken = output.accessToken as Partial<typeof output.accessToken> | undefined;
         const expiry = new Date(Date.now() + (output.expiresIn || 900) * 1000);
         // The secret members arrive as Redacted.
-        const secretAccessKey =
-          accessToken?.secretAccessKey && unredact(accessToken.secretAccessKey);
-        const sessionToken = accessToken?.sessionToken && unredact(accessToken.sessionToken);
+        const secretAccessKey = accessToken?.secretAccessKey && reveal(accessToken.secretAccessKey);
+        const sessionToken = accessToken?.sessionToken && reveal(accessToken.sessionToken);
         if (
           typeof accessToken?.accessKeyId !== "string" ||
           typeof secretAccessKey !== "string" ||
@@ -338,7 +341,7 @@ const refresh = (
             sessionToken,
             expiresAt: expiry.toISOString(),
           },
-          refreshToken: unredact(output.refreshToken),
+          refreshToken: reveal(output.refreshToken),
         };
         return Effect.succeed(updated);
       }),
@@ -355,7 +358,12 @@ const refresh = (
             expiresAt(token) > Date.now()
             ? Effect.succeed(undefined)
             : Effect.fail(
-                invalidToken(`Failed to refresh the login token: ${String(cause)}.`, cause),
+                cause._tag === "AWS::CredentialSourceError"
+                  ? cause
+                  : invalidToken(
+                      `Failed to refresh the login token: ${cause._tag}${cause.message ? `: ${cause.message}` : ""}.`,
+                      cause,
+                    ),
               ),
       ),
     );

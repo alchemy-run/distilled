@@ -166,12 +166,12 @@ export class ThrottlingException
   ).pipe(C.withThrottlingError, C.withRetryableError) {}
 export type GatewayId = string;
 export type RequestContentType = string;
-export type CustomerIdentityToken = string | redacted.Redacted<string>;
+export type CustomerIdentityToken = redacted.Redacted<string>;
 export interface InvokeGlobalInferenceGatewayInput {
   GatewayId: string;
   Accept?: string | undefined;
   ContentType: string;
-  CustomerIdentityToken?: string | redacted.Redacted<string> | undefined;
+  CustomerIdentityToken?: redacted.Redacted<string> | undefined;
   Body: T.StreamingInputBody;
 }
 export interface InvokeGlobalInferenceGatewayOutput {
@@ -181,12 +181,12 @@ export interface InvokeGlobalInferenceGatewayWithResponseStreamInput {
   GatewayId: string;
   Accept?: string | undefined;
   ContentType: string;
-  CustomerIdentityToken?: string | redacted.Redacted<string> | undefined;
+  CustomerIdentityToken?: redacted.Redacted<string> | undefined;
   Body: T.StreamingInputBody;
 }
-export type StreamChunkBlob = Uint8Array | redacted.Redacted<Uint8Array>;
+export type StreamChunkBlob = redacted.Redacted<Uint8Array>;
 export interface PayloadPart {
-  Bytes?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  Bytes?: redacted.Redacted<Uint8Array> | undefined;
 }
 export type StreamErrorCode = "StreamBroken" | "ModelInvocationTimeExceeded" | (string & {});
 export type ResponseStream =

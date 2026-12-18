@@ -48,6 +48,8 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | CheckoutPaymentError
     | PaymentMethodSetupFailed
@@ -56,6 +58,7 @@ export class BadRequest
     | BadRequest2
     | OrganizationDomainVerificationFailed
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -92,6 +95,8 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | BenefitGrantAlreadyExists
     | CheckoutLocked
@@ -113,6 +118,7 @@ export class Conflict
     | SubscriptionLocked
     | Error409Body4
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -126,7 +132,9 @@ export class Forbidden
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
+          /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           /*@__PURE__*/ S.suspend(() => OffSessionChargesNotEnabled),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
@@ -141,12 +149,16 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | NotPermitted
     | CheckoutForbiddenError
     | CustomerNotReady
+    | PaymentNotReady
     | AlreadyCanceledSubscription
     | Error403Body
+    | HostedPortalUnavailable
     | OffSessionChargesNotEnabled
     | Error403Body3
     | CannotCreateOrganizationError
@@ -154,6 +166,7 @@ export class Forbidden
     | RefundedAlready
     | Error403Body2
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -169,7 +182,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ResourceNotFound | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The organization can't charge customers off-session (create orders by API) until Polar support enables it. */
@@ -188,7 +204,9 @@ export class OffSessionChargesNotEnabled
     [{ status: 403, body: { "/error": "OffSessionChargesNotEnabled" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: OffSessionChargesNotEnabled | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The order to refund doesn't exist (Polar answers 422, not 404). */
@@ -204,7 +222,9 @@ export class OrderNotFound
     [{ status: 422, message: { includes: "body.order_id: Order not found" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: HTTPValidationError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** No TXT record matching the verification token was found yet. DNS changes can take a few minutes to propagate. */
@@ -226,7 +246,9 @@ export class OrganizationDomainVerificationFailed
     [{ status: 400, body: { "/error": "OrganizationDomainVerificationFailed" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: OrganizationDomainVerificationFailed | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The product has orders, subscriptions, trials or discounts, so it can only be archived. */
@@ -242,7 +264,9 @@ export class ProductNotDeletable
     [{ status: 409, body: { "/error": "ProductNotDeletable" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: ProductNotDeletable | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -262,7 +286,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: HTTPValidationError | MissingInvoiceBillingDetails | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Manually grant a benefit using Polar IDs. */
@@ -853,6 +880,7 @@ export interface BenefitLicenseKeys {
 export interface BenefitMeterCreditProperties {
   units: number;
   rollover: boolean;
+  prorate?: boolean | undefined;
   meter_id: string;
 }
 /** A benefit of type `meter_unit`. Use it to grant a number of units on a specific meter. */
@@ -1066,6 +1094,9 @@ export type BenefitGrantsListRequestExternalCustomerIdCase1List = Array<string>;
 export type BenefitGrantsListRequestExternalCustomerId =
   | string
   | BenefitGrantsListRequestExternalCustomerIdCase1List;
+export type BenefitGrantsListRequestBenefitIdCase1List = Array<string>;
+/** Filter by benefit ID. */
+export type BenefitGrantsListRequestBenefitId = string | BenefitGrantsListRequestBenefitIdCase1List;
 export type BenefitGrantsListRequestExternalBenefitIdCase1List = Array<string>;
 /** Filter by benefit external ID. */
 export type BenefitGrantsListRequestExternalBenefitId =
@@ -1094,6 +1125,8 @@ export interface BenefitGrantsListRequest {
   customer_id?: BenefitGrantsListRequestCustomerId | undefined;
   /** Filter by customer external ID. */
   external_customer_id?: BenefitGrantsListRequestExternalCustomerId | undefined;
+  /** Filter by benefit ID. */
+  benefit_id?: BenefitGrantsListRequestBenefitId | undefined;
   /** Filter by benefit external ID. */
   external_benefit_id?: BenefitGrantsListRequestExternalBenefitId | undefined;
   /** Filter by member ID. */
@@ -2146,7 +2179,7 @@ export interface CheckoutLink {
   /** Whether customers must provide a payment method to start a trial. If `false`, customers can start a trial without entering payment details. If `null`, the product's setting is used. */
   trial_payment_setup_required: boolean | null;
   /** Client secret used to access the checkout link. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** URL where the customer will be redirected after a successful payment. */
   success_url: string | null;
   /** When set, a back button will be shown in the checkout to return to this URL. */
@@ -2785,11 +2818,11 @@ export interface CheckoutProductsCreate {
   max_units?: number | null | undefined;
   /** Whether to enable the trial period for the checkout session. If `false`, the trial period will be disabled, even if the selected product has a trial configured. */
   allow_trial?: boolean | undefined;
-  /** ID of an existing customer in the organization. The customer data will be pre-filled in the checkout form. The resulting order will be linked to this customer. */
+  /** ID of an existing customer in the organization. The customer data will be pre-filled in the checkout form. The resulting order will be linked to this customer. Can't be combined with `external_customer_id`. */
   customer_id?: string | null | undefined;
   /** Whether the customer is a business or an individual. If `true`, the customer will be required to fill their full billing address and billing name. */
   is_business_customer?: boolean | undefined;
-  /** ID of the customer in your system. If a matching customer exists on Polar, the resulting order will be linked to this customer. Otherwise, a new customer will be created with this external ID set. */
+  /** ID of the customer in your system. If a matching customer exists on Polar, the resulting order will be linked to this customer. Otherwise, a new customer will be created with this external ID set. Can't be combined with `customer_id`. */
   external_customer_id?: string | null | undefined;
   customer_name?: string | null | undefined;
   customer_email?: string | null | undefined;
@@ -2879,11 +2912,11 @@ export interface CheckoutProductsExternalCreate {
   max_units?: number | null | undefined;
   /** Whether to enable the trial period for the checkout session. If `false`, the trial period will be disabled, even if the selected product has a trial configured. */
   allow_trial?: boolean | undefined;
-  /** ID of an existing customer in the organization. The customer data will be pre-filled in the checkout form. The resulting order will be linked to this customer. */
+  /** ID of an existing customer in the organization. The customer data will be pre-filled in the checkout form. The resulting order will be linked to this customer. Can't be combined with `external_customer_id`. */
   customer_id?: string | null | undefined;
   /** Whether the customer is a business or an individual. If `true`, the customer will be required to fill their full billing address and billing name. */
   is_business_customer?: boolean | undefined;
-  /** ID of the customer in your system. If a matching customer exists on Polar, the resulting order will be linked to this customer. Otherwise, a new customer will be created with this external ID set. */
+  /** ID of the customer in your system. If a matching customer exists on Polar, the resulting order will be linked to this customer. Otherwise, a new customer will be created with this external ID set. Can't be combined with `customer_id`. */
   external_customer_id?: string | null | undefined;
   customer_name?: string | null | undefined;
   customer_email?: string | null | undefined;
@@ -3198,7 +3231,7 @@ export interface Checkout {
   /** Status of the checkout session. - Open: the checkout session was opened. - Expired: the checkout session was expired and is no more accessible. - Confirmed: the user on the checkout session clicked Pay. This is not indicative of the payment's success status. - Failed: the checkout definitely failed for technical reasons and cannot be retried. In most cases, this state is never reached. - Succeeded: the payment on the checkout was performed successfully. */
   status: CheckoutStatus;
   /** Client secret used to update and complete the checkout session from the client. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** URL where the customer can access the checkout session. */
   url: string;
   /** Expiration date and time of the checkout session. */
@@ -3440,9 +3473,9 @@ export interface SeatClaimInfo {
   /** ID of the product */
   product_id: string;
   /** Name of the organization */
-  organization_name: string;
+  organization_name: string | null;
   /** Slug of the organization */
-  organization_slug: string;
+  organization_slug: string | null;
   /** Email of the customer assigned to this seat */
   customer_email: string;
   /** Whether the seat can be claimed */
@@ -3553,16 +3586,20 @@ export interface CheckoutOrganization {
   modified_at: string | null;
   /** The ID of the object. */
   id: string;
+  /** Organization name for display, falling back to the slug and then the ID. */
+  display_name: string;
   /** Organization name shown in checkout, customer portal, emails etc. */
-  name: string;
-  /** Unique organization slug in checkout, customer portal and credit card statements. */
-  slug: string;
+  name: string | null;
+  /** Organization slug used in checkout, the customer portal and card statements. */
+  slug: string | null;
   /** Avatar URL shown in checkout, customer portal, emails etc. */
   avatar_url: string | null;
   /** Proration behavior applied when customer updates their subscription from the portal. */
   proration_behavior: CheckoutOrganizationProrationBehavior;
   /** Whether customers can update their subscriptions from the customer portal. */
   allow_customer_updates: boolean;
+  /** Whether this organization has a Polar-hosted customer portal. */
+  has_hosted_portal: boolean;
   /** Whether the organization can accept payments. */
   payment_ready: boolean;
   /** Why the organization can't accept payments. */
@@ -3624,7 +3661,7 @@ export interface CheckoutPublicConfirmed {
   payment_processor: PaymentProcessor;
   status: string;
   /** Client secret used to update and complete the checkout session from the client. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** URL where the customer can access the checkout session. */
   url: string;
   /** Expiration date and time of the checkout session. */
@@ -3720,7 +3757,7 @@ export interface CheckoutPublicConfirmed {
   /** Payment method types to offer in the payment form. */
   payment_method_types: CheckoutPublicConfirmedPaymentMethodTypesList;
   ucp: UCP;
-  customer_session_token: string | Redacted.Redacted<string> | null;
+  customer_session_token: Redacted.Redacted<string> | null;
 }
 /** Schema to manually grant credits on a customer meter using Polar IDs. */
 export interface CustomerMeterCreditsIDCreate {
@@ -3754,7 +3791,11 @@ export type CustomerMetersCreditsRequestBody =
 export interface CustomerMetersCreditsRequest {
   body: CustomerMetersCreditsRequestBody;
 }
-export type MeterCreditedMetadataReason = "benefit" | "manual" | "meter_version_change";
+export type MeterCreditedMetadataReason =
+  | "benefit"
+  | "manual"
+  | "meter_version_change"
+  | "overdraft";
 export interface MeterCreditedMetadata {
   meter_id: string;
   units: number;
@@ -3998,10 +4039,12 @@ export interface BenefitSubscriberOrganization {
   modified_at: string | null;
   /** The ID of the object. */
   id: string;
+  /** Organization name for display, falling back to the slug and then the ID. */
+  display_name: string;
   /** Organization name shown in checkout, customer portal, emails etc. */
-  name: string;
-  /** Unique organization slug in checkout, customer portal and credit card statements. */
-  slug: string;
+  name: string | null;
+  /** Organization slug used in checkout, the customer portal and card statements. */
+  slug: string | null;
   /** Avatar URL shown in checkout, customer portal, emails etc. */
   avatar_url: string | null;
   /** Proration behavior applied when customer updates their subscription from the portal. */
@@ -4636,7 +4679,7 @@ export interface CustomerPaymentMethodCreateSucceededResponse {
 }
 export interface CustomerPaymentMethodCreateRequiresActionResponse {
   status: string;
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 export type CustomerPaymentMethodCreateResponse =
   | CustomerPaymentMethodCreateSucceededResponse
@@ -5161,10 +5204,12 @@ export interface CustomerOrganization {
   modified_at: string | null;
   /** The ID of the object. */
   id: string;
+  /** Organization name for display, falling back to the slug and then the ID. */
+  display_name: string;
   /** Organization name shown in checkout, customer portal, emails etc. */
-  name: string;
-  /** Unique organization slug in checkout, customer portal and credit card statements. */
-  slug: string;
+  name: string | null;
+  /** Organization slug used in checkout, the customer portal and card statements. */
+  slug: string | null;
   /** Avatar URL shown in checkout, customer portal, emails etc. */
   avatar_url: string | null;
   /** Proration behavior applied when customer updates their subscription from the portal. */
@@ -5744,6 +5789,8 @@ export interface PendingSubscriptionUpdate {
   discount_id: string | null;
   /** Whether the subscription's current discount will be removed. */
   discount_unset: boolean;
+  /** ID of the catalog migration that scheduled this update. `null` if the update wasn't scheduled by a catalog migration. */
+  catalog_migration_id: string | null;
 }
 export interface CustomerSubscription {
   /** Creation timestamp of the object. */
@@ -6024,14 +6071,14 @@ export interface CustomerSeatsAssignSeatRequest {
 }
 export interface CustomerSeatsClaimSeatRequest {
   /** Invitation token to claim the seat */
-  invitation_token: string | Redacted.Redacted<string>;
+  invitation_token: Redacted.Redacted<string>;
 }
 /** Response after successfully claiming a seat. */
 export interface CustomerSeatClaimResponse {
   /** The claimed seat */
   seat: CustomerSeat;
   /** Session token for immediate customer portal access */
-  customer_session_token: string | Redacted.Redacted<string>;
+  customer_session_token: Redacted.Redacted<string>;
 }
 export interface CustomerSeatsListSeatsRequest {
   subscription_id?: string | undefined;
@@ -6045,24 +6092,24 @@ export interface CustomerSeatsRevokeSeatRequest {
 }
 /** Schema for creating a customer session using a customer ID. */
 export interface CustomerSessionCustomerIDCreate {
-  /** ID of the member to create a session for. When not provided and the organization has `member_model_enabled`, the owner member of the customer will be used for individual customers. */
+  /** ID of the member to create a session for. When not provided and the organization has `member_model_enabled`, the owner member of the customer will be used for individual customers. Can't be combined with `external_member_id`. */
   member_id?: string | null | undefined;
-  /** External ID of the member to create a session for. Alternative to `member_id`. */
+  /** External ID of the member to create a session for. Alternative to `member_id`. Can't be combined with it. Works with either `customer_id` or `external_customer_id`: the member must belong to that customer. */
   external_member_id?: string | null | undefined;
   /** When set, a back button will be shown in the customer portal to return to this URL. */
   return_url?: string | null | undefined;
-  /** ID of the customer to create a session for. */
+  /** ID of the customer to create a session for. Can't be combined with `external_customer_id`. */
   customer_id: string;
 }
 /** Schema for creating a customer session using an external customer ID. */
 export interface CustomerSessionCustomerExternalIDCreate {
-  /** ID of the member to create a session for. When not provided and the organization has `member_model_enabled`, the owner member of the customer will be used for individual customers. */
+  /** ID of the member to create a session for. When not provided and the organization has `member_model_enabled`, the owner member of the customer will be used for individual customers. Can't be combined with `external_member_id`. */
   member_id?: string | null | undefined;
-  /** External ID of the member to create a session for. Alternative to `member_id`. */
+  /** External ID of the member to create a session for. Alternative to `member_id`. Can't be combined with it. Works with either `customer_id` or `external_customer_id`: the member must belong to that customer. */
   external_member_id?: string | null | undefined;
   /** When set, a back button will be shown in the customer portal to return to this URL. */
   return_url?: string | null | undefined;
-  /** External ID of the customer to create a session for. */
+  /** External ID of the customer to create a session for. Can't be combined with `customer_id`. */
   external_customer_id: string;
 }
 export type CustomerSessionsCreateRequestBody =
@@ -6079,7 +6126,7 @@ export interface CustomerSession {
   modified_at: string | null;
   /** The ID of the object. */
   id: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   expires_at: string;
   return_url: string | null;
   customer_portal_url: string;
@@ -6196,6 +6243,10 @@ export interface CustomerStateBenefitGrant {
   benefit_id: string;
   /** The external ID of the benefit concerned by this grant, if any. It stays the same across benefit versions. */
   external_benefit_id: string | null;
+  /** The ID of the member holding this grant, or `None` for a grant to the whole customer. */
+  member_id: string | null;
+  /** The external ID of the member holding this grant, if any. `None` for a grant to the whole customer. */
+  external_member_id: string | null;
   /** The type of the benefit concerned by this grant. */
   benefit_type: BenefitType;
   /** The metadata of the benefit concerned by this grant. */
@@ -8453,9 +8504,9 @@ export interface EventCreateCustomer {
   parent_id?: string | null | undefined;
   /** Key-value object allowing you to store additional information about the event. Some keys like `_llm` are structured data that are handled specially by Polar. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
   metadata?: EventMetadataInput | undefined;
-  /** ID of the customer in your Polar organization associated with the event. */
+  /** ID of the customer in your Polar organization associated with the event. Can't be combined with `external_customer_id` or `external_member_id`. */
   customer_id: string;
-  /** ID of the member within the customer's organization who performed the action. Used for member-level attribution in B2B. */
+  /** ID of the member within the customer's organization who performed the action. Used for member-level attribution in B2B. Can't be combined with `external_customer_id` or `external_member_id`. */
   member_id?: string | null | undefined;
 }
 export interface EventCreateExternalCustomer {
@@ -8471,9 +8522,9 @@ export interface EventCreateExternalCustomer {
   parent_id?: string | null | undefined;
   /** Key-value object allowing you to store additional information about the event. Some keys like `_llm` are structured data that are handled specially by Polar. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
   metadata?: EventMetadataInput | undefined;
-  /** ID of the customer in your system associated with the event. */
+  /** ID of the customer in your system associated with the event. Can't be combined with `customer_id` or `member_id`. */
   external_customer_id: string;
-  /** ID of the member in your system within the customer's organization who performed the action. Used for member-level attribution in B2B. */
+  /** ID of the member in your system within the customer's organization who performed the action. Used for member-level attribution in B2B. Can't be combined with `customer_id` or `member_id`. */
   external_member_id?: string | null | undefined;
 }
 export type EventsIngestRequestEventsItem = EventCreateCustomer | EventCreateExternalCustomer;
@@ -8957,7 +9008,7 @@ export interface CheckoutPublic {
   /** Status of the checkout session. - Open: the checkout session was opened. - Expired: the checkout session was expired and is no more accessible. - Confirmed: the user on the checkout session clicked Pay. This is not indicative of the payment's success status. - Failed: the checkout definitely failed for technical reasons and cannot be retried. In most cases, this state is never reached. - Succeeded: the payment on the checkout was performed successfully. */
   status: CheckoutStatus;
   /** Client secret used to update and complete the checkout session from the client. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** URL where the customer can access the checkout session. */
   url: string;
   /** Expiration date and time of the checkout session. */
@@ -10956,6 +11007,7 @@ export type Scope =
   | "email"
   | "user:read"
   | "user:write"
+  | "identity_tokens:write"
   | "organizations:read"
   | "organizations:write"
   | "custom_fields:read"
@@ -11018,9 +11070,11 @@ export type Scope =
   | "organization_access_tokens:write";
 export type AuthorizeResponseUserScopesList = Array<Scope>;
 export interface AuthorizeOrganization {
+  /** Organization name for display, falling back to the slug and then the ID. */
+  display_name: string;
   id: string;
-  slug: string;
-  name: string;
+  slug: string | null;
+  name: string | null;
   avatar_url: string | null;
 }
 export type AuthorizeResponseUserOrganizationsList = Array<AuthorizeOrganization>;
@@ -11134,10 +11188,10 @@ export interface Oauth2ClientsOauth2UpdateClientRequest {
 export type Oauth2ClientsOauth2UpdateClientResponse = unknown;
 export type Oauth2IntrospectTokenRequestTokenTypeHint = "access_token" | "refresh_token";
 export interface Oauth2IntrospectTokenRequest {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   token_type_hint?: Oauth2IntrospectTokenRequestTokenTypeHint | (string & {}) | null | undefined;
   client_id: string;
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 export type IntrospectTokenResponseTokenType = "access_token" | "refresh_token";
 export type IntrospectTokenResponseOrganizationsList = Array<string>;
@@ -11157,22 +11211,22 @@ export interface IntrospectTokenResponse {
 export interface AuthorizationCodeTokenRequest {
   grant_type: string;
   client_id: string;
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   code: string;
   redirect_uri: string;
 }
 export interface RefreshTokenRequest {
   grant_type: string;
   client_id: string;
-  client_secret: string | Redacted.Redacted<string>;
-  refresh_token: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
 }
 export type WebTokenRequestSubType = "user" | "organization";
 export interface WebTokenRequest {
   grant_type: string;
   client_id: string;
-  client_secret: string | Redacted.Redacted<string>;
-  session_token: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
+  session_token: Redacted.Redacted<string>;
   sub_type?: WebTokenRequestSubType | (string & {}) | undefined;
   sub?: string | null | undefined;
   scope?: string | null | undefined;
@@ -11185,19 +11239,19 @@ export interface Oauth2RequestTokenRequest {
   body: Oauth2RequestTokenRequestBody;
 }
 export interface TokenResponse {
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   token_type: string;
   expires_in: number;
-  refresh_token?: string | Redacted.Redacted<string> | null | undefined;
+  refresh_token?: Redacted.Redacted<string> | null | undefined;
   scope: string;
-  id_token?: string | Redacted.Redacted<string> | null | undefined;
+  id_token?: Redacted.Redacted<string> | null | undefined;
 }
 export type Oauth2RevokeTokenRequestTokenTypeHint = "access_token" | "refresh_token";
 export interface Oauth2RevokeTokenRequest {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   token_type_hint?: Oauth2RevokeTokenRequestTokenTypeHint | (string & {}) | null | undefined;
-  client_id: string;
-  client_secret: string | Redacted.Redacted<string>;
+  client_id?: string | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
 }
 export type Oauth2RevokeTokenResponse = unknown;
 export interface Oauth2UserinfoRequest {}
@@ -11824,24 +11878,6 @@ export interface OrganizationCompanyLegalEntitySchema {
 export type OrganizationsCreateRequestLegalEntity =
   | OrganizationIndividualLegalEntitySchema
   | OrganizationCompanyLegalEntitySchema;
-export type OrganizationSocialPlatforms =
-  | "x"
-  | "github"
-  | "facebook"
-  | "instagram"
-  | "youtube"
-  | "tiktok"
-  | "linkedin"
-  | "threads"
-  | "discord"
-  | "other";
-export interface OrganizationSocialLink {
-  /** The social platform of the URL */
-  platform: OrganizationSocialPlatforms | (string & {});
-  /** The URL to the organization profile */
-  url: string;
-}
-export type OrganizationsCreateRequestSocialsList = Array<OrganizationSocialLink>;
 /** Categories of products being sold. */
 export type OrganizationDetailsInputSellingCategoriesList = Array<string>;
 /** Pricing models used by the organization. */
@@ -12118,16 +12154,16 @@ export interface OrganizationFeatureSettingsUpdate {
   /** Ordered list of metric slugs shown on the dashboard overview. */
   overview_metrics?: OrganizationFeatureSettingsUpdateOverviewMetricsList | undefined;
 }
-export type OrganizationSubscriptionSettingsProrationBehaviorCase0 =
+export type OrganizationSubscriptionSettingsInputProrationBehaviorCase0 =
   | "invoice"
   | "prorate"
   | "next_period";
-export type OrganizationSubscriptionSettingsProrationBehavior =
-  | OrganizationSubscriptionSettingsProrationBehaviorCase0
+export type OrganizationSubscriptionSettingsInputProrationBehavior =
+  | OrganizationSubscriptionSettingsInputProrationBehaviorCase0
   | string;
-export interface OrganizationSubscriptionSettings {
+export interface OrganizationSubscriptionSettingsInput {
   allow_multiple_subscriptions: boolean;
-  proration_behavior: OrganizationSubscriptionSettingsProrationBehavior;
+  proration_behavior: OrganizationSubscriptionSettingsInputProrationBehavior;
   benefit_revocation_grace_period: number;
   trial_ended_reactivation_period?: number | undefined;
   prevent_trial_abuse: boolean;
@@ -12151,21 +12187,24 @@ export interface OrganizationCustomerEmailSettings {
 }
 export interface OrganizationsCreateRequest {
   name: string;
-  slug: string;
+  /** Required, except for an organization created by a platform. */
+  slug?: string | null | undefined;
+  /** ID of the organization in the platform's system. Only a platform can set it. */
+  external_id?: string | null | undefined;
+  /** Prefix of customer invoice numbers. Defaults to the slug, or to the start of the organization ID. Only a platform can set it. */
+  customer_invoice_prefix?: string | undefined;
   avatar_url?: string | null | undefined;
   legal_entity?: OrganizationsCreateRequestLegalEntity | null | undefined;
   /** Public support email. */
   email?: string | null | undefined;
   /** Official website of the organization. */
   website?: string | null | undefined;
-  /** Link to social profiles. */
-  socials?: OrganizationsCreateRequestSocialsList | null | undefined;
   /** Additional, private, business details Polar needs about active organizations for compliance (KYC). */
   details?: OrganizationDetailsInput | null | undefined;
   /** Two-letter country code (ISO 3166-1 alpha-2). */
   country?: OrganizationsCreateRequestCountry | (string & {}) | null | undefined;
   feature_settings?: OrganizationFeatureSettingsUpdate | null | undefined;
-  subscription_settings?: OrganizationSubscriptionSettings | null | undefined;
+  subscription_settings?: OrganizationSubscriptionSettingsInput | null | undefined;
   customer_email_settings?: OrganizationCustomerEmailSettings | null | undefined;
   customer_portal_settings?: OrganizationCustomerPortalSettings | null | undefined;
   /** Default presentment currency for the organization */
@@ -12175,8 +12214,6 @@ export interface OrganizationsCreateRequest {
 }
 /** Proration behavior applied when customer updates their subscription from the portal. */
 export type OrganizationProrationBehavior = SubscriptionProrationBehavior | string;
-/** Links to social profiles. */
-export type OrganizationSocialsList = Array<OrganizationSocialLink>;
 export type OrganizationStatus =
   | "created"
   | "review"
@@ -12190,8 +12227,6 @@ export type OrganizationFeatureSettingsOverviewMetricsList = Array<string>;
 export interface OrganizationFeatureSettings {
   /** If this organization has issue funding enabled */
   issue_funding_enabled?: boolean | undefined;
-  /** If this organization has Wallets enabled */
-  wallets_enabled?: boolean | undefined;
   /** If this organization has checkout localization enabled */
   checkout_localization_enabled?: boolean | undefined;
   /** Ordered list of metric slugs shown on the dashboard overview. */
@@ -12204,20 +12239,35 @@ export interface OrganizationFeatureSettings {
   slack_benefit_enabled?: boolean | undefined;
   /** If this organization has preview access to new features enabled */
   preview_access_enabled?: boolean | undefined;
-  /** If this organization has the disputes dashboard enabled */
-  disputes_enabled?: boolean | undefined;
   /** If this organization has single sign-on configuration enabled */
   sso_enabled?: boolean | undefined;
-  /** If this organization can set a threshold below which Polar concedes disputes on its behalf. Requires `disputes_enabled`. */
+  /** If this organization can set a threshold below which Polar concedes disputes on its behalf. */
   dispute_auto_accept_enabled?: boolean | undefined;
   /** If this organization can migrate its billing from another provider (e.g. Stripe) to Polar. */
   merchant_migration_enabled?: boolean | undefined;
   /** If this organization can manage its configuration from a declarative config document. */
   config_as_code_enabled?: boolean | undefined;
+  /** If changes to this organization's products, benefits and meters create new versions, published as catalogs. Config as code implies it. */
+  catalog_versioning_enabled?: boolean | undefined;
   /** If this organization's metered usage is billed from the reducer instead of the legacy billing entries. */
   reducer_billing_enabled?: boolean | undefined;
   /** If this organization can use unique aggregation meters with reducer billing. */
   reducer_unique_meters_enabled?: boolean | undefined;
+}
+export type OrganizationSubscriptionSettingsOutputProrationBehaviorCase0 =
+  | "invoice"
+  | "prorate"
+  | "next_period";
+export type OrganizationSubscriptionSettingsOutputProrationBehavior =
+  | OrganizationSubscriptionSettingsOutputProrationBehaviorCase0
+  | string;
+export interface OrganizationSubscriptionSettingsOutput {
+  allow_multiple_subscriptions: boolean;
+  proration_behavior: OrganizationSubscriptionSettingsOutputProrationBehavior;
+  benefit_revocation_grace_period: number;
+  trial_ended_reactivation_period: number;
+  prevent_trial_abuse: boolean;
+  allow_customer_updates: boolean;
 }
 /** `auto_accept_below_amount` is in Polar's settlement currency (USD). */
 export interface OrganizationDisputeSettings {
@@ -12494,10 +12544,12 @@ export interface Organization {
   modified_at: string | null;
   /** The ID of the object. */
   id: string;
+  /** Organization name for display, falling back to the slug and then the ID. */
+  display_name: string;
   /** Organization name shown in checkout, customer portal, emails etc. */
-  name: string;
-  /** Unique organization slug in checkout, customer portal and credit card statements. */
-  slug: string;
+  name: string | null;
+  /** Organization slug used in checkout, the customer portal and card statements. */
+  slug: string | null;
   /** Avatar URL shown in checkout, customer portal, emails etc. */
   avatar_url: string | null;
   /** Proration behavior applied when customer updates their subscription from the portal. */
@@ -12508,8 +12560,6 @@ export interface Organization {
   email: string | null;
   /** Official website of the organization. */
   website: string | null;
-  /** Links to social profiles. */
-  socials: OrganizationSocialsList;
   /** Current organization status */
   status: OrganizationStatus;
   /** When the business details were submitted for review. */
@@ -12525,7 +12575,7 @@ export interface Organization {
   /** Organization feature settings */
   feature_settings: OrganizationFeatureSettings | null;
   /** Settings related to subscriptions management */
-  subscription_settings: OrganizationSubscriptionSettings;
+  subscription_settings: OrganizationSubscriptionSettingsOutput;
   /** Settings related to customer emails */
   customer_email_settings: OrganizationCustomerEmailSettings;
   /** Settings related to the customer portal */
@@ -12534,6 +12584,10 @@ export interface Organization {
   dispute_settings: OrganizationDisputeSettings;
   /** Two-letter country code (ISO 3166-1 alpha-2). */
   country?: OrganizationCountry | null | undefined;
+  /** ID of the platform that manages the organization. */
+  platform_id: string | null;
+  /** ID of the organization in its platform's system. */
+  external_id: string | null;
   /** ID of the transactions account. */
   account_id: string | null;
   /** ID of the payout account. */
@@ -12579,8 +12633,6 @@ export interface OrganizationsRemoveEmbedHostRequest {
   /** The host to remove, as written on the list. */
   host: string;
 }
-/** Links to social profiles. */
-export type OrganizationsUpdateRequestSocialsList = Array<OrganizationSocialLink>;
 export type OrganizationsUpdateRequestCountry =
   | "AD"
   | "AE"
@@ -12838,14 +12890,12 @@ export interface OrganizationsUpdateRequest {
   email?: string | null | undefined;
   /** Official website of the organization. */
   website?: string | null | undefined;
-  /** Links to social profiles. */
-  socials?: OrganizationsUpdateRequestSocialsList | undefined;
   /** Additional, private, business details Polar needs about active organizations for compliance (KYC). */
   details?: OrganizationDetailsInput | undefined;
   /** Two-letter country code (ISO 3166-1 alpha-2). */
   country?: OrganizationsUpdateRequestCountry | (string & {}) | null | undefined;
   feature_settings?: OrganizationFeatureSettingsUpdate | undefined;
-  subscription_settings?: OrganizationSubscriptionSettings | undefined;
+  subscription_settings?: OrganizationSubscriptionSettingsInput | undefined;
   customer_email_settings?: OrganizationCustomerEmailSettings | undefined;
   customer_portal_settings?: OrganizationCustomerPortalSettings | undefined;
   dispute_settings?: OrganizationDisputeSettingsUpdate | undefined;
@@ -13504,7 +13554,7 @@ export interface SubscriptionCreateCustomer {
   product_id: string;
   /** The currency of the subscription. The product must have a free price in this currency or have a trial with no upfront payment setup required. If not set, the organization's default currency is used. */
   currency?: PresentmentCurrency | (string & {}) | undefined;
-  /** The ID of the customer to create the subscription for. */
+  /** The ID of the customer to create the subscription for. Can't be combined with `external_customer_id`. */
   customer_id: string;
 }
 export type SubscriptionCreateExternalCustomerMetadataValue = string | number | number | boolean;
@@ -13520,7 +13570,7 @@ export interface SubscriptionCreateExternalCustomer {
   product_id: string;
   /** The currency of the subscription. The product must have a free price in this currency or have a trial with no upfront payment setup required. If not set, the organization's default currency is used. */
   currency?: PresentmentCurrency | (string & {}) | undefined;
-  /** The ID of the customer in your system to create the subscription for. It must already exist in Polar. */
+  /** The ID of the customer in your system to create the subscription for. It must already exist in Polar. Can't be combined with `customer_id`. */
   external_customer_id: string;
 }
 export type SubscriptionCreateExternalMetadataValue = string | number | number | boolean;
@@ -13532,7 +13582,7 @@ export type SubscriptionCreateExternalMetadataMap = {
 export interface SubscriptionCreateExternal {
   /** Key-value object allowing you to store additional information. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
   metadata?: SubscriptionCreateExternalMetadataMap | undefined;
-  /** The ID of the customer in your system to create the subscription for. It must already exist in Polar. */
+  /** The ID of the customer in your system to create the subscription for. It must already exist in Polar. Can't be combined with `customer_id`. */
   external_customer_id: string;
   /** The ID of the recurring product in your system to subscribe to. Resolves to the current version of the product. Must be a free product or have a trial with no upfront payment setup required. Otherwise, the customer should go through a checkout flow. */
   external_product_id: string;
@@ -13732,6 +13782,11 @@ export type SubscriptionsListRequestCustomerCancellationReasonCase1List = Array<
 export type SubscriptionsListRequestCustomerCancellationReason =
   | CustomerCancellationReason
   | SubscriptionsListRequestCustomerCancellationReasonCase1List;
+export type SubscriptionsListRequestCatalogMigrationIdCase1List = Array<string>;
+/** Filter by the catalog migration that scheduled the subscription's product change, whether the change is pending or already applied. */
+export type SubscriptionsListRequestCatalogMigrationId =
+  | string
+  | SubscriptionsListRequestCatalogMigrationIdCase1List;
 export type SubscriptionSortProperty =
   | "customer"
   | "-customer"
@@ -13783,6 +13838,8 @@ export interface SubscriptionsListRequest {
   started_before?: string | undefined;
   /** Filter by customer name, email or external ID, or a subscription or customer ID. */
   query?: string | undefined;
+  /** Filter by the catalog migration that scheduled the subscription's product change, whether the change is pending or already applied. */
+  catalog_migration_id?: SubscriptionsListRequestCatalogMigrationId | undefined;
   /** Page number, defaults to 1. */
   page?: number | undefined;
   /** Size of a page, defaults to 10. Maximum is 100. */
@@ -13808,6 +13865,8 @@ export type SubscriptionUpdateBaseMetadataMap = {
 };
 /** Determine how to handle the proration billing. If not provided, will use the default organization setting. */
 export type SubscriptionUpdateBaseProrationBehavior = SubscriptionProrationBehavior | string;
+/** Set or extend the trial period of the subscription. If set to `now`, the trial will end immediately and the first billing cycle will be charged synchronously. The subscription remains trialing if the payment fails. */
+export type SubscriptionUpdateBaseTrialEnd = "now" | (string & {});
 export interface SubscriptionUpdateBase {
   /** Key-value object allowing you to store additional information. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
   metadata?: SubscriptionUpdateBaseMetadataMap | undefined;
@@ -13820,7 +13879,7 @@ export interface SubscriptionUpdateBase {
   /** Update the subscription to apply a new discount. If set to `null`, the discount will be removed. The change will be applied on the next billing cycle. */
   discount_id?: string | null | undefined;
   /** Set or extend the trial period of the subscription. If set to `now`, the trial will end immediately and the first billing cycle will be charged synchronously. The subscription remains trialing if the payment fails. */
-  trial_end?: string | undefined;
+  trial_end?: SubscriptionUpdateBaseTrialEnd | undefined;
 }
 /** Determine how to handle the proration billing. If not provided, will use the default organization setting. */
 export type SubscriptionUpdateSeatsProrationBehavior = SubscriptionProrationBehavior | string;
@@ -13918,7 +13977,7 @@ export interface UpdateCheckoutsClientRequest {
   allow_trial?: boolean | undefined;
 }
 export interface UpdateCustomerPortalCustomersCheckEmailRequest {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface UpdateCustomerPortalCustomersCheckEmailResponse {}
 export interface UpdateCustomerPortalCustomersRequestEmailRequest {
@@ -13926,10 +13985,10 @@ export interface UpdateCustomerPortalCustomersRequestEmailRequest {
 }
 export interface UpdateCustomerPortalCustomersRequestEmailResponse {}
 export interface UpdateCustomerPortalCustomersVerifyEmailRequest {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface CustomerEmailUpdateVerifyResponse {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** The API version that'll be used in event payloads. */
 export type WebhooksCreateWebhookEndpointRequestApiVersion = "2026-04" | "2026-10" | "2027-01";
@@ -14020,7 +14079,7 @@ export interface WebhookEndpoint {
   /** The format of the webhook payload. */
   format: WebhookFormat;
   /** The secret used to sign the webhook events. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** The organization ID associated with the webhook endpoint. */
   organization_id: string;
   /** The events that will trigger the webhook. */
@@ -14233,6 +14292,7 @@ export type UpdateSubscriptionPlanNotAllowed = PaymentError;
 export type UpdateSubscriptionSeatsNotAllowed = PaymentError;
 export type UpdateSubscriptionUnitsNotAllowed = PaymentError;
 export type Error403Body = PaymentError | PaymentError | PaymentError | PaymentError | PaymentError;
+export type HostedPortalUnavailable = PaymentError;
 export type OrganizationNotReadyForPayments = PaymentError;
 export type Error403Body3 = OffSessionChargesNotEnabled | PaymentError;
 export type CannotCreateOrganizationError = PaymentError;
@@ -15379,7 +15439,7 @@ export const customerPortalMembersUpdateMember: API.OperationMethod<
   span: "CustomerPortalMembersUpdateMember",
 }));
 
-export type CustomerPortalOrdersCreateError = UnprocessableEntity | PolarOpError;
+export type CustomerPortalOrdersCreateError = Forbidden | UnprocessableEntity | PolarOpError;
 /** Create Order Prepare a draft order for the first paid period of an ended trial. */
 export const customerPortalOrdersCreate: API.OperationMethod<
   CustomerPortalOrdersCreateRequest,
@@ -15389,7 +15449,7 @@ export const customerPortalOrdersCreate: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1640, __c205, 0) as any as S.Schema<CustomerPortalOrdersCreateRequest>,
   output: __S(1649, __c206, 1) as any as S.Schema<CustomerOrder>,
-  errors: [UnprocessableEntity],
+  errors: [Forbidden, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
   retry: Retry.Retry,
@@ -15484,7 +15544,12 @@ export const customerPortalOrdersList: API.PaginatedOperationMethod<
   paginatePolar,
 ) as any;
 
-export type CustomerPortalOrdersPayError = NotFound | Conflict | UnprocessableEntity | PolarOpError;
+export type CustomerPortalOrdersPayError =
+  | Forbidden
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | PolarOpError;
 /** Pay Order Submit payment for an order for asynchronous settlement. */
 export const customerPortalOrdersPay: API.OperationMethod<
   CustomerPortalOrdersPayRequest,
@@ -15494,7 +15559,7 @@ export const customerPortalOrdersPay: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1728, __c216, 0) as any as S.Schema<CustomerPortalOrdersPayRequest>,
   output: __S(440, __c55, 0) as any as S.Schema<CustomerPortalOrdersPayResponse>,
-  errors: [NotFound, Conflict, UnprocessableEntity],
+  errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
   retry: Retry.Retry,
@@ -15933,7 +15998,7 @@ export const customerSeatsRevokeSeat: API.OperationMethod<
   span: "CustomerSeatsRevokeSeat",
 }));
 
-export type CustomerSessionsCreateError = Conflict | UnprocessableEntity | PolarOpError;
+export type CustomerSessionsCreateError = Forbidden | Conflict | UnprocessableEntity | PolarOpError;
 /** Create Customer Session Create a customer session. For organizations with `member_model_enabled`, this will automatically create a member session for the owner member of the customer. **Scopes**: `customer_sessions:write` */
 export const customerSessionsCreate: API.OperationMethod<
   CustomerSessionsCreateRequest,
@@ -15943,7 +16008,7 @@ export const customerSessionsCreate: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1944, __c243, 0) as any as S.Schema<CustomerSessionsCreateRequest>,
   output: __S(1945, __c243, 1) as any as S.Schema<CustomerSession>,
-  errors: [Conflict, UnprocessableEntity],
+  errors: [Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
   retry: Retry.Retry,
@@ -17675,7 +17740,7 @@ export const organizationsCreate: API.OperationMethod<
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(728, __c91, 0) as any as S.Schema<OrganizationsCreateRequest>,
-  output: __S(743, __c92, 7) as any as S.Schema<Organization>,
+  output: __S(741, __c92, 5) as any as S.Schema<Organization>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -17693,7 +17758,7 @@ export const organizationsGet: API.OperationMethod<
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(760, __c95, 0) as any as S.Schema<OrganizationsGetRequest>,
-  output: __S(743, __c92, 7) as any as S.Schema<Organization>,
+  output: __S(741, __c92, 5) as any as S.Schema<Organization>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -17781,7 +17846,7 @@ export const organizationsUpdate: API.OperationMethod<
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(793, __c99, 1) as any as S.Schema<OrganizationsUpdateRequest>,
-  output: __S(743, __c92, 7) as any as S.Schema<Organization>,
+  output: __S(741, __c92, 5) as any as S.Schema<Organization>,
   errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -18388,6 +18453,7 @@ function __c1(j: number): any {
           organization_id: S.optional(S.Unknown.pipe(T.Query())),
           customer_id: S.optional(S.Unknown.pipe(T.Query())),
           external_customer_id: S.optional(S.Unknown.pipe(T.Query())),
+          benefit_id: S.optional(S.Unknown.pipe(T.Query())),
           external_benefit_id: S.optional(S.Unknown.pipe(T.Query())),
           member_id: S.optional(S.Unknown.pipe(T.Query())),
           external_member_id: S.optional(S.Unknown.pipe(T.Query())),
@@ -18838,7 +18904,7 @@ function __c30(j: number): any {
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           sorting: S.optional(__S(32, __c4, 0).pipe(T.Query())),
-          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query())),
+          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/events/", code: 200 })),
       ).annotate({ identifier: "EventsListRequest" });
     case 1:
@@ -19379,7 +19445,7 @@ function __c57(j: number): any {
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           sorting: S.optional(__S(32, __c4, 0).pipe(T.Query())),
-          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query())),
+          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/meters/", code: 200 })),
       ).annotate({ identifier: "MetersListRequest" });
     case 1:
@@ -19406,7 +19472,7 @@ function __c58(j: number): any {
           customer_id: S.optional(S.Unknown.pipe(T.Query())),
           external_customer_id: S.optional(S.Unknown.pipe(T.Query())),
           customer_aggregation_function: S.optional(S.String.pipe(T.Query())),
-          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query())),
+          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/meters/{id}/quantities", code: 200 })),
       ).annotate({ identifier: "MetersQuantitiesRequest" });
     case 1:
@@ -19883,8 +19949,8 @@ function __c71(j: number): any {
         S.Struct({
           token: S.String.pipe(T.SensitiveValue({})),
           token_type_hint: S.optional(S.NullOr(S.String)),
-          client_id: S.String,
-          client_secret: S.String.pipe(T.SensitiveValue({})),
+          client_id: S.optional(S.String),
+          client_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(T.Http({ method: "POST", uri: "/v1/oauth2/revoke", code: 200 })),
       ).annotate({ identifier: "Oauth2RevokeTokenRequest" });
   }
@@ -20114,7 +20180,7 @@ function __c81(j: number): any {
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           sorting: S.optional(__S(32, __c4, 0).pipe(T.Query())),
-          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query())),
+          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/orders/", code: 200 })),
       ).annotate({ identifier: "OrdersListRequest" });
     case 1:
@@ -20261,17 +20327,18 @@ function __c91(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          slug: S.String,
+          slug: S.optional(S.NullOr(S.String)),
+          external_id: S.optional(S.NullOr(S.String)),
+          customer_invoice_prefix: S.optional(S.String),
           avatar_url: S.optional(S.NullOr(S.String)),
           legal_entity: S.optional(S.NullOr(S.Unknown)),
           email: S.optional(S.NullOr(S.String)),
           website: S.optional(S.NullOr(S.String)),
-          socials: S.optional(S.NullOr(__S(737, __c92, 1))),
           details: S.optional(S.NullOr(__S(744, __c93, 0))),
           country: S.optional(S.NullOr(S.String)),
           feature_settings: S.optional(S.NullOr(__S(745, __c93, 1))),
-          subscription_settings: S.optional(S.NullOr(__S(738, __c92, 2))),
-          customer_email_settings: S.optional(S.NullOr(__S(739, __c92, 3))),
+          subscription_settings: S.optional(S.NullOr(__S(746, __c93, 2))),
+          customer_email_settings: S.optional(S.NullOr(__S(736, __c92, 0))),
           customer_portal_settings: S.optional(S.NullOr(__S(1675, __c209, 3))),
           default_presentment_currency: S.optional(S.String),
           default_tax_behavior: S.optional(S.String),
@@ -20282,26 +20349,6 @@ function __c91(j: number): any {
 function __c92(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          platform: S.String,
-          url: S.String,
-        }),
-      ).annotate({ identifier: "OrganizationSocialLink" });
-    case 1:
-      return S.Array(__S(736, __c92, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          allow_multiple_subscriptions: S.Boolean,
-          proration_behavior: S.Unknown,
-          benefit_revocation_grace_period: S.Number,
-          trial_ended_reactivation_period: S.optional(S.Number),
-          prevent_trial_abuse: S.Boolean,
-          allow_customer_updates: S.Boolean,
-        }),
-      ).annotate({ identifier: "OrganizationSubscriptionSettings" });
-    case 3:
       return S.suspend(() =>
         S.Struct({
           order_confirmation: S.Boolean,
@@ -20320,33 +20367,43 @@ function __c92(j: number): any {
           subscription_updated: S.Boolean,
         }),
       ).annotate({ identifier: "OrganizationCustomerEmailSettings" });
-    case 4:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           issue_funding_enabled: S.optional(S.Boolean),
-          wallets_enabled: S.optional(S.Boolean),
           checkout_localization_enabled: S.optional(S.Boolean),
           overview_metrics: S.optional(S.NullOr(__S(1104, __c138, 0))),
           reset_proration_behavior_enabled: S.optional(S.Boolean),
           off_session_charges_enabled: S.optional(S.Boolean),
           slack_benefit_enabled: S.optional(S.Boolean),
           preview_access_enabled: S.optional(S.Boolean),
-          disputes_enabled: S.optional(S.Boolean),
           sso_enabled: S.optional(S.Boolean),
           dispute_auto_accept_enabled: S.optional(S.Boolean),
           merchant_migration_enabled: S.optional(S.Boolean),
           config_as_code_enabled: S.optional(S.Boolean),
+          catalog_versioning_enabled: S.optional(S.Boolean),
           reducer_billing_enabled: S.optional(S.Boolean),
           reducer_unique_meters_enabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "OrganizationFeatureSettings" });
-    case 5:
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          allow_multiple_subscriptions: S.Boolean,
+          proration_behavior: S.Unknown,
+          benefit_revocation_grace_period: S.Number,
+          trial_ended_reactivation_period: S.Number,
+          prevent_trial_abuse: S.Boolean,
+          allow_customer_updates: S.Boolean,
+        }),
+      ).annotate({ identifier: "OrganizationSubscriptionSettingsOutput" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           auto_accept_below_amount: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "OrganizationDisputeSettings" });
-    case 6:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           checkout_payments: S.Boolean,
@@ -20357,35 +20414,37 @@ function __c92(j: number): any {
           dashboard_access: S.Boolean,
         }),
       ).annotate({ identifier: "OrganizationCapabilities" });
-    case 7:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           created_at: S.String,
           modified_at: S.NullOr(S.String),
           id: S.String,
-          name: S.String,
-          slug: S.String,
+          display_name: S.String,
+          name: S.NullOr(S.String),
+          slug: S.NullOr(S.String),
           avatar_url: S.NullOr(S.String),
           proration_behavior: S.Unknown,
           allow_customer_updates: S.Boolean,
           email: S.NullOr(S.String),
           website: S.NullOr(S.String),
-          socials: __S(737, __c92, 1),
           status: S.String,
           details_submitted_at: S.NullOr(S.String),
           onboarding_resubmission_requested_at: S.NullOr(S.String),
           sso_enforced: S.Boolean,
           default_presentment_currency: S.String,
           default_tax_behavior: S.String,
-          feature_settings: S.NullOr(__S(740, __c92, 4)),
+          feature_settings: S.NullOr(__S(737, __c92, 1)),
           subscription_settings: __S(738, __c92, 2),
-          customer_email_settings: __S(739, __c92, 3),
+          customer_email_settings: __S(736, __c92, 0),
           customer_portal_settings: __S(1675, __c209, 3),
-          dispute_settings: __S(741, __c92, 5),
+          dispute_settings: __S(739, __c92, 3),
           country: S.optional(S.NullOr(S.String)),
+          platform_id: S.NullOr(S.String),
+          external_id: S.NullOr(S.String),
           account_id: S.NullOr(S.String),
           payout_account_id: S.NullOr(S.String),
-          capabilities: __S(742, __c92, 6),
+          capabilities: __S(740, __c92, 4),
         }),
       ).annotate({ identifier: "Organization" });
   }
@@ -20409,6 +20468,17 @@ function __c93(j: number): any {
           overview_metrics: S.optional(__S(1104, __c138, 0)),
         }),
       ).annotate({ identifier: "OrganizationFeatureSettingsUpdate" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          allow_multiple_subscriptions: S.Boolean,
+          proration_behavior: S.Unknown,
+          benefit_revocation_grace_period: S.Number,
+          trial_ended_reactivation_period: S.optional(S.Number),
+          prevent_trial_abuse: S.Boolean,
+          allow_customer_updates: S.Boolean,
+        }),
+      ).annotate({ identifier: "OrganizationSubscriptionSettingsInput" });
   }
 }
 function __c94(j: number): any {
@@ -20448,7 +20518,7 @@ function __c96(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/organizations/", code: 200 })),
       ).annotate({ identifier: "OrganizationsListRequest" });
     case 1:
-      return S.Array(__S(743, __c92, 7));
+      return S.Array(__S(741, __c92, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -20495,12 +20565,11 @@ function __c99(j: number): any {
           avatar_url: S.optional(S.NullOr(S.String)),
           email: S.optional(S.NullOr(S.String)),
           website: S.optional(S.NullOr(S.String)),
-          socials: S.optional(__S(737, __c92, 1)),
           details: S.optional(__S(744, __c93, 0)),
           country: S.optional(S.NullOr(S.String)),
           feature_settings: S.optional(__S(745, __c93, 1)),
-          subscription_settings: S.optional(__S(738, __c92, 2)),
-          customer_email_settings: S.optional(__S(739, __c92, 3)),
+          subscription_settings: S.optional(__S(746, __c93, 2)),
+          customer_email_settings: S.optional(__S(736, __c92, 0)),
           customer_portal_settings: S.optional(__S(1675, __c209, 3)),
           dispute_settings: S.optional(__S(792, __c99, 0)),
           default_presentment_currency: S.optional(S.String),
@@ -20632,7 +20701,7 @@ function __c106(j: number): any {
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           sorting: S.optional(__S(32, __c4, 0).pipe(T.Query())),
-          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query())),
+          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/benefits/", code: 200 })),
       ).annotate({ identifier: "BenefitsListRequest" });
     case 1:
@@ -20675,7 +20744,7 @@ function __c109(j: number): any {
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           sorting: S.optional(__S(32, __c4, 0).pipe(T.Query())),
-          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query())),
+          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/products/", code: 200 })),
       ).annotate({ identifier: "ProductsListRequest" });
     case 1:
@@ -20928,10 +20997,11 @@ function __c118(j: number): any {
           started_after: S.optional(S.String.pipe(T.Query())),
           started_before: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
+          catalog_migration_id: S.optional(S.Unknown.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           sorting: S.optional(__S(32, __c4, 0).pipe(T.Query())),
-          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query())),
+          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/subscriptions/", code: 200 })),
       ).annotate({ identifier: "SubscriptionsListRequest" });
     case 1:
@@ -21689,8 +21759,8 @@ function __c154(j: number): any {
         S.Struct({
           product_name: S.String,
           product_id: S.String,
-          organization_name: S.String,
-          organization_slug: S.String,
+          organization_name: S.NullOr(S.String),
+          organization_slug: S.NullOr(S.String),
           customer_email: S.String,
           can_claim: S.Boolean,
         }),
@@ -21790,11 +21860,13 @@ function __c156(j: number): any {
           created_at: S.String,
           modified_at: S.NullOr(S.String),
           id: S.String,
-          name: S.String,
-          slug: S.String,
+          display_name: S.String,
+          name: S.NullOr(S.String),
+          slug: S.NullOr(S.String),
           avatar_url: S.NullOr(S.String),
           proration_behavior: S.Unknown,
           allow_customer_updates: S.Boolean,
+          has_hosted_portal: S.Boolean,
           payment_ready: S.Boolean,
           payment_unavailable_reason: S.NullOr(S.String),
         }),
@@ -22891,8 +22963,9 @@ function __c208(j: number): any {
           created_at: S.String,
           modified_at: S.NullOr(S.String),
           id: S.String,
-          name: S.String,
-          slug: S.String,
+          display_name: S.String,
+          name: S.NullOr(S.String),
+          slug: S.NullOr(S.String),
           avatar_url: S.NullOr(S.String),
           proration_behavior: S.Unknown,
           allow_customer_updates: S.Boolean,
@@ -23246,6 +23319,7 @@ function __c224(j: number): any {
           units: S.NullOr(S.Number),
           discount_id: S.NullOr(S.String),
           discount_unset: S.Boolean,
+          catalog_migration_id: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "PendingSubscriptionUpdate" });
   }
@@ -23621,7 +23695,7 @@ function __c252(j: number): any {
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           sorting: S.optional(__S(32, __c4, 0).pipe(T.Query())),
-          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query())),
+          metadata: S.optional(__S(864, __c108, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/customers/", code: 200 })),
       ).annotate({ identifier: "CustomersListRequest" });
     case 1:

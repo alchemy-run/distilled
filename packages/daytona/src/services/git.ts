@@ -38,7 +38,9 @@ export class GitReferenceNotFound
     [{ status: 404, message: { includes: "reference not found" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** files to add (use . for all files) */
@@ -62,7 +64,7 @@ export interface AddRemoteResponse {}
 export interface AuthenticateRequest {
   /** Host defaults to github.com. */
   host?: string | undefined;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Protocol defaults to https. */
   protocol?: string | undefined;
   username: string;
@@ -80,7 +82,7 @@ export interface CloneRepositoryRequest {
   depth?: number | undefined;
   /** Skip TLS certificate verification for this clone. Defaults to false (verify). Set to true ONLY for trusted internal Git servers with self-signed or private-CA certs; credentials, if supplied, will be transmitted over an unverified TLS connection and are exposed to any MITM on the route. */
   insecure_skip_tls?: boolean | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   path: string;
   url: string;
   username?: string | undefined;
@@ -204,7 +206,7 @@ export interface ListRemotesResponse {
 export interface PullChangesRequest {
   /** Branch to pull (defaults to the current branch's upstream). */
   branch?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   path: string;
   /** Remote to pull from (defaults to "origin"). */
   remote?: string | undefined;
@@ -214,7 +216,7 @@ export interface PullChangesResponse {}
 export interface PushChangesRequest {
   /** Branch to push (defaults to the current branch). */
   branch?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   path: string;
   /** Remote to push to (defaults to "origin"). */
   remote?: string | undefined;
@@ -278,6 +280,7 @@ export type DaemonErrorCode =
   | "A11Y_UNAVAILABLE"
   | "RECORDING_STILL_ACTIVE"
   | "RECORDING_FFMPEG_NOT_FOUND"
+  | "RECORDING_CAPTURE_FAILED"
   | "BAD_REQUEST"
   | "INVALID_REQUEST_BODY"
   | "UNAUTHORIZED"

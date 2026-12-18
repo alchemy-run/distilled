@@ -217,13 +217,13 @@ export interface CreateDataFlowRequest {
   SourcePath: string;
   TargetPath: string;
   SecretId: string;
-  SecretKey: string | Redacted.Redacted<string>;
+  SecretKey: Redacted.Redacted<string>;
   DataFlowName?: string | undefined;
   AutoRefresh?: number | undefined;
   UserKafkaTopic?: string | undefined;
   ServerAddr?: string | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -286,7 +286,7 @@ export interface CreateMigrationTaskRequest {
   MigrationType: number;
   MigrationMode: number;
   SrcSecretId: string;
-  SrcSecretKey: string | Redacted.Redacted<string>;
+  SrcSecretKey: Redacted.Redacted<string>;
   FileSystemId: string;
   FsPath: string;
   CoverType: number;
@@ -560,7 +560,7 @@ export interface DescribeAvailableZoneInfoResponse {
 export interface DescribeBucketListRequest {
   SrcService: string;
   SrcSecretId: string;
-  SrcSecretKey: string | Redacted.Redacted<string>;
+  SrcSecretKey: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1061,11 +1061,11 @@ export interface ModifyDataFlowRequest {
   FileSystemId: string;
   DataFlowName?: string | undefined;
   SecretId?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
   UserKafkaTopic?: string | undefined;
   ServerAddr?: string | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   AutoRefresh?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;

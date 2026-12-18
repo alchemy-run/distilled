@@ -43,7 +43,7 @@ export interface ExternalClusterConnectionSpec {
   /** SASL username to use for connection to the cluster. */
   saslUsername?: string | undefined;
   /** SASL password to use for connection to the cluster. */
-  saslPassword?: string | Redacted.Redacted<string> | undefined;
+  saslPassword?: Redacted.Redacted<string> | undefined;
   /** SASL mechanism to use for connection to the cluster. */
   saslMechanism?: string | undefined;
   /** Security protocol to use for connection to the cluster. */
@@ -71,9 +71,9 @@ export interface ConnectorConfigMirrorMakerSpec {
 }
 export interface ExternalS3StorageSpec {
   /** ID of the AWS access key. */
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
+  accessKeyId?: Redacted.Redacted<string> | undefined;
   /** Secret access key for the AWS access key. */
-  secretAccessKey?: string | Redacted.Redacted<string> | undefined;
+  secretAccessKey?: Redacted.Redacted<string> | undefined;
   /** S3 endpoint. */
   endpoint?: string | undefined;
   /** AWS region. Default is 'us-east-1'. */
@@ -168,23 +168,22 @@ export type StringList = Array<string>;
 export type ConnectorConfigMirrorCheckpointReplicationPolicy =
   | "REPLICATION_POLICY_UNSPECIFIED"
   | "DEFAULT"
-  | "IDENTITY";
+  | "IDENTITY"
+  | (string & {});
 export type ConnectorConfigMirrorCheckpointOffsetSyncsTopicLocation =
   | "OFFSET_SYNCS_TOPIC_LOCATION_UNSPECIFIED"
   | "SOURCE"
-  | "TARGET";
+  | "TARGET"
+  | (string & {});
 export interface ConnectorConfigMirrorCheckpointSpec {
   /** Existing MirrorMaker connector in this cluster whose settings are copied at creation. */
   sourceConnectorName?: string | undefined;
   /** Literal consumer group names to synchronize. */
   groups?: StringList | undefined;
   /** Replication policy; unspecified uses the source settings captured at creation. */
-  replicationPolicy?: ConnectorConfigMirrorCheckpointReplicationPolicy | (string & {}) | undefined;
+  replicationPolicy?: ConnectorConfigMirrorCheckpointReplicationPolicy | undefined;
   /** Offset-mapping location; unspecified uses the source settings captured at creation. */
-  offsetSyncsTopicLocation?:
-    | ConnectorConfigMirrorCheckpointOffsetSyncsTopicLocation
-    | (string & {})
-    | undefined;
+  offsetSyncsTopicLocation?: ConnectorConfigMirrorCheckpointOffsetSyncsTopicLocation | undefined;
 }
 /** An object that represents an Apache Kafka® connector. See [the documentation](/docs/managed-kafka/concepts/connectors) for details. */
 export interface ConnectorSpec {
@@ -273,8 +272,8 @@ export interface GetConnectorRequest {
   /** Name of the Apache Kafka® connector to return information about. To get this name, make a [ConnectorService.List] request. */
   connectorName: string;
 }
-export type ConnectorHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD";
-export type ConnectorStatus = "STATUS_UNKNOWN" | "RUNNING" | "ERROR" | "PAUSED";
+export type ConnectorHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | (string & {});
+export type ConnectorStatus = "STATUS_UNKNOWN" | "RUNNING" | "ERROR" | "PAUSED" | (string & {});
 export type ThisCluster = ThisClusterSpec;
 export interface ExternalClusterConnection {
   /** List of bootstrap servers of the cluster, separated by `,`. */
@@ -306,7 +305,7 @@ export interface ConnectorConfigMirrorMaker {
 }
 export interface ExternalS3Storage {
   /** ID of the AWS access key. */
-  accessKeyId: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
   /** S3 endpoint. */
   endpoint: string;
   /** AWS region. Default is 'us-east-1'. */
@@ -552,12 +551,9 @@ export interface UpdateConnectorConfigMirrorCheckpointSpec {
   /** Replaces the list of literal consumer group names to synchronize. */
   groups?: StringList | undefined;
   /** Replication policy; unspecified restores the source setting captured at creation. */
-  replicationPolicy?: ConnectorConfigMirrorCheckpointReplicationPolicy | (string & {}) | undefined;
+  replicationPolicy?: ConnectorConfigMirrorCheckpointReplicationPolicy | undefined;
   /** Offset-mapping location; unspecified restores the source setting captured at creation. */
-  offsetSyncsTopicLocation?:
-    | ConnectorConfigMirrorCheckpointOffsetSyncsTopicLocation
-    | (string & {})
-    | undefined;
+  offsetSyncsTopicLocation?: ConnectorConfigMirrorCheckpointOffsetSyncsTopicLocation | undefined;
 }
 export interface UpdateConnectorSpec {
   /** Maximum number of connector tasks to update. */

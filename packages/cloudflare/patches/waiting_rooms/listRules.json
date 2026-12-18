@@ -1,0 +1,13 @@
+{
+  "description": "Align waiting_rooms#RulesGet with distilled cloudflare/waiting-rooms getRule",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.waiting_rooms#ListRules/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

@@ -92,7 +92,12 @@ export interface AddUserAccountsResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type BindingType = "BINDING_TYPE_UNSPECIFIED" | "POST" | "REDIRECT" | "ARTIFACT";
+export type BindingType =
+  | "BINDING_TYPE_UNSPECIFIED"
+  | "POST"
+  | "REDIRECT"
+  | "ARTIFACT"
+  | (string & {});
 /** Federation security settings. */
 export interface FederationSecuritySettings {
   /** Enable encrypted assertions. */
@@ -115,7 +120,7 @@ export interface CreateFederationRequest {
   /** ID of the IdP server to be used for authentication. The IdP server also responds to IAM with this ID after the user authenticates. */
   issuer?: string | undefined;
   /** Single sign-on endpoint binding type. Most Identity Providers support the `POST` binding type. SAML Binding is a mapping of a SAML protocol message onto standard messaging formats and/or communications protocols. */
-  ssoBinding?: BindingType | (string & {}) | undefined;
+  ssoBinding?: BindingType | undefined;
   /** Single sign-on endpoint URL. Specify the link to the IdP login page here. */
   ssoUrl?: string | undefined;
   /** Federation security settings. */
@@ -234,18 +239,20 @@ export type DomainStatus =
   | "VALIDATING"
   | "VALID"
   | "INVALID"
-  | "DELETING";
+  | "DELETING"
+  | (string & {});
 /** Type of validation challenge. */
-export type DomainChallengeType = "TYPE_UNSPECIFIED" | "DNS_TXT";
+export type DomainChallengeType = "TYPE_UNSPECIFIED" | "DNS_TXT" | (string & {});
 /** Status of the validation challenge. */
 export type DomainChallengeStatus =
   | "STATUS_UNSPECIFIED"
   | "PENDING"
   | "PROCESSING"
   | "VALID"
-  | "INVALID";
+  | "INVALID"
+  | (string & {});
 /** Type of DNS record. */
-export type DomainChallengeDnsRecordType = "TYPE_UNSPECIFIED" | "TXT";
+export type DomainChallengeDnsRecordType = "TYPE_UNSPECIFIED" | "TXT" | (string & {});
 /** DNS record data for validation challenges. */
 export interface DomainChallengeDnsRecord {
   /** Fully qualified domain name for the record. */
@@ -545,7 +552,7 @@ export interface UpdateFederationRequest {
   /** ID of the IdP server to be used for authentication. The IdP server also responds to IAM with this ID after the user authenticates. */
   issuer?: string | undefined;
   /** Single sign-on endpoint binding type. Most Identity Providers support the `POST` binding type. SAML Binding is a mapping of a SAML protocol message onto standard messaging formats and/or communications protocols. */
-  ssoBinding?: BindingType | (string & {}) | undefined;
+  ssoBinding?: BindingType | undefined;
   /** Single sign-on endpoint URL. Specify the link to the IdP login page here. */
   ssoUrl?: string | undefined;
   /** Federation security settings. */

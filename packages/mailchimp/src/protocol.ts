@@ -1,5 +1,3 @@
-import type { ErrorOf, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * MailchimpProtocol -- hand-written.
  *
@@ -23,6 +21,10 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  * under a real HTTP status, so they map by status too; `name` is kept in the
  * message (`Invalid_Key: Invalid API key`).
  */
+
+import { toBase64 } from "@distilled.cloud/core/base64";
+import type { ErrorOf, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
@@ -73,7 +75,7 @@ export const MailchimpProtocol = /*@__PURE__*/ restProtocol({
   baseUrl: (creds) => creds.apiBaseUrl,
   // Basic auth: Mailchimp ignores the username.
   headers: (creds) => ({
-    Authorization: `Basic ${btoa(`anystring:${Redacted.value(creds.apiKey)}`)}`,
+    Authorization: `Basic ${toBase64(`anystring:${Redacted.value(creds.apiKey)}`)}`,
   }),
   errorEnvelope: (body) => {
     const message = problemMessage(body);

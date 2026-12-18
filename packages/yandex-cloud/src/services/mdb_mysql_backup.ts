@@ -67,8 +67,12 @@ export interface GetBackupRequest {
   /** ID of the backup to return information about. To get this ID, make a [BackupService.List] request (lists all backups in a folder) or a [ClusterService.ListBackups] request (lists all backups for an existing cluster). */
   backupId: string;
 }
-export type BackupBackupCreationType = "BACKUP_CREATION_TYPE_UNSPECIFIED" | "AUTOMATED" | "MANUAL";
-export type BackupBackupStatus = "BACKUP_STATUS_UNSPECIFIED" | "DONE" | "CREATING";
+export type BackupBackupCreationType =
+  | "BACKUP_CREATION_TYPE_UNSPECIFIED"
+  | "AUTOMATED"
+  | "MANUAL"
+  | (string & {});
+export type BackupBackupStatus = "BACKUP_STATUS_UNSPECIFIED" | "DONE" | "CREATING" | (string & {});
 export interface GetBackupResponse {
   /** ID of the backup. */
   id: string;

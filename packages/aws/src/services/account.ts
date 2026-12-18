@@ -209,12 +209,12 @@ export class ValidationException
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
 export type AccountId = string;
-export type PrimaryEmailAddress = string | redacted.Redacted<string>;
-export type Otp = string | redacted.Redacted<string>;
+export type PrimaryEmailAddress = redacted.Redacted<string>;
+export type Otp = redacted.Redacted<string>;
 export interface AcceptPrimaryEmailUpdateRequest {
   AccountId: string;
-  PrimaryEmail: string | redacted.Redacted<string>;
-  Otp: string | redacted.Redacted<string>;
+  PrimaryEmail: redacted.Redacted<string>;
+  Otp: redacted.Redacted<string>;
 }
 export type PrimaryEmailUpdateStatus = string;
 export interface AcceptPrimaryEmailUpdateResponse {
@@ -240,12 +240,12 @@ export interface EnableRegionResponse {}
 export interface GetAccountInformationRequest {
   AccountId?: string | undefined;
 }
-export type AccountName = string | redacted.Redacted<string>;
+export type AccountName = redacted.Redacted<string>;
 export type AccountCreatedDate = Date;
 export type AccountState = string;
 export interface GetAccountInformationResponse {
   AccountId?: string | undefined;
-  AccountName?: string | redacted.Redacted<string> | undefined;
+  AccountName?: redacted.Redacted<string> | undefined;
   AccountCreatedDate?: Date | undefined;
   AccountState?: string | undefined;
 }
@@ -253,15 +253,15 @@ export interface GetAlternateContactRequest {
   AlternateContactType: string;
   AccountId?: string | undefined;
 }
-export type Name = string | redacted.Redacted<string>;
-export type Title = string | redacted.Redacted<string>;
-export type EmailAddress = string | redacted.Redacted<string>;
-export type PhoneNumber = string | redacted.Redacted<string>;
+export type Name = redacted.Redacted<string>;
+export type Title = redacted.Redacted<string>;
+export type EmailAddress = redacted.Redacted<string>;
+export type PhoneNumber = redacted.Redacted<string>;
 export interface AlternateContact {
-  Name?: string | redacted.Redacted<string> | undefined;
-  Title?: string | redacted.Redacted<string> | undefined;
-  EmailAddress?: string | redacted.Redacted<string> | undefined;
-  PhoneNumber?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  Title?: redacted.Redacted<string> | undefined;
+  EmailAddress?: redacted.Redacted<string> | undefined;
+  PhoneNumber?: redacted.Redacted<string> | undefined;
   AlternateContactType?: string | undefined;
 }
 export interface GetAlternateContactResponse {
@@ -270,29 +270,29 @@ export interface GetAlternateContactResponse {
 export interface GetContactInformationRequest {
   AccountId?: string | undefined;
 }
-export type FullName = string | redacted.Redacted<string>;
-export type AddressLine = string | redacted.Redacted<string>;
-export type City = string | redacted.Redacted<string>;
-export type StateOrRegion = string | redacted.Redacted<string>;
-export type DistrictOrCounty = string | redacted.Redacted<string>;
-export type PostalCode = string | redacted.Redacted<string>;
-export type CountryCode = string | redacted.Redacted<string>;
-export type ContactInformationPhoneNumber = string | redacted.Redacted<string>;
-export type CompanyName = string | redacted.Redacted<string>;
-export type WebsiteUrl = string | redacted.Redacted<string>;
+export type FullName = redacted.Redacted<string>;
+export type AddressLine = redacted.Redacted<string>;
+export type City = redacted.Redacted<string>;
+export type StateOrRegion = redacted.Redacted<string>;
+export type DistrictOrCounty = redacted.Redacted<string>;
+export type PostalCode = redacted.Redacted<string>;
+export type CountryCode = redacted.Redacted<string>;
+export type ContactInformationPhoneNumber = redacted.Redacted<string>;
+export type CompanyName = redacted.Redacted<string>;
+export type WebsiteUrl = redacted.Redacted<string>;
 export interface ContactInformation {
-  FullName: string | redacted.Redacted<string>;
-  AddressLine1: string | redacted.Redacted<string>;
-  AddressLine2?: string | redacted.Redacted<string> | undefined;
-  AddressLine3?: string | redacted.Redacted<string> | undefined;
-  City: string | redacted.Redacted<string>;
-  StateOrRegion?: string | redacted.Redacted<string> | undefined;
-  DistrictOrCounty?: string | redacted.Redacted<string> | undefined;
-  PostalCode: string | redacted.Redacted<string>;
-  CountryCode: string | redacted.Redacted<string>;
-  PhoneNumber: string | redacted.Redacted<string>;
-  CompanyName?: string | redacted.Redacted<string> | undefined;
-  WebsiteUrl?: string | redacted.Redacted<string> | undefined;
+  FullName: redacted.Redacted<string>;
+  AddressLine1: redacted.Redacted<string>;
+  AddressLine2?: redacted.Redacted<string> | undefined;
+  AddressLine3?: redacted.Redacted<string> | undefined;
+  City: redacted.Redacted<string>;
+  StateOrRegion?: redacted.Redacted<string> | undefined;
+  DistrictOrCounty?: redacted.Redacted<string> | undefined;
+  PostalCode: redacted.Redacted<string>;
+  CountryCode: redacted.Redacted<string>;
+  PhoneNumber: redacted.Redacted<string>;
+  CompanyName?: redacted.Redacted<string> | undefined;
+  WebsiteUrl?: redacted.Redacted<string> | undefined;
 }
 export type PhoneNumberVerificationStatus = string;
 export interface GetContactInformationResponse {
@@ -311,7 +311,7 @@ export interface GetPrimaryEmailRequest {
   AccountId: string;
 }
 export interface GetPrimaryEmailResponse {
-  PrimaryEmail?: string | redacted.Redacted<string> | undefined;
+  PrimaryEmail?: redacted.Redacted<string> | undefined;
 }
 export interface GetPrimaryEmailUpdateStatusRequest {
   AccountId?: string | undefined;
@@ -347,15 +347,15 @@ export interface ListRegionsResponse {
   Regions?: Region[] | undefined;
 }
 export interface PutAccountNameRequest {
-  AccountName: string | redacted.Redacted<string>;
+  AccountName: redacted.Redacted<string>;
   AccountId?: string | undefined;
 }
 export interface PutAccountNameResponse {}
 export interface PutAlternateContactRequest {
-  Name: string | redacted.Redacted<string>;
-  Title: string | redacted.Redacted<string>;
-  EmailAddress: string | redacted.Redacted<string>;
-  PhoneNumber: string | redacted.Redacted<string>;
+  Name: redacted.Redacted<string>;
+  Title: redacted.Redacted<string>;
+  EmailAddress: redacted.Redacted<string>;
+  PhoneNumber: redacted.Redacted<string>;
   AlternateContactType: string;
   AccountId?: string | undefined;
 }
@@ -373,23 +373,23 @@ export interface SendPhoneNumberVerificationResponse {
 }
 export interface StartPrimaryEmailUpdateRequest {
   AccountId: string;
-  PrimaryEmail: string | redacted.Redacted<string>;
+  PrimaryEmail: redacted.Redacted<string>;
 }
 export interface StartPrimaryEmailUpdateResponse {
   Status?: string | undefined;
 }
 export interface VerifyPhoneNumberRequest {
   AccountId?: string | undefined;
-  Otp: string | redacted.Redacted<string>;
+  Otp: redacted.Redacted<string>;
 }
 export interface VerifyPhoneNumberResponse {
   Status?: string | undefined;
 }
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export type ValidationExceptionReason = string;
 export interface ValidationExceptionField {
   name: string;
-  message: string | redacted.Redacted<string>;
+  message: redacted.Redacted<string>;
 }
 export type ValidationExceptionFieldList = ValidationExceptionField[];
 export type AcceptPrimaryEmailUpdateError =

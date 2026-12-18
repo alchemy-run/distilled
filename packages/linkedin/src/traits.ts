@@ -5,12 +5,14 @@
  * one place, plus {@link RestliMethod}: the `X-RestLi-Method` header a
  * Rest.li method other than a plain get, create, update or delete sends.
  */
+
 import { makeAnnotation } from "@distilled.cloud/core/trait";
 
 export {
   Body,
   Header,
   Query,
+  QueryParams,
   Label,
   Http,
   ResponseCode,

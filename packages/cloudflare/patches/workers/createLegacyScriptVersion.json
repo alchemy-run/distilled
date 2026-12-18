@@ -1,0 +1,23 @@
+{
+  "description": "Align workers#ScriptsVersionsCreate with distilled cloudflare/workers createScriptVersion",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#CreateLegacyScriptVersion/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers#WorkerNotFound"
+        },
+        {
+          "target": "com.cloudflare.workers#UnknownWorkerEntrypoint"
+        },
+        {
+          "target": "com.cloudflare.workers#ScriptStartupError"
+        },
+        {
+          "target": "com.cloudflare.workers#ScriptStartupCpuLimitExceeded"
+        }
+      ]
+    }
+  ]
+}

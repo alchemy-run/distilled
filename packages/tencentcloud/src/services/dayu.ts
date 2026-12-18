@@ -340,7 +340,7 @@ export interface CreateL7RuleCertRequest {
   CertType: number;
   SSLId?: string | undefined;
   Cert?: string | undefined;
-  PrivateKey?: string | Redacted.Redacted<string> | undefined;
+  PrivateKey?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -360,7 +360,7 @@ export interface L7RuleEntry {
   CertType?: number | undefined;
   SSLId?: string | undefined;
   Cert?: string | undefined;
-  PrivateKey?: string | Redacted.Redacted<string> | undefined;
+  PrivateKey?: Redacted.Redacted<string> | undefined;
   RuleName?: string | undefined;
   Status?: number | undefined;
   CCStatus?: number | undefined;
@@ -1552,7 +1552,7 @@ export interface NewL7RuleEntry {
   CertType?: number | undefined;
   SSLId?: string | undefined;
   Cert?: string | undefined;
-  PrivateKey?: string | Redacted.Redacted<string> | undefined;
+  PrivateKey?: Redacted.Redacted<string> | undefined;
   RuleName?: string | undefined;
   Status?: number | undefined;
   CCStatus?: number | undefined;

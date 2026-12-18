@@ -101,8 +101,7 @@ layer with `ConfigError`, before a request is made.
 
 Secrets in catalog and ingest-source payloads (passwords, AWS secret keys, the
 AstraDB token, BigQuery/GCS `credentialsKey`, the Snowflake private key and
-passphrase) are `Redacted` wherever a response carries them and accept
-`string | Redacted` in requests. Identifiers such as an AWS access key ID stay
+passphrase) are `Redacted`, in requests and in responses. Identifiers such as an AWS access key ID stay
 plain strings.
 
 ## Errors

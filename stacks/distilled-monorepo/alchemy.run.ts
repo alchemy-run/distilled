@@ -54,6 +54,7 @@ import { mirrorId, repositoryName, SPEC_REPOS } from "../distilled-submodules/Sp
  * DISCORD_WEBHOOK_URL=<#releases webhook> \
  * ALCHEMY_VERSION_BOT_PRIVATE_KEY="$(cat alchemy-version-bot.pem)" \
  * DISTILLED_REPOS_PAT=<org fine-grained PAT> \
+ * MOTHERDUCK_SPEC_MIRROR_TOKEN=<service account token> \
  * SPEC_MIRROR_APP_CLIENT_ID=<client id> \
  * SPEC_MIRROR_APP_PRIVATE_KEY="$(cat spec-mirror-app.pem)" \
  *   pnpm exec alchemy deploy --stage prod --profile <admin profile>
@@ -95,6 +96,20 @@ const AWS_MIRROR = "spec-mirror-aws";
  * repository keeps the `ALCHEMY_GITHUB_TOKEN` it already has.
  */
 const ReposPat = Config.Redacted("DISTILLED_REPOS_PAT").pipe(Config.option);
+
+/**
+ * The mirror whose fetch script reads the MotherDuck MCP server's
+ * `tools/list` (`stacks/distilled-submodules/spec-repos/motherduck/fetch-specs.ts`).
+ */
+const MOTHERDUCK_MIRROR = "spec-mirror-motherduck";
+
+/**
+ * A MotherDuck access token for that mirror: the MCP server lists its tools
+ * to an authenticated caller only. Listing tools reads no data, so use the
+ * token of a service account that owns nothing. Optional: without it the
+ * mirror keeps the `MOTHERDUCK_TOKEN` it already has.
+ */
+const MotherDuckMirrorToken = Config.Redacted("MOTHERDUCK_SPEC_MIRROR_TOKEN").pipe(Config.option);
 
 /**
  * Numeric id of the `alchemy-version-bot` GitHub App, whose installation
@@ -430,6 +445,21 @@ export default Alchemy.Stack(
         ),
       ),
     });
+
+    // MotherDuck has no API this stack could mint a token through without
+    // already holding one, so the token is passed in. Retained like the
+    // external secrets above.
+    const motherDuckMirrorToken = yield* MotherDuckMirrorToken;
+    if (Option.isSome(motherDuckMirrorToken)) {
+      yield* GitHub.Secret("spec-mirror-motherduck-token", {
+        owner: reposOwner,
+        repository: MOTHERDUCK_MIRROR,
+        name: "MOTHERDUCK_TOKEN",
+        value: motherDuckMirrorToken.value,
+      }).pipe(RemovalPolicy.retain());
+    } else {
+      unchanged.push("MOTHERDUCK_TOKEN");
+    }
 
     // Every mirror files its own issues here as the spec-mirror App, so each
     // gets the App's client id and key. Retained like the external secrets

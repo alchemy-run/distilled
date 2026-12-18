@@ -611,7 +611,7 @@ export interface EnvironmentVariable {
   /** The value of the environment variable. */
   value?: string | undefined;
   /** The value of the secure environment variable. */
-  secureValue?: string | Redacted.Redacted<string> | undefined;
+  secureValue?: Redacted.Redacted<string> | undefined;
 }
 /** The environment variables to pass over to the script. */
 export type AzureCliScriptPropertiesInputEnvironmentVariablesList = Array<EnvironmentVariable>;
@@ -636,7 +636,7 @@ export interface StorageAccountConfiguration {
   /** The storage account name. */
   storageAccountName?: string | undefined;
   /** The storage account access key. */
-  storageAccountKey?: string | Redacted.Redacted<string> | undefined;
+  storageAccountKey?: Redacted.Redacted<string> | undefined;
 }
 /** The clean up preference when the script execution gets in a terminal state. Default setting is 'Always'. */
 export type AzureCliScriptPropertiesInputCleanupPreference =
@@ -7950,7 +7950,7 @@ export interface PolicyTokenResponse {
   /** The change reference associated with the operation for which the token is acquired. */
   changeReference?: string | undefined;
   /** The issued policy token. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** The unique Id assigned to the policy token. */
   tokenId?: string | undefined;
   /** The expiration of the policy token. */

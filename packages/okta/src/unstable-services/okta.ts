@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -55,7 +58,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -71,7 +77,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type GetDeviceOSAccountRequestExpandItem = "users" | "account_linked_enrollments";
@@ -342,7 +351,7 @@ export interface UserOutput {
   /** The timestamp when the user was last updated */
   lastUpdated?: string | undefined;
   /** The timestamp when the user's password was last updated */
-  passwordChanged?: string | Redacted.Redacted<string> | null | undefined;
+  passwordChanged?: Redacted.Redacted<string> | null | undefined;
   profile?: UserProfile | undefined;
   /** The ID of the realm in which the user is residing. See [Realms](/openapi/okta-management/management/tags/realm). */
   realmId?: string | undefined;
@@ -751,7 +760,7 @@ function __c2(j: number): any {
         S.Struct({
           deviceId: S.String.pipe(T.Label()),
           osAccountId: S.String.pipe(T.Label()),
-          expand: S.optional(__S(12, __c3, 0).pipe(T.Query())),
+          expand: S.optional(__S(12, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -836,7 +845,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           deviceId: S.String.pipe(T.Label()),
-          expand: S.optional(__S(12, __c3, 0).pipe(T.Query())),
+          expand: S.optional(__S(12, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/v1/devices/{deviceId}/os-accounts", code: 200 }),
         ),

@@ -62,7 +62,7 @@ export interface UsernamePasswordCredentials {
   /** The name of the secret containing the username. */
   usernameSecretName: string;
   /** The name of the secret containing the password. */
-  passwordSecretName: string | Redacted.Redacted<string>;
+  passwordSecretName: Redacted.Redacted<string>;
 }
 /** The x509 certificate for authentication mode Certificate. */
 export interface X509Credentials {
@@ -3899,7 +3899,7 @@ export interface UsernamePasswordCredentialsUpdate {
   /** The name of the secret containing the username. */
   usernameSecretName?: string | undefined;
   /** The name of the secret containing the password. */
-  passwordSecretName?: string | Redacted.Redacted<string> | undefined;
+  passwordSecretName?: Redacted.Redacted<string> | undefined;
 }
 /** The x509 certificate for authentication mode Certificate. */
 export interface X509CredentialsUpdate {

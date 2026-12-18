@@ -100,7 +100,7 @@ export interface CreateDeviceResponse {
   DeviceName?: string | undefined;
   DevicePsk?: string | undefined;
   DeviceCert?: string | undefined;
-  DevicePrivateKey?: string | Redacted.Redacted<string> | undefined;
+  DevicePrivateKey?: Redacted.Redacted<string> | undefined;
   LoraDevEui?: string | undefined;
   LoraMoteType?: number | undefined;
   LoraAppKey?: string | undefined;
@@ -142,7 +142,7 @@ export interface ProductProperties {
   ModelName?: string | undefined;
   ProductKey?: string | undefined;
   RegisterType?: number | undefined;
-  ProductSecret?: string | Redacted.Redacted<string> | undefined;
+  ProductSecret?: Redacted.Redacted<string> | undefined;
   RegisterLimit?: number | undefined;
   OriginProductId?: string | undefined;
   PrivateCAName?: string | undefined;
@@ -1095,7 +1095,7 @@ export interface UpdateProductDynamicRegisterRequest {
 }
 export interface UpdateProductDynamicRegisterResponse {
   RegisterType?: number | undefined;
-  ProductSecret?: string | Redacted.Redacted<string> | undefined;
+  ProductSecret?: Redacted.Redacted<string> | undefined;
   RegisterLimit?: number | undefined;
   RequestId?: string | undefined;
 }

@@ -40,8 +40,9 @@ export type InstanceState =
   | "CANCELLED"
   | "EXPIRED"
   | "DEPRECATED"
-  | "DELETED";
-export type LockState = "STATE_UNSPECIFIED" | "UNLOCKED" | "LOCKED" | "DELETED";
+  | "DELETED"
+  | (string & {});
+export type LockState = "STATE_UNSPECIFIED" | "UNLOCKED" | "LOCKED" | "DELETED" | (string & {});
 export type StringMap = { [key: string]: string | undefined };
 /** ExternalSubscription contains details of a subscription managed by an external provider and linked to a License Manager subscription instance. */
 export interface ExternalSubscription {
@@ -94,7 +95,13 @@ export interface Lock {
   instanceProlongation: boolean;
 }
 export type LockList = Array<Lock>;
-export type TemplateState = "STATE_UNSPECIFIED" | "PENDING" | "ACTIVE" | "DEPRECATED" | "DELETED";
+export type TemplateState =
+  | "STATE_UNSPECIFIED"
+  | "PENDING"
+  | "ACTIVE"
+  | "DEPRECATED"
+  | "DELETED"
+  | (string & {});
 export interface Template {
   /** ID of the subscription template. */
   id: string;

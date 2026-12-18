@@ -30,11 +30,19 @@ export class BadRequest
     /*@__PURE__*/ S.TaggedError<BadRequest>()("BadRequest", {
       code: S.Number,
       message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -45,7 +53,13 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,7 +70,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -67,7 +87,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Sources to add to this library. Sources already in it, and every other source in it, stay. */
 export type AddBusinessKnowledgeLibrarySourcesRequestSourceIdsList = Array<string>;
@@ -876,6 +902,10 @@ export interface UpdateBusinessKnowledgeSourcesPartialRequest {
   /** Replaces the libraries this source belongs to. Omit to leave membership unchanged. An empty list removes it from every library. */
   library_ids?: UpdateBusinessKnowledgeSourcesPartialRequestLibraryIdsList | undefined;
 }
+export interface ErrorResponse {
+  /** Error message */
+  error: string;
+}
 export type AddBusinessKnowledgeLibrarySourcesError = PosthogOpError;
 /** Add sources to a business knowledge library Adds the sources and keeps every source already in the library. */
 export const addBusinessKnowledgeLibrarySources: API.OperationMethod<
@@ -884,8 +914,8 @@ export const addBusinessKnowledgeLibrarySources: API.OperationMethod<
   AddBusinessKnowledgeLibrarySourcesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<AddBusinessKnowledgeLibrarySourcesRequest>,
-  output: __S(304, __c38, 0) as any as S.Schema<KnowledgeLibrary>,
+  input: __S(296, __c37, 0) as any as S.Schema<AddBusinessKnowledgeLibrarySourcesRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<KnowledgeLibrary>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -902,8 +932,8 @@ export const businessKnowledgeDocumentsSearchCreate: API.OperationMethod<
   BusinessKnowledgeDocumentsSearchCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<BusinessKnowledgeDocumentsSearchCreateRequest>,
-  output: __S(378, __c47, 2) as any as S.Schema<BusinessKnowledgeDocumentsSearchCreateResponse>,
+  input: __S(376, __c47, 0) as any as S.Schema<BusinessKnowledgeDocumentsSearchCreateRequest>,
+  output: __S(386, __c48, 2) as any as S.Schema<BusinessKnowledgeDocumentsSearchCreateResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -920,8 +950,8 @@ export const businessKnowledgeDocumentsSearchList: API.OperationMethod<
   BusinessKnowledgeDocumentsSearchListError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c48, 0) as any as S.Schema<BusinessKnowledgeDocumentsSearchListRequest>,
-  output: __S(378, __c47, 2) as any as S.Schema<BusinessKnowledgeDocumentsSearchListResponse>,
+  input: __S(392, __c49, 0) as any as S.Schema<BusinessKnowledgeDocumentsSearchListRequest>,
+  output: __S(386, __c48, 2) as any as S.Schema<BusinessKnowledgeDocumentsSearchListResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -938,8 +968,8 @@ export const businessKnowledgeGapSuggestionsAcceptCreate: API.OperationMethod<
   BusinessKnowledgeGapSuggestionsAcceptCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(392, __c49, 0) as any as S.Schema<BusinessKnowledgeGapSuggestionsAcceptCreateRequest>,
-  output: __S(400, __c50, 0) as any as S.Schema<KnowledgeGapSuggestion>,
+  input: __S(400, __c50, 0) as any as S.Schema<BusinessKnowledgeGapSuggestionsAcceptCreateRequest>,
+  output: __S(408, __c51, 0) as any as S.Schema<KnowledgeGapSuggestion>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -957,11 +987,11 @@ export const businessKnowledgeGapSuggestionsAcceptTopicCreate: API.OperationMeth
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    408,
-    __c51,
+    416,
+    __c52,
     0,
   ) as any as S.Schema<BusinessKnowledgeGapSuggestionsAcceptTopicCreateRequest>,
-  output: __S(416, __c52, 0) as any as S.Schema<GapTopicActionResult>,
+  output: __S(424, __c53, 0) as any as S.Schema<GapTopicActionResult>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -978,8 +1008,8 @@ export const businessKnowledgeLibrariesDestroy: API.OperationMethod<
   BusinessKnowledgeLibrariesDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(424, __c53, 0) as any as S.Schema<BusinessKnowledgeLibrariesDestroyRequest>,
-  output: __S(432, __c54, 0) as any as S.Schema<BusinessKnowledgeLibrariesDestroyResponse>,
+  input: __S(432, __c54, 0) as any as S.Schema<BusinessKnowledgeLibrariesDestroyRequest>,
+  output: __S(440, __c55, 0) as any as S.Schema<BusinessKnowledgeLibrariesDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -996,8 +1026,8 @@ export const businessKnowledgePlaygroundChatsDestroy: API.OperationMethod<
   BusinessKnowledgePlaygroundChatsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<BusinessKnowledgePlaygroundChatsDestroyRequest>,
-  output: __S(432, __c54, 0) as any as S.Schema<BusinessKnowledgePlaygroundChatsDestroyResponse>,
+  input: __S(8, __c1, 0) as any as S.Schema<BusinessKnowledgePlaygroundChatsDestroyRequest>,
+  output: __S(440, __c55, 0) as any as S.Schema<BusinessKnowledgePlaygroundChatsDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1014,8 +1044,8 @@ export const businessKnowledgeRepositoriesConnectCreate: API.OperationMethod<
   BusinessKnowledgeRepositoriesConnectCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<BusinessKnowledgeRepositoriesConnectCreateRequest>,
-  output: __S(18, __c2, 2) as any as S.Schema<RepositoryConnection>,
+  input: __S(16, __c2, 0) as any as S.Schema<BusinessKnowledgeRepositoriesConnectCreateRequest>,
+  output: __S(26, __c3, 2) as any as S.Schema<RepositoryConnection>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1032,8 +1062,8 @@ export const businessKnowledgeRepositoriesDisconnectCreate: API.OperationMethod<
   BusinessKnowledgeRepositoriesDisconnectCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<BusinessKnowledgeRepositoriesDisconnectCreateRequest>,
-  output: __S(18, __c2, 2) as any as S.Schema<RepositoryConnection>,
+  input: __S(32, __c4, 0) as any as S.Schema<BusinessKnowledgeRepositoriesDisconnectCreateRequest>,
+  output: __S(26, __c3, 2) as any as S.Schema<RepositoryConnection>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1049,8 +1079,8 @@ export const businessKnowledgeSourcesDestroy: API.OperationMethod<
   BusinessKnowledgeSourcesDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<BusinessKnowledgeSourcesDestroyRequest>,
-  output: __S(432, __c54, 0) as any as S.Schema<BusinessKnowledgeSourcesDestroyResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<BusinessKnowledgeSourcesDestroyRequest>,
+  output: __S(440, __c55, 0) as any as S.Schema<BusinessKnowledgeSourcesDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1066,8 +1096,8 @@ export const businessKnowledgeSourcesRefreshCreate: API.OperationMethod<
   BusinessKnowledgeSourcesRefreshCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<BusinessKnowledgeSourcesRefreshCreateRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<KnowledgeSource>,
+  input: __S(48, __c6, 0) as any as S.Schema<BusinessKnowledgeSourcesRefreshCreateRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<KnowledgeSource>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1084,8 +1114,8 @@ export const createBusinessKnowledgeGapSuggestionsDismiss: API.OperationMethod<
   CreateBusinessKnowledgeGapSuggestionsDismissError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<CreateBusinessKnowledgeGapSuggestionsDismissRequest>,
-  output: __S(400, __c50, 0) as any as S.Schema<KnowledgeGapSuggestion>,
+  input: __S(64, __c8, 0) as any as S.Schema<CreateBusinessKnowledgeGapSuggestionsDismissRequest>,
+  output: __S(408, __c51, 0) as any as S.Schema<KnowledgeGapSuggestion>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1103,11 +1133,11 @@ export const createBusinessKnowledgeGapSuggestionsDismissTopic: API.OperationMet
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    64,
-    __c8,
+    72,
+    __c9,
     0,
   ) as any as S.Schema<CreateBusinessKnowledgeGapSuggestionsDismissTopicRequest>,
-  output: __S(416, __c52, 0) as any as S.Schema<GapTopicActionResult>,
+  output: __S(424, __c53, 0) as any as S.Schema<GapTopicActionResult>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1124,8 +1154,8 @@ export const createBusinessKnowledgeKey: API.OperationMethod<
   CreateBusinessKnowledgeKeyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<CreateBusinessKnowledgeKeyRequest>,
-  output: __S(80, __c10, 0) as any as S.Schema<KnowledgeKey>,
+  input: __S(80, __c10, 0) as any as S.Schema<CreateBusinessKnowledgeKeyRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<KnowledgeKey>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1142,8 +1172,8 @@ export const createBusinessKnowledgeLearningBackfill: API.OperationMethod<
   CreateBusinessKnowledgeLearningBackfillError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<CreateBusinessKnowledgeLearningBackfillRequest>,
-  output: __S(97, __c12, 1) as any as S.Schema<BusinessKnowledgeSettings>,
+  input: __S(96, __c12, 0) as any as S.Schema<CreateBusinessKnowledgeLearningBackfillRequest>,
+  output: __S(105, __c13, 1) as any as S.Schema<BusinessKnowledgeSettings>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1160,8 +1190,8 @@ export const createBusinessKnowledgeLibrary: API.OperationMethod<
   CreateBusinessKnowledgeLibraryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<CreateBusinessKnowledgeLibraryRequest>,
-  output: __S(304, __c38, 0) as any as S.Schema<KnowledgeLibrary>,
+  input: __S(112, __c14, 0) as any as S.Schema<CreateBusinessKnowledgeLibraryRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<KnowledgeLibrary>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1178,8 +1208,8 @@ export const createBusinessKnowledgePlaygroundChat: API.OperationMethod<
   CreateBusinessKnowledgePlaygroundChatError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<CreateBusinessKnowledgePlaygroundChatRequest>,
-  output: __S(122, __c15, 2) as any as S.Schema<PlaygroundChat>,
+  input: __S(120, __c15, 0) as any as S.Schema<CreateBusinessKnowledgePlaygroundChatRequest>,
+  output: __S(130, __c16, 2) as any as S.Schema<PlaygroundChat>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1188,7 +1218,11 @@ export const createBusinessKnowledgePlaygroundChat: API.OperationMethod<
   span: "CreateBusinessKnowledgePlaygroundChat",
 }));
 
-export type CreateBusinessKnowledgePlaygroundChatsAskError = Forbidden | Conflict | PosthogOpError;
+export type CreateBusinessKnowledgePlaygroundChatsAskError =
+  | BadRequest
+  | Forbidden
+  | Conflict
+  | PosthogOpError;
 /** Ask a question in a playground chat Append a turn and start a sandbox run. A second question in the same chat while its answer is still open returns 409. Other chats can run at the same time, up to 3 open answers per person. */
 export const createBusinessKnowledgePlaygroundChatsAsk: API.OperationMethod<
   CreateBusinessKnowledgePlaygroundChatsAskRequest,
@@ -1196,9 +1230,9 @@ export const createBusinessKnowledgePlaygroundChatsAsk: API.OperationMethod<
   CreateBusinessKnowledgePlaygroundChatsAskError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<CreateBusinessKnowledgePlaygroundChatsAskRequest>,
-  output: __S(122, __c15, 2) as any as S.Schema<PlaygroundChat>,
-  errors: [Forbidden, Conflict],
+  input: __S(144, __c18, 0) as any as S.Schema<CreateBusinessKnowledgePlaygroundChatsAskRequest>,
+  output: __S(130, __c16, 2) as any as S.Schema<PlaygroundChat>,
+  errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
@@ -1214,8 +1248,8 @@ export const createBusinessKnowledgeRepositoriesSelection: API.OperationMethod<
   CreateBusinessKnowledgeRepositoriesSelectionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<CreateBusinessKnowledgeRepositoriesSelectionRequest>,
-  output: __S(18, __c2, 2) as any as S.Schema<RepositoryConnection>,
+  input: __S(152, __c19, 0) as any as S.Schema<CreateBusinessKnowledgeRepositoriesSelectionRequest>,
+  output: __S(26, __c3, 2) as any as S.Schema<RepositoryConnection>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1232,8 +1266,8 @@ export const createBusinessKnowledgeSandbox: API.OperationMethod<
   CreateBusinessKnowledgeSandboxError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<CreateBusinessKnowledgeSandboxRequest>,
-  output: __S(153, __c19, 1) as any as S.Schema<SandboxRunStarted>,
+  input: __S(160, __c20, 0) as any as S.Schema<CreateBusinessKnowledgeSandboxRequest>,
+  output: __S(161, __c20, 1) as any as S.Schema<SandboxRunStarted>,
   errors: [Forbidden, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1249,8 +1283,8 @@ export const createBusinessKnowledgeSource: API.OperationMethod<
   CreateBusinessKnowledgeSourceError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<CreateBusinessKnowledgeSourceRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<KnowledgeSource>,
+  input: __S(168, __c21, 0) as any as S.Schema<CreateBusinessKnowledgeSourceRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<KnowledgeSource>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1267,8 +1301,8 @@ export const getBusinessKnowledgeAccess: API.OperationMethod<
   GetBusinessKnowledgeAccessError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<GetBusinessKnowledgeAccessRequest>,
-  output: __S(169, __c21, 1) as any as S.Schema<KnowledgeAccess>,
+  input: __S(176, __c22, 0) as any as S.Schema<GetBusinessKnowledgeAccessRequest>,
+  output: __S(177, __c22, 1) as any as S.Schema<KnowledgeAccess>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1285,8 +1319,8 @@ export const getBusinessKnowledgeLibrary: API.OperationMethod<
   GetBusinessKnowledgeLibraryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<GetBusinessKnowledgeLibraryRequest>,
-  output: __S(304, __c38, 0) as any as S.Schema<KnowledgeLibrary>,
+  input: __S(184, __c23, 0) as any as S.Schema<GetBusinessKnowledgeLibraryRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<KnowledgeLibrary>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1303,8 +1337,8 @@ export const getBusinessKnowledgePlaygroundChat: API.OperationMethod<
   GetBusinessKnowledgePlaygroundChatError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<GetBusinessKnowledgePlaygroundChatRequest>,
-  output: __S(122, __c15, 2) as any as S.Schema<PlaygroundChat>,
+  input: __S(192, __c24, 0) as any as S.Schema<GetBusinessKnowledgePlaygroundChatRequest>,
+  output: __S(130, __c16, 2) as any as S.Schema<PlaygroundChat>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1321,8 +1355,8 @@ export const getBusinessKnowledgeRepositoriesFile: API.OperationMethod<
   GetBusinessKnowledgeRepositoriesFileError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<GetBusinessKnowledgeRepositoriesFileRequest>,
-  output: __S(193, __c24, 1) as any as S.Schema<RepositoryFile>,
+  input: __S(200, __c25, 0) as any as S.Schema<GetBusinessKnowledgeRepositoriesFileRequest>,
+  output: __S(201, __c25, 1) as any as S.Schema<RepositoryFile>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1339,8 +1373,8 @@ export const getBusinessKnowledgeRepositoriesStatus: API.OperationMethod<
   GetBusinessKnowledgeRepositoriesStatusError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<GetBusinessKnowledgeRepositoriesStatusRequest>,
-  output: __S(18, __c2, 2) as any as S.Schema<RepositoryConnection>,
+  input: __S(208, __c26, 0) as any as S.Schema<GetBusinessKnowledgeRepositoriesStatusRequest>,
+  output: __S(26, __c3, 2) as any as S.Schema<RepositoryConnection>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1357,8 +1391,8 @@ export const getBusinessKnowledgeSandbox: API.OperationMethod<
   GetBusinessKnowledgeSandboxError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<GetBusinessKnowledgeSandboxRequest>,
-  output: __S(132, __c16, 4) as any as S.Schema<SandboxRun>,
+  input: __S(216, __c27, 0) as any as S.Schema<GetBusinessKnowledgeSandboxRequest>,
+  output: __S(140, __c17, 4) as any as S.Schema<SandboxRun>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1375,8 +1409,8 @@ export const getBusinessKnowledgeSettings: API.OperationMethod<
   GetBusinessKnowledgeSettingsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<GetBusinessKnowledgeSettingsRequest>,
-  output: __S(97, __c12, 1) as any as S.Schema<BusinessKnowledgeSettings>,
+  input: __S(224, __c28, 0) as any as S.Schema<GetBusinessKnowledgeSettingsRequest>,
+  output: __S(105, __c13, 1) as any as S.Schema<BusinessKnowledgeSettings>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1392,8 +1426,8 @@ export const getBusinessKnowledgeSource: API.OperationMethod<
   GetBusinessKnowledgeSourceError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<GetBusinessKnowledgeSourceRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<KnowledgeSource>,
+  input: __S(232, __c29, 0) as any as S.Schema<GetBusinessKnowledgeSourceRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<KnowledgeSource>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1410,8 +1444,8 @@ export const getBusinessKnowledgeSourcesAvailability: API.OperationMethod<
   GetBusinessKnowledgeSourcesAvailabilityError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<GetBusinessKnowledgeSourcesAvailabilityRequest>,
-  output: __S(233, __c29, 1) as any as S.Schema<KnowledgeAvailability>,
+  input: __S(240, __c30, 0) as any as S.Schema<GetBusinessKnowledgeSourcesAvailabilityRequest>,
+  output: __S(241, __c30, 1) as any as S.Schema<KnowledgeAvailability>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1427,8 +1461,8 @@ export const getBusinessKnowledgeSourcesText: API.OperationMethod<
   GetBusinessKnowledgeSourcesTextError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<GetBusinessKnowledgeSourcesTextRequest>,
-  output: __S(241, __c30, 1) as any as S.Schema<GetBusinessKnowledgeSourcesTextResponse>,
+  input: __S(248, __c31, 0) as any as S.Schema<GetBusinessKnowledgeSourcesTextRequest>,
+  output: __S(249, __c31, 1) as any as S.Schema<GetBusinessKnowledgeSourcesTextResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1445,8 +1479,8 @@ export const getBusinessKnowledgeSourcesUsage: API.OperationMethod<
   GetBusinessKnowledgeSourcesUsageError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<GetBusinessKnowledgeSourcesUsageRequest>,
-  output: __S(255, __c31, 7) as any as S.Schema<KnowledgeUsage>,
+  input: __S(256, __c32, 0) as any as S.Schema<GetBusinessKnowledgeSourcesUsageRequest>,
+  output: __S(263, __c32, 7) as any as S.Schema<KnowledgeUsage>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1463,8 +1497,8 @@ export const listBusinessKnowledgeDocumentsWindow: API.OperationMethod<
   ListBusinessKnowledgeDocumentsWindowError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<ListBusinessKnowledgeDocumentsWindowRequest>,
-  output: __S(259, __c32, 3) as any as S.Schema<ListBusinessKnowledgeDocumentsWindowResponse>,
+  input: __S(264, __c33, 0) as any as S.Schema<ListBusinessKnowledgeDocumentsWindowRequest>,
+  output: __S(267, __c33, 3) as any as S.Schema<ListBusinessKnowledgeDocumentsWindowResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1481,8 +1515,8 @@ export const listBusinessKnowledgeGapSuggestions: API.OperationMethod<
   ListBusinessKnowledgeGapSuggestionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<ListBusinessKnowledgeGapSuggestionsRequest>,
-  output: __S(266, __c33, 2) as any as S.Schema<PaginatedKnowledgeGapSuggestionList>,
+  input: __S(272, __c34, 0) as any as S.Schema<ListBusinessKnowledgeGapSuggestionsRequest>,
+  output: __S(274, __c34, 2) as any as S.Schema<PaginatedKnowledgeGapSuggestionList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1499,8 +1533,8 @@ export const listBusinessKnowledgeKeys: API.OperationMethod<
   ListBusinessKnowledgeKeysError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<ListBusinessKnowledgeKeysRequest>,
-  output: __S(274, __c34, 2) as any as S.Schema<ListBusinessKnowledgeKeysResponse>,
+  input: __S(280, __c35, 0) as any as S.Schema<ListBusinessKnowledgeKeysRequest>,
+  output: __S(282, __c35, 2) as any as S.Schema<ListBusinessKnowledgeKeysResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1517,8 +1551,8 @@ export const listBusinessKnowledgeLibraries: API.OperationMethod<
   ListBusinessKnowledgeLibrariesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<ListBusinessKnowledgeLibrariesRequest>,
-  output: __S(282, __c35, 2) as any as S.Schema<ListBusinessKnowledgeLibrariesResponse>,
+  input: __S(288, __c36, 0) as any as S.Schema<ListBusinessKnowledgeLibrariesRequest>,
+  output: __S(290, __c36, 2) as any as S.Schema<ListBusinessKnowledgeLibrariesResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1535,8 +1569,8 @@ export const listBusinessKnowledgePlaygroundChats: API.OperationMethod<
   ListBusinessKnowledgePlaygroundChatsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<ListBusinessKnowledgePlaygroundChatsRequest>,
-  output: __S(315, __c39, 3) as any as S.Schema<PaginatedPlaygroundChatListList>,
+  input: __S(320, __c40, 0) as any as S.Schema<ListBusinessKnowledgePlaygroundChatsRequest>,
+  output: __S(323, __c40, 3) as any as S.Schema<PaginatedPlaygroundChatListList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1552,8 +1586,8 @@ export const listBusinessKnowledgeSources: API.OperationMethod<
   ListBusinessKnowledgeSourcesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<ListBusinessKnowledgeSourcesRequest>,
-  output: __S(322, __c40, 2) as any as S.Schema<PaginatedKnowledgeSourceList>,
+  input: __S(328, __c41, 0) as any as S.Schema<ListBusinessKnowledgeSourcesRequest>,
+  output: __S(330, __c41, 2) as any as S.Schema<PaginatedKnowledgeSourceList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1569,8 +1603,8 @@ export const listBusinessKnowledgeSourcesDocuments: API.OperationMethod<
   ListBusinessKnowledgeSourcesDocumentsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(328, __c41, 0) as any as S.Schema<ListBusinessKnowledgeSourcesDocumentsRequest>,
-  output: __S(331, __c41, 3) as any as S.Schema<PaginatedKnowledgeSourceDocumentList>,
+  input: __S(336, __c42, 0) as any as S.Schema<ListBusinessKnowledgeSourcesDocumentsRequest>,
+  output: __S(339, __c42, 3) as any as S.Schema<PaginatedKnowledgeSourceDocumentList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1587,8 +1621,8 @@ export const searchBusinessKnowledgeRepository: API.OperationMethod<
   SearchBusinessKnowledgeRepositoryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<SearchBusinessKnowledgeRepositoryRequest>,
-  output: __S(341, __c42, 5) as any as S.Schema<RepositorySearchResponse>,
+  input: __S(344, __c43, 0) as any as S.Schema<SearchBusinessKnowledgeRepositoryRequest>,
+  output: __S(349, __c43, 5) as any as S.Schema<RepositorySearchResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1605,8 +1639,8 @@ export const updateBusinessKnowledgeLibrariesPartial: API.OperationMethod<
   UpdateBusinessKnowledgeLibrariesPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<UpdateBusinessKnowledgeLibrariesPartialRequest>,
-  output: __S(304, __c38, 0) as any as S.Schema<KnowledgeLibrary>,
+  input: __S(352, __c44, 0) as any as S.Schema<UpdateBusinessKnowledgeLibrariesPartialRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<KnowledgeLibrary>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1623,8 +1657,8 @@ export const updateBusinessKnowledgeSettingsPartial: API.OperationMethod<
   UpdateBusinessKnowledgeSettingsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<UpdateBusinessKnowledgeSettingsPartialRequest>,
-  output: __S(97, __c12, 1) as any as S.Schema<BusinessKnowledgeSettings>,
+  input: __S(360, __c45, 0) as any as S.Schema<UpdateBusinessKnowledgeSettingsPartialRequest>,
+  output: __S(105, __c13, 1) as any as S.Schema<BusinessKnowledgeSettings>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1640,8 +1674,8 @@ export const updateBusinessKnowledgeSourcesPartial: API.OperationMethod<
   UpdateBusinessKnowledgeSourcesPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(360, __c45, 0) as any as S.Schema<UpdateBusinessKnowledgeSourcesPartialRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<KnowledgeSource>,
+  input: __S(368, __c46, 0) as any as S.Schema<UpdateBusinessKnowledgeSourcesPartialRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<KnowledgeSource>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1652,6 +1686,16 @@ export const updateBusinessKnowledgeSourcesPartial: API.OperationMethod<
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          error: S.String,
+        }),
+      ).annotate({ identifier: "ErrorResponse" });
+  }
+}
+function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1668,7 +1712,7 @@ function __c0(j: number): any {
       ).annotate({ identifier: "BusinessKnowledgePlaygroundChatsDestroyRequest" });
   }
 }
-function __c1(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1685,7 +1729,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "BusinessKnowledgeRepositoriesConnectCreateRequest" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1695,20 +1739,20 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "RepositoryVisibility" });
     case 1:
-      return S.Array(__S(16, __c2, 0));
+      return S.Array(__S(24, __c3, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           connected: S.Boolean,
           integration_id: S.NullOr(S.Number),
           integration_name: S.String,
-          repos: __S(296, __c37, 0),
-          repo_visibility: __S(17, __c2, 1),
+          repos: __S(304, __c38, 0),
+          repo_visibility: __S(25, __c3, 1),
         }),
       ).annotate({ identifier: "RepositoryConnection" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1724,7 +1768,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "BusinessKnowledgeRepositoriesDisconnectCreateRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1741,7 +1785,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "BusinessKnowledgeSourcesDestroyRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1758,7 +1802,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "BusinessKnowledgeSourcesRefreshCreateRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1790,14 +1834,14 @@ function __c6(j: number): any {
           file_content_type: S.String,
           file_size_bytes: S.NullOr(S.Number),
           always_include: S.Boolean,
-          library_ids: __S(296, __c37, 0),
+          library_ids: __S(304, __c38, 0),
           cited_run_count: S.Number,
           last_cited_at: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "KnowledgeSource" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1814,7 +1858,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "CreateBusinessKnowledgeGapSuggestionsDismissRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1832,7 +1876,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateBusinessKnowledgeGapSuggestionsDismissTopicRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1850,7 +1894,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "CreateBusinessKnowledgeKeyRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1867,7 +1911,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "KnowledgeKey" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1883,7 +1927,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "CreateBusinessKnowledgeLearningBackfillRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1901,12 +1945,12 @@ function __c12(j: number): any {
         S.Struct({
           learn_from_support_enabled: S.Boolean,
           support_enabled: S.Boolean,
-          learning_backfill: S.NullOr(__S(96, __c12, 0)),
+          learning_backfill: S.NullOr(__S(104, __c13, 0)),
         }),
       ).annotate({ identifier: "BusinessKnowledgeSettings" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1923,7 +1967,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "CreateBusinessKnowledgeLibraryRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1939,7 +1983,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "CreateBusinessKnowledgePlaygroundChatRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1948,12 +1992,12 @@ function __c15(j: number): any {
           question: S.String,
           task_id: S.String,
           position: S.Number,
-          run: S.NullOr(__S(132, __c16, 4)),
+          run: S.NullOr(__S(140, __c17, 4)),
           error: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "PlaygroundTurn" });
     case 1:
-      return S.Array(__S(120, __c15, 0));
+      return S.Array(__S(128, __c16, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1962,12 +2006,12 @@ function __c15(j: number): any {
           created_at: S.String,
           updated_at: S.String,
           has_open_turn: S.Boolean,
-          turns: __S(121, __c15, 1),
+          turns: __S(129, __c16, 1),
         }),
       ).annotate({ identifier: "PlaygroundChat" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1977,7 +2021,7 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "SandboxSource" });
     case 1:
-      return S.Array(__S(128, __c16, 0));
+      return S.Array(__S(136, __c17, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1986,7 +2030,7 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "SandboxSearch" });
     case 3:
-      return S.Array(__S(130, __c16, 2));
+      return S.Array(__S(138, __c17, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -1994,15 +2038,15 @@ function __c16(j: number): any {
           run_id: S.String,
           status: S.String,
           reply: S.NullOr(S.String),
-          sources: __S(129, __c16, 1),
-          searches: __S(131, __c16, 3),
+          sources: __S(137, __c17, 1),
+          searches: __S(139, __c17, 3),
           error: S.NullOr(S.String),
           docs_search_called: S.Boolean,
         }),
       ).annotate({ identifier: "SandboxRun" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2020,13 +2064,13 @@ function __c17(j: number): any {
       ).annotate({ identifier: "CreateBusinessKnowledgePlaygroundChatsAskRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          repos: __S(296, __c37, 0),
+          repos: __S(304, __c38, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2037,7 +2081,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "CreateBusinessKnowledgeRepositoriesSelectionRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2061,7 +2105,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "SandboxRunStarted" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2080,7 +2124,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "CreateBusinessKnowledgeSourceRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2104,7 +2148,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "KnowledgeAccess" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2121,7 +2165,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "GetBusinessKnowledgeLibraryRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2138,7 +2182,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetBusinessKnowledgePlaygroundChatRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2167,7 +2211,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "RepositoryFile" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2183,7 +2227,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetBusinessKnowledgeRepositoriesStatusRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2200,7 +2244,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetBusinessKnowledgeSandboxRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2216,7 +2260,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetBusinessKnowledgeSettingsRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2233,7 +2277,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetBusinessKnowledgeSourceRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2256,7 +2300,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "KnowledgeAvailability" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2279,7 +2323,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "GetBusinessKnowledgeSourcesTextResponse" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2302,7 +2346,7 @@ function __c31(j: number): any {
         }),
       ).annotate({ identifier: "SurfaceUsage" });
     case 2:
-      return S.Array(__S(249, __c31, 1));
+      return S.Array(__S(257, __c32, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2313,7 +2357,7 @@ function __c31(j: number): any {
         }),
       ).annotate({ identifier: "DailyUsage" });
     case 4:
-      return S.Array(__S(251, __c31, 3));
+      return S.Array(__S(259, __c32, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -2325,7 +2369,7 @@ function __c31(j: number): any {
         }),
       ).annotate({ identifier: "SourceUsage" });
     case 6:
-      return S.Array(__S(253, __c31, 5));
+      return S.Array(__S(261, __c32, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -2336,15 +2380,15 @@ function __c31(j: number): any {
           cited_source_count: S.Number,
           chunks_ingested: S.Number,
           query_count: S.Number,
-          chunks_by_surface: __S(250, __c31, 2),
-          queries_by_surface: __S(250, __c31, 2),
-          daily: __S(252, __c31, 4),
-          top_sources: __S(254, __c31, 6),
+          chunks_by_surface: __S(258, __c32, 2),
+          queries_by_surface: __S(258, __c32, 2),
+          daily: __S(260, __c32, 4),
+          top_sources: __S(262, __c32, 6),
         }),
       ).annotate({ identifier: "KnowledgeUsage" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2374,14 +2418,14 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "KnowledgeDocumentWindow" });
     case 2:
-      return S.Array(__S(257, __c32, 1));
+      return S.Array(__S(265, __c33, 1));
     case 3:
-      return S.suspend(() => __S(258, __c32, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(266, __c33, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListBusinessKnowledgeDocumentsWindowResponse",
       });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2399,19 +2443,19 @@ function __c33(j: number): any {
         ),
       ).annotate({ identifier: "ListBusinessKnowledgeGapSuggestionsRequest" });
     case 1:
-      return S.Array(__S(400, __c50, 0));
+      return S.Array(__S(408, __c51, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(265, __c33, 1),
+          results: __S(273, __c34, 1),
         }),
       ).annotate({ identifier: "PaginatedKnowledgeGapSuggestionList" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2426,14 +2470,14 @@ function __c34(j: number): any {
         ),
       ).annotate({ identifier: "ListBusinessKnowledgeKeysRequest" });
     case 1:
-      return S.Array(__S(80, __c10, 0));
+      return S.Array(__S(88, __c11, 0));
     case 2:
-      return S.suspend(() => __S(273, __c34, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(281, __c35, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListBusinessKnowledgeKeysResponse",
       });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2448,21 +2492,21 @@ function __c35(j: number): any {
         ),
       ).annotate({ identifier: "ListBusinessKnowledgeLibrariesRequest" });
     case 1:
-      return S.Array(__S(304, __c38, 0));
+      return S.Array(__S(312, __c39, 0));
     case 2:
-      return S.suspend(() => __S(281, __c35, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(289, __c36, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListBusinessKnowledgeLibrariesResponse",
       });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          source_ids: __S(296, __c37, 0),
+          source_ids: __S(304, __c38, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2473,13 +2517,13 @@ function __c36(j: number): any {
       ).annotate({ identifier: "AddBusinessKnowledgeLibrarySourcesRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2488,12 +2532,12 @@ function __c38(j: number): any {
           name: S.String,
           is_default: S.Boolean,
           source_count: S.Number,
-          repos: __S(296, __c37, 0),
+          repos: __S(304, __c38, 0),
         }),
       ).annotate({ identifier: "KnowledgeLibrary" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2520,19 +2564,19 @@ function __c39(j: number): any {
         }),
       ).annotate({ identifier: "PlaygroundChatList" });
     case 2:
-      return S.Array(__S(313, __c39, 1));
+      return S.Array(__S(321, __c40, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(314, __c39, 2),
+          results: __S(322, __c40, 2),
         }),
       ).annotate({ identifier: "PaginatedPlaygroundChatListList" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2554,19 +2598,19 @@ function __c40(j: number): any {
         ),
       ).annotate({ identifier: "ListBusinessKnowledgeSourcesRequest" });
     case 1:
-      return S.Array(__S(48, __c6, 0));
+      return S.Array(__S(56, __c7, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(321, __c40, 1),
+          results: __S(329, __c41, 1),
         }),
       ).annotate({ identifier: "PaginatedKnowledgeSourceList" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2593,19 +2637,19 @@ function __c41(j: number): any {
         }),
       ).annotate({ identifier: "KnowledgeSourceDocument" });
     case 2:
-      return S.Array(__S(329, __c41, 1));
+      return S.Array(__S(337, __c42, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(330, __c41, 2),
+          results: __S(338, __c42, 2),
         }),
       ).annotate({ identifier: "PaginatedKnowledgeSourceDocumentList" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2633,7 +2677,7 @@ function __c42(j: number): any {
         }),
       ).annotate({ identifier: "RepositorySearchHit" });
     case 2:
-      return S.Array(__S(337, __c42, 1));
+      return S.Array(__S(345, __c43, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2644,17 +2688,17 @@ function __c42(j: number): any {
         }),
       ).annotate({ identifier: "RepositoryCacheState" });
     case 4:
-      return S.Array(__S(339, __c42, 3));
+      return S.Array(__S(347, __c43, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          results: __S(338, __c42, 2),
-          repositories: __S(340, __c42, 4),
+          results: __S(346, __c43, 2),
+          repositories: __S(348, __c43, 4),
         }),
       ).annotate({ identifier: "RepositorySearchResponse" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2662,8 +2706,8 @@ function __c43(j: number): any {
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          source_ids: S.optional(__S(296, __c37, 0)),
-          repos: S.optional(__S(296, __c37, 0)),
+          source_ids: S.optional(__S(304, __c38, 0)),
+          repos: S.optional(__S(304, __c38, 0)),
           is_default: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -2675,7 +2719,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "UpdateBusinessKnowledgeLibrariesPartialRequest" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2692,7 +2736,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "UpdateBusinessKnowledgeSettingsPartialRequest" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2702,7 +2746,7 @@ function __c45(j: number): any {
           name: S.optional(S.String),
           text: S.optional(S.String),
           always_include: S.optional(S.Boolean),
-          library_ids: S.optional(__S(296, __c37, 0)),
+          library_ids: S.optional(__S(304, __c38, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -2713,7 +2757,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "UpdateBusinessKnowledgeSourcesPartialRequest" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2733,7 +2777,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "BusinessKnowledgeDocumentsSearchCreateRequest" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2754,14 +2798,14 @@ function __c47(j: number): any {
         }),
       ).annotate({ identifier: "KnowledgeSearchResult" });
     case 1:
-      return S.Array(__S(376, __c47, 0));
+      return S.Array(__S(384, __c48, 0));
     case 2:
-      return S.suspend(() => __S(377, __c47, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(385, __c48, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "BusinessKnowledgeDocumentsSearchCreateResponse",
       });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2781,7 +2825,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "BusinessKnowledgeDocumentsSearchListRequest" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2799,7 +2843,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "BusinessKnowledgeGapSuggestionsAcceptCreateRequest" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2817,7 +2861,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "KnowledgeGapSuggestion" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2835,7 +2879,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "BusinessKnowledgeGapSuggestionsAcceptTopicCreateRequest" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2846,7 +2890,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "GapTopicActionResult" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2863,7 +2907,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "BusinessKnowledgeLibrariesDestroyRequest" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({

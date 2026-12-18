@@ -27,6 +27,7 @@
  *   ../specs/api-structure.json   the API structure
  *   ../specs/provenance.json      the release, the commit and every file's SHA-256
  */
+
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";

@@ -27,7 +27,8 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type AnthropicBetaCase1 =
+/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
+export type AnthropicBeta =
   | "computer-use-2024-10-22"
   | "computer-use-2025-01-24"
   | "output-128k-2025-02-19"
@@ -84,12 +85,15 @@ export type AnthropicBetaCase1 =
   | "skills-2025-10-02"
   | "cache-diagnosis-2026-04-07"
   | "ce-user-management-2026-07-13"
+  | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
+  | "ce-connectors-2026-09-16"
+  | "ce-project-tags-2026-10-09"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
-  | "user-profiles-billing-2026-10-01";
-/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
-export type AnthropicBeta = string | AnthropicBetaCase1;
+  | "platform-efs-attestation-2026-11-05"
+  | "user-profiles-billing-2026-10-01"
+  | (string & {});
 /** Optional header to specify the beta version(s) you want to use. */
 export type CancelMessageBatchRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface CancelMessageBatchRequest {
@@ -229,7 +233,7 @@ export interface BetaRequestMCPServerToolConfiguration {
   enabled?: boolean | null | undefined;
 }
 export interface BetaRequestMCPServerURLDefinition {
-  authorization_token?: string | Redacted.Redacted<string> | null | undefined;
+  authorization_token?: Redacted.Redacted<string> | null | undefined;
   name: string;
   tool_configuration?: BetaRequestMCPServerToolConfiguration | null | undefined;
   type: string;
@@ -497,11 +501,15 @@ export type BetaRequestToolResultBlockContentCase1Item =
 export type BetaRequestToolResultBlockContentCase1List =
   Array<BetaRequestToolResultBlockContentCase1Item>;
 export type BetaRequestToolResultBlockContent = string | BetaRequestToolResultBlockContentCase1List;
+/** The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise. */
+export type BetaRequestToolResultBlockStatus = "running" | "completed" | "failed";
 export interface BetaRequestToolResultBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null | undefined;
   content?: BetaRequestToolResultBlockContent | undefined;
   is_error?: boolean | undefined;
+  /** The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise. */
+  status?: BetaRequestToolResultBlockStatus | (string & {}) | undefined;
   tool_use_id: string;
   /** For a toolset member tool_result, the toolset family of the paired tool_use. */
   toolset_name?: string | null | undefined;
@@ -1536,7 +1544,27 @@ export interface BetaWebFetchTool20260318 {
 }
 export type BetaAdvisorTool20260301AllowedCallersList = Array<BetaAllowedCaller | (string & {})>;
 /** The model that will complete your prompt. See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. */
-export type Model = unknown | string;
+export type Model =
+  | "claude-fable-5-2"
+  | "claude-mythos-5-2"
+  | "claude-haiku-5-5"
+  | "claude-sonnet-5-5"
+  | "claude-fable-5-1"
+  | "claude-opus-5-5"
+  | "claude-mythos-5-1"
+  | "claude-sonnet-5"
+  | "claude-fable-5"
+  | "claude-mythos-5"
+  | "claude-opus-5"
+  | "claude-opus-4-8"
+  | "claude-opus-4-7"
+  | "claude-opus-4-6"
+  | "claude-sonnet-4-6"
+  | "claude-haiku-4-5"
+  | "claude-haiku-4-5-20251001"
+  | "claude-opus-4-5"
+  | "claude-opus-4-5-20251101"
+  | (string & {});
 export interface BetaAdvisorTool20260301 {
   allowed_callers?: BetaAdvisorTool20260301AllowedCallersList | undefined;
   /** Create a cache control breakpoint at this content block. */
@@ -1626,6 +1654,16 @@ export interface BetaMCPToolset {
   tools?: BetaMCPToolsetToolsList | null | undefined;
   type: string;
 }
+/** The tool that the model calls when it has nothing to do until a running tool call has a result. Declare it from the first request of a conversation, so that `tools` does not change midway. A request must declare it once `messages` holds a `tool_result` whose `status` is `running`, or a later result for the same call. The API does not wait. After a `wait` call, send your next request when a result is ready, or when any `timeout_seconds` in the `wait` call's input or your `max_wait_seconds` has passed. In that request, answer the `wait` call with a `tool_result` of its own, and send each ready result as a `tool_result` with the `tool_use_id` of the call that it belongs to. */
+export interface BetaWaitTool20261101 {
+  /** Create a cache control breakpoint at this content block. */
+  cache_control?: BetaCacheControlEphemeral | null | undefined;
+  /** The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait. */
+  max_wait_seconds?: number | undefined;
+  /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+  name: string;
+  type: string;
+}
 export type BetaToolUnion =
   | BetaTool
   | BetaBashTool20241022
@@ -1654,7 +1692,8 @@ export type BetaToolUnion =
   | BetaAdvisorTool20260301
   | BetaToolSearchToolBM2520251119
   | BetaToolSearchToolRegex20251119
-  | BetaMCPToolset;
+  | BetaMCPToolset
+  | BetaWaitTool20261101;
 /** A tool defined by value: `definition` is a `tools` entry (any kind `tools` accepts, an MCP toolset included). An `mcp_toolset` given here also requires the `mcp-client-2026-09-15` beta. */
 export interface BetaToolChangeToolDefinition {
   definition: BetaToolUnion;
@@ -1899,7 +1938,8 @@ export type CountMessageTokensRequestToolsItem =
   | BetaAdvisorTool20260301
   | BetaToolSearchToolBM2520251119
   | BetaToolSearchToolRegex20251119
-  | BetaMCPToolset;
+  | BetaMCPToolset
+  | BetaWaitTool20261101;
 /** Definitions of tools that the model may use. If you include `tools` in your API request, the model may return `tool_use` content blocks that represent the model's use of those tools. You can then run those tools using the tool input generated by the model and then optionally return results back to the model using `tool_result` content blocks. There are two types of tools: **client tools** and **server tools**. The behavior described below applies to client tools. For [server tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools), see their individual documentation as each has its own behavior (e.g., the [web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool)). Each tool definition includes: * `name`: Name of the tool. * `description`: Optional, but strongly-recommended description of the tool. * `input_schema`: [JSON schema](https://json-schema.org/draft/2020-12) for the tool `input` shape that the model will produce in `tool_use` output content blocks. For example, if you defined `tools` as: ```json [ { "name": "get_stock_price", "description": "Get the current stock price for a given ticker symbol.", "input_schema": { "type": "object", "properties": { "ticker": { "type": "string", "description": "The stock ticker symbol, e.g. AAPL for Apple Inc." } }, "required": ["ticker"] } } ] ``` And then asked the model "What's the S&P 500 at today?", the model might produce `tool_use` content blocks in the response like this: ```json [ { "type": "tool_use", "id": "toolu_01D7FLrfh4GYq7yT1ULFeyMV", "name": "get_stock_price", "input": { "ticker": "^GSPC" } } ] ``` You might then run your `get_stock_price` tool with `{"ticker": "^GSPC"}` as an input, and return the following back to the model in a subsequent `user` message: ```json [ { "type": "tool_result", "tool_use_id": "toolu_01D7FLrfh4GYq7yT1ULFeyMV", "content": "259.75 USD" } ] ``` Tools can be used for workflows that include running client-side tools and functions, or more generally whenever you want the model to produce a particular JSON structure of output. See our [guide](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) for more details. */
 export type CountMessageTokensRequestToolsList = Array<CountMessageTokensRequestToolsItem>;
 export interface CountMessageTokensRequest {
@@ -1926,7 +1966,7 @@ export interface CountMessageTokensRequest {
   model: Model;
   /** Configuration options for the model's output, such as the output format. */
   output_config?: BetaOutputConfig | undefined;
-  /** Deprecated: Use `output_config.format` instead. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) A schema to specify Claude's output format in responses. This parameter will be removed in a future release. */
+  /** A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) */
   output_format?: BetaJsonOutputFormat | null | undefined;
   /** The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference. Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) for which models. */
   speed?: BetaSpeed | (string & {}) | null | undefined;
@@ -1984,7 +2024,7 @@ export interface BetaFallbackCreditTokenParam {
   /** How a failing token affects the retry. `strict` (the default, and the bare-string behavior): a failing redemption is a 400 and the retry is not served. `best_effort`: the retry is served either way -- a token-layer failure no longer rejects the request; the retry proceeds at normal price and the outcome is reported on the response's `usage.fallback_credit`. Two failures stay hard in both modes: a malformed token, and combining `fallback_credit_token` with `fallbacks`. */
   mode?: BetaFallbackCreditTokenParamMode | (string & {}) | undefined;
   /** The opaque `fallback_credit_token` from a prior refusal's `stop_details` -- the same string the bare-string form carries. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** The `fallback_credit_token` from a prior refusal's `stop_details`. When a preceding request was refused and returned a `fallback_credit_token`, pass that code here on the retry to have the retry's cache-creation tokens for the prefix that was warm on the refused model billed at the cache-read rate. Must be redeemed by the same organization and workspace, with the same request body (optionally extended by one appended `assistant` message whose content is the partial text -- with any trailing whitespace stripped from the final text block -- and paired server-tool blocks streamed before the refusal; the appended-assistant form is not available for requests with `output_format` set or forced `tool_choice`), on an eligible fallback model, on the same platform, and within 5 minutes of the refusal; a mismatch is a 400. A token minted mid-server-tool-loop whose partial content was continuable may only be redeemed with the appended-assistant form -- if an exact-body retry is rejected with a 400 saying the token must be redeemed by continuing the partial response, retry with the appended-assistant form instead. When the appended-assistant form is used on a model that otherwise disallows assistant-turn prefill, this token also authorizes that one prefill. */
 export type CreateMessageRequestFallbackCreditToken = string | BetaFallbackCreditTokenParam;
@@ -2063,7 +2103,7 @@ export interface CreateMessageRequest {
   fallbacks?: CreateMessageRequestFallbacks | null | undefined;
   /** Specifies the geographic region for inference processing. If not specified, the workspace's `default_inference_geo` is used. */
   inference_geo?: string | null | undefined;
-  /** The maximum number of tokens to generate before stopping. Note that our models may stop _before_ reaching this maximum. This parameter only specifies the absolute maximum number of tokens to generate. Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache) without generating a response. Different models have different maximum values for this parameter. See [models](https://platform.claude.com/docs/en/about-claude/models/overview) for details. */
+  /** The maximum number of tokens to generate before stopping. Note that our models may stop _before_ reaching this maximum. The limit applies to each call to the requested model. A request that uses server tools can call the model more than once, so `usage.output_tokens` can exceed `max_tokens`. Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache) without generating a response. Different models have different maximum values for this parameter. See [models](https://platform.claude.com/docs/en/about-claude/models/overview) for details. */
   max_tokens: number;
   /** MCP servers to be utilized in this request */
   mcp_servers?: CreateMessageRequestMcpServersList | undefined;
@@ -2071,7 +2111,7 @@ export interface CreateMessageRequest {
   metadata?: BetaMetadata | undefined;
   /** Configuration options for the model's output, such as the output format. */
   output_config?: BetaOutputConfig | undefined;
-  /** Deprecated: Use `output_config.format` instead. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) A schema to specify Claude's output format in responses. This parameter will be removed in a future release. */
+  /** A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) */
   output_format?: BetaJsonOutputFormat | null | undefined;
   /** Determines whether to use priority capacity (if available) or standard capacity for this request. Anthropic offers different levels of service for your API requests. See [service-tiers](https://platform.claude.com/docs/en/api/service-tiers) for details. */
   service_tier?: CreateMessageRequestServiceTier | (string & {}) | undefined;
@@ -2468,7 +2508,8 @@ export type BetaResponseToolUnion =
   | BetaAdvisorTool20260301
   | BetaToolSearchToolBM2520251119
   | BetaToolSearchToolRegex20251119
-  | BetaMCPToolset;
+  | BetaMCPToolset
+  | BetaWaitTool20261101;
 /** A tool defined by value, as a `compaction` block's `tool_changes` entry reports it: `definition` is the tool's definition as it was sent, in the form of a `tools` entry, without `cache_control`. Send it back unchanged with the block. */
 export interface BetaResponseToolChangeToolDefinition {
   definition: BetaResponseToolUnion;
@@ -2502,15 +2543,15 @@ export type BetaResponseCompactionBlockToolChangesItem =
   | BetaResponseToolRemovalBlock;
 export type BetaResponseCompactionBlockToolChangesList =
   Array<BetaResponseCompactionBlockToolChangesItem>;
-/** A compaction block returned when autocompact is triggered. When content is None, it indicates the compaction failed to produce a valid summary (e.g., malformed output from the model). Clients may round-trip compaction blocks with null content; the server treats them as no-ops. */
+/** A summary that stands in for the messages it summarizes. A block that carries a `signature` (the compact-2026-09-04 beta) never has null content. A block without a `signature` has null content when no summary was produced. A block with null content can be sent back as returned, and the server ignores it. */
 export interface BetaResponseCompactionBlock {
-  /** Summary of compacted content, or null if compaction failed */
+  /** The summary text, or null when no summary was produced. Never null on a block that carries a `signature`. */
   content: string | null;
   /** Opaque metadata from prior compaction, to be round-tripped verbatim */
   encrypted_content: string | null;
   /** Signature over the summary, to be sent back with the block verbatim */
   signature?: string | null | undefined;
-  /** The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged. */
+  /** Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent. */
   tool_changes?: BetaResponseCompactionBlockToolChangesList | null | undefined;
   type: string;
 }
@@ -2583,7 +2624,7 @@ export interface BetaRefusalStopDetails {
   /** Human-readable explanation of the refusal. This text is not guaranteed to be stable. `null` when no explanation is available for the category. */
   explanation: string | null;
   /** Opaque code that refunds the cache-miss cost when retrying this refused request on the fallback model. Pass it as `fallback_credit_token` on the retry request. Expires 5 minutes after the refusal. The retry is sent either with the same request body (`system`, `messages`, `tools`, and other render-shaping fields), or with the same body plus one appended `assistant` message whose content is the partial text (with any trailing whitespace stripped from the final text block) and paired server-tool blocks from this refusal -- which also authorizes that appended turn as an assistant-prefill continuation on models that otherwise disallow prefill. A token minted mid-server-tool-loop whose partial content was continuable may only be redeemed the second way -- if a same-body retry is rejected with a 400 saying the token must be redeemed by continuing the partial response, retry the second way instead. Either way: same workspace, same platform; a mismatch is a 400. Resending a token for an already-warm prefix is permitted but yields no additional credit. `null` when the refused model isn't eligible for a fallback credit. */
-  fallback_credit_token: string | Redacted.Redacted<string> | null;
+  fallback_credit_token: Redacted.Redacted<string> | null;
   /** Whether the accompanying `fallback_credit_token` may be redeemed with the appended-assistant retry form. Only set when `fallback_credit_token` is present. `true`: retry by resending the same request body plus one appended `assistant` message whose content is this response's `content` with any trailing whitespace stripped from the final text block and unpaired `tool_use` blocks omitted (the same appended-turn shape described on `fallback_credit_token`), with the token attached. `false`: retry by resending the original request body unchanged, with the token attached -- the appended-assistant form is not available for this refusal (no continuable partial content, or the request uses `output_format` or a `tool_choice` that forces tool use). One exception: when the request used `output_format` or a forced `tool_choice` and the refusal arrived after server tools (including MCP connector tools) had already executed, the token may not be redeemable by either retry form; if the exact-body retry is then rejected with a 400 saying the token must be redeemed by continuing the partial response, discard the token and retry without it. Advisory: if an appended-assistant retry is rejected with a 400 despite `true`, fall back to resending the original request body with the token. */
   fallback_has_prefill_claim: boolean | null;
   /** The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise. */
@@ -2914,7 +2955,7 @@ export interface BetaCreateMessageParams {
   fallbacks?: BetaCreateMessageParamsFallbacks | null | undefined;
   /** Specifies the geographic region for inference processing. If not specified, the workspace's `default_inference_geo` is used. */
   inference_geo?: string | null | undefined;
-  /** The maximum number of tokens to generate before stopping. Note that our models may stop _before_ reaching this maximum. This parameter only specifies the absolute maximum number of tokens to generate. Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache) without generating a response. Different models have different maximum values for this parameter. See [models](https://platform.claude.com/docs/en/about-claude/models/overview) for details. */
+  /** The maximum number of tokens to generate before stopping. Note that our models may stop _before_ reaching this maximum. The limit applies to each call to the requested model. A request that uses server tools can call the model more than once, so `usage.output_tokens` can exceed `max_tokens`. Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache) without generating a response. Different models have different maximum values for this parameter. See [models](https://platform.claude.com/docs/en/about-claude/models/overview) for details. */
   max_tokens: number;
   /** MCP servers to be utilized in this request */
   mcp_servers?: BetaCreateMessageParamsMcpServersList | undefined;
@@ -2922,7 +2963,7 @@ export interface BetaCreateMessageParams {
   metadata?: BetaMetadata | undefined;
   /** Configuration options for the model's output, such as the output format. */
   output_config?: BetaOutputConfig | undefined;
-  /** Deprecated: Use `output_config.format` instead. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) A schema to specify Claude's output format in responses. This parameter will be removed in a future release. */
+  /** A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) */
   output_format?: BetaJsonOutputFormat | null | undefined;
   /** Determines whether to use priority capacity (if available) or standard capacity for this request. Anthropic offers different levels of service for your API requests. See [service-tiers](https://platform.claude.com/docs/en/api/service-tiers) for details. */
   service_tier?: BetaCreateMessageParamsServiceTier | (string & {}) | undefined;
@@ -2976,6 +3017,8 @@ export interface DeleteMessageBatchRequest {
 export interface BetaDeleteMessageBatchResponse {
   /** ID of the Message Batch. */
   id: string;
+  /** ID of the Message Batch. */
+  message_batch_id: string;
   /** Deleted object type. For Message Batches, this is always `"message_batch_deleted"`. */
   type: string;
 }
@@ -3213,7 +3256,7 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.Array(S.String);
   }
 }
 function __c2(j: number): any {
@@ -3262,7 +3305,7 @@ function __c3(j: number): any {
           context_management: S.optional(S.NullOr(__S(133, __c4, 5))),
           mcp_servers: S.optional(__S(136, __c4, 8)),
           messages: __S(138, __c4, 10),
-          model: S.Unknown,
+          model: S.String,
           output_config: S.optional(__S(141, __c4, 13)),
           output_format: S.optional(S.NullOr(__S(139, __c4, 11))),
           speed: S.optional(S.NullOr(S.String)),
@@ -3377,7 +3420,7 @@ function __c5(j: number): any {
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           anthropicUserProfileId: S.optional(S.String.pipe(T.Header("anthropic-user-profile-id"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-          model: S.Unknown,
+          model: S.String,
           messages: __S(138, __c4, 10),
           billing_policy: S.optional(S.NullOr(__S(128, __c4, 0))),
           cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
@@ -3503,7 +3546,7 @@ function __c5(j: number): any {
           type: S.String,
           role: S.String,
           content: __S(161, __c5, 1),
-          model: S.Unknown,
+          model: S.String,
           stop_reason: S.NullOr(S.String),
           stop_sequence: S.NullOr(S.String),
           stop_details: S.NullOr(__S(162, __c5, 2)),
@@ -3539,7 +3582,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          model: S.Unknown,
+          model: S.String,
           messages: __S(138, __c4, 10),
           billing_policy: S.optional(S.NullOr(__S(128, __c4, 0))),
           cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
@@ -3604,6 +3647,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
+          message_batch_id: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "BetaDeleteMessageBatchResponse" });

@@ -70,7 +70,7 @@ export interface BatchGetScreenshotsResponse {
   videoScreenshots: VideoScreenshotsList;
 }
 /** Enum controlling whether videos are automatically transcoded after upload. */
-export type AutoTranscode = "AUTO_TRANSCODE_UNSPECIFIED" | "ENABLE" | "DISABLE";
+export type AutoTranscode = "AUTO_TRANSCODE_UNSPECIFIED" | "ENABLE" | "DISABLE" | (string & {});
 export type StringMap = { [key: string]: string | undefined };
 export interface VideoTUSDParams {
   /** Total size of the file to be uploaded, in bytes. MUST be positive if upload length is not deferred, otherwise MUST be 0. */
@@ -94,7 +94,7 @@ export interface CreateVideoRequest {
   /** ID of the thumbnail image to be used for the video. If not provided, a thumbnail may be automatically generated during transcoding. */
   thumbnailId?: string | undefined;
   /** Controls whether transcoding starts automatically after upload. Set to ENABLE to automatically initiate transcoding after upload, or DISABLE for manual initiation via the Transcode() method. */
-  autoTranscode?: AutoTranscode | (string & {}) | undefined;
+  autoTranscode?: AutoTranscode | undefined;
   /** ID of the style preset to apply to the video during processing. Style presets define visual appearance settings for the video player. */
   stylePresetId?: string | undefined;
   /** Controls whether the video is automatically published after transcoding. When set to true, the video's visibility status will be set to PUBLISHED once transcoding is complete, making it available for watching. */
@@ -211,16 +211,22 @@ export type VideoVideoStatus =
   | "UPLOADED"
   | "PROCESSING"
   | "READY"
-  | "ERROR";
+  | "ERROR"
+  | (string & {});
 /** Visibility status of the video. */
-export type VideoVisibilityStatus = "VISIBILITY_STATUS_UNSPECIFIED" | "PUBLISHED" | "UNPUBLISHED";
+export type VideoVisibilityStatus =
+  | "VISIBILITY_STATUS_UNSPECIFIED"
+  | "PUBLISHED"
+  | "UNPUBLISHED"
+  | (string & {});
 /** Status of a feature processing request. */
 export type VideoFeaturesFeatureResult =
   | "FEATURE_RESULT_UNSPECIFIED"
   | "NOT_REQUESTED"
   | "PROCESSING"
   | "SUCCESS"
-  | "FAILED";
+  | "FAILED"
+  | (string & {});
 /** Contains a URL to a summarization result for a specific audio track. */
 export interface VideoFeaturesSummarySummaryURL {
   /** Short-lived URL to the summarization result file. */
@@ -327,7 +333,7 @@ export interface GetManifestsRequest {
   videoId: string;
 }
 /** Manifest format supported by the platform. */
-export type ManifestManifestType = "MANIFEST_TYPE_UNSPECIFIED" | "DASH" | "HLS";
+export type ManifestManifestType = "MANIFEST_TYPE_UNSPECIFIED" | "DASH" | "HLS" | (string & {});
 /** Represents a streaming manifest file that defines how video content is delivered. Manifests contain information about available video qualities, audio tracks, and other metadata needed by video players to stream content efficiently. Manifests and its url MUST not be cached. The player MUST request a fresh manifest every time playback starts. */
 export interface Manifest {
   /** URL where the manifest file can be accessed. */
@@ -464,7 +470,7 @@ export interface RenewSourceRequest {
   /** Upload video using the TUS (Tus Resumable Upload Protocol) protocol. This is a push-based upload method where the client pushes data to the server. */
   tusd?: VideoTUSDParams | undefined;
   /** New auto-transcoding setting for the video. Controls whether transcoding starts automatically after upload. */
-  autoTranscode?: AutoTranscode | (string & {}) | undefined;
+  autoTranscode?: AutoTranscode | undefined;
 }
 export interface RenewSourceResponse {
   /** ID of the operation. */
@@ -591,7 +597,7 @@ export interface UpdateVideoRequest {
   /** New thumbnail ID for the video. */
   thumbnailId?: string | undefined;
   /** New auto-transcoding setting for the video. Controls whether transcoding starts automatically after upload. */
-  autoTranscode?: AutoTranscode | (string & {}) | undefined;
+  autoTranscode?: AutoTranscode | undefined;
   /** New style preset ID for the video. */
   stylePresetId?: string | undefined;
   /** New advertisement setting for the video. Set to false to disable advertisements for this specific video. */

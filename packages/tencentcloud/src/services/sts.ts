@@ -48,9 +48,9 @@ export interface AssumeRoleRequest {
   region?: string | undefined;
 }
 export interface StsCredentials {
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   TmpSecretId?: string | undefined;
-  TmpSecretKey?: string | Redacted.Redacted<string> | undefined;
+  TmpSecretKey?: Redacted.Redacted<string> | undefined;
 }
 export interface AssumeRoleResponse {
   Credentials?: StsCredentials | undefined;
@@ -75,7 +75,7 @@ export interface AssumeRoleWithSAMLResponse {
 }
 export interface AssumeRoleWithWebIdentityRequest {
   ProviderId: string;
-  WebIdentityToken: string | Redacted.Redacted<string>;
+  WebIdentityToken: Redacted.Redacted<string>;
   RoleArn: string;
   RoleSessionName: string;
   DurationSeconds?: number | undefined;

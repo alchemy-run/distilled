@@ -59,7 +59,8 @@ export type GetUserInfoResponseOrgsItemSecurityRestrictionsItem =
   | "token-policy"
   | "token-revoked"
   | "sso"
-  | "ip";
+  | "ip"
+  | "oauth-app-policy";
 /** Current security restrictions for accessing data in this organization with current authentication method */
 export type GetUserInfoResponseOrgsItemSecurityRestrictionsList =
   Array<GetUserInfoResponseOrgsItemSecurityRestrictionsItem>;
@@ -164,7 +165,8 @@ export type PostUserInfoResponseOrgsItemSecurityRestrictionsItem =
   | "token-policy"
   | "token-revoked"
   | "sso"
-  | "ip";
+  | "ip"
+  | "oauth-app-policy";
 /** Current security restrictions for accessing data in this organization with current authentication method */
 export type PostUserInfoResponseOrgsItemSecurityRestrictionsList =
   Array<PostUserInfoResponseOrgsItemSecurityRestrictionsItem>;
@@ -262,7 +264,7 @@ export type RegisterOAuthAppResponseTokenEndpointAuthMethod =
   | "client_secret_post";
 export interface RegisterOAuthAppResponse {
   client_id: string;
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   client_id_issued_at: number;
   client_secret_expires_at: number;
   redirect_uris: RegisterOAuthAppResponseRedirectUrisList;

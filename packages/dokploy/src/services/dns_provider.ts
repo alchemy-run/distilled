@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorBADREQUEST | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -54,7 +57,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorFORBIDDEN | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -70,22 +76,25 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorNOTFOUND | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CreateDnsProviderRequestConfigCase0 {
   providerType: string;
-  apiToken: string | Redacted.Redacted<string>;
+  apiToken: Redacted.Redacted<string>;
 }
 export interface CreateDnsProviderRequestConfigCase1 {
   providerType: string;
-  accessKeyId: string | Redacted.Redacted<string>;
-  secretAccessKey: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
 }
 export interface CreateDnsProviderRequestConfigCase2 {
   providerType: string;
-  apiKey: string | Redacted.Redacted<string>;
-  secretApiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
+  secretApiKey: Redacted.Redacted<string>;
 }
 export type CreateDnsProviderRequestConfigCase3 = CreateDnsProviderRequestConfigCase0;
 export type CreateDnsProviderRequestConfigCase4Endpoint =
@@ -100,7 +109,7 @@ export interface CreateDnsProviderRequestConfigCase4 {
   providerType: string;
   endpoint?: CreateDnsProviderRequestConfigCase4Endpoint | (string & {}) | undefined;
   applicationKey: string;
-  applicationSecret: string | Redacted.Redacted<string>;
+  applicationSecret: Redacted.Redacted<string>;
   consumerKey: string;
   zone?: string | undefined;
 }
@@ -176,7 +185,7 @@ export interface TestDnsProviderConnectionRequestConfigCase4 {
   providerType: string;
   endpoint?: TestDnsProviderConnectionRequestConfigCase4Endpoint | (string & {}) | undefined;
   applicationKey: string;
-  applicationSecret: string | Redacted.Redacted<string>;
+  applicationSecret: Redacted.Redacted<string>;
   consumerKey: string;
   zone?: string | undefined;
 }
@@ -207,7 +216,7 @@ export interface UpdateDnsProviderRequestConfigCase4 {
   providerType: string;
   endpoint?: UpdateDnsProviderRequestConfigCase4Endpoint | (string & {}) | undefined;
   applicationKey: string;
-  applicationSecret: string | Redacted.Redacted<string>;
+  applicationSecret: Redacted.Redacted<string>;
   consumerKey: string;
   zone?: string | undefined;
 }

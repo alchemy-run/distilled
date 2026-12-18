@@ -16,6 +16,7 @@
  * patches/<name>/*.json apply to the Smithy models via finalizeConvert in
  * scripts/convert.ts — never here.
  */
+
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
@@ -90,15 +91,11 @@ const lineSpec = (api: Api): SdkSpec => ({
     },
   ],
 
-  // Sensitive strings (channel secrets, access tokens, JWTs): Redacted on
-  // the way out, `string | Redacted` accepted on the way in.
+  // Sensitive strings (channel secrets, access tokens, JWTs): Redacted both
+  // ways: decoded values arrive Redacted, and a caller sends Redacted.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions (the discriminated message, action and template hierarchies)
   // surface as TS type unions over an opaque schema: the REST protocol

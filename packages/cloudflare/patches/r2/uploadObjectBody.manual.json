@@ -3,7 +3,7 @@
   "patches": [
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.r2#UploadBucketObjectRequest/members/body",
+      "path": "/shapes/com.cloudflare.r2#PutObjectRequest/members/body",
       "value": {
         "target": "smithy.api#Blob",
         "traits": {
@@ -14,7 +14,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.r2#UploadBucketObjectRequest/members/content_type",
+      "path": "/shapes/com.cloudflare.r2#PutObjectRequest/members/content_type",
       "value": {
         "target": "smithy.api#String",
         "traits": {
@@ -25,12 +25,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.r2#UploadBucketObject/traits/smithy.api#http/bodyMediaType",
-      "value": "application/octet-stream"
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.r2#UploadBucketObjectRequest/members/content_disposition",
+      "path": "/shapes/com.cloudflare.r2#PutObjectRequest/members/content_disposition",
       "value": {
         "target": "smithy.api#String",
         "traits": {
@@ -41,7 +36,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.r2#UploadBucketObjectRequest/members/content_encoding",
+      "path": "/shapes/com.cloudflare.r2#PutObjectRequest/members/content_encoding",
       "value": {
         "target": "smithy.api#String",
         "traits": {
@@ -52,7 +47,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.r2#UploadBucketObjectRequest/members/content_language",
+      "path": "/shapes/com.cloudflare.r2#PutObjectRequest/members/content_language",
       "value": {
         "target": "smithy.api#String",
         "traits": {
@@ -63,7 +58,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.r2#UploadBucketObjectRequest/members/content_length",
+      "path": "/shapes/com.cloudflare.r2#PutObjectRequest/members/content_length",
       "value": {
         "target": "smithy.api#String",
         "traits": {
@@ -74,7 +69,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.r2#UploadBucketObjectRequest/members/cache_control",
+      "path": "/shapes/com.cloudflare.r2#PutObjectRequest/members/cache_control",
       "value": {
         "target": "smithy.api#String",
         "traits": {
@@ -85,7 +80,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.r2#UploadBucketObjectRequest/members/expires",
+      "path": "/shapes/com.cloudflare.r2#PutObjectRequest/members/expires",
       "value": {
         "target": "smithy.api#String",
         "traits": {

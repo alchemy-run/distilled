@@ -35,7 +35,13 @@ export class SxSandboxAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 6 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The previous session is still pausing, or another resume is in progress (gRPC UNAVAILABLE). Retry shortly. */
 export class SxSandboxBusy
@@ -47,7 +53,13 @@ export class SxSandboxBusy
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 14 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The workspace isn't in Modal's SX (persistent) sandboxes beta (gRPC PERMISSION_DENIED). */
 export class SxSandboxesNotAvailable
@@ -59,7 +71,13 @@ export class SxSandboxesNotAvailable
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7, message: { includes: "are not available for this workspace" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The SX sandbox doesn't exist (gRPC NOT_FOUND). */
 export class SxSandboxNotFound
@@ -71,7 +89,13 @@ export class SxSandboxNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 5 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type StringList = Array<string>;
 export type GPUType =
@@ -84,10 +108,11 @@ export type GPUType =
   | "GPU_TYPE_L4"
   | "GPU_TYPE_H100"
   | "GPU_TYPE_L40S"
-  | "GPU_TYPE_H200";
+  | "GPU_TYPE_H200"
+  | (string & {});
 export interface GPUConfig {
   /** Deprecated, at some point */
-  type?: GPUType | (string & {}) | undefined;
+  type?: GPUType | undefined;
   count?: number | undefined;
   gpuType?: string | undefined;
 }
@@ -113,11 +138,12 @@ export type CloudProvider =
   | "CLOUD_PROVIDER_AWS"
   | "CLOUD_PROVIDER_GCP"
   | "CLOUD_PROVIDER_AUTO"
-  | "CLOUD_PROVIDER_OCI";
+  | "CLOUD_PROVIDER_OCI"
+  | (string & {});
 export interface SharedVolumeMount {
   mountPath?: string | undefined;
   sharedVolumeId?: string | undefined;
-  cloudProvider?: CloudProvider | (string & {}) | undefined;
+  cloudProvider?: CloudProvider | undefined;
 }
 export type SharedVolumeMountList = Array<SharedVolumeMount>;
 export interface S3Mount {
@@ -127,23 +153,24 @@ export interface S3Mount {
   readOnly?: boolean | undefined;
 }
 export type S3MountList = Array<S3Mount>;
-export type CloudBucketMountBucketType = "UNSPECIFIED" | "S3" | "R2" | "GCP";
+export type CloudBucketMountBucketType = "UNSPECIFIED" | "S3" | "R2" | "GCP" | (string & {});
 export type CloudBucketMountMetadataTTLType =
   | "METADATA_TTL_TYPE_UNSPECIFIED"
   | "METADATA_TTL_TYPE_MINIMAL"
-  | "METADATA_TTL_TYPE_INDEFINITE";
+  | "METADATA_TTL_TYPE_INDEFINITE"
+  | (string & {});
 export interface CloudBucketMount {
   bucketName?: string | undefined;
   mountPath?: string | undefined;
   credentialsSecretId?: string | undefined;
   readOnly?: boolean | undefined;
-  bucketType?: CloudBucketMountBucketType | (string & {}) | undefined;
+  bucketType?: CloudBucketMountBucketType | undefined;
   requesterPays?: boolean | undefined;
   bucketEndpointUrl?: string | undefined;
   keyPrefix?: string | undefined;
   oidcAuthRoleArn?: string | undefined;
   forcePathStyle?: boolean | undefined;
-  metadataTtlType?: CloudBucketMountMetadataTTLType | (string & {}) | undefined;
+  metadataTtlType?: CloudBucketMountMetadataTTLType | undefined;
   metadataTtlSeconds?: string | undefined;
 }
 export type CloudBucketMountList = Array<CloudBucketMount>;
@@ -155,7 +182,11 @@ export interface VolumeMount {
   subPath?: string | undefined;
 }
 export type VolumeMountList = Array<VolumeMount>;
-export type PTYInfoPTYType = "PTY_TYPE_UNSPECIFIED" | "PTY_TYPE_FUNCTION" | "PTY_TYPE_SHELL";
+export type PTYInfoPTYType =
+  | "PTY_TYPE_UNSPECIFIED"
+  | "PTY_TYPE_FUNCTION"
+  | "PTY_TYPE_SHELL"
+  | (string & {});
 export interface PTYInfo {
   /** Soon deprecated */
   enabled?: boolean | undefined;
@@ -164,7 +195,7 @@ export interface PTYInfo {
   envTerm?: string | undefined;
   envColorterm?: string | undefined;
   envTermProgram?: string | undefined;
-  ptyType?: PTYInfoPTYType | (string & {}) | undefined;
+  ptyType?: PTYInfoPTYType | undefined;
   noTerminateOnIdleStdin?: boolean | undefined;
 }
 /** Scheduling constraints for Functions and Sandboxes. */
@@ -176,19 +207,28 @@ export interface SchedulerPlacement {
   /** Functions only */
   nonpreemptible?: boolean | undefined;
 }
-export type TunnelType = "TUNNEL_TYPE_UNSPECIFIED" | "TUNNEL_TYPE_H2" | "TUNNEL_TYPE_H3";
+export type TunnelType =
+  | "TUNNEL_TYPE_UNSPECIFIED"
+  | "TUNNEL_TYPE_H2"
+  | "TUNNEL_TYPE_H3"
+  | (string & {});
 export interface PortSpec {
   port?: number | undefined;
   unencrypted?: boolean | undefined;
-  tunnelType?: TunnelType | (string & {}) | undefined;
+  tunnelType?: TunnelType | undefined;
 }
 export type PortSpecList = Array<PortSpec>;
 export interface PortSpecs {
   ports?: PortSpecList | undefined;
 }
-export type NetworkAccessNetworkAccessType = "UNSPECIFIED" | "OPEN" | "BLOCKED" | "ALLOWLIST";
+export type NetworkAccessNetworkAccessType =
+  | "UNSPECIFIED"
+  | "OPEN"
+  | "BLOCKED"
+  | "ALLOWLIST"
+  | (string & {});
 export interface NetworkAccess {
-  networkAccessType?: NetworkAccessNetworkAccessType | (string & {}) | undefined;
+  networkAccessType?: NetworkAccessNetworkAccessType | undefined;
   allowedCidrs?: StringList | undefined;
   allowedDomains?: StringList | undefined;
 }
@@ -229,7 +269,8 @@ export type OutboundPolicyTransport =
   | "TRANSPORT_UNSPECIFIED"
   | "TRANSPORT_ANY"
   | "TRANSPORT_TCP"
-  | "TRANSPORT_UDP";
+  | "TRANSPORT_UDP"
+  | (string & {});
 /** An inclusive range of ports. A single port has start == end. */
 export interface OutboundPolicyPortRange {
   start?: number | undefined;
@@ -251,7 +292,7 @@ export interface OutboundPolicyRedirect {
 /** Traffic to these CIDRs. */
 export interface OutboundPolicyIPRoute {
   /** Unspecified means any transport. */
-  transport?: OutboundPolicyTransport | (string & {}) | undefined;
+  transport?: OutboundPolicyTransport | undefined;
   /** Empty means every port. */
   ports?: OutboundPolicyPortRangeList | undefined;
   cidrs?: StringList | undefined;
@@ -260,7 +301,7 @@ export interface OutboundPolicyIPRoute {
 /** Connections that carry TLS from the first byte to these domains. Never decrypted. */
 export interface OutboundPolicyTLSRoute {
   /** Unspecified means TCP. */
-  transport?: OutboundPolicyTransport | (string & {}) | undefined;
+  transport?: OutboundPolicyTransport | undefined;
   /** Empty means port 443. */
   ports?: OutboundPolicyPortRangeList | undefined;
   /** Supports `*.` wildcard prefixes and a bare `*`. */
@@ -279,7 +320,7 @@ export type OutboundPolicyHeaderReplacementList = Array<OutboundPolicyHeaderRepl
 /** HTTPS connections to these domains. Always decrypted, which requires TLS decryption to be allowed. */
 export interface OutboundPolicyHTTPSRoute {
   /** Unspecified means TCP. */
-  transport?: OutboundPolicyTransport | (string & {}) | undefined;
+  transport?: OutboundPolicyTransport | undefined;
   /** Empty means port 443. */
   ports?: OutboundPolicyPortRangeList | undefined;
   /** Supports `*.` wildcard prefixes and a bare `*`. */
@@ -304,7 +345,10 @@ export interface OutboundPolicy {
   routes?: OutboundPolicyRouteList | undefined;
 }
 /** Layout of the `sub` claim in a sandbox's OIDC identity tokens. Customer trust policies match on the layout, so each value's layout is fixed once released. See server/modal_server/oidc/README.md. */
-export type OidcSubjectVersion = "OIDC_SUBJECT_VERSION_LEGACY" | "OIDC_SUBJECT_VERSION_V2";
+export type OidcSubjectVersion =
+  | "OIDC_SUBJECT_VERSION_LEGACY"
+  | "OIDC_SUBJECT_VERSION_V2"
+  | (string & {});
 export type GPUConfigList = Array<GPUConfig>;
 export interface Sandbox {
   entrypointArgs?: StringList | undefined;
@@ -313,7 +357,7 @@ export interface Sandbox {
   secretIds?: StringList | undefined;
   resources?: Resources | undefined;
   /** Deprecated at some point */
-  cloudProvider?: CloudProvider | (string & {}) | undefined;
+  cloudProvider?: CloudProvider | undefined;
   /** The max lifetime of a sandbox in seconds. */
   timeoutSecs?: number | undefined;
   workdir?: string | undefined;
@@ -376,7 +420,7 @@ export interface Sandbox {
   /** Route-based outbound policy. Mutually exclusive with experimental_outbound_policy (superseded, experimental API) and with any network_access other than OPEN. */
   outboundPolicy?: OutboundPolicy | undefined;
   /** Layout of the `sub` claim in the sandbox's OIDC identity tokens. Values other than those of OidcSubjectVersion are rejected. Sidecars added to a sandbox use the value from the sandbox's create request, and the value on a sidecar's own definition is ignored. */
-  oidcSubjectVersion?: OidcSubjectVersion | (string & {}) | undefined;
+  oidcSubjectVersion?: OidcSubjectVersion | undefined;
   /** How long the Sandbox drains before it stops at its timeout or when idle: it refuses new exec commands and lets running ones finish for up to this long. Only persistent Sandboxes accept it for now. */
   drainTimeoutSecs?: number | undefined;
   /** GPUs the Sandbox may run on, in order of preference. When set, `resources.gpu_config` must be one of the entries and every entry must request a GPU. */
@@ -386,9 +430,16 @@ export interface Sandbox {
   /** Lifetime in seconds of the Sandbox's identity token, counted from when the token is minted, as the Sandbox's container starts. This is the token exposed as MODAL_IDENTITY_TOKEN when `include_oidc_identity_token` is set, and the one the Sandbox's cloud bucket mounts authenticate with. Must be at least the Sandbox's timeout and at most 2 days (the default). */
   oidcIdentityTokenTtlSecs?: number | undefined;
 }
+export interface SandboxTag {
+  tagName?: string | undefined;
+  tagValue?: string | undefined;
+}
+export type SandboxTagList = Array<SandboxTag>;
 export interface CreateSxSandboxRequest {
   appId?: string | undefined;
   definition?: Sandbox | undefined;
+  /** Fixed at create: every session of the SX Sandbox carries them, so usage is attributed to them for the SX Sandbox's whole lifetime. Same limits as SandboxCreateV2Request.tags. */
+  tags?: SandboxTagList | undefined;
 }
 export interface ResourceInfoResourceValue {
   value: number;
@@ -420,6 +471,13 @@ export interface SxSandboxInfo {
   resourceInfo?: ResourceInfo | undefined;
   regions: StringList;
   timeoutSecs: number;
+  /** True once current_sandbox_id's session should not be sent new work: it has ended, or the Sandbox is pausing or terminated. False doesn't mean that it accepts work: the session itself rejects work it can't take. */
+  currentSessionExpired: boolean;
+  /** The tags the SX Sandbox was created with. */
+  tags: SandboxTagList;
+  createdAt?: string | undefined;
+  /** Empty if the SX Sandbox has no name. */
+  name: string;
 }
 export interface CreateSxSandboxResponse {
   sxId: string;
@@ -428,14 +486,8 @@ export interface CreateSxSandboxResponse {
   /** The SX Sandbox as SxSandboxGet reports it once this call is done. */
   sandbox?: SxSandboxInfo | undefined;
 }
-export interface SxSandboxNameLookup {
-  appName?: string | undefined;
-  environmentName?: string | undefined;
-  name?: string | undefined;
-}
 export interface GetSxSandboxRequest {
   sxId?: string | undefined;
-  name?: SxSandboxNameLookup | undefined;
 }
 export interface GetSxSandboxResponse {
   /** Fields 1-3 repeat the same fields of sandbox, for clients that read them here. */
@@ -487,7 +539,7 @@ export interface SxSandboxCreateConnectTokenRequest {
 export interface SxSandboxCreateConnectTokenResponse {
   /** Stays the same across the SX Sandbox's sessions for a given port and user metadata. */
   url: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface TerminateSxSandboxRequest {
   sxId?: string | undefined;
@@ -495,7 +547,7 @@ export interface TerminateSxSandboxRequest {
 export interface TerminateSxSandboxResponse {
   /** The Sandbox of the last session that started. Unset if no session started. */
   lastSessionSandboxId?: string | undefined;
-  /** The SX Sandbox as SxSandboxGet reports it once this call is done. Unset if the last session could not be looked up; SxSandboxGet then returns it. */
+  /** The SX Sandbox as SxSandboxGet reports it once this call is done. */
   sandbox?: SxSandboxInfo | undefined;
 }
 export type CreateSxSandboxError = SxSandboxAlreadyExists | SxSandboxesNotAvailable | ModalOpError;
@@ -523,8 +575,8 @@ export const getSxSandbox: API.OperationMethod<
   GetSxSandboxError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(129, __c4, 1) as any as S.Schema<GetSxSandboxRequest>,
-  output: __S(130, __c4, 2) as any as S.Schema<GetSxSandboxResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<GetSxSandboxRequest>,
+  output: __S(129, __c4, 1) as any as S.Schema<GetSxSandboxResponse>,
   errors: [SxSandboxNotFound],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -637,7 +689,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           lastSessionSandboxId: S.optional(S.String),
-          sandbox: S.optional(__S(99, __c3, 3)),
+          sandbox: S.optional(__S(101, __c3, 5)),
         }),
       ).annotate({ identifier: "TerminateSxSandboxResponse" });
   }
@@ -966,6 +1018,7 @@ function __c2(j: number): any {
         S.Struct({
           appId: S.optional(S.String),
           definition: S.optional(__S(73, __c2, 9)),
+          tags: S.optional(__S(98, __c3, 2)),
         }).pipe(
           T.Http({ method: "POST", uri: "/modal.client.ModalClient/SxSandboxCreate", code: 200 }),
         ),
@@ -975,7 +1028,7 @@ function __c2(j: number): any {
         S.Struct({
           sxId: S.String,
           sandboxId: S.String,
-          sandbox: S.optional(__S(99, __c3, 3)),
+          sandbox: S.optional(__S(101, __c3, 5)),
         }),
       ).annotate({ identifier: "CreateSxSandboxResponse" });
   }
@@ -987,22 +1040,31 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          tagName: S.optional(S.String),
+          tagValue: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SandboxTag" });
+    case 2:
+      return S.Array(__S(97, __c3, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           value: S.Number,
           isDefault: S.Boolean,
         }),
       ).annotate({ identifier: "ResourceInfoResourceValue" });
-    case 2:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          memoryMb: S.optional(__S(97, __c3, 1)),
-          milliCpu: S.optional(__S(97, __c3, 1)),
+          memoryMb: S.optional(__S(99, __c3, 3)),
+          milliCpu: S.optional(__S(99, __c3, 3)),
           gpuType: S.String,
           memoryMbMax: S.Number,
           ephemeralDiskMb: S.Number,
           milliCpuMax: S.Number,
         }),
       ).annotate({ identifier: "ResourceInfo" });
-    case 3:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           sxId: S.String,
@@ -1010,9 +1072,13 @@ function __c3(j: number): any {
           terminatedAt: S.optional(S.String),
           appId: S.String,
           imageId: S.String,
-          resourceInfo: S.optional(__S(98, __c3, 2)),
+          resourceInfo: S.optional(__S(100, __c3, 4)),
           regions: __S(96, __c3, 0),
           timeoutSecs: S.Number,
+          currentSessionExpired: S.Boolean,
+          tags: __S(98, __c3, 2),
+          createdAt: S.optional(S.String),
+          name: S.String,
         }),
       ).annotate({ identifier: "SxSandboxInfo" });
   }
@@ -1022,27 +1088,18 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          appName: S.optional(S.String),
-          environmentName: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SxSandboxNameLookup" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           sxId: S.optional(S.String),
-          name: S.optional(__S(128, __c4, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/modal.client.ModalClient/SxSandboxGet", code: 200 }),
         ),
       ).annotate({ identifier: "GetSxSandboxRequest" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           sxId: S.String,
           currentSandboxId: S.optional(S.String),
           terminatedAt: S.optional(S.String),
-          sandbox: S.optional(__S(99, __c3, 3)),
+          sandbox: S.optional(__S(101, __c3, 5)),
         }),
       ).annotate({ identifier: "GetSxSandboxResponse" });
   }
@@ -1096,7 +1153,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sandboxId: S.optional(S.String),
-          sandbox: S.optional(__S(99, __c3, 3)),
+          sandbox: S.optional(__S(101, __c3, 5)),
         }),
       ).annotate({ identifier: "PauseSxSandboxResponse" });
   }
@@ -1115,7 +1172,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sandboxId: S.String,
-          sandbox: S.optional(__S(99, __c3, 3)),
+          sandbox: S.optional(__S(101, __c3, 5)),
         }),
       ).annotate({ identifier: "ResumeSxSandboxResponse" });
   }

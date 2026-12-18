@@ -33,7 +33,8 @@ export type TopicConfig2_8CleanupPolicy =
   | "CLEANUP_POLICY_UNSPECIFIED"
   | "CLEANUP_POLICY_DELETE"
   | "CLEANUP_POLICY_COMPACT"
-  | "CLEANUP_POLICY_COMPACT_AND_DELETE";
+  | "CLEANUP_POLICY_COMPACT_AND_DELETE"
+  | (string & {});
 export type CompressionType =
   | "COMPRESSION_TYPE_UNSPECIFIED"
   | "COMPRESSION_TYPE_UNCOMPRESSED"
@@ -41,17 +42,19 @@ export type CompressionType =
   | "COMPRESSION_TYPE_LZ4"
   | "COMPRESSION_TYPE_SNAPPY"
   | "COMPRESSION_TYPE_GZIP"
-  | "COMPRESSION_TYPE_PRODUCER";
+  | "COMPRESSION_TYPE_PRODUCER"
+  | (string & {});
 export type MessageTimestampType =
   | "MESSAGE_TIMESTAMP_TYPE_UNSPECIFIED"
   | "MESSAGE_TIMESTAMP_TYPE_CREATE_TIME"
-  | "MESSAGE_TIMESTAMP_TYPE_LOG_APPEND_TIME";
+  | "MESSAGE_TIMESTAMP_TYPE_LOG_APPEND_TIME"
+  | (string & {});
 /** Topic settings for 2.8 */
 export interface TopicConfig2_8 {
   /** Retention policy to use on old log messages. */
-  cleanupPolicy?: TopicConfig2_8CleanupPolicy | (string & {}) | undefined;
+  cleanupPolicy?: TopicConfig2_8CleanupPolicy | undefined;
   /** The compression type for a given topic. */
-  compressionType?: CompressionType | (string & {}) | undefined;
+  compressionType?: CompressionType | undefined;
   /** The amount of time in milliseconds to retain delete tombstone markers for log compacted topics. */
   deleteRetentionMs?: string | undefined;
   /** The time to wait before deleting a file from the filesystem. */
@@ -75,19 +78,20 @@ export interface TopicConfig2_8 {
   /** True if we should preallocate the file on disk when creating a new log segment. This setting overrides the cluster-level [KafkaConfig2_8.log_preallocate] setting on the topic level. */
   preallocate?: boolean | undefined;
   /** Define whether the timestamp in the message is message create time or log append time. */
-  messageTimestampType?: MessageTimestampType | (string & {}) | undefined;
+  messageTimestampType?: MessageTimestampType | undefined;
 }
 export type TopicConfig3CleanupPolicy =
   | "CLEANUP_POLICY_UNSPECIFIED"
   | "CLEANUP_POLICY_DELETE"
   | "CLEANUP_POLICY_COMPACT"
-  | "CLEANUP_POLICY_COMPACT_AND_DELETE";
+  | "CLEANUP_POLICY_COMPACT_AND_DELETE"
+  | (string & {});
 /** Topic settings for 3.x */
 export interface TopicConfig3 {
   /** Retention policy to use on old log messages. */
-  cleanupPolicy?: TopicConfig3CleanupPolicy | (string & {}) | undefined;
+  cleanupPolicy?: TopicConfig3CleanupPolicy | undefined;
   /** The compression type for a given topic. */
-  compressionType?: CompressionType | (string & {}) | undefined;
+  compressionType?: CompressionType | undefined;
   /** The amount of time in milliseconds to retain delete tombstone markers for log compacted topics. */
   deleteRetentionMs?: string | undefined;
   /** The time to wait before deleting a file from the filesystem. */
@@ -111,19 +115,20 @@ export interface TopicConfig3 {
   /** True if we should preallocate the file on disk when creating a new log segment. This setting overrides the cluster-level [KafkaConfig3.log_preallocate] setting on the topic level. */
   preallocate?: boolean | undefined;
   /** Define whether the timestamp in the message is message create time or log append time. */
-  messageTimestampType?: MessageTimestampType | (string & {}) | undefined;
+  messageTimestampType?: MessageTimestampType | undefined;
 }
 export type TopicConfig4CleanupPolicy =
   | "CLEANUP_POLICY_UNSPECIFIED"
   | "CLEANUP_POLICY_DELETE"
   | "CLEANUP_POLICY_COMPACT"
-  | "CLEANUP_POLICY_COMPACT_AND_DELETE";
+  | "CLEANUP_POLICY_COMPACT_AND_DELETE"
+  | (string & {});
 /** Topic settings for 4.x */
 export interface TopicConfig4 {
   /** Retention policy to use on old log messages. */
-  cleanupPolicy?: TopicConfig4CleanupPolicy | (string & {}) | undefined;
+  cleanupPolicy?: TopicConfig4CleanupPolicy | undefined;
   /** The compression type for a given topic. */
-  compressionType?: CompressionType | (string & {}) | undefined;
+  compressionType?: CompressionType | undefined;
   /** The amount of time in milliseconds to retain delete tombstone markers for log compacted topics. */
   deleteRetentionMs?: string | undefined;
   /** The time to wait before deleting a file from the filesystem. */
@@ -147,7 +152,7 @@ export interface TopicConfig4 {
   /** True if we should preallocate the file on disk when creating a new log segment. This setting overrides the cluster-level [KafkaConfig4.log_preallocate] setting on the topic level. */
   preallocate?: boolean | undefined;
   /** Define whether the timestamp in the message is message create time or log append time. */
-  messageTimestampType?: MessageTimestampType | (string & {}) | undefined;
+  messageTimestampType?: MessageTimestampType | undefined;
 }
 export interface TopicSpec {
   /** Name of the topic. */

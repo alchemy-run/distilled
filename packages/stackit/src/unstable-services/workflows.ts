@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -71,7 +77,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -87,12 +96,15 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface BasicAuth {
   /** The password or token */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Type of authentication */
   type?: string | undefined;
   /** The username */
@@ -128,9 +140,9 @@ export type S3AccessKeyAuthType = "accessKey";
 /** S3 access key credentials (access key ID + secret access key). */
 export interface S3AccessKeyAuth {
   /** The S3 access key ID. */
-  accessKeyId: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
   /** The S3 secret access key. This value is write-only and will not be returned in API responses. */
-  secretAccessKey: string | Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
   /** Type of authentication */
   type: S3AccessKeyAuthType;
 }
@@ -198,9 +210,9 @@ export type S3AccessKeyAuthResponseType = "accessKey";
 /** S3 access key credentials as returned in API responses. The secret access key is always masked ("**********") and never contains the real value. */
 export interface S3AccessKeyAuthResponse {
   /** The S3 access key ID. */
-  accessKeyId: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
   /** Always returned as "**********". The actual secret access key is never exposed in API responses. */
-  secretAccessKey?: string | Redacted.Redacted<string> | undefined;
+  secretAccessKey?: Redacted.Redacted<string> | undefined;
   /** Type of authentication */
   type: S3AccessKeyAuthResponseType;
 }
@@ -254,7 +266,7 @@ export interface OAuth2IdentityProvider {
   /** The client id of the STACKIT Workflows application in the identity provider. */
   clientId: string;
   /** The client secret of the STACKIT Workflows application in the identity provider. */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   /** Discovery endpoint of the OAuth2 identity provider. This endpoint is used to fetch the OpenID configuration. Typically, this endpoint ends with `/.well-known/openid-configuration`. */
   discoveryEndpoint: string;
   /** The name of the OAuth2 identity provider that will show in STACKIT Workflows instance. The following special values modify the way a token is parsed. If any of the following IdPs is used, please specify the corresponding value: `azure`, `okta`, `aws_cognito`, `keycloak` */
@@ -486,7 +498,7 @@ export interface OAuth2IdentityProviderPatch {
   /** Updated client id of the STACKIT Workflows application in the identity provider. If changed, requires to also set the client secret. */
   clientId?: string | undefined;
   /** Updated client secret of the STACKIT Workflows application in the identity provider. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Updated discovery endpoint of the OAuth2 identity provider. If changed, requires to also set the client id and client secret. */
   discoveryEndpoint?: string | undefined;
   /** Updated name of the OAuth2 identity provider. */

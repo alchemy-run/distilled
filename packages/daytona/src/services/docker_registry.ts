@@ -35,7 +35,12 @@ export class RegistryNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateRegistryRequest {
   /** Use with JWT to specify the organization ID */
@@ -51,12 +56,17 @@ export interface CreateRegistryRequest {
   /** Registry username */
   username: string;
   /** Registry password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Registry project */
   project?: string | undefined;
 }
 /** Registry type */
-export type DockerRegistryRegistryType = "internal" | "organization" | "transient" | "backup";
+export type DockerRegistryRegistryType =
+  | "internal"
+  | "organization"
+  | "transient"
+  | "backup"
+  | "cleanup";
 export interface DockerRegistry2 {
   /** Registry ID */
   id: string;
@@ -102,7 +112,7 @@ export interface RegistryPushAccessDto {
   /** Temporary username for registry authentication */
   username: string;
   /** Temporary secret for registry authentication */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Registry URL */
   registryUrl: string;
   /** Registry ID */
@@ -134,7 +144,7 @@ export interface UpdateRegistryRequest {
   /** Registry username */
   username: string;
   /** Registry password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Registry project */
   project?: string | undefined;
 }

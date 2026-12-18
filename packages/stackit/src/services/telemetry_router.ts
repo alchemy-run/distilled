@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Response4xx | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Response4xx | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -67,7 +73,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type CreateAccessTokenRequestRegionId = "eu01" | "eu02";
 export interface CreateAccessTokenRequest {
@@ -98,7 +110,7 @@ export interface CreateAccessTokenResponse {
   id: string;
   status: CreateAccessTokenResponseStatus;
   /** The generated access token. */
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
 }
 export type CreateDestinationRequestRegionId = "eu01" | "eu02";
 /** Type of the destination. */
@@ -119,20 +131,20 @@ export interface ConfigFilter {
 }
 /** Basic auth to authenticate at the OpenTelemetry URI */
 export interface DestinationConfigOpenTelemetryBasicAuth {
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   username: string;
 }
 export interface DestinationConfigOpenTelemetry {
   basicAuth?: DestinationConfigOpenTelemetryBasicAuth | undefined;
   /** A bearer token to authenticate at the OpenTelemetry URI. */
-  bearerToken?: string | Redacted.Redacted<string> | undefined;
+  bearerToken?: Redacted.Redacted<string> | undefined;
   /** The URI for reaching the resource. */
   uri: string;
 }
 /** The S3 access key */
 export interface DestinationConfigS3AccessKey {
   id: string;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface DestinationConfigS3 {
   accessKey?: DestinationConfigS3AccessKey | undefined;
@@ -162,7 +174,7 @@ export interface CreateDestinationRequest {
 /** The credential type for the resource. */
 export type DestinationResponseCredentialType = "bearerToken" | "basicAuth" | "accessKey";
 /** The current status of the resource. */
-export type DestinationResponseStatus = "reconciling" | "active" | "deleting";
+export type DestinationResponseStatus = "reconciling" | "active" | "unhealthy" | "deleting";
 export interface DestinationResponse {
   config: DestinationConfig;
   /** The point in time the resource was created. */
@@ -397,20 +409,20 @@ export interface ConfigFilterPatch {
 }
 /** Basic auth to authenticate at the OpenTelemetry URI */
 export interface DestinationConfigPatchOpenTelemetryBasicAuth {
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   username?: string | undefined;
 }
 export interface DestinationConfigPatchOpenTelemetry {
   basicAuth?: DestinationConfigPatchOpenTelemetryBasicAuth | undefined;
   /** A bearer token to authenticate at the OpenTelemetry URI. */
-  bearerToken?: string | Redacted.Redacted<string> | undefined;
+  bearerToken?: Redacted.Redacted<string> | undefined;
   /** The URI for reaching the resource. */
   uri?: string | undefined;
 }
 /** The S3 access key */
 export interface DestinationConfigPatchS3AccessKey {
   id?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 export interface DestinationConfigPatchS3 {
   accessKey?: DestinationConfigPatchS3AccessKey | undefined;

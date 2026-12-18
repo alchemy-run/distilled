@@ -341,7 +341,7 @@ export type ProtocolType = string;
 export interface ImportAssetFromApiGatewayApiRequestDetails {
   ApiDescription?: string | undefined;
   ApiId: string;
-  ApiKey?: string | redacted.Redacted<string> | undefined;
+  ApiKey?: redacted.Redacted<string> | undefined;
   ApiName: string;
   ApiSpecificationMd5Hash: string;
   DataSetId: string;
@@ -453,7 +453,7 @@ export interface ImportAssetsFromRedshiftDataSharesResponseDetails {
 export interface ImportAssetFromApiGatewayApiResponseDetails {
   ApiDescription?: string | undefined;
   ApiId: string;
-  ApiKey?: string | redacted.Redacted<string> | undefined;
+  ApiKey?: redacted.Redacted<string> | undefined;
   ApiName: string;
   ApiSpecificationMd5Hash: string;
   ApiSpecificationUploadUrl: string;
@@ -584,7 +584,7 @@ export interface ApiGatewayApiAsset {
   ApiDescription?: string | undefined;
   ApiEndpoint?: string | undefined;
   ApiId?: string | undefined;
-  ApiKey?: string | redacted.Redacted<string> | undefined;
+  ApiKey?: redacted.Redacted<string> | undefined;
   ApiName?: string | undefined;
   ApiSpecificationDownloadUrl?: string | undefined;
   ApiSpecificationDownloadUrlExpiresAt?: Date | undefined;

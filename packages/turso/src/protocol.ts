@@ -1,5 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * TursoProtocol -- hand-written.
  *
@@ -16,6 +14,9 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  *             `retryAfter` hints stamped on retryable statuses), unmapped
  *             failures fall back to `UnknownTursoError`.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";

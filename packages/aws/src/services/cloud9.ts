@@ -146,24 +146,24 @@ export class TooManyRequestsException
     code: /*@__PURE__*/ S.optional(S.Number),
   }).pipe(C.withThrottlingError, C.withRetryableError) {}
 export type EnvironmentName = string;
-export type EnvironmentDescription = string | redacted.Redacted<string>;
+export type EnvironmentDescription = redacted.Redacted<string>;
 export type ClientRequestToken = string;
 export type InstanceType = string;
 export type SubnetId = string;
 export type ImageId = string;
 export type AutomaticStopTimeMinutes = number;
 export type UserArn = string;
-export type TagKey = string | redacted.Redacted<string>;
-export type TagValue = string | redacted.Redacted<string>;
+export type TagKey = redacted.Redacted<string>;
+export type TagValue = redacted.Redacted<string>;
 export interface Tag {
-  Key: string | redacted.Redacted<string>;
-  Value: string | redacted.Redacted<string>;
+  Key: redacted.Redacted<string>;
+  Value: redacted.Redacted<string>;
 }
 export type TagList = Tag[];
 export type ConnectionType = "CONNECT_SSH" | "CONNECT_SSM" | (string & {});
 export interface CreateEnvironmentEC2Request {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   clientRequestToken?: string | undefined;
   instanceType: string;
   subnetId?: string | undefined;
@@ -251,7 +251,7 @@ export type ManagedCredentialsStatus =
 export interface Environment {
   id?: string | undefined;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   type: EnvironmentType;
   connectionType?: ConnectionType | undefined;
   arn: string;
@@ -300,17 +300,17 @@ export interface TagResourceRequest {
   Tags: Tag[];
 }
 export interface TagResourceResponse {}
-export type TagKeyList = (string | redacted.Redacted<string>)[];
+export type TagKeyList = redacted.Redacted<string>[];
 export interface UntagResourceRequest {
   ResourceARN: string;
-  TagKeys: (string | redacted.Redacted<string>)[];
+  TagKeys: redacted.Redacted<string>[];
 }
 export interface UntagResourceResponse {}
 export type ManagedCredentialsAction = "ENABLE" | "DISABLE" | (string & {});
 export interface UpdateEnvironmentRequest {
   environmentId: string;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   managedCredentialsAction?: ManagedCredentialsAction | undefined;
 }
 export interface UpdateEnvironmentResult {}

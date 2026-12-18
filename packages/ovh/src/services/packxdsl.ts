@@ -346,7 +346,7 @@ export interface CreatePackXdslEmailProServiceRequest {
   /** The email address */
   email: string;
   /** The password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreatePackXdslHostedEmailServiceRequest {
   /** The internal name of your pack */
@@ -354,14 +354,14 @@ export interface CreatePackXdslHostedEmailServiceRequest {
   /** Email address */
   email: string;
   /** Password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreatePackXdslHostedEmailServiceChangePasswordRequest {
   /** The internal name of your pack */
   packName: string;
   domain: string;
   /** New password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreatePackXdslHostedEmailServiceChangePasswordResponse {}
 export interface CreatePackXdslMigrationOfferRequest {
@@ -3457,7 +3457,7 @@ function __c37(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          iamTags: S.optional(__S(593, __c37, 1).pipe(T.Query())),
+          iamTags: S.optional(__S(593, __c37, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/pack/xdsl", code: 200 })),
       ).annotate({ identifier: "ListPackXdslRequest" });
   }

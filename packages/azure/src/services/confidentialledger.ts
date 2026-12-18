@@ -248,7 +248,7 @@ export interface ExportLedgerFileRequest {
   /** The region where the exported ledger files will eventually be restored to. */
   restoreRegion?: string | undefined;
   /** SAS URI used to access the Fileshare for exporting ledger files. */
-  uri: string | Redacted.Redacted<string>;
+  uri: Redacted.Redacted<string>;
 }
 /** Object representing the files export response of a Confidential Ledger Resource. */
 export interface ConfidentialLedgerFilesExportResponse {

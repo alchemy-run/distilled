@@ -41,6 +41,14 @@ export interface BuildInfo {
   status: BuildStatus;
   /** Failure message when status is `failed`, otherwise `null`. */
   statusMessage: string | null;
+  /** CPU cores configured for the build. */
+  cpuCount: number;
+  /** Maximum CPU count for resizable templates; absent for fixed-size builds. */
+  maxCpuCount?: number | undefined;
+  /** Memory in MiB a sandbox created from this build starts with: the build's memory, or for a snapshot of a grown sandbox the size it was taken at. */
+  memoryMB: number;
+  /** Memory sandboxes of this build can grow to, in MiB; absent for builds whose memory cannot grow. */
+  maxMemoryMB?: number | undefined;
 }
 export type ListUnstableBuildsRequestStatusesList = Array<BuildStatus | (string & {})>;
 export interface ListUnstableBuildsRequest {
@@ -69,8 +77,12 @@ export interface ListedBuild {
   finishedAt: string | null;
   /** CPU cores configured for the build. */
   cpuCount: number;
-  /** Memory in MiB configured for the build. */
+  /** Maximum CPU count for resizable templates; absent for fixed-size builds. */
+  maxCpuCount?: number | undefined;
+  /** Memory in MiB a sandbox created from this build starts with: the build's memory, or for a snapshot of a grown sandbox the size it was taken at. */
   memoryMB: number;
+  /** Memory sandboxes of this build can grow to, in MiB; absent for builds whose memory cannot grow. */
+  maxMemoryMB?: number | undefined;
   /** Disk size in MiB configured for the build, if recorded. */
   diskSizeMB: number | null;
   /** envd version the build was created with, if recorded. */
@@ -263,6 +275,10 @@ function __c0(j: number): any {
           finishedAt: S.NullOr(S.String),
           status: S.String,
           statusMessage: S.NullOr(S.String),
+          cpuCount: S.Number,
+          maxCpuCount: S.optional(S.Number),
+          memoryMB: S.Number,
+          maxMemoryMB: S.optional(S.Number),
         }),
       ).annotate({ identifier: "BuildInfo" });
   }
@@ -281,7 +297,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           build_id_or_template: S.optional(S.String.pipe(T.Query())),
-          statuses: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          statuses: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/unstable/builds", code: 200 })),
@@ -297,7 +313,9 @@ function __c2(j: number): any {
           createdAt: S.String,
           finishedAt: S.NullOr(S.String),
           cpuCount: S.Number,
+          maxCpuCount: S.optional(S.Number),
           memoryMB: S.Number,
+          maxMemoryMB: S.optional(S.Number),
           diskSizeMB: S.NullOr(S.Number),
           envdVersion: S.NullOr(S.String),
         }),
@@ -318,7 +336,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          build_ids: __S(8, __c1, 0).pipe(T.Query(), T.CommaDelimited({})),
+          build_ids: __S(8, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
         }).pipe(T.Http({ method: "GET", uri: "/unstable/builds/statuses", code: 200 })),
       ).annotate({ identifier: "ListUnstableBuildStatusesRequest" });
     case 1:

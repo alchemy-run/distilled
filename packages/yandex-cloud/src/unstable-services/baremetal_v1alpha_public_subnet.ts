@@ -120,7 +120,11 @@ export interface GetPublicSubnetRequest {
   publicSubnetId: string;
 }
 /** Type of the public subnet. */
-export type PublicSubnetType = "PUBLIC_SUBNET_TYPE_UNSPECIFIED" | "DEDICATED" | "EPHEMERAL";
+export type PublicSubnetType =
+  | "PUBLIC_SUBNET_TYPE_UNSPECIFIED"
+  | "DEDICATED"
+  | "EPHEMERAL"
+  | (string & {});
 /** Represents a DNS server specified either by an IP address or by a Cloud DNS inbound endpoint. */
 export interface DnsServer {
   /** Manual DNS server IP address. */
@@ -281,7 +285,7 @@ export interface UpdatePublicSubnetRequest {
   /** IDs of the hardware pool that the public subnet belongs to. To get a list of available hardware pools, use the [HardwarePoolService.List] request. */
   hardwarePoolIds?: StringList | undefined;
   /** Type of the public subnet. */
-  type?: PublicSubnetType | (string & {}) | undefined;
+  type?: PublicSubnetType | undefined;
   /** Resource labels as `key:value` pairs. Existing set of `labels` is completely replaced by the provided set. */
   labels?: StringMap | undefined;
 }

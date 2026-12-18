@@ -44,7 +44,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body | Error404Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -60,7 +63,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error404Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -76,7 +82,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error404Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -92,7 +101,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error404Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AbortProjectsAssessmentsApprovalRequest {
@@ -2567,7 +2579,7 @@ export type CreateWebhookRequestSubscriptionsList = Array<
 >;
 export interface CreateWebhookRequest {
   name: string;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   url: string;
   subscriptions: CreateWebhookRequestSubscriptionsList;
 }
@@ -2603,7 +2615,7 @@ export interface CreateWebhookResponse {
   id: string;
   name: string;
   namespace: string;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   url: string;
   subscriptions: CreateWebhookResponseSubscriptionsList;
   verified: boolean;
@@ -7396,7 +7408,7 @@ export interface GetWebhookResponse {
   id: string;
   name: string;
   namespace: string;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   url: string;
   subscriptions: GetWebhookResponseSubscriptionsList;
   verified: boolean;
@@ -15837,7 +15849,7 @@ export interface ListWebhooksResponseBodyItem {
   id: string;
   name: string;
   namespace: string;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   url: string;
   subscriptions: ListWebhooksResponseBodyItemSubscriptionsList;
   verified: boolean;
@@ -21509,7 +21521,7 @@ export type PutWebhookRequestSubscriptionsList = Array<
 export interface PutWebhookRequest {
   id: string;
   name?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   url?: string | undefined;
   subscriptions?: PutWebhookRequestSubscriptionsList | undefined;
 }
@@ -21545,7 +21557,7 @@ export interface PutWebhookResponse {
   id: string;
   name: string;
   namespace: string;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   url: string;
   subscriptions: PutWebhookResponseSubscriptionsList;
   verified: boolean;

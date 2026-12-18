@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorBADREQUEST | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -54,7 +57,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorFORBIDDEN | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -70,13 +76,16 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorNOTFOUND | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CreateVaultProviderRequestConfigCase0 {
   providerType: string;
   url: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   namespace?: string | undefined;
   mount?: string | undefined;
 }
@@ -84,7 +93,7 @@ export interface CreateVaultProviderRequestConfigCase1 {
   providerType: string;
   siteUrl?: string | undefined;
   clientId: string;
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   projectId: string;
   environmentSlug: string;
   secretPath?: string | undefined;
@@ -92,21 +101,21 @@ export interface CreateVaultProviderRequestConfigCase1 {
 export interface CreateVaultProviderRequestConfigCase2 {
   providerType: string;
   region: string;
-  accessKeyId: string | Redacted.Redacted<string>;
-  secretAccessKey: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
   endpoint?: string | undefined;
 }
 export interface CreateVaultProviderRequestConfigCase3 {
   providerType: string;
   region: string;
-  accessKeyId: string | Redacted.Redacted<string>;
-  secretAccessKey: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
   endpoint?: string | undefined;
   parameterPath?: string | undefined;
 }
 export interface CreateVaultProviderRequestConfigCase4 {
   providerType: string;
-  serviceToken: string | Redacted.Redacted<string>;
+  serviceToken: Redacted.Redacted<string>;
   project?: string | undefined;
   config?: string | undefined;
 }
@@ -115,18 +124,18 @@ export interface CreateVaultProviderRequestConfigCase5 {
   vaultUri: string;
   tenantId: string;
   clientId: string;
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
 }
 export interface CreateVaultProviderRequestConfigCase6 {
   providerType: string;
   region?: string | undefined;
   projectId: string;
-  secretKey: string | Redacted.Redacted<string>;
+  secretKey: Redacted.Redacted<string>;
   apiUrl?: string | undefined;
 }
 export interface CreateVaultProviderRequestConfigCase7 {
   providerType: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   appId: string;
   env: string;
   path?: string | undefined;

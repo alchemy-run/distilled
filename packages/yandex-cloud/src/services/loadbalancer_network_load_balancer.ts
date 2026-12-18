@@ -30,15 +30,15 @@ const TELEMETRY = {
 } as const;
 
 /** Network protocol to use. */
-export type ListenerProtocol = "PROTOCOL_UNSPECIFIED" | "TCP" | "UDP";
+export type ListenerProtocol = "PROTOCOL_UNSPECIFIED" | "TCP" | "UDP" | (string & {});
 /** IP version of the addresses that the load balancer works with. Only IPv4 is currently available. */
-export type IpVersion = "IP_VERSION_UNSPECIFIED" | "IPV4" | "IPV6";
+export type IpVersion = "IP_VERSION_UNSPECIFIED" | "IPV4" | "IPV6" | (string & {});
 /** External address specification that is used by [ListenerSpec]. */
 export interface ExternalAddressSpec {
   /** Public IP address for a listener. If you provide a static public IP address for the [NetworkLoadBalancerService.Update] method, it will replace the existing listener address. */
   address?: string | undefined;
   /** IP version. */
-  ipVersion?: IpVersion | (string & {}) | undefined;
+  ipVersion?: IpVersion | undefined;
 }
 /** Internal address specification that is used by [ListenerSpec]. */
 export interface InternalAddressSpec {
@@ -47,7 +47,7 @@ export interface InternalAddressSpec {
   /** ID of the subnet. */
   subnetId?: string | undefined;
   /** IP version. */
-  ipVersion?: IpVersion | (string & {}) | undefined;
+  ipVersion?: IpVersion | undefined;
 }
 /** Listener specification that will be used by a network load balancer. */
 export interface ListenerSpec {
@@ -56,7 +56,7 @@ export interface ListenerSpec {
   /** Port for incoming traffic. The value must be between 1 and 65535. */
   port?: string | undefined;
   /** Protocol for incoming traffic. This field is required. */
-  protocol?: ListenerProtocol | (string & {}) | undefined;
+  protocol?: ListenerProtocol | undefined;
   /** External IP address specification. */
   externalAddressSpec?: ExternalAddressSpec | undefined;
   /** Internal IP address specification. */
@@ -164,7 +164,7 @@ export interface AttachTargetGroupResponse {
   response?: unknown | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
-export type NetworkLoadBalancerType = "TYPE_UNSPECIFIED" | "EXTERNAL" | "INTERNAL";
+export type NetworkLoadBalancerType = "TYPE_UNSPECIFIED" | "EXTERNAL" | "INTERNAL" | (string & {});
 export type ListenerSpecList = Array<ListenerSpec>;
 export type AttachedTargetGroupList = Array<AttachedTargetGroup>;
 export interface CreateNetworkLoadBalancerRequest {
@@ -179,7 +179,7 @@ export interface CreateNetworkLoadBalancerRequest {
   /** ID of the region where the network load balancer resides. The length must be less than or equal to 50. */
   regionId?: string | undefined;
   /** Type of the network load balancer. This field is required. */
-  type?: NetworkLoadBalancerType | (string & {}) | undefined;
+  type?: NetworkLoadBalancerType | undefined;
   /** List of listeners and their specs for the network load balancer. The number of elements must be less than or equal to 1000. */
   listenerSpecs?: ListenerSpecList | undefined;
   /** List of attached target groups for the network load balancer. The number of elements must be less than or equal to 1000. */
@@ -326,11 +326,13 @@ export type NetworkLoadBalancerStatus =
   | "STOPPING"
   | "STOPPED"
   | "DELETING"
-  | "INACTIVE";
+  | "INACTIVE"
+  | (string & {});
 /** Type of session affinity. Only 5-tuple affinity is currently available. For more information, see [Load Balancer concepts](/docs/network-load-balancer/concepts/). */
 export type NetworkLoadBalancerSessionAffinity =
   | "SESSION_AFFINITY_UNSPECIFIED"
-  | "CLIENT_IP_PORT_PROTO";
+  | "CLIENT_IP_PORT_PROTO"
+  | (string & {});
 /** A Listener resource. For more information, see [Listener](/docs/network-load-balancer/concepts/listener) */
 export interface Listener {
   /** Name of the listener. The name must be unique for each listener on a single load balancer. 3-63 characters long. */
@@ -402,7 +404,8 @@ export type TargetStateStatus =
   | "HEALTHY"
   | "UNHEALTHY"
   | "DRAINING"
-  | "INACTIVE";
+  | "INACTIVE"
+  | (string & {});
 /** State of the target that was returned after the last health check. */
 export interface TargetState {
   /** ID of the subnet that the target is connected to. */

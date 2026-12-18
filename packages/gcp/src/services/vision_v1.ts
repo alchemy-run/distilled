@@ -42,7 +42,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -55,7 +63,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +84,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -81,7 +105,15 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The project was not onboarded to Product Search before it closed to new projects (HTTP 400 INVALID_ARGUMENT: "Product Search doesn't onboard new projects."). Not retryable; use Vision Warehouse or an onboarded project. */
 export class ProductSearchNotOnboarded
@@ -95,7 +127,15 @@ export class ProductSearchNotOnboarded
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, message: { includes: "Product Search doesn't onboard new projects" } }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Request message for the `AddProductToProductSet` method. */
 export interface AddProductToProductSetRequest {
@@ -103,11 +143,22 @@ export interface AddProductToProductSetRequest {
   product?: string | undefined;
 }
 export interface AddProductProjectsLocationsProductSetsRequest extends AddProductToProductSetRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name for the ProductSet to modify. Format is: `projects/PROJECT_ID/locations/LOC_ID/productSets/PRODUCT_SET_ID` */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
+export type StringList = Array<string>;
+/** A vertex represents a 2D point in the image. NOTE: the vertex coordinates are in the same scale as the original image. */
+export interface Vertex {
+  /** Y coordinate. */
+  y?: number | undefined;
+  /** X coordinate. */
+  x?: number | undefined;
+}
+export type VertexList = Array<Vertex>;
 /** A vertex represents a 2D point in the image. NOTE: the normalized vertex coordinates are relative to the original image and range from 0 to 1. */
 export interface NormalizedVertex {
   /** X coordinate. */
@@ -116,34 +167,30 @@ export interface NormalizedVertex {
   y?: number | undefined;
 }
 export type NormalizedVertexList = Array<NormalizedVertex>;
-/** A vertex represents a 2D point in the image. NOTE: the vertex coordinates are in the same scale as the original image. */
-export type Vertex = NormalizedVertex;
-export type VertexList = Array<NormalizedVertex>;
 /** A bounding polygon for the detected image annotation. */
 export interface BoundingPoly {
-  /** The bounding polygon normalized vertices. */
-  normalizedVertices?: NormalizedVertexList | undefined;
   /** The bounding polygon vertices. */
   vertices?: VertexList | undefined;
+  /** The bounding polygon normalized vertices. */
+  normalizedVertices?: NormalizedVertexList | undefined;
 }
-export type StringList = Array<string>;
 /** Parameters for a product search request. */
 export interface ProductSearchParams {
   /** The bounding polygon around the area of interest in the image. If it is not specified, system discretion will be applied. */
   boundingPoly?: BoundingPoly | undefined;
-  /** The resource name of a ProductSet to be searched for similar images. Format is: `projects/PROJECT_ID/locations/LOC_ID/productSets/PRODUCT_SET_ID`. */
-  productSet?: string | undefined;
-  /** The filtering expression. This can be used to restrict search results based on Product labels. We currently support an AND of OR of key-value expressions, where each expression within an OR must have the same key. An '=' should be used to connect the key and value. For example, "(color = red OR color = blue) AND brand = Google" is acceptable, but "(color = red OR brand = Google)" is not acceptable. "color: red" is not acceptable because it uses a ':' instead of an '='. */
-  filter?: string | undefined;
   /** The list of product categories to search in. Currently, we only consider the first category, and either "homegoods-v2", "apparel-v2", "toys-v2", "packagedgoods-v1", or "general-v1" should be specified. The legacy categories "homegoods", "apparel", and "toys" are still supported but will be deprecated. For new products, please use "homegoods-v2", "apparel-v2", or "toys-v2" for better product search accuracy. It is recommended to migrate existing products to these categories as well. */
   productCategories?: StringList | undefined;
+  /** The filtering expression. This can be used to restrict search results based on Product labels. We currently support an AND of OR of key-value expressions, where each expression within an OR must have the same key. An '=' should be used to connect the key and value. For example, "(color = red OR color = blue) AND brand = Google" is acceptable, but "(color = red OR brand = Google)" is not acceptable. "color: red" is not acceptable because it uses a ':' instead of an '='. */
+  filter?: string | undefined;
+  /** The resource name of a ProductSet to be searched for similar images. Format is: `projects/PROJECT_ID/locations/LOC_ID/productSets/PRODUCT_SET_ID`. */
+  productSet?: string | undefined;
 }
 /** Parameters for text detections. This is used to control TEXT_DETECTION and DOCUMENT_TEXT_DETECTION features. */
 export interface TextDetectionParams {
-  /** By default, Cloud Vision API only includes confidence score for DOCUMENT_TEXT_DETECTION result. Set the flag to true to include confidence score for TEXT_DETECTION as well. */
-  enableTextDetectionConfidenceScore?: boolean | undefined;
   /** A list of advanced OCR options to further fine-tune OCR behavior. Current valid values are: - `legacy_layout`: a heuristics layout detection algorithm, which serves as an alternative to the current ML-based layout detection algorithm. Customers can choose the best suitable layout algorithm based on their situation. */
   advancedOcrOptions?: StringList | undefined;
+  /** By default, Cloud Vision API only includes confidence score for DOCUMENT_TEXT_DETECTION result. Set the flag to true to include confidence score for TEXT_DETECTION as well. */
+  enableTextDetectionConfidenceScore?: boolean | undefined;
 }
 export type DoubleList = Array<number>;
 /** Parameters for crop hints annotation request. */
@@ -153,10 +200,10 @@ export interface CropHintsParams {
 }
 /** An object that represents a latitude/longitude pair. This is expressed as a pair of doubles to represent degrees latitude and degrees longitude. Unless specified otherwise, this object must conform to the WGS84 standard. Values must be within normalized ranges. */
 export interface LatLng {
-  /** The latitude in degrees. It must be in the range [-90.0, +90.0]. */
-  latitude?: number | undefined;
   /** The longitude in degrees. It must be in the range [-180.0, +180.0]. */
   longitude?: number | undefined;
+  /** The latitude in degrees. It must be in the range [-90.0, +90.0]. */
+  latitude?: number | undefined;
 }
 /** Rectangle determined by min and max `LatLng` pairs. */
 export interface LatLongRect {
@@ -172,6 +219,8 @@ export interface WebDetectionParams {
 }
 /** Image context and/or feature-specific parameters. */
 export interface ImageContext {
+  /** List of languages to use for TEXT_DETECTION. In most cases, an empty value yields the best results since it enables automatic language detection. For languages based on the Latin alphabet, setting `language_hints` is not needed. In rare cases, when the language of the text in the image is known, setting a hint will help get better results (although it will be a significant hindrance if the hint is wrong). Text detection returns an error if one or more of the specified languages is not one of the [supported languages](https://cloud.google.com/vision/docs/languages). */
+  languageHints?: StringList | undefined;
   /** Parameters for product search. */
   productSearchParams?: ProductSearchParams | undefined;
   /** Parameters for text detection and document text detection. */
@@ -182,8 +231,6 @@ export interface ImageContext {
   latLongRect?: LatLongRect | undefined;
   /** Parameters for web detection. */
   webDetectionParams?: WebDetectionParams | undefined;
-  /** List of languages to use for TEXT_DETECTION. In most cases, an empty value yields the best results since it enables automatic language detection. For languages based on the Latin alphabet, setting `language_hints` is not needed. In rare cases, when the language of the text in the image is known, setting a hint will help get better results (although it will be a significant hindrance if the hint is wrong). Text detection returns an error if one or more of the specified languages is not one of the [supported languages](https://cloud.google.com/vision/docs/languages). */
-  languageHints?: StringList | undefined;
 }
 export type FeatureTypeEnum =
   | "TYPE_UNSPECIFIED"
@@ -201,10 +248,10 @@ export type FeatureTypeEnum =
   | "OBJECT_LOCALIZATION";
 /** The type of Google Cloud Vision API detection to perform, and the maximum number of results to return for that type. Multiple `Feature` objects can be specified in the `features` list. */
 export interface Feature {
-  /** The feature type. */
-  type?: FeatureTypeEnum | (string & {}) | undefined;
   /** Model to use for the feature. Supported values: "builtin/stable" (the default if unset) and "builtin/latest". `DOCUMENT_TEXT_DETECTION` and `TEXT_DETECTION` also support "builtin/rc" for the latest release candidate. */
   model?: string | undefined;
+  /** The feature type. */
+  type?: FeatureTypeEnum | (string & {}) | undefined;
   /** Maximum number of results of this type. Does not apply to `TEXT_DETECTION`, `DOCUMENT_TEXT_DETECTION`, or `CROP_HINTS`. */
   maxResults?: number | undefined;
 }
@@ -216,12 +263,12 @@ export interface GcsSource {
 }
 /** The desired input location and metadata. */
 export interface InputConfig {
-  /** File content, represented as a stream of bytes. Note: As with all `bytes` fields, protobuffers use a pure binary representation, whereas JSON representations use base64. Currently, this field only works for BatchAnnotateFiles requests. It does not work for AsyncBatchAnnotateFiles requests. */
-  content?: string | undefined;
-  /** The type of the file. Currently only "application/pdf", "image/tiff" and "image/gif" are supported. Wildcards are not supported. */
-  mimeType?: string | undefined;
   /** The Google Cloud Storage location to read the input from. */
   gcsSource?: GcsSource | undefined;
+  /** The type of the file. Currently only "application/pdf", "image/tiff" and "image/gif" are supported. Wildcards are not supported. */
+  mimeType?: string | undefined;
+  /** File content, represented as a stream of bytes. Note: As with all `bytes` fields, protobuffers use a pure binary representation, whereas JSON representations use base64. Currently, this field only works for BatchAnnotateFiles requests. It does not work for AsyncBatchAnnotateFiles requests. */
+  content?: string | undefined;
 }
 export type IntegerList = Array<number>;
 /** A request to annotate one single file, e.g. a PDF, TIFF or GIF file. */
@@ -246,302 +293,49 @@ export interface BatchAnnotateFilesRequest {
   /** Optional. Target project and location to make a call. Format: `projects/{project-id}/locations/{location-id}`. If no parent is specified, a region will be chosen automatically. Supported location-ids: `us`: USA country only, `asia`: East asia areas, like Japan, Taiwan, `eu`: The European Union. Example: `projects/project-A/locations/eu`. */
   parent?: string | undefined;
 }
-export interface AnnotateFilesRequest extends BatchAnnotateFilesRequest {}
+export interface AnnotateFilesRequest extends BatchAnnotateFilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
 }
-/** Metadata for online images. */
-export interface WebImage {
-  /** The result image URL. */
-  url?: string | undefined;
-  /** (Deprecated) Overall relevancy score for the image. */
-  score?: number | undefined;
-}
-export type WebImageList = Array<WebImage>;
-/** Metadata for web pages. */
-export interface WebPage {
-  /** Fully matching images on the page. Can include resized copies of the query image. */
-  fullMatchingImages?: WebImageList | undefined;
-  /** (Deprecated) Overall relevancy score for the web page. */
-  score?: number | undefined;
-  /** Title for the web page, may contain HTML markups. */
-  pageTitle?: string | undefined;
-  /** Partial matching images on the page. Those images are similar enough to share some key-point features. For example an original image will likely have partial matching for its crops. */
-  partialMatchingImages?: WebImageList | undefined;
-  /** The result web page URL. */
-  url?: string | undefined;
-}
-export type WebPageList = Array<WebPage>;
-/** Entity deduced from similar images on the Internet. */
-export interface WebEntity {
-  /** Canonical description of the entity, in English. */
-  description?: string | undefined;
-  /** Opaque entity ID. */
-  entityId?: string | undefined;
-  /** Overall relevancy score for the entity. Not normalized and not comparable across different image queries. */
-  score?: number | undefined;
-}
-export type WebEntityList = Array<WebEntity>;
-/** Label to provide extra metadata for the web detection. */
-export interface WebLabel {
-  /** Label for extra metadata. */
-  label?: string | undefined;
-  /** The BCP-47 language code for `label`, such as "en-US" or "sr-Latn". For more information, see http://www.unicode.org/reports/tr35/#Unicode_locale_identifier. */
-  languageCode?: string | undefined;
-}
-export type WebLabelList = Array<WebLabel>;
-/** Relevant information for the image from the Internet. */
-export interface WebDetection {
-  /** Web pages containing the matching images from the Internet. */
-  pagesWithMatchingImages?: WebPageList | undefined;
-  /** Deduced entities from similar images on the Internet. */
-  webEntities?: WebEntityList | undefined;
-  /** The service's best guess as to the topic of the request image. Inferred from similar images on the open web. */
-  bestGuessLabels?: WebLabelList | undefined;
-  /** Partial matching images from the Internet. Those images are similar enough to share some key-point features. For example an original image will likely have partial matching for its crops. */
-  partialMatchingImages?: WebImageList | undefined;
-  /** The visually similar image results. */
-  visuallySimilarImages?: WebImageList | undefined;
-  /** Fully matching images from the Internet. Can include resized copies of the query image. */
-  fullMatchingImages?: WebImageList | undefined;
-}
-export type SafeSearchAnnotationAdultEnum =
-  | "UNKNOWN"
-  | "VERY_UNLIKELY"
-  | "UNLIKELY"
-  | "POSSIBLE"
-  | "LIKELY"
-  | "VERY_LIKELY";
-export type SafeSearchAnnotationMedicalEnum =
-  | "UNKNOWN"
-  | "VERY_UNLIKELY"
-  | "UNLIKELY"
-  | "POSSIBLE"
-  | "LIKELY"
-  | "VERY_LIKELY";
-export type SafeSearchAnnotationSpoofEnum =
-  | "UNKNOWN"
-  | "VERY_UNLIKELY"
-  | "UNLIKELY"
-  | "POSSIBLE"
-  | "LIKELY"
-  | "VERY_LIKELY";
-export type SafeSearchAnnotationViolenceEnum =
-  | "UNKNOWN"
-  | "VERY_UNLIKELY"
-  | "UNLIKELY"
-  | "POSSIBLE"
-  | "LIKELY"
-  | "VERY_LIKELY";
-export type SafeSearchAnnotationRacyEnum =
-  | "UNKNOWN"
-  | "VERY_UNLIKELY"
-  | "UNLIKELY"
-  | "POSSIBLE"
-  | "LIKELY"
-  | "VERY_LIKELY";
-/** Set of features pertaining to the image, computed by computer vision methods over safe-search verticals (for example, adult, spoof, medical, violence). */
-export interface SafeSearchAnnotation {
-  /** Represents the adult content likelihood for the image. Adult content may contain elements such as nudity, pornographic images or cartoons, or sexual activities. */
-  adult?: SafeSearchAnnotationAdultEnum | undefined;
-  /** Likelihood that this is a medical image. */
-  medical?: SafeSearchAnnotationMedicalEnum | undefined;
-  /** Spoof likelihood. The likelihood that an modification was made to the image's canonical version to make it appear funny or offensive. */
-  spoof?: SafeSearchAnnotationSpoofEnum | undefined;
-  /** Likelihood that this image contains violent content. Violent content may include death, serious harm, or injury to individuals or groups of individuals. */
-  violence?: SafeSearchAnnotationViolenceEnum | undefined;
-  /** Likelihood that the request image contains racy content. Racy content may include (but is not limited to) skimpy or sheer clothing, strategically covered nudity, lewd or provocative poses, or close-ups of sensitive body areas. */
-  racy?: SafeSearchAnnotationRacyEnum | undefined;
-}
-/** A `Property` consists of a user-supplied name/value pair. */
-export interface Property {
-  /** Value of the property. */
-  value?: string | undefined;
-  /** Value of numeric properties. */
-  uint64Value?: string | undefined;
-  /** Name of the property. */
-  name?: string | undefined;
-}
-export type PropertyList = Array<Property>;
-/** Detected entity location information. */
-export interface LocationInfo {
-  /** lat/long location coordinates. */
-  latLng?: LatLng | undefined;
-}
-export type LocationInfoList = Array<LocationInfo>;
-/** Set of detected entity features. */
-export interface EntityAnnotation {
-  /** The relevancy of the ICA (Image Content Annotation) label to the image. For example, the relevancy of "tower" is likely higher to an image containing the detected "Eiffel Tower" than to an image containing a detected distant towering building, even though the confidence that there is a tower in each image may be the same. Range [0, 1]. */
-  topicality?: number | undefined;
-  /** Image region to which this entity belongs. Not produced for `LABEL_DETECTION` features. */
-  boundingPoly?: BoundingPoly | undefined;
-  /** **Deprecated. Use `score` instead.** The accuracy of the entity detection in an image. For example, for an image in which the "Eiffel Tower" entity is detected, this field represents the confidence that there is a tower in the query image. Range [0, 1]. */
-  confidence?: number | undefined;
-  /** Opaque entity ID. Some IDs may be available in [Google Knowledge Graph Search API](https://developers.google.com/knowledge-graph/). */
-  mid?: string | undefined;
-  /** Entity textual description, expressed in its `locale` language. */
-  description?: string | undefined;
-  /** Overall score of the result. Range [0, 1]. */
-  score?: number | undefined;
-  /** Some entities may have optional user-supplied `Property` (name/value) fields, such a score or string that qualifies the entity. */
-  properties?: PropertyList | undefined;
-  /** The language code for the locale in which the entity textual `description` is expressed. */
-  locale?: string | undefined;
-  /** The location information for the detected entity. Multiple `LocationInfo` elements can be present because one location may indicate the location of the scene in the image, and another location may indicate the location of the place where the image was taken. Location information is usually present for landmarks. */
-  locations?: LocationInfoList | undefined;
-}
-export type EntityAnnotationList = Array<EntityAnnotation>;
-export type DetectedBreakTypeEnum =
-  | "UNKNOWN"
-  | "SPACE"
-  | "SURE_SPACE"
-  | "EOL_SURE_SPACE"
-  | "HYPHEN"
-  | "LINE_BREAK";
-/** Detected start or end of a structural component. */
-export interface DetectedBreak {
-  /** Detected break type. */
-  type?: DetectedBreakTypeEnum | undefined;
-  /** True if break prepends the element. */
-  isPrefix?: boolean | undefined;
-}
-/** Detected language for a structural component. */
-export interface DetectedLanguage {
-  /** Confidence of detected language. Range [0, 1]. */
-  confidence?: number | undefined;
-  /** The BCP-47 language code, such as "en-US" or "sr-Latn". For more information, see http://www.unicode.org/reports/tr35/#Unicode_locale_identifier. */
-  languageCode?: string | undefined;
-}
-export type DetectedLanguageList = Array<DetectedLanguage>;
-/** Additional information detected on the structural component. */
-export interface TextProperty {
-  /** Detected start or end of a text segment. */
-  detectedBreak?: DetectedBreak | undefined;
-  /** A list of detected languages together with confidence. */
-  detectedLanguages?: DetectedLanguageList | undefined;
-}
-/** A single symbol representation. */
-export interface Vision_Symbol {
-  /** Confidence of the OCR results for the symbol. Range [0, 1]. */
-  confidence?: number | undefined;
-  /** Additional information detected for the symbol. */
-  property?: TextProperty | undefined;
-  /** The bounding box for the symbol. The vertices are in the order of top-left, top-right, bottom-right, bottom-left. When a rotation of the bounding box is detected the rotation is represented as around the top-left corner as defined when the text is read in the 'natural' orientation. For example: * when the text is horizontal it might look like: 0----1 | | 3----2 * when it's rotated 180 degrees around the top-left corner it becomes: 2----3 | | 1----0 and the vertex order will still be (0, 1, 2, 3). */
-  boundingBox?: BoundingPoly | undefined;
-  /** The actual UTF-8 representation of the symbol. */
-  text?: string | undefined;
-}
-export type Vision_SymbolList = Array<Vision_Symbol>;
-/** A word representation. */
-export interface Word {
-  /** Additional information detected for the word. */
-  property?: TextProperty | undefined;
-  /** List of symbols in the word. The order of the symbols follows the natural reading order. */
-  symbols?: Vision_SymbolList | undefined;
-  /** The bounding box for the word. The vertices are in the order of top-left, top-right, bottom-right, bottom-left. When a rotation of the bounding box is detected the rotation is represented as around the top-left corner as defined when the text is read in the 'natural' orientation. For example: * when the text is horizontal it might look like: 0----1 | | 3----2 * when it's rotated 180 degrees around the top-left corner it becomes: 2----3 | | 1----0 and the vertex order will still be (0, 1, 2, 3). */
-  boundingBox?: BoundingPoly | undefined;
-  /** Confidence of the OCR results for the word. Range [0, 1]. */
-  confidence?: number | undefined;
-}
-export type WordList = Array<Word>;
-/** Structural unit of text representing a number of words in certain order. */
-export interface Paragraph {
-  /** Additional information detected for the paragraph. */
-  property?: TextProperty | undefined;
-  /** Confidence of the OCR results for the paragraph. Range [0, 1]. */
-  confidence?: number | undefined;
-  /** List of all words in this paragraph. */
-  words?: WordList | undefined;
-  /** The bounding box for the paragraph. The vertices are in the order of top-left, top-right, bottom-right, bottom-left. When a rotation of the bounding box is detected the rotation is represented as around the top-left corner as defined when the text is read in the 'natural' orientation. For example: * when the text is horizontal it might look like: 0----1 | | 3----2 * when it's rotated 180 degrees around the top-left corner it becomes: 2----3 | | 1----0 and the vertex order will still be (0, 1, 2, 3). */
-  boundingBox?: BoundingPoly | undefined;
-}
-export type ParagraphList = Array<Paragraph>;
-export type BlockBlockTypeEnum = "UNKNOWN" | "TEXT" | "TABLE" | "PICTURE" | "RULER" | "BARCODE";
-/** Logical element on the page. */
-export interface Block {
-  /** The bounding box for the block. The vertices are in the order of top-left, top-right, bottom-right, bottom-left. When a rotation of the bounding box is detected the rotation is represented as around the top-left corner as defined when the text is read in the 'natural' orientation. For example: * when the text is horizontal it might look like: 0----1 | | 3----2 * when it's rotated 180 degrees around the top-left corner it becomes: 2----3 | | 1----0 and the vertex order will still be (0, 1, 2, 3). */
-  boundingBox?: BoundingPoly | undefined;
-  /** Confidence of the OCR results on the block. Range [0, 1]. */
-  confidence?: number | undefined;
-  /** Additional information detected for the block. */
-  property?: TextProperty | undefined;
-  /** List of paragraphs in this block (if this blocks is of type text). */
-  paragraphs?: ParagraphList | undefined;
-  /** Detected block type (text, image etc) for this block. */
-  blockType?: BlockBlockTypeEnum | undefined;
-}
-export type BlockList = Array<Block>;
-/** Detected page from OCR. */
-export interface Page {
-  /** Page height. For PDFs the unit is points. For images (including TIFFs) the unit is pixels. */
-  height?: number | undefined;
-  /** List of blocks of text, images etc on this page. */
-  blocks?: BlockList | undefined;
-  /** Additional information detected on the page. */
-  property?: TextProperty | undefined;
-  /** Confidence of the OCR results on the page. Range [0, 1]. */
-  confidence?: number | undefined;
-  /** Page width. For PDFs the unit is points. For images (including TIFFs) the unit is pixels. */
-  width?: number | undefined;
-}
-export type PageList = Array<Page>;
-/** TextAnnotation contains a structured representation of OCR extracted text. The hierarchy of an OCR extracted text structure is like this: TextAnnotation -> Page -> Block -> Paragraph -> Word -> Symbol Each structural component, starting from Page, may further have their own properties. Properties describe detected languages, breaks etc.. Please refer to the TextAnnotation.TextProperty message definition below for more detail. */
-export interface TextAnnotation {
-  /** UTF-8 text detected on the pages. */
-  text?: string | undefined;
-  /** List of pages detected by OCR. */
-  pages?: PageList | undefined;
-}
-/** Set of detected objects with bounding boxes. */
-export interface LocalizedObjectAnnotation {
-  /** Object ID that should align with EntityAnnotation mid. */
-  mid?: string | undefined;
-  /** Object name, expressed in its `language_code` language. */
-  name?: string | undefined;
-  /** The BCP-47 language code, such as "en-US" or "sr-Latn". For more information, see http://www.unicode.org/reports/tr35/#Unicode_locale_identifier. */
-  languageCode?: string | undefined;
-  /** Score of the result. Range [0, 1]. */
-  score?: number | undefined;
-  /** Image region to which this object belongs. This must be populated. */
-  boundingPoly?: BoundingPoly | undefined;
-}
-export type LocalizedObjectAnnotationList = Array<LocalizedObjectAnnotation>;
 /** Prediction for what the object in the bounding box is. */
 export interface ObjectAnnotation {
-  /** Score of the result. Range [0, 1]. */
-  score?: number | undefined;
-  /** The BCP-47 language code, such as "en-US" or "sr-Latn". For more information, see http://www.unicode.org/reports/tr35/#Unicode_locale_identifier. */
-  languageCode?: string | undefined;
   /** Object name, expressed in its `language_code` language. */
   name?: string | undefined;
   /** Object ID that should align with EntityAnnotation mid. */
   mid?: string | undefined;
+  /** The BCP-47 language code, such as "en-US" or "sr-Latn". For more information, see http://www.unicode.org/reports/tr35/#Unicode_locale_identifier. */
+  languageCode?: string | undefined;
+  /** Score of the result. Range [0, 1]. */
+  score?: number | undefined;
 }
 export type ObjectAnnotationList = Array<ObjectAnnotation>;
 /** A product label represented as a key-value pair. */
 export interface KeyValue {
-  /** The key of the label attached to the product. Cannot be empty and cannot exceed 128 bytes. */
-  key?: string | undefined;
   /** The value of the label attached to the product. Cannot be empty and cannot exceed 128 bytes. */
   value?: string | undefined;
+  /** The key of the label attached to the product. Cannot be empty and cannot exceed 128 bytes. */
+  key?: string | undefined;
 }
 export type KeyValueList = Array<KeyValue>;
 /** A Product contains ReferenceImages. */
 export interface Product {
-  /** The user-provided name for this Product. Must not be empty. Must be at most 4096 characters long. */
-  displayName?: string | undefined;
-  /** User-provided metadata to be stored with this product. Must be at most 4096 characters long. */
-  description?: string | undefined;
   /** Immutable. The category for the product identified by the reference image. This should be one of "homegoods-v2", "apparel-v2", "toys-v2", "packagedgoods-v1" or "general-v1". The legacy categories "homegoods", "apparel", and "toys" are still supported, but these should not be used for new products. */
   productCategory?: string | undefined;
+  /** User-provided metadata to be stored with this product. Must be at most 4096 characters long. */
+  description?: string | undefined;
+  /** The user-provided name for this Product. Must not be empty. Must be at most 4096 characters long. */
+  displayName?: string | undefined;
   /** Key-value pairs that can be attached to a product. At query time, constraints can be specified based on the product_labels. Note that integer values can be provided as strings, e.g. "1199". Only strings with integer values can match a range-based restriction which is to be supported soon. Multiple values can be assigned to the same key. One product may have up to 500 product_labels. Notice that the total number of distinct product_labels over all products in one ProductSet cannot exceed 1M, otherwise the product search pipeline will refuse to work for that ProductSet. */
   productLabels?: KeyValueList | undefined;
   /** The resource name of the product. Format is: `projects/PROJECT_ID/locations/LOC_ID/products/PRODUCT_ID`. This field is ignored when creating a product. */
@@ -549,10 +343,10 @@ export interface Product {
 }
 /** Information about a product. */
 export interface Result {
-  /** The Product. */
-  product?: Product | undefined;
   /** A confidence level on the match, ranging from 0 (no confidence) to 1 (full confidence). */
   score?: number | undefined;
+  /** The Product. */
+  product?: Product | undefined;
   /** The resource name of the image from the product that is the closest match to the query. */
   image?: string | undefined;
 }
@@ -571,37 +365,137 @@ export type GroupedResultList = Array<GroupedResult>;
 export interface ProductSearchResults {
   /** List of results grouped by products detected in the query image. Each entry corresponds to one bounding polygon in the query image, and contains the matching products specific to that region. There may be duplicate product matches in the union of all the per-product results. */
   productGroupedResults?: GroupedResultList | undefined;
-  /** Timestamp of the index which provided these results. Products added to the product set and products removed from the product set after this time are not reflected in the current results. */
-  indexTime?: string | undefined;
   /** List of results, one for each product match. */
   results?: ResultList | undefined;
+  /** Timestamp of the index which provided these results. Products added to the product set and products removed from the product set after this time are not reflected in the current results. */
+  indexTime?: string | undefined;
 }
-/** If an image was produced from a file (e.g. a PDF), this message gives information about the source of that image. */
-export interface ImageAnnotationContext {
-  /** If the file was a PDF or TIFF, this field gives the page number within the file used to produce the image. */
-  pageNumber?: number | undefined;
-  /** The URI of the file used to produce the image. */
-  uri?: string | undefined;
+/** Detected entity location information. */
+export interface LocationInfo {
+  /** lat/long location coordinates. */
+  latLng?: LatLng | undefined;
 }
+export type LocationInfoList = Array<LocationInfo>;
+/** A `Property` consists of a user-supplied name/value pair. */
+export interface Property {
+  /** Value of the property. */
+  value?: string | undefined;
+  /** Name of the property. */
+  name?: string | undefined;
+  /** Value of numeric properties. */
+  uint64Value?: string | undefined;
+}
+export type PropertyList = Array<Property>;
+/** Set of detected entity features. */
+export interface EntityAnnotation {
+  /** Image region to which this entity belongs. Not produced for `LABEL_DETECTION` features. */
+  boundingPoly?: BoundingPoly | undefined;
+  /** The location information for the detected entity. Multiple `LocationInfo` elements can be present because one location may indicate the location of the scene in the image, and another location may indicate the location of the place where the image was taken. Location information is usually present for landmarks. */
+  locations?: LocationInfoList | undefined;
+  /** Opaque entity ID. Some IDs may be available in [Google Knowledge Graph Search API](https://developers.google.com/knowledge-graph/). */
+  mid?: string | undefined;
+  /** Overall score of the result. Range [0, 1]. */
+  score?: number | undefined;
+  /** Some entities may have optional user-supplied `Property` (name/value) fields, such a score or string that qualifies the entity. */
+  properties?: PropertyList | undefined;
+  /** The language code for the locale in which the entity textual `description` is expressed. */
+  locale?: string | undefined;
+  /** **Deprecated. Use `score` instead.** The accuracy of the entity detection in an image. For example, for an image in which the "Eiffel Tower" entity is detected, this field represents the confidence that there is a tower in the query image. Range [0, 1]. */
+  confidence?: number | undefined;
+  /** The relevancy of the ICA (Image Content Annotation) label to the image. For example, the relevancy of "tower" is likely higher to an image containing the detected "Eiffel Tower" than to an image containing a detected distant towering building, even though the confidence that there is a tower in each image may be the same. Range [0, 1]. */
+  topicality?: number | undefined;
+  /** Entity textual description, expressed in its `locale` language. */
+  description?: string | undefined;
+}
+export type EntityAnnotationList = Array<EntityAnnotation>;
+/** Metadata for online images. */
+export interface WebImage {
+  /** The result image URL. */
+  url?: string | undefined;
+  /** (Deprecated) Overall relevancy score for the image. */
+  score?: number | undefined;
+}
+export type WebImageList = Array<WebImage>;
+/** Label to provide extra metadata for the web detection. */
+export interface WebLabel {
+  /** The BCP-47 language code for `label`, such as "en-US" or "sr-Latn". For more information, see http://www.unicode.org/reports/tr35/#Unicode_locale_identifier. */
+  languageCode?: string | undefined;
+  /** Label for extra metadata. */
+  label?: string | undefined;
+}
+export type WebLabelList = Array<WebLabel>;
+/** Entity deduced from similar images on the Internet. */
+export interface WebEntity {
+  /** Overall relevancy score for the entity. Not normalized and not comparable across different image queries. */
+  score?: number | undefined;
+  /** Opaque entity ID. */
+  entityId?: string | undefined;
+  /** Canonical description of the entity, in English. */
+  description?: string | undefined;
+}
+export type WebEntityList = Array<WebEntity>;
+/** Metadata for web pages. */
+export interface WebPage {
+  /** (Deprecated) Overall relevancy score for the web page. */
+  score?: number | undefined;
+  /** Fully matching images on the page. Can include resized copies of the query image. */
+  fullMatchingImages?: WebImageList | undefined;
+  /** Partial matching images on the page. Those images are similar enough to share some key-point features. For example an original image will likely have partial matching for its crops. */
+  partialMatchingImages?: WebImageList | undefined;
+  /** Title for the web page, may contain HTML markups. */
+  pageTitle?: string | undefined;
+  /** The result web page URL. */
+  url?: string | undefined;
+}
+export type WebPageList = Array<WebPage>;
+/** Relevant information for the image from the Internet. */
+export interface WebDetection {
+  /** Fully matching images from the Internet. Can include resized copies of the query image. */
+  fullMatchingImages?: WebImageList | undefined;
+  /** Partial matching images from the Internet. Those images are similar enough to share some key-point features. For example an original image will likely have partial matching for its crops. */
+  partialMatchingImages?: WebImageList | undefined;
+  /** The service's best guess as to the topic of the request image. Inferred from similar images on the open web. */
+  bestGuessLabels?: WebLabelList | undefined;
+  /** Deduced entities from similar images on the Internet. */
+  webEntities?: WebEntityList | undefined;
+  /** The visually similar image results. */
+  visuallySimilarImages?: WebImageList | undefined;
+  /** Web pages containing the matching images from the Internet. */
+  pagesWithMatchingImages?: WebPageList | undefined;
+}
+/** Set of detected objects with bounding boxes. */
+export interface LocalizedObjectAnnotation {
+  /** Object ID that should align with EntityAnnotation mid. */
+  mid?: string | undefined;
+  /** The BCP-47 language code, such as "en-US" or "sr-Latn". For more information, see http://www.unicode.org/reports/tr35/#Unicode_locale_identifier. */
+  languageCode?: string | undefined;
+  /** Image region to which this object belongs. This must be populated. */
+  boundingPoly?: BoundingPoly | undefined;
+  /** Score of the result. Range [0, 1]. */
+  score?: number | undefined;
+  /** Object name, expressed in its `language_code` language. */
+  name?: string | undefined;
+}
+export type LocalizedObjectAnnotationList = Array<LocalizedObjectAnnotation>;
 /** Represents a color in the RGBA color space. This representation is designed for simplicity of conversion to and from color representations in various languages over compactness. For example, the fields of this representation can be trivially provided to the constructor of `java.awt.Color` in Java; it can also be trivially provided to UIColor's `+colorWithRed:green:blue:alpha` method in iOS; and, with just a little work, it can be easily formatted into a CSS `rgba()` string in JavaScript. This reference page doesn't have information about the absolute color space that should be used to interpret the RGB value--for example, sRGB, Adobe RGB, DCI-P3, and BT.2020. By default, applications should assume the sRGB color space. When color equality needs to be decided, implementations, unless documented otherwise, treat two colors as equal if all their red, green, blue, and alpha values each differ by at most `1e-5`. Example (Java): import com.google.type.Color; // ... public static java.awt.Color fromProto(Color protocolor) { float alpha = protocolor.hasAlpha() ? protocolor.getAlpha().getValue() : 1.0; return new java.awt.Color( protocolor.getRed(), protocolor.getGreen(), protocolor.getBlue(), alpha); } public static Color toProto(java.awt.Color color) { float red = (float) color.getRed(); float green = (float) color.getGreen(); float blue = (float) color.getBlue(); float denominator = 255.0; Color.Builder resultBuilder = Color .newBuilder() .setRed(red / denominator) .setGreen(green / denominator) .setBlue(blue / denominator); int alpha = color.getAlpha(); if (alpha != 255) { result.setAlpha( FloatValue .newBuilder() .setValue(((float) alpha) / denominator) .build()); } return resultBuilder.build(); } // ... Example (iOS / Obj-C): // ... static UIColor* fromProto(Color* protocolor) { float red = [protocolor red]; float green = [protocolor green]; float blue = [protocolor blue]; FloatValue* alpha_wrapper = [protocolor alpha]; float alpha = 1.0; if (alpha_wrapper != nil) { alpha = [alpha_wrapper value]; } return [UIColor colorWithRed:red green:green blue:blue alpha:alpha]; } static Color* toProto(UIColor* color) { CGFloat red, green, blue, alpha; if (![color getRed:&red green:&green blue:&blue alpha:&alpha]) { return nil; } Color* result = [[Color alloc] init]; [result setRed:red]; [result setGreen:green]; [result setBlue:blue]; if (alpha <= 0.9999) { [result setAlpha:floatWrapperWithValue(alpha)]; } [result autorelease]; return result; } // ... Example (JavaScript): // ... var protoToCssColor = function(rgb_color) { var redFrac = rgb_color.red || 0.0; var greenFrac = rgb_color.green || 0.0; var blueFrac = rgb_color.blue || 0.0; var red = Math.floor(redFrac * 255); var green = Math.floor(greenFrac * 255); var blue = Math.floor(blueFrac * 255); if (!('alpha' in rgb_color)) { return rgbToCssColor(red, green, blue); } var alphaFrac = rgb_color.alpha.value || 0.0; var rgbParams = [red, green, blue].join(','); return ['rgba(', rgbParams, ',', alphaFrac, ')'].join(''); }; var rgbToCssColor = function(red, green, blue) { var rgbNumber = new Number((red << 16) | (green << 8) | blue); var hexString = rgbNumber.toString(16); var missingZeros = 6 - hexString.length; var resultBuilder = ['#']; for (var i = 0; i < missingZeros; i++) { resultBuilder.push('0'); } resultBuilder.push(hexString); return resultBuilder.join(''); }; // ... */
 export interface Color {
-  /** The amount of blue in the color as a value in the interval [0, 1]. */
-  blue?: number | undefined;
-  /** The amount of green in the color as a value in the interval [0, 1]. */
-  green?: number | undefined;
   /** The amount of red in the color as a value in the interval [0, 1]. */
   red?: number | undefined;
+  /** The amount of green in the color as a value in the interval [0, 1]. */
+  green?: number | undefined;
   /** The fraction of this color that should be applied to the pixel. That is, the final pixel color is defined by the equation: `pixel color = alpha * (this color) + (1.0 - alpha) * (background color)` This means that a value of 1.0 corresponds to a solid color, whereas a value of 0.0 corresponds to a completely transparent color. This uses a wrapper message rather than a simple float scalar so that it is possible to distinguish between a default value and the value being unset. If omitted, this color object is rendered as a solid color (as if the alpha value had been explicitly given a value of 1.0). */
   alpha?: number | undefined;
+  /** The amount of blue in the color as a value in the interval [0, 1]. */
+  blue?: number | undefined;
 }
 /** Color information consists of RGB channels, score, and the fraction of the image that the color occupies in the image. */
 export interface ColorInfo {
-  /** The fraction of pixels the color occupies in the image. Value in range [0, 1]. */
-  pixelFraction?: number | undefined;
-  /** Image-specific score for this color. Value in range [0, 1]. */
-  score?: number | undefined;
   /** RGB components of the color. */
   color?: Color | undefined;
+  /** Image-specific score for this color. Value in range [0, 1]. */
+  score?: number | undefined;
+  /** The fraction of pixels the color occupies in the image. Value in range [0, 1]. */
+  pixelFraction?: number | undefined;
 }
 export type ColorInfoList = Array<ColorInfo>;
 /** Set of dominant colors and their corresponding scores. */
@@ -614,7 +508,136 @@ export interface ImageProperties {
   /** If present, dominant colors completed successfully. */
   dominantColors?: DominantColorsAnnotation | undefined;
 }
-export type FaceAnnotationHeadwearLikelihoodEnum =
+export type BlockBlockTypeEnum = "UNKNOWN" | "TEXT" | "TABLE" | "PICTURE" | "RULER" | "BARCODE";
+/** Detected language for a structural component. */
+export interface DetectedLanguage {
+  /** The BCP-47 language code, such as "en-US" or "sr-Latn". For more information, see http://www.unicode.org/reports/tr35/#Unicode_locale_identifier. */
+  languageCode?: string | undefined;
+  /** Confidence of detected language. Range [0, 1]. */
+  confidence?: number | undefined;
+}
+export type DetectedLanguageList = Array<DetectedLanguage>;
+export type DetectedBreakTypeEnum =
+  | "UNKNOWN"
+  | "SPACE"
+  | "SURE_SPACE"
+  | "EOL_SURE_SPACE"
+  | "HYPHEN"
+  | "LINE_BREAK";
+/** Detected start or end of a structural component. */
+export interface DetectedBreak {
+  /** Detected break type. */
+  type?: DetectedBreakTypeEnum | undefined;
+  /** True if break prepends the element. */
+  isPrefix?: boolean | undefined;
+}
+/** Additional information detected on the structural component. */
+export interface TextProperty {
+  /** A list of detected languages together with confidence. */
+  detectedLanguages?: DetectedLanguageList | undefined;
+  /** Detected start or end of a text segment. */
+  detectedBreak?: DetectedBreak | undefined;
+}
+/** A single symbol representation. */
+export interface Vision_Symbol {
+  /** The bounding box for the symbol. The vertices are in the order of top-left, top-right, bottom-right, bottom-left. When a rotation of the bounding box is detected the rotation is represented as around the top-left corner as defined when the text is read in the 'natural' orientation. For example: * when the text is horizontal it might look like: 0----1 | | 3----2 * when it's rotated 180 degrees around the top-left corner it becomes: 2----3 | | 1----0 and the vertex order will still be (0, 1, 2, 3). */
+  boundingBox?: BoundingPoly | undefined;
+  /** Confidence of the OCR results for the symbol. Range [0, 1]. */
+  confidence?: number | undefined;
+  /** Additional information detected for the symbol. */
+  property?: TextProperty | undefined;
+  /** The actual UTF-8 representation of the symbol. */
+  text?: string | undefined;
+}
+export type Vision_SymbolList = Array<Vision_Symbol>;
+/** A word representation. */
+export interface Word {
+  /** The bounding box for the word. The vertices are in the order of top-left, top-right, bottom-right, bottom-left. When a rotation of the bounding box is detected the rotation is represented as around the top-left corner as defined when the text is read in the 'natural' orientation. For example: * when the text is horizontal it might look like: 0----1 | | 3----2 * when it's rotated 180 degrees around the top-left corner it becomes: 2----3 | | 1----0 and the vertex order will still be (0, 1, 2, 3). */
+  boundingBox?: BoundingPoly | undefined;
+  /** Confidence of the OCR results for the word. Range [0, 1]. */
+  confidence?: number | undefined;
+  /** List of symbols in the word. The order of the symbols follows the natural reading order. */
+  symbols?: Vision_SymbolList | undefined;
+  /** Additional information detected for the word. */
+  property?: TextProperty | undefined;
+}
+export type WordList = Array<Word>;
+/** Structural unit of text representing a number of words in certain order. */
+export interface Paragraph {
+  /** List of all words in this paragraph. */
+  words?: WordList | undefined;
+  /** Additional information detected for the paragraph. */
+  property?: TextProperty | undefined;
+  /** Confidence of the OCR results for the paragraph. Range [0, 1]. */
+  confidence?: number | undefined;
+  /** The bounding box for the paragraph. The vertices are in the order of top-left, top-right, bottom-right, bottom-left. When a rotation of the bounding box is detected the rotation is represented as around the top-left corner as defined when the text is read in the 'natural' orientation. For example: * when the text is horizontal it might look like: 0----1 | | 3----2 * when it's rotated 180 degrees around the top-left corner it becomes: 2----3 | | 1----0 and the vertex order will still be (0, 1, 2, 3). */
+  boundingBox?: BoundingPoly | undefined;
+}
+export type ParagraphList = Array<Paragraph>;
+/** Logical element on the page. */
+export interface Block {
+  /** Detected block type (text, image etc) for this block. */
+  blockType?: BlockBlockTypeEnum | undefined;
+  /** Confidence of the OCR results on the block. Range [0, 1]. */
+  confidence?: number | undefined;
+  /** List of paragraphs in this block (if this blocks is of type text). */
+  paragraphs?: ParagraphList | undefined;
+  /** Additional information detected for the block. */
+  property?: TextProperty | undefined;
+  /** The bounding box for the block. The vertices are in the order of top-left, top-right, bottom-right, bottom-left. When a rotation of the bounding box is detected the rotation is represented as around the top-left corner as defined when the text is read in the 'natural' orientation. For example: * when the text is horizontal it might look like: 0----1 | | 3----2 * when it's rotated 180 degrees around the top-left corner it becomes: 2----3 | | 1----0 and the vertex order will still be (0, 1, 2, 3). */
+  boundingBox?: BoundingPoly | undefined;
+}
+export type BlockList = Array<Block>;
+/** Detected page from OCR. */
+export interface Page {
+  /** Confidence of the OCR results on the page. Range [0, 1]. */
+  confidence?: number | undefined;
+  /** Page height. For PDFs the unit is points. For images (including TIFFs) the unit is pixels. */
+  height?: number | undefined;
+  /** List of blocks of text, images etc on this page. */
+  blocks?: BlockList | undefined;
+  /** Page width. For PDFs the unit is points. For images (including TIFFs) the unit is pixels. */
+  width?: number | undefined;
+  /** Additional information detected on the page. */
+  property?: TextProperty | undefined;
+}
+export type PageList = Array<Page>;
+/** TextAnnotation contains a structured representation of OCR extracted text. The hierarchy of an OCR extracted text structure is like this: TextAnnotation -> Page -> Block -> Paragraph -> Word -> Symbol Each structural component, starting from Page, may further have their own properties. Properties describe detected languages, breaks etc.. Please refer to the TextAnnotation.TextProperty message definition below for more detail. */
+export interface TextAnnotation {
+  /** UTF-8 text detected on the pages. */
+  text?: string | undefined;
+  /** List of pages detected by OCR. */
+  pages?: PageList | undefined;
+}
+/** If an image was produced from a file (e.g. a PDF), this message gives information about the source of that image. */
+export interface ImageAnnotationContext {
+  /** If the file was a PDF or TIFF, this field gives the page number within the file used to produce the image. */
+  pageNumber?: number | undefined;
+  /** The URI of the file used to produce the image. */
+  uri?: string | undefined;
+}
+export type FaceAnnotationJoyLikelihoodEnum =
+  | "UNKNOWN"
+  | "VERY_UNLIKELY"
+  | "UNLIKELY"
+  | "POSSIBLE"
+  | "LIKELY"
+  | "VERY_LIKELY";
+export type FaceAnnotationSurpriseLikelihoodEnum =
+  | "UNKNOWN"
+  | "VERY_UNLIKELY"
+  | "UNLIKELY"
+  | "POSSIBLE"
+  | "LIKELY"
+  | "VERY_LIKELY";
+export type FaceAnnotationUnderExposedLikelihoodEnum =
+  | "UNKNOWN"
+  | "VERY_UNLIKELY"
+  | "UNLIKELY"
+  | "POSSIBLE"
+  | "LIKELY"
+  | "VERY_LIKELY";
+export type FaceAnnotationSorrowLikelihoodEnum =
   | "UNKNOWN"
   | "VERY_UNLIKELY"
   | "UNLIKELY"
@@ -623,12 +646,12 @@ export type FaceAnnotationHeadwearLikelihoodEnum =
   | "VERY_LIKELY";
 /** A 3D position in the image, used primarily for Face detection landmarks. A valid Position must have both x and y coordinates. The position coordinates are in the same scale as the original image. */
 export interface Position {
-  /** Y coordinate. */
-  y?: number | undefined;
   /** Z coordinate (or depth). */
   z?: number | undefined;
   /** X coordinate. */
   x?: number | undefined;
+  /** Y coordinate. */
+  y?: number | undefined;
 }
 export type LandmarkTypeEnum =
   | "UNKNOWN_LANDMARK"
@@ -676,14 +699,14 @@ export interface Landmark {
   type?: LandmarkTypeEnum | undefined;
 }
 export type LandmarkList = Array<Landmark>;
-export type FaceAnnotationSurpriseLikelihoodEnum =
+export type FaceAnnotationAngerLikelihoodEnum =
   | "UNKNOWN"
   | "VERY_UNLIKELY"
   | "UNLIKELY"
   | "POSSIBLE"
   | "LIKELY"
   | "VERY_LIKELY";
-export type FaceAnnotationJoyLikelihoodEnum =
+export type FaceAnnotationHeadwearLikelihoodEnum =
   | "UNKNOWN"
   | "VERY_UNLIKELY"
   | "UNLIKELY"
@@ -697,69 +720,96 @@ export type FaceAnnotationBlurredLikelihoodEnum =
   | "POSSIBLE"
   | "LIKELY"
   | "VERY_LIKELY";
-export type FaceAnnotationUnderExposedLikelihoodEnum =
-  | "UNKNOWN"
-  | "VERY_UNLIKELY"
-  | "UNLIKELY"
-  | "POSSIBLE"
-  | "LIKELY"
-  | "VERY_LIKELY";
-export type FaceAnnotationAngerLikelihoodEnum =
-  | "UNKNOWN"
-  | "VERY_UNLIKELY"
-  | "UNLIKELY"
-  | "POSSIBLE"
-  | "LIKELY"
-  | "VERY_LIKELY";
-export type FaceAnnotationSorrowLikelihoodEnum =
-  | "UNKNOWN"
-  | "VERY_UNLIKELY"
-  | "UNLIKELY"
-  | "POSSIBLE"
-  | "LIKELY"
-  | "VERY_LIKELY";
 /** A face annotation object contains the results of face detection. */
 export interface FaceAnnotation {
-  /** Headwear likelihood. */
-  headwearLikelihood?: FaceAnnotationHeadwearLikelihoodEnum | undefined;
+  /** Roll angle, which indicates the amount of clockwise/anti-clockwise rotation of the face relative to the image vertical about the axis perpendicular to the face. Range [-180,180]. */
+  rollAngle?: number | undefined;
+  /** Detection confidence. Range [0, 1]. */
+  detectionConfidence?: number | undefined;
+  /** Deprecated: No longer populated. */
+  joyLikelihood?: FaceAnnotationJoyLikelihoodEnum | undefined;
+  /** Deprecated: No longer populated. */
+  surpriseLikelihood?: FaceAnnotationSurpriseLikelihoodEnum | undefined;
+  /** Under-exposed likelihood. */
+  underExposedLikelihood?: FaceAnnotationUnderExposedLikelihoodEnum | undefined;
+  /** Deprecated: No longer populated. */
+  sorrowLikelihood?: FaceAnnotationSorrowLikelihoodEnum | undefined;
+  /** Face landmarking confidence. Range [0, 1]. */
+  landmarkingConfidence?: number | undefined;
+  /** Pitch angle, which indicates the upwards/downwards angle that the face is pointing relative to the image's horizontal plane. Range [-180,180]. */
+  tiltAngle?: number | undefined;
   /** Detected face landmarks. */
   landmarks?: LandmarkList | undefined;
   /** Deprecated: No longer populated. */
-  surpriseLikelihood?: FaceAnnotationSurpriseLikelihoodEnum | undefined;
-  /** Deprecated: No longer populated. */
-  joyLikelihood?: FaceAnnotationJoyLikelihoodEnum | undefined;
-  /** Blurred likelihood. */
-  blurredLikelihood?: FaceAnnotationBlurredLikelihoodEnum | undefined;
-  /** Pitch angle, which indicates the upwards/downwards angle that the face is pointing relative to the image's horizontal plane. Range [-180,180]. */
-  tiltAngle?: number | undefined;
-  /** The `fd_bounding_poly` bounding polygon is tighter than the `boundingPoly`, and encloses only the skin part of the face. Typically, it is used to eliminate the face from any image analysis that detects the "amount of skin" visible in an image. It is not based on the landmarker results, only on the initial face detection, hence the fd (face detection) prefix. */
-  fdBoundingPoly?: BoundingPoly | undefined;
+  angerLikelihood?: FaceAnnotationAngerLikelihoodEnum | undefined;
   /** The bounding polygon around the face. The coordinates of the bounding box are in the original image's scale. The bounding box is computed to "frame" the face in accordance with human expectations. It is based on the landmarker results. Note that one or more x and/or y coordinates may not be generated in the `BoundingPoly` (the polygon will be unbounded) if only a partial face appears in the image to be annotated. */
   boundingPoly?: BoundingPoly | undefined;
-  /** Under-exposed likelihood. */
-  underExposedLikelihood?: FaceAnnotationUnderExposedLikelihoodEnum | undefined;
-  /** Roll angle, which indicates the amount of clockwise/anti-clockwise rotation of the face relative to the image vertical about the axis perpendicular to the face. Range [-180,180]. */
-  rollAngle?: number | undefined;
-  /** Deprecated: No longer populated. */
-  angerLikelihood?: FaceAnnotationAngerLikelihoodEnum | undefined;
+  /** Headwear likelihood. */
+  headwearLikelihood?: FaceAnnotationHeadwearLikelihoodEnum | undefined;
+  /** The `fd_bounding_poly` bounding polygon is tighter than the `boundingPoly`, and encloses only the skin part of the face. Typically, it is used to eliminate the face from any image analysis that detects the "amount of skin" visible in an image. It is not based on the landmarker results, only on the initial face detection, hence the fd (face detection) prefix. */
+  fdBoundingPoly?: BoundingPoly | undefined;
+  /** Blurred likelihood. */
+  blurredLikelihood?: FaceAnnotationBlurredLikelihoodEnum | undefined;
   /** Yaw angle, which indicates the leftward/rightward angle that the face is pointing relative to the vertical plane perpendicular to the image. Range [-180,180]. */
   panAngle?: number | undefined;
-  /** Detection confidence. Range [0, 1]. */
-  detectionConfidence?: number | undefined;
-  /** Face landmarking confidence. Range [0, 1]. */
-  landmarkingConfidence?: number | undefined;
-  /** Deprecated: No longer populated. */
-  sorrowLikelihood?: FaceAnnotationSorrowLikelihoodEnum | undefined;
 }
 export type FaceAnnotationList = Array<FaceAnnotation>;
+export type SafeSearchAnnotationViolenceEnum =
+  | "UNKNOWN"
+  | "VERY_UNLIKELY"
+  | "UNLIKELY"
+  | "POSSIBLE"
+  | "LIKELY"
+  | "VERY_LIKELY";
+export type SafeSearchAnnotationAdultEnum =
+  | "UNKNOWN"
+  | "VERY_UNLIKELY"
+  | "UNLIKELY"
+  | "POSSIBLE"
+  | "LIKELY"
+  | "VERY_LIKELY";
+export type SafeSearchAnnotationSpoofEnum =
+  | "UNKNOWN"
+  | "VERY_UNLIKELY"
+  | "UNLIKELY"
+  | "POSSIBLE"
+  | "LIKELY"
+  | "VERY_LIKELY";
+export type SafeSearchAnnotationMedicalEnum =
+  | "UNKNOWN"
+  | "VERY_UNLIKELY"
+  | "UNLIKELY"
+  | "POSSIBLE"
+  | "LIKELY"
+  | "VERY_LIKELY";
+export type SafeSearchAnnotationRacyEnum =
+  | "UNKNOWN"
+  | "VERY_UNLIKELY"
+  | "UNLIKELY"
+  | "POSSIBLE"
+  | "LIKELY"
+  | "VERY_LIKELY";
+/** Set of features pertaining to the image, computed by computer vision methods over safe-search verticals (for example, adult, spoof, medical, violence). */
+export interface SafeSearchAnnotation {
+  /** Likelihood that this image contains violent content. Violent content may include death, serious harm, or injury to individuals or groups of individuals. */
+  violence?: SafeSearchAnnotationViolenceEnum | undefined;
+  /** Represents the adult content likelihood for the image. Adult content may contain elements such as nudity, pornographic images or cartoons, or sexual activities. */
+  adult?: SafeSearchAnnotationAdultEnum | undefined;
+  /** Spoof likelihood. The likelihood that an modification was made to the image's canonical version to make it appear funny or offensive. */
+  spoof?: SafeSearchAnnotationSpoofEnum | undefined;
+  /** Likelihood that this is a medical image. */
+  medical?: SafeSearchAnnotationMedicalEnum | undefined;
+  /** Likelihood that the request image contains racy content. Racy content may include (but is not limited to) skimpy or sheer clothing, strategically covered nudity, lewd or provocative poses, or close-ups of sensitive body areas. */
+  racy?: SafeSearchAnnotationRacyEnum | undefined;
+}
 /** Single crop hint that is used to generate a new crop when serving an image. */
 export interface CropHint {
   /** Confidence of this being a salient region. Range [0, 1]. */
   confidence?: number | undefined;
-  /** The bounding polygon for the crop region. The coordinates of the bounding box are in the original image's scale. */
-  boundingPoly?: BoundingPoly | undefined;
   /** Fraction of importance of this salient region with respect to the original image. */
   importanceFraction?: number | undefined;
+  /** The bounding polygon for the crop region. The coordinates of the bounding box are in the original image's scale. */
+  boundingPoly?: BoundingPoly | undefined;
 }
 export type CropHintList = Array<CropHint>;
 /** Set of crop hints that are used to generate new crops when serving images. */
@@ -769,46 +819,46 @@ export interface CropHintsAnnotation {
 }
 /** Response to an image annotation request. */
 export interface AnnotateImageResponse {
+  /** If present, product search has completed successfully. */
+  productSearchResults?: ProductSearchResults | undefined;
+  /** If present, label detection has completed successfully. */
+  labelAnnotations?: EntityAnnotationList | undefined;
   /** If present, web detection has completed successfully. */
   webDetection?: WebDetection | undefined;
-  /** If present, safe-search annotation has completed successfully. */
-  safeSearchAnnotation?: SafeSearchAnnotation | undefined;
-  /** If present, text (OCR) detection has completed successfully. */
-  textAnnotations?: EntityAnnotationList | undefined;
+  /** If present, localized object detection has completed successfully. This will be sorted descending by confidence score. */
+  localizedObjectAnnotations?: LocalizedObjectAnnotationList | undefined;
+  /** If present, image properties were extracted successfully. */
+  imagePropertiesAnnotation?: ImageProperties | undefined;
   /** If present, landmark detection has completed successfully. */
   landmarkAnnotations?: EntityAnnotationList | undefined;
   /** If present, text (OCR) detection or document (OCR) text detection has completed successfully. This annotation provides the structural hierarchy for the OCR detected text. */
   fullTextAnnotation?: TextAnnotation | undefined;
-  /** If present, label detection has completed successfully. */
-  labelAnnotations?: EntityAnnotationList | undefined;
-  /** If set, represents the error message for the operation. Note that filled-in image annotations are guaranteed to be correct, even when `error` is set. */
-  error?: Status | undefined;
-  /** If present, localized object detection has completed successfully. This will be sorted descending by confidence score. */
-  localizedObjectAnnotations?: LocalizedObjectAnnotationList | undefined;
-  /** If present, product search has completed successfully. */
-  productSearchResults?: ProductSearchResults | undefined;
   /** If present, contextual information is needed to understand where this image comes from. */
   context?: ImageAnnotationContext | undefined;
-  /** If present, image properties were extracted successfully. */
-  imagePropertiesAnnotation?: ImageProperties | undefined;
-  /** If present, face detection has completed successfully. */
-  faceAnnotations?: FaceAnnotationList | undefined;
+  /** If present, text (OCR) detection has completed successfully. */
+  textAnnotations?: EntityAnnotationList | undefined;
   /** If present, logo detection has completed successfully. */
   logoAnnotations?: EntityAnnotationList | undefined;
+  /** If present, face detection has completed successfully. */
+  faceAnnotations?: FaceAnnotationList | undefined;
+  /** If set, represents the error message for the operation. Note that filled-in image annotations are guaranteed to be correct, even when `error` is set. */
+  error?: Status | undefined;
+  /** If present, safe-search annotation has completed successfully. */
+  safeSearchAnnotation?: SafeSearchAnnotation | undefined;
   /** If present, crop hints have completed successfully. */
   cropHintsAnnotation?: CropHintsAnnotation | undefined;
 }
 export type AnnotateImageResponseList = Array<AnnotateImageResponse>;
 /** Response to a single file annotation request. A file may contain one or more images, which individually have their own responses. */
 export interface AnnotateFileResponse {
-  /** If set, represents the error message for the failed request. The `responses` field will not be set in this case. */
-  error?: Status | undefined;
-  /** Individual responses to images found within the file. This field will be empty if the `error` field is set. */
-  responses?: AnnotateImageResponseList | undefined;
   /** Information about the file for which this response is generated. */
   inputConfig?: InputConfig | undefined;
+  /** If set, represents the error message for the failed request. The `responses` field will not be set in this case. */
+  error?: Status | undefined;
   /** This field gives the total number of pages in the file. */
   totalPages?: number | undefined;
+  /** Individual responses to images found within the file. This field will be empty if the `error` field is set. */
+  responses?: AnnotateImageResponseList | undefined;
 }
 export type AnnotateFileResponseList = Array<AnnotateFileResponse>;
 /** A list of file annotation responses. */
@@ -818,10 +868,10 @@ export interface BatchAnnotateFilesResponse {
 }
 /** External image source (Google Cloud Storage or web URL image location). */
 export interface ImageSource {
-  /** The URI of the source image. Can be either: 1. A Google Cloud Storage URI of the form `gs://bucket_name/object_name`. Object versioning is not supported. See [Google Cloud Storage Request URIs](https://cloud.google.com/storage/docs/reference-uris) for more info. 2. A publicly-accessible image HTTP/HTTPS URL. When fetching images from HTTP/HTTPS URLs, Google cannot guarantee that the request will be completed. Your request may fail if the specified host denies the request (e.g. due to request throttling or DOS prevention), or if Google throttles requests to the site for abuse prevention. You should not depend on externally-hosted images for production applications. When both `gcs_image_uri` and `image_uri` are specified, `image_uri` takes precedence. */
-  imageUri?: string | undefined;
   /** **Use `image_uri` instead.** The Google Cloud Storage URI of the form `gs://bucket_name/object_name`. Object versioning is not supported. See [Google Cloud Storage Request URIs](https://cloud.google.com/storage/docs/reference-uris) for more info. */
   gcsImageUri?: string | undefined;
+  /** The URI of the source image. Can be either: 1. A Google Cloud Storage URI of the form `gs://bucket_name/object_name`. Object versioning is not supported. See [Google Cloud Storage Request URIs](https://cloud.google.com/storage/docs/reference-uris) for more info. 2. A publicly-accessible image HTTP/HTTPS URL. When fetching images from HTTP/HTTPS URLs, Google cannot guarantee that the request will be completed. Your request may fail if the specified host denies the request (e.g. due to request throttling or DOS prevention), or if Google throttles requests to the site for abuse prevention. You should not depend on externally-hosted images for production applications. When both `gcs_image_uri` and `image_uri` are specified, `image_uri` takes precedence. */
+  imageUri?: string | undefined;
 }
 /** Client image to perform Google Cloud Vision API tasks over. */
 export interface Image {
@@ -832,34 +882,41 @@ export interface Image {
 }
 /** Request for performing Google Cloud Vision API tasks over a user-provided image, with user-requested features, and with context information. */
 export interface AnnotateImageRequest {
-  /** Additional context that may accompany the image. */
-  imageContext?: ImageContext | undefined;
   /** Requested features. */
   features?: FeatureList | undefined;
+  /** Additional context that may accompany the image. */
+  imageContext?: ImageContext | undefined;
   /** The image to be processed. */
   image?: Image | undefined;
 }
 export type AnnotateImageRequestList = Array<AnnotateImageRequest>;
 /** Multiple image annotation requests are batched into a single service call. */
 export interface BatchAnnotateImagesRequest {
-  /** Optional. Target project and location to make a call. Format: `projects/{project-id}/locations/{location-id}`. If no parent is specified, a region will be chosen automatically. Supported location-ids: `us`: USA country only, `asia`: East asia areas, like Japan, Taiwan, `eu`: The European Union. Example: `projects/project-A/locations/eu`. */
-  parent?: string | undefined;
   /** Optional. The labels with user-defined metadata for the request. Label keys and values can be no longer than 63 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. Label values are optional. Label keys must start with a letter. */
   labels?: StringMap | undefined;
   /** Required. Individual image annotation requests for this batch. */
   requests?: AnnotateImageRequestList | undefined;
+  /** Optional. Target project and location to make a call. Format: `projects/{project-id}/locations/{location-id}`. If no parent is specified, a region will be chosen automatically. Supported location-ids: `us`: USA country only, `asia`: East asia areas, like Japan, Taiwan, `eu`: The European Union. Example: `projects/project-A/locations/eu`. */
+  parent?: string | undefined;
 }
-export interface AnnotateImagesRequest extends BatchAnnotateImagesRequest {}
+export interface AnnotateImagesRequest extends BatchAnnotateImagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** Response to a batch image annotation request. */
 export interface BatchAnnotateImagesResponse {
   /** Individual responses to image annotation requests within the batch. */
   responses?: AnnotateImageResponseList | undefined;
 }
 export interface AnnotateProjectsFilesRequest extends Omit<BatchAnnotateFilesRequest, "parent"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Target project and location to make a call. Format: `projects/{project-id}/locations/{location-id}`. If no parent is specified, a region will be chosen automatically. Supported location-ids: `us`: USA country only, `asia`: East asia areas, like Japan, Taiwan, `eu`: The European Union. Example: `projects/project-A/locations/eu`. */
   parent: string;
 }
 export interface AnnotateProjectsImagesRequest extends Omit<BatchAnnotateImagesRequest, "parent"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Target project and location to make a call. Format: `projects/{project-id}/locations/{location-id}`. If no parent is specified, a region will be chosen automatically. Supported location-ids: `us`: USA country only, `asia`: East asia areas, like Japan, Taiwan, `eu`: The European Union. Example: `projects/project-A/locations/eu`. */
   parent: string;
 }
@@ -867,6 +924,8 @@ export interface AnnotateProjectsLocationsFilesRequest extends Omit<
   BatchAnnotateFilesRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Target project and location to make a call. Format: `projects/{project-id}/locations/{location-id}`. If no parent is specified, a region will be chosen automatically. Supported location-ids: `us`: USA country only, `asia`: East asia areas, like Japan, Taiwan, `eu`: The European Union. Example: `projects/project-A/locations/eu`. */
   parent: string;
 }
@@ -874,6 +933,8 @@ export interface AnnotateProjectsLocationsImagesRequest extends Omit<
   BatchAnnotateImagesRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Target project and location to make a call. Format: `projects/{project-id}/locations/{location-id}`. If no parent is specified, a region will be chosen automatically. Supported location-ids: `us`: USA country only, `asia`: East asia areas, like Japan, Taiwan, `eu`: The European Union. Example: `projects/project-A/locations/eu`. */
   parent: string;
 }
@@ -891,55 +952,63 @@ export interface OutputConfig {
 }
 /** An offline file annotation request. */
 export interface AsyncAnnotateFileRequest {
+  /** Required. The desired output location and metadata (e.g. format). */
+  outputConfig?: OutputConfig | undefined;
   /** Required. Information about the input file. */
   inputConfig?: InputConfig | undefined;
   /** Additional context that may accompany the image(s) in the file. */
   imageContext?: ImageContext | undefined;
-  /** Required. The desired output location and metadata (e.g. format). */
-  outputConfig?: OutputConfig | undefined;
   /** Required. Requested features. */
   features?: FeatureList | undefined;
 }
 export type AsyncAnnotateFileRequestList = Array<AsyncAnnotateFileRequest>;
 /** Multiple async file annotation requests are batched into a single service call. */
 export interface AsyncBatchAnnotateFilesRequest {
+  /** Required. Individual async file annotation requests for this batch. */
+  requests?: AsyncAnnotateFileRequestList | undefined;
   /** Optional. Target project and location to make a call. Format: `projects/{project-id}/locations/{location-id}`. If no parent is specified, a region will be chosen automatically. Supported location-ids: `us`: USA country only, `asia`: East asia areas, like Japan, Taiwan, `eu`: The European Union. Example: `projects/project-A/locations/eu`. */
   parent?: string | undefined;
   /** Optional. The labels with user-defined metadata for the request. Label keys and values can be no longer than 63 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. Label values are optional. Label keys must start with a letter. */
   labels?: StringMap | undefined;
-  /** Required. Individual async file annotation requests for this batch. */
-  requests?: AsyncAnnotateFileRequestList | undefined;
 }
-export interface AsyncBatchAnnotateFilesRequest_ extends AsyncBatchAnnotateFilesRequest {}
+export interface AsyncBatchAnnotateFilesRequest_ extends AsyncBatchAnnotateFilesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
 }
 /** Request for async image annotation for a list of images. */
 export interface AsyncBatchAnnotateImagesRequest {
+  /** Required. The desired output location and metadata (e.g. format). */
+  outputConfig?: OutputConfig | undefined;
   /** Optional. Target project and location to make a call. Format: `projects/{project-id}/locations/{location-id}`. If no parent is specified, a region will be chosen automatically. Supported location-ids: `us`: USA country only, `asia`: East asia areas, like Japan, Taiwan, `eu`: The European Union. Example: `projects/project-A/locations/eu`. */
   parent?: string | undefined;
   /** Required. Individual image annotation requests for this batch. */
   requests?: AnnotateImageRequestList | undefined;
   /** Optional. The labels with user-defined metadata for the request. Label keys and values can be no longer than 63 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. Label values are optional. Label keys must start with a letter. */
   labels?: StringMap | undefined;
-  /** Required. The desired output location and metadata (e.g. format). */
-  outputConfig?: OutputConfig | undefined;
 }
-export interface AsyncBatchAnnotateImagesRequest_ extends AsyncBatchAnnotateImagesRequest {}
+export interface AsyncBatchAnnotateImagesRequest_ extends AsyncBatchAnnotateImagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface AsyncBatchAnnotateProjectsFilesRequest extends Omit<
   AsyncBatchAnnotateFilesRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Target project and location to make a call. Format: `projects/{project-id}/locations/{location-id}`. If no parent is specified, a region will be chosen automatically. Supported location-ids: `us`: USA country only, `asia`: East asia areas, like Japan, Taiwan, `eu`: The European Union. Example: `projects/project-A/locations/eu`. */
   parent: string;
 }
@@ -947,6 +1016,8 @@ export interface AsyncBatchAnnotateProjectsImagesRequest extends Omit<
   AsyncBatchAnnotateImagesRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Target project and location to make a call. Format: `projects/{project-id}/locations/{location-id}`. If no parent is specified, a region will be chosen automatically. Supported location-ids: `us`: USA country only, `asia`: East asia areas, like Japan, Taiwan, `eu`: The European Union. Example: `projects/project-A/locations/eu`. */
   parent: string;
 }
@@ -954,6 +1025,8 @@ export interface AsyncBatchAnnotateProjectsLocationsFilesRequest extends Omit<
   AsyncBatchAnnotateFilesRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Target project and location to make a call. Format: `projects/{project-id}/locations/{location-id}`. If no parent is specified, a region will be chosen automatically. Supported location-ids: `us`: USA country only, `asia`: East asia areas, like Japan, Taiwan, `eu`: The European Union. Example: `projects/project-A/locations/eu`. */
   parent: string;
 }
@@ -961,35 +1034,43 @@ export interface AsyncBatchAnnotateProjectsLocationsImagesRequest extends Omit<
   AsyncBatchAnnotateImagesRequest,
   "parent"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Target project and location to make a call. Format: `projects/{project-id}/locations/{location-id}`. If no parent is specified, a region will be chosen automatically. Supported location-ids: `us`: USA country only, `asia`: East asia areas, like Japan, Taiwan, `eu`: The European Union. Example: `projects/project-A/locations/eu`. */
   parent: string;
 }
 /** The request message for Operations.CancelOperation. */
 export interface CancelOperationRequest {}
 export interface CancelOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
   body?: CancelOperationRequest | undefined;
 }
 export interface CreateProjectsLocationsProductsRequest extends Product {
-  /** A user-supplied resource id for this Product. If set, the server will attempt to use this value as the resource id. If it is already in use, an error is returned with code ALREADY_EXISTS. Must be at most 128 characters long. It cannot contain the character `/`. */
-  productId?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project in which the Product should be created. Format is `projects/PROJECT_ID/locations/LOC_ID`. */
   parent: string;
+  /** A user-supplied resource id for this Product. If set, the server will attempt to use this value as the resource id. If it is already in use, an error is returned with code ALREADY_EXISTS. Must be at most 128 characters long. It cannot contain the character `/`. */
+  productId?: string | undefined;
 }
 /** A ProductSet contains Products. A ProductSet can contain a maximum of 1 million reference images. If the limit is exceeded, periodic indexing will fail. */
 export interface ProductSet {
-  /** Output only. The time at which this ProductSet was last indexed. Query results will reflect all updates before this time. If this ProductSet has never been indexed, this timestamp is the default value "1970-01-01T00:00:00Z". This field is ignored when creating a ProductSet. */
-  indexTime?: string | undefined;
-  /** Output only. If there was an error with indexing the product set, the field is populated. This field is ignored when creating a ProductSet. */
-  indexError?: Status | undefined;
   /** The user-provided name for this ProductSet. Must not be empty. Must be at most 4096 characters long. */
   displayName?: string | undefined;
   /** The resource name of the ProductSet. Format is: `projects/PROJECT_ID/locations/LOC_ID/productSets/PRODUCT_SET_ID`. This field is ignored when creating a ProductSet. */
   name?: string | undefined;
+  /** Output only. If there was an error with indexing the product set, the field is populated. This field is ignored when creating a ProductSet. */
+  indexError?: Status | undefined;
+  /** Output only. The time at which this ProductSet was last indexed. Query results will reflect all updates before this time. If this ProductSet has never been indexed, this timestamp is the default value "1970-01-01T00:00:00Z". This field is ignored when creating a ProductSet. */
+  indexTime?: string | undefined;
 }
 export interface CreateProjectsLocationsProductSetsRequest extends ProductSet {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project in which the ProductSet should be created. Format is `projects/PROJECT_ID/locations/LOC_ID`. */
   parent: string;
   /** A user-supplied resource id for this ProductSet. If set, the server will attempt to use this value as the resource id. If it is already in use, an error is returned with code ALREADY_EXISTS. Must be at most 128 characters long. It cannot contain the character `/`. */
@@ -998,60 +1079,84 @@ export interface CreateProjectsLocationsProductSetsRequest extends ProductSet {
 export type BoundingPolyList = Array<BoundingPoly>;
 /** A `ReferenceImage` represents a product image and its associated metadata, such as bounding boxes. */
 export interface ReferenceImage {
-  /** The resource name of the reference image. Format is: `projects/PROJECT_ID/locations/LOC_ID/products/PRODUCT_ID/referenceImages/IMAGE_ID`. This field is ignored when creating a reference image. */
-  name?: string | undefined;
-  /** Optional. Bounding polygons around the areas of interest in the reference image. If this field is empty, the system will try to detect regions of interest. At most 10 bounding polygons will be used. The provided shape is converted into a non-rotated rectangle. Once converted, the small edge of the rectangle must be greater than or equal to 300 pixels. The aspect ratio must be 1:4 or less (i.e. 1:3 is ok; 1:5 is not). */
-  boundingPolys?: BoundingPolyList | undefined;
   /** Required. The Google Cloud Storage URI of the reference image. The URI must start with `gs://`. */
   uri?: string | undefined;
+  /** Optional. Bounding polygons around the areas of interest in the reference image. If this field is empty, the system will try to detect regions of interest. At most 10 bounding polygons will be used. The provided shape is converted into a non-rotated rectangle. Once converted, the small edge of the rectangle must be greater than or equal to 300 pixels. The aspect ratio must be 1:4 or less (i.e. 1:3 is ok; 1:5 is not). */
+  boundingPolys?: BoundingPolyList | undefined;
+  /** The resource name of the reference image. Format is: `projects/PROJECT_ID/locations/LOC_ID/products/PRODUCT_ID/referenceImages/IMAGE_ID`. This field is ignored when creating a reference image. */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsProductsReferenceImagesRequest extends ReferenceImage {
-  /** Required. Resource name of the product in which to create the reference image. Format is `projects/PROJECT_ID/locations/LOC_ID/products/PRODUCT_ID`. */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A user-supplied resource id for the ReferenceImage to be added. If set, the server will attempt to use this value as the resource id. If it is already in use, an error is returned with code ALREADY_EXISTS. Must be at most 128 characters long. It cannot contain the character `/`. */
   referenceImageId?: string | undefined;
+  /** Required. Resource name of the product in which to create the reference image. Format is `projects/PROJECT_ID/locations/LOC_ID/products/PRODUCT_ID`. */
+  parent: string;
 }
 export interface DeleteOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 export interface DeleteProjectsLocationsProductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of product to delete. Format is: `projects/PROJECT_ID/locations/LOC_ID/products/PRODUCT_ID` */
   name: string;
 }
 export interface DeleteProjectsLocationsProductSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the ProductSet to delete. Format is: `projects/PROJECT_ID/locations/LOC_ID/productSets/PRODUCT_SET_ID` */
   name: string;
 }
 export interface DeleteProjectsLocationsProductsReferenceImagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the reference image to delete. Format is: `projects/PROJECT_ID/locations/LOC_ID/products/PRODUCT_ID/referenceImages/IMAGE_ID` */
   name: string;
 }
 export interface GetLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsProductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the Product to get. Format is: `projects/PROJECT_ID/locations/LOC_ID/products/PRODUCT_ID` */
   name: string;
 }
 export interface GetProjectsLocationsProductSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the ProductSet to get. Format is: `projects/PROJECT_ID/locations/LOC_ID/productSets/PRODUCT_SET_ID` */
   name: string;
 }
 export interface GetProjectsLocationsProductsReferenceImagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the ReferenceImage to get. Format is: `projects/PROJECT_ID/locations/LOC_ID/products/PRODUCT_ID/referenceImages/IMAGE_ID`. */
   name: string;
 }
 export interface GetProjectsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
@@ -1071,36 +1176,42 @@ export interface ImportProductSetsRequest {
   inputConfig?: ImportProductSetsInputConfig | undefined;
 }
 export interface ImportProjectsLocationsProductSetsRequest extends ImportProductSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project in which the ProductSets should be imported. Format is `projects/PROJECT_ID/locations/LOC_ID`. */
   parent: string;
 }
 export interface ListOperationsRequest {
-  /** The name of the operation's parent resource. */
-  name: string;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsProductsRequest {
-  /** Required. The project OR ProductSet from which Products should be listed. Format: `projects/PROJECT_ID/locations/LOC_ID` */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of items to return. Default 10, maximum 100. */
   pageSize?: number | undefined;
+  /** Required. The project OR ProductSet from which Products should be listed. Format: `projects/PROJECT_ID/locations/LOC_ID` */
+  parent: string;
   /** The next_page_token returned from a previous List request, if any. */
   pageToken?: string | undefined;
 }
@@ -1113,37 +1224,43 @@ export interface ListProductsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsProductSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** The maximum number of items to return. Default 10, maximum 100. */
+  pageSize?: number | undefined;
   /** Required. The project from which ProductSets should be listed. Format is `projects/PROJECT_ID/locations/LOC_ID`. */
   parent: string;
   /** The next_page_token returned from a previous List request, if any. */
   pageToken?: string | undefined;
-  /** The maximum number of items to return. Default 10, maximum 100. */
-  pageSize?: number | undefined;
 }
 export type ProductSetList = Array<ProductSet>;
 /** Response message for the `ListProductSets` method. */
 export interface ListProductSetsResponse {
-  /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
-  nextPageToken?: string | undefined;
   /** List of ProductSets. */
   productSets?: ProductSetList | undefined;
+  /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsProductSetsProductsRequest {
-  /** The next_page_token returned from a previous List request, if any. */
-  pageToken?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of items to return. Default 10, maximum 100. */
   pageSize?: number | undefined;
   /** Required. The ProductSet resource for which to retrieve Products. Format is: `projects/PROJECT_ID/locations/LOC_ID/productSets/PRODUCT_SET_ID` */
   name: string;
+  /** The next_page_token returned from a previous List request, if any. */
+  pageToken?: string | undefined;
 }
 /** Response message for the `ListProductsInProductSet` method. */
 export interface ListProductsInProductSetResponse {
-  /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
-  nextPageToken?: string | undefined;
   /** The list of Products. */
   products?: ProductList | undefined;
+  /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsProductsReferenceImagesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of items to return. Default 10, maximum 100. */
   pageSize?: number | undefined;
   /** A token identifying a page of results to be returned. This is the value of `nextPageToken` returned in a previous reference image list request. Defaults to the first page if not specified. */
@@ -1156,22 +1273,26 @@ export type ReferenceImageList = Array<ReferenceImage>;
 export interface ListReferenceImagesResponse {
   /** The list of reference images. */
   referenceImages?: ReferenceImageList | undefined;
-  /** The maximum number of items to return. Default 10, maximum 100. */
-  pageSize?: number | undefined;
   /** The next_page_token returned from a previous List request, if any. */
   nextPageToken?: string | undefined;
+  /** The maximum number of items to return. Default 10, maximum 100. */
+  pageSize?: number | undefined;
 }
 export interface PatchProjectsLocationsProductsRequest extends Omit<Product, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The FieldMask that specifies which fields to update. If update_mask isn't specified, all mutable fields are to be updated. Valid mask paths include `product_labels`, `display_name`, and `description`. */
   updateMask?: string | undefined;
   /** The resource name of the product. Format is: `projects/PROJECT_ID/locations/LOC_ID/products/PRODUCT_ID`. This field is ignored when creating a product. */
   name: string;
 }
 export interface PatchProjectsLocationsProductSetsRequest extends Omit<ProductSet, "name"> {
-  /** The FieldMask that specifies which fields to update. If update_mask isn't specified, all mutable fields are to be updated. Valid mask path is `display_name`. */
-  updateMask?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name of the ProductSet. Format is: `projects/PROJECT_ID/locations/LOC_ID/productSets/PRODUCT_SET_ID`. This field is ignored when creating a ProductSet. */
   name: string;
+  /** The FieldMask that specifies which fields to update. If update_mask isn't specified, all mutable fields are to be updated. Valid mask path is `display_name`. */
+  updateMask?: string | undefined;
 }
 /** Config to control which ProductSet contains the Products to be deleted. */
 export interface ProductSetPurgeConfig {
@@ -1182,12 +1303,14 @@ export interface ProductSetPurgeConfig {
 export interface PurgeProductsRequest {
   /** Specify which ProductSet contains the Products to be deleted. */
   productSetPurgeConfig?: ProductSetPurgeConfig | undefined;
-  /** If delete_orphan_products is true, all Products that are not in any ProductSet will be deleted. */
-  deleteOrphanProducts?: boolean | undefined;
   /** The default value is false. Override this value to true to actually perform the purge. */
   force?: boolean | undefined;
+  /** If delete_orphan_products is true, all Products that are not in any ProductSet will be deleted. */
+  deleteOrphanProducts?: boolean | undefined;
 }
 export interface PurgeProjectsLocationsProductsRequest extends PurgeProductsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project and location in which the Products should be deleted. Format is `projects/PROJECT_ID/locations/LOC_ID`. */
   parent: string;
 }
@@ -1197,6 +1320,8 @@ export interface RemoveProductFromProductSetRequest {
   product?: string | undefined;
 }
 export interface RemoveProductProjectsLocationsProductSetsRequest extends RemoveProductFromProductSetRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name for the ProductSet to modify. Format is: `projects/PROJECT_ID/locations/LOC_ID/productSets/PRODUCT_SET_ID` */
   name: string;
 }
@@ -1843,7 +1968,7 @@ export const listProjectsLocationsProducts: API.PaginatedOperationMethod<
   ListProductsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<ListProjectsLocationsProductsRequest>,
-  output: __S(993, __c31, 1) as any as S.Schema<ListProductsResponse>,
+  output: __S(1025, __c32, 1) as any as S.Schema<ListProductsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1883,7 +2008,7 @@ export const listProjectsLocationsProductSetsProducts: API.PaginatedOperationMet
   ListProductsInProductSetResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<ListProjectsLocationsProductSetsProductsRequest>,
-  output: __S(1089, __c34, 1) as any as S.Schema<ListProductsInProductSetResponse>,
+  output: __S(1025, __c32, 1) as any as S.Schema<ListProductsInProductSetResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2017,6 +2142,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(1634, __c51, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2036,6 +2162,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(1760, __c55, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2052,7 +2179,12 @@ function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(162, __c5, 2), S.Struct({})).pipe(
+        S.Extend(
+          __S(162, __c5, 2),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/files:asyncBatchAnnotate",
@@ -2078,11 +2210,11 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          response: S.optional(__S(1504, __c47, 0)),
           metadata: S.optional(__S(1504, __c47, 0)),
           error: S.optional(__S(1506, __c47, 2)),
-          done: S.optional(S.Boolean),
           name: S.optional(S.String),
-          response: S.optional(__S(1504, __c47, 0)),
+          done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -2092,9 +2224,9 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          outputConfig: S.optional(__S(96, __c3, 0)),
           inputConfig: S.optional(__S(1696, __c53, 0)),
           imageContext: S.optional(__S(1479, __c46, 7)),
-          outputConfig: S.optional(__S(96, __c3, 0)),
           features: S.optional(__S(1481, __c46, 9)),
         }),
       ).annotate({ identifier: "AsyncAnnotateFileRequest" });
@@ -2103,9 +2235,9 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          requests: S.optional(__S(161, __c5, 1)),
           parent: S.optional(S.String),
           labels: S.optional(__S(1482, __c46, 10)),
-          requests: S.optional(__S(161, __c5, 1)),
         }),
       ).annotate({ identifier: "AsyncBatchAnnotateFilesRequest" });
   }
@@ -2114,7 +2246,12 @@ function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(224, __c7, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(224, __c7, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/images:asyncBatchAnnotate",
@@ -2129,10 +2266,10 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          outputConfig: S.optional(__S(96, __c3, 0)),
           parent: S.optional(S.String),
           requests: S.optional(__S(1795, __c56, 3)),
           labels: S.optional(__S(1482, __c46, 10)),
-          outputConfig: S.optional(__S(96, __c3, 0)),
         }),
       ).annotate({ identifier: "AsyncBatchAnnotateImagesRequest" });
   }
@@ -2144,6 +2281,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(162, __c5, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2163,6 +2301,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(224, __c7, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2182,6 +2321,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(162, __c5, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2201,6 +2341,7 @@ function __c11(j: number): any {
         S.Extend(
           __S(224, __c7, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2218,6 +2359,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1312, __c41, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2237,8 +2379,9 @@ function __c13(j: number): any {
         S.Extend(
           __S(1602, __c50, 2),
           S.Struct({
-            productId: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            productId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2257,6 +2400,7 @@ function __c14(j: number): any {
         S.Extend(
           __S(480, __c15, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             productSetId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2275,10 +2419,10 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          indexTime: S.optional(S.String),
-          indexError: S.optional(__S(1506, __c47, 2)),
           displayName: S.optional(S.String),
           name: S.optional(S.String),
+          indexError: S.optional(__S(1506, __c47, 2)),
+          indexTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProductSet" });
   }
@@ -2290,8 +2434,9 @@ function __c16(j: number): any {
         S.Extend(
           __S(545, __c17, 1),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             referenceImageId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2306,13 +2451,13 @@ function __c16(j: number): any {
 function __c17(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1538, __c48, 2));
+      return S.Array(__S(1540, __c48, 4));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          boundingPolys: S.optional(__S(544, __c17, 0)),
           uri: S.optional(S.String),
+          boundingPolys: S.optional(__S(544, __c17, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReferenceImage" });
   }
@@ -2322,6 +2467,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2338,6 +2484,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2354,6 +2501,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2370,6 +2518,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2386,6 +2535,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://vision.googleapis.com/" }),
@@ -2398,6 +2548,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://vision.googleapis.com/" }),
@@ -2410,6 +2561,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://vision.googleapis.com/" }),
@@ -2422,6 +2574,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://vision.googleapis.com/" }),
@@ -2434,6 +2587,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://vision.googleapis.com/" }),
@@ -2446,6 +2600,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://vision.googleapis.com/" }),
@@ -2458,6 +2613,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://vision.googleapis.com/" }),
@@ -2490,6 +2646,7 @@ function __c29(j: number): any {
         S.Extend(
           __S(930, __c29, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2507,10 +2664,11 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://vision.googleapis.com/" }),
@@ -2521,9 +2679,9 @@ function __c30(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(1568, __c49, 0)),
           nextPageToken: S.optional(S.String),
           operations: S.optional(__S(961, __c30, 1)),
-          unreachable: S.optional(__S(1568, __c49, 0)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -2533,8 +2691,9 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2544,6 +2703,12 @@ function __c31(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListProjectsLocationsProductsRequest" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(1602, __c50, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -2553,20 +2718,15 @@ function __c31(j: number): any {
       ).annotate({ identifier: "ListProductsResponse" });
   }
 }
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(1602, __c50, 2));
-  }
-}
 function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2580,8 +2740,8 @@ function __c33(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           productSets: S.optional(__S(1057, __c33, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListProductSetsResponse" });
   }
@@ -2591,9 +2751,10 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2602,13 +2763,6 @@ function __c34(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListProjectsLocationsProductSetsProductsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.String),
-          products: S.optional(__S(1024, __c32, 0)),
-        }),
-      ).annotate({ identifier: "ListProductsInProductSetResponse" });
   }
 }
 function __c35(j: number): any {
@@ -2616,6 +2770,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -2633,8 +2788,8 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           referenceImages: S.optional(__S(1121, __c35, 1)),
-          pageSize: S.optional(S.Number),
           nextPageToken: S.optional(S.String),
+          pageSize: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListReferenceImagesResponse" });
   }
@@ -2646,6 +2801,7 @@ function __c36(j: number): any {
         S.Extend(
           __S(1602, __c50, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -2662,8 +2818,9 @@ function __c37(j: number): any {
         S.Extend(
           __S(480, __c15, 0),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://vision.googleapis.com/" }),
@@ -2683,8 +2840,8 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           productSetPurgeConfig: S.optional(__S(1216, __c38, 0)),
-          deleteOrphanProducts: S.optional(S.Boolean),
           force: S.optional(S.Boolean),
+          deleteOrphanProducts: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "PurgeProductsRequest" });
     case 2:
@@ -2692,6 +2849,7 @@ function __c38(j: number): any {
         S.Extend(
           __S(1217, __c38, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2711,6 +2869,7 @@ function __c39(j: number): any {
         S.Extend(
           __S(1344, __c42, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2730,6 +2889,7 @@ function __c40(j: number): any {
         S.Extend(
           __S(1344, __c42, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -2762,7 +2922,12 @@ function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(1634, __c51, 2), S.Struct({})).pipe(
+        S.Extend(
+          __S(1634, __c51, 2),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/files:annotate",
@@ -2777,323 +2942,323 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
+          name: S.optional(S.String),
+          mid: S.optional(S.String),
+          languageCode: S.optional(S.String),
           score: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "WebImage" });
+      ).annotate({ identifier: "ObjectAnnotation" });
     case 1:
       return S.Array(__S(1408, __c44, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          fullMatchingImages: S.optional(__S(1409, __c44, 1)),
           score: S.optional(S.Number),
-          pageTitle: S.optional(S.String),
-          partialMatchingImages: S.optional(__S(1409, __c44, 1)),
-          url: S.optional(S.String),
+          product: S.optional(__S(1602, __c50, 2)),
+          image: S.optional(S.String),
         }),
-      ).annotate({ identifier: "WebPage" });
+      ).annotate({ identifier: "Result" });
     case 3:
       return S.Array(__S(1410, __c44, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          entityId: S.optional(S.String),
-          score: S.optional(S.Number),
+          boundingPoly: S.optional(__S(1540, __c48, 4)),
+          objectAnnotations: S.optional(__S(1409, __c44, 1)),
+          results: S.optional(__S(1411, __c44, 3)),
         }),
-      ).annotate({ identifier: "WebEntity" });
+      ).annotate({ identifier: "GroupedResult" });
     case 5:
       return S.Array(__S(1412, __c44, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          label: S.optional(S.String),
-          languageCode: S.optional(S.String),
+          productGroupedResults: S.optional(__S(1413, __c44, 5)),
+          results: S.optional(__S(1411, __c44, 3)),
+          indexTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "WebLabel" });
+      ).annotate({ identifier: "ProductSearchResults" });
     case 7:
-      return S.Array(__S(1414, __c44, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          pagesWithMatchingImages: S.optional(__S(1411, __c44, 3)),
-          webEntities: S.optional(__S(1413, __c44, 5)),
-          bestGuessLabels: S.optional(__S(1415, __c44, 7)),
-          partialMatchingImages: S.optional(__S(1409, __c44, 1)),
-          visuallySimilarImages: S.optional(__S(1409, __c44, 1)),
-          fullMatchingImages: S.optional(__S(1409, __c44, 1)),
-        }),
-      ).annotate({ identifier: "WebDetection" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          adult: S.optional(S.String),
-          medical: S.optional(S.String),
-          spoof: S.optional(S.String),
-          violence: S.optional(S.String),
-          racy: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SafeSearchAnnotation" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(S.String),
-          uint64Value: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Property" });
-    case 11:
-      return S.Array(__S(1418, __c44, 10));
-    case 12:
       return S.suspend(() =>
         S.Struct({
           latLng: S.optional(__S(1476, __c46, 4)),
         }),
       ).annotate({ identifier: "LocationInfo" });
-    case 13:
-      return S.Array(__S(1420, __c44, 12));
-    case 14:
+    case 8:
+      return S.Array(__S(1415, __c44, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          topicality: S.optional(S.Number),
-          boundingPoly: S.optional(__S(1538, __c48, 2)),
-          confidence: S.optional(S.Number),
+          value: S.optional(S.String),
+          name: S.optional(S.String),
+          uint64Value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Property" });
+    case 10:
+      return S.Array(__S(1417, __c44, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          boundingPoly: S.optional(__S(1540, __c48, 4)),
+          locations: S.optional(__S(1416, __c44, 8)),
           mid: S.optional(S.String),
-          description: S.optional(S.String),
           score: S.optional(S.Number),
-          properties: S.optional(__S(1419, __c44, 11)),
+          properties: S.optional(__S(1418, __c44, 10)),
           locale: S.optional(S.String),
-          locations: S.optional(__S(1421, __c44, 13)),
+          confidence: S.optional(S.Number),
+          topicality: S.optional(S.Number),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "EntityAnnotation" });
+    case 12:
+      return S.Array(__S(1419, __c44, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.optional(S.String),
+          score: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "WebImage" });
+    case 14:
+      return S.Array(__S(1421, __c44, 13));
     case 15:
-      return S.Array(__S(1422, __c44, 14));
+      return S.suspend(() =>
+        S.Struct({
+          languageCode: S.optional(S.String),
+          label: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WebLabel" });
     case 16:
+      return S.Array(__S(1423, __c44, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          score: S.optional(S.Number),
+          entityId: S.optional(S.String),
+          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WebEntity" });
+    case 18:
+      return S.Array(__S(1425, __c44, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          score: S.optional(S.Number),
+          fullMatchingImages: S.optional(__S(1422, __c44, 14)),
+          partialMatchingImages: S.optional(__S(1422, __c44, 14)),
+          pageTitle: S.optional(S.String),
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WebPage" });
+    case 20:
+      return S.Array(__S(1427, __c44, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          fullMatchingImages: S.optional(__S(1422, __c44, 14)),
+          partialMatchingImages: S.optional(__S(1422, __c44, 14)),
+          bestGuessLabels: S.optional(__S(1424, __c44, 16)),
+          webEntities: S.optional(__S(1426, __c44, 18)),
+          visuallySimilarImages: S.optional(__S(1422, __c44, 14)),
+          pagesWithMatchingImages: S.optional(__S(1428, __c44, 20)),
+        }),
+      ).annotate({ identifier: "WebDetection" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          mid: S.optional(S.String),
+          languageCode: S.optional(S.String),
+          boundingPoly: S.optional(__S(1540, __c48, 4)),
+          score: S.optional(S.Number),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LocalizedObjectAnnotation" });
+    case 23:
+      return S.Array(__S(1430, __c44, 22));
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          red: S.optional(S.Number),
+          green: S.optional(S.Number),
+          alpha: S.optional(S.Number),
+          blue: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Color" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          color: S.optional(__S(1432, __c44, 24)),
+          score: S.optional(S.Number),
+          pixelFraction: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ColorInfo" });
+    case 26:
+      return S.Array(__S(1433, __c44, 25));
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          colors: S.optional(__S(1434, __c44, 26)),
+        }),
+      ).annotate({ identifier: "DominantColorsAnnotation" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          dominantColors: S.optional(__S(1435, __c44, 27)),
+        }),
+      ).annotate({ identifier: "ImageProperties" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          languageCode: S.optional(S.String),
+          confidence: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DetectedLanguage" });
+    case 30:
+      return S.Array(__S(1437, __c44, 29));
+    case 31:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
           isPrefix: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DetectedBreak" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          confidence: S.optional(S.Number),
-          languageCode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DetectedLanguage" });
-    case 18:
-      return S.Array(__S(1425, __c44, 17));
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          detectedBreak: S.optional(__S(1424, __c44, 16)),
-          detectedLanguages: S.optional(__S(1426, __c44, 18)),
-        }),
-      ).annotate({ identifier: "TextProperty" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          confidence: S.optional(S.Number),
-          property: S.optional(__S(1427, __c44, 19)),
-          boundingBox: S.optional(__S(1538, __c48, 2)),
-          text: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Vision_Symbol" });
-    case 21:
-      return S.Array(__S(1428, __c44, 20));
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          property: S.optional(__S(1427, __c44, 19)),
-          symbols: S.optional(__S(1429, __c44, 21)),
-          boundingBox: S.optional(__S(1538, __c48, 2)),
-          confidence: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Word" });
-    case 23:
-      return S.Array(__S(1430, __c44, 22));
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          property: S.optional(__S(1427, __c44, 19)),
-          confidence: S.optional(S.Number),
-          words: S.optional(__S(1431, __c44, 23)),
-          boundingBox: S.optional(__S(1538, __c48, 2)),
-        }),
-      ).annotate({ identifier: "Paragraph" });
-    case 25:
-      return S.Array(__S(1432, __c44, 24));
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          boundingBox: S.optional(__S(1538, __c48, 2)),
-          confidence: S.optional(S.Number),
-          property: S.optional(__S(1427, __c44, 19)),
-          paragraphs: S.optional(__S(1433, __c44, 25)),
-          blockType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Block" });
-    case 27:
-      return S.Array(__S(1434, __c44, 26));
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          height: S.optional(S.Number),
-          blocks: S.optional(__S(1435, __c44, 27)),
-          property: S.optional(__S(1427, __c44, 19)),
-          confidence: S.optional(S.Number),
-          width: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Page" });
-    case 29:
-      return S.Array(__S(1436, __c44, 28));
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          text: S.optional(S.String),
-          pages: S.optional(__S(1437, __c44, 29)),
-        }),
-      ).annotate({ identifier: "TextAnnotation" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          mid: S.optional(S.String),
-          name: S.optional(S.String),
-          languageCode: S.optional(S.String),
-          score: S.optional(S.Number),
-          boundingPoly: S.optional(__S(1538, __c48, 2)),
-        }),
-      ).annotate({ identifier: "LocalizedObjectAnnotation" });
   }
 }
 function __c45(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1439, __c44, 31));
+      return S.suspend(() =>
+        S.Struct({
+          detectedLanguages: S.optional(__S(1438, __c44, 30)),
+          detectedBreak: S.optional(__S(1439, __c44, 31)),
+        }),
+      ).annotate({ identifier: "TextProperty" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          score: S.optional(S.Number),
-          languageCode: S.optional(S.String),
-          name: S.optional(S.String),
-          mid: S.optional(S.String),
+          boundingBox: S.optional(__S(1540, __c48, 4)),
+          confidence: S.optional(S.Number),
+          property: S.optional(__S(1440, __c45, 0)),
+          text: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ObjectAnnotation" });
+      ).annotate({ identifier: "Vision_Symbol" });
     case 2:
       return S.Array(__S(1441, __c45, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          product: S.optional(__S(1602, __c50, 2)),
-          score: S.optional(S.Number),
-          image: S.optional(S.String),
+          boundingBox: S.optional(__S(1540, __c48, 4)),
+          confidence: S.optional(S.Number),
+          symbols: S.optional(__S(1442, __c45, 2)),
+          property: S.optional(__S(1440, __c45, 0)),
         }),
-      ).annotate({ identifier: "Result" });
+      ).annotate({ identifier: "Word" });
     case 4:
       return S.Array(__S(1443, __c45, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          boundingPoly: S.optional(__S(1538, __c48, 2)),
-          objectAnnotations: S.optional(__S(1442, __c45, 2)),
-          results: S.optional(__S(1444, __c45, 4)),
+          words: S.optional(__S(1444, __c45, 4)),
+          property: S.optional(__S(1440, __c45, 0)),
+          confidence: S.optional(S.Number),
+          boundingBox: S.optional(__S(1540, __c48, 4)),
         }),
-      ).annotate({ identifier: "GroupedResult" });
+      ).annotate({ identifier: "Paragraph" });
     case 6:
       return S.Array(__S(1445, __c45, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          productGroupedResults: S.optional(__S(1446, __c45, 6)),
-          indexTime: S.optional(S.String),
-          results: S.optional(__S(1444, __c45, 4)),
+          blockType: S.optional(S.String),
+          confidence: S.optional(S.Number),
+          paragraphs: S.optional(__S(1446, __c45, 6)),
+          property: S.optional(__S(1440, __c45, 0)),
+          boundingBox: S.optional(__S(1540, __c48, 4)),
         }),
-      ).annotate({ identifier: "ProductSearchResults" });
+      ).annotate({ identifier: "Block" });
     case 8:
+      return S.Array(__S(1447, __c45, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          confidence: S.optional(S.Number),
+          height: S.optional(S.Number),
+          blocks: S.optional(__S(1448, __c45, 8)),
+          width: S.optional(S.Number),
+          property: S.optional(__S(1440, __c45, 0)),
+        }),
+      ).annotate({ identifier: "Page" });
+    case 10:
+      return S.Array(__S(1449, __c45, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.optional(S.String),
+          pages: S.optional(__S(1450, __c45, 10)),
+        }),
+      ).annotate({ identifier: "TextAnnotation" });
+    case 12:
       return S.suspend(() =>
         S.Struct({
           pageNumber: S.optional(S.Number),
           uri: S.optional(S.String),
         }),
       ).annotate({ identifier: "ImageAnnotationContext" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          blue: S.optional(S.Number),
-          green: S.optional(S.Number),
-          red: S.optional(S.Number),
-          alpha: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Color" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          pixelFraction: S.optional(S.Number),
-          score: S.optional(S.Number),
-          color: S.optional(__S(1449, __c45, 9)),
-        }),
-      ).annotate({ identifier: "ColorInfo" });
-    case 11:
-      return S.Array(__S(1450, __c45, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          colors: S.optional(__S(1451, __c45, 11)),
-        }),
-      ).annotate({ identifier: "DominantColorsAnnotation" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          dominantColors: S.optional(__S(1452, __c45, 12)),
+          z: S.optional(S.Number),
+          x: S.optional(S.Number),
+          y: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "ImageProperties" });
+      ).annotate({ identifier: "Position" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          y: S.optional(S.Number),
-          z: S.optional(S.Number),
-          x: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Position" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          position: S.optional(__S(1454, __c45, 14)),
+          position: S.optional(__S(1453, __c45, 13)),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "Landmark" });
+    case 15:
+      return S.Array(__S(1454, __c45, 14));
     case 16:
-      return S.Array(__S(1455, __c45, 15));
-    case 17:
       return S.suspend(() =>
         S.Struct({
-          headwearLikelihood: S.optional(S.String),
-          landmarks: S.optional(__S(1456, __c45, 16)),
-          surpriseLikelihood: S.optional(S.String),
-          joyLikelihood: S.optional(S.String),
-          blurredLikelihood: S.optional(S.String),
-          tiltAngle: S.optional(S.Number),
-          fdBoundingPoly: S.optional(__S(1538, __c48, 2)),
-          boundingPoly: S.optional(__S(1538, __c48, 2)),
-          underExposedLikelihood: S.optional(S.String),
           rollAngle: S.optional(S.Number),
-          angerLikelihood: S.optional(S.String),
-          panAngle: S.optional(S.Number),
           detectionConfidence: S.optional(S.Number),
-          landmarkingConfidence: S.optional(S.Number),
+          joyLikelihood: S.optional(S.String),
+          surpriseLikelihood: S.optional(S.String),
+          underExposedLikelihood: S.optional(S.String),
           sorrowLikelihood: S.optional(S.String),
+          landmarkingConfidence: S.optional(S.Number),
+          tiltAngle: S.optional(S.Number),
+          landmarks: S.optional(__S(1455, __c45, 15)),
+          angerLikelihood: S.optional(S.String),
+          boundingPoly: S.optional(__S(1540, __c48, 4)),
+          headwearLikelihood: S.optional(S.String),
+          fdBoundingPoly: S.optional(__S(1540, __c48, 4)),
+          blurredLikelihood: S.optional(S.String),
+          panAngle: S.optional(S.Number),
         }),
       ).annotate({ identifier: "FaceAnnotation" });
+    case 17:
+      return S.Array(__S(1456, __c45, 16));
     case 18:
-      return S.Array(__S(1457, __c45, 17));
+      return S.suspend(() =>
+        S.Struct({
+          violence: S.optional(S.String),
+          adult: S.optional(S.String),
+          spoof: S.optional(S.String),
+          medical: S.optional(S.String),
+          racy: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SafeSearchAnnotation" });
     case 19:
       return S.suspend(() =>
         S.Struct({
           confidence: S.optional(S.Number),
-          boundingPoly: S.optional(__S(1538, __c48, 2)),
           importanceFraction: S.optional(S.Number),
+          boundingPoly: S.optional(__S(1540, __c48, 4)),
         }),
       ).annotate({ identifier: "CropHint" });
     case 20:
@@ -3107,19 +3272,19 @@ function __c45(j: number): any {
     case 22:
       return S.suspend(() =>
         S.Struct({
-          webDetection: S.optional(__S(1416, __c44, 8)),
-          safeSearchAnnotation: S.optional(__S(1417, __c44, 9)),
-          textAnnotations: S.optional(__S(1423, __c44, 15)),
-          landmarkAnnotations: S.optional(__S(1423, __c44, 15)),
-          fullTextAnnotation: S.optional(__S(1438, __c44, 30)),
-          labelAnnotations: S.optional(__S(1423, __c44, 15)),
+          productSearchResults: S.optional(__S(1414, __c44, 6)),
+          labelAnnotations: S.optional(__S(1420, __c44, 12)),
+          webDetection: S.optional(__S(1429, __c44, 21)),
+          localizedObjectAnnotations: S.optional(__S(1431, __c44, 23)),
+          imagePropertiesAnnotation: S.optional(__S(1436, __c44, 28)),
+          landmarkAnnotations: S.optional(__S(1420, __c44, 12)),
+          fullTextAnnotation: S.optional(__S(1451, __c45, 11)),
+          context: S.optional(__S(1452, __c45, 12)),
+          textAnnotations: S.optional(__S(1420, __c44, 12)),
+          logoAnnotations: S.optional(__S(1420, __c44, 12)),
+          faceAnnotations: S.optional(__S(1457, __c45, 17)),
           error: S.optional(__S(1506, __c47, 2)),
-          localizedObjectAnnotations: S.optional(__S(1440, __c45, 0)),
-          productSearchResults: S.optional(__S(1447, __c45, 7)),
-          context: S.optional(__S(1448, __c45, 8)),
-          imagePropertiesAnnotation: S.optional(__S(1453, __c45, 13)),
-          faceAnnotations: S.optional(__S(1458, __c45, 18)),
-          logoAnnotations: S.optional(__S(1423, __c44, 15)),
+          safeSearchAnnotation: S.optional(__S(1458, __c45, 18)),
           cropHintsAnnotation: S.optional(__S(1461, __c45, 21)),
         }),
       ).annotate({ identifier: "AnnotateImageResponse" });
@@ -3132,17 +3297,17 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          boundingPoly: S.optional(__S(1538, __c48, 2)),
-          productSet: S.optional(S.String),
-          filter: S.optional(S.String),
+          boundingPoly: S.optional(__S(1540, __c48, 4)),
           productCategories: S.optional(__S(1568, __c49, 0)),
+          filter: S.optional(S.String),
+          productSet: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProductSearchParams" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          enableTextDetectionConfidenceScore: S.optional(S.Boolean),
           advancedOcrOptions: S.optional(__S(1568, __c49, 0)),
+          enableTextDetectionConfidenceScore: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "TextDetectionParams" });
     case 2:
@@ -3156,8 +3321,8 @@ function __c46(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          latitude: S.optional(S.Number),
           longitude: S.optional(S.Number),
+          latitude: S.optional(S.Number),
         }),
       ).annotate({ identifier: "LatLng" });
     case 5:
@@ -3176,19 +3341,19 @@ function __c46(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
+          languageHints: S.optional(__S(1568, __c49, 0)),
           productSearchParams: S.optional(__S(1472, __c46, 0)),
           textDetectionParams: S.optional(__S(1473, __c46, 1)),
           cropHintsParams: S.optional(__S(1475, __c46, 3)),
           latLongRect: S.optional(__S(1477, __c46, 5)),
           webDetectionParams: S.optional(__S(1478, __c46, 6)),
-          languageHints: S.optional(__S(1568, __c49, 0)),
         }),
       ).annotate({ identifier: "ImageContext" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
           model: S.optional(S.String),
+          type: S.optional(S.String),
           maxResults: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Feature" });
@@ -3207,9 +3372,9 @@ function __c47(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          details: S.optional(__S(1505, __c47, 1)),
           code: S.optional(S.Number),
           message: S.optional(S.String),
-          details: S.optional(__S(1505, __c47, 1)),
         }),
       ).annotate({ identifier: "Status" });
   }
@@ -3219,17 +3384,26 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          x: S.optional(S.Number),
           y: S.optional(S.Number),
+          x: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "NormalizedVertex" });
+      ).annotate({ identifier: "Vertex" });
     case 1:
       return S.Array(__S(1536, __c48, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          normalizedVertices: S.optional(__S(1537, __c48, 1)),
+          x: S.optional(S.Number),
+          y: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "NormalizedVertex" });
+    case 3:
+      return S.Array(__S(1538, __c48, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           vertices: S.optional(__S(1537, __c48, 1)),
+          normalizedVertices: S.optional(__S(1539, __c48, 3)),
         }),
       ).annotate({ identifier: "BoundingPoly" });
   }
@@ -3245,8 +3419,8 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
           value: S.optional(S.String),
+          key: S.optional(S.String),
         }),
       ).annotate({ identifier: "KeyValue" });
     case 1:
@@ -3254,9 +3428,9 @@ function __c50(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          description: S.optional(S.String),
           productCategory: S.optional(S.String),
+          description: S.optional(S.String),
+          displayName: S.optional(S.String),
           productLabels: S.optional(__S(1601, __c50, 1)),
           name: S.optional(S.String),
         }),
@@ -3287,10 +3461,10 @@ function __c51(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(__S(1506, __c47, 2)),
-          responses: S.optional(__S(1463, __c45, 23)),
           inputConfig: S.optional(__S(1696, __c53, 0)),
+          error: S.optional(__S(1506, __c47, 2)),
           totalPages: S.optional(S.Number),
+          responses: S.optional(__S(1463, __c45, 23)),
         }),
       ).annotate({ identifier: "AnnotateFileResponse" });
     case 4:
@@ -3318,9 +3492,9 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(S.String),
-          mimeType: S.optional(S.String),
           gcsSource: S.optional(__S(1664, __c52, 0)),
+          mimeType: S.optional(S.String),
+          content: S.optional(S.String),
         }),
       ).annotate({ identifier: "InputConfig" });
   }
@@ -3329,7 +3503,12 @@ function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Extend(__S(1760, __c55, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(1760, __c55, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/images:annotate",
@@ -3344,9 +3523,9 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.optional(S.String),
           labels: S.optional(__S(1482, __c46, 10)),
           requests: S.optional(__S(1795, __c56, 3)),
+          parent: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchAnnotateImagesRequest" });
     case 1:
@@ -3362,8 +3541,8 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          imageUri: S.optional(S.String),
           gcsImageUri: S.optional(S.String),
+          imageUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "ImageSource" });
     case 1:
@@ -3376,8 +3555,8 @@ function __c56(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          imageContext: S.optional(__S(1479, __c46, 7)),
           features: S.optional(__S(1481, __c46, 9)),
+          imageContext: S.optional(__S(1479, __c46, 7)),
           image: S.optional(__S(1793, __c56, 1)),
         }),
       ).annotate({ identifier: "AnnotateImageRequest" });
@@ -3392,6 +3571,7 @@ function __c57(j: number): any {
         S.Extend(
           __S(1634, __c51, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3411,6 +3591,7 @@ function __c58(j: number): any {
         S.Extend(
           __S(1760, __c55, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(

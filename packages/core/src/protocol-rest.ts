@@ -1,3 +1,36 @@
+/**
+ * Generic REST protocol factory for simple bearer/header-auth JSON APIs
+ * (Neon, Fly.io, PlanetScale, Supabase, Turso, ...).
+ *
+ * `restProtocol(options)` builds a core protocol (core/protocol):
+ *
+ *   request:  credentials resolved from the CALLING fiber's context on every
+ *             request, auth headers + base URL from the provider's
+ *             options, request built by `buildRequest` from
+ *             `core/protocol-http` (deep-unwrapping any `Redacted` input
+ *             values first)
+ *
+ *   response: 2xx JSON -> optional `transformResponse` -> recursive wire->TS
+ *             key mapping (`mapKeys`) -> in strict mode, a schema check
+ *             failing with the provider's `parseError` (see
+ *             `core/response-validation`) -> `Redacted` wrapping of members
+ *             marked with {@link SensitiveValue}; non-2xx -> typed error:
+ *             the provider's `classifyError`, then a class the operation
+ *             or its service declares (by its matchers, `matchTypedError`,
+ *             or by status for one of core's status classes), then an
+ *             `InternalServerError` for any other 5xx, then the provider's
+ *             `unknownError` fallback
+ *             -- with `retryAfter` durations stamped from the standard hint
+ *             headers on retryable statuses.
+ *
+ *   stream:   an `API.makeStreaming` operation with a `framing` config
+ *             ({@link StreamFraming}) emits each frame of the body as it
+ *             arrives, decoded as one element of the output's `items`.
+ *
+ * Anything provider-specific (envelope quirks, bespoke error codes) belongs
+ * in the provider package -- via these options or a hand-written protocol.
+ */
+
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
@@ -41,39 +74,6 @@ import * as Lite from "./schema-lite-impl.ts";
 import { SdkError } from "./sdk-error.ts";
 import * as Send from "./send.ts";
 import { holdsSensitive, sensitiveValueSymbol, wrapSensitive } from "./sensitive.ts";
-/**
- * Generic REST protocol factory for simple bearer/header-auth JSON APIs
- * (Neon, Fly.io, PlanetScale, Supabase, Turso, ...).
- *
- * `restProtocol(options)` builds a core protocol (core/protocol):
- *
- *   request:  credentials resolved from the CALLING fiber's context on every
- *             request, auth headers + base URL from the provider's
- *             options, request built by `buildRequest` from
- *             `core/protocol-http` (deep-unwrapping any `Redacted` input
- *             values first)
- *
- *   response: 2xx JSON -> optional `transformResponse` -> recursive wire->TS
- *             key mapping (`mapKeys`) -> in strict mode, a schema check
- *             failing with the provider's `parseError` (see
- *             `core/response-validation`) -> `Redacted` wrapping of members
- *             marked with {@link SensitiveValue}; non-2xx -> typed error:
- *             the provider's `classifyError`, then a class the operation
- *             or its service declares (by its matchers, `matchTypedError`,
- *             or by status for one of core's status classes), then an
- *             `InternalServerError` for any other 5xx, then the provider's
- *             `unknownError` fallback
- *             -- with `retryAfter` durations stamped from the standard hint
- *             headers on retryable statuses.
- *
- *   stream:   an `API.makeStreaming` operation with a `framing` config
- *             ({@link StreamFraming}) emits each frame of the body as it
- *             arrives, decoded as one element of the output's `items`; a
- *             plain call collects them.
- *
- * Anything provider-specific (envelope quirks, bespoke error codes) belongs
- * in the provider package -- via these options or a hand-written protocol.
- */
 import { httpSymbol, makeAnnotation, type HttpTrait } from "./trait.ts";
 import type { UnknownErrorProps } from "./unknown-error.ts";
 
@@ -86,8 +86,7 @@ export { sensitiveValueSymbol };
  * Marks a string member, map value or list element as sensitive (mirrors
  * `smithy.api#sensitive`). The REST protocol wraps decoded values in
  * `Redacted` on the way out (an untyped `S.Unknown` value whole) and
- * accepts `string | Redacted<string>` on the way in (unwrapped before
- * serialization). Takes an ignored argument so generators can inline the
+ * unwraps the `Redacted` values a caller sends (before serialization). Takes an ignored argument so generators can inline the
  * smithy trait value (`T.SensitiveValue({})`).
  */
 export const SensitiveValue = (_value?: unknown) => makeAnnotation(sensitiveValueSymbol, true);
@@ -343,6 +342,13 @@ export interface FramedBody<Failure> {
   readonly item: (json: unknown, text: string) => Effect.Effect<unknown, Failure>;
   /** The SDK's parse error for a frame that is not JSON. */
   readonly invalid: (text: string) => Failure;
+  /**
+   * The SDK's unknown error for a frame that reports a failure mid-stream
+   * (an SSE error event): `json` is its parsed body, `undefined` when it is
+   * not JSON. It carries the response's status and the body's code and
+   * message.
+   */
+  readonly error: (json: unknown, text: string) => Failure;
 }
 
 /** A plain call's framed body, read whole: the output JSON, or not JSON. */
@@ -719,8 +725,9 @@ export const restProtocolMethods = <
       };
     }
 
-    // A framed (streamed) body that a plain call collects: its frames are
-    // the output's `items`.
+    // A framed (streamed) body that a plain call collects (an operation
+    // that streams when its input asks, called with that input): its
+    // frames are the output's `items`.
     const collected = framing?.collect(text, headers["content-type"]);
     return collected === undefined
       ? decodeSuccess(context, headers, text, json, nonJson, outputAst)
@@ -874,6 +881,16 @@ export const restProtocolMethods = <
                 body: hasSensitiveMember(op.outputAst) ? "[REDACTED]" : text,
                 cause: "Invalid JSON frame",
               }),
+            error: (json, text) => {
+              const env = (json === undefined ? undefined : errorEnvelope(json)) ?? {};
+              return options.unknownError({
+                status: response.status,
+                code: env.code,
+                message: env.message ?? `the stream failed: ${text}`,
+                body: json === undefined ? text : json,
+                headers: response.headers as Record<string, string | undefined>,
+              });
+            },
           });
 
   return {

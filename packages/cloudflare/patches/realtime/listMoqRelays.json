@@ -1,0 +1,13 @@
+{
+  "description": "Align moq#RelaysList with distilled cloudflare/moq listRelays",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#ListMoqRelays/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

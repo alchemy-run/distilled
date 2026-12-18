@@ -1153,9 +1153,9 @@ export type IndexEdition =
   | "ENTERPRISE_EDITION"
   | "GEN_AI_ENTERPRISE_EDITION"
   | (string & {});
-export type KmsKeyId = string | redacted.Redacted<string>;
+export type KmsKeyId = redacted.Redacted<string>;
 export interface ServerSideEncryptionConfiguration {
-  KmsKeyId?: string | redacted.Redacted<string> | undefined;
+  KmsKeyId?: redacted.Redacted<string> | undefined;
 }
 export type KeyLocation = "URL" | "SECRET_MANAGER" | (string & {});
 export type UserNameAttributeField = string;
@@ -1614,7 +1614,7 @@ export interface DataSourceGroup {
 }
 export type DataSourceGroups = DataSourceGroup[];
 export interface UserContext {
-  Token?: string | redacted.Redacted<string> | undefined;
+  Token?: redacted.Redacted<string> | undefined;
   UserId?: string | undefined;
   Groups?: string[] | undefined;
   DataSourceGroups?: DataSourceGroup[] | undefined;
@@ -1797,13 +1797,13 @@ export interface ListExperienceEntitiesRequest {
   IndexId: string;
   NextToken?: string | undefined;
 }
-export type NameType = string | redacted.Redacted<string>;
+export type NameType = redacted.Redacted<string>;
 export interface EntityDisplayData {
-  UserName?: string | redacted.Redacted<string> | undefined;
-  GroupName?: string | redacted.Redacted<string> | undefined;
-  IdentifiedUserName?: string | redacted.Redacted<string> | undefined;
-  FirstName?: string | redacted.Redacted<string> | undefined;
-  LastName?: string | redacted.Redacted<string> | undefined;
+  UserName?: redacted.Redacted<string> | undefined;
+  GroupName?: redacted.Redacted<string> | undefined;
+  IdentifiedUserName?: redacted.Redacted<string> | undefined;
+  FirstName?: redacted.Redacted<string> | undefined;
+  LastName?: redacted.Redacted<string> | undefined;
 }
 export interface ExperienceEntitiesSummary {
   EntityId?: string | undefined;

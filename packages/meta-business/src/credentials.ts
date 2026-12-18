@@ -1,7 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
-import type { Checked } from "@distilled.cloud/core/config";
-import { ConfigError } from "@distilled.cloud/core/errors";
-import { invalidLabel } from "@distilled.cloud/core/protocol-http";
 /**
  * Meta Business credentials -- hand-written.
  *
@@ -24,6 +20,11 @@ import { invalidLabel } from "@distilled.cloud/core/protocol-http";
  * ({@link check}): a missing access token or a version that can't be a URL
  * path segment is a `ConfigError` at setup, and no call fails for it.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import type { Checked } from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkLabel } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -59,14 +60,16 @@ export class Credentials
  * `Credentials` layer of your own, for example one that rotates tokens.
  */
 export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigError> =>
-  invalidLabel("apiVersion", config.apiVersion) === undefined
-    ? // The one place that says a Config is checked.
-      Effect.succeed(config as Checked<Config>)
-    : Effect.fail(
+  checkLabel("apiVersion", config.apiVersion).pipe(
+    // The one place that says a Config is checked.
+    Effect.as(config as Checked<Config>),
+    Effect.mapError(
+      () =>
         new ConfigError({
           message: `The configured Graph API version ${JSON.stringify(String(config.apiVersion))} cannot be a URL path segment`,
         }),
-      );
+    ),
+  );
 
 /** A layer that resolves and checks `config` once, when it is built. */
 const layer = (config: Effect.Effect<Config, ConfigError>): Layer.Layer<Credentials, ConfigError> =>

@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -71,7 +77,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -87,7 +96,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The call-to-action button label. */
@@ -132,6 +144,26 @@ export type CreateProductRequestGlobalAffiliateStatus = "enabled" | "disabled";
 export type CreateProductRequestLabelsList = Array<string>;
 /** The enrollment status in the member affiliate program. */
 export type CreateProductRequestMemberAffiliateStatus = "enabled" | "disabled";
+/** Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's `tax_remitted_by` is `self`, a tax code on the product or the account takes priority. See [Tax Categories](/api-reference/products/tax-categories) for the meaning of each value. If you omit it, the product has no category. A `null` value returns a `400`. */
+export type CreateProductRequestTaxCategory =
+  | "community"
+  | "prerecorded"
+  | "downloads"
+  | "newsletter"
+  | "bundle"
+  | "livestream_business"
+  | "livestream_personal"
+  | "learning_membership_with_library"
+  | "learning_membership_live_only"
+  | "coaching_business"
+  | "coaching_personal"
+  | "software_business"
+  | "software_personal"
+  | "done_for_you"
+  | "in_person_business"
+  | "in_person_social"
+  | "physical"
+  | "physical_bundle";
 /** Unit of weight. */
 export type CreateProductRequestWeightUnit = "g" | "kg" | "oz" | "lb";
 /** Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it. */
@@ -172,7 +204,7 @@ export interface CreateProductRequest {
   member_affiliate_status?: CreateProductRequestMemberAffiliateStatus | (string & {}) | undefined;
   /** Custom key-value pairs to store on the product. */
   metadata?: unknown | null | undefined;
-  /** The unique identifier of the tax classification code. See the available [product categories](https://docs.numeral.com/essentials/product-categories). */
+  /** Tax code ID, prefixed `ptc_`, or a tax code such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. Send `null` to remove the code. See [Product Tax Codes](/api-reference/products/tax-codes). */
   product_tax_code_id?: string | null | undefined;
   /** A URL to redirect the customer to after purchase. */
   redirect_purchase_url?: string | null | undefined;
@@ -180,6 +212,8 @@ export interface CreateProductRequest {
   route?: string | null | undefined;
   /** Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product. */
   send_welcome_message?: boolean | null | undefined;
+  /** Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's `tax_remitted_by` is `self`, a tax code on the product or the account takes priority. See [Tax Categories](/api-reference/products/tax-categories) for the meaning of each value. If you omit it, the product has no category. A `null` value returns a `400`. */
+  tax_category?: CreateProductRequestTaxCategory | (string & {}) | undefined;
   /** The display name of the product. Maximum 80 characters. */
   title: string;
   /** Whether the product is visible to customers. */
@@ -275,6 +309,15 @@ export interface ProductExperience {
   name: string;
 }
 export type ProductExperiencesList = Array<ProductExperience>;
+export interface ProductFaq {
+  /** Answer shown when a buyer opens the question. */
+  answer: string;
+  /** Question ID, prefixed `faq_`. */
+  id: string;
+  /** Question shown on the product page. */
+  question: string;
+}
+export type ProductFaqList = Array<ProductFaq>;
 export interface ProductGalleryImage {
   /** Uploaded file MIME type, such as image/jpeg. */
   content_type: string | null;
@@ -291,6 +334,68 @@ export type ProductLabelsList = Array<string>;
 export type ProductMarketplaceStatus = "not_available" | "pending_review" | "live_marketplace";
 /** Enrollment status in the member affiliate program. */
 export type ProductMemberAffiliateStatus = "enabled" | "disabled";
+/** Accent color of the product page. `null` when the product page uses the default color. */
+export type ProductPageConfigAccentColor =
+  | "ruby"
+  | "tomato"
+  | "red"
+  | "crimson"
+  | "pink"
+  | "plum"
+  | "purple"
+  | "violet"
+  | "iris"
+  | "cyan"
+  | "teal"
+  | "jade"
+  | "green"
+  | "grass"
+  | "brown"
+  | "blue"
+  | "orange"
+  | "indigo"
+  | "sky"
+  | "mint"
+  | "yellow"
+  | "amber"
+  | "lime"
+  | "lemon"
+  | "magenta"
+  | "gold"
+  | "bronze"
+  | "gray";
+export interface ProductPageConfig {
+  /** Accent color of the product page. `null` when the product page uses the default color. */
+  accent_color: ProductPageConfigAccentColor | null;
+  /** Whether the product page shows customer reviews. */
+  show_reviews: boolean;
+  /** Whether the product page shows a sale banner above the page. */
+  show_sale_banner: boolean;
+  /** Discount the product page shows next to a struck-through price, as a percent, where `20` means 20%. `null` when no discount is shown. */
+  strike_through_percentage: number | null;
+}
+/** Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's `tax_remitted_by` is `self`, a tax code on the product or the account takes priority. See [Tax Categories](/api-reference/products/tax-categories) for the meaning of each value. `null` when the product has no category. */
+export type ProductTaxCategory =
+  | "community"
+  | "prerecorded"
+  | "downloads"
+  | "newsletter"
+  | "bundle"
+  | "livestream_business"
+  | "livestream_personal"
+  | "learning_membership_with_library"
+  | "learning_membership_live_only"
+  | "coaching_business"
+  | "coaching_personal"
+  | "software_business"
+  | "software_personal"
+  | "done_for_you"
+  | "in_person_business"
+  | "in_person_social"
+  | "physical"
+  | "physical_bundle";
+/** Who set `tax_category`. `self` means that the account set it. The account can change it. `whop` means that Whop set it. An update that sends a different category returns a `409`. `null` when `tax_category` is `null`. */
+export type ProductTaxCategorySetBy = "self" | "whop";
 export interface AccountSummary {
   /** Account ID, prefixed `biz_`. */
   id: string;
@@ -320,7 +425,7 @@ export interface PlanCustomField {
 export type VariantListItemCustomFieldsList = Array<PlanCustomField>;
 /** Sales method for this variant. */
 export type VariantListItemReleaseMethod = "buy_now" | "waitlist";
-/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
+/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
 export type VariantListItemThreeDsLevel =
   | "mandate_challenge"
   | "mandate_if_required"
@@ -363,7 +468,7 @@ export interface VariantListItem {
   image: unknown | null;
   /** Initial purchase price, in `currency`. */
   initial_price: number;
-  /** Total charged at checkout for one unit, before promo codes and tax. For recurring variants it is `initial_price` plus the first `renewal_price`. It is `initial_price` alone while a free trial applies or the `subscription_starts_at` metadata key is in the future. The trial does not apply when the viewing user has already used one for this variant. Stated in `currency`. */
+  /** Total charged at checkout for one unit, before promo codes and tax. For recurring variants it is `initial_price` plus the first `renewal_price`. It is `initial_price` alone while a free trial applies or the `subscription_starts_at` metadata key is in the future. This estimate uses the viewing user's variant history. A checkout configuration with `trial_eligibility: always` can apply the configured trial regardless of this history. Stated in `currency`. */
   initial_price_due: Money;
   /** Private notes not shown to customers. `null` unless the actor has the `plan:basic:read` scope on the variant's account. */
   internal_notes: string | null;
@@ -397,9 +502,9 @@ export interface VariantListItem {
   strike_through_initial_price: number | null;
   /** Original renewal price shown with a strikethrough, in `currency`. `null` when no strikethrough is set. */
   strike_through_renewal_price: number | null;
-  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
+  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
   three_ds_level: VariantListItemThreeDsLevel | null;
-  /** Variant display name shown to customers. Maximum 30 characters. A variant created without one defaults to its attribute values joined with ` / `. `null` if no title has been set. */
+  /** Variant display name shown to customers. Maximum 80 characters. A variant created without one defaults to its attribute values joined with ` / `. `null` if no title has been set. */
   title: string | null;
   /** Free trial days before the first renewal charge. `null` if no trial is configured or the user has already used a trial for this variant. */
   trial_period_days: number | null;
@@ -424,6 +529,8 @@ export interface Product {
   account: unknown | null;
   /** Average star rating across published reviews for this product, from `1.0` to `5.0`. Returns `0.0` when no published-review rating is available. */
   average_review_rating: number;
+  /** Business type the product belongs to. It comes from the product's category, and is the account's own business type when the category allows it. See the [business types and industries glossary](/api-reference/accounts/account#business-types-and-industries-glossary) for valid values. `null` when neither is classified. */
+  business_type: string | null;
   /** Whether checkout collects a shipping address, so the product ships physically. Fulfillment apps use it to skip digital items in mixed carts. */
   collect_shipping_address: boolean;
   /** When the product was created, as an ISO 8601 timestamp. */
@@ -443,6 +550,7 @@ export interface Product {
   experiences: ProductExperiencesList;
   /** External identifier stored on the product for your own reference. */
   external_identifier: string | null;
+  faq: ProductFaqList;
   gallery_images: ProductGalleryImagesList;
   /** Commission rate affiliates earn through the global affiliate program. */
   global_affiliate_percentage: number | null;
@@ -452,6 +560,8 @@ export interface Product {
   headline: string | null;
   /** Product ID, prefixed `prod_`. */
   id: string;
+  /** Industry type the product belongs to, within its `business_type`. It comes from the product's category, and is the account's own industry type when the category allows it. `null` when neither is classified. */
+  industry_type: string | null;
   labels: ProductLabelsList;
   /** Logo image URL shown on product pages and in search results. `null` when the product has no logo. */
   logo_url: string | null;
@@ -467,12 +577,18 @@ export interface Product {
   metadata: unknown | null;
   /** User who owns the account selling this product. */
   owner_user: unknown | null;
-  /** Tax classification code for this product, or `null` if no tax code is set. */
+  /** Display settings of the product page. */
+  product_page_config: ProductPageConfig;
+  /** Tax code for this product. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. `null` when the product has no tax code. */
   product_tax_code: unknown | null;
   /** Published customer reviews for this product. */
   published_reviews_count: number;
   /** URL slug for the product's public link. */
   route: string;
+  /** Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's `tax_remitted_by` is `self`, a tax code on the product or the account takes priority. See [Tax Categories](/api-reference/products/tax-categories) for the meaning of each value. `null` when the product has no category. */
+  tax_category: ProductTaxCategory | null;
+  /** Who set `tax_category`. `self` means that the account set it. The account can change it. `whop` means that Whop set it. An update that sends a different category returns a `409`. `null` when `tax_category` is `null`. */
+  tax_category_set_by: ProductTaxCategorySetBy | null;
   /** Product display name shown to customers. */
   title: string;
   /** When the product was last updated, as an ISO 8601 timestamp. */
@@ -656,6 +772,26 @@ export type UpdateProductRequestGalleryImagesItem = CreateProductRequestGalleryI
 export type UpdateProductRequestGalleryImagesList = Array<CreateProductRequestGalleryImagesItem>;
 /** Labels used to group products into collections. Replaces the existing labels. Send an empty array to clear them. */
 export type UpdateProductRequestLabelsList = Array<string>;
+/** Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's `tax_remitted_by` is `self`, a tax code on the product or the account takes priority. See [Tax Categories](/api-reference/products/tax-categories) for the meaning of each value. You cannot remove a category after you set it. A `null` value returns a `400`. If Whop set the category, an update that sends a different category returns a `409` with the code `tax_category_set_by_whop`. */
+export type UpdateProductRequestTaxCategory =
+  | "community"
+  | "prerecorded"
+  | "downloads"
+  | "newsletter"
+  | "bundle"
+  | "livestream_business"
+  | "livestream_personal"
+  | "learning_membership_with_library"
+  | "learning_membership_live_only"
+  | "coaching_business"
+  | "coaching_personal"
+  | "software_business"
+  | "software_personal"
+  | "done_for_you"
+  | "in_person_business"
+  | "in_person_social"
+  | "physical"
+  | "physical_bundle";
 /** Unit of weight. */
 export type UpdateProductRequestWeightUnit = "g" | "kg" | "oz" | "lb";
 /** Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it. */
@@ -682,10 +818,12 @@ export interface UpdateProductRequest {
   labels?: UpdateProductRequestLabelsList | null | undefined;
   /** Custom key-value pairs to store on the product. */
   metadata?: unknown | null | undefined;
-  /** The unique identifier of the tax classification code. See the available [product categories](https://docs.numeral.com/essentials/product-categories). */
+  /** Tax code ID, prefixed `ptc_`, or a tax code such as `SOFTWARE_B2B`. Whop uses it only on direct sales when the account's `tax_remitted_by` is `self`. Send `null` to remove the code. See [Product Tax Codes](/api-reference/products/tax-codes). */
   product_tax_code_id?: string | null | undefined;
   /** Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product. */
   send_welcome_message?: boolean | null | undefined;
+  /** Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's `tax_remitted_by` is `self`, a tax code on the product or the account takes priority. See [Tax Categories](/api-reference/products/tax-categories) for the meaning of each value. You cannot remove a category after you set it. A `null` value returns a `400`. If Whop set the category, an update that sends a different category returns a `409` with the code `tax_category_set_by_whop`. */
+  tax_category?: UpdateProductRequestTaxCategory | (string & {}) | undefined;
   /** The display name of the product. Maximum 80 characters. */
   title?: string | undefined;
   /** Whether the product is visible to customers. */
@@ -704,7 +842,7 @@ export interface V1ErrorResponseError {
 export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
-export type CreateProductError = Conflict | WhopOpError;
+export type CreateProductError = BadRequest | Conflict | WhopOpError;
 /** Create Product Creates a new product for an account. */
 export const createProduct: API.OperationMethod<
   CreateProductRequest,
@@ -713,8 +851,8 @@ export const createProduct: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<CreateProductRequest>,
-  output: __S(86, __c5, 6) as any as S.Schema<Product>,
-  errors: [Conflict],
+  output: __S(89, __c5, 9) as any as S.Schema<Product>,
+  errors: [BadRequest, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
   retry: Retry.Retry,
@@ -749,7 +887,7 @@ export const getProduct: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c7, 0) as any as S.Schema<GetProductRequest>,
-  output: __S(86, __c5, 6) as any as S.Schema<Product>,
+  output: __S(89, __c5, 9) as any as S.Schema<Product>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -797,7 +935,7 @@ export const publishProduct: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(144, __c9, 0) as any as S.Schema<PublishProductRequest>,
-  output: __S(86, __c5, 6) as any as S.Schema<Product>,
+  output: __S(89, __c5, 9) as any as S.Schema<Product>,
   errors: [NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -815,7 +953,7 @@ export const unpublishProduct: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c10, 0) as any as S.Schema<UnpublishProductRequest>,
-  output: __S(86, __c5, 6) as any as S.Schema<Product>,
+  output: __S(89, __c5, 9) as any as S.Schema<Product>,
   errors: [NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -824,7 +962,7 @@ export const unpublishProduct: API.OperationMethod<
   span: "UnpublishProduct",
 }));
 
-export type UpdateProductError = NotFound | WhopOpError;
+export type UpdateProductError = BadRequest | NotFound | Conflict | WhopOpError;
 /** Update Product Updates an existing product. */
 export const updateProduct: API.OperationMethod<
   UpdateProductRequest,
@@ -833,8 +971,8 @@ export const updateProduct: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<UpdateProductRequest>,
-  output: __S(86, __c5, 6) as any as S.Schema<Product>,
-  errors: [NotFound],
+  output: __S(89, __c5, 9) as any as S.Schema<Product>,
+  errors: [BadRequest, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
   retry: Retry.Retry,
@@ -876,6 +1014,7 @@ function __c1(j: number): any {
           metadata: S.optional(S.NullOr(S.Unknown)),
           product_tax_code_id: S.optional(S.NullOr(S.String)),
           send_welcome_message: S.optional(S.NullOr(S.Boolean)),
+          tax_category: S.optional(S.String),
           title: S.optional(S.String),
           visibility: S.optional(S.String),
           weight: S.optional(S.NullOr(__S(66, __c4, 2))),
@@ -907,6 +1046,7 @@ function __c2(j: number): any {
           redirect_purchase_url: S.optional(S.NullOr(S.String)),
           route: S.optional(S.NullOr(S.String)),
           send_welcome_message: S.optional(S.NullOr(S.Boolean)),
+          tax_category: S.optional(S.String),
           title: S.String,
           visibility: S.optional(S.String),
           weight: S.optional(S.NullOr(__S(66, __c4, 2))),
@@ -1016,13 +1156,32 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          answer: S.String,
+          id: S.String,
+          question: S.String,
+        }),
+      ).annotate({ identifier: "ProductFaq" });
+    case 1:
+      return S.Array(__S(80, __c5, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          accent_color: S.NullOr(S.String),
+          show_reviews: S.Boolean,
+          show_sale_banner: S.Boolean,
+          strike_through_percentage: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "ProductPageConfig" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
           title: S.String,
         }),
       ).annotate({ identifier: "AccountSummary" });
-    case 1:
+    case 4:
       return S.Record(S.String, S.String);
-    case 2:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           field_type: S.String,
@@ -1033,15 +1192,15 @@ function __c5(j: number): any {
           required: S.Boolean,
         }),
       ).annotate({ identifier: "PlanCustomField" });
-    case 3:
-      return S.Array(__S(82, __c5, 2));
-    case 4:
+    case 6:
+      return S.Array(__S(85, __c5, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          account: S.NullOr(__S(80, __c5, 0)),
+          account: S.NullOr(__S(83, __c5, 3)),
           adaptive_pricing_enabled: S.Boolean,
           allow_multiple_quantity: S.Boolean,
-          attributes: S.NullOr(__S(81, __c5, 1)),
+          attributes: S.NullOr(__S(84, __c5, 4)),
           billing_period: S.NullOr(S.Number),
           billing_type: S.String,
           cancel_discount_intervals: S.NullOr(S.Number),
@@ -1049,7 +1208,7 @@ function __c5(j: number): any {
           checkout_styling: S.NullOr(S.Unknown),
           created_at: S.String,
           currency: S.String,
-          custom_fields: __S(83, __c5, 3),
+          custom_fields: __S(86, __c5, 6),
           description: S.NullOr(S.String),
           expiration_days: S.NullOr(S.Number),
           formatted_price: S.String,
@@ -1081,13 +1240,14 @@ function __c5(j: number): any {
           visibility: S.String,
         }),
       ).annotate({ identifier: "VariantListItem" });
-    case 5:
-      return S.Array(__S(84, __c5, 4));
-    case 6:
+    case 8:
+      return S.Array(__S(87, __c5, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           account: S.NullOr(S.Unknown),
           average_review_rating: S.Number,
+          business_type: S.NullOr(S.String),
           collect_shipping_address: S.Boolean,
           created_at: S.String,
           custom_cta: S.NullOr(S.String),
@@ -1098,11 +1258,13 @@ function __c5(j: number): any {
           dimensions: S.NullOr(__S(64, __c4, 0)),
           experiences: __S(72, __c4, 8),
           external_identifier: S.NullOr(S.String),
+          faq: __S(81, __c5, 1),
           gallery_images: __S(74, __c4, 10),
           global_affiliate_percentage: S.NullOr(S.Number),
           global_affiliate_status: S.NullOr(S.String),
           headline: S.NullOr(S.String),
           id: S.String,
+          industry_type: S.NullOr(S.String),
           labels: __S(65, __c4, 1),
           logo_url: S.NullOr(S.String),
           marketplace_status: S.String,
@@ -1111,13 +1273,16 @@ function __c5(j: number): any {
           member_count: S.Number,
           metadata: S.NullOr(S.Unknown),
           owner_user: S.NullOr(S.Unknown),
+          product_page_config: __S(82, __c5, 2),
           product_tax_code: S.NullOr(S.Unknown),
           published_reviews_count: S.Number,
           route: S.String,
+          tax_category: S.NullOr(S.String),
+          tax_category_set_by: S.NullOr(S.String),
           title: S.String,
           updated_at: S.String,
           variant_attributes: S.NullOr(S.Unknown),
-          variants: S.NullOr(__S(85, __c5, 5)),
+          variants: S.NullOr(__S(88, __c5, 8)),
           verified: S.Boolean,
           visibility: S.NullOr(S.String),
           weight: S.NullOr(__S(66, __c4, 2)),

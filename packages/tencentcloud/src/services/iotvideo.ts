@@ -217,8 +217,8 @@ export interface CreateCOSCredentialsResponse {
   StorageRegion?: string | undefined;
   StoragePath?: string | undefined;
   SecretID?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   ExpiredTime?: number | undefined;
   RequestId?: string | undefined;
 }
@@ -1287,7 +1287,7 @@ export interface DescribeProductDynamicRegisterRequest {
 }
 export interface DescribeProductDynamicRegisterResponse {
   RegisterType?: number | undefined;
-  ProductSecret?: string | Redacted.Redacted<string> | undefined;
+  ProductSecret?: Redacted.Redacted<string> | undefined;
   RegisterLimit?: number | undefined;
   RequestId?: string | undefined;
 }
@@ -1536,7 +1536,7 @@ export interface ModifyProductDynamicRegisterRequest {
 }
 export interface ModifyProductDynamicRegisterResponse {
   RegisterType?: number | undefined;
-  ProductSecret?: string | Redacted.Redacted<string> | undefined;
+  ProductSecret?: Redacted.Redacted<string> | undefined;
   RegisterLimit?: number | undefined;
   RequestId?: string | undefined;
 }

@@ -1,0 +1,17 @@
+{
+  "description": "Align ddos_protection#AdvancedTcpProtectionSynProtectionRulesList with distilled cloudflare/ddos-protection listAdvancedTcpProtectionSynProtectionRules",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.magic_transit#ListAdvancedTcpProtectionConfigSynProtectionRules/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.magic_transit#AdvancedTcpProtectionNotEntitled"
+        },
+        {
+          "target": "com.cloudflare.magic_transit#Forbidden"
+        }
+      ]
+    }
+  ]
+}

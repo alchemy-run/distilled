@@ -33,9 +33,9 @@ export interface CreateWarehouseMigrationRequest {
   /** The ETL vendor to import from. * `fivetran` - Fivetran */
   provider: WarehouseMigrationProviderEnum | (string & {});
   /** Read-only API key for the vendor account. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** Secret that belongs to the API key. */
-  api_secret: string | Redacted.Redacted<string>;
+  api_secret: Redacted.Redacted<string>;
 }
 /** * `pending` - Pending * `crawling` - Crawling * `ready` - Ready * `failed` - Failed */
 export type WarehouseMigrationStatusEnum = "pending" | "crawling" | "ready" | "failed";

@@ -216,12 +216,12 @@ export interface OpenTunnelRequest {
   destinationConfig?: DestinationConfig | undefined;
   timeoutConfig?: TimeoutConfig | undefined;
 }
-export type ClientAccessToken = string | redacted.Redacted<string>;
+export type ClientAccessToken = redacted.Redacted<string>;
 export interface OpenTunnelResponse {
   tunnelId?: string | undefined;
   tunnelArn?: string | undefined;
-  sourceAccessToken?: string | redacted.Redacted<string> | undefined;
-  destinationAccessToken?: string | redacted.Redacted<string> | undefined;
+  sourceAccessToken?: redacted.Redacted<string> | undefined;
+  destinationAccessToken?: redacted.Redacted<string> | undefined;
 }
 export type ClientMode = "SOURCE" | "DESTINATION" | "ALL" | (string & {});
 export interface RotateTunnelAccessTokenRequest {
@@ -231,8 +231,8 @@ export interface RotateTunnelAccessTokenRequest {
 }
 export interface RotateTunnelAccessTokenResponse {
   tunnelArn?: string | undefined;
-  sourceAccessToken?: string | redacted.Redacted<string> | undefined;
-  destinationAccessToken?: string | redacted.Redacted<string> | undefined;
+  sourceAccessToken?: redacted.Redacted<string> | undefined;
+  destinationAccessToken?: redacted.Redacted<string> | undefined;
 }
 export interface TagResourceRequest {
   resourceArn: string;

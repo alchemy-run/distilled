@@ -43,7 +43,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,7 +64,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +85,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -82,21 +106,26 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
-
-/** Scan schedule configuration. */
-export interface Schedule {
-  /** Required. The duration of time between executions in days. */
-  intervalDurationDays?: number | undefined;
-  /** A timestamp indicates when the next run will be scheduled. The value is refreshed by the server after each run. If unspecified, it will default to current server time, which means the scan will be scheduled to start immediately. */
-  scheduleTime?: string | undefined;
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
 }
+
 export type ScanConfigUserAgentEnum =
   | "USER_AGENT_UNSPECIFIED"
   | "CHROME_LINUX"
   | "CHROME_ANDROID"
   | "SAFARI_IPHONE";
-export type StringList = Array<string>;
+export type ScanRunExecutionStateEnum =
+  | "EXECUTION_STATE_UNSPECIFIED"
+  | "QUEUED"
+  | "SCANNING"
+  | "FINISHED";
 export type ScanRunWarningTraceCodeEnum =
   | "CODE_UNSPECIFIED"
   | "INSUFFICIENT_CRAWL_RESULTS"
@@ -110,15 +139,6 @@ export interface ScanRunWarningTrace {
   code?: ScanRunWarningTraceCodeEnum | (string & {}) | undefined;
 }
 export type ScanRunWarningTraceList = Array<ScanRunWarningTrace>;
-export type ScanRunErrorTraceCodeEnum =
-  | "CODE_UNSPECIFIED"
-  | "INTERNAL_ERROR"
-  | "SCAN_CONFIG_ISSUE"
-  | "AUTHENTICATION_CONFIG_ISSUE"
-  | "TIMED_OUT_WHILE_SCANNING"
-  | "TOO_MANY_REDIRECTS"
-  | "TOO_MANY_HTTP_ERRORS"
-  | "STARTING_URLS_CRAWL_HTTP_ERRORS";
 export type ScanConfigErrorCodeEnum =
   | "CODE_UNSPECIFIED"
   | "OK"
@@ -170,45 +190,56 @@ export interface ScanConfigError {
   /** Indicates the reason code for a configuration failure. */
   code?: ScanConfigErrorCodeEnum | (string & {}) | undefined;
 }
+export type ScanRunErrorTraceCodeEnum =
+  | "CODE_UNSPECIFIED"
+  | "INTERNAL_ERROR"
+  | "SCAN_CONFIG_ISSUE"
+  | "AUTHENTICATION_CONFIG_ISSUE"
+  | "TIMED_OUT_WHILE_SCANNING"
+  | "TOO_MANY_REDIRECTS"
+  | "TOO_MANY_HTTP_ERRORS"
+  | "STARTING_URLS_CRAWL_HTTP_ERRORS";
 /** Output only. Defines an error trace message for a ScanRun. */
 export interface ScanRunErrorTrace {
-  /** Indicates the error reason code. */
-  code?: ScanRunErrorTraceCodeEnum | (string & {}) | undefined;
   /** If the scan encounters SCAN_CONFIG_ISSUE error, this field has the error message encountered during scan configuration validation that is performed before each scan run. */
   scanConfigError?: ScanConfigError | undefined;
+  /** Indicates the error reason code. */
+  code?: ScanRunErrorTraceCodeEnum | (string & {}) | undefined;
   /** If the scan encounters TOO_MANY_HTTP_ERRORS, this field indicates the most common HTTP error code, if such is available. For example, if this code is 404, the scan has encountered too many NOT_FOUND responses. */
   mostCommonHttpErrorCode?: number | undefined;
 }
-export type ScanRunExecutionStateEnum =
-  | "EXECUTION_STATE_UNSPECIFIED"
-  | "QUEUED"
-  | "SCANNING"
-  | "FINISHED";
 export type ScanRunResultStateEnum = "RESULT_STATE_UNSPECIFIED" | "SUCCESS" | "ERROR" | "KILLED";
 /** A ScanRun is a output-only resource representing an actual run of the scan. Next id: 12 */
 export interface ScanRun {
-  /** A list of warnings, if such are encountered during this scan run. */
-  warningTraces?: ScanRunWarningTraceList | undefined;
-  /** The resource name of the ScanRun. The name follows the format of 'projects/{projectId}/scanConfigs/{scanConfigId}/scanRuns/{scanRunId}'. The ScanRun IDs are generated by the system. */
-  name?: string | undefined;
-  /** If result_state is an ERROR, this field provides the primary reason for scan's termination and more details, if such are available. */
-  errorTrace?: ScanRunErrorTrace | undefined;
   /** The percentage of total completion ranging from 0 to 100. If the scan is in queue, the value is 0. If the scan is running, the value ranges from 0 to 100. If the scan is finished, the value is 100. */
   progressPercent?: number | undefined;
+  /** The number of URLs tested during this ScanRun. If the scan is in progress, the value represents the number of URLs tested up to now. The number of URLs tested is usually larger than the number URLS crawled because typically a crawled URL is tested with multiple test payloads. */
+  urlsTestedCount?: string | undefined;
   /** The execution state of the ScanRun. */
   executionState?: ScanRunExecutionStateEnum | (string & {}) | undefined;
   /** Whether the scan run has found any vulnerabilities. */
   hasVulnerabilities?: boolean | undefined;
-  /** The result state of the ScanRun. This field is only available after the execution state reaches "FINISHED". */
-  resultState?: ScanRunResultStateEnum | (string & {}) | undefined;
-  /** The time at which the ScanRun started. */
-  startTime?: string | undefined;
-  /** The time at which the ScanRun reached termination state - that the ScanRun is either finished or stopped by user. */
-  endTime?: string | undefined;
-  /** The number of URLs tested during this ScanRun. If the scan is in progress, the value represents the number of URLs tested up to now. The number of URLs tested is usually larger than the number URLS crawled because typically a crawled URL is tested with multiple test payloads. */
-  urlsTestedCount?: string | undefined;
+  /** A list of warnings, if such are encountered during this scan run. */
+  warningTraces?: ScanRunWarningTraceList | undefined;
+  /** The resource name of the ScanRun. The name follows the format of 'projects/{projectId}/scanConfigs/{scanConfigId}/scanRuns/{scanRunId}'. The ScanRun IDs are generated by the system. */
+  name?: string | undefined;
   /** The number of URLs crawled during this ScanRun. If the scan is in progress, the value represents the number of URLs crawled up to now. */
   urlsCrawledCount?: string | undefined;
+  /** If result_state is an ERROR, this field provides the primary reason for scan's termination and more details, if such are available. */
+  errorTrace?: ScanRunErrorTrace | undefined;
+  /** The time at which the ScanRun reached termination state - that the ScanRun is either finished or stopped by user. */
+  endTime?: string | undefined;
+  /** The time at which the ScanRun started. */
+  startTime?: string | undefined;
+  /** The result state of the ScanRun. This field is only available after the execution state reaches "FINISHED". */
+  resultState?: ScanRunResultStateEnum | (string & {}) | undefined;
+}
+/** Scan schedule configuration. */
+export interface Schedule {
+  /** A timestamp indicates when the next run will be scheduled. The value is refreshed by the server after each run. If unspecified, it will default to current server time, which means the scan will be scheduled to start immediately. */
+  scheduleTime?: string | undefined;
+  /** Required. The duration of time between executions in days. */
+  intervalDurationDays?: number | undefined;
 }
 export type ScanConfigTargetPlatformsItemEnum =
   | "TARGET_PLATFORM_UNSPECIFIED"
@@ -219,11 +250,18 @@ export type ScanConfigTargetPlatformsItemEnum =
 export type ScanConfigTargetPlatformsItemEnumList = Array<
   ScanConfigTargetPlatformsItemEnum | (string & {})
 >;
-export type ScanConfigRiskLevelEnum = "RISK_LEVEL_UNSPECIFIED" | "NORMAL" | "LOW";
 export type ScanConfigExportToSecurityCommandCenterEnum =
   | "EXPORT_TO_SECURITY_COMMAND_CENTER_UNSPECIFIED"
   | "ENABLED"
   | "DISABLED";
+export type ScanConfigRiskLevelEnum = "RISK_LEVEL_UNSPECIFIED" | "NORMAL" | "LOW";
+/** Describes authentication configuration that uses a Google account. */
+export interface GoogleAccount {
+  /** Required. The user name of the Google account. */
+  username?: string | undefined;
+  /** Required. Input only. The password of the Google account. The credential is stored encrypted and not returned in any response nor included in audit logs. */
+  password?: Redacted.Redacted<string> | undefined;
+}
 /** Describes authentication configuration when Web-Security-Scanner service account is added in Identity-Aware-Proxy (IAP) access policies. */
 export interface IapTestServiceAccountInfo {
   /** Required. Describes OAuth2 Client ID of resources protected by Identity-Aware-Proxy(IAP). */
@@ -236,84 +274,88 @@ export interface IapCredential {
 }
 /** Describes authentication configuration that uses a custom account. */
 export interface CustomAccount {
+  /** Required. The login form URL of the website. */
+  loginUrl?: string | undefined;
   /** Required. The user name of the custom account. */
   username?: string | undefined;
   /** Required. Input only. The password of the custom account. The credential is stored encrypted and not returned in any response nor included in audit logs. */
-  password?: string | Redacted.Redacted<string> | undefined;
-  /** Required. The login form URL of the website. */
-  loginUrl?: string | undefined;
-}
-/** Describes authentication configuration that uses a Google account. */
-export interface GoogleAccount {
-  /** Required. Input only. The password of the Google account. The credential is stored encrypted and not returned in any response nor included in audit logs. */
-  password?: string | Redacted.Redacted<string> | undefined;
-  /** Required. The user name of the Google account. */
-  username?: string | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Scan authentication configuration. */
 export interface Authentication {
+  /** Authentication using a Google account. */
+  googleAccount?: GoogleAccount | undefined;
   /** Authentication using Identity-Aware-Proxy (IAP). */
   iapCredential?: IapCredential | undefined;
   /** Authentication using a custom account. */
   customAccount?: CustomAccount | undefined;
-  /** Authentication using a Google account. */
-  googleAccount?: GoogleAccount | undefined;
 }
+export type StringList = Array<string>;
 /** A ScanConfig resource contains the configurations to launch a scan. */
 export interface ScanConfig {
-  /** The schedule of the ScanConfig. */
-  schedule?: Schedule | undefined;
-  /** Whether to keep scanning even if most requests return HTTP error codes. */
-  ignoreHttpStatusErrors?: boolean | undefined;
   /** The user agent used during scanning. */
   userAgent?: ScanConfigUserAgentEnum | (string & {}) | undefined;
-  /** Required. The starting URLs from which the scanner finds site pages. */
-  startingUrls?: StringList | undefined;
-  /** The resource name of the ScanConfig. The name follows the format of 'projects/{projectId}/scanConfigs/{scanConfigId}'. The ScanConfig IDs are generated by the system. */
-  name?: string | undefined;
-  /** Required. The user provided display name of the ScanConfig. */
-  displayName?: string | undefined;
-  /** The excluded URL patterns as described in https://cloud.google.com/security-command-center/docs/how-to-use-web-security-scanner#excluding_urls */
-  blacklistPatterns?: StringList | undefined;
+  /** Whether the scan config is managed by Web Security Scanner, output only. */
+  managedScan?: boolean | undefined;
   /** Latest ScanRun if available. */
   latestRun?: ScanRun | undefined;
-  /** Whether the scan configuration has enabled static IP address scan feature. If enabled, the scanner will access applications from static IP addresses. */
-  staticIpScan?: boolean | undefined;
+  /** Required. The user provided display name of the ScanConfig. */
+  displayName?: string | undefined;
+  /** The schedule of the ScanConfig. */
+  schedule?: Schedule | undefined;
   /** Set of Google Cloud platforms targeted by the scan. If empty, APP_ENGINE will be used as a default. */
   targetPlatforms?: ScanConfigTargetPlatformsItemEnumList | undefined;
-  /** The risk level selected for the scan */
-  riskLevel?: ScanConfigRiskLevelEnum | (string & {}) | undefined;
-  /** The maximum QPS during scanning. A valid value ranges from 5 to 20 inclusively. If the field is unspecified or its value is set 0, server will default to 15. Other values outside of [5, 20] range will be rejected with INVALID_ARGUMENT error. */
-  maxQps?: number | undefined;
   /** Controls export of scan configurations and results to Security Command Center. */
   exportToSecurityCommandCenter?:
     | ScanConfigExportToSecurityCommandCenterEnum
     | (string & {})
     | undefined;
-  /** Whether the scan config is managed by Web Security Scanner, output only. */
-  managedScan?: boolean | undefined;
+  /** Whether the scan configuration has enabled static IP address scan feature. If enabled, the scanner will access applications from static IP addresses. */
+  staticIpScan?: boolean | undefined;
+  /** Whether to keep scanning even if most requests return HTTP error codes. */
+  ignoreHttpStatusErrors?: boolean | undefined;
+  /** The risk level selected for the scan */
+  riskLevel?: ScanConfigRiskLevelEnum | (string & {}) | undefined;
+  /** The maximum QPS during scanning. A valid value ranges from 5 to 20 inclusively. If the field is unspecified or its value is set 0, server will default to 15. Other values outside of [5, 20] range will be rejected with INVALID_ARGUMENT error. */
+  maxQps?: number | undefined;
   /** The authentication configuration. If specified, service will use the authentication configuration during scanning. */
   authentication?: Authentication | undefined;
+  /** The excluded URL patterns as described in https://cloud.google.com/security-command-center/docs/how-to-use-web-security-scanner#excluding_urls */
+  blacklistPatterns?: StringList | undefined;
+  /** The resource name of the ScanConfig. The name follows the format of 'projects/{projectId}/scanConfigs/{scanConfigId}'. The ScanConfig IDs are generated by the system. */
+  name?: string | undefined;
+  /** Required. The starting URLs from which the scanner finds site pages. */
+  startingUrls?: StringList | undefined;
 }
 export interface CreateProjectsScanConfigsRequest extends ScanConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name where the scan is created, which should be a project resource name in the format 'projects/{projectId}'. */
   parent: string;
 }
 export interface DeleteProjectsScanConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the ScanConfig to be deleted. The name follows the format of 'projects/{projectId}/scanConfigs/{scanConfigId}'. */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface GetProjectsScanConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the ScanConfig to be returned. The name follows the format of 'projects/{projectId}/scanConfigs/{scanConfigId}'. */
   name: string;
 }
 export interface GetProjectsScanConfigsScanRunsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the ScanRun to be returned. The name follows the format of 'projects/{projectId}/scanConfigs/{scanConfigId}/scanRuns/{scanRunId}'. */
   name: string;
 }
 export interface GetProjectsScanConfigsScanRunsFindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the Finding to be returned. The name follows the format of 'projects/{projectId}/scanConfigs/{scanConfigId}/scanRuns/{scanRunId}/findings/{findingId}'. */
   name: string;
 }
@@ -322,19 +364,33 @@ export interface VulnerableParameters {
   /** The vulnerable parameter names. */
   parameterNames?: StringList | undefined;
 }
+/** ! Information about a vulnerability with an HTML. */
+export interface Form {
+  /** ! The URI where to send the form when it's submitted. */
+  actionUri?: string | undefined;
+  /** ! The names of form fields related to the vulnerability. */
+  fields?: StringList | undefined;
+}
+/** Information reported for an XSS. */
+export interface Xss {
+  /** Stack traces leading to the point where the XSS occurred. */
+  stackTraces?: StringList | undefined;
+  /** An error message generated by a javascript breakage. */
+  errorMessage?: string | undefined;
+}
 /** Information regarding any resource causing the vulnerability such as JavaScript sources, image, audio files, etc. */
 export interface ViolatingResource {
-  /** The MIME type of this resource. */
-  contentType?: string | undefined;
   /** URL of this violating resource. */
   resourceUrl?: string | undefined;
+  /** The MIME type of this resource. */
+  contentType?: string | undefined;
 }
 /** Describes a HTTP Header. */
 export interface Header {
-  /** Header name. */
-  name?: string | undefined;
   /** Header value. */
   value?: string | undefined;
+  /** Header name. */
+  name?: string | undefined;
 }
 export type HeaderList = Array<Header>;
 /** Information about vulnerable or missing HTTP Headers. */
@@ -344,23 +400,6 @@ export interface VulnerableHeaders {
   /** List of missing headers. */
   missingHeaders?: HeaderList | undefined;
 }
-export type FindingSeverityEnum = "SEVERITY_UNSPECIFIED" | "CRITICAL" | "HIGH" | "MEDIUM" | "LOW";
-/** ! Information about a vulnerability with an HTML. */
-export interface Form {
-  /** ! The names of form fields related to the vulnerability. */
-  fields?: StringList | undefined;
-  /** ! The URI where to send the form when it's submitted. */
-  actionUri?: string | undefined;
-}
-/** Information reported for an outdated library. */
-export interface OutdatedLibrary {
-  /** URLs to learn more information about the vulnerabilities in the library. */
-  learnMoreUrls?: StringList | undefined;
-  /** The name of the outdated library. */
-  libraryName?: string | undefined;
-  /** The version number. */
-  version?: string | undefined;
-}
 export type XxePayloadLocationEnum = "LOCATION_UNSPECIFIED" | "COMPLETE_REQUEST_BODY";
 /** Information reported for an XXE. */
 export interface Xxe {
@@ -369,118 +408,129 @@ export interface Xxe {
   /** The XML string that triggered the XXE vulnerability. Non-payload values might be redacted. */
   payloadValue?: string | undefined;
 }
-/** Information reported for an XSS. */
-export interface Xss {
-  /** An error message generated by a javascript breakage. */
-  errorMessage?: string | undefined;
-  /** Stack traces leading to the point where the XSS occurred. */
-  stackTraces?: StringList | undefined;
+export type FindingSeverityEnum = "SEVERITY_UNSPECIFIED" | "CRITICAL" | "HIGH" | "MEDIUM" | "LOW";
+/** Information reported for an outdated library. */
+export interface OutdatedLibrary {
+  /** URLs to learn more information about the vulnerabilities in the library. */
+  learnMoreUrls?: StringList | undefined;
+  /** The version number. */
+  version?: string | undefined;
+  /** The name of the outdated library. */
+  libraryName?: string | undefined;
 }
 /** A Finding resource represents a vulnerability instance identified during a ScanRun. */
 export interface Finding {
   /** An addon containing information about request parameters which were found to be vulnerable. */
   vulnerableParameters?: VulnerableParameters | undefined;
-  /** The description of the vulnerability. */
-  description?: string | undefined;
-  /** The URL produced by the server-side fuzzer and used in the request that triggered the vulnerability. */
-  fuzzedUrl?: string | undefined;
-  /** The http method of the request that triggered the vulnerability, in uppercase. */
-  httpMethod?: string | undefined;
-  /** An addon containing detailed information regarding any resource causing the vulnerability such as JavaScript sources, image, audio files, etc. */
-  violatingResource?: ViolatingResource | undefined;
   /** The body of the request that triggered the vulnerability. */
   body?: string | undefined;
+  /** The type of the Finding. Detailed and up-to-date information on findings can be found here: https://cloud.google.com/security-command-center/docs/how-to-remediate-web-security-scanner */
+  findingType?: string | undefined;
+  /** The URL produced by the server-side fuzzer and used in the request that triggered the vulnerability. */
+  fuzzedUrl?: string | undefined;
+  /** An addon containing information reported for a vulnerability with an HTML form, if any. */
+  form?: Form | undefined;
+  /** The description of the vulnerability. */
+  description?: string | undefined;
+  /** An addon containing information reported for an XSS, if any. */
+  xss?: Xss | undefined;
+  /** An addon containing detailed information regarding any resource causing the vulnerability such as JavaScript sources, image, audio files, etc. */
+  violatingResource?: ViolatingResource | undefined;
   /** An addon containing information about vulnerable or missing HTTP headers. */
   vulnerableHeaders?: VulnerableHeaders | undefined;
+  /** The resource name of the Finding. The name follows the format of 'projects/{projectId}/scanConfigs/{scanConfigId}/scanruns/{scanRunId}/findings/{findingId}'. The finding IDs are generated by the system. */
+  name?: string | undefined;
+  /** The URL containing human-readable payload that user can leverage to reproduce the vulnerability. */
+  reproductionUrl?: string | undefined;
+  /** The URL where the browser lands when the vulnerability is detected. */
+  finalUrl?: string | undefined;
+  /** An addon containing information reported for an XXE, if any. */
+  xxe?: Xxe | undefined;
   /** The severity level of the reported vulnerability. */
   severity?: FindingSeverityEnum | undefined;
   /** If the vulnerability was originated from nested IFrame, the immediate parent IFrame is reported. */
   frameUrl?: string | undefined;
-  /** The tracking ID uniquely identifies a vulnerability instance across multiple ScanRuns. */
-  trackingId?: string | undefined;
-  /** An addon containing information reported for a vulnerability with an HTML form, if any. */
-  form?: Form | undefined;
-  /** The URL containing human-readable payload that user can leverage to reproduce the vulnerability. */
-  reproductionUrl?: string | undefined;
-  /** The type of the Finding. Detailed and up-to-date information on findings can be found here: https://cloud.google.com/security-command-center/docs/how-to-remediate-web-security-scanner */
-  findingType?: string | undefined;
-  /** The URL where the browser lands when the vulnerability is detected. */
-  finalUrl?: string | undefined;
+  /** The http method of the request that triggered the vulnerability, in uppercase. */
+  httpMethod?: string | undefined;
   /** An addon containing information about outdated libraries. */
   outdatedLibrary?: OutdatedLibrary | undefined;
-  /** The resource name of the Finding. The name follows the format of 'projects/{projectId}/scanConfigs/{scanConfigId}/scanruns/{scanRunId}/findings/{findingId}'. The finding IDs are generated by the system. */
-  name?: string | undefined;
-  /** An addon containing information reported for an XXE, if any. */
-  xxe?: Xxe | undefined;
-  /** An addon containing information reported for an XSS, if any. */
-  xss?: Xss | undefined;
+  /** The tracking ID uniquely identifies a vulnerability instance across multiple ScanRuns. */
+  trackingId?: string | undefined;
 }
 export interface ListProjectsScanConfigsRequest {
-  /** A token identifying a page of results to be returned. This should be a `next_page_token` value returned from a previous List request. If unspecified, the first page of results is returned. */
-  pageToken?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of ScanConfigs to return, can be limited by server. If not specified or not positive, the implementation will select a reasonable value. */
   pageSize?: number | undefined;
   /** Required. The parent resource name, which should be a project resource name in the format 'projects/{projectId}'. */
   parent: string;
+  /** A token identifying a page of results to be returned. This should be a `next_page_token` value returned from a previous List request. If unspecified, the first page of results is returned. */
+  pageToken?: string | undefined;
 }
 export type ScanConfigList = Array<ScanConfig>;
 /** Response for the `ListScanConfigs` method. */
 export interface ListScanConfigsResponse {
-  /** The list of ScanConfigs returned. */
-  scanConfigs?: ScanConfigList | undefined;
   /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
+  /** The list of ScanConfigs returned. */
+  scanConfigs?: ScanConfigList | undefined;
 }
 export interface ListProjectsScanConfigsScanRunsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name, which should be a scan resource name in the format 'projects/{projectId}/scanConfigs/{scanConfigId}'. */
   parent: string;
-  /** The maximum number of ScanRuns to return, can be limited by server. If not specified or not positive, the implementation will select a reasonable value. */
-  pageSize?: number | undefined;
   /** A token identifying a page of results to be returned. This should be a `next_page_token` value returned from a previous List request. If unspecified, the first page of results is returned. */
   pageToken?: string | undefined;
+  /** The maximum number of ScanRuns to return, can be limited by server. If not specified or not positive, the implementation will select a reasonable value. */
+  pageSize?: number | undefined;
 }
 export type ScanRunList = Array<ScanRun>;
 /** Response for the `ListScanRuns` method. */
 export interface ListScanRunsResponse {
-  /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
-  nextPageToken?: string | undefined;
   /** The list of ScanRuns returned. */
   scanRuns?: ScanRunList | undefined;
+  /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsScanConfigsScanRunsCrawledUrlsRequest {
-  /** The maximum number of CrawledUrls to return, can be limited by server. If not specified or not positive, the implementation will select a reasonable value. */
-  pageSize?: number | undefined;
-  /** Required. The parent resource name, which should be a scan run resource name in the format 'projects/{projectId}/scanConfigs/{scanConfigId}/scanRuns/{scanRunId}'. */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A token identifying a page of results to be returned. This should be a `next_page_token` value returned from a previous List request. If unspecified, the first page of results is returned. */
   pageToken?: string | undefined;
+  /** Required. The parent resource name, which should be a scan run resource name in the format 'projects/{projectId}/scanConfigs/{scanConfigId}/scanRuns/{scanRunId}'. */
+  parent: string;
+  /** The maximum number of CrawledUrls to return, can be limited by server. If not specified or not positive, the implementation will select a reasonable value. */
+  pageSize?: number | undefined;
 }
 /** A CrawledUrl resource represents a URL that was crawled during a ScanRun. Web Security Scanner Service crawls the web applications, following all links within the scope of sites, to find the URLs to test against. */
 export interface CrawledUrl {
-  /** The URL that was crawled. */
-  url?: string | undefined;
   /** The http method of the request that was used to visit the URL, in uppercase. */
   httpMethod?: string | undefined;
+  /** The URL that was crawled. */
+  url?: string | undefined;
   /** The body of the request that was used to visit the URL. */
   body?: string | undefined;
 }
 export type CrawledUrlList = Array<CrawledUrl>;
 /** Response for the `ListCrawledUrls` method. */
 export interface ListCrawledUrlsResponse {
-  /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
-  nextPageToken?: string | undefined;
   /** The list of CrawledUrls returned. */
   crawledUrls?: CrawledUrlList | undefined;
+  /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsScanConfigsScanRunsFindingsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Required. The filter expression. The expression must be in the format: . Supported field: 'finding_type'. Supported operator: '='. */
+  filter?: string | undefined;
+  /** A token identifying a page of results to be returned. This should be a `next_page_token` value returned from a previous List request. If unspecified, the first page of results is returned. */
+  pageToken?: string | undefined;
   /** Required. The parent resource name, which should be a scan run resource name in the format 'projects/{projectId}/scanConfigs/{scanConfigId}/scanRuns/{scanRunId}'. */
   parent: string;
   /** The maximum number of Findings to return, can be limited by server. If not specified or not positive, the implementation will select a reasonable value. */
   pageSize?: number | undefined;
-  /** A token identifying a page of results to be returned. This should be a `next_page_token` value returned from a previous List request. If unspecified, the first page of results is returned. */
-  pageToken?: string | undefined;
-  /** Required. The filter expression. The expression must be in the format: . Supported field: 'finding_type'. Supported operator: '='. */
-  filter?: string | undefined;
 }
 export type FindingList = Array<Finding>;
 /** Response for the `ListFindings` method. */
@@ -491,6 +541,8 @@ export interface ListFindingsResponse {
   findings?: FindingList | undefined;
 }
 export interface ListProjectsScanConfigsScanRunsFindingTypeStatsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name, which should be a scan run resource name in the format 'projects/{projectId}/scanConfigs/{scanConfigId}/scanRuns/{scanRunId}'. */
   parent: string;
 }
@@ -508,6 +560,8 @@ export interface ListFindingTypeStatsResponse {
   findingTypeStats?: FindingTypeStatsList | undefined;
 }
 export interface PatchProjectsScanConfigsRequest extends Omit<ScanConfig, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
   updateMask?: string | undefined;
   /** The resource name of the ScanConfig. The name follows the format of 'projects/{projectId}/scanConfigs/{scanConfigId}'. The ScanConfig IDs are generated by the system. */
@@ -516,6 +570,8 @@ export interface PatchProjectsScanConfigsRequest extends Omit<ScanConfig, "name"
 /** Request for the `StartScanRun` method. */
 export interface StartScanRunRequest {}
 export interface StartProjectsScanConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the ScanConfig to be used. The name follows the format of 'projects/{projectId}/scanConfigs/{scanConfigId}'. */
   name: string;
   /** Request body */
@@ -524,6 +580,8 @@ export interface StartProjectsScanConfigsRequest {
 /** Request for the `StopScanRun` method. */
 export type StopScanRunRequest = StartScanRunRequest;
 export interface StopProjectsScanConfigsScanRunsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the ScanRun to be stopped. The name follows the format of 'projects/{projectId}/scanConfigs/{scanConfigId}/scanRuns/{scanRunId}'. */
   name: string;
   /** Request body */
@@ -813,9 +871,10 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -829,8 +888,8 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           scanRuns: S.optional(__S(1, __c0, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListScanRunsResponse" });
   }
@@ -840,9 +899,10 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -854,8 +914,8 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
           httpMethod: S.optional(S.String),
+          url: S.optional(S.String),
           body: S.optional(S.String),
         }),
       ).annotate({ identifier: "CrawledUrl" });
@@ -864,8 +924,8 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           crawledUrls: S.optional(__S(18, __c1, 2)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListCrawledUrlsResponse" });
   }
@@ -875,10 +935,11 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -903,6 +964,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -936,6 +998,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(167, __c10, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -954,6 +1017,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(192, __c12, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -971,6 +1035,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(192, __c12, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -990,6 +1055,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(167, __c10, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1022,25 +1088,25 @@ function __c8(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.String),
           scanConfigError: S.optional(__S(130, __c8, 2)),
+          code: S.optional(S.String),
           mostCommonHttpErrorCode: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ScanRunErrorTrace" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          warningTraces: S.optional(__S(129, __c8, 1)),
-          name: S.optional(S.String),
-          errorTrace: S.optional(__S(131, __c8, 3)),
           progressPercent: S.optional(S.Number),
+          urlsTestedCount: S.optional(S.String),
           executionState: S.optional(S.String),
           hasVulnerabilities: S.optional(S.Boolean),
-          resultState: S.optional(S.String),
-          startTime: S.optional(S.String),
-          endTime: S.optional(S.String),
-          urlsTestedCount: S.optional(S.String),
+          warningTraces: S.optional(__S(129, __c8, 1)),
+          name: S.optional(S.String),
           urlsCrawledCount: S.optional(S.String),
+          errorTrace: S.optional(__S(131, __c8, 3)),
+          endTime: S.optional(S.String),
+          startTime: S.optional(S.String),
+          resultState: S.optional(S.String),
         }),
       ).annotate({ identifier: "ScanRun" });
   }
@@ -1056,8 +1122,8 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          intervalDurationDays: S.optional(S.Number),
           scheduleTime: S.optional(S.String),
+          intervalDurationDays: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Schedule" });
     case 1:
@@ -1065,56 +1131,56 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          targetAudienceClientId: S.optional(S.String),
+          username: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
-      ).annotate({ identifier: "IapTestServiceAccountInfo" });
+      ).annotate({ identifier: "GoogleAccount" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          iapTestServiceAccountInfo: S.optional(__S(162, __c10, 2)),
+          targetAudienceClientId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IapCredential" });
+      ).annotate({ identifier: "IapTestServiceAccountInfo" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          username: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          loginUrl: S.optional(S.String),
+          iapTestServiceAccountInfo: S.optional(__S(163, __c10, 3)),
         }),
-      ).annotate({ identifier: "CustomAccount" });
+      ).annotate({ identifier: "IapCredential" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          loginUrl: S.optional(S.String),
           username: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
-      ).annotate({ identifier: "GoogleAccount" });
+      ).annotate({ identifier: "CustomAccount" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          iapCredential: S.optional(__S(163, __c10, 3)),
-          customAccount: S.optional(__S(164, __c10, 4)),
-          googleAccount: S.optional(__S(165, __c10, 5)),
+          googleAccount: S.optional(__S(162, __c10, 2)),
+          iapCredential: S.optional(__S(164, __c10, 4)),
+          customAccount: S.optional(__S(165, __c10, 5)),
         }),
       ).annotate({ identifier: "Authentication" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          schedule: S.optional(__S(160, __c10, 0)),
-          ignoreHttpStatusErrors: S.optional(S.Boolean),
           userAgent: S.optional(S.String),
-          startingUrls: S.optional(__S(144, __c9, 0)),
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
-          blacklistPatterns: S.optional(__S(144, __c9, 0)),
+          managedScan: S.optional(S.Boolean),
           latestRun: S.optional(__S(132, __c8, 4)),
-          staticIpScan: S.optional(S.Boolean),
+          displayName: S.optional(S.String),
+          schedule: S.optional(__S(160, __c10, 0)),
           targetPlatforms: S.optional(__S(161, __c10, 1)),
+          exportToSecurityCommandCenter: S.optional(S.String),
+          staticIpScan: S.optional(S.Boolean),
+          ignoreHttpStatusErrors: S.optional(S.Boolean),
           riskLevel: S.optional(S.String),
           maxQps: S.optional(S.Number),
-          exportToSecurityCommandCenter: S.optional(S.String),
-          managedScan: S.optional(S.Boolean),
           authentication: S.optional(__S(166, __c10, 6)),
+          blacklistPatterns: S.optional(__S(144, __c9, 0)),
+          name: S.optional(S.String),
+          startingUrls: S.optional(__S(144, __c9, 0)),
         }),
       ).annotate({ identifier: "ScanConfig" });
   }
@@ -1124,6 +1190,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1146,6 +1213,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1162,6 +1230,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1178,6 +1247,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1200,41 +1270,40 @@ function __c16(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          contentType: S.optional(S.String),
-          resourceUrl: S.optional(S.String),
+          actionUri: S.optional(S.String),
+          fields: S.optional(__S(144, __c9, 0)),
         }),
-      ).annotate({ identifier: "ViolatingResource" });
+      ).annotate({ identifier: "Form" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(S.String),
+          stackTraces: S.optional(__S(144, __c9, 0)),
+          errorMessage: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Header" });
+      ).annotate({ identifier: "Xss" });
     case 3:
-      return S.Array(__S(258, __c16, 2));
+      return S.suspend(() =>
+        S.Struct({
+          resourceUrl: S.optional(S.String),
+          contentType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ViolatingResource" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          headers: S.optional(__S(259, __c16, 3)),
-          missingHeaders: S.optional(__S(259, __c16, 3)),
+          value: S.optional(S.String),
+          name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "VulnerableHeaders" });
+      ).annotate({ identifier: "Header" });
     case 5:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(__S(144, __c9, 0)),
-          actionUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Form" });
+      return S.Array(__S(260, __c16, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          learnMoreUrls: S.optional(__S(144, __c9, 0)),
-          libraryName: S.optional(S.String),
-          version: S.optional(S.String),
+          headers: S.optional(__S(261, __c16, 5)),
+          missingHeaders: S.optional(__S(261, __c16, 5)),
         }),
-      ).annotate({ identifier: "OutdatedLibrary" });
+      ).annotate({ identifier: "VulnerableHeaders" });
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -1245,31 +1314,32 @@ function __c16(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          errorMessage: S.optional(S.String),
-          stackTraces: S.optional(__S(144, __c9, 0)),
+          learnMoreUrls: S.optional(__S(144, __c9, 0)),
+          version: S.optional(S.String),
+          libraryName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Xss" });
+      ).annotate({ identifier: "OutdatedLibrary" });
     case 9:
       return S.suspend(() =>
         S.Struct({
           vulnerableParameters: S.optional(__S(256, __c16, 0)),
-          description: S.optional(S.String),
-          fuzzedUrl: S.optional(S.String),
-          httpMethod: S.optional(S.String),
-          violatingResource: S.optional(__S(257, __c16, 1)),
           body: S.optional(S.String),
-          vulnerableHeaders: S.optional(__S(260, __c16, 4)),
+          findingType: S.optional(S.String),
+          fuzzedUrl: S.optional(S.String),
+          form: S.optional(__S(257, __c16, 1)),
+          description: S.optional(S.String),
+          xss: S.optional(__S(258, __c16, 2)),
+          violatingResource: S.optional(__S(259, __c16, 3)),
+          vulnerableHeaders: S.optional(__S(262, __c16, 6)),
+          name: S.optional(S.String),
+          reproductionUrl: S.optional(S.String),
+          finalUrl: S.optional(S.String),
+          xxe: S.optional(__S(263, __c16, 7)),
           severity: S.optional(S.String),
           frameUrl: S.optional(S.String),
+          httpMethod: S.optional(S.String),
+          outdatedLibrary: S.optional(__S(264, __c16, 8)),
           trackingId: S.optional(S.String),
-          form: S.optional(__S(261, __c16, 5)),
-          reproductionUrl: S.optional(S.String),
-          findingType: S.optional(S.String),
-          finalUrl: S.optional(S.String),
-          outdatedLibrary: S.optional(__S(262, __c16, 6)),
-          name: S.optional(S.String),
-          xxe: S.optional(__S(263, __c16, 7)),
-          xss: S.optional(__S(264, __c16, 8)),
         }),
       ).annotate({ identifier: "Finding" });
   }
@@ -1279,9 +1349,10 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1295,8 +1366,8 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          scanConfigs: S.optional(__S(273, __c17, 1)),
           nextPageToken: S.optional(S.String),
+          scanConfigs: S.optional(__S(273, __c17, 1)),
         }),
       ).annotate({ identifier: "ListScanConfigsResponse" });
   }

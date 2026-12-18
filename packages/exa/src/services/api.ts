@@ -44,7 +44,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | AgentErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -56,7 +59,13 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -71,7 +80,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -91,7 +103,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: AgentErrorResponse | ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class PaymentRequired
@@ -112,7 +127,10 @@ export class PaymentRequired
     [{ status: 402 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | Error402Body2 | Error402Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -124,7 +142,13 @@ export class UnprocessableEntity
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The model used to generate the answer. */
 export type AnswerRequestModel = "exa" | "exa-pro" | "exa-research" | "exa-fast";
@@ -293,6 +317,16 @@ export interface CancelAgentRunRequest {
   id: string;
 }
 export type AgentRunStatus = "queued" | "running" | "completed" | "failed" | "cancelled";
+export type AgentStopReason =
+  | "schema_satisfied"
+  | "budget_reached"
+  | "time_limit_reached"
+  | "iteration_limit_reached"
+  | "token_limit_reached"
+  | "stopped"
+  | "error"
+  | "cancelled"
+  | (string & {});
 /** Cost and reasoning effort preference for the run. `auto` lets Exa choose the appropriate effort. `ultra` is the highest-effort tier for work where completeness and thoroughness matter more than latency or cost, including large list building, deep multi-source research, and criteria that are hard to verify. */
 export type AgentEffort = "minimal" | "low" | "medium" | "high" | "xhigh" | "auto" | "ultra";
 /** A JSON object record. */
@@ -358,6 +392,7 @@ export type AgentErrorCode =
   | "CONCURRENCY_LIMIT_REACHED"
   | "INVALID_OUTPUT_SCHEMA"
   | "INVALID_DATA_SOURCE"
+  | "FEATURE_UNAVAILABLE_IN_REGION"
   | "TIMEOUT"
   | "SERVER_ERROR";
 export interface AgentError {
@@ -416,7 +451,7 @@ export interface AgentRun {
   object: string;
   status: AgentRunStatus;
   /** Why the run stopped. `null` while the run is queued or running. Every reason except `error` and `cancelled` means the run completed and returned what it found. Clients should accept values not listed here. */
-  stopReason: string | null;
+  stopReason: AgentStopReason | null;
   /** When the run was created */
   createdAt: string;
   completedAt: string | null;
@@ -1022,7 +1057,7 @@ export interface SearchMonitorContents {
   extras?: SearchMonitorContentsExtras | undefined;
   /** The timeout for livecrawling in milliseconds. */
   livecrawlTimeout?: number | undefined;
-  /** Maximum age of cached content, in hours, up to 720. Cached content younger than this is used, and older pages are fetched fresh. If that fetch fails, the latest cached copy, when there is one, is returned instead, whatever its age. `0` returns live content, fetched within the last 60 seconds. `-1` always uses the cache. When omitted, only cached content of any age is used unless `livecrawl` is set. */
+  /** Maximum age of cached content, in hours, up to 720. Cached content younger than this is used, and older pages are fetched fresh. If that fetch fails, the latest cached copy, when there is one, is returned instead, whatever its age. `0` returns live content, fetched within the last 60 seconds. `-1` always uses the cache. By default, only cached content of any age is used. */
   maxAgeHours?: number | undefined;
   /** Filter out results with no content */
   filterEmptyResults?: boolean | undefined;
@@ -1184,7 +1219,7 @@ export interface SearchMonitorContentsOutput {
   extras?: SearchMonitorContentsExtras | undefined;
   /** The timeout for livecrawling in milliseconds. */
   livecrawlTimeout?: number | undefined;
-  /** Maximum age of cached content, in hours, up to 720. Cached content younger than this is used, and older pages are fetched fresh. If that fetch fails, the latest cached copy, when there is one, is returned instead, whatever its age. `0` returns live content, fetched within the last 60 seconds. `-1` always uses the cache. When omitted, only cached content of any age is used unless `livecrawl` is set. */
+  /** Maximum age of cached content, in hours, up to 720. Cached content younger than this is used, and older pages are fetched fresh. If that fetch fails, the latest cached copy, when there is one, is returned instead, whatever its age. `0` returns live content, fetched within the last 60 seconds. `-1` always uses the cache. By default, only cached content of any age is used. */
   maxAgeHours?: number | undefined;
   /** Filter out results with no content */
   filterEmptyResults?: boolean | undefined;
@@ -1249,7 +1284,7 @@ export interface CreateSearchMonitorResponse {
   /** When the monitor was last updated */
   updatedAt: string;
   /** The secret used to verify webhook signatures. This is only returned once at creation time. Store it securely. */
-  webhookSecret: string | Redacted.Redacted<string>;
+  webhookSecret: Redacted.Redacted<string>;
 }
 export type EventType =
   | "webset.created"
@@ -1301,7 +1336,7 @@ export interface Webhook {
   /** The URL to send the webhook to */
   url: string;
   /** The secret to verify the webhook signature. Only returned on Webhook creation. */
-  secret: string | Redacted.Redacted<string> | null;
+  secret: Redacted.Redacted<string> | null;
   /** The metadata of the webhook */
   metadata?: WebhookMetadataMap | undefined;
   /** The date and time the webhook was created */
@@ -3107,6 +3142,16 @@ export interface ContentsOptions {
 }
 /** Additional query variations for deep-search variants. Only works with a deep-search type. When provided, these queries are used alongside the main query for broader results. */
 export type SearchRequestAdditionalQueriesList = Array<string>;
+/** The search mode to use. Defaults to `auto`, a balanced mode recommended for most applications. - `auto`: The default. A balanced mode that optimizes for both quality and speed and is recommended for most applications. - `lite`: Low-cost, low-latency search for real-time and interactive experiences such as chat, voice agents, and autocomplete. Accepts only `query` (a single string), `objective`, `userIdentifier`, `metadata`, `category`, `numResults`, `contents.highlights`, `contents.text`, `contents.snapshotAsOf`, `userLocation`, `includeDomains`, `excludeDomains`, `startPublishedDate`, `endPublishedDate`, `moderation`, `compliance`, and `decisions`. A request that sets any other parameter is rejected. Lite serves content directly from Exa's regularly refreshed search index, without fetching pages at query time. Freshness options that require live fetching are not supported. - `deep-lite`: Performs lightweight research with synthesized results and a consistent 4-second latency, lower than full deep search. - `deep`: Conducts comprehensive multi-step research with synthesis. - `instant`: Legacy. Use `lite` instead. Runs a minimum-latency search that trades some search depth for speed. Unlike `lite`, it accepts every search parameter. - `fast`: Legacy. Use `lite` instead. Runs a reduced-latency search for user-facing and interactive workflows. Unlike `lite`, it accepts every search parameter. - `deep-reasoning`: Legacy. Use `deep` instead. Runs `deep` with stronger reasoning at each step, for complex analysis and decision-making tasks. For agentic, multi-step research, use the Agent API. */
+export type SearchRequestType =
+  | "auto"
+  | "lite"
+  | "deep-lite"
+  | "deep"
+  | "instant"
+  | "fast"
+  | "deep-reasoning"
+  | (string & {});
 /** A data category to focus on. Other strings are accepted and used as category hints. `people` and `company` return higher-quality people profiles and company pages. `publication` returns scholarly publications such as research papers, preprints, and journal articles, with metadata like authors, venue, and citations. `company` and `people` do not support `startPublishedDate` or `endPublishedDate`, and `people` also does not support `excludeDomains`. Requests that set an unsupported filter return a 400 error. */
 export type SearchRequestCategory =
   | "company"
@@ -3194,7 +3239,7 @@ export interface SearchRequest {
   query: string;
   additionalQueries?: SearchRequestAdditionalQueriesList | null | undefined;
   /** The search mode to use. Defaults to `auto`, a balanced mode recommended for most applications. - `auto`: The default. A balanced mode that optimizes for both quality and speed and is recommended for most applications. - `lite`: Low-cost, low-latency search for real-time and interactive experiences such as chat, voice agents, and autocomplete. Accepts only `query` (a single string), `objective`, `userIdentifier`, `metadata`, `category`, `numResults`, `contents.highlights`, `contents.text`, `contents.snapshotAsOf`, `userLocation`, `includeDomains`, `excludeDomains`, `startPublishedDate`, `endPublishedDate`, `moderation`, `compliance`, and `decisions`. A request that sets any other parameter is rejected. Lite serves content directly from Exa's regularly refreshed search index, without fetching pages at query time. Freshness options that require live fetching are not supported. - `deep-lite`: Performs lightweight research with synthesized results and a consistent 4-second latency, lower than full deep search. - `deep`: Conducts comprehensive multi-step research with synthesis. - `instant`: Legacy. Use `lite` instead. Runs a minimum-latency search that trades some search depth for speed. Unlike `lite`, it accepts every search parameter. - `fast`: Legacy. Use `lite` instead. Runs a reduced-latency search for user-facing and interactive workflows. Unlike `lite`, it accepts every search parameter. - `deep-reasoning`: Legacy. Use `deep` instead. Runs `deep` with stronger reasoning at each step, for complex analysis and decision-making tasks. For agentic, multi-step research, use the Agent API. */
-  type?: string | null | undefined;
+  type?: SearchRequestType | null | undefined;
   category?: SearchRequestCategory | (string & {}) | null | undefined;
   userLocation?: SearchRequestUserLocation | null | undefined;
   compliance?: SearchRequestCompliance | (string & {}) | null | undefined;
@@ -5786,7 +5831,7 @@ function __c48(j: number): any {
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
-          metadata: S.optional(__S(2272, __c71, 0).pipe(T.Query())),
+          metadata: S.optional(__S(2272, __c71, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/monitors", code: 200 })),
       ).annotate({ identifier: "ListMonitorsRequest" });
     case 1:

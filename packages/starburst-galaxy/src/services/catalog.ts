@@ -39,7 +39,12 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -49,7 +54,12 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -59,7 +69,12 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +84,12 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateBigQueryCatalogRequest {
   /** Catalog name */
@@ -81,7 +101,7 @@ export interface CreateBigQueryCatalogRequest {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Base64 encoded or plain text BigQuery JSON key */
-  credentialsKey: string | Redacted.Redacted<string>;
+  credentialsKey: Redacted.Redacted<string>;
   /** The Google Cloud Project ID. Mutually required with parentProjectId */
   projectId?: string | undefined;
   /** The Google Cloud Project ID to bill for the export. Mutually required with projectId */
@@ -111,7 +131,7 @@ export interface BigQueryCatalog {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Base64 encoded or plain text BigQuery JSON key */
-  credentialsKey: string | Redacted.Redacted<string>;
+  credentialsKey: Redacted.Redacted<string>;
   /** The Google Cloud Project ID. Mutually required with parentProjectId */
   projectId?: string | undefined;
   /** The Google Cloud Project ID to bill for the export. Mutually required with projectId */
@@ -144,7 +164,9 @@ export interface CreateCassandraCatalogRequestApacheCassandraConnection {
   /** Cassandra username */
   username: string;
   /** Cassandra password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
+  /** Use TLS for Cassandra connections. Defaults to true for direct connections and false for SSH tunnel connections. */
+  tlsEnabled?: boolean | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
 }
@@ -167,7 +189,7 @@ export interface CreateCassandraCatalogRequestAstraDBConnection {
   /** AstraDB region */
   region: string;
   /** AstraDB token */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** Create a new Cassandra catalog, with options to also allow configuring AstraDB connectivity */
 export type CreateCassandraCatalogRequest =
@@ -207,7 +229,9 @@ export interface CassandraCatalogApacheCassandraConnection {
   /** Cassandra username */
   username: string;
   /** Cassandra password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
+  /** Use TLS for Cassandra connections. Defaults to true for direct connections and false for SSH tunnel connections. */
+  tlsEnabled?: boolean | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
 }
@@ -238,7 +262,7 @@ export interface CassandraCatalogAstraDBConnection {
   /** AstraDB region */
   region: string;
   /** AstraDB token */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** A catalog connecting to Cassandra, with options for integration with AstraDB */
 export type CassandraCatalog =
@@ -257,7 +281,7 @@ export interface CreateGcsCatalogRequestGcsGalaxyMetastore {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Base64 encoded or plain text GCS JSON key */
-  credentialsKey: string | Redacted.Redacted<string>;
+  credentialsKey: Redacted.Redacted<string>;
   metastoreType: CreateGcsCatalogRequestGcsGalaxyMetastoreMetastoreType;
   /** Default table format for new tables: ICEBERG, DELTA, or HIVE. Defaults to ICEBERG. */
   defaultTableFormat?: string | undefined;
@@ -284,7 +308,7 @@ export interface CreateGcsCatalogRequestGcsHiveMetastore {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Base64 encoded or plain text GCS JSON key */
-  credentialsKey: string | Redacted.Redacted<string>;
+  credentialsKey: Redacted.Redacted<string>;
   metastoreType: CreateGcsCatalogRequestGcsHiveMetastoreMetastoreType;
   /** Default table format for new tables: ICEBERG, DELTA, or HIVE. Defaults to ICEBERG. */
   defaultTableFormat?: string | undefined;
@@ -326,7 +350,7 @@ export interface GcsCatalogGcsGalaxyMetastore {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Base64 encoded or plain text GCS JSON key */
-  credentialsKey: string | Redacted.Redacted<string>;
+  credentialsKey: Redacted.Redacted<string>;
   metastoreType: GcsCatalogGcsGalaxyMetastoreMetastoreType;
   /** Default table format for new tables: ICEBERG, DELTA, or HIVE. Defaults to ICEBERG. */
   defaultTableFormat?: string | undefined;
@@ -361,7 +385,7 @@ export interface GcsCatalogGcsHiveMetastore {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Base64 encoded or plain text GCS JSON key */
-  credentialsKey: string | Redacted.Redacted<string>;
+  credentialsKey: Redacted.Redacted<string>;
   metastoreType: GcsCatalogGcsHiveMetastoreMetastoreType;
   /** Default table format for new tables: ICEBERG, DELTA, or HIVE. Defaults to ICEBERG. */
   defaultTableFormat?: string | undefined;
@@ -404,7 +428,7 @@ export interface CreateMongoDBCatalogRequestDirectMongoDBConnection {
   /** MongoDB username */
   username: string;
   /** MongoDB password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Use DNS seed list (SRV). Defaults to false. */
   dnsSeedListEnabled?: boolean | undefined;
   /** Use TLS for connections. Defaults to true. */
@@ -435,7 +459,7 @@ export interface CreateMongoDBCatalogRequestSshTunnelMongoDBConnection {
   /** MongoDB username */
   username: string;
   /** MongoDB password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Use DNS seed list (SRV). Defaults to false. */
   dnsSeedListEnabled?: boolean | undefined;
   /** Use TLS for connections. Defaults to true. */
@@ -468,7 +492,7 @@ export interface CreateMongoDBCatalogRequestPrivateLinkMongoDBConnection {
   /** MongoDB username */
   username: string;
   /** MongoDB password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Use DNS seed list (SRV). Defaults to false. */
   dnsSeedListEnabled?: boolean | undefined;
   /** Use TLS for connections. Defaults to true. */
@@ -513,7 +537,7 @@ export interface MongoDBCatalogDirectMongoDBConnection {
   /** MongoDB username */
   username: string;
   /** MongoDB password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Use DNS seed list (SRV). Defaults to false. */
   dnsSeedListEnabled?: boolean | undefined;
   /** Use TLS for connections. Defaults to true. */
@@ -552,7 +576,7 @@ export interface MongoDBCatalogSshTunnelMongoDBConnection {
   /** MongoDB username */
   username: string;
   /** MongoDB password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Use DNS seed list (SRV). Defaults to false. */
   dnsSeedListEnabled?: boolean | undefined;
   /** Use TLS for connections. Defaults to true. */
@@ -593,7 +617,7 @@ export interface MongoDBCatalogPrivateLinkMongoDBConnection {
   /** MongoDB username */
   username: string;
   /** MongoDB password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Use DNS seed list (SRV). Defaults to false. */
   dnsSeedListEnabled?: boolean | undefined;
   /** Use TLS for connections. Defaults to true. */
@@ -630,7 +654,7 @@ export interface CreateMySQLCatalogRequestDirectMySQLConnection {
   /** MySQL database username */
   username: string;
   /** MySQL database password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** MySQL host */
   host: string;
 }
@@ -653,7 +677,7 @@ export interface CreateMySQLCatalogRequestSshTunnelMySQLConnection {
   /** MySQL database username */
   username: string;
   /** MySQL database password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** SSH tunnel identifier */
   sshTunnelId: string;
   /** MySQL host */
@@ -678,7 +702,7 @@ export interface CreateMySQLCatalogRequestPrivateLinkMySQLConnection {
   /** MySQL database username */
   username: string;
   /** MySQL database password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** PrivateLink Identifier */
   privateLinkId: string;
 }
@@ -715,7 +739,7 @@ export interface MySQLCatalogDirectMySQLConnection {
   /** MySQL database username */
   username: string;
   /** MySQL database password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Tags assigned directly to this catalog (read only) */
   tags?: MySQLCatalogDirectMySQLConnectionTagsList | undefined;
   /** MySQL host */
@@ -746,7 +770,7 @@ export interface MySQLCatalogSshTunnelMySQLConnection {
   /** MySQL database username */
   username: string;
   /** MySQL database password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Tags assigned directly to this catalog (read only) */
   tags?: MySQLCatalogSshTunnelMySQLConnectionTagsList | undefined;
   /** SSH tunnel identifier */
@@ -779,7 +803,7 @@ export interface MySQLCatalogPrivateLinkMySQLConnection {
   /** MySQL database username */
   username: string;
   /** MySQL database password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Tags assigned directly to this catalog (read only) */
   tags?: MySQLCatalogPrivateLinkMySQLConnectionTagsList | undefined;
   /** PrivateLink Identifier */
@@ -803,16 +827,18 @@ export interface CreateOpenSearchCatalogRequestOpenSearchBasicAuth {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   authType: CreateOpenSearchCatalogRequestOpenSearchBasicAuthAuthType;
-  /** OpenSearch cluster endpoint */
-  endpoint: string;
+  /** OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   /** OpenSearch cluster port. Defaults to 443. */
   port?: number | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Username */
   username: string;
   /** Password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type CreateOpenSearchCatalogRequestOpenSearchAccessKeyAuthAuthType = "accessKey";
 /** Authenticate with an AWS access key and secret key pair */
@@ -826,16 +852,18 @@ export interface CreateOpenSearchCatalogRequestOpenSearchAccessKeyAuth {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   authType: CreateOpenSearchCatalogRequestOpenSearchAccessKeyAuthAuthType;
-  /** OpenSearch cluster endpoint */
-  endpoint: string;
+  /** OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   /** OpenSearch cluster port. Defaults to 443. */
   port?: number | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** AWS access key */
   accessKey: string;
   /** AWS secret key */
-  secretKey: string | Redacted.Redacted<string>;
+  secretKey: Redacted.Redacted<string>;
   /** AWS region */
   region: string;
 }
@@ -851,12 +879,14 @@ export interface CreateOpenSearchCatalogRequestOpenSearchCrossAccountRoleAuth {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   authType: CreateOpenSearchCatalogRequestOpenSearchCrossAccountRoleAuthAuthType;
-  /** OpenSearch cluster endpoint */
-  endpoint: string;
+  /** OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   /** OpenSearch cluster port. Defaults to 443. */
   port?: number | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** AWS cross account role ARN */
   roleArn: string;
   /** AWS region */
@@ -888,18 +918,20 @@ export interface OpenSearchCatalogOpenSearchBasicAuth {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   authType: OpenSearchCatalogOpenSearchBasicAuthAuthType;
-  /** OpenSearch cluster endpoint */
-  endpoint: string;
+  /** OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   /** OpenSearch cluster port. Defaults to 443. */
   port?: number | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Tags assigned directly to this catalog (read only) */
   tags?: OpenSearchCatalogOpenSearchBasicAuthTagsList | undefined;
   /** Username */
   username: string;
   /** Password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type OpenSearchCatalogOpenSearchAccessKeyAuthAuthType = "accessKey";
 /** Tags assigned directly to this catalog (read only) */
@@ -919,18 +951,20 @@ export interface OpenSearchCatalogOpenSearchAccessKeyAuth {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   authType: OpenSearchCatalogOpenSearchAccessKeyAuthAuthType;
-  /** OpenSearch cluster endpoint */
-  endpoint: string;
+  /** OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   /** OpenSearch cluster port. Defaults to 443. */
   port?: number | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Tags assigned directly to this catalog (read only) */
   tags?: OpenSearchCatalogOpenSearchAccessKeyAuthTagsList | undefined;
   /** AWS access key */
   accessKey: string;
   /** AWS secret key */
-  secretKey: string | Redacted.Redacted<string>;
+  secretKey: Redacted.Redacted<string>;
   /** AWS region */
   region: string;
 }
@@ -952,12 +986,14 @@ export interface OpenSearchCatalogOpenSearchCrossAccountRoleAuth {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   authType: OpenSearchCatalogOpenSearchCrossAccountRoleAuthAuthType;
-  /** OpenSearch cluster endpoint */
-  endpoint: string;
+  /** OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   /** OpenSearch cluster port. Defaults to 443. */
   port?: number | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Tags assigned directly to this catalog (read only) */
   tags?: OpenSearchCatalogOpenSearchCrossAccountRoleAuthTagsList | undefined;
   /** AWS cross account role ARN */
@@ -991,7 +1027,7 @@ export interface CreatePostgresqlCatalogRequest {
   /** PostgreSQL database username */
   username: string;
   /** PostgreSQL database password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Use TLS for PostgreSQL connections. Defaults to true. */
   tlsEnabled?: boolean | undefined;
   /** SSH tunnel identifier */
@@ -1026,7 +1062,7 @@ export interface PostgresqlCatalog {
   /** PostgreSQL database username */
   username: string;
   /** PostgreSQL database password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Use TLS for PostgreSQL connections. Defaults to true. */
   tlsEnabled?: boolean | undefined;
   /** SSH tunnel identifier */
@@ -1047,15 +1083,17 @@ export interface CreateRedshiftCatalogRequestBasic {
   readOnly: boolean;
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
-  /** Redshift cluster endpoint */
-  endpoint: string;
+  /** Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   authType: CreateRedshiftCatalogRequestBasicAuthType;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Username */
   username: string;
   /** Password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type CreateRedshiftCatalogRequestAccessKeyAuthType = "accessKey";
 /** Authenticate with an AWS access key and secret key pair */
@@ -1068,17 +1106,19 @@ export interface CreateRedshiftCatalogRequestAccessKey {
   readOnly: boolean;
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
-  /** Redshift cluster endpoint */
-  endpoint: string;
+  /** Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   authType: CreateRedshiftCatalogRequestAccessKeyAuthType;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Username */
   username: string;
   /** AWS access key */
   accessKey: string;
   /** AWS secret key */
-  secretKey: string | Redacted.Redacted<string>;
+  secretKey: Redacted.Redacted<string>;
   /** AWS region */
   region: string;
 }
@@ -1093,11 +1133,13 @@ export interface CreateRedshiftCatalogRequestRedshiftCrossAccountRoleAuth {
   readOnly: boolean;
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
-  /** Redshift cluster endpoint */
-  endpoint: string;
+  /** Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   authType: CreateRedshiftCatalogRequestRedshiftCrossAccountRoleAuthAuthType;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Username */
   username: string;
   /** AWS cross account role ARN */
@@ -1130,17 +1172,19 @@ export interface RedshiftCatalogBasic {
   readOnly: boolean;
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
-  /** Redshift cluster endpoint */
-  endpoint: string;
+  /** Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   authType: RedshiftCatalogBasicAuthType;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Tags assigned directly to this catalog (read only) */
   tags?: RedshiftCatalogBasicTagsList | undefined;
   /** Username */
   username: string;
   /** Password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type RedshiftCatalogAccessKeyAuthType = "accessKey";
 /** Tags assigned directly to this catalog (read only) */
@@ -1159,11 +1203,13 @@ export interface RedshiftCatalogAccessKey {
   readOnly: boolean;
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
-  /** Redshift cluster endpoint */
-  endpoint: string;
+  /** Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   authType: RedshiftCatalogAccessKeyAuthType;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Tags assigned directly to this catalog (read only) */
   tags?: RedshiftCatalogAccessKeyTagsList | undefined;
   /** Username */
@@ -1171,7 +1217,7 @@ export interface RedshiftCatalogAccessKey {
   /** AWS access key */
   accessKey: string;
   /** AWS secret key */
-  secretKey: string | Redacted.Redacted<string>;
+  secretKey: Redacted.Redacted<string>;
   /** AWS region */
   region: string;
 }
@@ -1192,11 +1238,13 @@ export interface RedshiftCatalogRedshiftCrossAccountRoleAuth {
   readOnly: boolean;
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
-  /** Redshift cluster endpoint */
-  endpoint: string;
+  /** Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
+  endpoint?: string | undefined;
   authType: RedshiftCatalogRedshiftCrossAccountRoleAuthAuthType;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Tags assigned directly to this catalog (read only) */
   tags?: RedshiftCatalogRedshiftCrossAccountRoleAuthTagsList | undefined;
   /** Username */
@@ -1226,7 +1274,7 @@ export interface CreateS3CatalogRequestGalaxyMetastore {
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role ARN */
   roleArn?: string | undefined;
   metastoreType: CreateS3CatalogRequestGalaxyMetastoreMetastoreType;
@@ -1257,7 +1305,7 @@ export interface CreateS3CatalogRequestGlueMetastore {
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role ARN */
   roleArn?: string | undefined;
   metastoreType: CreateS3CatalogRequestGlueMetastoreMetastoreType;
@@ -1278,7 +1326,7 @@ export interface CreateS3CatalogRequestGlueMetastore {
   /** AWS access key for AWS Glue access */
   glueAccessKey?: string | undefined;
   /** AWS secret key for AWS Glue access */
-  glueSecretKey?: string | Redacted.Redacted<string> | undefined;
+  glueSecretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role for AWS Glue access */
   glueRoleArn?: string | undefined;
 }
@@ -1296,7 +1344,7 @@ export interface CreateS3CatalogRequestHiveMetastore {
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role ARN */
   roleArn?: string | undefined;
   metastoreType: CreateS3CatalogRequestHiveMetastoreMetastoreType;
@@ -1343,7 +1391,7 @@ export interface S3CatalogGalaxyMetastore {
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role ARN */
   roleArn?: string | undefined;
   metastoreType: S3CatalogGalaxyMetastoreMetastoreType;
@@ -1382,7 +1430,7 @@ export interface S3CatalogGlueMetastore {
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role ARN */
   roleArn?: string | undefined;
   metastoreType: S3CatalogGlueMetastoreMetastoreType;
@@ -1405,7 +1453,7 @@ export interface S3CatalogGlueMetastore {
   /** AWS access key for AWS Glue access */
   glueAccessKey?: string | undefined;
   /** AWS secret key for AWS Glue access */
-  glueSecretKey?: string | Redacted.Redacted<string> | undefined;
+  glueSecretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role for AWS Glue access */
   glueRoleArn?: string | undefined;
 }
@@ -1429,7 +1477,7 @@ export interface S3CatalogHiveMetastore {
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role ARN */
   roleArn?: string | undefined;
   metastoreType: S3CatalogHiveMetastoreMetastoreType;
@@ -1471,11 +1519,11 @@ export interface CreateSnowflakeCatalogRequest {
   /** Snowflake username */
   username: string;
   /** Snowflake password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Base64 encoded or plain text PEM Snowflake private key */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Snowflake private key passphrase */
-  privateKeyPassphrase?: string | Redacted.Redacted<string> | undefined;
+  privateKeyPassphrase?: Redacted.Redacted<string> | undefined;
   /** Snowflake authentication type */
   authenticationType?: string | undefined;
   /** Snowflake warehouse name */
@@ -1508,11 +1556,11 @@ export interface SnowflakeCatalog {
   /** Snowflake username */
   username: string;
   /** Snowflake password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Base64 encoded or plain text PEM Snowflake private key */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Snowflake private key passphrase */
-  privateKeyPassphrase?: string | Redacted.Redacted<string> | undefined;
+  privateKeyPassphrase?: Redacted.Redacted<string> | undefined;
   /** Snowflake authentication type */
   authenticationType?: string | undefined;
   /** Snowflake warehouse name */
@@ -1542,7 +1590,7 @@ export interface CreateSqlServerCatalogRequest {
   /** SQL Server database username */
   username: string;
   /** SQL Server database password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
   /** PrivateLink identifier */
@@ -1575,7 +1623,7 @@ export interface SqlServerCatalog {
   /** SQL Server database username */
   username: string;
   /** SQL Server database password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
   /** PrivateLink identifier */
@@ -1689,11 +1737,14 @@ export interface GetSqlServerCatalogRequest {
   /** A catalog connecting to SQL Server */
   catalogId: string;
 }
+export type ListBigQueryCatalogsRequestTagList = Array<string>;
 export interface ListBigQueryCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListBigQueryCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedBigQueryCatalogResultList = Array<BigQueryCatalog>;
@@ -1703,11 +1754,14 @@ export interface PaginatedBigQueryCatalog {
   /** A page of results. */
   result: PaginatedBigQueryCatalogResultList;
 }
+export type ListCassandraCatalogsRequestTagList = Array<string>;
 export interface ListCassandraCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListCassandraCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedCassandraCatalogResultList = Array<CassandraCatalog>;
@@ -1717,11 +1771,14 @@ export interface PaginatedCassandraCatalog {
   /** A page of results. */
   result: PaginatedCassandraCatalogResultList;
 }
+export type ListCatalogsRequestTagList = Array<string>;
 export interface ListCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListCatalogsRequestTagList | undefined;
 }
 /** Tags assigned directly to this catalog (read only) */
 export type CatalogTagsList = Array<TagName>;
@@ -1744,11 +1801,14 @@ export interface PaginatedCatalog {
   /** A page of results. */
   result: PaginatedCatalogResultList;
 }
+export type ListGcsCatalogsRequestTagList = Array<string>;
 export interface ListGcsCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListGcsCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedGcsCatalogResultList = Array<GcsCatalog>;
@@ -1758,11 +1818,14 @@ export interface PaginatedGcsCatalog {
   /** A page of results. */
   result: PaginatedGcsCatalogResultList;
 }
+export type ListMongoDBCatalogsRequestTagList = Array<string>;
 export interface ListMongoDBCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListMongoDBCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedMongoDBCatalogResultList = Array<MongoDBCatalog>;
@@ -1772,11 +1835,14 @@ export interface PaginatedMongoDBCatalog {
   /** A page of results. */
   result: PaginatedMongoDBCatalogResultList;
 }
+export type ListMySQLCatalogsRequestTagList = Array<string>;
 export interface ListMySQLCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListMySQLCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedMySQLCatalogResultList = Array<MySQLCatalog>;
@@ -1786,11 +1852,14 @@ export interface PaginatedMySQLCatalog {
   /** A page of results. */
   result: PaginatedMySQLCatalogResultList;
 }
+export type ListOpenSearchCatalogsRequestTagList = Array<string>;
 export interface ListOpenSearchCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListOpenSearchCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedOpenSearchCatalogResultList = Array<OpenSearchCatalog>;
@@ -1800,11 +1869,14 @@ export interface PaginatedOpenSearchCatalog {
   /** A page of results. */
   result: PaginatedOpenSearchCatalogResultList;
 }
+export type ListPostgresqlCatalogsRequestTagList = Array<string>;
 export interface ListPostgresqlCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListPostgresqlCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedPostgresqlCatalogResultList = Array<PostgresqlCatalog>;
@@ -1814,11 +1886,14 @@ export interface PaginatedPostgresqlCatalog {
   /** A page of results. */
   result: PaginatedPostgresqlCatalogResultList;
 }
+export type ListRedshiftCatalogsRequestTagList = Array<string>;
 export interface ListRedshiftCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListRedshiftCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedRedshiftCatalogResultList = Array<RedshiftCatalog>;
@@ -1828,11 +1903,14 @@ export interface PaginatedRedshiftCatalog {
   /** A page of results. */
   result: PaginatedRedshiftCatalogResultList;
 }
+export type ListS3CatalogsRequestTagList = Array<string>;
 export interface ListS3CatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListS3CatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedS3CatalogResultList = Array<S3Catalog>;
@@ -1842,11 +1920,14 @@ export interface PaginatedS3Catalog {
   /** A page of results. */
   result: PaginatedS3CatalogResultList;
 }
+export type ListSnowflakeCatalogsRequestTagList = Array<string>;
 export interface ListSnowflakeCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListSnowflakeCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedSnowflakeCatalogResultList = Array<SnowflakeCatalog>;
@@ -1856,11 +1937,14 @@ export interface PaginatedSnowflakeCatalog {
   /** A page of results. */
   result: PaginatedSnowflakeCatalogResultList;
 }
+export type ListSqlServerCatalogsRequestTagList = Array<string>;
 export interface ListSqlServerCatalogsRequest {
   /** Pagination token */
   pageToken?: string | undefined;
   /** Page size or 0 for default (current maximum is 100) */
   pageSize?: number | undefined;
+  /** Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values. */
+  tag?: ListSqlServerCatalogsRequestTagList | undefined;
 }
 /** A page of results. */
 export type PaginatedSqlServerCatalogResultList = Array<SqlServerCatalog>;
@@ -1882,7 +1966,7 @@ export interface UpdateBigQueryCatalogRequest {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Base64 encoded or plain text BigQuery JSON key */
-  credentialsKey?: string | Redacted.Redacted<string> | undefined;
+  credentialsKey?: Redacted.Redacted<string> | undefined;
   /** The Google Cloud Project ID. Mutually required with parentProjectId */
   projectId?: string | undefined;
   /** The Google Cloud Project ID to bill for the export. Mutually required with projectId */
@@ -1911,7 +1995,9 @@ export interface CassandraCatalogPatchApacheCassandraConnection {
   /** Cassandra username */
   username?: string | undefined;
   /** Cassandra password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
+  /** Use TLS for Cassandra connections. Defaults to true for direct connections and false for SSH tunnel connections. */
+  tlsEnabled?: boolean | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
 }
@@ -1934,7 +2020,7 @@ export interface CassandraCatalogPatchAstraDBConnection {
   /** AstraDB region */
   region?: string | undefined;
   /** AstraDB token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** A catalog connecting to Cassandra, with options for integration with AstraDB */
 export type CassandraCatalogPatch =
@@ -1958,7 +2044,7 @@ export interface GcsCatalogPatchGcsGalaxyMetastore {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Base64 encoded or plain text GCS JSON key */
-  credentialsKey?: string | Redacted.Redacted<string> | undefined;
+  credentialsKey?: Redacted.Redacted<string> | undefined;
   metastoreType: GcsCatalogPatchGcsGalaxyMetastoreMetastoreType;
   /** Default table format for new tables: ICEBERG, DELTA, or HIVE. Defaults to ICEBERG. */
   defaultTableFormat?: string | undefined;
@@ -1985,7 +2071,7 @@ export interface GcsCatalogPatchGcsHiveMetastore {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   /** Base64 encoded or plain text GCS JSON key */
-  credentialsKey?: string | Redacted.Redacted<string> | undefined;
+  credentialsKey?: Redacted.Redacted<string> | undefined;
   metastoreType: GcsCatalogPatchGcsHiveMetastoreMetastoreType;
   /** Default table format for new tables: ICEBERG, DELTA, or HIVE. Defaults to ICEBERG. */
   defaultTableFormat?: string | undefined;
@@ -2031,7 +2117,7 @@ export interface MongoDBCatalogPatchDirectMongoDBConnection {
   /** MongoDB username */
   username?: string | undefined;
   /** MongoDB password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Use DNS seed list (SRV). Defaults to false. */
   dnsSeedListEnabled?: boolean | undefined;
   /** Use TLS for connections. Defaults to true. */
@@ -2062,7 +2148,7 @@ export interface MongoDBCatalogPatchSshTunnelMongoDBConnection {
   /** MongoDB username */
   username?: string | undefined;
   /** MongoDB password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Use DNS seed list (SRV). Defaults to false. */
   dnsSeedListEnabled?: boolean | undefined;
   /** Use TLS for connections. Defaults to true. */
@@ -2095,7 +2181,7 @@ export interface MongoDBCatalogPatchPrivateLinkMongoDBConnection {
   /** MongoDB username */
   username?: string | undefined;
   /** MongoDB password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Use DNS seed list (SRV). Defaults to false. */
   dnsSeedListEnabled?: boolean | undefined;
   /** Use TLS for connections. Defaults to true. */
@@ -2135,7 +2221,7 @@ export interface MySQLCatalogPatchDirectMySQLConnection {
   /** MySQL database username */
   username?: string | undefined;
   /** MySQL database password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** MySQL host */
   host?: string | undefined;
 }
@@ -2158,7 +2244,7 @@ export interface MySQLCatalogPatchSshTunnelMySQLConnection {
   /** MySQL database username */
   username?: string | undefined;
   /** MySQL database password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
   /** MySQL host */
@@ -2183,7 +2269,7 @@ export interface MySQLCatalogPatchPrivateLinkMySQLConnection {
   /** MySQL database username */
   username?: string | undefined;
   /** MySQL database password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** PrivateLink Identifier */
   privateLinkId?: string | undefined;
 }
@@ -2210,16 +2296,18 @@ export interface OpenSearchCatalogPatchOpenSearchBasicAuth {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   authType: OpenSearchCatalogPatchOpenSearchBasicAuthAuthType;
-  /** OpenSearch cluster endpoint */
+  /** OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
   endpoint?: string | undefined;
   /** OpenSearch cluster port. Defaults to 443. */
   port?: number | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Username */
   username?: string | undefined;
   /** Password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type OpenSearchCatalogPatchOpenSearchAccessKeyAuthAuthType = "accessKey";
 /** Authenticate with an AWS access key and secret key pair */
@@ -2233,16 +2321,18 @@ export interface OpenSearchCatalogPatchOpenSearchAccessKeyAuth {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   authType: OpenSearchCatalogPatchOpenSearchAccessKeyAuthAuthType;
-  /** OpenSearch cluster endpoint */
+  /** OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
   endpoint?: string | undefined;
   /** OpenSearch cluster port. Defaults to 443. */
   port?: number | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS region */
   region?: string | undefined;
 }
@@ -2258,12 +2348,14 @@ export interface OpenSearchCatalogPatchOpenSearchCrossAccountRoleAuth {
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
   authType: OpenSearchCatalogPatchOpenSearchCrossAccountRoleAuthAuthType;
-  /** OpenSearch cluster endpoint */
+  /** OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
   endpoint?: string | undefined;
   /** OpenSearch cluster port. Defaults to 443. */
   port?: number | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** AWS cross account role ARN */
   roleArn?: string | undefined;
   /** AWS region */
@@ -2302,7 +2394,7 @@ export interface UpdatePostgresqlCatalogRequest {
   /** PostgreSQL database username */
   username?: string | undefined;
   /** PostgreSQL database password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Use TLS for PostgreSQL connections. Defaults to true. */
   tlsEnabled?: boolean | undefined;
   /** SSH tunnel identifier */
@@ -2321,15 +2413,17 @@ export interface RedshiftCatalogPatchBasic {
   readOnly?: boolean | undefined;
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
-  /** Redshift cluster endpoint */
+  /** Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
   endpoint?: string | undefined;
   authType: RedshiftCatalogPatchBasicAuthType;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Username */
   username?: string | undefined;
   /** Password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type RedshiftCatalogPatchAccessKeyAuthType = "accessKey";
 /** Authenticate with an AWS access key and secret key pair */
@@ -2342,17 +2436,19 @@ export interface RedshiftCatalogPatchAccessKey {
   readOnly?: boolean | undefined;
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
-  /** Redshift cluster endpoint */
+  /** Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
   endpoint?: string | undefined;
   authType: RedshiftCatalogPatchAccessKeyAuthType;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Username */
   username?: string | undefined;
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS region */
   region?: string | undefined;
 }
@@ -2367,11 +2463,13 @@ export interface RedshiftCatalogPatchRedshiftCrossAccountRoleAuth {
   readOnly?: boolean | undefined;
   /** Validate catalog configuration before creation */
   validate?: boolean | undefined;
-  /** Redshift cluster endpoint */
+  /** Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided. */
   endpoint?: string | undefined;
   authType: RedshiftCatalogPatchRedshiftCrossAccountRoleAuthAuthType;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
+  /** PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided. */
+  privateLinkId?: string | undefined;
   /** Username */
   username?: string | undefined;
   /** AWS cross account role ARN */
@@ -2404,7 +2502,7 @@ export interface S3CatalogPatchGalaxyMetastore {
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role ARN */
   roleArn?: string | undefined;
   metastoreType: S3CatalogPatchGalaxyMetastoreMetastoreType;
@@ -2435,7 +2533,7 @@ export interface S3CatalogPatchGlueMetastore {
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role ARN */
   roleArn?: string | undefined;
   metastoreType: S3CatalogPatchGlueMetastoreMetastoreType;
@@ -2456,7 +2554,7 @@ export interface S3CatalogPatchGlueMetastore {
   /** AWS access key for AWS Glue access */
   glueAccessKey?: string | undefined;
   /** AWS secret key for AWS Glue access */
-  glueSecretKey?: string | Redacted.Redacted<string> | undefined;
+  glueSecretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role for AWS Glue access */
   glueRoleArn?: string | undefined;
 }
@@ -2474,7 +2572,7 @@ export interface S3CatalogPatchHiveMetastore {
   /** AWS access key */
   accessKey?: string | undefined;
   /** AWS secret key */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** AWS cross account role ARN */
   roleArn?: string | undefined;
   metastoreType: S3CatalogPatchHiveMetastoreMetastoreType;
@@ -2524,11 +2622,11 @@ export interface UpdateSnowflakeCatalogRequest {
   /** Snowflake username */
   username?: string | undefined;
   /** Snowflake password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Base64 encoded or plain text PEM Snowflake private key */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Snowflake private key passphrase */
-  privateKeyPassphrase?: string | Redacted.Redacted<string> | undefined;
+  privateKeyPassphrase?: Redacted.Redacted<string> | undefined;
   /** Snowflake authentication type */
   authenticationType?: string | undefined;
   /** Snowflake warehouse name */
@@ -2558,7 +2656,7 @@ export interface UpdateSqlServerCatalogRequest {
   /** SQL Server database username */
   username?: string | undefined;
   /** SQL Server database password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** SSH tunnel identifier */
   sshTunnelId?: string | undefined;
   /** PrivateLink identifier */
@@ -4187,9 +4285,10 @@ function __c2(j: number): any {
           description: S.optional(S.String),
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           authType: S.String,
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
         }),
@@ -4201,9 +4300,10 @@ function __c2(j: number): any {
           description: S.optional(S.String),
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           authType: S.String,
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           username: S.String,
           accessKey: S.String,
           secretKey: S.String.pipe(T.SensitiveValue({})),
@@ -4217,9 +4317,10 @@ function __c2(j: number): any {
           description: S.optional(S.String),
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           authType: S.String,
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           username: S.String,
           roleArn: S.String,
           region: S.String,
@@ -4248,9 +4349,10 @@ function __c3(j: number): any {
           description: S.optional(S.String),
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           authType: S.String,
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           tags: S.optional(__S(321, __c40, 1)),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
@@ -4265,9 +4367,10 @@ function __c3(j: number): any {
           description: S.optional(S.String),
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           authType: S.String,
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           tags: S.optional(__S(321, __c40, 1)),
           username: S.String,
           accessKey: S.String,
@@ -4284,9 +4387,10 @@ function __c3(j: number): any {
           description: S.optional(S.String),
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           authType: S.String,
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           tags: S.optional(__S(321, __c40, 1)),
           username: S.String,
           roleArn: S.String,
@@ -4939,6 +5043,7 @@ function __c35(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/public/api/v1/catalogType/bigquery/catalog", code: 200 }),
         ),
@@ -4961,6 +5066,7 @@ function __c36(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/public/api/v1/catalogType/cassandra/catalog", code: 200 }),
         ),
@@ -4983,6 +5089,7 @@ function __c37(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/public/api/v1/catalog", code: 200 })),
       ).annotate({ identifier: "ListCatalogsRequest" });
     case 1:
@@ -5062,6 +5169,7 @@ function __c41(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/public/api/v1/catalogType/gcs/catalog", code: 200 }),
         ),
@@ -5084,12 +5192,13 @@ function __c42(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/public/api/v1/catalogType/mongodb/catalog", code: 200 }),
         ),
       ).annotate({ identifier: "ListMongoDBCatalogsRequest" });
     case 1:
-      return S.Array(__S(635, __c79, 3));
+      return S.Array(__S(643, __c80, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5106,6 +5215,7 @@ function __c43(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/public/api/v1/catalogType/mysql/catalog", code: 200 }),
         ),
@@ -5128,6 +5238,7 @@ function __c44(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5154,6 +5265,7 @@ function __c45(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5180,6 +5292,7 @@ function __c46(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/public/api/v1/catalogType/redshift/catalog", code: 200 }),
         ),
@@ -5202,6 +5315,7 @@ function __c47(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/public/api/v1/catalogType/s3/catalog", code: 200 })),
       ).annotate({ identifier: "ListS3CatalogsRequest" });
     case 1:
@@ -5222,6 +5336,7 @@ function __c48(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/public/api/v1/catalogType/snowflake/catalog", code: 200 }),
         ),
@@ -5244,6 +5359,7 @@ function __c49(j: number): any {
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          tag: S.optional(__S(632, __c79, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/public/api/v1/catalogType/sqlserver/catalog", code: 200 }),
         ),
@@ -5298,6 +5414,7 @@ function __c51(j: number): any {
           port: S.optional(S.Number),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
+          tlsEnabled: S.optional(S.Boolean),
           sshTunnelId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateCassandraCatalogRequestApacheCassandraConnection" });
@@ -5350,6 +5467,7 @@ function __c52(j: number): any {
           port: S.optional(S.Number),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
+          tlsEnabled: S.optional(S.Boolean),
           sshTunnelId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CassandraCatalogApacheCassandraConnection" });
@@ -5398,6 +5516,7 @@ function __c54(j: number): any {
           port: S.optional(S.Number),
           username: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          tlsEnabled: S.optional(S.Boolean),
           sshTunnelId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CassandraCatalogPatchApacheCassandraConnection" });
@@ -5497,7 +5616,7 @@ function __c56(j: number): any {
           validate: S.optional(S.Boolean),
           cloudKind: S.optional(S.String),
           connectionType: S.String,
-          regions: S.optional(__S(640, __c80, 0)),
+          regions: S.optional(__S(632, __c79, 0)),
           username: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           dnsSeedListEnabled: S.optional(S.Boolean),
@@ -5515,7 +5634,7 @@ function __c56(j: number): any {
           validate: S.optional(S.Boolean),
           cloudKind: S.optional(S.String),
           connectionType: S.String,
-          regions: S.optional(__S(640, __c80, 0)),
+          regions: S.optional(__S(632, __c79, 0)),
           username: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           dnsSeedListEnabled: S.optional(S.Boolean),
@@ -5534,7 +5653,7 @@ function __c56(j: number): any {
           validate: S.optional(S.Boolean),
           cloudKind: S.optional(S.String),
           connectionType: S.String,
-          regions: S.optional(__S(640, __c80, 0)),
+          regions: S.optional(__S(632, __c79, 0)),
           username: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           dnsSeedListEnabled: S.optional(S.Boolean),
@@ -5638,6 +5757,7 @@ function __c58(j: number): any {
           endpoint: S.optional(S.String),
           port: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           username: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
@@ -5653,6 +5773,7 @@ function __c58(j: number): any {
           endpoint: S.optional(S.String),
           port: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           accessKey: S.optional(S.String),
           secretKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           region: S.optional(S.String),
@@ -5669,6 +5790,7 @@ function __c58(j: number): any {
           endpoint: S.optional(S.String),
           port: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           roleArn: S.optional(S.String),
           region: S.optional(S.String),
         }),
@@ -5731,6 +5853,7 @@ function __c60(j: number): any {
           endpoint: S.optional(S.String),
           authType: S.String,
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           username: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
@@ -5745,6 +5868,7 @@ function __c60(j: number): any {
           endpoint: S.optional(S.String),
           authType: S.String,
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           username: S.optional(S.String),
           accessKey: S.optional(S.String),
           secretKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -5761,6 +5885,7 @@ function __c60(j: number): any {
           endpoint: S.optional(S.String),
           authType: S.String,
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           username: S.optional(S.String),
           roleArn: S.optional(S.String),
           region: S.optional(S.String),
@@ -6048,9 +6173,9 @@ function __c68(j: number): any {
       return S.suspend(() =>
         S.Struct({
           validationSuccessful: S.Boolean,
-          errorMessages: __S(640, __c80, 0),
-          warningMessages: __S(640, __c80, 0),
-          infoMessages: __S(640, __c80, 0),
+          errorMessages: __S(632, __c79, 0),
+          warningMessages: __S(632, __c79, 0),
+          infoMessages: __S(632, __c79, 0),
         }),
       ).annotate({ identifier: "Validate" });
   }
@@ -6210,7 +6335,7 @@ function __c78(j: number): any {
           validate: S.optional(S.Boolean),
           cloudKind: S.optional(S.String),
           connectionType: S.String,
-          regions: __S(640, __c80, 0),
+          regions: __S(632, __c79, 0),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
           dnsSeedListEnabled: S.optional(S.Boolean),
@@ -6228,7 +6353,7 @@ function __c78(j: number): any {
           validate: S.optional(S.Boolean),
           cloudKind: S.optional(S.String),
           connectionType: S.String,
-          regions: __S(640, __c80, 0),
+          regions: __S(632, __c79, 0),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
           dnsSeedListEnabled: S.optional(S.Boolean),
@@ -6247,7 +6372,7 @@ function __c78(j: number): any {
           validate: S.optional(S.Boolean),
           cloudKind: S.optional(S.String),
           connectionType: S.String,
-          regions: __S(640, __c80, 0),
+          regions: __S(632, __c79, 0),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
           dnsSeedListEnabled: S.optional(S.Boolean),
@@ -6271,6 +6396,12 @@ function __c78(j: number): any {
 function __c79(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+  }
+}
+function __c80(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           syncToken: S.String,
@@ -6281,7 +6412,7 @@ function __c79(j: number): any {
           validate: S.optional(S.Boolean),
           cloudKind: S.optional(S.String),
           connectionType: S.String,
-          regions: __S(640, __c80, 0),
+          regions: __S(632, __c79, 0),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
           dnsSeedListEnabled: S.optional(S.Boolean),
@@ -6302,7 +6433,7 @@ function __c79(j: number): any {
           validate: S.optional(S.Boolean),
           cloudKind: S.optional(S.String),
           connectionType: S.String,
-          regions: __S(640, __c80, 0),
+          regions: __S(632, __c79, 0),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
           dnsSeedListEnabled: S.optional(S.Boolean),
@@ -6324,7 +6455,7 @@ function __c79(j: number): any {
           validate: S.optional(S.Boolean),
           cloudKind: S.optional(S.String),
           connectionType: S.String,
-          regions: __S(640, __c80, 0),
+          regions: __S(632, __c79, 0),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
           dnsSeedListEnabled: S.optional(S.Boolean),
@@ -6335,19 +6466,13 @@ function __c79(j: number): any {
         }),
       ).annotate({ identifier: "MongoDBCatalogPrivateLinkMongoDBConnection" });
     case 3:
-      return S.Union([__S(632, __c79, 0), __S(633, __c79, 1), __S(634, __c79, 2)]);
-  }
-}
-function __c80(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
+      return S.Union([__S(640, __c80, 0), __S(641, __c80, 1), __S(642, __c80, 2)]);
   }
 }
 function __c81(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(635, __c79, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(643, __c80, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateMongoDBCatalogResponse",
       });
   }
@@ -6507,9 +6632,10 @@ function __c86(j: number): any {
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
           authType: S.String,
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           port: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
         }),
@@ -6522,9 +6648,10 @@ function __c86(j: number): any {
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
           authType: S.String,
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           port: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           accessKey: S.String,
           secretKey: S.String.pipe(T.SensitiveValue({})),
           region: S.String,
@@ -6538,9 +6665,10 @@ function __c86(j: number): any {
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
           authType: S.String,
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           port: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           roleArn: S.String,
           region: S.String,
         }),
@@ -6573,9 +6701,10 @@ function __c87(j: number): any {
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
           authType: S.String,
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           port: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           tags: S.optional(__S(321, __c40, 1)),
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
@@ -6591,9 +6720,10 @@ function __c87(j: number): any {
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
           authType: S.String,
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           port: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           tags: S.optional(__S(321, __c40, 1)),
           accessKey: S.String,
           secretKey: S.String.pipe(T.SensitiveValue({})),
@@ -6610,9 +6740,10 @@ function __c87(j: number): any {
           readOnly: S.Boolean,
           validate: S.optional(S.Boolean),
           authType: S.String,
-          endpoint: S.String,
+          endpoint: S.optional(S.String),
           port: S.optional(S.Number),
           sshTunnelId: S.optional(S.String),
+          privateLinkId: S.optional(S.String),
           tags: S.optional(__S(321, __c40, 1)),
           roleArn: S.String,
           region: S.String,

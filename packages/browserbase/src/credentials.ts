@@ -7,6 +7,7 @@
  * official clients: `BROWSERBASE_API_KEY`, and `BROWSERBASE_BASE_URL` to
  * point at another API host.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";

@@ -189,9 +189,9 @@ export interface ListWorkspaceWorkspaceKeysRequest {
 /** Workspace authorization keys for a workspace. */
 export interface WorkspaceKeysResponse {
   /** Primary authorization key for this workspace. */
-  primaryToken?: string | Redacted.Redacted<string> | undefined;
+  primaryToken?: Redacted.Redacted<string> | undefined;
   /** Secondary authorization key for this workspace. */
-  secondaryToken?: string | Redacted.Redacted<string> | undefined;
+  secondaryToken?: Redacted.Redacted<string> | undefined;
 }
 /** The resource tags for the machine learning workspace. */
 export type UpdateWorkspaceRequestTagsMap = { [key: string]: string | undefined };

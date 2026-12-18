@@ -29,7 +29,7 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type Role = "ROLE_UNSPECIFIED" | "MASTERNODE" | "DATANODE" | "COMPUTENODE";
+export type Role = "ROLE_UNSPECIFIED" | "MASTERNODE" | "DATANODE" | "COMPUTENODE" | (string & {});
 export interface Resources {
   /** ID of the resource preset for computational resources available to a host (CPU, memory etc.). All available presets are listed in the [documentation](/docs/data-proc/concepts/instance-types). */
   resourcePresetId?: string | undefined;
@@ -60,7 +60,7 @@ export interface CreateSubclusterRequest {
   /** Name of the subcluster. The name must be unique within the cluster. The name can't be changed when the subcluster is created. */
   name?: string | undefined;
   /** Role that is fulfilled by hosts of the subcluster. */
-  role?: Role | (string & {}) | undefined;
+  role?: Role | undefined;
   /** Resources allocated for each host in the subcluster. */
   resources?: Resources | undefined;
   /** ID of the VPC subnet used for hosts in the subcluster. */

@@ -33,9 +33,10 @@ export type StringMap = { [key: string]: string | undefined };
 export type ExpirationConfigExpirationPolicy =
   | "EXPIRATION_POLICY_UNSPECIFIED"
   | "STATIC"
-  | "SINCE_LAST_ACTIVE";
+  | "SINCE_LAST_ACTIVE"
+  | (string & {});
 export interface ExpirationConfig {
-  expirationPolicy?: ExpirationConfigExpirationPolicy | (string & {}) | undefined;
+  expirationPolicy?: ExpirationConfigExpirationPolicy | undefined;
   ttlDays?: string | undefined;
 }
 export interface CreateFileRequest {

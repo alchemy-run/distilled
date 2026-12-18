@@ -42,7 +42,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -55,9 +63,19 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface GetSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the site whose summary to get, e.g. `sites/http%3A%2F%2Fwww.google.com%2F`. Format: `sites/{site}` */
   name: string;
 }
@@ -65,22 +83,25 @@ export type SiteSummaryResponseAbusiveStatusEnum = "UNKNOWN" | "PASSING" | "FAIL
 export type SiteSummaryResponseFilterStatusEnum = "UNKNOWN" | "ON" | "OFF" | "PAUSED" | "PENDING";
 /** Response message for GetSiteSummary. */
 export interface SiteSummaryResponse {
-  /** The site's Abusive Experience Report status. */
-  abusiveStatus?: SiteSummaryResponseAbusiveStatusEnum | undefined;
-  /** Whether the site is currently under review. */
-  underReview?: boolean | undefined;
-  /** The time at which the site's status last changed. */
-  lastChangeTime?: string | undefined;
-  /** The site's [enforcement status](https://support.google.com/webtools/answer/7538608). */
-  filterStatus?: SiteSummaryResponseFilterStatusEnum | undefined;
-  /** The name of the reviewed site, e.g. `google.com`. */
-  reviewedSite?: string | undefined;
   /** A link to the full Abusive Experience Report for the site. Not set in ViolatingSitesResponse. Note that you must complete the [Search Console verification process](https://support.google.com/webmasters/answer/9008080) for the site before you can access the full report. */
   reportUrl?: string | undefined;
+  /** Whether the site is currently under review. */
+  underReview?: boolean | undefined;
+  /** The site's Abusive Experience Report status. */
+  abusiveStatus?: SiteSummaryResponseAbusiveStatusEnum | undefined;
+  /** The time at which the site's status last changed. */
+  lastChangeTime?: string | undefined;
+  /** The name of the reviewed site, e.g. `google.com`. */
+  reviewedSite?: string | undefined;
   /** The time at which [enforcement](https://support.google.com/webtools/answer/7538608) against the site began or will begin. Not set when the filter_status is OFF. */
   enforcementTime?: string | undefined;
+  /** The site's [enforcement status](https://support.google.com/webtools/answer/7538608). */
+  filterStatus?: SiteSummaryResponseFilterStatusEnum | undefined;
 }
-export interface ListViolatingSitesRequest {}
+export interface ListViolatingSitesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type SiteSummaryResponseList = Array<SiteSummaryResponse>;
 /** Response message for ListViolatingSites. */
 export interface ViolatingSitesResponse {
@@ -129,6 +150,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -145,13 +167,13 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          abusiveStatus: S.optional(S.String),
-          underReview: S.optional(S.Boolean),
-          lastChangeTime: S.optional(S.String),
-          filterStatus: S.optional(S.String),
-          reviewedSite: S.optional(S.String),
           reportUrl: S.optional(S.String),
+          underReview: S.optional(S.Boolean),
+          abusiveStatus: S.optional(S.String),
+          lastChangeTime: S.optional(S.String),
+          reviewedSite: S.optional(S.String),
           enforcementTime: S.optional(S.String),
+          filterStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "SiteSummaryResponse" });
   }
@@ -160,7 +182,9 @@ function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "v1/violatingSites",

@@ -513,20 +513,20 @@ export interface DeleteThemeRequest {
 }
 export interface DeleteThemeResponse {}
 export type TokenProviders = string;
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export interface ExchangeCodeForTokenRequestBody {
-  code: string | redacted.Redacted<string>;
+  code: redacted.Redacted<string>;
   redirectUri: string;
-  clientId?: string | redacted.Redacted<string> | undefined;
+  clientId?: redacted.Redacted<string> | undefined;
 }
 export interface ExchangeCodeForTokenRequest {
   provider: string;
   request: ExchangeCodeForTokenRequestBody;
 }
 export interface ExchangeCodeForTokenResponse {
-  accessToken: string | redacted.Redacted<string>;
+  accessToken: redacted.Redacted<string>;
   expiresIn: number;
-  refreshToken: string | redacted.Redacted<string>;
+  refreshToken: redacted.Redacted<string>;
 }
 export interface ExportComponentsRequest {
   appId: string;
@@ -816,15 +816,15 @@ export interface PutMetadataFlagRequest {
 }
 export interface PutMetadataFlagResponse {}
 export interface RefreshTokenRequestBody {
-  token: string | redacted.Redacted<string>;
-  clientId?: string | redacted.Redacted<string> | undefined;
+  token: redacted.Redacted<string>;
+  clientId?: redacted.Redacted<string> | undefined;
 }
 export interface RefreshTokenRequest {
   provider: string;
   refreshTokenBody: RefreshTokenRequestBody;
 }
 export interface RefreshTokenResponse {
-  accessToken: string | redacted.Redacted<string>;
+  accessToken: redacted.Redacted<string>;
   expiresIn: number;
 }
 export interface StartCodegenJobData {

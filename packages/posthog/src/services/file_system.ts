@@ -34,7 +34,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -45,7 +51,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,7 +68,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateFileSystemRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -233,6 +251,41 @@ export interface ListFileSystemFrequentRequest {
 }
 export type ListFileSystemFrequentResponseBodyList = Array<FileSystem2>;
 export type ListFileSystemFrequentResponse = ListFileSystemFrequentResponseBodyList;
+export type ListFileSystemMostViewedRequestOrderBy = "repeat_viewers" | "viewers";
+export interface ListFileSystemMostViewedRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** Count the people who opened each item in this many past days, at most 35. */
+  days?: number | undefined;
+  /** Maximum number of items to return. */
+  limit?: number | undefined;
+  /** `repeat_viewers` (default) ranks first the items that people opened on two or more days, which favors the work a team returns to over a report that many people opened once. `viewers` ranks by the number of people who opened the item. * `repeat_viewers` - Repeat viewers * `viewers` - Viewers */
+  order_by?: ListFileSystemMostViewedRequestOrderBy | (string & {}) | undefined;
+  /** Only rank items of this type, such as `dashboard`, `notebook`, `canvas` or `insight`. Omit it to rank items of every type together. */
+  type?: string | undefined;
+}
+export interface FileSystemMostViewed {
+  /** Project tree entry id. Use it with file-system-move. */
+  id: string;
+  /** Path of the item in the project tree, ending with its name. */
+  path: string;
+  /** Item type, such as `dashboard`, `notebook` or `canvas`. */
+  type: string;
+  /** Id of the item: the dashboard or canvas id, or the notebook or insight short_id. */
+  ref: string;
+  /** Link to the item in the app. */
+  href: string | null;
+  /** Number of people who opened the item in the window. */
+  viewers: number;
+  /** Number of people who opened the item on two or more days in the window. */
+  repeat_viewers: number;
+  /** Sum over those people of the days each one opened the item in the window. */
+  view_days: number;
+  /** When anyone last opened the item. */
+  last_viewed_at: string;
+}
+export type ListFileSystemMostViewedResponseBodyList = Array<FileSystemMostViewed>;
+export type ListFileSystemMostViewedResponse = ListFileSystemMostViewedResponseBodyList;
 export interface UpdateFileSystemRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -264,8 +317,8 @@ export const createFileSystem: API.OperationMethod<
   CreateFileSystemError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<CreateFileSystemRequest>,
-  output: __S(34, __c4, 2) as any as S.Schema<FileSystem2>,
+  input: __S(32, __c4, 0) as any as S.Schema<CreateFileSystemRequest>,
+  output: __S(42, __c5, 2) as any as S.Schema<FileSystem2>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -281,8 +334,8 @@ export const createFileSystemHomeFolder: API.OperationMethod<
   CreateFileSystemHomeFolderError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<CreateFileSystemHomeFolderRequest>,
-  output: __S(41, __c5, 1) as any as S.Schema<FileSystemHomeFolder>,
+  input: __S(48, __c6, 0) as any as S.Schema<CreateFileSystemHomeFolderRequest>,
+  output: __S(49, __c6, 1) as any as S.Schema<FileSystemHomeFolder>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -298,8 +351,8 @@ export const fileSystemDestroy: API.OperationMethod<
   FileSystemDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<FileSystemDestroyRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<FileSystemDestroyResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<FileSystemDestroyRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<FileSystemDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -316,8 +369,8 @@ export const fileSystemSearchRetrieve: API.OperationMethod<
   FileSystemSearchRetrieveError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<FileSystemSearchRetrieveRequest>,
-  output: __S(71, __c8, 7) as any as S.Schema<FileSystemRankedSearchResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<FileSystemSearchRetrieveRequest>,
+  output: __S(79, __c9, 7) as any as S.Schema<FileSystemRankedSearchResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -333,8 +386,8 @@ export const fileSystemUndoDeleteCreate: API.OperationMethod<
   FileSystemUndoDeleteCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<FileSystemUndoDeleteCreateRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<FileSystemUndoDeleteCreateResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<FileSystemUndoDeleteCreateRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<FileSystemUndoDeleteCreateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -350,8 +403,8 @@ export const getFileSystem: API.OperationMethod<
   GetFileSystemError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetFileSystemRequest>,
-  output: __S(34, __c4, 2) as any as S.Schema<FileSystem2>,
+  input: __S(88, __c11, 0) as any as S.Schema<GetFileSystemRequest>,
+  output: __S(42, __c5, 2) as any as S.Schema<FileSystem2>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -367,8 +420,8 @@ export const listFileSystem: API.OperationMethod<
   ListFileSystemError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<ListFileSystemRequest>,
-  output: __S(89, __c11, 1) as any as S.Schema<PaginatedFileSystemList>,
+  input: __S(96, __c12, 0) as any as S.Schema<ListFileSystemRequest>,
+  output: __S(97, __c12, 1) as any as S.Schema<PaginatedFileSystemList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -395,6 +448,24 @@ export const listFileSystemFrequent: API.OperationMethod<
   span: "ListFileSystemFrequent",
 }));
 
+export type ListFileSystemMostViewedError = PosthogOpError;
+/** List the items people open most often Rank the project's saved items, such as dashboards, notebooks and canvases, by the people who opened them in the last `days` days. By default, people who came back on two or more days count first. Lists only the items that the caller can open. */
+export const listFileSystemMostViewed: API.OperationMethod<
+  ListFileSystemMostViewedRequest,
+  ListFileSystemMostViewedResponse,
+  ListFileSystemMostViewedError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(8, __c1, 0) as any as S.Schema<ListFileSystemMostViewedRequest>,
+  output: __S(11, __c1, 3) as any as S.Schema<ListFileSystemMostViewedResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListFileSystemMostViewed",
+}));
+
 export type UpdateFileSystemError = BadRequest | Forbidden | NotFound | PosthogOpError;
 export const updateFileSystem: API.OperationMethod<
   UpdateFileSystemRequest,
@@ -402,8 +473,8 @@ export const updateFileSystem: API.OperationMethod<
   UpdateFileSystemError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<UpdateFileSystemRequest>,
-  output: __S(34, __c4, 2) as any as S.Schema<FileSystem2>,
+  input: __S(16, __c2, 0) as any as S.Schema<UpdateFileSystemRequest>,
+  output: __S(42, __c5, 2) as any as S.Schema<FileSystem2>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -419,8 +490,8 @@ export const updateFileSystemPartial: API.OperationMethod<
   UpdateFileSystemPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<UpdateFileSystemPartialRequest>,
-  output: __S(34, __c4, 2) as any as S.Schema<FileSystem2>,
+  input: __S(24, __c3, 0) as any as S.Schema<UpdateFileSystemPartialRequest>,
+  output: __S(42, __c5, 2) as any as S.Schema<FileSystem2>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -447,12 +518,52 @@ function __c0(j: number): any {
         ),
       ).annotate({ identifier: "ListFileSystemFrequentRequest" });
     case 1:
-      return S.suspend(() => __S(96, __c12, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(104, __c13, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListFileSystemFrequentResponse",
       });
   }
 }
 function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          days: S.optional(S.Number.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          order_by: S.optional(S.String.pipe(T.Query())),
+          type: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/file_system/most_viewed/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListFileSystemMostViewedRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          path: S.String,
+          type: S.String,
+          ref: S.String,
+          href: S.NullOr(S.String),
+          viewers: S.Number,
+          repeat_viewers: S.Number,
+          view_days: S.Number,
+          last_viewed_at: S.String,
+        }),
+      ).annotate({ identifier: "FileSystemMostViewed" });
+    case 2:
+      return S.Array(__S(9, __c1, 1));
+    case 3:
+      return S.suspend(() => __S(10, __c1, 2).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListFileSystemMostViewedResponse",
+      });
+  }
+}
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -471,7 +582,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "UpdateFileSystemRequest" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -494,7 +605,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "UpdateFileSystemPartialRequest" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -512,7 +623,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "CreateFileSystemRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -527,7 +638,7 @@ function __c4(j: number): any {
           last_name: S.optional(S.String),
           email: S.optional(S.String),
           is_email_verified: S.optional(S.NullOr(S.Boolean)),
-          hedgehog_config: S.optional(S.NullOr(__S(32, __c4, 0))),
+          hedgehog_config: S.optional(S.NullOr(__S(40, __c5, 0))),
           role_at_organization: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "UserBasic" });
@@ -543,14 +654,14 @@ function __c4(j: number): any {
           meta: S.optional(S.Unknown),
           shortcut: S.optional(S.NullOr(S.Boolean)),
           created_at: S.optional(S.String),
-          created_by: S.optional(S.NullOr(__S(33, __c4, 1))),
+          created_by: S.optional(S.NullOr(__S(41, __c5, 1))),
           last_viewed_at: S.optional(S.NullOr(S.String)),
           user_access_level: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "FileSystem2" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -573,7 +684,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "FileSystemHomeFolder" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -591,13 +702,13 @@ function __c6(j: number): any {
       ).annotate({ identifier: "FileSystemDestroyRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "FileSystemDestroyResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -619,12 +730,12 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          entry: __S(34, __c4, 2),
-          rank: __S(65, __c8, 1),
+          entry: __S(42, __c5, 2),
+          rank: __S(73, __c9, 1),
         }),
       ).annotate({ identifier: "FileSystemRankedSearchItem" });
     case 3:
-      return S.Array(__S(66, __c8, 2));
+      return S.Array(__S(74, __c9, 2));
     case 4:
       return S.Array(S.String);
     case 5:
@@ -635,21 +746,21 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "FileSystemRankedSearchTypeCount" });
     case 6:
-      return S.Array(__S(69, __c8, 5));
+      return S.Array(__S(77, __c9, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          results: __S(67, __c8, 3),
+          results: __S(75, __c9, 3),
           matched_all_words: S.Boolean,
-          matched_words: __S(68, __c8, 4),
-          type_counts: __S(70, __c8, 6),
+          matched_words: __S(76, __c9, 4),
+          type_counts: __S(78, __c9, 6),
           matched_with_typos: S.Boolean,
           counts_capped: S.Boolean,
         }),
       ).annotate({ identifier: "FileSystemRankedSearchResponse" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -671,7 +782,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "FileSystemUndoDeleteCreateRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -684,7 +795,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetFileSystemRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -710,15 +821,15 @@ function __c11(j: number): any {
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(96, __c12, 0)),
+          results: S.optional(__S(104, __c13, 0)),
         }),
       ).annotate({ identifier: "PaginatedFileSystemList" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(34, __c4, 2));
+      return S.Array(__S(42, __c5, 2));
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -36,7 +36,8 @@ export type BootImageState =
   | "READY"
   | "ERROR"
   | "DELETING"
-  | "UPDATING";
+  | "UPDATING"
+  | (string & {});
 export type StringMap = { [key: string]: string | undefined };
 /** An BootImage resource. */
 export interface BootImage {
@@ -55,7 +56,7 @@ export interface BootImage {
   /** MD5 checksum of the image. */
   checksum?: string | undefined;
   /** State of the image. */
-  state?: BootImageState | (string & {}) | undefined;
+  state?: BootImageState | undefined;
   /** Creation timestamp. */
   createTime?: string | undefined;
   /** Updafe timestamp. */

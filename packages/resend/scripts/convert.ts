@@ -16,6 +16,7 @@
  * `deleteDomain`, ...), spells every other delete the same way, and renames
  * the ids that read poorly as verbNoun (`broadcasts/recipients`).
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { writeModel } from "@distilled.cloud/dev/codegen/models";

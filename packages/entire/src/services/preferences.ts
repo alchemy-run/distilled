@@ -185,7 +185,7 @@ export type SetFilterTabsRequestSavedTabsList = Array<SavedFilterTab>;
 export interface SetFilterTabsRequest {
   all_tab?: AllFilterTab | undefined;
   saved_tabs?: SetFilterTabsRequestSavedTabsList | undefined;
-  storage_key: string | Redacted.Redacted<string>;
+  storage_key: Redacted.Redacted<string>;
 }
 export interface SetSessionDetailFiltersRequest {
   filters: SessionDetailFilters;

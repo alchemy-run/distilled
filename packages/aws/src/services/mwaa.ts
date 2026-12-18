@@ -153,10 +153,10 @@ export type EnvironmentName = string;
 export interface CreateCliTokenRequest {
   Name: string;
 }
-export type Token = string | redacted.Redacted<string>;
+export type Token = redacted.Redacted<string>;
 export type Hostname = string;
 export interface CreateCliTokenResponse {
-  CliToken?: string | redacted.Redacted<string> | undefined;
+  CliToken?: redacted.Redacted<string> | undefined;
   WebServerHostname?: string | undefined;
 }
 export type IamRoleArn = string;
@@ -172,10 +172,8 @@ export interface NetworkConfiguration {
 }
 export type S3ObjectVersion = string;
 export type ConfigKey = string;
-export type ConfigValue = string | redacted.Redacted<string>;
-export type AirflowConfigurationOptions = {
-  [key: string]: string | redacted.Redacted<string> | undefined;
-};
+export type ConfigValue = redacted.Redacted<string>;
+export type AirflowConfigurationOptions = { [key: string]: redacted.Redacted<string> | undefined };
 export type EnvironmentClass = string;
 export type MaxWorkers = number;
 export type KmsKey = string;
@@ -228,7 +226,7 @@ export interface CreateEnvironmentInput {
   StartupScriptS3Path?: string | undefined;
   StartupScriptS3ObjectVersion?: string | undefined;
   AirflowConfigurationOptions?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
+    | { [key: string]: redacted.Redacted<string> | undefined }
     | undefined;
   EnvironmentClass?: string | undefined;
   MaxWorkers?: number | undefined;
@@ -256,7 +254,7 @@ export interface CreateWebLoginTokenRequest {
 export type IamIdentity = string;
 export type AirflowIdentity = string;
 export interface CreateWebLoginTokenResponse {
-  WebToken?: string | redacted.Redacted<string> | undefined;
+  WebToken?: redacted.Redacted<string> | undefined;
   WebServerHostname?: string | undefined;
   IamIdentity?: string | undefined;
   AirflowIdentity?: string | undefined;
@@ -322,7 +320,7 @@ export interface Environment {
   StartupScriptS3Path?: string | undefined;
   StartupScriptS3ObjectVersion?: string | undefined;
   AirflowConfigurationOptions?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
+    | { [key: string]: redacted.Redacted<string> | undefined }
     | undefined;
   EnvironmentClass?: string | undefined;
   MaxWorkers?: number | undefined;
@@ -426,7 +424,7 @@ export interface UpdateEnvironmentInput {
   Name: string;
   ExecutionRoleArn?: string | undefined;
   AirflowConfigurationOptions?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
+    | { [key: string]: redacted.Redacted<string> | undefined }
     | undefined;
   AirflowVersion?: string | undefined;
   DagS3Path?: string | undefined;

@@ -39,7 +39,13 @@ export class UnprocessableEntity
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AssignResourceGroupRequest {
   namespace: string;
@@ -116,14 +122,18 @@ export interface CheckUploadMethodRequest {
   gitAttributes?: string | undefined;
   /** Content of the .gitignore file for the revision. Optional, otherwise takes the existing content of `.gitignore` for the revision. */
   gitIgnore?: string | undefined;
+  /** Set to true to receive `uploadMode: "xet"` for large files in Xet V2 repositories and commit them with `lfsFile` entries of `algo: "xet"`. Otherwise they get `uploadMode: "lfs"`, upload with Xet, and commit the sha256. */
+  supportsXetUploadMode?: boolean | undefined;
 }
-export type CheckUploadMethodResponseFilesItemUploadMode = "lfs" | "regular";
+export type CheckUploadMethodResponseFilesItemUploadMode = "lfs" | "regular" | "xet";
 export interface CheckUploadMethodResponseFilesItem {
   path: string;
   uploadMode: CheckUploadMethodResponseFilesItemUploadMode;
   shouldIgnore: boolean;
   /** The oid of the blob if it already exists in the repository. If the blob is a LFS file, it'll be the lfs oid. */
   oid?: string | undefined;
+  /** Xet hash of the large file already at this path, Xet V2 repositories only. */
+  xetHash?: string | undefined;
 }
 export type CheckUploadMethodResponseFilesList = Array<CheckUploadMethodResponseFilesItem>;
 export interface CheckUploadMethodResponse {
@@ -209,7 +219,7 @@ export interface DuplicateXetFilesRequestTarget {
 }
 export interface DuplicateXetFilesRequestFilesItem {
   xetHash: string;
-  sha256: string;
+  sha256?: string | undefined;
   filename?: string | undefined;
 }
 export type DuplicateXetFilesRequestFilesList = Array<DuplicateXetFilesRequestFilesItem>;
@@ -222,8 +232,8 @@ export interface DuplicateXetFilesRequest {
 export interface DuplicateXetFilesResponseFailedItem {
   /** Xet content hash of the file that failed */
   xetHash: string;
-  /** sha256 of the file that failed */
-  sha256: string;
+  /** sha256 of the file that failed, if given */
+  sha256?: string | undefined;
   /** Error message */
   error: string;
 }
@@ -264,11 +274,11 @@ export interface GenerateJwtResponseEncryptedToken {
 }
 export interface GenerateJwtResponse {
   /** The JWT token with Bearer prefix */
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   /** Token expiration timestamp in seconds (JWT standard) */
   exp?: number | undefined;
   /** The JWT token */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Encrypted JWT token and key ID (only if encrypted=true was requested) */
   encryptedToken?: GenerateJwtResponseEncryptedToken | undefined;
 }
@@ -545,6 +555,7 @@ export type GetTrendingResponseRecentlyTrendingItemCase1RepoDataAvailableInferen
 export type GetTrendingResponseRecentlyTrendingItemCase1RepoDataAvailableInferenceProvidersItemProviderCase1 =
   | "baseten"
   | "cerebras"
+  | "cloudflare"
   | "cohere"
   | "deepinfra"
   | "featherless"
@@ -1132,13 +1143,9 @@ export interface ListAccessRequestsResponseBodyItemUserOrgsItem {
 }
 export type ListAccessRequestsResponseBodyItemUserOrgsList =
   Array<ListAccessRequestsResponseBodyItemUserOrgsItem>;
-/** Set when the user is a service account */
+/** Present when the requester is a service account acting for an organization */
 export interface ListAccessRequestsResponseBodyItemUserServiceAccount {
-  /** A hex string of 24 characters representing an ObjectId. */
-  id: string;
-  org: string;
-  orgAvatarUrl: string;
-  description?: string | undefined;
+  orgName?: string | undefined;
 }
 export type ListAccessRequestsResponseBodyItemUserVerifiedOrgNamesList = Array<string>;
 /** Absent when the requester's profile is not shared */
@@ -1166,7 +1173,7 @@ export interface ListAccessRequestsResponseBodyItemUser {
   isFollowing?: boolean | undefined;
   reasonToFollow?: string | undefined;
   primaryOrgAvatarUrl?: string | undefined;
-  /** Set when the user is a service account */
+  /** Present when the requester is a service account acting for an organization */
   serviceAccount?: ListAccessRequestsResponseBodyItemUserServiceAccount | undefined;
   type: string;
   email?: string | undefined;
@@ -1177,8 +1184,13 @@ export type ListAccessRequestsResponseBodyItemGrantedByCase0OrgsItem =
 export type ListAccessRequestsResponseBodyItemGrantedByCase0OrgsList =
   Array<ListAccessRequestsResponseBodyItemUserOrgsItem>;
 /** Set when the user is a service account */
-export type ListAccessRequestsResponseBodyItemGrantedByCase0ServiceAccount =
-  ListAccessRequestsResponseBodyItemUserServiceAccount;
+export interface ListAccessRequestsResponseBodyItemGrantedByCase0ServiceAccount {
+  /** A hex string of 24 characters representing an ObjectId. */
+  id: string;
+  org: string;
+  orgAvatarUrl: string;
+  description?: string | undefined;
+}
 export interface ListAccessRequestsResponseBodyItemGrantedByCase0 {
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
@@ -1204,7 +1216,7 @@ export interface ListAccessRequestsResponseBodyItemGrantedByCase0 {
   reasonToFollow?: string | undefined;
   primaryOrgAvatarUrl?: string | undefined;
   /** Set when the user is a service account */
-  serviceAccount?: ListAccessRequestsResponseBodyItemUserServiceAccount | undefined;
+  serviceAccount?: ListAccessRequestsResponseBodyItemGrantedByCase0ServiceAccount | undefined;
   type: string;
   email?: string | undefined;
 }
@@ -1588,6 +1600,8 @@ export type ListLikersRequestExpandList = Array<ListLikersRequestExpandItem | (s
 export interface ListLikersRequest {
   namespace: string;
   repo: string;
+  limit?: number | undefined;
+  cursor?: string | undefined;
   expand?: ListLikersRequestExpandList | undefined;
 }
 export interface ListLikersResponse {}
@@ -2003,7 +2017,7 @@ export interface XetReadTokenRequest {
 export interface XetReadTokenResponse {
   casUrl: string;
   exp: number;
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
 }
 export interface XetWriteTokenRequest {
   namespace: string;
@@ -2013,7 +2027,7 @@ export interface XetWriteTokenRequest {
 export interface XetWriteTokenResponse {
   casUrl: string;
   exp: number;
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
 }
 export type AssignResourceGroupError = HuggingFaceOpError;
 /** Assign resource group Assign, move, or unassign an organization-owned repository to a resource group. Pass null to unassign. User-owned repositories are not eligible. */
@@ -2088,7 +2102,7 @@ export const checkUploadMethod: API.OperationMethod<
 }));
 
 export type CommitError = HuggingFaceOpError;
-/** Commit For legacy reason, we support both `application/json` and `application/x-ndjson` but we recommend using `application/x-ndjson` to create a commit. JSON-lines payload: ```json { "key": "header", "value": { "summary": "string (REQUIRED)", "description": "string (OPTIONAL - defaults to empty string)", "parentCommit": "string (OPTIONAL - 40-character hex SHA)" } } { "key": "file", "value": { "path": "string (REQUIRED)", "content": "string (OPTIONAL - required if oldPath not set)", "encoding": "utf-8 | base64 (OPTIONAL - defaults to utf-8)", "oldPath": "string (OPTIONAL - for move/rename operations)" } } { "key": "deletedEntry", "value": { "path": "string (REQUIRED)" } } { "key": "lfsFile", "value": { "path": "string (REQUIRED - max 1000 chars)", "oid": "string (OPTIONAL - required if oldPath not set, 64 hex chars)", "algo": "sha256 (OPTIONAL - only sha256 supported)", "size": "number (OPTIONAL - required if oldPath is set)", "oldPath": "string (OPTIONAL - for move/rename operations)" } } ``` JSON payload: ```json { "summary": "string (REQUIRED)", "description": "string (OPTIONAL - defaults to empty string)", "parentCommit": "string (OPTIONAL - 40-character hex SHA)" "files": [ { "path": "string (REQUIRED)", "content": "string (OPTIONAL - required if oldPath not set)", "encoding": "utf-8 | base64 (OPTIONAL - defaults to utf-8)", "oldPath": "string (OPTIONAL - for move/rename operations)" } ], "deletedEntries": [ { "path": "string (REQUIRED)" } ], "lfsFiles": [ { "path": "string (REQUIRED - max 1000 chars)", "oid": "string (OPTIONAL - required if oldPath not set, 64 hex chars)", "algo": "sha256 (OPTIONAL - only sha256 supported)", "size": "number (OPTIONAL - required if oldPath is set)", "oldPath": "string (OPTIONAL - for move/rename operations)" } ] } ``` */
+/** Commit For legacy reason, we support both `application/json` and `application/x-ndjson` but we recommend using `application/x-ndjson` to create a commit. JSON-lines payload: ```json { "key": "header", "value": { "summary": "string (REQUIRED)", "description": "string (OPTIONAL - defaults to empty string)", "parentCommit": "string (OPTIONAL - full commit SHA, 40 or 64 hex characters)" } } { "key": "file", "value": { "path": "string (REQUIRED)", "content": "string (OPTIONAL - required if oldPath not set)", "encoding": "utf-8 | base64 (OPTIONAL - defaults to utf-8)", "oldPath": "string (OPTIONAL - for move/rename operations)" } } { "key": "deletedEntry", "value": { "path": "string (REQUIRED)" } } { "key": "lfsFile", "value": { "path": "string (REQUIRED - max 1000 chars)", "oid": "string (OPTIONAL - required if oldPath not set, 64 hex chars)", "algo": "sha256 (OPTIONAL - only sha256 supported)", "size": "number (OPTIONAL - required if oldPath is set)", "oldPath": "string (OPTIONAL - for move/rename operations)" } } ``` JSON payload: ```json { "summary": "string (REQUIRED)", "description": "string (OPTIONAL - defaults to empty string)", "parentCommit": "string (OPTIONAL - full commit SHA, 40 or 64 hex characters)" "files": [ { "path": "string (REQUIRED)", "content": "string (OPTIONAL - required if oldPath not set)", "encoding": "utf-8 | base64 (OPTIONAL - defaults to utf-8)", "oldPath": "string (OPTIONAL - for move/rename operations)" } ], "deletedEntries": [ { "path": "string (REQUIRED)" } ], "lfsFiles": [ { "path": "string (REQUIRED - max 1000 chars)", "oid": "string (OPTIONAL - required if oldPath not set, 64 hex chars)", "algo": "sha256 (OPTIONAL - only sha256 supported)", "size": "number (OPTIONAL - required if oldPath is set)", "oldPath": "string (OPTIONAL - for move/rename operations)" } ] } ``` */
 export const commit: API.OperationMethod<
   CommitRequest,
   CommitResponse,
@@ -2785,7 +2799,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           xetHash: S.String,
-          sha256: S.String,
+          sha256: S.optional(S.String),
           filename: S.optional(S.String),
         }),
       ).annotate({ identifier: "DuplicateXetFilesRequestFilesItem" });
@@ -2810,7 +2824,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           xetHash: S.String,
-          sha256: S.String,
+          sha256: S.optional(S.String),
           error: S.String,
         }),
       ).annotate({ identifier: "DuplicateXetFilesResponseFailedItem" });
@@ -3208,10 +3222,7 @@ function __c20(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          org: S.String,
-          orgAvatarUrl: S.String,
-          description: S.optional(S.String),
+          orgName: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAccessRequestsResponseBodyItemUserServiceAccount" });
     case 5:
@@ -3510,6 +3521,8 @@ function __c26(j: number): any {
         S.Struct({
           namespace: S.String.pipe(T.Label()),
           repo: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
           expand: S.optional(__S(352, __c22, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/models/{namespace}/{repo}/likers", code: 200 })),
       ).annotate({ identifier: "ListLikersRequest" });
@@ -3808,6 +3821,7 @@ function __c40(j: number): any {
           files: __S(641, __c40, 1),
           gitAttributes: S.optional(S.String),
           gitIgnore: S.optional(S.String),
+          supportsXetUploadMode: S.optional(S.Boolean),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3823,6 +3837,7 @@ function __c40(j: number): any {
           uploadMode: S.String,
           shouldIgnore: S.Boolean,
           oid: S.optional(S.String),
+          xetHash: S.optional(S.String),
         }),
       ).annotate({ identifier: "CheckUploadMethodResponseFilesItem" });
     case 4:

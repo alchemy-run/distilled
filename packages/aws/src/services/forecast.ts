@@ -167,11 +167,11 @@ export type OptimizationMetric =
   | "MASE"
   | "MAPE"
   | (string & {});
-export type TagKey = string | redacted.Redacted<string>;
-export type TagValue = string | redacted.Redacted<string>;
+export type TagKey = redacted.Redacted<string>;
+export type TagValue = redacted.Redacted<string>;
 export interface Tag {
-  Key: string | redacted.Redacted<string>;
-  Value: string | redacted.Redacted<string>;
+  Key: redacted.Redacted<string>;
+  Value: redacted.Redacted<string>;
 }
 export type Tags = Tag[];
 export interface MonitorConfig {
@@ -1237,10 +1237,10 @@ export interface TagResourceRequest {
   Tags: Tag[];
 }
 export interface TagResourceResponse {}
-export type TagKeys = (string | redacted.Redacted<string>)[];
+export type TagKeys = redacted.Redacted<string>[];
 export interface UntagResourceRequest {
   ResourceArn: string;
-  TagKeys: (string | redacted.Redacted<string>)[];
+  TagKeys: redacted.Redacted<string>[];
 }
 export interface UntagResourceResponse {}
 export interface UpdateDatasetGroupRequest {

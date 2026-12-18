@@ -35,7 +35,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -46,7 +52,13 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -57,7 +69,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +86,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateCredentialsRequest {
   projectId: string;
@@ -76,7 +100,7 @@ export interface CreateCredentialsRequest {
   /** Credential name */
   displayName?: string | undefined;
   /** A valid password used for an existing STACKIT Observability instance, which is used during basic auth. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** A valid username used for an existing STACKIT Observability instance, which is used during basic auth. */
   username?: string | undefined;
 }
@@ -275,7 +299,7 @@ export interface Target {
   /** Private target IP, which must by unique within a target pool. */
   ip?: string | undefined;
 }
-/** List of all targets which will be used in the pool. Limited to 250. */
+/** List of all targets which will be used in the pool. Limited to 250 per pool and 5000 in total across all target pools. */
 export type TargetPoolTargetsList = Array<Target>;
 export interface TargetPool {
   activeHealthCheck?: ActiveHealthCheck | undefined;
@@ -283,11 +307,11 @@ export interface TargetPool {
   name?: string | undefined;
   /** The number identifying the port where each target listens for traffic. */
   targetPort?: number | undefined;
-  /** List of all targets which will be used in the pool. Limited to 250. */
+  /** List of all targets which will be used in the pool. Limited to 250 per pool and 5000 in total across all target pools. */
   targets?: TargetPoolTargetsList | undefined;
   tlsConfig?: TlsConfig | undefined;
 }
-/** List of all target pools which will be used in the Application Load Balancer. Limited to 20. */
+/** List of all target pools which will be used in the Application Load Balancer. Limited to 100. */
 export type CreateLoadBalancerRequestTargetPoolsList = Array<TargetPool>;
 export interface CreateLoadBalancerRequest {
   projectId: string;
@@ -307,7 +331,7 @@ export interface CreateLoadBalancerRequest {
   options?: LoadBalancerOptions | undefined;
   /** Service Plan configures the size of the Application Load Balancer. Currently supported plan is p10. This list can change in the future where plan ids will be removed and new plans by added. That is the reason this is not an enum. */
   planId?: string | undefined;
-  /** List of all target pools which will be used in the Application Load Balancer. Limited to 20. */
+  /** List of all target pools which will be used in the Application Load Balancer. Limited to 100. */
   targetPools?: CreateLoadBalancerRequestTargetPoolsList | undefined;
 }
 /** The error type specifies which part of the Application Load Balancer encountered the error. I.e. the API will not check if a provided public IP is actually available in the project. Instead the Application Load Balancer with try to use the provided IP and if not available reports TYPE_FIP_NOT_CONFIGURED error. */
@@ -351,7 +375,7 @@ export type LoadBalancerStatus =
   | "STATUS_READY"
   | "STATUS_ERROR"
   | "STATUS_TERMINATING";
-/** List of all target pools which will be used in the Application Load Balancer. Limited to 20. */
+/** List of all target pools which will be used in the Application Load Balancer. Limited to 100. */
 export type LoadBalancerTargetPoolsList = Array<TargetPool>;
 export interface LoadBalancer {
   /** Disable target security group assignemt to allow targets outside of the given network. Connectivity to targets need to be ensured by the customer, including routing and Security Groups (targetSecurityGroup can be assigned). Not changeable after creation. */
@@ -378,7 +402,7 @@ export interface LoadBalancer {
   /** Region of the LoadBalancer. */
   region?: string | undefined;
   status?: LoadBalancerStatus | undefined;
-  /** List of all target pools which will be used in the Application Load Balancer. Limited to 20. */
+  /** List of all target pools which will be used in the Application Load Balancer. Limited to 100. */
   targetPools?: LoadBalancerTargetPoolsList | undefined;
   /** Security Group that allows the targets to receive traffic from the LoadBalancer. Useful when disableTargetSecurityGroupAssignment=true to manually assign target security groups to targets. */
   targetSecurityGroup?: SecurityGroup | undefined;
@@ -480,7 +504,7 @@ export interface UpdateCredentialsRequest {
   /** Credential name */
   displayName?: string | undefined;
   /** A valid password used for an existing STACKIT Observability instance, which is used during basic auth. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** A valid username used for an existing STACKIT Observability instance, which is used during basic auth. */
   username?: string | undefined;
 }
@@ -493,7 +517,7 @@ export type UpdateLoadBalancerRequestLabelsMap = { [key: string]: string | undef
 export type UpdateLoadBalancerRequestListenersList = Array<Listener>;
 /** List of networks that listeners and targets reside in. Currently limited to one. Not changeable after creation. */
 export type UpdateLoadBalancerRequestNetworksList = Array<Network>;
-/** List of all target pools which will be used in the Application Load Balancer. Limited to 20. */
+/** List of all target pools which will be used in the Application Load Balancer. Limited to 100. */
 export type UpdateLoadBalancerRequestTargetPoolsList = Array<TargetPool>;
 export interface UpdateLoadBalancerRequest {
   projectId: string;
@@ -512,12 +536,12 @@ export interface UpdateLoadBalancerRequest {
   options?: LoadBalancerOptions | undefined;
   /** Service Plan configures the size of the Application Load Balancer. Currently supported plan is p10. This list can change in the future where plan ids will be removed and new plans by added. That is the reason this is not an enum. */
   planId?: string | undefined;
-  /** List of all target pools which will be used in the Application Load Balancer. Limited to 20. */
+  /** List of all target pools which will be used in the Application Load Balancer. Limited to 100. */
   targetPools?: UpdateLoadBalancerRequestTargetPoolsList | undefined;
   /** Application Load Balancer resource version. Must be empty or unset for creating Application Load Balancers, non-empty for updating. Semantics: While retrieving, this is the current version of this Application Load Balancer resource that changes during updates. On updates this field specified the Application Load Balancer version you calculated your update for instead of the future version to enable concurrency safe updates. Update calls will then report the new version in their result as you would see with a Application Load Balancer retrieval call later. There exist no total order of the version, so you can only compare it for equality, but not for less/greater than another version. Since the creation of Application Load Balancer is always intended to create the first version of it, there should be no existing version. That's why this field must by empty of not present in that case. */
   version?: string | undefined;
 }
-/** List of all targets which will be used in the pool. Limited to 250. */
+/** List of all targets which will be used in the pool. Limited to 250 per pool and 5000 in total across all target pools. */
 export type UpdateTargetPoolRequestTargetsList = Array<Target>;
 export interface UpdateTargetPoolRequest {
   projectId: string;
@@ -527,7 +551,7 @@ export interface UpdateTargetPoolRequest {
   activeHealthCheck?: ActiveHealthCheck | undefined;
   /** The number identifying the port where each target listens for traffic. */
   targetPort?: number | undefined;
-  /** List of all targets which will be used in the pool. Limited to 250. */
+  /** List of all targets which will be used in the pool. Limited to 250 per pool and 5000 in total across all target pools. */
   targets?: UpdateTargetPoolRequestTargetsList | undefined;
   tlsConfig?: TlsConfig | undefined;
 }

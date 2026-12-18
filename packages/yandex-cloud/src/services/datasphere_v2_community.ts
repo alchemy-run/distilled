@@ -36,10 +36,11 @@ export type ResourceType =
   | "RESOURCE_TYPE_DATASET"
   | "RESOURCE_TYPE_S3"
   | "RESOURCE_TYPE_NODE"
-  | "RESOURCE_TYPE_ALIAS";
+  | "RESOURCE_TYPE_ALIAS"
+  | (string & {});
 export interface AddResourceRequest {
   communityId?: string | undefined;
-  resourceType?: ResourceType | (string & {}) | undefined;
+  resourceType?: ResourceType | undefined;
   resourceId: string;
 }
 export type DocumentList = Array<unknown>;
@@ -179,7 +180,8 @@ export type RestrictionMetaRestrictionValueType =
   | "RESTRICTION_VALUE_TYPE_UNSPECIFIED"
   | "BOOLEAN"
   | "LONG"
-  | "STRING";
+  | "STRING"
+  | (string & {});
 export interface RestrictionMeta {
   /** Name of restriction. */
   name: string;
@@ -262,7 +264,7 @@ export interface ListCommunitiesResponse {
 }
 export interface RemoveResourceRequest {
   communityId?: string | undefined;
-  resourceType?: ResourceType | (string & {}) | undefined;
+  resourceType?: ResourceType | undefined;
   resourceId: string;
 }
 export interface RemoveResourceResponse {
@@ -337,10 +339,14 @@ export interface SetRestrictionsResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }

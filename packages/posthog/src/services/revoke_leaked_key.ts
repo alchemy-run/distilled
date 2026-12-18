@@ -34,11 +34,17 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface RevokeLeakedKeyCreateRequest {
   /** The leaked PostHog personal API key, project secret API key, legacy feature flags secure API key, or OAuth access/refresh token to revoke. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** * `personal_api_key` - Personal API key * `project_secret_api_key` - Project secret API key * `oauth_access_token` - OAuth access token * `oauth_refresh_token` - OAuth refresh token */
 export type LeakedKeyTypeEnum =

@@ -2576,7 +2576,7 @@ export interface VoipInfo {
 }
 export interface Page {
   about?: string | undefined;
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   ad_campaign?: AdSet | undefined;
   affiliation?: string | undefined;
   app_id?: string | undefined;
@@ -3434,8 +3434,8 @@ export interface AdCreativeBrandedContentAds {
   content_search_input?: string | undefined;
   creator_ad_permission_type?: string | undefined;
   deliver_dynamic_partner_content?: boolean | undefined;
-  facebook_boost_post_access_token?: string | Redacted.Redacted<string> | undefined;
-  instagram_boost_post_access_token?: string | Redacted.Redacted<string> | undefined;
+  facebook_boost_post_access_token?: Redacted.Redacted<string> | undefined;
+  instagram_boost_post_access_token?: Redacted.Redacted<string> | undefined;
   is_mca_internal?: boolean | undefined;
   parent_source_facebook_post_id?: string | undefined;
   parent_source_instagram_media_id?: string | undefined;
@@ -8176,7 +8176,7 @@ export interface Application {
   iphone_app_store_id?: string | undefined;
   latest_sdk_version?: ApplicationLatestSdkVersionMap | undefined;
   link?: string | undefined;
-  logging_token?: string | Redacted.Redacted<string> | undefined;
+  logging_token?: Redacted.Redacted<string> | undefined;
   logo_url?: string | undefined;
   migrations?: ApplicationMigrationsMap | undefined;
   mobile_profile_section_url?: string | undefined;
@@ -8486,7 +8486,7 @@ export interface CreateApplicationAccountsRequest {
   installed?: boolean | undefined;
   minor?: boolean | undefined;
   name?: string | undefined;
-  owner_access_token?: string | Redacted.Redacted<string> | undefined;
+  owner_access_token?: Redacted.Redacted<string> | undefined;
   permissions?: CreateApplicationAccountsRequestPermissionsList | undefined;
   type?: ApplicationaccountsTypeEnumParam | (string & {}) | undefined;
   uid?: number | undefined;
@@ -8542,7 +8542,7 @@ export interface CreateApplicationActivitiesRequest {
   data_processing_options?: CreateApplicationActivitiesRequestDataProcessingOptionsList | undefined;
   data_processing_options_country?: number | undefined;
   data_processing_options_state?: number | undefined;
-  device_token?: string | Redacted.Redacted<string> | undefined;
+  device_token?: Redacted.Redacted<string> | undefined;
   event: ApplicationactivitiesEventEnumParam | (string & {});
   event_id?: string | undefined;
   extinfo?: CreateApplicationActivitiesRequestExtinfoMap | undefined;
@@ -8714,7 +8714,7 @@ export type ApplicationappPushDeviceTokenPlatformEnumParam = "ANDROID" | "IOS" |
 export interface CreateApplicationAppPushDeviceTokenRequest {
   application_id: string;
   device_id: string;
-  device_token: string | Redacted.Redacted<string>;
+  device_token: Redacted.Redacted<string>;
   platform?: ApplicationappPushDeviceTokenPlatformEnumParam | (string & {}) | undefined;
 }
 export interface CreateApplicationAssetsRequest {
@@ -8757,7 +8757,7 @@ export interface CreateApplicationMmpAuditingRequest {
   attribution_method?: string | undefined;
   attribution_model?: string | undefined;
   attribution_referrer?: string | undefined;
-  auditing_token?: string | Redacted.Redacted<string> | undefined;
+  auditing_token?: Redacted.Redacted<string> | undefined;
   click_attr_window?: number | undefined;
   custom_events?: CreateApplicationMmpAuditingRequestCustomEventsList | undefined;
   decline_reason?: string | undefined;
@@ -8808,7 +8808,7 @@ export interface CreateApplicationSubscriptionsRequest {
   include_client_certificate?: boolean | undefined;
   include_values?: boolean | undefined;
   object: string;
-  verify_token?: string | Redacted.Redacted<string> | undefined;
+  verify_token?: Redacted.Redacted<string> | undefined;
 }
 export type CreateApplicationSubscriptionsResponseBodyMap = { [key: string]: unknown | undefined };
 export type CreateApplicationSubscriptionsResponse = CreateApplicationSubscriptionsResponseBodyMap;
@@ -15549,7 +15549,7 @@ export interface LeadGenLegalContent {
 export type LeadGenConditionalQuestionsGroupChoicesNextQuestionChoicesList =
   Array<LeadGenConditionalQuestionsGroupChoices>;
 export interface LeadGenConditionalQuestionsGroupChoices {
-  customized_token?: string | Redacted.Redacted<string> | undefined;
+  customized_token?: Redacted.Redacted<string> | undefined;
   next_question_choices?:
     | LeadGenConditionalQuestionsGroupChoicesNextQuestionChoicesList
     | undefined;
@@ -16024,7 +16024,7 @@ export type CreatePageNlpConfigsRequestOtherLanguageSupportMap = {
 export interface CreatePageNlpConfigsRequest {
   page_id: string;
   api_version?: CreatePageNlpConfigsRequestApiVersionMap | undefined;
-  custom_token?: string | Redacted.Redacted<string> | undefined;
+  custom_token?: Redacted.Redacted<string> | undefined;
   model?: PagenlpConfigsModelEnumParam | (string & {}) | undefined;
   n_best?: number | undefined;
   nlp_enabled?: boolean | undefined;
@@ -17203,7 +17203,7 @@ export type ProductcataloghotelRoomsBatchStandardEnumParam = "google";
 export interface CreateProductCatalogHotelRoomsBatchRequest {
   product_catalog_id: string;
   file?: Blob | Uint8Array | ArrayBuffer | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   standard: ProductcataloghotelRoomsBatchStandardEnumParam | (string & {});
   update_only?: boolean | undefined;
   url?: string | undefined;
@@ -17551,7 +17551,7 @@ export type ProductcatalogpricingVariablesBatchStandardEnumParam = "google";
 export interface CreateProductCatalogPricingVariablesBatchRequest {
   product_catalog_id: string;
   file?: Blob | Uint8Array | ArrayBuffer | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   standard: ProductcatalogpricingVariablesBatchStandardEnumParam | (string & {});
   update_only?: boolean | undefined;
   url?: string | undefined;
@@ -19383,7 +19383,7 @@ export interface CreateProductFeedUploadsRequest {
   product_feed_id: string;
   fbe_external_business_id?: string | undefined;
   file?: Blob | Uint8Array | ArrayBuffer | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   update_only?: boolean | undefined;
   url?: string | undefined;
   username?: string | undefined;
@@ -19398,7 +19398,7 @@ export interface CreateProductFeedUploadsUploadsRequest {
   fields?: string | undefined;
   file?: string | undefined;
   file_meta?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   update_only?: string | undefined;
   url?: string | undefined;
   use_latest_available_file?: string | undefined;
@@ -21470,7 +21470,7 @@ export type CreateWhatsAppBusinessAccountSetSolutionMigrationIntentResponse =
 export interface CreateWhatsAppBusinessAccountSubscribedAppsRequest {
   whats_app_business_account_id: string;
   override_callback_uri?: string | undefined;
-  verify_token?: string | Redacted.Redacted<string> | undefined;
+  verify_token?: Redacted.Redacted<string> | undefined;
 }
 export type CreateWhatsAppBusinessAccountTemplateGroupsRequestWhatsappBusinessTemplatesList =
   Array<string>;
@@ -23625,7 +23625,7 @@ export interface AppEventConfig {
   deprecated_events_config?: AppEventConfigDeprecatedEventsConfigList | undefined;
   events_config?: AppEventConfigEventsConfigList | undefined;
   id?: string | undefined;
-  ios_purchase_validation_secret?: string | Redacted.Redacted<string> | undefined;
+  ios_purchase_validation_secret?: Redacted.Redacted<string> | undefined;
   is_any_role_able_to_see_restricted_insights?: boolean | undefined;
   is_implicit_purchase_logging_on_android_supported?: boolean | undefined;
   is_implicit_purchase_logging_on_ios_supported?: boolean | undefined;
@@ -24650,9 +24650,9 @@ export interface GetCustomConversionRequest {
 }
 export interface GetDebugTokenRequest {
   /** The access token to inspect. */
-  input_token: string | Redacted.Redacted<string>;
+  input_token: Redacted.Redacted<string>;
   /** An app access token (`<app-id>|<app-secret>`) or developer token, when not supplied via the `Credentials` layer. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 export type DebugTokenMetadataMap = { [key: string]: unknown | undefined };
 export type DebugTokenStringList = Array<string>;
@@ -25141,13 +25141,13 @@ export interface Hours {
 }
 export type GetIGAccessTokenForIGOnlyAPIRequestFieldsList = Array<string>;
 export interface GetIGAccessTokenForIGOnlyAPIRequest {
-  access_token: string | Redacted.Redacted<string>;
-  client_secret: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   grant_type: string;
   fields?: GetIGAccessTokenForIGOnlyAPIRequestFieldsList | undefined;
 }
 export interface GetIGAccessTokenForIGOnlyAPIResponse {
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   token_type?: string | undefined;
   expires_in?: number | undefined;
 }
@@ -25199,12 +25199,12 @@ export type GetIGMediaForIGOnlyAPIResponseBodyMap = { [key: string]: unknown | u
 export type GetIGMediaForIGOnlyAPIResponse = GetIGMediaForIGOnlyAPIResponseBodyMap;
 export type GetIGRefreshAccessTokenForIGOnlyAPIRequestFieldsList = Array<string>;
 export interface GetIGRefreshAccessTokenForIGOnlyAPIRequest {
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   grant_type: string;
   fields?: GetIGRefreshAccessTokenForIGOnlyAPIRequestFieldsList | undefined;
 }
 export interface GetIGRefreshAccessTokenForIGOnlyAPIResponse {
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   token_type?: string | undefined;
   expires_in?: number | undefined;
   permissions?: string | undefined;
@@ -25509,7 +25509,7 @@ export interface GetLinkRequest {
 export type GetLiveVideoRequestFieldsList = Array<string>;
 export interface GetLiveVideoRequest {
   live_video_id: string;
-  target_token?: string | Redacted.Redacted<string> | undefined;
+  target_token?: Redacted.Redacted<string> | undefined;
   fields?: GetLiveVideoRequestFieldsList | undefined;
 }
 export type GetLiveVideoAdCampaignConfigRequestFieldsList = Array<string>;
@@ -25531,7 +25531,7 @@ export interface LiveVideoError {
 export type GetLiveVideoInputStreamRequestFieldsList = Array<string>;
 export interface GetLiveVideoInputStreamRequest {
   live_video_input_stream_id: string;
-  target_token?: string | Redacted.Redacted<string> | undefined;
+  target_token?: Redacted.Redacted<string> | undefined;
   fields?: GetLiveVideoInputStreamRequestFieldsList | undefined;
 }
 export type GetLocalServiceBusinessRequestFieldsList = Array<string>;
@@ -25771,18 +25771,18 @@ export interface GetOauthAccessTokenRequest {
   /** Your Meta app ID. */
   client_id: string;
   /** Your Meta app secret. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** The redirect URI used in the login dialog (required when exchanging an authorization code). */
   redirect_uri?: string | undefined;
   /** The authorization code returned by Facebook Login. */
-  code?: string | Redacted.Redacted<string> | undefined;
+  code?: Redacted.Redacted<string> | undefined;
   /** Grant type, e.g. `fb_exchange_token` for long-lived user tokens or `client_credentials` for app tokens. */
   grant_type?: string | undefined;
   /** The short-lived user access token to exchange when `grant_type` is `fb_exchange_token`. */
-  fb_exchange_token?: string | Redacted.Redacted<string> | undefined;
+  fb_exchange_token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetOauthAccessTokenResponse {
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   token_type?: string | undefined;
   expires_in?: number | undefined;
 }
@@ -25948,7 +25948,7 @@ export interface OwnedDomain {
 export type GetPageRequestFieldsList = Array<string>;
 export interface GetPageRequest {
   page_id: string;
-  account_linking_token?: string | Redacted.Redacted<string> | undefined;
+  account_linking_token?: Redacted.Redacted<string> | undefined;
   fields?: GetPageRequestFieldsList | undefined;
 }
 export type GetPageCallToActionRequestFieldsList = Array<string>;
@@ -27278,7 +27278,7 @@ export interface UserPageOneTimeOptInTokenSettings {
   notification_messages_frequency?: string | undefined;
   notification_messages_reoptin?: string | undefined;
   notification_messages_timezone?: string | undefined;
-  notification_messages_token?: string | Redacted.Redacted<string> | undefined;
+  notification_messages_token?: Redacted.Redacted<string> | undefined;
   recipient_id?: string | undefined;
   token_expiry_timestamp?: number | undefined;
   topic_title?: string | undefined;
@@ -52824,7 +52824,7 @@ export interface UpdateUserRequest {
     | undefined;
   local_news_subscription_status?: UserLocalNewsSubscriptionStatus | (string & {}) | undefined;
   name?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type UpdateVehicleRequestAddressMap = { [key: string]: unknown | undefined };
 export type UpdateVehicleRequestApplinksMap = { [key: string]: unknown | undefined };
@@ -90105,7 +90105,7 @@ function __c77(j: number): any {
           campaign_id: S.String.pipe(T.Label()),
           date_preset: S.optional(S.String.pipe(T.Query())),
           effective_status: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           updated_since: S.optional(S.Number.pipe(T.Query())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -90124,7 +90124,7 @@ function __c78(j: number): any {
           date_preset: S.optional(S.String.pipe(T.Query())),
           effective_status: S.optional(__S(23584, __c737, 0).pipe(T.Query())),
           is_completed: S.optional(S.Boolean.pipe(T.Query())),
-          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -90189,7 +90189,7 @@ function __c82(j: number): any {
           date_preset: S.optional(S.String.pipe(T.Query())),
           effective_status: S.optional(__S(23584, __c737, 0).pipe(T.Query())),
           is_completed: S.optional(S.Boolean.pipe(T.Query())),
-          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -90223,7 +90223,7 @@ function __c83(j: number): any {
           summary: S.optional(__S(64, __c2, 0).pipe(T.Query())),
           summary_action_breakdowns: S.optional(__S(23584, __c737, 0).pipe(T.Query())),
           time_increment: S.optional(S.String.pipe(T.Query())),
-          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           time_ranges: S.optional(__S(23552, __c736, 0).pipe(T.Query())),
           use_account_attribution_setting: S.optional(S.Boolean.pipe(T.Query())),
           use_unified_attribution_setting: S.optional(S.Boolean.pipe(T.Query())),
@@ -92598,11 +92598,13 @@ function __c203(j: number): any {
           ig_user_id: S.String.pipe(T.Label()),
           creator_age_bucket: S.optional(__S(23552, __c736, 0).pipe(T.Query())),
           creator_countries: S.optional(__S(23584, __c737, 0).pipe(T.Query())),
-          creator_follower_growth: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          creator_follower_growth: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           creator_gender: S.optional(__S(23584, __c737, 0).pipe(T.Query())),
           creator_interests: S.optional(__S(23552, __c736, 0).pipe(T.Query())),
           creator_language: S.optional(__S(23584, __c737, 0).pipe(T.Query())),
-          creator_latest_post_activity: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          creator_latest_post_activity: S.optional(
+            __S(32, __c1, 0).pipe(T.Query(), T.QueryParams()),
+          ),
           creator_max_engaged_accounts: S.optional(S.Number.pipe(T.Query())),
           creator_max_followers: S.optional(S.Number.pipe(T.Query())),
           creator_min_engaged_accounts: S.optional(S.Number.pipe(T.Query())),
@@ -92623,7 +92625,7 @@ function __c203(j: number): any {
           platform: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
           recommendation_type: S.optional(S.String.pipe(T.Query())),
-          reels_interaction_rate: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          reels_interaction_rate: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           show_onboarded_creators_only: S.optional(S.Boolean.pipe(T.Query())),
           similar_to_creators: S.optional(__S(64, __c2, 0).pipe(T.Query())),
           username: S.optional(S.String.pipe(T.Query())),
@@ -96501,7 +96503,7 @@ function __c397(j: number): any {
         S.Struct({
           product_catalog_id: S.String.pipe(T.Label()),
           bulk_pagination: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          filter: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -96533,7 +96535,7 @@ function __c399(j: number): any {
         S.Struct({
           product_catalog_id: S.String.pipe(T.Label()),
           categorization_criteria: S.String.pipe(T.Query()),
-          filter: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          filter: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -96894,7 +96896,7 @@ function __c411(j: number): any {
         S.Struct({
           product_catalog_id: S.String.pipe(T.Label()),
           bulk_pagination: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          filter: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -97083,7 +97085,7 @@ function __c418(j: number): any {
         S.Struct({
           product_catalog_id: S.String.pipe(T.Label()),
           bulk_pagination: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          filter: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -97123,7 +97125,7 @@ function __c421(j: number): any {
         S.Struct({
           product_catalog_id: S.String.pipe(T.Label()),
           bulk_pagination: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          filter: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -97184,7 +97186,7 @@ function __c425(j: number): any {
         S.Struct({
           product_catalog_id: S.String.pipe(T.Label()),
           bulk_pagination: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          filter: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -97302,7 +97304,7 @@ function __c431(j: number): any {
           bulk_pagination: S.optional(S.Boolean.pipe(T.Query())),
           error_priority: S.optional(S.String.pipe(T.Query())),
           error_type: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          filter: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           return_only_approved_products: S.optional(S.Boolean.pipe(T.Query())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -97413,7 +97415,7 @@ function __c437(j: number): any {
         S.Struct({
           product_catalog_id: S.String.pipe(T.Label()),
           bulk_pagination: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          filter: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -97443,7 +97445,7 @@ function __c439(j: number): any {
         S.Struct({
           product_catalog_id: S.String.pipe(T.Label()),
           bulk_pagination: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          filter: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -97561,7 +97563,7 @@ function __c445(j: number): any {
         S.Struct({
           product_feed_id: S.String.pipe(T.Label()),
           bulk_pagination: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          filter: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -97577,7 +97579,7 @@ function __c446(j: number): any {
         S.Struct({
           product_feed_id: S.String.pipe(T.Label()),
           bulk_pagination: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          filter: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -97593,7 +97595,7 @@ function __c447(j: number): any {
         S.Struct({
           product_feed_id: S.String.pipe(T.Label()),
           bulk_pagination: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          filter: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -97609,7 +97611,7 @@ function __c448(j: number): any {
         S.Struct({
           product_feed_id: S.String.pipe(T.Label()),
           bulk_pagination: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          filter: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -97639,7 +97641,7 @@ function __c450(j: number): any {
         S.Struct({
           product_feed_id: S.String.pipe(T.Label()),
           bulk_pagination: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          filter: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -97691,7 +97693,7 @@ function __c453(j: number): any {
           bulk_pagination: S.optional(S.Boolean.pipe(T.Query())),
           error_priority: S.optional(S.String.pipe(T.Query())),
           error_type: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          filter: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -98005,7 +98007,7 @@ function __c467(j: number): any {
         S.Struct({
           product_feed_id: S.String.pipe(T.Label()),
           bulk_pagination: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          filter: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -98021,7 +98023,7 @@ function __c468(j: number): any {
         S.Struct({
           product_feed_id: S.String.pipe(T.Label()),
           bulk_pagination: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          filter: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -98244,7 +98246,7 @@ function __c481(j: number): any {
         S.Struct({
           product_set_id: S.String.pipe(T.Label()),
           bulk_pagination: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          filter: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -98371,7 +98373,7 @@ function __c484(j: number): any {
         S.Struct({
           product_set_id: S.String.pipe(T.Label()),
           bulk_pagination: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          filter: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -98387,7 +98389,7 @@ function __c485(j: number): any {
         S.Struct({
           product_set_id: S.String.pipe(T.Label()),
           bulk_pagination: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          filter: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -98403,7 +98405,7 @@ function __c486(j: number): any {
         S.Struct({
           product_set_id: S.String.pipe(T.Label()),
           bulk_pagination: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          filter: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -98419,7 +98421,7 @@ function __c487(j: number): any {
         S.Struct({
           product_set_id: S.String.pipe(T.Label()),
           bulk_pagination: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          filter: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -98471,7 +98473,7 @@ function __c490(j: number): any {
           bulk_pagination: S.optional(S.Boolean.pipe(T.Query())),
           error_priority: S.optional(S.String.pipe(T.Query())),
           error_type: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          filter: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -98532,7 +98534,7 @@ function __c493(j: number): any {
         S.Struct({
           product_set_id: S.String.pipe(T.Label()),
           bulk_pagination: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          filter: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -98560,7 +98562,7 @@ function __c495(j: number): any {
         S.Struct({
           product_set_id: S.String.pipe(T.Label()),
           bulk_pagination: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          filter: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -112946,8 +112948,8 @@ function __c1012(j: number): any {
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
           namespace: S.optional(S.String.pipe(T.Query())),
-          payload: S.optional(__S(32, __c1, 0).pipe(T.Query())),
-          session: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          payload: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
+          session: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
         }).pipe(
           T.Http({ method: "DELETE", uri: "/{ad_account_id}/usersofanyaudience", code: 200 }),
         ),
@@ -113586,8 +113588,8 @@ function __c1063(j: number): any {
         S.Struct({
           custom_audience_id: S.String.pipe(T.Label()),
           namespace: S.optional(S.String.pipe(T.Query())),
-          payload: S.optional(__S(32, __c1, 0).pipe(T.Query())),
-          session: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          payload: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
+          session: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "DELETE", uri: "/{custom_audience_id}/users", code: 200 })),
       ).annotate({ identifier: "DeleteCustomAudienceUsersRequest" });
   }
@@ -114268,7 +114270,7 @@ function __c1117(j: number): any {
       return S.suspend(() =>
         S.Struct({
           product_catalog_id: S.String.pipe(T.Label()),
-          external_event_sources: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          external_event_sources: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -114573,11 +114575,11 @@ function __c1140(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ad_id: S.String.pipe(T.Label()),
-          am_call_tags: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          am_call_tags: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           date_preset: S.optional(S.String.pipe(T.Query())),
           from_adtable: S.optional(S.Boolean.pipe(T.Query())),
           review_feedback_breakdown: S.optional(S.Boolean.pipe(T.Query())),
-          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
         }).pipe(T.Http({ method: "GET", uri: "/{ad_id}", code: 200 })),
       ).annotate({ identifier: "GetAdRequest" });
@@ -114973,11 +114975,11 @@ function __c1157(j: number): any {
       return S.suspend(() =>
         S.Struct({
           adgroup_id: S.String.pipe(T.Label()),
-          am_call_tags: S.optional(__S(24128, __c754, 0).pipe(T.Query())),
+          am_call_tags: S.optional(__S(24128, __c754, 0).pipe(T.Query(), T.QueryParams())),
           date_preset: S.optional(S.String.pipe(T.Query())),
           from_adtable: S.optional(S.Boolean.pipe(T.Query())),
           review_feedback_breakdown: S.optional(S.Boolean.pipe(T.Query())),
-          time_range: S.optional(__S(24128, __c754, 0).pipe(T.Query())),
+          time_range: S.optional(__S(24128, __c754, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
         }).pipe(T.Http({ method: "GET", uri: "/{adgroup_id}", code: 200 })),
       ).annotate({ identifier: "GetAdgroupRequest" });
@@ -115469,10 +115471,10 @@ function __c1182(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ad_set_id: S.String.pipe(T.Label()),
-          am_call_tags: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          am_call_tags: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           date_preset: S.optional(S.String.pipe(T.Query())),
           from_adtable: S.optional(S.Boolean.pipe(T.Query())),
-          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
         }).pipe(T.Http({ method: "GET", uri: "/{ad_set_id}", code: 200 })),
       ).annotate({ identifier: "GetAdSetRequest" });
@@ -117319,10 +117321,10 @@ function __c1267(j: number): any {
       return S.suspend(() =>
         S.Struct({
           campaign_id: S.String.pipe(T.Label()),
-          am_call_tags: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          am_call_tags: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           date_preset: S.optional(S.String.pipe(T.Query())),
           from_adtable: S.optional(S.Boolean.pipe(T.Query())),
-          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
         }).pipe(T.Http({ method: "GET", uri: "/{campaign_id}", code: 200 })),
       ).annotate({ identifier: "GetCampaignRequest" });
@@ -123052,7 +123054,7 @@ function __c1565(j: number): any {
           ad_account_id: S.String.pipe(T.Label()),
           date_preset: S.optional(S.String.pipe(T.Query())),
           effective_status: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           updated_since: S.optional(S.Number.pipe(T.Query())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -123141,7 +123143,7 @@ function __c1570(j: number): any {
           date_preset: S.optional(S.String.pipe(T.Query())),
           effective_status: S.optional(__S(23584, __c737, 0).pipe(T.Query())),
           is_completed: S.optional(S.Boolean.pipe(T.Query())),
-          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           updated_since: S.optional(S.Number.pipe(T.Query())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -123940,7 +123942,7 @@ function __c1613(j: number): any {
           date_preset: S.optional(S.String.pipe(T.Query())),
           effective_status: S.optional(__S(23584, __c737, 0).pipe(T.Query())),
           is_completed: S.optional(S.Boolean.pipe(T.Query())),
-          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -124201,8 +124203,8 @@ function __c1628(j: number): any {
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
           optimization_goal: S.String.pipe(T.Query()),
-          promoted_object: S.optional(__S(32, __c1, 0).pipe(T.Query())),
-          targeting_spec: __S(23768, __c742, 24).pipe(T.Query()),
+          promoted_object: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
+          targeting_spec: __S(23768, __c742, 24).pipe(T.Query(), T.QueryParams()),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -124288,17 +124290,17 @@ function __c1632(j: number): any {
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
           ad_format: S.String.pipe(T.Query()),
-          creative: __S(24944, __c779, 16).pipe(T.Query()),
+          creative: __S(24944, __c779, 16).pipe(T.Query(), T.QueryParams()),
           creative_feature: S.optional(S.String.pipe(T.Query())),
           dynamic_asset_label: S.optional(S.String.pipe(T.Query())),
-          dynamic_creative_spec: S.optional(__S(32, __c1, 0).pipe(T.Query())),
-          dynamic_customization: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dynamic_creative_spec: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
+          dynamic_customization: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           end_date: S.optional(S.String.pipe(T.Query())),
           height: S.optional(S.Number.pipe(T.Query())),
           locale: S.optional(S.String.pipe(T.Query())),
-          message: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          message: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           place_page_id: S.optional(S.Number.pipe(T.Query())),
-          post: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          post: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           product_item_ids: S.optional(__S(64, __c2, 0).pipe(T.Query())),
           render_type: S.optional(S.String.pipe(T.Query())),
           start_date: S.optional(S.String.pipe(T.Query())),
@@ -124371,7 +124373,7 @@ function __c1635(j: number): any {
           summary: S.optional(__S(64, __c2, 0).pipe(T.Query())),
           summary_action_breakdowns: S.optional(__S(23584, __c737, 0).pipe(T.Query())),
           time_increment: S.optional(S.String.pipe(T.Query())),
-          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           time_ranges: S.optional(__S(23552, __c736, 0).pipe(T.Query())),
           use_account_attribution_setting: S.optional(S.Boolean.pipe(T.Query())),
           use_unified_attribution_setting: S.optional(S.Boolean.pipe(T.Query())),
@@ -125120,8 +125122,8 @@ function __c1647(j: number): any {
           lifetime_in_days: S.optional(S.Number.pipe(T.Query())),
           optimization_goal: S.optional(S.String.pipe(T.Query())),
           pacing_type: S.optional(S.String.pipe(T.Query())),
-          promoted_object: __S(32, __c1, 0).pipe(T.Query()),
-          targeting_spec: __S(23768, __c742, 24).pipe(T.Query()),
+          promoted_object: __S(32, __c1, 0).pipe(T.Query(), T.QueryParams()),
+          targeting_spec: __S(23768, __c742, 24).pipe(T.Query(), T.QueryParams()),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -125304,7 +125306,7 @@ function __c1655(j: number): any {
           creative_action_spec: S.optional(S.String.pipe(T.Query())),
           is_debug: S.optional(S.Boolean.pipe(T.Query())),
           object_store_url: S.optional(S.String.pipe(T.Query())),
-          targeting_spec: __S(23768, __c742, 24).pipe(T.Query()),
+          targeting_spec: __S(23768, __c742, 24).pipe(T.Query(), T.QueryParams()),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -125515,7 +125517,7 @@ function __c1662(j: number): any {
           limit_type: S.optional(S.String.pipe(T.Query())),
           objective: S.optional(S.String.pipe(T.Query())),
           optimization_goal: S.optional(S.String.pipe(T.Query())),
-          promoted_object: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          promoted_object: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           q: S.String.pipe(T.Query()),
           regulated_categories: S.optional(__S(23584, __c737, 0).pipe(T.Query())),
           regulated_countries: S.optional(__S(23584, __c737, 0).pipe(T.Query())),
@@ -125539,7 +125541,7 @@ function __c1663(j: number): any {
           discard_ages: S.optional(S.Boolean.pipe(T.Query())),
           discard_placements: S.optional(S.Boolean.pipe(T.Query())),
           hide_targeting_spec_from_return: S.optional(S.Boolean.pipe(T.Query())),
-          targeting_spec: __S(23768, __c742, 24).pipe(T.Query()),
+          targeting_spec: __S(23768, __c742, 24).pipe(T.Query(), T.QueryParams()),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -125583,7 +125585,7 @@ function __c1665(j: number): any {
           limit_type: S.optional(S.String.pipe(T.Query())),
           mode: S.optional(S.String.pipe(T.Query())),
           objective: S.optional(S.String.pipe(T.Query())),
-          objects: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          objects: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           regulated_categories: S.optional(__S(23584, __c737, 0).pipe(T.Query())),
           regulated_countries: S.optional(__S(23584, __c737, 0).pipe(T.Query())),
           session_id: S.optional(S.Number.pipe(T.Query())),
@@ -125801,7 +125803,7 @@ function __c1676(j: number): any {
           ad_id: S.String.pipe(T.Label()),
           date_preset: S.optional(S.String.pipe(T.Query())),
           effective_status: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           updated_since: S.optional(S.Number.pipe(T.Query())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -125861,13 +125863,13 @@ function __c1679(j: number): any {
           ad_format: S.String.pipe(T.Query()),
           creative_feature: S.optional(S.String.pipe(T.Query())),
           dynamic_asset_label: S.optional(S.String.pipe(T.Query())),
-          dynamic_creative_spec: S.optional(__S(32, __c1, 0).pipe(T.Query())),
-          dynamic_customization: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dynamic_creative_spec: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
+          dynamic_customization: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           end_date: S.optional(S.String.pipe(T.Query())),
           height: S.optional(S.Number.pipe(T.Query())),
           locale: S.optional(S.String.pipe(T.Query())),
           place_page_id: S.optional(S.Number.pipe(T.Query())),
-          post: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          post: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           product_item_ids: S.optional(__S(64, __c2, 0).pipe(T.Query())),
           render_type: S.optional(S.String.pipe(T.Query())),
           start_date: S.optional(S.String.pipe(T.Query())),
@@ -125936,7 +125938,7 @@ function __c1682(j: number): any {
           summary: S.optional(__S(64, __c2, 0).pipe(T.Query())),
           summary_action_breakdowns: S.optional(__S(23584, __c737, 0).pipe(T.Query())),
           time_increment: S.optional(S.String.pipe(T.Query())),
-          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           time_ranges: S.optional(__S(23552, __c736, 0).pipe(T.Query())),
           use_account_attribution_setting: S.optional(S.Boolean.pipe(T.Query())),
           use_unified_attribution_setting: S.optional(S.Boolean.pipe(T.Query())),
@@ -126173,13 +126175,13 @@ function __c1694(j: number): any {
           ad_format: S.String.pipe(T.Query()),
           creative_feature: S.optional(S.String.pipe(T.Query())),
           dynamic_asset_label: S.optional(S.String.pipe(T.Query())),
-          dynamic_creative_spec: S.optional(__S(32, __c1, 0).pipe(T.Query())),
-          dynamic_customization: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dynamic_creative_spec: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
+          dynamic_customization: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           end_date: S.optional(S.String.pipe(T.Query())),
           height: S.optional(S.Number.pipe(T.Query())),
           locale: S.optional(S.String.pipe(T.Query())),
           place_page_id: S.optional(S.Number.pipe(T.Query())),
-          post: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          post: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           product_item_ids: S.optional(__S(64, __c2, 0).pipe(T.Query())),
           render_type: S.optional(S.String.pipe(T.Query())),
           start_date: S.optional(S.String.pipe(T.Query())),
@@ -126408,7 +126410,7 @@ function __c1703(j: number): any {
           ad_set_id: S.String.pipe(T.Label()),
           date_preset: S.optional(S.String.pipe(T.Query())),
           effective_status: S.optional(__S(64, __c2, 0).pipe(T.Query())),
-          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           updated_since: S.optional(S.Number.pipe(T.Query())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -126504,7 +126506,7 @@ function __c1709(j: number): any {
           date_preset: S.optional(S.String.pipe(T.Query())),
           effective_status: S.optional(__S(23584, __c737, 0).pipe(T.Query())),
           is_completed: S.optional(S.Boolean.pipe(T.Query())),
-          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -126520,8 +126522,8 @@ function __c1710(j: number): any {
         S.Struct({
           ad_set_id: S.String.pipe(T.Label()),
           optimization_goal: S.optional(S.String.pipe(T.Query())),
-          promoted_object: S.optional(__S(32, __c1, 0).pipe(T.Query())),
-          targeting_spec: S.optional(__S(23768, __c742, 24).pipe(T.Query())),
+          promoted_object: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
+          targeting_spec: S.optional(__S(23768, __c742, 24).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -126555,7 +126557,7 @@ function __c1711(j: number): any {
           summary: S.optional(__S(64, __c2, 0).pipe(T.Query())),
           summary_action_breakdowns: S.optional(__S(23584, __c737, 0).pipe(T.Query())),
           time_increment: S.optional(S.String.pipe(T.Query())),
-          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          time_range: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           time_ranges: S.optional(__S(23552, __c736, 0).pipe(T.Query())),
           use_account_attribution_setting: S.optional(S.Boolean.pipe(T.Query())),
           use_unified_attribution_setting: S.optional(S.Boolean.pipe(T.Query())),
@@ -126579,8 +126581,8 @@ function __c1712(j: number): any {
           lifetime_in_days: S.optional(S.Number.pipe(T.Query())),
           optimization_goal: S.optional(S.String.pipe(T.Query())),
           pacing_type: S.optional(S.String.pipe(T.Query())),
-          promoted_object: S.optional(__S(32, __c1, 0).pipe(T.Query())),
-          targeting_spec: S.optional(__S(23768, __c742, 24).pipe(T.Query())),
+          promoted_object: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
+          targeting_spec: S.optional(__S(23768, __c742, 24).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
           limit: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -128437,7 +128439,7 @@ function __c1804(j: number): any {
         S.Struct({
           application_id: S.String.pipe(T.Label()),
           device_id: S.optional(S.String.pipe(T.Query())),
-          extinfo: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          extinfo: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.QueryParams())),
           os_version: S.optional(S.String.pipe(T.Query())),
           platform: S.String.pipe(T.Query()),
           sdk_version: S.String.pipe(T.Query()),

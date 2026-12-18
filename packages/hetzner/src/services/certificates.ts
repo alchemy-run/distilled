@@ -42,7 +42,7 @@ export interface CreateCertificateRequest {
   /** Certificate and chain in PEM format, in order so that each record directly certifies the one preceding. Required for type `uploaded` Certificates. */
   certificate?: string | undefined;
   /** Certificate key in PEM format. Required for type `uploaded` Certificates. */
-  private_key?: string | Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
   /** Domains and subdomains that should be contained in the Certificate issued by *Let's Encrypt*. Required for type `managed` Certificates. */
   domain_names?: CreateCertificateRequestDomainNamesList | undefined;
 }

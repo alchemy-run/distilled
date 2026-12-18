@@ -135,13 +135,13 @@ export type AssociationStatus =
   | "REJECTED"
   | "SUSPENDED"
   | (string & {});
-export type StatusReason = string | redacted.Redacted<string>;
+export type StatusReason = redacted.Redacted<string>;
 export interface AssociatePublisherResponse {
   recordArn: string;
   publicIdentifier: string;
   publisher: string;
   status: AssociationStatus;
-  statusReason?: string | redacted.Redacted<string> | undefined;
+  statusReason?: redacted.Redacted<string> | undefined;
 }
 export type DomainName = string;
 export type Identifier = { domain: string };
@@ -171,7 +171,7 @@ export interface CreatePublisherResponse {
   value: Identifier;
   identifierType?: IdentifierType | undefined;
   status: VerificationStatus;
-  statusReason?: string | redacted.Redacted<string> | undefined;
+  statusReason?: redacted.Redacted<string> | undefined;
   domainChallenge?: DomainChallenge | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
   createdAt: Date;
@@ -179,7 +179,7 @@ export interface CreatePublisherResponse {
   publisherArn: string;
 }
 export type RegistryName = string;
-export type Description = string | redacted.Redacted<string>;
+export type Description = redacted.Redacted<string>;
 export type KmsKeyArn = string;
 export interface EncryptionConfiguration {
   kmsKeyArn: string;
@@ -256,7 +256,7 @@ export type AutoApprovalRuleList = AutoApprovalRule[];
 export interface ApprovalConfiguration {
   autoApprovalRules?: AutoApprovalRule[] | undefined;
 }
-export type CustomMetadataSchemaDefinition = string | redacted.Redacted<string>;
+export type CustomMetadataSchemaDefinition = redacted.Redacted<string>;
 export type RecordType =
   | "MCP"
   | "AGENT"
@@ -267,11 +267,11 @@ export type RecordType =
   | (string & {});
 export interface RecordTypeSchemaOverride {
   recordType: RecordType;
-  schema: string | redacted.Redacted<string>;
+  schema: redacted.Redacted<string>;
 }
 export type RecordTypeSchemaOverrideList = RecordTypeSchemaOverride[];
 export interface CustomMetadataSchemaConfiguration {
-  defaultSchema?: string | redacted.Redacted<string> | undefined;
+  defaultSchema?: redacted.Redacted<string> | undefined;
   recordTypeSchemaOverrides?: RecordTypeSchemaOverride[] | undefined;
 }
 export type AutoDetectionScope = "ORGANIZATION" | "ACCOUNT" | (string & {});
@@ -279,10 +279,10 @@ export interface AutoDetectionConfiguration {
   scope: AutoDetectionScope;
   enabled: boolean;
 }
-export type RecordVisibilityConfigurationDocument = string | redacted.Redacted<string>;
+export type RecordVisibilityConfigurationDocument = redacted.Redacted<string>;
 export interface CreateRegistryRequest {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   encryptionConfiguration?: EncryptionConfiguration | undefined;
   discoveryConfiguration?: DiscoveryConfiguration | undefined;
   clientToken?: string | undefined;
@@ -290,7 +290,7 @@ export interface CreateRegistryRequest {
   approvalConfiguration?: ApprovalConfiguration | undefined;
   customMetadataSchemaConfiguration?: CustomMetadataSchemaConfiguration | undefined;
   autoDetectionConfiguration?: AutoDetectionConfiguration | undefined;
-  recordVisibilityConfiguration?: string | redacted.Redacted<string> | undefined;
+  recordVisibilityConfiguration?: redacted.Redacted<string> | undefined;
 }
 export type RegistryArn = string;
 export interface CreateRegistryResponse {
@@ -299,10 +299,10 @@ export interface CreateRegistryResponse {
 export type RegistryIdentifier = string;
 export type RegistryRecordName = string;
 export type RegistryRecordDisplayName = string;
-export type DescriptorData = string | redacted.Redacted<string>;
+export type DescriptorData = redacted.Redacted<string>;
 export type DataSchemaVersion = string;
 export interface McpToolsDescriptor {
-  data?: string | redacted.Redacted<string> | undefined;
+  data?: redacted.Redacted<string> | undefined;
   dataSchemaVersion?: string | undefined;
 }
 export interface McpServerAdditionalData {
@@ -356,18 +356,18 @@ export interface DescriptorSource {
   fromUrl?: DescriptorSourceFromUrl | undefined;
 }
 export interface McpServerDescriptor {
-  data?: string | redacted.Redacted<string> | undefined;
+  data?: redacted.Redacted<string> | undefined;
   dataSchemaVersion?: string | undefined;
   additionalData?: McpServerAdditionalData | undefined;
   source?: DescriptorSource | undefined;
 }
 export interface A2aAgentCardDescriptor {
-  data?: string | redacted.Redacted<string> | undefined;
+  data?: redacted.Redacted<string> | undefined;
   dataSchemaVersion?: string | undefined;
   source?: DescriptorSource | undefined;
 }
 export interface AgentSkillsMdDescriptor {
-  data?: string | redacted.Redacted<string> | undefined;
+  data?: redacted.Redacted<string> | undefined;
   dataSchemaVersion?: string | undefined;
   source?: DescriptorSource | undefined;
 }
@@ -387,12 +387,12 @@ export interface AgentSkillsAdditionalData {
   sourceConfiguration?: AgentSkillsSourceConfiguration | undefined;
 }
 export interface AgentSkillsDefinitionDescriptor {
-  data?: string | redacted.Redacted<string> | undefined;
+  data?: redacted.Redacted<string> | undefined;
   dataSchemaVersion?: string | undefined;
   additionalData?: AgentSkillsAdditionalData | undefined;
 }
 export interface CustomDescriptor {
-  data?: string | redacted.Redacted<string> | undefined;
+  data?: redacted.Redacted<string> | undefined;
 }
 export interface HttpDescriptor {
   source?: DescriptorSource | undefined;
@@ -424,7 +424,7 @@ export interface SignatureAgentCardAdditionalData {
   category?: BotCategory | undefined;
 }
 export interface SignatureAgentCardDescriptor {
-  data?: string | redacted.Redacted<string> | undefined;
+  data?: redacted.Redacted<string> | undefined;
   dataSchemaVersion?: string | undefined;
   source?: DescriptorSource | undefined;
   additionalData?: SignatureAgentCardAdditionalData | undefined;
@@ -438,10 +438,10 @@ export interface Descriptors {
   agui?: AgUiDescriptor | undefined;
   signatureAgentCard?: SignatureAgentCardDescriptor | undefined;
 }
-export type ArtifactContent = Uint8Array | redacted.Redacted<Uint8Array>;
+export type ArtifactContent = redacted.Redacted<Uint8Array>;
 export type Sha256Hash = string;
 export interface RegistryRecordArtifactUpload {
-  content: Uint8Array | redacted.Redacted<Uint8Array>;
+  content: redacted.Redacted<Uint8Array>;
   sha256?: string | undefined;
 }
 export type RegistryRecordVersion = string;
@@ -544,7 +544,7 @@ export interface CreateRegistryRecordRequest {
   registryId: string;
   name: string;
   displayName?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   recordType: RecordType;
   descriptors?: Descriptors | undefined;
   artifact?: RegistryRecordArtifactUpload | undefined;
@@ -567,12 +567,12 @@ export type RegistryRecordStatus =
   | "CREATE_PENDING_AUTH"
   | "UPDATE_PENDING_AUTH"
   | (string & {});
-export type OAuthAuthorizationUrl = string | redacted.Redacted<string>;
-export type OAuthUserId = string | redacted.Redacted<string>;
+export type OAuthAuthorizationUrl = redacted.Redacted<string>;
+export type OAuthUserId = redacted.Redacted<string>;
 export type AuthorizationAttemptId = string;
 export interface OAuth2AuthorizationData {
-  authorizationUrl: string | redacted.Redacted<string>;
-  userId?: string | redacted.Redacted<string> | undefined;
+  authorizationUrl: redacted.Redacted<string>;
+  userId?: redacted.Redacted<string> | undefined;
   authorizationAttemptId?: string | undefined;
   expiresAt?: Date | undefined;
 }
@@ -618,7 +618,7 @@ export interface Publisher {
   value: Identifier;
   identifierType?: IdentifierType | undefined;
   status: VerificationStatus;
-  statusReason?: string | redacted.Redacted<string> | undefined;
+  statusReason?: redacted.Redacted<string> | undefined;
   domainChallenge?: DomainChallenge | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
   createdAt: Date;
@@ -637,13 +637,13 @@ export interface AutoDetection {
 }
 export type RecordVisibilityConfigurationRevision = string;
 export interface CurrentRecordVisibilityConfiguration {
-  document: string | redacted.Redacted<string>;
+  document: redacted.Redacted<string>;
   revision: string;
 }
 export type RecordVisibilityConfigurationChange = "PUT" | "DELETE" | (string & {});
 export interface PendingRecordVisibilityConfiguration {
   change: RecordVisibilityConfigurationChange;
-  document?: string | redacted.Redacted<string> | undefined;
+  document?: redacted.Redacted<string> | undefined;
 }
 export interface RecordVisibilityConfigurationState {
   current?: CurrentRecordVisibilityConfiguration | undefined;
@@ -651,7 +651,7 @@ export interface RecordVisibilityConfigurationState {
 }
 export interface GetRegistryResponse {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   registryId: string;
   registryArn: string;
   discoveryConfiguration?: DiscoveryConfiguration | undefined;
@@ -674,33 +674,33 @@ export type CreatorAccountId = string;
 export type CustomMetadataSchemaComplianceStatus = "COMPLIANT" | "NON_COMPLIANT" | (string & {});
 export type QuarantineStatus = "QUARANTINING" | "QUARANTINED" | "UNQUARANTINING" | (string & {});
 export type QuarantineActorAccountId = string;
-export type QuarantineActionReason = string | redacted.Redacted<string>;
+export type QuarantineActionReason = redacted.Redacted<string>;
 export type AssociationPublicIdentifier = string;
 export type AssociationPublisherArn = string;
-export type AssociationStatusReason = string | redacted.Redacted<string>;
+export type AssociationStatusReason = redacted.Redacted<string>;
 export interface RegistryRecordPublisherAssociation {
   publicIdentifier: string;
   publisherArn: string;
   status: AssociationStatus;
-  statusReason?: string | redacted.Redacted<string> | undefined;
+  statusReason?: redacted.Redacted<string> | undefined;
 }
-export type PresignedDownloadUrl = string | redacted.Redacted<string>;
+export type PresignedDownloadUrl = redacted.Redacted<string>;
 export interface RegistryRecordArtifactDownload {
   sha256?: string | undefined;
-  downloadUrl?: string | redacted.Redacted<string> | undefined;
+  downloadUrl?: redacted.Redacted<string> | undefined;
 }
-export type SynchronizedSourceUrl = string | redacted.Redacted<string>;
+export type SynchronizedSourceUrl = redacted.Redacted<string>;
 export type S3ObjectVersionId = string;
 export type S3ObjectETag = string;
 export interface S3SynchronizedSource {
-  url: string | redacted.Redacted<string>;
+  url: redacted.Redacted<string>;
   synchronizedAt: Date;
   versionId?: string | undefined;
   eTag?: string | undefined;
 }
 export type GitCommitId = string;
 export interface GitHubSynchronizedSource {
-  url: string | redacted.Redacted<string>;
+  url: redacted.Redacted<string>;
   synchronizedAt: Date;
   commitId: string;
 }
@@ -713,7 +713,7 @@ export interface GetRegistryRecordResponse {
   recordId: string;
   name: string;
   displayName?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   recordType: RecordType;
   descriptors?: Descriptors | undefined;
   recordVersion?: string | undefined;
@@ -729,7 +729,7 @@ export interface GetRegistryRecordResponse {
   quarantineStatus?: QuarantineStatus | undefined;
   quarantinedBy?: string | undefined;
   quarantinedAt?: Date | undefined;
-  quarantineReason?: string | redacted.Redacted<string> | undefined;
+  quarantineReason?: redacted.Redacted<string> | undefined;
   publisherAssociation?: RegistryRecordPublisherAssociation | undefined;
   artifact?: RegistryRecordArtifactDownload | undefined;
   synchronizedSource?: RegistryRecordSynchronizedSource | undefined;
@@ -746,7 +746,7 @@ export interface PublisherAssociation {
   publicIdentifier: string;
   publisher: string;
   status: AssociationStatus;
-  statusReason?: string | redacted.Redacted<string> | undefined;
+  statusReason?: redacted.Redacted<string> | undefined;
 }
 export type PublisherAssociationList = PublisherAssociation[];
 export interface ListPublisherAssociationsResponse {
@@ -786,7 +786,7 @@ export interface ListRegistriesRequest {
 }
 export interface RegistrySummary {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   registryId: string;
   registryArn: string;
   discoveryConfiguration?: DiscoveryConfiguration | undefined;
@@ -825,7 +825,7 @@ export interface RegistryRecordSummary {
   recordId: string;
   name: string;
   displayName?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   recordType: RecordType;
   recordVersion: string;
   status: RegistryRecordStatus;
@@ -854,14 +854,14 @@ export interface ListTagsForResourceResponse {
 export interface QuarantineRegisteredWorkloadRequest {
   registryId: string;
   recordId: string;
-  reason: string | redacted.Redacted<string>;
+  reason: redacted.Redacted<string>;
 }
 export interface QuarantineRegisteredWorkloadResponse {
   registryArn: string;
   recordArn: string;
   recordId: string;
   quarantineStatus: QuarantineStatus;
-  reason: string | redacted.Redacted<string>;
+  reason: redacted.Redacted<string>;
   quarantineRequestedAt: Date;
 }
 export interface SubmitRegistryRecordForApprovalRequest {
@@ -900,11 +900,11 @@ export type AssociationApprovalStatus = "APPROVED" | "REJECTED" | (string & {});
 export interface UpdatePublisherAssociationApprovalStatusRequest {
   recordArn: string;
   approvalStatus: AssociationApprovalStatus;
-  approvalStatusReason: string | redacted.Redacted<string>;
+  approvalStatusReason: redacted.Redacted<string>;
 }
 export interface UpdatePublisherAssociationApprovalStatusResponse {}
 export interface UpdatedDescription {
-  optionalValue?: string | redacted.Redacted<string> | undefined;
+  optionalValue?: redacted.Redacted<string> | undefined;
 }
 export interface UpdatedAuthorizerConfiguration {
   optionalValue?: AuthorizerConfiguration | undefined;
@@ -922,7 +922,7 @@ export interface UpdatedAutoDetectionConfiguration {
   optionalValue?: AutoDetectionConfiguration | undefined;
 }
 export interface RecordVisibilityConfigurationPut {
-  document: string | redacted.Redacted<string>;
+  document: redacted.Redacted<string>;
   revision?: string | undefined;
 }
 export interface RecordVisibilityConfigurationDelete {
@@ -943,7 +943,7 @@ export interface UpdateRegistryRequest {
 }
 export interface UpdateRegistryResponse {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   registryId: string;
   registryArn: string;
   discoveryConfiguration?: DiscoveryConfiguration | undefined;
@@ -961,7 +961,7 @@ export interface UpdatedDisplayName {
   optionalValue?: string | undefined;
 }
 export interface UpdatedDescriptorData {
-  optionalValue?: string | redacted.Redacted<string> | undefined;
+  optionalValue?: redacted.Redacted<string> | undefined;
 }
 export interface UpdatedDataSchemaVersion {
   optionalValue?: string | undefined;
@@ -1108,7 +1108,7 @@ export interface UpdateRegistryRecordResponse {
   recordId: string;
   name: string;
   displayName?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   recordType: RecordType;
   descriptors?: Descriptors | undefined;
   recordVersion?: string | undefined;
@@ -1124,7 +1124,7 @@ export interface UpdateRegistryRecordResponse {
   quarantineStatus?: QuarantineStatus | undefined;
   quarantinedBy?: string | undefined;
   quarantinedAt?: Date | undefined;
-  quarantineReason?: string | redacted.Redacted<string> | undefined;
+  quarantineReason?: redacted.Redacted<string> | undefined;
   authorizationData?: AuthorizationData | undefined;
 }
 export interface UpdateRegistryRecordStatusRequest {
@@ -1148,7 +1148,7 @@ export interface ValidatePublisherResponse {
   value: Identifier;
   identifierType?: IdentifierType | undefined;
   status: VerificationStatus;
-  statusReason?: string | redacted.Redacted<string> | undefined;
+  statusReason?: redacted.Redacted<string> | undefined;
   domainChallenge?: DomainChallenge | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
   createdAt: Date;

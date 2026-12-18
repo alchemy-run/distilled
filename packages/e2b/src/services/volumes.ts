@@ -35,7 +35,13 @@ export class VolumesNotEnabled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, message: { includes: "use of volumes is not enabled" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateVolumeRequest {
   /** Name of the volume */
@@ -47,7 +53,7 @@ export interface VolumeAndToken {
   /** Name of the volume */
   name: string;
   /** Auth token to use for interacting with volume content */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Domain to use as the destination for volume content requests, replacing the default `api.<E2B_DOMAIN>`. Only returned when the team is connected to a custom (BYOC) cluster; absent otherwise, in which case the default domain is used. */
   domain?: string | undefined;
 }

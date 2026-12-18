@@ -551,8 +551,8 @@ export interface CreateCapabilityResponse {
 }
 export type ProfileId = string;
 export type PartnerName = string;
-export type Email = string | redacted.Redacted<string>;
-export type Phone = string | redacted.Redacted<string>;
+export type Email = redacted.Redacted<string>;
+export type Phone = redacted.Redacted<string>;
 export type PartnershipCapabilities = string[];
 export type X12IdQualifier = string;
 export type X12SenderId = string;
@@ -642,8 +642,8 @@ export interface CapabilityOptions {
 export interface CreatePartnershipRequest {
   profileId: string;
   name: string;
-  email: string | redacted.Redacted<string>;
-  phone?: string | redacted.Redacted<string> | undefined;
+  email: redacted.Redacted<string>;
+  phone?: redacted.Redacted<string> | undefined;
   capabilities: string[];
   capabilityOptions?: CapabilityOptions | undefined;
   clientToken?: string | undefined;
@@ -656,8 +656,8 @@ export interface CreatePartnershipResponse {
   partnershipId: string;
   partnershipArn: string;
   name?: string | undefined;
-  email?: string | redacted.Redacted<string> | undefined;
-  phone?: string | redacted.Redacted<string> | undefined;
+  email?: redacted.Redacted<string> | undefined;
+  phone?: redacted.Redacted<string> | undefined;
   capabilities?: string[] | undefined;
   capabilityOptions?: CapabilityOptions | undefined;
   tradingPartnerId?: string | undefined;
@@ -668,8 +668,8 @@ export type BusinessName = string;
 export type Logging = "ENABLED" | "DISABLED" | (string & {});
 export interface CreateProfileRequest {
   name: string;
-  email?: string | redacted.Redacted<string> | undefined;
-  phone: string | redacted.Redacted<string>;
+  email?: redacted.Redacted<string> | undefined;
+  phone: redacted.Redacted<string>;
   businessName: string;
   logging: Logging;
   clientToken?: string | undefined;
@@ -681,8 +681,8 @@ export interface CreateProfileResponse {
   profileArn: string;
   name: string;
   businessName: string;
-  phone: string | redacted.Redacted<string>;
-  email?: string | redacted.Redacted<string> | undefined;
+  phone: redacted.Redacted<string>;
+  email?: redacted.Redacted<string> | undefined;
   logging?: Logging | undefined;
   logGroupName?: string | undefined;
   createdAt: Date;
@@ -855,8 +855,8 @@ export interface GetPartnershipResponse {
   partnershipId: string;
   partnershipArn: string;
   name?: string | undefined;
-  email?: string | redacted.Redacted<string> | undefined;
-  phone?: string | redacted.Redacted<string> | undefined;
+  email?: redacted.Redacted<string> | undefined;
+  phone?: redacted.Redacted<string> | undefined;
   capabilities?: string[] | undefined;
   capabilityOptions?: CapabilityOptions | undefined;
   tradingPartnerId?: string | undefined;
@@ -870,8 +870,8 @@ export interface GetProfileResponse {
   profileId: string;
   profileArn: string;
   name: string;
-  email?: string | redacted.Redacted<string> | undefined;
-  phone: string | redacted.Redacted<string>;
+  email?: redacted.Redacted<string> | undefined;
+  phone: redacted.Redacted<string>;
   businessName: string;
   logging?: Logging | undefined;
   logGroupName?: string | undefined;
@@ -1088,8 +1088,8 @@ export interface UpdatePartnershipResponse {
   partnershipId: string;
   partnershipArn: string;
   name?: string | undefined;
-  email?: string | redacted.Redacted<string> | undefined;
-  phone?: string | redacted.Redacted<string> | undefined;
+  email?: redacted.Redacted<string> | undefined;
+  phone?: redacted.Redacted<string> | undefined;
   capabilities?: string[] | undefined;
   capabilityOptions?: CapabilityOptions | undefined;
   tradingPartnerId?: string | undefined;
@@ -1099,16 +1099,16 @@ export interface UpdatePartnershipResponse {
 export interface UpdateProfileRequest {
   profileId: string;
   name?: string | undefined;
-  email?: string | redacted.Redacted<string> | undefined;
-  phone?: string | redacted.Redacted<string> | undefined;
+  email?: redacted.Redacted<string> | undefined;
+  phone?: redacted.Redacted<string> | undefined;
   businessName?: string | undefined;
 }
 export interface UpdateProfileResponse {
   profileId: string;
   profileArn: string;
   name: string;
-  email?: string | redacted.Redacted<string> | undefined;
-  phone: string | redacted.Redacted<string>;
+  email?: redacted.Redacted<string> | undefined;
+  phone: redacted.Redacted<string>;
   businessName: string;
   logging?: Logging | undefined;
   logGroupName?: string | undefined;

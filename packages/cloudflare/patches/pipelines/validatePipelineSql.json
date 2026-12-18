@@ -1,0 +1,17 @@
+{
+  "description": "Align pipelines#ValidateSql with distilled cloudflare/pipelines validateSqlPipeline",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.pipelines#ValidatePipelineSql/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.pipelines#TableNotFound"
+        },
+        {
+          "target": "com.cloudflare.pipelines#InvalidSql"
+        }
+      ]
+    }
+  ]
+}

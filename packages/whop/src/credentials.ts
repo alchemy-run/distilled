@@ -17,6 +17,7 @@
  *
  * @see https://docs.whop.com/developer/api/getting-started
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";

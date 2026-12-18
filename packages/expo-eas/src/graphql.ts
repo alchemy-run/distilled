@@ -276,6 +276,10 @@ export type AndroidFcmVersion = "LEGACY" | "V1";
 
 export type AndroidKeystoreType = "JKS" | "PKCS12" | "UNKNOWN";
 
+export type AppDebugSymbolsUploadSource = "DASHBOARD" | "EAS_BUILD";
+
+export type AppDebugSymbolsUploadStatus = "FAILED" | "PENDING" | "PROCESSED" | "PROCESSING";
+
 export type AppInternalDistributionBuildPrivacy = "PRIVATE" | "PUBLIC";
 
 export type AppObserveCustomEventListOrderByField = "TIMESTAMP";
@@ -286,6 +290,8 @@ export type AppObserveCustomEventNamesOrderByField = "COUNT" | "EVENT_NAME";
 
 export type AppObserveErrorBreakdownDimension = "APP_VERSION" | "COUNTRY" | "DEVICE" | "OS";
 
+export type AppObserveErrorDebugSymbolsSource = "APP" | "EXPO";
+
 export type AppObserveErrorGroupsOrderBy =
   | "FIRST_SEEN"
   | "LAST_SEEN"
@@ -295,6 +301,15 @@ export type AppObserveErrorGroupsOrderBy =
 /** JS covers both the legacy exception name and js.exception. NATIVE is native.exception. OTHER is any other *.exception event. */
 export type AppObserveErrorKind = "JS" | "NATIVE" | "OTHER";
 
+export type AppObserveErrorNativeSymbolicationBinaryKind = "DSYM" | "R8_MAPPING";
+
+export type AppObserveErrorNativeSymbolicationStatus =
+  | "INCOMPLETE"
+  | "MISSING_SYMBOLS"
+  | "NOT_APPLICABLE"
+  | "PARTIAL"
+  | "SYMBOLICATED";
+
 export type AppObserveErrorOccurrencesOrderByField = "TIMESTAMP";
 
 export type AppObserveErrorSeverity = "ERROR" | "FATAL";
@@ -302,6 +317,14 @@ export type AppObserveErrorSeverity = "ERROR" | "FATAL";
 export type AppObserveEventsOrderByDirection = "ASC" | "DESC";
 
 export type AppObserveEventsOrderByField = "METRIC_VALUE" | "TIMESTAMP";
+
+export type AppObserveFeedbackListOrderByField = "TIMESTAMP";
+
+/** What a project has done with a feedback report. A report starts as NEW, and the statuses have no
+fixed order: a report can go from NEW to DONE. */
+export type AppObserveFeedbackReportStatus = "DONE" | "NEW" | "REVIEWED";
+
+export type AppObserveFeedbackSummaryOrderByField = "COUNT" | "FEEDBACK_ID" | "LAST_SEEN";
 
 export type AppObserveLogsOrderByField = "TIMESTAMP";
 
@@ -334,6 +357,12 @@ export type AppObserveSpanKind =
 export type AppObserveSpanListOrderByField = "START_TIMESTAMP";
 
 export type AppObserveSpanStatusCode = "ERROR" | "OK" | "UNSET";
+
+export type AppObserveStoreReviewListOrderByField = "CREATED_AT" | "RATING";
+
+export type AppObserveStoreReviewReplyState = "PENDING" | "PUBLISHED";
+
+export type AppObserveStoreReviewStore = "APP_STORE";
 
 export type AppObserveUpdatesOrderByField =
   | "DOWNLOAD_COUNT"
@@ -391,7 +420,7 @@ export type AppStoreConnectWorkflowConnectionStatus =
   | "HAS_WORKFLOWS_MISSING_CONNECTION"
   | "NO_APP_STORE_CONNECT_WORKFLOWS";
 
-export type AppUploadSessionType = "PROFILE_IMAGE_UPLOAD";
+export type AppUploadSessionType = "OBSERVE_DEBUG_SYMBOLS" | "PROFILE_IMAGE_UPLOAD";
 
 export type AppleDeviceClass = "IPAD" | "IPHONE" | "MAC" | "UNKNOWN";
 
@@ -425,6 +454,8 @@ export type BackgroundJobResultType =
 export type BackgroundJobState = "FAILURE" | "IN_PROGRESS" | "QUEUED" | "SUCCESS";
 
 export type BuildAnnotationType = "ERROR" | "INFO" | "WARNING";
+
+export type BuildBuilder = "GRADLE" | "XCODE";
 
 export type BuildCredentialsSource = "LOCAL" | "REMOTE";
 
@@ -531,11 +562,21 @@ export type ContinentCode = "AF" | "AN" | "AS" | "EU" | "NA" | "OC" | "SA" | "T1
 
 export type CrashSampleFor = "NEWEST" | "OLDEST";
 
+/** How long the credential that authenticated a request lives */
+export type CredentialLifetime = "LONG_LIVED" | "SHORT_LIVED";
+
 export type CustomDomainDNSRecordType = "A" | "CNAME" | "TXT";
 
 export type CustomDomainStatus = "ACTIVE" | "ERROR" | "PENDING" | "TIMED_OUT";
 
 export type DashboardViewPin = "ACTIVITY" | "OVERVIEW";
+
+/** Why a client stopped a session, as reported by that client. Recorded for analytics only
+and never used for authorization. */
+export type DeviceRunSessionClientStopReason =
+  | "CLIENT_ERROR"
+  | "CLIENT_STARTUP_TIMEOUT"
+  | "USER_STOPPED";
 
 /** Where the virtual device's proxied network traffic exits to the internet. When
 unset, all traffic exits from EAS infrastructure. */
@@ -617,12 +658,17 @@ export type EntityTypeName =
   | "EchoProjectEntity"
   | "EchoVersionEntity"
   | "EnvironmentVariableEntity"
+  | "GitHubAppInstallationEntity"
+  | "GitHubAppRegistrationEntity"
+  | "GitHubRepositoryEntity"
   | "GoogleServiceAccountKeyEntity"
   | "IosAppCredentialsEntity"
   | "LogRocketOrganizationEntity"
   | "LogRocketProjectEntity"
   | "PostHogOrganizationConnectionEntity"
   | "PostHogProjectEntity"
+  | "SnapbackDeploymentEntity"
+  | "StoreReviewSourceEntity"
   | "SupabaseConnectionEntity"
   | "SupabaseProjectEntity"
   | "UserInvitationEntity"
@@ -709,11 +755,13 @@ export type NotificationEvent =
   | "BUILD_ERRORED"
   | "BUILD_LIMIT_THRESHOLD_EXCEEDED"
   | "BUILD_PLAN_CREDIT_THRESHOLD_EXCEEDED"
+  | "MY_WORKFLOW_RUN_COMPLETE"
+  | "MY_WORKFLOW_RUN_ERRORED"
   | "SUBMISSION_COMPLETE"
   | "SUBMISSION_ERRORED"
   | "TEST";
 
-export type NotificationType = "EMAIL" | "WEB";
+export type NotificationType = "EMAIL" | "EXPO_SERVICES_APP_PUSH" | "WEB";
 
 export type OAuthProvider = "apple" | "github" | "google";
 
@@ -779,6 +827,10 @@ export type SandboxResourceClass = "LARGE" | "MEDIUM";
 export type SandboxStatus = "ERRORED" | "RUNNING" | "STARTING" | "STOPPED";
 
 export type SecondFactorMethod = "AUTHENTICATOR" | "SMS";
+
+export type SnapbackAccessTokenScope = "APP" | "ENVIRONMENT";
+
+export type SnapbackDeploymentStatus = "DELETED" | "FAILED" | "LIVE";
 
 export type SourceMapSourceType = "GCS";
 
@@ -977,6 +1029,7 @@ export type WorkflowJobStatus =
 
 export type WorkflowJobType =
   | "AGENT"
+  | "APPDROP"
   | "APPLE_DEVICE_REGISTRATION_REQUEST"
   | "BRANCH_DELETE"
   | "BUILD"
@@ -987,6 +1040,7 @@ export type WorkflowJobType =
   | "FINGERPRINT"
   | "GET_BUILD"
   | "GITHUB_COMMENT"
+  | "GITHUB_PULL_REQUEST"
   | "MAESTRO_CLOUD"
   | "MAESTRO_TEST"
   | "REPACK"
@@ -1016,6 +1070,9 @@ export type WorkflowRunTriggerEventType =
   | "APP_STORE_CONNECT_EXTERNAL_BETA_STATE_CHANGED"
   | "EAS_SUBMIT"
   | "EXPO_LAUNCH"
+  | "GITHUB_ISSUE_COMMENT_CREATED"
+  | "GITHUB_ISSUE_COMMENT_DELETED"
+  | "GITHUB_ISSUE_COMMENT_EDITED"
   | "GITHUB_PULL_REQUEST_BASE_REF_CHANGED"
   | "GITHUB_PULL_REQUEST_COMMENT_CREATED"
   | "GITHUB_PULL_REQUEST_COMMENT_DELETED"
@@ -1029,6 +1086,7 @@ export type WorkflowRunTriggerEventType =
   | "GITHUB_PUSH"
   | "GITHUB_REF_DELETE"
   | "MANUAL"
+  | "OBSERVE_ERROR_OCCURRENCE"
   | "OBSERVE_NEW_ERROR"
   | "REPACK_EXPO_GO"
   | "SCHEDULE"
@@ -1085,10 +1143,12 @@ export interface AccountNotificationPreferenceInput {
     | "BUILD_ERRORED"
     | "BUILD_LIMIT_THRESHOLD_EXCEEDED"
     | "BUILD_PLAN_CREDIT_THRESHOLD_EXCEEDED"
+    | "MY_WORKFLOW_RUN_COMPLETE"
+    | "MY_WORKFLOW_RUN_ERRORED"
     | "SUBMISSION_COMPLETE"
     | "SUBMISSION_ERRORED"
     | "TEST";
-  readonly type: "EMAIL" | "WEB";
+  readonly type: "EMAIL" | "EXPO_SERVICES_APP_PUSH" | "WEB";
 }
 
 export interface AccountSSOConfigurationData {
@@ -1103,8 +1163,20 @@ export interface AccountSSOConfigurationData {
     | "RIPPLING"
     | "STUB_IDP";
   readonly clientIdentifier: string;
-  readonly clientSecret: string | Redacted.Redacted<string>;
+  readonly clientSecret: Redacted.Redacted<string>;
   readonly issuer: string;
+  readonly newMemberRole?:
+    | "ADMIN"
+    | "CUSTOM"
+    | "DEVELOPER"
+    | "HAS_ADMIN"
+    | "NOT_ADMIN"
+    | "OWNER"
+    | "RELEASE_MANAGER"
+    | "RUNNER"
+    | "VIEW_ONLY"
+    | null
+    | undefined;
 }
 
 export interface AgentRunFilterInput {
@@ -1148,7 +1220,7 @@ export interface AndroidBuilderEnvironmentInput {
 }
 
 export interface AndroidFcmInput {
-  readonly credential: string | Redacted.Redacted<string>;
+  readonly credential: Redacted.Redacted<string>;
   readonly version: "LEGACY" | "V1";
 }
 
@@ -1185,8 +1257,8 @@ export interface AndroidJobInput {
 export interface AndroidJobKeystoreInput {
   readonly dataBase64: string;
   readonly keyAlias: string;
-  readonly keyPassword?: string | Redacted.Redacted<string> | null | undefined;
-  readonly keystorePassword: string | Redacted.Redacted<string>;
+  readonly keyPassword?: Redacted.Redacted<string> | null | undefined;
+  readonly keystorePassword: Redacted.Redacted<string>;
 }
 
 export interface AndroidJobOverridesInput {
@@ -1221,8 +1293,8 @@ export interface AndroidJobVersionInput {
 export interface AndroidKeystoreInput {
   readonly base64EncodedKeystore: string;
   readonly keyAlias: string;
-  readonly keyPassword?: string | Redacted.Redacted<string> | null | undefined;
-  readonly keystorePassword: string | Redacted.Redacted<string>;
+  readonly keyPassword?: Redacted.Redacted<string> | null | undefined;
+  readonly keystorePassword: Redacted.Redacted<string>;
 }
 
 export interface AndroidSubmissionConfigInput {
@@ -1230,7 +1302,7 @@ export interface AndroidSubmissionConfigInput {
   readonly changelog?: string | null | undefined;
   readonly changesNotSentForReview?: boolean | null | undefined;
   readonly googleServiceAccountKeyId?: string | null | undefined;
-  readonly googleServiceAccountKeyJson?: string | Redacted.Redacted<string> | null | undefined;
+  readonly googleServiceAccountKeyJson?: Redacted.Redacted<string> | null | undefined;
   readonly isVerboseFastlaneEnabled?: boolean | null | undefined;
   readonly releaseStatus?: "COMPLETED" | "DRAFT" | "HALTED" | "IN_PROGRESS" | null | undefined;
   readonly rollout?: number | null | undefined;
@@ -1261,10 +1333,12 @@ export interface AppNotificationPreferenceInput {
     | "BUILD_ERRORED"
     | "BUILD_LIMIT_THRESHOLD_EXCEEDED"
     | "BUILD_PLAN_CREDIT_THRESHOLD_EXCEEDED"
+    | "MY_WORKFLOW_RUN_COMPLETE"
+    | "MY_WORKFLOW_RUN_ERRORED"
     | "SUBMISSION_COMPLETE"
     | "SUBMISSION_ERRORED"
     | "TEST";
-  readonly type: "EMAIL" | "WEB";
+  readonly type: "EMAIL" | "EXPO_SERVICES_APP_PUSH" | "WEB";
 }
 
 export interface AppObserveCustomEventListFilter {
@@ -1335,6 +1409,11 @@ export interface AppObserveEngagementInput {
   readonly startTime: string;
 }
 
+export interface AppObserveErrorAttributeFilter {
+  readonly key: string;
+  readonly value: string;
+}
+
 /** Filters for the per-group breakdown. Same release/time/platform filters used across Observe. */
 export interface AppObserveErrorGroupBreakdownInput {
   readonly appBuildNumber?: string | null | undefined;
@@ -1361,6 +1440,7 @@ export interface AppObserveErrorGroupsInput {
   readonly appUpdateId?: string | null | undefined;
   readonly appVersion?: string | null | undefined;
   readonly bucketIntervalMinutes?: number | null | undefined;
+  readonly code?: string | null | undefined;
   readonly endTime: string;
   readonly environment?: string | null | undefined;
   readonly fingerprint?: string | null | undefined;
@@ -1382,6 +1462,7 @@ export interface AppObserveErrorOccurrencesFilter {
   readonly appEasBuildId?: string | null | undefined;
   readonly appUpdateId?: string | null | undefined;
   readonly appVersion?: string | null | undefined;
+  readonly attributeFilters?: ReadonlyArray<AppObserveErrorAttributeFilter> | null | undefined;
   readonly countryCode?: string | null | undefined;
   readonly deviceModel?: string | null | undefined;
   readonly easClientId?: string | null | undefined;
@@ -1467,6 +1548,7 @@ export interface AppObserveErrorsGroupsInput {
   readonly appUpdateId?: string | null | undefined;
   readonly appVersion?: string | null | undefined;
   readonly bucketIntervalMinutes?: number | null | undefined;
+  readonly code?: string | null | undefined;
   readonly countryCode?: string | null | undefined;
   readonly deviceModel?: string | null | undefined;
   readonly endTime: string;
@@ -1546,6 +1628,95 @@ export interface AppObserveEventsFilter {
 export interface AppObserveEventsOrderBy {
   readonly direction: "ASC" | "DESC";
   readonly field: "METRIC_VALUE" | "TIMESTAMP";
+}
+
+export interface AppObserveFeedbackBreakdownInput {
+  readonly appBuildNumber?: string | null | undefined;
+  readonly appEasBuildId?: string | null | undefined;
+  readonly appUpdateId?: string | null | undefined;
+  readonly appVersion?: string | null | undefined;
+  readonly countryCode?: string | null | undefined;
+  readonly deviceModel?: string | null | undefined;
+  readonly deviceOsVersion?: string | null | undefined;
+  readonly dimension: "APP_VERSION" | "COUNTRY" | "DEVICE" | "OS" | "OS_VERSION" | "USER";
+  readonly endTime: string;
+  readonly environment?: string | null | undefined;
+  readonly feedbackIds?: ReadonlyArray<string> | null | undefined;
+  readonly isEmbeddedUpdate?: boolean | null | undefined;
+  readonly limit?: number | null | undefined;
+  readonly platforms?:
+    | ReadonlyArray<"ANDROID" | "IOS" | "IPADOS" | "MACOS" | "TVOS">
+    | null
+    | undefined;
+  readonly startTime: string;
+}
+
+export interface AppObserveFeedbackListFilter {
+  readonly appBuildNumber?: string | null | undefined;
+  readonly appEasBuildId?: string | null | undefined;
+  readonly appUpdateId?: string | null | undefined;
+  readonly appVersion?: string | null | undefined;
+  readonly countryCode?: string | null | undefined;
+  readonly deviceModel?: string | null | undefined;
+  readonly deviceOsVersion?: string | null | undefined;
+  readonly easClientId?: string | null | undefined;
+  readonly endTime?: string | null | undefined;
+  readonly environment?: string | null | undefined;
+  readonly feedbackId?: string | null | undefined;
+  readonly hasMessage?: boolean | null | undefined;
+  readonly hasRating?: boolean | null | undefined;
+  readonly isEmbeddedUpdate?: boolean | null | undefined;
+  readonly platforms?:
+    | ReadonlyArray<"ANDROID" | "IOS" | "IPADOS" | "MACOS" | "TVOS">
+    | null
+    | undefined;
+  readonly propertyFilters?: ReadonlyArray<AppObserveFeedbackPropertyFilter> | null | undefined;
+  readonly rating?: number | null | undefined;
+  readonly ratingScale?: AppObserveFeedbackRatingScaleInput | null | undefined;
+  readonly sessionId?: string | null | undefined;
+  readonly startTime?: string | null | undefined;
+  readonly status?: "DONE" | "NEW" | "REVIEWED" | null | undefined;
+}
+
+export interface AppObserveFeedbackListOrderBy {
+  readonly direction: "ASC" | "DESC";
+  readonly field: "TIMESTAMP";
+}
+
+export interface AppObserveFeedbackPropertyFilter {
+  readonly key: string;
+  readonly value: string;
+}
+
+export interface AppObserveFeedbackRatingScaleInput {
+  readonly max: number;
+  readonly min: number;
+}
+
+export interface AppObserveFeedbackSummaryInput {
+  readonly appBuildNumber?: string | null | undefined;
+  readonly appEasBuildId?: string | null | undefined;
+  readonly appUpdateId?: string | null | undefined;
+  readonly appVersion?: string | null | undefined;
+  readonly countryCode?: string | null | undefined;
+  readonly deviceModel?: string | null | undefined;
+  readonly deviceOsVersion?: string | null | undefined;
+  readonly endTime: string;
+  readonly environment?: string | null | undefined;
+  readonly feedbackIds?: ReadonlyArray<string> | null | undefined;
+  readonly isEmbeddedUpdate?: boolean | null | undefined;
+  readonly limit?: number | null | undefined;
+  readonly orderBy?: AppObserveFeedbackSummaryOrderBy | null | undefined;
+  readonly platforms?:
+    | ReadonlyArray<"ANDROID" | "IOS" | "IPADOS" | "MACOS" | "TVOS">
+    | null
+    | undefined;
+  readonly startTime: string;
+}
+
+export interface AppObserveFeedbackSummaryOrderBy {
+  readonly direction: "ASC" | "DESC";
+  readonly field: "COUNT" | "FEEDBACK_ID" | "LAST_SEEN";
 }
 
 export interface AppObserveLogsOrderBy {
@@ -1651,6 +1822,18 @@ export interface AppObserveNavigationRoutesOrderBy {
     | "P90_TTI"
     | "P90_WARM_TTR"
     | "ROUTE_NAME";
+}
+
+export interface AppObserveOverviewAdoptionInput {
+  readonly appVersions?: ReadonlyArray<string> | null | undefined;
+  readonly bucketIntervalMinutes?: number | null | undefined;
+  readonly endTime: string;
+  readonly environment?: string | null | undefined;
+  readonly platforms?:
+    | ReadonlyArray<"ANDROID" | "IOS" | "IPADOS" | "MACOS" | "TVOS">
+    | null
+    | undefined;
+  readonly startTime: string;
 }
 
 /** Engagement-band filters. No release filters: the band always spans all versions. */
@@ -1775,6 +1958,7 @@ export interface AppObserveSpanNamesInput {
     | ReadonlyArray<"ANDROID" | "IOS" | "IPADOS" | "MACOS" | "TVOS">
     | null
     | undefined;
+  readonly scopes?: ReadonlyArray<string> | null | undefined;
   readonly startTime: string;
 }
 
@@ -1788,6 +1972,15 @@ export interface AppObserveStabilityInput {
     | null
     | undefined;
   readonly startTime: string;
+}
+
+export interface AppObserveStoreReviewListFilter {
+  readonly rating?: number | null | undefined;
+}
+
+export interface AppObserveStoreReviewListOrderBy {
+  readonly direction: "ASC" | "DESC";
+  readonly field: "CREATED_AT" | "RATING";
 }
 
 export interface AppObserveTimeSeriesInput {
@@ -2013,8 +2206,8 @@ export interface AppleDeviceUpdateInput {
 export interface AppleDistributionCertificateInput {
   readonly appleTeamId?: string | null | undefined;
   readonly certP12: string;
-  readonly certPassword: string | Redacted.Redacted<string>;
-  readonly certPrivateSigningKey?: string | Redacted.Redacted<string> | null | undefined;
+  readonly certPassword: Redacted.Redacted<string>;
+  readonly certPrivateSigningKey?: Redacted.Redacted<string> | null | undefined;
   readonly developerPortalIdentifier?: string | null | undefined;
 }
 
@@ -2093,12 +2286,17 @@ export interface AuditLogExportInput {
         | "EchoProjectEntity"
         | "EchoVersionEntity"
         | "EnvironmentVariableEntity"
+        | "GitHubAppInstallationEntity"
+        | "GitHubAppRegistrationEntity"
+        | "GitHubRepositoryEntity"
         | "GoogleServiceAccountKeyEntity"
         | "IosAppCredentialsEntity"
         | "LogRocketOrganizationEntity"
         | "LogRocketProjectEntity"
         | "PostHogOrganizationConnectionEntity"
         | "PostHogProjectEntity"
+        | "SnapbackDeploymentEntity"
+        | "StoreReviewSourceEntity"
         | "SupabaseConnectionEntity"
         | "SupabaseProjectEntity"
         | "UserInvitationEntity"
@@ -2140,12 +2338,17 @@ export interface AuditLogFilterInput {
         | "EchoProjectEntity"
         | "EchoVersionEntity"
         | "EnvironmentVariableEntity"
+        | "GitHubAppInstallationEntity"
+        | "GitHubAppRegistrationEntity"
+        | "GitHubRepositoryEntity"
         | "GoogleServiceAccountKeyEntity"
         | "IosAppCredentialsEntity"
         | "LogRocketOrganizationEntity"
         | "LogRocketProjectEntity"
         | "PostHogOrganizationConnectionEntity"
         | "PostHogProjectEntity"
+        | "SnapbackDeploymentEntity"
+        | "StoreReviewSourceEntity"
         | "SupabaseConnectionEntity"
         | "SupabaseProjectEntity"
         | "UserInvitationEntity"
@@ -2363,13 +2566,9 @@ export interface CreateAccessTokenInput {
   readonly scopes?: ReadonlyArray<AccessTokenScopeInput> | null | undefined;
 }
 
-export interface CreateAndConfigureRepositoryInput {
-  readonly appId: string;
-  readonly installationIdentifier: number;
-}
-
 export interface CreateAndroidDeviceRunSessionInput {
   readonly deviceIdentifier?: string | null | undefined;
+  readonly experimentalEmulatorCaptureVersion?: string | null | undefined;
   readonly logSources?: ReadonlyArray<string> | null | undefined;
   readonly systemImagePackage?: string | null | undefined;
 }
@@ -2379,6 +2578,12 @@ export interface CreateAndroidSubmissionInput {
   readonly archiveSource?: SubmissionArchiveSourceInput | null | undefined;
   readonly config: AndroidSubmissionConfigInput;
   readonly submittedBuildId?: string | null | undefined;
+}
+
+export interface CreateAppStoreReviewSourceInput {
+  readonly appId: string;
+  readonly appStoreConnectApiKeyId: string;
+  readonly ascAppIdentifier: string;
 }
 
 export interface CreateBrownfieldArtifactInput {
@@ -2431,7 +2636,7 @@ export interface CreateDeviceRunSessionInput {
 export interface CreateEnvironmentSecretInput {
   readonly name: string;
   readonly type?: "FILE_BASE64" | "STRING" | null | undefined;
-  readonly value: string | Redacted.Redacted<string>;
+  readonly value: Redacted.Redacted<string>;
 }
 
 export interface CreateEnvironmentVariableInput {
@@ -2510,12 +2715,6 @@ export interface CreatePostHogDeepLinkInput {
   readonly appId?: string | null | undefined;
   readonly posthogOrganizationConnectionId: string;
   readonly purpose?: "DASHBOARD" | "OBSERVABILITY" | "PROJECT" | null | undefined;
-}
-
-export interface CreateSandboxArtifactUploadSessionInput {
-  readonly filename: string;
-  readonly name: string;
-  readonly size: number;
 }
 
 export interface CreateSandboxInput {
@@ -2639,6 +2838,7 @@ export interface ExitInterviewFeedbackInput {
 
 export interface ExitInterviewMessageInput {
   readonly content: string;
+  readonly englishTranslation?: string | null | undefined;
   readonly role: "ASSISTANT" | "USER";
 }
 
@@ -2661,6 +2861,10 @@ export interface ExpoGoRepackInput {
   readonly ascAppId: string;
   readonly bundleId: string;
   readonly sdkVersion?: string | null | undefined;
+}
+
+export interface ExpoServicesAppNotificationRegistrationInput {
+  readonly expoPushToken: Redacted.Redacted<string>;
 }
 
 export interface FinalizeGitHubAppRegistrationInput {
@@ -2774,7 +2978,7 @@ export interface IosBuilderEnvironmentInput {
 
 export interface IosJobDistributionCertificateInput {
   readonly dataBase64: string;
-  readonly password: string | Redacted.Redacted<string>;
+  readonly password: Redacted.Redacted<string>;
 }
 
 export interface IosJobInput {
@@ -2847,7 +3051,7 @@ export interface IosJobVersionInput {
 }
 
 export interface IosSubmissionConfigInput {
-  readonly appleAppSpecificPassword?: string | Redacted.Redacted<string> | null | undefined;
+  readonly appleAppSpecificPassword?: Redacted.Redacted<string> | null | undefined;
   readonly appleIdUsername?: string | null | undefined;
   readonly ascApiKey?: AscApiKeyInput | null | undefined;
   readonly ascApiKeyId?: string | null | undefined;
@@ -2860,7 +3064,7 @@ export interface IosSubmissionConfigInput {
 export interface LinkLogRocketOrganizationToExpoAccountInput {
   readonly accountId: string;
   readonly client_id: string;
-  readonly client_secret: string | Redacted.Redacted<string>;
+  readonly client_secret: Redacted.Redacted<string>;
   readonly orgName: string;
   readonly orgSlug: string;
   readonly state: string;
@@ -2905,7 +3109,7 @@ export interface PartialManifestAsset {
   readonly contentType: string;
   readonly fileExtension?: string | null | undefined;
   readonly fileSHA256: string;
-  readonly storageKey: string | Redacted.Redacted<string>;
+  readonly storageKey: Redacted.Redacted<string>;
 }
 
 export interface ProjectArchiveSourceInput {
@@ -2956,6 +3160,11 @@ export interface PublishUpdateGroupInput {
 export interface RealtimeLogsTargetInput {
   readonly id: string;
   readonly type: "BUILD" | "JOB_RUN";
+}
+
+export interface RegisterObserveDebugSymbolsUploadInput {
+  readonly bucketKey: string;
+  readonly filename: string;
 }
 
 export interface RequestsFilters {
@@ -3131,7 +3340,7 @@ export interface TimelineActivityFilterInput {
 
 export interface TurtleSshConnectionConfigInput {
   readonly reconnecting?: boolean | null | undefined;
-  readonly secret: string | Redacted.Redacted<string>;
+  readonly secret: Redacted.Redacted<string>;
   readonly type: "UPTERM_V1";
 }
 
@@ -3351,7 +3560,7 @@ export interface WebhookFilter {
 
 export interface WebhookInput {
   readonly event: "BUILD" | "SUBMIT";
-  readonly secret: string | Redacted.Redacted<string>;
+  readonly secret: Redacted.Redacted<string>;
   readonly url: string;
 }
 
@@ -3477,6 +3686,9 @@ export interface WorkflowsInsightsFiltersInput {
         | "APP_STORE_CONNECT_EXTERNAL_BETA_STATE_CHANGED"
         | "EAS_SUBMIT"
         | "EXPO_LAUNCH"
+        | "GITHUB_ISSUE_COMMENT_CREATED"
+        | "GITHUB_ISSUE_COMMENT_DELETED"
+        | "GITHUB_ISSUE_COMMENT_EDITED"
         | "GITHUB_PULL_REQUEST_BASE_REF_CHANGED"
         | "GITHUB_PULL_REQUEST_COMMENT_CREATED"
         | "GITHUB_PULL_REQUEST_COMMENT_DELETED"
@@ -3490,6 +3702,7 @@ export interface WorkflowsInsightsFiltersInput {
         | "GITHUB_PUSH"
         | "GITHUB_REF_DELETE"
         | "MANUAL"
+        | "OBSERVE_ERROR_OCCURRENCE"
         | "OBSERVE_NEW_ERROR"
         | "REPACK_EXPO_GO"
         | "SCHEDULE"
@@ -3637,7 +3850,12 @@ export interface Account {
   readonly appStoreConnectApiKeysPaginated: ReadonlyArray<AppStoreConnectApiKey>;
   readonly auditLogsPaginated: ReadonlyArray<AuditLog>;
   readonly billing: Billing | null;
+  readonly billingManagedByExpo: boolean;
   readonly billingPeriod: FieldWithArgs<BillingPeriod, { readonly date: string }>;
+  readonly billingPeriodUsage: FieldWithArgs<
+    AccountBillingPeriodUsage | null,
+    { readonly date: string }
+  >;
   readonly concurrencyConsumers: ReadonlyArray<Build | JobRun>;
   readonly convexTeamConnections: ReadonlyArray<ConvexTeamConnection>;
   readonly createdAt: string;
@@ -3668,6 +3886,7 @@ export interface Account {
   readonly onboardingStats: AccountOnboardingStats;
   readonly owner: User | null;
   readonly ownerUserActor: UserActor | null;
+  readonly pendingConcurrencyConsumers: ReadonlyArray<Build | JobRun>;
   readonly pendingSentryInstallation: PendingSentryInstallation | null;
   readonly posthogOrganizationConnection: PostHogOrganizationConnection | null;
   readonly profileImageUrl: string;
@@ -3771,6 +3990,40 @@ export interface AccountAppsConnection {
 export interface AccountAppsEdge {
   readonly cursor: string;
   readonly node: App;
+}
+
+/** Limits from the priced plan or the account's usage caps. Null means no limit to show: the plan
+is unlimited, or nothing is free and every unit is charged. */
+export interface AccountBillingPeriodLimits {
+  readonly androidBuilds: number | null;
+  readonly buildCreditCents: number | null;
+  readonly iosBuilds: number | null;
+  readonly lowerPriorityBuilds: number | null;
+  readonly monthlyActiveUsers: number | null;
+  readonly observeEvents: number | null;
+  readonly updateBandwidthBytes: number | null;
+  readonly uploadedBuilds: number | null;
+  readonly workflowMinutes: number | null;
+}
+
+export interface AccountBillingPeriodMetricUsage {
+  readonly costCents: number;
+  readonly isPriced: boolean | null;
+  readonly metricKey: string;
+  readonly quantity: number;
+}
+
+export interface AccountBillingPeriodUsage {
+  readonly billingPeriodEnd: string;
+  readonly billingPeriodStart: string;
+  readonly limits: AccountBillingPeriodLimits;
+  readonly metrics: ReadonlyArray<AccountBillingPeriodMetricUsage>;
+  readonly planCode: string;
+  readonly recurringCostCents: number;
+  readonly totalCostCents: number;
+  readonly updatedAt: string;
+  readonly usageCostAfterCreditCents: number;
+  readonly usageCostCents: number;
 }
 
 export interface AccountDeviceRunSessionsConnection {
@@ -3906,10 +4159,12 @@ export interface AccountNotificationPreference {
     | "BUILD_ERRORED"
     | "BUILD_LIMIT_THRESHOLD_EXCEEDED"
     | "BUILD_PLAN_CREDIT_THRESHOLD_EXCEEDED"
+    | "MY_WORKFLOW_RUN_COMPLETE"
+    | "MY_WORKFLOW_RUN_ERRORED"
     | "SUBMISSION_COMPLETE"
     | "SUBMISSION_ERRORED"
     | "TEST";
-  readonly type: "EMAIL" | "WEB";
+  readonly type: "EMAIL" | "EXPO_SERVICES_APP_PUSH" | "WEB";
 }
 
 /** Onboarding milestone stats for an account */
@@ -3945,6 +4200,16 @@ export interface AccountSSOConfiguration {
   readonly createdAt: string;
   readonly id: string;
   readonly issuer: string;
+  readonly newMemberRole:
+    | "ADMIN"
+    | "CUSTOM"
+    | "DEVELOPER"
+    | "HAS_ADMIN"
+    | "NOT_ADMIN"
+    | "OWNER"
+    | "RELEASE_MANAGER"
+    | "RUNNER"
+    | "VIEW_ONLY";
   readonly updatedAt: string;
 }
 
@@ -3966,7 +4231,23 @@ export interface AccountSSOConfigurationMutation {
   >;
   readonly updateAccountSSOConfigurationClientSecret: FieldWithArgs<
     AccountSSOConfiguration,
-    { readonly clientSecret: string | Redacted.Redacted<string>; readonly id: string }
+    { readonly clientSecret: Redacted.Redacted<string>; readonly id: string }
+  >;
+  readonly updateAccountSSOConfigurationNewMemberRole: FieldWithArgs<
+    AccountSSOConfiguration,
+    {
+      readonly id: string;
+      readonly newMemberRole:
+        | "ADMIN"
+        | "CUSTOM"
+        | "DEVELOPER"
+        | "HAS_ADMIN"
+        | "NOT_ADMIN"
+        | "OWNER"
+        | "RELEASE_MANAGER"
+        | "RUNNER"
+        | "VIEW_ONLY";
+    }
   >;
 }
 
@@ -4059,6 +4340,7 @@ export interface Actor {
   readonly accessTokens: ReadonlyArray<AccessToken>;
   readonly accounts: ReadonlyArray<Account>;
   readonly created: string;
+  readonly credentialLifetime: "LONG_LIVED" | "SHORT_LIVED";
   readonly displayName: string;
   readonly experiments: ReadonlyArray<ActorExperiment>;
   readonly featureGates: FieldWithArgs<
@@ -4099,6 +4381,7 @@ export interface AddonDetails {
 export interface AgentDeviceRunSessionRemoteConfig {
   readonly agentDeviceRemoteSessionToken: string;
   readonly agentDeviceRemoteSessionUrl: string;
+  readonly applicationIdentifier: string | null;
   readonly egressFingerprint: string | null;
   readonly egressPort: number | null;
   readonly egressToken: string | null;
@@ -4152,10 +4435,13 @@ export interface AgentProviderConnectionMutation {
 
 export interface AgentRun {
   readonly agentKind: "CLAUDE_CODE" | "CODEX";
+  readonly artifactByName: FieldWithArgs<SandboxArtifact | null, { readonly name: string }>;
+  readonly artifacts: ReadonlyArray<SandboxArtifact>;
   readonly createdAt: string;
   readonly id: string;
   readonly maxDurationSeconds: number;
   readonly prompt: string | null;
+  readonly sandboxes: ReadonlyArray<Sandbox>;
   readonly turtleJobRun: JobRun;
   readonly updatedAt: string;
 }
@@ -4231,10 +4517,7 @@ export interface AndroidAppCredentialsMutation {
   >;
   readonly createFcmV1Credential: FieldWithArgs<
     AndroidAppCredentials,
-    {
-      readonly androidAppCredentialsId: string;
-      readonly credential: string | Redacted.Redacted<string>;
-    }
+    { readonly androidAppCredentialsId: string; readonly credential: Redacted.Redacted<string> }
   >;
   readonly deleteAndroidAppCredentials: FieldWithArgs<
     DeleteAndroidAppCredentialsResult,
@@ -4388,6 +4671,7 @@ export interface App {
   readonly sdkVersion: string;
   readonly sentryProject: SentryProject | null;
   readonly slug: string;
+  readonly snapbackHosting: SnapbackHosting | null;
   readonly submissions: ReadonlyArray<Submission>;
   readonly submissionsPaginated: ReadonlyArray<Submission>;
   readonly suggestedDevDomainName: string;
@@ -4491,6 +4775,31 @@ export interface AppChannelsConnection {
   readonly pageInfo: PageInfo;
 }
 
+export interface AppDebugSymbol {
+  readonly arch: string;
+  readonly binaryName: string;
+  readonly createdAt: string;
+  readonly debugId: string;
+  readonly id: string;
+  readonly sizeBytes: number;
+}
+
+export interface AppDebugSymbolsUpload {
+  readonly app: App;
+  readonly build: Build | null;
+  readonly createdAt: string;
+  readonly debugSymbols: ReadonlyArray<AppDebugSymbol>;
+  readonly errorMessage: string | null;
+  readonly filename: string;
+  readonly id: string;
+  readonly sizeBytes: number;
+  readonly source: "DASHBOARD" | "EAS_BUILD";
+  readonly status: "FAILED" | "PENDING" | "PROCESSED" | "PROCESSING";
+  readonly symbolCount: number | null;
+  readonly updatedAt: string;
+  readonly uploadedBy: Actor | null;
+}
+
 export interface AppDevDomainName {
   readonly app: App | null;
   readonly id: string;
@@ -4592,14 +4901,17 @@ export interface AppNotificationPreference {
     | "BUILD_ERRORED"
     | "BUILD_LIMIT_THRESHOLD_EXCEEDED"
     | "BUILD_PLAN_CREDIT_THRESHOLD_EXCEEDED"
+    | "MY_WORKFLOW_RUN_COMPLETE"
+    | "MY_WORKFLOW_RUN_ERRORED"
     | "SUBMISSION_COMPLETE"
     | "SUBMISSION_ERRORED"
     | "TEST";
-  readonly type: "EMAIL" | "WEB";
+  readonly type: "EMAIL" | "EXPO_SERVICES_APP_PUSH" | "WEB";
 }
 
 export interface AppObserve {
   readonly appVersions: ReadonlyArray<AppObserveAppVersion>;
+  readonly clients: ReadonlyArray<AppObserveClient> | null;
   readonly customEventList: ReadonlyArray<AppObserveCustomEvent>;
   readonly customEventNames: FieldWithArgs<
     AppObserveCustomEventNames,
@@ -4620,18 +4932,22 @@ export interface AppObserve {
         | undefined;
     }
   >;
+  readonly debugSymbols: AppObserveDebugSymbols;
   readonly easUpdates: AppObserveEasUpdates;
   readonly environments: ReadonlyArray<string>;
   readonly errorGroups: FieldWithArgs<
     AppObserveErrorGroups,
     { readonly input: AppObserveErrorGroupsInput }
   >;
+  readonly errorQueryAccess: AppObserveQueryAccess;
   readonly errors: AppObserveErrors;
   readonly errorStats: FieldWithArgs<
     AppObserveErrorStats,
     { readonly input: AppObserveErrorStatsInput }
   >;
   readonly events: ReadonlyArray<AppObserveEvent>;
+  readonly feedback: AppObserveFeedback;
+  readonly hasEvents: boolean;
   readonly latestExpoSdkVersion: string | null;
   readonly log: FieldWithArgs<AppObserveLog | null, { readonly id: string }>;
   readonly metrics: AppObserveMetrics;
@@ -4647,6 +4963,7 @@ export interface AppObserve {
     { readonly input: AppObserveOverviewStabilityInput }
   >;
   readonly session: FieldWithArgs<AppObserveSession, { readonly id: string }>;
+  readonly storeReviews: AppObserveStoreReviews;
   readonly timeSeries: FieldWithArgs<
     AppObserveTimeSeries,
     { readonly input: AppObserveTimeSeriesInput }
@@ -4712,6 +5029,11 @@ export interface AppObserveAppVersionMetric {
   readonly statistics: AppObserveVersionMarkerStatistics;
 }
 
+export interface AppObserveClient {
+  readonly latestVersion: string | null;
+  readonly name: string;
+}
+
 export interface AppObserveCustomEvent {
   readonly appBuildNumber: string;
   readonly appEasBuildId: string | null;
@@ -4769,6 +5091,21 @@ export interface AppObserveCustomEventNames {
   readonly names: ReadonlyArray<AppObserveCustomEventName>;
 }
 
+/** Debug symbols that EAS Observe uses to symbolicate native stack traces. */
+export interface AppObserveDebugSymbols {
+  readonly uploads: ReadonlyArray<AppDebugSymbolsUpload>;
+}
+
+export interface AppObserveDebugSymbolsUploadEdge {
+  readonly cursor: string;
+  readonly node: AppDebugSymbolsUpload;
+}
+
+export interface AppObserveDebugSymbolsUploadsConnection {
+  readonly edges: ReadonlyArray<AppObserveDebugSymbolsUploadEdge>;
+  readonly pageInfo: PageInfo;
+}
+
 /** EAS Update download activity (app_metrics download samples plus update metadata). */
 export interface AppObserveEasUpdates {
   readonly list: ReadonlyArray<AppObserveUpdate>;
@@ -4784,6 +5121,7 @@ export interface AppObserveError {
   readonly appVersion: string;
   readonly body: string | null;
   readonly clientVersion: string | null;
+  readonly code: string | null;
   readonly countryCode: string | null;
   readonly deviceLanguageTag: string | null;
   readonly deviceModel: string;
@@ -4799,6 +5137,7 @@ export interface AppObserveError {
   readonly isFatal: boolean | null;
   readonly kind: "JS" | "NATIVE" | "OTHER";
   readonly message: string | null;
+  readonly nativeSymbolication: AppObserveErrorNativeSymbolication;
   readonly properties: ReadonlyArray<AppObserveEventProperty>;
   readonly reactNativeVersion: string | null;
   readonly sessionId: string | null;
@@ -4809,6 +5148,7 @@ export interface AppObserveError {
   readonly symbolicationBuild: Build | null;
   readonly symbolicationUpdate: Update | null;
   readonly timestamp: string;
+  readonly triggeredWorkflowRuns: ReadonlyArray<WorkflowRun>;
   readonly type: string | null;
 }
 
@@ -4830,6 +5170,7 @@ export interface AppObserveErrorEdge {
 
 export interface AppObserveErrorGroup {
   readonly affectedSessionCount: number;
+  readonly code: string | null;
   readonly errorSource: string | null;
   readonly eventCount: number;
   readonly exceptionMessage: string | null;
@@ -4860,6 +5201,19 @@ export interface AppObserveErrorGroupPlatformCount {
 export interface AppObserveErrorGroups {
   readonly groups: ReadonlyArray<AppObserveErrorGroup>;
   readonly isTruncated: boolean;
+}
+
+export interface AppObserveErrorNativeSymbolication {
+  readonly binaries: ReadonlyArray<AppObserveErrorNativeSymbolicationBinary>;
+  readonly status: "INCOMPLETE" | "MISSING_SYMBOLS" | "NOT_APPLICABLE" | "PARTIAL" | "SYMBOLICATED";
+}
+
+export interface AppObserveErrorNativeSymbolicationBinary {
+  readonly debugId: string;
+  readonly debugSymbolsSource: "APP" | "EXPO" | null;
+  readonly hasDebugSymbols: boolean;
+  readonly kind: "DSYM" | "R8_MAPPING";
+  readonly name: string;
 }
 
 /** AppObserveErrorStats for one platform; iOS includes iPadOS and tvOS. */
@@ -4967,6 +5321,110 @@ export interface AppObserveEventProperty {
 export interface AppObserveEventsConnection {
   readonly edges: ReadonlyArray<AppObserveEventEdge>;
   readonly pageInfo: PageInfo;
+}
+
+/** Feedback that app users send with `Observe.reportFeedback`: `expo.feedback` log rows. Every
+report is sent regardless of sampling, so counts here are raw totals. A rating comes with its
+scale, `min` to `max`, whole numbers with 0 <= min < max <= 10, such as 0 to 1 for thumbs or 1
+to 5 for stars: the SDK sends nothing else, and the ingest rejects anything else (ENG-29120). A
+rating stored without a scale reads as no rating. */
+export interface AppObserveFeedback {
+  readonly breakdown: FieldWithArgs<
+    AppObserveUserEventBreakdown,
+    { readonly input: AppObserveFeedbackBreakdownInput }
+  >;
+  readonly list: ReadonlyArray<AppObserveFeedbackReport>;
+  readonly report: FieldWithArgs<AppObserveFeedbackReport | null, { readonly id: string }>;
+  readonly summary: FieldWithArgs<
+    AppObserveFeedbackSummary,
+    { readonly input: AppObserveFeedbackSummaryInput }
+  >;
+}
+
+export interface AppObserveFeedbackGroup {
+  readonly averageScore: number | null;
+  readonly feedbackId: string;
+  readonly firstSeenAt: string;
+  readonly lastSeenAt: string;
+  readonly messageCount: number;
+  readonly ratingCount: number;
+  readonly reportCount: number;
+  readonly scales: ReadonlyArray<AppObserveFeedbackScaleSummary>;
+}
+
+export interface AppObserveFeedbackRatingCount {
+  readonly count: number;
+  readonly rating: number;
+}
+
+/** The scale a rating is on, from min to max. */
+export interface AppObserveFeedbackRatingScale {
+  readonly max: number;
+  readonly min: number;
+}
+
+/** One feedback report (an `expo.feedback` app_events row). */
+export interface AppObserveFeedbackReport {
+  readonly appBuildNumber: string;
+  readonly appEasBuildId: string | null;
+  readonly appIdentifier: string;
+  readonly appUpdateId: string | null;
+  readonly appUpdateMessage: string | null;
+  readonly appVersion: string;
+  readonly clientVersion: string | null;
+  readonly countryCode: string | null;
+  readonly deviceLanguageTag: string | null;
+  readonly deviceModel: string;
+  readonly deviceOs: string;
+  readonly deviceOsVersion: string;
+  readonly doneAt: string | null;
+  readonly doneBy: Actor | null;
+  readonly doneNotes: string | null;
+  readonly easClientId: string;
+  readonly environment: string | null;
+  readonly expoSdkVersion: string | null;
+  readonly feedbackId: string;
+  readonly id: string;
+  readonly ingestedAt: string | null;
+  readonly message: string | null;
+  readonly properties: ReadonlyArray<AppObserveEventProperty>;
+  readonly rating: number | null;
+  readonly ratingScale: AppObserveFeedbackRatingScale | null;
+  readonly reactNativeVersion: string | null;
+  readonly reviewedAt: string | null;
+  readonly reviewedBy: Actor | null;
+  readonly reviewNotes: string | null;
+  readonly sessionId: string | null;
+  readonly status: "DONE" | "NEW" | "REVIEWED";
+  readonly timestamp: string;
+}
+
+export interface AppObserveFeedbackReportConnection {
+  readonly edges: ReadonlyArray<AppObserveFeedbackReportEdge>;
+  readonly pageInfo: PageInfo;
+}
+
+export interface AppObserveFeedbackReportEdge {
+  readonly cursor: string;
+  readonly node: AppObserveFeedbackReport;
+}
+
+/** The ratings of one feedback id on one scale. */
+export interface AppObserveFeedbackScaleSummary {
+  readonly averageRating: number;
+  readonly firstSeenAt: string;
+  readonly lastSeenAt: string;
+  readonly max: number;
+  readonly min: number;
+  readonly ratingCount: number;
+  readonly ratingCounts: ReadonlyArray<AppObserveFeedbackRatingCount>;
+}
+
+export interface AppObserveFeedbackSummary {
+  readonly groups: ReadonlyArray<AppObserveFeedbackGroup>;
+  readonly isTruncated: boolean;
+  readonly totalGroupCount: number;
+  readonly totalReportCount: number;
 }
 
 /** Any app_events log row: a user-defined event or an error. */
@@ -5096,9 +5554,17 @@ export interface AppObserveNavigationStat {
 
 /** Overview-tab aggregates, across all versions unless a comparison narrows them. */
 export interface AppObserveOverview {
+  readonly adoption: FieldWithArgs<
+    AppObserveOverviewAdoption,
+    { readonly input: AppObserveOverviewAdoptionInput }
+  >;
   readonly engagement: FieldWithArgs<
     AppObserveOverviewEngagement,
     { readonly input: AppObserveEngagementInput }
+  >;
+  readonly errorGroups: FieldWithArgs<
+    AppObserveErrorGroups,
+    { readonly input: AppObserveErrorsGroupsInput }
   >;
   readonly stability: FieldWithArgs<
     AppObserveOverviewStability,
@@ -5112,6 +5578,21 @@ export interface AppObserveOverview {
     AppObserveOverviewVersionComparison,
     { readonly input: AppObserveOverviewVersionComparisonInput }
   >;
+}
+
+export interface AppObserveOverviewAdoption {
+  readonly series: ReadonlyArray<AppObserveOverviewAdoptionBucket>;
+}
+
+export interface AppObserveOverviewAdoptionBucket {
+  readonly activeUserCount: number;
+  readonly bucketStart: string;
+  readonly versions: ReadonlyArray<AppObserveOverviewAdoptionVersion>;
+}
+
+export interface AppObserveOverviewAdoptionVersion {
+  readonly appVersion: string;
+  readonly userCount: number;
 }
 
 export interface AppObserveOverviewAllReleases {
@@ -5212,6 +5693,11 @@ export interface AppObserveOverviewVersionSummary {
   readonly uniqueUserCount: number;
 }
 
+export interface AppObserveQueryAccess {
+  readonly earliestAccessibleTime: string | null;
+  readonly maxLookbackDays: number | null;
+}
+
 export interface AppObserveSession {
   readonly id: string;
   readonly logs: ReadonlyArray<AppObserveLog>;
@@ -5289,11 +5775,63 @@ export interface AppObserveSpanName {
   readonly count: number;
   readonly kind: "CLIENT" | "CONSUMER" | "INTERNAL" | "PRODUCER" | "SERVER" | "UNSPECIFIED";
   readonly name: string;
+  readonly scopeName: string;
 }
 
 export interface AppObserveSpanNames {
   readonly isTruncated: boolean;
   readonly names: ReadonlyArray<AppObserveSpanName>;
+}
+
+/** A written review of the app in a store. */
+export interface AppObserveStoreReview {
+  readonly body: string | null;
+  readonly createdAt: string | null;
+  readonly id: string;
+  readonly rating: number;
+  readonly reply: AppObserveStoreReviewReply | null;
+  readonly reviewerName: string | null;
+  readonly storefront: string | null;
+  readonly title: string | null;
+}
+
+export interface AppObserveStoreReviewConnection {
+  readonly edges: ReadonlyArray<AppObserveStoreReviewEdge>;
+  readonly pageInfo: PageInfo;
+}
+
+/** The store gives a cursor for a page and not for a review, so an edge has no cursor. */
+export interface AppObserveStoreReviewEdge {
+  readonly node: AppObserveStoreReview;
+}
+
+/** The developer's reply to a review. */
+export interface AppObserveStoreReviewReply {
+  readonly body: string;
+  readonly state: "PENDING" | "PUBLISHED" | null;
+  readonly updatedAt: string;
+}
+
+/** A store app whose written reviews the project shows. */
+export interface AppObserveStoreReviewSource {
+  readonly appIdentifier: string;
+  readonly appName: string;
+  readonly createdAt: string;
+  readonly id: string;
+  readonly maxReplyLength: number;
+  readonly store: "APP_STORE";
+  readonly storeAppIdentifier: string;
+}
+
+/** Written reviews of the project's app in an app store. Expo reads them from the store with a key of
+the account that owns the project, and stores no review. */
+export interface AppObserveStoreReviews {
+  readonly list: ReadonlyArray<AppObserveStoreReview>;
+  readonly review: FieldWithArgs<
+    AppObserveStoreReview | null,
+    { readonly storeReviewId: string; readonly storeReviewSourceId: string }
+  >;
+  readonly sources: ReadonlyArray<AppObserveStoreReviewSource>;
 }
 
 export interface AppObserveTimeSeries {
@@ -5371,7 +5909,7 @@ export interface AppObserveUpdatesConnection {
   readonly totalDownloads: number;
 }
 
-/** One user-defined event (an app_events row that is not an exception). */
+/** One user-defined event (an app_events row that is not an exception or feedback). */
 export interface AppObserveUserEvent {
   readonly appBuildNumber: string;
   readonly appEasBuildId: string | null;
@@ -6034,12 +6572,17 @@ export interface AuditLog {
     | "EchoProjectEntity"
     | "EchoVersionEntity"
     | "EnvironmentVariableEntity"
+    | "GitHubAppInstallationEntity"
+    | "GitHubAppRegistrationEntity"
+    | "GitHubRepositoryEntity"
     | "GoogleServiceAccountKeyEntity"
     | "IosAppCredentialsEntity"
     | "LogRocketOrganizationEntity"
     | "LogRocketProjectEntity"
     | "PostHogOrganizationConnectionEntity"
     | "PostHogProjectEntity"
+    | "SnapbackDeploymentEntity"
+    | "StoreReviewSourceEntity"
     | "SupabaseConnectionEntity"
     | "SupabaseProjectEntity"
     | "UserInvitationEntity"
@@ -6158,6 +6701,7 @@ export interface Build {
   readonly appIdentifier: string | null;
   readonly appVersion: string | null;
   readonly artifacts: BuildArtifacts | null;
+  readonly builder: "GRADLE" | "XCODE" | null;
   readonly buildMode: "BUILD" | "CUSTOM" | "LOCAL" | "REPACK" | "RESIGN" | null;
   readonly buildProfile: string | null;
   readonly cancelingActor: Actor | null;
@@ -6608,11 +7152,6 @@ export interface CreateBuildResult {
   readonly deprecationInfo: EASBuildDeprecationInfo | null;
 }
 
-export interface CreateSandboxArtifactUploadSessionResult {
-  readonly artifact: SandboxArtifact;
-  readonly uploadSession: SandboxArtifactUploadSession;
-}
-
 export interface CreateSubmissionResult {
   readonly submission: Submission;
 }
@@ -6773,6 +7312,10 @@ export interface DeleteLogRocketProjectResult {
   readonly id: string;
 }
 
+export interface DeleteObserveDebugSymbolsUploadResult {
+  readonly uploadId: string;
+}
+
 export interface DeleteRobotResult {
   readonly id: string;
 }
@@ -6786,6 +7329,14 @@ export interface DeleteSentryInstallationResult {
 }
 
 export interface DeleteSentryProjectResult {
+  readonly id: string;
+}
+
+export interface DeleteStoreReviewReplyResult {
+  readonly storeReviewId: string;
+}
+
+export interface DeleteStoreReviewSourceResult {
   readonly id: string;
 }
 
@@ -6914,6 +7465,7 @@ export interface DeviceRunSession {
   readonly createdAt: string;
   readonly deviceIdentifier: string | null;
   readonly finishedAt: string | null;
+  readonly hasEmbedOrigins: boolean;
   readonly id: string;
   readonly initiatingActor: Actor | null;
   readonly maxIdleTimeMinutes: number | null;
@@ -6967,7 +7519,15 @@ export interface DeviceRunSessionMutation {
   >;
   readonly ensureDeviceRunSessionStopped: FieldWithArgs<
     DeviceRunSession,
-    { readonly deviceRunSessionId: string }
+    {
+      readonly deviceRunSessionId: string;
+      readonly reason?:
+        | "CLIENT_ERROR"
+        | "CLIENT_STARTUP_TIMEOUT"
+        | "USER_STOPPED"
+        | null
+        | undefined;
+    }
   >;
   readonly updateDeviceRunSession: FieldWithArgs<
     DeviceRunSession,
@@ -7281,6 +7841,24 @@ export interface ExpoGoSdkVersion {
   readonly sourceIpaUrl: string;
 }
 
+export interface ExpoServicesAppNotificationRegistration {
+  readonly createdAt: string;
+  readonly id: string;
+  readonly maskedExpoPushToken: string;
+  readonly updatedAt: string;
+}
+
+export interface ExpoServicesAppNotificationRegistrationMutation {
+  readonly register: FieldWithArgs<
+    ExpoServicesAppNotificationRegistration,
+    { readonly input: ExpoServicesAppNotificationRegistrationInput }
+  >;
+  readonly unregister: FieldWithArgs<
+    ExpoServicesAppNotificationRegistration,
+    { readonly id: string }
+  >;
+}
+
 export interface FcmSnippetLegacy {
   readonly firstFourCharacters: string;
   readonly lastFourCharacters: string;
@@ -7540,10 +8118,6 @@ export interface GitHubRepositoryMutation {
   readonly configureEAS: FieldWithArgs<
     BackgroundJobReceipt,
     { readonly githubRepositoryId: string }
-  >;
-  readonly createAndConfigureRepository: FieldWithArgs<
-    BackgroundJobReceipt,
-    { readonly input: CreateAndConfigureRepositoryInput }
   >;
   readonly createGitHubRepository: FieldWithArgs<
     GitHubRepository,
@@ -7878,12 +8452,17 @@ export interface LogNameTypeMapping {
     | "EchoProjectEntity"
     | "EchoVersionEntity"
     | "EnvironmentVariableEntity"
+    | "GitHubAppInstallationEntity"
+    | "GitHubAppRegistrationEntity"
+    | "GitHubRepositoryEntity"
     | "GoogleServiceAccountKeyEntity"
     | "IosAppCredentialsEntity"
     | "LogRocketOrganizationEntity"
     | "LogRocketProjectEntity"
     | "PostHogOrganizationConnectionEntity"
     | "PostHogProjectEntity"
+    | "SnapbackDeploymentEntity"
+    | "StoreReviewSourceEntity"
     | "SupabaseConnectionEntity"
     | "SupabaseProjectEntity"
     | "UserInvitationEntity"
@@ -7950,39 +8529,36 @@ export interface MeMutation {
     SecondFactorDeviceConfigurationResult,
     {
       readonly deviceConfiguration: SecondFactorDeviceConfiguration;
-      readonly otp?: string | Redacted.Redacted<string> | null | undefined;
+      readonly otp?: Redacted.Redacted<string> | null | undefined;
     }
   >;
   readonly certifySecondFactorDevice: FieldWithArgs<
     SecondFactorBooleanResult,
-    { readonly otp: string | Redacted.Redacted<string> }
+    { readonly otp: Redacted.Redacted<string> }
   >;
   readonly createAccount: FieldWithArgs<Account, { readonly accountData: AccountDataInput }>;
   readonly deleteSecondFactorDevice: FieldWithArgs<
     SecondFactorBooleanResult,
     {
       readonly userSecondFactorDeviceId: string;
-      readonly otp?: string | Redacted.Redacted<string> | null | undefined;
+      readonly otp?: Redacted.Redacted<string> | null | undefined;
     }
   >;
   readonly deleteSnack: FieldWithArgs<Snack, { readonly snackId: string }>;
   readonly disableSecondFactorAuthentication: FieldWithArgs<
     SecondFactorBooleanResult,
-    { readonly otp?: string | Redacted.Redacted<string> | null | undefined },
+    { readonly otp?: Redacted.Redacted<string> | null | undefined },
     false
   >;
   readonly initiateSecondFactorAuthentication: FieldWithArgs<
     SecondFactorInitiationResult,
-    {
-      readonly deviceConfigurations: ReadonlyArray<SecondFactorDeviceConfiguration>;
-      readonly recaptchaResponseToken?: string | Redacted.Redacted<string> | null | undefined;
-    }
+    { readonly deviceConfigurations: ReadonlyArray<SecondFactorDeviceConfiguration> }
   >;
   readonly leaveAccount: FieldWithArgs<LeaveAccountResult, { readonly accountId: string }>;
   readonly purgeUnfinishedSecondFactorAuthentication: SecondFactorBooleanResult;
   readonly regenerateSecondFactorBackupCodes: FieldWithArgs<
     SecondFactorRegenerateBackupCodesResult,
-    { readonly otp?: string | Redacted.Redacted<string> | null | undefined },
+    { readonly otp?: Redacted.Redacted<string> | null | undefined },
     false
   >;
   readonly scheduleAccountDeletion: FieldWithArgs<
@@ -8020,6 +8596,8 @@ export interface Notification {
     | "BUILD_ERRORED"
     | "BUILD_LIMIT_THRESHOLD_EXCEEDED"
     | "BUILD_PLAN_CREDIT_THRESHOLD_EXCEEDED"
+    | "MY_WORKFLOW_RUN_COMPLETE"
+    | "MY_WORKFLOW_RUN_ERRORED"
     | "SUBMISSION_COMPLETE"
     | "SUBMISSION_ERRORED"
     | "TEST";
@@ -8030,7 +8608,7 @@ export interface Notification {
     | BuildPlanCreditThresholdExceededMetadata
     | TestNotificationMetadata
     | null;
-  readonly type: "EMAIL" | "WEB";
+  readonly type: "EMAIL" | "EXPO_SERVICES_APP_PUSH" | "WEB";
   readonly updatedAt: string;
   readonly websiteMessage: string;
 }
@@ -8043,10 +8621,12 @@ export interface NotificationPreference {
     | "BUILD_ERRORED"
     | "BUILD_LIMIT_THRESHOLD_EXCEEDED"
     | "BUILD_PLAN_CREDIT_THRESHOLD_EXCEEDED"
+    | "MY_WORKFLOW_RUN_COMPLETE"
+    | "MY_WORKFLOW_RUN_ERRORED"
     | "SUBMISSION_COMPLETE"
     | "SUBMISSION_ERRORED"
     | "TEST";
-  readonly type: "EMAIL" | "WEB";
+  readonly type: "EMAIL" | "EXPO_SERVICES_APP_PUSH" | "WEB";
 }
 
 export interface NotificationPreferenceMutation {
@@ -8078,6 +8658,48 @@ export interface OAuthIdentity {
   readonly provider: "apple" | "github" | "google";
 }
 
+export interface ObserveDebugSymbolsMutation {
+  readonly deleteObserveDebugSymbolsUpload: FieldWithArgs<
+    DeleteObserveDebugSymbolsUploadResult,
+    { readonly appId: string; readonly uploadId: string }
+  >;
+  readonly registerObserveDebugSymbolsUpload: FieldWithArgs<
+    AppDebugSymbolsUpload,
+    { readonly appId: string; readonly input: RegisterObserveDebugSymbolsUploadInput }
+  >;
+}
+
+export interface ObserveFeedbackMutation {
+  readonly setReportStatus: FieldWithArgs<
+    AppObserveFeedbackReport,
+    {
+      readonly appId: string;
+      readonly reportId: string;
+      readonly status: "DONE" | "NEW" | "REVIEWED";
+      readonly notes?: string | null | undefined;
+    }
+  >;
+}
+
+export interface ObserveStoreReviewsMutation {
+  readonly createAppStoreReviewSource: FieldWithArgs<
+    AppObserveStoreReviewSource,
+    { readonly input: CreateAppStoreReviewSourceInput }
+  >;
+  readonly deleteStoreReviewReply: FieldWithArgs<
+    DeleteStoreReviewReplyResult,
+    { readonly storeReviewId: string; readonly storeReviewSourceId: string }
+  >;
+  readonly deleteStoreReviewSource: FieldWithArgs<
+    DeleteStoreReviewSourceResult,
+    { readonly storeReviewSourceId: string }
+  >;
+  readonly setStoreReviewReply: FieldWithArgs<
+    AppObserveStoreReviewReply,
+    { readonly body: string; readonly storeReviewId: string; readonly storeReviewSourceId: string }
+  >;
+}
+
 export interface Offer {
   readonly features: ReadonlyArray<"BUILDS" | "OPEN_SOURCE" | "SUPPORT" | "TEAMS" | null> | null;
   readonly id: string;
@@ -8106,6 +8728,7 @@ export interface PartnerActor {
   readonly accessTokens: ReadonlyArray<AccessToken>;
   readonly accounts: ReadonlyArray<Account>;
   readonly created: string;
+  readonly credentialLifetime: "LONG_LIVED" | "SHORT_LIVED";
   readonly displayName: string;
   readonly email: string;
   readonly experiments: ReadonlyArray<ActorExperiment>;
@@ -8207,7 +8830,6 @@ export interface PostHogProjectMutation {
 export interface Project {
   readonly description: string;
   readonly fullName: string;
-  readonly iconUrl: string | null;
   readonly id: string;
   readonly name: string;
   readonly published: boolean;
@@ -8259,6 +8881,7 @@ export interface Robot {
   readonly accessTokens: ReadonlyArray<AccessToken>;
   readonly accounts: ReadonlyArray<Account>;
   readonly created: string;
+  readonly credentialLifetime: "LONG_LIVED" | "SHORT_LIVED";
   readonly displayName: string;
   readonly experiments: ReadonlyArray<ActorExperiment>;
   readonly featureGates: FieldWithArgs<
@@ -8358,9 +8981,11 @@ export interface SSOUser {
   readonly appCount: number;
   readonly bestContactEmail: string | null;
   readonly created: string;
+  readonly credentialLifetime: "LONG_LIVED" | "SHORT_LIVED";
   readonly discordUser: DiscordUser | null;
   readonly displayName: string;
   readonly experiments: ReadonlyArray<ActorExperiment>;
+  readonly expoServicesAppNotificationRegistrations: ReadonlyArray<ExpoServicesAppNotificationRegistration>;
   readonly featureGates: FieldWithArgs<
     unknown,
     { readonly filter?: ReadonlyArray<string> | null | undefined },
@@ -8388,6 +9013,7 @@ export interface SSOUser {
 }
 
 export interface Sandbox {
+  readonly agentRun: AgentRun | null;
   readonly app: App;
   readonly artifacts: ReadonlyArray<SandboxArtifact>;
   readonly createdAt: string;
@@ -8416,11 +9042,6 @@ export interface SandboxArtifactQuery {
   readonly byId: FieldWithArgs<SandboxArtifact, { readonly sandboxArtifactId: string }>;
 }
 
-export interface SandboxArtifactUploadSession {
-  readonly headers: unknown;
-  readonly url: string;
-}
-
 export interface SandboxConnection {
   readonly edges: ReadonlyArray<SandboxEdge>;
   readonly pageInfo: PageInfo;
@@ -8432,13 +9053,7 @@ export interface SandboxEdge {
 }
 
 export interface SandboxMutation {
-  readonly createArtifactUploadSession: FieldWithArgs<
-    CreateSandboxArtifactUploadSessionResult,
-    { readonly input: CreateSandboxArtifactUploadSessionInput; readonly sandboxId: string }
-  >;
   readonly createSandbox: FieldWithArgs<Sandbox, { readonly input: CreateSandboxInput }>;
-  readonly finalizeArtifact: FieldWithArgs<SandboxArtifact, { readonly artifactId: string }>;
-  readonly markSandboxReady: FieldWithArgs<Sandbox, { readonly sandboxId: string }>;
   readonly stopSandbox: FieldWithArgs<Sandbox, { readonly sandboxId: string }>;
   readonly touchSandbox: FieldWithArgs<Sandbox, { readonly sandboxId: string }>;
 }
@@ -8494,10 +9109,46 @@ export interface SentryInstallationMutation {
   >;
 }
 
+export interface SentryIssue {
+  readonly count: number | null;
+  readonly culprit: string | null;
+  readonly firstSeen: string | null;
+  readonly id: string;
+  readonly lastSeen: string | null;
+  readonly latestEvent: SentryIssueEvent | null;
+  readonly level: string | null;
+  readonly permalink: string | null;
+  readonly platform: string | null;
+  readonly shortId: string;
+  readonly status: string | null;
+  readonly title: string;
+  readonly userCount: number | null;
+}
+
+export interface SentryIssueEvent {
+  readonly dist: string | null;
+  readonly environment: string | null;
+  readonly exceptionType: string | null;
+  readonly exceptionValue: string | null;
+  readonly id: string;
+  readonly message: string | null;
+  readonly platform: string | null;
+  readonly release: string | null;
+  readonly stacktrace: string | null;
+  readonly tags: ReadonlyArray<SentryIssueEventTag>;
+  readonly timestamp: string | null;
+}
+
+export interface SentryIssueEventTag {
+  readonly key: string;
+  readonly value: string;
+}
+
 export interface SentryProject {
   readonly app: App;
   readonly createdAt: string;
   readonly id: string;
+  readonly issue: FieldWithArgs<SentryIssue | null, { readonly id: string }>;
   readonly sentryInstallationId: string;
   readonly sentryProjectId: string;
   readonly sentryProjectSlug: string;
@@ -8545,7 +9196,6 @@ export interface Snack {
   readonly fullName: string;
   readonly hasBeenRunSuccessfully: boolean | null;
   readonly hashId: string;
-  readonly iconUrl: string | null;
   readonly id: string;
   readonly isDraft: boolean;
   readonly name: string;
@@ -8559,6 +9209,55 @@ export interface Snack {
 
 export interface SnackQuery {
   readonly byHashId: FieldWithArgs<Snack, { readonly hashId: string }>;
+}
+
+export interface SnapbackAccessTokenResult {
+  readonly appName: string;
+  readonly controlPlaneUrl: string;
+  readonly environment: string;
+  readonly expiresAt: string;
+  readonly token: string;
+}
+
+/** One deployment of the app's hosted Snapback backend, as the snapback-deployment-api reported it to www
+(one row per deploy, the last report wins). */
+export interface SnapbackDeployment {
+  readonly createdAt: string;
+  readonly deployId: string;
+  readonly environment: string;
+  readonly id: string;
+  readonly message: string | null;
+  readonly size: string | null;
+  readonly snapback4Version: string | null;
+  readonly snapbackRelease: number | null;
+  readonly sourceHash: string | null;
+  readonly status: "DELETED" | "FAILED" | "LIVE";
+  readonly updatedAt: string;
+  readonly url: string | null;
+}
+
+export interface SnapbackDeploymentsMutation {
+  readonly createAccessToken: FieldWithArgs<
+    SnapbackAccessTokenResult,
+    {
+      readonly appId: string;
+      readonly environment: string;
+      readonly scope?: "APP" | "ENVIRONMENT" | null | undefined;
+    }
+  >;
+}
+
+/** The app's hosted Snapback backend, as www knows it from the deployment-api's reports. */
+export interface SnapbackHosting {
+  readonly appName: string;
+  readonly deployments: ReadonlyArray<SnapbackDeployment>;
+  readonly environments: ReadonlyArray<SnapbackHostingEnvironment>;
+}
+
+export interface SnapbackHostingEnvironment {
+  readonly latestDeployment: SnapbackDeployment;
+  readonly liveDeployment: SnapbackDeployment | null;
+  readonly name: string;
 }
 
 /** Incident for a given component from Expo status page API. */
@@ -9157,7 +9856,7 @@ export interface UploadSession {
   >;
   readonly createAppScopedUploadSession: FieldWithArgs<
     unknown,
-    { readonly appID: string; readonly type: "PROFILE_IMAGE_UPLOAD" }
+    { readonly appID: string; readonly type: "OBSERVE_DEBUG_SYMBOLS" | "PROFILE_IMAGE_UPLOAD" }
   >;
   readonly createUploadSession: FieldWithArgs<
     unknown,
@@ -9225,11 +9924,13 @@ export interface User {
   readonly appCount: number;
   readonly bestContactEmail: string | null;
   readonly created: string;
+  readonly credentialLifetime: "LONG_LIVED" | "SHORT_LIVED";
   readonly discordUser: DiscordUser | null;
   readonly displayName: string;
   readonly email: string;
   readonly emailVerified: boolean;
   readonly experiments: ReadonlyArray<ActorExperiment>;
+  readonly expoServicesAppNotificationRegistrations: ReadonlyArray<ExpoServicesAppNotificationRegistration>;
   readonly featureGates: FieldWithArgs<
     unknown,
     { readonly filter?: ReadonlyArray<string> | null | undefined },
@@ -9273,9 +9974,11 @@ export interface UserActor {
   readonly appCount: number;
   readonly bestContactEmail: string | null;
   readonly created: string;
+  readonly credentialLifetime: "LONG_LIVED" | "SHORT_LIVED";
   readonly discordUser: DiscordUser | null;
   readonly displayName: string;
   readonly experiments: ReadonlyArray<ActorExperiment>;
+  readonly expoServicesAppNotificationRegistrations: ReadonlyArray<ExpoServicesAppNotificationRegistration>;
   readonly featureGates: FieldWithArgs<
     unknown,
     { readonly filter?: ReadonlyArray<string> | null | undefined },
@@ -9412,7 +10115,7 @@ export interface UserInvitationMutation {
   >;
   readonly acceptUserInvitationByTokenAsViewer: FieldWithArgs<
     AcceptUserInvitationResult,
-    { readonly token: string | Redacted.Redacted<string> }
+    { readonly token: Redacted.Redacted<string> }
   >;
   readonly createUserInvitationForAccount: FieldWithArgs<
     UserInvitation,
@@ -9430,7 +10133,7 @@ export interface UserInvitationMutation {
   >;
   readonly deleteUserInvitationByToken: FieldWithArgs<
     RescindUserInvitationResult,
-    { readonly token: string | Redacted.Redacted<string> }
+    { readonly token: Redacted.Redacted<string> }
   >;
   readonly resendUserInvitation: FieldWithArgs<UserInvitation, { readonly id: string }>;
   readonly updateUserInvitationPermissions: FieldWithArgs<
@@ -9460,7 +10163,7 @@ export interface UserInvitationPublicData {
 export interface UserInvitationPublicDataQuery {
   readonly byToken: FieldWithArgs<
     UserInvitationPublicData,
-    { readonly token: string | Redacted.Redacted<string> }
+    { readonly token: Redacted.Redacted<string> }
   >;
 }
 
@@ -9487,6 +10190,7 @@ export interface UserPasskeyCredential {
   readonly createdAt: string;
   readonly credentialDeviceType: string;
   readonly id: string;
+  readonly isPostQuantum: boolean;
   readonly lastUsedAt: string | null;
   readonly name: string;
 }
@@ -10277,6 +10981,7 @@ export interface WorkflowJob {
   readonly turtleSubmission: Submission | null;
   readonly type:
     | "AGENT"
+    | "APPDROP"
     | "APPLE_DEVICE_REGISTRATION_REQUEST"
     | "BRANCH_DELETE"
     | "BUILD"
@@ -10287,6 +10992,7 @@ export interface WorkflowJob {
     | "FINGERPRINT"
     | "GET_BUILD"
     | "GITHUB_COMMENT"
+    | "GITHUB_PULL_REQUEST"
     | "MAESTRO_CLOUD"
     | "MAESTRO_TEST"
     | "REPACK"
@@ -10452,6 +11158,9 @@ export interface WorkflowRun {
     | "APP_STORE_CONNECT_EXTERNAL_BETA_STATE_CHANGED"
     | "EAS_SUBMIT"
     | "EXPO_LAUNCH"
+    | "GITHUB_ISSUE_COMMENT_CREATED"
+    | "GITHUB_ISSUE_COMMENT_DELETED"
+    | "GITHUB_ISSUE_COMMENT_EDITED"
     | "GITHUB_PULL_REQUEST_BASE_REF_CHANGED"
     | "GITHUB_PULL_REQUEST_COMMENT_CREATED"
     | "GITHUB_PULL_REQUEST_COMMENT_DELETED"
@@ -10465,6 +11174,7 @@ export interface WorkflowRun {
     | "GITHUB_PUSH"
     | "GITHUB_REF_DELETE"
     | "MANUAL"
+    | "OBSERVE_ERROR_OCCURRENCE"
     | "OBSERVE_NEW_ERROR"
     | "REPACK_EXPO_GO"
     | "SCHEDULE"
@@ -10474,6 +11184,7 @@ export interface WorkflowRun {
     | "SENTRY_ISSUE_RESOLVED"
     | "SENTRY_ISSUE_UNRESOLVED";
   readonly triggeringLabelName: string | null;
+  readonly triggeringObserveError: WorkflowRunObserveError | null;
   readonly triggeringSchedule: string | null;
   readonly updatedAt: string;
   readonly workflow: Workflow;
@@ -10541,6 +11252,11 @@ export interface WorkflowRunMutation {
       readonly ssh?: WorkflowRunSshInput | null | undefined;
     }
   >;
+}
+
+export interface WorkflowRunObserveError {
+  readonly environment: string | null;
+  readonly id: string;
 }
 
 export interface WorkflowRunQuery {
@@ -10771,6 +11487,24 @@ export const AccountAppsEdge: TypeMeta = {
   name: "AccountAppsEdge",
   get fields() {
     return AccountAppsEdgeFields;
+  },
+};
+export const AccountBillingPeriodLimits: TypeMeta = {
+  name: "AccountBillingPeriodLimits",
+  get fields() {
+    return AccountBillingPeriodLimitsFields;
+  },
+};
+export const AccountBillingPeriodMetricUsage: TypeMeta = {
+  name: "AccountBillingPeriodMetricUsage",
+  get fields() {
+    return AccountBillingPeriodMetricUsageFields;
+  },
+};
+export const AccountBillingPeriodUsage: TypeMeta = {
+  name: "AccountBillingPeriodUsage",
+  get fields() {
+    return AccountBillingPeriodUsageFields;
   },
 };
 export const AccountDeviceRunSessionsConnection: TypeMeta = {
@@ -11073,6 +11807,18 @@ export const AppChannelsConnection: TypeMeta = {
     return AppChannelsConnectionFields;
   },
 };
+export const AppDebugSymbol: TypeMeta = {
+  name: "AppDebugSymbol",
+  get fields() {
+    return AppDebugSymbolFields;
+  },
+};
+export const AppDebugSymbolsUpload: TypeMeta = {
+  name: "AppDebugSymbolsUpload",
+  get fields() {
+    return AppDebugSymbolsUploadFields;
+  },
+};
 export const AppDevDomainName: TypeMeta = {
   name: "AppDevDomainName",
   get fields() {
@@ -11187,6 +11933,12 @@ export const AppObserveAppVersionMetric: TypeMeta = {
     return AppObserveAppVersionMetricFields;
   },
 };
+export const AppObserveClient: TypeMeta = {
+  name: "AppObserveClient",
+  get fields() {
+    return AppObserveClientFields;
+  },
+};
 export const AppObserveCustomEvent: TypeMeta = {
   name: "AppObserveCustomEvent",
   get fields() {
@@ -11215,6 +11967,24 @@ export const AppObserveCustomEventNames: TypeMeta = {
   name: "AppObserveCustomEventNames",
   get fields() {
     return AppObserveCustomEventNamesFields;
+  },
+};
+export const AppObserveDebugSymbols: TypeMeta = {
+  name: "AppObserveDebugSymbols",
+  get fields() {
+    return AppObserveDebugSymbolsFields;
+  },
+};
+export const AppObserveDebugSymbolsUploadEdge: TypeMeta = {
+  name: "AppObserveDebugSymbolsUploadEdge",
+  get fields() {
+    return AppObserveDebugSymbolsUploadEdgeFields;
+  },
+};
+export const AppObserveDebugSymbolsUploadsConnection: TypeMeta = {
+  name: "AppObserveDebugSymbolsUploadsConnection",
+  get fields() {
+    return AppObserveDebugSymbolsUploadsConnectionFields;
   },
 };
 export const AppObserveEasUpdates: TypeMeta = {
@@ -11271,6 +12041,18 @@ export const AppObserveErrorGroups: TypeMeta = {
     return AppObserveErrorGroupsFields;
   },
 };
+export const AppObserveErrorNativeSymbolication: TypeMeta = {
+  name: "AppObserveErrorNativeSymbolication",
+  get fields() {
+    return AppObserveErrorNativeSymbolicationFields;
+  },
+};
+export const AppObserveErrorNativeSymbolicationBinary: TypeMeta = {
+  name: "AppObserveErrorNativeSymbolicationBinary",
+  get fields() {
+    return AppObserveErrorNativeSymbolicationBinaryFields;
+  },
+};
 export const AppObserveErrorPlatformStats: TypeMeta = {
   name: "AppObserveErrorPlatformStats",
   get fields() {
@@ -11323,6 +12105,60 @@ export const AppObserveEventsConnection: TypeMeta = {
   name: "AppObserveEventsConnection",
   get fields() {
     return AppObserveEventsConnectionFields;
+  },
+};
+export const AppObserveFeedback: TypeMeta = {
+  name: "AppObserveFeedback",
+  get fields() {
+    return AppObserveFeedbackFields;
+  },
+};
+export const AppObserveFeedbackGroup: TypeMeta = {
+  name: "AppObserveFeedbackGroup",
+  get fields() {
+    return AppObserveFeedbackGroupFields;
+  },
+};
+export const AppObserveFeedbackRatingCount: TypeMeta = {
+  name: "AppObserveFeedbackRatingCount",
+  get fields() {
+    return AppObserveFeedbackRatingCountFields;
+  },
+};
+export const AppObserveFeedbackRatingScale: TypeMeta = {
+  name: "AppObserveFeedbackRatingScale",
+  get fields() {
+    return AppObserveFeedbackRatingScaleFields;
+  },
+};
+export const AppObserveFeedbackReport: TypeMeta = {
+  name: "AppObserveFeedbackReport",
+  get fields() {
+    return AppObserveFeedbackReportFields;
+  },
+};
+export const AppObserveFeedbackReportConnection: TypeMeta = {
+  name: "AppObserveFeedbackReportConnection",
+  get fields() {
+    return AppObserveFeedbackReportConnectionFields;
+  },
+};
+export const AppObserveFeedbackReportEdge: TypeMeta = {
+  name: "AppObserveFeedbackReportEdge",
+  get fields() {
+    return AppObserveFeedbackReportEdgeFields;
+  },
+};
+export const AppObserveFeedbackScaleSummary: TypeMeta = {
+  name: "AppObserveFeedbackScaleSummary",
+  get fields() {
+    return AppObserveFeedbackScaleSummaryFields;
+  },
+};
+export const AppObserveFeedbackSummary: TypeMeta = {
+  name: "AppObserveFeedbackSummary",
+  get fields() {
+    return AppObserveFeedbackSummaryFields;
   },
 };
 export const AppObserveLog: TypeMeta = {
@@ -11401,6 +12237,24 @@ export const AppObserveOverview: TypeMeta = {
   name: "AppObserveOverview",
   get fields() {
     return AppObserveOverviewFields;
+  },
+};
+export const AppObserveOverviewAdoption: TypeMeta = {
+  name: "AppObserveOverviewAdoption",
+  get fields() {
+    return AppObserveOverviewAdoptionFields;
+  },
+};
+export const AppObserveOverviewAdoptionBucket: TypeMeta = {
+  name: "AppObserveOverviewAdoptionBucket",
+  get fields() {
+    return AppObserveOverviewAdoptionBucketFields;
+  },
+};
+export const AppObserveOverviewAdoptionVersion: TypeMeta = {
+  name: "AppObserveOverviewAdoptionVersion",
+  get fields() {
+    return AppObserveOverviewAdoptionVersionFields;
   },
 };
 export const AppObserveOverviewAllReleases: TypeMeta = {
@@ -11487,6 +12341,12 @@ export const AppObserveOverviewVersionSummary: TypeMeta = {
     return AppObserveOverviewVersionSummaryFields;
   },
 };
+export const AppObserveQueryAccess: TypeMeta = {
+  name: "AppObserveQueryAccess",
+  get fields() {
+    return AppObserveQueryAccessFields;
+  },
+};
 export const AppObserveSession: TypeMeta = {
   name: "AppObserveSession",
   get fields() {
@@ -11533,6 +12393,42 @@ export const AppObserveSpanNames: TypeMeta = {
   name: "AppObserveSpanNames",
   get fields() {
     return AppObserveSpanNamesFields;
+  },
+};
+export const AppObserveStoreReview: TypeMeta = {
+  name: "AppObserveStoreReview",
+  get fields() {
+    return AppObserveStoreReviewFields;
+  },
+};
+export const AppObserveStoreReviewConnection: TypeMeta = {
+  name: "AppObserveStoreReviewConnection",
+  get fields() {
+    return AppObserveStoreReviewConnectionFields;
+  },
+};
+export const AppObserveStoreReviewEdge: TypeMeta = {
+  name: "AppObserveStoreReviewEdge",
+  get fields() {
+    return AppObserveStoreReviewEdgeFields;
+  },
+};
+export const AppObserveStoreReviewReply: TypeMeta = {
+  name: "AppObserveStoreReviewReply",
+  get fields() {
+    return AppObserveStoreReviewReplyFields;
+  },
+};
+export const AppObserveStoreReviewSource: TypeMeta = {
+  name: "AppObserveStoreReviewSource",
+  get fields() {
+    return AppObserveStoreReviewSourceFields;
+  },
+};
+export const AppObserveStoreReviews: TypeMeta = {
+  name: "AppObserveStoreReviews",
+  get fields() {
+    return AppObserveStoreReviewsFields;
   },
 };
 export const AppObserveTimeSeries: TypeMeta = {
@@ -12285,12 +13181,6 @@ export const CreateBuildResult: TypeMeta = {
     return CreateBuildResultFields;
   },
 };
-export const CreateSandboxArtifactUploadSessionResult: TypeMeta = {
-  name: "CreateSandboxArtifactUploadSessionResult",
-  get fields() {
-    return CreateSandboxArtifactUploadSessionResultFields;
-  },
-};
 export const CreateSubmissionResult: TypeMeta = {
   name: "CreateSubmissionResult",
   get fields() {
@@ -12483,6 +13373,12 @@ export const DeleteLogRocketProjectResult: TypeMeta = {
     return DeleteLogRocketProjectResultFields;
   },
 };
+export const DeleteObserveDebugSymbolsUploadResult: TypeMeta = {
+  name: "DeleteObserveDebugSymbolsUploadResult",
+  get fields() {
+    return DeleteObserveDebugSymbolsUploadResultFields;
+  },
+};
 export const DeleteRobotResult: TypeMeta = {
   name: "DeleteRobotResult",
   get fields() {
@@ -12505,6 +13401,18 @@ export const DeleteSentryProjectResult: TypeMeta = {
   name: "DeleteSentryProjectResult",
   get fields() {
     return DeleteSentryProjectResultFields;
+  },
+};
+export const DeleteStoreReviewReplyResult: TypeMeta = {
+  name: "DeleteStoreReviewReplyResult",
+  get fields() {
+    return DeleteStoreReviewReplyResultFields;
+  },
+};
+export const DeleteStoreReviewSourceResult: TypeMeta = {
+  name: "DeleteStoreReviewSourceResult",
+  get fields() {
+    return DeleteStoreReviewSourceResultFields;
   },
 };
 export const DeleteUpdateBranchResult: TypeMeta = {
@@ -12805,6 +13713,18 @@ export const ExpoGoSdkVersion: TypeMeta = {
   name: "ExpoGoSdkVersion",
   get fields() {
     return ExpoGoSdkVersionFields;
+  },
+};
+export const ExpoServicesAppNotificationRegistration: TypeMeta = {
+  name: "ExpoServicesAppNotificationRegistration",
+  get fields() {
+    return ExpoServicesAppNotificationRegistrationFields;
+  },
+};
+export const ExpoServicesAppNotificationRegistrationMutation: TypeMeta = {
+  name: "ExpoServicesAppNotificationRegistrationMutation",
+  get fields() {
+    return ExpoServicesAppNotificationRegistrationMutationFields;
   },
 };
 export const FcmSnippetLegacy: TypeMeta = {
@@ -13239,6 +14159,24 @@ export const OAuthIdentity: TypeMeta = {
     return OAuthIdentityFields;
   },
 };
+export const ObserveDebugSymbolsMutation: TypeMeta = {
+  name: "ObserveDebugSymbolsMutation",
+  get fields() {
+    return ObserveDebugSymbolsMutationFields;
+  },
+};
+export const ObserveFeedbackMutation: TypeMeta = {
+  name: "ObserveFeedbackMutation",
+  get fields() {
+    return ObserveFeedbackMutationFields;
+  },
+};
+export const ObserveStoreReviewsMutation: TypeMeta = {
+  name: "ObserveStoreReviewsMutation",
+  get fields() {
+    return ObserveStoreReviewsMutationFields;
+  },
+};
 export const Offer: TypeMeta = {
   name: "Offer",
   get fields() {
@@ -13431,12 +14369,6 @@ export const SandboxArtifactQuery: TypeMeta = {
     return SandboxArtifactQueryFields;
   },
 };
-export const SandboxArtifactUploadSession: TypeMeta = {
-  name: "SandboxArtifactUploadSession",
-  get fields() {
-    return SandboxArtifactUploadSessionFields;
-  },
-};
 export const SandboxConnection: TypeMeta = {
   name: "SandboxConnection",
   get fields() {
@@ -13497,6 +14429,24 @@ export const SentryInstallationMutation: TypeMeta = {
     return SentryInstallationMutationFields;
   },
 };
+export const SentryIssue: TypeMeta = {
+  name: "SentryIssue",
+  get fields() {
+    return SentryIssueFields;
+  },
+};
+export const SentryIssueEvent: TypeMeta = {
+  name: "SentryIssueEvent",
+  get fields() {
+    return SentryIssueEventFields;
+  },
+};
+export const SentryIssueEventTag: TypeMeta = {
+  name: "SentryIssueEventTag",
+  get fields() {
+    return SentryIssueEventTagFields;
+  },
+};
 export const SentryProject: TypeMeta = {
   name: "SentryProject",
   get fields() {
@@ -13537,6 +14487,36 @@ export const SnackQuery: TypeMeta = {
   name: "SnackQuery",
   get fields() {
     return SnackQueryFields;
+  },
+};
+export const SnapbackAccessTokenResult: TypeMeta = {
+  name: "SnapbackAccessTokenResult",
+  get fields() {
+    return SnapbackAccessTokenResultFields;
+  },
+};
+export const SnapbackDeployment: TypeMeta = {
+  name: "SnapbackDeployment",
+  get fields() {
+    return SnapbackDeploymentFields;
+  },
+};
+export const SnapbackDeploymentsMutation: TypeMeta = {
+  name: "SnapbackDeploymentsMutation",
+  get fields() {
+    return SnapbackDeploymentsMutationFields;
+  },
+};
+export const SnapbackHosting: TypeMeta = {
+  name: "SnapbackHosting",
+  get fields() {
+    return SnapbackHostingFields;
+  },
+};
+export const SnapbackHostingEnvironment: TypeMeta = {
+  name: "SnapbackHostingEnvironment",
+  get fields() {
+    return SnapbackHostingEnvironmentFields;
   },
 };
 export const StatuspageIncident: TypeMeta = {
@@ -14589,6 +15569,12 @@ export const WorkflowRunMutation: TypeMeta = {
     return WorkflowRunMutationFields;
   },
 };
+export const WorkflowRunObserveError: TypeMeta = {
+  name: "WorkflowRunObserveError",
+  get fields() {
+    return WorkflowRunObserveErrorFields;
+  },
+};
 export const WorkflowRunQuery: TypeMeta = {
   name: "WorkflowRunQuery",
   get fields() {
@@ -14871,7 +15857,11 @@ const AccountFields: TypeMeta["fields"] = {
     last: "Int",
   }),
   billing: objectField("billing", Billing),
+  billingManagedByExpo: scalarField("billingManagedByExpo"),
   billingPeriod: objectField("billingPeriod", BillingPeriod, { date: "DateTime!" }),
+  billingPeriodUsage: objectField("billingPeriodUsage", AccountBillingPeriodUsage, {
+    date: "DateTime!",
+  }),
   concurrencyConsumers: objectField("concurrencyConsumers", ConcurrencyConsumer, { limit: "Int!" }),
   convexTeamConnections: listField("convexTeamConnections", ConvexTeamConnection),
   createdAt: scalarField("createdAt"),
@@ -14936,6 +15926,9 @@ const AccountFields: TypeMeta["fields"] = {
   onboardingStats: objectField("onboardingStats", AccountOnboardingStats),
   owner: objectField("owner", User),
   ownerUserActor: objectField("ownerUserActor", UserActor),
+  pendingConcurrencyConsumers: objectField("pendingConcurrencyConsumers", ConcurrencyConsumer, {
+    limit: "Int!",
+  }),
   pendingSentryInstallation: objectField("pendingSentryInstallation", PendingSentryInstallation),
   posthogOrganizationConnection: objectField(
     "posthogOrganizationConnection",
@@ -15045,6 +16038,38 @@ const AccountAppsConnectionFields: TypeMeta["fields"] = {
 const AccountAppsEdgeFields: TypeMeta["fields"] = {
   cursor: scalarField("cursor"),
   node: objectField("node", App),
+};
+
+const AccountBillingPeriodLimitsFields: TypeMeta["fields"] = {
+  androidBuilds: scalarField("androidBuilds"),
+  buildCreditCents: scalarField("buildCreditCents"),
+  iosBuilds: scalarField("iosBuilds"),
+  lowerPriorityBuilds: scalarField("lowerPriorityBuilds"),
+  monthlyActiveUsers: scalarField("monthlyActiveUsers"),
+  observeEvents: scalarField("observeEvents"),
+  updateBandwidthBytes: scalarField("updateBandwidthBytes"),
+  uploadedBuilds: scalarField("uploadedBuilds"),
+  workflowMinutes: scalarField("workflowMinutes"),
+};
+
+const AccountBillingPeriodMetricUsageFields: TypeMeta["fields"] = {
+  costCents: scalarField("costCents"),
+  isPriced: scalarField("isPriced"),
+  metricKey: scalarField("metricKey"),
+  quantity: scalarField("quantity"),
+};
+
+const AccountBillingPeriodUsageFields: TypeMeta["fields"] = {
+  billingPeriodEnd: scalarField("billingPeriodEnd"),
+  billingPeriodStart: scalarField("billingPeriodStart"),
+  limits: objectField("limits", AccountBillingPeriodLimits),
+  metrics: listField("metrics", AccountBillingPeriodMetricUsage),
+  planCode: scalarField("planCode"),
+  recurringCostCents: scalarField("recurringCostCents"),
+  totalCostCents: scalarField("totalCostCents"),
+  updatedAt: scalarField("updatedAt"),
+  usageCostAfterCreditCents: scalarField("usageCostAfterCreditCents"),
+  usageCostCents: scalarField("usageCostCents"),
 };
 
 const AccountDeviceRunSessionsConnectionFields: TypeMeta["fields"] = {
@@ -15178,6 +16203,7 @@ const AccountSSOConfigurationFields: TypeMeta["fields"] = {
   createdAt: scalarField("createdAt"),
   id: scalarField("id"),
   issuer: scalarField("issuer"),
+  newMemberRole: scalarField("newMemberRole"),
   updatedAt: scalarField("updatedAt"),
 };
 
@@ -15201,6 +16227,11 @@ const AccountSSOConfigurationMutationFields: TypeMeta["fields"] = {
     "updateAccountSSOConfigurationClientSecret",
     AccountSSOConfiguration,
     { clientSecret: "String!", id: "ID!" },
+  ),
+  updateAccountSSOConfigurationNewMemberRole: objectField(
+    "updateAccountSSOConfigurationNewMemberRole",
+    AccountSSOConfiguration,
+    { id: "ID!", newMemberRole: "Role!" },
   ),
 };
 
@@ -15267,6 +16298,7 @@ const ActorFields: TypeMeta["fields"] = {
   accessTokens: listField("accessTokens", AccessToken),
   accounts: listField("accounts", Account),
   created: scalarField("created"),
+  credentialLifetime: scalarField("credentialLifetime"),
   displayName: scalarField("displayName"),
   experiments: listField("experiments", ActorExperiment),
   featureGates: scalarField("featureGates", { argTypes: { filter: "[String!]" } }),
@@ -15303,6 +16335,7 @@ const AddonDetailsFields: TypeMeta["fields"] = {
 const AgentDeviceRunSessionRemoteConfigFields: TypeMeta["fields"] = {
   agentDeviceRemoteSessionToken: scalarField("agentDeviceRemoteSessionToken"),
   agentDeviceRemoteSessionUrl: scalarField("agentDeviceRemoteSessionUrl"),
+  applicationIdentifier: scalarField("applicationIdentifier"),
   egressFingerprint: scalarField("egressFingerprint"),
   egressPort: scalarField("egressPort"),
   egressToken: scalarField("egressToken"),
@@ -15354,10 +16387,13 @@ const AgentProviderConnectionMutationFields: TypeMeta["fields"] = {
 
 const AgentRunFields: TypeMeta["fields"] = {
   agentKind: scalarField("agentKind"),
+  artifactByName: objectField("artifactByName", SandboxArtifact, { name: "String!" }),
+  artifacts: listField("artifacts", SandboxArtifact),
   createdAt: scalarField("createdAt"),
   id: scalarField("id"),
   maxDurationSeconds: scalarField("maxDurationSeconds"),
   prompt: scalarField("prompt"),
+  sandboxes: listField("sandboxes", Sandbox),
   turtleJobRun: objectField("turtleJobRun", JobRun),
   updatedAt: scalarField("updatedAt"),
 };
@@ -15680,6 +16716,7 @@ const AppFields: TypeMeta["fields"] = {
   sdkVersion: scalarField("sdkVersion"),
   sentryProject: objectField("sentryProject", SentryProject),
   slug: scalarField("slug"),
+  snapbackHosting: objectField("snapbackHosting", SnapbackHosting),
   submissions: listField("submissions", Submission, {
     filter: "SubmissionFilter!",
     limit: "Int!",
@@ -15852,6 +16889,31 @@ const AppChannelsConnectionFields: TypeMeta["fields"] = {
   pageInfo: objectField("pageInfo", PageInfo),
 };
 
+const AppDebugSymbolFields: TypeMeta["fields"] = {
+  arch: scalarField("arch"),
+  binaryName: scalarField("binaryName"),
+  createdAt: scalarField("createdAt"),
+  debugId: scalarField("debugId"),
+  id: scalarField("id"),
+  sizeBytes: scalarField("sizeBytes"),
+};
+
+const AppDebugSymbolsUploadFields: TypeMeta["fields"] = {
+  app: objectField("app", App),
+  build: objectField("build", Build),
+  createdAt: scalarField("createdAt"),
+  debugSymbols: listField("debugSymbols", AppDebugSymbol),
+  errorMessage: scalarField("errorMessage"),
+  filename: scalarField("filename"),
+  id: scalarField("id"),
+  sizeBytes: scalarField("sizeBytes"),
+  source: scalarField("source"),
+  status: scalarField("status"),
+  symbolCount: scalarField("symbolCount"),
+  updatedAt: scalarField("updatedAt"),
+  uploadedBy: objectField("uploadedBy", Actor),
+};
+
 const AppDevDomainNameFields: TypeMeta["fields"] = {
   app: objectField("app", App),
   id: scalarField("id"),
@@ -15956,6 +17018,7 @@ const AppObserveFields: TypeMeta["fields"] = {
   appVersions: listField("appVersions", AppObserveAppVersion, {
     input: "AppObserveReleasesInput!",
   }),
+  clients: listField("clients", AppObserveClient),
   customEventList: connectionField("customEventList", AppObserveCustomEvent, {
     after: "String",
     before: "String",
@@ -15977,6 +17040,7 @@ const AppObserveFields: TypeMeta["fields"] = {
     platforms: "[AppObservePlatform!]",
     startTime: "DateTime!",
   }),
+  debugSymbols: objectField("debugSymbols", AppObserveDebugSymbols),
   easUpdates: objectField("easUpdates", AppObserveEasUpdates),
   environments: scalarField("environments", {
     argTypes: {
@@ -15989,6 +17053,7 @@ const AppObserveFields: TypeMeta["fields"] = {
   errorGroups: objectField("errorGroups", AppObserveErrorGroups, {
     input: "AppObserveErrorGroupsInput!",
   }),
+  errorQueryAccess: objectField("errorQueryAccess", AppObserveQueryAccess),
   errors: objectField("errors", AppObserveErrors),
   errorStats: objectField("errorStats", AppObserveErrorStats, {
     input: "AppObserveErrorStatsInput!",
@@ -16001,6 +17066,8 @@ const AppObserveFields: TypeMeta["fields"] = {
     last: "Int",
     orderBy: "AppObserveEventsOrderBy",
   }),
+  feedback: objectField("feedback", AppObserveFeedback),
+  hasEvents: scalarField("hasEvents"),
   latestExpoSdkVersion: scalarField("latestExpoSdkVersion"),
   log: objectField("log", AppObserveLog, { id: "ID!" }),
   metrics: objectField("metrics", AppObserveMetrics),
@@ -16021,6 +17088,7 @@ const AppObserveFields: TypeMeta["fields"] = {
     input: "AppObserveOverviewStabilityInput!",
   }),
   session: objectField("session", AppObserveSession, { id: "ID!" }),
+  storeReviews: objectField("storeReviews", AppObserveStoreReviews),
   timeSeries: objectField("timeSeries", AppObserveTimeSeries, {
     input: "AppObserveTimeSeriesInput!",
   }),
@@ -16084,6 +17152,11 @@ const AppObserveAppVersionMetricFields: TypeMeta["fields"] = {
   statistics: objectField("statistics", AppObserveVersionMarkerStatistics),
 };
 
+const AppObserveClientFields: TypeMeta["fields"] = {
+  latestVersion: scalarField("latestVersion"),
+  name: scalarField("name"),
+};
+
 const AppObserveCustomEventFields: TypeMeta["fields"] = {
   appBuildNumber: scalarField("appBuildNumber"),
   appEasBuildId: scalarField("appEasBuildId"),
@@ -16141,6 +17214,25 @@ const AppObserveCustomEventNamesFields: TypeMeta["fields"] = {
   names: listField("names", AppObserveCustomEventName),
 };
 
+const AppObserveDebugSymbolsFields: TypeMeta["fields"] = {
+  uploads: connectionField("uploads", AppDebugSymbolsUpload, {
+    after: "String",
+    before: "String",
+    first: "Int",
+    last: "Int",
+  }),
+};
+
+const AppObserveDebugSymbolsUploadEdgeFields: TypeMeta["fields"] = {
+  cursor: scalarField("cursor"),
+  node: objectField("node", AppDebugSymbolsUpload),
+};
+
+const AppObserveDebugSymbolsUploadsConnectionFields: TypeMeta["fields"] = {
+  edges: listField("edges", AppObserveDebugSymbolsUploadEdge),
+  pageInfo: objectField("pageInfo", PageInfo),
+};
+
 const AppObserveEasUpdatesFields: TypeMeta["fields"] = {
   list: connectionField("list", AppObserveUpdate, {
     after: "String",
@@ -16159,6 +17251,7 @@ const AppObserveErrorFields: TypeMeta["fields"] = {
   appVersion: scalarField("appVersion"),
   body: scalarField("body"),
   clientVersion: scalarField("clientVersion"),
+  code: scalarField("code"),
   countryCode: scalarField("countryCode"),
   deviceLanguageTag: scalarField("deviceLanguageTag"),
   deviceModel: scalarField("deviceModel"),
@@ -16174,6 +17267,7 @@ const AppObserveErrorFields: TypeMeta["fields"] = {
   isFatal: scalarField("isFatal"),
   kind: scalarField("kind"),
   message: scalarField("message"),
+  nativeSymbolication: objectField("nativeSymbolication", AppObserveErrorNativeSymbolication),
   properties: listField("properties", AppObserveEventProperty),
   reactNativeVersion: scalarField("reactNativeVersion"),
   sessionId: scalarField("sessionId"),
@@ -16184,6 +17278,7 @@ const AppObserveErrorFields: TypeMeta["fields"] = {
   symbolicationBuild: objectField("symbolicationBuild", Build),
   symbolicationUpdate: objectField("symbolicationUpdate", Update),
   timestamp: scalarField("timestamp"),
+  triggeredWorkflowRuns: listField("triggeredWorkflowRuns", WorkflowRun),
   type: scalarField("type"),
 };
 
@@ -16205,6 +17300,7 @@ const AppObserveErrorEdgeFields: TypeMeta["fields"] = {
 
 const AppObserveErrorGroupFields: TypeMeta["fields"] = {
   affectedSessionCount: scalarField("affectedSessionCount"),
+  code: scalarField("code"),
   errorSource: scalarField("errorSource"),
   eventCount: scalarField("eventCount"),
   exceptionMessage: scalarField("exceptionMessage"),
@@ -16235,6 +17331,19 @@ const AppObserveErrorGroupPlatformCountFields: TypeMeta["fields"] = {
 const AppObserveErrorGroupsFields: TypeMeta["fields"] = {
   groups: listField("groups", AppObserveErrorGroup),
   isTruncated: scalarField("isTruncated"),
+};
+
+const AppObserveErrorNativeSymbolicationFields: TypeMeta["fields"] = {
+  binaries: listField("binaries", AppObserveErrorNativeSymbolicationBinary),
+  status: scalarField("status"),
+};
+
+const AppObserveErrorNativeSymbolicationBinaryFields: TypeMeta["fields"] = {
+  debugId: scalarField("debugId"),
+  debugSymbolsSource: scalarField("debugSymbolsSource"),
+  hasDebugSymbols: scalarField("hasDebugSymbols"),
+  kind: scalarField("kind"),
+  name: scalarField("name"),
 };
 
 const AppObserveErrorPlatformStatsFields: TypeMeta["fields"] = {
@@ -16339,6 +17448,107 @@ const AppObserveEventPropertyFields: TypeMeta["fields"] = {
 const AppObserveEventsConnectionFields: TypeMeta["fields"] = {
   edges: listField("edges", AppObserveEventEdge),
   pageInfo: objectField("pageInfo", PageInfo),
+};
+
+const AppObserveFeedbackFields: TypeMeta["fields"] = {
+  breakdown: objectField("breakdown", AppObserveUserEventBreakdown, {
+    input: "AppObserveFeedbackBreakdownInput!",
+  }),
+  list: connectionField("list", AppObserveFeedbackReport, {
+    after: "String",
+    before: "String",
+    filter: "AppObserveFeedbackListFilter!",
+    first: "Int",
+    last: "Int",
+    orderBy: "AppObserveFeedbackListOrderBy",
+  }),
+  report: objectField("report", AppObserveFeedbackReport, { id: "ID!" }),
+  summary: objectField("summary", AppObserveFeedbackSummary, {
+    input: "AppObserveFeedbackSummaryInput!",
+  }),
+};
+
+const AppObserveFeedbackGroupFields: TypeMeta["fields"] = {
+  averageScore: scalarField("averageScore"),
+  feedbackId: scalarField("feedbackId"),
+  firstSeenAt: scalarField("firstSeenAt"),
+  lastSeenAt: scalarField("lastSeenAt"),
+  messageCount: scalarField("messageCount"),
+  ratingCount: scalarField("ratingCount"),
+  reportCount: scalarField("reportCount"),
+  scales: listField("scales", AppObserveFeedbackScaleSummary),
+};
+
+const AppObserveFeedbackRatingCountFields: TypeMeta["fields"] = {
+  count: scalarField("count"),
+  rating: scalarField("rating"),
+};
+
+const AppObserveFeedbackRatingScaleFields: TypeMeta["fields"] = {
+  max: scalarField("max"),
+  min: scalarField("min"),
+};
+
+const AppObserveFeedbackReportFields: TypeMeta["fields"] = {
+  appBuildNumber: scalarField("appBuildNumber"),
+  appEasBuildId: scalarField("appEasBuildId"),
+  appIdentifier: scalarField("appIdentifier"),
+  appUpdateId: scalarField("appUpdateId"),
+  appUpdateMessage: scalarField("appUpdateMessage"),
+  appVersion: scalarField("appVersion"),
+  clientVersion: scalarField("clientVersion"),
+  countryCode: scalarField("countryCode"),
+  deviceLanguageTag: scalarField("deviceLanguageTag"),
+  deviceModel: scalarField("deviceModel"),
+  deviceOs: scalarField("deviceOs"),
+  deviceOsVersion: scalarField("deviceOsVersion"),
+  doneAt: scalarField("doneAt"),
+  doneBy: objectField("doneBy", Actor),
+  doneNotes: scalarField("doneNotes"),
+  easClientId: scalarField("easClientId"),
+  environment: scalarField("environment"),
+  expoSdkVersion: scalarField("expoSdkVersion"),
+  feedbackId: scalarField("feedbackId"),
+  id: scalarField("id"),
+  ingestedAt: scalarField("ingestedAt"),
+  message: scalarField("message"),
+  properties: listField("properties", AppObserveEventProperty),
+  rating: scalarField("rating"),
+  ratingScale: objectField("ratingScale", AppObserveFeedbackRatingScale),
+  reactNativeVersion: scalarField("reactNativeVersion"),
+  reviewedAt: scalarField("reviewedAt"),
+  reviewedBy: objectField("reviewedBy", Actor),
+  reviewNotes: scalarField("reviewNotes"),
+  sessionId: scalarField("sessionId"),
+  status: scalarField("status"),
+  timestamp: scalarField("timestamp"),
+};
+
+const AppObserveFeedbackReportConnectionFields: TypeMeta["fields"] = {
+  edges: listField("edges", AppObserveFeedbackReportEdge),
+  pageInfo: objectField("pageInfo", PageInfo),
+};
+
+const AppObserveFeedbackReportEdgeFields: TypeMeta["fields"] = {
+  cursor: scalarField("cursor"),
+  node: objectField("node", AppObserveFeedbackReport),
+};
+
+const AppObserveFeedbackScaleSummaryFields: TypeMeta["fields"] = {
+  averageRating: scalarField("averageRating"),
+  firstSeenAt: scalarField("firstSeenAt"),
+  lastSeenAt: scalarField("lastSeenAt"),
+  max: scalarField("max"),
+  min: scalarField("min"),
+  ratingCount: scalarField("ratingCount"),
+  ratingCounts: listField("ratingCounts", AppObserveFeedbackRatingCount),
+};
+
+const AppObserveFeedbackSummaryFields: TypeMeta["fields"] = {
+  groups: listField("groups", AppObserveFeedbackGroup),
+  isTruncated: scalarField("isTruncated"),
+  totalGroupCount: scalarField("totalGroupCount"),
+  totalReportCount: scalarField("totalReportCount"),
 };
 
 const AppObserveLogFields: TypeMeta["fields"] = {
@@ -16472,8 +17682,14 @@ const AppObserveNavigationStatFields: TypeMeta["fields"] = {
 };
 
 const AppObserveOverviewFields: TypeMeta["fields"] = {
+  adoption: objectField("adoption", AppObserveOverviewAdoption, {
+    input: "AppObserveOverviewAdoptionInput!",
+  }),
   engagement: objectField("engagement", AppObserveOverviewEngagement, {
     input: "AppObserveEngagementInput!",
+  }),
+  errorGroups: objectField("errorGroups", AppObserveErrorGroups, {
+    input: "AppObserveErrorsGroupsInput!",
   }),
   stability: objectField("stability", AppObserveOverviewStability, {
     input: "AppObserveStabilityInput!",
@@ -16484,6 +17700,21 @@ const AppObserveOverviewFields: TypeMeta["fields"] = {
   versionComparison: objectField("versionComparison", AppObserveOverviewVersionComparison, {
     input: "AppObserveOverviewVersionComparisonInput!",
   }),
+};
+
+const AppObserveOverviewAdoptionFields: TypeMeta["fields"] = {
+  series: listField("series", AppObserveOverviewAdoptionBucket),
+};
+
+const AppObserveOverviewAdoptionBucketFields: TypeMeta["fields"] = {
+  activeUserCount: scalarField("activeUserCount"),
+  bucketStart: scalarField("bucketStart"),
+  versions: listField("versions", AppObserveOverviewAdoptionVersion),
+};
+
+const AppObserveOverviewAdoptionVersionFields: TypeMeta["fields"] = {
+  appVersion: scalarField("appVersion"),
+  userCount: scalarField("userCount"),
 };
 
 const AppObserveOverviewAllReleasesFields: TypeMeta["fields"] = {
@@ -16584,6 +17815,11 @@ const AppObserveOverviewVersionSummaryFields: TypeMeta["fields"] = {
   uniqueUserCount: scalarField("uniqueUserCount"),
 };
 
+const AppObserveQueryAccessFields: TypeMeta["fields"] = {
+  earliestAccessibleTime: scalarField("earliestAccessibleTime"),
+  maxLookbackDays: scalarField("maxLookbackDays"),
+};
+
 const AppObserveSessionFields: TypeMeta["fields"] = {
   id: scalarField("id"),
   logs: connectionField("logs", AppObserveLog, {
@@ -16677,11 +17913,63 @@ const AppObserveSpanNameFields: TypeMeta["fields"] = {
   count: scalarField("count"),
   kind: scalarField("kind"),
   name: scalarField("name"),
+  scopeName: scalarField("scopeName"),
 };
 
 const AppObserveSpanNamesFields: TypeMeta["fields"] = {
   isTruncated: scalarField("isTruncated"),
   names: listField("names", AppObserveSpanName),
+};
+
+const AppObserveStoreReviewFields: TypeMeta["fields"] = {
+  body: scalarField("body"),
+  createdAt: scalarField("createdAt"),
+  id: scalarField("id"),
+  rating: scalarField("rating"),
+  reply: objectField("reply", AppObserveStoreReviewReply),
+  reviewerName: scalarField("reviewerName"),
+  storefront: scalarField("storefront"),
+  title: scalarField("title"),
+};
+
+const AppObserveStoreReviewConnectionFields: TypeMeta["fields"] = {
+  edges: listField("edges", AppObserveStoreReviewEdge),
+  pageInfo: objectField("pageInfo", PageInfo),
+};
+
+const AppObserveStoreReviewEdgeFields: TypeMeta["fields"] = {
+  node: objectField("node", AppObserveStoreReview),
+};
+
+const AppObserveStoreReviewReplyFields: TypeMeta["fields"] = {
+  body: scalarField("body"),
+  state: scalarField("state"),
+  updatedAt: scalarField("updatedAt"),
+};
+
+const AppObserveStoreReviewSourceFields: TypeMeta["fields"] = {
+  appIdentifier: scalarField("appIdentifier"),
+  appName: scalarField("appName"),
+  createdAt: scalarField("createdAt"),
+  id: scalarField("id"),
+  maxReplyLength: scalarField("maxReplyLength"),
+  store: scalarField("store"),
+  storeAppIdentifier: scalarField("storeAppIdentifier"),
+};
+
+const AppObserveStoreReviewsFields: TypeMeta["fields"] = {
+  list: connectionField("list", AppObserveStoreReview, {
+    after: "String",
+    filter: "AppObserveStoreReviewListFilter",
+    first: "Int",
+    orderBy: "AppObserveStoreReviewListOrderBy",
+    storeReviewSourceId: "ID!",
+  }),
+  review: objectField("review", AppObserveStoreReview, {
+    storeReviewId: "ID!",
+    storeReviewSourceId: "ID!",
+  }),
+  sources: listField("sources", AppObserveStoreReviewSource),
 };
 
 const AppObserveTimeSeriesFields: TypeMeta["fields"] = {
@@ -17478,6 +18766,7 @@ const BuildFields: TypeMeta["fields"] = {
   appIdentifier: scalarField("appIdentifier"),
   appVersion: scalarField("appVersion"),
   artifacts: objectField("artifacts", BuildArtifacts),
+  builder: scalarField("builder"),
   buildMode: scalarField("buildMode"),
   buildProfile: scalarField("buildProfile"),
   cancelingActor: objectField("cancelingActor", Actor),
@@ -17825,11 +19114,6 @@ const CreateBuildResultFields: TypeMeta["fields"] = {
   deprecationInfo: objectField("deprecationInfo", EASBuildDeprecationInfo),
 };
 
-const CreateSandboxArtifactUploadSessionResultFields: TypeMeta["fields"] = {
-  artifact: objectField("artifact", SandboxArtifact),
-  uploadSession: objectField("uploadSession", SandboxArtifactUploadSession),
-};
-
 const CreateSubmissionResultFields: TypeMeta["fields"] = {
   submission: objectField("submission", Submission),
 };
@@ -17985,6 +19269,10 @@ const DeleteLogRocketProjectResultFields: TypeMeta["fields"] = {
   id: scalarField("id"),
 };
 
+const DeleteObserveDebugSymbolsUploadResultFields: TypeMeta["fields"] = {
+  uploadId: scalarField("uploadId"),
+};
+
 const DeleteRobotResultFields: TypeMeta["fields"] = {
   id: scalarField("id"),
 };
@@ -17998,6 +19286,14 @@ const DeleteSentryInstallationResultFields: TypeMeta["fields"] = {
 };
 
 const DeleteSentryProjectResultFields: TypeMeta["fields"] = {
+  id: scalarField("id"),
+};
+
+const DeleteStoreReviewReplyResultFields: TypeMeta["fields"] = {
+  storeReviewId: scalarField("storeReviewId"),
+};
+
+const DeleteStoreReviewSourceResultFields: TypeMeta["fields"] = {
   id: scalarField("id"),
 };
 
@@ -18112,6 +19408,7 @@ const DeviceRunSessionFields: TypeMeta["fields"] = {
   createdAt: scalarField("createdAt"),
   deviceIdentifier: scalarField("deviceIdentifier"),
   finishedAt: scalarField("finishedAt"),
+  hasEmbedOrigins: scalarField("hasEmbedOrigins"),
   id: scalarField("id"),
   initiatingActor: objectField("initiatingActor", Actor),
   maxIdleTimeMinutes: scalarField("maxIdleTimeMinutes"),
@@ -18154,6 +19451,7 @@ const DeviceRunSessionMutationFields: TypeMeta["fields"] = {
   }),
   ensureDeviceRunSessionStopped: objectField("ensureDeviceRunSessionStopped", DeviceRunSession, {
     deviceRunSessionId: "ID!",
+    reason: "DeviceRunSessionClientStopReason",
   }),
   updateDeviceRunSession: objectField("updateDeviceRunSession", DeviceRunSession, {
     deviceRunSessionId: "ID!",
@@ -18439,6 +19737,20 @@ const ExpoGoSdkVersionFields: TypeMeta["fields"] = {
   sourceIpaUrl: scalarField("sourceIpaUrl"),
 };
 
+const ExpoServicesAppNotificationRegistrationFields: TypeMeta["fields"] = {
+  createdAt: scalarField("createdAt"),
+  id: scalarField("id"),
+  maskedExpoPushToken: scalarField("maskedExpoPushToken"),
+  updatedAt: scalarField("updatedAt"),
+};
+
+const ExpoServicesAppNotificationRegistrationMutationFields: TypeMeta["fields"] = {
+  register: objectField("register", ExpoServicesAppNotificationRegistration, {
+    input: "ExpoServicesAppNotificationRegistrationInput!",
+  }),
+  unregister: objectField("unregister", ExpoServicesAppNotificationRegistration, { id: "ID!" }),
+};
+
 const FcmSnippetLegacyFields: TypeMeta["fields"] = {
   firstFourCharacters: scalarField("firstFourCharacters"),
   lastFourCharacters: scalarField("lastFourCharacters"),
@@ -18702,9 +20014,6 @@ const GitHubRepositoryMetadataFields: TypeMeta["fields"] = {
 
 const GitHubRepositoryMutationFields: TypeMeta["fields"] = {
   configureEAS: objectField("configureEAS", BackgroundJobReceipt, { githubRepositoryId: "ID!" }),
-  createAndConfigureRepository: objectField("createAndConfigureRepository", BackgroundJobReceipt, {
-    input: "CreateAndConfigureRepositoryInput!",
-  }),
   createGitHubRepository: objectField("createGitHubRepository", GitHubRepository, {
     githubRepositoryData: "CreateGitHubRepositoryInput!",
   }),
@@ -19087,10 +20396,7 @@ const MeMutationFields: TypeMeta["fields"] = {
   initiateSecondFactorAuthentication: objectField(
     "initiateSecondFactorAuthentication",
     SecondFactorInitiationResult,
-    {
-      deviceConfigurations: "[SecondFactorDeviceConfiguration!]!",
-      recaptchaResponseToken: "String",
-    },
+    { deviceConfigurations: "[SecondFactorDeviceConfiguration!]!" },
   ),
   leaveAccount: objectField("leaveAccount", LeaveAccountResult, { accountId: "ID!" }),
   purgeUnfinishedSecondFactorAuthentication: objectField(
@@ -19176,6 +20482,48 @@ const OAuthIdentityFields: TypeMeta["fields"] = {
   provider: scalarField("provider"),
 };
 
+const ObserveDebugSymbolsMutationFields: TypeMeta["fields"] = {
+  deleteObserveDebugSymbolsUpload: objectField(
+    "deleteObserveDebugSymbolsUpload",
+    DeleteObserveDebugSymbolsUploadResult,
+    { appId: "ID!", uploadId: "ID!" },
+  ),
+  registerObserveDebugSymbolsUpload: objectField(
+    "registerObserveDebugSymbolsUpload",
+    AppDebugSymbolsUpload,
+    { appId: "ID!", input: "RegisterObserveDebugSymbolsUploadInput!" },
+  ),
+};
+
+const ObserveFeedbackMutationFields: TypeMeta["fields"] = {
+  setReportStatus: objectField("setReportStatus", AppObserveFeedbackReport, {
+    appId: "ID!",
+    notes: "String",
+    reportId: "ID!",
+    status: "AppObserveFeedbackReportStatus!",
+  }),
+};
+
+const ObserveStoreReviewsMutationFields: TypeMeta["fields"] = {
+  createAppStoreReviewSource: objectField(
+    "createAppStoreReviewSource",
+    AppObserveStoreReviewSource,
+    { input: "CreateAppStoreReviewSourceInput!" },
+  ),
+  deleteStoreReviewReply: objectField("deleteStoreReviewReply", DeleteStoreReviewReplyResult, {
+    storeReviewId: "ID!",
+    storeReviewSourceId: "ID!",
+  }),
+  deleteStoreReviewSource: objectField("deleteStoreReviewSource", DeleteStoreReviewSourceResult, {
+    storeReviewSourceId: "ID!",
+  }),
+  setStoreReviewReply: objectField("setStoreReviewReply", AppObserveStoreReviewReply, {
+    body: "String!",
+    storeReviewId: "ID!",
+    storeReviewSourceId: "ID!",
+  }),
+};
+
 const OfferFields: TypeMeta["fields"] = {
   features: scalarField("features"),
   id: scalarField("id"),
@@ -19203,6 +20551,7 @@ const PartnerActorFields: TypeMeta["fields"] = {
   accessTokens: listField("accessTokens", AccessToken),
   accounts: listField("accounts", Account),
   created: scalarField("created"),
+  credentialLifetime: scalarField("credentialLifetime"),
   displayName: scalarField("displayName"),
   email: scalarField("email"),
   experiments: listField("experiments", ActorExperiment),
@@ -19300,7 +20649,6 @@ const PostHogProjectMutationFields: TypeMeta["fields"] = {
 const ProjectFields: TypeMeta["fields"] = {
   description: scalarField("description"),
   fullName: scalarField("fullName"),
-  iconUrl: scalarField("iconUrl"),
   id: scalarField("id"),
   name: scalarField("name"),
   published: scalarField("published"),
@@ -19355,6 +20703,7 @@ const RobotFields: TypeMeta["fields"] = {
   accessTokens: listField("accessTokens", AccessToken),
   accounts: listField("accounts", Account),
   created: scalarField("created"),
+  credentialLifetime: scalarField("credentialLifetime"),
   displayName: scalarField("displayName"),
   experiments: listField("experiments", ActorExperiment),
   featureGates: scalarField("featureGates", { argTypes: { filter: "[String!]" } }),
@@ -19446,9 +20795,14 @@ const SSOUserFields: TypeMeta["fields"] = {
   appCount: scalarField("appCount"),
   bestContactEmail: scalarField("bestContactEmail"),
   created: scalarField("created"),
+  credentialLifetime: scalarField("credentialLifetime"),
   discordUser: objectField("discordUser", DiscordUser),
   displayName: scalarField("displayName"),
   experiments: listField("experiments", ActorExperiment),
+  expoServicesAppNotificationRegistrations: listField(
+    "expoServicesAppNotificationRegistrations",
+    ExpoServicesAppNotificationRegistration,
+  ),
   featureGates: scalarField("featureGates", { argTypes: { filter: "[String!]" } }),
   firstName: scalarField("firstName"),
   fullName: scalarField("fullName"),
@@ -19477,6 +20831,7 @@ const SSOUserFields: TypeMeta["fields"] = {
 };
 
 const SandboxFields: TypeMeta["fields"] = {
+  agentRun: objectField("agentRun", AgentRun),
   app: objectField("app", App),
   artifacts: listField("artifacts", SandboxArtifact),
   createdAt: scalarField("createdAt"),
@@ -19505,11 +20860,6 @@ const SandboxArtifactQueryFields: TypeMeta["fields"] = {
   byId: objectField("byId", SandboxArtifact, { sandboxArtifactId: "ID!" }),
 };
 
-const SandboxArtifactUploadSessionFields: TypeMeta["fields"] = {
-  headers: scalarField("headers"),
-  url: scalarField("url"),
-};
-
 const SandboxConnectionFields: TypeMeta["fields"] = {
   edges: listField("edges", SandboxEdge),
   pageInfo: objectField("pageInfo", PageInfo),
@@ -19521,14 +20871,7 @@ const SandboxEdgeFields: TypeMeta["fields"] = {
 };
 
 const SandboxMutationFields: TypeMeta["fields"] = {
-  createArtifactUploadSession: objectField(
-    "createArtifactUploadSession",
-    CreateSandboxArtifactUploadSessionResult,
-    { input: "CreateSandboxArtifactUploadSessionInput!", sandboxId: "ID!" },
-  ),
   createSandbox: objectField("createSandbox", Sandbox, { input: "CreateSandboxInput!" }),
-  finalizeArtifact: objectField("finalizeArtifact", SandboxArtifact, { artifactId: "ID!" }),
-  markSandboxReady: objectField("markSandboxReady", Sandbox, { sandboxId: "ID!" }),
   stopSandbox: objectField("stopSandbox", Sandbox, { sandboxId: "ID!" }),
   touchSandbox: objectField("touchSandbox", Sandbox, { sandboxId: "ID!" }),
 };
@@ -19593,10 +20936,46 @@ const SentryInstallationMutationFields: TypeMeta["fields"] = {
   ),
 };
 
+const SentryIssueFields: TypeMeta["fields"] = {
+  count: scalarField("count"),
+  culprit: scalarField("culprit"),
+  firstSeen: scalarField("firstSeen"),
+  id: scalarField("id"),
+  lastSeen: scalarField("lastSeen"),
+  latestEvent: objectField("latestEvent", SentryIssueEvent),
+  level: scalarField("level"),
+  permalink: scalarField("permalink"),
+  platform: scalarField("platform"),
+  shortId: scalarField("shortId"),
+  status: scalarField("status"),
+  title: scalarField("title"),
+  userCount: scalarField("userCount"),
+};
+
+const SentryIssueEventFields: TypeMeta["fields"] = {
+  dist: scalarField("dist"),
+  environment: scalarField("environment"),
+  exceptionType: scalarField("exceptionType"),
+  exceptionValue: scalarField("exceptionValue"),
+  id: scalarField("id"),
+  message: scalarField("message"),
+  platform: scalarField("platform"),
+  release: scalarField("release"),
+  stacktrace: scalarField("stacktrace"),
+  tags: listField("tags", SentryIssueEventTag),
+  timestamp: scalarField("timestamp"),
+};
+
+const SentryIssueEventTagFields: TypeMeta["fields"] = {
+  key: scalarField("key"),
+  value: scalarField("value"),
+};
+
 const SentryProjectFields: TypeMeta["fields"] = {
   app: objectField("app", App),
   createdAt: scalarField("createdAt"),
   id: scalarField("id"),
+  issue: objectField("issue", SentryIssue, { id: "ID!" }),
   sentryInstallationId: scalarField("sentryInstallationId"),
   sentryProjectId: scalarField("sentryProjectId"),
   sentryProjectSlug: scalarField("sentryProjectSlug"),
@@ -19640,7 +21019,6 @@ const SnackFields: TypeMeta["fields"] = {
   fullName: scalarField("fullName"),
   hasBeenRunSuccessfully: scalarField("hasBeenRunSuccessfully"),
   hashId: scalarField("hashId"),
-  iconUrl: scalarField("iconUrl"),
   id: scalarField("id"),
   isDraft: scalarField("isDraft"),
   name: scalarField("name"),
@@ -19654,6 +21032,52 @@ const SnackFields: TypeMeta["fields"] = {
 
 const SnackQueryFields: TypeMeta["fields"] = {
   byHashId: objectField("byHashId", Snack, { hashId: "ID!" }),
+};
+
+const SnapbackAccessTokenResultFields: TypeMeta["fields"] = {
+  appName: scalarField("appName"),
+  controlPlaneUrl: scalarField("controlPlaneUrl"),
+  environment: scalarField("environment"),
+  expiresAt: scalarField("expiresAt"),
+  token: scalarField("token"),
+};
+
+const SnapbackDeploymentFields: TypeMeta["fields"] = {
+  createdAt: scalarField("createdAt"),
+  deployId: scalarField("deployId"),
+  environment: scalarField("environment"),
+  id: scalarField("id"),
+  message: scalarField("message"),
+  size: scalarField("size"),
+  snapback4Version: scalarField("snapback4Version"),
+  snapbackRelease: scalarField("snapbackRelease"),
+  sourceHash: scalarField("sourceHash"),
+  status: scalarField("status"),
+  updatedAt: scalarField("updatedAt"),
+  url: scalarField("url"),
+};
+
+const SnapbackDeploymentsMutationFields: TypeMeta["fields"] = {
+  createAccessToken: objectField("createAccessToken", SnapbackAccessTokenResult, {
+    appId: "ID!",
+    environment: "String!",
+    scope: "SnapbackAccessTokenScope",
+  }),
+};
+
+const SnapbackHostingFields: TypeMeta["fields"] = {
+  appName: scalarField("appName"),
+  deployments: listField("deployments", SnapbackDeployment, {
+    environment: "String",
+    limit: "Int",
+  }),
+  environments: listField("environments", SnapbackHostingEnvironment),
+};
+
+const SnapbackHostingEnvironmentFields: TypeMeta["fields"] = {
+  latestDeployment: objectField("latestDeployment", SnapbackDeployment),
+  liveDeployment: objectField("liveDeployment", SnapbackDeployment),
+  name: scalarField("name"),
 };
 
 const StatuspageIncidentFields: TypeMeta["fields"] = {
@@ -19678,7 +21102,7 @@ const StatuspageIncidentUpdateFields: TypeMeta["fields"] = {
 const StatuspageServiceFields: TypeMeta["fields"] = {
   description: scalarField("description"),
   id: scalarField("id"),
-  incidents: listField("incidents", StatuspageIncident),
+  incidents: listField("incidents", StatuspageIncident, { activeOnly: "Boolean!" }),
   name: scalarField("name"),
   status: scalarField("status"),
 };
@@ -20280,11 +21704,16 @@ const UserFields: TypeMeta["fields"] = {
   appCount: scalarField("appCount"),
   bestContactEmail: scalarField("bestContactEmail"),
   created: scalarField("created"),
+  credentialLifetime: scalarField("credentialLifetime"),
   discordUser: objectField("discordUser", DiscordUser),
   displayName: scalarField("displayName"),
   email: scalarField("email"),
   emailVerified: scalarField("emailVerified"),
   experiments: listField("experiments", ActorExperiment),
+  expoServicesAppNotificationRegistrations: listField(
+    "expoServicesAppNotificationRegistrations",
+    ExpoServicesAppNotificationRegistration,
+  ),
   featureGates: scalarField("featureGates", { argTypes: { filter: "[String!]" } }),
   firstName: scalarField("firstName"),
   fullName: scalarField("fullName"),
@@ -20336,9 +21765,14 @@ const UserActorFields: TypeMeta["fields"] = {
   appCount: scalarField("appCount"),
   bestContactEmail: scalarField("bestContactEmail"),
   created: scalarField("created"),
+  credentialLifetime: scalarField("credentialLifetime"),
   discordUser: objectField("discordUser", DiscordUser),
   displayName: scalarField("displayName"),
   experiments: listField("experiments", ActorExperiment),
+  expoServicesAppNotificationRegistrations: listField(
+    "expoServicesAppNotificationRegistrations",
+    ExpoServicesAppNotificationRegistration,
+  ),
   featureGates: scalarField("featureGates", { argTypes: { filter: "[String!]" } }),
   firstName: scalarField("firstName"),
   fullName: scalarField("fullName"),
@@ -20504,6 +21938,7 @@ const UserPasskeyCredentialFields: TypeMeta["fields"] = {
   createdAt: scalarField("createdAt"),
   credentialDeviceType: scalarField("credentialDeviceType"),
   id: scalarField("id"),
+  isPostQuantum: scalarField("isPostQuantum"),
   lastUsedAt: scalarField("lastUsedAt"),
   name: scalarField("name"),
 };
@@ -21387,6 +22822,7 @@ const WorkflowRunFields: TypeMeta["fields"] = {
   status: scalarField("status"),
   triggerEventType: scalarField("triggerEventType"),
   triggeringLabelName: scalarField("triggeringLabelName"),
+  triggeringObserveError: objectField("triggeringObserveError", WorkflowRunObserveError),
   triggeringSchedule: scalarField("triggeringSchedule"),
   updatedAt: scalarField("updatedAt"),
   workflow: objectField("workflow", Workflow),
@@ -21442,6 +22878,11 @@ const WorkflowRunMutationFields: TypeMeta["fields"] = {
     ssh: "WorkflowRunSshInput",
     workflowRunId: "ID!",
   }),
+};
+
+const WorkflowRunObserveErrorFields: TypeMeta["fields"] = {
+  environment: scalarField("environment"),
+  id: scalarField("id"),
 };
 
 const WorkflowRunQueryFields: TypeMeta["fields"] = {
@@ -21975,6 +23416,18 @@ export const Eas = {
     ),
   exitInterview: (): Query<ExitInterviewMutation, EasGlobalError> =>
     root("mutation", "exitInterview", ExitInterviewMutation, undefined, undefined, globalErrors),
+  expoServicesAppNotificationRegistration: (): Query<
+    ExpoServicesAppNotificationRegistrationMutation,
+    EasGlobalError
+  > =>
+    root(
+      "mutation",
+      "expoServicesAppNotificationRegistration",
+      ExpoServicesAppNotificationRegistrationMutation,
+      undefined,
+      undefined,
+      globalErrors,
+    ),
   fingerprint: (): Query<FingerprintMutation, EasGlobalError> =>
     root("mutation", "fingerprint", FingerprintMutation, undefined, undefined, globalErrors),
   githubAppMutation: (): Query<GitHubAppMutation, EasGlobalError> =>
@@ -22102,6 +23555,33 @@ export const Eas = {
       undefined,
       globalErrors,
     ),
+  observeDebugSymbols: (): Query<ObserveDebugSymbolsMutation, EasGlobalError> =>
+    root(
+      "mutation",
+      "observeDebugSymbols",
+      ObserveDebugSymbolsMutation,
+      undefined,
+      undefined,
+      globalErrors,
+    ),
+  observeFeedback: (): Query<ObserveFeedbackMutation, EasGlobalError> =>
+    root(
+      "mutation",
+      "observeFeedback",
+      ObserveFeedbackMutation,
+      undefined,
+      undefined,
+      globalErrors,
+    ),
+  observeStoreReviews: (): Query<ObserveStoreReviewsMutation, EasGlobalError> =>
+    root(
+      "mutation",
+      "observeStoreReviews",
+      ObserveStoreReviewsMutation,
+      undefined,
+      undefined,
+      globalErrors,
+    ),
   posthogOrganizationConnection: (): Query<PostHogOrganizationConnectionMutation, EasGlobalError> =>
     root(
       "mutation",
@@ -22130,6 +23610,15 @@ export const Eas = {
     ),
   sentryProject: (): Query<SentryProjectMutation, EasGlobalError> =>
     root("mutation", "sentryProject", SentryProjectMutation, undefined, undefined, globalErrors),
+  snapbackDeployments: (): Query<SnapbackDeploymentsMutation, EasGlobalError> =>
+    root(
+      "mutation",
+      "snapbackDeployments",
+      SnapbackDeploymentsMutation,
+      undefined,
+      undefined,
+      globalErrors,
+    ),
   submission: (): Query<SubmissionMutation, EasGlobalError> =>
     root("mutation", "submission", SubmissionMutation, undefined, undefined, globalErrors),
   supabaseConnection: (): Query<SupabaseConnectionMutation, EasGlobalError> =>

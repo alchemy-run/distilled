@@ -62,7 +62,7 @@ export interface RelayPayloadResponse {
 export interface ListRelayerKeysRequest {}
 export interface RelayerApiKey {
   /** The relayer API key */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** The address that owns the key */
   address?: string | undefined;
   /** Timestamp when the key was created */

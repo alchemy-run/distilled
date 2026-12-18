@@ -1,0 +1,17 @@
+{
+  "description": "Align ssl#CertificatePacksEdit with distilled cloudflare/ssl patchCertificatePack",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#EditCertificatePack/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ssl#CertificatePackNotFound"
+        },
+        {
+          "target": "com.cloudflare.ssl#Forbidden"
+        }
+      ]
+    }
+  ]
+}

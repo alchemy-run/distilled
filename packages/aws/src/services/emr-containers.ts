@@ -193,19 +193,19 @@ export interface ParametricConfigurationOverrides {
   applicationConfiguration?: Configuration[] | undefined;
   monitoringConfiguration?: ParametricMonitoringConfiguration | undefined;
 }
-export type EntryPointPath = string | redacted.Redacted<string>;
-export type EntryPointArgument = string | redacted.Redacted<string>;
-export type EntryPointArguments = (string | redacted.Redacted<string>)[];
-export type SparkSubmitParameters = string | redacted.Redacted<string>;
+export type EntryPointPath = redacted.Redacted<string>;
+export type EntryPointArgument = redacted.Redacted<string>;
+export type EntryPointArguments = redacted.Redacted<string>[];
+export type SparkSubmitParameters = redacted.Redacted<string>;
 export interface SparkSubmitJobDriver {
-  entryPoint: string | redacted.Redacted<string>;
-  entryPointArguments?: (string | redacted.Redacted<string>)[] | undefined;
-  sparkSubmitParameters?: string | redacted.Redacted<string> | undefined;
+  entryPoint: redacted.Redacted<string>;
+  entryPointArguments?: redacted.Redacted<string>[] | undefined;
+  sparkSubmitParameters?: redacted.Redacted<string> | undefined;
 }
-export type SparkSqlParameters = string | redacted.Redacted<string>;
+export type SparkSqlParameters = redacted.Redacted<string>;
 export interface SparkSqlJobDriver {
-  entryPoint?: string | redacted.Redacted<string> | undefined;
-  sparkSqlParameters?: string | redacted.Redacted<string> | undefined;
+  entryPoint?: redacted.Redacted<string> | undefined;
+  sparkSqlParameters?: redacted.Redacted<string> | undefined;
 }
 export interface JobDriver {
   sparkSubmitJobDriver?: SparkSubmitJobDriver | undefined;
@@ -596,8 +596,8 @@ export interface GetManagedEndpointSessionCredentialsRequest {
   logContext?: string | undefined;
   clientToken?: string | undefined;
 }
-export type Token = string | redacted.Redacted<string>;
-export type Credentials = { token: string | redacted.Redacted<string> };
+export type Token = redacted.Redacted<string>;
+export type Credentials = { token: redacted.Redacted<string> };
 export interface GetManagedEndpointSessionCredentialsResponse {
   id?: string | undefined;
   credentials?: Credentials | undefined;

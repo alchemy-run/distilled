@@ -285,8 +285,8 @@ export interface CreateEndpointAccessResponse {
   endpoint?: EndpointAccess | undefined;
 }
 export type NamespaceName = string;
-export type DbUser = string | redacted.Redacted<string>;
-export type DbPassword = string | redacted.Redacted<string>;
+export type DbUser = redacted.Redacted<string>;
+export type DbPassword = redacted.Redacted<string>;
 export type IamRoleArn = string;
 export type IamRoleArnList = string[];
 export type LogExport = string;
@@ -309,8 +309,8 @@ export interface IdentityConfiguration {
 }
 export interface CreateNamespaceRequest {
   namespaceName: string;
-  adminUsername?: string | redacted.Redacted<string> | undefined;
-  adminUserPassword?: string | redacted.Redacted<string> | undefined;
+  adminUsername?: redacted.Redacted<string> | undefined;
+  adminUserPassword?: redacted.Redacted<string> | undefined;
   dbName?: string | undefined;
   kmsKeyId?: string | undefined;
   defaultIamRoleArn?: string | undefined;
@@ -338,7 +338,7 @@ export interface Namespace {
   namespaceArn?: string | undefined;
   namespaceId?: string | undefined;
   namespaceName?: string | undefined;
-  adminUsername?: string | redacted.Redacted<string> | undefined;
+  adminUsername?: redacted.Redacted<string> | undefined;
   dbName?: string | undefined;
   kmsKeyId?: string | undefined;
   defaultIamRoleArn?: string | undefined;
@@ -643,8 +643,8 @@ export interface GetCredentialsRequest {
   customDomainName?: string | undefined;
 }
 export interface GetCredentialsResponse {
-  dbUser?: string | redacted.Redacted<string> | undefined;
-  dbPassword?: string | redacted.Redacted<string> | undefined;
+  dbUser?: redacted.Redacted<string> | undefined;
+  dbPassword?: redacted.Redacted<string> | undefined;
   expiration?: Date | undefined;
   nextRefreshTime?: Date | undefined;
 }
@@ -695,7 +695,7 @@ export interface GetIdentityCenterAuthTokenRequest {
   workgroupNames: string[];
 }
 export interface GetIdentityCenterAuthTokenResponse {
-  token?: string | redacted.Redacted<string> | undefined;
+  token?: redacted.Redacted<string> | undefined;
   expirationTime?: Date | undefined;
 }
 export interface GetNamespaceRequest {
@@ -1129,8 +1129,8 @@ export interface UpdateLakehouseConfigurationResponse {
 }
 export interface UpdateNamespaceRequest {
   namespaceName: string;
-  adminUserPassword?: string | redacted.Redacted<string> | undefined;
-  adminUsername?: string | redacted.Redacted<string> | undefined;
+  adminUserPassword?: redacted.Redacted<string> | undefined;
+  adminUsername?: redacted.Redacted<string> | undefined;
   kmsKeyId?: string | undefined;
   defaultIamRoleArn?: string | undefined;
   iamRoles?: string[] | undefined;

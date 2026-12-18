@@ -631,7 +631,7 @@ export interface ContainerRegistry {
   /** The user name to log into the registry server. */
   username?: string | undefined;
   /** The password to log into the registry server. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** If omitted, the default is "docker.io". */
   registryServer?: string | undefined;
   /** The reference to a user assigned identity associated with the Batch pool which a compute node will use. */
@@ -975,7 +975,7 @@ export interface LinuxUserConfiguration {
   /** The uid and gid properties must be specified together or not at all. If not specified the underlying operating system picks the gid. */
   gid?: number | undefined;
   /** The private key must not be password protected. The private key is used to automatically configure asymmetric-key based authentication for SSH between nodes in a Linux pool when the pool's enableInterNodeCommunication property is true (it is ignored if enableInterNodeCommunication is false). It does this by placing the key pair into the user's .ssh directory. If not specified, password-less SSH is not configured between nodes (no modification of the user's .ssh directory is done). */
-  sshPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  sshPrivateKey?: Redacted.Redacted<string> | undefined;
 }
 /** Specifies login mode for the user. The default value is Interactive. */
 export type LoginMode = "Batch" | "Interactive";
@@ -989,7 +989,7 @@ export interface UserAccount {
   /** The name of the user account. Names can contain any Unicode characters up to a maximum length of 20. */
   name: string;
   /** The password for the user account. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** nonAdmin - The auto user is a standard user without elevated access. admin - The auto user is a user with elevated access and operates with full Administrator permissions. The default value is nonAdmin. */
   elevationLevel?: ElevationLevel | (string & {}) | undefined;
   /** This property is ignored if specified on a Windows pool. If not specified, the user is created with the default options. */
@@ -1118,9 +1118,9 @@ export interface AzureBlobFileSystemConfiguration {
   /** The Azure Blob Storage Container name. */
   containerName: string;
   /** This property is mutually exclusive with both sasKey and identity; exactly one must be specified. */
-  accountKey?: string | Redacted.Redacted<string> | undefined;
+  accountKey?: Redacted.Redacted<string> | undefined;
   /** This property is mutually exclusive with both accountKey and identity; exactly one must be specified. */
-  sasKey?: string | Redacted.Redacted<string> | undefined;
+  sasKey?: Redacted.Redacted<string> | undefined;
   /** These are 'net use' options in Windows and 'mount' options in Linux. */
   blobfuseOptions?: string | undefined;
   /** All file systems are mounted relative to the Batch mounts directory, accessible via the AZ_BATCH_NODE_MOUNTS_DIR environment variable. */
@@ -1148,7 +1148,7 @@ export interface CIFSMountConfiguration {
   /** These are 'net use' options in Windows and 'mount' options in Linux. */
   mountOptions?: string | undefined;
   /** The password to use for authentication against the CIFS file system. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 /** Information used to connect to an Azure Fileshare. */
 export interface AzureFileShareConfiguration {
@@ -1157,7 +1157,7 @@ export interface AzureFileShareConfiguration {
   /** This is of the form 'https://{account}.file.core.windows.net/'. */
   azureFileUrl: string;
   /** The Azure Storage account key. */
-  accountKey: string | Redacted.Redacted<string>;
+  accountKey: Redacted.Redacted<string>;
   /** All file systems are mounted relative to the Batch mounts directory, accessible via the AZ_BATCH_NODE_MOUNTS_DIR environment variable. */
   relativeMountPath: string;
   /** These are 'net use' options in Windows and 'mount' options in Linux. */

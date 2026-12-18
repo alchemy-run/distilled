@@ -1,0 +1,23 @@
+{
+  "description": "Align d1#DatabaseTimeTravelRestore with distilled cloudflare/d1 restoreDatabaseTimeTravel",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.d1#RestoreTimeTravel/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.d1#InvalidObjectIdentifier"
+        },
+        {
+          "target": "com.cloudflare.d1#NoHistoryAvailable"
+        },
+        {
+          "target": "com.cloudflare.d1#DatabaseNotFound"
+        },
+        {
+          "target": "com.cloudflare.d1#InvalidProperty"
+        }
+      ]
+    }
+  ]
+}

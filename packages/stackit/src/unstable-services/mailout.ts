@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -71,35 +77,12 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type AddRecipientToSuppressionListRequestRegionId = "eu01" | "eu02";
-export interface AddRecipientToSuppressionListRequest {
-  /** The STACKIT portal project UUID the resource is located in. */
-  projectId: string;
-  /** The STACKIT region name the resource is located in. */
-  regionId: AddRecipientToSuppressionListRequestRegionId | (string & {});
-  /** UUID of the sending domain resource */
-  sendingDomainId: string;
-  /** The email address of the recipient to suppress */
-  recipientAddress: string;
-}
-/** Reason why the recipient was added to the suppression list */
-export type SuppressionReason = "Bounce" | "Added Manually";
-export interface Suppression {
-  /** Timestamp when the recipient was added to the suppression list */
-  addedAt: string;
-  /** Timestamp until which the recipient is blocked (null if permanent) */
-  blockedUntil?: string | null | undefined;
-  reason: SuppressionReason;
-  /** The email address of the suppressed recipient */
-  recipientAddress: string;
-  /** SMTP status code that triggered the suppression */
-  smtpCode: string;
-  /** SMTP error description */
-  smtpDescription: string;
-}
 export type CreateAuthorizedSenderRequestRegionId = "eu01" | "eu02";
 export interface CreateAuthorizedSenderRequest {
   /** The STACKIT portal project UUID the resource is located in. */
@@ -122,7 +105,7 @@ export interface CreateAuthorizedSenderResponse {
   state: AuthorizedSenderState;
   /** Auto-generated username for SMTP authentication */
   username: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type CreateSendingDomainRequestRegionId = "eu01" | "eu02";
 export interface CreateSendingDomainRequest {
@@ -219,7 +202,7 @@ export interface GetMessageRequest {
   messageSpoolId: string;
 }
 /** Customer-facing delivery status. */
-export type MessageDetailsStatus =
+export type MessageStatus =
   | "Delivered"
   | "Queued"
   | "Soft Bounce"
@@ -242,8 +225,7 @@ export interface MessageDetails {
   recipient: string;
   smtp_code: number;
   smtp_description: string;
-  /** Customer-facing delivery status. */
-  status: MessageDetailsStatus;
+  status: MessageStatus;
   subject: string;
   timestamp: number;
   to: string;
@@ -316,7 +298,7 @@ export interface DNSRecords {
   spf?: DNSRecord | undefined;
 }
 /** The current validation status of the sending domain */
-export type DomainValidationStatusStatus =
+export type DomainValidationState =
   | "ValidationSucceeded"
   | "ValidationFailed"
   | "ValidationPending"
@@ -347,8 +329,7 @@ export interface DomainValidationReport {
 export interface DomainValidationStatus {
   /** The timestamp of the last validation */
   lastValidationTime?: string | undefined;
-  /** The current validation status of the sending domain */
-  status?: DomainValidationStatusStatus | undefined;
+  status?: DomainValidationState | undefined;
   validationReport?: DomainValidationReport | undefined;
 }
 /** Configuration returned for a single sending domain */
@@ -414,18 +395,6 @@ export type ListSendingDomainsResponseItemsList = Array<SendingDomain>;
 export interface ListSendingDomainsResponse {
   items: ListSendingDomainsResponseItemsList;
 }
-export type RemoveRecipientFromSuppressionListRequestRegionId = "eu01" | "eu02";
-export interface RemoveRecipientFromSuppressionListRequest {
-  /** The STACKIT portal project UUID the resource is located in. */
-  projectId: string;
-  /** The STACKIT region name the resource is located in. */
-  regionId: RemoveRecipientFromSuppressionListRequestRegionId | (string & {});
-  /** UUID of the sending domain resource */
-  sendingDomainId: string;
-  /** The email address of the suppressed recipient. */
-  recipientAddress: string;
-}
-export interface RemoveRecipientFromSuppressionListResponse {}
 export type ValidateSendingDomainRequestRegionId = "eu01" | "eu02";
 export interface ValidateSendingDomainRequest {
   /** The STACKIT portal project UUID the resource is located in. */
@@ -442,24 +411,6 @@ export interface ErrorResponse {
   /** A human-readable explanation of the error. */
   message: string;
 }
-export type AddRecipientToSuppressionListError = BadRequest | NotFound | Conflict | StackitOpError;
-/** Add a recipient to the suppression list */
-export const addRecipientToSuppressionList: API.OperationMethod<
-  AddRecipientToSuppressionListRequest,
-  Suppression,
-  AddRecipientToSuppressionListError,
-  StackitOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<AddRecipientToSuppressionListRequest>,
-  output: __S(129, __c8, 1) as any as S.Schema<Suppression>,
-  errors: [BadRequest, NotFound, Conflict],
-  serviceErrors: StackitServiceErrors,
-  protocol: StackitProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "AddRecipientToSuppressionList",
-}));
-
 export type CreateAuthorizedSenderError = BadRequest | NotFound | Conflict | StackitOpError;
 /** Authorize a sender for this sending domain */
 export const createAuthorizedSender: API.OperationMethod<
@@ -468,8 +419,8 @@ export const createAuthorizedSender: API.OperationMethod<
   CreateAuthorizedSenderError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<CreateAuthorizedSenderRequest>,
-  output: __S(145, __c9, 1) as any as S.Schema<CreateAuthorizedSenderResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<CreateAuthorizedSenderRequest>,
+  output: __S(97, __c6, 1) as any as S.Schema<CreateAuthorizedSenderResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -486,8 +437,8 @@ export const createSendingDomain: API.OperationMethod<
   CreateSendingDomainError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<CreateSendingDomainRequest>,
-  output: __S(192, __c12, 0) as any as S.Schema<CreateSendingDomainResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<CreateSendingDomainRequest>,
+  output: __S(144, __c9, 0) as any as S.Schema<CreateSendingDomainResponse>,
   errors: [BadRequest, Conflict],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -504,8 +455,8 @@ export const deleteAuthorizedSender: API.OperationMethod<
   DeleteAuthorizedSenderError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<DeleteAuthorizedSenderRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<DeleteAuthorizedSenderResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<DeleteAuthorizedSenderRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<DeleteAuthorizedSenderResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -522,8 +473,8 @@ export const deleteSendingDomain: API.OperationMethod<
   DeleteSendingDomainError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<DeleteSendingDomainRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<DeleteSendingDomainResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<DeleteSendingDomainRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<DeleteSendingDomainResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -540,8 +491,8 @@ export const exportSendingDomainDNSRecords: API.OperationMethod<
   ExportSendingDomainDNSRecordsError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<ExportSendingDomainDNSRecordsRequest>,
-  output: __S(257, __c16, 1) as any as S.Schema<ExportSendingDomainDNSRecordsResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<ExportSendingDomainDNSRecordsRequest>,
+  output: __S(209, __c13, 1) as any as S.Schema<ExportSendingDomainDNSRecordsResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -558,8 +509,8 @@ export const getAuthorizedSender: API.OperationMethod<
   GetAuthorizedSenderError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<GetAuthorizedSenderRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<GetAuthorizedSenderResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<GetAuthorizedSenderRequest>,
+  output: __S(240, __c15, 0) as any as S.Schema<GetAuthorizedSenderResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -569,15 +520,15 @@ export const getAuthorizedSender: API.OperationMethod<
 }));
 
 export type GetMessageError = BadRequest | NotFound | StackitOpError;
-/** Get the newest event of a message */
+/** Get the newest event of a message Returns the details and latest known delivery status for a specific message. **Note on `status` lifecycle** A message's status falls in one of two categories: 1. **Transient states:** `Queued` and `Soft Bounce` are temporary states that may update on subsequent requests as delivery progresses. 2. **Settled states:** `Delivered`, `Hard Bounce`, `Expired`, and `Hard Bounce (OOB)` are final states that will not change on subsequent requests. */
 export const getMessage: API.OperationMethod<
   GetMessageRequest,
   Message,
   GetMessageError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<GetMessageRequest>,
-  output: __S(19, __c1, 3) as any as S.Schema<Message>,
+  input: __S(256, __c16, 0) as any as S.Schema<GetMessageRequest>,
+  output: __S(259, __c16, 3) as any as S.Schema<Message>,
   errors: [BadRequest, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -594,8 +545,8 @@ export const getMetrics: API.OperationMethod<
   GetMetricsError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<GetMetricsRequest>,
-  output: __S(33, __c2, 1) as any as S.Schema<MetricsResponse>,
+  input: __S(16, __c1, 0) as any as S.Schema<GetMetricsRequest>,
+  output: __S(17, __c1, 1) as any as S.Schema<MetricsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -612,8 +563,8 @@ export const getSendingDomain: API.OperationMethod<
   GetSendingDomainError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<GetSendingDomainRequest>,
-  output: __S(58, __c3, 10) as any as S.Schema<GetSendingDomainResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<GetSendingDomainRequest>,
+  output: __S(42, __c2, 10) as any as S.Schema<GetSendingDomainResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -630,8 +581,8 @@ export const listAuthorizedSenders: API.OperationMethod<
   ListAuthorizedSendersError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<ListAuthorizedSendersRequest>,
-  output: __S(66, __c4, 2) as any as S.Schema<ListAuthorizedSendersResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<ListAuthorizedSendersRequest>,
+  output: __S(50, __c3, 2) as any as S.Schema<ListAuthorizedSendersResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -648,32 +599,14 @@ export const listSendingDomains: API.OperationMethod<
   ListSendingDomainsError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<ListSendingDomainsRequest>,
-  output: __S(82, __c5, 2) as any as S.Schema<ListSendingDomainsResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<ListSendingDomainsRequest>,
+  output: __S(66, __c4, 2) as any as S.Schema<ListSendingDomainsResponse>,
   errors: [BadRequest],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSendingDomains",
-}));
-
-export type RemoveRecipientFromSuppressionListError = BadRequest | NotFound | StackitOpError;
-/** Delete a recipient from the suppression list */
-export const removeRecipientFromSuppressionList: API.OperationMethod<
-  RemoveRecipientFromSuppressionListRequest,
-  RemoveRecipientFromSuppressionListResponse,
-  RemoveRecipientFromSuppressionListError,
-  StackitOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<RemoveRecipientFromSuppressionListRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<RemoveRecipientFromSuppressionListResponse>,
-  errors: [BadRequest, NotFound],
-  serviceErrors: StackitServiceErrors,
-  protocol: StackitProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "RemoveRecipientFromSuppressionList",
 }));
 
 export type ValidateSendingDomainError = BadRequest | NotFound | StackitOpError;
@@ -684,8 +617,8 @@ export const validateSendingDomain: API.OperationMethod<
   ValidateSendingDomainError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<ValidateSendingDomainRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<ValidateSendingDomainResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<ValidateSendingDomainRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<ValidateSendingDomainResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -714,13 +647,384 @@ function __c1(j: number): any {
           projectId: S.String.pipe(T.Label()),
           regionId: S.String.pipe(T.Label()),
           sendingDomainId: S.String.pipe(T.Label()),
+          timespan: S.optional(S.String.pipe(T.Query())),
+          startTime: S.optional(S.String.pipe(T.Query())),
+          endTime: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}/metrics",
+            code: 200,
+            baseUrl: "https://mailout.api.stackit.cloud",
+          }),
+        ),
+      ).annotate({ identifier: "GetMetricsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          acceptedEmails: S.Number,
+          bounceRatePercent: S.String,
+          deliveredEmails: S.Number,
+          deliveryRatePercent: S.String,
+          hardBounces: S.Number,
+          softBounces: S.Number,
+        }),
+      ).annotate({ identifier: "MetricsResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          regionId: S.String.pipe(T.Label()),
+          sendingDomainId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}",
+            code: 200,
+            baseUrl: "https://mailout.api.stackit.cloud",
+          }),
+        ),
+      ).annotate({ identifier: "GetSendingDomainRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.String,
+          type: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "DNSRecord" });
+    case 2:
+      return S.Array(__S(33, __c2, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          dkim: S.optional(__S(34, __c2, 2)),
+          dmarc: S.optional(__S(33, __c2, 1)),
+          returnPath: S.optional(__S(33, __c2, 1)),
+          spf: S.optional(__S(33, __c2, 1)),
+        }),
+      ).annotate({ identifier: "DNSRecords" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.optional(S.String),
+          selector: S.optional(S.String),
+          status: S.String,
+        }),
+      ).annotate({ identifier: "DKIMValidationReport" });
+    case 5:
+      return S.Array(__S(36, __c2, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.optional(S.String),
+          status: S.String,
+        }),
+      ).annotate({ identifier: "ValidationReport" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          dkim: S.optional(__S(37, __c2, 5)),
+          dmarc: S.optional(__S(38, __c2, 6)),
+          returnPath: S.optional(__S(38, __c2, 6)),
+          spf: S.optional(__S(38, __c2, 6)),
+        }),
+      ).annotate({ identifier: "DomainValidationReport" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          lastValidationTime: S.optional(S.String),
+          status: S.optional(S.String),
+          validationReport: S.optional(__S(39, __c2, 7)),
+        }),
+      ).annotate({ identifier: "DomainValidationStatus" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          dnsRecords: S.optional(__S(35, __c2, 3)),
+          domainValidationStatus: S.optional(__S(40, __c2, 8)),
+          region: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SendingDomainConfig" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          blockedUntil: S.optional(S.String),
+          domain: S.String,
+          id: S.String,
+          messages: S.optional(__S(128, __c8, 0)),
+          state: S.String,
+          config: __S(41, __c2, 9),
+        }),
+      ).annotate({ identifier: "GetSendingDomainResponse" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          regionId: S.String.pipe(T.Label()),
+          sendingDomainId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}/authorized-senders",
+            code: 200,
+            baseUrl: "https://mailout.api.stackit.cloud",
+          }),
+        ),
+      ).annotate({ identifier: "ListAuthorizedSendersRequest" });
+    case 1:
+      return S.Array(__S(240, __c15, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(49, __c3, 1),
+        }),
+      ).annotate({ identifier: "ListAuthorizedSendersResponse" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          regionId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains",
+            code: 200,
+            baseUrl: "https://mailout.api.stackit.cloud",
+          }),
+        ),
+      ).annotate({ identifier: "ListSendingDomainsRequest" });
+    case 1:
+      return S.Array(__S(144, __c9, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(65, __c4, 1),
+        }),
+      ).annotate({ identifier: "ListSendingDomainsResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          regionId: S.String.pipe(T.Label()),
+          sendingDomainId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}/validate",
+            code: 200,
+            baseUrl: "https://mailout.api.stackit.cloud",
+          }),
+        ),
+      ).annotate({ identifier: "ValidateSendingDomainRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          regionId: S.String.pipe(T.Label()),
+          sendingDomainId: S.String.pipe(T.Label()),
+          description: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}/authorized-senders",
+            code: 200,
+            baseUrl: "https://mailout.api.stackit.cloud",
+          }),
+        ),
+      ).annotate({ identifier: "CreateAuthorizedSenderRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.String,
+          id: S.String,
+          smtpEndpoint: S.String,
+          state: S.String,
+          username: S.String,
+          password: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "CreateAuthorizedSenderResponse" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          regionId: S.String.pipe(T.Label()),
+          domain: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains",
+            code: 200,
+            baseUrl: "https://mailout.api.stackit.cloud",
+          }),
+        ),
+      ).annotate({ identifier: "CreateSendingDomainRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          blockedUntil: S.optional(S.String),
+          domain: S.String,
+          id: S.String,
+          messages: S.optional(__S(128, __c8, 0)),
+          state: S.String,
+        }),
+      ).annotate({ identifier: "CreateSendingDomainResponse" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          regionId: S.String.pipe(T.Label()),
+          sendingDomainId: S.String.pipe(T.Label()),
+          authorizedSenderId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}/authorized-senders/{authorizedSenderId}",
+            code: 200,
+            baseUrl: "https://mailout.api.stackit.cloud",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteAuthorizedSenderRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "DeleteAuthorizedSenderResponse",
+      });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          regionId: S.String.pipe(T.Label()),
+          sendingDomainId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}",
+            code: 200,
+            baseUrl: "https://mailout.api.stackit.cloud",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteSendingDomainRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          regionId: S.String.pipe(T.Label()),
+          sendingDomainId: S.String.pipe(T.Label()),
+          format: S.String.pipe(T.Query()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}/dns-records",
+            code: 200,
+            baseUrl: "https://mailout.api.stackit.cloud",
+          }),
+        ),
+      ).annotate({ identifier: "ExportSendingDomainDNSRecordsRequest" });
+    case 1:
+      return S.suspend(() => S.String.pipe(T.RawResponseRoot())).annotate({
+        identifier: "ExportSendingDomainDNSRecordsResponse",
+      });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          regionId: S.String.pipe(T.Label()),
+          sendingDomainId: S.String.pipe(T.Label()),
+          authorizedSenderId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}/authorized-senders/{authorizedSenderId}",
+            code: 200,
+            baseUrl: "https://mailout.api.stackit.cloud",
+          }),
+        ),
+      ).annotate({ identifier: "GetAuthorizedSenderRequest" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.String,
+          id: S.String,
+          smtpEndpoint: S.String,
+          state: S.String,
+          username: S.String,
+        }),
+      ).annotate({ identifier: "GetAuthorizedSenderResponse" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          regionId: S.String.pipe(T.Label()),
+          sendingDomainId: S.String.pipe(T.Label()),
           messageSpoolId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
             uri: "/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}/messages/{messageSpoolId}",
             code: 200,
-            baseUrl: "https://mailout.api.{region}stackit.cloud",
+            baseUrl: "https://mailout.api.stackit.cloud",
           }),
         ),
       ).annotate({ identifier: "GetMessageRequest" });
@@ -752,432 +1056,10 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          details: __S(17, __c1, 1),
-          headers: __S(18, __c1, 2),
+          details: __S(257, __c16, 1),
+          headers: __S(258, __c16, 2),
         }),
       ).annotate({ identifier: "Message" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          regionId: S.String.pipe(T.Label()),
-          sendingDomainId: S.String.pipe(T.Label()),
-          timespan: S.optional(S.String.pipe(T.Query())),
-          startTime: S.optional(S.String.pipe(T.Query())),
-          endTime: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}/metrics",
-            code: 200,
-            baseUrl: "https://mailout.api.{region}stackit.cloud",
-          }),
-        ),
-      ).annotate({ identifier: "GetMetricsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          acceptedEmails: S.Number,
-          bounceRatePercent: S.String,
-          deliveredEmails: S.Number,
-          deliveryRatePercent: S.String,
-          hardBounces: S.Number,
-          softBounces: S.Number,
-        }),
-      ).annotate({ identifier: "MetricsResponse" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          regionId: S.String.pipe(T.Label()),
-          sendingDomainId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}",
-            code: 200,
-            baseUrl: "https://mailout.api.{region}stackit.cloud",
-          }),
-        ),
-      ).annotate({ identifier: "GetSendingDomainRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          host: S.String,
-          type: S.String,
-          value: S.String,
-        }),
-      ).annotate({ identifier: "DNSRecord" });
-    case 2:
-      return S.Array(__S(49, __c3, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          dkim: S.optional(__S(50, __c3, 2)),
-          dmarc: S.optional(__S(49, __c3, 1)),
-          returnPath: S.optional(__S(49, __c3, 1)),
-          spf: S.optional(__S(49, __c3, 1)),
-        }),
-      ).annotate({ identifier: "DNSRecords" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.optional(S.String),
-          selector: S.optional(S.String),
-          status: S.String,
-        }),
-      ).annotate({ identifier: "DKIMValidationReport" });
-    case 5:
-      return S.Array(__S(52, __c3, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.optional(S.String),
-          status: S.String,
-        }),
-      ).annotate({ identifier: "ValidationReport" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          dkim: S.optional(__S(53, __c3, 5)),
-          dmarc: S.optional(__S(54, __c3, 6)),
-          returnPath: S.optional(__S(54, __c3, 6)),
-          spf: S.optional(__S(54, __c3, 6)),
-        }),
-      ).annotate({ identifier: "DomainValidationReport" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          lastValidationTime: S.optional(S.String),
-          status: S.optional(S.String),
-          validationReport: S.optional(__S(55, __c3, 7)),
-        }),
-      ).annotate({ identifier: "DomainValidationStatus" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          dnsRecords: S.optional(__S(51, __c3, 3)),
-          domainValidationStatus: S.optional(__S(56, __c3, 8)),
-          region: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SendingDomainConfig" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          blockedUntil: S.optional(S.String),
-          domain: S.String,
-          id: S.String,
-          messages: S.optional(__S(176, __c11, 0)),
-          state: S.String,
-          config: __S(57, __c3, 9),
-        }),
-      ).annotate({ identifier: "GetSendingDomainResponse" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          regionId: S.String.pipe(T.Label()),
-          sendingDomainId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}/authorized-senders",
-            code: 200,
-            baseUrl: "https://mailout.api.{region}stackit.cloud",
-          }),
-        ),
-      ).annotate({ identifier: "ListAuthorizedSendersRequest" });
-    case 1:
-      return S.Array(__S(288, __c18, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          items: __S(65, __c4, 1),
-        }),
-      ).annotate({ identifier: "ListAuthorizedSendersResponse" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          regionId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains",
-            code: 200,
-            baseUrl: "https://mailout.api.{region}stackit.cloud",
-          }),
-        ),
-      ).annotate({ identifier: "ListSendingDomainsRequest" });
-    case 1:
-      return S.Array(__S(192, __c12, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          items: __S(81, __c5, 1),
-        }),
-      ).annotate({ identifier: "ListSendingDomainsResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          regionId: S.String.pipe(T.Label()),
-          sendingDomainId: S.String.pipe(T.Label()),
-          recipientAddress: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}/suppressions/{recipientAddress}",
-            code: 200,
-            baseUrl: "https://mailout.api.{region}stackit.cloud",
-          }),
-        ),
-      ).annotate({ identifier: "RemoveRecipientFromSuppressionListRequest" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          regionId: S.String.pipe(T.Label()),
-          sendingDomainId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}/validate",
-            code: 200,
-            baseUrl: "https://mailout.api.{region}stackit.cloud",
-          }),
-        ),
-      ).annotate({ identifier: "ValidateSendingDomainRequest" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          regionId: S.String.pipe(T.Label()),
-          sendingDomainId: S.String.pipe(T.Label()),
-          recipientAddress: S.String,
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}/suppressions",
-            code: 200,
-            baseUrl: "https://mailout.api.{region}stackit.cloud",
-          }),
-        ),
-      ).annotate({ identifier: "AddRecipientToSuppressionListRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          addedAt: S.String,
-          blockedUntil: S.optional(S.NullOr(S.String)),
-          reason: S.String,
-          recipientAddress: S.String,
-          smtpCode: S.String,
-          smtpDescription: S.String,
-        }),
-      ).annotate({ identifier: "Suppression" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          regionId: S.String.pipe(T.Label()),
-          sendingDomainId: S.String.pipe(T.Label()),
-          description: S.String,
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}/authorized-senders",
-            code: 200,
-            baseUrl: "https://mailout.api.{region}stackit.cloud",
-          }),
-        ),
-      ).annotate({ identifier: "CreateAuthorizedSenderRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.String,
-          id: S.String,
-          smtpEndpoint: S.String,
-          state: S.String,
-          username: S.String,
-          password: S.String.pipe(T.SensitiveValue({})),
-        }),
-      ).annotate({ identifier: "CreateAuthorizedSenderResponse" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          regionId: S.String.pipe(T.Label()),
-          domain: S.String,
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains",
-            code: 200,
-            baseUrl: "https://mailout.api.{region}stackit.cloud",
-          }),
-        ),
-      ).annotate({ identifier: "CreateSendingDomainRequest" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          blockedUntil: S.optional(S.String),
-          domain: S.String,
-          id: S.String,
-          messages: S.optional(__S(176, __c11, 0)),
-          state: S.String,
-        }),
-      ).annotate({ identifier: "CreateSendingDomainResponse" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          regionId: S.String.pipe(T.Label()),
-          sendingDomainId: S.String.pipe(T.Label()),
-          authorizedSenderId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}/authorized-senders/{authorizedSenderId}",
-            code: 200,
-            baseUrl: "https://mailout.api.{region}stackit.cloud",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteAuthorizedSenderRequest" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({
-        identifier: "DeleteAuthorizedSenderResponse",
-      });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          regionId: S.String.pipe(T.Label()),
-          sendingDomainId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}",
-            code: 200,
-            baseUrl: "https://mailout.api.{region}stackit.cloud",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteSendingDomainRequest" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          regionId: S.String.pipe(T.Label()),
-          sendingDomainId: S.String.pipe(T.Label()),
-          format: S.String.pipe(T.Query()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}/dns-records",
-            code: 200,
-            baseUrl: "https://mailout.api.{region}stackit.cloud",
-          }),
-        ),
-      ).annotate({ identifier: "ExportSendingDomainDNSRecordsRequest" });
-    case 1:
-      return S.suspend(() => S.String.pipe(T.RawResponseRoot())).annotate({
-        identifier: "ExportSendingDomainDNSRecordsResponse",
-      });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          regionId: S.String.pipe(T.Label()),
-          sendingDomainId: S.String.pipe(T.Label()),
-          authorizedSenderId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}/authorized-senders/{authorizedSenderId}",
-            code: 200,
-            baseUrl: "https://mailout.api.{region}stackit.cloud",
-          }),
-        ),
-      ).annotate({ identifier: "GetAuthorizedSenderRequest" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.String,
-          id: S.String,
-          smtpEndpoint: S.String,
-          state: S.String,
-          username: S.String,
-        }),
-      ).annotate({ identifier: "GetAuthorizedSenderResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

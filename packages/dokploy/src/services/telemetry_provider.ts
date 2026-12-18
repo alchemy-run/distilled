@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorBADREQUEST | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -54,7 +57,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorFORBIDDEN | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -70,7 +76,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorNOTFOUND | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type CreateTelemetryProviderRequestProviderType =
@@ -93,8 +102,8 @@ export interface CreateTelemetryProviderRequest {
   providerType: CreateTelemetryProviderRequestProviderType | (string & {});
   signals: CreateTelemetryProviderRequestSignalsList;
   endpoint?: string | null | undefined;
-  apiKey?: string | Redacted.Redacted<string> | null | undefined;
-  apiSecret?: string | Redacted.Redacted<string> | null | undefined;
+  apiKey?: Redacted.Redacted<string> | null | undefined;
+  apiSecret?: Redacted.Redacted<string> | null | undefined;
   extraConfig?: CreateTelemetryProviderRequestExtraConfigMap | null | undefined;
   enabled?: boolean | undefined;
 }
@@ -145,8 +154,8 @@ export interface TestTelemetryProviderConnectionRequest {
   providerType: TestTelemetryProviderConnectionRequestProviderType | (string & {});
   signals: TestTelemetryProviderConnectionRequestSignalsList;
   endpoint?: string | null | undefined;
-  apiKey?: string | Redacted.Redacted<string> | null | undefined;
-  apiSecret?: string | Redacted.Redacted<string> | null | undefined;
+  apiKey?: Redacted.Redacted<string> | null | undefined;
+  apiSecret?: Redacted.Redacted<string> | null | undefined;
   extraConfig?: TestTelemetryProviderConnectionRequestExtraConfigMap | null | undefined;
   enabled?: boolean | undefined;
 }
@@ -180,8 +189,8 @@ export interface UpdateTelemetryProviderRequest {
   providerType?: UpdateTelemetryProviderRequestProviderType | (string & {}) | undefined;
   signals?: UpdateTelemetryProviderRequestSignalsList | undefined;
   endpoint?: string | null | undefined;
-  apiKey?: string | Redacted.Redacted<string> | null | undefined;
-  apiSecret?: string | Redacted.Redacted<string> | null | undefined;
+  apiKey?: Redacted.Redacted<string> | null | undefined;
+  apiSecret?: Redacted.Redacted<string> | null | undefined;
   extraConfig?: UpdateTelemetryProviderRequestExtraConfigMap | null | undefined;
   enabled?: boolean | undefined;
   telemetryProviderId: string;

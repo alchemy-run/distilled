@@ -250,7 +250,7 @@ export interface CreateProxyRequest {
 export type ProxyResponseStatus = "ok";
 export interface ProxyResponse {
   status: ProxyResponseStatus;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export type OpDeleteProxyType = "deleteProxy";
 export interface OpDeleteProxyArgs {

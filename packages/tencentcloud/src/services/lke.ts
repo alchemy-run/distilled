@@ -30,7 +30,7 @@ const TELEMETRY = {
 } as const;
 
 export interface CallbackWorkflowToolNodeRequest {
-  CallbackToken: string | Redacted.Redacted<string>;
+  CallbackToken: Redacted.Redacted<string>;
   Result: string;
   LoginUin?: string | undefined;
   LoginSubAccountUin?: string | undefined;
@@ -207,7 +207,7 @@ export interface ESConfig {
   InstanceName?: string | undefined;
   InstanceId?: string | undefined;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   CanModify?: boolean | undefined;
 }
 export interface CreateSharedKnowledgeRequest {
@@ -1265,9 +1265,9 @@ export interface DescribeStorageCredentialRequest {
   region?: string | undefined;
 }
 export interface LkeCredentials {
-  Token?: string | Redacted.Redacted<string> | null | undefined;
+  Token?: Redacted.Redacted<string> | null | undefined;
   TmpSecretId?: string | null | undefined;
-  TmpSecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  TmpSecretKey?: Redacted.Redacted<string> | null | undefined;
   AppId?: number | null | undefined;
 }
 export interface DescribeStorageCredentialResponse {
@@ -2018,7 +2018,7 @@ export interface GetWsTokenRequest {
   region?: string | undefined;
 }
 export interface GetWsTokenResponse {
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   Balance?: number | null | undefined;
   InputLenLimit?: number | undefined;
   Pattern?: string | undefined;

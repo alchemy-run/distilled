@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorBADREQUEST | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -54,7 +57,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorFORBIDDEN | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -70,15 +76,18 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorNOTFOUND | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CreateBitbucketRequest {
   bitbucketId?: string | undefined;
   bitbucketUsername?: string | undefined;
   bitbucketEmail?: string | undefined;
-  appPassword?: string | Redacted.Redacted<string> | undefined;
-  apiToken?: string | Redacted.Redacted<string> | undefined;
+  appPassword?: Redacted.Redacted<string> | undefined;
+  apiToken?: Redacted.Redacted<string> | undefined;
   bitbucketWorkspaceName?: string | undefined;
   gitProviderId?: string | undefined;
   authId: string;
@@ -106,16 +115,16 @@ export interface TestBitbucketConnectionRequest {
   bitbucketUsername?: string | undefined;
   bitbucketEmail?: string | undefined;
   workspaceName?: string | undefined;
-  apiToken?: string | Redacted.Redacted<string> | undefined;
-  appPassword?: string | Redacted.Redacted<string> | undefined;
+  apiToken?: Redacted.Redacted<string> | undefined;
+  appPassword?: Redacted.Redacted<string> | undefined;
 }
 export type TestBitbucketConnectionResponse = unknown;
 export interface UpdateBitbucketRequest {
   bitbucketId: string;
   bitbucketUsername?: string | undefined;
   bitbucketEmail?: string | undefined;
-  appPassword?: string | Redacted.Redacted<string> | undefined;
-  apiToken?: string | Redacted.Redacted<string> | undefined;
+  appPassword?: Redacted.Redacted<string> | undefined;
+  apiToken?: Redacted.Redacted<string> | undefined;
   bitbucketWorkspaceName?: string | undefined;
   gitProviderId: string;
   name: string;

@@ -1,26 +1,3 @@
-import type { Checked } from "@distilled.cloud/core/config";
-import { ConfigError } from "@distilled.cloud/core/errors";
-import type {
-  DecodeArgs,
-  EncodeArgs,
-  ErrorOf,
-  Protocol,
-  ProtocolOf,
-} from "@distilled.cloud/core/protocol";
-import {
-  getAnn,
-  getProps,
-  getPropAnn,
-  InvalidInput,
-  invalidLabel,
-  resolveNode,
-} from "@distilled.cloud/core/protocol-http";
-import {
-  rawResponseRootSymbol,
-  restProtocol,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
-import { headerSymbol, httpSymbol } from "@distilled.cloud/core/trait";
 /**
  * DaytonaProtocol -- the shared bearer-REST protocol instantiated for
  * Daytona v2.
@@ -43,6 +20,30 @@ import { headerSymbol, httpSymbol } from "@distilled.cloud/core/trait";
  *             the service's code classes match the `code`, then the status
  *             classes, then {@link UnknownDaytonaError}.
  */
+
+import type { Checked } from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
+import type {
+  DecodeArgs,
+  EncodeArgs,
+  ErrorOf,
+  Protocol,
+  ProtocolOf,
+} from "@distilled.cloud/core/protocol";
+import {
+  getAnn,
+  getProps,
+  getPropAnn,
+  checkLabel,
+  InvalidInput,
+  resolveNode,
+} from "@distilled.cloud/core/protocol-http";
+import {
+  rawResponseRootSymbol,
+  restProtocol,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
+import { headerSymbol, httpSymbol } from "@distilled.cloud/core/trait";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
@@ -137,9 +138,8 @@ export const withCallSandbox = (
       }),
     );
   }
-  const refused = invalidLabel(SANDBOX_MEMBER, sandboxId);
-  if (refused !== undefined) return Effect.fail(refused);
-  return resolve.pipe(
+  return checkLabel(SANDBOX_MEMBER, sandboxId).pipe(
+    Effect.andThen(resolve),
     Effect.provideService(CallSandbox, sandboxId),
     Effect.map((creds) => ({ ...creds, sandboxId }) as Checked<Config>),
   );

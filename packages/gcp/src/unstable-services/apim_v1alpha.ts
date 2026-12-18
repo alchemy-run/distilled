@@ -42,7 +42,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -55,7 +63,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +84,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -81,7 +105,15 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The API Management API is not enabled for the calling project (HTTP 403 SERVICE_DISABLED: 'API Management API has not been used in project N before or it is disabled.'). Not retryable until the service is enabled. */
 export class ServiceDisabled
@@ -95,7 +127,15 @@ export class ServiceDisabled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, message: { includes: "has not been used in project" } }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type TagActionActionEnum = "ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
 /** Message for edit tag action */
@@ -108,10 +148,10 @@ export interface TagAction {
 export type TagActionList = Array<TagAction>;
 /** Message for requesting edit tags for ApiObservation */
 export interface EditTagsApiObservationsRequest {
-  /** Required. Identifier of ApiObservation need to be edit tags Format example: "apigee.googleapis.com|us-west1|443" */
-  apiObservationId?: string | undefined;
   /** Required. Tag actions to be applied */
   tagActions?: TagActionList | undefined;
+  /** Required. Identifier of ApiObservation need to be edit tags Format example: "apigee.googleapis.com|us-west1|443" */
+  apiObservationId?: string | undefined;
 }
 export type EditTagsApiObservationsRequestList = Array<EditTagsApiObservationsRequest>;
 /** Message for requesting batch edit tags for ApiObservations */
@@ -120,33 +160,35 @@ export interface BatchEditTagsApiObservationsRequest {
   requests?: EditTagsApiObservationsRequestList | undefined;
 }
 export interface BatchEditTagsProjectsLocationsObservationJobsApiObservationsRequest extends BatchEditTagsApiObservationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource shared by all ApiObservations being edited. Format: projects/{project}/locations/{location}/observationJobs/{observation_job} */
   parent: string;
 }
-export type ApiObservationStyleEnum = "STYLE_UNSPECIFIED" | "REST" | "GRPC" | "GRAPHQL";
 export type StringList = Array<string>;
+export type ApiObservationStyleEnum = "STYLE_UNSPECIFIED" | "REST" | "GRPC" | "GRAPHQL";
 /** Message describing ApiObservation object */
 export interface ApiObservation {
-  /** Style of ApiObservation */
-  style?: ApiObservationStyleEnum | undefined;
-  /** Update time stamp */
-  updateTime?: string | undefined;
-  /** Location of the Observation Source, for example "us-central1" or "europe-west1." */
-  sourceLocations?: StringList | undefined;
-  /** The IP address (IPv4 or IPv6) of the origin server that the request was sent to. This field can include port information. Examples: `"192.168.1.1"`, `"10.0.0.1:80"`, `"FE80::0202:B3FF:FE1E:8329"`. */
-  serverIps?: StringList | undefined;
-  /** The number of observed API Operations. */
-  apiOperationCount?: string | undefined;
-  /** Create time stamp */
-  createTime?: string | undefined;
   /** Identifier. Name of resource */
   name?: string | undefined;
-  /** User-defined tags to organize and sort */
-  tags?: StringList | undefined;
-  /** The hostname of requests processed for this Observation. */
-  hostname?: string | undefined;
+  /** Create time stamp */
+  createTime?: string | undefined;
+  /** The IP address (IPv4 or IPv6) of the origin server that the request was sent to. This field can include port information. Examples: `"192.168.1.1"`, `"10.0.0.1:80"`, `"FE80::0202:B3FF:FE1E:8329"`. */
+  serverIps?: StringList | undefined;
   /** Last event detected time stamp */
   lastEventDetectedTime?: string | undefined;
+  /** Location of the Observation Source, for example "us-central1" or "europe-west1." */
+  sourceLocations?: StringList | undefined;
+  /** The number of observed API Operations. */
+  apiOperationCount?: string | undefined;
+  /** User-defined tags to organize and sort */
+  tags?: StringList | undefined;
+  /** Style of ApiObservation */
+  style?: ApiObservationStyleEnum | undefined;
+  /** The hostname of requests processed for this Observation. */
+  hostname?: string | undefined;
+  /** Update time stamp */
+  updateTime?: string | undefined;
 }
 export type ApiObservationList = Array<ApiObservation>;
 /** Message for response to edit Tags for ApiObservations */
@@ -157,6 +199,8 @@ export interface BatchEditTagsApiObservationsResponse {
 /** The request message for Operations.CancelOperation. */
 export interface CancelOperationRequest {}
 export interface CancelProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -175,46 +219,48 @@ export type ObservationJobStateEnum =
   | "ERROR";
 /** Message describing ObservationJob object */
 export interface ObservationJob {
-  /** Output only. [Output only] Create time stamp */
-  createTime?: string | undefined;
-  /** Optional. These should be of the same kind of source. */
-  sources?: StringList | undefined;
-  /** Identifier. name of resource Format: projects/{project}/locations/{location}/observationJobs/{observation_job} */
-  name?: string | undefined;
   /** Output only. [Output only] Update time stamp */
   updateTime?: string | undefined;
+  /** Output only. [Output only] Create time stamp */
+  createTime?: string | undefined;
   /** Output only. The observation job state */
   state?: ObservationJobStateEnum | (string & {}) | undefined;
+  /** Identifier. name of resource Format: projects/{project}/locations/{location}/observationJobs/{observation_job} */
+  name?: string | undefined;
+  /** Optional. These should be of the same kind of source. */
+  sources?: StringList | undefined;
 }
 export interface CreateProjectsLocationsObservationJobsRequest extends ObservationJob {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Required. The parent resource where this ObservationJob will be created. Format: projects/{project}/locations/{location} */
   parent: string;
   /** Required. The ID to use for the Observation Job. This value should be 4-63 characters, and valid characters are /a-z-/. */
   observationJobId?: string | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
 }
@@ -240,40 +286,50 @@ export type ObservationSourceStateEnum =
   | "ERROR";
 /** Observation source configuration types */
 export interface ObservationSource {
-  /** Output only. [Output only] Update time stamp */
-  updateTime?: string | undefined;
-  /** Identifier. name of resource For MVP, each region can only have 1 source. */
-  name?: string | undefined;
   /** The GCLB observation source */
   gclbObservationSource?: GclbObservationSource | undefined;
-  /** Output only. The observation source state */
-  state?: ObservationSourceStateEnum | (string & {}) | undefined;
+  /** Identifier. name of resource For MVP, each region can only have 1 source. */
+  name?: string | undefined;
   /** Output only. [Output only] Create time stamp */
   createTime?: string | undefined;
+  /** Output only. The observation source state */
+  state?: ObservationSourceStateEnum | (string & {}) | undefined;
+  /** Output only. [Output only] Update time stamp */
+  updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsObservationSourcesRequest extends ObservationSource {
-  /** Required. Value for parent. */
-  parent: string;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID to use for the Observation Source. This value should be 4-63 characters, and valid characters are /a-z-/. */
   observationSourceId?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+  /** Required. Value for parent. */
+  parent: string;
 }
 export interface DeleteProjectsLocationsObservationJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the resource Format: projects/{project}/locations/{location}/observationJobs/{observation_job} */
   name: string;
 }
 export interface DeleteProjectsLocationsObservationSourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Name of the resource Format: projects/{project}/locations/{location}/observationSources/{source} */
   name: string;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 /** Message for disabling an ObservationJob */
 export type DisableObservationJobRequest = CancelOperationRequest;
 export interface DisableProjectsLocationsObservationJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the ObservationJob to disable. Format: projects/{project}/locations/{location}/observationJobs/{job} */
   name: string;
   /** Request body */
@@ -282,57 +338,91 @@ export interface DisableProjectsLocationsObservationJobsRequest {
 /** Message for enabling an ObservationJob */
 export type EnableObservationJobRequest = CancelOperationRequest;
 export interface EnableProjectsLocationsObservationJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the ObservationJob to enable. Format: projects/{project}/locations/{location}/observationJobs/{job} */
   name: string;
   /** Request body */
   body?: CancelOperationRequest | undefined;
 }
 export interface GetEntitlementProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The entitlement resource name Format: projects/{project}/locations/{location}/entitlement */
   name: string;
 }
 /** Entitlement stores data related to API Observation entitlement for a given project */
 export interface Entitlement {
-  /** Identifier. The entitlement resource name `projects/{project}/locations/{location}/entitlement` */
-  name?: string | undefined;
-  /** Output only. The time of the entitlement creation. */
-  createTime?: string | undefined;
   /** Project number of associated billing project that has Apigee and Advanced API Security entitled. */
   billingProjectNumber?: string | undefined;
-  /** Whether API Observation is entitled. */
-  apiObservationEntitled?: boolean | undefined;
+  /** Identifier. The entitlement resource name `projects/{project}/locations/{location}/entitlement` */
+  name?: string | undefined;
   /** Output only. The time of the entitlement update. */
   updateTime?: string | undefined;
+  /** Output only. The time of the entitlement creation. */
+  createTime?: string | undefined;
+  /** Whether API Observation is entitled. */
+  apiObservationEntitled?: boolean | undefined;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name for the location. */
   name: string;
 }
 export type StringMap = { [key: string]: string | undefined };
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
 }
 export interface GetProjectsLocationsObservationJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the ObservationJob to retrieve. Format: projects/{project}/locations/{location}/observationJobs/{job} */
   name: string;
 }
 export interface GetProjectsLocationsObservationJobsApiObservationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the ApiObservation to retrieve. Format: projects/{project}/locations/{location}/observationJobs/{observation_job}/apiObservations/{api_observation} */
   name: string;
 }
 export interface GetProjectsLocationsObservationJobsApiObservationsApiOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the ApiOperation to retrieve. Format: projects/{project}/locations/{location}/observationJobs/{observation_job}/apiObservations/{api_observation}/apiOperation/{api_operation} */
   name: string;
+}
+export type HttpOperationHeaderDataTypeEnum =
+  | "DATA_TYPE_UNSPECIFIED"
+  | "BOOL"
+  | "INTEGER"
+  | "FLOAT"
+  | "STRING"
+  | "UUID";
+/** An aggregation of HTTP header occurrences. */
+export interface HttpOperationHeader {
+  /** Header name. */
+  name?: string | undefined;
+  /** The number of occurrences of this Header across transactions. */
+  count?: string | undefined;
+  /** Data type of header */
+  dataType?: HttpOperationHeaderDataTypeEnum | undefined;
+}
+export type HttpOperationHeaderMap = { [key: string]: HttpOperationHeader | undefined };
+/** An aggregation of HTTP requests. */
+export interface HttpOperationHttpRequest {
+  /** Unordered map from header name to header metadata */
+  headers?: HttpOperationHeaderMap | undefined;
 }
 export type HttpOperationMethodEnum =
   | "HTTP_METHOD_UNSPECIFIED"
@@ -345,35 +435,6 @@ export type HttpOperationMethodEnum =
   | "TRACE"
   | "OPTIONS"
   | "CONNECT";
-export type HttpOperationHeaderDataTypeEnum =
-  | "DATA_TYPE_UNSPECIFIED"
-  | "BOOL"
-  | "INTEGER"
-  | "FLOAT"
-  | "STRING"
-  | "UUID";
-/** An aggregation of HTTP header occurrences. */
-export interface HttpOperationHeader {
-  /** The number of occurrences of this Header across transactions. */
-  count?: string | undefined;
-  /** Header name. */
-  name?: string | undefined;
-  /** Data type of header */
-  dataType?: HttpOperationHeaderDataTypeEnum | undefined;
-}
-export type HttpOperationHeaderMap = { [key: string]: HttpOperationHeader | undefined };
-/** An aggregation of HTTP requests. */
-export interface HttpOperationHttpRequest {
-  /** Unordered map from header name to header metadata */
-  headers?: HttpOperationHeaderMap | undefined;
-}
-/** An aggregation of HTTP responses. */
-export interface HttpOperationHttpResponse {
-  /** Unordered map from header name to header metadata */
-  headers?: HttpOperationHeaderMap | undefined;
-  /** Map of status code to observed count */
-  responseCodes?: StringMap | undefined;
-}
 export type HttpOperationPathParamDataTypeEnum =
   | "DATA_TYPE_UNSPECIFIED"
   | "BOOL"
@@ -398,57 +459,70 @@ export type HttpOperationQueryParamDataTypeEnum =
   | "UUID";
 /** An aggregation of HTTP query parameter occurrences. */
 export interface HttpOperationQueryParam {
+  /** Data type of path param */
+  dataType?: HttpOperationQueryParamDataTypeEnum | undefined;
   /** Name of query param */
   name?: string | undefined;
   /** The number of occurrences of this query parameter across transactions. */
   count?: string | undefined;
-  /** Data type of path param */
-  dataType?: HttpOperationQueryParamDataTypeEnum | undefined;
 }
 export type HttpOperationQueryParamMap = { [key: string]: HttpOperationQueryParam | undefined };
+/** An aggregation of HTTP responses. */
+export interface HttpOperationHttpResponse {
+  /** Unordered map from header name to header metadata */
+  headers?: HttpOperationHeaderMap | undefined;
+  /** Map of status code to observed count */
+  responseCodes?: StringMap | undefined;
+}
 /** An HTTP-based API Operation, sometimes called a "REST" Operation. */
 export interface HttpOperation {
-  /** HTTP Method. */
-  method?: HttpOperationMethodEnum | undefined;
   /** Request metadata. */
   request?: HttpOperationHttpRequest | undefined;
-  /** Response metadata. */
-  response?: HttpOperationHttpResponse | undefined;
-  /** Path params of HttpOperation */
-  pathParams?: HttpOperationPathParamList | undefined;
+  /** HTTP Method. */
+  method?: HttpOperationMethodEnum | undefined;
   /** Path of the HTTP request. */
   path?: string | undefined;
+  /** Path params of HttpOperation */
+  pathParams?: HttpOperationPathParamList | undefined;
   /** Query params of HttpOperation */
   queryParams?: HttpOperationQueryParamMap | undefined;
+  /** Response metadata. */
+  response?: HttpOperationHttpResponse | undefined;
 }
 /** Message describing ApiOperation object */
 export interface ApiOperation {
-  /** First seen time stamp */
-  firstSeenTime?: string | undefined;
   /** Last seen time stamp */
   lastSeenTime?: string | undefined;
-  /** Identifier. Name of resource */
-  name?: string | undefined;
   /** An HTTP Operation. */
   httpOperation?: HttpOperation | undefined;
+  /** First seen time stamp */
+  firstSeenTime?: string | undefined;
+  /** Identifier. Name of resource */
+  name?: string | undefined;
   /** The number of occurrences of this API Operation. */
   count?: string | undefined;
 }
 export interface GetProjectsLocationsObservationSourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the ObservationSource to retrieve. Format: projects/{project}/locations/{location}/observationSources/{source} */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface ListApiObservationTagsProjectsLocationsRequest {
-  /** Optional. The maximum number of tags to return. The service may return fewer than this value. If unspecified, at most 10 tags will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous `ListApiObservationTags` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListApiObservationTags` must match the call that provided the page token. */
-  pageToken?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent, which owns this collection of tags. Format: projects/{project}/locations/{location} */
   parent: string;
+  /** Optional. A page token, received from a previous `ListApiObservationTags` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListApiObservationTags` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Optional. The maximum number of tags to return. The service may return fewer than this value. If unspecified, at most 10 tags will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
 }
 /** Message for response to listing tags */
 export interface ListApiObservationTagsResponse {
@@ -458,16 +532,18 @@ export interface ListApiObservationTagsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
+  filter?: string | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
-  filter?: string | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
@@ -478,45 +554,51 @@ export interface ListLocationsResponse {
   locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsObservationJobsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Optional. A page token, received from a previous `ListObservationJobs` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListObservationJobs` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Required. The parent, which owns this collection of ObservationJobs. Format: projects/{project}/locations/{location} */
   parent: string;
   /** Optional. The maximum number of ObservationJobs to return. The service may return fewer than this value. If unspecified, at most 10 ObservationJobs will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous `ListObservationJobs` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListObservationJobs` must match the call that provided the page token. */
-  pageToken?: string | undefined;
 }
 export type ObservationJobList = Array<ObservationJob>;
 /** Message for response to listing ObservationJobs */
 export interface ListObservationJobsResponse {
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The ObservationJob from the specified project and location. */
   observationJobs?: ObservationJobList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsObservationJobsApiObservationsRequest {
-  /** Optional. A page token, received from a previous `ListApiObservations` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListApiObservations` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Optional. The maximum number of ApiObservations to return. The service may return fewer than this value. If unspecified, at most 10 ApiObservations will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent, which owns this collection of ApiObservations. Format: projects/{project}/locations/{location}/observationJobs/{observation_job} */
   parent: string;
+  /** Optional. The maximum number of ApiObservations to return. The service may return fewer than this value. If unspecified, at most 10 ApiObservations will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListApiObservations` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListApiObservations` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 /** Message for response to listing ApiObservations */
 export interface ListApiObservationsResponse {
-  /** The ApiObservation from the specified project and location and ObservationJobs. */
-  apiObservations?: ApiObservationList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The ApiObservation from the specified project and location and ObservationJobs. */
+  apiObservations?: ApiObservationList | undefined;
 }
 export interface ListProjectsLocationsObservationJobsApiObservationsApiOperationsRequest {
-  /** Optional. The maximum number of ApiOperations to return. The service may return fewer than this value. If unspecified, at most 10 ApiOperations will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent, which owns this collection of ApiOperations. Format: projects/{project}/locations/{location}/observationJobs/{observation_job}/apiObservations/{api_observation} */
   parent: string;
   /** Optional. A page token, received from a previous `ListApiApiOperations` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListApiApiOperations` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Optional. The maximum number of ApiOperations to return. The service may return fewer than this value. If unspecified, at most 10 ApiOperations will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
 }
 export type ApiOperationList = Array<ApiOperation>;
 /** Message for response to listing ApiOperations */
@@ -527,44 +609,48 @@ export interface ListApiOperationsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsObservationSourcesRequest {
-  /** Optional. The maximum number of ObservationSources to return. The service may return fewer than this value. If unspecified, at most 10 ObservationSources will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
-  /** Required. The parent, which owns this collection of ObservationSources. Format: projects/{project}/locations/{location} */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListObservationSources` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListObservationSources` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Required. The parent, which owns this collection of ObservationSources. Format: projects/{project}/locations/{location} */
+  parent: string;
+  /** Optional. The maximum number of ObservationSources to return. The service may return fewer than this value. If unspecified, at most 10 ObservationSources will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
 }
 export type ObservationSourceList = Array<ObservationSource>;
 /** Message for response to listing ObservationSources */
 export interface ListObservationSourcesResponse {
-  /** The ObservationSource from the specified project and location. */
-  observationSources?: ObservationSourceList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** The ObservationSource from the specified project and location. */
+  observationSources?: ObservationSourceList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
-  /** The standard list filter. */
-  filter?: string | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
+  /** The standard list filter. */
+  filter?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
-  /** A list of operations that matches the specified filter in the request. */
-  operations?: OperationList | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
+  /** A list of operations that matches the specified filter in the request. */
+  operations?: OperationList | undefined;
 }
 export type BatchEditTagsProjectsLocationsObservationJobsApiObservationsError =
   | NotFound
@@ -1103,6 +1189,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1119,6 +1206,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1135,6 +1223,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(416, __c26, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1152,6 +1241,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(416, __c26, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1169,6 +1259,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1181,11 +1272,11 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          createTime: S.optional(S.String),
           billingProjectNumber: S.optional(S.String),
-          apiObservationEntitled: S.optional(S.Boolean),
+          name: S.optional(S.String),
           updateTime: S.optional(S.String),
+          createTime: S.optional(S.String),
+          apiObservationEntitled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Entitlement" });
   }
@@ -1195,6 +1286,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1217,11 +1309,11 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(96, __c6, 0)),
+          locationId: S.optional(S.String),
+          displayName: S.optional(S.String),
           metadata: S.optional(__S(464, __c29, 0)),
           name: S.optional(S.String),
-          displayName: S.optional(S.String),
-          locationId: S.optional(S.String),
+          labels: S.optional(__S(96, __c6, 0)),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -1231,6 +1323,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1247,6 +1340,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1263,6 +1357,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1281,8 +1376,8 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
           name: S.optional(S.String),
+          count: S.optional(S.String),
           dataType: S.optional(S.String),
         }),
       ).annotate({ identifier: "HttpOperationHeader" });
@@ -1297,47 +1392,47 @@ function __c11(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          headers: S.optional(__S(177, __c11, 1)),
-          responseCodes: S.optional(__S(96, __c6, 0)),
-        }),
-      ).annotate({ identifier: "HttpOperationHttpResponse" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
           dataType: S.optional(S.String),
           position: S.optional(S.Number),
         }),
       ).annotate({ identifier: "HttpOperationPathParam" });
+    case 4:
+      return S.Array(__S(179, __c11, 3));
     case 5:
-      return S.Array(__S(180, __c11, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
+          dataType: S.optional(S.String),
           name: S.optional(S.String),
           count: S.optional(S.String),
-          dataType: S.optional(S.String),
         }),
       ).annotate({ identifier: "HttpOperationQueryParam" });
+    case 6:
+      return S.Record(S.String, __S(181, __c11, 5));
     case 7:
-      return S.Record(S.String, __S(182, __c11, 6));
+      return S.suspend(() =>
+        S.Struct({
+          headers: S.optional(__S(177, __c11, 1)),
+          responseCodes: S.optional(__S(96, __c6, 0)),
+        }),
+      ).annotate({ identifier: "HttpOperationHttpResponse" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          method: S.optional(S.String),
           request: S.optional(__S(178, __c11, 2)),
-          response: S.optional(__S(179, __c11, 3)),
-          pathParams: S.optional(__S(181, __c11, 5)),
+          method: S.optional(S.String),
           path: S.optional(S.String),
-          queryParams: S.optional(__S(183, __c11, 7)),
+          pathParams: S.optional(__S(180, __c11, 4)),
+          queryParams: S.optional(__S(182, __c11, 6)),
+          response: S.optional(__S(183, __c11, 7)),
         }),
       ).annotate({ identifier: "HttpOperation" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          firstSeenTime: S.optional(S.String),
           lastSeenTime: S.optional(S.String),
-          name: S.optional(S.String),
           httpOperation: S.optional(__S(184, __c11, 8)),
+          firstSeenTime: S.optional(S.String),
+          name: S.optional(S.String),
           count: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApiOperation" });
@@ -1348,6 +1443,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1364,6 +1460,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1380,9 +1477,10 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1405,11 +1503,12 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           extraLocationTypes: S.optional(__S(384, __c24, 0).pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1434,9 +1533,10 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1450,9 +1550,9 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(384, __c24, 0)),
-          nextPageToken: S.optional(S.String),
           observationJobs: S.optional(__S(257, __c16, 1)),
+          nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(384, __c24, 0)),
         }),
       ).annotate({ identifier: "ListObservationJobsResponse" });
   }
@@ -1462,9 +1562,10 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1476,8 +1577,8 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          apiObservations: S.optional(__S(368, __c23, 0)),
           nextPageToken: S.optional(S.String),
+          apiObservations: S.optional(__S(368, __c23, 0)),
         }),
       ).annotate({ identifier: "ListApiObservationsResponse" });
   }
@@ -1487,9 +1588,10 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1516,9 +1618,10 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1532,9 +1635,9 @@ function __c19(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          observationSources: S.optional(__S(305, __c19, 1)),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(384, __c24, 0)),
+          observationSources: S.optional(__S(305, __c19, 1)),
         }),
       ).annotate({ identifier: "ListObservationSourcesResponse" });
   }
@@ -1544,11 +1647,12 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1563,8 +1667,8 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          operations: S.optional(__S(321, __c20, 1)),
           unreachable: S.optional(__S(384, __c24, 0)),
+          operations: S.optional(__S(321, __c20, 1)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1583,8 +1687,8 @@ function __c21(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          apiObservationId: S.optional(S.String),
           tagActions: S.optional(__S(337, __c21, 1)),
+          apiObservationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "EditTagsApiObservationsRequest" });
     case 3:
@@ -1600,6 +1704,7 @@ function __c21(j: number): any {
         S.Extend(
           __S(340, __c21, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1625,16 +1730,16 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          style: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          sourceLocations: S.optional(__S(384, __c24, 0)),
-          serverIps: S.optional(__S(384, __c24, 0)),
-          apiOperationCount: S.optional(S.String),
-          createTime: S.optional(S.String),
           name: S.optional(S.String),
-          tags: S.optional(__S(384, __c24, 0)),
-          hostname: S.optional(S.String),
+          createTime: S.optional(S.String),
+          serverIps: S.optional(__S(384, __c24, 0)),
           lastEventDetectedTime: S.optional(S.String),
+          sourceLocations: S.optional(__S(384, __c24, 0)),
+          apiOperationCount: S.optional(S.String),
+          tags: S.optional(__S(384, __c24, 0)),
+          style: S.optional(S.String),
+          hostname: S.optional(S.String),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApiObservation" });
   }
@@ -1656,6 +1761,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(416, __c26, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1681,9 +1787,10 @@ function __c27(j: number): any {
         S.Extend(
           __S(448, __c28, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             observationJobId: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1700,11 +1807,11 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          sources: S.optional(__S(384, __c24, 0)),
-          name: S.optional(S.String),
           updateTime: S.optional(S.String),
+          createTime: S.optional(S.String),
           state: S.optional(S.String),
+          name: S.optional(S.String),
+          sources: S.optional(__S(384, __c24, 0)),
         }),
       ).annotate({ identifier: "ObservationJob" });
   }
@@ -1722,18 +1829,18 @@ function __c30(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.Number),
           message: S.optional(S.String),
           details: S.optional(__S(480, __c30, 0)),
+          code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
+          done: S.optional(S.Boolean),
           error: S.optional(__S(481, __c30, 1)),
           response: S.optional(__S(464, __c29, 0)),
-          done: S.optional(S.Boolean),
           metadata: S.optional(__S(464, __c29, 0)),
         }),
       ).annotate({ identifier: "Operation" });
@@ -1746,9 +1853,10 @@ function __c31(j: number): any {
         S.Extend(
           __S(515, __c32, 3),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
-            requestId: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             observationSourceId: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1780,11 +1888,11 @@ function __c32(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          name: S.optional(S.String),
           gclbObservationSource: S.optional(__S(514, __c32, 2)),
-          state: S.optional(S.String),
+          name: S.optional(S.String),
           createTime: S.optional(S.String),
+          state: S.optional(S.String),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ObservationSource" });
   }
@@ -1794,6 +1902,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

@@ -1,0 +1,22 @@
+{
+  "description": "Align page_shield#PoliciesList with distilled cloudflare/page-shield listPolicies",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.client_side_security#ListPolicies/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.client_side_security#ListPolicies/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.client_side_security#Forbidden"
+        }
+      ]
+    }
+  ]
+}

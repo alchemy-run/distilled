@@ -1,0 +1,35 @@
+{
+  "description": "Name the documented registries listing listContainerRegistries, like the other containers operations.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.containers#ListRegistriesResponseBodyList/member/target",
+      "value": "com.cloudflare.containers#ContainerRegistry"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.containers#CcCustomerImageRegistry",
+      "path": "/shapes/com.cloudflare.containers#ContainerRegistry"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.containers#ContainerRegistry/members/kind/target",
+      "value": "com.cloudflare.containers#ContainerRegistryKind"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.containers#CcCustomerImageRegistryKind",
+      "path": "/shapes/com.cloudflare.containers#ContainerRegistryKind"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.containers#ListRegistriesResponse/members/result/target",
+      "value": "com.cloudflare.containers#ContainerRegistryList"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.containers#ListRegistriesResponseBodyList",
+      "path": "/shapes/com.cloudflare.containers#ContainerRegistryList"
+    }
+  ]
+}

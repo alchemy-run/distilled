@@ -35,7 +35,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -46,7 +52,13 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -57,7 +69,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +86,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PaymentRequired
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -79,7 +103,13 @@ export class PaymentRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withQuotaError),
     [{ status: 402 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The type of record, it could be one of the valid DNS records. */
 export type CreateRecordRequestType =
@@ -115,18 +145,18 @@ export interface CreateRecordRequest {
   type: CreateRecordRequestType | (string & {});
   /** A subdomain name or an empty string for the root domain. */
   name?: string | undefined;
-  /** The record value. Required for A, AAAA, ALIAS, CAA, MX and TXT records. */
-  value?: string | undefined;
   /** The TTL value. Must be a number between 60 and 2147483647. Default value is 60. */
   ttl?: number | undefined;
+  /** The record value. Required for A, AAAA, ALIAS, CAA, MX and TXT records. */
+  value?: string | undefined;
+  /** A comment to add context on what this DNS record is for */
+  comment?: string | undefined;
   /** The MX priority value. Required for MX records. */
   mxPriority?: number | undefined;
   /** Required for SRV records. */
   srv?: CreateRecordRequestSrv | undefined;
   /** Required for HTTPS records. */
   https?: CreateRecordRequestHttps | undefined;
-  /** A comment to add context on what this DNS record is for */
-  comment?: string | undefined;
 }
 export interface CreateRecordResponseBodyCase0 {
   uid?: string | undefined;
@@ -551,12 +581,12 @@ function __c1(j: number): any {
           slug: S.optional(S.String.pipe(T.Query())),
           type: S.String,
           name: S.optional(S.String),
-          value: S.optional(S.String),
           ttl: S.optional(S.Number),
+          value: S.optional(S.String),
+          comment: S.optional(S.String),
           mxPriority: S.optional(S.Number),
           srv: S.optional(__S(4, __c1, 0)),
           https: S.optional(__S(5, __c1, 1)),
-          comment: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v2/domains/{domain}/records", code: 200 })),
       ).annotate({ identifier: "CreateRecordRequest" });
     case 3:

@@ -36,7 +36,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -47,7 +53,13 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -62,7 +74,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error401Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -74,7 +89,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** How often the quota refreshes. */
 export type CreateApiKeysRequestAiGatewayQuotaRefreshPeriod =
@@ -175,7 +196,7 @@ export interface APIKey {
 }
 export interface CreateApiKeysResponse {
   /** The API key's actual value. This value is only provided in this response, and can never be retrieved again in the future. Be sure to save it somewhere safe! */
-  apiKeyString: string | Redacted.Redacted<string>;
+  apiKeyString: Redacted.Redacted<string>;
   apiKey: APIKey;
 }
 export interface CreateAuthTokenRequest {
@@ -217,6 +238,8 @@ export type AuthTokenScopesItemCase0SudoOrigin =
   | "totp"
   | "webauthn";
 export interface AuthTokenScopesItemCase0Sudo {
+  /** The address an `email-otp` sudo code was sent to. */
+  email?: string | undefined;
   expiresAt: number;
   /** Possible step-up auth origins */
   origin: AuthTokenScopesItemCase0SudoOrigin;
@@ -225,8 +248,11 @@ export interface AuthTokenScopesItemCase0Sudo {
 export type AuthTokenScopesItemCase0Type = "user";
 /** The access scopes granted to the token. */
 export interface AuthTokenScopesItemCase0 {
+  /** When the scope was first added to the token. Sensitive-action recency (`fresh_user_scope`, `fresh_team_scope`) reads this, so a sign-in that renews an existing scope leaves it alone. */
   createdAt: number;
   expiresAt?: number | undefined;
+  /** When a sign-in last renewed this scope on the token, if one has since `createdAt`. On a token minted from another credential, the sign-in time of the scope it derives from, which may predate `createdAt`. Token invalidation cutoffs compare against `getScopeAuthTime`, which prefers this. Only sign-ins set it: sudo verification is a step-up on an existing session, not a sign-in, and must not lift a team's cutoff. */
+  lastAuthenticatedAt?: number | undefined;
   origin?: AuthTokenScopesItemCase0Origin | undefined;
   sudo?: AuthTokenScopesItemCase0Sudo | undefined;
   type: AuthTokenScopesItemCase0Type;
@@ -253,8 +279,11 @@ export type AuthTokenScopesItemCase1Origin =
 export type AuthTokenScopesItemCase1Type = "team";
 /** The access scopes granted to the token. */
 export interface AuthTokenScopesItemCase1 {
+  /** When the scope was first added to the token. Sensitive-action recency (`fresh_user_scope`, `fresh_team_scope`) reads this, so a sign-in that renews an existing scope leaves it alone. */
   createdAt: number;
   expiresAt?: number | undefined;
+  /** When a sign-in last renewed this scope on the token, if one has since `createdAt`. On a token minted from another credential, the sign-in time of the scope it derives from, which may predate `createdAt`. Token invalidation cutoffs compare against `getScopeAuthTime`, which prefers this. Only sign-ins set it: sudo verification is a step-up on an existing session, not a sign-in, and must not lift a team's cutoff. */
+  lastAuthenticatedAt?: number | undefined;
   origin?: AuthTokenScopesItemCase1Origin | undefined;
   teamId: string;
   type: AuthTokenScopesItemCase1Type;
@@ -295,7 +324,7 @@ export interface AuthToken {
 }
 export interface CreateAuthTokenResponse {
   /** The authentication token's actual value. This token is only provided in this response, and can never be retrieved again in the future. Be sure to save it somewhere safe! */
-  bearerToken: string | Redacted.Redacted<string>;
+  bearerToken: Redacted.Redacted<string>;
   token: AuthToken;
 }
 /** Identifies an explicit logout for the deletion event. Only applies when tokenId is current. */
@@ -324,7 +353,7 @@ export interface ExchangeSsoTokenRequestBodyCase0 {
   /** The integration client id */
   client_id: string;
   /** The integration client secret */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** The integration redirect URI */
   redirect_uri?: string | undefined;
   /** The grant type, when using x-www-form-urlencoded content type */
@@ -334,11 +363,11 @@ export interface ExchangeSsoTokenRequestBodyCase0 {
 export type ExchangeSsoTokenRequestBodyCase1GrantType = "refresh_token";
 export interface ExchangeSsoTokenRequestBodyCase1 {
   /** The refresh token received from previous token exchange */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   /** The integration client id */
   client_id: string;
   /** The integration client secret */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** The grant type, when using x-www-form-urlencoded content type */
   grant_type: ExchangeSsoTokenRequestBodyCase1GrantType;
 }
@@ -349,17 +378,17 @@ export interface ExchangeSsoTokenRequest {
   body: ExchangeSsoTokenRequestBody;
 }
 export interface ExchangeSsoTokenResponseBodyCase0 {
-  access_token: string | Redacted.Redacted<string> | null;
+  access_token: Redacted.Redacted<string> | null;
   expires_in?: number | undefined;
-  id_token: string | Redacted.Redacted<string>;
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  id_token: Redacted.Redacted<string>;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   token_type: string | null;
 }
 export interface ExchangeSsoTokenResponseBodyCase1 {
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   expires_in: number;
-  id_token: string | Redacted.Redacted<string>;
-  refresh_token: string | Redacted.Redacted<string>;
+  id_token: Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   token_type: string;
 }
 export type ExchangeSsoTokenResponseBody =

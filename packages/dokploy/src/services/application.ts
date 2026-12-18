@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorBADREQUEST | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -54,7 +57,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorFORBIDDEN | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -70,7 +76,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorNOTFOUND | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CancelApplicationDeploymentRequest {
@@ -224,7 +233,7 @@ export interface SaveApplicationDockerProviderRequest {
   dockerImage: string | null;
   applicationId: string;
   username: string | null;
-  password: string | Redacted.Redacted<string> | null;
+  password: Redacted.Redacted<string> | null;
   registryUrl: string | null;
 }
 export type SaveApplicationDockerProviderResponse = unknown;
@@ -469,7 +478,7 @@ export interface UpdateApplicationRequest {
   command?: string | null | undefined;
   args?: UpdateApplicationRequestArgsList | null | undefined;
   icon?: string | null | undefined;
-  refreshToken?: string | Redacted.Redacted<string> | null | undefined;
+  refreshToken?: Redacted.Redacted<string> | null | undefined;
   sourceType?: UpdateApplicationRequestSourceType | (string & {}) | undefined;
   cleanCache?: boolean | null | undefined;
   repository?: string | null | undefined;
@@ -494,7 +503,7 @@ export interface UpdateApplicationRequest {
   bitbucketBranch?: string | null | undefined;
   bitbucketBuildPath?: string | null | undefined;
   username?: string | null | undefined;
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   dockerImage?: string | null | undefined;
   registryUrl?: string | null | undefined;
   customGitUrl?: string | null | undefined;

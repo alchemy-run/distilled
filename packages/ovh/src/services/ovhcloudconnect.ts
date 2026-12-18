@@ -59,7 +59,7 @@ export interface ConfirmOvhCloudConnectTerminationRequest {
   /** All reasons you can provide for a service termination */
   reason?: ServiceTerminationReasonEnum | (string & {}) | undefined;
   /** The termination token sent by email to the admin contact */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type ConfirmOvhCloudConnectTerminationResponse = string;
 export interface CreateOvhCloudConnectChangeContactRequest {
@@ -2535,7 +2535,7 @@ function __c30(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          iamTags: S.optional(__S(121, __c30, 1).pipe(T.Query())),
+          iamTags: S.optional(__S(121, __c30, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/ovhCloudConnect", code: 200 })),
       ).annotate({ identifier: "ListOvhCloudConnectRequest" });
   }

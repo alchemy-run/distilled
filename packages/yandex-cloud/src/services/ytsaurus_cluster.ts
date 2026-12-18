@@ -139,7 +139,7 @@ export interface OdinSpec {
   /** TTL of Odin check samples. */
   checksTtl?: string | undefined;
 }
-export type ClusterSpecFlavor = "FLAVOR_UNSPECIFIED" | "DEMO";
+export type ClusterSpecFlavor = "FLAVOR_UNSPECIFIED" | "DEMO" | (string & {});
 export interface ClearTmpCronSpec {
   /** Script starting interval. */
   interval?: string | undefined;
@@ -180,7 +180,7 @@ export interface ClusterSpec {
   /** Odin configuration. */
   odin?: OdinSpec | undefined;
   /** Cluster flavor (type). */
-  flavor?: ClusterSpecFlavor | (string & {}) | undefined;
+  flavor?: ClusterSpecFlavor | undefined;
   /** Cluster regular processing settings. */
   cron?: CronSpec | undefined;
   /** Client Cloud logging configuration. */
@@ -197,10 +197,11 @@ export type WeeklyMaintenanceWindowWeekDay =
   | "THU"
   | "FRI"
   | "SAT"
-  | "SUN";
+  | "SUN"
+  | (string & {});
 export interface WeeklyMaintenanceWindow {
   /** Day of the week when maintenance can occur. */
-  day?: WeeklyMaintenanceWindowWeekDay | (string & {}) | undefined;
+  day?: WeeklyMaintenanceWindowWeekDay | undefined;
   /** Hour of the day in UTC when the maintenance window starts. */
   hour?: string | undefined;
 }
@@ -303,8 +304,9 @@ export type ClusterStatus =
   | "STOPPED"
   | "STARTING"
   | "UPDATING"
-  | "DELETING";
-export type ClusterHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED";
+  | "DELETING"
+  | (string & {});
+export type ClusterHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED" | (string & {});
 export interface ClusterEndpoints {
   /** https://CID.ytsaurus.yandexcloud.net. */
   ui: string;

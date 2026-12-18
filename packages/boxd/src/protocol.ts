@@ -1,7 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { grpcProtocol } from "@distilled.cloud/core/protocol-grpc";
-import type { RestErrorEnvelope } from "@distilled.cloud/core/protocol-rest";
-import { unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * BoxdProtocol -- gRPC-Web at boxd's method paths.
  *
@@ -15,6 +11,11 @@ import { unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
  *
  * Auth is `authorization: Bearer <API key or token>`.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { grpcProtocol } from "@distilled.cloud/core/protocol-grpc";
+import type { RestErrorEnvelope } from "@distilled.cloud/core/protocol-rest";
+import { unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";

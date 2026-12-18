@@ -1,0 +1,14 @@
+{
+  "description": "Align resource_sharing#List with distilled cloudflare/resource-sharing listResourceSharings",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.resource_sharing#ListResourceSharing/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.resource_sharing#Forbidden"
+        }
+      ]
+    }
+  ]
+}

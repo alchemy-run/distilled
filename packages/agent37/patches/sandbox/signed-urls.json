@@ -1,0 +1,17 @@
+{
+  "description": "A signed URL is a credential, on the instance host and on each custom domain (https://www.agent37.com/docs/agents-api/urls). `url`: \"The browser-openable URL. The first request promotes the token to a cookie that expires with it\". `domain_urls`: \"The same link on each of the workspace's active custom domains, oldest first. The token is bound to the label, not the host, so every entry works.\"",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#CreateInstanceSignedUrlResponse/members/url/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#CreateInstanceSignedUrlResponseDomainUrlsList/member/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    }
+  ]
+}

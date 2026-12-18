@@ -42,7 +42,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -55,7 +63,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +84,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -81,78 +105,79 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
-export type GoogleCloudDatapipelinesV1PipelineStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "STATE_RESUMING"
-  | "STATE_ACTIVE"
-  | "STATE_STOPPING"
-  | "STATE_ARCHIVED"
-  | "STATE_PAUSED";
 export type StringMap = { [key: string]: string | undefined };
+export type StringList = Array<string>;
 export type GoogleCloudDatapipelinesV1RuntimeEnvironmentIpConfigurationEnum =
   | "WORKER_IP_UNSPECIFIED"
   | "WORKER_IP_PUBLIC"
   | "WORKER_IP_PRIVATE";
-export type StringList = Array<string>;
 /** The environment values to set at runtime. */
 export interface GoogleCloudDatapipelinesV1RuntimeEnvironment {
-  /** The Compute Engine [availability zone](https://cloud.google.com/compute/docs/regions-zones/regions-zones) for launching worker instances to run your pipeline. In the future, worker_zone will take precedence. */
-  zone?: string | undefined;
-  /** Additional user labels to be specified for the job. Keys and values should follow the restrictions specified in the [labeling restrictions](https://cloud.google.com/compute/docs/labeling-resources#restrictions) page. An object containing a list of key/value pairs. Example: { "name": "wrench", "mass": "1kg", "count": "3" }. */
-  additionalUserLabels?: StringMap | undefined;
-  /** Whether to enable Streaming Engine for the job. */
-  enableStreamingEngine?: boolean | undefined;
+  /** The maximum number of Compute Engine instances to be made available to your pipeline during execution, from 1 to 1000. */
+  maxWorkers?: number | undefined;
   /** The Cloud Storage path to use for temporary files. Must be a valid Cloud Storage URL, beginning with `gs://`. */
   tempLocation?: string | undefined;
-  /** Name for the Cloud KMS key for the job. The key format is: projects//locations//keyRings//cryptoKeys/ */
-  kmsKeyName?: string | undefined;
+  /** Additional experiment flags for the job. */
+  additionalExperiments?: StringList | undefined;
+  /** Network to which VMs will be assigned. If empty or unspecified, the service will use the network "default". */
+  network?: string | undefined;
+  /** The Compute Engine [availability zone](https://cloud.google.com/compute/docs/regions-zones/regions-zones) for launching worker instances to run your pipeline. In the future, worker_zone will take precedence. */
+  zone?: string | undefined;
+  /** The email address of the service account to run the job as. */
+  serviceAccountEmail?: string | undefined;
+  /** Subnetwork to which VMs will be assigned, if desired. You can specify a subnetwork using either a complete URL or an abbreviated path. Expected to be of the form "https://www.googleapis.com/compute/v1/projects/HOST_PROJECT_ID/regions/REGION/subnetworks/SUBNETWORK" or "regions/REGION/subnetworks/SUBNETWORK". If the subnetwork is located in a Shared VPC network, you must use the complete URL. */
+  subnetwork?: string | undefined;
   /** Configuration for VM IPs. */
   ipConfiguration?:
     | GoogleCloudDatapipelinesV1RuntimeEnvironmentIpConfigurationEnum
     | (string & {})
     | undefined;
-  /** Additional experiment flags for the job. */
-  additionalExperiments?: StringList | undefined;
   /** Whether to bypass the safety checks for the job's temporary directory. Use with caution. */
   bypassTempDirValidation?: boolean | undefined;
-  /** Network to which VMs will be assigned. If empty or unspecified, the service will use the network "default". */
-  network?: string | undefined;
   /** The Compute Engine zone (https://cloud.google.com/compute/docs/regions-zones/regions-zones) in which worker processing should occur, e.g. "us-west1-a". Mutually exclusive with worker_region. If neither worker_region nor worker_zone is specified, a zone in the control plane's region is chosen based on available capacity. If both `worker_zone` and `zone` are set, `worker_zone` takes precedence. */
   workerZone?: string | undefined;
-  /** Subnetwork to which VMs will be assigned, if desired. You can specify a subnetwork using either a complete URL or an abbreviated path. Expected to be of the form "https://www.googleapis.com/compute/v1/projects/HOST_PROJECT_ID/regions/REGION/subnetworks/SUBNETWORK" or "regions/REGION/subnetworks/SUBNETWORK". If the subnetwork is located in a Shared VPC network, you must use the complete URL. */
-  subnetwork?: string | undefined;
-  /** The initial number of Compute Engine instances for the job. */
-  numWorkers?: number | undefined;
-  /** The email address of the service account to run the job as. */
-  serviceAccountEmail?: string | undefined;
+  /** Name for the Cloud KMS key for the job. The key format is: projects//locations//keyRings//cryptoKeys/ */
+  kmsKeyName?: string | undefined;
+  /** Whether to enable Streaming Engine for the job. */
+  enableStreamingEngine?: boolean | undefined;
   /** The machine type to use for the job. Defaults to the value from the template if not specified. */
   machineType?: string | undefined;
   /** The Compute Engine region (https://cloud.google.com/compute/docs/regions-zones/regions-zones) in which worker processing should occur, e.g. "us-west1". Mutually exclusive with worker_zone. If neither worker_region nor worker_zone is specified, default to the control plane's region. */
   workerRegion?: string | undefined;
-  /** The maximum number of Compute Engine instances to be made available to your pipeline during execution, from 1 to 1000. */
-  maxWorkers?: number | undefined;
+  /** Additional user labels to be specified for the job. Keys and values should follow the restrictions specified in the [labeling restrictions](https://cloud.google.com/compute/docs/labeling-resources#restrictions) page. An object containing a list of key/value pairs. Example: { "name": "wrench", "mass": "1kg", "count": "3" }. */
+  additionalUserLabels?: StringMap | undefined;
+  /** The initial number of Compute Engine instances for the job. */
+  numWorkers?: number | undefined;
 }
 /** Parameters to provide to the template being launched. */
 export interface GoogleCloudDatapipelinesV1LaunchTemplateParameters {
-  /** If set, replace the existing pipeline with the name specified by jobName with this pipeline, preserving state. */
-  update?: boolean | undefined;
-  /** Map of transform name prefixes of the job to be replaced to the corresponding name prefixes of the new job. Only applicable when updating a pipeline. */
-  transformNameMapping?: StringMap | undefined;
   /** The runtime parameters to pass to the job. */
   parameters?: StringMap | undefined;
   /** The runtime environment for the job. */
   environment?: GoogleCloudDatapipelinesV1RuntimeEnvironment | undefined;
   /** Required. The job name to use for the created job. */
   jobName?: string | undefined;
+  /** Map of transform name prefixes of the job to be replaced to the corresponding name prefixes of the new job. Only applicable when updating a pipeline. */
+  transformNameMapping?: StringMap | undefined;
+  /** If set, replace the existing pipeline with the name specified by jobName with this pipeline, preserving state. */
+  update?: boolean | undefined;
 }
 /** A request to launch a template. */
 export interface GoogleCloudDatapipelinesV1LaunchTemplateRequest {
-  /** If true, the request is validated but not actually executed. Defaults to false. */
-  validateOnly?: boolean | undefined;
   /** The [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints) to which to direct the request. */
   location?: string | undefined;
+  /** If true, the request is validated but not actually executed. Defaults to false. */
+  validateOnly?: boolean | undefined;
   /** Required. The ID of the Cloud Platform project that the job belongs to. */
   projectId?: string | undefined;
   /** A Cloud Storage path to the template from which to create the job. Must be a valid Cloud Storage URL, beginning with 'gs://'. */
@@ -170,72 +195,72 @@ export type GoogleCloudDatapipelinesV1FlexTemplateRuntimeEnvironmentIpConfigurat
   | "WORKER_IP_PRIVATE";
 /** The environment values to be set at runtime for a Flex Template. */
 export interface GoogleCloudDatapipelinesV1FlexTemplateRuntimeEnvironment {
+  /** Subnetwork to which VMs will be assigned, if desired. You can specify a subnetwork using either a complete URL or an abbreviated path. Expected to be of the form "https://www.googleapis.com/compute/v1/projects/HOST_PROJECT_ID/regions/REGION/subnetworks/SUBNETWORK" or "regions/REGION/subnetworks/SUBNETWORK". If the subnetwork is located in a Shared VPC network, you must use the complete URL. */
+  subnetwork?: string | undefined;
+  /** The Cloud Storage path to use for temporary files. Must be a valid Cloud Storage URL, beginning with `gs://`. */
+  tempLocation?: string | undefined;
+  /** Whether to enable Streaming Engine for the job. */
+  enableStreamingEngine?: boolean | undefined;
+  /** Additional user labels to be specified for the job. Keys and values must follow the restrictions specified in the [labeling restrictions](https://cloud.google.com/compute/docs/labeling-resources#restrictions). An object containing a list of key/value pairs. Example: `{ "name": "wrench", "mass": "1kg", "count": "3" }`. */
+  additionalUserLabels?: StringMap | undefined;
+  /** The Compute Engine [availability zone](https://cloud.google.com/compute/docs/regions-zones/regions-zones) for launching worker instances to run your pipeline. In the future, worker_zone will take precedence. */
+  zone?: string | undefined;
+  /** The maximum number of Compute Engine instances to be made available to your pipeline during execution, from 1 to 1000. */
+  maxWorkers?: number | undefined;
+  /** The machine type to use for the job. Defaults to the value from the template if not specified. */
+  machineType?: string | undefined;
   /** Network to which VMs will be assigned. If empty or unspecified, the service will use the network "default". */
   network?: string | undefined;
   /** Additional experiment flags for the job. */
   additionalExperiments?: StringList | undefined;
-  /** The machine type to use for the job. Defaults to the value from the template if not specified. */
-  machineType?: string | undefined;
-  /** The Cloud Storage path to use for temporary files. Must be a valid Cloud Storage URL, beginning with `gs://`. */
-  tempLocation?: string | undefined;
-  /** The Compute Engine [availability zone](https://cloud.google.com/compute/docs/regions-zones/regions-zones) for launching worker instances to run your pipeline. In the future, worker_zone will take precedence. */
-  zone?: string | undefined;
-  /** Name for the Cloud KMS key for the job. Key format is: projects//locations//keyRings//cryptoKeys/ */
-  kmsKeyName?: string | undefined;
-  /** The Compute Engine zone (https://cloud.google.com/compute/docs/regions-zones/regions-zones) in which worker processing should occur, e.g. "us-west1-a". Mutually exclusive with worker_region. If neither worker_region nor worker_zone is specified, a zone in the control plane region is chosen based on available capacity. If both `worker_zone` and `zone` are set, `worker_zone` takes precedence. */
-  workerZone?: string | undefined;
-  /** Subnetwork to which VMs will be assigned, if desired. You can specify a subnetwork using either a complete URL or an abbreviated path. Expected to be of the form "https://www.googleapis.com/compute/v1/projects/HOST_PROJECT_ID/regions/REGION/subnetworks/SUBNETWORK" or "regions/REGION/subnetworks/SUBNETWORK". If the subnetwork is located in a Shared VPC network, you must use the complete URL. */
-  subnetwork?: string | undefined;
-  /** Additional user labels to be specified for the job. Keys and values must follow the restrictions specified in the [labeling restrictions](https://cloud.google.com/compute/docs/labeling-resources#restrictions). An object containing a list of key/value pairs. Example: `{ "name": "wrench", "mass": "1kg", "count": "3" }`. */
-  additionalUserLabels?: StringMap | undefined;
   /** Set FlexRS goal for the job. https://cloud.google.com/dataflow/docs/guides/flexrs */
   flexrsGoal?:
     | GoogleCloudDatapipelinesV1FlexTemplateRuntimeEnvironmentFlexrsGoalEnum
     | (string & {})
     | undefined;
+  /** The email address of the service account to run the job as. */
+  serviceAccountEmail?: string | undefined;
+  /** The initial number of Compute Engine instances for the job. */
+  numWorkers?: number | undefined;
+  /** The Compute Engine region (https://cloud.google.com/compute/docs/regions-zones/regions-zones) in which worker processing should occur, e.g. "us-west1". Mutually exclusive with worker_zone. If neither worker_region nor worker_zone is specified, defaults to the control plane region. */
+  workerRegion?: string | undefined;
+  /** The Compute Engine zone (https://cloud.google.com/compute/docs/regions-zones/regions-zones) in which worker processing should occur, e.g. "us-west1-a". Mutually exclusive with worker_region. If neither worker_region nor worker_zone is specified, a zone in the control plane region is chosen based on available capacity. If both `worker_zone` and `zone` are set, `worker_zone` takes precedence. */
+  workerZone?: string | undefined;
   /** Configuration for VM IPs. */
   ipConfiguration?:
     | GoogleCloudDatapipelinesV1FlexTemplateRuntimeEnvironmentIpConfigurationEnum
     | (string & {})
     | undefined;
-  /** The maximum number of Compute Engine instances to be made available to your pipeline during execution, from 1 to 1000. */
-  maxWorkers?: number | undefined;
-  /** The email address of the service account to run the job as. */
-  serviceAccountEmail?: string | undefined;
-  /** The Compute Engine region (https://cloud.google.com/compute/docs/regions-zones/regions-zones) in which worker processing should occur, e.g. "us-west1". Mutually exclusive with worker_zone. If neither worker_region nor worker_zone is specified, defaults to the control plane region. */
-  workerRegion?: string | undefined;
-  /** The initial number of Compute Engine instances for the job. */
-  numWorkers?: number | undefined;
-  /** Whether to enable Streaming Engine for the job. */
-  enableStreamingEngine?: boolean | undefined;
+  /** Name for the Cloud KMS key for the job. Key format is: projects//locations//keyRings//cryptoKeys/ */
+  kmsKeyName?: string | undefined;
 }
 /** Launch Flex Template parameter. */
 export interface GoogleCloudDatapipelinesV1LaunchFlexTemplateParameter {
-  /** The runtime environment for the Flex Template job. */
-  environment?: GoogleCloudDatapipelinesV1FlexTemplateRuntimeEnvironment | undefined;
   /** The parameters for the Flex Template. Example: `{"num_workers":"5"}` */
   parameters?: StringMap | undefined;
+  /** Cloud Storage path to a file with a JSON-serialized ContainerSpec as content. */
+  containerSpecGcsPath?: string | undefined;
+  /** Required. The job name to use for the created job. For an update job request, the job name should be the same as the existing running job. */
+  jobName?: string | undefined;
+  /** Use this to pass transform name mappings for streaming update jobs. Example: `{"oldTransformName":"newTransformName",...}` */
+  transformNameMappings?: StringMap | undefined;
+  /** The runtime environment for the Flex Template job. */
+  environment?: GoogleCloudDatapipelinesV1FlexTemplateRuntimeEnvironment | undefined;
   /** Set this to true if you are sending a request to update a running streaming job. When set, the job name should be the same as the running job. */
   update?: boolean | undefined;
   /** Launch options for this Flex Template job. This is a common set of options across languages and templates. This should not be used to pass job parameters. */
   launchOptions?: StringMap | undefined;
-  /** Use this to pass transform name mappings for streaming update jobs. Example: `{"oldTransformName":"newTransformName",...}` */
-  transformNameMappings?: StringMap | undefined;
-  /** Required. The job name to use for the created job. For an update job request, the job name should be the same as the existing running job. */
-  jobName?: string | undefined;
-  /** Cloud Storage path to a file with a JSON-serialized ContainerSpec as content. */
-  containerSpecGcsPath?: string | undefined;
 }
 /** A request to launch a Dataflow job from a Flex Template. */
 export interface GoogleCloudDatapipelinesV1LaunchFlexTemplateRequest {
-  /** If true, the request is validated but not actually executed. Defaults to false. */
-  validateOnly?: boolean | undefined;
   /** Required. The [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints) to which to direct the request. For example, `us-central1`, `us-west1`. */
   location?: string | undefined;
-  /** Required. Parameter to launch a job from a Flex Template. */
-  launchParameter?: GoogleCloudDatapipelinesV1LaunchFlexTemplateParameter | undefined;
   /** Required. The ID of the Cloud Platform project that the job belongs to. */
   projectId?: string | undefined;
+  /** If true, the request is validated but not actually executed. Defaults to false. */
+  validateOnly?: boolean | undefined;
+  /** Required. Parameter to launch a job from a Flex Template. */
+  launchParameter?: GoogleCloudDatapipelinesV1LaunchFlexTemplateParameter | undefined;
 }
 /** Workload details for creating the pipeline jobs. */
 export interface GoogleCloudDatapipelinesV1Workload {
@@ -244,10 +269,6 @@ export interface GoogleCloudDatapipelinesV1Workload {
   /** Template information and additional parameters needed to launch a Dataflow job using the flex launch API. */
   dataflowFlexTemplateRequest?: GoogleCloudDatapipelinesV1LaunchFlexTemplateRequest | undefined;
 }
-export type GoogleCloudDatapipelinesV1PipelineTypeEnum =
-  | "PIPELINE_TYPE_UNSPECIFIED"
-  | "PIPELINE_TYPE_BATCH"
-  | "PIPELINE_TYPE_STREAMING";
 /** Details of the schedule the pipeline runs on. */
 export interface GoogleCloudDatapipelinesV1ScheduleSpec {
   /** Unix-cron format of the schedule. This information is retrieved from the linked Cloud Scheduler. */
@@ -257,70 +278,102 @@ export interface GoogleCloudDatapipelinesV1ScheduleSpec {
   /** Timezone ID. This matches the timezone IDs used by the Cloud Scheduler API. If empty, UTC time is assumed. */
   timeZone?: string | undefined;
 }
+export type GoogleCloudDatapipelinesV1PipelineStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "STATE_RESUMING"
+  | "STATE_ACTIVE"
+  | "STATE_STOPPING"
+  | "STATE_ARCHIVED"
+  | "STATE_PAUSED";
+export type GoogleCloudDatapipelinesV1PipelineTypeEnum =
+  | "PIPELINE_TYPE_UNSPECIFIED"
+  | "PIPELINE_TYPE_BATCH"
+  | "PIPELINE_TYPE_STREAMING";
 /** The main pipeline entity and all the necessary metadata for launching and managing linked jobs. */
 export interface GoogleCloudDatapipelinesV1Pipeline {
-  /** The pipeline name. For example: `projects/PROJECT_ID/locations/LOCATION_ID/pipelines/PIPELINE_ID`. * `PROJECT_ID` can contain letters ([A-Za-z]), numbers ([0-9]), hyphens (-), colons (:), and periods (.). For more information, see [Identifying projects](https://cloud.google.com/resource-manager/docs/creating-managing-projects#identifying_projects). * `LOCATION_ID` is the canonical ID for the pipeline's location. The list of available locations can be obtained by calling `google.cloud.location.Locations.ListLocations`. Note that the Data Pipelines service is not available in all regions. It depends on Cloud Scheduler, an App Engine application, so it's only available in [App Engine regions](https://cloud.google.com/about/locations#region). * `PIPELINE_ID` is the ID of the pipeline. Must be unique for the selected project and location. */
-  name?: string | undefined;
-  /** Output only. Immutable. The timestamp when the pipeline was last modified. Set by the Data Pipelines service. */
-  lastUpdateTime?: string | undefined;
-  /** Required. The state of the pipeline. When the pipeline is created, the state is set to 'PIPELINE_STATE_ACTIVE' by default. State changes can be requested by setting the state to stopping, paused, or resuming. State cannot be changed through UpdatePipeline requests. */
-  state?: GoogleCloudDatapipelinesV1PipelineStateEnum | (string & {}) | undefined;
   /** Workload information for creating new jobs. */
   workload?: GoogleCloudDatapipelinesV1Workload | undefined;
+  /** The pipeline name. For example: `projects/PROJECT_ID/locations/LOCATION_ID/pipelines/PIPELINE_ID`. * `PROJECT_ID` can contain letters ([A-Za-z]), numbers ([0-9]), hyphens (-), colons (:), and periods (.). For more information, see [Identifying projects](https://cloud.google.com/resource-manager/docs/creating-managing-projects#identifying_projects). * `LOCATION_ID` is the canonical ID for the pipeline's location. The list of available locations can be obtained by calling `google.cloud.location.Locations.ListLocations`. Note that the Data Pipelines service is not available in all regions. It depends on Cloud Scheduler, an App Engine application, so it's only available in [App Engine regions](https://cloud.google.com/about/locations#region). * `PIPELINE_ID` is the ID of the pipeline. Must be unique for the selected project and location. */
+  name?: string | undefined;
   /** Required. The display name of the pipeline. It can contain only letters ([A-Za-z]), numbers ([0-9]), hyphens (-), and underscores (_). */
   displayName?: string | undefined;
-  /** Output only. Immutable. The timestamp when the pipeline was initially created. Set by the Data Pipelines service. */
-  createTime?: string | undefined;
-  /** Immutable. The sources of the pipeline (for example, Knowledge Catalog). The keys and values are set by the corresponding sources during pipeline creation. */
-  pipelineSources?: StringMap | undefined;
-  /** Required. The type of the pipeline. This field affects the scheduling of the pipeline and the type of metrics to show for the pipeline. */
-  type?: GoogleCloudDatapipelinesV1PipelineTypeEnum | (string & {}) | undefined;
   /** Internal scheduling information for a pipeline. If this information is provided, periodic jobs will be created per the schedule. If not, users are responsible for creating jobs externally. */
   scheduleInfo?: GoogleCloudDatapipelinesV1ScheduleSpec | undefined;
-  /** Output only. Number of jobs. */
-  jobCount?: number | undefined;
+  /** Output only. Immutable. The timestamp when the pipeline was initially created. Set by the Data Pipelines service. */
+  createTime?: string | undefined;
   /** Optional. A service account email to be used with the Cloud Scheduler job. If not specified, the default compute engine service account will be used. */
   schedulerServiceAccountEmail?: string | undefined;
+  /** Required. The state of the pipeline. When the pipeline is created, the state is set to 'PIPELINE_STATE_ACTIVE' by default. State changes can be requested by setting the state to stopping, paused, or resuming. State cannot be changed through UpdatePipeline requests. */
+  state?: GoogleCloudDatapipelinesV1PipelineStateEnum | (string & {}) | undefined;
+  /** Output only. Number of jobs. */
+  jobCount?: number | undefined;
+  /** Output only. Immutable. The timestamp when the pipeline was last modified. Set by the Data Pipelines service. */
+  lastUpdateTime?: string | undefined;
+  /** Required. The type of the pipeline. This field affects the scheduling of the pipeline and the type of metrics to show for the pipeline. */
+  type?: GoogleCloudDatapipelinesV1PipelineTypeEnum | (string & {}) | undefined;
+  /** Immutable. The sources of the pipeline (for example, Knowledge Catalog). The keys and values are set by the corresponding sources during pipeline creation. */
+  pipelineSources?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsPipelinesRequest extends GoogleCloudDatapipelinesV1Pipeline {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The location name. For example: `projects/PROJECT_ID/locations/LOCATION_ID`. */
   parent: string;
 }
 export interface DeleteProjectsLocationsPipelinesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The pipeline name. For example: `projects/PROJECT_ID/locations/LOCATION_ID/pipelines/PIPELINE_ID`. */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface GoogleProtobufEmpty {}
 export interface GetProjectsLocationsPipelinesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The pipeline name. For example: `projects/PROJECT_ID/locations/LOCATION_ID/pipelines/PIPELINE_ID`. */
   name: string;
 }
 export interface ListProjectsLocationsPipelinesRequest {
-  /** The maximum number of entities to return. The service may return fewer than this value, even if there are additional pages. If unspecified, the max limit is yet to be determined by the backend implementation. */
-  pageSize?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous `ListPipelines` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListPipelines` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Required. The location name. For example: `projects/PROJECT_ID/locations/LOCATION_ID`. */
-  parent: string;
   /** An expression for filtering the results of the request. If unspecified, all pipelines will be returned. Multiple filters can be applied and must be comma separated. Fields eligible for filtering are: + `type`: The type of the pipeline (streaming or batch). Allowed values are `ALL`, `BATCH`, and `STREAMING`. + `status`: The activity status of the pipeline. Allowed values are `ALL`, `ACTIVE`, `ARCHIVED`, and `PAUSED`. For example, to limit results to active batch processing pipelines: type:BATCH,status:ACTIVE */
   filter?: string | undefined;
+  /** The maximum number of entities to return. The service may return fewer than this value, even if there are additional pages. If unspecified, the max limit is yet to be determined by the backend implementation. */
+  pageSize?: number | undefined;
+  /** Required. The location name. For example: `projects/PROJECT_ID/locations/LOCATION_ID`. */
+  parent: string;
 }
 export type GoogleCloudDatapipelinesV1PipelineList = Array<GoogleCloudDatapipelinesV1Pipeline>;
 /** Response message for ListPipelines. */
 export interface GoogleCloudDatapipelinesV1ListPipelinesResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Results that matched the filter criteria and were accessible to the caller. Results are always in descending order of pipeline creation date. */
   pipelines?: GoogleCloudDatapipelinesV1PipelineList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsPipelinesJobsRequest {
-  /** Required. The pipeline name. For example: `projects/PROJECT_ID/locations/LOCATION_ID/pipelines/PIPELINE_ID`. */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of entities to return. The service may return fewer than this value, even if there are additional pages. If unspecified, the max limit will be determined by the backend implementation. */
   pageSize?: number | undefined;
+  /** Required. The pipeline name. For example: `projects/PROJECT_ID/locations/LOCATION_ID/pipelines/PIPELINE_ID`. */
+  parent: string;
   /** A page token, received from a previous `ListJobs` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListJobs` must match the call that provided the page token. */
   pageToken?: string | undefined;
+}
+export type DocumentMap = { [key: string]: unknown | undefined };
+export type DocumentMapList = Array<DocumentMap>;
+/** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
+export interface GoogleRpcStatus {
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
 }
 export type GoogleCloudDatapipelinesV1SdkVersionSdkSupportStatusEnum =
   | "UNKNOWN"
@@ -340,10 +393,10 @@ export interface GoogleCloudDatapipelinesV1SdkVersion {
 export type DoubleMap = { [key: string]: number | undefined };
 /** Pipeline job details specific to the Dataflow API. This is encapsulated here to allow for more executors to store their specific details separately. */
 export interface GoogleCloudDatapipelinesV1DataflowJobDetails {
-  /** Output only. The current number of workers used to run the jobs. Only set to a value if the job is still running. */
-  currentWorkers?: number | undefined;
   /** Output only. The SDK version used to run the job. */
   sdkVersion?: GoogleCloudDatapipelinesV1SdkVersion | undefined;
+  /** Output only. The current number of workers used to run the jobs. Only set to a value if the job is still running. */
+  currentWorkers?: number | undefined;
   /** Cached version of all the metrics of interest for the job. This value gets stored here when the job is terminated. As long as the job is running, this field is populated from the Dataflow API. */
   resourceInfo?: DoubleMap | undefined;
 }
@@ -354,31 +407,20 @@ export type GoogleCloudDatapipelinesV1JobStateEnum =
   | "STATE_DONE"
   | "STATE_FAILED"
   | "STATE_CANCELLED";
-export type DocumentMap = { [key: string]: unknown | undefined };
-export type DocumentMapList = Array<DocumentMap>;
-/** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
-export interface GoogleRpcStatus {
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
-}
 /** Definition of the job information maintained by the pipeline. Fields in this entity are retrieved from the executor API (e.g. Dataflow API). */
 export interface GoogleCloudDatapipelinesV1Job {
-  /** All the details that are specific to a Dataflow job. */
-  dataflowJobDetails?: GoogleCloudDatapipelinesV1DataflowJobDetails | undefined;
-  /** The current state of the job. */
-  state?: GoogleCloudDatapipelinesV1JobStateEnum | undefined;
   /** Output only. The internal ID for the job. */
   id?: string | undefined;
-  /** Status capturing any error code or message related to job creation or execution. */
-  status?: GoogleRpcStatus | undefined;
   /** Output only. The time of job termination. This is absent if the job is still running. */
   endTime?: string | undefined;
   /** Required. The fully qualified resource name for the job. */
   name?: string | undefined;
+  /** Status capturing any error code or message related to job creation or execution. */
+  status?: GoogleRpcStatus | undefined;
+  /** All the details that are specific to a Dataflow job. */
+  dataflowJobDetails?: GoogleCloudDatapipelinesV1DataflowJobDetails | undefined;
+  /** The current state of the job. */
+  state?: GoogleCloudDatapipelinesV1JobStateEnum | undefined;
   /** Output only. The time of job creation. */
   createTime?: string | undefined;
 }
@@ -394,6 +436,8 @@ export interface PatchProjectsLocationsPipelinesRequest extends Omit<
   GoogleCloudDatapipelinesV1Pipeline,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The pipeline name. For example: `projects/PROJECT_ID/locations/LOCATION_ID/pipelines/PIPELINE_ID`. * `PROJECT_ID` can contain letters ([A-Za-z]), numbers ([0-9]), hyphens (-), colons (:), and periods (.). For more information, see [Identifying projects](https://cloud.google.com/resource-manager/docs/creating-managing-projects#identifying_projects). * `LOCATION_ID` is the canonical ID for the pipeline's location. The list of available locations can be obtained by calling `google.cloud.location.Locations.ListLocations`. Note that the Data Pipelines service is not available in all regions. It depends on Cloud Scheduler, an App Engine application, so it's only available in [App Engine regions](https://cloud.google.com/about/locations#region). * `PIPELINE_ID` is the ID of the pipeline. Must be unique for the selected project and location. */
   name: string;
   /** The list of fields to be updated. */
@@ -402,6 +446,8 @@ export interface PatchProjectsLocationsPipelinesRequest extends Omit<
 /** Request message for RunPipeline */
 export interface GoogleCloudDatapipelinesV1RunPipelineRequest {}
 export interface RunProjectsLocationsPipelinesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The pipeline name. For example: `projects/PROJECT_ID/locations/LOCATION_ID/pipelines/PIPELINE_ID`. */
   name: string;
   /** Request body */
@@ -416,6 +462,8 @@ export interface GoogleCloudDatapipelinesV1RunPipelineResponse {
 export type GoogleCloudDatapipelinesV1StopPipelineRequest =
   GoogleCloudDatapipelinesV1RunPipelineRequest;
 export interface StopProjectsLocationsPipelinesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The pipeline name. For example: `projects/PROJECT_ID/locations/LOCATION_ID/pipelines/PIPELINE_ID`. */
   name: string;
   /** Request body */
@@ -600,6 +648,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(80, __c5, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -623,6 +672,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(80, __c5, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -642,6 +692,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(58, __c3, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -663,39 +714,39 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          zone: S.optional(S.String),
-          additionalUserLabels: S.optional(__S(48, __c3, 0)),
-          enableStreamingEngine: S.optional(S.Boolean),
+          maxWorkers: S.optional(S.Number),
           tempLocation: S.optional(S.String),
-          kmsKeyName: S.optional(S.String),
-          ipConfiguration: S.optional(S.String),
           additionalExperiments: S.optional(__S(49, __c3, 1)),
-          bypassTempDirValidation: S.optional(S.Boolean),
           network: S.optional(S.String),
-          workerZone: S.optional(S.String),
-          subnetwork: S.optional(S.String),
-          numWorkers: S.optional(S.Number),
+          zone: S.optional(S.String),
           serviceAccountEmail: S.optional(S.String),
+          subnetwork: S.optional(S.String),
+          ipConfiguration: S.optional(S.String),
+          bypassTempDirValidation: S.optional(S.Boolean),
+          workerZone: S.optional(S.String),
+          kmsKeyName: S.optional(S.String),
+          enableStreamingEngine: S.optional(S.Boolean),
           machineType: S.optional(S.String),
           workerRegion: S.optional(S.String),
-          maxWorkers: S.optional(S.Number),
+          additionalUserLabels: S.optional(__S(48, __c3, 0)),
+          numWorkers: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudDatapipelinesV1RuntimeEnvironment" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          update: S.optional(S.Boolean),
-          transformNameMapping: S.optional(__S(48, __c3, 0)),
           parameters: S.optional(__S(48, __c3, 0)),
           environment: S.optional(__S(50, __c3, 2)),
           jobName: S.optional(S.String),
+          transformNameMapping: S.optional(__S(48, __c3, 0)),
+          update: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudDatapipelinesV1LaunchTemplateParameters" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          validateOnly: S.optional(S.Boolean),
           location: S.optional(S.String),
+          validateOnly: S.optional(S.Boolean),
           projectId: S.optional(S.String),
           gcsPath: S.optional(S.String),
           launchParameters: S.optional(__S(51, __c3, 3)),
@@ -704,43 +755,43 @@ function __c3(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
+          subnetwork: S.optional(S.String),
+          tempLocation: S.optional(S.String),
+          enableStreamingEngine: S.optional(S.Boolean),
+          additionalUserLabels: S.optional(__S(48, __c3, 0)),
+          zone: S.optional(S.String),
+          maxWorkers: S.optional(S.Number),
+          machineType: S.optional(S.String),
           network: S.optional(S.String),
           additionalExperiments: S.optional(__S(49, __c3, 1)),
-          machineType: S.optional(S.String),
-          tempLocation: S.optional(S.String),
-          zone: S.optional(S.String),
-          kmsKeyName: S.optional(S.String),
-          workerZone: S.optional(S.String),
-          subnetwork: S.optional(S.String),
-          additionalUserLabels: S.optional(__S(48, __c3, 0)),
           flexrsGoal: S.optional(S.String),
-          ipConfiguration: S.optional(S.String),
-          maxWorkers: S.optional(S.Number),
           serviceAccountEmail: S.optional(S.String),
-          workerRegion: S.optional(S.String),
           numWorkers: S.optional(S.Number),
-          enableStreamingEngine: S.optional(S.Boolean),
+          workerRegion: S.optional(S.String),
+          workerZone: S.optional(S.String),
+          ipConfiguration: S.optional(S.String),
+          kmsKeyName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDatapipelinesV1FlexTemplateRuntimeEnvironment" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          environment: S.optional(__S(53, __c3, 5)),
           parameters: S.optional(__S(48, __c3, 0)),
+          containerSpecGcsPath: S.optional(S.String),
+          jobName: S.optional(S.String),
+          transformNameMappings: S.optional(__S(48, __c3, 0)),
+          environment: S.optional(__S(53, __c3, 5)),
           update: S.optional(S.Boolean),
           launchOptions: S.optional(__S(48, __c3, 0)),
-          transformNameMappings: S.optional(__S(48, __c3, 0)),
-          jobName: S.optional(S.String),
-          containerSpecGcsPath: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDatapipelinesV1LaunchFlexTemplateParameter" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          validateOnly: S.optional(S.Boolean),
           location: S.optional(S.String),
-          launchParameter: S.optional(__S(54, __c3, 6)),
           projectId: S.optional(S.String),
+          validateOnly: S.optional(S.Boolean),
+          launchParameter: S.optional(__S(54, __c3, 6)),
         }),
       ).annotate({ identifier: "GoogleCloudDatapipelinesV1LaunchFlexTemplateRequest" });
     case 8:
@@ -761,17 +812,17 @@ function __c3(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          lastUpdateTime: S.optional(S.String),
-          state: S.optional(S.String),
           workload: S.optional(__S(56, __c3, 8)),
+          name: S.optional(S.String),
           displayName: S.optional(S.String),
-          createTime: S.optional(S.String),
-          pipelineSources: S.optional(__S(48, __c3, 0)),
-          type: S.optional(S.String),
           scheduleInfo: S.optional(__S(57, __c3, 9)),
-          jobCount: S.optional(S.Number),
+          createTime: S.optional(S.String),
           schedulerServiceAccountEmail: S.optional(S.String),
+          state: S.optional(S.String),
+          jobCount: S.optional(S.Number),
+          lastUpdateTime: S.optional(S.String),
+          type: S.optional(S.String),
+          pipelineSources: S.optional(__S(48, __c3, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDatapipelinesV1Pipeline" });
   }
@@ -781,6 +832,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -803,6 +855,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -819,10 +872,11 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -836,8 +890,8 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           pipelines: S.optional(__S(113, __c7, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDatapipelinesV1ListPipelinesResponse" });
   }
@@ -847,8 +901,9 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -872,6 +927,18 @@ function __c8(j: number): any {
 function __c9(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, S.Unknown);
+    case 1:
+      return S.Array(__S(144, __c9, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.optional(S.String),
+          details: S.optional(__S(145, __c9, 1)),
+          code: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GoogleRpcStatus" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.String),
@@ -879,37 +946,25 @@ function __c9(j: number): any {
           sdkSupportStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDatapipelinesV1SdkVersion" });
-    case 1:
-      return S.Record(S.String, S.Number);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          currentWorkers: S.optional(S.Number),
-          sdkVersion: S.optional(__S(144, __c9, 0)),
-          resourceInfo: S.optional(__S(145, __c9, 1)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDatapipelinesV1DataflowJobDetails" });
-    case 3:
-      return S.Record(S.String, S.Unknown);
     case 4:
-      return S.Array(__S(147, __c9, 3));
+      return S.Record(S.String, S.Number);
     case 5:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(S.String),
-          details: S.optional(__S(148, __c9, 4)),
-          code: S.optional(S.Number),
+          sdkVersion: S.optional(__S(147, __c9, 3)),
+          currentWorkers: S.optional(S.Number),
+          resourceInfo: S.optional(__S(148, __c9, 4)),
         }),
-      ).annotate({ identifier: "GoogleRpcStatus" });
+      ).annotate({ identifier: "GoogleCloudDatapipelinesV1DataflowJobDetails" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          dataflowJobDetails: S.optional(__S(146, __c9, 2)),
-          state: S.optional(S.String),
           id: S.optional(S.String),
-          status: S.optional(__S(149, __c9, 5)),
           endTime: S.optional(S.String),
           name: S.optional(S.String),
+          status: S.optional(__S(146, __c9, 2)),
+          dataflowJobDetails: S.optional(__S(149, __c9, 5)),
+          state: S.optional(S.String),
           createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDatapipelinesV1Job" });
@@ -922,6 +977,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(58, __c3, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),

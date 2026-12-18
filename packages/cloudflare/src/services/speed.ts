@@ -47,7 +47,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class TestScheduleAlreadyExists
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -58,7 +64,13 @@ export class TestScheduleAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 400, message: { includes: "scheduled_test_already_exists" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class TestScheduleNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +81,13 @@ export class TestScheduleNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 404, message: { includes: "schedule_not_found" } }, { status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class TestScheduleQuotaReached
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -80,9 +98,16 @@ export class TestScheduleQuotaReached
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 429, message: { includes: "quota reached" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
-export type PagesTestsCreateRequestRegion =
+/** A test region. */
+export type CreatePageTestRequestRegion =
   | "asia-east1"
   | "asia-northeast1"
   | "asia-northeast2"
@@ -110,30 +135,34 @@ export interface CreatePageTestRequest {
   /** A URL. */
   url: string;
   /** A test region. */
-  region?: PagesTestsCreateRequestRegion | (string & {}) | undefined;
+  region?: CreatePageTestRequestRegion | (string & {}) | undefined;
 }
-export type PagesTestsCreateResponseDesktopReportDeviceType = "DESKTOP" | "MOBILE";
-export type PagesTestsCreateResponseDesktopReportErrorCode =
+/** The type of device. */
+export type DeviceType = "DESKTOP" | "MOBILE";
+/** The error code of the Lighthouse result. */
+export type LighthouseErrorCode =
   | "NOT_REACHABLE"
   | "DNS_FAILURE"
   | "NOT_HTML"
   | "LIGHTHOUSE_TIMEOUT"
   | "UNKNOWN";
-export interface PagesTestsCreateResponseDesktopReportError {
+export interface LighthouseReportError {
   /** The error code of the Lighthouse result. */
-  code?: PagesTestsCreateResponseDesktopReportErrorCode | null | undefined;
+  code?: LighthouseErrorCode | null | undefined;
   /** Detailed error message. */
   detail?: string | null | undefined;
   /** The final URL displayed to the user. */
   finalDisplayedUrl?: string | null | undefined;
 }
-export type PagesTestsCreateResponseDesktopReportState = "RUNNING" | "COMPLETE" | "FAILED";
-export interface PagesTestsCreateResponseDesktopReport {
+/** The state of the Lighthouse report. */
+export type LighthouseState = "RUNNING" | "COMPLETE" | "FAILED";
+/** The Lighthouse report. */
+export interface LighthouseReport {
   /** Cumulative Layout Shift. */
   cls?: number | null | undefined;
   /** The type of device. */
-  deviceType?: PagesTestsCreateResponseDesktopReportDeviceType | null | undefined;
-  error?: PagesTestsCreateResponseDesktopReportError | null | undefined;
+  deviceType?: DeviceType | null | undefined;
+  error?: LighthouseReportError | null | undefined;
   /** First Contentful Paint. */
   fcp?: number | null | undefined;
   /** The URL to the full Lighthouse JSON report. */
@@ -145,7 +174,7 @@ export interface PagesTestsCreateResponseDesktopReport {
   /** Speed Index. */
   si?: number | null | undefined;
   /** The state of the Lighthouse report. */
-  state?: PagesTestsCreateResponseDesktopReportState | null | undefined;
+  state?: LighthouseState | null | undefined;
   /** Total Blocking Time. */
   tbt?: number | null | undefined;
   /** Time To First Byte. */
@@ -153,48 +182,8 @@ export interface PagesTestsCreateResponseDesktopReport {
   /** Time To Interactive. */
   tti?: number | null | undefined;
 }
-export type PagesTestsCreateResponseMobileReportDeviceType = "DESKTOP" | "MOBILE";
-export type PagesTestsCreateResponseMobileReportErrorCode =
-  | "NOT_REACHABLE"
-  | "DNS_FAILURE"
-  | "NOT_HTML"
-  | "LIGHTHOUSE_TIMEOUT"
-  | "UNKNOWN";
-export interface PagesTestsCreateResponseMobileReportError {
-  /** The error code of the Lighthouse result. */
-  code?: PagesTestsCreateResponseMobileReportErrorCode | null | undefined;
-  /** Detailed error message. */
-  detail?: string | null | undefined;
-  /** The final URL displayed to the user. */
-  finalDisplayedUrl?: string | null | undefined;
-}
-export type PagesTestsCreateResponseMobileReportState = "RUNNING" | "COMPLETE" | "FAILED";
-export interface PagesTestsCreateResponseMobileReport {
-  /** Cumulative Layout Shift. */
-  cls?: number | null | undefined;
-  /** The type of device. */
-  deviceType?: PagesTestsCreateResponseMobileReportDeviceType | null | undefined;
-  error?: PagesTestsCreateResponseMobileReportError | null | undefined;
-  /** First Contentful Paint. */
-  fcp?: number | null | undefined;
-  /** The URL to the full Lighthouse JSON report. */
-  jsonReportUrl?: string | null | undefined;
-  /** Largest Contentful Paint. */
-  lcp?: number | null | undefined;
-  /** The Lighthouse performance score. */
-  performanceScore?: number | null | undefined;
-  /** Speed Index. */
-  si?: number | null | undefined;
-  /** The state of the Lighthouse report. */
-  state?: PagesTestsCreateResponseMobileReportState | null | undefined;
-  /** Total Blocking Time. */
-  tbt?: number | null | undefined;
-  /** Time To First Byte. */
-  ttfb?: number | null | undefined;
-  /** Time To Interactive. */
-  tti?: number | null | undefined;
-}
-export type PagesTestsCreateResponseRegionValue =
+/** A test region. */
+export type ObservatoryRegion =
   | "asia-east1"
   | "asia-northeast1"
   | "asia-northeast2"
@@ -216,30 +205,31 @@ export type PagesTestsCreateResponseRegionValue =
   | "us-east4"
   | "us-south1"
   | "us-west1";
-export interface PagesTestsCreateResponseRegion {
+/** A test region with a label. */
+export interface LabeledRegion {
   label?: string | null | undefined;
   /** A test region. */
-  value?: PagesTestsCreateResponseRegionValue | null | undefined;
+  value?: ObservatoryRegion | null | undefined;
 }
-export type PagesTestsCreateResponseScheduleFrequency = "DAILY" | "WEEKLY";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** The frequency of the test. */
+export type ScheduleFrequency = "DAILY" | "WEEKLY";
 export interface CreatePageTestResponse {
-  /** UUID. */
-  id?: string | null | undefined;
   date?: string | null | undefined;
   /** The Lighthouse report. */
-  desktopReport?: PagesTestsCreateResponseDesktopReport | null | undefined;
+  desktopReport?: LighthouseReport | null | undefined;
+  /** UUID. */
+  id?: string | null | undefined;
   /** The Lighthouse report. */
-  mobileReport?: PagesTestsCreateResponseMobileReport | null | undefined;
+  mobileReport?: LighthouseReport | null | undefined;
   /** A test region with a label. */
-  region?: PagesTestsCreateResponseRegion | null | undefined;
+  region?: LabeledRegion | null | undefined;
   /** The frequency of the test. */
-  scheduleFrequency?: PagesTestsCreateResponseScheduleFrequency | null | undefined;
+  scheduleFrequency?: ScheduleFrequency | null | undefined;
   /** A URL. */
   url?: string | null | undefined;
 }
-export type ScheduleCreateRequestFrequency = "DAILY" | "WEEKLY";
-export type ScheduleCreateRequestRegion =
+/** A test region. */
+export type CreateScheduleRequestRegion =
   | "asia-east1"
   | "asia-northeast1"
   | "asia-northeast2"
@@ -266,174 +256,42 @@ export interface CreateScheduleRequest {
   zoneId: string;
   /** A URL. */
   url: string;
+  /** A test region. */
+  region?: CreateScheduleRequestRegion | (string & {}) | undefined;
   /** The frequency of the scheduled test. Defaults to WEEKLY for free plans, DAILY for paid plans. */
-  frequency?: ScheduleCreateRequestFrequency | (string & {}) | undefined;
-  /** A test region. */
-  region?: ScheduleCreateRequestRegion | (string & {}) | undefined;
+  frequency?: ScheduleFrequency | (string & {}) | undefined;
 }
-export type ScheduleCreateResponseScheduleFrequency = "DAILY" | "WEEKLY";
-export type ScheduleCreateResponseScheduleRegion =
-  | "asia-east1"
-  | "asia-northeast1"
-  | "asia-northeast2"
-  | "asia-south1"
-  | "asia-southeast1"
-  | "australia-southeast1"
-  | "europe-north1"
-  | "europe-southwest1"
-  | "europe-west1"
-  | "europe-west2"
-  | "europe-west3"
-  | "europe-west4"
-  | "europe-west8"
-  | "europe-west9"
-  | "me-west1"
-  | "southamerica-east1"
-  | "us-central1"
-  | "us-east1"
-  | "us-east4"
-  | "us-south1"
-  | "us-west1";
-export interface ScheduleCreateResponseSchedule {
+/** The test schedule. */
+export interface ObservatorySchedule {
   /** The frequency of the test. */
-  frequency?: ScheduleCreateResponseScheduleFrequency | null | undefined;
+  frequency?: ScheduleFrequency | null | undefined;
   /** A test region. */
-  region?: ScheduleCreateResponseScheduleRegion | null | undefined;
+  region?: ObservatoryRegion | null | undefined;
   /** A URL. */
   url?: string | null | undefined;
 }
-export type ScheduleCreateResponseTestDesktopReportDeviceType = "DESKTOP" | "MOBILE";
-export type ScheduleCreateResponseTestDesktopReportErrorCode =
-  | "NOT_REACHABLE"
-  | "DNS_FAILURE"
-  | "NOT_HTML"
-  | "LIGHTHOUSE_TIMEOUT"
-  | "UNKNOWN";
-export interface ScheduleCreateResponseTestDesktopReportError {
-  /** The error code of the Lighthouse result. */
-  code?: ScheduleCreateResponseTestDesktopReportErrorCode | null | undefined;
-  /** Detailed error message. */
-  detail?: string | null | undefined;
-  /** The final URL displayed to the user. */
-  finalDisplayedUrl?: string | null | undefined;
-}
-export type ScheduleCreateResponseTestDesktopReportState = "RUNNING" | "COMPLETE" | "FAILED";
-export interface ScheduleCreateResponseTestDesktopReport {
-  /** Cumulative Layout Shift. */
-  cls?: number | null | undefined;
-  /** The type of device. */
-  deviceType?: ScheduleCreateResponseTestDesktopReportDeviceType | null | undefined;
-  error?: ScheduleCreateResponseTestDesktopReportError | null | undefined;
-  /** First Contentful Paint. */
-  fcp?: number | null | undefined;
-  /** The URL to the full Lighthouse JSON report. */
-  jsonReportUrl?: string | null | undefined;
-  /** Largest Contentful Paint. */
-  lcp?: number | null | undefined;
-  /** The Lighthouse performance score. */
-  performanceScore?: number | null | undefined;
-  /** Speed Index. */
-  si?: number | null | undefined;
-  /** The state of the Lighthouse report. */
-  state?: ScheduleCreateResponseTestDesktopReportState | null | undefined;
-  /** Total Blocking Time. */
-  tbt?: number | null | undefined;
-  /** Time To First Byte. */
-  ttfb?: number | null | undefined;
-  /** Time To Interactive. */
-  tti?: number | null | undefined;
-}
-export type ScheduleCreateResponseTestMobileReportDeviceType = "DESKTOP" | "MOBILE";
-export type ScheduleCreateResponseTestMobileReportErrorCode =
-  | "NOT_REACHABLE"
-  | "DNS_FAILURE"
-  | "NOT_HTML"
-  | "LIGHTHOUSE_TIMEOUT"
-  | "UNKNOWN";
-export interface ScheduleCreateResponseTestMobileReportError {
-  /** The error code of the Lighthouse result. */
-  code?: ScheduleCreateResponseTestMobileReportErrorCode | null | undefined;
-  /** Detailed error message. */
-  detail?: string | null | undefined;
-  /** The final URL displayed to the user. */
-  finalDisplayedUrl?: string | null | undefined;
-}
-export type ScheduleCreateResponseTestMobileReportState = "RUNNING" | "COMPLETE" | "FAILED";
-export interface ScheduleCreateResponseTestMobileReport {
-  /** Cumulative Layout Shift. */
-  cls?: number | null | undefined;
-  /** The type of device. */
-  deviceType?: ScheduleCreateResponseTestMobileReportDeviceType | null | undefined;
-  error?: ScheduleCreateResponseTestMobileReportError | null | undefined;
-  /** First Contentful Paint. */
-  fcp?: number | null | undefined;
-  /** The URL to the full Lighthouse JSON report. */
-  jsonReportUrl?: string | null | undefined;
-  /** Largest Contentful Paint. */
-  lcp?: number | null | undefined;
-  /** The Lighthouse performance score. */
-  performanceScore?: number | null | undefined;
-  /** Speed Index. */
-  si?: number | null | undefined;
-  /** The state of the Lighthouse report. */
-  state?: ScheduleCreateResponseTestMobileReportState | null | undefined;
-  /** Total Blocking Time. */
-  tbt?: number | null | undefined;
-  /** Time To First Byte. */
-  ttfb?: number | null | undefined;
-  /** Time To Interactive. */
-  tti?: number | null | undefined;
-}
-export type ScheduleCreateResponseTestRegionValue =
-  | "asia-east1"
-  | "asia-northeast1"
-  | "asia-northeast2"
-  | "asia-south1"
-  | "asia-southeast1"
-  | "australia-southeast1"
-  | "europe-north1"
-  | "europe-southwest1"
-  | "europe-west1"
-  | "europe-west2"
-  | "europe-west3"
-  | "europe-west4"
-  | "europe-west8"
-  | "europe-west9"
-  | "me-west1"
-  | "southamerica-east1"
-  | "us-central1"
-  | "us-east1"
-  | "us-east4"
-  | "us-south1"
-  | "us-west1";
-export interface ScheduleCreateResponseTestRegion {
-  label?: string | null | undefined;
-  /** A test region. */
-  value?: ScheduleCreateResponseTestRegionValue | null | undefined;
-}
-export type ScheduleCreateResponseTestScheduleFrequency = "DAILY" | "WEEKLY";
-export interface ScheduleCreateResponseTest {
-  /** UUID. */
-  id?: string | null | undefined;
+export interface PageTest {
   date?: string | null | undefined;
   /** The Lighthouse report. */
-  desktopReport?: ScheduleCreateResponseTestDesktopReport | null | undefined;
+  desktopReport?: LighthouseReport | null | undefined;
+  /** UUID. */
+  id?: string | null | undefined;
   /** The Lighthouse report. */
-  mobileReport?: ScheduleCreateResponseTestMobileReport | null | undefined;
+  mobileReport?: LighthouseReport | null | undefined;
   /** A test region with a label. */
-  region?: ScheduleCreateResponseTestRegion | null | undefined;
+  region?: LabeledRegion | null | undefined;
   /** The frequency of the test. */
-  scheduleFrequency?: ScheduleCreateResponseTestScheduleFrequency | null | undefined;
+  scheduleFrequency?: ScheduleFrequency | null | undefined;
   /** A URL. */
   url?: string | null | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateScheduleResponse {
   /** The test schedule. */
-  schedule?: ScheduleCreateResponseSchedule | null | undefined;
-  test?: ScheduleCreateResponseTest | null | undefined;
+  schedule?: ObservatorySchedule | null | undefined;
+  test?: PageTest | null | undefined;
 }
-export type PagesTestsDeleteRequestRegion =
+/** A test region. */
+export type DeletePageTestRequestRegion =
   | "asia-east1"
   | "asia-northeast1"
   | "asia-northeast2"
@@ -461,14 +319,14 @@ export interface DeletePageTestRequest {
   /** A URL. */
   url: string;
   /** A test region. */
-  region?: PagesTestsDeleteRequestRegion | (string & {}) | undefined;
+  region?: DeletePageTestRequestRegion | (string & {}) | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeletePageTestResponse {
   /** Number of items affected. */
   count?: number | null | undefined;
 }
-export type ScheduleDeleteRequestRegion =
+/** A test region. */
+export type DeleteScheduleRequestRegion =
   | "asia-east1"
   | "asia-northeast1"
   | "asia-northeast2"
@@ -496,9 +354,8 @@ export interface DeleteScheduleRequest {
   /** A URL. */
   url: string;
   /** A test region. */
-  region?: ScheduleDeleteRequestRegion | (string & {}) | undefined;
+  region?: DeleteScheduleRequestRegion | (string & {}) | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface DeleteScheduleResponse {
   /** Number of items affected. */
   count?: number | null | undefined;
@@ -510,133 +367,73 @@ export interface GetPageTestRequest {
   url: string;
   testId: string;
 }
-export type PagesTestsGetResponseDesktopReportDeviceType = "DESKTOP" | "MOBILE";
-export type PagesTestsGetResponseDesktopReportErrorCode =
-  | "NOT_REACHABLE"
-  | "DNS_FAILURE"
-  | "NOT_HTML"
-  | "LIGHTHOUSE_TIMEOUT"
-  | "UNKNOWN";
-export interface PagesTestsGetResponseDesktopReportError {
-  /** The error code of the Lighthouse result. */
-  code?: PagesTestsGetResponseDesktopReportErrorCode | null | undefined;
-  /** Detailed error message. */
-  detail?: string | null | undefined;
-  /** The final URL displayed to the user. */
-  finalDisplayedUrl?: string | null | undefined;
-}
-export type PagesTestsGetResponseDesktopReportState = "RUNNING" | "COMPLETE" | "FAILED";
-export interface PagesTestsGetResponseDesktopReport {
-  /** Cumulative Layout Shift. */
-  cls?: number | null | undefined;
-  /** The type of device. */
-  deviceType?: PagesTestsGetResponseDesktopReportDeviceType | null | undefined;
-  error?: PagesTestsGetResponseDesktopReportError | null | undefined;
-  /** First Contentful Paint. */
-  fcp?: number | null | undefined;
-  /** The URL to the full Lighthouse JSON report. */
-  jsonReportUrl?: string | null | undefined;
-  /** Largest Contentful Paint. */
-  lcp?: number | null | undefined;
-  /** The Lighthouse performance score. */
-  performanceScore?: number | null | undefined;
-  /** Speed Index. */
-  si?: number | null | undefined;
-  /** The state of the Lighthouse report. */
-  state?: PagesTestsGetResponseDesktopReportState | null | undefined;
-  /** Total Blocking Time. */
-  tbt?: number | null | undefined;
-  /** Time To First Byte. */
-  ttfb?: number | null | undefined;
-  /** Time To Interactive. */
-  tti?: number | null | undefined;
-}
-export type PagesTestsGetResponseMobileReportDeviceType = "DESKTOP" | "MOBILE";
-export type PagesTestsGetResponseMobileReportErrorCode =
-  | "NOT_REACHABLE"
-  | "DNS_FAILURE"
-  | "NOT_HTML"
-  | "LIGHTHOUSE_TIMEOUT"
-  | "UNKNOWN";
-export interface PagesTestsGetResponseMobileReportError {
-  /** The error code of the Lighthouse result. */
-  code?: PagesTestsGetResponseMobileReportErrorCode | null | undefined;
-  /** Detailed error message. */
-  detail?: string | null | undefined;
-  /** The final URL displayed to the user. */
-  finalDisplayedUrl?: string | null | undefined;
-}
-export type PagesTestsGetResponseMobileReportState = "RUNNING" | "COMPLETE" | "FAILED";
-export interface PagesTestsGetResponseMobileReport {
-  /** Cumulative Layout Shift. */
-  cls?: number | null | undefined;
-  /** The type of device. */
-  deviceType?: PagesTestsGetResponseMobileReportDeviceType | null | undefined;
-  error?: PagesTestsGetResponseMobileReportError | null | undefined;
-  /** First Contentful Paint. */
-  fcp?: number | null | undefined;
-  /** The URL to the full Lighthouse JSON report. */
-  jsonReportUrl?: string | null | undefined;
-  /** Largest Contentful Paint. */
-  lcp?: number | null | undefined;
-  /** The Lighthouse performance score. */
-  performanceScore?: number | null | undefined;
-  /** Speed Index. */
-  si?: number | null | undefined;
-  /** The state of the Lighthouse report. */
-  state?: PagesTestsGetResponseMobileReportState | null | undefined;
-  /** Total Blocking Time. */
-  tbt?: number | null | undefined;
-  /** Time To First Byte. */
-  ttfb?: number | null | undefined;
-  /** Time To Interactive. */
-  tti?: number | null | undefined;
-}
-export type PagesTestsGetResponseRegionValue =
-  | "asia-east1"
-  | "asia-northeast1"
-  | "asia-northeast2"
-  | "asia-south1"
-  | "asia-southeast1"
-  | "australia-southeast1"
-  | "europe-north1"
-  | "europe-southwest1"
-  | "europe-west1"
-  | "europe-west2"
-  | "europe-west3"
-  | "europe-west4"
-  | "europe-west8"
-  | "europe-west9"
-  | "me-west1"
-  | "southamerica-east1"
-  | "us-central1"
-  | "us-east1"
-  | "us-east4"
-  | "us-south1"
-  | "us-west1";
-export interface PagesTestsGetResponseRegion {
-  label?: string | null | undefined;
-  /** A test region. */
-  value?: PagesTestsGetResponseRegionValue | null | undefined;
-}
-export type PagesTestsGetResponseScheduleFrequency = "DAILY" | "WEEKLY";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetPageTestResponse {
-  /** UUID. */
-  id?: string | null | undefined;
   date?: string | null | undefined;
   /** The Lighthouse report. */
-  desktopReport?: PagesTestsGetResponseDesktopReport | null | undefined;
+  desktopReport?: LighthouseReport | null | undefined;
+  /** UUID. */
+  id?: string | null | undefined;
   /** The Lighthouse report. */
-  mobileReport?: PagesTestsGetResponseMobileReport | null | undefined;
+  mobileReport?: LighthouseReport | null | undefined;
   /** A test region with a label. */
-  region?: PagesTestsGetResponseRegion | null | undefined;
+  region?: LabeledRegion | null | undefined;
   /** The frequency of the test. */
-  scheduleFrequency?: PagesTestsGetResponseScheduleFrequency | null | undefined;
+  scheduleFrequency?: ScheduleFrequency | null | undefined;
   /** A URL. */
   url?: string | null | undefined;
 }
-export type ScheduleGetRequestRegion =
+export interface GetPageTrendRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** A URL. */
+  url: string;
+  /** A test region. */
+  region: ObservatoryRegion | (string & {});
+  /** The type of device. */
+  deviceType: DeviceType | (string & {});
+  start: string;
+  end?: string | undefined;
+  /** The timezone of the start and end timestamps. */
+  tz: string;
+  /** A comma-separated list of metrics to include in the results. */
+  metrics: string;
+}
+/** Cumulative Layout Shift trend. */
+export type GetPageTrendResponseCls = Array<number | null>;
+/** First Contentful Paint trend. */
+export type GetPageTrendResponseFcp = Array<number | null>;
+/** Largest Contentful Paint trend. */
+export type GetPageTrendResponseLcp = Array<number | null>;
+/** The Lighthouse score trend. */
+export type GetPageTrendResponsePerformanceScore = Array<number | null>;
+/** Speed Index trend. */
+export type GetPageTrendResponseSi = Array<number | null>;
+/** Total Blocking Time trend. */
+export type GetPageTrendResponseTbt = Array<number | null>;
+/** Time To First Byte trend. */
+export type GetPageTrendResponseTtfb = Array<number | null>;
+/** Time To Interactive trend. */
+export type GetPageTrendResponseTti = Array<number | null>;
+export interface GetPageTrendResponse {
+  /** Cumulative Layout Shift trend. */
+  cls?: GetPageTrendResponseCls | null | undefined;
+  /** First Contentful Paint trend. */
+  fcp?: GetPageTrendResponseFcp | null | undefined;
+  /** Largest Contentful Paint trend. */
+  lcp?: GetPageTrendResponseLcp | null | undefined;
+  /** The Lighthouse score trend. */
+  performanceScore?: GetPageTrendResponsePerformanceScore | null | undefined;
+  /** Speed Index trend. */
+  si?: GetPageTrendResponseSi | null | undefined;
+  /** Total Blocking Time trend. */
+  tbt?: GetPageTrendResponseTbt | null | undefined;
+  /** Time To First Byte trend. */
+  ttfb?: GetPageTrendResponseTtfb | null | undefined;
+  /** Time To Interactive trend. */
+  tti?: GetPageTrendResponseTti | null | undefined;
+}
+/** A test region. */
+export type GetScheduleRequestRegion =
   | "asia-east1"
   | "asia-northeast1"
   | "asia-northeast2"
@@ -664,37 +461,13 @@ export interface GetScheduleRequest {
   /** A URL. */
   url: string;
   /** A test region. */
-  region?: ScheduleGetRequestRegion | (string & {}) | undefined;
+  region?: GetScheduleRequestRegion | (string & {}) | undefined;
 }
-export type ScheduleGetResponseFrequency = "DAILY" | "WEEKLY";
-export type ScheduleGetResponseRegion =
-  | "asia-east1"
-  | "asia-northeast1"
-  | "asia-northeast2"
-  | "asia-south1"
-  | "asia-southeast1"
-  | "australia-southeast1"
-  | "europe-north1"
-  | "europe-southwest1"
-  | "europe-west1"
-  | "europe-west2"
-  | "europe-west3"
-  | "europe-west4"
-  | "europe-west8"
-  | "europe-west9"
-  | "me-west1"
-  | "southamerica-east1"
-  | "us-central1"
-  | "us-east1"
-  | "us-east4"
-  | "us-south1"
-  | "us-west1";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetScheduleResponse {
   /** The frequency of the test. */
-  frequency?: ScheduleGetResponseFrequency | null | undefined;
+  frequency?: ScheduleFrequency | null | undefined;
   /** A test region. */
-  region?: ScheduleGetResponseRegion | null | undefined;
+  region?: ObservatoryRegion | null | undefined;
   /** A URL. */
   url?: string | null | undefined;
 }
@@ -702,364 +475,73 @@ export interface ListAvailabilitiesRequest {
   /** Identifier. */
   zoneId: string;
 }
-export interface AvailabilitiesListResponseQuotaQuotasPerPlanValue {
+/** Counts per account plan. */
+export interface PlanPropertiesInfo {
   business?: number | null | undefined;
   enterprise?: number | null | undefined;
   free?: number | null | undefined;
   pro?: number | null | undefined;
 }
-export interface AvailabilitiesListResponseQuotaQuotasPerPlan {
+/** The number of tests available per plan. */
+export interface ListAvailabilitiesResponseQuotaQuotasPerPlan {
   /** Counts per account plan. */
-  value?: AvailabilitiesListResponseQuotaQuotasPerPlanValue | null | undefined;
+  value?: PlanPropertiesInfo | null | undefined;
 }
-export type AvailabilitiesListResponseQuotaScheduleQuotasPerPlanValue =
-  AvailabilitiesListResponseQuotaQuotasPerPlanValue;
-export type AvailabilitiesListResponseQuotaScheduleQuotasPerPlan =
-  AvailabilitiesListResponseQuotaQuotasPerPlan;
-export interface AvailabilitiesListResponseQuota {
+/** The number of schedules available per plan. */
+export type ListAvailabilitiesResponseQuotaScheduleQuotasPerPlan =
+  ListAvailabilitiesResponseQuotaQuotasPerPlan;
+export interface ListAvailabilitiesResponseQuota {
   /** Cloudflare plan. */
   plan?: string | null | undefined;
   /** The number of tests available per plan. */
-  quotasPerPlan?: AvailabilitiesListResponseQuotaQuotasPerPlan | null | undefined;
+  quotasPerPlan?: ListAvailabilitiesResponseQuotaQuotasPerPlan | null | undefined;
   /** The number of remaining schedules available. */
   remainingSchedules?: number | null | undefined;
   /** The number of remaining tests available. */
   remainingTests?: number | null | undefined;
   /** The number of schedules available per plan. */
-  scheduleQuotasPerPlan?: AvailabilitiesListResponseQuotaQuotasPerPlan | null | undefined;
+  scheduleQuotasPerPlan?: ListAvailabilitiesResponseQuotaQuotasPerPlan | null | undefined;
 }
-export type AvailabilitiesListResponseRegionsItemValue =
-  | "asia-east1"
-  | "asia-northeast1"
-  | "asia-northeast2"
-  | "asia-south1"
-  | "asia-southeast1"
-  | "australia-southeast1"
-  | "europe-north1"
-  | "europe-southwest1"
-  | "europe-west1"
-  | "europe-west2"
-  | "europe-west3"
-  | "europe-west4"
-  | "europe-west8"
-  | "europe-west9"
-  | "me-west1"
-  | "southamerica-east1"
-  | "us-central1"
-  | "us-east1"
-  | "us-east4"
-  | "us-south1"
-  | "us-west1";
-export interface AvailabilitiesListResponseRegionsItem {
-  label?: string | null | undefined;
-  /** A test region. */
-  value?: AvailabilitiesListResponseRegionsItemValue | null | undefined;
+export type ListAvailabilitiesResponseRegions = Array<LabeledRegion>;
+export type ListAvailabilitiesResponseRegionsPerPlanBusiness = Array<LabeledRegion>;
+export type ListAvailabilitiesResponseRegionsPerPlanEnterprise = Array<LabeledRegion>;
+export type ListAvailabilitiesResponseRegionsPerPlanFree = Array<LabeledRegion>;
+export type ListAvailabilitiesResponseRegionsPerPlanPro = Array<LabeledRegion>;
+/** Available regions. */
+export interface ListAvailabilitiesResponseRegionsPerPlan {
+  business?: ListAvailabilitiesResponseRegionsPerPlanBusiness | null | undefined;
+  enterprise?: ListAvailabilitiesResponseRegionsPerPlanEnterprise | null | undefined;
+  free?: ListAvailabilitiesResponseRegionsPerPlanFree | null | undefined;
+  pro?: ListAvailabilitiesResponseRegionsPerPlanPro | null | undefined;
 }
-export type AvailabilitiesListResponseRegionsList = Array<AvailabilitiesListResponseRegionsItem>;
-export type AvailabilitiesListResponseRegionsPerPlanBusinessItemValue =
-  | "asia-east1"
-  | "asia-northeast1"
-  | "asia-northeast2"
-  | "asia-south1"
-  | "asia-southeast1"
-  | "australia-southeast1"
-  | "europe-north1"
-  | "europe-southwest1"
-  | "europe-west1"
-  | "europe-west2"
-  | "europe-west3"
-  | "europe-west4"
-  | "europe-west8"
-  | "europe-west9"
-  | "me-west1"
-  | "southamerica-east1"
-  | "us-central1"
-  | "us-east1"
-  | "us-east4"
-  | "us-south1"
-  | "us-west1";
-export interface AvailabilitiesListResponseRegionsPerPlanBusinessItem {
-  label?: string | null | undefined;
-  /** A test region. */
-  value?: AvailabilitiesListResponseRegionsPerPlanBusinessItemValue | null | undefined;
-}
-export type AvailabilitiesListResponseRegionsPerPlanBusinessList =
-  Array<AvailabilitiesListResponseRegionsPerPlanBusinessItem>;
-export type AvailabilitiesListResponseRegionsPerPlanEnterpriseItemValue =
-  | "asia-east1"
-  | "asia-northeast1"
-  | "asia-northeast2"
-  | "asia-south1"
-  | "asia-southeast1"
-  | "australia-southeast1"
-  | "europe-north1"
-  | "europe-southwest1"
-  | "europe-west1"
-  | "europe-west2"
-  | "europe-west3"
-  | "europe-west4"
-  | "europe-west8"
-  | "europe-west9"
-  | "me-west1"
-  | "southamerica-east1"
-  | "us-central1"
-  | "us-east1"
-  | "us-east4"
-  | "us-south1"
-  | "us-west1";
-export interface AvailabilitiesListResponseRegionsPerPlanEnterpriseItem {
-  label?: string | null | undefined;
-  /** A test region. */
-  value?: AvailabilitiesListResponseRegionsPerPlanEnterpriseItemValue | null | undefined;
-}
-export type AvailabilitiesListResponseRegionsPerPlanEnterpriseList =
-  Array<AvailabilitiesListResponseRegionsPerPlanEnterpriseItem>;
-export type AvailabilitiesListResponseRegionsPerPlanFreeItemValue =
-  | "asia-east1"
-  | "asia-northeast1"
-  | "asia-northeast2"
-  | "asia-south1"
-  | "asia-southeast1"
-  | "australia-southeast1"
-  | "europe-north1"
-  | "europe-southwest1"
-  | "europe-west1"
-  | "europe-west2"
-  | "europe-west3"
-  | "europe-west4"
-  | "europe-west8"
-  | "europe-west9"
-  | "me-west1"
-  | "southamerica-east1"
-  | "us-central1"
-  | "us-east1"
-  | "us-east4"
-  | "us-south1"
-  | "us-west1";
-export interface AvailabilitiesListResponseRegionsPerPlanFreeItem {
-  label?: string | null | undefined;
-  /** A test region. */
-  value?: AvailabilitiesListResponseRegionsPerPlanFreeItemValue | null | undefined;
-}
-export type AvailabilitiesListResponseRegionsPerPlanFreeList =
-  Array<AvailabilitiesListResponseRegionsPerPlanFreeItem>;
-export type AvailabilitiesListResponseRegionsPerPlanProItemValue =
-  | "asia-east1"
-  | "asia-northeast1"
-  | "asia-northeast2"
-  | "asia-south1"
-  | "asia-southeast1"
-  | "australia-southeast1"
-  | "europe-north1"
-  | "europe-southwest1"
-  | "europe-west1"
-  | "europe-west2"
-  | "europe-west3"
-  | "europe-west4"
-  | "europe-west8"
-  | "europe-west9"
-  | "me-west1"
-  | "southamerica-east1"
-  | "us-central1"
-  | "us-east1"
-  | "us-east4"
-  | "us-south1"
-  | "us-west1";
-export interface AvailabilitiesListResponseRegionsPerPlanProItem {
-  label?: string | null | undefined;
-  /** A test region. */
-  value?: AvailabilitiesListResponseRegionsPerPlanProItemValue | null | undefined;
-}
-export type AvailabilitiesListResponseRegionsPerPlanProList =
-  Array<AvailabilitiesListResponseRegionsPerPlanProItem>;
-export interface AvailabilitiesListResponseRegionsPerPlan {
-  business?: AvailabilitiesListResponseRegionsPerPlanBusinessList | null | undefined;
-  enterprise?: AvailabilitiesListResponseRegionsPerPlanEnterpriseList | null | undefined;
-  free?: AvailabilitiesListResponseRegionsPerPlanFreeList | null | undefined;
-  pro?: AvailabilitiesListResponseRegionsPerPlanProList | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface ListAvailabilitiesResponse {
-  quota?: AvailabilitiesListResponseQuota | null | undefined;
-  regions?: AvailabilitiesListResponseRegionsList | null | undefined;
+  quota?: ListAvailabilitiesResponseQuota | null | undefined;
+  regions?: ListAvailabilitiesResponseRegions | null | undefined;
   /** Available regions. */
-  regionsPerPlan?: AvailabilitiesListResponseRegionsPerPlan | null | undefined;
+  regionsPerPlan?: ListAvailabilitiesResponseRegionsPerPlan | null | undefined;
 }
 export interface ListPagesRequest {
   /** Identifier. */
   zoneId: string;
 }
-export type PagesListResultItemRegionValue =
-  | "asia-east1"
-  | "asia-northeast1"
-  | "asia-northeast2"
-  | "asia-south1"
-  | "asia-southeast1"
-  | "australia-southeast1"
-  | "europe-north1"
-  | "europe-southwest1"
-  | "europe-west1"
-  | "europe-west2"
-  | "europe-west3"
-  | "europe-west4"
-  | "europe-west8"
-  | "europe-west9"
-  | "me-west1"
-  | "southamerica-east1"
-  | "us-central1"
-  | "us-east1"
-  | "us-east4"
-  | "us-south1"
-  | "us-west1";
-export interface PagesListResultItemRegion {
-  label?: string | null | undefined;
-  /** A test region. */
-  value?: PagesListResultItemRegionValue | null | undefined;
-}
-export type PagesListResultItemScheduleFrequency = "DAILY" | "WEEKLY";
-export type PagesListResultItemTestsItemDesktopReportDeviceType = "DESKTOP" | "MOBILE";
-export type PagesListResultItemTestsItemDesktopReportErrorCode =
-  | "NOT_REACHABLE"
-  | "DNS_FAILURE"
-  | "NOT_HTML"
-  | "LIGHTHOUSE_TIMEOUT"
-  | "UNKNOWN";
-export interface PagesListResultItemTestsItemDesktopReportError {
-  /** The error code of the Lighthouse result. */
-  code?: PagesListResultItemTestsItemDesktopReportErrorCode | null | undefined;
-  /** Detailed error message. */
-  detail?: string | null | undefined;
-  /** The final URL displayed to the user. */
-  finalDisplayedUrl?: string | null | undefined;
-}
-export type PagesListResultItemTestsItemDesktopReportState = "RUNNING" | "COMPLETE" | "FAILED";
-export interface PagesListResultItemTestsItemDesktopReport {
-  /** Cumulative Layout Shift. */
-  cls?: number | null | undefined;
-  /** The type of device. */
-  deviceType?: PagesListResultItemTestsItemDesktopReportDeviceType | null | undefined;
-  error?: PagesListResultItemTestsItemDesktopReportError | null | undefined;
-  /** First Contentful Paint. */
-  fcp?: number | null | undefined;
-  /** The URL to the full Lighthouse JSON report. */
-  jsonReportUrl?: string | null | undefined;
-  /** Largest Contentful Paint. */
-  lcp?: number | null | undefined;
-  /** The Lighthouse performance score. */
-  performanceScore?: number | null | undefined;
-  /** Speed Index. */
-  si?: number | null | undefined;
-  /** The state of the Lighthouse report. */
-  state?: PagesListResultItemTestsItemDesktopReportState | null | undefined;
-  /** Total Blocking Time. */
-  tbt?: number | null | undefined;
-  /** Time To First Byte. */
-  ttfb?: number | null | undefined;
-  /** Time To Interactive. */
-  tti?: number | null | undefined;
-}
-export type PagesListResultItemTestsItemMobileReportDeviceType = "DESKTOP" | "MOBILE";
-export type PagesListResultItemTestsItemMobileReportErrorCode =
-  | "NOT_REACHABLE"
-  | "DNS_FAILURE"
-  | "NOT_HTML"
-  | "LIGHTHOUSE_TIMEOUT"
-  | "UNKNOWN";
-export interface PagesListResultItemTestsItemMobileReportError {
-  /** The error code of the Lighthouse result. */
-  code?: PagesListResultItemTestsItemMobileReportErrorCode | null | undefined;
-  /** Detailed error message. */
-  detail?: string | null | undefined;
-  /** The final URL displayed to the user. */
-  finalDisplayedUrl?: string | null | undefined;
-}
-export type PagesListResultItemTestsItemMobileReportState = "RUNNING" | "COMPLETE" | "FAILED";
-export interface PagesListResultItemTestsItemMobileReport {
-  /** Cumulative Layout Shift. */
-  cls?: number | null | undefined;
-  /** The type of device. */
-  deviceType?: PagesListResultItemTestsItemMobileReportDeviceType | null | undefined;
-  error?: PagesListResultItemTestsItemMobileReportError | null | undefined;
-  /** First Contentful Paint. */
-  fcp?: number | null | undefined;
-  /** The URL to the full Lighthouse JSON report. */
-  jsonReportUrl?: string | null | undefined;
-  /** Largest Contentful Paint. */
-  lcp?: number | null | undefined;
-  /** The Lighthouse performance score. */
-  performanceScore?: number | null | undefined;
-  /** Speed Index. */
-  si?: number | null | undefined;
-  /** The state of the Lighthouse report. */
-  state?: PagesListResultItemTestsItemMobileReportState | null | undefined;
-  /** Total Blocking Time. */
-  tbt?: number | null | undefined;
-  /** Time To First Byte. */
-  ttfb?: number | null | undefined;
-  /** Time To Interactive. */
-  tti?: number | null | undefined;
-}
-export type PagesListResultItemTestsItemRegionValue =
-  | "asia-east1"
-  | "asia-northeast1"
-  | "asia-northeast2"
-  | "asia-south1"
-  | "asia-southeast1"
-  | "australia-southeast1"
-  | "europe-north1"
-  | "europe-southwest1"
-  | "europe-west1"
-  | "europe-west2"
-  | "europe-west3"
-  | "europe-west4"
-  | "europe-west8"
-  | "europe-west9"
-  | "me-west1"
-  | "southamerica-east1"
-  | "us-central1"
-  | "us-east1"
-  | "us-east4"
-  | "us-south1"
-  | "us-west1";
-export interface PagesListResultItemTestsItemRegion {
-  label?: string | null | undefined;
-  /** A test region. */
-  value?: PagesListResultItemTestsItemRegionValue | null | undefined;
-}
-export type PagesListResultItemTestsItemScheduleFrequency = "DAILY" | "WEEKLY";
-export interface PagesListResultItemTestsItem {
-  /** UUID. */
-  id?: string | null | undefined;
-  date?: string | null | undefined;
-  /** The Lighthouse report. */
-  desktopReport?: PagesListResultItemTestsItemDesktopReport | null | undefined;
-  /** The Lighthouse report. */
-  mobileReport?: PagesListResultItemTestsItemMobileReport | null | undefined;
+export type ListPagesResponseResultItemTests = Array<PageTest>;
+export interface ListPagesResponseResultItem {
   /** A test region with a label. */
-  region?: PagesListResultItemTestsItemRegion | null | undefined;
+  region?: LabeledRegion | null | undefined;
   /** The frequency of the test. */
-  scheduleFrequency?: PagesListResultItemTestsItemScheduleFrequency | null | undefined;
+  scheduleFrequency?: ScheduleFrequency | null | undefined;
+  tests?: ListPagesResponseResultItemTests | null | undefined;
   /** A URL. */
   url?: string | null | undefined;
 }
-export type PagesListResultItemTestsList = Array<PagesListResultItemTestsItem>;
-export interface PagesListResultItem {
-  /** A test region with a label. */
-  region?: PagesListResultItemRegion | null | undefined;
-  /** The frequency of the test. */
-  scheduleFrequency?: PagesListResultItemScheduleFrequency | null | undefined;
-  tests?: PagesListResultItemTestsList | null | undefined;
-  /** A URL. */
-  url?: string | null | undefined;
-}
-export type PagesListResultList = Array<PagesListResultItem>;
+export type ListPagesResponseResult = Array<ListPagesResponseResultItem>;
 export interface ListPagesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: PagesListResultList;
+  result: ListPagesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type PagesTestsListRequestRegion =
+/** A test region. */
+export type ListPageTestsRequestRegion =
   | "asia-east1"
   | "asia-northeast1"
   | "asia-northeast2"
@@ -1089,208 +571,16 @@ export interface ListPageTestsRequest {
   page?: number | undefined;
   perPage?: number | undefined;
   /** A test region. */
-  region?: PagesTestsListRequestRegion | (string & {}) | undefined;
+  region?: ListPageTestsRequestRegion | (string & {}) | undefined;
 }
-export type PagesTestsListResultItemDesktopReportDeviceType = "DESKTOP" | "MOBILE";
-export type PagesTestsListResultItemDesktopReportErrorCode =
-  | "NOT_REACHABLE"
-  | "DNS_FAILURE"
-  | "NOT_HTML"
-  | "LIGHTHOUSE_TIMEOUT"
-  | "UNKNOWN";
-export interface PagesTestsListResultItemDesktopReportError {
-  /** The error code of the Lighthouse result. */
-  code?: PagesTestsListResultItemDesktopReportErrorCode | null | undefined;
-  /** Detailed error message. */
-  detail?: string | null | undefined;
-  /** The final URL displayed to the user. */
-  finalDisplayedUrl?: string | null | undefined;
-}
-export type PagesTestsListResultItemDesktopReportState = "RUNNING" | "COMPLETE" | "FAILED";
-export interface PagesTestsListResultItemDesktopReport {
-  /** Cumulative Layout Shift. */
-  cls?: number | null | undefined;
-  /** The type of device. */
-  deviceType?: PagesTestsListResultItemDesktopReportDeviceType | null | undefined;
-  error?: PagesTestsListResultItemDesktopReportError | null | undefined;
-  /** First Contentful Paint. */
-  fcp?: number | null | undefined;
-  /** The URL to the full Lighthouse JSON report. */
-  jsonReportUrl?: string | null | undefined;
-  /** Largest Contentful Paint. */
-  lcp?: number | null | undefined;
-  /** The Lighthouse performance score. */
-  performanceScore?: number | null | undefined;
-  /** Speed Index. */
-  si?: number | null | undefined;
-  /** The state of the Lighthouse report. */
-  state?: PagesTestsListResultItemDesktopReportState | null | undefined;
-  /** Total Blocking Time. */
-  tbt?: number | null | undefined;
-  /** Time To First Byte. */
-  ttfb?: number | null | undefined;
-  /** Time To Interactive. */
-  tti?: number | null | undefined;
-}
-export type PagesTestsListResultItemMobileReportDeviceType = "DESKTOP" | "MOBILE";
-export type PagesTestsListResultItemMobileReportErrorCode =
-  | "NOT_REACHABLE"
-  | "DNS_FAILURE"
-  | "NOT_HTML"
-  | "LIGHTHOUSE_TIMEOUT"
-  | "UNKNOWN";
-export interface PagesTestsListResultItemMobileReportError {
-  /** The error code of the Lighthouse result. */
-  code?: PagesTestsListResultItemMobileReportErrorCode | null | undefined;
-  /** Detailed error message. */
-  detail?: string | null | undefined;
-  /** The final URL displayed to the user. */
-  finalDisplayedUrl?: string | null | undefined;
-}
-export type PagesTestsListResultItemMobileReportState = "RUNNING" | "COMPLETE" | "FAILED";
-export interface PagesTestsListResultItemMobileReport {
-  /** Cumulative Layout Shift. */
-  cls?: number | null | undefined;
-  /** The type of device. */
-  deviceType?: PagesTestsListResultItemMobileReportDeviceType | null | undefined;
-  error?: PagesTestsListResultItemMobileReportError | null | undefined;
-  /** First Contentful Paint. */
-  fcp?: number | null | undefined;
-  /** The URL to the full Lighthouse JSON report. */
-  jsonReportUrl?: string | null | undefined;
-  /** Largest Contentful Paint. */
-  lcp?: number | null | undefined;
-  /** The Lighthouse performance score. */
-  performanceScore?: number | null | undefined;
-  /** Speed Index. */
-  si?: number | null | undefined;
-  /** The state of the Lighthouse report. */
-  state?: PagesTestsListResultItemMobileReportState | null | undefined;
-  /** Total Blocking Time. */
-  tbt?: number | null | undefined;
-  /** Time To First Byte. */
-  ttfb?: number | null | undefined;
-  /** Time To Interactive. */
-  tti?: number | null | undefined;
-}
-export type PagesTestsListResultItemRegionValue =
-  | "asia-east1"
-  | "asia-northeast1"
-  | "asia-northeast2"
-  | "asia-south1"
-  | "asia-southeast1"
-  | "australia-southeast1"
-  | "europe-north1"
-  | "europe-southwest1"
-  | "europe-west1"
-  | "europe-west2"
-  | "europe-west3"
-  | "europe-west4"
-  | "europe-west8"
-  | "europe-west9"
-  | "me-west1"
-  | "southamerica-east1"
-  | "us-central1"
-  | "us-east1"
-  | "us-east4"
-  | "us-south1"
-  | "us-west1";
-export interface PagesTestsListResultItemRegion {
-  label?: string | null | undefined;
-  /** A test region. */
-  value?: PagesTestsListResultItemRegionValue | null | undefined;
-}
-export type PagesTestsListResultItemScheduleFrequency = "DAILY" | "WEEKLY";
-export interface PagesTestsListResultItem {
-  /** UUID. */
-  id?: string | null | undefined;
-  date?: string | null | undefined;
-  /** The Lighthouse report. */
-  desktopReport?: PagesTestsListResultItemDesktopReport | null | undefined;
-  /** The Lighthouse report. */
-  mobileReport?: PagesTestsListResultItemMobileReport | null | undefined;
-  /** A test region with a label. */
-  region?: PagesTestsListResultItemRegion | null | undefined;
-  /** The frequency of the test. */
-  scheduleFrequency?: PagesTestsListResultItemScheduleFrequency | null | undefined;
-  /** A URL. */
-  url?: string | null | undefined;
-}
-export type PagesTestsListResultList = Array<PagesTestsListResultItem>;
+export type ListPageTestsResponseResult = Array<PageTest>;
 export interface ListPageTestsResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: PagesTestsListResultList;
+  result: ListPageTestsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type PagesTrendRequestDeviceType = "DESKTOP" | "MOBILE";
-export type PagesTrendRequestRegion =
-  | "asia-east1"
-  | "asia-northeast1"
-  | "asia-northeast2"
-  | "asia-south1"
-  | "asia-southeast1"
-  | "australia-southeast1"
-  | "europe-north1"
-  | "europe-southwest1"
-  | "europe-west1"
-  | "europe-west2"
-  | "europe-west3"
-  | "europe-west4"
-  | "europe-west8"
-  | "europe-west9"
-  | "me-west1"
-  | "southamerica-east1"
-  | "us-central1"
-  | "us-east1"
-  | "us-east4"
-  | "us-south1"
-  | "us-west1";
-export interface TrendPageRequest {
-  /** Identifier. */
-  zoneId: string;
-  /** A URL. */
-  url: string;
-  /** The type of device. */
-  deviceType: PagesTrendRequestDeviceType | (string & {});
-  /** A comma-separated list of metrics to include in the results. */
-  metrics: string;
-  /** A test region. */
-  region: PagesTrendRequestRegion | (string & {});
-  start: string;
-  /** The timezone of the start and end timestamps. */
-  tz: string;
-  end?: string | undefined;
-}
-export type PagesTrendResponseClsList = Array<number>;
-export type PagesTrendResponseFcpList = Array<number>;
-export type PagesTrendResponseLcpList = Array<number>;
-export type PagesTrendResponsePerformanceScoreList = Array<number>;
-export type PagesTrendResponseSiList = Array<number>;
-export type PagesTrendResponseTbtList = Array<number>;
-export type PagesTrendResponseTtfbList = Array<number>;
-export type PagesTrendResponseTtiList = Array<number>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface TrendPageResponse {
-  /** Cumulative Layout Shift trend. */
-  cls?: PagesTrendResponseClsList | null | undefined;
-  /** First Contentful Paint trend. */
-  fcp?: PagesTrendResponseFcpList | null | undefined;
-  /** Largest Contentful Paint trend. */
-  lcp?: PagesTrendResponseLcpList | null | undefined;
-  /** The Lighthouse score trend. */
-  performanceScore?: PagesTrendResponsePerformanceScoreList | null | undefined;
-  /** Speed Index trend. */
-  si?: PagesTrendResponseSiList | null | undefined;
-  /** Total Blocking Time trend. */
-  tbt?: PagesTrendResponseTbtList | null | undefined;
-  /** Time To First Byte trend. */
-  ttfb?: PagesTrendResponseTtfbList | null | undefined;
-  /** Time To Interactive trend. */
-  tti?: PagesTrendResponseTtiList | null | undefined;
-}
 export type CreatePageTestError = CloudflareOpError;
-/** Starts a test for a specific webpage, in a specific region. */
+/** Start page test Starts a test for a specific webpage, in a specific region. */
 export const createPageTest: API.OperationMethod<
   CreatePageTestRequest,
   CreatePageTestResponse,
@@ -1312,7 +602,7 @@ export type CreateScheduleError =
   | TestScheduleQuotaReached
   | Forbidden
   | CloudflareOpError;
-/** Creates a scheduled test for a page. */
+/** Create scheduled page test Creates a scheduled test for a page. */
 export const createSchedule: API.OperationMethod<
   CreateScheduleRequest,
   CreateScheduleResponse,
@@ -1330,7 +620,7 @@ export const createSchedule: API.OperationMethod<
 }));
 
 export type DeletePageTestError = CloudflareOpError;
-/** Deletes all tests for a specific webpage from a specific region. Deleted tests are still counted as part of the quota. */
+/** Delete all page tests Deletes all tests for a specific webpage from a specific region. Deleted tests are still counted as part of the quota. */
 export const deletePageTest: API.OperationMethod<
   DeletePageTestRequest,
   DeletePageTestResponse,
@@ -1348,7 +638,7 @@ export const deletePageTest: API.OperationMethod<
 }));
 
 export type DeleteScheduleError = TestScheduleNotFound | Forbidden | CloudflareOpError;
-/** Deletes a scheduled test for a page. */
+/** Delete scheduled page test Deletes a scheduled test for a page. */
 export const deleteSchedule: API.OperationMethod<
   DeleteScheduleRequest,
   DeleteScheduleResponse,
@@ -1366,7 +656,7 @@ export const deleteSchedule: API.OperationMethod<
 }));
 
 export type GetPageTestError = CloudflareOpError;
-/** Retrieves the result of a specific test. */
+/** Get a page test result Retrieves the result of a specific test. */
 export const getPageTest: API.OperationMethod<
   GetPageTestRequest,
   GetPageTestResponse,
@@ -1383,16 +673,34 @@ export const getPageTest: API.OperationMethod<
   span: "GetPageTest",
 }));
 
+export type GetPageTrendError = CloudflareOpError;
+/** List core web vital metrics trend Lists the core web vital metrics trend over time for a specific page. */
+export const getPageTrend: API.OperationMethod<
+  GetPageTrendRequest,
+  GetPageTrendResponse,
+  GetPageTrendError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(120, __c15, 0) as any as S.Schema<GetPageTrendRequest>,
+  output: __S(122, __c15, 2) as any as S.Schema<GetPageTrendResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPageTrend",
+}));
+
 export type GetScheduleError = TestScheduleNotFound | Forbidden | CloudflareOpError;
-/** Retrieves the test schedule for a page in a specific region. */
+/** Get a page test schedule Retrieves the test schedule for a page in a specific region. */
 export const getSchedule: API.OperationMethod<
   GetScheduleRequest,
   GetScheduleResponse,
   GetScheduleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<GetScheduleRequest>,
-  output: __S(121, __c15, 1) as any as S.Schema<GetScheduleResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<GetScheduleRequest>,
+  output: __S(1, __c0, 1) as any as S.Schema<GetScheduleResponse>,
   errors: [TestScheduleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1402,15 +710,15 @@ export const getSchedule: API.OperationMethod<
 }));
 
 export type ListAvailabilitiesError = CloudflareOpError;
-/** Retrieves quota for all plans, as well as the current zone quota. */
+/** Get quota and availability Retrieves quota for all plans, as well as the current zone quota. */
 export const listAvailabilities: API.OperationMethod<
   ListAvailabilitiesRequest,
   ListAvailabilitiesResponse,
   ListAvailabilitiesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<ListAvailabilitiesRequest>,
-  output: __S(6, __c0, 6) as any as S.Schema<ListAvailabilitiesResponse>,
+  input: __S(8, __c1, 0) as any as S.Schema<ListAvailabilitiesRequest>,
+  output: __S(14, __c1, 6) as any as S.Schema<ListAvailabilitiesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1420,17 +728,17 @@ export const listAvailabilities: API.OperationMethod<
 }));
 
 export type ListPagesError = CloudflareOpError;
-/** Lists all webpages which have been tested. */
+/** List tested webpages Lists all webpages which have been tested. */
 export const listPages: API.PaginatedOperationMethod<
   ListPagesRequest,
   ListPagesResponse,
   ListPagesError,
   CloudflareOpContext,
-  PagesListResultItem
+  ListPagesResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(8, __c1, 0) as any as S.Schema<ListPagesRequest>,
-    output: __S(11, __c1, 3) as any as S.Schema<ListPagesResponse>,
+    input: __S(16, __c2, 0) as any as S.Schema<ListPagesRequest>,
+    output: __S(19, __c2, 3) as any as S.Schema<ListPagesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1443,17 +751,17 @@ export const listPages: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListPageTestsError = CloudflareOpError;
-/** Test history (list of tests) for a specific webpage. */
+/** List page test history Test history (list of tests) for a specific webpage. */
 export const listPageTests: API.PaginatedOperationMethod<
   ListPageTestsRequest,
   ListPageTestsResponse,
   ListPageTestsError,
   CloudflareOpContext,
-  PagesTestsListResultItem
+  PageTest
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(24, __c3, 0) as any as S.Schema<ListPageTestsRequest>,
-    output: __S(25, __c3, 1) as any as S.Schema<ListPageTestsResponse>,
+    input: __S(32, __c4, 0) as any as S.Schema<ListPageTestsRequest>,
+    output: __S(33, __c4, 1) as any as S.Schema<ListPageTestsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1471,26 +779,32 @@ export const listPageTests: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type TrendPageError = CloudflareOpError;
-/** Lists the core web vital metrics trend over time for a specific page. */
-export const trendPage: API.OperationMethod<
-  TrendPageRequest,
-  TrendPageResponse,
-  TrendPageError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<TrendPageRequest>,
-  output: __S(34, __c4, 2) as any as S.Schema<TrendPageResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "TrendPage",
-}));
-
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          url: S.String.pipe(T.Label()),
+          region: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/zones/{zone_id}/speed_api/schedule/{url}", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetScheduleRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          frequency: S.optional(S.NullOr(S.String)),
+          region: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetScheduleResponse" });
+  }
+}
+function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1510,45 +824,45 @@ function __c0(j: number): any {
           free: S.optional(S.NullOr(S.Number)),
           pro: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "AvailabilitiesListResponseQuotaQuotasPerPlanValue" });
+      ).annotate({ identifier: "PlanPropertiesInfo" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.NullOr(__S(1, __c0, 1))),
+          value: S.optional(S.NullOr(__S(9, __c1, 1))),
         }),
-      ).annotate({ identifier: "AvailabilitiesListResponseQuotaQuotasPerPlan" });
+      ).annotate({ identifier: "ListAvailabilitiesResponseQuotaQuotasPerPlan" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           plan: S.optional(S.NullOr(S.String)),
-          quotasPerPlan: S.optional(S.NullOr(__S(2, __c0, 2))),
+          quotasPerPlan: S.optional(S.NullOr(__S(10, __c1, 2))),
           remainingSchedules: S.optional(S.NullOr(S.Number)),
           remainingTests: S.optional(S.NullOr(S.Number)),
-          scheduleQuotasPerPlan: S.optional(S.NullOr(__S(2, __c0, 2))),
+          scheduleQuotasPerPlan: S.optional(S.NullOr(__S(10, __c1, 2))),
         }),
-      ).annotate({ identifier: "AvailabilitiesListResponseQuota" });
+      ).annotate({ identifier: "ListAvailabilitiesResponseQuota" });
     case 4:
       return S.Array(__S(48, __c6, 0));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          business: S.optional(S.NullOr(__S(4, __c0, 4))),
-          enterprise: S.optional(S.NullOr(__S(4, __c0, 4))),
-          free: S.optional(S.NullOr(__S(4, __c0, 4))),
-          pro: S.optional(S.NullOr(__S(4, __c0, 4))),
+          business: S.optional(S.NullOr(__S(12, __c1, 4))),
+          enterprise: S.optional(S.NullOr(__S(12, __c1, 4))),
+          free: S.optional(S.NullOr(__S(12, __c1, 4))),
+          pro: S.optional(S.NullOr(__S(12, __c1, 4))),
         }),
-      ).annotate({ identifier: "AvailabilitiesListResponseRegionsPerPlan" });
+      ).annotate({ identifier: "ListAvailabilitiesResponseRegionsPerPlan" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          quota: S.optional(S.NullOr(__S(3, __c0, 3))),
-          regions: S.optional(S.NullOr(__S(4, __c0, 4))),
-          regionsPerPlan: S.optional(S.NullOr(__S(5, __c0, 5))),
+          quota: S.optional(S.NullOr(__S(11, __c1, 3))),
+          regions: S.optional(S.NullOr(__S(12, __c1, 4))),
+          regionsPerPlan: S.optional(S.NullOr(__S(13, __c1, 5))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAvailabilitiesResponse" });
   }
 }
-function __c1(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1563,28 +877,28 @@ function __c1(j: number): any {
         S.Struct({
           region: S.optional(S.NullOr(__S(48, __c6, 0))),
           scheduleFrequency: S.optional(S.NullOr(S.String)),
-          tests: S.optional(S.NullOr(__S(16, __c2, 0))),
+          tests: S.optional(S.NullOr(__S(24, __c3, 0))),
           url: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "PagesListResultItem" });
+      ).annotate({ identifier: "ListPagesResponseResultItem" });
     case 2:
-      return S.Array(__S(9, __c1, 1));
+      return S.Array(__S(17, __c2, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(10, __c1, 2).pipe(T.EnvelopePayload()),
+          result: __S(18, __c2, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPagesResponse" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(80, __c10, 0));
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1607,50 +921,10 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          result: __S(16, __c2, 0).pipe(T.EnvelopePayload()),
+          result: __S(24, __c3, 0).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPageTestsResponse" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          url: S.String.pipe(T.Label()),
-          deviceType: S.String.pipe(T.Query()),
-          metrics: S.String.pipe(T.Query()),
-          region: S.String.pipe(T.Query()),
-          start: S.String.pipe(T.Query()),
-          tz: S.String.pipe(T.Query()),
-          end: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/zones/{zone_id}/speed_api/pages/{url}/trend",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "TrendPageRequest" });
-    case 1:
-      return S.Array(S.Number);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          cls: S.optional(S.NullOr(__S(33, __c4, 1))),
-          fcp: S.optional(S.NullOr(__S(33, __c4, 1))),
-          lcp: S.optional(S.NullOr(__S(33, __c4, 1))),
-          performanceScore: S.optional(S.NullOr(__S(33, __c4, 1))),
-          si: S.optional(S.NullOr(__S(33, __c4, 1))),
-          tbt: S.optional(S.NullOr(__S(33, __c4, 1))),
-          ttfb: S.optional(S.NullOr(__S(33, __c4, 1))),
-          tti: S.optional(S.NullOr(__S(33, __c4, 1))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "TrendPageResponse" });
   }
 }
 function __c5(j: number): any {
@@ -1681,7 +955,7 @@ function __c6(j: number): any {
           label: S.optional(S.NullOr(S.String)),
           value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "PagesTestsCreateResponseRegion" });
+      ).annotate({ identifier: "LabeledRegion" });
   }
 }
 function __c7(j: number): any {
@@ -1693,7 +967,7 @@ function __c7(j: number): any {
           detail: S.optional(S.NullOr(S.String)),
           finalDisplayedUrl: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "PagesTestsCreateResponseDesktopReportError" });
+      ).annotate({ identifier: "LighthouseReportError" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -1710,7 +984,7 @@ function __c7(j: number): any {
           ttfb: S.optional(S.NullOr(S.Number)),
           tti: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "PagesTestsCreateResponseDesktopReport" });
+      ).annotate({ identifier: "LighthouseReport" });
   }
 }
 function __c8(j: number): any {
@@ -1718,9 +992,9 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           date: S.optional(S.NullOr(S.String)),
           desktopReport: S.optional(S.NullOr(__S(57, __c7, 1))),
+          id: S.optional(S.NullOr(S.String)),
           mobileReport: S.optional(S.NullOr(__S(57, __c7, 1))),
           region: S.optional(S.NullOr(__S(48, __c6, 0))),
           scheduleFrequency: S.optional(S.NullOr(S.String)),
@@ -1736,8 +1010,8 @@ function __c9(j: number): any {
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           url: S.String.pipe(T.Label()),
-          frequency: S.optional(S.String.pipe(T.Query())),
           region: S.optional(S.String.pipe(T.Query())),
+          frequency: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/zones/{zone_id}/speed_api/schedule/{url}", code: 200 }),
@@ -1751,7 +1025,7 @@ function __c9(j: number): any {
           region: S.optional(S.NullOr(S.String)),
           url: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ScheduleCreateResponseSchedule" });
+      ).annotate({ identifier: "ObservatorySchedule" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1766,15 +1040,15 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           date: S.optional(S.NullOr(S.String)),
           desktopReport: S.optional(S.NullOr(__S(57, __c7, 1))),
+          id: S.optional(S.NullOr(S.String)),
           mobileReport: S.optional(S.NullOr(__S(57, __c7, 1))),
           region: S.optional(S.NullOr(__S(48, __c6, 0))),
           scheduleFrequency: S.optional(S.NullOr(S.String)),
           url: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ScheduleCreateResponseTest" });
+      ).annotate({ identifier: "PageTest" });
   }
 }
 function __c11(j: number): any {
@@ -1854,21 +1128,37 @@ function __c15(j: number): any {
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           url: S.String.pipe(T.Label()),
-          region: S.optional(S.String.pipe(T.Query())),
+          region: S.String.pipe(T.Query()),
+          deviceType: S.String.pipe(T.Query()),
+          start: S.String.pipe(T.Query()),
+          end: S.optional(S.String.pipe(T.Query())),
+          tz: S.String.pipe(T.Query()),
+          metrics: S.String.pipe(T.Query()),
         })
           .pipe(
-            T.Http({ method: "GET", uri: "/zones/{zone_id}/speed_api/schedule/{url}", code: 200 }),
+            T.Http({
+              method: "GET",
+              uri: "/zones/{zone_id}/speed_api/pages/{url}/trend",
+              code: 200,
+            }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetScheduleRequest" });
+      ).annotate({ identifier: "GetPageTrendRequest" });
     case 1:
+      return S.Array(/*@__PURE__*/ S.NullOr(S.Number));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          frequency: S.optional(S.NullOr(S.String)),
-          region: S.optional(S.NullOr(S.String)),
-          url: S.optional(S.NullOr(S.String)),
+          cls: S.optional(S.NullOr(__S(121, __c15, 1))),
+          fcp: S.optional(S.NullOr(__S(121, __c15, 1))),
+          lcp: S.optional(S.NullOr(__S(121, __c15, 1))),
+          performanceScore: S.optional(S.NullOr(__S(121, __c15, 1))),
+          si: S.optional(S.NullOr(__S(121, __c15, 1))),
+          tbt: S.optional(S.NullOr(__S(121, __c15, 1))),
+          ttfb: S.optional(S.NullOr(__S(121, __c15, 1))),
+          tti: S.optional(S.NullOr(__S(121, __c15, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetScheduleResponse" });
+      ).annotate({ identifier: "GetPageTrendResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

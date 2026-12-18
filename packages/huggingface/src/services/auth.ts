@@ -95,7 +95,8 @@ export type GetUserInfoResponseBodyOrgsItemSecurityRestrictionsItem =
   | "token-policy"
   | "token-revoked"
   | "sso"
-  | "ip";
+  | "ip"
+  | "oauth-app-policy";
 /** Current security restrictions for accessing data in this organization with current authentication method */
 export type GetUserInfoResponseBodyOrgsItemSecurityRestrictionsList =
   Array<GetUserInfoResponseBodyOrgsItemSecurityRestrictionsItem>;

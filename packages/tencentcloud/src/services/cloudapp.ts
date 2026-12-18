@@ -29,38 +29,8 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type StringList = Array<string>;
-export interface Filter {
-  Name: string;
-  Values: StringList;
-}
-export type FilterList = Array<Filter>;
-export interface DescribeLicenseRequest {
-  Filters?: FilterList | undefined;
-  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
-  region?: string | undefined;
-}
-export interface DescribeLicenseResponse {
-  Token?: string | Redacted.Redacted<string> | undefined;
-  RequestId?: string | undefined;
-}
-export interface PartnerLicenseData {
-  Text: string;
-  ExtraData?: string | undefined;
-}
-export interface IssueLicenseRequest {
+export interface DescribeCloudappLicenseRequest {
   CloudappId: string;
-  LicenseId: string;
-  LicenseData: PartnerLicenseData;
-  ActivateMode?: string | undefined;
-  ActivateAt?: string | undefined;
-  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
-  region?: string | undefined;
-}
-export interface IssueLicenseResponse {
-  RequestId?: string | undefined;
-}
-export interface VerifyLicenseRequest {
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -113,12 +83,112 @@ export interface License {
   ProviderUin?: string | undefined;
   CreateSource?: string | undefined;
 }
+export type LicenseList = Array<License>;
+export interface DosageInfo {
+  DosageType?: string | undefined;
+  Status?: string | undefined;
+  ActivationDate?: string | undefined;
+  DeactivationDate?: string | undefined;
+}
+export type DosageInfoList = Array<DosageInfo>;
+export interface ResourcePackLicense {
+  LicenseId?: string | undefined;
+  ActivationDate?: string | undefined;
+  ExpirationDate?: string | undefined;
+  Status?: string | undefined;
+  AuthorizedSpecification?: SaleParamList | undefined;
+  ResourceId?: string | undefined;
+}
+export type ResourcePackLicenseList = Array<ResourcePackLicense>;
+export interface DescribeCloudappLicenseResponse {
+  MainLicense?: License | undefined;
+  AdditionLicenseList?: LicenseList | undefined;
+  DosageItems?: DosageInfoList | undefined;
+  ResourcePacks?: ResourcePackLicenseList | undefined;
+  RequestId?: string | undefined;
+}
+export type StringList = Array<string>;
+export interface Filter {
+  Name: string;
+  Values: StringList;
+}
+export type FilterList = Array<Filter>;
+export interface DescribeLicenseRequest {
+  Filters?: FilterList | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface DescribeLicenseResponse {
+  Token?: Redacted.Redacted<string> | undefined;
+  RequestId?: string | undefined;
+}
+export interface PartnerLicenseData {
+  Text: string;
+  ExtraData?: string | undefined;
+}
+export interface IssueLicenseRequest {
+  CloudappId: string;
+  LicenseId: string;
+  LicenseData: PartnerLicenseData;
+  ActivateMode?: string | undefined;
+  ActivateAt?: string | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface IssueLicenseResponse {
+  RequestId?: string | undefined;
+}
+export interface DosageAttribute {
+  AttributeKey?: string | undefined;
+  AttributeValue?: string | undefined;
+}
+export type DosageAttributeList = Array<DosageAttribute>;
+export interface DosageData {
+  DosageId: string;
+  Dosage: number;
+  StartTime: string;
+  EndTime: string;
+  Attributes?: DosageAttributeList | undefined;
+}
+export type DosageDataList = Array<DosageData>;
+export interface SendMeasuresRequest {
+  CloudappId: string;
+  ReportDate: string;
+  DosageList: DosageDataList;
+  DosageType?: string | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface SendMeasuresResponse {
+  RequestId?: string | undefined;
+}
+export interface VerifyLicenseRequest {
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
 export interface VerifyLicenseResponse {
   License?: License | undefined;
   Timestamp?: string | undefined;
   Signature?: string | undefined;
   RequestId?: string | undefined;
 }
+export type DescribeCloudappLicenseError = TencentCloudOpError;
+export const describeCloudappLicense: API.OperationMethod<
+  DescribeCloudappLicenseRequest,
+  DescribeCloudappLicenseResponse,
+  DescribeCloudappLicenseError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<DescribeCloudappLicenseRequest>,
+  output: __S(6, __c0, 6) as any as S.Schema<DescribeCloudappLicenseResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DescribeCloudappLicense",
+}));
+
 export type DescribeLicenseError = TencentCloudOpError;
 export const describeLicense: API.OperationMethod<
   DescribeLicenseRequest,
@@ -126,8 +196,8 @@ export const describeLicense: API.OperationMethod<
   DescribeLicenseError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3, __c0, 3) as any as S.Schema<DescribeLicenseRequest>,
-  output: __S(4, __c0, 4) as any as S.Schema<DescribeLicenseResponse>,
+  input: __S(19, __c2, 3) as any as S.Schema<DescribeLicenseRequest>,
+  output: __S(20, __c2, 4) as any as S.Schema<DescribeLicenseResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -143,14 +213,31 @@ export const issueLicense: API.OperationMethod<
   IssueLicenseError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9, __c1, 1) as any as S.Schema<IssueLicenseRequest>,
-  output: __S(10, __c1, 2) as any as S.Schema<IssueLicenseResponse>,
+  input: __S(25, __c3, 1) as any as S.Schema<IssueLicenseRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<IssueLicenseResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "IssueLicense",
+}));
+
+export type SendMeasuresError = TencentCloudOpError;
+export const sendMeasures: API.OperationMethod<
+  SendMeasuresRequest,
+  SendMeasuresResponse,
+  SendMeasuresError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(44, __c5, 4) as any as S.Schema<SendMeasuresRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<SendMeasuresResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SendMeasures",
 }));
 
 export type VerifyLicenseError = TencentCloudOpError;
@@ -160,8 +247,8 @@ export const verifyLicense: API.OperationMethod<
   VerifyLicenseError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<VerifyLicenseRequest>,
-  output: __S(23, __c2, 7) as any as S.Schema<VerifyLicenseResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<VerifyLicenseRequest>,
+  output: __S(49, __c6, 1) as any as S.Schema<VerifyLicenseResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -174,71 +261,59 @@ export const verifyLicense: API.OperationMethod<
 function __c0(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          Name: S.String,
-          Values: __S(0, __c0, 0),
-        }),
-      ).annotate({ identifier: "Filter" });
-    case 2:
-      return S.Array(__S(1, __c0, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          Filters: S.optional(__S(2, __c0, 2)),
+          CloudappId: S.String,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
-          T.Action({ service: "cloudapp", version: "2022-05-30", action: "DescribeLicense" }),
+          T.Action({
+            service: "cloudapp",
+            version: "2022-05-30",
+            action: "DescribeCloudappLicense",
+          }),
         ),
-      ).annotate({ identifier: "DescribeLicenseRequest" });
+      ).annotate({ identifier: "DescribeCloudappLicenseRequest" });
+    case 1:
+      return S.Array(__S(13, __c1, 5));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          DosageType: S.optional(S.String),
+          Status: S.optional(S.String),
+          ActivationDate: S.optional(S.String),
+          DeactivationDate: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DosageInfo" });
+    case 3:
+      return S.Array(__S(2, __c0, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          LicenseId: S.optional(S.String),
+          ActivationDate: S.optional(S.String),
+          ExpirationDate: S.optional(S.String),
+          Status: S.optional(S.String),
+          AuthorizedSpecification: S.optional(__S(9, __c1, 1)),
+          ResourceId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ResourcePackLicense" });
+    case 5:
+      return S.Array(__S(4, __c0, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          MainLicense: S.optional(__S(13, __c1, 5)),
+          AdditionLicenseList: S.optional(__S(1, __c0, 1)),
+          DosageItems: S.optional(__S(3, __c0, 3)),
+          ResourcePacks: S.optional(__S(5, __c0, 5)),
           RequestId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DescribeLicenseResponse" });
+      ).annotate({ identifier: "DescribeCloudappLicenseResponse" });
   }
 }
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Text: S.String,
-          ExtraData: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PartnerLicenseData" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          CloudappId: S.String,
-          LicenseId: S.String,
-          LicenseData: __S(8, __c1, 0),
-          ActivateMode: S.optional(S.String),
-          ActivateAt: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "cloudapp", version: "2022-05-30", action: "IssueLicense" })),
-      ).annotate({ identifier: "IssueLicenseRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "IssueLicenseResponse" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "cloudapp", version: "2022-05-30", action: "VerifyLicense" })),
-      ).annotate({ identifier: "VerifyLicenseRequest" });
-    case 1:
       return S.suspend(() =>
         S.Struct({
           ParamKey: S.optional(S.String),
@@ -254,27 +329,27 @@ function __c2(j: number): any {
           ParamUnit: S.optional(S.String),
         }),
       ).annotate({ identifier: "SaleParam" });
+    case 1:
+      return S.Array(__S(8, __c1, 0));
     case 2:
-      return S.Array(__S(17, __c2, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
           Value: S.optional(S.String),
         }),
       ).annotate({ identifier: "DisplayMetadata" });
+    case 3:
+      return S.Array(__S(10, __c1, 2));
     case 4:
-      return S.Array(__S(19, __c2, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
           Text: S.optional(S.String),
           DeploymentOutput: S.optional(S.String),
-          Metadata: S.optional(__S(20, __c2, 4)),
+          Metadata: S.optional(__S(11, __c1, 3)),
           DosageType: S.optional(S.String),
         }),
       ).annotate({ identifier: "LicenseData" });
-    case 6:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           LicenseId: S.optional(S.String),
@@ -286,7 +361,7 @@ function __c2(j: number): any {
           AuthorizedUserUin: S.optional(S.String),
           AuthorizedCloudappId: S.optional(S.String),
           AuthorizedCloudappRoleId: S.optional(S.String),
-          AuthorizedSpecification: S.optional(__S(18, __c2, 2)),
+          AuthorizedSpecification: S.optional(__S(9, __c1, 1)),
           BillingMode: S.optional(S.Number),
           LifeSpan: S.optional(S.Number),
           IssueDate: S.optional(S.String),
@@ -295,16 +370,124 @@ function __c2(j: number): any {
           LifeSpanUnit: S.optional(S.String),
           LicenseType: S.optional(S.String),
           LicenseLevel: S.optional(S.String),
-          LicenseData: S.optional(__S(21, __c2, 5)),
+          LicenseData: S.optional(__S(12, __c1, 4)),
           IssueURL: S.optional(S.String),
           ProviderUin: S.optional(S.String),
           CreateSource: S.optional(S.String),
         }),
       ).annotate({ identifier: "License" });
-    case 7:
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          License: S.optional(__S(22, __c2, 6)),
+          Name: S.String,
+          Values: __S(16, __c2, 0),
+        }),
+      ).annotate({ identifier: "Filter" });
+    case 2:
+      return S.Array(__S(17, __c2, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Filters: S.optional(__S(18, __c2, 2)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "cloudapp", version: "2022-05-30", action: "DescribeLicense" }),
+        ),
+      ).annotate({ identifier: "DescribeLicenseRequest" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          Token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeLicenseResponse" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Text: S.String,
+          ExtraData: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PartnerLicenseData" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          CloudappId: S.String,
+          LicenseId: S.String,
+          LicenseData: __S(24, __c3, 0),
+          ActivateMode: S.optional(S.String),
+          ActivateAt: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "cloudapp", version: "2022-05-30", action: "IssueLicense" })),
+      ).annotate({ identifier: "IssueLicenseRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IssueLicenseResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AttributeKey: S.optional(S.String),
+          AttributeValue: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DosageAttribute" });
+    case 1:
+      return S.Array(__S(40, __c5, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          DosageId: S.String,
+          Dosage: S.Number,
+          StartTime: S.String,
+          EndTime: S.String,
+          Attributes: S.optional(__S(41, __c5, 1)),
+        }),
+      ).annotate({ identifier: "DosageData" });
+    case 3:
+      return S.Array(__S(42, __c5, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          CloudappId: S.String,
+          ReportDate: S.String,
+          DosageList: __S(43, __c5, 3),
+          DosageType: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "cloudapp", version: "2022-05-30", action: "SendMeasures" })),
+      ).annotate({ identifier: "SendMeasuresRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "cloudapp", version: "2022-05-30", action: "VerifyLicense" })),
+      ).annotate({ identifier: "VerifyLicenseRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          License: S.optional(__S(13, __c1, 5)),
           Timestamp: S.optional(S.String),
           Signature: S.optional(S.String),
           RequestId: S.optional(S.String),

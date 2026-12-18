@@ -1,0 +1,20 @@
+{
+  "description": "The spec types the envelope `result` of DELETE …/storage/kv/namespaces/{namespace_id}, DELETE …/values/{key_name} and PUT …/values/{key_name} as `{ type: object }` with no properties, so the output would be `unknown`. The official docs (specs/api/resources/kv/subresources/namespaces/methods/delete/index.md and …/values/methods/delete and update, in the spec mirror) document `result: optional object { }`: no value. The operations return void, as before the OpenAPI move.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.kv#DeleteNamespace/output/target",
+      "value": "smithy.api#Unit"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.kv#DeleteKey/output/target",
+      "value": "smithy.api#Unit"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.kv#PutKey/output/target",
+      "value": "smithy.api#Unit"
+    }
+  ]
+}

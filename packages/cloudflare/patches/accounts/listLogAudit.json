@@ -1,0 +1,15 @@
+{
+  "description": "Align accounts#LogsAuditList with distilled cloudflare/accounts listLogAudits",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.accounts#ListLogAudit/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "resultInfo.cursors.after",
+        "items": "result"
+      }
+    }
+  ]
+}

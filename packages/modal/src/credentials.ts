@@ -5,6 +5,7 @@
  * per request; the protocol sends them as `x-modal-token-id` /
  * `x-modal-token-secret` (the same headers the official JS/Go clients use).
  */
+
 import { isThrottling, isTransientError, retryableKey } from "@distilled.cloud/core/category";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
@@ -276,7 +277,7 @@ const routerTransport = (): HttpClient.HttpClient =>
 /** Where a task's command router serves, from `sandboxGetCommandRouterAccess`. */
 export interface RouterAccess {
   readonly url: string;
-  readonly jwt: string | Redacted.Redacted<string>;
+  readonly jwt: Redacted.Redacted<string>;
 }
 
 /** The caller's credentials (or none), aimed at the router with its JWT. */
@@ -295,6 +296,6 @@ const routerCredentials = (
     (config): Config => ({
       ...config,
       apiBaseUrl: access.url.replace(/\/$/, ""),
-      bearerToken: Redacted.isRedacted(access.jwt) ? access.jwt : Redacted.make(access.jwt),
+      bearerToken: access.jwt,
     }),
   );

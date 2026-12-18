@@ -78,6 +78,34 @@ export interface AddOrganizationsToEnterpriseCodingAgentPolicyRequest {
     | undefined;
 }
 export interface AddOrganizationsToEnterpriseCodingAgentPolicyResponse {}
+/** Organization logins within this enterprise that have Copilot enabled. */
+export type AddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestOrganizationsList =
+  Array<string>;
+/** Match any of these custom property values. */
+export type AddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItemValuesList =
+  Array<string>;
+export interface AddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem {
+  /** The custom property name. */
+  property_name: string;
+  /** Match any of these custom property values. */
+  values: AddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItemValuesList;
+}
+/** One-time filters; organizations matching any filter or login are selected. */
+export type AddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesList =
+  Array<AddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem>;
+export interface AddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest {
+  /** The slug version of the enterprise name. */
+  enterprise: string;
+  /** Organization logins within this enterprise that have Copilot enabled. */
+  organizations?:
+    | AddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestOrganizationsList
+    | undefined;
+  /** One-time filters; organizations matching any filter or login are selected. */
+  custom_properties?:
+    | AddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesList
+    | undefined;
+}
+export interface AddOrganizationsToEnterpriseCopilotInTheCloudPolicyResponse {}
 /** The names of teams from which to revoke access to GitHub Copilot. */
 export type CancelCopilotSeatAssignmentForTeamsRequestSelectedTeamsList = Array<string>;
 export interface CancelCopilotSeatAssignmentForTeamsRequest {
@@ -838,7 +866,7 @@ export interface MinimalRepository {
   permissions?: MinimalRepositoryPermissions | undefined;
   role_name?: string | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | Redacted.Redacted<string> | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   delete_branch_on_merge?: boolean | undefined;
   subscribers_count?: number | undefined;
   network_count?: number | undefined;
@@ -901,6 +929,34 @@ export interface RemoveOrganizationsFromEnterpriseCodingAgentPolicyRequest {
     | undefined;
 }
 export interface RemoveOrganizationsFromEnterpriseCodingAgentPolicyResponse {}
+/** Organization logins within this enterprise that have Copilot enabled. */
+export type RemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestOrganizationsList =
+  Array<string>;
+/** Match any of these custom property values. */
+export type RemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItemValuesList =
+  Array<string>;
+export interface RemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem {
+  /** The custom property name. */
+  property_name: string;
+  /** Match any of these custom property values. */
+  values: RemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItemValuesList;
+}
+/** One-time filters; organizations matching any filter or login are selected. */
+export type RemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesList =
+  Array<RemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesItem>;
+export interface RemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest {
+  /** The slug version of the enterprise name. */
+  enterprise: string;
+  /** Organization logins within this enterprise that have Copilot enabled. */
+  organizations?:
+    | RemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestOrganizationsList
+    | undefined;
+  /** One-time filters; organizations matching any filter or login are selected. */
+  custom_properties?:
+    | RemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequestCustomPropertiesList
+    | undefined;
+}
+export interface RemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyResponse {}
 /** The policy for which repositories can use Copilot cloud agent. Can be one of `all`, `selected`, or `none`. */
 export type SetCopilotCodingAgentPermissionsOrganizationRequestEnabledRepositories =
   | "all"
@@ -1026,6 +1082,19 @@ export interface SetEnterpriseCodingAgentPolicyRequest {
   policy_state: SetEnterpriseCodingAgentPolicyRequestPolicyState | (string & {});
 }
 export interface SetEnterpriseCodingAgentPolicyResponse {}
+/** The enterprise's Copilot in the cloud policy. */
+export type SetEnterpriseCopilotInTheCloudPolicyRequestPolicyState =
+  | "enabled_for_all_orgs"
+  | "disabled_for_all_orgs"
+  | "configured_by_org_admins"
+  | "enabled_for_selected_orgs";
+export interface SetEnterpriseCopilotInTheCloudPolicyRequest {
+  /** The slug version of the enterprise name. */
+  enterprise: string;
+  /** The enterprise's Copilot in the cloud policy. */
+  policy_state: SetEnterpriseCopilotInTheCloudPolicyRequestPolicyState | (string & {});
+}
+export interface SetEnterpriseCopilotInTheCloudPolicyResponse {}
 /** The organization's Copilot code review policy. */
 export type SetOrganizationCodeReviewPolicyRequestState = "enabled" | "disabled";
 export interface SetOrganizationCodeReviewPolicyRequest {
@@ -1143,6 +1212,32 @@ export const addOrganizationsToEnterpriseCodingAgentPolicy: API.OperationMethod<
   span: "AddOrganizationsToEnterpriseCodingAgentPolicy",
 }));
 
+export type AddOrganizationsToEnterpriseCopilotInTheCloudPolicyError = GithubOpError;
+/** Add organizations to the enterprise Copilot in the cloud policy Enables Copilot in the cloud for the specified organizations within the enterprise. The policy must be set to `enabled_for_selected_orgs`. Specify organization logins, custom-property filters, or both. Filters match explicitly stored values, not inherited defaults, and select organizations once without synchronizing future changes. Filters select only matching organizations that have Copilot enabled. Every listed organization login must belong to the enterprise and have Copilot enabled. If any listed organization is ineligible, the request returns `422` and changes no organizations. Enterprise owners and users with `write_enterprise_ai_controls` can use this endpoint. OAuth app tokens and personal access tokens (classic) need either the `admin:enterprise` or `copilot` scopes to use this endpoint. `manage_billing:copilot` alone is insufficient. Fine-grained personal access tokens are not supported. Audit log events and user settings cache updates are asynchronous. */
+export const addOrganizationsToEnterpriseCopilotInTheCloudPolicy: API.OperationMethod<
+  AddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest,
+  AddOrganizationsToEnterpriseCopilotInTheCloudPolicyResponse,
+  AddOrganizationsToEnterpriseCopilotInTheCloudPolicyError,
+  GithubOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    512,
+    __c32,
+    0,
+  ) as any as S.Schema<AddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest>,
+  output: __S(
+    240,
+    __c15,
+    0,
+  ) as any as S.Schema<AddOrganizationsToEnterpriseCopilotInTheCloudPolicyResponse>,
+  errors: [],
+  serviceErrors: GithubServiceErrors,
+  protocol: GithubProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AddOrganizationsToEnterpriseCopilotInTheCloudPolicy",
+}));
+
 export type CancelCopilotSeatAssignmentForTeamsError = GithubOpError;
 /** Remove teams from the Copilot subscription for an organization > [!NOTE] > This endpoint is in public preview and is subject to change. Sets seats for all members of each team specified to "pending cancellation". This will cause the members of the specified team(s) to lose access to GitHub Copilot at the end of the current billing cycle unless they retain access through another team. For more information about disabling access to Copilot, see "[Revoking access to Copilot for members of your organization](https://docs.github.com/copilot/managing-copilot/managing-github-copilot-in-your-organization/managing-access-to-github-copilot-in-your-organization/revoking-access-to-copilot-for-members-of-your-organization)." Only organization owners can cancel Copilot seats for their organization members. The response contains the total number of seats set to "pending cancellation". OAuth app tokens and personal access tokens (classic) need either the `manage_billing:copilot` or `admin:org` scopes to use this endpoint. */
 export const cancelCopilotSeatAssignmentForTeams: API.OperationMethod<
@@ -1151,8 +1246,8 @@ export const cancelCopilotSeatAssignmentForTeams: API.OperationMethod<
   CancelCopilotSeatAssignmentForTeamsError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<CancelCopilotSeatAssignmentForTeamsRequest>,
-  output: __S(544, __c34, 0) as any as S.Schema<CancelCopilotSeatAssignmentForTeamsResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<CancelCopilotSeatAssignmentForTeamsRequest>,
+  output: __S(736, __c46, 0) as any as S.Schema<CancelCopilotSeatAssignmentForTeamsResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1169,8 +1264,8 @@ export const cancelCopilotSeatAssignmentForUsers: API.OperationMethod<
   CancelCopilotSeatAssignmentForUsersError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<CancelCopilotSeatAssignmentForUsersRequest>,
-  output: __S(544, __c34, 0) as any as S.Schema<CancelCopilotSeatAssignmentForUsersResponse>,
+  input: __S(864, __c54, 0) as any as S.Schema<CancelCopilotSeatAssignmentForUsersRequest>,
+  output: __S(736, __c46, 0) as any as S.Schema<CancelCopilotSeatAssignmentForUsersResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1187,8 +1282,8 @@ export const copilotContentExclusionForOrganization: API.OperationMethod<
   CopilotContentExclusionForOrganizationError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<CopilotContentExclusionForOrganizationRequest>,
-  output: __S(818, __c51, 2) as any as S.Schema<CopilotContentExclusionForOrganizationResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<CopilotContentExclusionForOrganizationRequest>,
+  output: __S(882, __c55, 2) as any as S.Schema<CopilotContentExclusionForOrganizationResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1205,8 +1300,8 @@ export const copilotEnterpriseOneDayUsageMetrics: API.OperationMethod<
   CopilotEnterpriseOneDayUsageMetricsError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<CopilotEnterpriseOneDayUsageMetricsRequest>,
-  output: __S(848, __c53, 0) as any as S.Schema<CopilotUsageMetrics1DayReport>,
+  input: __S(896, __c56, 0) as any as S.Schema<CopilotEnterpriseOneDayUsageMetricsRequest>,
+  output: __S(912, __c57, 0) as any as S.Schema<CopilotUsageMetrics1DayReport>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1223,8 +1318,8 @@ export const copilotEnterpriseReposOneDayReport: API.OperationMethod<
   CopilotEnterpriseReposOneDayReportError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<CopilotEnterpriseReposOneDayReportRequest>,
-  output: __S(848, __c53, 0) as any as S.Schema<CopilotUsageMetrics1DayReport>,
+  input: __S(928, __c58, 0) as any as S.Schema<CopilotEnterpriseReposOneDayReportRequest>,
+  output: __S(912, __c57, 0) as any as S.Schema<CopilotUsageMetrics1DayReport>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1241,8 +1336,8 @@ export const copilotEnterpriseUsageMetrics: API.OperationMethod<
   CopilotEnterpriseUsageMetricsError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<CopilotEnterpriseUsageMetricsRequest>,
-  output: __S(896, __c56, 0) as any as S.Schema<CopilotUsageMetrics28DayReport>,
+  input: __S(944, __c59, 0) as any as S.Schema<CopilotEnterpriseUsageMetricsRequest>,
+  output: __S(960, __c60, 0) as any as S.Schema<CopilotUsageMetrics28DayReport>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1259,8 +1354,8 @@ export const copilotEnterpriseUserTeamsOneDayReport: API.OperationMethod<
   CopilotEnterpriseUserTeamsOneDayReportError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<CopilotEnterpriseUserTeamsOneDayReportRequest>,
-  output: __S(848, __c53, 0) as any as S.Schema<CopilotUsageMetrics1DayReport>,
+  input: __S(64, __c4, 0) as any as S.Schema<CopilotEnterpriseUserTeamsOneDayReportRequest>,
+  output: __S(912, __c57, 0) as any as S.Schema<CopilotUsageMetrics1DayReport>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1277,8 +1372,8 @@ export const copilotOrganizationOneDayUsageMetrics: API.OperationMethod<
   CopilotOrganizationOneDayUsageMetricsError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<CopilotOrganizationOneDayUsageMetricsRequest>,
-  output: __S(848, __c53, 0) as any as S.Schema<CopilotUsageMetrics1DayReport>,
+  input: __S(80, __c5, 0) as any as S.Schema<CopilotOrganizationOneDayUsageMetricsRequest>,
+  output: __S(912, __c57, 0) as any as S.Schema<CopilotUsageMetrics1DayReport>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1295,8 +1390,8 @@ export const copilotOrganizationReposOneDayReport: API.OperationMethod<
   CopilotOrganizationReposOneDayReportError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<CopilotOrganizationReposOneDayReportRequest>,
-  output: __S(848, __c53, 0) as any as S.Schema<CopilotUsageMetrics1DayReport>,
+  input: __S(96, __c6, 0) as any as S.Schema<CopilotOrganizationReposOneDayReportRequest>,
+  output: __S(912, __c57, 0) as any as S.Schema<CopilotUsageMetrics1DayReport>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1313,8 +1408,8 @@ export const copilotOrganizationUsageMetrics: API.OperationMethod<
   CopilotOrganizationUsageMetricsError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<CopilotOrganizationUsageMetricsRequest>,
-  output: __S(896, __c56, 0) as any as S.Schema<CopilotUsageMetrics28DayReport>,
+  input: __S(112, __c7, 0) as any as S.Schema<CopilotOrganizationUsageMetricsRequest>,
+  output: __S(960, __c60, 0) as any as S.Schema<CopilotUsageMetrics28DayReport>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1331,8 +1426,8 @@ export const copilotOrganizationUsersOneDayUsageMetrics: API.OperationMethod<
   CopilotOrganizationUsersOneDayUsageMetricsError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<CopilotOrganizationUsersOneDayUsageMetricsRequest>,
-  output: __S(848, __c53, 0) as any as S.Schema<CopilotUsageMetrics1DayReport>,
+  input: __S(128, __c8, 0) as any as S.Schema<CopilotOrganizationUsersOneDayUsageMetricsRequest>,
+  output: __S(912, __c57, 0) as any as S.Schema<CopilotUsageMetrics1DayReport>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1349,8 +1444,8 @@ export const copilotOrganizationUsersUsageMetrics: API.OperationMethod<
   CopilotOrganizationUsersUsageMetricsError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<CopilotOrganizationUsersUsageMetricsRequest>,
-  output: __S(896, __c56, 0) as any as S.Schema<CopilotUsageMetrics28DayReport>,
+  input: __S(144, __c9, 0) as any as S.Schema<CopilotOrganizationUsersUsageMetricsRequest>,
+  output: __S(960, __c60, 0) as any as S.Schema<CopilotUsageMetrics28DayReport>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1367,8 +1462,8 @@ export const copilotOrganizationUserTeamsOneDayReport: API.OperationMethod<
   CopilotOrganizationUserTeamsOneDayReportError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<CopilotOrganizationUserTeamsOneDayReportRequest>,
-  output: __S(848, __c53, 0) as any as S.Schema<CopilotUsageMetrics1DayReport>,
+  input: __S(160, __c10, 0) as any as S.Schema<CopilotOrganizationUserTeamsOneDayReportRequest>,
+  output: __S(912, __c57, 0) as any as S.Schema<CopilotUsageMetrics1DayReport>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1385,8 +1480,8 @@ export const copilotUsersOneDayUsageMetrics: API.OperationMethod<
   CopilotUsersOneDayUsageMetricsError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<CopilotUsersOneDayUsageMetricsRequest>,
-  output: __S(848, __c53, 0) as any as S.Schema<CopilotUsageMetrics1DayReport>,
+  input: __S(176, __c11, 0) as any as S.Schema<CopilotUsersOneDayUsageMetricsRequest>,
+  output: __S(912, __c57, 0) as any as S.Schema<CopilotUsageMetrics1DayReport>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1403,8 +1498,8 @@ export const copilotUsersUsageMetrics: API.OperationMethod<
   CopilotUsersUsageMetricsError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<CopilotUsersUsageMetricsRequest>,
-  output: __S(896, __c56, 0) as any as S.Schema<CopilotUsageMetrics28DayReport>,
+  input: __S(192, __c12, 0) as any as S.Schema<CopilotUsersUsageMetricsRequest>,
+  output: __S(960, __c60, 0) as any as S.Schema<CopilotUsageMetrics28DayReport>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1421,7 +1516,7 @@ export const deleteCopilotTeamCustomizations: API.OperationMethod<
   DeleteCopilotTeamCustomizationsError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<DeleteCopilotTeamCustomizationsRequest>,
+  input: __S(208, __c13, 0) as any as S.Schema<DeleteCopilotTeamCustomizationsRequest>,
   output: __S(240, __c15, 0) as any as S.Schema<DeleteCopilotTeamCustomizationsResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -1440,8 +1535,8 @@ export const disableCopilotCodingAgentForRepositoryInOrganization: API.Operation
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    208,
-    __c13,
+    272,
+    __c17,
     0,
   ) as any as S.Schema<DisableCopilotCodingAgentForRepositoryInOrganizationRequest>,
   output: __S(
@@ -1466,8 +1561,8 @@ export const enableCopilotCodingAgentForRepositoryInOrganization: API.OperationM
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    272,
-    __c17,
+    288,
+    __c18,
     0,
   ) as any as S.Schema<EnableCopilotCodingAgentForRepositoryInOrganizationRequest>,
   output: __S(
@@ -1491,8 +1586,8 @@ export const getCopilotCloudAgentConfiguration: API.OperationMethod<
   GetCopilotCloudAgentConfigurationError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<GetCopilotCloudAgentConfigurationRequest>,
-  output: __S(290, __c18, 2) as any as S.Schema<GetCopilotCloudAgentConfigurationResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<GetCopilotCloudAgentConfigurationRequest>,
+  output: __S(306, __c19, 2) as any as S.Schema<GetCopilotCloudAgentConfigurationResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1509,10 +1604,10 @@ export const getCopilotCodingAgentPermissionsOrganization: API.OperationMethod<
   GetCopilotCodingAgentPermissionsOrganizationError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<GetCopilotCodingAgentPermissionsOrganizationRequest>,
+  input: __S(336, __c21, 0) as any as S.Schema<GetCopilotCodingAgentPermissionsOrganizationRequest>,
   output: __S(
-    321,
-    __c20,
+    337,
+    __c21,
     1,
   ) as any as S.Schema<GetCopilotCodingAgentPermissionsOrganizationResponse>,
   errors: [],
@@ -1531,8 +1626,8 @@ export const getCopilotOrganizationDetails: API.OperationMethod<
   GetCopilotOrganizationDetailsError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<GetCopilotOrganizationDetailsRequest>,
-  output: __S(338, __c21, 2) as any as S.Schema<CopilotOrganizationDetails>,
+  input: __S(352, __c22, 0) as any as S.Schema<GetCopilotOrganizationDetailsRequest>,
+  output: __S(354, __c22, 2) as any as S.Schema<CopilotOrganizationDetails>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1549,8 +1644,8 @@ export const getCopilotSeatDetailsForUser: API.OperationMethod<
   GetCopilotSeatDetailsForUserError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<GetCopilotSeatDetailsForUserRequest>,
-  output: __S(385, __c24, 1) as any as S.Schema<CopilotSeatDetails>,
+  input: __S(368, __c23, 0) as any as S.Schema<GetCopilotSeatDetailsForUserRequest>,
+  output: __S(401, __c25, 1) as any as S.Schema<CopilotSeatDetails>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1567,8 +1662,8 @@ export const getCopilotTeamCustomizations: API.OperationMethod<
   GetCopilotTeamCustomizationsError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<GetCopilotTeamCustomizationsRequest>,
-  output: __S(418, __c26, 2) as any as S.Schema<GetCopilotTeamCustomizationsResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<GetCopilotTeamCustomizationsRequest>,
+  output: __S(434, __c27, 2) as any as S.Schema<GetCopilotTeamCustomizationsResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1585,8 +1680,8 @@ export const getEnterpriseCodeReviewPolicy: API.OperationMethod<
   GetEnterpriseCodeReviewPolicyError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<GetEnterpriseCodeReviewPolicyRequest>,
-  output: __S(433, __c27, 1) as any as S.Schema<EnterpriseCopilotCodeReviewPolicy>,
+  input: __S(448, __c28, 0) as any as S.Schema<GetEnterpriseCodeReviewPolicyRequest>,
+  output: __S(449, __c28, 1) as any as S.Schema<EnterpriseCopilotCodeReviewPolicy>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1603,8 +1698,8 @@ export const getOrganizationCodeReviewPolicy: API.OperationMethod<
   GetOrganizationCodeReviewPolicyError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<GetOrganizationCodeReviewPolicyRequest>,
-  output: __S(449, __c28, 1) as any as S.Schema<OrganizationCopilotCodeReviewPolicy>,
+  input: __S(464, __c29, 0) as any as S.Schema<GetOrganizationCodeReviewPolicyRequest>,
+  output: __S(465, __c29, 1) as any as S.Schema<OrganizationCopilotCodeReviewPolicy>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1621,8 +1716,8 @@ export const getOrganizationCodeReviewRunner: API.OperationMethod<
   GetOrganizationCodeReviewRunnerError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<GetOrganizationCodeReviewRunnerRequest>,
-  output: __S(480, __c30, 0) as any as S.Schema<OrganizationCopilotCodeReviewRunner>,
+  input: __S(480, __c30, 0) as any as S.Schema<GetOrganizationCodeReviewRunnerRequest>,
+  output: __S(496, __c31, 0) as any as S.Schema<OrganizationCopilotCodeReviewRunner>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1639,8 +1734,8 @@ export const getOrganizationCodeReviewSettings: API.OperationMethod<
   GetOrganizationCodeReviewSettingsError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<GetOrganizationCodeReviewSettingsRequest>,
-  output: __S(513, __c32, 1) as any as S.Schema<OrganizationCopilotCodeReviewSettings>,
+  input: __S(528, __c33, 0) as any as S.Schema<GetOrganizationCodeReviewSettingsRequest>,
+  output: __S(545, __c34, 1) as any as S.Schema<OrganizationCopilotCodeReviewSettings>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1752,6 +1847,32 @@ export const removeOrganizationsFromEnterpriseCodingAgentPolicy: API.OperationMe
   span: "RemoveOrganizationsFromEnterpriseCodingAgentPolicy",
 }));
 
+export type RemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyError = GithubOpError;
+/** Remove organizations from the enterprise Copilot in the cloud policy Disables Copilot in the cloud for the specified organizations within the enterprise. The policy must be set to `enabled_for_selected_orgs`. Specify organization logins, custom-property filters, or both. Filters match explicitly stored values, not inherited defaults, and select organizations once without synchronizing future changes. Filters select only matching organizations that have Copilot enabled. Every listed organization login must belong to the enterprise and have Copilot enabled. If any listed organization is ineligible, the request returns `422` and changes no organizations. Enterprise owners and users with `write_enterprise_ai_controls` can use this endpoint. OAuth app tokens and personal access tokens (classic) need either the `admin:enterprise` or `copilot` scopes to use this endpoint. `manage_billing:copilot` alone is insufficient. Fine-grained personal access tokens are not supported. Audit log events and user settings cache updates are asynchronous. */
+export const removeOrganizationsFromEnterpriseCopilotInTheCloudPolicy: API.OperationMethod<
+  RemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest,
+  RemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyResponse,
+  RemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyError,
+  GithubOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    640,
+    __c40,
+    0,
+  ) as any as S.Schema<RemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest>,
+  output: __S(
+    240,
+    __c15,
+    0,
+  ) as any as S.Schema<RemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyResponse>,
+  errors: [],
+  serviceErrors: GithubServiceErrors,
+  protocol: GithubProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicy",
+}));
+
 export type SetCopilotCodingAgentPermissionsOrganizationError = GithubOpError;
 /** Set Copilot cloud agent permissions for an organization > [!NOTE] > This endpoint is in public preview and is subject to change. Sets the policy for which repositories in an organization can use Copilot cloud agent. Organization owners can configure whether Copilot cloud agent is enabled for all repositories, selected repositories, or no repositories owned by the organization. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. */
 export const setCopilotCodingAgentPermissionsOrganization: API.OperationMethod<
@@ -1760,7 +1881,7 @@ export const setCopilotCodingAgentPermissionsOrganization: API.OperationMethod<
   SetCopilotCodingAgentPermissionsOrganizationError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<SetCopilotCodingAgentPermissionsOrganizationRequest>,
+  input: __S(656, __c41, 0) as any as S.Schema<SetCopilotCodingAgentPermissionsOrganizationRequest>,
   output: __S(
     240,
     __c15,
@@ -1783,8 +1904,8 @@ export const setCopilotCodingAgentSelectedRepositoriesForOrganization: API.Opera
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    657,
-    __c41,
+    673,
+    __c42,
     1,
   ) as any as S.Schema<SetCopilotCodingAgentSelectedRepositoriesForOrganizationRequest>,
   output: __S(
@@ -1808,8 +1929,8 @@ export const setCopilotContentExclusionForOrganization: API.OperationMethod<
   SetCopilotContentExclusionForOrganizationError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(674, __c42, 2) as any as S.Schema<SetCopilotContentExclusionForOrganizationRequest>,
-  output: __S(675, __c42, 3) as any as S.Schema<SetCopilotContentExclusionForOrganizationResponse>,
+  input: __S(690, __c43, 2) as any as S.Schema<SetCopilotContentExclusionForOrganizationRequest>,
+  output: __S(691, __c43, 3) as any as S.Schema<SetCopilotContentExclusionForOrganizationResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1826,8 +1947,8 @@ export const setCopilotTeamCustomizations: API.OperationMethod<
   SetCopilotTeamCustomizationsError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<SetCopilotTeamCustomizationsRequest>,
-  output: __S(418, __c26, 2) as any as S.Schema<SetCopilotTeamCustomizationsResponse>,
+  input: __S(704, __c44, 0) as any as S.Schema<SetCopilotTeamCustomizationsRequest>,
+  output: __S(434, __c27, 2) as any as S.Schema<SetCopilotTeamCustomizationsResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1844,7 +1965,7 @@ export const setEnterpriseCodeReviewPolicy: API.OperationMethod<
   SetEnterpriseCodeReviewPolicyError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<SetEnterpriseCodeReviewPolicyRequest>,
+  input: __S(752, __c47, 0) as any as S.Schema<SetEnterpriseCodeReviewPolicyRequest>,
   output: __S(240, __c15, 0) as any as S.Schema<SetEnterpriseCodeReviewPolicyResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -1862,7 +1983,7 @@ export const setEnterpriseCodingAgentPolicy: API.OperationMethod<
   SetEnterpriseCodingAgentPolicyError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<SetEnterpriseCodingAgentPolicyRequest>,
+  input: __S(768, __c48, 0) as any as S.Schema<SetEnterpriseCodingAgentPolicyRequest>,
   output: __S(240, __c15, 0) as any as S.Schema<SetEnterpriseCodingAgentPolicyResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -1870,6 +1991,24 @@ export const setEnterpriseCodingAgentPolicy: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SetEnterpriseCodingAgentPolicy",
+}));
+
+export type SetEnterpriseCopilotInTheCloudPolicyError = GithubOpError;
+/** Set the Copilot in the cloud policy for an enterprise Sets the Copilot in the cloud policy for an enterprise. Enterprise owners and users with `write_enterprise_ai_controls` can set the policy. OAuth app tokens and personal access tokens (classic) need either the `admin:enterprise` or `copilot` scopes to use this endpoint. `manage_billing:copilot` alone is insufficient. Fine-grained personal access tokens are not supported. Policy changes propagate asynchronously. */
+export const setEnterpriseCopilotInTheCloudPolicy: API.OperationMethod<
+  SetEnterpriseCopilotInTheCloudPolicyRequest,
+  SetEnterpriseCopilotInTheCloudPolicyResponse,
+  SetEnterpriseCopilotInTheCloudPolicyError,
+  GithubOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(784, __c49, 0) as any as S.Schema<SetEnterpriseCopilotInTheCloudPolicyRequest>,
+  output: __S(240, __c15, 0) as any as S.Schema<SetEnterpriseCopilotInTheCloudPolicyResponse>,
+  errors: [],
+  serviceErrors: GithubServiceErrors,
+  protocol: GithubProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SetEnterpriseCopilotInTheCloudPolicy",
 }));
 
 export type SetOrganizationCodeReviewPolicyError = GithubOpError;
@@ -1880,7 +2019,7 @@ export const setOrganizationCodeReviewPolicy: API.OperationMethod<
   SetOrganizationCodeReviewPolicyError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<SetOrganizationCodeReviewPolicyRequest>,
+  input: __S(800, __c50, 0) as any as S.Schema<SetOrganizationCodeReviewPolicyRequest>,
   output: __S(240, __c15, 0) as any as S.Schema<SetOrganizationCodeReviewPolicyResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -1898,8 +2037,8 @@ export const setOrganizationCodeReviewRunner: API.OperationMethod<
   SetOrganizationCodeReviewRunnerError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<SetOrganizationCodeReviewRunnerRequest>,
-  output: __S(480, __c30, 0) as any as S.Schema<OrganizationCopilotCodeReviewRunner>,
+  input: __S(816, __c51, 0) as any as S.Schema<SetOrganizationCodeReviewRunnerRequest>,
+  output: __S(496, __c31, 0) as any as S.Schema<OrganizationCopilotCodeReviewRunner>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1916,8 +2055,8 @@ export const updateOrganizationCodeReviewSettings: API.OperationMethod<
   UpdateOrganizationCodeReviewSettingsError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<UpdateOrganizationCodeReviewSettingsRequest>,
-  output: __S(513, __c32, 1) as any as S.Schema<OrganizationCopilotCodeReviewSettings>,
+  input: __S(832, __c52, 0) as any as S.Schema<UpdateOrganizationCodeReviewSettingsRequest>,
+  output: __S(545, __c34, 1) as any as S.Schema<OrganizationCopilotCodeReviewSettings>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1934,7 +2073,7 @@ export const updateRepositoryCodeReviewSettings: API.OperationMethod<
   UpdateRepositoryCodeReviewSettingsError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<UpdateRepositoryCodeReviewSettingsRequest>,
+  input: __S(848, __c53, 0) as any as S.Schema<UpdateRepositoryCodeReviewSettingsRequest>,
   output: __S(577, __c36, 1) as any as S.Schema<RepositoryCopilotCodeReviewSettings>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -1992,6 +2131,23 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          enterprise: S.String.pipe(T.Label()),
+          day: S.String.pipe(T.Query()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/enterprises/{enterprise}/copilot/metrics/reports/user-teams-1-day",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CopilotEnterpriseUserTeamsOneDayReportRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           org: S.String.pipe(T.Label()),
           day: S.String.pipe(T.Query()),
         }).pipe(
@@ -2004,7 +2160,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "CopilotOrganizationOneDayUsageMetricsRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2021,7 +2177,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CopilotOrganizationReposOneDayReportRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2037,7 +2193,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CopilotOrganizationUsageMetricsRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2054,7 +2210,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "CopilotOrganizationUsersOneDayUsageMetricsRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2070,7 +2226,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CopilotOrganizationUsersUsageMetricsRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2087,7 +2243,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "CopilotOrganizationUserTeamsOneDayReportRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2104,7 +2260,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CopilotUsersOneDayUsageMetricsRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2120,7 +2276,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "CopilotUsersUsageMetricsRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2135,23 +2291,6 @@ function __c12(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DeleteCopilotTeamCustomizationsRequest" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          org: S.String.pipe(T.Label()),
-          repository_id: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/orgs/{org}/copilot/coding-agent/permissions/repositories/{repository_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DisableCopilotCodingAgentForRepositoryInOrganizationRequest" });
   }
 }
 function __c14(j: number): any {
@@ -2204,6 +2343,23 @@ function __c17(j: number): any {
           repository_id: S.Number.pipe(T.Label()),
         }).pipe(
           T.Http({
+            method: "DELETE",
+            uri: "/orgs/{org}/copilot/coding-agent/permissions/repositories/{repository_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DisableCopilotCodingAgentForRepositoryInOrganizationRequest" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          org: S.String.pipe(T.Label()),
+          repository_id: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
             method: "PUT",
             uri: "/orgs/{org}/copilot/coding-agent/permissions/repositories/{repository_id}",
             code: 200,
@@ -2212,7 +2368,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "EnableCopilotCodingAgentForRepositoryInOrganizationRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2239,8 +2395,8 @@ function __c18(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          mcp_configuration: S.NullOr(__S(304, __c19, 0)),
-          enabled_tools: __S(289, __c18, 1),
+          mcp_configuration: S.NullOr(__S(320, __c20, 0)),
+          enabled_tools: __S(305, __c19, 1),
           require_actions_workflow_approval: S.Boolean,
           is_firewall_enabled: S.Boolean,
           is_firewall_recommended_allowlist_enabled: S.Boolean,
@@ -2251,13 +2407,13 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetCopilotCloudAgentConfigurationResponse" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2276,7 +2432,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetCopilotCodingAgentPermissionsOrganizationResponse" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2299,7 +2455,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            seat_breakdown: __S(337, __c21, 1),
+            seat_breakdown: __S(353, __c22, 1),
             public_code_suggestions: S.String,
             ide_chat: S.optional(S.String),
             platform_chat: S.optional(S.String),
@@ -2312,7 +2468,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "CopilotOrganizationDetails" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2325,7 +2481,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "GetCopilotSeatDetailsForUserRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2356,7 +2512,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "NullableSimpleUser" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2378,8 +2534,8 @@ function __c24(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          assignee: S.optional(S.NullOr(__S(368, __c23, 0))),
-          organization: S.optional(S.NullOr(__S(384, __c24, 0))),
+          assignee: S.optional(S.NullOr(__S(384, __c24, 0))),
+          organization: S.optional(S.NullOr(__S(400, __c25, 0))),
           assigning_team: S.optional(S.NullOr(S.Unknown)),
           pending_cancellation_date: S.optional(S.NullOr(S.String)),
           last_activity_at: S.optional(S.NullOr(S.String)),
@@ -2392,7 +2548,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "CopilotSeatDetails" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2409,7 +2565,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetCopilotTeamCustomizationsRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2418,17 +2574,17 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "GetCopilotTeamCustomizationsResponsePluginAssignmentsValue" });
     case 1:
-      return S.Record(S.String, __S(416, __c26, 0));
+      return S.Record(S.String, __S(432, __c27, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          pluginAssignments: S.optional(__S(417, __c26, 1)),
-          extraKnownMarketplaces: S.optional(__S(304, __c19, 0)),
+          pluginAssignments: S.optional(__S(433, __c27, 1)),
+          extraKnownMarketplaces: S.optional(__S(320, __c20, 0)),
         }),
       ).annotate({ identifier: "GetCopilotTeamCustomizationsResponse" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2450,7 +2606,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "EnterpriseCopilotCodeReviewPolicy" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2471,7 +2627,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "OrganizationCopilotCodeReviewPolicy" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2483,7 +2639,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetOrganizationCodeReviewRunnerRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2497,7 +2653,25 @@ function __c30(j: number): any {
       ).annotate({ identifier: "OrganizationCopilotCodeReviewRunner" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enterprise: S.String.pipe(T.Label()),
+          organizations: S.optional(__S(32, __c2, 0)),
+          custom_properties: S.optional(__S(257, __c16, 1)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud/organizations",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AddOrganizationsToEnterpriseCopilotInTheCloudPolicyRequest" });
+  }
+}
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2509,7 +2683,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetOrganizationCodeReviewSettingsRequest" });
   }
 }
-function __c32(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2524,37 +2698,10 @@ function __c32(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          default_review_effort: __S(512, __c32, 0),
+          default_review_effort: __S(544, __c34, 0),
           available_review_efforts: __S(32, __c2, 0),
         }),
       ).annotate({ identifier: "OrganizationCopilotCodeReviewSettings" });
-  }
-}
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          org: S.String.pipe(T.Label()),
-          selected_teams: __S(32, __c2, 0),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/orgs/{org}/copilot/billing/selected_teams",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CancelCopilotSeatAssignmentForTeamsRequest" });
-  }
-}
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          seats_cancelled: S.Number,
-        }),
-      ).annotate({ identifier: "CancelCopilotSeatAssignmentForTeamsResponse" });
   }
 }
 function __c35(j: number): any {
@@ -2690,7 +2837,7 @@ function __c37(j: number): any {
           node_id: S.String,
           name: S.String,
           full_name: S.String,
-          owner: __S(368, __c23, 0),
+          owner: __S(384, __c24, 0),
           private: S.Boolean,
           html_url: S.String,
           description: S.NullOr(S.String),
@@ -2775,7 +2922,7 @@ function __c37(j: number): any {
           allow_forking: S.optional(S.Boolean),
           web_commit_signoff_required: S.optional(S.Boolean),
           security_and_analysis: S.optional(S.NullOr(__S(600, __c37, 8))),
-          custom_properties: S.optional(__S(304, __c19, 0)),
+          custom_properties: S.optional(__S(320, __c20, 0)),
         }),
       ).annotate({ identifier: "MinimalRepository" });
     case 10:
@@ -2802,7 +2949,7 @@ function __c38(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/orgs/{org}/copilot/billing/seats", code: 200 })),
       ).annotate({ identifier: "ListCopilotSeatsRequest" });
     case 1:
-      return S.Array(__S(385, __c24, 1));
+      return S.Array(__S(401, __c25, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2835,6 +2982,24 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          enterprise: S.String.pipe(T.Label()),
+          organizations: S.optional(__S(32, __c2, 0)),
+          custom_properties: S.optional(__S(257, __c16, 1)),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud/organizations",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RemoveOrganizationsFromEnterpriseCopilotInTheCloudPolicyRequest" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           org: S.String.pipe(T.Label()),
           enabled_repositories: S.String,
         }).pipe(
@@ -2843,7 +3008,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "SetCopilotCodingAgentPermissionsOrganizationRequest" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
@@ -2851,7 +3016,7 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           org: S.String.pipe(T.Label()),
-          selected_repository_ids: __S(656, __c41, 0),
+          selected_repository_ids: __S(672, __c42, 0),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -2862,17 +3027,17 @@ function __c41(j: number): any {
       ).annotate({ identifier: "SetCopilotCodingAgentSelectedRepositoriesForOrganizationRequest" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
     case 1:
-      return S.Record(S.String, __S(672, __c42, 0));
+      return S.Record(S.String, __S(688, __c43, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           org: S.String.pipe(T.Label()),
-          body: __S(673, __c42, 1).pipe(T.HttpBody()),
+          body: __S(689, __c43, 1).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PUT", uri: "/orgs/{org}/copilot/content_exclusion", code: 200 })),
       ).annotate({ identifier: "SetCopilotContentExclusionForOrganizationRequest" });
     case 3:
@@ -2883,15 +3048,15 @@ function __c42(j: number): any {
       ).annotate({ identifier: "SetCopilotContentExclusionForOrganizationResponse" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           org: S.String.pipe(T.Label()),
           team_slug: S.String.pipe(T.Label()),
-          pluginAssignments: S.optional(__S(417, __c26, 1)),
-          extraKnownMarketplaces: S.optional(__S(304, __c19, 0)),
+          pluginAssignments: S.optional(__S(433, __c27, 1)),
+          extraKnownMarketplaces: S.optional(__S(320, __c20, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -2902,7 +3067,34 @@ function __c43(j: number): any {
       ).annotate({ identifier: "SetCopilotTeamCustomizationsRequest" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          org: S.String.pipe(T.Label()),
+          selected_teams: __S(32, __c2, 0),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/orgs/{org}/copilot/billing/selected_teams",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelCopilotSeatAssignmentForTeamsRequest" });
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          seats_cancelled: S.Number,
+        }),
+      ).annotate({ identifier: "CancelCopilotSeatAssignmentForTeamsResponse" });
+  }
+}
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2919,7 +3111,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "SetEnterpriseCodeReviewPolicyRequest" });
   }
 }
-function __c45(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2936,24 +3128,24 @@ function __c45(j: number): any {
       ).annotate({ identifier: "SetEnterpriseCodingAgentPolicyRequest" });
   }
 }
-function __c46(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          org: S.String.pipe(T.Label()),
-          selected_usernames: __S(32, __c2, 0),
+          enterprise: S.String.pipe(T.Label()),
+          policy_state: S.String,
         }).pipe(
           T.Http({
-            method: "DELETE",
-            uri: "/orgs/{org}/copilot/billing/selected_users",
+            method: "PUT",
+            uri: "/enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "CancelCopilotSeatAssignmentForUsersRequest" });
+      ).annotate({ identifier: "SetEnterpriseCopilotInTheCloudPolicyRequest" });
   }
 }
-function __c47(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2966,7 +3158,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "SetOrganizationCodeReviewPolicyRequest" });
   }
 }
-function __c48(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2982,7 +3174,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "SetOrganizationCodeReviewRunnerRequest" });
   }
 }
-function __c49(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2995,7 +3187,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationCodeReviewSettingsRequest" });
   }
 }
-function __c50(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3017,7 +3209,24 @@ function __c50(j: number): any {
       ).annotate({ identifier: "UpdateRepositoryCodeReviewSettingsRequest" });
   }
 }
-function __c51(j: number): any {
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          org: S.String.pipe(T.Label()),
+          selected_usernames: __S(32, __c2, 0),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/orgs/{org}/copilot/billing/selected_users",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelCopilotSeatAssignmentForUsersRequest" });
+  }
+}
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3028,12 +3237,12 @@ function __c51(j: number): any {
     case 1:
       return S.Record(S.String, __S(32, __c2, 0));
     case 2:
-      return S.suspend(() => __S(817, __c51, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(881, __c55, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "CopilotContentExclusionForOrganizationResponse",
       });
   }
 }
-function __c52(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3050,7 +3259,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "CopilotEnterpriseOneDayUsageMetricsRequest" });
   }
 }
-function __c53(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3061,7 +3270,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "CopilotUsageMetrics1DayReport" });
   }
 }
-function __c54(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3078,7 +3287,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "CopilotEnterpriseReposOneDayReportRequest" });
   }
 }
-function __c55(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3094,7 +3303,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "CopilotEnterpriseUsageMetricsRequest" });
   }
 }
-function __c56(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3104,23 +3313,6 @@ function __c56(j: number): any {
           report_end_day: S.String,
         }),
       ).annotate({ identifier: "CopilotUsageMetrics28DayReport" });
-  }
-}
-function __c57(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          enterprise: S.String.pipe(T.Label()),
-          day: S.String.pipe(T.Query()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/enterprises/{enterprise}/copilot/metrics/reports/user-teams-1-day",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CopilotEnterpriseUserTeamsOneDayReportRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -1,0 +1,17 @@
+{
+  "description": "Align zero_trust#DevicesPoliciesCustomEdit with distilled cloudflare/zero-trust patchDevicePolicyCustom",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#UpdateDeviceProfileCustom/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.zero_trust#DevicePolicyNotFound"
+        },
+        {
+          "target": "com.cloudflare.zero_trust#Forbidden"
+        }
+      ]
+    }
+  ]
+}

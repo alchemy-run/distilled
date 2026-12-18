@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON models in .generated-specs into the
  * Hugging Face Effect SDK.
@@ -24,6 +23,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * the converter's body-token detection cannot see; `limit`/`cursor` inputs
  * stay plain fields and callers advance them.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
@@ -56,16 +57,12 @@ const spec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (access tokens, space secrets, webhook secrets):
-  // Redacted on the way out, `string | Redacted` accepted on the way in (the
+  // Sensitive strings (access tokens, space secrets, webhook secrets): Redacted
+  // both ways: decoded values arrive Redacted, and a caller sends Redacted (the
   // REST protocol unwraps).
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // The Hub's oneOf/anyOf unions (repo-type variants, SCIM patch ops,
   // nullable alternates) are decoded passthrough: the TS type is the case

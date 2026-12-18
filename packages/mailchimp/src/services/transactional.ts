@@ -38,7 +38,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -49,7 +55,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -60,7 +72,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PaymentRequired
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -71,7 +89,13 @@ export class PaymentRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withQuotaError),
     [{ status: 402 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UnprocessableEntity
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -82,7 +106,13 @@ export class UnprocessableEntity
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AddAllowlistEntryRequest {
   /** an email address to add to the allowlist */
@@ -373,7 +403,7 @@ export interface AddWebhookResponse {
   /** a description of the webhook */
   description?: string | null | undefined;
   /** the key used to requests for this webhook */
-  auth_key?: string | Redacted.Redacted<string> | null | undefined;
+  auth_key?: Redacted.Redacted<string> | null | undefined;
   /** The message events that will be posted to the hook */
   events?: AddWebhookResponseEventsList | null | undefined;
   /** the date and time that the webhook was created as a UTC string in YYYY-MM-DD HH:MM:SS format */
@@ -858,7 +888,7 @@ export interface DeleteWebhookResponse {
   /** a description of the webhook */
   description?: string | null | undefined;
   /** the key used to requests for this webhook */
-  auth_key?: string | Redacted.Redacted<string> | null | undefined;
+  auth_key?: Redacted.Redacted<string> | null | undefined;
   /** The message events that will be posted to the hook */
   events?: DeleteWebhookResponseEventsList | null | undefined;
   /** the date and time that the webhook was created as a UTC string in YYYY-MM-DD HH:MM:SS format */
@@ -1914,7 +1944,7 @@ export interface GetWebhookResponse {
   /** a description of the webhook */
   description?: string | null | undefined;
   /** the key used to requests for this webhook */
-  auth_key?: string | Redacted.Redacted<string> | null | undefined;
+  auth_key?: Redacted.Redacted<string> | null | undefined;
   /** The message events that will be posted to the hook */
   events?: GetWebhookResponseEventsList | null | undefined;
   /** the date and time that the webhook was created as a UTC string in YYYY-MM-DD HH:MM:SS format */
@@ -2372,7 +2402,7 @@ export interface ListWebhooksResponseBodyItem {
   /** a description of the webhook */
   description?: string | null | undefined;
   /** the key used to requests for this webhook */
-  auth_key?: string | Redacted.Redacted<string> | null | undefined;
+  auth_key?: Redacted.Redacted<string> | null | undefined;
   /** The message events that will be posted to the hook */
   events?: ListWebhooksResponseBodyItemEventsList | null | undefined;
   /** the date and time that the webhook was created as a UTC string in YYYY-MM-DD HH:MM:SS format */
@@ -3688,7 +3718,7 @@ export interface UpdateWebhookResponse {
   /** a description of the webhook */
   description?: string | null | undefined;
   /** the key used to requests for this webhook */
-  auth_key?: string | Redacted.Redacted<string> | null | undefined;
+  auth_key?: Redacted.Redacted<string> | null | undefined;
   /** The message events that will be posted to the hook */
   events?: UpdateWebhookResponseEventsList | null | undefined;
   /** the date and time that the webhook was created as a UTC string in YYYY-MM-DD HH:MM:SS format */

@@ -66,7 +66,7 @@ export interface ConfirmIpLoadbalancingTerminationRequest {
   /** Reason of your termination request */
   reason?: ServiceTerminationReasonEnum | (string & {}) | undefined;
   /** The termination token sent by email to the admin contact */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type ConfirmIpLoadbalancingTerminationResponse = string;
 export interface CreateIpLoadbalancingChangeContactRequest {
@@ -1203,7 +1203,7 @@ export interface IpLoadbalancingIpWithIAM {
   /** The IPV6 associated to your IP load balancing */
   ipv6?: string | null | undefined;
   /** The metrics token associated with your IP load balancing */
-  metricsToken?: string | Redacted.Redacted<string> | null | undefined;
+  metricsToken?: Redacted.Redacted<string> | null | undefined;
   /** The offer of your IP load balancing */
   offer?: string | undefined;
   /** Available additional zone for your Load Balancer */
@@ -1326,7 +1326,7 @@ export interface IpLoadbalancingMetricsToken {
   /** The metrics endpoint */
   endpoint?: string | undefined;
   /** The metrics token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetIpLoadbalancingQuotaRequest {
   /** The internal name of your IP load balancing */
@@ -7167,7 +7167,7 @@ function __c124(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          iamTags: S.optional(__S(993, __c124, 1).pipe(T.Query())),
+          iamTags: S.optional(__S(993, __c124, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/ipLoadbalancing", code: 200 })),
       ).annotate({ identifier: "ListIpLoadbalancingRequest" });
   }

@@ -36,7 +36,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CancelDirectUploadRequest {
   /** ID of the Upload */
@@ -252,7 +258,7 @@ export interface Upload {
   /** If the upload URL will be used in a browser, you must specify the origin in order for the signed URL to have the correct CORS headers. */
   cors_origin: string;
   /** The URL to upload the associated source media to. */
-  url?: string | Redacted.Redacted<string> | undefined;
+  url?: Redacted.Redacted<string> | undefined;
   /** Indicates if this is a test Direct Upload, in which case the Asset that gets created will be a `test` Asset. */
   test?: boolean | undefined;
 }
@@ -409,7 +415,7 @@ export type AssetMasterStatus = "ready" | "preparing" | "errored";
 export interface AssetMaster {
   status?: AssetMasterStatus | undefined;
   /** The temporary URL to the master version of the video, as an MP4 file. This URL will expire after 24 hours. */
-  url?: string | Redacted.Redacted<string> | undefined;
+  url?: Redacted.Redacted<string> | undefined;
 }
 export type AssetMasterAccess = "temporary" | "none";
 /** Deprecated. The level of MP4 support requested through the legacy `mp4_support` option, or `none` if it was not used. Renditions created this way appear in the `static_renditions` object alongside renditions created with the [Static Renditions API](https://www.mux.com/docs/guides/enable-static-mp4-renditions); see that object for how the two differ. An asset cannot use both mechanisms at the same time. */
@@ -771,9 +777,9 @@ export interface CreateSimulcastTargetRequest {
   /** Arbitrary user-supplied metadata set by you when creating a simulcast target. */
   passthrough?: string | undefined;
   /** Stream Key represents a stream identifier on the third party live streaming service to send the parent live stream to. Only used for RTMP(s) simulcast destinations. */
-  stream_key?: string | Redacted.Redacted<string> | undefined;
+  stream_key?: Redacted.Redacted<string> | undefined;
   /** The RTMP(s) or SRT endpoint for a simulcast destination. * For RTMP(s) destinations, this should include the application name for the third party live streaming service, for example: `rtmp://live.example.com/app`. * For SRT destinations, this should be a fully formed SRT connection string, for example: `srt://srt-live.example.com:1234?streamid={stream_key}&passphrase={srt_passphrase}`. Note: SRT simulcast targets can only be used when an source is connected over SRT. */
-  url: string | Redacted.Redacted<string>;
+  url: Redacted.Redacted<string>;
 }
 export type CreateLiveStreamRequestSimulcastTargetsList = Array<CreateSimulcastTargetRequest>;
 /** Customer provided metadata about this live stream. Note: This metadata may be publicly available via the video player. Do not include PII or sensitive information. */
@@ -871,9 +877,9 @@ export interface SimulcastTarget {
   /** The current status of the simulcast target. See Statuses below for detailed description. * `idle`: Default status. When the parent live stream is in disconnected status, simulcast targets will be idle state. * `starting`: The simulcast target transitions into this state when the parent live stream transition into connected state. * `broadcasting`: The simulcast target has successfully connected to the third party live streaming service and is pushing video to that service. * `errored`: The simulcast target encountered an error either while attempting to connect to the third party live streaming service, or mid-broadcasting. When a simulcast target has this status it will have an `error_severity` field with more details about the error. */
   status: SimulcastTargetStatus;
   /** Stream Key represents a stream identifier on the third party live streaming service to send the parent live stream to. Only used for RTMP(s) simulcast destinations. */
-  stream_key?: string | Redacted.Redacted<string> | undefined;
+  stream_key?: Redacted.Redacted<string> | undefined;
   /** The RTMP(s) or SRT endpoint for a simulcast destination. * For RTMP(s) destinations, this should include the application name for the third party live streaming service, for example: `rtmp://live.example.com/app`. * For SRT destinations, this should be a fully formed SRT connection string, for example: `srt://srt-live.example.com:1234?streamid={stream_key}&passphrase={srt_passphrase}`. Note: SRT simulcast targets can only be used when an source is connected over SRT. */
-  url: string | Redacted.Redacted<string>;
+  url: Redacted.Redacted<string>;
   /** The severity of the error encountered by the simulcast target. This field is only set when the simulcast target is in the `errored` status. See the values of severities below and their descriptions. * `normal`: The simulcast target encountered an error either while attempting to connect to the third party live streaming service, or mid-broadcasting. A simulcast may transition back into the broadcasting state if a connection with the service can be re-established. * `fatal`: The simulcast target is incompatible with the current input to the parent live stream. No further attempts to this simulcast target will be made for the current live stream asset. */
   error_severity?: SimulcastTargetErrorSeverity | undefined;
 }
@@ -889,7 +895,7 @@ export interface LiveStream {
   /** Time the Live Stream was created, defined as a Unix timestamp (seconds since epoch). */
   created_at: string;
   /** Unique key used for streaming to a Mux RTMP endpoint. This should be considered as sensitive as credentials, anyone with this stream key can begin streaming. Max 64 characters. */
-  stream_key: string | Redacted.Redacted<string>;
+  stream_key: Redacted.Redacted<string>;
   /** The Asset that is currently being created if there is an active broadcast. */
   active_asset_id?: string | undefined;
   /** An array of strings with the most recent Asset IDs that were created from this Live Stream. The most recently generated Asset ID is the last entry in the list. */
@@ -924,7 +930,7 @@ export interface LiveStream {
   test?: boolean | undefined;
   max_continuous_duration: number;
   /** Unique key used for encrypting a stream to a Mux SRT endpoint. Max 64 characters. */
-  srt_passphrase?: string | Redacted.Redacted<string> | undefined;
+  srt_passphrase?: Redacted.Redacted<string> | undefined;
   /** The protocol used for the active ingest stream. This is only set when the live stream is active. */
   active_ingest_protocol?: LiveStreamActiveIngestProtocol | undefined;
   meta?: LiveStreamMetadata | undefined;
@@ -945,9 +951,9 @@ export interface CreateLiveStreamSimulcastTargetRequest {
   /** Arbitrary user-supplied metadata set by you when creating a simulcast target. */
   passthrough?: string | undefined;
   /** Stream Key represents a stream identifier on the third party live streaming service to send the parent live stream to. Only used for RTMP(s) simulcast destinations. */
-  stream_key?: string | Redacted.Redacted<string> | undefined;
+  stream_key?: Redacted.Redacted<string> | undefined;
   /** The RTMP(s) or SRT endpoint for a simulcast destination. * For RTMP(s) destinations, this should include the application name for the third party live streaming service, for example: `rtmp://live.example.com/app`. * For SRT destinations, this should be a fully formed SRT connection string, for example: `srt://srt-live.example.com:1234?streamid={stream_key}&passphrase={srt_passphrase}`. Note: SRT simulcast targets can only be used when an source is connected over SRT. */
-  url: string | Redacted.Redacted<string>;
+  url: Redacted.Redacted<string>;
 }
 export interface SimulcastTargetResponse {
   data: SimulcastTarget;
@@ -1358,7 +1364,7 @@ export interface ListLiveStreamsRequest {
   /** Offset by this many pages, of the size of `limit` */
   page?: number | undefined;
   /** Filter response to return live stream for this stream key only */
-  stream_key?: string | Redacted.Redacted<string> | undefined;
+  stream_key?: Redacted.Redacted<string> | undefined;
   /** Filter response to return live streams with the specified status only */
   status?: LiveStreamStatus | (string & {}) | undefined;
 }

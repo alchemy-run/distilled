@@ -447,11 +447,11 @@ export interface CreateBearerTokenRequest {
   resource: string;
   durationSeconds?: number | undefined;
 }
-export type OAuthAccessToken = string | redacted.Redacted<string>;
+export type OAuthAccessToken = redacted.Redacted<string>;
 export type BearerTokenType = string;
 export type BearerTokenExpiresIn = number;
 export interface CreateBearerTokenResponse {
-  accessToken: string | redacted.Redacted<string>;
+  accessToken: redacted.Redacted<string>;
   tokenType: string;
   expiresIn: number;
 }
@@ -460,22 +460,22 @@ export type GrantType = string;
 export type AuthorizationCode = string;
 export type RedirectUri = string;
 export type CodeVerifier = string;
-export type RefreshToken = string | redacted.Redacted<string>;
+export type RefreshToken = redacted.Redacted<string>;
 export interface CreateOAuth2TokenRequestBody {
   clientId: string;
   grantType: string;
   code?: string | undefined;
   redirectUri?: string | undefined;
   codeVerifier?: string | undefined;
-  refreshToken?: string | redacted.Redacted<string> | undefined;
+  refreshToken?: redacted.Redacted<string> | undefined;
 }
 export interface CreateOAuth2TokenRequest {
   tokenInput: CreateOAuth2TokenRequestBody;
 }
 export interface AccessToken {
   accessKeyId: string;
-  secretAccessKey: string | redacted.Redacted<string>;
-  sessionToken: string | redacted.Redacted<string>;
+  secretAccessKey: redacted.Redacted<string>;
+  sessionToken: redacted.Redacted<string>;
 }
 export type TokenType = string;
 export type ExpiresIn = number;
@@ -484,7 +484,7 @@ export interface CreateOAuth2TokenResponseBody {
   accessToken: AccessToken;
   tokenType: string;
   expiresIn: number;
-  refreshToken: string | redacted.Redacted<string>;
+  refreshToken: redacted.Redacted<string>;
   idToken?: string | undefined;
 }
 export interface CreateOAuth2TokenResponse {
@@ -496,28 +496,28 @@ export interface CreateOAuth2TokenWithIAMRequest {
 }
 export type TokenExpiresIn = number;
 export interface CreateOAuth2TokenWithIAMResponse {
-  accessToken: string | redacted.Redacted<string>;
+  accessToken: redacted.Redacted<string>;
   tokenType: string;
   expiresIn: number;
 }
 export type TokenExchangeGrantType = string;
-export type SubjectToken = string | redacted.Redacted<string>;
+export type SubjectToken = redacted.Redacted<string>;
 export type SubjectTokenType = string;
-export type Assertion = string | redacted.Redacted<string>;
+export type Assertion = redacted.Redacted<string>;
 export type JwtBearerClientId = string;
 export type Scope = string;
 export interface CreateOAuth2TokenWithTokenExchangeRequest {
   grantType: string;
-  subjectToken?: string | redacted.Redacted<string> | undefined;
+  subjectToken?: redacted.Redacted<string> | undefined;
   subjectTokenType?: string | undefined;
-  assertion?: string | redacted.Redacted<string> | undefined;
+  assertion?: redacted.Redacted<string> | undefined;
   clientId?: string | undefined;
   resource?: string | undefined;
   scope?: string | undefined;
 }
 export type IssuedOAuthAccessTokenType = string;
 export interface CreateOAuth2TokenWithTokenExchangeResponse {
-  accessToken: string | redacted.Redacted<string>;
+  accessToken: redacted.Redacted<string>;
   issuedTokenType?: string | undefined;
   tokenType: string;
   expiresIn: number;
@@ -592,10 +592,10 @@ export interface GetSessionOutput {
   originSessionArn?: string | undefined;
   userAgent?: string | undefined;
 }
-export type IntrospectionToken = string | redacted.Redacted<string>;
+export type IntrospectionToken = redacted.Redacted<string>;
 export type TokenTypeHint = string;
 export interface IntrospectOAuth2TokenWithIAMRequest {
-  token: string | redacted.Redacted<string>;
+  token: redacted.Redacted<string>;
   tokenTypeHint?: string | undefined;
 }
 export type IntrospectedTokenType = string;
@@ -684,9 +684,9 @@ export interface PutResourcePermissionStatementInput {
 export interface PutResourcePermissionStatementOutput {
   statementId: string;
 }
-export type RevocationToken = string | redacted.Redacted<string>;
+export type RevocationToken = redacted.Redacted<string>;
 export interface RevokeOAuth2TokenWithIAMRequest {
-  token: string | redacted.Redacted<string>;
+  token: redacted.Redacted<string>;
 }
 export interface RevokeOAuth2TokenWithIAMResponse {}
 export type OAuth2ErrorCode =
@@ -1359,6 +1359,7 @@ function __c4(j: number): any {
             ver,
             rules,
             T.StaticContextParams({ IsControlPlane: { value: false } }),
+            T.NoAuth(),
           ),
         ),
       ).annotate({ identifier: "CreateOAuth2TokenRequest" });
@@ -1440,6 +1441,7 @@ function __c6(j: number): any {
               ver,
               rules,
               T.StaticContextParams({ IsOAuthEndpoint: { value: true } }),
+              T.NoAuth(),
             ),
           ),
       ).annotate({ identifier: "CreateOAuth2TokenWithTokenExchangeRequest" });

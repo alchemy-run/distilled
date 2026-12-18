@@ -40,11 +40,6 @@
           }
         }
       }
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workers_for_platforms#GetDispatchNamespaceScriptContent/output/target",
-      "value": "com.cloudflare.workers_for_platforms#GetDispatchNamespaceScriptContentResponse"
     }
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "description": "Align resource_tagging#AccountTagsGet with distilled cloudflare/resource-tagging getAccountTag",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.tags#TagsGet/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.tags#Forbidden"
+        }
+      ]
+    }
+  ]
+}

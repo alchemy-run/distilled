@@ -35,7 +35,12 @@ export class WebhooksNotInitialized
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { includes: "initialization status not found" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface GetWebhookControllerAppPortalAccessRequest {
   organizationId: string;
@@ -44,7 +49,7 @@ export interface GetWebhookControllerAppPortalAccessRequest {
 }
 export interface WebhookAppPortalAccess {
   /** The authentication token for the Svix consumer app portal */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The URL to the webhook app portal */
   url: string;
 }

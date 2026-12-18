@@ -33,6 +33,10 @@
  * surrogate", such as "\ud83d"), ... A call to one is allowed in a `try`
  * block, in the callback of `Effect.try` / `Effect.tryPromise`, in an
  * `...OrThrow` function, or where it can't throw (see `cannotThrow`).
+ *
+ * `distilled/module-doc-first`: a module's doc comment stays above its
+ * imports, with a blank line after it. Without the blank line, oxfmt's import
+ * sort moves the comment along with the first import.
  */
 
 const EFFECT_MODULES = new Set(["Effect", "Stream", "Layer", "Channel", "Sink", "STM", "Micro"]);
@@ -540,9 +544,62 @@ const noSwallowedCatch = {
   },
 };
 
+type Located = { type: string; loc: { start: { line: number }; end: { line: number } } };
+
+/**
+ * oxfmt's `sortImports` treats a comment right above an import as part of
+ * that import and moves it with it, so a module's doc comment ends up between
+ * imports. A blank line after the comment keeps it on top (oxc#23821).
+ */
+const moduleDocFirst = {
+  meta: {
+    type: "layout",
+    docs: {
+      description: "Keep a module's doc comment above its imports, with a blank line after it",
+    },
+    messages: {
+      moved:
+        "This doc comment sits between imports: oxfmt's import sort moved it. Put it at the top of the file, with a blank line after it.",
+      glued:
+        "Leave a blank line between the module's doc comment and its first import, or oxfmt's import sort moves the comment with that import.",
+    },
+    schema: [],
+  },
+  create(context: {
+    report(d: { node: Node; messageId: string }): void;
+    sourceCode: { getAllComments(): Array<Located & { value: string }> };
+  }) {
+    return {
+      Program(program: Node) {
+        const statements = program.body as Array<Located>;
+        // Only the imports at the top of the file matter.
+        let imports = 0;
+        while (statements[imports]?.type === "ImportDeclaration") imports++;
+        if (imports === 0) return;
+        const lastImportLine = statements[imports - 1]!.loc.start.line;
+        let at = 0;
+        for (const comment of context.sourceCode.getAllComments()) {
+          if (comment.loc.end.line >= lastImportLine) break;
+          if (comment.type !== "Block" || !comment.value.startsWith("*")) continue;
+          while (statements[at]!.loc.start.line <= comment.loc.end.line) at++;
+          const next = statements[at]!;
+          // A comment inside an import's braces belongs to that import.
+          if (at > 0 && statements[at - 1]!.loc.end.line >= comment.loc.start.line) continue;
+          if (at > 0) {
+            context.report({ node: next, messageId: "moved" });
+          } else if (next.loc.start.line === comment.loc.end.line + 1) {
+            context.report({ node: next, messageId: "glued" });
+          }
+        }
+      },
+    };
+  },
+};
+
 export default {
   meta: { name: "distilled" },
   rules: {
+    "module-doc-first": moduleDocFirst,
     "no-swallowed-catch": noSwallowedCatch,
     "explain-ignored-failure": explainIgnoredFailure,
     "no-throw-in-effect": noThrowInEffect,

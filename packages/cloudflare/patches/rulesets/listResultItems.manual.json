@@ -262,32 +262,32 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.rulesets#ListRulesetsForAccountResponse/members/result/target",
+      "path": "/shapes/com.cloudflare.rulesets#ListAccountRulesetsResponse/members/result/target",
       "value": "com.cloudflare.rulesets#RulesetSummaryList"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.rulesets#ListRulesetsForZoneResponse/members/result/target",
+      "path": "/shapes/com.cloudflare.rulesets#ListZoneRulesetsResponse/members/result/target",
       "value": "com.cloudflare.rulesets#RulesetSummaryList"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.rulesets#ListVersionsForAccountResponse/members/result/target",
+      "path": "/shapes/com.cloudflare.rulesets#ListAccountRulesetVersionsResponse/members/result/target",
       "value": "com.cloudflare.rulesets#RulesetSummaryList"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.rulesets#ListVersionsForZoneResponse/members/result/target",
+      "path": "/shapes/com.cloudflare.rulesets#ListZoneRulesetVersionsResponse/members/result/target",
       "value": "com.cloudflare.rulesets#RulesetSummaryList"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.rulesets#ListPhasVersionsForAccountResponse/members/result/target",
+      "path": "/shapes/com.cloudflare.rulesets#ListAccountEntrypointRulesetVersionsResponse/members/result/target",
       "value": "com.cloudflare.rulesets#RulesetSummaryList"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.rulesets#ListPhasVersionsForZoneResponse/members/result/target",
+      "path": "/shapes/com.cloudflare.rulesets#ListZoneEntrypointRulesetVersionsResponse/members/result/target",
       "value": "com.cloudflare.rulesets#RulesetSummaryList"
     }
   ]

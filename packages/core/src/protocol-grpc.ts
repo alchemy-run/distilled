@@ -33,14 +33,14 @@
  *   and response validation behave exactly as for REST.
  *
  * A server-streaming method's output is `{ items: [message, ...] }`. Calling
- * the operation collects the whole stream; its `.stream(input)` (see
- * `API.makeStreaming`) emits each message as it arrives, and stopping the
- * stream cancels the call.
+ * the operation (see `API.makeStreaming`) returns a stream that emits each
+ * message as it arrives, and stopping the stream cancels the call.
  *
  * {@link Deadline} bounds calls in its scope: it is sent as `grpc-timeout`
  * and enforced here, and a call that runs past it fails with
  * `DEADLINE_EXCEEDED` (code 4).
  */
+
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

@@ -152,7 +152,11 @@ export class ValidationException
     "ValidationException",
     {
       message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
-      reason: /*@__PURE__*/ S.optional(S.String),
+      reason: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.suspend(() => S.String).annotate({
+          identifier: "ValidationExceptionReason",
+        }),
+      ),
       fieldList: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.suspend(() => __S(2977, __c93, 1)).annotate({
           identifier: "ValidationExceptionFieldList",
@@ -180,7 +184,7 @@ export interface AnalysisSchema {
   referencedTables?: string[] | undefined;
 }
 export type AnalysisFormat = "SQL" | "PYSPARK_1_0" | "PYSPARK_2_0" | (string & {});
-export type AnalysisTemplateText = string | redacted.Redacted<string>;
+export type AnalysisTemplateText = redacted.Redacted<string>;
 export interface S3Location {
   bucket: string;
   key: string;
@@ -196,7 +200,7 @@ export interface AnalysisTemplateArtifacts {
   roleArn: string;
 }
 export type AnalysisSource =
-  | { text: string | redacted.Redacted<string>; artifacts?: undefined }
+  | { text: redacted.Redacted<string>; artifacts?: undefined }
   | { text?: undefined; artifacts: AnalysisTemplateArtifacts };
 export interface Hash {
   sha256?: string | undefined;
@@ -1921,7 +1925,7 @@ export interface ProtectedJobError {
   code: string;
   retry?: RetryInfo | undefined;
 }
-export type ProtectedJobWorkerComputeType = "CR.1X" | "CR.4X" | (string & {});
+export type ProtectedJobWorkerComputeType = "CR.1X" | "CR.4X" | "CR.8X" | (string & {});
 export type SparkPropertyKey = string;
 export type SparkPropertyValue = string;
 export type SparkProperties = { [key: string]: string | undefined };
@@ -2953,7 +2957,12 @@ export interface UpdateProtectedQueryOutput {
 }
 export type AccessDeniedExceptionReason = string;
 export type ResourceType = string;
-export type ValidationExceptionReason = string;
+export type ValidationExceptionReason =
+  | "FIELD_VALIDATION_FAILED"
+  | "INVALID_CONFIGURATION"
+  | "INVALID_QUERY"
+  | "IAM_SYNCHRONIZATION_DELAY"
+  | (string & {});
 export interface ValidationExceptionField {
   name: string;
   message: string;

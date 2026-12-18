@@ -179,7 +179,7 @@ export interface APIKey {
   /** Access key of the API key. */
   access_key?: string | undefined;
   /** Secret key of the API Key. */
-  secret_key?: string | Redacted.Redacted<string> | null | undefined;
+  secret_key?: Redacted.Redacted<string> | null | undefined;
   /** ID of application that bears the API key. Precisely one of application_id, user_id can be set. */
   application_id?: string | null | undefined;
   /** ID of user that bears the API key. Precisely one of application_id, user_id can be set. */
@@ -299,7 +299,7 @@ export interface CreateScimTokenResponse {
   /** The SCIM token metadata. */
   token?: ScimToken | undefined;
   /** The Bearer Token to use to authenticate to SCIM endpoints. */
-  bearer_token?: string | Redacted.Redacted<string> | undefined;
+  bearer_token?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateSSHKeyRequest {
   /** Name of the SSH key. Max length is 1000. */
@@ -343,7 +343,7 @@ export interface CreateUserRequestMember {
   /** The member's username. */
   username?: string | undefined;
   /** The member's password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The member's first name. */
   first_name?: string | undefined;
   /** The member's last name. */
@@ -414,7 +414,7 @@ export interface CreateUserMFAOTPRequest {
   user_id: string;
 }
 export interface MFAOTP {
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 export interface DeleteAPIKeyRequest {
   /** Access key to delete. */
@@ -718,13 +718,13 @@ export interface InitiateUserConnectionRequest {
 }
 export interface InitiateUserConnectionResponse {
   /** Token to be used in JoinUserConnection. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface JoinUserConnectionRequest {
   /** User ID. */
   user_id: string;
   /** A token returned by InitiateUserConnection. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface JoinUserConnectionResponse {}
 export type ListAPIKeysRequestOrderBy =
@@ -935,7 +935,8 @@ export type PermissionSetScopeType =
   | "unknown_scope_type"
   | "projects"
   | "organization"
-  | "account_root_user";
+  | "account_root_user"
+  | "folder";
 /** Categories of the permission set. */
 export type PermissionSetCategoriesList = Array<unknown>;
 export interface PermissionSet {
@@ -1328,7 +1329,7 @@ export interface UpdateUserPasswordRequest {
   /** ID of the user to update. */
   user_id: string;
   /** The new password. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface UpdateUserUsernameRequest {
   /** ID of the user to update. */
@@ -1340,7 +1341,7 @@ export interface ValidateUserMFAOTPRequest {
   /** User ID of the MFA OTP. */
   user_id: string;
   /** A password generated using the OTP. */
-  one_time_password?: string | Redacted.Redacted<string> | undefined;
+  one_time_password?: Redacted.Redacted<string> | undefined;
 }
 /** List of recovery codes usable for this OTP method. */
 export type ValidateUserMFAOTPResponseRecoveryCodesList = Array<string>;

@@ -204,7 +204,7 @@ export interface ChangeEmailPasswordRequest {
   /** Email */
   email: string;
   /** New email password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 /** Status of an Email Pro task. */
 export type XdslEmailProTaskStatusEnum = "cancelled" | "doing" | "done" | "error" | "todo";
@@ -304,7 +304,7 @@ export interface XdslTemplateModemWLAN {
   /** Indicate if it is normal access wifi or guest wifi */
   guest?: boolean | undefined;
   /** Encrypted WLAN passphrase */
-  securityKey?: string | Redacted.Redacted<string> | undefined;
+  securityKey?: Redacted.Redacted<string> | undefined;
   /** Type of WLAN security protection */
   securityType?: XdslTemplateModemSecurityTypeEnum | undefined;
   /** Wifi Name */
@@ -809,7 +809,7 @@ export interface XdslXdslEmailProWithIAM {
   /** Account login */
   login?: string | undefined;
   /** Time of account's password last update */
-  passwordLastUpdate?: string | Redacted.Redacted<string> | null | undefined;
+  passwordLastUpdate?: Redacted.Redacted<string> | null | undefined;
   /** Default email for this mailbox */
   primaryEmailAddress?: string | undefined;
   /** Account maximum size */
@@ -8174,7 +8174,7 @@ function __c133(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          iamTags: S.optional(__S(2145, __c134, 1).pipe(T.Query())),
+          iamTags: S.optional(__S(2145, __c134, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/xdsl", code: 200 })),
       ).annotate({ identifier: "ListXdslRequest" });
   }
@@ -8233,7 +8233,7 @@ function __c137(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          iamTags: S.optional(__S(2145, __c134, 1).pipe(T.Query())),
+          iamTags: S.optional(__S(2145, __c134, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/xdsl/email/pro", code: 200 })),
       ).annotate({ identifier: "ListXdslEmailProRequest" });
   }
@@ -8591,7 +8591,7 @@ function __c160(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          iamTags: S.optional(__S(2145, __c134, 1).pipe(T.Query())),
+          iamTags: S.optional(__S(2145, __c134, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/xdsl/spare", code: 200 })),
       ).annotate({ identifier: "ListXdslSpareRequest" });
   }

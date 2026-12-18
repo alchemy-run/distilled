@@ -35,7 +35,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -50,7 +56,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorTrackingIssueSummarizeError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -66,7 +75,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorTrackingIssueSummarizeError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -78,7 +90,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UnprocessableEntity
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -93,7 +111,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorTrackingIssueSummarizeError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** * `issue_created` - issue_created * `issue_reopened` - issue_reopened * `issue_spiking` - issue_spiking * `issue_assigned` - issue_assigned */
@@ -364,8 +385,11 @@ export interface CohortPropertyFilter {
   type?: string | undefined;
   value?: number | undefined;
 }
-export type DurationType = "duration" | "active_seconds" | "inactive_seconds";
-export type RecordingPropertyFilterKey = DurationType | string;
+export type RecordingPropertyFilterKey =
+  | "duration"
+  | "active_seconds"
+  | "inactive_seconds"
+  | (string & {});
 export type RecordingPropertyFilterValueCase0Item = string | number | boolean;
 export type RecordingPropertyFilterValueCase0List = Array<RecordingPropertyFilterValueCase0Item>;
 export type RecordingPropertyFilterValue =
@@ -788,13 +812,13 @@ export interface ErrorTrackingGroupingRule {
   created_at?: string | undefined;
   updated_at?: string | undefined;
 }
-/** IDs of the issues to merge into the current issue. */
+/** IDs of the issues to merge into the current issue. At most 500 per request. */
 export type CreateErrorTrackingIssuesMergeRequestIdsList = Array<string>;
 export interface CreateErrorTrackingIssuesMergeRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
-  /** IDs of the issues to merge into the current issue. */
+  /** IDs of the issues to merge into the current issue. At most 500 per request. */
   ids?: CreateErrorTrackingIssuesMergeRequestIdsList | undefined;
 }
 export interface ErrorTrackingIssueMergeResponse {
@@ -809,14 +833,14 @@ export interface ErrorTrackingIssueSplitFingerprint {
   /** Optional description for the new issue created from this fingerprint. */
   description?: string | undefined;
 }
-/** Fingerprints to split into new issues. Each fingerprint becomes its own new issue. */
+/** Fingerprints to split into new issues. Each fingerprint becomes its own new issue. At most 500 per request. */
 export type CreateErrorTrackingIssuesSplitRequestFingerprintsList =
   Array<ErrorTrackingIssueSplitFingerprint>;
 export interface CreateErrorTrackingIssuesSplitRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
-  /** Fingerprints to split into new issues. Each fingerprint becomes its own new issue. */
+  /** Fingerprints to split into new issues. Each fingerprint becomes its own new issue. At most 500 per request. */
   fingerprints?: CreateErrorTrackingIssuesSplitRequestFingerprintsList | undefined;
 }
 /** IDs of the new issues created by the split. */
@@ -1314,7 +1338,7 @@ export interface CreateErrorTrackingSentryMigrationPreviewRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   /** Sentry auth token with the `org:read` and `project:read` scopes. PostHog uses it for this request only and doesn't store it. */
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
   /** Base URL of the Sentry instance. It must use `https://`. Defaults to `https://sentry.io`. Use your own URL for self-hosted Sentry. */
   base_url?: string | undefined;
   /** Slug of the Sentry organization. */
@@ -1384,7 +1408,7 @@ export interface CreateErrorTrackingSentryMigrationProjectRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   /** Sentry auth token with the `org:read` and `project:read` scopes. PostHog uses it for this request only and doesn't store it. */
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
   /** Base URL of the Sentry instance. It must use `https://`. Defaults to `https://sentry.io`. Use your own URL for self-hosted Sentry. */
   base_url?: string | undefined;
 }
@@ -1632,7 +1656,7 @@ export interface ErrorTrackingIssueAssignResponse {
 }
 /** * `set_status` - set_status * `assign` - assign */
 export type ErrorTrackingIssueBulkRequestActionEnum = "set_status" | "assign";
-/** IDs of the issues to update. */
+/** IDs of the issues to update. At most 500 per request. */
 export type ErrorTrackingIssuesBulkCreateRequestIdsList = Array<string>;
 /** * `active` - active * `resolved` - resolved * `suppressed` - suppressed */
 export type ErrorTrackingIssueWritableStatusEnum = "active" | "resolved" | "suppressed";
@@ -1643,7 +1667,7 @@ export interface ErrorTrackingIssuesBulkCreateRequest {
   project_id: string;
   /** Which mutation to apply to every listed issue. * `set_status` - set_status * `assign` - assign */
   action: ErrorTrackingIssueBulkRequestActionEnum | (string & {});
-  /** IDs of the issues to update. */
+  /** IDs of the issues to update. At most 500 per request. */
   ids: ErrorTrackingIssuesBulkCreateRequestIdsList;
   /** Status to set. Required when action is set_status. * `active` - active * `resolved` - resolved * `suppressed` - suppressed */
   status?: ErrorTrackingIssueWritableStatusEnum | (string & {}) | undefined;
@@ -1802,7 +1826,7 @@ export interface ErrorTrackingSentryMigrationApplyCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   /** Sentry auth token with the `org:read` and `project:read` scopes. PostHog uses it for this request only and doesn't store it. */
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
   /** Base URL of the Sentry instance. It must use `https://`. Defaults to `https://sentry.io`. Use your own URL for self-hosted Sentry. */
   base_url?: string | undefined;
   /** Slug of the Sentry organization. */

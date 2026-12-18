@@ -128,7 +128,7 @@ export interface DescribeApmAgentRequest {
 export interface ApmAgentInfo {
   AgentDownloadURL?: string | undefined;
   CollectorURL?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   PublicCollectorURL?: string | undefined;
   InnerCollectorURL?: string | undefined;
   PrivateLinkCollectorURL?: string | undefined;
@@ -365,7 +365,7 @@ export interface ApmInstanceDetail {
   IsJNIInjectionAnalysis?: number | undefined;
   IsWebshellBackdoorAnalysis?: number | undefined;
   IsDeserializationAnalysis?: number | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   UrlLongSegmentThreshold?: number | undefined;
   UrlNumberSegmentThreshold?: number | undefined;
   LogSpanIdKey?: string | undefined;
@@ -1041,6 +1041,7 @@ export interface ModifyApmAssociationRequest {
   Status: number;
   InstanceId: string;
   PeerId?: string | undefined;
+  PeerRegion?: string | undefined;
   Topic?: string | undefined;
   MetricTopic?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -2870,6 +2871,7 @@ function __c27(j: number): any {
           Status: S.Number,
           InstanceId: S.String,
           PeerId: S.optional(S.String),
+          PeerRegion: S.optional(S.String),
           Topic: S.optional(S.String),
           MetricTopic: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),

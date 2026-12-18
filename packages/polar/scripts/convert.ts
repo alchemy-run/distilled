@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import * as fs from "node:fs";
 /**
  * convert — turn the Polar OpenAPI spec into a Smithy 2.0 JSON model.
  *
@@ -11,6 +10,8 @@ import * as fs from "node:fs";
  * `@distilled.cloud/dev/codegen/openapi`; this script is Polar's pipeline
  * config. `scripts/generate.ts` compiles the model into src/services.
  */
+
+import * as fs from "node:fs";
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 

@@ -8,7 +8,7 @@ import * as Result from "effect/Result";
 import * as Stream from "effect/Stream";
 import { describe, expect, test } from "vitest";
 import { fromApiToken } from "../src/credentials.ts";
-import { listStoreSecrets } from "../src/services/secrets_store.ts";
+import { listSecrets } from "../src/unstable-services/secrets_store.ts";
 
 const secret = (name: string) => ({
   id: `id-${name}`,
@@ -55,9 +55,7 @@ const list = async (
     ),
   );
   const items = await Effect.runPromise(
-    Stream.runCollect(
-      listStoreSecrets.items({ accountId: "account", storeId: "store", ...input }),
-    ).pipe(
+    Stream.runCollect(listSecrets.items({ accountId: "account", storeId: "store", ...input })).pipe(
       Effect.provide(Layer.mergeAll(http, fromApiToken({ apiToken: Redacted.make("token") }))),
     ),
   );
