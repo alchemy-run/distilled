@@ -3209,7 +3209,7 @@ export interface DNSRecords {
 export interface DatabasePasswordResetResponse {
   readonly newPassword: string;
   readonly rotationInProgress: boolean | null;
-  readonly updatedVariables: unknown;
+  readonly updatedVariables: OpaqueScalar<Readonly<Record<string, string>>>;
 }
 
 export interface DatabasePasswordRotationProgress {
@@ -9912,7 +9912,7 @@ const DNSRecordsFields: TypeMeta["fields"] = {
 const DatabasePasswordResetResponseFields: TypeMeta["fields"] = {
   newPassword: scalarField("newPassword", { type: "String!" }),
   rotationInProgress: scalarField("rotationInProgress", { type: "Boolean" }),
-  updatedVariables: scalarField("updatedVariables", { type: "JSON!" }),
+  updatedVariables: scalarField("updatedVariables", { type: "DatabasePasswordResetVariables!" }),
 };
 
 const DatabasePasswordRotationProgressFields: TypeMeta["fields"] = {
