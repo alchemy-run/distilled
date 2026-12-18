@@ -3141,8 +3141,8 @@ export type GetAppStatusRequestAppIdsList = Array<string>;
 export interface GetAppStatusRequest {
   /** The apps to look up. */
   app_ids: GetAppStatusRequestAppIdsList;
-  /** The team to report on. Defaults to the token's team. */
-  team_id?: string | undefined;
+  /** The team to report on: the workspace or Enterprise org the token belongs to. */
+  team_id: string;
 }
 export interface GetAppStatusResponseAppsItemEnterpriseGrantsItem {
   /** Workspace ID. */
@@ -3241,7 +3241,7 @@ export interface InstallDeveloperAppResponse {
   app_id?: string | undefined;
   /** The tokens the install issued. */
   api_access_tokens?: InstallDeveloperAppResponseApiAccessTokens | undefined;
-  /** The team whose approval is missing, on an `app_approval_request_*` error. */
+  /** The team the app was installed to. On an `app_approval_request_*` error, the team whose approval is missing. */
   team_id?: string | undefined;
 }
 /** When called with an org token, the workspaces within that org to create grants on. Workspace IDs only: unlike `team_id`, an enterprise ID is rejected, so this argument can never fan the install out to the whole org and never marks the app for future workspaces. Mutually exclusive with `team_id`. Ignored if the API call is sent using a workspace-level token. */
@@ -3534,7 +3534,7 @@ export interface UninstallAppResponse {
 export interface UninstallDeveloperAppRequest {
   /** The app to uninstall. */
   app_id: string;
-  /** The team to uninstall it from. */
+  /** The team to uninstall it from. Omit it to uninstall from the token's team; naming an Enterprise org here fails with `internal_error`. */
   team_id?: string | undefined;
 }
 export interface UninstallDeveloperAppResponse {
@@ -4049,7 +4049,7 @@ export type DeleteAppError =
   | NoPermission
   | UninstallRequired
   | SlackOpError;
-/** Permanently deletes an app the token's user owns. Method-specific errors (each a typed error named after its slug): - `app_not_found` -- The specified app was not found. - `invalid_app_id` -- The app ID passed in was invalid. - `no_permission` -- The token's user may not manage this app. - `uninstall_required` -- The app must be uninstalled before it can be deleted. Undocumented by Slack: this is the method the Slack CLI calls. See https://github.com/slackapi/slack-cli/blob/main/internal/api/app.go */
+/** Permanently deletes an app the token's user owns, installed or not. Deleting an app that is already gone fails with `invalid_app_id`. Method-specific errors (each a typed error named after its slug): - `app_not_found` -- The specified app was not found. - `invalid_app_id` -- The app ID passed in was invalid. - `no_permission` -- The token's user may not manage this app. - `uninstall_required` -- The app must be uninstalled before it can be deleted. Undocumented by Slack: this is the method the Slack CLI calls. See https://github.com/slackapi/slack-cli/blob/main/internal/api/app.go */
 export const deleteApp: API.OperationMethod<
   DeleteAppRequest,
   DeleteAppResponse,
@@ -4279,7 +4279,7 @@ export const generateAuthTicket: API.OperationMethod<
 }));
 
 export type GetAppStatusError = AppNotFound | InvalidAppId | NoPermission | SlackOpError;
-/** Reports whether each app is installed on a team, and which workspaces of an Enterprise org it is granted to. Method-specific errors (each a typed error named after its slug): - `app_not_found` -- The specified app was not found. - `invalid_app_id` -- The app ID passed in was invalid. - `no_permission` -- The token's user may not manage this app. Undocumented by Slack: this is the method the Slack CLI calls. See https://github.com/slackapi/slack-cli/blob/main/internal/api/app.go */
+/** Reports whether each app is installed on a team, and which workspaces of an Enterprise org it is granted to. An app that no longer exists fails with `invalid_app_id`. Method-specific errors (each a typed error named after its slug): - `app_not_found` -- The specified app was not found. - `invalid_app_id` -- The app ID passed in was invalid. - `no_permission` -- The token's user may not manage this app. Undocumented by Slack: this is the method the Slack CLI calls. See https://github.com/slackapi/slack-cli/blob/main/internal/api/app.go */
 export const getAppStatus: API.OperationMethod<
   GetAppStatusRequest,
   GetAppStatusResponse,
@@ -4372,7 +4372,7 @@ export type InstallDeveloperAppError =
   | ScopesExceedAppConfig
   | TeamNotOnEnterprise
   | SlackOpError;
-/** Installs an app the token's user owns to their workspace, or reinstalls it after its scopes changed, and returns the app's tokens. It is what `slack install` calls: there is no consent screen. Method-specific errors (each a typed error named after its slug): - `app_approval_request_eligible` -- Installing this app needs an admin's approval, and no request has been made yet. Create one with `apps.approvals.requests.create`. - `app_approval_request_pending` -- A request to approve this app is waiting for an admin. - `app_approval_request_denied` -- An admin denied the request to install this app. - `app_not_found` -- The specified app was not found. - `invalid_app_id` -- The app ID passed in was invalid. - `no_permission` -- The token's user may not manage this app. - `scopes_exceed_app_config` -- The requested scopes are not all in the app's manifest. - `installation_denied` -- The install was denied. - `installation_failed` -- The install failed. - `app_not_org_ready` -- The app is not enabled for org-wide installs. - `team_not_on_enterprise` -- The workspace in `team_id` does not belong to the app's Enterprise org. Undocumented by Slack: this is the method the Slack CLI calls. See https://github.com/slackapi/slack-cli/blob/main/internal/api/app.go */
+/** Installs an app the token's user owns to their workspace or Enterprise org, or reinstalls it after its scopes changed, and returns the app's tokens. It is what `slack install` calls: there is no consent screen. Installing again with the same scopes returns the same tokens. On an Enterprise org the app is granted to the org's workspaces, and the owner needs no approval request. Method-specific errors (each a typed error named after its slug): - `app_approval_request_eligible` -- Installing this app needs an admin's approval, and no request has been made yet. Create one with `apps.approvals.requests.create`. - `app_approval_request_pending` -- A request to approve this app is waiting for an admin. - `app_approval_request_denied` -- An admin denied the request to install this app. - `app_not_found` -- The specified app was not found. - `invalid_app_id` -- The app ID passed in was invalid. - `no_permission` -- The token's user may not manage this app. - `scopes_exceed_app_config` -- The requested scopes are not all in the app's manifest. - `installation_denied` -- The install was denied. - `installation_failed` -- The install failed. - `app_not_org_ready` -- The app is not enabled for org-wide installs. - `team_not_on_enterprise` -- The workspace in `team_id` does not belong to the app's Enterprise org. Undocumented by Slack: this is the method the Slack CLI calls. See https://github.com/slackapi/slack-cli/blob/main/internal/api/app.go */
 export const installDeveloperApp: API.OperationMethod<
   InstallDeveloperAppRequest,
   InstallDeveloperAppResponse,
@@ -5504,7 +5504,7 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           app_ids: __S(24, __c3, 0),
-          team_id: S.optional(S.String),
+          team_id: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/apps.status", code: 200 })),
       ).annotate({ identifier: "GetAppStatusRequest" });
     case 1:

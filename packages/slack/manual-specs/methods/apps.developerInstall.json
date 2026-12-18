@@ -1,12 +1,14 @@
 {
-  "desc": "Installs an app the token's user owns to their workspace, or reinstalls it after its scopes changed, and returns the app's tokens. It is what `slack install` calls: there is no consent screen.",
+  "desc": "Installs an app the token's user owns to their workspace or Enterprise org, or reinstalls it after its scopes changed, and returns the app's tokens. It is what `slack install` calls: there is no consent screen. Installing again with the same scopes returns the same tokens. On an Enterprise org the app is granted to the org's workspaces, and the owner needs no approval request.",
   "http_method": "POST",
   "source": "https://github.com/slackapi/slack-cli/blob/main/internal/api/app.go",
   "operation_id": "installDeveloperApp",
   "json_input_supported": true,
   "args": {
     "type": "object",
-    "required": ["app_id"],
+    "required": [
+      "app_id"
+    ],
     "properties": {
       "app_id": {
         "type": "string",
@@ -63,7 +65,7 @@
       },
       "team_id": {
         "type": "string",
-        "desc": "The team whose approval is missing, on an `app_approval_request_*` error."
+        "desc": "The team the app was installed to. On an `app_approval_request_*` error, the team whose approval is missing."
       }
     }
   },

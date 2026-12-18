@@ -221,12 +221,20 @@ const decode = ({ response, outputAst, errors: errorClasses }: DecodeArgs) =>
       const slug = typeof json?.error === "string" ? json.error : undefined;
       // `response_metadata.messages` carries per-field validation detail
       // (e.g. `invalid_arguments`); some envelopes use a bare `errors` list.
+      // The manifest methods list objects there instead:
+      // `{ message, pointer }`, where `pointer` is the manifest path at fault.
       const detailMessages = (
         [
           ...((json?.response_metadata as { messages?: unknown[] } | undefined)?.messages ?? []),
           ...((Array.isArray(json?.errors) ? json.errors : []) as unknown[]),
         ] as unknown[]
-      ).filter((m): m is string => typeof m === "string");
+      ).flatMap((m): string[] => {
+        if (typeof m === "string") return [m];
+        if (m === null || typeof m !== "object") return [];
+        const { message, pointer } = m as { message?: unknown; pointer?: unknown };
+        if (typeof message !== "string") return [];
+        return [typeof pointer === "string" && pointer !== "" ? `${message} (${pointer})` : message];
+      });
       const message =
         detailMessages[0] ??
         slug ??

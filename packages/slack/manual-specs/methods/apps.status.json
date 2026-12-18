@@ -1,12 +1,15 @@
 {
-  "desc": "Reports whether each app is installed on a team, and which workspaces of an Enterprise org it is granted to.",
+  "desc": "Reports whether each app is installed on a team, and which workspaces of an Enterprise org it is granted to. An app that no longer exists fails with `invalid_app_id`.",
   "http_method": "POST",
   "source": "https://github.com/slackapi/slack-cli/blob/main/internal/api/app.go",
   "operation_id": "getAppStatus",
   "json_input_supported": true,
   "args": {
     "type": "object",
-    "required": ["app_ids"],
+    "required": [
+      "app_ids",
+      "team_id"
+    ],
     "properties": {
       "app_ids": {
         "type": "array",
@@ -17,13 +20,15 @@
       },
       "team_id": {
         "type": "string",
-        "desc": "The team to report on. Defaults to the token's team."
+        "desc": "The team to report on: the workspace or Enterprise org the token belongs to."
       }
     }
   },
   "output": {
     "type": "object",
-    "required": ["apps"],
+    "required": [
+      "apps"
+    ],
     "properties": {
       "apps": {
         "type": "array",
@@ -64,7 +69,10 @@
               }
             }
           },
-          "required": ["app_id", "is_installed"]
+          "required": [
+            "app_id",
+            "is_installed"
+          ]
         }
       },
       "team": {

@@ -27,9 +27,11 @@ import { bulkArchive, getFile } from "../src/services/admin.ts";
 import {
   AppApprovalRequestEligible,
   CliUpdateRequired,
+  createManifest,
   exchangeAuthTicket,
   generateAuthTicket,
   installDeveloperApp,
+  InvalidManifest,
 } from "../src/services/apps.ts";
 import { ChannelNotFound, postMessage } from "../src/services/chat.ts";
 import { createSandbox } from "../src/services/developer.ts";
@@ -484,6 +486,24 @@ describe("undocumented methods", () => {
     expect(Redacted.isRedacted(installed.api_access_tokens?.bot)).toBe(true);
     expect(Redacted.isRedacted(installed.api_access_tokens?.app_level)).toBe(true);
     expect(inspect(installed, { depth: 5 })).not.toContain(SECRET);
+  });
+
+  test("a rejected manifest says what is wrong and where", async () => {
+    const error = await failWith(createManifest({ manifest: "{}" }), {
+      body: notOk("invalid_manifest", {
+        errors: [
+          {
+            code: "requires_a_bot_scope",
+            message: "Bot user requires bot scope",
+            pointer: "/features/bot_user",
+          },
+        ],
+      }),
+    });
+    expect(error).toBeInstanceOf(InvalidManifest);
+    expect((error as InvalidManifest).message).toBe(
+      "Bot user requires bot scope (/features/bot_user)",
+    );
   });
 
   test("an install that needs an admin's approval is AppApprovalRequestEligible", async () => {
