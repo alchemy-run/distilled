@@ -522,6 +522,7 @@ export interface NetworkConfigurationInfo {
   AllowSourceIps?: string[] | undefined;
   ExcludeApplicationArns?: string[] | undefined;
 }
+export type DelegatedAdministratorList = string[];
 export interface DescribeInstanceResponse {
   InstanceArn?: string | undefined;
   IdentityStoreId?: string | undefined;
@@ -536,6 +537,7 @@ export interface DescribeInstanceResponse {
   EncryptionConfigurationDetails?: EncryptionConfigurationDetails | undefined;
   NetworkConfigurationDetails?: NetworkConfigurationInfo | undefined;
   PermissionSetsEnabled?: boolean | undefined;
+  DelegatedAdministrators?: string[] | undefined;
 }
 export interface DescribeInstanceAccessControlAttributeConfigurationRequest {
   InstanceArn: string;
@@ -4658,6 +4660,7 @@ function __c36(j: number): any {
           EncryptionConfigurationDetails: S.optional(__S(289, __c36, 1)),
           NetworkConfigurationDetails: S.optional(__S(312, __c39, 0)),
           PermissionSetsEnabled: S.optional(S.Boolean),
+          DelegatedAdministrators: S.optional(__S(80, __c10, 0)),
         }),
       ).annotate({ identifier: "DescribeInstanceResponse" });
   }

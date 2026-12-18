@@ -3248,7 +3248,8 @@ export type AcquireRoleError =
   | ServiceFailureException
   | CommonErrors;
 /**
- * Creates an IAM role from the specified role template. The new role takes its
+ * Acquires an IAM role from the specified role template, creating the role if it
+ * does not already exist in the account. The role takes its
  * configuration--including its name, path, trust policy, inline and managed policies,
  * permissions boundary, tags, and maximum session duration--from the role
  * template version that you specify. For more information about roles, see IAM roles in the

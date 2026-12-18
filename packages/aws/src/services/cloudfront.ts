@@ -1829,9 +1829,20 @@ export interface CreateDistributionTenantRequest {
   OnDomainTakeover?: OnDomainTakeover | undefined;
 }
 export type DomainStatus = "active" | "inactive" | (string & {});
+export type StatusReasonCode =
+  | "domain-control-not-established"
+  | "http-only-no-covering-certificate"
+  | "http-only-expired-tenant-certificate"
+  | "http-only-expired-distribution-certificate"
+  | "https-distribution-certificate"
+  | "https-tenant-certificate"
+  | "not-evaluated"
+  | (string & {});
 export interface DomainResult {
   Domain: string;
   Status?: DomainStatus | undefined;
+  StatusReasonCode?: StatusReasonCode | undefined;
+  StatusReason?: string | undefined;
   ServeOn?: ServeOn | undefined;
 }
 export type DomainResultList = DomainResult[];
@@ -11024,7 +11035,13 @@ function __c36(j: number): any {
       ).annotate({ identifier: "Customizations" });
     case 4:
       return S.suspend(() =>
-        S.Struct({ Domain: S.String, Status: S.optional(S.String), ServeOn: S.optional(S.String) }),
+        S.Struct({
+          Domain: S.String,
+          Status: S.optional(S.String),
+          StatusReasonCode: S.optional(S.String),
+          StatusReason: S.optional(S.String),
+          ServeOn: S.optional(S.String),
+        }),
       ).annotate({ identifier: "DomainResult" });
     case 5:
       return S.Array(__S(1156, __c36, 4));
