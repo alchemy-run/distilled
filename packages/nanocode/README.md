@@ -47,3 +47,28 @@ A `RunnerLeaseMoved` failure allows a retry with the same request ID. A `Steerin
 `uploadFile` accepts bytes. Pass the resulting path to `getFile` or include it in a turn's `images`. Use `listFiles` to browse the workspace and `getBlob` to read a digest.
 
 `listHands` reads attached hands. `createHand` rotates the hand token. Use it as the credential for `attachHand`, supplying a host callback that performs the WebSocket upgrade and owns the socket. Nanocode's runtime handles the hand protocol.
+
+## Questions and subagents
+
+Use `askSideQuestion({ session, question })` to ask about the current conversation. Use `askSubagentSideQuestion({ session, agentId, question })` to ask a child. Both return the answer in `text` and usage data in `usage` when available.
+
+`listSubagents` requests a directory page of up to 100 agents by default. Pass `next_after_agent_id` as `after` until the runner returns `null`. Use `getSubagent` to inspect one agent's status and permissions.
+
+```ts
+const session = "one/two";
+const read = Effect.gen(function* () {
+  const page = yield* Nanocode.listSubagents({ session, limit: 10 });
+  for (const agent of page.agents) {
+    const child = { session, agentId: agent.agent_id };
+    const events = yield* Nanocode.listSubagentEvents({ ...child, subtree: true });
+    console.log(agent.task, agent.status.state, events.events);
+  }
+});
+await read.pipe(Effect.provide(Live), Effect.runPromise);
+```
+
+To include descendants, pass `subtree: true` on each event request. While `has_more` is true, pass `next_cursor` as `after`. The runner can scan past the last matching event.
+
+If `can_message` is true, call `sendSubagentMessage` with `session`, `agentId`, `message`, and an optional `priority` of `deferred` or `urgent`. The receipt's `disposition` reports whether the runner queued, started, or steered the message.
+
+If `can_manage` is true, use `setSubagentBudget` with `budgetUsd` set to a dollar amount or `null` to clear the budget. `interruptSubagent` and `closeSubagent` return the affected agents. The runner checks the caller's authority on each request.
