@@ -7,6 +7,7 @@ import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
@@ -91,10 +92,12 @@ const makeTokenExchangeCredentials = <Input>(options: {
       Effect.flatMap((input) =>
         Effect.suspend(() => {
           let status: number | undefined;
-          const tapped = HttpClient.tap(client, (response) =>
-            Effect.sync(() => {
-              status = response.status;
-            }),
+          const tapped = HttpClient.tap(
+            HttpClient.mapRequest(client, HttpClientRequest.removeHeader("authorization")),
+            (response) =>
+              Effect.sync(() => {
+                status = response.status;
+              }),
           );
           return loadModule(() => import("./token-operation.ts")).pipe(
             Effect.flatMap((operations) =>
