@@ -12247,7 +12247,7 @@ export interface ScheduleNewsletterResponseNewsletter {
 export interface ScheduleNewsletterResponse {
   newsletter?: ScheduleNewsletterResponseNewsletter | undefined;
 }
-/** A dictionary of attachments where the filename is the key and the value is the base64-encoded contents. The filename must include the extension (i.e. `name.csv`). The base64-encoded contents of all your attachments can total up to 2MB. */
+/** A dictionary of attachments where the filename is the key and the value is the base64-encoded contents. The filename must include the extension (i.e. `name.csv`). Customer.io refuses some file types, like `.exe`; see the [transactional FAQ](/messaging/send/transactional/faq/#what-attachment-file-types-are-forbidden). The base64-encoded contents of all your attachments can total up to 2MB. */
 export interface SendEmailRequestAttachments {
   _file_name_?: string | undefined;
 }
@@ -12277,7 +12277,7 @@ export type SendEmailRequestTransactionalMessageId = number | string;
 export interface SendEmailRequest {
   /** The recipients you want to send to, separated by commas. You can include up to 15 total recipients across `to`, `cc`, and `bcc`, with optional display names in quotes. */
   to: string;
-  /** A dictionary of attachments where the filename is the key and the value is the base64-encoded contents. The filename must include the extension (i.e. `name.csv`). The base64-encoded contents of all your attachments can total up to 2MB. */
+  /** A dictionary of attachments where the filename is the key and the value is the base64-encoded contents. The filename must include the extension (i.e. `name.csv`). Customer.io refuses some file types, like `.exe`; see the [transactional FAQ](/messaging/send/transactional/faq/#what-attachment-file-types-are-forbidden). The base64-encoded contents of all your attachments can total up to 2MB. */
   attachments?: SendEmailRequestAttachments | undefined;
   /** If `true` and your `transactional_message_id` doesn't match a record, Customer.io creates an empty record using that value as the *Trigger Name*. The ID must be a string. If the name already belongs to another channel, the request fails with `400`, and numeric IDs ignore this setting. See [details](/journeys/transactional-email/#auto-create-transactional-message-records). */
   auto_create?: boolean | undefined;
@@ -37905,7 +37905,7 @@ export const listWorkspaceAuditLogs: API.OperationMethod<
 }));
 
 export type ListWorkspacesError = CustomerioOpError;
-/** List workspaces Returns a list of workspaces in your account. */
+/** List workspaces Customer.io returns the workspaces that your key can access. To see all workspaces and their usage, the person who created your key must still belong to your account. That person also needs permission to view the account, view billing, or create workspaces. Otherwise, Customer.io only returns the workspace that your key belongs to, and only includes its `id` and `name`. */
 export const listWorkspaces: API.OperationMethod<
   ListWorkspacesRequest,
   ListWorkspacesResponse,
