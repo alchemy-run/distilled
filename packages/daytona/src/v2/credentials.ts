@@ -36,6 +36,8 @@ import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { checkLabel } from "@distilled.cloud/core/protocol-http";
+import { reveal } from "@distilled.cloud/core/redacted";
+import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
@@ -323,13 +325,18 @@ export const makeJwtCredentials = (
       return yield* new ConfigError({ message: "Daytona JWT credentials need a projectId" });
     }
     const url = `${base.apiBaseUrl}/auth/token`;
-    const exchange = Effect.suspend(() => {
+    const mint = Effect.suspend(() => {
       let status: number | undefined;
       const tapped = HttpClient.tap(client, (response) =>
         Effect.sync(() => {
           status = response.status;
         }),
       );
+      const failed = (reason: string) =>
+        new TokenRequestFailed({
+          message: `Daytona token exchange at ${url} failed: ${reason}`,
+          ...(status !== undefined ? { status } : {}),
+        });
       return loadModule(() => import("./token-operation.ts")).pipe(
         Effect.flatMap(({ exchangeToken }) =>
           exchangeToken({
@@ -340,24 +347,25 @@ export const makeJwtCredentials = (
             project_id: config.projectId,
             audience: "daytona:api",
           }).pipe(
+            Effect.provide(lenient),
             Effect.provideService(Credentials, Effect.succeed(base)),
             Effect.provideService(HttpClient.HttpClient, tapped),
           ),
         ),
-        Effect.mapError(
-          (cause) =>
-            new TokenRequestFailed({
-              message: `Daytona token exchange at ${url} failed: ${cause._tag}: ${cause.message}`,
-              ...(status !== undefined ? { status } : {}),
-            }),
-        ),
+        Effect.mapError((cause) => failed(cause.message || cause._tag)),
+        Effect.flatMap((issued) => {
+          const token = reveal(issued?.access_token);
+          if (typeof token !== "string" || typeof issued.expires_in !== "number") {
+            return Effect.fail(failed(`HTTP ${status}, no access_token and expires_in`));
+          }
+          return Effect.succeed({
+            // The exchanged token replaces the sign-in token; the rest was checked.
+            config: { ...base, token: Redacted.make(token) },
+            refreshAt: Date.now() + reuseFor(issued.expires_in),
+          });
+        }),
       );
     });
-    const mint = Effect.map(exchange, (token) => ({
-      // The exchanged token replaces the sign-in token; the rest was checked.
-      config: { ...base, token: token.access_token },
-      refreshAt: Date.now() + reuseFor(token.expires_in),
-    }));
     return refreshing(mint, (cached) => cached.refreshAt, {
       onTimeout: (timeoutMs) =>
         new TokenRequestFailed({
