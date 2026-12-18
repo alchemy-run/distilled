@@ -71,7 +71,7 @@ export class OAuthTokenRequired
 /**
  * HTTP 403 -- the credential is valid but lacks a scope the endpoint needs:
  * "Missing required scopes. Got: ['api:admin'] Needed one of:
- * ['read:rbac_groups', …]" (probed 2026-12-17 with an Admin API key on the
+ * ['read:rbac_groups', ...]" (probed 2026-12-17 with an Admin API key on the
  * RBAC, analytics, plugin and compliance-review endpoints). The message
  * names the scopes; a credential that has one of them succeeds.
  */
@@ -83,7 +83,7 @@ export class MissingScopes
     [
       { status: 403, message: { includes: "Missing required scopes" } },
       // The Claude Tag operations word it their own way: "the API key lacks
-      // the scope this request needs: `read:claude_tag` for a read, …".
+      // the scope this request needs: `read:claude_tag` for a read, ...".
       { status: 403, message: { includes: "lacks the scope" } },
     ],
   ) {}
