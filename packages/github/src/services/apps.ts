@@ -650,6 +650,34 @@ export interface InstallationToken {
   has_multiple_single_files?: boolean | undefined;
   single_file_paths?: InstallationTokenSingleFilePathsList | undefined;
 }
+export interface CreateOauthAccessTokenRequest {
+  /** The client ID of the OAuth app or GitHub App. */
+  client_id: string;
+  /** The client secret of the OAuth app or GitHub App. */
+  client_secret: Redacted.Redacted<string>;
+  /** The code GitHub redirected back with. It expires after ten minutes. */
+  code?: Redacted.Redacted<string> | undefined;
+  /** The URL in your application where users are sent after authorization. */
+  redirect_uri?: string | undefined;
+  /** The PKCE verifier whose challenge the authorize request sent. */
+  code_verifier?: Redacted.Redacted<string> | undefined;
+  /** `refresh_token` to refresh a user access token. */
+  grant_type?: string | undefined;
+  /** The refresh token GitHub issued with the user access token. */
+  refresh_token?: Redacted.Redacted<string> | undefined;
+}
+export interface CreateOauthAccessTokenResponse {
+  access_token?: Redacted.Redacted<string> | undefined;
+  token_type?: string | undefined;
+  scope?: string | undefined;
+  expires_in?: number | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
+  refresh_token_expires_in?: number | undefined;
+  /** Set when GitHub refused the exchange, for example `bad_verification_code`. */
+  error?: string | undefined;
+  error_description?: string | undefined;
+  error_uri?: string | undefined;
+}
 export interface DeleteAuthorizationRequest {
   /** The client ID of the GitHub app. */
   client_id: string;
@@ -1536,14 +1564,32 @@ export const createInstallationAccessToken: API.OperationMethod<
   CreateInstallationAccessTokenError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(188, __c47, 0) as any as S.Schema<CreateInstallationAccessTokenRequest>,
-  output: __S(191, __c47, 3) as any as S.Schema<InstallationToken>,
+  input: __S(192, __c48, 0) as any as S.Schema<CreateInstallationAccessTokenRequest>,
+  output: __S(195, __c48, 3) as any as S.Schema<InstallationToken>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateInstallationAccessToken",
+}));
+
+export type CreateOauthAccessTokenError = GithubOpError;
+/** Exchange the `code` from the OAuth web application flow for a user access token, or a refresh token for a new user access token (`grant_type: "refresh_token"`). GitHub answers a refused exchange with HTTP 200 and `error` set. */
+export const createOauthAccessToken: API.OperationMethod<
+  CreateOauthAccessTokenRequest,
+  CreateOauthAccessTokenResponse,
+  CreateOauthAccessTokenError,
+  GithubOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(204, __c51, 0) as any as S.Schema<CreateOauthAccessTokenRequest>,
+  output: __S(205, __c51, 1) as any as S.Schema<CreateOauthAccessTokenResponse>,
+  errors: [],
+  serviceErrors: GithubServiceErrors,
+  protocol: GithubProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateOauthAccessToken",
 }));
 
 export type DeleteAuthorizationError = GithubOpError;
@@ -1554,7 +1600,7 @@ export const deleteAuthorization: API.OperationMethod<
   DeleteAuthorizationError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c50, 0) as any as S.Schema<DeleteAuthorizationRequest>,
+  input: __S(208, __c52, 0) as any as S.Schema<DeleteAuthorizationRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<DeleteAuthorizationResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -1572,7 +1618,7 @@ export const deleteInstallation: API.OperationMethod<
   DeleteInstallationError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(204, __c51, 0) as any as S.Schema<DeleteInstallationRequest>,
+  input: __S(212, __c53, 0) as any as S.Schema<DeleteInstallationRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<DeleteInstallationResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -1590,7 +1636,7 @@ export const deleteToken: API.OperationMethod<
   DeleteTokenError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c52, 0) as any as S.Schema<DeleteTokenRequest>,
+  input: __S(216, __c54, 0) as any as S.Schema<DeleteTokenRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<DeleteTokenResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -1608,8 +1654,8 @@ export const getAuthenticated: API.OperationMethod<
   GetAuthenticatedError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(212, __c53, 0) as any as S.Schema<GetAuthenticatedRequest>,
-  output: __S(216, __c54, 0) as any as S.Schema<Integration>,
+  input: __S(220, __c55, 0) as any as S.Schema<GetAuthenticatedRequest>,
+  output: __S(224, __c56, 0) as any as S.Schema<Integration>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1626,8 +1672,8 @@ export const getBySlug: API.OperationMethod<
   GetBySlugError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(220, __c55, 0) as any as S.Schema<GetBySlugRequest>,
-  output: __S(216, __c54, 0) as any as S.Schema<Integration>,
+  input: __S(8, __c2, 0) as any as S.Schema<GetBySlugRequest>,
+  output: __S(224, __c56, 0) as any as S.Schema<Integration>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1644,8 +1690,8 @@ export const getInstallation: API.OperationMethod<
   GetInstallationError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<GetInstallationRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<Installation>,
+  input: __S(12, __c3, 0) as any as S.Schema<GetInstallationRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<Installation>,
   errors: [AppKeyNotReady],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1662,8 +1708,8 @@ export const getOrgInstallation: API.OperationMethod<
   GetOrgInstallationError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetOrgInstallationRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<Installation>,
+  input: __S(20, __c5, 0) as any as S.Schema<GetOrgInstallationRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<Installation>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1680,8 +1726,8 @@ export const getRepoInstallation: API.OperationMethod<
   GetRepoInstallationError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<GetRepoInstallationRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<Installation>,
+  input: __S(24, __c6, 0) as any as S.Schema<GetRepoInstallationRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<Installation>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1698,8 +1744,8 @@ export const getSubscriptionPlanForAccount: API.OperationMethod<
   GetSubscriptionPlanForAccountError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<GetSubscriptionPlanForAccountRequest>,
-  output: __S(30, __c7, 2) as any as S.Schema<MarketplacePurchase>,
+  input: __S(28, __c7, 0) as any as S.Schema<GetSubscriptionPlanForAccountRequest>,
+  output: __S(34, __c8, 2) as any as S.Schema<MarketplacePurchase>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1716,8 +1762,8 @@ export const getSubscriptionPlanForAccountStubbed: API.OperationMethod<
   GetSubscriptionPlanForAccountStubbedError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<GetSubscriptionPlanForAccountStubbedRequest>,
-  output: __S(30, __c7, 2) as any as S.Schema<MarketplacePurchase>,
+  input: __S(40, __c10, 0) as any as S.Schema<GetSubscriptionPlanForAccountStubbedRequest>,
+  output: __S(34, __c8, 2) as any as S.Schema<MarketplacePurchase>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1734,8 +1780,8 @@ export const getUserInstallation: API.OperationMethod<
   GetUserInstallationError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<GetUserInstallationRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<Installation>,
+  input: __S(44, __c11, 0) as any as S.Schema<GetUserInstallationRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<Installation>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1752,8 +1798,8 @@ export const getWebhookConfigForApp: API.OperationMethod<
   GetWebhookConfigForAppError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<GetWebhookConfigForAppRequest>,
-  output: __S(48, __c12, 0) as any as S.Schema<WebhookConfig>,
+  input: __S(48, __c12, 0) as any as S.Schema<GetWebhookConfigForAppRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<WebhookConfig>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1770,8 +1816,8 @@ export const getWebhookDelivery: API.OperationMethod<
   GetWebhookDeliveryError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<GetWebhookDeliveryRequest>,
-  output: __S(54, __c13, 2) as any as S.Schema<HookDelivery>,
+  input: __S(56, __c14, 0) as any as S.Schema<GetWebhookDeliveryRequest>,
+  output: __S(58, __c14, 2) as any as S.Schema<HookDelivery>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1790,8 +1836,8 @@ export const listAccountsForPlan: API.PaginatedOperationMethod<
   MarketplacePurchase
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(60, __c15, 0) as any as S.Schema<ListAccountsForPlanRequest>,
-    output: __S(65, __c16, 1) as any as S.Schema<ListAccountsForPlanResponse>,
+    input: __S(64, __c16, 0) as any as S.Schema<ListAccountsForPlanRequest>,
+    output: __S(69, __c17, 1) as any as S.Schema<ListAccountsForPlanResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -1813,8 +1859,8 @@ export const listAccountsForPlanStubbed: API.PaginatedOperationMethod<
   MarketplacePurchase
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(68, __c17, 0) as any as S.Schema<ListAccountsForPlanStubbedRequest>,
-    output: __S(65, __c16, 1) as any as S.Schema<ListAccountsForPlanStubbedResponse>,
+    input: __S(92, __c23, 0) as any as S.Schema<ListAccountsForPlanStubbedRequest>,
+    output: __S(69, __c17, 1) as any as S.Schema<ListAccountsForPlanStubbedResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -1836,8 +1882,8 @@ export const listInstallationReposForAuthenticatedUser: API.PaginatedOperationMe
   ListInstallationReposForAuthenticatedUserResponseRepositoriesItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(92, __c23, 0) as any as S.Schema<ListInstallationReposForAuthenticatedUserRequest>,
-    output: __S(93, __c23, 1) as any as S.Schema<ListInstallationReposForAuthenticatedUserResponse>,
+    input: __S(96, __c24, 0) as any as S.Schema<ListInstallationReposForAuthenticatedUserRequest>,
+    output: __S(97, __c24, 1) as any as S.Schema<ListInstallationReposForAuthenticatedUserResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -1865,13 +1911,13 @@ export const listInstallationRequestsForAuthenticatedApp: API.PaginatedOperation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      100,
-      __c25,
+      104,
+      __c26,
       0,
     ) as any as S.Schema<ListInstallationRequestsForAuthenticatedAppRequest>,
     output: __S(
-      103,
-      __c25,
+      107,
+      __c26,
       3,
     ) as any as S.Schema<ListInstallationRequestsForAuthenticatedAppResponse>,
     errors: [],
@@ -1895,8 +1941,8 @@ export const listInstallations: API.PaginatedOperationMethod<
   Installation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(104, __c26, 0) as any as S.Schema<ListInstallationsRequest>,
-    output: __S(105, __c26, 1) as any as S.Schema<ListInstallationsResponse>,
+    input: __S(108, __c27, 0) as any as S.Schema<ListInstallationsRequest>,
+    output: __S(109, __c27, 1) as any as S.Schema<ListInstallationsResponse>,
     errors: [AppKeyNotReady],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -1918,8 +1964,8 @@ export const listInstallationsForAuthenticatedUser: API.PaginatedOperationMethod
   Installation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(112, __c28, 0) as any as S.Schema<ListInstallationsForAuthenticatedUserRequest>,
-    output: __S(113, __c28, 1) as any as S.Schema<ListInstallationsForAuthenticatedUserResponse>,
+    input: __S(116, __c29, 0) as any as S.Schema<ListInstallationsForAuthenticatedUserRequest>,
+    output: __S(117, __c29, 1) as any as S.Schema<ListInstallationsForAuthenticatedUserResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -1946,8 +1992,8 @@ export const listPlans: API.PaginatedOperationMethod<
   MarketplaceListingPlan
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(116, __c29, 0) as any as S.Schema<ListPlansRequest>,
-    output: __S(121, __c30, 1) as any as S.Schema<ListPlansResponse>,
+    input: __S(120, __c30, 0) as any as S.Schema<ListPlansRequest>,
+    output: __S(125, __c31, 1) as any as S.Schema<ListPlansResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -1969,8 +2015,8 @@ export const listPlansStubbed: API.PaginatedOperationMethod<
   MarketplaceListingPlan
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(124, __c31, 0) as any as S.Schema<ListPlansStubbedRequest>,
-    output: __S(121, __c30, 1) as any as S.Schema<ListPlansStubbedResponse>,
+    input: __S(128, __c32, 0) as any as S.Schema<ListPlansStubbedRequest>,
+    output: __S(125, __c31, 1) as any as S.Schema<ListPlansStubbedResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -1992,8 +2038,8 @@ export const listReposAccessibleToInstallation: API.PaginatedOperationMethod<
   ListReposAccessibleToInstallationResponseRepositoriesItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(128, __c32, 0) as any as S.Schema<ListReposAccessibleToInstallationRequest>,
-    output: __S(129, __c32, 1) as any as S.Schema<ListReposAccessibleToInstallationResponse>,
+    input: __S(132, __c33, 0) as any as S.Schema<ListReposAccessibleToInstallationRequest>,
+    output: __S(133, __c33, 1) as any as S.Schema<ListReposAccessibleToInstallationResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -2020,8 +2066,8 @@ export const listSubscriptionsForAuthenticatedUser: API.PaginatedOperationMethod
   UserMarketplacePurchase
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(132, __c33, 0) as any as S.Schema<ListSubscriptionsForAuthenticatedUserRequest>,
-    output: __S(139, __c34, 3) as any as S.Schema<ListSubscriptionsForAuthenticatedUserResponse>,
+    input: __S(136, __c34, 0) as any as S.Schema<ListSubscriptionsForAuthenticatedUserRequest>,
+    output: __S(143, __c35, 3) as any as S.Schema<ListSubscriptionsForAuthenticatedUserResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -2044,13 +2090,13 @@ export const listSubscriptionsForAuthenticatedUserStubbed: API.PaginatedOperatio
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      140,
-      __c35,
+      144,
+      __c36,
       0,
     ) as any as S.Schema<ListSubscriptionsForAuthenticatedUserStubbedRequest>,
     output: __S(
-      139,
-      __c34,
+      143,
+      __c35,
       3,
     ) as any as S.Schema<ListSubscriptionsForAuthenticatedUserStubbedResponse>,
     errors: [],
@@ -2072,8 +2118,8 @@ export const listWebhookDeliveries: API.OperationMethod<
   ListWebhookDeliveriesError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c36, 0) as any as S.Schema<ListWebhookDeliveriesRequest>,
-  output: __S(147, __c36, 3) as any as S.Schema<ListWebhookDeliveriesResponse>,
+  input: __S(156, __c39, 0) as any as S.Schema<ListWebhookDeliveriesRequest>,
+  output: __S(159, __c39, 3) as any as S.Schema<ListWebhookDeliveriesResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -2090,7 +2136,7 @@ export const redeliverWebhookDelivery: API.OperationMethod<
   RedeliverWebhookDeliveryError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(156, __c39, 0) as any as S.Schema<RedeliverWebhookDeliveryRequest>,
+  input: __S(160, __c40, 0) as any as S.Schema<RedeliverWebhookDeliveryRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<RedeliverWebhookDeliveryResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -2109,8 +2155,8 @@ export const removeRepoFromInstallationForAuthenticatedUser: API.OperationMethod
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    160,
-    __c40,
+    164,
+    __c41,
     0,
   ) as any as S.Schema<RemoveRepoFromInstallationForAuthenticatedUserRequest>,
   output: __S(
@@ -2134,7 +2180,7 @@ export const resetToken: API.OperationMethod<
   ResetTokenError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(164, __c41, 0) as any as S.Schema<ResetTokenRequest>,
+  input: __S(168, __c42, 0) as any as S.Schema<ResetTokenRequest>,
   output: __S(82, __c20, 2) as any as S.Schema<Authorization>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -2152,7 +2198,7 @@ export const revokeInstallationAccessToken: API.OperationMethod<
   RevokeInstallationAccessTokenError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c42, 0) as any as S.Schema<RevokeInstallationAccessTokenRequest>,
+  input: __S(172, __c43, 0) as any as S.Schema<RevokeInstallationAccessTokenRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<RevokeInstallationAccessTokenResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -2170,7 +2216,7 @@ export const scopeToken: API.OperationMethod<
   ScopeTokenError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(172, __c43, 0) as any as S.Schema<ScopeTokenRequest>,
+  input: __S(176, __c44, 0) as any as S.Schema<ScopeTokenRequest>,
   output: __S(82, __c20, 2) as any as S.Schema<Authorization>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -2188,7 +2234,7 @@ export const suspendInstallation: API.OperationMethod<
   SuspendInstallationError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c44, 0) as any as S.Schema<SuspendInstallationRequest>,
+  input: __S(180, __c45, 0) as any as S.Schema<SuspendInstallationRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<SuspendInstallationResponse>,
   errors: [AppKeyNotReady],
   serviceErrors: GithubServiceErrors,
@@ -2206,7 +2252,7 @@ export const unsuspendInstallation: API.OperationMethod<
   UnsuspendInstallationError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(180, __c45, 0) as any as S.Schema<UnsuspendInstallationRequest>,
+  input: __S(184, __c46, 0) as any as S.Schema<UnsuspendInstallationRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<UnsuspendInstallationResponse>,
   errors: [AppKeyNotReady],
   serviceErrors: GithubServiceErrors,
@@ -2224,8 +2270,8 @@ export const updateWebhookConfigForApp: API.OperationMethod<
   UpdateWebhookConfigForAppError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c46, 0) as any as S.Schema<UpdateWebhookConfigForAppRequest>,
-  output: __S(48, __c12, 0) as any as S.Schema<WebhookConfig>,
+  input: __S(188, __c47, 0) as any as S.Schema<UpdateWebhookConfigForAppRequest>,
+  output: __S(52, __c13, 0) as any as S.Schema<WebhookConfig>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -2265,12 +2311,22 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          app_slug: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/apps/{app_slug}", code: 200 })),
+      ).annotate({ identifier: "GetBySlugRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           installation_id: S.Number.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/app/installations/{installation_id}", code: 200 })),
       ).annotate({ identifier: "GetInstallationRequest" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2300,7 +2356,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "Installation" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2310,7 +2366,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetOrgInstallationRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2321,7 +2377,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetRepoInstallationRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2333,7 +2389,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetSubscriptionPlanForAccountRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2342,7 +2398,7 @@ function __c7(j: number): any {
           effective_date: S.optional(S.String),
           unit_count: S.optional(S.NullOr(S.Number)),
           id: S.optional(S.Number),
-          plan: S.optional(__S(32, __c8, 0)),
+          plan: S.optional(__S(36, __c9, 0)),
         }),
       ).annotate({ identifier: "MarketplacePurchaseMarketplacePendingChange" });
     case 1:
@@ -2355,7 +2411,7 @@ function __c7(j: number): any {
           on_free_trial: S.optional(S.Boolean),
           free_trial_ends_on: S.optional(S.NullOr(S.String)),
           updated_at: S.optional(S.String),
-          plan: S.optional(__S(32, __c8, 0)),
+          plan: S.optional(__S(36, __c9, 0)),
         }),
       ).annotate({ identifier: "MarketplacePurchaseMarketplacePurchase" });
     case 2:
@@ -2367,13 +2423,13 @@ function __c7(j: number): any {
           login: S.String,
           organization_billing_email: S.optional(S.String),
           email: S.optional(S.NullOr(S.String)),
-          marketplace_pending_change: S.optional(S.NullOr(__S(28, __c7, 0))),
-          marketplace_purchase: __S(29, __c7, 1),
+          marketplace_pending_change: S.optional(S.NullOr(__S(32, __c8, 0))),
+          marketplace_purchase: __S(33, __c8, 1),
         }),
       ).annotate({ identifier: "MarketplacePurchase" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2395,7 +2451,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "MarketplaceListingPlan" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2411,7 +2467,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetSubscriptionPlanForAccountStubbedRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2421,7 +2477,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetUserInstallationRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2429,7 +2485,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetWebhookConfigForAppRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2442,7 +2498,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "WebhookConfig" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2453,8 +2509,8 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          headers: S.NullOr(__S(56, __c14, 0)),
-          payload: S.NullOr(__S(56, __c14, 0)),
+          headers: S.NullOr(__S(60, __c15, 0)),
+          payload: S.NullOr(__S(60, __c15, 0)),
         }),
       ).annotate({ identifier: "HookDeliveryRequest" });
     case 2:
@@ -2473,19 +2529,19 @@ function __c13(j: number): any {
           repository_id: S.NullOr(S.Number),
           throttled_at: S.optional(S.NullOr(S.String)),
           url: S.optional(S.String),
-          request: __S(53, __c13, 1),
-          response: __S(53, __c13, 1),
+          request: __S(57, __c14, 1),
+          response: __S(57, __c14, 1),
         }),
       ).annotate({ identifier: "HookDelivery" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2505,34 +2561,14 @@ function __c15(j: number): any {
       ).annotate({ identifier: "ListAccountsForPlanRequest" });
   }
 }
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(30, __c7, 2));
-    case 1:
-      return S.suspend(() => __S(64, __c16, 0).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListAccountsForPlanResponse",
-      });
-  }
-}
 function __c17(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          plan_id: S.Number.pipe(T.Label()),
-          sort: S.optional(S.String.pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
-          per_page: S.optional(S.Number.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/marketplace_listing/stubbed/plans/{plan_id}/accounts",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListAccountsForPlanStubbedRequest" });
+      return S.Array(__S(34, __c8, 2));
+    case 1:
+      return S.suspend(() => __S(68, __c17, 0).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListAccountsForPlanResponse",
+      });
   }
 }
 function __c18(j: number): any {
@@ -2698,6 +2734,26 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          plan_id: S.Number.pipe(T.Label()),
+          sort: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/marketplace_listing/stubbed/plans/{plan_id}/accounts",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListAccountsForPlanStubbedRequest" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           installation_id: S.Number.pipe(T.Label()),
           per_page: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
@@ -2714,12 +2770,12 @@ function __c23(j: number): any {
         S.Struct({
           total_count: S.Number,
           repository_selection: S.optional(S.String),
-          repositories: __S(97, __c24, 1),
+          repositories: __S(101, __c25, 1),
         }),
       ).annotate({ identifier: "ListInstallationReposForAuthenticatedUserResponse" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2728,9 +2784,9 @@ function __c24(j: number): any {
           node_id: S.String,
           name: S.String,
           full_name: S.String,
-          license: S.NullOr(__S(192, __c48, 0)),
+          license: S.NullOr(__S(196, __c49, 0)),
           forks: S.Number,
-          permissions: S.optional(__S(193, __c48, 1)),
+          permissions: S.optional(__S(197, __c49, 1)),
           owner: __S(84, __c21, 0),
           private: S.Boolean,
           html_url: S.String,
@@ -2821,17 +2877,17 @@ function __c24(j: number): any {
           master_branch: S.optional(S.String),
           starred_at: S.optional(S.String),
           anonymous_access_enabled: S.optional(S.Boolean),
-          code_search_index_status: S.optional(__S(194, __c48, 2)),
-          custom_properties: S.optional(__S(56, __c14, 0)),
+          code_search_index_status: S.optional(__S(198, __c49, 2)),
+          custom_properties: S.optional(__S(60, __c15, 0)),
         }),
       ).annotate({
         identifier: "ListInstallationReposForAuthenticatedUserResponseRepositoriesItem",
       });
     case 1:
-      return S.Array(__S(96, __c24, 0));
+      return S.Array(__S(100, __c25, 0));
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2851,14 +2907,14 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "IntegrationInstallationRequest" });
     case 2:
-      return S.Array(__S(101, __c25, 1));
+      return S.Array(__S(105, __c26, 1));
     case 3:
-      return S.suspend(() => __S(102, __c25, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(106, __c26, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListInstallationRequestsForAuthenticatedAppResponse",
       });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2870,18 +2926,18 @@ function __c26(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/app/installations", code: 200 })),
       ).annotate({ identifier: "ListInstallationsRequest" });
     case 1:
-      return S.suspend(() => __S(108, __c27, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(112, __c28, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListInstallationsResponse",
       });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(12, __c3, 0));
+      return S.Array(__S(16, __c4, 0));
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2894,12 +2950,12 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           total_count: S.Number,
-          installations: __S(108, __c27, 0),
+          installations: __S(112, __c28, 0),
         }),
       ).annotate({ identifier: "ListInstallationsForAuthenticatedUserResponse" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2910,17 +2966,17 @@ function __c29(j: number): any {
       ).annotate({ identifier: "ListPlansRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(32, __c8, 0));
+      return S.Array(__S(36, __c9, 0));
     case 1:
-      return S.suspend(() => __S(120, __c30, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(124, __c31, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListPlansResponse",
       });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2931,7 +2987,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "ListPlansStubbedRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2944,13 +3000,13 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           total_count: S.Number,
-          repositories: __S(97, __c24, 1),
+          repositories: __S(101, __c25, 1),
           repository_selection: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListReposAccessibleToInstallationResponse" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2961,7 +3017,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "ListSubscriptionsForAuthenticatedUserRequest" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2984,27 +3040,16 @@ function __c34(j: number): any {
           on_free_trial: S.Boolean,
           free_trial_ends_on: S.NullOr(S.String),
           updated_at: S.NullOr(S.String),
-          account: __S(136, __c34, 0),
-          plan: __S(32, __c8, 0),
+          account: __S(140, __c35, 0),
+          plan: __S(36, __c9, 0),
         }),
       ).annotate({ identifier: "UserMarketplacePurchase" });
     case 2:
-      return S.Array(__S(137, __c34, 1));
+      return S.Array(__S(141, __c35, 1));
     case 3:
-      return S.suspend(() => __S(138, __c34, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(142, __c35, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSubscriptionsForAuthenticatedUserResponse",
       });
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          per_page: S.optional(S.Number.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/user/marketplace_purchases/stubbed", code: 200 })),
-      ).annotate({ identifier: "ListSubscriptionsForAuthenticatedUserStubbedRequest" });
   }
 }
 function __c36(j: number): any {
@@ -3013,33 +3058,9 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           per_page: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/app/hook/deliveries", code: 200 })),
-      ).annotate({ identifier: "ListWebhookDeliveriesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.Number,
-          guid: S.String,
-          delivered_at: S.String,
-          redelivery: S.Boolean,
-          duration: S.Number,
-          status: S.String,
-          status_code: S.Number,
-          event: S.String,
-          action: S.NullOr(S.String),
-          installation_id: S.NullOr(S.Number),
-          repository_id: S.NullOr(S.Number),
-          throttled_at: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "HookDeliveryItem" });
-    case 2:
-      return S.Array(__S(145, __c36, 1));
-    case 3:
-      return S.suspend(() => __S(146, __c36, 2).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListWebhookDeliveriesResponse",
-      });
+          page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/user/marketplace_purchases/stubbed", code: 200 })),
+      ).annotate({ identifier: "ListSubscriptionsForAuthenticatedUserStubbedRequest" });
   }
 }
 function __c37(j: number): any {
@@ -3096,6 +3117,41 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          per_page: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/app/hook/deliveries", code: 200 })),
+      ).annotate({ identifier: "ListWebhookDeliveriesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.Number,
+          guid: S.String,
+          delivered_at: S.String,
+          redelivery: S.Boolean,
+          duration: S.Number,
+          status: S.String,
+          status_code: S.Number,
+          event: S.String,
+          action: S.NullOr(S.String),
+          installation_id: S.NullOr(S.Number),
+          repository_id: S.NullOr(S.Number),
+          throttled_at: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "HookDeliveryItem" });
+    case 2:
+      return S.Array(__S(157, __c39, 1));
+    case 3:
+      return S.suspend(() => __S(158, __c39, 2).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListWebhookDeliveriesResponse",
+      });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           delivery_id: S.Number.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "POST", uri: "/app/hook/deliveries/{delivery_id}/attempts", code: 200 }),
@@ -3103,7 +3159,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "RedeliverWebhookDeliveryRequest" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3120,7 +3176,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "RemoveRepoFromInstallationForAuthenticatedUserRequest" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3131,7 +3187,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "ResetTokenRequest" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3139,7 +3195,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "RevokeInstallationAccessTokenRequest" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3149,7 +3205,7 @@ function __c43(j: number): any {
           target: S.optional(S.String),
           target_id: S.optional(S.Number),
           repositories: S.optional(__S(76, __c19, 0)),
-          repository_ids: S.optional(__S(196, __c49, 0)),
+          repository_ids: S.optional(__S(200, __c50, 0)),
           permissions: S.optional(__S(88, __c22, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/applications/{client_id}/token/scoped", code: 200 }),
@@ -3157,7 +3213,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "ScopeTokenRequest" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3173,7 +3229,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "SuspendInstallationRequest" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3189,7 +3245,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "UnsuspendInstallationRequest" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3202,14 +3258,14 @@ function __c46(j: number): any {
       ).annotate({ identifier: "UpdateWebhookConfigForAppRequest" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           installation_id: S.Number.pipe(T.Label()),
           repositories: S.optional(__S(76, __c19, 0)),
-          repository_ids: S.optional(__S(196, __c49, 0)),
+          repository_ids: S.optional(__S(200, __c50, 0)),
           permissions: S.optional(__S(88, __c22, 0)),
         }).pipe(
           T.Http({
@@ -3226,9 +3282,9 @@ function __c47(j: number): any {
           node_id: S.String,
           name: S.String,
           full_name: S.String,
-          license: S.NullOr(__S(192, __c48, 0)),
+          license: S.NullOr(__S(196, __c49, 0)),
           forks: S.Number,
-          permissions: S.optional(__S(193, __c48, 1)),
+          permissions: S.optional(__S(197, __c49, 1)),
           owner: __S(84, __c21, 0),
           private: S.Boolean,
           html_url: S.String,
@@ -3319,11 +3375,11 @@ function __c47(j: number): any {
           master_branch: S.optional(S.String),
           starred_at: S.optional(S.String),
           anonymous_access_enabled: S.optional(S.Boolean),
-          code_search_index_status: S.optional(__S(194, __c48, 2)),
+          code_search_index_status: S.optional(__S(198, __c49, 2)),
         }),
       ).annotate({ identifier: "Repository" });
     case 2:
-      return S.Array(__S(189, __c47, 1));
+      return S.Array(__S(193, __c48, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3331,7 +3387,7 @@ function __c47(j: number): any {
           expires_at: S.String,
           permissions: S.optional(__S(88, __c22, 0)),
           repository_selection: S.optional(S.String),
-          repositories: S.optional(__S(190, __c47, 2)),
+          repositories: S.optional(__S(194, __c48, 2)),
           single_file: S.optional(S.String),
           has_multiple_single_files: S.optional(S.Boolean),
           single_file_paths: S.optional(__S(76, __c19, 0)),
@@ -3339,7 +3395,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "InstallationToken" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3371,13 +3427,51 @@ function __c48(j: number): any {
       ).annotate({ identifier: "RepositoryCodeSearchIndexStatus" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.String,
+          client_secret: S.String.pipe(T.SensitiveValue({})),
+          code: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          redirect_uri: S.optional(S.String),
+          code_verifier: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          grant_type: S.optional(S.String),
+          refresh_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/login/oauth/access_token",
+            code: 200,
+            contentType: "form-urlencoded",
+            server: "web",
+          }),
+        ),
+      ).annotate({ identifier: "CreateOauthAccessTokenRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          token_type: S.optional(S.String),
+          scope: S.optional(S.String),
+          expires_in: S.optional(S.Number),
+          refresh_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          refresh_token_expires_in: S.optional(S.Number),
+          error: S.optional(S.String),
+          error_description: S.optional(S.String),
+          error_uri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateOauthAccessTokenResponse" });
+  }
+}
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3388,7 +3482,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "DeleteAuthorizationRequest" });
   }
 }
-function __c51(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3400,7 +3494,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "DeleteInstallationRequest" });
   }
 }
-function __c52(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3411,7 +3505,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "DeleteTokenRequest" });
   }
 }
-function __c53(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3419,7 +3513,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "GetAuthenticatedRequest" });
   }
 }
-function __c54(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3440,16 +3534,6 @@ function __c54(j: number): any {
           installations_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Integration" });
-  }
-}
-function __c55(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          app_slug: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/apps/{app_slug}", code: 200 })),
-      ).annotate({ identifier: "GetBySlugRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
