@@ -33,117 +33,27 @@ export interface DisableProjectWorkflowRequest {
   /** Workflow id (ULID). */
   id: string;
 }
-export interface WorkflowAfterField {
-  /** A level field's least level that holds. */
-  at_least?: string | undefined;
-  /** The output field's name. */
-  field: string;
-  /** A boolean field's expected value. */
-  is?: boolean | undefined;
-}
-/** Tests on its output fields, every one of which must hold; a test on an agent that errored or was skipped does not. Absent when outcome is set. */
-export type WorkflowAfterAgentFieldsList = Array<WorkflowAfterField>;
-/** clean: its run filed no findings itself. findings: its run filed findings itself. Absent when fields is set. */
-export type WorkflowAfterAgentOutcome = "clean" | "findings";
-export interface WorkflowAfterAgent {
-  /** The other agent's name in the workflow. */
-  agent: string;
-  /** Tests on its output fields, every one of which must hold; a test on an agent that errored or was skipped does not. Absent when outcome is set. */
-  fields?: WorkflowAfterAgentFieldsList | null | undefined;
-  /** clean: its run filed no findings itself. findings: its run filed findings itself. Absent when fields is set. */
-  outcome?: WorkflowAfterAgentOutcome | undefined;
-}
-/** In the order written. */
-export type WorkflowAfterAgentsList = Array<WorkflowAfterAgent>;
-/** all: every entry must hold. any: one must. */
-export type WorkflowAfterMatch = "all" | "any";
-export interface WorkflowAfter {
-  /** In the order written. */
-  agents: WorkflowAfterAgentsList | null;
-  /** all: every entry must hold. any: one must. */
-  match: WorkflowAfterMatch;
-}
-export interface WorkflowIfClassifier {
-  /** The lowest of a level classifier's levels it must pick. Absent for a boolean classifier. */
-  at_least?: string | undefined;
-  /** The classifier's name. */
-  classifier: string;
-  /** A boolean classifier's answer it must give. Absent for a level classifier. */
-  is?: boolean | undefined;
-}
-/** In the order written. */
-export type WorkflowIfClassifiersList = Array<WorkflowIfClassifier>;
-/** all: every entry must hold. any: one must. */
-export type WorkflowIfMatch = "all" | "any";
-export interface WorkflowIf {
-  /** In the order written. */
-  classifiers: WorkflowIfClassifiersList | null;
-  /** all: every entry must hold. any: one must. */
-  match: WorkflowIfMatch;
-}
-/** inline: text written in the workflow file. file: a file in the workflow's repository. preset: one of Entire's. */
-export type WorkflowInstructionSource = "inline" | "file" | "preset";
-export interface WorkflowInstruction {
-  /** The reference as the file writes it: ./<path> for a file, entire/<name>@<version> for a preset; null for inline text. */
-  address: string | null;
-  /** The workflow's commit, which a file was read at; null otherwise. */
-  commit: string | null;
-  /** inline: text written in the workflow file. file: a file in the workflow's repository. preset: one of Entire's. */
-  source: WorkflowInstructionSource;
-  /** Inline text as the file writes it; null for a file or a preset. */
-  text: string | null;
-  /** A preset's version; null otherwise. */
-  version: number | null;
-}
-/** Its instructions, in the order written; a run joins their texts. */
-export type WorkflowAgentInstructionsList = Array<WorkflowInstruction>;
-/** level only: the levels, lowest first. */
-export type WorkflowOutputFieldLevelsList = Array<string>;
-/** Only on the score, the one field the Change shows as the agent's reading: which values are good. */
-export type WorkflowOutputFieldPolarity = "higher_is_better" | "lower_is_better";
-/** level: one of levels. text: a text, cut where it runs over the limit and stored as {text, truncated}. */
-export type WorkflowOutputFieldType = "boolean" | "level" | "text";
-export interface WorkflowOutputField {
-  /** What the field means, as the file writes it; the model is given it. */
-  description: string;
-  /** level only: the levels, lowest first. */
-  levels?: WorkflowOutputFieldLevelsList | null | undefined;
-  name: string;
-  /** Only on the score, the one field the Change shows as the agent's reading: which values are good. */
-  polarity?: WorkflowOutputFieldPolarity | undefined;
-  /** level: one of levels. text: a text, cut where it runs over the limit and stored as {text, truncated}. */
-  type: WorkflowOutputFieldType;
-}
-/** The fields each run reports, in the order the file writes them; empty when it declares none. The one with a polarity is its score, the reading a Change shows. */
-export type WorkflowAgentOutputList = Array<WorkflowOutputField>;
-/** Path globs the Change must also match for the agent to run; empty, every Change the workflow runs on. */
-export type WorkflowAgentPathsList = Array<string>;
 /** Null for a model that takes no reasoning effort. */
 export type WorkflowAgentReasoningEffort = "low" | "medium" | "high";
-export type WorkflowAgentRunsOn = "entire" | "self_hosted";
+/** Empty for a separate conversation per run, or [change.closed] for one conversation per Change shared by steps using this agent. */
+export type WorkflowAgentUntilList = Array<string>;
 export interface WorkflowAgent {
-  /** The agents it runs after, and how they must end, or null when it has none. */
-  after: WorkflowAfter | null;
-  /** The agent's id (ULID): runs, findings and a Change's agents name it. Renaming the agent makes a new one. */
+  /** The declared agent's id (ULID); stable while it keeps its name in the workflow. Renaming it makes a new one. */
   id: string;
-  /** The classifier answers the agent runs on, or null when it has none. */
-  if: WorkflowIf | null;
-  /** Its instructions, in the order written; a run joins their texts. */
-  instructions: WorkflowAgentInstructionsList | null;
-  model: string;
-  /** The agent's name, unique in the workflow. */
+  /** The declared agent's instructions as written; null when it references an Entire catalog agent. */
+  instructions: string | null;
+  /** The model the declared agent runs on: the one it writes, or its Entire agent's. Null for a declaration that references an Entire agent in a project on the free plan, where Entire runs the agent on another model than the catalog lists. */
+  model: string | null;
+  /** The declared agent's name, unique among the workflow's declared agents. */
   name: string;
-  /** The fields each run reports, in the order the file writes them; empty when it declares none. The one with a polarity is its score, the reading a Change shows. */
-  output: WorkflowAgentOutputList | null;
-  /** Path globs the Change must also match for the agent to run; empty, every Change the workflow runs on. */
-  paths: WorkflowAgentPathsList | null;
   /** Null for a model that takes no reasoning effort. */
   reasoning_effort: WorkflowAgentReasoningEffort | null;
-  runs_on: WorkflowAgentRunsOn;
-  /** Its time limit as a duration (90s, 10m, 30m). */
-  timeout: string;
+  /** Empty for a separate conversation per run, or [change.closed] for one conversation per Change shared by steps using this agent. */
+  until: WorkflowAgentUntilList | null;
+  /** The Entire catalog agent the declaration builds on, as written under use (entire/<id>@<version>); null when the declaration defines its own model and instructions. */
+  use: string | null;
 }
-/** Its agents, in the file's order. */
+/** The workflow's declared agents (under agents:), in the file's order. */
 export type WorkflowAgentsList = Array<WorkflowAgent>;
 /** level only, from lowest to highest. */
 export type WorkflowClassifierLevelsList = Array<string>;
@@ -170,14 +80,14 @@ export interface ConfigActor {
   kind: string;
 }
 export interface WorkflowError {
-  /** The key at fault, dotted with list positions (agents[2].if.risky), when one key is. */
+  /** The key at fault, dotted with list positions (on.change.steps[2].if.risky), when one key is. */
   field?: string | undefined;
   /** The file's line at fault, counted from 1, when known. */
   line?: number | undefined;
   /** What is wrong, in one sentence naming the key as the file writes it. */
   message: string;
 }
-/** What is wrong with the file at file.commit, empty when nothing is. While it has any, on is null, classifiers and agents are empty, and none of its agents runs. */
+/** What is wrong with the file at file.commit, empty when nothing is. While it has any, on is null, agents, classifiers and steps are empty, and none of its steps runs. */
 export type WorkflowErrorsList = Array<WorkflowError>;
 export interface WorkflowFileRef {
   /** The default-branch commit the file was read at. */
@@ -206,20 +116,121 @@ export interface WorkflowChange {
 export interface WorkflowOn {
   change: WorkflowChange;
 }
+/** all: every entry must hold. any: one must. */
+export type WorkflowAfterMatch = "all" | "any";
+export interface WorkflowAfterField {
+  /** A level field's least level that holds. */
+  at_least?: string | undefined;
+  /** The output field's name. */
+  field: string;
+  /** A boolean field's expected value. */
+  is?: boolean | undefined;
+}
+/** Tests on its output fields, every one of which must hold; a test on a step that errored or was skipped does not. Absent when outcome is set. */
+export type WorkflowAfterStepFieldsList = Array<WorkflowAfterField>;
+/** clean: its run filed no findings itself. findings: its run filed findings itself. Absent when fields is set. */
+export type WorkflowAfterStepOutcome = "clean" | "findings";
+export interface WorkflowAfterStep {
+  /** Tests on its output fields, every one of which must hold; a test on a step that errored or was skipped does not. Absent when outcome is set. */
+  fields?: WorkflowAfterStepFieldsList | null | undefined;
+  /** clean: its run filed no findings itself. findings: its run filed findings itself. Absent when fields is set. */
+  outcome?: WorkflowAfterStepOutcome | undefined;
+  /** The other step's name in the workflow. */
+  step: string;
+}
+/** In the order written. */
+export type WorkflowAfterStepsList = Array<WorkflowAfterStep>;
+export interface WorkflowAfter {
+  /** all: every entry must hold. any: one must. */
+  match: WorkflowAfterMatch;
+  /** In the order written. */
+  steps: WorkflowAfterStepsList | null;
+}
+export interface WorkflowIfClassifier {
+  /** The lowest of a level classifier's levels it must pick. Absent for a boolean classifier. */
+  at_least?: string | undefined;
+  /** The classifier's name. */
+  classifier: string;
+  /** A boolean classifier's answer it must give. Absent for a level classifier. */
+  is?: boolean | undefined;
+}
+/** In the order written. */
+export type WorkflowIfClassifiersList = Array<WorkflowIfClassifier>;
+/** all: every entry must hold. any: one must. */
+export type WorkflowIfMatch = "all" | "any";
+export interface WorkflowIf {
+  /** In the order written. */
+  classifiers: WorkflowIfClassifiersList | null;
+  /** all: every entry must hold. any: one must. */
+  match: WorkflowIfMatch;
+}
+/** level only: the levels, lowest first. */
+export type WorkflowOutputFieldLevelsList = Array<string>;
+/** Only on the score, the one field the Change shows as the step's reading: which values are good. */
+export type WorkflowOutputFieldPolarity = "higher_is_better" | "lower_is_better";
+/** level: one of levels. text: a text, cut where it runs over the limit and stored as {text, truncated}. */
+export type WorkflowOutputFieldType = "boolean" | "level" | "text";
+export interface WorkflowOutputField {
+  /** What the field means, as the file writes it; the model is given it. */
+  description: string;
+  /** level only: the levels, lowest first. */
+  levels?: WorkflowOutputFieldLevelsList | null | undefined;
+  name: string;
+  /** Only on the score, the one field the Change shows as the step's reading: which values are good. */
+  polarity?: WorkflowOutputFieldPolarity | undefined;
+  /** level: one of levels. text: a text, cut where it runs over the limit and stored as {text, truncated}. */
+  type: WorkflowOutputFieldType;
+}
+/** The fields each run reports, in the order the file writes them; empty when it declares none. The one with a polarity is its score, the reading a Change shows. */
+export type WorkflowStepOutputList = Array<WorkflowOutputField>;
+/** Path globs the Change must also match for the step to run; empty, every Change the workflow runs on. */
+export type WorkflowStepPathsList = Array<string>;
+/** Null for a model that takes no reasoning effort. */
+export type WorkflowStepReasoningEffort = "low" | "medium" | "high";
+export type WorkflowStepRunsOn = "entire" | "self_hosted";
+export interface WorkflowStep {
+  /** The steps it runs after, and how they must end, or null when it has none. */
+  after: WorkflowAfter | null;
+  /** What the step wrote under agent: an Entire catalog reference (entire/<id>@<version>) or the name of a declared agent under agents (when declared_agent_id is set); null for an inline step. */
+  agent: string | null;
+  /** The id (ULID) of the workflow's declared agent (under agents) when agent names one; null for a direct Entire catalog reference or an inline step. */
+  declared_agent_id: string | null;
+  /** The step's id (ULID). A run or a finding names it as its agent's id (agent.id, agent_id): to them a step is an agent like one made in the dashboard. Renaming the step makes a new one. */
+  id: string;
+  /** The classifier answers the step runs on, or null when it has none. */
+  if: WorkflowIf | null;
+  /** The model the step runs on: the one it writes, its declared agent's, or its Entire agent's. Null for a step that runs an Entire agent (directly or through a declared agent) in a project on the free plan, where Entire runs the agent on another model than the catalog lists. */
+  model: string | null;
+  /** The step's name, unique in the workflow. */
+  name: string;
+  /** The fields each run reports, in the order the file writes them; empty when it declares none. The one with a polarity is its score, the reading a Change shows. */
+  output: WorkflowStepOutputList | null;
+  /** Path globs the Change must also match for the step to run; empty, every Change the workflow runs on. */
+  paths: WorkflowStepPathsList | null;
+  /** The step's prompt as written; null when none. */
+  prompt: string | null;
+  /** Null for a model that takes no reasoning effort. */
+  reasoning_effort: WorkflowStepReasoningEffort | null;
+  runs_on: WorkflowStepRunsOn;
+  /** Its time limit as a duration (90s, 10m, 30m). */
+  timeout: string;
+}
+/** Its steps, in the file's order. */
+export type WorkflowStepsList = Array<WorkflowStep>;
 export interface Workflow {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
-  /** Its agents, in the file's order. */
+  /** The workflow's declared agents (under agents:), in the file's order. */
   agents: WorkflowAgentsList | null;
   /** The questions a model answers about a Change, in the file's order. */
   classifiers: WorkflowClassifiersList | null;
   /** When the file was first seen on the default branch. */
   created_at: string;
-  /** When the workflow was disabled; null while it is enabled. A disabled workflow's agents do not run, on their own or by hand. Kept through edits to the file; gone with the file. */
+  /** When the workflow was disabled; null while it is enabled. A disabled workflow's steps do not run, on their own or by hand. Kept through edits to the file; gone with the file. */
   disabled_at: string | null;
   /** Who disabled it; null while it is enabled. */
   disabled_by: ConfigActor | null;
-  /** What is wrong with the file at file.commit, empty when nothing is. While it has any, on is null, classifiers and agents are empty, and none of its agents runs. */
+  /** What is wrong with the file at file.commit, empty when nothing is. While it has any, on is null, agents, classifiers and steps are empty, and none of its steps runs. */
   errors: WorkflowErrorsList | null;
   file: WorkflowFileRef;
   /** Workflow id (ULID); stable while the file keeps its name. A removed file that returns keeps it. */
@@ -230,10 +241,12 @@ export interface Workflow {
   on: WorkflowOn | null;
   /** Owning project id (ULID). */
   project_id: string;
-  /** When the file was removed from the default branch; null while it is there. A removed workflow keeps its file, on and classifiers as last read, and lists no agents. An open Change whose head was pinned before the removal keeps its agents until its next push; a disable set before the removal stays in force. */
+  /** When the file was removed from the default branch; null while it is there. A removed workflow keeps its file, on and classifiers as last read, and lists no agents or steps. An open Change whose head was pinned before the removal keeps its steps until its next push; a disable set before the removal stays in force. */
   removed_at: string | null;
   /** The repository whose default branch holds the file (ULID). */
   repository_id: string;
+  /** Its steps, in the file's order. */
+  steps: WorkflowStepsList | null;
   /** When the workflow last changed: the index read its file at a new commit of the default branch or found it removed, or it was disabled or enabled. */
   updated_at: string;
 }
@@ -274,7 +287,7 @@ export interface ConfigPageWorkflow {
   next_cursor?: string | undefined;
 }
 export type DisableProjectWorkflowError = EntireOpError;
-/** Disable a workflow Sets the workflow's disabled_at and disabled_by, and returns the workflow. None of its agents runs, on its own or by hand, and their queued and running runs are canceled. The file is unchanged, and the state stays through edits to it. Already in that state returns 200 and keeps who set it and when; a repeated disable still cancels its agents' runs. A removed workflow is disabled and enabled the same: open Changes pinned before its removal still run its agents until their next push. Requires canManageAgents and pull on the workflow's repository. Route requests to the project's API URL returned by Core. */
+/** Disable a workflow Sets the workflow's disabled_at and disabled_by, and returns the workflow. None of its steps runs, on its own or by hand, and their queued and running runs are canceled. The file is unchanged, and the state stays through edits to it. Already in that state returns 200 and keeps who set it and when; a repeated disable still cancels its steps' runs. A removed workflow is disabled and enabled the same: open Changes pinned before its removal still run its steps until their next push. Requires canManageAgents and pull on the workflow's repository. Route requests to the project's API URL returned by Core. */
 export const disableProjectWorkflow: API.OperationMethod<
   DisableProjectWorkflowRequest,
   Workflow,
@@ -292,7 +305,7 @@ export const disableProjectWorkflow: API.OperationMethod<
 }));
 
 export type EnableProjectWorkflowError = EntireOpError;
-/** Enable a workflow Sets the workflow's disabled_at and disabled_by, and returns the workflow. Its agents are required again at once on the current head of every open Change, and start there. The file is unchanged, and the state stays through edits to it. Already in that state returns 200 and keeps who set it and when; a repeated disable still cancels its agents' runs. A removed workflow is disabled and enabled the same: open Changes pinned before its removal still run its agents until their next push. Requires canManageAgents and pull on the workflow's repository. Route requests to the project's API URL returned by Core. */
+/** Enable a workflow Sets the workflow's disabled_at and disabled_by, and returns the workflow. Its steps are required again at once on the current head of every open Change, and start there. The file is unchanged, and the state stays through edits to it. Already in that state returns 200 and keeps who set it and when; a repeated disable still cancels its steps' runs. A removed workflow is disabled and enabled the same: open Changes pinned before its removal still run its steps until their next push. Requires canManageAgents and pull on the workflow's repository. Route requests to the project's API URL returned by Core. */
 export const enableProjectWorkflow: API.OperationMethod<
   EnableProjectWorkflowRequest,
   Workflow,
@@ -310,7 +323,7 @@ export const enableProjectWorkflow: API.OperationMethod<
 }));
 
 export type GetProjectWorkflowError = EntireOpError;
-/** Get a workflow Returns one workflow as its file was last read, with its errors and its agents. A workflow whose file was removed is still returned, with removed_at set, its file, on and classifiers as last read, and no agents. Requires pull on the workflow's repository; a workflow in a repository you cannot pull is not there. Route requests to the project's API URL returned by Core. */
+/** Get a workflow Returns one workflow as its file was last read, with its errors, declared agents and steps. A workflow whose file was removed is still returned, with removed_at set, its file, on and classifiers as last read, and no agents or steps. Requires pull on the workflow's repository; a workflow in a repository you cannot pull is not there. Route requests to the project's API URL returned by Core. */
 export const getProjectWorkflow: API.OperationMethod<
   GetProjectWorkflowRequest,
   Workflow,
@@ -377,97 +390,25 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          at_least: S.optional(S.String),
-          field: S.String,
-          is: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "WorkflowAfterField" });
-    case 1:
-      return S.Array(__S(32, __c1, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          agent: S.String,
-          fields: S.optional(S.NullOr(__S(33, __c1, 1))),
-          outcome: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WorkflowAfterAgent" });
-    case 3:
-      return S.Array(__S(34, __c1, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          agents: S.NullOr(__S(35, __c1, 3)),
-          match: S.String,
-        }),
-      ).annotate({ identifier: "WorkflowAfter" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          at_least: S.optional(S.String),
-          classifier: S.String,
-          is: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "WorkflowIfClassifier" });
-    case 6:
-      return S.Array(__S(37, __c1, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          classifiers: S.NullOr(__S(38, __c1, 6)),
-          match: S.String,
-        }),
-      ).annotate({ identifier: "WorkflowIf" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          address: S.NullOr(S.String),
-          commit: S.NullOr(S.String),
-          source: S.String,
-          text: S.NullOr(S.String),
-          version: S.NullOr(S.Number),
-        }),
-      ).annotate({ identifier: "WorkflowInstruction" });
-    case 9:
-      return S.Array(__S(40, __c1, 8));
-    case 10:
       return S.Array(S.String);
-    case 11:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          description: S.String,
-          levels: S.optional(S.NullOr(__S(42, __c1, 10))),
-          name: S.String,
-          polarity: S.optional(S.String),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkflowOutputField" });
-    case 12:
-      return S.Array(__S(43, __c1, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          after: S.NullOr(__S(36, __c1, 4)),
           id: S.String,
-          if: S.NullOr(__S(39, __c1, 7)),
-          instructions: S.NullOr(__S(41, __c1, 9)),
-          model: S.String,
+          instructions: S.NullOr(S.String),
+          model: S.NullOr(S.String),
           name: S.String,
-          output: S.NullOr(__S(44, __c1, 12)),
-          paths: S.NullOr(__S(42, __c1, 10)),
           reasoning_effort: S.NullOr(S.String),
-          runs_on: S.String,
-          timeout: S.String,
+          until: S.NullOr(__S(32, __c1, 0)),
+          use: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "WorkflowAgent" });
-    case 14:
-      return S.Array(__S(45, __c1, 13));
-    case 15:
+    case 2:
+      return S.Array(__S(33, __c1, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          levels: S.optional(S.NullOr(__S(42, __c1, 10))),
+          levels: S.optional(S.NullOr(__S(32, __c1, 0))),
           model: S.String,
           name: S.String,
           question: S.String,
@@ -475,16 +416,16 @@ function __c1(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "WorkflowClassifier" });
-    case 16:
-      return S.Array(__S(47, __c1, 15));
-    case 17:
+    case 4:
+      return S.Array(__S(35, __c1, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           kind: S.String,
         }),
       ).annotate({ identifier: "ConfigActor" });
-    case 18:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           field: S.optional(S.String),
@@ -492,47 +433,124 @@ function __c1(j: number): any {
           message: S.String,
         }),
       ).annotate({ identifier: "WorkflowError" });
-    case 19:
-      return S.Array(__S(50, __c1, 18));
-    case 20:
+    case 7:
+      return S.Array(__S(38, __c1, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           commit: S.String,
           path: S.String,
         }),
       ).annotate({ identifier: "WorkflowFileRef" });
-    case 21:
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          base: S.NullOr(__S(42, __c1, 10)),
-          head: S.NullOr(__S(42, __c1, 10)),
-          paths: S.NullOr(__S(42, __c1, 10)),
+          base: S.NullOr(__S(32, __c1, 0)),
+          head: S.NullOr(__S(32, __c1, 0)),
+          paths: S.NullOr(__S(32, __c1, 0)),
           readiness: S.String,
         }),
       ).annotate({ identifier: "WorkflowChange" });
-    case 22:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          change: __S(53, __c1, 21),
+          change: __S(41, __c1, 9),
         }),
       ).annotate({ identifier: "WorkflowOn" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          at_least: S.optional(S.String),
+          field: S.String,
+          is: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "WorkflowAfterField" });
+    case 12:
+      return S.Array(__S(43, __c1, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.NullOr(__S(44, __c1, 12))),
+          outcome: S.optional(S.String),
+          step: S.String,
+        }),
+      ).annotate({ identifier: "WorkflowAfterStep" });
+    case 14:
+      return S.Array(__S(45, __c1, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          match: S.String,
+          steps: S.NullOr(__S(46, __c1, 14)),
+        }),
+      ).annotate({ identifier: "WorkflowAfter" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          at_least: S.optional(S.String),
+          classifier: S.String,
+          is: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "WorkflowIfClassifier" });
+    case 17:
+      return S.Array(__S(48, __c1, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          classifiers: S.NullOr(__S(49, __c1, 17)),
+          match: S.String,
+        }),
+      ).annotate({ identifier: "WorkflowIf" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.String,
+          levels: S.optional(S.NullOr(__S(32, __c1, 0))),
+          name: S.String,
+          polarity: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "WorkflowOutputField" });
+    case 20:
+      return S.Array(__S(51, __c1, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          after: S.NullOr(__S(47, __c1, 15)),
+          agent: S.NullOr(S.String),
+          declared_agent_id: S.NullOr(S.String),
+          id: S.String,
+          if: S.NullOr(__S(50, __c1, 18)),
+          model: S.NullOr(S.String),
+          name: S.String,
+          output: S.NullOr(__S(52, __c1, 20)),
+          paths: S.NullOr(__S(32, __c1, 0)),
+          prompt: S.NullOr(S.String),
+          reasoning_effort: S.NullOr(S.String),
+          runs_on: S.String,
+          timeout: S.String,
+        }),
+      ).annotate({ identifier: "WorkflowStep" });
+    case 22:
+      return S.Array(__S(53, __c1, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          agents: S.NullOr(__S(46, __c1, 14)),
-          classifiers: S.NullOr(__S(48, __c1, 16)),
+          agents: S.NullOr(__S(34, __c1, 2)),
+          classifiers: S.NullOr(__S(36, __c1, 4)),
           created_at: S.String,
           disabled_at: S.NullOr(S.String),
-          disabled_by: S.NullOr(__S(49, __c1, 17)),
-          errors: S.NullOr(__S(51, __c1, 19)),
-          file: __S(52, __c1, 20),
+          disabled_by: S.NullOr(__S(37, __c1, 5)),
+          errors: S.NullOr(__S(39, __c1, 7)),
+          file: __S(40, __c1, 8),
           id: S.String,
           name: S.String,
-          on: S.NullOr(__S(54, __c1, 22)),
+          on: S.NullOr(__S(42, __c1, 10)),
           project_id: S.String,
           removed_at: S.NullOr(S.String),
           repository_id: S.String,
+          steps: S.NullOr(__S(54, __c1, 22)),
           updated_at: S.String,
         }),
       ).annotate({ identifier: "Workflow" });
