@@ -2488,6 +2488,8 @@ export interface TraceNodeMetadata {
   provider: string | null;
   temperature: number | null;
   sessionId: string | null;
+  /** The browser session the step's event was captured in, which names its session recording. Null when the event has none. */
+  replaySessionId: string | null;
   promptName: string | null;
   promptVersion: number | null;
 }
@@ -8359,6 +8361,7 @@ function __c92(j: number): any {
           provider: S.NullOr(S.String),
           temperature: S.NullOr(S.Number),
           sessionId: S.NullOr(S.String),
+          replaySessionId: S.NullOr(S.String),
           promptName: S.NullOr(S.String),
           promptVersion: S.NullOr(S.Number),
         }),

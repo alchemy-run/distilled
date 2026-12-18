@@ -1046,7 +1046,7 @@ export interface HogQLQueryModifiers {
   /** Remove provably redundant casts and nullability wrappers (e.g. `toString(String)`, `assumeNotNull(non_nullable)`, dead `ifNull` fallbacks) using inferred expression types */
   typeAwareCastSimplification?: boolean | null | undefined;
   useMaterializedViews?: boolean | null | undefined;
-  /** Read events from the native JSON events table (`true`) or the legacy events table (`false`). When unset, a staff person's tab switch or `ph_new_events_schema` cookie applies, then the project. A project reads the native table once PostHog has moved it there. Before that, it can opt in early by storing `true` here in its project settings. A stored `false` is ignored. */
+  /** Has no effect. Every query reads the events table of its project. The field stays so that requests and saved queries that still send it remain valid. */
   useNewEventsSchema?: boolean | null | undefined;
   usePreaggregatedIntermediateResults?: boolean | null | undefined;
   /** Try to automatically convert HogQL queries to use preaggregated tables at the AST level * */
@@ -7586,6 +7586,8 @@ export interface TraceQuery {
   dateRange?: DateRange | null | undefined;
   /** Return only the earliest events of the trace by timestamp. The latency, token and cost totals still cover every matching event. Leave unset to return every event. */
   eventsLimit?: number | null | undefined;
+  /** Skip this many of the earliest events before `eventsLimit` applies, to read a long trace page by page. With `hasMore` true, the next page starts at `eventsOffset + eventsLimit`. */
+  eventsOffset?: number | null | undefined;
   /** Include stored sentiment evaluation results for the trace and its generations. */
   includeSentiment?: boolean | null | undefined;
   kind?: string | undefined;
@@ -9290,6 +9292,8 @@ export interface Detail {
   name?: string | undefined;
   short_id?: string | undefined;
   type?: string | undefined;
+  /** Scope-specific facts about the change, such as the summary of a feature flag configuration change. Absent when the change has none. */
+  context?: unknown | undefined;
 }
 export interface ActivityLogEntry {
   id?: string | undefined;
@@ -11943,6 +11947,7 @@ function __c42(j: number): any {
           name: S.optional(S.String),
           short_id: S.optional(S.String),
           type: S.optional(S.String),
+          context: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "Detail" });
     case 5:
