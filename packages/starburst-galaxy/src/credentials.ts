@@ -29,6 +29,8 @@ import { toBase64 } from "@distilled.cloud/core/base64";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { originFromConfig } from "@distilled.cloud/core/protocol-http";
+import { reveal } from "@distilled.cloud/core/redacted";
+import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
@@ -129,6 +131,7 @@ export const makeClientCredentials = (
         ),
         grant_type: "client_credentials",
       }).pipe(
+        Effect.provide(lenient),
         Effect.provideService(
           Credentials,
           Effect.succeed({ accessToken: Redacted.make(""), apiBaseUrl }),
@@ -136,8 +139,12 @@ export const makeClientCredentials = (
         Effect.provideService(HttpClient.HttpClient, tapped),
         Effect.mapError((cause) => requestFailed(cause.message || cause._tag, status)),
       );
+      const accessToken = reveal(token?.access_token);
+      if (typeof accessToken !== "string" || typeof token.expires_in !== "number") {
+        return yield* requestFailed("the response has no access_token or expires_in", status);
+      }
       return {
-        config: { accessToken: token.access_token, apiBaseUrl },
+        config: { accessToken: Redacted.make(accessToken), apiBaseUrl },
         refreshAt: Date.now() + reuseFor(token.expires_in),
       };
     });
