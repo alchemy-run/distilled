@@ -348,7 +348,8 @@ export type CreateBuildResponseDataSource =
   | "manual"
   | "ci"
   | "cli"
-  | "vercel";
+  | "vercel"
+  | "template";
 export type CreateBuildResponseDataState =
   | "pending"
   | "running"
@@ -1186,7 +1187,14 @@ export interface GetBranchVariablesResponse {
 export interface GetBuildRequest {
   buildId: string;
 }
-export type GetBuildResponseDataSource = "webhook" | "setup" | "manual" | "ci" | "cli" | "vercel";
+export type GetBuildResponseDataSource =
+  | "webhook"
+  | "setup"
+  | "manual"
+  | "ci"
+  | "cli"
+  | "vercel"
+  | "template";
 export type GetBuildResponseDataState =
   | "pending"
   | "running"
@@ -1292,7 +1300,8 @@ export type GetBuildsResponseDataItemSource =
   | "manual"
   | "ci"
   | "cli"
-  | "vercel";
+  | "vercel"
+  | "template";
 export type GetBuildsResponseDataItemState =
   | "pending"
   | "running"
@@ -2595,7 +2604,8 @@ export type UpdateBuildResponseDataSource =
   | "manual"
   | "ci"
   | "cli"
-  | "vercel";
+  | "vercel"
+  | "template";
 export type UpdateBuildResponseDataState =
   | "pending"
   | "running"
@@ -3144,12 +3154,11 @@ export const createProjectBranchAlchemyStateLease: API.OperationMethod<
 
 export type CreateProjectVariableGroupError =
   | BadRequest
-  | Forbidden
   | NotFound
   | Conflict
   | UnprocessableEntity
   | PrismaOpError;
-/** Create a variable group U+26A0 Experimental endpoint: this API is in active development and may change at any time without notice. U+26A0 Creates a custom variable group. A preview branch whose name matches the group's rule receives the group's variables. The workspace needs the variable groups feature. A project can have at most 10 custom groups. */
+/** Create a variable group U+26A0 Experimental endpoint: this API is in active development and may change at any time without notice. U+26A0 Creates a custom variable group. A preview branch whose name matches the group's rule receives the group's variables. A project can have at most 10 custom groups. */
 export const createProjectVariableGroup: API.OperationMethod<
   CreateProjectVariableGroupRequest,
   CreateProjectVariableGroupResponse,
@@ -3158,7 +3167,7 @@ export const createProjectVariableGroup: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c28, 0) as any as S.Schema<CreateProjectVariableGroupRequest>,
   output: __S(496, __c31, 0) as any as S.Schema<CreateProjectVariableGroupResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
   retry: Retry.Retry,
@@ -4605,9 +4614,10 @@ export const putProjectBranchApplicationTopology: API.OperationMethod<
 export type PutProjectVariableGroupVariableError =
   | BadRequest
   | NotFound
+  | Conflict
   | UnprocessableEntity
   | PrismaOpError;
-/** Set a variable in a group U+26A0 Experimental endpoint: this API is in active development and may change at any time without notice. U+26A0 Creates the key in the group, or replaces its value if the key exists. The value is stored encrypted and is never returned. Services receive the new value at their next deployment. */
+/** Set a variable in a group U+26A0 Experimental endpoint: this API is in active development and may change at any time without notice. U+26A0 Creates the key in the group, or replaces its value if the key exists. The value is stored encrypted and is never returned. Services receive the new value at their next deployment. Send one of these headers to make the write conditional: 1. `If-None-Match: *` only creates the key. When the group already has the key, the request changes nothing and fails with 412. 2. `If-Match: *` only replaces the key's value. When the group does not have the key, the request changes nothing and fails with 412. Without either header, the request creates the key or replaces its value. Each header takes only the value `*`, and a request can send only one of them. */
 export const putProjectVariableGroupVariable: API.OperationMethod<
   PutProjectVariableGroupVariableRequest,
   PutProjectVariableGroupVariableResponse,
@@ -4616,7 +4626,7 @@ export const putProjectVariableGroupVariable: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1824, __c114, 0) as any as S.Schema<PutProjectVariableGroupVariableRequest>,
   output: __S(1520, __c95, 0) as any as S.Schema<PutProjectVariableGroupVariableResponse>,
-  errors: [BadRequest, NotFound, UnprocessableEntity],
+  errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
   retry: Retry.Retry,
