@@ -3206,9 +3206,9 @@ export interface DNSRecords {
 }
 
 export interface DatabasePasswordResetResponse {
-  readonly newPassword: string;
+  readonly newPassword: Redacted.Redacted<string>;
   readonly rotationInProgress: boolean | null;
-  readonly updatedVariables: unknown;
+  readonly updatedVariables: Redacted.Redacted<unknown>;
 }
 
 export interface DatabasePasswordRotationProgress {
@@ -9909,9 +9909,9 @@ const DNSRecordsFields: TypeMeta["fields"] = {
 };
 
 const DatabasePasswordResetResponseFields: TypeMeta["fields"] = {
-  newPassword: scalarField("newPassword", { type: "String!" }),
+  newPassword: scalarField("newPassword", { sensitive: true, type: "String!" }),
   rotationInProgress: scalarField("rotationInProgress", { type: "Boolean" }),
-  updatedVariables: scalarField("updatedVariables", { type: "JSON!" }),
+  updatedVariables: scalarField("updatedVariables", { sensitive: true, type: "JSON!" }),
 };
 
 const DatabasePasswordRotationProgressFields: TypeMeta["fields"] = {
@@ -17299,8 +17299,9 @@ export const Railway = {
       [RailwayLoginSessionNotFoundSpec, RailwayNotFoundSpec, ...globalErrors],
       { sensitive: true, type: "String" },
     ),
-  loginSessionCreate: (): Query<string, RailwayGlobalError> =>
+  loginSessionCreate: (): Query<Redacted.Redacted<string>, RailwayGlobalError> =>
     rootLeaf("mutation", "loginSessionCreate", false, undefined, undefined, globalErrors, {
+      sensitive: true,
       type: "String!",
     }),
   loginSessionVerify: (args: {

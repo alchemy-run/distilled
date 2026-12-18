@@ -101,6 +101,7 @@ marked with `.../inputFields/<field>/sensitive` or `.../args/<arg>/sensitive`
 their generated types become `Redacted.Redacted<T>`, and the client unwraps
 `Redacted` values before sending the request.
 Conversion rejects the mark on any input or output that is not a scalar;
-`EnvironmentVariables` maps are marked in `90-sensitive-fields.json` and
+`EnvironmentVariables` maps and `DatabasePasswordResetResponse.updatedVariables`
+are marked in `90-sensitive-fields.json` and
 `91-sensitive-variable-inputs.json`, while JSON fields such as
 `Environment.config` stay plain.
