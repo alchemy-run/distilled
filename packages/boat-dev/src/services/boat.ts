@@ -121,7 +121,7 @@ export class Conflict
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => __S(33, __c1, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(3296, __c103, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(3424, __c107, 0)),
           S.String,
         ]),
       ),
@@ -1198,6 +1198,57 @@ export interface ConnectCiGithubResponse {
   type: string;
   /** Open it in a browser to install the app or authorize an existing installation. Valid 30 minutes. */
   installUrl: string;
+}
+export interface CreateAgentIdentityRequest {
+  /** `service_auth` (with `login_hint`) or `anonymous`. */
+  type: string;
+  /** The user's email, for `service_auth`. Boat does not verify it. */
+  login_hint?: string | undefined;
+}
+/** The materials of a claim ceremony. */
+export interface AgentClaim {
+  /** The 6-digit code the user types on `verification_uri` after signing in. */
+  user_code: string;
+  /** The page the user opens to sign in to Boat. */
+  verification_uri: string;
+  /** Seconds the user code stays valid. */
+  expires_in?: number | undefined;
+  /** Seconds between token polls (5 when absent). */
+  interval?: number | undefined;
+}
+export interface CreateAgentIdentityResponse {
+  /** Polls the claim with `createAgentToken`. Expires 24 hours after registration. */
+  claim_token: Redacted.Redacted<string>;
+  /** The claim ceremony, for `service_auth`. */
+  claim?: AgentClaim | undefined;
+  /** The pre-claim identity assertion, for `anonymous`. */
+  identity_assertion?: Redacted.Redacted<string> | undefined;
+}
+export interface CreateAgentIdentityClaimRequest {
+  claim_token: Redacted.Redacted<string>;
+  /** The email of the user who claims the agent. */
+  email: string;
+}
+export interface CreateAgentIdentityClaimResponse {
+  claim_attempt: AgentClaim;
+}
+export interface CreateAgentTokenRequest {
+  grant_type: string;
+  /** For the claim grant. */
+  claim_token?: Redacted.Redacted<string> | undefined;
+  /** The identity assertion, for the JWT bearer grant. */
+  assertion?: Redacted.Redacted<string> | undefined;
+  /** `<origin>/api/v1/`, for the JWT bearer grant. */
+  resource?: string | undefined;
+}
+export interface CreateAgentTokenResponse {
+  /** A Boat API key (`boat_...`). It lasts one hour. */
+  access_token: Redacted.Redacted<string>;
+  token_type?: string | undefined;
+  expires_in?: number | undefined;
+  scope?: string | undefined;
+  /** The claimed agent's renewed identity assertion. Replace the old one. */
+  identity_assertion?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateCredentialProfileRequest {
   /** Unique among the owner's profiles. */
@@ -5765,8 +5816,8 @@ export const addCredentialAccount: API.OperationMethod<
   AddCredentialAccountError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<AddCredentialAccountRequest>,
-  output: __S(3264, __c102, 0) as any as S.Schema<AddCredentialAccountResponse>,
+  input: __S(3328, __c104, 0) as any as S.Schema<AddCredentialAccountRequest>,
+  output: __S(3392, __c106, 0) as any as S.Schema<AddCredentialAccountResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -5783,8 +5834,8 @@ export const addEnvironmentRepo: API.OperationMethod<
   AddEnvironmentRepoError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<AddEnvironmentRepoRequest>,
-  output: __S(3360, __c105, 0) as any as S.Schema<EnvironmentItemChangeResponse>,
+  input: __S(3456, __c108, 0) as any as S.Schema<AddEnvironmentRepoRequest>,
+  output: __S(3488, __c109, 0) as any as S.Schema<EnvironmentItemChangeResponse>,
   errors: [BadRequest, NotFound, AmbiguousOrg],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -5801,8 +5852,8 @@ export const agentActivity: API.OperationMethod<
   AgentActivityError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<AgentActivityRequest>,
-  output: __S(3397, __c106, 5) as any as S.Schema<AgentActivityResponse>,
+  input: __S(3520, __c110, 0) as any as S.Schema<AgentActivityRequest>,
+  output: __S(3525, __c110, 5) as any as S.Schema<AgentActivityResponse>,
   errors: [BadRequest],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -5819,8 +5870,8 @@ export const antigravitySignInComplete: API.OperationMethod<
   AntigravitySignInCompleteError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<AntigravitySignInCompleteRequest>,
-  output: __S(3425, __c107, 1) as any as S.Schema<AntigravitySignInCompleteResponse>,
+  input: __S(3552, __c111, 0) as any as S.Schema<AntigravitySignInCompleteRequest>,
+  output: __S(3553, __c111, 1) as any as S.Schema<AntigravitySignInCompleteResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -5837,8 +5888,8 @@ export const antigravitySignInStart: API.OperationMethod<
   AntigravitySignInStartError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<AntigravitySignInStartRequest>,
-  output: __S(3457, __c108, 1) as any as S.Schema<AntigravitySignInStartResponse>,
+  input: __S(3584, __c112, 0) as any as S.Schema<AntigravitySignInStartRequest>,
+  output: __S(3585, __c112, 1) as any as S.Schema<AntigravitySignInStartResponse>,
   errors: [Forbidden, Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -5855,8 +5906,8 @@ export const antigravitySignInStatus: API.OperationMethod<
   AntigravitySignInStatusError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<AntigravitySignInStatusRequest>,
-  output: __S(3489, __c109, 1) as any as S.Schema<AntigravitySignInStatusResponse>,
+  input: __S(3616, __c113, 0) as any as S.Schema<AntigravitySignInStatusRequest>,
+  output: __S(3617, __c113, 1) as any as S.Schema<AntigravitySignInStatusResponse>,
   errors: [Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -5873,8 +5924,8 @@ export const attachCommand: API.StreamingOperationMethod<
   AttachCommandError,
   BoatOpContext
 > = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<AttachCommandRequest>,
-  output: __S(3523, __c110, 3) as any as S.Schema<AttachCommandResponse>,
+  input: __S(3648, __c114, 0) as any as S.Schema<AttachCommandRequest>,
+  output: __S(3651, __c114, 3) as any as S.Schema<AttachCommandResponse>,
   errors: [BadRequest, NotFound, Conflict, SandboxNotRunning],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -5892,8 +5943,8 @@ export const browser: API.OperationMethod<
   BrowserError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<BrowserRequest>,
-  output: __S(3553, __c111, 1) as any as S.Schema<BrowserResponse>,
+  input: __S(3680, __c115, 0) as any as S.Schema<BrowserRequest>,
+  output: __S(3681, __c115, 1) as any as S.Schema<BrowserResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -5910,8 +5961,8 @@ export const commandHistory: API.OperationMethod<
   CommandHistoryError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<CommandHistoryRequest>,
-  output: __S(3586, __c112, 2) as any as S.Schema<CommandHistoryResponse>,
+  input: __S(3712, __c116, 0) as any as S.Schema<CommandHistoryRequest>,
+  output: __S(3714, __c116, 2) as any as S.Schema<CommandHistoryResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -5928,8 +5979,8 @@ export const commandLogs: API.OperationMethod<
   CommandLogsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<CommandLogsRequest>,
-  output: __S(3651, __c114, 3) as any as S.Schema<CommandLogsResponse>,
+  input: __S(3776, __c118, 0) as any as S.Schema<CommandLogsRequest>,
+  output: __S(3779, __c118, 3) as any as S.Schema<CommandLogsResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -5946,8 +5997,8 @@ export const compareSnapshots: API.OperationMethod<
   CompareSnapshotsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<CompareSnapshotsRequest>,
-  output: __S(3685, __c115, 5) as any as S.Schema<CompareSnapshotsResponse>,
+  input: __S(3808, __c119, 0) as any as S.Schema<CompareSnapshotsRequest>,
+  output: __S(3813, __c119, 5) as any as S.Schema<CompareSnapshotsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -5964,8 +6015,8 @@ export const configureSshKey: API.OperationMethod<
   ConfigureSshKeyError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<ConfigureSshKeyRequest>,
-  output: __S(3714, __c116, 2) as any as S.Schema<ConfigureSshKeyResponse>,
+  input: __S(3840, __c120, 0) as any as S.Schema<ConfigureSshKeyRequest>,
+  output: __S(3842, __c120, 2) as any as S.Schema<ConfigureSshKeyResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -5982,14 +6033,68 @@ export const connectCiGithub: API.OperationMethod<
   ConnectCiGithubError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<ConnectCiGithubRequest>,
-  output: __S(3777, __c118, 1) as any as S.Schema<ConnectCiGithubResponse>,
+  input: __S(3904, __c122, 0) as any as S.Schema<ConnectCiGithubRequest>,
+  output: __S(3905, __c122, 1) as any as S.Schema<ConnectCiGithubResponse>,
   errors: [],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ConnectCiGithub",
+}));
+
+export type CreateAgentIdentityError = BoatOpError;
+/** Register an agent (auth.md step 3). `service_auth` with the user's email starts a claim: the response's `claim` block holds the page and the code for the user. `anonymous` returns a pre-claim identity assertion at once. */
+export const createAgentIdentity: API.OperationMethod<
+  CreateAgentIdentityRequest,
+  CreateAgentIdentityResponse,
+  CreateAgentIdentityError,
+  BoatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3936, __c123, 0) as any as S.Schema<CreateAgentIdentityRequest>,
+  output: __S(3937, __c123, 1) as any as S.Schema<CreateAgentIdentityResponse>,
+  errors: [],
+  serviceErrors: BoatServiceErrors,
+  protocol: BoatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAgentIdentity",
+}));
+
+export type CreateAgentIdentityClaimError = BoatOpError;
+/** Get the claim ceremony materials for a claim token (auth.md step 4a): for an `anonymous` registration, or a fresh code when the last one lapsed (`expired_token`). */
+export const createAgentIdentityClaim: API.OperationMethod<
+  CreateAgentIdentityClaimRequest,
+  CreateAgentIdentityClaimResponse,
+  CreateAgentIdentityClaimError,
+  BoatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4000, __c125, 0) as any as S.Schema<CreateAgentIdentityClaimRequest>,
+  output: __S(4001, __c125, 1) as any as S.Schema<CreateAgentIdentityClaimResponse>,
+  errors: [],
+  serviceErrors: BoatServiceErrors,
+  protocol: BoatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAgentIdentityClaim",
+}));
+
+export type CreateAgentTokenError = BoatOpError;
+/** Poll a claim (`grant_type` `urn:workos:agent-auth:grant-type:claim`, auth.md step 4c) or exchange an identity assertion for a fresh API key (`urn:ietf:params:oauth:grant-type:jwt-bearer`, step 5; the previous key is revoked). A pending claim answers `authorization_pending` or `slow_down`. */
+export const createAgentToken: API.OperationMethod<
+  CreateAgentTokenRequest,
+  CreateAgentTokenResponse,
+  CreateAgentTokenError,
+  BoatOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4032, __c126, 0) as any as S.Schema<CreateAgentTokenRequest>,
+  output: __S(4033, __c126, 1) as any as S.Schema<CreateAgentTokenResponse>,
+  errors: [],
+  serviceErrors: BoatServiceErrors,
+  protocol: BoatProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAgentToken",
 }));
 
 export type CreateCredentialProfileError = BadRequest | Forbidden | Conflict | BoatOpError;
@@ -6000,8 +6105,8 @@ export const createCredentialProfile: API.OperationMethod<
   CreateCredentialProfileError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<CreateCredentialProfileRequest>,
-  output: __S(3936, __c123, 0) as any as S.Schema<CreateCredentialProfileResponse>,
+  input: __S(4064, __c127, 0) as any as S.Schema<CreateCredentialProfileRequest>,
+  output: __S(4192, __c131, 0) as any as S.Schema<CreateCredentialProfileResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6023,8 +6128,8 @@ export const createDownloadUrl: API.OperationMethod<
   CreateDownloadUrlError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<CreateDownloadUrlRequest>,
-  output: __S(4000, __c125, 0) as any as S.Schema<CreateDownloadUrlResponse>,
+  input: __S(4224, __c132, 0) as any as S.Schema<CreateDownloadUrlRequest>,
+  output: __S(4256, __c133, 0) as any as S.Schema<CreateDownloadUrlResponse>,
   errors: [BadRequest, NotFound, Conflict, SandboxNotRunning],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6041,8 +6146,8 @@ export const createEnvironment: API.OperationMethod<
   CreateEnvironmentError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<CreateEnvironmentRequest>,
-  output: __S(4065, __c127, 1) as any as S.Schema<SandboxEnvironmentListResponse>,
+  input: __S(4288, __c134, 0) as any as S.Schema<CreateEnvironmentRequest>,
+  output: __S(4321, __c135, 1) as any as S.Schema<SandboxEnvironmentListResponse>,
   errors: [BadRequest, Conflict, AmbiguousOrg],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6059,8 +6164,8 @@ export const createFolder: API.OperationMethod<
   CreateFolderError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<CreateFolderRequest>,
-  output: __S(4192, __c131, 0) as any as S.Schema<CreateFolderResponse>,
+  input: __S(4416, __c138, 0) as any as S.Schema<CreateFolderRequest>,
+  output: __S(4448, __c139, 0) as any as S.Schema<CreateFolderResponse>,
   errors: [BadRequest, FileNotFound, SandboxNotRunning],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6099,8 +6204,8 @@ export const createSandbox: API.OperationMethod<
   CreateSandboxError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4228, __c132, 4) as any as S.Schema<CreateSandboxRequest>,
-  output: __S(4231, __c132, 7) as any as S.Schema<CreateSandboxResponse>,
+  input: __S(4484, __c140, 4) as any as S.Schema<CreateSandboxRequest>,
+  output: __S(4487, __c140, 7) as any as S.Schema<CreateSandboxResponse>,
   errors: [
     Forbidden,
     Conflict,
@@ -6139,8 +6244,8 @@ export const createScopedApiKey: API.OperationMethod<
   CreateScopedApiKeyError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<CreateScopedApiKeyRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<CreateScopedApiKeyResponse>,
+  input: __S(4736, __c148, 0) as any as S.Schema<CreateScopedApiKeyRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<CreateScopedApiKeyResponse>,
   errors: [BadRequest, Forbidden, ApiKeyOutlivesSigner],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6157,8 +6262,8 @@ export const createSnapshotDownloadUrl: API.OperationMethod<
   CreateSnapshotDownloadUrlError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4608, __c144, 0) as any as S.Schema<CreateSnapshotDownloadUrlRequest>,
-  output: __S(4609, __c144, 1) as any as S.Schema<CreateSnapshotDownloadUrlResponse>,
+  input: __S(4864, __c152, 0) as any as S.Schema<CreateSnapshotDownloadUrlRequest>,
+  output: __S(4865, __c152, 1) as any as S.Schema<CreateSnapshotDownloadUrlResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6175,8 +6280,8 @@ export const createSnapshotShare: API.OperationMethod<
   CreateSnapshotShareError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<CreateSnapshotShareRequest>,
-  output: __S(4641, __c145, 1) as any as S.Schema<CreateSnapshotShareResponse>,
+  input: __S(4896, __c153, 0) as any as S.Schema<CreateSnapshotShareRequest>,
+  output: __S(4897, __c153, 1) as any as S.Schema<CreateSnapshotShareResponse>,
   errors: [NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6198,8 +6303,8 @@ export const createUploadUrl: API.OperationMethod<
   CreateUploadUrlError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<CreateUploadUrlRequest>,
-  output: __S(4000, __c125, 0) as any as S.Schema<CreateUploadUrlResponse>,
+  input: __S(4960, __c155, 0) as any as S.Schema<CreateUploadUrlRequest>,
+  output: __S(4256, __c133, 0) as any as S.Schema<CreateUploadUrlResponse>,
   errors: [BadRequest, NotFound, Conflict, SandboxNotRunning],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6216,8 +6321,8 @@ export const createWebhook: API.OperationMethod<
   CreateWebhookError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4736, __c148, 0) as any as S.Schema<CreateWebhookRequest>,
-  output: __S(4800, __c150, 0) as any as S.Schema<CreateWebhookResponse>,
+  input: __S(4992, __c156, 0) as any as S.Schema<CreateWebhookRequest>,
+  output: __S(5056, __c158, 0) as any as S.Schema<CreateWebhookResponse>,
   errors: [BadRequest, Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6234,8 +6339,8 @@ export const customerKeyChallenge: API.OperationMethod<
   CustomerKeyChallengeError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<CustomerKeyChallengeRequest>,
-  output: __S(4833, __c151, 1) as any as S.Schema<CustomerKeyChallengeResponse>,
+  input: __S(5088, __c159, 0) as any as S.Schema<CustomerKeyChallengeRequest>,
+  output: __S(5089, __c159, 1) as any as S.Schema<CustomerKeyChallengeResponse>,
   errors: [BadRequest],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6252,8 +6357,8 @@ export const deleteCredentialAccount: API.OperationMethod<
   DeleteCredentialAccountError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<DeleteCredentialAccountRequest>,
-  output: __S(3264, __c102, 0) as any as S.Schema<DeleteCredentialAccountResponse>,
+  input: __S(5120, __c160, 0) as any as S.Schema<DeleteCredentialAccountRequest>,
+  output: __S(3392, __c106, 0) as any as S.Schema<DeleteCredentialAccountResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6270,8 +6375,8 @@ export const deleteCredentialProfile: API.OperationMethod<
   DeleteCredentialProfileError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<DeleteCredentialProfileRequest>,
-  output: __S(4897, __c153, 1) as any as S.Schema<DeleteCredentialProfileResponse>,
+  input: __S(5152, __c161, 0) as any as S.Schema<DeleteCredentialProfileRequest>,
+  output: __S(5153, __c161, 1) as any as S.Schema<DeleteCredentialProfileResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6288,8 +6393,8 @@ export const deleteCredentialProfileCustomApi: API.OperationMethod<
   DeleteCredentialProfileCustomApiError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4928, __c154, 0) as any as S.Schema<DeleteCredentialProfileCustomApiRequest>,
-  output: __S(3936, __c123, 0) as any as S.Schema<DeleteCredentialProfileCustomApiResponse>,
+  input: __S(5184, __c162, 0) as any as S.Schema<DeleteCredentialProfileCustomApiRequest>,
+  output: __S(4192, __c131, 0) as any as S.Schema<DeleteCredentialProfileCustomApiResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6306,8 +6411,8 @@ export const deleteCredentialProfileKey: API.OperationMethod<
   DeleteCredentialProfileKeyError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4960, __c155, 0) as any as S.Schema<DeleteCredentialProfileKeyRequest>,
-  output: __S(3936, __c123, 0) as any as S.Schema<DeleteCredentialProfileKeyResponse>,
+  input: __S(5216, __c163, 0) as any as S.Schema<DeleteCredentialProfileKeyRequest>,
+  output: __S(4192, __c131, 0) as any as S.Schema<DeleteCredentialProfileKeyResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6324,8 +6429,8 @@ export const deleteEnvironment: API.OperationMethod<
   DeleteEnvironmentError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c156, 0) as any as S.Schema<DeleteEnvironmentRequest>,
-  output: __S(5024, __c157, 0) as any as S.Schema<SandboxEnvironmentResponse>,
+  input: __S(5248, __c164, 0) as any as S.Schema<DeleteEnvironmentRequest>,
+  output: __S(5280, __c165, 0) as any as S.Schema<SandboxEnvironmentResponse>,
   errors: [NotFound, Conflict, AmbiguousOrg],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6342,8 +6447,8 @@ export const deleteEnvironmentRepo: API.OperationMethod<
   DeleteEnvironmentRepoError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c158, 0) as any as S.Schema<DeleteEnvironmentRepoRequest>,
-  output: __S(3360, __c105, 0) as any as S.Schema<EnvironmentItemChangeResponse>,
+  input: __S(5312, __c166, 0) as any as S.Schema<DeleteEnvironmentRepoRequest>,
+  output: __S(3488, __c109, 0) as any as S.Schema<EnvironmentItemChangeResponse>,
   errors: [NotFound, AmbiguousOrg],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6360,8 +6465,8 @@ export const deleteEnvironmentSecretFile: API.OperationMethod<
   DeleteEnvironmentSecretFileError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5088, __c159, 0) as any as S.Schema<DeleteEnvironmentSecretFileRequest>,
-  output: __S(3360, __c105, 0) as any as S.Schema<EnvironmentItemChangeResponse>,
+  input: __S(5344, __c167, 0) as any as S.Schema<DeleteEnvironmentSecretFileRequest>,
+  output: __S(3488, __c109, 0) as any as S.Schema<EnvironmentItemChangeResponse>,
   errors: [NotFound, AmbiguousOrg],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6378,8 +6483,8 @@ export const deleteEnvironmentVar: API.OperationMethod<
   DeleteEnvironmentVarError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5120, __c160, 0) as any as S.Schema<DeleteEnvironmentVarRequest>,
-  output: __S(3360, __c105, 0) as any as S.Schema<EnvironmentItemChangeResponse>,
+  input: __S(5376, __c168, 0) as any as S.Schema<DeleteEnvironmentVarRequest>,
+  output: __S(3488, __c109, 0) as any as S.Schema<EnvironmentItemChangeResponse>,
   errors: [NotFound, AmbiguousOrg],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6396,8 +6501,8 @@ export const deleteFile: API.OperationMethod<
   DeleteFileError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5152, __c161, 0) as any as S.Schema<DeleteFileRequest>,
-  output: __S(5153, __c161, 1) as any as S.Schema<DeleteFileResponse>,
+  input: __S(5408, __c169, 0) as any as S.Schema<DeleteFileRequest>,
+  output: __S(5409, __c169, 1) as any as S.Schema<DeleteFileResponse>,
   errors: [BadRequest, FileNotFound, SandboxNotRunning],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6414,8 +6519,8 @@ export const deleteSandbox: API.OperationMethod<
   DeleteSandboxError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5184, __c162, 0) as any as S.Schema<DeleteSandboxRequest>,
-  output: __S(5248, __c164, 0) as any as S.Schema<DeleteSandboxResponse>,
+  input: __S(5440, __c170, 0) as any as S.Schema<DeleteSandboxRequest>,
+  output: __S(5504, __c172, 0) as any as S.Schema<DeleteSandboxResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6432,8 +6537,8 @@ export const deleteSandboxSnapshots: API.OperationMethod<
   DeleteSandboxSnapshotsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5280, __c165, 0) as any as S.Schema<DeleteSandboxSnapshotsRequest>,
-  output: __S(5282, __c165, 2) as any as S.Schema<DeleteSandboxSnapshotsResponse>,
+  input: __S(5536, __c173, 0) as any as S.Schema<DeleteSandboxSnapshotsRequest>,
+  output: __S(5538, __c173, 2) as any as S.Schema<DeleteSandboxSnapshotsResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6450,8 +6555,8 @@ export const deleteSavedSnapshot: API.OperationMethod<
   DeleteSavedSnapshotError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5312, __c166, 0) as any as S.Schema<DeleteSavedSnapshotRequest>,
-  output: __S(5313, __c166, 1) as any as S.Schema<DeleteSavedSnapshotResponse>,
+  input: __S(5568, __c174, 0) as any as S.Schema<DeleteSavedSnapshotRequest>,
+  output: __S(5569, __c174, 1) as any as S.Schema<DeleteSavedSnapshotResponse>,
   errors: [NotFound, Conflict, SaveInProgress],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6468,8 +6573,8 @@ export const deleteSnapshot: API.OperationMethod<
   DeleteSnapshotError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5344, __c167, 0) as any as S.Schema<DeleteSnapshotRequest>,
-  output: __S(5248, __c164, 0) as any as S.Schema<DeleteSnapshotResponse>,
+  input: __S(5600, __c175, 0) as any as S.Schema<DeleteSnapshotRequest>,
+  output: __S(5504, __c172, 0) as any as S.Schema<DeleteSnapshotResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6486,8 +6591,8 @@ export const deleteTelemetry: API.OperationMethod<
   DeleteTelemetryError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5376, __c168, 0) as any as S.Schema<DeleteTelemetryRequest>,
-  output: __S(5408, __c169, 0) as any as S.Schema<DeleteTelemetryResponse>,
+  input: __S(5632, __c176, 0) as any as S.Schema<DeleteTelemetryRequest>,
+  output: __S(5664, __c177, 0) as any as S.Schema<DeleteTelemetryResponse>,
   errors: [NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6504,8 +6609,8 @@ export const deleteWebhook: API.OperationMethod<
   DeleteWebhookError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5472, __c171, 0) as any as S.Schema<DeleteWebhookRequest>,
-  output: __S(5473, __c171, 1) as any as S.Schema<DeleteWebhookResponse>,
+  input: __S(5728, __c179, 0) as any as S.Schema<DeleteWebhookRequest>,
+  output: __S(5729, __c179, 1) as any as S.Schema<DeleteWebhookResponse>,
   errors: [NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6522,8 +6627,8 @@ export const disableCustomerKey: API.OperationMethod<
   DisableCustomerKeyError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5504, __c172, 0) as any as S.Schema<DisableCustomerKeyRequest>,
-  output: __S(5568, __c174, 0) as any as S.Schema<CustomerKeyStatus>,
+  input: __S(5760, __c180, 0) as any as S.Schema<DisableCustomerKeyRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<CustomerKeyStatus>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6540,8 +6645,8 @@ export const downloadSandboxArtifact: API.OperationMethod<
   DownloadSandboxArtifactError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5600, __c175, 0) as any as S.Schema<DownloadSandboxArtifactRequest>,
-  output: __S(5632, __c176, 0) as any as S.Schema<DownloadSandboxArtifactResponse>,
+  input: __S(5856, __c183, 0) as any as S.Schema<DownloadSandboxArtifactRequest>,
+  output: __S(5888, __c184, 0) as any as S.Schema<DownloadSandboxArtifactResponse>,
   errors: [],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6558,8 +6663,8 @@ export const downloadSnapshotFileWithTicket: API.OperationMethod<
   DownloadSnapshotFileWithTicketError,
   BoatPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5664, __c177, 0) as any as S.Schema<DownloadSnapshotFileWithTicketRequest>,
-  output: __S(5632, __c176, 0) as any as S.Schema<DownloadSnapshotFileWithTicketResponse>,
+  input: __S(5920, __c185, 0) as any as S.Schema<DownloadSnapshotFileWithTicketRequest>,
+  output: __S(5888, __c184, 0) as any as S.Schema<DownloadSnapshotFileWithTicketResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatPublicProtocol,
@@ -6576,8 +6681,8 @@ export const enableCustomerKey: API.OperationMethod<
   EnableCustomerKeyError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5696, __c178, 0) as any as S.Schema<EnableCustomerKeyRequest>,
-  output: __S(5701, __c178, 5) as any as S.Schema<EnableCustomerKeyResponse>,
+  input: __S(5952, __c186, 0) as any as S.Schema<EnableCustomerKeyRequest>,
+  output: __S(5957, __c186, 5) as any as S.Schema<EnableCustomerKeyResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6594,8 +6699,8 @@ export const eventsStream: API.StreamingOperationMethod<
   EventsStreamError,
   BoatOpContext
 > = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(5760, __c180, 0) as any as S.Schema<EventsStreamRequest>,
-  output: __S(5763, __c180, 3) as any as S.Schema<EventsStreamResponse>,
+  input: __S(6016, __c188, 0) as any as S.Schema<EventsStreamRequest>,
+  output: __S(6019, __c188, 3) as any as S.Schema<EventsStreamResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6619,14 +6724,14 @@ export const executeSandboxCommand: API.StreamableOperationMethod<
   BoatOpContext,
   CommandStreamFrame
 > = /*@__PURE__*/ API.makeStreamable(() => ({
-  input: __S(5856, __c183, 0) as any as S.Schema<ExecuteSandboxCommandRequest>,
-  output: __S(5857, __c183, 1) as any as S.Schema<ExecuteSandboxCommandResponse>,
+  input: __S(6112, __c191, 0) as any as S.Schema<ExecuteSandboxCommandRequest>,
+  output: __S(6113, __c191, 1) as any as S.Schema<ExecuteSandboxCommandResponse>,
   errors: [BadRequest, NotFound, Conflict, SandboxNotRunning],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
   retry: Retry.Retry,
   framing: T.ndjson,
-  items: __S(5858, __c183, 2),
+  items: __S(6114, __c191, 2),
   streamInput: { stream: true },
   telemetry: TELEMETRY,
   span: "ExecuteSandboxCommand",
@@ -6640,8 +6745,8 @@ export const findInFiles: API.OperationMethod<
   FindInFilesError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5888, __c184, 0) as any as S.Schema<FindInFilesRequest>,
-  output: __S(5891, __c184, 3) as any as S.Schema<FindInFilesResponse>,
+  input: __S(6144, __c192, 0) as any as S.Schema<FindInFilesRequest>,
+  output: __S(6147, __c192, 3) as any as S.Schema<FindInFilesResponse>,
   errors: [BadRequest, FileNotFound, SandboxNotRunning],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6673,8 +6778,8 @@ export const forkSandbox: API.OperationMethod<
   ForkSandboxError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5920, __c185, 0) as any as S.Schema<ForkSandboxRequest>,
-  output: __S(5952, __c186, 0) as any as S.Schema<ForkSandboxResponse>,
+  input: __S(6176, __c193, 0) as any as S.Schema<ForkSandboxRequest>,
+  output: __S(6208, __c194, 0) as any as S.Schema<ForkSandboxResponse>,
   errors: [
     Forbidden,
     NotFound,
@@ -6706,8 +6811,8 @@ export const getAiProxy: API.OperationMethod<
   GetAiProxyError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5984, __c187, 0) as any as S.Schema<GetAiProxyRequest>,
-  output: __S(6017, __c188, 1) as any as S.Schema<GetAiProxyResponse>,
+  input: __S(6240, __c195, 0) as any as S.Schema<GetAiProxyRequest>,
+  output: __S(6273, __c196, 1) as any as S.Schema<GetAiProxyResponse>,
   errors: [AmbiguousOrg],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6724,8 +6829,8 @@ export const getAiUsage: API.OperationMethod<
   GetAiUsageError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6048, __c189, 0) as any as S.Schema<GetAiUsageRequest>,
-  output: __S(6052, __c189, 4) as any as S.Schema<GetAiUsageResponse>,
+  input: __S(6304, __c197, 0) as any as S.Schema<GetAiUsageRequest>,
+  output: __S(6308, __c197, 4) as any as S.Schema<GetAiUsageResponse>,
   errors: [AmbiguousOrg],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6742,8 +6847,8 @@ export const getApiKeyUsage: API.OperationMethod<
   GetApiKeyUsageError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6112, __c191, 0) as any as S.Schema<GetApiKeyUsageRequest>,
-  output: __S(6116, __c191, 4) as any as S.Schema<GetApiKeyUsageResponse>,
+  input: __S(6368, __c199, 0) as any as S.Schema<GetApiKeyUsageRequest>,
+  output: __S(6372, __c199, 4) as any as S.Schema<GetApiKeyUsageResponse>,
   errors: [NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6760,8 +6865,8 @@ export const getCallerAddress: API.OperationMethod<
   GetCallerAddressError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6144, __c192, 0) as any as S.Schema<GetCallerAddressRequest>,
-  output: __S(6145, __c192, 1) as any as S.Schema<GetCallerAddressResponse>,
+  input: __S(6400, __c200, 0) as any as S.Schema<GetCallerAddressRequest>,
+  output: __S(6401, __c200, 1) as any as S.Schema<GetCallerAddressResponse>,
   errors: [],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6778,8 +6883,8 @@ export const getCiJob: API.OperationMethod<
   GetCiJobError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6176, __c193, 0) as any as S.Schema<GetCiJobRequest>,
-  output: __S(6180, __c193, 4) as any as S.Schema<GetCiJobResponse>,
+  input: __S(6432, __c201, 0) as any as S.Schema<GetCiJobRequest>,
+  output: __S(6436, __c201, 4) as any as S.Schema<GetCiJobResponse>,
   errors: [NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6796,8 +6901,8 @@ export const getCiJobLog: API.OperationMethod<
   GetCiJobLogError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6240, __c195, 0) as any as S.Schema<GetCiJobLogRequest>,
-  output: __S(6241, __c195, 1) as any as S.Schema<GetCiJobLogResponse>,
+  input: __S(6496, __c203, 0) as any as S.Schema<GetCiJobLogRequest>,
+  output: __S(6497, __c203, 1) as any as S.Schema<GetCiJobLogResponse>,
   errors: [NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6814,8 +6919,8 @@ export const getCiOverview: API.OperationMethod<
   GetCiOverviewError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6272, __c196, 0) as any as S.Schema<GetCiOverviewRequest>,
-  output: __S(6295, __c196, 23) as any as S.Schema<GetCiOverviewResponse>,
+  input: __S(6528, __c204, 0) as any as S.Schema<GetCiOverviewRequest>,
+  output: __S(6551, __c204, 23) as any as S.Schema<GetCiOverviewResponse>,
   errors: [BadRequest],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6832,8 +6937,8 @@ export const getCommand: API.OperationMethod<
   GetCommandError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6304, __c197, 0) as any as S.Schema<GetCommandRequest>,
-  output: __S(6305, __c197, 1) as any as S.Schema<GetCommandResponse>,
+  input: __S(6560, __c205, 0) as any as S.Schema<GetCommandRequest>,
+  output: __S(6561, __c205, 1) as any as S.Schema<GetCommandResponse>,
   errors: [NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6856,8 +6961,8 @@ export const getCommandStatus: API.OperationMethod<
   GetCommandStatusError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6336, __c198, 0) as any as S.Schema<GetCommandStatusRequest>,
-  output: __S(6337, __c198, 1) as any as S.Schema<GetCommandStatusResponse>,
+  input: __S(6592, __c206, 0) as any as S.Schema<GetCommandStatusRequest>,
+  output: __S(6593, __c206, 1) as any as S.Schema<GetCommandStatusResponse>,
   errors: [BadRequest, NotFound, Conflict, AgentOutdated, SandboxNotRunning],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6874,8 +6979,8 @@ export const getCurrentUser: API.OperationMethod<
   GetCurrentUserError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6368, __c199, 0) as any as S.Schema<GetCurrentUserRequest>,
-  output: __S(6370, __c199, 2) as any as S.Schema<GetCurrentUserResponse>,
+  input: __S(6624, __c207, 0) as any as S.Schema<GetCurrentUserRequest>,
+  output: __S(6626, __c207, 2) as any as S.Schema<GetCurrentUserResponse>,
   errors: [],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6892,8 +6997,8 @@ export const getCustomerKey: API.OperationMethod<
   GetCustomerKeyError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6400, __c200, 0) as any as S.Schema<GetCustomerKeyRequest>,
-  output: __S(5568, __c174, 0) as any as S.Schema<CustomerKeyStatus>,
+  input: __S(6656, __c208, 0) as any as S.Schema<GetCustomerKeyRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<CustomerKeyStatus>,
   errors: [],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6910,8 +7015,8 @@ export const getDataRetention: API.OperationMethod<
   GetDataRetentionError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6432, __c201, 0) as any as S.Schema<GetDataRetentionRequest>,
-  output: __S(6464, __c202, 0) as any as S.Schema<GetDataRetentionResponse>,
+  input: __S(64, __c2, 0) as any as S.Schema<GetDataRetentionRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<GetDataRetentionResponse>,
   errors: [Forbidden],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6928,8 +7033,8 @@ export const getDeletionOperation: API.OperationMethod<
   GetDeletionOperationError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6496, __c203, 0) as any as S.Schema<GetDeletionOperationRequest>,
-  output: __S(5248, __c164, 0) as any as S.Schema<GetDeletionOperationResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<GetDeletionOperationRequest>,
+  output: __S(5504, __c172, 0) as any as S.Schema<GetDeletionOperationResponse>,
   errors: [NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6951,8 +7056,8 @@ export const getDesktopStreamingUrl: API.OperationMethod<
   GetDesktopStreamingUrlError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6528, __c204, 0) as any as S.Schema<GetDesktopStreamingUrlRequest>,
-  output: __S(6529, __c204, 1) as any as S.Schema<GetDesktopStreamingUrlResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<GetDesktopStreamingUrlRequest>,
+  output: __S(161, __c5, 1) as any as S.Schema<GetDesktopStreamingUrlResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6969,8 +7074,8 @@ export const getFileInfo: API.OperationMethod<
   GetFileInfoError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<GetFileInfoRequest>,
-  output: __S(4192, __c131, 0) as any as S.Schema<GetFileInfoResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<GetFileInfoRequest>,
+  output: __S(4448, __c139, 0) as any as S.Schema<GetFileInfoResponse>,
   errors: [BadRequest, FileNotFound, SandboxNotRunning],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -6987,8 +7092,8 @@ export const getLatestSandboxSnapshot: API.OperationMethod<
   GetLatestSandboxSnapshotError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<GetLatestSandboxSnapshotRequest>,
-  output: __S(97, __c3, 1) as any as S.Schema<GetLatestSandboxSnapshotResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<GetLatestSandboxSnapshotRequest>,
+  output: __S(225, __c7, 1) as any as S.Schema<GetLatestSandboxSnapshotResponse>,
   errors: [NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7005,8 +7110,8 @@ export const getLimits: API.OperationMethod<
   GetLimitsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<GetLimitsRequest>,
-  output: __S(180, __c5, 20) as any as S.Schema<GetLimitsResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<GetLimitsRequest>,
+  output: __S(308, __c9, 20) as any as S.Schema<GetLimitsResponse>,
   errors: [AmbiguousOrg],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7023,8 +7128,8 @@ export const getNetworkPolicy: API.OperationMethod<
   GetNetworkPolicyError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<GetNetworkPolicyRequest>,
-  output: __S(226, __c7, 2) as any as S.Schema<GetNetworkPolicyResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<GetNetworkPolicyRequest>,
+  output: __S(354, __c11, 2) as any as S.Schema<GetNetworkPolicyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7041,8 +7146,8 @@ export const getPromptRunStatus: API.OperationMethod<
   GetPromptRunStatusError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<GetPromptRunStatusRequest>,
-  output: __S(257, __c8, 1) as any as S.Schema<GetPromptRunStatusResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<GetPromptRunStatusRequest>,
+  output: __S(385, __c12, 1) as any as S.Schema<GetPromptRunStatusResponse>,
   errors: [NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7059,8 +7164,8 @@ export const getSandbox: API.OperationMethod<
   GetSandboxError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<GetSandboxRequest>,
-  output: __S(320, __c10, 0) as any as S.Schema<GetSandboxResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<GetSandboxRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<GetSandboxResponse>,
   errors: [NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7077,8 +7182,8 @@ export const getSandboxAiUsage: API.OperationMethod<
   GetSandboxAiUsageError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<GetSandboxAiUsageRequest>,
-  output: __S(353, __c11, 1) as any as S.Schema<GetSandboxAiUsageResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<GetSandboxAiUsageRequest>,
+  output: __S(481, __c15, 1) as any as S.Schema<GetSandboxAiUsageResponse>,
   errors: [NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7095,8 +7200,8 @@ export const getSandboxUsage: API.OperationMethod<
   GetSandboxUsageError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<GetSandboxUsageRequest>,
-  output: __S(385, __c12, 1) as any as S.Schema<GetSandboxUsageResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<GetSandboxUsageRequest>,
+  output: __S(513, __c16, 1) as any as S.Schema<GetSandboxUsageResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7113,8 +7218,8 @@ export const getSavedSnapshot: API.OperationMethod<
   GetSavedSnapshotError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<GetSavedSnapshotRequest>,
-  output: __S(417, __c13, 1) as any as S.Schema<GetSavedSnapshotResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<GetSavedSnapshotRequest>,
+  output: __S(545, __c17, 1) as any as S.Schema<GetSavedSnapshotResponse>,
   errors: [NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7131,8 +7236,8 @@ export const getSecrets: API.OperationMethod<
   GetSecretsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<GetSecretsRequest>,
-  output: __S(514, __c16, 2) as any as S.Schema<GetSecretsResponse>,
+  input: __S(608, __c19, 0) as any as S.Schema<GetSecretsRequest>,
+  output: __S(642, __c20, 2) as any as S.Schema<GetSecretsResponse>,
   errors: [],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7149,8 +7254,8 @@ export const getSnapshotDownload: API.OperationMethod<
   GetSnapshotDownloadError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<GetSnapshotDownloadRequest>,
-  output: __S(548, __c17, 4) as any as S.Schema<GetSnapshotDownloadResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<GetSnapshotDownloadRequest>,
+  output: __S(676, __c21, 4) as any as S.Schema<GetSnapshotDownloadResponse>,
   errors: [NotFound, SnapshotCompacted],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7167,8 +7272,8 @@ export const getSnapshotFile: API.OperationMethod<
   GetSnapshotFileError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<GetSnapshotFileRequest>,
-  output: __S(5632, __c176, 0) as any as S.Schema<GetSnapshotFileResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<GetSnapshotFileRequest>,
+  output: __S(5888, __c184, 0) as any as S.Schema<GetSnapshotFileResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7185,8 +7290,8 @@ export const getSnapshotTree: API.OperationMethod<
   GetSnapshotTreeError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<GetSnapshotTreeRequest>,
-  output: __S(611, __c19, 3) as any as S.Schema<GetSnapshotTreeResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<GetSnapshotTreeRequest>,
+  output: __S(739, __c23, 3) as any as S.Schema<GetSnapshotTreeResponse>,
   errors: [NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7203,8 +7308,8 @@ export const getStop: API.OperationMethod<
   GetStopError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<GetStopRequest>,
-  output: __S(641, __c20, 1) as any as S.Schema<GetStopResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<GetStopRequest>,
+  output: __S(769, __c24, 1) as any as S.Schema<GetStopResponse>,
   errors: [NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7221,8 +7326,8 @@ export const getTelemetry: API.OperationMethod<
   GetTelemetryError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<GetTelemetryRequest>,
-  output: __S(5408, __c169, 0) as any as S.Schema<GetTelemetryResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<GetTelemetryRequest>,
+  output: __S(5664, __c177, 0) as any as S.Schema<GetTelemetryResponse>,
   errors: [],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7239,8 +7344,8 @@ export const getWebhook: API.OperationMethod<
   GetWebhookError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<GetWebhookRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<GetWebhookResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<GetWebhookRequest>,
+  output: __S(864, __c27, 0) as any as S.Schema<GetWebhookResponse>,
   errors: [NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7257,8 +7362,8 @@ export const hostPort: API.OperationMethod<
   HostPortError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<HostPortRequest2>,
-  output: __S(769, __c24, 1) as any as S.Schema<HostPortResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<HostPortRequest2>,
+  output: __S(897, __c28, 1) as any as S.Schema<HostPortResponse>,
   errors: [BadRequest, Forbidden, NotFound, SandboxNotRunning],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7275,8 +7380,8 @@ export const interruptSandbox: API.OperationMethod<
   InterruptSandboxError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<InterruptSandboxRequest>,
-  output: __S(5952, __c186, 0) as any as S.Schema<InterruptSandboxResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<InterruptSandboxRequest>,
+  output: __S(6208, __c194, 0) as any as S.Schema<InterruptSandboxResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7293,8 +7398,8 @@ export const listApiKeys: API.OperationMethod<
   ListApiKeysError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<ListApiKeysRequest>,
-  output: __S(838, __c26, 6) as any as S.Schema<ListApiKeysResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<ListApiKeysRequest>,
+  output: __S(966, __c30, 6) as any as S.Schema<ListApiKeysResponse>,
   errors: [Forbidden],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7311,8 +7416,8 @@ export const listCredentialAccounts: API.OperationMethod<
   ListCredentialAccountsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<ListCredentialAccountsRequest>,
-  output: __S(3264, __c102, 0) as any as S.Schema<ListCredentialAccountsResponse>,
+  input: __S(992, __c31, 0) as any as S.Schema<ListCredentialAccountsRequest>,
+  output: __S(3392, __c106, 0) as any as S.Schema<ListCredentialAccountsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7329,8 +7434,8 @@ export const listCredentialProfiles: API.OperationMethod<
   ListCredentialProfilesError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<ListCredentialProfilesRequest>,
-  output: __S(898, __c28, 2) as any as S.Schema<ListCredentialProfilesResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<ListCredentialProfilesRequest>,
+  output: __S(1026, __c32, 2) as any as S.Schema<ListCredentialProfilesResponse>,
   errors: [],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7347,8 +7452,8 @@ export const listCustomerKeyRewraps: API.OperationMethod<
   ListCustomerKeyRewrapsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<ListCustomerKeyRewrapsRequest>,
-  output: __S(931, __c29, 3) as any as S.Schema<ListCustomerKeyRewrapsResponse>,
+  input: __S(1056, __c33, 0) as any as S.Schema<ListCustomerKeyRewrapsRequest>,
+  output: __S(1059, __c33, 3) as any as S.Schema<ListCustomerKeyRewrapsResponse>,
   errors: [],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7365,8 +7470,8 @@ export const listEnvironments: API.OperationMethod<
   ListEnvironmentsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<ListEnvironmentsRequest>,
-  output: __S(4065, __c127, 1) as any as S.Schema<SandboxEnvironmentListResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<ListEnvironmentsRequest>,
+  output: __S(4321, __c135, 1) as any as S.Schema<SandboxEnvironmentListResponse>,
   errors: [AmbiguousOrg],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7383,8 +7488,8 @@ export const listFileChanges: API.OperationMethod<
   ListFileChangesError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<ListFileChangesRequest>,
-  output: __S(997, __c31, 5) as any as S.Schema<ListFileChangesResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<ListFileChangesRequest>,
+  output: __S(1125, __c35, 5) as any as S.Schema<ListFileChangesResponse>,
   errors: [BadRequest],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7401,8 +7506,8 @@ export const listFiles: API.OperationMethod<
   ListFilesError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<ListFilesRequest>,
-  output: __S(1027, __c32, 3) as any as S.Schema<ListFilesResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<ListFilesRequest>,
+  output: __S(1155, __c36, 3) as any as S.Schema<ListFilesResponse>,
   errors: [BadRequest, FileNotFound, SandboxNotRunning],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7419,8 +7524,8 @@ export const listHostedPorts: API.OperationMethod<
   ListHostedPortsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<ListHostedPortsRequest>,
-  output: __S(1059, __c33, 3) as any as S.Schema<ListHostedPortsResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<ListHostedPortsRequest>,
+  output: __S(1187, __c37, 3) as any as S.Schema<ListHostedPortsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7437,8 +7542,8 @@ export const listOrganizations: API.OperationMethod<
   ListOrganizationsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<ListOrganizationsRequest>,
-  output: __S(1091, __c34, 3) as any as S.Schema<ListOrganizationsResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<ListOrganizationsRequest>,
+  output: __S(1219, __c38, 3) as any as S.Schema<ListOrganizationsResponse>,
   errors: [],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7457,8 +7562,8 @@ export const listRepos: API.PaginatedOperationMethod<
   RepositoryInstallation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1120, __c35, 0) as any as S.Schema<ListReposRequest>,
-    output: __S(1125, __c35, 5) as any as S.Schema<ListReposResponse>,
+    input: __S(1248, __c39, 0) as any as S.Schema<ListReposRequest>,
+    output: __S(1253, __c39, 5) as any as S.Schema<ListReposResponse>,
     errors: [Conflict],
     serviceErrors: BoatServiceErrors,
     protocol: BoatProtocol,
@@ -7485,8 +7590,8 @@ export const listSandboxConversations: API.OperationMethod<
   ListSandboxConversationsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<ListSandboxConversationsRequest>,
-  output: __S(1187, __c37, 3) as any as S.Schema<ListSandboxConversationsResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<ListSandboxConversationsRequest>,
+  output: __S(1315, __c41, 3) as any as S.Schema<ListSandboxConversationsResponse>,
   errors: [NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7505,8 +7610,8 @@ export const listSandboxes: API.PaginatedOperationMethod<
   Sandbox
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1216, __c38, 0) as any as S.Schema<ListSandboxesRequest>,
-    output: __S(1219, __c38, 3) as any as S.Schema<ListSandboxesResponse>,
+    input: __S(1344, __c42, 0) as any as S.Schema<ListSandboxesRequest>,
+    output: __S(1347, __c42, 3) as any as S.Schema<ListSandboxesResponse>,
     errors: [AmbiguousOrg],
     serviceErrors: BoatServiceErrors,
     protocol: BoatProtocol,
@@ -7535,8 +7640,8 @@ export const listSandboxEvents: API.PaginatedOperationMethod<
   SandboxEvent
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1248, __c39, 0) as any as S.Schema<ListSandboxEventsRequest>,
-    output: __S(1250, __c39, 2) as any as S.Schema<ListSandboxEventsResponse>,
+    input: __S(1376, __c43, 0) as any as S.Schema<ListSandboxEventsRequest>,
+    output: __S(1378, __c43, 2) as any as S.Schema<ListSandboxEventsResponse>,
     errors: [NotFound],
     serviceErrors: BoatServiceErrors,
     protocol: BoatProtocol,
@@ -7563,8 +7668,8 @@ export const listSandboxProcesses: API.OperationMethod<
   ListSandboxProcessesError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<ListSandboxProcessesRequest>,
-  output: __S(1283, __c40, 3) as any as S.Schema<ListSandboxProcessesResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<ListSandboxProcessesRequest>,
+  output: __S(1411, __c44, 3) as any as S.Schema<ListSandboxProcessesResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7583,8 +7688,8 @@ export const listSandboxSnapshots: API.PaginatedOperationMethod<
   SnapshotSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1312, __c41, 0) as any as S.Schema<ListSandboxSnapshotsRequest>,
-    output: __S(1345, __c42, 1) as any as S.Schema<ListSandboxSnapshotsResponse>,
+    input: __S(1440, __c45, 0) as any as S.Schema<ListSandboxSnapshotsRequest>,
+    output: __S(1473, __c46, 1) as any as S.Schema<ListSandboxSnapshotsResponse>,
     errors: [BadRequest, NotFound],
     serviceErrors: BoatServiceErrors,
     protocol: BoatProtocol,
@@ -7611,8 +7716,8 @@ export const listSavedSnapshots: API.OperationMethod<
   ListSavedSnapshotsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<ListSavedSnapshotsRequest>,
-  output: __S(1379, __c43, 3) as any as S.Schema<ListSavedSnapshotsResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<ListSavedSnapshotsRequest>,
+  output: __S(1507, __c47, 3) as any as S.Schema<ListSavedSnapshotsResponse>,
   errors: [BadRequest],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7631,8 +7736,8 @@ export const listSnapshots: API.PaginatedOperationMethod<
   SnapshotSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1408, __c44, 0) as any as S.Schema<ListSnapshotsRequest>,
-    output: __S(1345, __c42, 1) as any as S.Schema<ListSnapshotsResponse>,
+    input: __S(1536, __c48, 0) as any as S.Schema<ListSnapshotsRequest>,
+    output: __S(1473, __c46, 1) as any as S.Schema<ListSnapshotsResponse>,
     errors: [BadRequest],
     serviceErrors: BoatServiceErrors,
     protocol: BoatProtocol,
@@ -7659,8 +7764,8 @@ export const listSnapshotShares: API.OperationMethod<
   ListSnapshotSharesError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<ListSnapshotSharesRequest>,
-  output: __S(1442, __c45, 2) as any as S.Schema<ListSnapshotSharesResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<ListSnapshotSharesRequest>,
+  output: __S(1570, __c49, 2) as any as S.Schema<ListSnapshotSharesResponse>,
   errors: [NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7677,8 +7782,8 @@ export const listWebhooks: API.OperationMethod<
   ListWebhooksError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<ListWebhooksRequest>,
-  output: __S(1474, __c46, 2) as any as S.Schema<ListWebhooksResponse>,
+  input: __S(1600, __c50, 0) as any as S.Schema<ListWebhooksRequest>,
+  output: __S(1602, __c50, 2) as any as S.Schema<ListWebhooksResponse>,
   errors: [],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7695,8 +7800,8 @@ export const metrics: API.OperationMethod<
   MetricsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<MetricsRequest>,
-  output: __S(1509, __c47, 5) as any as S.Schema<MetricsResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<MetricsRequest>,
+  output: __S(1637, __c51, 5) as any as S.Schema<MetricsResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7713,8 +7818,8 @@ export const moveFile: API.OperationMethod<
   MoveFileError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<MoveFileRequest>,
-  output: __S(1537, __c48, 1) as any as S.Schema<MoveFileResponse>,
+  input: __S(1664, __c52, 0) as any as S.Schema<MoveFileRequest>,
+  output: __S(1665, __c52, 1) as any as S.Schema<MoveFileResponse>,
   errors: [BadRequest, FileNotFound, SandboxNotRunning],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7731,8 +7836,8 @@ export const openTerminal: API.OperationMethod<
   OpenTerminalError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<OpenTerminalRequest>,
-  output: __S(1569, __c49, 1) as any as S.Schema<OpenTerminalResponse>,
+  input: __S(1696, __c53, 0) as any as S.Schema<OpenTerminalRequest>,
+  output: __S(1697, __c53, 1) as any as S.Schema<OpenTerminalResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7754,8 +7859,8 @@ export const promptSandbox: API.OperationMethod<
   PromptSandboxError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<PromptSandboxRequest>,
-  output: __S(1601, __c50, 1) as any as S.Schema<PromptSandboxResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<PromptSandboxRequest>,
+  output: __S(1729, __c54, 1) as any as S.Schema<PromptSandboxResponse>,
   errors: [BadRequest, NotFound, Conflict, FastModeNotSupported],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7772,8 +7877,8 @@ export const readFileBase: API.OperationMethod<
   ReadFileBaseError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<ReadFileBaseRequest>,
-  output: __S(1664, __c52, 0) as any as S.Schema<ReadFileBaseResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<ReadFileBaseRequest>,
+  output: __S(1792, __c56, 0) as any as S.Schema<ReadFileBaseResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7790,8 +7895,8 @@ export const readSandboxFile: API.OperationMethod<
   ReadSandboxFileError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<ReadSandboxFileRequest>,
-  output: __S(1664, __c52, 0) as any as S.Schema<ReadSandboxFileResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<ReadSandboxFileRequest>,
+  output: __S(1792, __c56, 0) as any as S.Schema<ReadSandboxFileResponse>,
   errors: [BadRequest, FileNotFound, SandboxNotRunning],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7816,8 +7921,8 @@ export const recoverSandbox: API.OperationMethod<
   RecoverSandboxError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<RecoverSandboxRequest>,
-  output: __S(1729, __c54, 1) as any as S.Schema<RecoverSandboxResponse>,
+  input: __S(1856, __c58, 0) as any as S.Schema<RecoverSandboxRequest>,
+  output: __S(1857, __c58, 1) as any as S.Schema<RecoverSandboxResponse>,
   errors: [
     NotFound,
     Conflict,
@@ -7842,8 +7947,8 @@ export const replaceInFiles: API.OperationMethod<
   ReplaceInFilesError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<ReplaceInFilesRequest>,
-  output: __S(1763, __c55, 3) as any as S.Schema<ReplaceInFilesResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<ReplaceInFilesRequest>,
+  output: __S(1891, __c59, 3) as any as S.Schema<ReplaceInFilesResponse>,
   errors: [BadRequest, FileNotFound, SandboxNotRunning],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7860,8 +7965,8 @@ export const repoBranches: API.OperationMethod<
   RepoBranchesError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<RepoBranchesRequest>,
-  output: __S(1795, __c56, 3) as any as S.Schema<RepoBranchesResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<RepoBranchesRequest>,
+  output: __S(1923, __c60, 3) as any as S.Schema<RepoBranchesResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7887,8 +7992,8 @@ export const resumeSandbox: API.OperationMethod<
   ResumeSandboxError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<ResumeSandboxRequest>,
-  output: __S(5952, __c186, 0) as any as S.Schema<ResumeSandboxResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<ResumeSandboxRequest>,
+  output: __S(6208, __c194, 0) as any as S.Schema<ResumeSandboxResponse>,
   errors: [
     Forbidden,
     NotFound,
@@ -7914,8 +8019,8 @@ export const revokeApiKey: API.OperationMethod<
   RevokeApiKeyError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<RevokeApiKeyRequest>,
-  output: __S(1857, __c58, 1) as any as S.Schema<RevokeApiKeyResponse>,
+  input: __S(1984, __c62, 0) as any as S.Schema<RevokeApiKeyRequest>,
+  output: __S(1985, __c62, 1) as any as S.Schema<RevokeApiKeyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7932,8 +8037,8 @@ export const revokeSnapshotShare: API.OperationMethod<
   RevokeSnapshotShareError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<RevokeSnapshotShareRequest>,
-  output: __S(1889, __c59, 1) as any as S.Schema<RevokeSnapshotShareResponse>,
+  input: __S(2016, __c63, 0) as any as S.Schema<RevokeSnapshotShareRequest>,
+  output: __S(2017, __c63, 1) as any as S.Schema<RevokeSnapshotShareResponse>,
   errors: [NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7950,8 +8055,8 @@ export const rotateApiKey: API.OperationMethod<
   RotateApiKeyError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<RotateApiKeyRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<RotateApiKeyResponse>,
+  input: __S(2048, __c64, 0) as any as S.Schema<RotateApiKeyRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<RotateApiKeyResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7968,8 +8073,8 @@ export const rotateWebhookSigningSecret: API.OperationMethod<
   RotateWebhookSigningSecretError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<RotateWebhookSigningSecretRequest>,
-  output: __S(4800, __c150, 0) as any as S.Schema<RotateWebhookSigningSecretResponse>,
+  input: __S(2080, __c65, 0) as any as S.Schema<RotateWebhookSigningSecretRequest>,
+  output: __S(5056, __c158, 0) as any as S.Schema<RotateWebhookSigningSecretResponse>,
   errors: [NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -7986,8 +8091,8 @@ export const sandboxActivity: API.OperationMethod<
   SandboxActivityError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<SandboxActivityRequest>,
-  output: __S(1990, __c62, 6) as any as S.Schema<SandboxActivityResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<SandboxActivityRequest>,
+  output: __S(2118, __c66, 6) as any as S.Schema<SandboxActivityResponse>,
   errors: [BadRequest],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8004,8 +8109,8 @@ export const sandboxCosts: API.OperationMethod<
   SandboxCostsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<SandboxCostsRequest>,
-  output: __S(2018, __c63, 2) as any as S.Schema<SandboxCostsResponse>,
+  input: __S(2144, __c67, 0) as any as S.Schema<SandboxCostsRequest>,
+  output: __S(2146, __c67, 2) as any as S.Schema<SandboxCostsResponse>,
   errors: [BadRequest],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8022,8 +8127,8 @@ export const sandboxPeriods: API.OperationMethod<
   SandboxPeriodsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<SandboxPeriodsRequest>,
-  output: __S(2052, __c64, 4) as any as S.Schema<SandboxPeriodsResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<SandboxPeriodsRequest>,
+  output: __S(2180, __c68, 4) as any as S.Schema<SandboxPeriodsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8045,8 +8150,8 @@ export const saveSavedSnapshot: API.OperationMethod<
   SaveSavedSnapshotError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<SaveSavedSnapshotRequest>,
-  output: __S(2081, __c65, 1) as any as S.Schema<SaveSavedSnapshotResponse>,
+  input: __S(2208, __c69, 0) as any as S.Schema<SaveSavedSnapshotRequest>,
+  output: __S(2209, __c69, 1) as any as S.Schema<SaveSavedSnapshotResponse>,
   errors: [BadRequest, NotFound, Conflict, SaveInProgress],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8063,8 +8168,8 @@ export const searchFiles: API.OperationMethod<
   SearchFilesError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<SearchFilesRequest>,
-  output: __S(2113, __c66, 1) as any as S.Schema<SearchFilesResponse>,
+  input: __S(2240, __c70, 0) as any as S.Schema<SearchFilesRequest>,
+  output: __S(2241, __c70, 1) as any as S.Schema<SearchFilesResponse>,
   errors: [BadRequest, FileNotFound, SandboxNotRunning],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8081,8 +8186,8 @@ export const selectRepo: API.OperationMethod<
   SelectRepoError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<SelectRepoRequest>,
-  output: __S(2145, __c67, 1) as any as S.Schema<SelectRepoResponse>,
+  input: __S(2272, __c71, 0) as any as S.Schema<SelectRepoRequest>,
+  output: __S(2273, __c71, 1) as any as S.Schema<SelectRepoResponse>,
   errors: [BadRequest, Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8104,8 +8209,8 @@ export const setActiveOrganization: API.OperationMethod<
   SetActiveOrganizationError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<SetActiveOrganizationRequest>,
-  output: __S(2178, __c68, 2) as any as S.Schema<SetActiveOrganizationResponse>,
+  input: __S(2304, __c72, 0) as any as S.Schema<SetActiveOrganizationRequest>,
+  output: __S(2306, __c72, 2) as any as S.Schema<SetActiveOrganizationResponse>,
   errors: [BadRequest, Forbidden, Conflict, AmbiguousOrg],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8122,8 +8227,8 @@ export const setCiPublicRepos: API.OperationMethod<
   SetCiPublicReposError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<SetCiPublicReposRequest>,
-  output: __S(2211, __c69, 3) as any as S.Schema<SetCiPublicReposResponse>,
+  input: __S(2336, __c73, 0) as any as S.Schema<SetCiPublicReposRequest>,
+  output: __S(2339, __c73, 3) as any as S.Schema<SetCiPublicReposResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8140,8 +8245,8 @@ export const setCredentialProfileCustomApi: API.OperationMethod<
   SetCredentialProfileCustomApiError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<SetCredentialProfileCustomApiRequest>,
-  output: __S(3936, __c123, 0) as any as S.Schema<SetCredentialProfileCustomApiResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<SetCredentialProfileCustomApiRequest>,
+  output: __S(4192, __c131, 0) as any as S.Schema<SetCredentialProfileCustomApiResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8158,8 +8263,8 @@ export const setCredentialProfileKey: API.OperationMethod<
   SetCredentialProfileKeyError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<SetCredentialProfileKeyRequest>,
-  output: __S(3936, __c123, 0) as any as S.Schema<SetCredentialProfileKeyResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<SetCredentialProfileKeyRequest>,
+  output: __S(4192, __c131, 0) as any as S.Schema<SetCredentialProfileKeyResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8176,8 +8281,8 @@ export const setEnvironmentSecretFile: API.OperationMethod<
   SetEnvironmentSecretFileError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<SetEnvironmentSecretFileRequest>,
-  output: __S(3360, __c105, 0) as any as S.Schema<EnvironmentItemChangeResponse>,
+  input: __S(2432, __c76, 0) as any as S.Schema<SetEnvironmentSecretFileRequest>,
+  output: __S(3488, __c109, 0) as any as S.Schema<EnvironmentItemChangeResponse>,
   errors: [BadRequest, NotFound, AmbiguousOrg],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8194,8 +8299,8 @@ export const setEnvironmentVar: API.OperationMethod<
   SetEnvironmentVarError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<SetEnvironmentVarRequest>,
-  output: __S(3360, __c105, 0) as any as S.Schema<EnvironmentItemChangeResponse>,
+  input: __S(2464, __c77, 0) as any as S.Schema<SetEnvironmentVarRequest>,
+  output: __S(3488, __c109, 0) as any as S.Schema<EnvironmentItemChangeResponse>,
   errors: [BadRequest, NotFound, AmbiguousOrg],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8212,8 +8317,8 @@ export const setFilePermissions: API.OperationMethod<
   SetFilePermissionsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<SetFilePermissionsRequest>,
-  output: __S(4192, __c131, 0) as any as S.Schema<SetFilePermissionsResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<SetFilePermissionsRequest>,
+  output: __S(4448, __c139, 0) as any as S.Schema<SetFilePermissionsResponse>,
   errors: [BadRequest, FileNotFound, SandboxNotRunning],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8230,8 +8335,8 @@ export const setNetworkPolicy: API.OperationMethod<
   SetNetworkPolicyError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<SetNetworkPolicyRequest>,
-  output: __S(226, __c7, 2) as any as S.Schema<SetNetworkPolicyResponse>,
+  input: __S(2528, __c79, 0) as any as S.Schema<SetNetworkPolicyRequest>,
+  output: __S(354, __c11, 2) as any as S.Schema<SetNetworkPolicyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8248,8 +8353,8 @@ export const setSandboxAiAccess: API.OperationMethod<
   SetSandboxAiAccessError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<SetSandboxAiAccessRequest>,
-  output: __S(2433, __c76, 1) as any as S.Schema<SetSandboxAiAccessResponse>,
+  input: __S(2560, __c80, 0) as any as S.Schema<SetSandboxAiAccessRequest>,
+  output: __S(2561, __c80, 1) as any as S.Schema<SetSandboxAiAccessResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8266,8 +8371,8 @@ export const setTelemetry: API.OperationMethod<
   SetTelemetryError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<SetTelemetryRequest>,
-  output: __S(2466, __c77, 2) as any as S.Schema<SetTelemetryResponse>,
+  input: __S(2592, __c81, 0) as any as S.Schema<SetTelemetryRequest>,
+  output: __S(2594, __c81, 2) as any as S.Schema<SetTelemetryResponse>,
   errors: [BadRequest],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8284,8 +8389,8 @@ export const shareSandbox: API.OperationMethod<
   ShareSandboxError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<ShareSandboxRequest>,
-  output: __S(2497, __c78, 1) as any as S.Schema<ShareSandboxResponse>,
+  input: __S(2624, __c82, 0) as any as S.Schema<ShareSandboxRequest>,
+  output: __S(2625, __c82, 1) as any as S.Schema<ShareSandboxResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8298,8 +8403,8 @@ export type SpendError = BadRequest | Forbidden | BoatOpError;
 /** Get spend by creator The machine time the wallet in scope paid for in its current billing period, at list price, by who started each sandbox: a member, an API key, or CI. Same meter as the balance. Snapshot, AI proxy and start charges are not in it. For an organization, only its owners and admins can read it (`403 owner_only`). Needs an API key with `account.read`. */
 export const spend: API.OperationMethod<SpendRequest, SpendResponse, SpendError, BoatOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(2528, __c79, 0) as any as S.Schema<SpendRequest>,
-    output: __S(2531, __c79, 3) as any as S.Schema<SpendResponse>,
+    input: __S(2656, __c83, 0) as any as S.Schema<SpendRequest>,
+    output: __S(2659, __c83, 3) as any as S.Schema<SpendResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BoatServiceErrors,
     protocol: BoatProtocol,
@@ -8316,8 +8421,8 @@ export const startCustomerKeyRotation: API.OperationMethod<
   StartCustomerKeyRotationError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<StartCustomerKeyRotationRequest>,
-  output: __S(5568, __c174, 0) as any as S.Schema<CustomerKeyStatus>,
+  input: __S(2688, __c84, 0) as any as S.Schema<StartCustomerKeyRotationRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<CustomerKeyStatus>,
   errors: [BadRequest, Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8334,8 +8439,8 @@ export const steerSandbox: API.OperationMethod<
   SteerSandboxError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<SteerSandboxRequest>,
-  output: __S(2593, __c81, 1) as any as S.Schema<SteerSandboxResponse>,
+  input: __S(2720, __c85, 0) as any as S.Schema<SteerSandboxRequest>,
+  output: __S(2721, __c85, 1) as any as S.Schema<SteerSandboxResponse>,
   errors: [BadRequest, NotFound, Conflict, NoRunningTurn],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8352,8 +8457,8 @@ export const stopCommand: API.OperationMethod<
   StopCommandError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<StopCommandRequest>,
-  output: __S(2625, __c82, 1) as any as S.Schema<StopCommandResponse>,
+  input: __S(2752, __c86, 0) as any as S.Schema<StopCommandRequest>,
+  output: __S(2753, __c86, 1) as any as S.Schema<StopCommandResponse>,
   errors: [BadRequest, NotFound, Conflict, SandboxNotRunning],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8370,8 +8475,8 @@ export const stopSandbox: API.OperationMethod<
   StopSandboxError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<StopSandboxRequest>,
-  output: __S(5952, __c186, 0) as any as S.Schema<StopSandboxResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<StopSandboxRequest>,
+  output: __S(6208, __c194, 0) as any as S.Schema<StopSandboxResponse>,
   errors: [BadRequest, NotFound, SandboxAlreadyStopped],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8388,8 +8493,8 @@ export const storeCustomerKeyRewraps: API.OperationMethod<
   StoreCustomerKeyRewrapsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2690, __c84, 2) as any as S.Schema<StoreCustomerKeyRewrapsRequest>,
-  output: __S(2691, __c84, 3) as any as S.Schema<StoreCustomerKeyRewrapsResponse>,
+  input: __S(2818, __c88, 2) as any as S.Schema<StoreCustomerKeyRewrapsRequest>,
+  output: __S(2819, __c88, 3) as any as S.Schema<StoreCustomerKeyRewrapsResponse>,
   errors: [BadRequest],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8406,8 +8511,8 @@ export const switchCredentialAccount: API.OperationMethod<
   SwitchCredentialAccountError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<SwitchCredentialAccountRequest>,
-  output: __S(3264, __c102, 0) as any as S.Schema<SwitchCredentialAccountResponse>,
+  input: __S(2848, __c89, 0) as any as S.Schema<SwitchCredentialAccountRequest>,
+  output: __S(3392, __c106, 0) as any as S.Schema<SwitchCredentialAccountResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8424,8 +8529,8 @@ export const unhostPort: API.OperationMethod<
   UnhostPortError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<UnhostPortRequest>,
-  output: __S(2753, __c86, 1) as any as S.Schema<UnhostPortResponse>,
+  input: __S(2880, __c90, 0) as any as S.Schema<UnhostPortRequest>,
+  output: __S(2881, __c90, 1) as any as S.Schema<UnhostPortResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8442,8 +8547,8 @@ export const unshareSandbox: API.OperationMethod<
   UnshareSandboxError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<UnshareSandboxRequest>,
-  output: __S(2785, __c87, 1) as any as S.Schema<UnshareSandboxResponse>,
+  input: __S(2912, __c91, 0) as any as S.Schema<UnshareSandboxRequest>,
+  output: __S(2913, __c91, 1) as any as S.Schema<UnshareSandboxResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8460,8 +8565,8 @@ export const updateAiProxy: API.OperationMethod<
   UpdateAiProxyError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<UpdateAiProxyRequest>,
-  output: __S(6017, __c188, 1) as any as S.Schema<UpdateAiProxyResponse>,
+  input: __S(2944, __c92, 0) as any as S.Schema<UpdateAiProxyRequest>,
+  output: __S(6273, __c196, 1) as any as S.Schema<UpdateAiProxyResponse>,
   errors: [BadRequest, Forbidden, AmbiguousOrg],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8483,8 +8588,8 @@ export const updateCredentialProfile: API.OperationMethod<
   UpdateCredentialProfileError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<UpdateCredentialProfileRequest>,
-  output: __S(3936, __c123, 0) as any as S.Schema<UpdateCredentialProfileResponse>,
+  input: __S(2976, __c93, 0) as any as S.Schema<UpdateCredentialProfileRequest>,
+  output: __S(4192, __c131, 0) as any as S.Schema<UpdateCredentialProfileResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8501,8 +8606,8 @@ export const updateDataRetention: API.OperationMethod<
   UpdateDataRetentionError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<UpdateDataRetentionRequest>,
-  output: __S(6464, __c202, 0) as any as S.Schema<UpdateDataRetentionResponse>,
+  input: __S(3040, __c95, 0) as any as S.Schema<UpdateDataRetentionRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<UpdateDataRetentionResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8519,8 +8624,8 @@ export const updateEnvironment: API.OperationMethod<
   UpdateEnvironmentError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2946, __c92, 2) as any as S.Schema<UpdateEnvironmentRequest>,
-  output: __S(5024, __c157, 0) as any as S.Schema<SandboxEnvironmentResponse>,
+  input: __S(3074, __c96, 2) as any as S.Schema<UpdateEnvironmentRequest>,
+  output: __S(5280, __c165, 0) as any as S.Schema<SandboxEnvironmentResponse>,
   errors: [BadRequest, NotFound, Conflict, AmbiguousOrg],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8537,8 +8642,8 @@ export const updateOrganization: API.OperationMethod<
   UpdateOrganizationError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<UpdateOrganizationRequest>,
-  output: __S(2977, __c93, 1) as any as S.Schema<UpdateOrganizationResponse>,
+  input: __S(3104, __c97, 0) as any as S.Schema<UpdateOrganizationRequest>,
+  output: __S(3105, __c97, 1) as any as S.Schema<UpdateOrganizationResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8555,8 +8660,8 @@ export const updateSandbox: API.OperationMethod<
   UpdateSandboxError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<UpdateSandboxRequest>,
-  output: __S(320, __c10, 0) as any as S.Schema<UpdateSandboxResponse>,
+  input: __S(3136, __c98, 0) as any as S.Schema<UpdateSandboxRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<UpdateSandboxResponse>,
   errors: [BadRequest, NotFound, GatewayError],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8573,8 +8678,8 @@ export const updateSecrets: API.OperationMethod<
   UpdateSecretsError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<UpdateSecretsRequest>,
-  output: __S(514, __c16, 2) as any as S.Schema<UpdateSecretsResponse>,
+  input: __S(3168, __c99, 0) as any as S.Schema<UpdateSecretsRequest>,
+  output: __S(642, __c20, 2) as any as S.Schema<UpdateSecretsResponse>,
   errors: [],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8591,8 +8696,8 @@ export const updateWebhook: API.OperationMethod<
   UpdateWebhookError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<UpdateWebhookRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<UpdateWebhookResponse>,
+  input: __S(3200, __c100, 0) as any as S.Schema<UpdateWebhookRequest>,
+  output: __S(864, __c27, 0) as any as S.Schema<UpdateWebhookResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8609,8 +8714,8 @@ export const upgradeEnvironment: API.OperationMethod<
   UpgradeEnvironmentError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<UpgradeEnvironmentRequest>,
-  output: __S(3107, __c97, 3) as any as S.Schema<UpgradeSandboxEnvironmentResponse>,
+  input: __S(3232, __c101, 0) as any as S.Schema<UpgradeEnvironmentRequest>,
+  output: __S(3235, __c101, 3) as any as S.Schema<UpgradeSandboxEnvironmentResponse>,
   errors: [NotFound, AmbiguousOrg],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8627,8 +8732,8 @@ export const usageByLabel: API.OperationMethod<
   UsageByLabelError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<UsageByLabelRequest>,
-  output: __S(3140, __c98, 4) as any as S.Schema<UsageByLabelResponse>,
+  input: __S(3264, __c102, 0) as any as S.Schema<UsageByLabelRequest>,
+  output: __S(3268, __c102, 4) as any as S.Schema<UsageByLabelResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8645,8 +8750,8 @@ export const writeSandboxFile: API.OperationMethod<
   WriteSandboxFileError,
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<WriteSandboxFileRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<WriteSandboxFileResponse>,
+  input: __S(3296, __c103, 0) as any as S.Schema<WriteSandboxFileRequest>,
+  output: __S(3297, __c103, 1) as any as S.Schema<WriteSandboxFileResponse>,
   errors: [BadRequest, FileNotFound, SandboxNotRunning],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -8691,6 +8796,69 @@ function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/account/data-retention", code: 200 })),
+      ).annotate({ identifier: "GetDataRetentionRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          type: S.String,
+          enabled: S.Boolean,
+          enabledAt: S.NullOr(S.String),
+          queuedSandboxes: S.optional(S.Number),
+          acceptedDeletionOperationsIrreversible: S.optional(S.Boolean),
+          snapshotsOff: S.optional(S.Boolean),
+          snapshotsOffAt: S.optional(S.NullOr(S.String)),
+          monitoringOff: S.optional(S.Boolean),
+          monitoringOffAt: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetDataRetentionResponse" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          operationId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/deletion-operations/{operationId}", code: 200 })),
+      ).annotate({ identifier: "GetDeletionOperationRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandboxId: S.String.pipe(T.Label()),
+          vnc: S.optional(S.Number.pipe(T.Query())),
+          theme: S.optional(S.String.pipe(T.Query())),
+          publicAccess: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandboxId}/desktop", code: 200 })),
+      ).annotate({ identifier: "GetDesktopStreamingUrlRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          type: S.String,
+          success: S.optional(S.Boolean),
+          desktopUrl: S.optional(S.NullOr(S.String)),
+          ip: S.optional(S.NullOr(S.String)),
+          mode: S.optional(S.String),
+          provisioning: S.optional(S.Boolean),
+          message: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetDesktopStreamingUrlResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({
           sandboxId: S.String.pipe(T.Label()),
           path: S.String.pipe(T.Query()),
@@ -8698,7 +8866,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "GetFileInfoRequest" });
   }
 }
-function __c3(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8713,12 +8881,12 @@ function __c3(j: number): any {
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          snapshot: S.NullOr(__S(128, __c4, 0)),
+          snapshot: S.NullOr(__S(256, __c8, 0)),
         }),
       ).annotate({ identifier: "GetLatestSandboxSnapshotResponse" });
   }
 }
-function __c4(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8740,13 +8908,13 @@ function __c4(j: number): any {
       ).annotate({ identifier: "SnapshotSummary" });
   }
 }
-function __c5(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           org: S.optional(S.String.pipe(T.Query())),
-          include: S.optional(__S(3744, __c117, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(3872, __c121, 0).pipe(T.Query(), T.CommaDelimited())),
           teamId: S.optional(S.String.pipe(T.Query())),
           xBoatOrg: S.optional(S.String.pipe(T.Header("X-Boat-Org"))),
         }).pipe(T.Http({ method: "GET", uri: "/limits", code: 200 })),
@@ -8794,13 +8962,13 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "GetLimitsResponseOveragePricesStartBracketsItem" });
     case 6:
-      return S.Array(__S(165, __c5, 5));
+      return S.Array(__S(293, __c9, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           vmHourDollars: S.optional(S.Number),
           savedSnapshotDayDollars: S.optional(S.Number),
-          startBrackets: S.optional(__S(166, __c5, 6)),
+          startBrackets: S.optional(__S(294, __c9, 6)),
           startLimitMultiplier: S.optional(S.Number),
           startMinuteLimitMultiplier: S.optional(S.Number),
         }),
@@ -8817,9 +8985,9 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           unlimited: S.optional(S.Boolean),
-          minute: S.optional(S.NullOr(__S(168, __c5, 8))),
-          hour: S.optional(S.NullOr(__S(168, __c5, 8))),
-          day: S.optional(S.NullOr(__S(168, __c5, 8))),
+          minute: S.optional(S.NullOr(__S(296, __c9, 8))),
+          hour: S.optional(S.NullOr(__S(296, __c9, 8))),
+          day: S.optional(S.NullOr(__S(296, __c9, 8))),
         }),
       ).annotate({ identifier: "GetLimitsResponseStarts" });
     case 10:
@@ -8837,7 +9005,7 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "GetLimitsResponseSandboxPlanTiersItem" });
     case 11:
-      return S.Array(__S(170, __c5, 10));
+      return S.Array(__S(298, __c9, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -8847,7 +9015,7 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "GetLimitsResponseMachineTypesItem" });
     case 13:
-      return S.Array(__S(172, __c5, 12));
+      return S.Array(__S(300, __c9, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
@@ -8860,7 +9028,7 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "GetLimitsResponseFeaturesItem" });
     case 15:
-      return S.Array(__S(174, __c5, 14));
+      return S.Array(__S(302, __c9, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
@@ -8878,7 +9046,7 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "GetLimitsResponseStartsByHourItem" });
     case 18:
-      return S.Array(__S(177, __c5, 17));
+      return S.Array(__S(305, __c9, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
@@ -8895,26 +9063,26 @@ function __c5(j: number): any {
           type: S.String,
           accessTier: S.optional(S.String),
           blockedReason: S.optional(S.NullOr(S.String)),
-          currentLimits: S.optional(__S(161, __c5, 1)),
-          standardLimits: S.optional(__S(161, __c5, 1)),
-          trialLimits: S.optional(__S(161, __c5, 1)),
+          currentLimits: S.optional(__S(289, __c9, 1)),
+          standardLimits: S.optional(__S(289, __c9, 1)),
+          trialLimits: S.optional(__S(289, __c9, 1)),
           upgradeEffects: S.optional(__S(0, __c0, 0)),
           canStart: S.Boolean,
           checkoutRequired: S.optional(S.Boolean),
           startBlockedReason: S.optional(S.NullOr(S.String)),
           contactMessage: S.optional(S.NullOr(S.String)),
           activeSandboxes: S.Number,
-          activeStates: S.optional(__S(3840, __c120, 0)),
+          activeStates: S.optional(__S(4096, __c128, 0)),
           maxActiveSandboxes: S.Number,
           maxCreationRequestsPerMinute: S.optional(S.Number),
           maxCreationRequestsPerDay: S.optional(S.NullOr(S.Number)),
-          startLimits: S.optional(S.NullOr(__S(162, __c5, 2))),
-          wallet: S.optional(S.NullOr(__S(163, __c5, 3))),
-          planIncluded: S.optional(S.NullOr(__S(164, __c5, 4))),
-          overagePrices: S.optional(__S(167, __c5, 7)),
+          startLimits: S.optional(S.NullOr(__S(290, __c9, 2))),
+          wallet: S.optional(S.NullOr(__S(291, __c9, 3))),
+          planIncluded: S.optional(S.NullOr(__S(292, __c9, 4))),
+          overagePrices: S.optional(__S(295, __c9, 7)),
           nextStartDollars: S.optional(S.NullOr(S.Number)),
-          startLimitsWithWallet: S.optional(S.NullOr(__S(162, __c5, 2))),
-          starts: S.optional(__S(169, __c5, 9)),
+          startLimitsWithWallet: S.optional(S.NullOr(__S(290, __c9, 2))),
+          starts: S.optional(__S(297, __c9, 9)),
           creditBalanceHours: S.optional(S.NullOr(S.Number)),
           packBalanceHours: S.optional(S.Number),
           packBalanceDollars: S.optional(S.Number),
@@ -8928,7 +9096,7 @@ function __c5(j: number): any {
           creditSecondsPerDollar: S.optional(S.Number),
           sandboxPlanKey: S.optional(S.String),
           sandboxPlanDollars: S.optional(S.Number),
-          sandboxPlanTiers: S.optional(__S(171, __c5, 11)),
+          sandboxPlanTiers: S.optional(__S(299, __c9, 11)),
           accountPlan: S.optional(S.String),
           plan: S.optional(S.NullOr(S.String)),
           planName: S.optional(S.NullOr(S.String)),
@@ -8939,9 +9107,9 @@ function __c5(j: number): any {
           trialComputeCapSeconds: S.optional(S.NullOr(S.Number)),
           trialComputeUsedSeconds: S.optional(S.NullOr(S.Number)),
           trialLine: S.optional(S.NullOr(S.String)),
-          machineTypes: S.optional(__S(173, __c5, 13)),
-          features: S.optional(__S(175, __c5, 15)),
-          giftLimit: S.optional(S.NullOr(__S(176, __c5, 16))),
+          machineTypes: S.optional(__S(301, __c9, 13)),
+          features: S.optional(__S(303, __c9, 15)),
+          giftLimit: S.optional(S.NullOr(__S(304, __c9, 16))),
           billingStatus: S.String,
           subscriptionStatus: S.optional(S.NullOr(S.String)),
           subscriptionCancelAtPeriodEnd: S.optional(S.Boolean),
@@ -8951,28 +9119,28 @@ function __c5(j: number): any {
           creditBalanceSeconds: S.optional(S.Number),
           teamId: S.optional(S.String),
           teamRole: S.optional(S.String),
-          startsByHour: S.optional(__S(178, __c5, 18)),
+          startsByHour: S.optional(__S(306, __c9, 18)),
           pastDue: S.optional(S.Boolean),
           trialBlocked: S.optional(S.Boolean),
-          nextSeat: S.optional(S.NullOr(__S(179, __c5, 19))),
+          nextSeat: S.optional(S.NullOr(__S(307, __c9, 19))),
           linearSeats: S.optional(S.Number),
           startRateMultiplier: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GetLimitsResponse" });
   }
 }
-function __c6(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           sandboxId: S.String.pipe(T.Label()),
-          include: S.optional(__S(3744, __c117, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(3872, __c121, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/sandboxes/{sandboxId}/network", code: 200 })),
       ).annotate({ identifier: "GetNetworkPolicyRequest" });
   }
 }
-function __c7(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8993,14 +9161,14 @@ function __c7(j: number): any {
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          network: __S(4384, __c137, 0),
-          sandbox: S.optional(__S(224, __c7, 0)),
-          access: S.optional(__S(225, __c7, 1)),
+          network: __S(4640, __c145, 0),
+          sandbox: S.optional(__S(352, __c11, 0)),
+          access: S.optional(__S(353, __c11, 1)),
         }),
       ).annotate({ identifier: "GetNetworkPolicyResponse" });
   }
 }
-function __c8(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9017,12 +9185,12 @@ function __c8(j: number): any {
           ok: S.Boolean,
           type: S.String,
           id: S.String,
-          promptRun: __S(5792, __c181, 0),
+          promptRun: __S(6048, __c189, 0),
         }),
       ).annotate({ identifier: "GetPromptRunStatusResponse" });
   }
 }
-function __c9(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9033,20 +9201,20 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetSandboxRequest" });
   }
 }
-function __c10(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          sandbox: __S(4452, __c139, 4),
+          sandbox: __S(4708, __c147, 4),
           giftLimitNotice: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetSandboxResponse" });
   }
 }
-function __c11(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9065,14 +9233,14 @@ function __c11(j: number): any {
           proxied: S.Boolean,
           credentialProfileId: S.NullOr(S.String),
           since: S.String,
-          usage: __S(6081, __c190, 1),
-          totals: __S(6082, __c190, 2),
+          usage: __S(6337, __c198, 1),
+          totals: __S(6338, __c198, 2),
           dollars: S.Number,
         }),
       ).annotate({ identifier: "GetSandboxAiUsageResponse" });
   }
 }
-function __c12(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9097,7 +9265,7 @@ function __c12(j: number): any {
           dollars: S.Number,
           secondsPerDollar: S.Number,
           running: S.Boolean,
-          labels: S.optional(__S(4320, __c135, 0)),
+          labels: S.optional(__S(4576, __c143, 0)),
           deletedAt: S.optional(S.NullOr(S.String)),
           peakMemoryBytes: S.optional(S.NullOr(S.Number)),
           peakCpu: S.optional(S.NullOr(S.Number)),
@@ -9106,7 +9274,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetSandboxUsageResponse" });
   }
 }
-function __c13(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9120,18 +9288,18 @@ function __c13(j: number): any {
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          snapshot: __S(449, __c14, 1),
+          snapshot: __S(577, __c18, 1),
         }),
       ).annotate({ identifier: "GetSavedSnapshotResponse" });
   }
 }
-function __c14(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
-          allow: __S(3840, __c120, 0),
+          allow: __S(4096, __c128, 0),
           inbound: S.String,
           inboundAllowCount: S.Number,
           fromEnvironment: S.Boolean,
@@ -9156,12 +9324,12 @@ function __c14(j: number): any {
           environmentId: S.optional(S.NullOr(S.String)),
           environmentVersion: S.optional(S.NullOr(S.Number)),
           noEnv: S.optional(S.Boolean),
-          network: S.optional(S.NullOr(__S(448, __c14, 0))),
+          network: S.optional(S.NullOr(__S(576, __c18, 0))),
         }),
       ).annotate({ identifier: "SavedSnapshot" });
   }
 }
-function __c15(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9169,7 +9337,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetSecretsRequest" });
   }
 }
-function __c16(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9179,7 +9347,7 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "SecretFile" });
     case 1:
-      return S.Array(__S(512, __c16, 0));
+      return S.Array(__S(640, __c20, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9189,13 +9357,13 @@ function __c16(j: number): any {
           environmentId: S.String,
           subenvironmentId: S.optional(S.String),
           envContents: S.String,
-          secretFiles: __S(513, __c16, 1),
+          secretFiles: __S(641, __c20, 1),
           pushed: S.optional(__S(0, __c0, 0)),
         }),
       ).annotate({ identifier: "GetSecretsResponse" });
   }
 }
-function __c17(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9223,7 +9391,7 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "SnapshotChunk" });
     case 3:
-      return S.Array(__S(546, __c17, 2));
+      return S.Array(__S(674, __c21, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -9235,13 +9403,13 @@ function __c17(j: number): any {
           generation: S.Number,
           expiresInSeconds: S.Number,
           reconstruct: S.String,
-          inventory: S.optional(S.NullOr(__S(545, __c17, 1))),
-          chunks: __S(547, __c17, 3),
+          inventory: S.optional(S.NullOr(__S(673, __c21, 1))),
+          chunks: __S(675, __c21, 3),
         }),
       ).annotate({ identifier: "GetSnapshotDownloadResponse" });
   }
 }
-function __c18(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9252,7 +9420,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetSnapshotFileRequest" });
   }
 }
-function __c19(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9269,7 +9437,7 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "SnapshotTreeEntry" });
     case 2:
-      return S.Array(__S(609, __c19, 1));
+      return S.Array(__S(737, __c23, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -9282,13 +9450,13 @@ function __c19(j: number): any {
           truncated: S.Boolean,
           fileCount: S.Number,
           totalSizeBytes: S.Number,
-          entries: __S(610, __c19, 2),
+          entries: __S(738, __c23, 2),
           reason: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetSnapshotTreeResponse" });
   }
 }
-function __c20(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9303,12 +9471,12 @@ function __c20(j: number): any {
           ok: S.Boolean,
           type: S.String,
           id: S.String,
-          stop: __S(4416, __c138, 0),
+          stop: __S(4672, __c146, 0),
         }),
       ).annotate({ identifier: "GetStopResponse" });
   }
 }
-function __c21(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9316,7 +9484,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetTelemetryRequest" });
   }
 }
-function __c22(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9326,19 +9494,19 @@ function __c22(j: number): any {
       ).annotate({ identifier: "GetWebhookRequest" });
   }
 }
-function __c23(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          webhook: __S(4768, __c149, 0),
+          webhook: __S(5024, __c157, 0),
         }),
       ).annotate({ identifier: "GetWebhookResponse" });
   }
 }
-function __c24(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9365,7 +9533,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "HostPortResponse" });
   }
 }
-function __c25(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9376,7 +9544,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "InterruptSandboxRequest" });
   }
 }
-function __c26(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9385,7 +9553,7 @@ function __c26(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api-keys", code: 200 })),
       ).annotate({ identifier: "ListApiKeysRequest" });
     case 1:
-      return S.Record(S.String, __S(3840, __c120, 0));
+      return S.Record(S.String, __S(4096, __c128, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9396,23 +9564,23 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "ApiKeyScopeResource" });
     case 3:
-      return S.Array(__S(834, __c26, 2));
+      return S.Array(__S(962, __c30, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          sandboxes: __S(835, __c26, 3),
-          environments: __S(835, __c26, 3),
+          sandboxes: __S(963, __c30, 3),
+          environments: __S(963, __c30, 3),
         }),
       ).annotate({ identifier: "ApiKeyCatalogScopeResources" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          actions: __S(3840, __c120, 0),
-          presets: __S(833, __c26, 1),
+          actions: __S(4096, __c128, 0),
+          presets: __S(961, __c30, 1),
           defaultTtl: S.String,
           maxTtl: S.String,
           scopedCreationEnabled: S.Boolean,
-          scopeResources: S.optional(__S(836, __c26, 4)),
+          scopeResources: S.optional(__S(964, __c30, 4)),
         }),
       ).annotate({ identifier: "ApiKeyCatalog" });
     case 6:
@@ -9420,13 +9588,13 @@ function __c26(j: number): any {
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          apiKeys: __S(4514, __c141, 2),
-          catalog: __S(837, __c26, 5),
+          apiKeys: __S(4770, __c149, 2),
+          catalog: __S(965, __c30, 5),
         }),
       ).annotate({ identifier: "ListApiKeysResponse" });
   }
 }
-function __c27(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9443,25 +9611,25 @@ function __c27(j: number): any {
       ).annotate({ identifier: "ListCredentialAccountsRequest" });
   }
 }
-function __c28(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/credential-profiles", code: 200 })),
       ).annotate({ identifier: "ListCredentialProfilesRequest" });
     case 1:
-      return S.Array(__S(3906, __c122, 2));
+      return S.Array(__S(4162, __c130, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          profiles: __S(897, __c28, 1),
+          profiles: __S(1025, __c32, 1),
         }),
       ).annotate({ identifier: "ListCredentialProfilesResponse" });
   }
 }
-function __c29(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9480,28 +9648,28 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "CustomerKeyWrap" });
     case 2:
-      return S.Array(__S(929, __c29, 1));
+      return S.Array(__S(1057, __c33, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          wraps: __S(930, __c29, 2),
+          wraps: __S(1058, __c33, 2),
           next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ListCustomerKeyRewrapsResponse" });
   }
 }
-function __c30(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           org: S.optional(S.String.pipe(T.Query())),
-          include: S.optional(__S(3744, __c117, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(3872, __c121, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/environments", code: 200 })),
       ).annotate({ identifier: "ListEnvironmentsRequest" });
   }
 }
-function __c31(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9518,30 +9686,30 @@ function __c31(j: number): any {
         }),
       ).annotate({ identifier: "ListFileChangesResponseCheckoutsItemChangesItem" });
     case 2:
-      return S.Array(__S(993, __c31, 1));
+      return S.Array(__S(1121, __c35, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           path: S.String,
           branch: S.NullOr(S.String),
-          changes: __S(994, __c31, 2),
+          changes: __S(1122, __c35, 2),
         }),
       ).annotate({ identifier: "ListFileChangesResponseCheckoutsItem" });
     case 4:
-      return S.Array(__S(995, __c31, 3));
+      return S.Array(__S(1123, __c35, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
           success: S.optional(S.Boolean),
-          checkouts: __S(996, __c31, 4),
+          checkouts: __S(1124, __c35, 4),
           truncated: S.Boolean,
         }),
       ).annotate({ identifier: "ListFileChangesResponse" });
   }
 }
-function __c32(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9563,7 +9731,7 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "FileEntry" });
     case 2:
-      return S.Array(__S(1025, __c32, 1));
+      return S.Array(__S(1153, __c36, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -9571,13 +9739,13 @@ function __c32(j: number): any {
           type: S.String,
           success: S.optional(S.Boolean),
           path: S.String,
-          files: __S(1026, __c32, 2),
+          files: __S(1154, __c36, 2),
           truncated: S.Boolean,
         }),
       ).annotate({ identifier: "ListFilesResponse" });
   }
 }
-function __c33(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9598,18 +9766,18 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "HostedPort" });
     case 2:
-      return S.Array(__S(1057, __c33, 1));
+      return S.Array(__S(1185, __c37, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          ports: __S(1058, __c33, 2),
+          ports: __S(1186, __c37, 2),
         }),
       ).annotate({ identifier: "ListHostedPortsResponse" });
   }
 }
-function __c34(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9628,19 +9796,19 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "Org" });
     case 2:
-      return S.Array(__S(1089, __c34, 1));
+      return S.Array(__S(1217, __c38, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
           activeWalletChosen: S.Boolean,
-          orgs: __S(1090, __c34, 2),
+          orgs: __S(1218, __c38, 2),
         }),
       ).annotate({ identifier: "ListOrganizationsResponse" });
   }
 }
-function __c35(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9672,33 +9840,33 @@ function __c35(j: number): any {
         ),
       ).annotate({ identifier: "Repository" });
     case 2:
-      return S.Array(__S(1121, __c35, 1));
+      return S.Array(__S(1249, __c39, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
           accountLogin: S.optional(S.String),
           accountAvatarUrl: S.optional(S.NullOr(S.String)),
-          repositories: S.optional(__S(1122, __c35, 2)),
+          repositories: S.optional(__S(1250, __c39, 2)),
         }),
       ).annotate({ identifier: "RepositoryInstallation" });
     case 4:
-      return S.Array(__S(1123, __c35, 3));
+      return S.Array(__S(1251, __c39, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          installations: __S(1124, __c35, 4),
+          installations: __S(1252, __c39, 4),
           environmentId: S.String,
           subenvironmentId: S.optional(S.NullOr(S.String)),
-          selectedRepositories: __S(4097, __c128, 1),
-          pageInfo: S.optional(__S(1152, __c36, 0)),
+          selectedRepositories: __S(4353, __c136, 1),
+          pageInfo: S.optional(__S(1280, __c40, 0)),
         }),
       ).annotate({ identifier: "ListReposResponse" });
   }
 }
-function __c36(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9710,7 +9878,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "PageInfo" });
   }
 }
-function __c37(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9733,19 +9901,19 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "Conversation" });
     case 2:
-      return S.Array(__S(1185, __c37, 1));
+      return S.Array(__S(1313, __c41, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
           id: S.String,
-          conversations: __S(1186, __c37, 2),
+          conversations: __S(1314, __c41, 2),
         }),
       ).annotate({ identifier: "ListSandboxConversationsResponse" });
   }
 }
-function __c38(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9772,7 +9940,7 @@ function __c38(j: number): any {
           from: S.optional(S.String.pipe(T.Query())),
           day: S.optional(S.String.pipe(T.Query())),
           tz: S.optional(S.String.pipe(T.Query())),
-          label: S.optional(__S(3840, __c120, 0).pipe(T.Query())),
+          label: S.optional(__S(4096, __c128, 0).pipe(T.Query())),
           include: S.optional(S.String.pipe(T.Query())),
           xBoatOrg: S.optional(S.String.pipe(T.Header("X-Boat-Org"))),
         }).pipe(T.Http({ method: "GET", uri: "/sandboxes", code: 200 })),
@@ -9783,7 +9951,7 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           total: S.Number,
-          states: __S(1217, __c38, 1),
+          states: __S(1345, __c42, 1),
         }),
       ).annotate({ identifier: "ListSandboxesResponseCounts" });
     case 3:
@@ -9791,15 +9959,15 @@ function __c38(j: number): any {
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          sandboxes: __S(4256, __c133, 0),
-          pageInfo: S.optional(__S(1152, __c36, 0)),
-          deletedCost: S.optional(__S(4288, __c134, 0)),
-          counts: S.optional(__S(1218, __c38, 2)),
+          sandboxes: __S(4512, __c141, 0),
+          pageInfo: S.optional(__S(1280, __c40, 0)),
+          deletedCost: S.optional(__S(4544, __c142, 0)),
+          counts: S.optional(__S(1346, __c42, 2)),
         }),
       ).annotate({ identifier: "ListSandboxesResponse" });
   }
 }
-function __c39(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9815,20 +9983,20 @@ function __c39(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/sandboxes/{sandboxId}/events", code: 200 })),
       ).annotate({ identifier: "ListSandboxEventsRequest" });
     case 1:
-      return S.Array(__S(5824, __c182, 0));
+      return S.Array(__S(6080, __c190, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
           id: S.String,
-          events: __S(1249, __c39, 1),
-          pageInfo: S.optional(__S(1152, __c36, 0)),
+          events: __S(1377, __c43, 1),
+          pageInfo: S.optional(__S(1280, __c40, 0)),
         }),
       ).annotate({ identifier: "ListSandboxEventsResponse" });
   }
 }
-function __c40(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9851,7 +10019,7 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "SandboxProcess" });
     case 2:
-      return S.Array(__S(1281, __c40, 1));
+      return S.Array(__S(1409, __c44, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -9860,12 +10028,12 @@ function __c40(j: number): any {
           live: S.Boolean,
           sampledAt: S.NullOr(S.String),
           total: S.Number,
-          processes: __S(1282, __c40, 2),
+          processes: __S(1410, __c44, 2),
         }),
       ).annotate({ identifier: "ListSandboxProcessesResponse" });
   }
 }
-function __c41(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9878,22 +10046,22 @@ function __c41(j: number): any {
       ).annotate({ identifier: "ListSandboxSnapshotsRequest" });
   }
 }
-function __c42(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(128, __c4, 0));
+      return S.Array(__S(256, __c8, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          snapshots: __S(1344, __c42, 0),
-          pageInfo: S.optional(__S(1152, __c36, 0)),
+          snapshots: __S(1472, __c46, 0),
+          pageInfo: S.optional(__S(1280, __c40, 0)),
         }),
       ).annotate({ identifier: "ListSandboxSnapshotsResponse" });
   }
 }
-function __c43(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9906,7 +10074,7 @@ function __c43(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/saved-snapshots", code: 200 })),
       ).annotate({ identifier: "ListSavedSnapshotsRequest" });
     case 1:
-      return S.Array(__S(449, __c14, 1));
+      return S.Array(__S(577, __c18, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9927,13 +10095,13 @@ function __c43(j: number): any {
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          snapshots: __S(1377, __c43, 1),
-          allowance: S.optional(__S(1378, __c43, 2)),
+          snapshots: __S(1505, __c47, 1),
+          allowance: S.optional(__S(1506, __c47, 2)),
         }),
       ).annotate({ identifier: "ListSavedSnapshotsResponse" });
   }
 }
-function __c44(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9945,7 +10113,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "ListSnapshotsRequest" });
   }
 }
-function __c45(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9954,37 +10122,37 @@ function __c45(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/saved-snapshots/{name}/shares", code: 200 })),
       ).annotate({ identifier: "ListSnapshotSharesRequest" });
     case 1:
-      return S.Array(__S(4672, __c146, 0));
+      return S.Array(__S(4928, __c154, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
           name: S.String,
-          shares: __S(1441, __c45, 1),
+          shares: __S(1569, __c49, 1),
         }),
       ).annotate({ identifier: "ListSnapshotSharesResponse" });
   }
 }
-function __c46(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/webhooks", code: 200 })),
       ).annotate({ identifier: "ListWebhooksRequest" });
     case 1:
-      return S.Array(__S(4768, __c149, 0));
+      return S.Array(__S(5024, __c157, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          webhooks: __S(1473, __c46, 1),
+          webhooks: __S(1601, __c50, 1),
         }),
       ).annotate({ identifier: "ListWebhooksResponse" });
   }
 }
-function __c47(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10008,7 +10176,7 @@ function __c47(j: number): any {
         }),
       ).annotate({ identifier: "SandboxMetricPoint" });
     case 2:
-      return S.Array(__S(1505, __c47, 1));
+      return S.Array(__S(1633, __c51, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -10019,22 +10187,22 @@ function __c47(j: number): any {
         }),
       ).annotate({ identifier: "MetricsResponseProcessesItem" });
     case 4:
-      return S.Array(__S(1507, __c47, 3));
+      return S.Array(__S(1635, __c51, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
           range: S.String,
-          series: __S(1506, __c47, 2),
-          current: S.NullOr(__S(1505, __c47, 1)),
-          processes: __S(1508, __c47, 4),
+          series: __S(1634, __c51, 2),
+          current: S.NullOr(__S(1633, __c51, 1)),
+          processes: __S(1636, __c51, 4),
           deletedAt: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "MetricsResponse" });
   }
 }
-function __c48(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10057,7 +10225,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "MoveFileResponse" });
   }
 }
-function __c49(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10081,7 +10249,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "OpenTerminalResponse" });
   }
 }
-function __c50(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10105,7 +10273,7 @@ function __c50(j: number): any {
           id: S.String,
           promptId: S.String,
           conversationId: S.optional(S.NullOr(S.String)),
-          promptRun: __S(5792, __c181, 0),
+          promptRun: __S(6048, __c189, 0),
           status: S.String,
           provider: S.String,
           model: S.optional(S.NullOr(S.String)),
@@ -10116,7 +10284,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "PromptSandboxResponse" });
   }
 }
-function __c51(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10127,7 +10295,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "ReadFileBaseRequest" });
   }
 }
-function __c52(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10143,7 +10311,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "ReadFileBaseResponse" });
   }
 }
-function __c53(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10155,7 +10323,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "ReadSandboxFileRequest" });
   }
 }
-function __c54(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10174,13 +10342,13 @@ function __c54(j: number): any {
       ).annotate({ identifier: "RecoverSandboxResponse" });
   }
 }
-function __c55(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           sandboxId: S.String.pipe(T.Label()),
-          paths: __S(3840, __c120, 0),
+          paths: __S(4096, __c128, 0),
           pattern: S.String,
           newValue: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandboxId}/files/replace", code: 200 })),
@@ -10195,19 +10363,19 @@ function __c55(j: number): any {
         }),
       ).annotate({ identifier: "ReplaceInFilesResponseResultsItem" });
     case 2:
-      return S.Array(__S(1761, __c55, 1));
+      return S.Array(__S(1889, __c59, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
           success: S.optional(S.Boolean),
-          results: __S(1762, __c55, 2),
+          results: __S(1890, __c59, 2),
         }),
       ).annotate({ identifier: "ReplaceInFilesResponse" });
   }
 }
-function __c56(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10224,19 +10392,19 @@ function __c56(j: number): any {
         }),
       ).annotate({ identifier: "RepoBranchesResponseBranchesItem" });
     case 2:
-      return S.Array(__S(1793, __c56, 1));
+      return S.Array(__S(1921, __c60, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
           success: S.optional(S.Boolean),
-          branches: __S(1794, __c56, 2),
+          branches: __S(1922, __c60, 2),
         }),
       ).annotate({ identifier: "RepoBranchesResponse" });
   }
 }
-function __c57(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10244,7 +10412,7 @@ function __c57(j: number): any {
           sandboxId: S.String.pipe(T.Label()),
           failFast: S.optional(S.Boolean),
           type: S.optional(S.String),
-          env: S.optional(__S(4320, __c135, 0)),
+          env: S.optional(__S(4576, __c143, 0)),
           environment: S.optional(S.String),
           noEnv: S.optional(S.Boolean),
           keepFiles: S.optional(S.Boolean),
@@ -10253,7 +10421,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "ResumeSandboxRequest" });
   }
 }
-function __c58(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10266,12 +10434,12 @@ function __c58(j: number): any {
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          apiKeys: __S(4514, __c141, 2),
+          apiKeys: __S(4770, __c149, 2),
         }),
       ).annotate({ identifier: "RevokeApiKeyResponse" });
   }
 }
-function __c59(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10288,12 +10456,12 @@ function __c59(j: number): any {
           ok: S.Boolean,
           type: S.String,
           name: S.String,
-          share: __S(4672, __c146, 0),
+          share: __S(4928, __c154, 0),
         }),
       ).annotate({ identifier: "RevokeSnapshotShareResponse" });
   }
 }
-function __c60(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10303,7 +10471,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "RotateApiKeyRequest" });
   }
 }
-function __c61(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10313,7 +10481,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "RotateWebhookSigningSecretRequest" });
   }
 }
-function __c62(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10332,7 +10500,7 @@ function __c62(j: number): any {
         }),
       ).annotate({ identifier: "SandboxActivityResponseHoursItem" });
     case 2:
-      return S.Array(__S(1985, __c62, 1));
+      return S.Array(__S(2113, __c66, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -10343,12 +10511,12 @@ function __c62(j: number): any {
         }),
       ).annotate({ identifier: "SandboxActivityResponseDaysItem" });
     case 4:
-      return S.Array(__S(1987, __c62, 3));
+      return S.Array(__S(2115, __c66, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           date: S.String,
-          sandboxIds: __S(3840, __c120, 0),
+          sandboxIds: __S(4096, __c128, 0),
           hasMore: S.Boolean,
         }),
       ).annotate({ identifier: "SandboxActivityResponseDay" });
@@ -10362,14 +10530,14 @@ function __c62(j: number): any {
           until: S.String,
           ran: S.Number,
           runSeconds: S.Number,
-          hours: __S(1986, __c62, 2),
-          days: __S(1988, __c62, 4),
-          day: S.optional(__S(1989, __c62, 5)),
+          hours: __S(2114, __c66, 2),
+          days: __S(2116, __c66, 4),
+          day: S.optional(__S(2117, __c66, 5)),
         }),
       ).annotate({ identifier: "SandboxActivityResponse" });
   }
 }
-function __c63(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10396,14 +10564,14 @@ function __c63(j: number): any {
           until: S.String,
           seconds: S.Number,
           dollars: S.Number,
-          sandboxes: __S(4256, __c133, 0),
-          others: __S(2017, __c63, 1),
-          deleted: __S(2017, __c63, 1),
+          sandboxes: __S(4512, __c141, 0),
+          others: __S(2145, __c67, 1),
+          deleted: __S(2145, __c67, 1),
         }),
       ).annotate({ identifier: "SandboxCostsResponse" });
   }
 }
-function __c64(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10427,11 +10595,11 @@ function __c64(j: number): any {
           start: S.String,
           end: S.NullOr(S.String),
           first: S.Boolean,
-          stop: S.NullOr(__S(2049, __c64, 1)),
+          stop: S.NullOr(__S(2177, __c68, 1)),
         }),
       ).annotate({ identifier: "SandboxPeriodsResponsePeriodsItem" });
     case 3:
-      return S.Array(__S(2050, __c64, 2));
+      return S.Array(__S(2178, __c68, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -10440,13 +10608,13 @@ function __c64(j: number): any {
           sandboxId: S.String,
           since: S.String,
           until: S.String,
-          periods: __S(2051, __c64, 3),
+          periods: __S(2179, __c68, 3),
           hasMore: S.Boolean,
         }),
       ).annotate({ identifier: "SandboxPeriodsResponse" });
   }
 }
-function __c65(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10462,12 +10630,12 @@ function __c65(j: number): any {
           ok: S.Boolean,
           type: S.String,
           status: S.String,
-          snapshot: __S(449, __c14, 1),
+          snapshot: __S(577, __c18, 1),
         }),
       ).annotate({ identifier: "SaveSavedSnapshotResponse" });
   }
 }
-function __c66(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10483,14 +10651,14 @@ function __c66(j: number): any {
           ok: S.Boolean,
           type: S.String,
           success: S.optional(S.Boolean),
-          files: __S(3840, __c120, 0),
+          files: __S(4096, __c128, 0),
           truncated: S.Boolean,
-          errors: S.optional(__S(3840, __c120, 0)),
+          errors: S.optional(__S(4096, __c128, 0)),
         }),
       ).annotate({ identifier: "SearchFilesResponse" });
   }
 }
-function __c67(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10507,12 +10675,12 @@ function __c67(j: number): any {
           success: S.Boolean,
           environmentId: S.String,
           subenvironmentId: S.optional(S.NullOr(S.String)),
-          selectedRepositories: __S(4097, __c128, 1),
+          selectedRepositories: __S(4353, __c136, 1),
         }),
       ).annotate({ identifier: "SelectRepoResponse" });
   }
 }
-function __c68(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10533,12 +10701,12 @@ function __c68(j: number): any {
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          active: __S(2177, __c68, 1),
+          active: __S(2305, __c72, 1),
         }),
       ).annotate({ identifier: "SetActiveOrganizationResponse" });
   }
 }
-function __c69(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10558,19 +10726,19 @@ function __c69(j: number): any {
         }),
       ).annotate({ identifier: "SetCiPublicReposResponsePublicRepoUsersItem" });
     case 2:
-      return S.Array(__S(2209, __c69, 1));
+      return S.Array(__S(2337, __c73, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
           allowPublicRepos: S.Boolean,
-          publicRepoUsers: __S(2210, __c69, 2),
+          publicRepoUsers: __S(2338, __c73, 2),
         }),
       ).annotate({ identifier: "SetCiPublicReposResponse" });
   }
 }
-function __c70(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10589,7 +10757,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "SetCredentialProfileCustomApiRequest" });
   }
 }
-function __c71(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10608,7 +10776,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "SetCredentialProfileKeyRequest" });
   }
 }
-function __c72(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10623,7 +10791,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "SetEnvironmentSecretFileRequest" });
   }
 }
-function __c73(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10638,7 +10806,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "SetEnvironmentVarRequest" });
   }
 }
-function __c74(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10652,25 +10820,25 @@ function __c74(j: number): any {
       ).annotate({ identifier: "SetFilePermissionsRequest" });
   }
 }
-function __c75(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           sandboxId: S.String.pipe(T.Label()),
-          include: S.optional(__S(3744, __c117, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(3872, __c121, 0).pipe(T.Query(), T.CommaDelimited())),
           mode: S.optional(S.String),
-          allow: S.optional(__S(3840, __c120, 0)),
+          allow: S.optional(__S(4096, __c128, 0)),
           inbound: S.optional(S.String),
-          inboundAllow: S.optional(__S(3840, __c120, 0)),
-          inboundAllowAdd: S.optional(__S(3840, __c120, 0)),
-          httpsAllow: S.optional(__S(3840, __c120, 0)),
-          httpsAllowAdd: S.optional(__S(3840, __c120, 0)),
+          inboundAllow: S.optional(__S(4096, __c128, 0)),
+          inboundAllowAdd: S.optional(__S(4096, __c128, 0)),
+          httpsAllow: S.optional(__S(4096, __c128, 0)),
+          httpsAllowAdd: S.optional(__S(4096, __c128, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/sandboxes/{sandboxId}/network", code: 200 })),
       ).annotate({ identifier: "SetNetworkPolicyRequest" });
   }
 }
-function __c76(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10691,13 +10859,13 @@ function __c76(j: number): any {
       ).annotate({ identifier: "SetSandboxAiAccessResponse" });
   }
 }
-function __c77(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           endpoint: S.String,
-          headers: S.optional(__S(4320, __c135, 0)),
+          headers: S.optional(__S(4576, __c143, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/telemetry", code: 200 })),
       ).annotate({ identifier: "SetTelemetryRequest" });
     case 1:
@@ -10713,13 +10881,13 @@ function __c77(j: number): any {
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          telemetry: S.NullOr(__S(5441, __c170, 1)),
-          test: __S(2465, __c77, 1),
+          telemetry: S.NullOr(__S(5697, __c178, 1)),
+          test: __S(2593, __c81, 1),
         }),
       ).annotate({ identifier: "SetTelemetryResponse" });
   }
 }
-function __c78(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10730,14 +10898,14 @@ function __c78(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sandbox: S.optional(__S(4452, __c139, 4)),
+          sandbox: S.optional(__S(4708, __c147, 4)),
           restartRequired: S.optional(S.Boolean),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "ShareSandboxResponse" });
   }
 }
-function __c79(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10758,7 +10926,7 @@ function __c79(j: number): any {
         }),
       ).annotate({ identifier: "SpendResponseCreatorsItem" });
     case 2:
-      return S.Array(__S(2529, __c79, 1));
+      return S.Array(__S(2657, __c83, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -10768,26 +10936,26 @@ function __c79(j: number): any {
           until: S.String,
           seconds: S.Number,
           dollars: S.Number,
-          creators: __S(2530, __c79, 2),
+          creators: __S(2658, __c83, 2),
         }),
       ).annotate({ identifier: "SpendResponse" });
   }
 }
-function __c80(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           publicKey: S.String,
-          proof: __S(5728, __c179, 0),
+          proof: __S(5984, __c187, 0),
           keepsSetupScripts: S.optional(S.Number),
           resealsEnvironments: S.optional(S.Boolean),
-          owner: S.optional(__S(5729, __c179, 1)),
+          owner: S.optional(__S(5985, __c187, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/account/key/rotation", code: 200 })),
       ).annotate({ identifier: "StartCustomerKeyRotationRequest" });
   }
 }
-function __c81(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10812,7 +10980,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "SteerSandboxResponse" });
   }
 }
-function __c82(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10835,12 +11003,12 @@ function __c82(j: number): any {
           processId: S.Number,
           running: S.Boolean,
           signaled: S.Boolean,
-          command: S.NullOr(__S(3616, __c113, 0)),
+          command: S.NullOr(__S(3744, __c117, 0)),
         }),
       ).annotate({ identifier: "StopCommandResponse" });
   }
 }
-function __c83(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10853,7 +11021,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "StopSandboxRequest" });
   }
 }
-function __c84(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10864,11 +11032,11 @@ function __c84(j: number): any {
         }),
       ).annotate({ identifier: "StoreCustomerKeyRewrapsRequestItemsItem" });
     case 1:
-      return S.Array(__S(2688, __c84, 0));
+      return S.Array(__S(2816, __c88, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(2689, __c84, 1),
+          items: __S(2817, __c88, 1),
         }).pipe(T.Http({ method: "POST", uri: "/account/key/rotation/wraps", code: 200 })),
       ).annotate({ identifier: "StoreCustomerKeyRewrapsRequest" });
     case 3:
@@ -10880,7 +11048,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "StoreCustomerKeyRewrapsResponse" });
   }
 }
-function __c85(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10898,7 +11066,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "SwitchCredentialAccountRequest" });
   }
 }
-function __c86(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10920,7 +11088,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "UnhostPortResponse" });
   }
 }
-function __c87(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10931,13 +11099,13 @@ function __c87(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sandbox: S.optional(__S(4452, __c139, 4)),
+          sandbox: S.optional(__S(4708, __c147, 4)),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "UnshareSandboxResponse" });
   }
 }
-function __c88(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10949,7 +11117,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "UpdateAiProxyRequest" });
   }
 }
-function __c89(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10957,23 +11125,23 @@ function __c89(j: number): any {
           profile: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           isDefault: S.optional(S.Boolean),
-          access: S.optional(__S(2880, __c90, 0)),
+          access: S.optional(__S(3008, __c94, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/credential-profiles/{profile}", code: 200 })),
       ).annotate({ identifier: "UpdateCredentialProfileRequest" });
   }
 }
-function __c90(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           restricted: S.Boolean,
-          members: S.optional(__S(3840, __c120, 0)),
+          members: S.optional(__S(4096, __c128, 0)),
         }),
       ).annotate({ identifier: "ResourceAccessUpdate" });
   }
 }
-function __c91(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10986,7 +11154,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "UpdateDataRetentionRequest" });
   }
 }
-function __c92(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10998,13 +11166,13 @@ function __c92(j: number): any {
         }),
       ).annotate({ identifier: "UpdateEnvironmentRequestRepositoriesItem" });
     case 1:
-      return S.Array(__S(2944, __c92, 0));
+      return S.Array(__S(3072, __c96, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           environmentId: S.String.pipe(T.Label()),
           org: S.optional(S.String.pipe(T.Query())),
-          include: S.optional(__S(3744, __c117, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(3872, __c121, 0).pipe(T.Query(), T.CommaDelimited())),
           name: S.optional(S.String),
           isDefault: S.optional(S.Boolean),
           safeForThirdParties: S.optional(S.Boolean),
@@ -11014,17 +11182,17 @@ function __c92(j: number): any {
           passAgentsCredentials: S.optional(S.Boolean),
           credentialProfileId: S.optional(S.NullOr(S.String)),
           proxyAiCredentials: S.optional(S.Boolean),
-          access: S.optional(__S(2880, __c90, 0)),
-          network: S.optional(S.NullOr(__S(4128, __c129, 0))),
+          access: S.optional(__S(3008, __c94, 0)),
+          network: S.optional(S.NullOr(__S(4384, __c137, 0))),
           basedOnVersion: S.optional(S.Number),
           envContents: S.optional(S.String),
           secretFiles: S.optional(S.Unknown),
-          repositories: S.optional(__S(2945, __c92, 1)),
+          repositories: S.optional(__S(3073, __c96, 1)),
         }).pipe(T.Http({ method: "PUT", uri: "/environments/{environmentId}", code: 200 })),
       ).annotate({ identifier: "UpdateEnvironmentRequest" });
   }
 }
-function __c93(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11046,14 +11214,14 @@ function __c93(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationResponse" });
   }
 }
-function __c94(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           sandboxId: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          labels: S.optional(S.NullOr(__S(4320, __c135, 0))),
+          labels: S.optional(S.NullOr(__S(4576, __c143, 0))),
           ttlSeconds: S.optional(S.NullOr(S.Number)),
           extendOnly: S.optional(S.Boolean),
           subdomain: S.optional(S.String),
@@ -11061,18 +11229,18 @@ function __c94(j: number): any {
       ).annotate({ identifier: "UpdateSandboxRequest" });
   }
 }
-function __c95(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           envContents: S.optional(S.String),
-          secretFiles: S.optional(__S(513, __c16, 1)),
+          secretFiles: S.optional(__S(641, __c20, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/secrets", code: 200 })),
       ).annotate({ identifier: "UpdateSecretsRequest" });
   }
 }
-function __c96(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11080,19 +11248,19 @@ function __c96(j: number): any {
           webhookId: S.String.pipe(T.Label()),
           name: S.optional(S.NullOr(S.String)),
           url: S.optional(S.String),
-          events: S.optional(__S(3744, __c117, 0)),
+          events: S.optional(__S(3872, __c121, 0)),
         }).pipe(T.Http({ method: "PATCH", uri: "/webhooks/{webhookId}", code: 200 })),
       ).annotate({ identifier: "UpdateWebhookRequest" });
   }
 }
-function __c97(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           environmentId: S.String.pipe(T.Label()),
           org: S.optional(S.String.pipe(T.Query())),
-          agentIds: S.optional(__S(3840, __c120, 0)),
+          agentIds: S.optional(__S(4096, __c128, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/environments/{environmentId}/upgrade", code: 200 }),
         ),
@@ -11106,7 +11274,7 @@ function __c97(j: number): any {
         }),
       ).annotate({ identifier: "UpgradeSandboxEnvironmentResponseFailuresItem" });
     case 2:
-      return S.Array(__S(3105, __c97, 1));
+      return S.Array(__S(3233, __c101, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -11115,13 +11283,13 @@ function __c97(j: number): any {
           upgradedLive: S.optional(S.Number),
           upgradedStopped: S.optional(S.Number),
           failed: S.Number,
-          failures: S.optional(__S(3106, __c97, 2)),
+          failures: S.optional(__S(3234, __c101, 2)),
           latestVersionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpgradeSandboxEnvironmentResponse" });
   }
 }
-function __c98(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11144,7 +11312,7 @@ function __c98(j: number): any {
         }),
       ).annotate({ identifier: "UsageByLabelGroup" });
     case 2:
-      return S.Array(__S(3137, __c98, 1));
+      return S.Array(__S(3265, __c102, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -11163,14 +11331,14 @@ function __c98(j: number): any {
           since: S.String,
           until: S.String,
           secondsPerDollar: S.Number,
-          groups: __S(3138, __c98, 2),
-          total: __S(3139, __c98, 3),
+          groups: __S(3266, __c102, 2),
+          total: __S(3267, __c102, 3),
           hasMore: S.Boolean,
         }),
       ).annotate({ identifier: "UsageByLabelResponse" });
   }
 }
-function __c99(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11194,7 +11362,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "WriteSandboxFileResponse" });
   }
 }
-function __c100(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11213,7 +11381,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "AddCredentialAccountRequest" });
   }
 }
-function __c101(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11225,10 +11393,10 @@ function __c101(j: number): any {
         }),
       ).annotate({ identifier: "CredentialAccount" });
     case 1:
-      return S.Array(__S(3232, __c101, 0));
+      return S.Array(__S(3360, __c105, 0));
   }
 }
-function __c102(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11238,12 +11406,12 @@ function __c102(j: number): any {
           success: S.Boolean,
           profileId: S.String,
           credential: S.String,
-          accounts: __S(3233, __c101, 1),
+          accounts: __S(3361, __c105, 1),
         }),
       ).annotate({ identifier: "AddCredentialAccountResponse" });
   }
 }
-function __c103(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11254,7 +11422,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "Error409Body" });
   }
 }
-function __c104(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11267,7 +11435,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "AddEnvironmentRepoRequest" });
   }
 }
-function __c105(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11279,7 +11447,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "EnvironmentItemChangeResponse" });
   }
 }
-function __c106(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11299,7 +11467,7 @@ function __c106(j: number): any {
         }),
       ).annotate({ identifier: "AgentActivityResponseHarnessesItem" });
     case 2:
-      return S.Array(__S(3393, __c106, 1));
+      return S.Array(__S(3521, __c110, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -11312,20 +11480,20 @@ function __c106(j: number): any {
         }),
       ).annotate({ identifier: "AgentActivityResponseWorkingItem" });
     case 4:
-      return S.Array(__S(3395, __c106, 3));
+      return S.Array(__S(3523, __c110, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
           since: S.String,
-          harnesses: __S(3394, __c106, 2),
-          working: __S(3396, __c106, 4),
+          harnesses: __S(3522, __c110, 2),
+          working: __S(3524, __c110, 4),
         }),
       ).annotate({ identifier: "AgentActivityResponse" });
   }
 }
-function __c107(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11351,7 +11519,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "AntigravitySignInCompleteResponse" });
   }
 }
-function __c108(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11375,7 +11543,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "AntigravitySignInStartResponse" });
   }
 }
-function __c109(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11400,7 +11568,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "AntigravitySignInStatusResponse" });
   }
 }
-function __c110(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11434,16 +11602,16 @@ function __c110(j: number): any {
         }),
       ).annotate({ identifier: "CommandAttachFrame" });
     case 2:
-      return S.Array(__S(3521, __c110, 1));
+      return S.Array(__S(3649, __c114, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(3522, __c110, 2),
+          items: __S(3650, __c114, 2),
         }),
       ).annotate({ identifier: "AttachCommandResponse" });
   }
 }
-function __c111(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11464,7 +11632,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "BrowserResponse" });
   }
 }
-function __c112(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11481,19 +11649,19 @@ function __c112(j: number): any {
         ),
       ).annotate({ identifier: "CommandHistoryRequest" });
     case 1:
-      return S.Array(__S(3616, __c113, 0));
+      return S.Array(__S(3744, __c117, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          commands: __S(3585, __c112, 1),
+          commands: __S(3713, __c116, 1),
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "CommandHistoryResponse" });
   }
 }
-function __c113(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11517,7 +11685,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "CommandRecord" });
   }
 }
-function __c114(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11546,7 +11714,7 @@ function __c114(j: number): any {
         }),
       ).annotate({ identifier: "CommandLogsResponseChunksItem" });
     case 2:
-      return S.Array(__S(3649, __c114, 1));
+      return S.Array(__S(3777, __c118, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -11560,12 +11728,12 @@ function __c114(j: number): any {
           encoding: S.String,
           data: S.String,
           done: S.Boolean,
-          chunks: S.optional(__S(3650, __c114, 2)),
+          chunks: S.optional(__S(3778, __c118, 2)),
         }),
       ).annotate({ identifier: "CommandLogsResponse" });
   }
 }
-function __c115(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11600,7 +11768,7 @@ function __c115(j: number): any {
         }),
       ).annotate({ identifier: "SnapshotChange" });
     case 4:
-      return S.Array(__S(3683, __c115, 3));
+      return S.Array(__S(3811, __c119, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -11608,24 +11776,24 @@ function __c115(j: number): any {
           type: S.String,
           snapshotId: S.String,
           sandboxId: S.String,
-          older: S.NullOr(__S(3681, __c115, 1)),
-          newer: __S(3681, __c115, 1),
+          older: S.NullOr(__S(3809, __c119, 1)),
+          newer: __S(3809, __c119, 1),
           available: S.Boolean,
           reason: S.optional(S.String),
           truncated: S.Boolean,
-          counts: __S(3682, __c115, 2),
-          changes: __S(3684, __c115, 4),
+          counts: __S(3810, __c119, 2),
+          changes: __S(3812, __c119, 4),
         }),
       ).annotate({ identifier: "CompareSnapshotsResponse" });
   }
 }
-function __c116(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           sandboxId: S.String.pipe(T.Label()),
-          include: S.optional(__S(3744, __c117, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(3872, __c121, 0).pipe(T.Query(), T.CommaDelimited())),
           key: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandboxId}/sshkey", code: 200 })),
       ).annotate({ identifier: "ConfigureSshKeyRequest" });
@@ -11641,7 +11809,7 @@ function __c116(j: number): any {
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          caller: S.optional(__S(3713, __c116, 1)),
+          caller: S.optional(__S(3841, __c120, 1)),
           success: S.optional(S.Boolean),
           machineIp: S.optional(S.NullOr(S.String)),
           sshUser: S.optional(S.String),
@@ -11651,13 +11819,13 @@ function __c116(j: number): any {
       ).annotate({ identifier: "ConfigureSshKeyResponse" });
   }
 }
-function __c117(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c118(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11677,7 +11845,96 @@ function __c118(j: number): any {
       ).annotate({ identifier: "ConnectCiGithubResponse" });
   }
 }
-function __c119(j: number): any {
+function __c123(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          login_hint: S.optional(S.String),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/api/boat/agent/identity", code: 200, server: "auth" }),
+        ),
+      ).annotate({ identifier: "CreateAgentIdentityRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          claim_token: S.String.pipe(T.SensitiveValue({})),
+          claim: S.optional(__S(3968, __c124, 0)),
+          identity_assertion: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "CreateAgentIdentityResponse" });
+  }
+}
+function __c124(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          user_code: S.String,
+          verification_uri: S.String,
+          expires_in: S.optional(S.Number),
+          interval: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AgentClaim" });
+  }
+}
+function __c125(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          claim_token: S.String.pipe(T.SensitiveValue({})),
+          email: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/boat/agent/identity/claim",
+            code: 200,
+            server: "auth",
+          }),
+        ),
+      ).annotate({ identifier: "CreateAgentIdentityClaimRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          claim_attempt: __S(3968, __c124, 0),
+        }),
+      ).annotate({ identifier: "CreateAgentIdentityClaimResponse" });
+  }
+}
+function __c126(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          grant_type: S.String,
+          claim_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          assertion: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          resource: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/boat/oauth2/token",
+            code: 200,
+            server: "auth",
+            contentType: "form-urlencoded",
+          }),
+        ),
+      ).annotate({ identifier: "CreateAgentTokenRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          access_token: S.String.pipe(T.SensitiveValue({})),
+          token_type: S.optional(S.String),
+          expires_in: S.optional(S.Number),
+          scope: S.optional(S.String),
+          identity_assertion: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "CreateAgentTokenResponse" });
+  }
+}
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11689,24 +11946,24 @@ function __c119(j: number): any {
       ).annotate({ identifier: "CreateCredentialProfileRequest" });
   }
 }
-function __c120(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c121(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           restricted: S.Boolean,
-          members: __S(3840, __c120, 0),
+          members: __S(4096, __c128, 0),
         }),
       ).annotate({ identifier: "ResourceAccess" });
   }
 }
-function __c122(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11718,26 +11975,26 @@ function __c122(j: number): any {
         }),
       ).annotate({ identifier: "CredentialProfileOwner" });
     case 1:
-      return S.Record(S.String, __S(3233, __c101, 1));
+      return S.Record(S.String, __S(3361, __c105, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           name: S.String,
           isDefault: S.Boolean,
-          owner: __S(3904, __c122, 0),
+          owner: __S(4160, __c130, 0),
           canManage: S.Boolean,
-          connected: __S(3744, __c117, 0),
-          accounts: S.optional(__S(3905, __c122, 1)),
-          customApis: __S(3840, __c120, 0),
+          connected: __S(3872, __c121, 0),
+          accounts: S.optional(__S(4161, __c130, 1)),
+          customApis: __S(4096, __c128, 0),
           createdAt: S.String,
           updatedAt: S.String,
-          access: S.optional(__S(3872, __c121, 0)),
+          access: S.optional(__S(4128, __c129, 0)),
         }),
       ).annotate({ identifier: "CredentialProfile" });
   }
 }
-function __c123(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11745,12 +12002,12 @@ function __c123(j: number): any {
           ok: S.Boolean,
           type: S.String,
           success: S.Boolean,
-          profile: __S(3906, __c122, 2),
+          profile: __S(4162, __c130, 2),
         }),
       ).annotate({ identifier: "CreateCredentialProfileResponse" });
   }
 }
-function __c124(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11764,7 +12021,7 @@ function __c124(j: number): any {
       ).annotate({ identifier: "CreateDownloadUrlRequest" });
   }
 }
-function __c125(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11779,7 +12036,7 @@ function __c125(j: number): any {
       ).annotate({ identifier: "CreateDownloadUrlResponse" });
   }
 }
-function __c126(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11791,21 +12048,21 @@ function __c126(j: number): any {
       ).annotate({ identifier: "CreateEnvironmentRequest" });
   }
 }
-function __c127(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4131, __c129, 3));
+      return S.Array(__S(4387, __c137, 3));
     case 1:
       return S.suspend(() =>
         S.Struct({
           ok: S.optional(S.Boolean),
           type: S.optional(S.String),
-          environments: __S(4064, __c127, 0),
+          environments: __S(4320, __c135, 0),
         }),
       ).annotate({ identifier: "SandboxEnvironmentListResponse" });
   }
 }
-function __c128(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11830,19 +12087,19 @@ function __c128(j: number): any {
         ),
       ).annotate({ identifier: "SelectedRepository" });
     case 1:
-      return S.Array(__S(4096, __c128, 0));
+      return S.Array(__S(4352, __c136, 0));
   }
 }
-function __c129(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           mode: S.optional(S.String),
-          allow: S.optional(__S(3840, __c120, 0)),
+          allow: S.optional(__S(4096, __c128, 0)),
           inbound: S.optional(S.String),
-          inboundAllow: S.optional(__S(3840, __c120, 0)),
-          httpsAllow: S.optional(__S(3840, __c120, 0)),
+          inboundAllow: S.optional(__S(4096, __c128, 0)),
+          httpsAllow: S.optional(__S(4096, __c128, 0)),
         }),
       ).annotate({ identifier: "EnvironmentNetworkPolicy" });
     case 1:
@@ -11855,7 +12112,7 @@ function __c129(j: number): any {
         }),
       ).annotate({ identifier: "SandboxEnvironmentVersionSummary" });
     case 2:
-      return S.Array(__S(4129, __c129, 1));
+      return S.Array(__S(4385, __c137, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -11872,17 +12129,17 @@ function __c129(j: number): any {
           passAgentsCredentials: S.Boolean,
           credentialProfileId: S.optional(S.NullOr(S.String)),
           proxyAiCredentials: S.optional(S.Boolean),
-          access: S.optional(__S(3872, __c121, 0)),
-          network: S.optional(S.NullOr(__S(4128, __c129, 0))),
+          access: S.optional(__S(4128, __c129, 0)),
+          network: S.optional(S.NullOr(__S(4384, __c137, 0))),
           envContents: S.String,
           secretFiles: S.Unknown,
-          selectedRepositories: S.optional(__S(4097, __c128, 1)),
-          versions: __S(4130, __c129, 2),
+          selectedRepositories: S.optional(__S(4353, __c136, 1)),
+          versions: __S(4386, __c137, 2),
         }),
       ).annotate({ identifier: "SandboxEnvironment" });
   }
 }
-function __c130(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11894,7 +12151,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "CreateFolderRequest" });
   }
 }
-function __c131(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11913,7 +12170,7 @@ function __c131(j: number): any {
       ).annotate({ identifier: "CreateFolderResponse" });
   }
 }
-function __c132(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11925,7 +12182,7 @@ function __c132(j: number): any {
         }),
       ).annotate({ identifier: "HostPortRequest" });
     case 1:
-      return S.Array(__S(4224, __c132, 0));
+      return S.Array(__S(4480, __c140, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -11935,7 +12192,7 @@ function __c132(j: number): any {
         }),
       ).annotate({ identifier: "CreateSandboxRequestFilesItem" });
     case 3:
-      return S.Array(__S(4226, __c132, 2));
+      return S.Array(__S(4482, __c140, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -11947,7 +12204,7 @@ function __c132(j: number): any {
           requireDiskRetention: S.optional(S.Boolean),
           type: S.optional(S.String),
           ttlSeconds: S.optional(S.NullOr(S.Number)),
-          labels: S.optional(__S(4320, __c135, 0)),
+          labels: S.optional(__S(4576, __c143, 0)),
           env: S.optional(S.Unknown),
           environment: S.optional(S.String),
           noEnv: S.optional(S.Boolean),
@@ -11955,14 +12212,14 @@ function __c132(j: number): any {
           ci: S.optional(S.Boolean),
           snapshots: S.optional(S.Boolean),
           monitoring: S.optional(S.Boolean),
-          network: S.optional(__S(4352, __c136, 0)),
+          network: S.optional(__S(4608, __c144, 0)),
           failFast: S.optional(S.Boolean),
           count: S.optional(S.Number),
           setupScript: S.optional(S.String),
           name: S.optional(S.String),
           visibility: S.optional(S.String),
-          hostedPorts: S.optional(__S(4225, __c132, 1)),
-          files: S.optional(__S(4227, __c132, 3)),
+          hostedPorts: S.optional(__S(4481, __c140, 1)),
+          files: S.optional(__S(4483, __c140, 3)),
           teamId: S.optional(S.String),
           from: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/sandboxes", code: 200 })),
@@ -11983,7 +12240,7 @@ function __c132(j: number): any {
         ),
       ).annotate({ identifier: "CreateSandboxResponseHostedPortsItem" });
     case 6:
-      return S.Array(__S(4229, __c132, 5));
+      return S.Array(__S(4485, __c140, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -11991,21 +12248,21 @@ function __c132(j: number): any {
           type: S.String,
           status: S.String,
           ttlSeconds: S.NullOr(S.Number),
-          sandbox: __S(4452, __c139, 4),
-          sandboxes: S.optional(__S(4256, __c133, 0)),
-          hostedPorts: S.optional(__S(4230, __c132, 6)),
+          sandbox: __S(4708, __c147, 4),
+          sandboxes: S.optional(__S(4512, __c141, 0)),
+          hostedPorts: S.optional(__S(4486, __c140, 6)),
           giftLimitNotice: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateSandboxResponse" });
   }
 }
-function __c133(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4452, __c139, 4));
+      return S.Array(__S(4708, __c147, 4));
   }
 }
-function __c134(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12017,39 +12274,39 @@ function __c134(j: number): any {
       ).annotate({ identifier: "SandboxCost" });
   }
 }
-function __c135(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c136(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           mode: S.optional(S.String),
-          allow: S.optional(__S(3840, __c120, 0)),
+          allow: S.optional(__S(4096, __c128, 0)),
           inbound: S.optional(S.String),
-          inboundAllow: S.optional(__S(3840, __c120, 0)),
-          inboundAllowAdd: S.optional(__S(3840, __c120, 0)),
-          httpsAllow: S.optional(__S(3840, __c120, 0)),
-          httpsAllowAdd: S.optional(__S(3840, __c120, 0)),
+          inboundAllow: S.optional(__S(4096, __c128, 0)),
+          inboundAllowAdd: S.optional(__S(4096, __c128, 0)),
+          httpsAllow: S.optional(__S(4096, __c128, 0)),
+          httpsAllowAdd: S.optional(__S(4096, __c128, 0)),
         }),
       ).annotate({ identifier: "NetworkPolicyRequest" });
   }
 }
-function __c137(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
-          allow: __S(3840, __c120, 0),
+          allow: __S(4096, __c128, 0),
           status: S.String,
           inbound: S.optional(S.String),
-          inboundAllow: S.optional(__S(3840, __c120, 0)),
-          httpsAllow: S.optional(__S(3840, __c120, 0)),
+          inboundAllow: S.optional(__S(4096, __c128, 0)),
+          httpsAllow: S.optional(__S(4096, __c128, 0)),
           pendingReason: S.optional(S.String),
           apiBound: S.optional(S.NullOr(S.Boolean)),
           source: S.optional(S.String),
@@ -12058,7 +12315,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "SandboxNetwork" });
   }
 }
-function __c138(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12074,7 +12331,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "StopOperation" });
   }
 }
-function __c139(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12115,13 +12372,13 @@ function __c139(j: number): any {
           error: S.optional(S.NullOr(S.String)),
           dataExpiredAt: S.optional(S.NullOr(S.String)),
           stoppedAt: S.optional(S.NullOr(S.String)),
-          labels: S.optional(__S(4320, __c135, 0)),
+          labels: S.optional(__S(4576, __c143, 0)),
           health: S.optional(S.String),
           healthReason: S.optional(S.NullOr(S.String)),
           degradedSince: S.optional(S.NullOr(S.String)),
           hydrated: S.optional(S.Boolean),
           hydratedAt: S.optional(S.NullOr(S.String)),
-          hydration: S.optional(S.NullOr(__S(4448, __c139, 0))),
+          hydration: S.optional(S.NullOr(__S(4704, __c147, 0))),
           type: S.optional(S.String),
           vcpu: S.optional(S.Number),
           memoryGB: S.optional(S.Number),
@@ -12138,11 +12395,11 @@ function __c139(j: number): any {
           desktopUrl: S.optional(S.NullOr(S.String)),
           snapshots: S.optional(S.Boolean),
           monitoring: S.optional(S.Boolean),
-          network: S.optional(__S(4384, __c137, 0)),
+          network: S.optional(__S(4640, __c145, 0)),
           snapshotAvailable: S.optional(S.Boolean),
           snapshotCompletedAt: S.optional(S.NullOr(S.String)),
           snapshotVerifiedAt: S.optional(S.NullOr(S.String)),
-          team: S.optional(S.NullOr(__S(4449, __c139, 1))),
+          team: S.optional(S.NullOr(__S(4705, __c147, 1))),
           createdBy: S.optional(S.NullOr(S.String)),
           createdById: S.optional(S.NullOr(S.String)),
           access: S.optional(S.String),
@@ -12150,28 +12407,28 @@ function __c139(j: number): any {
           visibility: S.optional(S.NullOr(S.String)),
           keyLocked: S.optional(S.Boolean),
           environmentId: S.optional(S.NullOr(S.String)),
-          cost: S.optional(__S(4288, __c134, 0)),
+          cost: S.optional(__S(4544, __c142, 0)),
           wipePendingUntilRestart: S.optional(S.Boolean),
           subdomain: S.optional(S.NullOr(S.String)),
           lastSnapshotAttemptAt: S.optional(S.NullOr(S.String)),
           lastSnapshotStatus: S.optional(S.NullOr(S.String)),
-          lastReboot: S.optional(S.NullOr(__S(4450, __c139, 2))),
+          lastReboot: S.optional(S.NullOr(__S(4706, __c147, 2))),
           setupStatus: S.optional(S.NullOr(S.String)),
           setupError: S.optional(S.NullOr(S.String)),
           environment: S.optional(S.NullOr(S.String)),
           environmentVersion: S.optional(S.NullOr(S.Number)),
-          stop: S.optional(S.NullOr(__S(4416, __c138, 0))),
-          createdByApiKey: S.optional(S.NullOr(__S(4451, __c139, 3))),
+          stop: S.optional(S.NullOr(__S(4672, __c146, 0))),
+          createdByApiKey: S.optional(S.NullOr(__S(4707, __c147, 3))),
           awakeSince: S.optional(S.NullOr(S.String)),
           dataExpiresAt: S.optional(S.NullOr(S.String)),
-          variables: S.optional(__S(3840, __c120, 0)),
+          variables: S.optional(__S(4096, __c128, 0)),
           ipv6: S.optional(S.NullOr(S.String)),
           madePrivate: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Sandbox" });
   }
 }
-function __c140(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12179,20 +12436,20 @@ function __c140(j: number): any {
           name: S.optional(S.String),
           ttl: S.optional(S.String),
           preset: S.optional(S.String),
-          actions: S.optional(__S(3840, __c120, 0)),
-          sandboxIds: S.optional(__S(3840, __c120, 0)),
-          environmentIds: S.optional(__S(3840, __c120, 0)),
+          actions: S.optional(__S(4096, __c128, 0)),
+          sandboxIds: S.optional(__S(4096, __c128, 0)),
+          environmentIds: S.optional(__S(4096, __c128, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/api-keys/scoped", code: 200 })),
       ).annotate({ identifier: "CreateScopedApiKeyRequest" });
   }
 }
-function __c141(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           expiresAt: S.optional(S.NullOr(S.String)),
-          actions: S.optional(__S(3840, __c120, 0)),
+          actions: S.optional(__S(4096, __c128, 0)),
           sandboxes: S.optional(S.Unknown),
           environments: S.optional(S.Unknown),
           restriction: S.optional(S.String),
@@ -12210,35 +12467,35 @@ function __c141(j: number): any {
           sandboxId: S.NullOr(S.String),
           createdAt: S.String,
           lastUsedAt: S.NullOr(S.String),
-          usage: __S(4576, __c143, 0),
+          usage: __S(4832, __c151, 0),
           running: S.optional(S.Number),
-          cost: S.optional(__S(4288, __c134, 0)),
-          resources: __S(4577, __c143, 1),
+          cost: S.optional(__S(4544, __c142, 0)),
+          resources: __S(4833, __c151, 1),
           expiresAt: S.optional(S.NullOr(S.String)),
           expired: S.optional(S.Boolean),
           expiringSoon: S.optional(S.Boolean),
-          scope: S.optional(__S(4512, __c141, 0)),
+          scope: S.optional(__S(4768, __c149, 0)),
         }),
       ).annotate({ identifier: "ApiKey" });
     case 2:
-      return S.Array(__S(4513, __c141, 1));
+      return S.Array(__S(4769, __c149, 1));
   }
 }
-function __c142(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          apiKey: __S(4513, __c141, 1),
+          apiKey: __S(4769, __c149, 1),
           secret: S.String.pipe(T.SensitiveValue({})),
-          apiKeys: __S(4514, __c141, 2),
+          apiKeys: __S(4770, __c149, 2),
         }),
       ).annotate({ identifier: "CreateScopedApiKeyResponse" });
   }
 }
-function __c143(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12257,7 +12514,7 @@ function __c143(j: number): any {
       ).annotate({ identifier: "ApiKeyResourceTotals" });
   }
 }
-function __c144(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12280,7 +12537,7 @@ function __c144(j: number): any {
       ).annotate({ identifier: "CreateSnapshotDownloadUrlResponse" });
   }
 }
-function __c145(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12295,12 +12552,12 @@ function __c145(j: number): any {
           type: S.String,
           name: S.String,
           shareCode: S.String,
-          share: __S(4672, __c146, 0),
+          share: __S(4928, __c154, 0),
         }),
       ).annotate({ identifier: "CreateSnapshotShareResponse" });
   }
 }
-function __c146(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12316,7 +12573,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "NamedSnapshotShare" });
   }
 }
-function __c147(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12330,19 +12587,19 @@ function __c147(j: number): any {
       ).annotate({ identifier: "CreateUploadUrlRequest" });
   }
 }
-function __c148(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.NullOr(S.String)),
           url: S.String,
-          events: __S(3744, __c117, 0),
+          events: __S(3872, __c121, 0),
         }).pipe(T.Http({ method: "POST", uri: "/webhooks", code: 200 })),
       ).annotate({ identifier: "CreateWebhookRequest" });
   }
 }
-function __c149(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12350,27 +12607,27 @@ function __c149(j: number): any {
           id: S.String,
           name: S.NullOr(S.String),
           url: S.String,
-          events: __S(3744, __c117, 0),
+          events: __S(3872, __c121, 0),
           createdAt: S.String,
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "Webhook" });
   }
 }
-function __c150(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          webhook: __S(4768, __c149, 0),
+          webhook: __S(5024, __c157, 0),
           secret: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "CreateWebhookResponse" });
   }
 }
-function __c151(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12388,7 +12645,7 @@ function __c151(j: number): any {
       ).annotate({ identifier: "CustomerKeyChallengeResponse" });
   }
 }
-function __c152(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12406,7 +12663,7 @@ function __c152(j: number): any {
       ).annotate({ identifier: "DeleteCredentialAccountRequest" });
   }
 }
-function __c153(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12424,7 +12681,7 @@ function __c153(j: number): any {
       ).annotate({ identifier: "DeleteCredentialProfileResponse" });
   }
 }
-function __c154(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12441,7 +12698,7 @@ function __c154(j: number): any {
       ).annotate({ identifier: "DeleteCredentialProfileCustomApiRequest" });
   }
 }
-function __c155(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12458,7 +12715,7 @@ function __c155(j: number): any {
       ).annotate({ identifier: "DeleteCredentialProfileKeyRequest" });
   }
 }
-function __c156(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12469,18 +12726,18 @@ function __c156(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentRequest" });
   }
 }
-function __c157(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          environment: S.optional(S.NullOr(__S(4131, __c129, 3))),
+          environment: S.optional(S.NullOr(__S(4387, __c137, 3))),
         }),
       ).annotate({ identifier: "SandboxEnvironmentResponse" });
   }
 }
-function __c158(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12498,7 +12755,7 @@ function __c158(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentRepoRequest" });
   }
 }
-function __c159(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12516,7 +12773,7 @@ function __c159(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentSecretFileRequest" });
   }
 }
-function __c160(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12530,7 +12787,7 @@ function __c160(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentVarRequest" });
   }
 }
-function __c161(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12551,7 +12808,7 @@ function __c161(j: number): any {
       ).annotate({ identifier: "DeleteFileResponse" });
   }
 }
-function __c162(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12562,7 +12819,7 @@ function __c162(j: number): any {
       ).annotate({ identifier: "DeleteSandboxRequest" });
   }
 }
-function __c163(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12581,19 +12838,19 @@ function __c163(j: number): any {
       ).annotate({ identifier: "DeletionOperation" });
   }
 }
-function __c164(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          operation: __S(5216, __c163, 0),
+          operation: __S(5472, __c171, 0),
         }),
       ).annotate({ identifier: "DeleteSandboxResponse" });
   }
 }
-function __c165(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12603,18 +12860,18 @@ function __c165(j: number): any {
         }).pipe(T.Http({ method: "DELETE", uri: "/sandboxes/{sandboxId}/snapshots", code: 200 })),
       ).annotate({ identifier: "DeleteSandboxSnapshotsRequest" });
     case 1:
-      return S.Array(__S(5216, __c163, 0));
+      return S.Array(__S(5472, __c171, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          operations: __S(5281, __c165, 1),
+          operations: __S(5537, __c173, 1),
         }),
       ).annotate({ identifier: "DeleteSandboxSnapshotsResponse" });
   }
 }
-function __c166(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12633,7 +12890,7 @@ function __c166(j: number): any {
       ).annotate({ identifier: "DeleteSavedSnapshotResponse" });
   }
 }
-function __c167(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12644,7 +12901,7 @@ function __c167(j: number): any {
       ).annotate({ identifier: "DeleteSnapshotRequest" });
   }
 }
-function __c168(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12652,19 +12909,19 @@ function __c168(j: number): any {
       ).annotate({ identifier: "DeleteTelemetryRequest" });
   }
 }
-function __c169(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          telemetry: S.NullOr(__S(5441, __c170, 1)),
+          telemetry: S.NullOr(__S(5697, __c178, 1)),
         }),
       ).annotate({ identifier: "DeleteTelemetryResponse" });
   }
 }
-function __c170(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12678,15 +12935,15 @@ function __c170(j: number): any {
       return S.suspend(() =>
         S.Struct({
           endpoint: S.String,
-          headers: __S(3840, __c120, 0),
+          headers: __S(4096, __c128, 0),
           lastExportAt: S.NullOr(S.String),
-          lastError: S.NullOr(__S(5440, __c170, 0)),
+          lastError: S.NullOr(__S(5696, __c178, 0)),
           createdAt: S.String,
         }),
       ).annotate({ identifier: "TelemetryConfig" });
   }
 }
-function __c171(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12704,7 +12961,7 @@ function __c171(j: number): any {
       ).annotate({ identifier: "DeleteWebhookResponse" });
   }
 }
-function __c172(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12715,7 +12972,7 @@ function __c172(j: number): any {
       ).annotate({ identifier: "DisableCustomerKeyRequest" });
   }
 }
-function __c173(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12749,7 +13006,7 @@ function __c173(j: number): any {
         }),
       ).annotate({ identifier: "CustomerKeyStatusOldKeysItem" });
     case 4:
-      return S.Array(__S(5539, __c173, 3));
+      return S.Array(__S(5795, __c181, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -12763,7 +13020,7 @@ function __c173(j: number): any {
         }),
       ).annotate({ identifier: "CustomerKeyStatusKeysItem" });
     case 6:
-      return S.Array(__S(5541, __c173, 5));
+      return S.Array(__S(5797, __c181, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -12774,28 +13031,28 @@ function __c173(j: number): any {
         }),
       ).annotate({ identifier: "CustomerKeyStatusPasskeysItem" });
     case 8:
-      return S.Array(__S(5543, __c173, 7));
+      return S.Array(__S(5799, __c181, 7));
   }
 }
-function __c174(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
           scope: S.optional(S.String),
-          plan: S.optional(__S(5536, __c173, 0)),
-          key: S.NullOr(__S(5537, __c173, 1)),
-          rotation: S.NullOr(__S(5538, __c173, 2)),
+          plan: S.optional(__S(5792, __c181, 0)),
+          key: S.NullOr(__S(5793, __c181, 1)),
+          rotation: S.NullOr(__S(5794, __c181, 2)),
           lockedDataWithoutActiveKey: S.Number,
-          oldKeys: S.optional(__S(5540, __c173, 4)),
-          keys: __S(5542, __c173, 6),
-          passkeys: __S(5544, __c173, 8),
+          oldKeys: S.optional(__S(5796, __c181, 4)),
+          keys: __S(5798, __c181, 6),
+          passkeys: __S(5800, __c181, 8),
         }),
       ).annotate({ identifier: "CustomerKeyStatus" });
   }
 }
-function __c175(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12806,7 +13063,7 @@ function __c175(j: number): any {
       ).annotate({ identifier: "DownloadSandboxArtifactRequest" });
   }
 }
-function __c176(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -12814,7 +13071,7 @@ function __c176(j: number): any {
       });
   }
 }
-function __c177(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12827,16 +13084,16 @@ function __c177(j: number): any {
       ).annotate({ identifier: "DownloadSnapshotFileWithTicketRequest" });
   }
 }
-function __c178(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           publicKey: S.String,
-          proof: __S(5728, __c179, 0),
+          proof: __S(5984, __c187, 0),
           keepsSetupScripts: S.optional(S.Number),
           resealsEnvironments: S.optional(S.Boolean),
-          owner: S.optional(__S(5729, __c179, 1)),
+          owner: S.optional(__S(5985, __c187, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/account/key", code: 200 })),
       ).annotate({ identifier: "EnableCustomerKeyRequest" });
     case 1:
@@ -12862,31 +13119,31 @@ function __c178(j: number): any {
           script: S.optional(S.String),
           sealedScript: S.optional(S.String),
           sealedEnvelope: S.optional(S.String),
-          wrap: S.optional(S.NullOr(__S(5698, __c178, 2))),
+          wrap: S.optional(S.NullOr(__S(5954, __c186, 2))),
         }),
       ).annotate({ identifier: "EnableCustomerKeyResponseRemovedSetupScriptsItem" });
     case 4:
-      return S.Array(__S(5699, __c178, 3));
+      return S.Array(__S(5955, __c186, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
           scope: S.optional(S.String),
-          plan: S.optional(__S(5536, __c173, 0)),
-          key: S.NullOr(__S(5537, __c173, 1)),
-          rotation: S.NullOr(__S(5538, __c173, 2)),
+          plan: S.optional(__S(5792, __c181, 0)),
+          key: S.NullOr(__S(5793, __c181, 1)),
+          rotation: S.NullOr(__S(5794, __c181, 2)),
           lockedDataWithoutActiveKey: S.Number,
-          oldKeys: S.optional(__S(5540, __c173, 4)),
-          keys: __S(5542, __c173, 6),
-          passkeys: __S(5544, __c173, 8),
-          ownerRotation: S.optional(S.NullOr(__S(5697, __c178, 1))),
-          removedAiCredentials: S.optional(__S(3840, __c120, 0)),
-          removedSetupScripts: S.optional(__S(5700, __c178, 4)),
+          oldKeys: S.optional(__S(5796, __c181, 4)),
+          keys: __S(5798, __c181, 6),
+          passkeys: __S(5800, __c181, 8),
+          ownerRotation: S.optional(S.NullOr(__S(5953, __c186, 1))),
+          removedAiCredentials: S.optional(__S(4096, __c128, 0)),
+          removedSetupScripts: S.optional(__S(5956, __c186, 4)),
         }),
       ).annotate({ identifier: "EnableCustomerKeyResponse" });
   }
 }
-function __c179(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12904,7 +13161,7 @@ function __c179(j: number): any {
       ).annotate({ identifier: "EnableCustomerKeyRequestOwner" });
   }
 }
-function __c180(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12926,25 +13183,25 @@ function __c180(j: number): any {
           messageId: S.optional(S.String),
           offset: S.optional(S.Number),
           text: S.optional(S.String),
-          event: S.optional(__S(5824, __c182, 0)),
+          event: S.optional(__S(6080, __c190, 0)),
           cursor: S.optional(S.NullOr(S.String)),
-          streamedMessageIds: S.optional(__S(3840, __c120, 0)),
-          promptRun: S.optional(__S(5792, __c181, 0)),
+          streamedMessageIds: S.optional(__S(4096, __c128, 0)),
+          promptRun: S.optional(__S(6048, __c189, 0)),
           error: S.optional(S.String),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "EventStreamFrame" });
     case 2:
-      return S.Array(__S(5761, __c180, 1));
+      return S.Array(__S(6017, __c188, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(5762, __c180, 2),
+          items: __S(6018, __c188, 2),
         }),
       ).annotate({ identifier: "EventsStreamResponse" });
   }
 }
-function __c181(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12964,7 +13221,7 @@ function __c181(j: number): any {
       ).annotate({ identifier: "PromptRun" });
   }
 }
-function __c182(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12982,7 +13239,7 @@ function __c182(j: number): any {
       ).annotate({ identifier: "SandboxEvent" });
   }
 }
-function __c183(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12990,7 +13247,7 @@ function __c183(j: number): any {
           sandboxId: S.String.pipe(T.Label()),
           command: S.String,
           cwd: S.optional(S.String),
-          env: S.optional(__S(4320, __c135, 0)),
+          env: S.optional(__S(4576, __c143, 0)),
           stdin: S.optional(S.String),
           user: S.optional(S.String),
           timeoutSeconds: S.optional(S.Number),
@@ -13025,7 +13282,7 @@ function __c183(j: number): any {
       ).annotate({ identifier: "CommandStreamFrame" });
   }
 }
-function __c184(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13045,21 +13302,21 @@ function __c184(j: number): any {
         }),
       ).annotate({ identifier: "FindInFilesResponseMatchesItem" });
     case 2:
-      return S.Array(__S(5889, __c184, 1));
+      return S.Array(__S(6145, __c192, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
           success: S.optional(S.Boolean),
-          matches: __S(5890, __c184, 2),
+          matches: __S(6146, __c192, 2),
           truncated: S.Boolean,
-          errors: S.optional(__S(3840, __c120, 0)),
+          errors: S.optional(__S(4096, __c128, 0)),
         }),
       ).annotate({ identifier: "FindInFilesResponse" });
   }
 }
-function __c185(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13069,11 +13326,11 @@ function __c185(j: number): any {
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
           requireDiskRetention: S.optional(S.Boolean),
-          labels: S.optional(__S(4320, __c135, 0)),
+          labels: S.optional(__S(4576, __c143, 0)),
           failFast: S.optional(S.Boolean),
           monitoring: S.optional(S.Boolean),
-          network: S.optional(__S(4352, __c136, 0)),
-          env: S.optional(__S(4320, __c135, 0)),
+          network: S.optional(__S(4608, __c144, 0)),
+          env: S.optional(__S(4576, __c143, 0)),
           environment: S.optional(S.String),
           noEnv: S.optional(S.Boolean),
           keepFiles: S.optional(S.Boolean),
@@ -13083,7 +13340,7 @@ function __c185(j: number): any {
       ).annotate({ identifier: "ForkSandboxRequest" });
   }
 }
-function __c186(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13092,9 +13349,9 @@ function __c186(j: number): any {
           type: S.String,
           id: S.String,
           status: S.String,
-          sandbox: S.optional(S.NullOr(__S(4452, __c139, 4))),
+          sandbox: S.optional(S.NullOr(__S(4708, __c147, 4))),
           forced: S.optional(S.Boolean),
-          operation: S.optional(S.NullOr(__S(4416, __c138, 0))),
+          operation: S.optional(S.NullOr(__S(4672, __c146, 0))),
           statusUrl: S.optional(S.NullOr(S.String)),
           giftLimitNotice: S.optional(S.String),
           conversationId: S.optional(S.String),
@@ -13102,7 +13359,7 @@ function __c186(j: number): any {
       ).annotate({ identifier: "ForkSandboxResponse" });
   }
 }
-function __c187(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13113,7 +13370,7 @@ function __c187(j: number): any {
       ).annotate({ identifier: "GetAiProxyRequest" });
   }
 }
-function __c188(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13132,13 +13389,13 @@ function __c188(j: number): any {
           org: S.Boolean,
           enabled: S.Boolean,
           enabledAt: S.NullOr(S.String),
-          pricing: __S(6016, __c188, 0),
+          pricing: __S(6272, __c196, 0),
           proxyUrl: S.String,
         }),
       ).annotate({ identifier: "GetAiProxyResponse" });
   }
 }
-function __c189(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13157,13 +13414,13 @@ function __c189(j: number): any {
           sandboxId: S.NullOr(S.String),
           name: S.NullOr(S.String),
           blocked: S.Boolean,
-          usage: __S(6081, __c190, 1),
-          totals: __S(6082, __c190, 2),
+          usage: __S(6337, __c198, 1),
+          totals: __S(6338, __c198, 2),
           dollars: S.Number,
         }),
       ).annotate({ identifier: "SandboxAiUsage" });
     case 2:
-      return S.Array(__S(6049, __c189, 1));
+      return S.Array(__S(6305, __c197, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -13179,16 +13436,16 @@ function __c189(j: number): any {
           accountId: S.NullOr(S.String),
           profileId: S.NullOr(S.String),
           since: S.String,
-          sandboxes: __S(6050, __c189, 2),
-          usage: __S(6081, __c190, 1),
-          totals: __S(6082, __c190, 2),
+          sandboxes: __S(6306, __c197, 2),
+          usage: __S(6337, __c198, 1),
+          totals: __S(6338, __c198, 2),
           dollars: S.Number,
-          charged: S.optional(__S(6051, __c189, 3)),
+          charged: S.optional(__S(6307, __c197, 3)),
         }),
       ).annotate({ identifier: "GetAiUsageResponse" });
   }
 }
-function __c190(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13205,7 +13462,7 @@ function __c190(j: number): any {
         }),
       ).annotate({ identifier: "AiUsageRow" });
     case 1:
-      return S.Array(__S(6080, __c190, 0));
+      return S.Array(__S(6336, __c198, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13219,7 +13476,7 @@ function __c190(j: number): any {
       ).annotate({ identifier: "AiUsageTotals" });
   }
 }
-function __c191(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13232,7 +13489,7 @@ function __c191(j: number): any {
       return S.suspend(() =>
         S.Struct({
           expiresAt: S.optional(S.NullOr(S.String)),
-          actions: S.optional(__S(3840, __c120, 0)),
+          actions: S.optional(__S(4096, __c128, 0)),
           sandboxes: S.optional(S.Unknown),
           environments: S.optional(S.Unknown),
           restriction: S.optional(S.String),
@@ -13250,7 +13507,7 @@ function __c191(j: number): any {
         }),
       ).annotate({ identifier: "ApiKeyCreatedResource" });
     case 3:
-      return S.Array(__S(6114, __c191, 2));
+      return S.Array(__S(6370, __c199, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -13264,20 +13521,20 @@ function __c191(j: number): any {
           sandboxId: S.NullOr(S.String),
           createdAt: S.String,
           lastUsedAt: S.NullOr(S.String),
-          usage: __S(4576, __c143, 0),
+          usage: __S(4832, __c151, 0),
           running: S.optional(S.Number),
-          cost: S.optional(__S(4288, __c134, 0)),
-          resources: __S(4577, __c143, 1),
+          cost: S.optional(__S(4544, __c142, 0)),
+          resources: __S(4833, __c151, 1),
           expiresAt: S.optional(S.NullOr(S.String)),
           expired: S.optional(S.Boolean),
           expiringSoon: S.optional(S.Boolean),
-          scope: S.optional(__S(6113, __c191, 1)),
-          createdResources: __S(6115, __c191, 3),
+          scope: S.optional(__S(6369, __c199, 1)),
+          createdResources: __S(6371, __c199, 3),
         }),
       ).annotate({ identifier: "GetApiKeyUsageResponse" });
   }
 }
-function __c192(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13293,7 +13550,7 @@ function __c192(j: number): any {
       ).annotate({ identifier: "GetCallerAddressResponse" });
   }
 }
-function __c193(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13312,11 +13569,11 @@ function __c193(j: number): any {
         }),
       ).annotate({ identifier: "GetCiJobResponseRunnerSeriesItem" });
     case 2:
-      return S.Array(__S(6177, __c193, 1));
+      return S.Array(__S(6433, __c201, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          series: __S(6178, __c193, 2),
+          series: __S(6434, __c201, 2),
           cpuPctMax: S.Number,
           memPctMax: S.Number,
           memUsedMBMax: S.NullOr(S.Number),
@@ -13328,13 +13585,13 @@ function __c193(j: number): any {
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          job: __S(6209, __c194, 1),
-          runner: S.optional(S.NullOr(__S(6179, __c193, 3))),
+          job: __S(6465, __c202, 1),
+          runner: S.optional(S.NullOr(__S(6435, __c201, 3))),
         }),
       ).annotate({ identifier: "GetCiJobResponse" });
   }
 }
-function __c194(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13367,12 +13624,12 @@ function __c194(j: number): any {
           waitSeconds: S.optional(S.NullOr(S.Number)),
           runSeconds: S.optional(S.NullOr(S.Number)),
           costDollars: S.optional(S.NullOr(S.Number)),
-          rerun: S.optional(S.NullOr(__S(6208, __c194, 0))),
+          rerun: S.optional(S.NullOr(__S(6464, __c202, 0))),
         }),
       ).annotate({ identifier: "CiJob" });
   }
 }
-function __c195(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13390,7 +13647,7 @@ function __c195(j: number): any {
       ).annotate({ identifier: "GetCiJobLogResponse" });
   }
 }
-function __c196(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13414,7 +13671,7 @@ function __c196(j: number): any {
         }),
       ).annotate({ identifier: "GetCiOverviewResponseSetupStepsItem" });
     case 2:
-      return S.Array(__S(6273, __c196, 1));
+      return S.Array(__S(6529, __c204, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -13426,14 +13683,14 @@ function __c196(j: number): any {
         }),
       ).annotate({ identifier: "GetCiOverviewResponseSetupProblemsItem" });
     case 4:
-      return S.Array(__S(6275, __c196, 3));
+      return S.Array(__S(6531, __c204, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           complete: S.optional(S.Boolean),
           next: S.optional(S.NullOr(S.String)),
-          steps: S.optional(__S(6274, __c196, 2)),
-          problems: S.optional(__S(6276, __c196, 4)),
+          steps: S.optional(__S(6530, __c204, 2)),
+          problems: S.optional(__S(6532, __c204, 4)),
         }),
       ).annotate({ identifier: "GetCiOverviewResponseSetup" });
     case 6:
@@ -13450,7 +13707,7 @@ function __c196(j: number): any {
         }),
       ).annotate({ identifier: "CiRepository" });
     case 7:
-      return S.Array(__S(6278, __c196, 6));
+      return S.Array(__S(6534, __c204, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -13459,13 +13716,13 @@ function __c196(j: number): any {
           accountType: S.String,
           teamId: S.optional(S.NullOr(S.String)),
           allowPublicRepos: S.optional(S.Boolean),
-          publicRepoUsers: S.optional(__S(3840, __c120, 0)),
+          publicRepoUsers: S.optional(__S(4096, __c128, 0)),
           manageUrl: S.String,
-          repositories: __S(6279, __c196, 7),
+          repositories: __S(6535, __c204, 7),
         }),
       ).annotate({ identifier: "CiInstallation" });
     case 9:
-      return S.Array(__S(6280, __c196, 8));
+      return S.Array(__S(6536, __c204, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -13492,7 +13749,7 @@ function __c196(j: number): any {
         }),
       ).annotate({ identifier: "GetCiOverviewResponseStatsPerDayItem" });
     case 13:
-      return S.Array(__S(6284, __c196, 12));
+      return S.Array(__S(6540, __c204, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
@@ -13502,11 +13759,11 @@ function __c196(j: number): any {
           medianWaitSeconds: S.optional(S.NullOr(S.Number)),
           medianRunSeconds: S.optional(S.NullOr(S.Number)),
           costDollars: S.optional(S.Number),
-          perDay: S.optional(__S(6285, __c196, 13)),
+          perDay: S.optional(__S(6541, __c204, 13)),
         }),
       ).annotate({ identifier: "GetCiOverviewResponseStats" });
     case 15:
-      return S.Array(__S(6209, __c194, 1));
+      return S.Array(__S(6465, __c202, 1));
     case 16:
       return S.suspend(() =>
         S.Struct({
@@ -13517,7 +13774,7 @@ function __c196(j: number): any {
         }),
       ).annotate({ identifier: "GetCiOverviewResponseReposItem" });
     case 17:
-      return S.Array(__S(6288, __c196, 16));
+      return S.Array(__S(6544, __c204, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
@@ -13529,7 +13786,7 @@ function __c196(j: number): any {
         }),
       ).annotate({ identifier: "GetCiOverviewResponseSnapshotJobsItem" });
     case 19:
-      return S.Array(__S(6290, __c196, 18));
+      return S.Array(__S(6546, __c204, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
@@ -13546,30 +13803,30 @@ function __c196(j: number): any {
         }),
       ).annotate({ identifier: "GetCiOverviewResponseJobStatsItem" });
     case 21:
-      return S.Array(__S(6292, __c196, 20));
+      return S.Array(__S(6548, __c204, 20));
     case 22:
-      return S.Array(__S(6208, __c194, 0));
+      return S.Array(__S(6464, __c202, 0));
     case 23:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          setup: __S(6277, __c196, 5),
-          installations: __S(6281, __c196, 9),
-          filter: S.optional(__S(6282, __c196, 10)),
-          counts: __S(6283, __c196, 11),
-          stats: __S(6286, __c196, 14),
-          jobs: __S(6287, __c196, 15),
-          repos: S.optional(__S(6289, __c196, 17)),
-          snapshotJobs: S.optional(__S(6291, __c196, 19)),
-          jobStats: S.optional(__S(6293, __c196, 21)),
-          pausedRuns: S.optional(__S(6294, __c196, 22)),
+          setup: __S(6533, __c204, 5),
+          installations: __S(6537, __c204, 9),
+          filter: S.optional(__S(6538, __c204, 10)),
+          counts: __S(6539, __c204, 11),
+          stats: __S(6542, __c204, 14),
+          jobs: __S(6543, __c204, 15),
+          repos: S.optional(__S(6545, __c204, 17)),
+          snapshotJobs: S.optional(__S(6547, __c204, 19)),
+          jobStats: S.optional(__S(6549, __c204, 21)),
+          pausedRuns: S.optional(__S(6550, __c204, 22)),
           orgApp: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetCiOverviewResponse" });
   }
 }
-function __c197(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13589,12 +13846,12 @@ function __c197(j: number): any {
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          command: __S(3616, __c113, 0),
+          command: __S(3744, __c117, 0),
         }),
       ).annotate({ identifier: "GetCommandResponse" });
   }
 }
-function __c198(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13641,7 +13898,7 @@ function __c198(j: number): any {
       ).annotate({ identifier: "GetCommandStatusResponse" });
   }
 }
-function __c199(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13659,7 +13916,7 @@ function __c199(j: number): any {
           email: S.optional(S.NullOr(S.String)),
           displayName: S.optional(S.String),
           connectionMethod: S.optional(S.String),
-          connectionMethods: S.optional(__S(3840, __c120, 0)),
+          connectionMethods: S.optional(__S(4096, __c128, 0)),
           accountPlan: S.optional(S.String),
           serviceAccount: S.optional(S.Boolean),
           accountStatus: S.optional(S.String),
@@ -13680,12 +13937,12 @@ function __c199(j: number): any {
         S.Struct({
           ok: S.Boolean,
           type: S.String,
-          user: __S(6369, __c199, 1),
+          user: __S(6625, __c207, 1),
         }),
       ).annotate({ identifier: "GetCurrentUserResponse" });
   }
 }
-function __c200(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13694,69 +13951,6 @@ function __c200(j: number): any {
           xBoatOrg: S.optional(S.String.pipe(T.Header("X-Boat-Org"))),
         }).pipe(T.Http({ method: "GET", uri: "/account/key", code: 200 })),
       ).annotate({ identifier: "GetCustomerKeyRequest" });
-  }
-}
-function __c201(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/account/data-retention", code: 200 })),
-      ).annotate({ identifier: "GetDataRetentionRequest" });
-  }
-}
-function __c202(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-          type: S.String,
-          enabled: S.Boolean,
-          enabledAt: S.NullOr(S.String),
-          queuedSandboxes: S.optional(S.Number),
-          acceptedDeletionOperationsIrreversible: S.optional(S.Boolean),
-          snapshotsOff: S.optional(S.Boolean),
-          snapshotsOffAt: S.optional(S.NullOr(S.String)),
-          monitoringOff: S.optional(S.Boolean),
-          monitoringOffAt: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "GetDataRetentionResponse" });
-  }
-}
-function __c203(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          operationId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/deletion-operations/{operationId}", code: 200 })),
-      ).annotate({ identifier: "GetDeletionOperationRequest" });
-  }
-}
-function __c204(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sandboxId: S.String.pipe(T.Label()),
-          vnc: S.optional(S.Number.pipe(T.Query())),
-          theme: S.optional(S.String.pipe(T.Query())),
-          publicAccess: S.optional(S.Boolean),
-        }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandboxId}/desktop", code: 200 })),
-      ).annotate({ identifier: "GetDesktopStreamingUrlRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-          type: S.String,
-          success: S.optional(S.Boolean),
-          desktopUrl: S.optional(S.NullOr(S.String)),
-          ip: S.optional(S.NullOr(S.String)),
-          mode: S.optional(S.String),
-          provisioning: S.optional(S.Boolean),
-          message: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetDesktopStreamingUrlResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

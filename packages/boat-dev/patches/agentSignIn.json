@@ -1,0 +1,307 @@
+{
+  "description": "Adds the agent sign-in endpoints from Boat's auth.md (https://boat.dev/auth.md, steps 3, 4a, 4c and 5): `POST /api/boat/agent/identity`, `POST /api/boat/agent/identity/claim` and `POST /api/boat/oauth2/token`. The public OpenAPI document covers `/api/v1` only, and these live under `/api/boat` on the same origin, so they run on the server named `auth`, which the protocol maps to the origin of the API base URL. They take no API key. Register and claim send JSON; the token endpoint takes a form (auth.md: `Content-Type: application/x-www-form-urlencoded`). Claim tokens, identity assertions and access tokens are credentials, so they are sensitive. Observed on 2026-12-16, each the same with and without an empty `Authorization: Bearer ` header: `POST /api/boat/oauth2/token` with `grant_type=urn:workos:agent-auth:grant-type:claim&claim_token=bogus` answered 400 `{\"error\":\"invalid_claim_token\",\"error_description\":\"claim_token is wrong or expired.\"}`; `POST /api/boat/agent/identity` with `{\"type\":\"service_auth\",\"login_hint\":\"not-an-email\"}` answered 400 `{\"error\":\"invalid_request\",...}`; the JWT bearer grant with a bad assertion answered 400 `{\"error\":\"invalid_grant\",...}`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.boat.api#Boat/operations/-",
+      "value": {
+        "target": "com.boat.api#CreateAgentIdentity"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.boat.api#Boat/operations/-",
+      "value": {
+        "target": "com.boat.api#CreateAgentIdentityClaim"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.boat.api#Boat/operations/-",
+      "value": {
+        "target": "com.boat.api#CreateAgentToken"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.boat.api#AgentClaim",
+      "value": {
+        "type": "structure",
+        "members": {
+          "user_code": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The 6-digit code the user types on `verification_uri` after signing in."
+            }
+          },
+          "verification_uri": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The page the user opens to sign in to Boat."
+            }
+          },
+          "expires_in": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Seconds the user code stays valid."
+            }
+          },
+          "interval": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Seconds between token polls (5 when absent)."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The materials of a claim ceremony."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.boat.api#CreateAgentIdentity",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.boat.api#CreateAgentIdentityRequest"
+        },
+        "output": {
+          "target": "com.boat.api#CreateAgentIdentityResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/boat/agent/identity",
+            "code": 200,
+            "server": "auth"
+          },
+          "smithy.api#documentation": "Register an agent (auth.md step 3). `service_auth` with the user's email starts a claim: the response's `claim` block holds the page and the code for the user. `anonymous` returns a pre-claim identity assertion at once."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.boat.api#CreateAgentIdentityRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "`service_auth` (with `login_hint`) or `anonymous`."
+            }
+          },
+          "login_hint": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The user's email, for `service_auth`. Boat does not verify it."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.boat.api#CreateAgentIdentityResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "claim_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "Polls the claim with `createAgentToken`. Expires 24 hours after registration."
+            }
+          },
+          "claim": {
+            "target": "com.boat.api#AgentClaim",
+            "traits": {
+              "smithy.api#documentation": "The claim ceremony, for `service_auth`."
+            }
+          },
+          "identity_assertion": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The pre-claim identity assertion, for `anonymous`."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.boat.api#CreateAgentIdentityClaim",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.boat.api#CreateAgentIdentityClaimRequest"
+        },
+        "output": {
+          "target": "com.boat.api#CreateAgentIdentityClaimResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/boat/agent/identity/claim",
+            "code": 200,
+            "server": "auth"
+          },
+          "smithy.api#documentation": "Get the claim ceremony materials for a claim token (auth.md step 4a): for an `anonymous` registration, or a fresh code when the last one lapsed (`expired_token`)."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.boat.api#CreateAgentIdentityClaimRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "claim_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "email": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The email of the user who claims the agent."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.boat.api#CreateAgentIdentityClaimResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "claim_attempt": {
+            "target": "com.boat.api#AgentClaim",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.boat.api#CreateAgentToken",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.boat.api#CreateAgentTokenRequest"
+        },
+        "output": {
+          "target": "com.boat.api#CreateAgentTokenResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/boat/oauth2/token",
+            "code": 200,
+            "server": "auth",
+            "contentType": "form-urlencoded"
+          },
+          "smithy.api#documentation": "Poll a claim (`grant_type` `urn:workos:agent-auth:grant-type:claim`, auth.md step 4c) or exchange an identity assertion for a fresh API key (`urn:ietf:params:oauth:grant-type:jwt-bearer`, step 5; the previous key is revoked). A pending claim answers `authorization_pending` or `slow_down`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.boat.api#CreateAgentTokenRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "grant_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "claim_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "For the claim grant."
+            }
+          },
+          "assertion": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The identity assertion, for the JWT bearer grant."
+            }
+          },
+          "resource": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "`<origin>/api/v1/`, for the JWT bearer grant."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.boat.api#CreateAgentTokenResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "access_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "A Boat API key (`boat_...`). It lasts one hour."
+            }
+          },
+          "token_type": {
+            "target": "smithy.api#String"
+          },
+          "expires_in": {
+            "target": "smithy.api#Integer"
+          },
+          "scope": {
+            "target": "smithy.api#String"
+          },
+          "identity_assertion": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The claimed agent's renewed identity assertion. Replace the old one."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    }
+  ]
+}
