@@ -1,5 +1,5 @@
 {
-  "description": "Type Conflict (409) on createVolumeSnapshot so concurrent snapshot races are catchable.",
+  "description": "Type Conflict (409) on createVolumeSnapshot so concurrent snapshot races are catchable, and model the live 200 JSON response {\"Msg\":{\"backup\":{...}}} returned by POST /v1/apps/{app_name}/volumes/{volume_id}/snapshots (observed 2026-12-18 against api.machines.dev; the upstream spec leaves the 200 response content empty).",
   "patches": [
     {
       "op": "add",
@@ -7,6 +7,92 @@
       "value": {
         "target": "com.flyio.machines#Conflict"
       }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#CreateVolumeSnapshotBackup",
+      "value": {
+        "type": "structure",
+        "members": {
+          "app_id": {
+            "target": "smithy.api#String"
+          },
+          "created_at": {
+            "target": "smithy.api#String"
+          },
+          "digest": {
+            "target": "smithy.api#String"
+          },
+          "finished_at": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "graph_id": {
+            "target": "smithy.api#String"
+          },
+          "id": {
+            "target": "smithy.api#String"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "retention_days": {
+            "target": "smithy.api#String"
+          },
+          "size_bytes": {
+            "target": "smithy.api#String"
+          },
+          "state": {
+            "target": "smithy.api#String"
+          },
+          "type": {
+            "target": "smithy.api#String"
+          },
+          "updated_at": {
+            "target": "smithy.api#String"
+          },
+          "volume_id": {
+            "target": "smithy.api#String"
+          },
+          "volume_size_bytes": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#CreateVolumeSnapshotMsg",
+      "value": {
+        "type": "structure",
+        "members": {
+          "backup": {
+            "target": "com.flyio.machines#CreateVolumeSnapshotBackup"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#CreateVolumeSnapshotResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "Msg": {
+            "target": "com.flyio.machines#CreateVolumeSnapshotMsg"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.flyio.machines#CreateVolumeSnapshot/output/target",
+      "value": "com.flyio.machines#CreateVolumeSnapshotResponse"
     }
   ]
 }
