@@ -1,0 +1,23 @@
+{
+  "description": "Observed live on 2026-11-14: Mutation.serviceInstanceUpdate with input.railwayConfigFile set to '/railway.json' or 'railway.json' on a newly created service returned HTTP 200, no data, {\"message\":\"Config as Code (railway.json / railway.toml) is deprecated. Use Infrastructure as Code (.railway/railway.ts) instead. See https://docs.railway.com/infrastructure-as-code#migrating-from-config-as-code\",\"extensions\":{\"code\":\"BAD_USER_INPUT\"}}, which decoded as the catch-all RailwayValidationError. Match the deprecation message to RailwayConfigFileDeprecated on Mutation.serviceInstanceUpdate; messageIncludes outranks the BAD_USER_INPUT code matcher of RailwayValidationError.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/errors/RailwayConfigFileDeprecated",
+      "value": {
+        "description": "Railway rejected linking a Config as Code file (railway.json or railway.toml) because Config as Code is deprecated on services that do not already use it.",
+        "category": "badRequest",
+        "matchers": [
+          {
+            "messageIncludes": "Config as Code (railway.json / railway.toml) is deprecated"
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/serviceInstanceUpdate/errors/-",
+      "value": "RailwayConfigFileDeprecated"
+    }
+  ]
+}
