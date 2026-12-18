@@ -500,6 +500,11 @@ export interface SchemaAdvisorUpdateBenchmarkStatusRequest {
   /** Command to change the status: 'cancel'. */
   command: SchemaAdvisorUpdateBenchmarkStatusRequestCommand | (string & {});
 }
+/** Command to run. `apply` runs `applySql`, and on a finalized cutover plan undoes the swap; `materialize` runs the `materializeStatements` of an applied in-place plan, and `expectedSql` is `materializeSql`; `cleanup` runs `cleanupSql` on a finalized plan, which then becomes `complete`. Materialize returns once ClickHouse has registered the mutations; poll the finalization for `materialization` progress. */
+export type UpdateSchemaAdvisorFinalizationStatusRequestCommand =
+  | "apply"
+  | "materialize"
+  | "cleanup";
 export interface UpdateSchemaAdvisorFinalizationStatusRequest {
   /** ID of the organization that owns the service. */
   organizationId: string;
@@ -507,11 +512,13 @@ export interface UpdateSchemaAdvisorFinalizationStatusRequest {
   serviceId: string;
   /** ID of the Schema Advisor plan. */
   planId: string;
-  /** Command to run. `apply` runs `applySql`, and on a finalized cutover plan undoes the swap; `materialize` runs the `materializeStatements` of an applied in-place plan, and `expectedSql` is `materializeSql`; `cleanup` runs `cleanupSql` on a finalized plan, which then becomes `complete`. Materialize returns once ClickHouse has registered the mutations; poll the finalization for `materialization` progress. One of `apply`, `materialize`, `cleanup`. */
-  command: string;
+  /** Command to run. `apply` runs `applySql`, and on a finalized cutover plan undoes the swap; `materialize` runs the `materializeStatements` of an applied in-place plan, and `expectedSql` is `materializeSql`; `cleanup` runs `cleanupSql` on a finalized plan, which then becomes `complete`. Materialize returns once ClickHouse has registered the mutations; poll the finalization for `materialization` progress. */
+  command: UpdateSchemaAdvisorFinalizationStatusRequestCommand | (string & {});
   /** Exact SQL from the latest `GET` finalization response. */
   expectedSql: string;
 }
+/** Command to change the status. */
+export type UpdateSchemaAdvisorPlanStatusRequestCommand = "approve" | "dismiss";
 export interface UpdateSchemaAdvisorPlanStatusRequest {
   /** ID of the organization that owns the service. */
   organizationId: string;
@@ -519,8 +526,8 @@ export interface UpdateSchemaAdvisorPlanStatusRequest {
   serviceId: string;
   /** ID of the Schema Advisor plan. */
   planId: string;
-  /** Command to change the status. One of `approve`, `dismiss`. */
-  command: string;
+  /** Command to change the status. */
+  command: UpdateSchemaAdvisorPlanStatusRequestCommand | (string & {});
 }
 /** Command to change the status: 'cancel'. */
 export type UpdateSchemaAdvisorPromotionStatusRequestCommand = "cancel";

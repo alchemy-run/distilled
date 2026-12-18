@@ -813,6 +813,43 @@ export interface CancelReimbursementRequest {
   reimbursementId: string;
 }
 export interface CancelReimbursementResponse {}
+export interface CancelSendMoneyApprovalRequestRequest {
+  requestId: string;
+}
+export type RequestSendMoneyPaymentMethod =
+  | "ach"
+  | "check"
+  | "domesticWire"
+  | "internationalWire"
+  | "realTimePayment";
+export type PaymentApprovalReviewStatus = "approved" | "rejected";
+export interface PaymentApprovalReview {
+  reviewedAt: string;
+  reviewerUserId: string;
+  status: PaymentApprovalReviewStatus;
+}
+/** Approval decisions recorded against this request, ordered from oldest to most recent. */
+export type SendMoneyApprovalRequestResponseReviewsList = Array<PaymentApprovalReview>;
+export type ReviewRequestStatus = "pendingApproval" | "approved" | "rejected" | "cancelled";
+/** A pending or completed approval request for a Mercury payment. */
+export interface SendMoneyApprovalRequestResponse {
+  accountId: string;
+  amount: number;
+  createdAt: unknown;
+  memo?: string | null | undefined;
+  /** Total number of approvals required for this payment to be sent. Omitted for older requests where the requirement is not available. */
+  numberOfApproversRequired?: number | null | undefined;
+  paymentMethod: RequestSendMoneyPaymentMethod;
+  recipientId: string;
+  requestId: string;
+  requestedByUserId: unknown;
+  /** True when the approval requirement recorded for this payment names the requester as its approver. Reflects the recorded requirement, not the requester's current standing, so submitting the approval can still be refused. The value persists after the request settles and says only whether the requirement names the requester; whether an approval is still outstanding is carried by numberOfApproversRequired and status. Omitted for older requests where the requirement is not available. */
+  requesterMayApprove?: boolean | null | undefined;
+  /** Approval decisions recorded against this request, ordered from oldest to most recent. */
+  reviews: SendMoneyApprovalRequestResponseReviewsList;
+  scheduledSendDate?: unknown | null | undefined;
+  status: ReviewRequestStatus;
+}
 /** The tags of the categorization line. Omit to keep the tags of the line it replaces; a new line then has no tags. */
 export type BooksAPICategorizationSplitTagIdsList = Array<string>;
 /** One category of a transaction and the part of its amount that goes to it. */
@@ -1412,6 +1449,7 @@ export interface ApiV1ArCustomerResponseData {
   id: unknown;
   /** Name of customer. */
   name: string;
+  virtualAccountProvisioned: unknown;
 }
 export interface CreateInternalTransferRequest {
   amount: number;
@@ -1773,6 +1811,9 @@ export interface Transaction {
   generalLedgerCodeName?: string | null | undefined;
   /** GL code allocations assigned to this transaction via a connected accounting software integration (e.g. QuickBooks, Xero, NetSuite). Each allocation has a GL code name and the amount allocated to it; amounts sum to the transaction total when the transaction is fully categorized. Empty if no GL codes have been assigned. Distinct from Mercury custom categories (see transactionCategoryData). */
   glAllocations: TransactionGlAllocationsList;
+  glCodeConfidence?: unknown | null | undefined;
+  glCodeRuleId?: unknown | null | undefined;
+  glCodeSimilarTransactionId?: unknown | null | undefined;
   glCodeSource?: unknown | null | undefined;
   hasGeneratedReceipt: boolean;
   id: string;
@@ -3902,40 +3943,6 @@ export type GetSafeRequestsResponse = GetSafeRequestsResponseBodyList;
 export interface GetSendMoneyApprovalRequestRequest {
   requestId: string;
 }
-export type RequestSendMoneyPaymentMethod =
-  | "ach"
-  | "check"
-  | "domesticWire"
-  | "internationalWire"
-  | "realTimePayment";
-export type PaymentApprovalReviewStatus = "approved" | "rejected";
-export interface PaymentApprovalReview {
-  reviewedAt: string;
-  reviewerUserId: string;
-  status: PaymentApprovalReviewStatus;
-}
-/** Approval decisions recorded against this request, ordered from oldest to most recent. */
-export type SendMoneyApprovalRequestResponseReviewsList = Array<PaymentApprovalReview>;
-export type ReviewRequestStatus = "pendingApproval" | "approved" | "rejected" | "cancelled";
-/** A pending or completed approval request for a Mercury payment. */
-export interface SendMoneyApprovalRequestResponse {
-  accountId: string;
-  amount: number;
-  createdAt: unknown;
-  memo?: string | null | undefined;
-  /** Total number of approvals required for this payment to be sent. Omitted for older requests where the requirement is not available. */
-  numberOfApproversRequired?: number | null | undefined;
-  paymentMethod: RequestSendMoneyPaymentMethod;
-  recipientId: string;
-  requestId: string;
-  requestedByUserId: unknown;
-  /** True when the approval requirement recorded for this payment names the requester as its approver. Reflects the recorded requirement, not the requester's current standing, so submitting the approval can still be refused. The value persists after the request settles and says only whether the requirement names the requester; whether an approval is still outstanding is carried by numberOfApproversRequired and status. Omitted for older requests where the requirement is not available. */
-  requesterMayApprove?: boolean | null | undefined;
-  /** Approval decisions recorded against this request, ordered from oldest to most recent. */
-  reviews: SendMoneyApprovalRequestResponseReviewsList;
-  scheduledSendDate?: unknown | null | undefined;
-  status: ReviewRequestStatus;
-}
 export interface GetStatementPdfRequest {
   statementId: string;
 }
@@ -4806,14 +4813,15 @@ export type ListTransactionsRequestStatusItem =
 export type ListTransactionsRequestStatusList = Array<
   ListTransactionsRequestStatusItem | (string & {})
 >;
-/** Repeat to filter by any of pending, reviewed, syncing, synced, errored, or excluded. These are the same values as accountingStatus.status on a transaction. Omit the param to return every status. reviewGroup can only be combined with pending. */
+/** Repeat to filter by any of pending, reviewed, syncing, synced, errored, excluded, or unsyncable. These are the same values as accountingStatus.status on a transaction. Omit the param to return every status. reviewGroup can only be combined with pending. */
 export type ListTransactionsRequestAccountingStatusItem =
   | "pending"
   | "reviewed"
   | "syncing"
   | "synced"
   | "errored"
-  | "excluded";
+  | "excluded"
+  | "unsyncable";
 export type ListTransactionsRequestAccountingStatusList = Array<
   ListTransactionsRequestAccountingStatusItem | (string & {})
 >;
@@ -5338,8 +5346,8 @@ export const approveReimbursement: API.OperationMethod<
   ApproveReimbursementError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4672, __c146, 0) as any as S.Schema<ApproveReimbursementRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<ApproveReimbursementResponse>,
+  input: __S(4704, __c147, 0) as any as S.Schema<ApproveReimbursementRequest>,
+  output: __S(4736, __c148, 0) as any as S.Schema<ApproveReimbursementResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5356,8 +5364,8 @@ export const archiveBudget: API.OperationMethod<
   ArchiveBudgetError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5184, __c162, 0) as any as S.Schema<ArchiveBudgetRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<ArchiveBudgetResponse>,
+  input: __S(5216, __c163, 0) as any as S.Schema<ArchiveBudgetRequest>,
+  output: __S(4736, __c148, 0) as any as S.Schema<ArchiveBudgetResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5374,8 +5382,8 @@ export const assignTransactionToBudget: API.OperationMethod<
   AssignTransactionToBudgetError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5536, __c173, 0) as any as S.Schema<AssignTransactionToBudgetRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<AssignTransactionToBudgetResponse>,
+  input: __S(5568, __c174, 0) as any as S.Schema<AssignTransactionToBudgetRequest>,
+  output: __S(4736, __c148, 0) as any as S.Schema<AssignTransactionToBudgetResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5397,8 +5405,8 @@ export const attachUploadToTransaction: API.OperationMethod<
   AttachUploadToTransactionError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5920, __c185, 0) as any as S.Schema<AttachUploadToTransactionRequest>,
-  output: __S(5921, __c185, 1) as any as S.Schema<ApiV1TransactionAttachmentResponse>,
+  input: __S(5952, __c186, 0) as any as S.Schema<AttachUploadToTransactionRequest>,
+  output: __S(5953, __c186, 1) as any as S.Schema<ApiV1TransactionAttachmentResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5434,7 +5442,7 @@ export const bulkDeleteBooksJournalEntries: API.OperationMethod<
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<BulkDeleteBooksJournalEntriesRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<BulkDeleteBooksJournalEntriesResponse>,
+  output: __S(4736, __c148, 0) as any as S.Schema<BulkDeleteBooksJournalEntriesResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5451,8 +5459,8 @@ export const bulkUpdateBooksJournalEntries: API.OperationMethod<
   BulkUpdateBooksJournalEntriesError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(519, __c16, 7) as any as S.Schema<BulkUpdateBooksJournalEntriesRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<BulkUpdateBooksJournalEntriesResponse>,
+  input: __S(423, __c13, 7) as any as S.Schema<BulkUpdateBooksJournalEntriesRequest>,
+  output: __S(4736, __c148, 0) as any as S.Schema<BulkUpdateBooksJournalEntriesResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5469,8 +5477,8 @@ export const cancelApprovalRequest: API.OperationMethod<
   CancelApprovalRequestError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<CancelApprovalRequestRequest>,
-  output: __S(930, __c29, 2) as any as S.Schema<ApprovalRequestResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<CancelApprovalRequestRequest>,
+  output: __S(866, __c27, 2) as any as S.Schema<ApprovalRequestResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5487,8 +5495,8 @@ export const cancelCard: API.OperationMethod<
   CancelCardError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<CancelCardRequest>,
-  output: __S(1442, __c45, 2) as any as S.Schema<Card>,
+  input: __S(1216, __c38, 0) as any as S.Schema<CancelCardRequest>,
+  output: __S(1378, __c43, 2) as any as S.Schema<Card>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5505,8 +5513,8 @@ export const cancelInvoice: API.OperationMethod<
   CancelInvoiceError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<CancelInvoiceRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<CancelInvoiceResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<CancelInvoiceRequest>,
+  output: __S(4736, __c148, 0) as any as S.Schema<CancelInvoiceResponse>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5523,14 +5531,32 @@ export const cancelReimbursement: API.OperationMethod<
   CancelReimbursementError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<CancelReimbursementRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<CancelReimbursementResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<CancelReimbursementRequest>,
+  output: __S(4736, __c148, 0) as any as S.Schema<CancelReimbursementResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CancelReimbursement",
+}));
+
+export type CancelSendMoneyApprovalRequestError = Forbidden | NotFound | Conflict | MercuryOpError;
+/** Cancel a send money request Cancel a pending send money request you submitted. Only the requester can cancel a request, and only while it is pending; approvers then see it as cancelled. */
+export const cancelSendMoneyApprovalRequest: API.OperationMethod<
+  CancelSendMoneyApprovalRequestRequest,
+  SendMoneyApprovalRequestResponse,
+  CancelSendMoneyApprovalRequestError,
+  MercuryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2464, __c77, 0) as any as S.Schema<CancelSendMoneyApprovalRequestRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<SendMoneyApprovalRequestResponse>,
+  errors: [Forbidden, NotFound, Conflict],
+  serviceErrors: MercuryServiceErrors,
+  protocol: MercuryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CancelSendMoneyApprovalRequest",
 }));
 
 export type CategorizeBooksTransactionsError = BadRequest | MercuryOpError;
@@ -5541,8 +5567,8 @@ export const categorizeBooksTransactions: API.OperationMethod<
   CategorizeBooksTransactionsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2532, __c79, 4) as any as S.Schema<CategorizeBooksTransactionsRequest>,
-  output: __S(2535, __c79, 7) as any as S.Schema<CategorizeBooksAPITransactionsResponse>,
+  input: __S(2692, __c84, 4) as any as S.Schema<CategorizeBooksTransactionsRequest>,
+  output: __S(2695, __c84, 7) as any as S.Schema<CategorizeBooksAPITransactionsResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5565,8 +5591,8 @@ export const createAttachmentUploadUrl: API.OperationMethod<
   CreateAttachmentUploadUrlError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<CreateAttachmentUploadUrlRequest>,
-  output: __S(2689, __c84, 1) as any as S.Schema<ApiV1AttachmentUploadUrlResponse>,
+  input: __S(2752, __c86, 0) as any as S.Schema<CreateAttachmentUploadUrlRequest>,
+  output: __S(2753, __c86, 1) as any as S.Schema<ApiV1AttachmentUploadUrlResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5583,8 +5609,8 @@ export const createBooksBill: API.OperationMethod<
   CreateBooksBillError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<CreateBooksBillRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<BooksAPIBill>,
+  input: __S(2784, __c87, 0) as any as S.Schema<CreateBooksBillRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<BooksAPIBill>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5601,8 +5627,8 @@ export const createBooksCategorizationRule: API.OperationMethod<
   CreateBooksCategorizationRuleError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<CreateBooksCategorizationRuleRequest>,
-  output: __S(2849, __c89, 1) as any as S.Schema<CreateBooksAPICategorizationRuleResponse>,
+  input: __S(2912, __c91, 0) as any as S.Schema<CreateBooksCategorizationRuleRequest>,
+  output: __S(2913, __c91, 1) as any as S.Schema<CreateBooksAPICategorizationRuleResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5619,8 +5645,8 @@ export const createBooksClose: API.OperationMethod<
   CreateBooksCloseError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<CreateBooksCloseRequest>,
-  output: __S(2913, __c91, 1) as any as S.Schema<CreateBooksAPICloseResponse>,
+  input: __S(2976, __c93, 0) as any as S.Schema<CreateBooksCloseRequest>,
+  output: __S(2977, __c93, 1) as any as S.Schema<CreateBooksAPICloseResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5637,8 +5663,8 @@ export const createBooksInvoice: API.OperationMethod<
   CreateBooksInvoiceError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<CreateBooksInvoiceRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<BooksAPIInvoice>,
+  input: __S(3008, __c94, 0) as any as S.Schema<CreateBooksInvoiceRequest>,
+  output: __S(3040, __c95, 0) as any as S.Schema<BooksAPIInvoice>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5655,8 +5681,8 @@ export const createBooksLedgers: API.OperationMethod<
   CreateBooksLedgersError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3010, __c94, 2) as any as S.Schema<CreateBooksLedgersRequest>,
-  output: __S(3042, __c95, 2) as any as S.Schema<CreateBooksAPILedgersResponse>,
+  input: __S(3074, __c96, 2) as any as S.Schema<CreateBooksLedgersRequest>,
+  output: __S(3106, __c97, 2) as any as S.Schema<CreateBooksAPILedgersResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5673,8 +5699,8 @@ export const createBooksPaymentApplications: API.OperationMethod<
   CreateBooksPaymentApplicationsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3138, __c98, 2) as any as S.Schema<CreateBooksPaymentApplicationsRequest>,
-  output: __S(3203, __c100, 3) as any as S.Schema<BooksAPIPaymentApplicationsResponse>,
+  input: __S(3202, __c100, 2) as any as S.Schema<CreateBooksPaymentApplicationsRequest>,
+  output: __S(3267, __c102, 3) as any as S.Schema<BooksAPIPaymentApplicationsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5691,8 +5717,8 @@ export const createBooksTag: API.OperationMethod<
   CreateBooksTagError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<CreateBooksTagRequest>,
-  output: __S(3264, __c102, 0) as any as S.Schema<BooksAPITagResponse>,
+  input: __S(3296, __c103, 0) as any as S.Schema<CreateBooksTagRequest>,
+  output: __S(3328, __c104, 0) as any as S.Schema<BooksAPITagResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5709,8 +5735,8 @@ export const createBooksTagGroup: API.OperationMethod<
   CreateBooksTagGroupError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<CreateBooksTagGroupRequest>,
-  output: __S(3360, __c105, 0) as any as S.Schema<BooksAPITagGroupResponse>,
+  input: __S(3392, __c106, 0) as any as S.Schema<CreateBooksTagGroupRequest>,
+  output: __S(3424, __c107, 0) as any as S.Schema<BooksAPITagGroupResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5727,8 +5753,8 @@ export const createBudget: API.OperationMethod<
   CreateBudgetError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<CreateBudgetRequest>,
-  output: __S(3456, __c108, 0) as any as S.Schema<ApiV1BudgetIdResponse>,
+  input: __S(3488, __c109, 0) as any as S.Schema<CreateBudgetRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<ApiV1BudgetIdResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5745,8 +5771,8 @@ export const createCard: API.OperationMethod<
   CreateCardError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3490, __c109, 2) as any as S.Schema<CreateCardRequest>,
-  output: __S(1442, __c45, 2) as any as S.Schema<Card>,
+  input: __S(3554, __c111, 2) as any as S.Schema<CreateCardRequest>,
+  output: __S(1378, __c43, 2) as any as S.Schema<Card>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5763,8 +5789,8 @@ export const createCategory: API.OperationMethod<
   CreateCategoryError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<CreateCategoryRequest>,
-  output: __S(3552, __c111, 0) as any as S.Schema<CategoryData>,
+  input: __S(3584, __c112, 0) as any as S.Schema<CreateCategoryRequest>,
+  output: __S(3616, __c113, 0) as any as S.Schema<CategoryData>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5781,8 +5807,8 @@ export const createCustomer: API.OperationMethod<
   CreateCustomerError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<CreateCustomerRequest>,
-  output: __S(3649, __c114, 1) as any as S.Schema<ApiV1ArCustomerResponseData>,
+  input: __S(3648, __c114, 0) as any as S.Schema<CreateCustomerRequest>,
+  output: __S(3713, __c116, 1) as any as S.Schema<ApiV1ArCustomerResponseData>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5799,8 +5825,8 @@ export const createInternalTransfer: API.OperationMethod<
   CreateInternalTransferError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<CreateInternalTransferRequest>,
-  output: __S(3681, __c115, 1) as any as S.Schema<InternalTransferAPIResponse>,
+  input: __S(3744, __c117, 0) as any as S.Schema<CreateInternalTransferRequest>,
+  output: __S(3745, __c117, 1) as any as S.Schema<InternalTransferAPIResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5817,8 +5843,8 @@ export const createInvoice: API.OperationMethod<
   CreateInvoiceError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<CreateInvoiceRequest>,
-  output: __S(3842, __c120, 2) as any as S.Schema<ApiV1ArInvoiceResponse>,
+  input: __S(3872, __c121, 0) as any as S.Schema<CreateInvoiceRequest>,
+  output: __S(3906, __c122, 2) as any as S.Schema<ApiV1ArInvoiceResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5835,8 +5861,8 @@ export const createProduct: API.OperationMethod<
   CreateProductError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<CreateProductRequest>,
-  output: __S(3904, __c122, 0) as any as S.Schema<ApiV1ArProductResponseData>,
+  input: __S(3936, __c123, 0) as any as S.Schema<CreateProductRequest>,
+  output: __S(3968, __c124, 0) as any as S.Schema<ApiV1ArProductResponseData>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5853,8 +5879,8 @@ export const createReceiptUploadUrl: API.OperationMethod<
   CreateReceiptUploadUrlError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<CreateReceiptUploadUrlRequest>,
-  output: __S(3937, __c123, 1) as any as S.Schema<ApiV1ReceiptUploadUrlResponse>,
+  input: __S(4000, __c125, 0) as any as S.Schema<CreateReceiptUploadUrlRequest>,
+  output: __S(4001, __c125, 1) as any as S.Schema<ApiV1ReceiptUploadUrlResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5871,8 +5897,8 @@ export const createRecipient: API.OperationMethod<
   CreateRecipientError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<CreateRecipientRequest>,
-  output: __S(4067, __c127, 3) as any as S.Schema<RecipientInfo>,
+  input: __S(4032, __c126, 0) as any as S.Schema<CreateRecipientRequest>,
+  output: __S(4131, __c129, 3) as any as S.Schema<RecipientInfo>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5889,8 +5915,8 @@ export const createRecipientInvite: API.OperationMethod<
   CreateRecipientInviteError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c128, 0) as any as S.Schema<CreateRecipientInviteRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<RecipientInviteApiResponse>,
+  input: __S(4160, __c130, 0) as any as S.Schema<CreateRecipientInviteRequest>,
+  output: __S(4192, __c131, 0) as any as S.Schema<RecipientInviteApiResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5907,8 +5933,8 @@ export const createReimbursement: API.OperationMethod<
   CreateReimbursementError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<CreateReimbursementRequest>,
-  output: __S(3456, __c108, 0) as any as S.Schema<ApiV1CreateReimbursementResponse>,
+  input: __S(4224, __c132, 0) as any as S.Schema<CreateReimbursementRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<ApiV1CreateReimbursementResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5925,8 +5951,8 @@ export const createTransaction: API.OperationMethod<
   CreateTransactionError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<CreateTransactionRequest>,
-  output: __S(3788, __c118, 12) as any as S.Schema<Transaction>,
+  input: __S(4256, __c133, 0) as any as S.Schema<CreateTransactionRequest>,
+  output: __S(3852, __c120, 12) as any as S.Schema<Transaction>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5943,8 +5969,8 @@ export const createWebhook: API.OperationMethod<
   CreateWebhookError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<CreateWebhookRequest>,
-  output: __S(4288, __c134, 0) as any as S.Schema<ApiWebhookResponse>,
+  input: __S(4320, __c135, 0) as any as S.Schema<CreateWebhookRequest>,
+  output: __S(4352, __c136, 0) as any as S.Schema<ApiWebhookResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5961,8 +5987,8 @@ export const deleteBooksCategorizationRule: API.OperationMethod<
   DeleteBooksCategorizationRuleError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<DeleteBooksCategorizationRuleRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<DeleteBooksCategorizationRuleResponse>,
+  input: __S(4384, __c137, 0) as any as S.Schema<DeleteBooksCategorizationRuleRequest>,
+  output: __S(4736, __c148, 0) as any as S.Schema<DeleteBooksCategorizationRuleResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5979,8 +6005,8 @@ export const deleteBooksLedgers: API.OperationMethod<
   DeleteBooksLedgersError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<DeleteBooksLedgersRequest>,
-  output: __S(4355, __c136, 3) as any as S.Schema<DeleteBooksAPILedgersResponse>,
+  input: __S(4416, __c138, 0) as any as S.Schema<DeleteBooksLedgersRequest>,
+  output: __S(4419, __c138, 3) as any as S.Schema<DeleteBooksAPILedgersResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -5997,8 +6023,8 @@ export const deleteBooksPaymentApplications: API.OperationMethod<
   DeleteBooksPaymentApplicationsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<DeleteBooksPaymentApplicationsRequest>,
-  output: __S(3203, __c100, 3) as any as S.Schema<BooksAPIPaymentApplicationsResponse>,
+  input: __S(4448, __c139, 0) as any as S.Schema<DeleteBooksPaymentApplicationsRequest>,
+  output: __S(3267, __c102, 3) as any as S.Schema<BooksAPIPaymentApplicationsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6015,8 +6041,8 @@ export const deleteCategory: API.OperationMethod<
   DeleteCategoryError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<DeleteCategoryRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<DeleteCategoryResponse>,
+  input: __S(4480, __c140, 0) as any as S.Schema<DeleteCategoryRequest>,
+  output: __S(4736, __c148, 0) as any as S.Schema<DeleteCategoryResponse>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6033,8 +6059,8 @@ export const deleteCustomer: API.OperationMethod<
   DeleteCustomerError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<DeleteCustomerRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<DeleteCustomerResponse>,
+  input: __S(4512, __c141, 0) as any as S.Schema<DeleteCustomerRequest>,
+  output: __S(4736, __c148, 0) as any as S.Schema<DeleteCustomerResponse>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6051,8 +6077,8 @@ export const deleteProduct: API.OperationMethod<
   DeleteProductError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<DeleteProductRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<DeleteProductResponse>,
+  input: __S(4544, __c142, 0) as any as S.Schema<DeleteProductRequest>,
+  output: __S(4736, __c148, 0) as any as S.Schema<DeleteProductResponse>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6069,8 +6095,8 @@ export const deleteRecipient: API.OperationMethod<
   DeleteRecipientError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4512, __c141, 0) as any as S.Schema<DeleteRecipientRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<DeleteRecipientResponse>,
+  input: __S(4576, __c143, 0) as any as S.Schema<DeleteRecipientRequest>,
+  output: __S(4736, __c148, 0) as any as S.Schema<DeleteRecipientResponse>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6087,8 +6113,8 @@ export const deleteRecipientInvite: API.OperationMethod<
   DeleteRecipientInviteError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4544, __c142, 0) as any as S.Schema<DeleteRecipientInviteRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<DeleteRecipientInviteResponse>,
+  input: __S(4608, __c144, 0) as any as S.Schema<DeleteRecipientInviteRequest>,
+  output: __S(4736, __c148, 0) as any as S.Schema<DeleteRecipientInviteResponse>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6105,8 +6131,8 @@ export const deleteWebhook: API.OperationMethod<
   DeleteWebhookError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4576, __c143, 0) as any as S.Schema<DeleteWebhookRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<DeleteWebhookResponse>,
+  input: __S(4640, __c145, 0) as any as S.Schema<DeleteWebhookRequest>,
+  output: __S(4736, __c148, 0) as any as S.Schema<DeleteWebhookResponse>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6123,8 +6149,8 @@ export const denyReimbursement: API.OperationMethod<
   DenyReimbursementError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4608, __c144, 0) as any as S.Schema<DenyReimbursementRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<DenyReimbursementResponse>,
+  input: __S(4672, __c146, 0) as any as S.Schema<DenyReimbursementRequest>,
+  output: __S(4736, __c148, 0) as any as S.Schema<DenyReimbursementResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6141,8 +6167,8 @@ export const editCategory: API.OperationMethod<
   EditCategoryError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<EditCategoryRequest>,
-  output: __S(3552, __c111, 0) as any as S.Schema<CategoryData>,
+  input: __S(4768, __c149, 0) as any as S.Schema<EditCategoryRequest>,
+  output: __S(3616, __c113, 0) as any as S.Schema<CategoryData>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6159,8 +6185,8 @@ export const freezeCard: API.OperationMethod<
   FreezeCardError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4736, __c148, 0) as any as S.Schema<FreezeCardRequest>,
-  output: __S(1442, __c45, 2) as any as S.Schema<Card>,
+  input: __S(4800, __c150, 0) as any as S.Schema<FreezeCardRequest>,
+  output: __S(1378, __c43, 2) as any as S.Schema<Card>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6177,8 +6203,8 @@ export const getAccountCards: API.OperationMethod<
   GetAccountCardsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4768, __c149, 0) as any as S.Schema<GetAccountCardsRequest>,
-  output: __S(4771, __c149, 3) as any as S.Schema<AccountCardsResponse>,
+  input: __S(4832, __c151, 0) as any as S.Schema<GetAccountCardsRequest>,
+  output: __S(4835, __c151, 3) as any as S.Schema<AccountCardsResponse>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6195,8 +6221,8 @@ export const getAccounts: API.OperationMethod<
   GetAccountsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<GetAccountsRequest>,
-  output: __S(4803, __c150, 3) as any as S.Schema<AccountsPaginatedResponse>,
+  input: __S(4864, __c152, 0) as any as S.Schema<GetAccountsRequest>,
+  output: __S(4867, __c152, 3) as any as S.Schema<AccountsPaginatedResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6213,8 +6239,8 @@ export const getAccountStatements: API.OperationMethod<
   GetAccountStatementsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<GetAccountStatementsRequest>,
-  output: __S(4867, __c152, 3) as any as S.Schema<DepositoryAccountStatementsPaginatedResponse>,
+  input: __S(4928, __c154, 0) as any as S.Schema<GetAccountStatementsRequest>,
+  output: __S(4931, __c154, 3) as any as S.Schema<DepositoryAccountStatementsPaginatedResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6231,8 +6257,8 @@ export const getApprovalRequest: API.OperationMethod<
   GetApprovalRequestError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4928, __c154, 0) as any as S.Schema<GetApprovalRequestRequest>,
-  output: __S(930, __c29, 2) as any as S.Schema<ApprovalRequestResponse>,
+  input: __S(4992, __c156, 0) as any as S.Schema<GetApprovalRequestRequest>,
+  output: __S(866, __c27, 2) as any as S.Schema<ApprovalRequestResponse>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6249,8 +6275,8 @@ export const getAutoTransferRules: API.OperationMethod<
   GetAutoTransferRulesError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4960, __c155, 0) as any as S.Schema<GetAutoTransferRulesRequest>,
-  output: __S(4967, __c155, 7) as any as S.Schema<AutoTransferRulesResponse>,
+  input: __S(5024, __c157, 0) as any as S.Schema<GetAutoTransferRulesRequest>,
+  output: __S(5031, __c157, 7) as any as S.Schema<AutoTransferRulesResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6267,8 +6293,8 @@ export const getBooksBalanceSheet: API.OperationMethod<
   GetBooksBalanceSheetError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c156, 0) as any as S.Schema<GetBooksBalanceSheetRequest>,
-  output: __S(5060, __c158, 4) as any as S.Schema<BooksAPIReport>,
+  input: __S(5056, __c158, 0) as any as S.Schema<GetBooksBalanceSheetRequest>,
+  output: __S(5124, __c160, 4) as any as S.Schema<BooksAPIReport>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6285,8 +6311,8 @@ export const getBooksBill: API.OperationMethod<
   GetBooksBillError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5088, __c159, 0) as any as S.Schema<GetBooksBillRequest>,
-  output: __S(5089, __c159, 1) as any as S.Schema<GetBooksAPIBillResponse>,
+  input: __S(5152, __c161, 0) as any as S.Schema<GetBooksBillRequest>,
+  output: __S(5153, __c161, 1) as any as S.Schema<GetBooksAPIBillResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6303,8 +6329,8 @@ export const getBooksBills: API.OperationMethod<
   GetBooksBillsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5120, __c160, 0) as any as S.Schema<GetBooksBillsRequest>,
-  output: __S(5122, __c160, 2) as any as S.Schema<GetBooksAPIBillsResponse>,
+  input: __S(5184, __c162, 0) as any as S.Schema<GetBooksBillsRequest>,
+  output: __S(5186, __c162, 2) as any as S.Schema<GetBooksAPIBillsResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6321,8 +6347,8 @@ export const getBooksCashFlow: API.OperationMethod<
   GetBooksCashFlowError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5152, __c161, 0) as any as S.Schema<GetBooksCashFlowRequest>,
-  output: __S(5159, __c161, 7) as any as S.Schema<BooksAPICashFlowReport>,
+  input: __S(5248, __c164, 0) as any as S.Schema<GetBooksCashFlowRequest>,
+  output: __S(5255, __c164, 7) as any as S.Schema<BooksAPICashFlowReport>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6339,8 +6365,8 @@ export const getBooksCategorizationRules: API.OperationMethod<
   GetBooksCategorizationRulesError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5216, __c163, 0) as any as S.Schema<GetBooksCategorizationRulesRequest>,
-  output: __S(5218, __c163, 2) as any as S.Schema<GetBooksAPICategorizationRulesResponse>,
+  input: __S(5280, __c165, 0) as any as S.Schema<GetBooksCategorizationRulesRequest>,
+  output: __S(5282, __c165, 2) as any as S.Schema<GetBooksAPICategorizationRulesResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6357,8 +6383,8 @@ export const getBooksCloses: API.OperationMethod<
   GetBooksClosesError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5248, __c164, 0) as any as S.Schema<GetBooksClosesRequest>,
-  output: __S(5251, __c164, 3) as any as S.Schema<GetBooksAPIClosesResponse>,
+  input: __S(5312, __c166, 0) as any as S.Schema<GetBooksClosesRequest>,
+  output: __S(5315, __c166, 3) as any as S.Schema<GetBooksAPIClosesResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6375,8 +6401,8 @@ export const getBooksInstances: API.OperationMethod<
   GetBooksInstancesError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5280, __c165, 0) as any as S.Schema<GetBooksInstancesRequest>,
-  output: __S(5283, __c165, 3) as any as S.Schema<GetBooksAPIInstancesResponse>,
+  input: __S(5344, __c167, 0) as any as S.Schema<GetBooksInstancesRequest>,
+  output: __S(5347, __c167, 3) as any as S.Schema<GetBooksAPIInstancesResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6393,8 +6419,8 @@ export const getBooksIntegrations: API.OperationMethod<
   GetBooksIntegrationsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5312, __c166, 0) as any as S.Schema<GetBooksIntegrationsRequest>,
-  output: __S(5315, __c166, 3) as any as S.Schema<GetBooksAPIIntegrationsResponse>,
+  input: __S(5376, __c168, 0) as any as S.Schema<GetBooksIntegrationsRequest>,
+  output: __S(5379, __c168, 3) as any as S.Schema<GetBooksAPIIntegrationsResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6411,8 +6437,8 @@ export const getBooksInvoice: API.OperationMethod<
   GetBooksInvoiceError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5344, __c167, 0) as any as S.Schema<GetBooksInvoiceRequest>,
-  output: __S(5345, __c167, 1) as any as S.Schema<GetBooksAPIInvoiceResponse>,
+  input: __S(5408, __c169, 0) as any as S.Schema<GetBooksInvoiceRequest>,
+  output: __S(5409, __c169, 1) as any as S.Schema<GetBooksAPIInvoiceResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6429,8 +6455,8 @@ export const getBooksInvoices: API.OperationMethod<
   GetBooksInvoicesError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5376, __c168, 0) as any as S.Schema<GetBooksInvoicesRequest>,
-  output: __S(5378, __c168, 2) as any as S.Schema<GetBooksAPIInvoicesResponse>,
+  input: __S(5440, __c170, 0) as any as S.Schema<GetBooksInvoicesRequest>,
+  output: __S(5442, __c170, 2) as any as S.Schema<GetBooksAPIInvoicesResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6447,8 +6473,8 @@ export const getBooksJournalEntry: API.OperationMethod<
   GetBooksJournalEntryError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5408, __c169, 0) as any as S.Schema<GetBooksJournalEntryRequest>,
-  output: __S(5409, __c169, 1) as any as S.Schema<GetBooksAPIJournalEntryResponse>,
+  input: __S(5472, __c171, 0) as any as S.Schema<GetBooksJournalEntryRequest>,
+  output: __S(5473, __c171, 1) as any as S.Schema<GetBooksAPIJournalEntryResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6465,8 +6491,8 @@ export const getBooksLedger: API.OperationMethod<
   GetBooksLedgerError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5440, __c170, 0) as any as S.Schema<GetBooksLedgerRequest>,
-  output: __S(5441, __c170, 1) as any as S.Schema<GetBooksAPILedgerResponse>,
+  input: __S(5504, __c172, 0) as any as S.Schema<GetBooksLedgerRequest>,
+  output: __S(5505, __c172, 1) as any as S.Schema<GetBooksAPILedgerResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6483,8 +6509,8 @@ export const getBooksLedgerBalances: API.OperationMethod<
   GetBooksLedgerBalancesError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5472, __c171, 0) as any as S.Schema<GetBooksLedgerBalancesRequest>,
-  output: __S(5475, __c171, 3) as any as S.Schema<GetBooksAPILedgerBalancesResponse>,
+  input: __S(5536, __c173, 0) as any as S.Schema<GetBooksLedgerBalancesRequest>,
+  output: __S(5539, __c173, 3) as any as S.Schema<GetBooksAPILedgerBalancesResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6501,8 +6527,8 @@ export const getBooksLedgers: API.OperationMethod<
   GetBooksLedgersError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5504, __c172, 0) as any as S.Schema<GetBooksLedgersRequest>,
-  output: __S(5506, __c172, 2) as any as S.Schema<GetBooksAPILedgersResponse>,
+  input: __S(5600, __c175, 0) as any as S.Schema<GetBooksLedgersRequest>,
+  output: __S(5602, __c175, 2) as any as S.Schema<GetBooksAPILedgersResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6519,8 +6545,8 @@ export const getBooksLineEntries: API.OperationMethod<
   GetBooksLineEntriesError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5568, __c174, 0) as any as S.Schema<GetBooksLineEntriesRequest>,
-  output: __S(5571, __c174, 3) as any as S.Schema<GetBooksAPILineEntriesResponse>,
+  input: __S(5632, __c176, 0) as any as S.Schema<GetBooksLineEntriesRequest>,
+  output: __S(5635, __c176, 3) as any as S.Schema<GetBooksAPILineEntriesResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6537,8 +6563,8 @@ export const getBooksPayrollRun: API.OperationMethod<
   GetBooksPayrollRunError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5600, __c175, 0) as any as S.Schema<GetBooksPayrollRunRequest>,
-  output: __S(5604, __c175, 4) as any as S.Schema<GetBooksAPIPayrollRunResponse>,
+  input: __S(5664, __c177, 0) as any as S.Schema<GetBooksPayrollRunRequest>,
+  output: __S(5668, __c177, 4) as any as S.Schema<GetBooksAPIPayrollRunResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6555,8 +6581,8 @@ export const getBooksPayrollRuns: API.OperationMethod<
   GetBooksPayrollRunsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5632, __c176, 0) as any as S.Schema<GetBooksPayrollRunsRequest>,
-  output: __S(5635, __c176, 3) as any as S.Schema<GetBooksAPIPayrollRunsResponse>,
+  input: __S(5696, __c178, 0) as any as S.Schema<GetBooksPayrollRunsRequest>,
+  output: __S(5699, __c178, 3) as any as S.Schema<GetBooksAPIPayrollRunsResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6573,8 +6599,8 @@ export const getBooksProfitAndLoss: API.OperationMethod<
   GetBooksProfitAndLossError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5664, __c177, 0) as any as S.Schema<GetBooksProfitAndLossRequest>,
-  output: __S(5060, __c158, 4) as any as S.Schema<BooksAPIReport>,
+  input: __S(5728, __c179, 0) as any as S.Schema<GetBooksProfitAndLossRequest>,
+  output: __S(5124, __c160, 4) as any as S.Schema<BooksAPIReport>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6591,8 +6617,8 @@ export const getBooksSourceAccounts: API.OperationMethod<
   GetBooksSourceAccountsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5696, __c178, 0) as any as S.Schema<GetBooksSourceAccountsRequest>,
-  output: __S(5699, __c178, 3) as any as S.Schema<GetBooksAPISourceAccountsResponse>,
+  input: __S(5760, __c180, 0) as any as S.Schema<GetBooksSourceAccountsRequest>,
+  output: __S(5763, __c180, 3) as any as S.Schema<GetBooksAPISourceAccountsResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6609,8 +6635,8 @@ export const getBooksTagGroups: API.OperationMethod<
   GetBooksTagGroupsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5728, __c179, 0) as any as S.Schema<GetBooksTagGroupsRequest>,
-  output: __S(5730, __c179, 2) as any as S.Schema<GetBooksAPITagGroupsResponse>,
+  input: __S(5792, __c181, 0) as any as S.Schema<GetBooksTagGroupsRequest>,
+  output: __S(5794, __c181, 2) as any as S.Schema<GetBooksAPITagGroupsResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6627,8 +6653,8 @@ export const getBooksTags: API.OperationMethod<
   GetBooksTagsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5760, __c180, 0) as any as S.Schema<GetBooksTagsRequest>,
-  output: __S(5762, __c180, 2) as any as S.Schema<GetBooksAPITagsResponse>,
+  input: __S(5824, __c182, 0) as any as S.Schema<GetBooksTagsRequest>,
+  output: __S(5826, __c182, 2) as any as S.Schema<GetBooksAPITagsResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6645,8 +6671,8 @@ export const getBooksTransaction: API.OperationMethod<
   GetBooksTransactionError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5792, __c181, 0) as any as S.Schema<GetBooksTransactionRequest>,
-  output: __S(5793, __c181, 1) as any as S.Schema<GetBooksAPITransactionResponse>,
+  input: __S(5856, __c183, 0) as any as S.Schema<GetBooksTransactionRequest>,
+  output: __S(5857, __c183, 1) as any as S.Schema<GetBooksAPITransactionResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6663,8 +6689,8 @@ export const getBooksTransactions: API.OperationMethod<
   GetBooksTransactionsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5856, __c183, 0) as any as S.Schema<GetBooksTransactionsRequest>,
-  output: __S(5858, __c183, 2) as any as S.Schema<GetBooksAPITransactionsResponse>,
+  input: __S(5920, __c185, 0) as any as S.Schema<GetBooksTransactionsRequest>,
+  output: __S(5922, __c185, 2) as any as S.Schema<GetBooksAPITransactionsResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6681,8 +6707,8 @@ export const getBooksVendors: API.OperationMethod<
   GetBooksVendorsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5888, __c184, 0) as any as S.Schema<GetBooksVendorsRequest>,
-  output: __S(5891, __c184, 3) as any as S.Schema<GetBooksAPIVendorsResponse>,
+  input: __S(5984, __c187, 0) as any as S.Schema<GetBooksVendorsRequest>,
+  output: __S(5987, __c187, 3) as any as S.Schema<GetBooksAPIVendorsResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6699,8 +6725,8 @@ export const getBudget: API.OperationMethod<
   GetBudgetError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5952, __c186, 0) as any as S.Schema<GetBudgetRequest>,
-  output: __S(5984, __c187, 0) as any as S.Schema<ApiV1SpendBudgetResponse>,
+  input: __S(6016, __c188, 0) as any as S.Schema<GetBudgetRequest>,
+  output: __S(6048, __c189, 0) as any as S.Schema<ApiV1SpendBudgetResponse>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6717,8 +6743,8 @@ export const getBudgetExpenditures: API.OperationMethod<
   GetBudgetExpendituresError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6016, __c188, 0) as any as S.Schema<GetBudgetExpendituresRequest>,
-  output: __S(6019, __c188, 3) as any as S.Schema<ApiV1BudgetExpendituresResponse>,
+  input: __S(6080, __c190, 0) as any as S.Schema<GetBudgetExpendituresRequest>,
+  output: __S(6083, __c190, 3) as any as S.Schema<ApiV1BudgetExpendituresResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6735,8 +6761,8 @@ export const getBudgetMembers: API.OperationMethod<
   GetBudgetMembersError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6048, __c189, 0) as any as S.Schema<GetBudgetMembersRequest>,
-  output: __S(6051, __c189, 3) as any as S.Schema<ApiV1BudgetMembersResponse>,
+  input: __S(6112, __c191, 0) as any as S.Schema<GetBudgetMembersRequest>,
+  output: __S(6115, __c191, 3) as any as S.Schema<ApiV1BudgetMembersResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6749,8 +6775,8 @@ export type GetCardError = NotFound | MercuryOpError;
 /** Get a card Retrieve details of a specific card by its ID. */
 export const getCard: API.OperationMethod<GetCardRequest, Card, GetCardError, MercuryOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(6080, __c190, 0) as any as S.Schema<GetCardRequest>,
-    output: __S(1442, __c45, 2) as any as S.Schema<Card>,
+    input: __S(6144, __c192, 0) as any as S.Schema<GetCardRequest>,
+    output: __S(1378, __c43, 2) as any as S.Schema<Card>,
     errors: [NotFound],
     serviceErrors: MercuryServiceErrors,
     protocol: MercuryProtocol,
@@ -6767,8 +6793,8 @@ export const getCreditAccountStatements: API.OperationMethod<
   GetCreditAccountStatementsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6112, __c191, 0) as any as S.Schema<GetCreditAccountStatementsRequest>,
-  output: __S(6116, __c191, 4) as any as S.Schema<CreditAccountStatementsPaginatedResponse>,
+  input: __S(6176, __c193, 0) as any as S.Schema<GetCreditAccountStatementsRequest>,
+  output: __S(6180, __c193, 4) as any as S.Schema<CreditAccountStatementsPaginatedResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6785,8 +6811,8 @@ export const getCustomer: API.OperationMethod<
   GetCustomerError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6144, __c192, 0) as any as S.Schema<GetCustomerRequest>,
-  output: __S(3649, __c114, 1) as any as S.Schema<ApiV1ArCustomerResponseData>,
+  input: __S(6208, __c194, 0) as any as S.Schema<GetCustomerRequest>,
+  output: __S(3713, __c116, 1) as any as S.Schema<ApiV1ArCustomerResponseData>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6803,8 +6829,8 @@ export const getEvent: API.OperationMethod<
   GetEventError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6176, __c193, 0) as any as S.Schema<GetEventRequest>,
-  output: __S(6208, __c194, 0) as any as S.Schema<ApiEventResponse>,
+  input: __S(6240, __c195, 0) as any as S.Schema<GetEventRequest>,
+  output: __S(6272, __c196, 0) as any as S.Schema<ApiEventResponse>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6821,8 +6847,8 @@ export const getEvents: API.OperationMethod<
   GetEventsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6240, __c195, 0) as any as S.Schema<GetEventsRequest>,
-  output: __S(6242, __c195, 2) as any as S.Schema<ApiEventsPaginatedResponse>,
+  input: __S(6304, __c197, 0) as any as S.Schema<GetEventsRequest>,
+  output: __S(6306, __c197, 2) as any as S.Schema<ApiEventsPaginatedResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6839,8 +6865,8 @@ export const getInvoice: API.OperationMethod<
   GetInvoiceError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6272, __c196, 0) as any as S.Schema<GetInvoiceRequest>,
-  output: __S(3842, __c120, 2) as any as S.Schema<ApiV1ArInvoiceResponse>,
+  input: __S(6336, __c198, 0) as any as S.Schema<GetInvoiceRequest>,
+  output: __S(3906, __c122, 2) as any as S.Schema<ApiV1ArInvoiceResponse>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6857,8 +6883,8 @@ export const getInvoiceAttachment: API.OperationMethod<
   GetInvoiceAttachmentError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6304, __c197, 0) as any as S.Schema<GetInvoiceAttachmentRequest>,
-  output: __S(6336, __c198, 0) as any as S.Schema<ApiV1ArAttachmentResponseData>,
+  input: __S(6592, __c206, 0) as any as S.Schema<GetInvoiceAttachmentRequest>,
+  output: __S(6624, __c207, 0) as any as S.Schema<ApiV1ArAttachmentResponseData>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6875,8 +6901,8 @@ export const getInvoicePdf: API.OperationMethod<
   GetInvoicePdfError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6592, __c206, 0) as any as S.Schema<GetInvoicePdfRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<GetInvoicePdfResponse>,
+  input: __S(6656, __c208, 0) as any as S.Schema<GetInvoicePdfRequest>,
+  output: __S(4736, __c148, 0) as any as S.Schema<GetInvoicePdfResponse>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6893,8 +6919,8 @@ export const getOrganization: API.OperationMethod<
   GetOrganizationError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6624, __c207, 0) as any as S.Schema<GetOrganizationRequest>,
-  output: __S(6628, __c207, 4) as any as S.Schema<OrganizationResponse>,
+  input: __S(6688, __c209, 0) as any as S.Schema<GetOrganizationRequest>,
+  output: __S(6692, __c209, 4) as any as S.Schema<OrganizationResponse>,
   errors: [],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6911,8 +6937,8 @@ export const getReceipt: API.OperationMethod<
   GetReceiptError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6656, __c208, 0) as any as S.Schema<GetReceiptRequest>,
-  output: __S(6688, __c209, 0) as any as S.Schema<ApiV1ReceiptResponse>,
+  input: __S(6720, __c210, 0) as any as S.Schema<GetReceiptRequest>,
+  output: __S(6752, __c211, 0) as any as S.Schema<ApiV1ReceiptResponse>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6929,8 +6955,8 @@ export const getRecipient: API.OperationMethod<
   GetRecipientError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6720, __c210, 0) as any as S.Schema<GetRecipientRequest>,
-  output: __S(4067, __c127, 3) as any as S.Schema<RecipientInfo>,
+  input: __S(6784, __c212, 0) as any as S.Schema<GetRecipientRequest>,
+  output: __S(4131, __c129, 3) as any as S.Schema<RecipientInfo>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6947,8 +6973,8 @@ export const getRecipientInvite: API.OperationMethod<
   GetRecipientInviteError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6752, __c211, 0) as any as S.Schema<GetRecipientInviteRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<RecipientInviteApiResponse>,
+  input: __S(6816, __c213, 0) as any as S.Schema<GetRecipientInviteRequest>,
+  output: __S(4192, __c131, 0) as any as S.Schema<RecipientInviteApiResponse>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6965,8 +6991,8 @@ export const getRecipients: API.OperationMethod<
   GetRecipientsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6784, __c212, 0) as any as S.Schema<GetRecipientsRequest>,
-  output: __S(6786, __c212, 2) as any as S.Schema<RecipientsPaginatedResponse>,
+  input: __S(6848, __c214, 0) as any as S.Schema<GetRecipientsRequest>,
+  output: __S(6850, __c214, 2) as any as S.Schema<RecipientsPaginatedResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -6983,8 +7009,8 @@ export const getReimbursement: API.OperationMethod<
   GetReimbursementError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6816, __c213, 0) as any as S.Schema<GetReimbursementRequest>,
-  output: __S(6817, __c213, 1) as any as S.Schema<ApiV1ReimbursementResponse>,
+  input: __S(6880, __c215, 0) as any as S.Schema<GetReimbursementRequest>,
+  output: __S(6881, __c215, 1) as any as S.Schema<ApiV1ReimbursementResponse>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7001,8 +7027,8 @@ export const getSafeRequest: API.OperationMethod<
   GetSafeRequestError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6880, __c215, 0) as any as S.Schema<GetSafeRequestRequest>,
-  output: __S(6914, __c216, 2) as any as S.Schema<APISafeRequest>,
+  input: __S(6944, __c217, 0) as any as S.Schema<GetSafeRequestRequest>,
+  output: __S(6978, __c218, 2) as any as S.Schema<APISafeRequest>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7019,8 +7045,8 @@ export const getSafeRequestDocument: API.OperationMethod<
   GetSafeRequestDocumentError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6944, __c217, 0) as any as S.Schema<GetSafeRequestDocumentRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<GetSafeRequestDocumentResponse>,
+  input: __S(7008, __c219, 0) as any as S.Schema<GetSafeRequestDocumentRequest>,
+  output: __S(4736, __c148, 0) as any as S.Schema<GetSafeRequestDocumentResponse>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7037,8 +7063,8 @@ export const getSafeRequests: API.OperationMethod<
   GetSafeRequestsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6976, __c218, 0) as any as S.Schema<GetSafeRequestsRequest>,
-  output: __S(6978, __c218, 2) as any as S.Schema<GetSafeRequestsResponse>,
+  input: __S(32, __c1, 0) as any as S.Schema<GetSafeRequestsRequest>,
+  output: __S(34, __c1, 2) as any as S.Schema<GetSafeRequestsResponse>,
   errors: [],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7055,8 +7081,8 @@ export const getSendMoneyApprovalRequest: API.OperationMethod<
   GetSendMoneyApprovalRequestError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c1, 0) as any as S.Schema<GetSendMoneyApprovalRequestRequest>,
-  output: __S(96, __c3, 0) as any as S.Schema<SendMoneyApprovalRequestResponse>,
+  input: __S(64, __c2, 0) as any as S.Schema<GetSendMoneyApprovalRequestRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<SendMoneyApprovalRequestResponse>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7073,8 +7099,8 @@ export const getStatementPdf: API.OperationMethod<
   GetStatementPdfError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<GetStatementPdfRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<GetStatementPdfResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<GetStatementPdfRequest>,
+  output: __S(4736, __c148, 0) as any as S.Schema<GetStatementPdfResponse>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7087,8 +7113,8 @@ export type GetTaskError = NotFound | MercuryOpError;
 /** Get an active task Retrieve an active task by its ID. Returns 404 if the task is completed or is not visible to the user who created the API token. */
 export const getTask: API.OperationMethod<GetTaskRequest, Task, GetTaskError, MercuryOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(160, __c5, 0) as any as S.Schema<GetTaskRequest>,
-    output: __S(194, __c6, 2) as any as S.Schema<Task>,
+    input: __S(128, __c4, 0) as any as S.Schema<GetTaskRequest>,
+    output: __S(162, __c5, 2) as any as S.Schema<Task>,
     errors: [NotFound],
     serviceErrors: MercuryServiceErrors,
     protocol: MercuryProtocol,
@@ -7105,8 +7131,8 @@ export const getTransaction: API.OperationMethod<
   GetTransactionError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<GetTransactionRequest>,
-  output: __S(3788, __c118, 12) as any as S.Schema<Transaction>,
+  input: __S(192, __c6, 0) as any as S.Schema<GetTransactionRequest>,
+  output: __S(3852, __c120, 12) as any as S.Schema<Transaction>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7123,8 +7149,8 @@ export const getTransactionByTransactionId: API.OperationMethod<
   GetTransactionByTransactionIdError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<GetTransactionByTransactionIdRequest>,
-  output: __S(3788, __c118, 12) as any as S.Schema<Transaction>,
+  input: __S(224, __c7, 0) as any as S.Schema<GetTransactionByTransactionIdRequest>,
+  output: __S(3852, __c120, 12) as any as S.Schema<Transaction>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7141,8 +7167,8 @@ export const getTransferMoneyApprovalRequest: API.OperationMethod<
   GetTransferMoneyApprovalRequestError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<GetTransferMoneyApprovalRequestRequest>,
-  output: __S(320, __c10, 0) as any as S.Schema<TransferMoneyApprovalRequestResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<GetTransferMoneyApprovalRequestRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<TransferMoneyApprovalRequestResponse>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7159,8 +7185,8 @@ export const getTreasury: API.OperationMethod<
   GetTreasuryError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<GetTreasuryRequest>,
-  output: __S(359, __c11, 7) as any as S.Schema<TreasuryAccountsPaginatedResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<GetTreasuryRequest>,
+  output: __S(327, __c10, 7) as any as S.Schema<TreasuryAccountsPaginatedResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7177,8 +7203,8 @@ export const getTreasuryStatements: API.OperationMethod<
   GetTreasuryStatementsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<GetTreasuryStatementsRequest>,
-  output: __S(387, __c12, 3) as any as S.Schema<TreasuryStatementsPaginatedResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<GetTreasuryStatementsRequest>,
+  output: __S(355, __c11, 3) as any as S.Schema<TreasuryStatementsPaginatedResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7195,8 +7221,8 @@ export const getTreasuryTransactions: API.OperationMethod<
   GetTreasuryTransactionsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<GetTreasuryTransactionsRequest>,
-  output: __S(420, __c13, 4) as any as S.Schema<TreasuryTransactionsResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<GetTreasuryTransactionsRequest>,
+  output: __S(388, __c12, 4) as any as S.Schema<TreasuryTransactionsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7231,8 +7257,8 @@ export const getUsers: API.OperationMethod<
   GetUsersError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<GetUsersRequest>,
-  output: __S(546, __c17, 2) as any as S.Schema<UsersPaginatedResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<GetUsersRequest>,
+  output: __S(514, __c16, 2) as any as S.Schema<UsersPaginatedResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7249,8 +7275,8 @@ export const getWebhook: API.OperationMethod<
   GetWebhookError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<GetWebhookRequest>,
-  output: __S(4288, __c134, 0) as any as S.Schema<ApiWebhookResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<GetWebhookRequest>,
+  output: __S(4352, __c136, 0) as any as S.Schema<ApiWebhookResponse>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7267,8 +7293,8 @@ export const getWebhooks: API.OperationMethod<
   GetWebhooksError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<GetWebhooksRequest>,
-  output: __S(610, __c19, 2) as any as S.Schema<ApiWebhooksPaginatedResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<GetWebhooksRequest>,
+  output: __S(578, __c18, 2) as any as S.Schema<ApiWebhooksPaginatedResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7285,8 +7311,8 @@ export const listAccountTransactions: API.OperationMethod<
   ListAccountTransactionsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<ListAccountTransactionsRequest>,
-  output: __S(641, __c20, 1) as any as S.Schema<TransactionsResponse>,
+  input: __S(608, __c19, 0) as any as S.Schema<ListAccountTransactionsRequest>,
+  output: __S(609, __c19, 1) as any as S.Schema<TransactionsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7303,8 +7329,8 @@ export const listApprovalRequests: API.OperationMethod<
   ListApprovalRequestsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<ListApprovalRequestsRequest>,
-  output: __S(706, __c22, 2) as any as S.Schema<ApprovalRequestsPaginatedResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<ListApprovalRequestsRequest>,
+  output: __S(674, __c21, 2) as any as S.Schema<ApprovalRequestsPaginatedResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7321,8 +7347,8 @@ export const listBooksJournalEntries: API.OperationMethod<
   ListBooksJournalEntriesError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<ListBooksJournalEntriesRequest>,
-  output: __S(737, __c23, 1) as any as S.Schema<GetBooksAPIJournalEntriesResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<ListBooksJournalEntriesRequest>,
+  output: __S(705, __c22, 1) as any as S.Schema<GetBooksAPIJournalEntriesResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7339,8 +7365,8 @@ export const listBudgets: API.OperationMethod<
   ListBudgetsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<ListBudgetsRequest>,
-  output: __S(770, __c24, 2) as any as S.Schema<ApiV1SpendBudgetsResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<ListBudgetsRequest>,
+  output: __S(738, __c23, 2) as any as S.Schema<ApiV1SpendBudgetsResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7357,8 +7383,8 @@ export const listCards: API.OperationMethod<
   ListCardsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<ListCardsRequest>,
-  output: __S(802, __c25, 2) as any as S.Schema<CardListResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<ListCardsRequest>,
+  output: __S(770, __c24, 2) as any as S.Schema<CardListResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7375,8 +7401,8 @@ export const listCategories: API.OperationMethod<
   ListCategoriesError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<ListCategoriesRequest>,
-  output: __S(834, __c26, 2) as any as S.Schema<CategoriesPaginatedResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<ListCategoriesRequest>,
+  output: __S(802, __c25, 2) as any as S.Schema<CategoriesPaginatedResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7393,8 +7419,8 @@ export const listCredit: API.OperationMethod<
   ListCreditError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<ListCreditRequest>,
-  output: __S(867, __c27, 3) as any as S.Schema<CreditAccountsResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<ListCreditRequest>,
+  output: __S(899, __c28, 3) as any as S.Schema<CreditAccountsResponse>,
   errors: [],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7411,8 +7437,8 @@ export const listCustomers: API.OperationMethod<
   ListCustomersError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<ListCustomersRequest>,
-  output: __S(962, __c30, 2) as any as S.Schema<ApiV1ArCustomerPaginatedResponseData>,
+  input: __S(928, __c29, 0) as any as S.Schema<ListCustomersRequest>,
+  output: __S(930, __c29, 2) as any as S.Schema<ApiV1ArCustomerPaginatedResponseData>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7429,8 +7455,8 @@ export const listInvoiceAttachments: API.OperationMethod<
   ListInvoiceAttachmentsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<ListInvoiceAttachmentsRequest>,
-  output: __S(994, __c31, 2) as any as S.Schema<ApiV1ArAttachmentsResponseData>,
+  input: __S(960, __c30, 0) as any as S.Schema<ListInvoiceAttachmentsRequest>,
+  output: __S(962, __c30, 2) as any as S.Schema<ApiV1ArAttachmentsResponseData>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7447,8 +7473,8 @@ export const listInvoicePayments: API.OperationMethod<
   ListInvoicePaymentsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<ListInvoicePaymentsRequest>,
-  output: __S(1030, __c32, 6) as any as S.Schema<ApiV1ArInvoicePaymentsResponse>,
+  input: __S(992, __c31, 0) as any as S.Schema<ListInvoicePaymentsRequest>,
+  output: __S(998, __c31, 6) as any as S.Schema<ApiV1ArInvoicePaymentsResponse>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7465,8 +7491,8 @@ export const listInvoices: API.OperationMethod<
   ListInvoicesError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<ListInvoicesRequest>,
-  output: __S(1059, __c33, 3) as any as S.Schema<ApiV1ArInvoicesPaginatedResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<ListInvoicesRequest>,
+  output: __S(1027, __c32, 3) as any as S.Schema<ApiV1ArInvoicesPaginatedResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7483,8 +7509,8 @@ export const listMerchants: API.OperationMethod<
   ListMerchantsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<ListMerchantsRequest>,
-  output: __S(1090, __c34, 2) as any as S.Schema<MerchantsResponse>,
+  input: __S(1056, __c33, 0) as any as S.Schema<ListMerchantsRequest>,
+  output: __S(1058, __c33, 2) as any as S.Schema<MerchantsResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7501,8 +7527,8 @@ export const listProducts: API.OperationMethod<
   ListProductsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<ListProductsRequest>,
-  output: __S(1122, __c35, 2) as any as S.Schema<ApiV1ArProductPaginatedResponseData>,
+  input: __S(1088, __c34, 0) as any as S.Schema<ListProductsRequest>,
+  output: __S(1090, __c34, 2) as any as S.Schema<ApiV1ArProductPaginatedResponseData>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7519,8 +7545,8 @@ export const listReceipts: API.OperationMethod<
   ListReceiptsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<ListReceiptsRequest>,
-  output: __S(1154, __c36, 2) as any as S.Schema<ApiV1ReceiptsPaginatedResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<ListReceiptsRequest>,
+  output: __S(1122, __c35, 2) as any as S.Schema<ApiV1ReceiptsPaginatedResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7537,8 +7563,8 @@ export const listRecipientInvites: API.OperationMethod<
   ListRecipientInvitesError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<ListRecipientInvitesRequest>,
-  output: __S(1186, __c37, 2) as any as S.Schema<RecipientInviteApiPaginatedResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<ListRecipientInvitesRequest>,
+  output: __S(1154, __c36, 2) as any as S.Schema<RecipientInviteApiPaginatedResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7555,8 +7581,8 @@ export const listRecipientsAttachments: API.OperationMethod<
   ListRecipientsAttachmentsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<ListRecipientsAttachmentsRequest>,
-  output: __S(1219, __c38, 3) as any as S.Schema<RecipientsAttachmentsPaginatedResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<ListRecipientsAttachmentsRequest>,
+  output: __S(1187, __c37, 3) as any as S.Schema<RecipientsAttachmentsPaginatedResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7573,8 +7599,8 @@ export const listReimbursements: API.OperationMethod<
   ListReimbursementsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<ListReimbursementsRequest>,
-  output: __S(1251, __c39, 3) as any as S.Schema<ApiV1ReimbursementsPaginatedResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<ListReimbursementsRequest>,
+  output: __S(1411, __c44, 3) as any as S.Schema<ApiV1ReimbursementsPaginatedResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7591,8 +7617,8 @@ export const listSendMoneyApprovalRequests: API.OperationMethod<
   ListSendMoneyApprovalRequestsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<ListSendMoneyApprovalRequestsRequest>,
-  output: __S(1474, __c46, 2) as any as S.Schema<SendMoneyApprovalRequestsPaginatedResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<ListSendMoneyApprovalRequestsRequest>,
+  output: __S(1442, __c45, 2) as any as S.Schema<SendMoneyApprovalRequestsPaginatedResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7609,8 +7635,8 @@ export const listTasks: API.OperationMethod<
   ListTasksError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<ListTasksRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<TasksResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<ListTasksRequest>,
+  output: __S(1474, __c46, 2) as any as S.Schema<TasksResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7627,8 +7653,8 @@ export const listTransactions: API.OperationMethod<
   ListTransactionsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<ListTransactionsRequest>,
-  output: __S(1537, __c48, 1) as any as S.Schema<TransactionsPaginatedResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<ListTransactionsRequest>,
+  output: __S(1505, __c47, 1) as any as S.Schema<TransactionsPaginatedResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7645,8 +7671,8 @@ export const listTransferMoneyApprovalRequests: API.OperationMethod<
   ListTransferMoneyApprovalRequestsError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<ListTransferMoneyApprovalRequestsRequest>,
-  output: __S(1570, __c49, 2) as any as S.Schema<TransferMoneyApprovalRequestsPaginatedResponse>,
+  input: __S(1536, __c48, 0) as any as S.Schema<ListTransferMoneyApprovalRequestsRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<TransferMoneyApprovalRequestsPaginatedResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7663,8 +7689,8 @@ export const markReimbursementPaid: API.OperationMethod<
   MarkReimbursementPaidError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<MarkReimbursementPaidRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<MarkReimbursementPaidResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<MarkReimbursementPaidRequest>,
+  output: __S(4736, __c148, 0) as any as S.Schema<MarkReimbursementPaidResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7681,8 +7707,8 @@ export const matchBooksPayrollPayment: API.OperationMethod<
   MatchBooksPayrollPaymentError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1634, __c51, 2) as any as S.Schema<MatchBooksPayrollPaymentRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<MatchBooksPayrollPaymentResponse>,
+  input: __S(1602, __c50, 2) as any as S.Schema<MatchBooksPayrollPaymentRequest>,
+  output: __S(4736, __c148, 0) as any as S.Schema<MatchBooksPayrollPaymentResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7699,8 +7725,8 @@ export const matchReceipt: API.OperationMethod<
   MatchReceiptError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<MatchReceiptRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<MatchReceiptResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<MatchReceiptRequest>,
+  output: __S(4736, __c148, 0) as any as S.Schema<MatchReceiptResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7717,8 +7743,8 @@ export const obtainAccessToken: API.OperationMethod<
   ObtainAccessTokenError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<ObtainAccessTokenRequest>,
-  output: __S(1697, __c53, 1) as any as S.Schema<OAuth2TokenResponse>,
+  input: __S(1664, __c52, 0) as any as S.Schema<ObtainAccessTokenRequest>,
+  output: __S(1665, __c52, 1) as any as S.Schema<OAuth2TokenResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7735,8 +7761,8 @@ export const requestSendMoney: API.OperationMethod<
   RequestSendMoneyError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<RequestSendMoneyRequest>,
-  output: __S(96, __c3, 0) as any as S.Schema<SendMoneyApprovalRequestResponse>,
+  input: __S(1696, __c53, 0) as any as S.Schema<RequestSendMoneyRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<SendMoneyApprovalRequestResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7754,7 +7780,7 @@ export const requestTransferMoney: API.OperationMethod<
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1760, __c55, 0) as any as S.Schema<RequestTransferMoneyRequest>,
-  output: __S(320, __c10, 0) as any as S.Schema<TransferMoneyApprovalRequestResponse>,
+  output: __S(288, __c9, 0) as any as S.Schema<TransferMoneyApprovalRequestResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7771,8 +7797,8 @@ export const revealCardPan: API.OperationMethod<
   RevealCardPanError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<RevealCardPanRequest>,
-  output: __S(1825, __c57, 1) as any as S.Schema<CardRevealResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<RevealCardPanRequest>,
+  output: __S(1793, __c56, 1) as any as S.Schema<CardRevealResponse>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7789,8 +7815,8 @@ export const setBooksLedgerOpeningBalances: API.OperationMethod<
   SetBooksLedgerOpeningBalancesError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1858, __c58, 2) as any as S.Schema<SetBooksLedgerOpeningBalancesRequest>,
-  output: __S(1861, __c58, 5) as any as S.Schema<SetBooksAPILedgerOpeningBalancesResponse>,
+  input: __S(1826, __c57, 2) as any as S.Schema<SetBooksLedgerOpeningBalancesRequest>,
+  output: __S(1829, __c57, 5) as any as S.Schema<SetBooksAPILedgerOpeningBalancesResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7807,8 +7833,8 @@ export const setTransactionCategory: API.OperationMethod<
   SetTransactionCategoryError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1890, __c59, 2) as any as S.Schema<SetTransactionCategoryRequest>,
-  output: __S(1893, __c59, 5) as any as S.Schema<SetTransactionCategoriesResponse>,
+  input: __S(1858, __c58, 2) as any as S.Schema<SetTransactionCategoryRequest>,
+  output: __S(1861, __c58, 5) as any as S.Schema<SetTransactionCategoriesResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7825,8 +7851,8 @@ export const startOAuth2Flow: API.OperationMethod<
   StartOAuth2FlowError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<StartOAuth2FlowRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<StartOAuth2FlowResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<StartOAuth2FlowRequest>,
+  output: __S(4736, __c148, 0) as any as S.Schema<StartOAuth2FlowResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7843,8 +7869,8 @@ export const undoBooksClose: API.OperationMethod<
   UndoBooksCloseError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<UndoBooksCloseRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<UndoBooksCloseResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<UndoBooksCloseRequest>,
+  output: __S(4736, __c148, 0) as any as S.Schema<UndoBooksCloseResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7861,8 +7887,8 @@ export const unfreezeCard: API.OperationMethod<
   UnfreezeCardError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<UnfreezeCardRequest>,
-  output: __S(1442, __c45, 2) as any as S.Schema<Card>,
+  input: __S(1952, __c61, 0) as any as S.Schema<UnfreezeCardRequest>,
+  output: __S(1378, __c43, 2) as any as S.Schema<Card>,
   errors: [NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7879,8 +7905,8 @@ export const unmarkReimbursementPaid: API.OperationMethod<
   UnmarkReimbursementPaidError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<UnmarkReimbursementPaidRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<UnmarkReimbursementPaidResponse>,
+  input: __S(1984, __c62, 0) as any as S.Schema<UnmarkReimbursementPaidRequest>,
+  output: __S(4736, __c148, 0) as any as S.Schema<UnmarkReimbursementPaidResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7897,8 +7923,8 @@ export const updateBooksBill: API.OperationMethod<
   UpdateBooksBillError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<UpdateBooksBillRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<BooksAPIBill>,
+  input: __S(2016, __c63, 0) as any as S.Schema<UpdateBooksBillRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<BooksAPIBill>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7915,8 +7941,8 @@ export const updateBooksInvoice: API.OperationMethod<
   UpdateBooksInvoiceError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<UpdateBooksInvoiceRequest>,
-  output: __S(2976, __c93, 0) as any as S.Schema<BooksAPIInvoice>,
+  input: __S(2080, __c65, 0) as any as S.Schema<UpdateBooksInvoiceRequest>,
+  output: __S(3040, __c95, 0) as any as S.Schema<BooksAPIInvoice>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7934,7 +7960,7 @@ export const updateBooksLedgers: API.OperationMethod<
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2146, __c67, 2) as any as S.Schema<UpdateBooksLedgersRequest>,
-  output: __S(3042, __c95, 2) as any as S.Schema<UpdateBooksAPILedgersResponse>,
+  output: __S(3106, __c97, 2) as any as S.Schema<UpdateBooksAPILedgersResponse>,
   errors: [BadRequest],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7951,8 +7977,8 @@ export const updateBooksTag: API.OperationMethod<
   UpdateBooksTagError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<UpdateBooksTagRequest>,
-  output: __S(3264, __c102, 0) as any as S.Schema<BooksAPITagResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<UpdateBooksTagRequest>,
+  output: __S(3328, __c104, 0) as any as S.Schema<BooksAPITagResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7969,8 +7995,8 @@ export const updateBooksTagGroup: API.OperationMethod<
   UpdateBooksTagGroupError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<UpdateBooksTagGroupRequest>,
-  output: __S(3360, __c105, 0) as any as S.Schema<BooksAPITagGroupResponse>,
+  input: __S(2208, __c69, 0) as any as S.Schema<UpdateBooksTagGroupRequest>,
+  output: __S(3424, __c107, 0) as any as S.Schema<BooksAPITagGroupResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -7987,8 +8013,8 @@ export const updateBudget: API.OperationMethod<
   UpdateBudgetError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<UpdateBudgetRequest>,
-  output: __S(3456, __c108, 0) as any as S.Schema<ApiV1BudgetIdResponse>,
+  input: __S(2240, __c70, 0) as any as S.Schema<UpdateBudgetRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<ApiV1BudgetIdResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -8005,8 +8031,8 @@ export const updateCard: API.OperationMethod<
   UpdateCardError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<UpdateCardRequest>,
-  output: __S(1442, __c45, 2) as any as S.Schema<Card>,
+  input: __S(2272, __c71, 0) as any as S.Schema<UpdateCardRequest>,
+  output: __S(1378, __c43, 2) as any as S.Schema<Card>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -8023,8 +8049,8 @@ export const updateCustomer: API.OperationMethod<
   UpdateCustomerError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<UpdateCustomerRequest>,
-  output: __S(3649, __c114, 1) as any as S.Schema<ApiV1ArCustomerResponseData>,
+  input: __S(2304, __c72, 0) as any as S.Schema<UpdateCustomerRequest>,
+  output: __S(3713, __c116, 1) as any as S.Schema<ApiV1ArCustomerResponseData>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -8041,8 +8067,8 @@ export const updateInvoice: API.OperationMethod<
   UpdateInvoiceError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<UpdateInvoiceRequest>,
-  output: __S(3842, __c120, 2) as any as S.Schema<ApiV1ArInvoiceResponse>,
+  input: __S(2336, __c73, 0) as any as S.Schema<UpdateInvoiceRequest>,
+  output: __S(3906, __c122, 2) as any as S.Schema<ApiV1ArInvoiceResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -8059,8 +8085,8 @@ export const updateRecipient: API.OperationMethod<
   UpdateRecipientError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<UpdateRecipientRequest>,
-  output: __S(4067, __c127, 3) as any as S.Schema<RecipientInfo>,
+  input: __S(2368, __c74, 0) as any as S.Schema<UpdateRecipientRequest>,
+  output: __S(4131, __c129, 3) as any as S.Schema<RecipientInfo>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -8077,8 +8103,8 @@ export const updateReimbursement: API.OperationMethod<
   UpdateReimbursementError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<UpdateReimbursementRequest>,
-  output: __S(3456, __c108, 0) as any as S.Schema<ApiV1CreateReimbursementResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<UpdateReimbursementRequest>,
+  output: __S(3520, __c110, 0) as any as S.Schema<ApiV1CreateReimbursementResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -8095,8 +8121,8 @@ export const updateTransaction: API.OperationMethod<
   UpdateTransactionError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<UpdateTransactionRequest>,
-  output: __S(3788, __c118, 12) as any as S.Schema<Transaction>,
+  input: __S(2432, __c76, 0) as any as S.Schema<UpdateTransactionRequest>,
+  output: __S(3852, __c120, 12) as any as S.Schema<Transaction>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -8113,8 +8139,8 @@ export const updateWebhook: API.OperationMethod<
   UpdateWebhookError,
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<UpdateWebhookRequest>,
-  output: __S(4288, __c134, 0) as any as S.Schema<ApiWebhookResponse>,
+  input: __S(2560, __c80, 0) as any as S.Schema<UpdateWebhookRequest>,
+  output: __S(4352, __c136, 0) as any as S.Schema<ApiWebhookResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -8132,7 +8158,7 @@ export const uploadRecipientAttachment: API.OperationMethod<
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2592, __c81, 0) as any as S.Schema<UploadRecipientAttachmentRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<UploadRecipientAttachmentResponse>,
+  output: __S(4736, __c148, 0) as any as S.Schema<UploadRecipientAttachmentResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -8150,7 +8176,7 @@ export const uploadTransactionAttachment: API.OperationMethod<
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2624, __c82, 0) as any as S.Schema<UploadTransactionAttachmentRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<UploadTransactionAttachmentResponse>,
+  output: __S(4736, __c148, 0) as any as S.Schema<UploadTransactionAttachmentResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -8168,7 +8194,7 @@ export const verifyWebhook: API.OperationMethod<
   MercuryOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2656, __c83, 0) as any as S.Schema<VerifyWebhookRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<VerifyWebhookResponse>,
+  output: __S(4736, __c148, 0) as any as S.Schema<VerifyWebhookResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
@@ -8193,10 +8219,14 @@ function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          requestId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/request-send-money/{requestId}", code: 200 })),
-      ).annotate({ identifier: "GetSendMoneyApprovalRequestRequest" });
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/safes", code: 200 })),
+      ).annotate({ identifier: "GetSafeRequestsRequest" });
+    case 1:
+      return S.Array(__S(6978, __c218, 2));
+    case 2:
+      return S.suspend(() => __S(33, __c1, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "GetSafeRequestsResponse",
+      });
   }
 }
 function __c2(j: number): any {
@@ -8204,38 +8234,12 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          reviewedAt: S.String,
-          reviewerUserId: S.String,
-          status: S.String,
-        }),
-      ).annotate({ identifier: "PaymentApprovalReview" });
-    case 1:
-      return S.Array(__S(64, __c2, 0));
+          requestId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/request-send-money/{requestId}", code: 200 })),
+      ).annotate({ identifier: "GetSendMoneyApprovalRequestRequest" });
   }
 }
 function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String,
-          amount: S.Number,
-          createdAt: S.Unknown,
-          memo: S.optional(S.NullOr(S.String)),
-          numberOfApproversRequired: S.optional(S.NullOr(S.Number)),
-          paymentMethod: S.String,
-          recipientId: S.String,
-          requestId: S.String,
-          requestedByUserId: S.Unknown,
-          requesterMayApprove: S.optional(S.NullOr(S.Boolean)),
-          reviews: __S(65, __c2, 1),
-          scheduledSendDate: S.optional(S.NullOr(S.Unknown)),
-          status: S.String,
-        }),
-      ).annotate({ identifier: "SendMoneyApprovalRequestResponse" });
-  }
-}
-function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8245,7 +8249,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetStatementPdfRequest" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8255,7 +8259,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetTaskRequest" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8268,7 +8272,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           method: S.String,
-          operations: __S(1312, __c41, 0),
+          operations: __S(1248, __c39, 0),
         }),
       ).annotate({ identifier: "TaskResolution" });
     case 2:
@@ -8283,8 +8287,8 @@ function __c6(j: number): any {
           id: S.String,
           kind: S.Unknown,
           product: S.String,
-          relatedResource: S.optional(S.NullOr(__S(192, __c6, 0))),
-          resolution: __S(193, __c6, 1),
+          relatedResource: S.optional(S.NullOr(__S(160, __c5, 0))),
+          resolution: __S(161, __c5, 1),
           status: S.String,
           title: S.String,
           urgency: S.String,
@@ -8293,7 +8297,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "Task" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8310,7 +8314,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetTransactionRequest" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8320,7 +8324,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetTransactionByTransactionIdRequest" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8330,7 +8334,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetTransferMoneyApprovalRequestRequest" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8344,14 +8348,14 @@ function __c10(j: number): any {
           requestId: S.String,
           requestedByUserId: S.Unknown,
           requesterMayApprove: S.optional(S.NullOr(S.Boolean)),
-          reviews: __S(65, __c2, 1),
+          reviews: __S(2497, __c78, 1),
           sourceAccountId: S.Unknown,
           status: S.String,
         }),
       ).annotate({ identifier: "TransferMoneyApprovalRequestResponse" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8372,11 +8376,11 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "TreasuryDividend" });
     case 2:
-      return S.Array(__S(353, __c11, 1));
+      return S.Array(__S(321, __c10, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          dividends: __S(354, __c11, 2),
+          dividends: __S(322, __c10, 2),
           month: S.Unknown,
           netAmount: S.Number,
           status: S.Unknown,
@@ -8384,7 +8388,7 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "TreasuryNetReturn" });
     case 4:
-      return S.Array(__S(355, __c11, 3));
+      return S.Array(__S(323, __c10, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -8392,22 +8396,22 @@ function __c11(j: number): any {
           createdAt: S.String,
           currentBalance: S.Number,
           id: S.String,
-          netReturns: __S(356, __c11, 4),
+          netReturns: __S(324, __c10, 4),
           status: S.String,
         }),
       ).annotate({ identifier: "TreasuryAccount" });
     case 6:
-      return S.Array(__S(357, __c11, 5));
+      return S.Array(__S(325, __c10, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          accounts: __S(358, __c11, 6),
-          page: __S(4832, __c151, 0),
+          accounts: __S(326, __c10, 6),
+          page: __S(4896, __c153, 0),
         }),
       ).annotate({ identifier: "TreasuryAccountsPaginatedResponse" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8436,17 +8440,17 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "TreasuryStatement" });
     case 2:
-      return S.Array(__S(385, __c12, 1));
+      return S.Array(__S(353, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          page: __S(4832, __c151, 0),
-          statements: __S(386, __c12, 2),
+          page: __S(4896, __c153, 0),
+          statements: __S(354, __c11, 2),
         }),
       ).annotate({ identifier: "TreasuryStatementsPaginatedResponse" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8479,21 +8483,79 @@ function __c13(j: number): any {
           balance: S.Number,
           canonicalDay: S.String,
           description: S.String,
-          details: S.optional(S.NullOr(__S(417, __c13, 1))),
+          details: S.optional(S.NullOr(__S(385, __c12, 1))),
           id: S.String,
           security: S.optional(S.NullOr(S.String)),
           type: S.String,
         }),
       ).annotate({ identifier: "TreasuryTxn" });
     case 3:
-      return S.Array(__S(418, __c13, 2));
+      return S.Array(__S(386, __c12, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           cursor: S.optional(S.NullOr(S.Unknown)),
-          transactions: __S(419, __c13, 3),
+          transactions: __S(387, __c12, 3),
         }),
       ).annotate({ identifier: "TreasuryTransactionsResponse" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          amount: S.Unknown,
+          debitCredit: S.Unknown,
+          description: S.String,
+          ledgerId: S.String,
+          sortOrder: S.optional(S.NullOr(S.Number)),
+          tagIds: S.optional(S.NullOr(__S(6400, __c200, 0))),
+        }),
+      ).annotate({ identifier: "BooksAPIUpdateJournalEntryLECreate" });
+    case 1:
+      return S.Array(__S(416, __c13, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          amount: S.optional(S.NullOr(S.Unknown)),
+          debitCredit: S.optional(S.NullOr(S.Unknown)),
+          description: S.optional(S.NullOr(S.String)),
+          id: S.String,
+          ledgerId: S.optional(S.NullOr(S.String)),
+          sortOrder: S.optional(S.NullOr(S.Number)),
+          tagIds: S.optional(S.NullOr(__S(6400, __c200, 0))),
+        }),
+      ).annotate({ identifier: "BooksAPIUpdateJournalEntryLEUpdate" });
+    case 3:
+      return S.Array(__S(418, __c13, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          create: S.optional(S.NullOr(__S(417, __c13, 1))),
+          delete: S.optional(S.NullOr(__S(6400, __c200, 0))),
+          update: S.optional(S.NullOr(__S(419, __c13, 3))),
+        }),
+      ).annotate({ identifier: "UpdateBooksAPIJournalEntryRequestLineEntryChanges" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          datetime: S.optional(S.NullOr(S.Unknown)),
+          description: S.optional(S.NullOr(S.String)),
+          journalEntryId: S.String,
+          lineEntryChanges: S.optional(S.NullOr(__S(420, __c13, 4))),
+          reviewStatus: S.optional(S.NullOr(S.Unknown)),
+        }),
+      ).annotate({ identifier: "UpdateBooksAPIJournalEntryRequest" });
+    case 6:
+      return S.Array(__S(421, __c13, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          booksId: S.optional(S.String.pipe(T.Query())),
+          updates: __S(422, __c13, 6),
+        }).pipe(T.Http({ method: "PUT", uri: "/books/journal-entries", code: 200 })),
+      ).annotate({ identifier: "BulkUpdateBooksJournalEntriesRequest" });
   }
 }
 function __c14(j: number): any {
@@ -8525,64 +8587,6 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          amount: S.Unknown,
-          debitCredit: S.Unknown,
-          description: S.String,
-          ledgerId: S.String,
-          sortOrder: S.optional(S.NullOr(S.Number)),
-          tagIds: S.optional(S.NullOr(__S(6400, __c200, 0))),
-        }),
-      ).annotate({ identifier: "BooksAPIUpdateJournalEntryLECreate" });
-    case 1:
-      return S.Array(__S(512, __c16, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          amount: S.optional(S.NullOr(S.Unknown)),
-          debitCredit: S.optional(S.NullOr(S.Unknown)),
-          description: S.optional(S.NullOr(S.String)),
-          id: S.String,
-          ledgerId: S.optional(S.NullOr(S.String)),
-          sortOrder: S.optional(S.NullOr(S.Number)),
-          tagIds: S.optional(S.NullOr(__S(6400, __c200, 0))),
-        }),
-      ).annotate({ identifier: "BooksAPIUpdateJournalEntryLEUpdate" });
-    case 3:
-      return S.Array(__S(514, __c16, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          create: S.optional(S.NullOr(__S(513, __c16, 1))),
-          delete: S.optional(S.NullOr(__S(6400, __c200, 0))),
-          update: S.optional(S.NullOr(__S(515, __c16, 3))),
-        }),
-      ).annotate({ identifier: "UpdateBooksAPIJournalEntryRequestLineEntryChanges" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          datetime: S.optional(S.NullOr(S.Unknown)),
-          description: S.optional(S.NullOr(S.String)),
-          journalEntryId: S.String,
-          lineEntryChanges: S.optional(S.NullOr(__S(516, __c16, 4))),
-          reviewStatus: S.optional(S.NullOr(S.Unknown)),
-        }),
-      ).annotate({ identifier: "UpdateBooksAPIJournalEntryRequest" });
-    case 6:
-      return S.Array(__S(517, __c16, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          booksId: S.optional(S.String.pipe(T.Query())),
-          updates: __S(518, __c16, 6),
-        }).pipe(T.Http({ method: "PUT", uri: "/books/journal-entries", code: 200 })),
-      ).annotate({ identifier: "BulkUpdateBooksJournalEntriesRequest" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
           start_after: S.optional(S.String.pipe(T.Query())),
           end_before: S.optional(S.String.pipe(T.Query())),
@@ -8594,13 +8598,13 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          page: __S(4832, __c151, 0),
-          users: __S(545, __c17, 1),
+          page: __S(4896, __c153, 0),
+          users: __S(513, __c16, 1),
         }),
       ).annotate({ identifier: "UsersPaginatedResponse" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8610,12 +8614,12 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetWebhookRequest" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(__S(1312, __c41, 0).pipe(T.Query())),
+          status: S.optional(__S(1248, __c39, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           start_after: S.optional(S.String.pipe(T.Query())),
           end_before: S.optional(S.String.pipe(T.Query())),
@@ -8623,17 +8627,17 @@ function __c19(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/webhooks", code: 200 })),
       ).annotate({ identifier: "GetWebhooksRequest" });
     case 1:
-      return S.Array(__S(4288, __c134, 0));
+      return S.Array(__S(4352, __c136, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          page: __S(4832, __c151, 0),
-          webhooks: __S(609, __c19, 1),
+          page: __S(4896, __c153, 0),
+          webhooks: __S(577, __c18, 1),
         }),
       ).annotate({ identifier: "ApiWebhooksPaginatedResponse" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8655,18 +8659,18 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           total: S.Number,
-          transactions: __S(672, __c21, 0),
+          transactions: __S(640, __c20, 0),
         }),
       ).annotate({ identifier: "TransactionsResponse" });
   }
 }
-function __c21(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(3788, __c118, 12));
+      return S.Array(__S(3852, __c120, 12));
   }
 }
-function __c22(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8679,17 +8683,17 @@ function __c22(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/approval-requests", code: 200 })),
       ).annotate({ identifier: "ListApprovalRequestsRequest" });
     case 1:
-      return S.Array(__S(930, __c29, 2));
+      return S.Array(__S(866, __c27, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          approvalRequests: __S(705, __c22, 1),
-          page: __S(4832, __c151, 0),
+          approvalRequests: __S(673, __c21, 1),
+          page: __S(4896, __c153, 0),
         }),
       ).annotate({ identifier: "ApprovalRequestsPaginatedResponse" });
   }
 }
-function __c23(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8699,7 +8703,7 @@ function __c23(j: number): any {
           endDate: S.optional(S.String.pipe(T.Query())),
           ledgerId: S.optional(S.String.pipe(T.Query())),
           creationSource: S.optional(S.String.pipe(T.Query())),
-          creationSources: S.optional(__S(1312, __c41, 0).pipe(T.Query())),
+          creationSources: S.optional(__S(1248, __c39, 0).pipe(T.Query())),
           journalEntrySort: S.optional(S.String.pipe(T.Query())),
           expand: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -8710,9 +8714,9 @@ function __c23(j: number): any {
           ledgerIdGroups: S.optional(__S(6400, __c200, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           tagIds: S.optional(__S(6400, __c200, 0).pipe(T.Query())),
-          categorizationStatus: S.optional(__S(1312, __c41, 0).pipe(T.Query())),
-          reviewStatus: S.optional(__S(1312, __c41, 0).pipe(T.Query())),
-          categorizationMethod: S.optional(__S(1312, __c41, 0).pipe(T.Query())),
+          categorizationStatus: S.optional(__S(1248, __c39, 0).pipe(T.Query())),
+          reviewStatus: S.optional(__S(1248, __c39, 0).pipe(T.Query())),
+          categorizationMethod: S.optional(__S(1248, __c39, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/books/journal-entries", code: 200 })),
       ).annotate({ identifier: "ListBooksJournalEntriesRequest" });
     case 1:
@@ -8725,7 +8729,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetBooksAPIJournalEntriesResponse" });
   }
 }
-function __c24(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8738,25 +8742,25 @@ function __c24(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/spend/budgets", code: 200 })),
       ).annotate({ identifier: "ListBudgetsRequest" });
     case 1:
-      return S.Array(__S(5984, __c187, 0));
+      return S.Array(__S(6048, __c189, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          budgets: __S(769, __c24, 1),
-          page: __S(4832, __c151, 0),
+          budgets: __S(737, __c23, 1),
+          page: __S(4896, __c153, 0),
         }),
       ).annotate({ identifier: "ApiV1SpendBudgetsResponse" });
   }
 }
-function __c25(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.optional(__S(6400, __c200, 0).pipe(T.Query())),
-          status: S.optional(__S(1312, __c41, 0).pipe(T.Query())),
-          type: S.optional(__S(1312, __c41, 0).pipe(T.Query())),
-          kind: S.optional(__S(1312, __c41, 0).pipe(T.Query())),
+          status: S.optional(__S(1248, __c39, 0).pipe(T.Query())),
+          type: S.optional(__S(1248, __c39, 0).pipe(T.Query())),
+          kind: S.optional(__S(1248, __c39, 0).pipe(T.Query())),
           userId: S.optional(S.String.pipe(T.Query())),
           isAgentCard: S.optional(S.Boolean.pipe(T.Query())),
           isSingleUse: S.optional(S.Boolean.pipe(T.Query())),
@@ -8767,17 +8771,17 @@ function __c25(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/cards", code: 200 })),
       ).annotate({ identifier: "ListCardsRequest" });
     case 1:
-      return S.Array(__S(1442, __c45, 2));
+      return S.Array(__S(1378, __c43, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          cards: __S(801, __c25, 1),
-          page: __S(4832, __c151, 0),
+          cards: __S(769, __c24, 1),
+          page: __S(4896, __c153, 0),
         }),
       ).annotate({ identifier: "CardListResponse" });
   }
 }
-function __c26(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8789,43 +8793,17 @@ function __c26(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/categories", code: 200 })),
       ).annotate({ identifier: "ListCategoriesRequest" });
     case 1:
-      return S.Array(__S(3552, __c111, 0));
+      return S.Array(__S(3616, __c113, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          categories: __S(833, __c26, 1),
-          page: __S(4832, __c151, 0),
+          categories: __S(801, __c25, 1),
+          page: __S(4896, __c153, 0),
         }),
       ).annotate({ identifier: "CategoriesPaginatedResponse" });
   }
 }
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/credit", code: 200 })),
-      ).annotate({ identifier: "ListCreditRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          availableBalance: S.Number,
-          createdAt: S.String,
-          currentBalance: S.Number,
-          id: S.String,
-          status: S.String,
-        }),
-      ).annotate({ identifier: "CreditAccount" });
-    case 2:
-      return S.Array(__S(865, __c27, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          accounts: __S(866, __c27, 2),
-        }),
-      ).annotate({ identifier: "CreditAccountsResponse" });
-  }
-}
-function __c28(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8841,7 +8819,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "CancelApprovalRequestRequest" });
   }
 }
-function __c29(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8861,18 +8839,44 @@ function __c29(j: number): any {
         S.Struct({
           actionType: S.Unknown,
           dashboardLink: S.String,
-          failure: S.optional(S.NullOr(__S(928, __c29, 0))),
+          failure: S.optional(S.NullOr(__S(864, __c27, 0))),
           id: S.Unknown,
-          input: S.optional(S.NullOr(__S(4704, __c147, 0))),
+          input: S.optional(S.NullOr(__S(4736, __c148, 0))),
           requirement: S.Unknown,
           resourceType: S.Unknown,
-          result: S.optional(S.NullOr(__S(929, __c29, 1))),
+          result: S.optional(S.NullOr(__S(865, __c27, 1))),
           status: S.Unknown,
         }),
       ).annotate({ identifier: "ApprovalRequestResponse" });
   }
 }
-function __c30(j: number): any {
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/credit", code: 200 })),
+      ).annotate({ identifier: "ListCreditRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          availableBalance: S.Number,
+          createdAt: S.String,
+          currentBalance: S.Number,
+          id: S.String,
+          status: S.String,
+        }),
+      ).annotate({ identifier: "CreditAccount" });
+    case 2:
+      return S.Array(__S(897, __c28, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          accounts: __S(898, __c28, 2),
+        }),
+      ).annotate({ identifier: "CreditAccountsResponse" });
+  }
+}
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8884,17 +8888,17 @@ function __c30(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/ar/customers", code: 200 })),
       ).annotate({ identifier: "ListCustomersRequest" });
     case 1:
-      return S.Array(__S(3649, __c114, 1));
+      return S.Array(__S(3713, __c116, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          customers: __S(961, __c30, 1),
-          page: __S(4832, __c151, 0),
+          customers: __S(929, __c29, 1),
+          page: __S(4896, __c153, 0),
         }),
       ).annotate({ identifier: "ApiV1ArCustomerPaginatedResponseData" });
   }
 }
-function __c31(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8903,16 +8907,16 @@ function __c31(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/ar/invoices/{invoiceId}/attachments", code: 200 })),
       ).annotate({ identifier: "ListInvoiceAttachmentsRequest" });
     case 1:
-      return S.Array(__S(6336, __c198, 0));
+      return S.Array(__S(6624, __c207, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          attachments: __S(993, __c31, 1),
+          attachments: __S(961, __c30, 1),
         }),
       ).annotate({ identifier: "ApiV1ArAttachmentsResponseData" });
   }
 }
-function __c32(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8948,26 +8952,26 @@ function __c32(j: number): any {
         S.Struct({
           amount: S.Unknown,
           appliedDate: S.Unknown,
-          cardCharge: S.optional(S.NullOr(__S(1025, __c32, 1))),
+          cardCharge: S.optional(S.NullOr(__S(993, __c31, 1))),
           createdAt: S.Unknown,
           currencyCode: S.Unknown,
           id: S.Unknown,
-          manual: S.optional(S.NullOr(__S(1026, __c32, 2))),
-          transaction: S.optional(S.NullOr(__S(1027, __c32, 3))),
+          manual: S.optional(S.NullOr(__S(994, __c31, 2))),
+          transaction: S.optional(S.NullOr(__S(995, __c31, 3))),
           type: S.Unknown,
         }),
       ).annotate({ identifier: "ApiV1ArInvoicePayment" });
     case 5:
-      return S.Array(__S(1028, __c32, 4));
+      return S.Array(__S(996, __c31, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          payments: __S(1029, __c32, 5),
+          payments: __S(997, __c31, 5),
         }),
       ).annotate({ identifier: "ApiV1ArInvoicePaymentsResponse" });
   }
 }
-function __c33(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9007,17 +9011,17 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "ApiV1ArInvoicesData" });
     case 2:
-      return S.Array(__S(1057, __c33, 1));
+      return S.Array(__S(1025, __c32, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          invoices: __S(1058, __c33, 2),
-          page: __S(4832, __c151, 0),
+          invoices: __S(1026, __c32, 2),
+          page: __S(4896, __c153, 0),
         }),
       ).annotate({ identifier: "ApiV1ArInvoicesPaginatedResponse" });
   }
 }
-function __c34(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9030,17 +9034,17 @@ function __c34(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/merchants", code: 200 })),
       ).annotate({ identifier: "ListMerchantsRequest" });
     case 1:
-      return S.Array(__S(1376, __c43, 0));
+      return S.Array(__S(1312, __c41, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1089, __c34, 1),
-          page: __S(4832, __c151, 0),
+          data: __S(1057, __c33, 1),
+          page: __S(4896, __c153, 0),
         }),
       ).annotate({ identifier: "MerchantsResponse" });
   }
 }
-function __c35(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9052,17 +9056,17 @@ function __c35(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/ar/products", code: 200 })),
       ).annotate({ identifier: "ListProductsRequest" });
     case 1:
-      return S.Array(__S(3904, __c122, 0));
+      return S.Array(__S(3968, __c124, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          page: __S(4832, __c151, 0),
-          products: __S(1121, __c35, 1),
+          page: __S(4896, __c153, 0),
+          products: __S(1089, __c34, 1),
         }),
       ).annotate({ identifier: "ApiV1ArProductPaginatedResponseData" });
   }
 }
-function __c36(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9075,17 +9079,17 @@ function __c36(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/spend/receipts", code: 200 })),
       ).annotate({ identifier: "ListReceiptsRequest" });
     case 1:
-      return S.Array(__S(6688, __c209, 0));
+      return S.Array(__S(6752, __c211, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          page: __S(4832, __c151, 0),
-          receipts: __S(1153, __c36, 1),
+          page: __S(4896, __c153, 0),
+          receipts: __S(1121, __c35, 1),
         }),
       ).annotate({ identifier: "ApiV1ReceiptsPaginatedResponse" });
   }
 }
-function __c37(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9098,17 +9102,17 @@ function __c37(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/recipients/invites", code: 200 })),
       ).annotate({ identifier: "ListRecipientInvitesRequest" });
     case 1:
-      return S.Array(__S(4128, __c129, 0));
+      return S.Array(__S(4192, __c131, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          invites: __S(1185, __c37, 1),
-          page: __S(4832, __c151, 0),
+          invites: __S(1153, __c36, 1),
+          page: __S(4896, __c153, 0),
         }),
       ).annotate({ identifier: "RecipientInviteApiPaginatedResponse" });
   }
 }
-function __c38(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9131,18 +9135,108 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "RecipientAttachmentWithId" });
     case 2:
-      return S.Array(__S(1217, __c38, 1));
+      return S.Array(__S(1185, __c37, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          attachments: __S(1218, __c38, 2),
-          page: __S(4832, __c151, 0),
+          attachments: __S(1186, __c37, 2),
+          page: __S(4896, __c153, 0),
           total: S.Unknown,
         }),
       ).annotate({ identifier: "RecipientsAttachmentsPaginatedResponse" });
   }
 }
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cardId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/cards/{cardId}/cancel", code: 200 })),
+      ).annotate({ identifier: "CancelCardRequest" });
+  }
+}
 function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          amountCents: S.Number,
+          atmAmountCents: S.optional(S.NullOr(S.Number)),
+          interval: S.Unknown,
+        }),
+      ).annotate({ identifier: "CardSpendLimit" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "CardMerchantLock" });
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          month: S.Number,
+          year: S.Number,
+        }),
+      ).annotate({ identifier: "CardExpiration" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          amountCents: S.Number,
+          id: S.String,
+          name: S.String,
+          remainingAmountCents: S.Number,
+        }),
+      ).annotate({ identifier: "CardBudget" });
+    case 1:
+      return S.Array(__S(1376, __c43, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String,
+          budgets: __S(1377, __c43, 1),
+          categoryLocks: __S(1248, __c39, 0),
+          createdAt: S.Unknown,
+          expiration: __S(1344, __c42, 0),
+          id: S.String,
+          isAgentCard: S.Boolean,
+          isSingleUse: S.Boolean,
+          kind: S.Unknown,
+          lastFour: S.String,
+          merchantLock: S.optional(S.NullOr(__S(1312, __c41, 0))),
+          nameOnCard: S.String,
+          nickname: S.optional(S.NullOr(S.String)),
+          physicalCardStatus: S.optional(S.NullOr(S.Unknown)),
+          spendLimit: S.optional(S.NullOr(__S(1280, __c40, 0))),
+          spendLimitType: S.Unknown,
+          status: S.Unknown,
+          type: S.Unknown,
+          updatedAt: S.Unknown,
+          userId: S.String,
+        }),
+      ).annotate({ identifier: "Card" });
+  }
+}
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9158,7 +9252,7 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           amount: S.Number,
-          attachments: __S(6849, __c214, 1),
+          attachments: __S(6913, __c216, 1),
           currency: S.String,
           id: S.String,
           paymentStatus: S.String,
@@ -9168,107 +9262,17 @@ function __c39(j: number): any {
         }),
       ).annotate({ identifier: "ApiV1ReimbursementListItem" });
     case 2:
-      return S.Array(__S(1249, __c39, 1));
+      return S.Array(__S(1409, __c44, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          page: __S(4832, __c151, 0),
-          reimbursements: __S(1250, __c39, 2),
+          page: __S(4896, __c153, 0),
+          reimbursements: __S(1410, __c44, 2),
         }),
       ).annotate({ identifier: "ApiV1ReimbursementsPaginatedResponse" });
   }
 }
-function __c40(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          cardId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "POST", uri: "/cards/{cardId}/cancel", code: 200 })),
-      ).annotate({ identifier: "CancelCardRequest" });
-  }
-}
-function __c41(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c42(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          amountCents: S.Number,
-          atmAmountCents: S.optional(S.NullOr(S.Number)),
-          interval: S.Unknown,
-        }),
-      ).annotate({ identifier: "CardSpendLimit" });
-  }
-}
-function __c43(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "CardMerchantLock" });
-  }
-}
-function __c44(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          month: S.Number,
-          year: S.Number,
-        }),
-      ).annotate({ identifier: "CardExpiration" });
-  }
-}
 function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          amountCents: S.Number,
-          id: S.String,
-          name: S.String,
-          remainingAmountCents: S.Number,
-        }),
-      ).annotate({ identifier: "CardBudget" });
-    case 1:
-      return S.Array(__S(1440, __c45, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String,
-          budgets: __S(1441, __c45, 1),
-          categoryLocks: __S(1312, __c41, 0),
-          createdAt: S.Unknown,
-          expiration: __S(1408, __c44, 0),
-          id: S.String,
-          isAgentCard: S.Boolean,
-          isSingleUse: S.Boolean,
-          kind: S.Unknown,
-          lastFour: S.String,
-          merchantLock: S.optional(S.NullOr(__S(1376, __c43, 0))),
-          nameOnCard: S.String,
-          nickname: S.optional(S.NullOr(S.String)),
-          physicalCardStatus: S.optional(S.NullOr(S.Unknown)),
-          spendLimit: S.optional(S.NullOr(__S(1344, __c42, 0))),
-          spendLimitType: S.Unknown,
-          status: S.Unknown,
-          type: S.Unknown,
-          updatedAt: S.Unknown,
-          userId: S.String,
-        }),
-      ).annotate({ identifier: "Card" });
-  }
-}
-function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9281,17 +9285,17 @@ function __c46(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/request-send-money", code: 200 })),
       ).annotate({ identifier: "ListSendMoneyApprovalRequestsRequest" });
     case 1:
-      return S.Array(__S(96, __c3, 0));
+      return S.Array(__S(2528, __c79, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          page: __S(4832, __c151, 0),
-          requests: __S(1473, __c46, 1),
+          page: __S(4896, __c153, 0),
+          requests: __S(1441, __c45, 1),
         }),
       ).annotate({ identifier: "SendMoneyApprovalRequestsPaginatedResponse" });
   }
 }
-function __c47(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9306,23 +9310,23 @@ function __c47(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/tasks", code: 200 })),
       ).annotate({ identifier: "ListTasksRequest" });
     case 1:
-      return S.Array(__S(194, __c6, 2));
+      return S.Array(__S(162, __c5, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          page: __S(4832, __c151, 0),
-          tasks: __S(1505, __c47, 1),
+          page: __S(4896, __c153, 0),
+          tasks: __S(1473, __c46, 1),
         }),
       ).annotate({ identifier: "TasksResponse" });
   }
 }
-function __c48(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(__S(1312, __c41, 0).pipe(T.Query())),
-          accountingStatus: S.optional(__S(1312, __c41, 0).pipe(T.Query())),
+          status: S.optional(__S(1248, __c39, 0).pipe(T.Query())),
+          accountingStatus: S.optional(__S(1248, __c39, 0).pipe(T.Query())),
           reviewGroup: S.optional(S.String.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
           start: S.optional(S.String.pipe(T.Query())),
@@ -9344,13 +9348,13 @@ function __c48(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          page: __S(4832, __c151, 0),
-          transactions: __S(672, __c21, 0),
+          page: __S(4896, __c153, 0),
+          transactions: __S(640, __c20, 0),
         }),
       ).annotate({ identifier: "TransactionsPaginatedResponse" });
   }
 }
-function __c49(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9366,17 +9370,17 @@ function __c49(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/request-transfer", code: 200 })),
       ).annotate({ identifier: "ListTransferMoneyApprovalRequestsRequest" });
     case 1:
-      return S.Array(__S(320, __c10, 0));
+      return S.Array(__S(288, __c9, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          page: __S(4832, __c151, 0),
-          requests: __S(1569, __c49, 1),
+          page: __S(4896, __c153, 0),
+          requests: __S(1537, __c48, 1),
         }),
       ).annotate({ identifier: "TransferMoneyApprovalRequestsPaginatedResponse" });
   }
 }
-function __c50(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9393,30 +9397,30 @@ function __c50(j: number): any {
       ).annotate({ identifier: "MarkReimbursementPaidRequest" });
   }
 }
-function __c51(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          adjustments: S.optional(S.NullOr(__S(3169, __c99, 1))),
+          adjustments: S.optional(S.NullOr(__S(3233, __c101, 1))),
           amount: S.Unknown,
           payrollRunId: S.String,
         }),
       ).annotate({ identifier: "BooksAPIPayrollPaymentApplication" });
     case 1:
-      return S.Array(__S(1632, __c51, 0));
+      return S.Array(__S(1600, __c50, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           booksId: S.optional(S.String.pipe(T.Query())),
-          adjustments: S.optional(S.NullOr(__S(3169, __c99, 1))),
-          applications: __S(1633, __c51, 1),
+          adjustments: S.optional(S.NullOr(__S(3233, __c101, 1))),
+          applications: __S(1601, __c50, 1),
           lineEntryId: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/books/payroll-runs/payments", code: 200 })),
       ).annotate({ identifier: "MatchBooksPayrollPaymentRequest" });
   }
 }
-function __c52(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9426,7 +9430,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "MatchReceiptRequest" });
   }
 }
-function __c53(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9451,7 +9455,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "OAuth2TokenResponse" });
   }
 }
-function __c54(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9464,12 +9468,22 @@ function __c54(j: number): any {
           idempotencyKey: S.String,
           note: S.optional(S.String),
           paymentMethod: S.String,
-          purpose: S.optional(__S(4225, __c132, 1)),
+          purpose: S.optional(__S(4289, __c134, 1)),
           recipientId: S.String,
         }).pipe(
           T.Http({ method: "POST", uri: "/account/{accountId}/request-send-money", code: 200 }),
         ),
       ).annotate({ identifier: "RequestSendMoneyRequest" });
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          invoiceId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/ar/invoices/{invoiceId}/cancel", code: 200 })),
+      ).annotate({ identifier: "CancelInvoiceRequest" });
   }
 }
 function __c55(j: number): any {
@@ -9491,16 +9505,6 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          invoiceId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "POST", uri: "/ar/invoices/{invoiceId}/cancel", code: 200 })),
-      ).annotate({ identifier: "CancelInvoiceRequest" });
-  }
-}
-function __c57(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           cardId: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/cards/{cardId}/reveal", code: 200 })),
       ).annotate({ identifier: "RevealCardPanRequest" });
@@ -9509,12 +9513,12 @@ function __c57(j: number): any {
         S.Struct({
           cardNumber: S.String,
           cvc: S.String,
-          expiration: __S(1408, __c44, 0),
+          expiration: __S(1344, __c42, 0),
         }),
       ).annotate({ identifier: "CardRevealResponse" });
   }
 }
-function __c58(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9524,35 +9528,35 @@ function __c58(j: number): any {
         }),
       ).annotate({ identifier: "SetBooksAPILedgerOpeningBalance" });
     case 1:
-      return S.Array(__S(1856, __c58, 0));
+      return S.Array(__S(1824, __c57, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           booksId: S.optional(S.String.pipe(T.Query())),
-          openingBalances: __S(1857, __c58, 1),
+          openingBalances: __S(1825, __c57, 1),
         }).pipe(T.Http({ method: "PUT", uri: "/books/ledgers/opening-balances", code: 200 })),
       ).annotate({ identifier: "SetBooksLedgerOpeningBalancesRequest" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(S.NullOr(__S(3072, __c96, 0))),
+          error: S.optional(S.NullOr(__S(3136, __c98, 0))),
           ledgerId: S.String,
           success: S.Boolean,
         }),
       ).annotate({ identifier: "BooksAPISetLedgerOpeningBalanceResult" });
     case 4:
-      return S.Array(__S(1859, __c58, 3));
+      return S.Array(__S(1827, __c57, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           failedCount: S.Number,
-          results: __S(1860, __c58, 4),
+          results: __S(1828, __c57, 4),
           succeededCount: S.Number,
         }),
       ).annotate({ identifier: "SetBooksAPILedgerOpeningBalancesResponse" });
   }
 }
-function __c59(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9562,11 +9566,11 @@ function __c59(j: number): any {
         }),
       ).annotate({ identifier: "TransactionCategoryAssignment" });
     case 1:
-      return S.Array(__S(1888, __c59, 0));
+      return S.Array(__S(1856, __c58, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          assignments: __S(1889, __c59, 1),
+          assignments: __S(1857, __c58, 1),
         }).pipe(T.Http({ method: "POST", uri: "/transactions/set-category", code: 200 })),
       ).annotate({ identifier: "SetTransactionCategoryRequest" });
     case 3:
@@ -9577,18 +9581,18 @@ function __c59(j: number): any {
         }),
       ).annotate({ identifier: "SkippedCategoryTransaction" });
     case 4:
-      return S.Array(__S(1891, __c59, 3));
+      return S.Array(__S(1859, __c58, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           changedIds: __S(6400, __c200, 0),
-          skipped: __S(1892, __c59, 4),
+          skipped: __S(1860, __c58, 4),
           unchangedIds: __S(6400, __c200, 0),
         }),
       ).annotate({ identifier: "SetTransactionCategoriesResponse" });
   }
 }
-function __c60(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9604,7 +9608,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "StartOAuth2FlowRequest" });
   }
 }
-function __c61(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9615,7 +9619,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "UndoBooksCloseRequest" });
   }
 }
-function __c62(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9625,7 +9629,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "UnfreezeCardRequest" });
   }
 }
-function __c63(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9641,7 +9645,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "UnmarkReimbursementPaidRequest" });
   }
 }
-function __c64(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9650,7 +9654,7 @@ function __c64(j: number): any {
           booksId: S.optional(S.String.pipe(T.Query())),
           dueDate: S.optional(S.NullOr(S.Unknown)),
           effectiveDate: S.optional(S.NullOr(S.Unknown)),
-          lineChanges: S.optional(S.NullOr(__S(2082, __c65, 2))),
+          lineChanges: S.optional(S.NullOr(__S(2050, __c64, 2))),
           notes: S.optional(S.NullOr(S.String)),
           referenceNumber: S.optional(S.NullOr(S.String)),
           vendor: S.optional(S.NullOr(S.Unknown)),
@@ -9658,7 +9662,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "UpdateBooksBillRequest" });
   }
 }
-function __c65(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9670,18 +9674,18 @@ function __c65(j: number): any {
         }),
       ).annotate({ identifier: "UpdateBooksAPIBillLine" });
     case 1:
-      return S.Array(__S(2080, __c65, 0));
+      return S.Array(__S(2048, __c64, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          create: S.optional(S.NullOr(__S(2753, __c86, 1))),
+          create: S.optional(S.NullOr(__S(2817, __c88, 1))),
           delete: S.optional(S.NullOr(__S(6400, __c200, 0))),
-          update: S.optional(S.NullOr(__S(2081, __c65, 1))),
+          update: S.optional(S.NullOr(__S(2049, __c64, 1))),
         }),
       ).annotate({ identifier: "UpdateBooksBillRequestLineChanges" });
   }
 }
-function __c66(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9691,11 +9695,27 @@ function __c66(j: number): any {
           customer: S.optional(S.NullOr(S.Unknown)),
           dueDate: S.optional(S.NullOr(S.Unknown)),
           effectiveDate: S.optional(S.NullOr(S.Unknown)),
-          lineChanges: S.optional(S.NullOr(__S(2082, __c65, 2))),
+          lineChanges: S.optional(S.NullOr(__S(2050, __c64, 2))),
           notes: S.optional(S.NullOr(S.String)),
           referenceNumber: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "PATCH", uri: "/books/invoice/{invoiceId}", code: 200 })),
       ).annotate({ identifier: "UpdateBooksInvoiceRequest" });
+  }
+}
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          reimbursementId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/spend/reimbursements/{reimbursementId}/cancel",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelReimbursementRequest" });
   }
 }
 function __c67(j: number): any {
@@ -9703,7 +9723,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          clearFields: S.optional(S.NullOr(__S(1312, __c41, 0))),
+          clearFields: S.optional(S.NullOr(__S(1248, __c39, 0))),
           debitCredit: S.optional(S.NullOr(S.Unknown)),
           ledgerId: S.String,
           name: S.optional(S.NullOr(S.String)),
@@ -9729,22 +9749,6 @@ function __c68(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          reimbursementId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/spend/reimbursements/{reimbursementId}/cancel",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CancelReimbursementRequest" });
-  }
-}
-function __c69(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           tagId: S.String.pipe(T.Label()),
           booksId: S.optional(S.String.pipe(T.Query())),
           name: S.String,
@@ -9752,7 +9756,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "UpdateBooksTagRequest" });
   }
 }
-function __c70(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9764,7 +9768,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "UpdateBooksTagGroupRequest" });
   }
 }
-function __c71(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9780,25 +9784,25 @@ function __c71(j: number): any {
       ).annotate({ identifier: "UpdateBudgetRequest" });
   }
 }
-function __c72(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           cardId: S.String.pipe(T.Label()),
           nickname: S.optional(S.Unknown),
-          spendLimit: S.optional(S.NullOr(__S(1344, __c42, 0))),
+          spendLimit: S.optional(S.NullOr(__S(1280, __c40, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/cards/{cardId}", code: 200 })),
       ).annotate({ identifier: "UpdateCardRequest" });
   }
 }
-function __c73(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           customerId: S.String.pipe(T.Label()),
-          address: S.optional(S.NullOr(__S(3616, __c113, 0))),
+          address: S.optional(S.NullOr(__S(3680, __c115, 0))),
           email: S.Unknown,
           name: S.String,
           resendOpenInvoices: S.Boolean,
@@ -9806,7 +9810,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "UpdateCustomerRequest" });
   }
 }
-function __c74(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9819,7 +9823,7 @@ function __c74(j: number): any {
           internalNote: S.optional(S.NullOr(S.String)),
           invoiceDate: S.Unknown,
           invoiceNumber: S.String,
-          lineItems: __S(3841, __c120, 1),
+          lineItems: __S(3905, __c122, 1),
           payerMemo: S.optional(S.NullOr(S.String)),
           poNumber: S.optional(S.NullOr(S.String)),
           servicePeriodEndDate: S.optional(S.NullOr(S.Unknown)),
@@ -9829,26 +9833,26 @@ function __c74(j: number): any {
       ).annotate({ identifier: "UpdateInvoiceRequest" });
   }
 }
-function __c75(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           recipientId: S.String.pipe(T.Label()),
-          address: S.optional(__S(3712, __c116, 0)),
-          checkInfo: S.optional(__S(4064, __c127, 0)),
+          address: S.optional(__S(3776, __c118, 0)),
+          checkInfo: S.optional(__S(4128, __c129, 0)),
           contactEmail: S.optional(S.String),
-          domesticWireRoutingInfo: S.optional(__S(4000, __c125, 0)),
-          electronicRoutingInfo: S.optional(__S(4001, __c125, 1)),
+          domesticWireRoutingInfo: S.optional(__S(4064, __c127, 0)),
+          electronicRoutingInfo: S.optional(__S(4065, __c127, 1)),
           emails: S.optional(__S(6400, __c200, 0)),
           name: S.optional(S.String),
           nickname: S.optional(S.String),
-          realTimePaymentRoutingInfo: S.optional(__S(4000, __c125, 0)),
+          realTimePaymentRoutingInfo: S.optional(__S(4064, __c127, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/recipient/{recipientId}", code: 200 })),
       ).annotate({ identifier: "UpdateRecipientRequest" });
   }
 }
-function __c76(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9866,7 +9870,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "UpdateReimbursementRequest" });
   }
 }
-function __c77(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9878,18 +9882,30 @@ function __c77(j: number): any {
       ).annotate({ identifier: "UpdateTransactionRequest" });
   }
 }
+function __c77(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          requestId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/request-send-money/{requestId}/cancel", code: 200 }),
+        ),
+      ).annotate({ identifier: "CancelSendMoneyApprovalRequestRequest" });
+  }
+}
 function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          webhookEndpointId: S.String.pipe(T.Label()),
-          eventTypes: S.optional(S.NullOr(__S(1312, __c41, 0))),
-          filterPaths: S.optional(S.NullOr(__S(1312, __c41, 0))),
-          status: S.optional(S.NullOr(S.Unknown)),
-          url: S.optional(S.NullOr(S.String)),
-        }).pipe(T.Http({ method: "POST", uri: "/webhooks/{webhookEndpointId}", code: 200 })),
-      ).annotate({ identifier: "UpdateWebhookRequest" });
+          reviewedAt: S.String,
+          reviewerUserId: S.String,
+          status: S.String,
+        }),
+      ).annotate({ identifier: "PaymentApprovalReview" });
+    case 1:
+      return S.Array(__S(2496, __c78, 0));
   }
 }
 function __c79(j: number): any {
@@ -9897,45 +9913,21 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          amount: S.Unknown,
-          description: S.optional(S.NullOr(S.String)),
-          ledgerId: S.String,
-          tagIds: S.optional(S.NullOr(__S(6400, __c200, 0))),
+          accountId: S.String,
+          amount: S.Number,
+          createdAt: S.Unknown,
+          memo: S.optional(S.NullOr(S.String)),
+          numberOfApproversRequired: S.optional(S.NullOr(S.Number)),
+          paymentMethod: S.String,
+          recipientId: S.String,
+          requestId: S.String,
+          requestedByUserId: S.Unknown,
+          requesterMayApprove: S.optional(S.NullOr(S.Boolean)),
+          reviews: __S(2497, __c78, 1),
+          scheduledSendDate: S.optional(S.NullOr(S.Unknown)),
+          status: S.String,
         }),
-      ).annotate({ identifier: "BooksAPICategorizationSplit" });
-    case 1:
-      return S.Array(__S(2528, __c79, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          journalEntryId: S.String,
-          splits: __S(2529, __c79, 1),
-        }),
-      ).annotate({ identifier: "BooksAPICategorizeTransactionItem" });
-    case 3:
-      return S.Array(__S(2530, __c79, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          booksId: S.optional(S.String.pipe(T.Query())),
-          items: __S(2531, __c79, 3),
-        }).pipe(T.Http({ method: "POST", uri: "/books/transactions/categorize", code: 200 })),
-      ).annotate({ identifier: "CategorizeBooksTransactionsRequest" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          categorizationLines: __S(2561, __c80, 1),
-          journalEntryId: S.String,
-        }),
-      ).annotate({ identifier: "BooksAPICategorizedTransaction" });
-    case 6:
-      return S.Array(__S(2533, __c79, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          items: __S(2534, __c79, 6),
-        }),
-      ).annotate({ identifier: "CategorizeBooksAPITransactionsResponse" });
+      ).annotate({ identifier: "SendMoneyApprovalRequestResponse" });
   }
 }
 function __c80(j: number): any {
@@ -9943,15 +9935,13 @@ function __c80(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          amount: S.Unknown,
-          debitCredit: S.Unknown,
-          ledgerId: S.String,
-          ledgerName: S.String,
-          lineEntryId: S.String,
-        }),
-      ).annotate({ identifier: "BooksAPITransactionCategorizationLine" });
-    case 1:
-      return S.Array(__S(2560, __c80, 0));
+          webhookEndpointId: S.String.pipe(T.Label()),
+          eventTypes: S.optional(S.NullOr(__S(1248, __c39, 0))),
+          filterPaths: S.optional(S.NullOr(__S(1248, __c39, 0))),
+          status: S.optional(S.NullOr(S.Unknown)),
+          url: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "POST", uri: "/webhooks/{webhookEndpointId}", code: 200 })),
+      ).annotate({ identifier: "UpdateWebhookRequest" });
   }
 }
 function __c81(j: number): any {
@@ -10007,6 +9997,68 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          amount: S.Unknown,
+          description: S.optional(S.NullOr(S.String)),
+          ledgerId: S.String,
+          tagIds: S.optional(S.NullOr(__S(6400, __c200, 0))),
+        }),
+      ).annotate({ identifier: "BooksAPICategorizationSplit" });
+    case 1:
+      return S.Array(__S(2688, __c84, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          journalEntryId: S.String,
+          splits: __S(2689, __c84, 1),
+        }),
+      ).annotate({ identifier: "BooksAPICategorizeTransactionItem" });
+    case 3:
+      return S.Array(__S(2690, __c84, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          booksId: S.optional(S.String.pipe(T.Query())),
+          items: __S(2691, __c84, 3),
+        }).pipe(T.Http({ method: "POST", uri: "/books/transactions/categorize", code: 200 })),
+      ).annotate({ identifier: "CategorizeBooksTransactionsRequest" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          categorizationLines: __S(2721, __c85, 1),
+          journalEntryId: S.String,
+        }),
+      ).annotate({ identifier: "BooksAPICategorizedTransaction" });
+    case 6:
+      return S.Array(__S(2693, __c84, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(2694, __c84, 6),
+        }),
+      ).annotate({ identifier: "CategorizeBooksAPITransactionsResponse" });
+  }
+}
+function __c85(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          amount: S.Unknown,
+          debitCredit: S.Unknown,
+          ledgerId: S.String,
+          ledgerName: S.String,
+          lineEntryId: S.String,
+        }),
+      ).annotate({ identifier: "BooksAPITransactionCategorizationLine" });
+    case 1:
+      return S.Array(__S(2720, __c85, 0));
+  }
+}
+function __c86(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           fileName: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/attachments", code: 200 })),
       ).annotate({ identifier: "CreateAttachmentUploadUrlRequest" });
@@ -10019,7 +10071,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "ApiV1AttachmentUploadUrlResponse" });
   }
 }
-function __c85(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10027,7 +10079,7 @@ function __c85(j: number): any {
           booksId: S.optional(S.String.pipe(T.Query())),
           dueDate: S.Unknown,
           effectiveDate: S.Unknown,
-          lines: __S(2753, __c86, 1),
+          lines: __S(2817, __c88, 1),
           notes: S.optional(S.NullOr(S.String)),
           referenceNumber: S.optional(S.String),
           vendor: __S(6464, __c202, 0),
@@ -10035,7 +10087,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "CreateBooksBillRequest" });
   }
 }
-function __c86(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10046,10 +10098,10 @@ function __c86(j: number): any {
         }),
       ).annotate({ identifier: "CreateBooksAPIBillLine" });
     case 1:
-      return S.Array(__S(2752, __c86, 0));
+      return S.Array(__S(2816, __c88, 0));
   }
 }
-function __c87(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10061,7 +10113,7 @@ function __c87(j: number): any {
         }),
       ).annotate({ identifier: "BooksAPIBillLine" });
     case 1:
-      return S.Array(__S(2784, __c87, 0));
+      return S.Array(__S(2848, __c89, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -10070,7 +10122,7 @@ function __c87(j: number): any {
         }),
       ).annotate({ identifier: "BooksAPIBillPaymentApplication" });
     case 3:
-      return S.Array(__S(2786, __c87, 2));
+      return S.Array(__S(2850, __c89, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -10080,7 +10132,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "BooksAPIBillVendor" });
   }
 }
-function __c88(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10091,35 +10143,35 @@ function __c88(j: number): any {
           effectiveDate: S.Unknown,
           grossAmount: S.Unknown,
           id: S.String,
-          lines: __S(2785, __c87, 1),
+          lines: __S(2849, __c89, 1),
           notes: S.optional(S.NullOr(S.String)),
-          paymentApplications: __S(2787, __c87, 3),
+          paymentApplications: __S(2851, __c89, 3),
           referenceNumber: S.optional(S.NullOr(S.String)),
           status: S.Unknown,
-          vendor: S.optional(S.NullOr(__S(2788, __c87, 4))),
+          vendor: S.optional(S.NullOr(__S(2852, __c89, 4))),
         }),
       ).annotate({ identifier: "BooksAPIBill" });
   }
 }
-function __c89(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           booksId: S.optional(S.String.pipe(T.Query())),
-          conditions: __S(2880, __c90, 0),
-          outputs: __S(2883, __c90, 3),
+          conditions: __S(2944, __c92, 0),
+          outputs: __S(2947, __c92, 3),
         }).pipe(T.Http({ method: "POST", uri: "/books/rules", code: 200 })),
       ).annotate({ identifier: "CreateBooksCategorizationRuleRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          rule: __S(2884, __c90, 4),
+          rule: __S(2948, __c92, 4),
         }),
       ).annotate({ identifier: "CreateBooksAPICategorizationRuleResponse" });
   }
 }
-function __c90(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -10132,26 +10184,26 @@ function __c90(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          contents: __S(2881, __c90, 1),
+          contents: __S(2945, __c92, 1),
           tag: S.String,
         }),
       ).annotate({ identifier: "BooksAPICategorizationRuleOutput" });
     case 3:
-      return S.Array(__S(2882, __c90, 2));
+      return S.Array(__S(2946, __c92, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          conditions: __S(2880, __c90, 0),
+          conditions: __S(2944, __c92, 0),
           glCodeName: S.optional(S.NullOr(S.String)),
           id: S.String,
           lastApplied: S.optional(S.NullOr(S.Unknown)),
-          outputs: __S(2883, __c90, 3),
+          outputs: __S(2947, __c92, 3),
           status: S.Unknown,
         }),
       ).annotate({ identifier: "CreateBooksAPICategorizationRuleResponseRule" });
   }
 }
-function __c91(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10168,7 +10220,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "CreateBooksAPICloseResponse" });
   }
 }
-function __c92(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10177,35 +10229,35 @@ function __c92(j: number): any {
           customer: S.Unknown,
           dueDate: S.Unknown,
           effectiveDate: S.Unknown,
-          lines: __S(2753, __c86, 1),
+          lines: __S(2817, __c88, 1),
           notes: S.optional(S.NullOr(S.String)),
           referenceNumber: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/books/invoices", code: 200 })),
       ).annotate({ identifier: "CreateBooksInvoiceRequest" });
   }
 }
-function __c93(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           amountRemaining: S.Unknown,
-          customer: S.optional(S.NullOr(__S(2788, __c87, 4))),
+          customer: S.optional(S.NullOr(__S(2852, __c89, 4))),
           displayStatus: S.Unknown,
           dueDate: S.optional(S.NullOr(S.Unknown)),
           effectiveDate: S.Unknown,
           grossAmount: S.Unknown,
           id: S.String,
-          lines: __S(2785, __c87, 1),
+          lines: __S(2849, __c89, 1),
           notes: S.optional(S.NullOr(S.String)),
-          paymentApplications: __S(2787, __c87, 3),
+          paymentApplications: __S(2851, __c89, 3),
           referenceNumber: S.optional(S.NullOr(S.String)),
           status: S.Unknown,
         }),
       ).annotate({ identifier: "BooksAPIInvoice" });
   }
 }
-function __c94(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10219,38 +10271,38 @@ function __c94(j: number): any {
         }),
       ).annotate({ identifier: "CreateBooksAPILedger" });
     case 1:
-      return S.Array(__S(3008, __c94, 0));
+      return S.Array(__S(3072, __c96, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           booksId: S.optional(S.String.pipe(T.Query())),
-          ledgers: __S(3009, __c94, 1),
+          ledgers: __S(3073, __c96, 1),
         }).pipe(T.Http({ method: "POST", uri: "/books/ledgers", code: 200 })),
       ).annotate({ identifier: "CreateBooksLedgersRequest" });
   }
 }
-function __c95(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(S.NullOr(__S(3072, __c96, 0))),
-          ledger: S.optional(S.NullOr(__S(3104, __c97, 0))),
+          error: S.optional(S.NullOr(__S(3136, __c98, 0))),
+          ledger: S.optional(S.NullOr(__S(3168, __c99, 0))),
         }),
       ).annotate({ identifier: "BooksAPICreateLedgerResult" });
     case 1:
-      return S.Array(__S(3040, __c95, 0));
+      return S.Array(__S(3104, __c97, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           failedCount: S.Number,
-          results: __S(3041, __c95, 1),
+          results: __S(3105, __c97, 1),
           succeededCount: S.Number,
         }),
       ).annotate({ identifier: "CreateBooksAPILedgersResponse" });
   }
 }
-function __c96(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10261,7 +10313,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "BooksAPICreateLedgerResultError" });
   }
 }
-function __c97(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10285,26 +10337,26 @@ function __c97(j: number): any {
       ).annotate({ identifier: "BooksAPICreateLedgerResultLedger" });
   }
 }
-function __c98(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          adjustments: S.optional(S.NullOr(__S(3169, __c99, 1))),
+          adjustments: S.optional(S.NullOr(__S(3233, __c101, 1))),
           amount: S.Unknown,
           billId: S.optional(S.NullOr(S.String)),
           invoiceId: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BooksAPIPaymentApplication" });
     case 1:
-      return S.Array(__S(3136, __c98, 0));
+      return S.Array(__S(3200, __c100, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           lineEntryId: S.String.pipe(T.Label()),
           booksId: S.optional(S.String.pipe(T.Query())),
-          adjustments: S.optional(S.NullOr(__S(3169, __c99, 1))),
-          applications: __S(3137, __c98, 1),
+          adjustments: S.optional(S.NullOr(__S(3233, __c101, 1))),
+          applications: __S(3201, __c100, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -10315,7 +10367,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "CreateBooksPaymentApplicationsRequest" });
   }
 }
-function __c99(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10325,10 +10377,10 @@ function __c99(j: number): any {
         }),
       ).annotate({ identifier: "BooksAPIPaymentApplicationAdjustment" });
     case 1:
-      return S.Array(__S(3168, __c99, 0));
+      return S.Array(__S(3232, __c101, 0));
   }
 }
-function __c100(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10342,7 +10394,7 @@ function __c100(j: number): any {
         }),
       ).annotate({ identifier: "BooksAPIPaymentApplicationAccrualSource" });
     case 1:
-      return S.Array(__S(3200, __c100, 0));
+      return S.Array(__S(3264, __c102, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -10357,15 +10409,15 @@ function __c100(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          bills: __S(3201, __c100, 1),
-          invoices: __S(3201, __c100, 1),
-          lineEntry: __S(3202, __c100, 2),
-          payrollRuns: __S(3201, __c100, 1),
+          bills: __S(3265, __c102, 1),
+          invoices: __S(3265, __c102, 1),
+          lineEntry: __S(3266, __c102, 2),
+          payrollRuns: __S(3265, __c102, 1),
         }),
       ).annotate({ identifier: "BooksAPIPaymentApplicationsResponse" });
   }
 }
-function __c101(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10377,17 +10429,17 @@ function __c101(j: number): any {
       ).annotate({ identifier: "CreateBooksTagRequest" });
   }
 }
-function __c102(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tag: __S(3296, __c103, 0),
+          tag: __S(3360, __c105, 0),
         }),
       ).annotate({ identifier: "BooksAPITagResponse" });
   }
 }
-function __c103(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10401,7 +10453,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "BooksAPITagResponseTag" });
   }
 }
-function __c104(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10412,17 +10464,17 @@ function __c104(j: number): any {
       ).annotate({ identifier: "CreateBooksTagGroupRequest" });
   }
 }
-function __c105(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tagGroup: __S(3392, __c106, 0),
+          tagGroup: __S(3456, __c108, 0),
         }),
       ).annotate({ identifier: "BooksAPITagGroupResponse" });
   }
 }
-function __c106(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10435,7 +10487,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "BooksAPITagGroupResponseTagGroup" });
   }
 }
-function __c107(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10450,7 +10502,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "CreateBudgetRequest" });
   }
 }
-function __c108(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10460,7 +10512,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "ApiV1BudgetIdResponse" });
   }
 }
-function __c109(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10479,17 +10531,17 @@ function __c109(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.optional(S.NullOr(S.Unknown)),
-          cardConfiguration: S.optional(S.NullOr(__S(3488, __c109, 0))),
+          cardConfiguration: S.optional(S.NullOr(__S(3552, __c111, 0))),
           kind: S.Unknown,
           nickname: S.optional(S.NullOr(S.String)),
-          spendLimit: S.optional(S.NullOr(__S(3489, __c109, 1))),
+          spendLimit: S.optional(S.NullOr(__S(3553, __c111, 1))),
           type: S.Unknown,
           userId: S.Unknown,
         }).pipe(T.Http({ method: "POST", uri: "/cards", code: 200 })),
       ).annotate({ identifier: "CreateCardRequest" });
   }
 }
-function __c110(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10502,7 +10554,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "CreateCategoryRequest" });
   }
 }
-function __c111(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10516,19 +10568,19 @@ function __c111(j: number): any {
       ).annotate({ identifier: "CategoryData" });
   }
 }
-function __c112(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          address: S.optional(S.NullOr(__S(3616, __c113, 0))),
+          address: S.optional(S.NullOr(__S(3680, __c115, 0))),
           email: S.Unknown,
           name: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/ar/customers", code: 200 })),
       ).annotate({ identifier: "CreateCustomerRequest" });
   }
 }
-function __c113(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10544,7 +10596,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "CreateCustomerRequestAddress" });
   }
 }
-function __c114(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10560,16 +10612,17 @@ function __c114(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          address: S.optional(S.NullOr(__S(3648, __c114, 0))),
+          address: S.optional(S.NullOr(__S(3712, __c116, 0))),
           deletedAt: S.optional(S.NullOr(S.Unknown)),
           email: S.Unknown,
           id: S.Unknown,
           name: S.String,
+          virtualAccountProvisioned: S.Unknown,
         }),
       ).annotate({ identifier: "ApiV1ArCustomerResponseData" });
   }
 }
-function __c115(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10584,13 +10637,13 @@ function __c115(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          creditTransaction: __S(3788, __c118, 12),
-          debitTransaction: __S(3788, __c118, 12),
+          creditTransaction: __S(3852, __c120, 12),
+          debitTransaction: __S(3852, __c120, 12),
         }),
       ).annotate({ identifier: "InternalTransferAPIResponse" });
   }
 }
-function __c116(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10604,7 +10657,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "AddressData" });
   }
 }
-function __c117(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10621,7 +10674,7 @@ function __c117(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountNumber: S.String,
-          address: S.optional(S.NullOr(__S(3744, __c117, 0))),
+          address: S.optional(S.NullOr(__S(3808, __c119, 0))),
           bankName: S.optional(S.NullOr(S.String)),
           routingNumber: S.String,
         }),
@@ -10630,7 +10683,7 @@ function __c117(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountNumber: S.String,
-          address: S.optional(S.NullOr(__S(3744, __c117, 0))),
+          address: S.optional(S.NullOr(__S(3808, __c119, 0))),
           bankName: S.optional(S.NullOr(S.String)),
           electronicAccountType: S.String,
           routingNumber: S.String,
@@ -10718,31 +10771,31 @@ function __c117(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          argentina: S.optional(S.NullOr(__S(3749, __c117, 5))),
-          australia: S.optional(S.NullOr(__S(3750, __c117, 6))),
-          brazil: S.optional(S.NullOr(__S(3749, __c117, 5))),
-          canada: S.optional(S.NullOr(__S(3751, __c117, 7))),
-          chile: S.optional(S.NullOr(__S(3749, __c117, 5))),
-          colombia: S.optional(S.NullOr(__S(3749, __c117, 5))),
-          dominicanRepublic: S.optional(S.NullOr(__S(3752, __c117, 8))),
-          honduras: S.optional(S.NullOr(__S(3752, __c117, 8))),
-          india: S.optional(S.NullOr(__S(3753, __c117, 9))),
-          indonesia: S.optional(S.NullOr(__S(3754, __c117, 10))),
-          kazakhstan: S.optional(S.NullOr(__S(3749, __c117, 5))),
-          pakistan: S.optional(S.NullOr(__S(3755, __c117, 11))),
-          paraguay: S.optional(S.NullOr(__S(3749, __c117, 5))),
-          philippines: S.optional(S.NullOr(__S(3756, __c117, 12))),
-          russia: S.optional(S.NullOr(__S(3757, __c117, 13))),
-          southAfrica: S.optional(S.NullOr(__S(3758, __c117, 14))),
+          argentina: S.optional(S.NullOr(__S(3813, __c119, 5))),
+          australia: S.optional(S.NullOr(__S(3814, __c119, 6))),
+          brazil: S.optional(S.NullOr(__S(3813, __c119, 5))),
+          canada: S.optional(S.NullOr(__S(3815, __c119, 7))),
+          chile: S.optional(S.NullOr(__S(3813, __c119, 5))),
+          colombia: S.optional(S.NullOr(__S(3813, __c119, 5))),
+          dominicanRepublic: S.optional(S.NullOr(__S(3816, __c119, 8))),
+          honduras: S.optional(S.NullOr(__S(3816, __c119, 8))),
+          india: S.optional(S.NullOr(__S(3817, __c119, 9))),
+          indonesia: S.optional(S.NullOr(__S(3818, __c119, 10))),
+          kazakhstan: S.optional(S.NullOr(__S(3813, __c119, 5))),
+          pakistan: S.optional(S.NullOr(__S(3819, __c119, 11))),
+          paraguay: S.optional(S.NullOr(__S(3813, __c119, 5))),
+          philippines: S.optional(S.NullOr(__S(3820, __c119, 12))),
+          russia: S.optional(S.NullOr(__S(3821, __c119, 13))),
+          southAfrica: S.optional(S.NullOr(__S(3822, __c119, 14))),
         }),
       ).annotate({ identifier: "InternationalWireCountrySpecificData" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          address: S.optional(S.NullOr(__S(3744, __c117, 0))),
-          bankDetails: S.optional(S.NullOr(__S(3747, __c117, 3))),
-          correspondentInfo: S.optional(S.NullOr(__S(3748, __c117, 4))),
-          countrySpecific: __S(3759, __c117, 15),
+          address: S.optional(S.NullOr(__S(3808, __c119, 0))),
+          bankDetails: S.optional(S.NullOr(__S(3811, __c119, 3))),
+          correspondentInfo: S.optional(S.NullOr(__S(3812, __c119, 4))),
+          countrySpecific: __S(3823, __c119, 15),
           emailAddress: S.optional(S.NullOr(S.String)),
           iban: S.String,
           phoneNumber: S.optional(S.NullOr(S.String)),
@@ -10751,7 +10804,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "InternationalWireRoutingInfo" });
   }
 }
-function __c118(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10760,7 +10813,7 @@ function __c118(j: number): any {
           errorMessage: S.optional(S.NullOr(S.String)),
           erroredAt: S.optional(S.NullOr(S.Unknown)),
           excludedAt: S.optional(S.NullOr(S.Unknown)),
-          markReadyBlockers: S.optional(S.NullOr(__S(1312, __c41, 0))),
+          markReadyBlockers: S.optional(S.NullOr(__S(1248, __c39, 0))),
           missingGlAccountMapping: S.optional(S.NullOr(S.Boolean)),
           platformUrl: S.optional(S.NullOr(S.String)),
           reviewedAt: S.optional(S.NullOr(S.Unknown)),
@@ -10779,7 +10832,7 @@ function __c118(j: number): any {
         }),
       ).annotate({ identifier: "TransactionAttachment" });
     case 2:
-      return S.Array(__S(3777, __c118, 1));
+      return S.Array(__S(3841, __c120, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -10810,12 +10863,12 @@ function __c118(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          address: S.optional(S.NullOr(__S(3712, __c116, 0))),
-          creditCardInfo: S.optional(S.NullOr(__S(3780, __c118, 4))),
-          debitCardInfo: S.optional(S.NullOr(__S(3781, __c118, 5))),
-          domesticWireRoutingInfo: S.optional(S.NullOr(__S(3745, __c117, 1))),
-          electronicRoutingInfo: S.optional(S.NullOr(__S(3746, __c117, 2))),
-          internationalWireRoutingInfo: S.optional(S.NullOr(__S(3760, __c117, 16))),
+          address: S.optional(S.NullOr(__S(3776, __c118, 0))),
+          creditCardInfo: S.optional(S.NullOr(__S(3844, __c120, 4))),
+          debitCardInfo: S.optional(S.NullOr(__S(3845, __c120, 5))),
+          domesticWireRoutingInfo: S.optional(S.NullOr(__S(3809, __c119, 1))),
+          electronicRoutingInfo: S.optional(S.NullOr(__S(3810, __c119, 2))),
+          internationalWireRoutingInfo: S.optional(S.NullOr(__S(3824, __c119, 16))),
         }),
       ).annotate({ identifier: "TransactionMethodData" });
     case 7:
@@ -10832,7 +10885,7 @@ function __c118(j: number): any {
         }),
       ).annotate({ identifier: "GlAllocation" });
     case 8:
-      return S.Array(__S(3783, __c118, 7));
+      return S.Array(__S(3847, __c120, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -10853,17 +10906,17 @@ function __c118(j: number): any {
         }),
       ).annotate({ identifier: "RelatedTransactionData" });
     case 11:
-      return S.Array(__S(3786, __c118, 10));
+      return S.Array(__S(3850, __c120, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           accountId: S.Unknown,
-          accountingStatus: S.optional(S.NullOr(__S(3776, __c118, 0))),
+          accountingStatus: S.optional(S.NullOr(__S(3840, __c120, 0))),
           amount: S.Number,
-          attachments: __S(3778, __c118, 2),
+          attachments: __S(3842, __c120, 2),
           bankDescription: S.optional(S.NullOr(S.String)),
           cardId: S.optional(S.NullOr(S.String)),
-          categoryData: S.optional(S.NullOr(__S(3552, __c111, 0))),
+          categoryData: S.optional(S.NullOr(__S(3616, __c113, 0))),
           checkNumber: S.optional(S.NullOr(S.String)),
           compliantWithReceiptPolicy: S.Boolean,
           counterpartyId: S.String,
@@ -10871,25 +10924,28 @@ function __c118(j: number): any {
           counterpartyNickname: S.optional(S.NullOr(S.String)),
           createdAt: S.String,
           creditAccountPeriodId: S.optional(S.NullOr(S.String)),
-          currencyExchangeInfo: S.optional(S.NullOr(__S(3779, __c118, 3))),
+          currencyExchangeInfo: S.optional(S.NullOr(__S(3843, __c120, 3))),
           dashboardLink: S.String,
-          details: S.optional(S.NullOr(__S(3782, __c118, 6))),
+          details: S.optional(S.NullOr(__S(3846, __c120, 6))),
           estimatedDeliveryDate: S.String,
           externalMemo: S.optional(S.NullOr(S.String)),
           failedAt: S.optional(S.NullOr(S.String)),
           feeId: S.optional(S.NullOr(S.String)),
           generalLedgerCodeName: S.optional(S.NullOr(S.String)),
-          glAllocations: __S(3784, __c118, 8),
+          glAllocations: __S(3848, __c120, 8),
+          glCodeConfidence: S.optional(S.NullOr(S.Unknown)),
+          glCodeRuleId: S.optional(S.NullOr(S.Unknown)),
+          glCodeSimilarTransactionId: S.optional(S.NullOr(S.Unknown)),
           glCodeSource: S.optional(S.NullOr(S.Unknown)),
           hasGeneratedReceipt: S.Boolean,
           id: S.String,
           kind: S.String,
-          merchant: S.optional(S.NullOr(__S(3785, __c118, 9))),
+          merchant: S.optional(S.NullOr(__S(3849, __c120, 9))),
           mercuryCategory: S.optional(S.NullOr(S.String)),
           note: S.optional(S.NullOr(S.String)),
           postedAt: S.optional(S.NullOr(S.String)),
           reasonForFailure: S.optional(S.NullOr(S.String)),
-          relatedTransactions: __S(3787, __c118, 11),
+          relatedTransactions: __S(3851, __c120, 11),
           requestId: S.optional(S.NullOr(S.String)),
           status: S.String,
           trackingNumber: S.optional(S.NullOr(S.String)),
@@ -10897,7 +10953,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "Transaction" });
   }
 }
-function __c119(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10912,7 +10968,7 @@ function __c119(j: number): any {
           internalNote: S.optional(S.NullOr(S.String)),
           invoiceDate: S.Unknown,
           invoiceNumber: S.optional(S.NullOr(S.String)),
-          lineItems: __S(3841, __c120, 1),
+          lineItems: __S(3905, __c122, 1),
           payerMemo: S.optional(S.NullOr(S.String)),
           poNumber: S.optional(S.NullOr(S.String)),
           sendEmailOption: S.optional(S.NullOr(S.Unknown)),
@@ -10923,7 +10979,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "CreateInvoiceRequest" });
   }
 }
-function __c120(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10936,7 +10992,7 @@ function __c120(j: number): any {
         }),
       ).annotate({ identifier: "ApiV1ArLineItemData" });
     case 1:
-      return S.Array(__S(3840, __c120, 0));
+      return S.Array(__S(3904, __c122, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -10956,7 +11012,7 @@ function __c120(j: number): any {
           internalNote: S.optional(S.NullOr(S.String)),
           invoiceDate: S.Unknown,
           invoiceNumber: S.String,
-          lineItems: __S(3841, __c120, 1),
+          lineItems: __S(3905, __c122, 1),
           outstandingBalance: S.optional(S.NullOr(S.Number)),
           payerMemo: S.optional(S.NullOr(S.String)),
           poNumber: S.optional(S.NullOr(S.String)),
@@ -10970,7 +11026,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "ApiV1ArInvoiceResponse" });
   }
 }
-function __c121(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10982,7 +11038,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "CreateProductRequest" });
   }
 }
-function __c122(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10996,7 +11052,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "ApiV1ArProductResponseData" });
   }
 }
-function __c123(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11013,32 +11069,32 @@ function __c123(j: number): any {
       ).annotate({ identifier: "ApiV1ReceiptUploadUrlResponse" });
   }
 }
-function __c124(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          address: S.optional(__S(3712, __c116, 0)),
-          checkInfo: S.optional(__S(4064, __c127, 0)),
+          address: S.optional(__S(3776, __c118, 0)),
+          checkInfo: S.optional(__S(4128, __c129, 0)),
           contactEmail: S.optional(S.String),
-          domesticWireRoutingInfo: S.optional(__S(4000, __c125, 0)),
-          electronicRoutingInfo: S.optional(__S(4001, __c125, 1)),
+          domesticWireRoutingInfo: S.optional(__S(4064, __c127, 0)),
+          electronicRoutingInfo: S.optional(__S(4065, __c127, 1)),
           emails: __S(6400, __c200, 0),
           name: S.String,
           nickname: S.optional(S.String),
-          realTimePaymentRoutingInfo: S.optional(__S(4000, __c125, 0)),
+          realTimePaymentRoutingInfo: S.optional(__S(4064, __c127, 0)),
           requireApproval: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/recipients", code: 200 })),
       ).annotate({ identifier: "CreateRecipientRequest" });
   }
 }
-function __c125(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountNumber: S.String,
-          address: __S(3744, __c117, 0),
+          address: __S(3808, __c119, 0),
           routingNumber: S.String,
         }),
       ).annotate({ identifier: "DomesticWireRoutingInfoRaw" });
@@ -11046,14 +11102,14 @@ function __c125(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountNumber: S.String,
-          address: __S(3744, __c117, 0),
+          address: __S(3808, __c119, 0),
           electronicAccountType: S.Unknown,
           routingNumber: S.String,
         }),
       ).annotate({ identifier: "ElectronicRoutingInfoRaw" });
   }
 }
-function __c126(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11069,12 +11125,12 @@ function __c126(j: number): any {
       ).annotate({ identifier: "Address" });
   }
 }
-function __c127(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          address: __S(3744, __c117, 0),
+          address: __S(3808, __c119, 0),
         }),
       ).annotate({ identifier: "CheckInfoRaw" });
     case 1:
@@ -11087,33 +11143,33 @@ function __c127(j: number): any {
         }),
       ).annotate({ identifier: "RecipientAttachment" });
     case 2:
-      return S.Array(__S(4065, __c127, 1));
+      return S.Array(__S(4129, __c129, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          address: S.optional(S.NullOr(__S(4032, __c126, 0))),
-          attachments: __S(4066, __c127, 2),
-          checkInfo: S.optional(S.NullOr(__S(4064, __c127, 0))),
+          address: S.optional(S.NullOr(__S(4096, __c128, 0))),
+          attachments: __S(4130, __c129, 2),
+          checkInfo: S.optional(S.NullOr(__S(4128, __c129, 0))),
           contactEmail: S.optional(S.NullOr(S.String)),
           dateLastPaid: S.optional(S.NullOr(S.String)),
-          defaultAddress: S.optional(S.NullOr(__S(3744, __c117, 0))),
+          defaultAddress: S.optional(S.NullOr(__S(3808, __c119, 0))),
           defaultPaymentMethod: S.String,
-          domesticWireRoutingInfo: S.optional(S.NullOr(__S(3745, __c117, 1))),
-          electronicRoutingInfo: S.optional(S.NullOr(__S(3746, __c117, 2))),
+          domesticWireRoutingInfo: S.optional(S.NullOr(__S(3809, __c119, 1))),
+          electronicRoutingInfo: S.optional(S.NullOr(__S(3810, __c119, 2))),
           emails: __S(6400, __c200, 0),
           id: S.String,
-          internationalWireRoutingInfo: S.optional(S.NullOr(__S(3760, __c117, 16))),
+          internationalWireRoutingInfo: S.optional(S.NullOr(__S(3824, __c119, 16))),
           inviteId: S.optional(S.NullOr(S.String)),
           isBusiness: S.optional(S.NullOr(S.Boolean)),
           name: S.String,
           nickname: S.optional(S.NullOr(S.String)),
-          realTimePaymentRoutingInfo: S.optional(S.NullOr(__S(3745, __c117, 1))),
+          realTimePaymentRoutingInfo: S.optional(S.NullOr(__S(3809, __c119, 1))),
           status: S.String,
         }),
       ).annotate({ identifier: "RecipientInfo" });
   }
 }
-function __c128(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11122,7 +11178,7 @@ function __c128(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           notes: S.optional(S.NullOr(S.String)),
           organizationNameOnRequest: S.optional(S.NullOr(S.String)),
-          paymentMethods: __S(1312, __c41, 0),
+          paymentMethods: __S(1248, __c39, 0),
           recipientId: S.optional(S.NullOr(S.Unknown)),
           requireTaxDocument: S.Boolean,
           sendEmail: S.Boolean,
@@ -11130,7 +11186,7 @@ function __c128(j: number): any {
       ).annotate({ identifier: "CreateRecipientInviteRequest" });
   }
 }
-function __c129(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11142,7 +11198,7 @@ function __c129(j: number): any {
           name: S.String,
           notes: S.optional(S.NullOr(S.String)),
           onboardingUrl: S.String,
-          paymentMethods: __S(1312, __c41, 0),
+          paymentMethods: __S(1248, __c39, 0),
           recipientId: S.optional(S.NullOr(S.Unknown)),
           requireTaxDocument: S.Boolean,
           status: S.Unknown,
@@ -11150,7 +11206,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "RecipientInviteApiResponse" });
   }
 }
-function __c130(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11165,7 +11221,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "CreateReimbursementRequest" });
   }
 }
-function __c131(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11177,13 +11233,13 @@ function __c131(j: number): any {
           idempotencyKey: S.String,
           note: S.optional(S.String),
           paymentMethod: S.String,
-          purpose: S.optional(__S(4225, __c132, 1)),
+          purpose: S.optional(__S(4289, __c134, 1)),
           recipientId: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/account/{accountId}/transactions", code: 200 })),
       ).annotate({ identifier: "CreateTransactionRequest" });
   }
 }
-function __c132(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11195,31 +11251,31 @@ function __c132(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          simple: S.optional(S.NullOr(__S(4224, __c132, 0))),
+          simple: S.optional(S.NullOr(__S(4288, __c134, 0))),
         }),
       ).annotate({ identifier: "PostTransactionSendMoneyPurpose" });
   }
 }
-function __c133(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          eventTypes: S.optional(S.NullOr(__S(1312, __c41, 0))),
-          filterPaths: S.optional(S.NullOr(__S(1312, __c41, 0))),
+          eventTypes: S.optional(S.NullOr(__S(1248, __c39, 0))),
+          filterPaths: S.optional(S.NullOr(__S(1248, __c39, 0))),
           url: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/webhooks", code: 200 })),
       ).annotate({ identifier: "CreateWebhookRequest" });
   }
 }
-function __c134(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           createdAt: S.Unknown,
-          eventTypes: S.optional(S.NullOr(__S(1312, __c41, 0))),
-          filterPaths: S.optional(S.NullOr(__S(1312, __c41, 0))),
+          eventTypes: S.optional(S.NullOr(__S(1248, __c39, 0))),
+          filterPaths: S.optional(S.NullOr(__S(1248, __c39, 0))),
           id: S.Unknown,
           secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           status: S.Unknown,
@@ -11229,7 +11285,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "ApiWebhookResponse" });
   }
 }
-function __c135(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11240,7 +11296,7 @@ function __c135(j: number): any {
       ).annotate({ identifier: "DeleteBooksCategorizationRuleRequest" });
   }
 }
-function __c136(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11253,23 +11309,23 @@ function __c136(j: number): any {
       return S.suspend(() =>
         S.Struct({
           deleted: S.Boolean,
-          error: S.optional(S.NullOr(__S(3072, __c96, 0))),
+          error: S.optional(S.NullOr(__S(3136, __c98, 0))),
           ledgerId: S.String,
         }),
       ).annotate({ identifier: "BooksAPIDeleteLedgerResult" });
     case 2:
-      return S.Array(__S(4353, __c136, 1));
+      return S.Array(__S(4417, __c138, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           failedCount: S.Number,
-          results: __S(4354, __c136, 2),
+          results: __S(4418, __c138, 2),
           succeededCount: S.Number,
         }),
       ).annotate({ identifier: "DeleteBooksAPILedgersResponse" });
   }
 }
-function __c137(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11286,7 +11342,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "DeleteBooksPaymentApplicationsRequest" });
   }
 }
-function __c138(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11296,7 +11352,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "DeleteCategoryRequest" });
   }
 }
-function __c139(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11306,7 +11362,7 @@ function __c139(j: number): any {
       ).annotate({ identifier: "DeleteCustomerRequest" });
   }
 }
-function __c140(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11316,7 +11372,7 @@ function __c140(j: number): any {
       ).annotate({ identifier: "DeleteProductRequest" });
   }
 }
-function __c141(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11326,7 +11382,7 @@ function __c141(j: number): any {
       ).annotate({ identifier: "DeleteRecipientRequest" });
   }
 }
-function __c142(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11336,7 +11392,7 @@ function __c142(j: number): any {
       ).annotate({ identifier: "DeleteRecipientInviteRequest" });
   }
 }
-function __c143(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11346,7 +11402,7 @@ function __c143(j: number): any {
       ).annotate({ identifier: "DeleteWebhookRequest" });
   }
 }
-function __c144(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11363,21 +11419,7 @@ function __c144(j: number): any {
       ).annotate({ identifier: "DenyReimbursementRequest" });
   }
 }
-function __c145(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          expenseCategoryId: S.String.pipe(T.Label()),
-          name: S.optional(S.NullOr(S.Unknown)),
-          visibleForCardSpend: S.optional(S.NullOr(S.Boolean)),
-          visibleForOther: S.optional(S.NullOr(S.Boolean)),
-          visibleForReimbursements: S.optional(S.NullOr(S.Boolean)),
-        }).pipe(T.Http({ method: "POST", uri: "/categories/{expenseCategoryId}", code: 200 })),
-      ).annotate({ identifier: "EditCategoryRequest" });
-  }
-}
-function __c146(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11394,13 +11436,27 @@ function __c146(j: number): any {
       ).annotate({ identifier: "ApproveReimbursementRequest" });
   }
 }
-function __c147(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "ApproveReimbursementResponse" });
   }
 }
-function __c148(j: number): any {
+function __c149(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          expenseCategoryId: S.String.pipe(T.Label()),
+          name: S.optional(S.NullOr(S.Unknown)),
+          visibleForCardSpend: S.optional(S.NullOr(S.Boolean)),
+          visibleForOther: S.optional(S.NullOr(S.Boolean)),
+          visibleForReimbursements: S.optional(S.NullOr(S.Boolean)),
+        }).pipe(T.Http({ method: "POST", uri: "/categories/{expenseCategoryId}", code: 200 })),
+      ).annotate({ identifier: "EditCategoryRequest" });
+  }
+}
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11410,7 +11466,7 @@ function __c148(j: number): any {
       ).annotate({ identifier: "FreezeCardRequest" });
   }
 }
-function __c149(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11427,7 +11483,7 @@ function __c149(j: number): any {
           nameOnCard: S.String,
           network: S.String,
           physicalCardStatus: S.optional(S.NullOr(S.String)),
-          spendLimit: __S(1344, __c42, 0),
+          spendLimit: __S(1280, __c40, 0),
           status: S.String,
           type: S.String,
           updatedAt: S.String,
@@ -11435,16 +11491,16 @@ function __c149(j: number): any {
         }),
       ).annotate({ identifier: "AccountCard" });
     case 2:
-      return S.Array(__S(4769, __c149, 1));
+      return S.Array(__S(4833, __c151, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          cards: __S(4770, __c149, 2),
+          cards: __S(4834, __c151, 2),
         }),
       ).annotate({ identifier: "AccountCardsResponse" });
   }
 }
-function __c150(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11476,17 +11532,17 @@ function __c150(j: number): any {
         }),
       ).annotate({ identifier: "Account" });
     case 2:
-      return S.Array(__S(4801, __c150, 1));
+      return S.Array(__S(4865, __c152, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          accounts: __S(4802, __c150, 2),
-          page: __S(4832, __c151, 0),
+          accounts: __S(4866, __c152, 2),
+          page: __S(4896, __c153, 0),
         }),
       ).annotate({ identifier: "AccountsPaginatedResponse" });
   }
 }
-function __c151(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11497,7 +11553,7 @@ function __c151(j: number): any {
       ).annotate({ identifier: "AccountsPaginatedResponsePage" });
   }
 }
-function __c152(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11515,7 +11571,7 @@ function __c152(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountNumber: S.String,
-          companyLegalAddress: __S(4032, __c126, 0),
+          companyLegalAddress: __S(4096, __c128, 0),
           companyLegalName: S.String,
           downloadUrl: S.String,
           ein: S.optional(S.NullOr(S.String)),
@@ -11524,21 +11580,21 @@ function __c152(j: number): any {
           id: S.String,
           routingNumber: S.String,
           startDate: S.String,
-          transactions: __S(4897, __c153, 1),
+          transactions: __S(4961, __c155, 1),
         }),
       ).annotate({ identifier: "DepositoryAccountStatement" });
     case 2:
-      return S.Array(__S(4865, __c152, 1));
+      return S.Array(__S(4929, __c154, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          page: __S(4832, __c151, 0),
-          statements: __S(4866, __c152, 2),
+          page: __S(4896, __c153, 0),
+          statements: __S(4930, __c154, 2),
         }),
       ).annotate({ identifier: "DepositoryAccountStatementsPaginatedResponse" });
   }
 }
-function __c153(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11549,10 +11605,10 @@ function __c153(j: number): any {
         }),
       ).annotate({ identifier: "AccountStatementTransaction" });
     case 1:
-      return S.Array(__S(4896, __c153, 0));
+      return S.Array(__S(4960, __c155, 0));
   }
 }
-function __c154(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11564,7 +11620,7 @@ function __c154(j: number): any {
       ).annotate({ identifier: "GetApprovalRequestRequest" });
   }
 }
-function __c155(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11585,11 +11641,11 @@ function __c155(j: number): any {
         }),
       ).annotate({ identifier: "AutoTransferRuleDetailsContentsReservoirAccountsItem" });
     case 2:
-      return S.Array(__S(4961, __c155, 1));
+      return S.Array(__S(5025, __c157, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          reservoirAccounts: S.optional(__S(4962, __c155, 2)),
+          reservoirAccounts: S.optional(__S(5026, __c157, 2)),
           lowerBound: S.optional(S.NullOr(S.Unknown)),
           reservoirAccountId: S.optional(S.Unknown),
           targetBalance: S.optional(S.Unknown),
@@ -11599,7 +11655,7 @@ function __c155(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          contents: S.optional(__S(4963, __c155, 3)),
+          contents: S.optional(__S(5027, __c157, 3)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "AutoTransferRuleDetails" });
@@ -11608,7 +11664,7 @@ function __c155(j: number): any {
         S.Struct({
           controlledAccountId: S.Unknown,
           description: S.String,
-          details: __S(4964, __c155, 4),
+          details: __S(5028, __c157, 4),
           frequency: S.String,
           id: S.Unknown,
           isPaused: S.Boolean,
@@ -11618,17 +11674,17 @@ function __c155(j: number): any {
         }),
       ).annotate({ identifier: "AutoTransferRule" });
     case 6:
-      return S.Array(__S(4965, __c155, 5));
+      return S.Array(__S(5029, __c157, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          page: __S(4832, __c151, 0),
-          rules: __S(4966, __c155, 6),
+          page: __S(4896, __c153, 0),
+          rules: __S(5030, __c157, 6),
         }),
       ).annotate({ identifier: "AutoTransferRulesResponse" });
   }
 }
-function __c156(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11643,7 +11699,7 @@ function __c156(j: number): any {
       ).annotate({ identifier: "GetBooksBalanceSheetRequest" });
   }
 }
-function __c157(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11655,27 +11711,27 @@ function __c157(j: number): any {
         }),
       ).annotate({ identifier: "BooksAPIReportColumn" });
     case 1:
-      return S.Array(__S(5024, __c157, 0));
+      return S.Array(__S(5088, __c159, 0));
     case 2:
       return S.Array(S.Number);
   }
 }
-function __c158(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          calculatedCurrentYearEarnings: __S(5026, __c157, 2),
-          calculatedRetainedEarnings: __S(5026, __c157, 2),
+          calculatedCurrentYearEarnings: __S(5090, __c159, 2),
+          calculatedRetainedEarnings: __S(5090, __c159, 2),
         }),
       ).annotate({ identifier: "BooksAPIReportRetainedEarnings" });
     case 1:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(5058, __c158, 2)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(5122, __c160, 2)));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          amounts: __S(5026, __c157, 2),
-          children: __S(5057, __c158, 1),
+          amounts: __S(5090, __c159, 2),
+          children: __S(5121, __c160, 1),
           debitCredit: S.Unknown,
           ledgerId: S.optional(S.NullOr(S.String)),
           name: S.String,
@@ -11683,23 +11739,23 @@ function __c158(j: number): any {
           rowKind: S.Unknown,
           sortCode: S.optional(S.NullOr(S.String)),
           subType: S.optional(S.NullOr(S.Unknown)),
-          totalAmounts: __S(5026, __c157, 2),
+          totalAmounts: __S(5090, __c159, 2),
           type: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "BooksAPIReportRow" });
     case 3:
-      return S.Array(__S(5058, __c158, 2));
+      return S.Array(__S(5122, __c160, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          columns: __S(5025, __c157, 1),
-          retainedEarnings: S.optional(S.NullOr(__S(5056, __c158, 0))),
-          rows: __S(5059, __c158, 3),
+          columns: __S(5089, __c159, 1),
+          retainedEarnings: S.optional(S.NullOr(__S(5120, __c160, 0))),
+          rows: __S(5123, __c160, 3),
         }),
       ).annotate({ identifier: "BooksAPIReport" });
   }
 }
-function __c159(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11711,12 +11767,12 @@ function __c159(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          bill: __S(2816, __c88, 0),
+          bill: __S(2880, __c90, 0),
         }),
       ).annotate({ identifier: "GetBooksAPIBillResponse" });
   }
 }
-function __c160(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11726,8 +11782,8 @@ function __c160(j: number): any {
           effectiveDateEnd: S.optional(S.String.pipe(T.Query())),
           dueDateStart: S.optional(S.String.pipe(T.Query())),
           dueDateEnd: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(__S(1312, __c41, 0).pipe(T.Query())),
-          displayStatus: S.optional(__S(1312, __c41, 0).pipe(T.Query())),
+          status: S.optional(__S(1248, __c39, 0).pipe(T.Query())),
+          displayStatus: S.optional(__S(1248, __c39, 0).pipe(T.Query())),
           vendorIds: S.optional(__S(6400, __c200, 0).pipe(T.Query())),
           ids: S.optional(__S(6400, __c200, 0).pipe(T.Query())),
           referenceNumber: S.optional(S.String.pipe(T.Query())),
@@ -11738,24 +11794,34 @@ function __c160(j: number): any {
           minAmountRemaining: S.optional(S.Number.pipe(T.Query())),
           maxAmountRemaining: S.optional(S.Number.pipe(T.Query())),
           keywords: S.optional(S.String.pipe(T.Query())),
-          sort: S.optional(__S(1312, __c41, 0).pipe(T.Query())),
+          sort: S.optional(__S(1248, __c39, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/books/bills", code: 200 })),
       ).annotate({ identifier: "GetBooksBillsRequest" });
     case 1:
-      return S.Array(__S(2816, __c88, 0));
+      return S.Array(__S(2880, __c90, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          bills: __S(5121, __c160, 1),
+          bills: __S(5185, __c162, 1),
           nextPageToken: S.optional(S.NullOr(S.String)),
           prevPageToken: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "GetBooksAPIBillsResponse" });
   }
 }
-function __c161(j: number): any {
+function __c163(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          budgetId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/spend/budgets/{budgetId}/archive", code: 200 })),
+      ).annotate({ identifier: "ArchiveBudgetRequest" });
+  }
+}
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11768,60 +11834,50 @@ function __c161(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/books/reports/cash-flow", code: 200 })),
       ).annotate({ identifier: "GetBooksCashFlowRequest" });
     case 1:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(5154, __c161, 2)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(5250, __c164, 2)));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          balances: __S(5026, __c157, 2),
-          children: __S(5153, __c161, 1),
+          balances: __S(5090, __c159, 2),
+          children: __S(5249, __c164, 1),
           ledgerId: S.String,
           name: S.String,
           parentId: S.optional(S.NullOr(S.String)),
           sortCode: S.String,
-          totalBalances: __S(5026, __c157, 2),
+          totalBalances: __S(5090, __c159, 2),
         }),
       ).annotate({ identifier: "BooksAPICashBalanceRow" });
     case 3:
-      return S.Array(__S(5154, __c161, 2));
+      return S.Array(__S(5250, __c164, 2));
     case 4:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(5157, __c161, 5)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(5253, __c164, 5)));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          children: __S(5156, __c161, 4),
+          children: __S(5252, __c164, 4),
           ledgerId: S.String,
           name: S.String,
-          netCashFlows: __S(5026, __c157, 2),
+          netCashFlows: __S(5090, __c159, 2),
           parentId: S.optional(S.NullOr(S.String)),
-          totalNetCashFlows: __S(5026, __c157, 2),
+          totalNetCashFlows: __S(5090, __c159, 2),
         }),
       ).annotate({ identifier: "BooksAPICashFlowLedgerRow" });
     case 6:
-      return S.Array(__S(5157, __c161, 5));
+      return S.Array(__S(5253, __c164, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          columns: __S(5025, __c157, 1),
-          endingBalances: __S(5155, __c161, 3),
-          endingCashBalances: __S(5026, __c157, 2),
-          ledgers: __S(5158, __c161, 6),
-          startingBalances: __S(5155, __c161, 3),
-          startingCashBalances: __S(5026, __c157, 2),
+          columns: __S(5089, __c159, 1),
+          endingBalances: __S(5251, __c164, 3),
+          endingCashBalances: __S(5090, __c159, 2),
+          ledgers: __S(5254, __c164, 6),
+          startingBalances: __S(5251, __c164, 3),
+          startingCashBalances: __S(5090, __c159, 2),
         }),
       ).annotate({ identifier: "BooksAPICashFlowReport" });
   }
 }
-function __c162(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          budgetId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "POST", uri: "/spend/budgets/{budgetId}/archive", code: 200 })),
-      ).annotate({ identifier: "ArchiveBudgetRequest" });
-  }
-}
-function __c163(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11832,17 +11888,17 @@ function __c163(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/books/rules", code: 200 })),
       ).annotate({ identifier: "GetBooksCategorizationRulesRequest" });
     case 1:
-      return S.Array(__S(2884, __c90, 4));
+      return S.Array(__S(2948, __c92, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.NullOr(S.String)),
-          rules: __S(5217, __c163, 1),
+          rules: __S(5281, __c165, 1),
         }),
       ).annotate({ identifier: "GetBooksAPICategorizationRulesResponse" });
   }
 }
-function __c164(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11858,16 +11914,16 @@ function __c164(j: number): any {
         }),
       ).annotate({ identifier: "BooksAPIClose" });
     case 2:
-      return S.Array(__S(5249, __c164, 1));
+      return S.Array(__S(5313, __c166, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          closes: __S(5250, __c164, 2),
+          closes: __S(5314, __c166, 2),
         }),
       ).annotate({ identifier: "GetBooksAPIClosesResponse" });
   }
 }
-function __c165(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11888,17 +11944,17 @@ function __c165(j: number): any {
         }),
       ).annotate({ identifier: "BooksAPIInstance" });
     case 2:
-      return S.Array(__S(5281, __c165, 1));
+      return S.Array(__S(5345, __c167, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          instances: __S(5282, __c165, 2),
+          instances: __S(5346, __c167, 2),
           nextPageToken: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "GetBooksAPIInstancesResponse" });
   }
 }
-function __c166(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11919,17 +11975,17 @@ function __c166(j: number): any {
         }),
       ).annotate({ identifier: "BooksAPIIntegration" });
     case 2:
-      return S.Array(__S(5313, __c166, 1));
+      return S.Array(__S(5377, __c168, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          failedChecks: __S(1312, __c41, 0),
-          integrations: __S(5314, __c166, 2),
+          failedChecks: __S(1248, __c39, 0),
+          integrations: __S(5378, __c168, 2),
         }),
       ).annotate({ identifier: "GetBooksAPIIntegrationsResponse" });
   }
 }
-function __c167(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11941,12 +11997,12 @@ function __c167(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          invoice: __S(2976, __c93, 0),
+          invoice: __S(3040, __c95, 0),
         }),
       ).annotate({ identifier: "GetBooksAPIInvoiceResponse" });
   }
 }
-function __c168(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11956,8 +12012,8 @@ function __c168(j: number): any {
           effectiveDateEnd: S.optional(S.String.pipe(T.Query())),
           dueDateStart: S.optional(S.String.pipe(T.Query())),
           dueDateEnd: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(__S(1312, __c41, 0).pipe(T.Query())),
-          displayStatus: S.optional(__S(1312, __c41, 0).pipe(T.Query())),
+          status: S.optional(__S(1248, __c39, 0).pipe(T.Query())),
+          displayStatus: S.optional(__S(1248, __c39, 0).pipe(T.Query())),
           customerIds: S.optional(__S(6400, __c200, 0).pipe(T.Query())),
           ids: S.optional(__S(6400, __c200, 0).pipe(T.Query())),
           referenceNumber: S.optional(S.String.pipe(T.Query())),
@@ -11968,24 +12024,24 @@ function __c168(j: number): any {
           minAmountRemaining: S.optional(S.Number.pipe(T.Query())),
           maxAmountRemaining: S.optional(S.Number.pipe(T.Query())),
           keywords: S.optional(S.String.pipe(T.Query())),
-          sort: S.optional(__S(1312, __c41, 0).pipe(T.Query())),
+          sort: S.optional(__S(1248, __c39, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/books/invoices", code: 200 })),
       ).annotate({ identifier: "GetBooksInvoicesRequest" });
     case 1:
-      return S.Array(__S(2976, __c93, 0));
+      return S.Array(__S(3040, __c95, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          invoices: __S(5377, __c168, 1),
+          invoices: __S(5441, __c170, 1),
           nextPageToken: S.optional(S.NullOr(S.String)),
           prevPageToken: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "GetBooksAPIInvoicesResponse" });
   }
 }
-function __c169(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12003,7 +12059,7 @@ function __c169(j: number): any {
       ).annotate({ identifier: "GetBooksAPIJournalEntryResponse" });
   }
 }
-function __c170(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12015,12 +12071,12 @@ function __c170(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ledger: __S(3104, __c97, 0),
+          ledger: __S(3168, __c99, 0),
         }),
       ).annotate({ identifier: "GetBooksAPILedgerResponse" });
   }
 }
-function __c171(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12046,42 +12102,16 @@ function __c171(j: number): any {
         }),
       ).annotate({ identifier: "BooksAPILedgerBalance" });
     case 2:
-      return S.Array(__S(5473, __c171, 1));
+      return S.Array(__S(5537, __c173, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ledgerBalances: __S(5474, __c171, 2),
+          ledgerBalances: __S(5538, __c173, 2),
         }),
       ).annotate({ identifier: "GetBooksAPILedgerBalancesResponse" });
   }
 }
-function __c172(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          booksId: S.optional(S.String.pipe(T.Query())),
-          type: S.optional(S.String.pipe(T.Query())),
-          subType: S.optional(S.String.pipe(T.Query())),
-          debitCredit: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(6400, __c200, 0).pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/books/ledgers", code: 200 })),
-      ).annotate({ identifier: "GetBooksLedgersRequest" });
-    case 1:
-      return S.Array(__S(3104, __c97, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          ledgers: __S(5505, __c172, 1),
-          nextPageToken: S.optional(S.NullOr(S.String)),
-          prevPageToken: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "GetBooksAPILedgersResponse" });
-  }
-}
-function __c173(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12099,7 +12129,33 @@ function __c173(j: number): any {
       ).annotate({ identifier: "AssignTransactionToBudgetRequest" });
   }
 }
-function __c174(j: number): any {
+function __c175(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          booksId: S.optional(S.String.pipe(T.Query())),
+          type: S.optional(S.String.pipe(T.Query())),
+          subType: S.optional(S.String.pipe(T.Query())),
+          debitCredit: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(__S(6400, __c200, 0).pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/books/ledgers", code: 200 })),
+      ).annotate({ identifier: "GetBooksLedgersRequest" });
+    case 1:
+      return S.Array(__S(3168, __c99, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          ledgers: __S(5601, __c175, 1),
+          nextPageToken: S.optional(S.NullOr(S.String)),
+          prevPageToken: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetBooksAPILedgersResponse" });
+  }
+}
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12112,7 +12168,7 @@ function __c174(j: number): any {
           debitCredit: S.optional(S.String.pipe(T.Query())),
           minAmount: S.optional(S.Number.pipe(T.Query())),
           maxAmount: S.optional(S.Number.pipe(T.Query())),
-          sort: S.optional(__S(1312, __c41, 0).pipe(T.Query())),
+          sort: S.optional(__S(1248, __c39, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/books/line-entries", code: 200 })),
@@ -12134,18 +12190,18 @@ function __c174(j: number): any {
         }),
       ).annotate({ identifier: "BooksAPILineEntry" });
     case 2:
-      return S.Array(__S(5569, __c174, 1));
+      return S.Array(__S(5633, __c176, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          lineEntries: __S(5570, __c174, 2),
+          lineEntries: __S(5634, __c176, 2),
           nextPageToken: S.optional(S.NullOr(S.String)),
           prevPageToken: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "GetBooksAPILineEntriesResponse" });
   }
 }
-function __c175(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12167,7 +12223,7 @@ function __c175(j: number): any {
         }),
       ).annotate({ identifier: "BooksAPIPayrollRunLine" });
     case 2:
-      return S.Array(__S(5601, __c175, 1));
+      return S.Array(__S(5665, __c177, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -12176,7 +12232,7 @@ function __c175(j: number): any {
           employerCost: S.Unknown,
           id: S.String,
           initialAccrualJournalEntryId: S.optional(S.NullOr(S.String)),
-          lines: __S(5602, __c175, 2),
+          lines: __S(5666, __c177, 2),
           matchingStatus: S.Unknown,
           payPeriodEnd: S.Unknown,
           payPeriodStart: S.Unknown,
@@ -12189,19 +12245,19 @@ function __c175(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          payrollRun: __S(5603, __c175, 3),
+          payrollRun: __S(5667, __c177, 3),
         }),
       ).annotate({ identifier: "GetBooksAPIPayrollRunResponse" });
   }
 }
-function __c176(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           booksId: S.optional(S.String.pipe(T.Query())),
-          matchingStatuses: S.optional(__S(1312, __c41, 0).pipe(T.Query())),
-          runTypes: S.optional(__S(1312, __c41, 0).pipe(T.Query())),
+          matchingStatuses: S.optional(__S(1248, __c39, 0).pipe(T.Query())),
+          runTypes: S.optional(__S(1248, __c39, 0).pipe(T.Query())),
           payPeriodStartFrom: S.optional(S.String.pipe(T.Query())),
           payPeriodStartTo: S.optional(S.String.pipe(T.Query())),
           payPeriodEndFrom: S.optional(S.String.pipe(T.Query())),
@@ -12231,18 +12287,18 @@ function __c176(j: number): any {
         }),
       ).annotate({ identifier: "BooksAPIPayrollRun" });
     case 2:
-      return S.Array(__S(5633, __c176, 1));
+      return S.Array(__S(5697, __c178, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.NullOr(S.String)),
-          payrollRuns: __S(5634, __c176, 2),
+          payrollRuns: __S(5698, __c178, 2),
           prevPageToken: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "GetBooksAPIPayrollRunsResponse" });
   }
 }
-function __c177(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12257,7 +12313,7 @@ function __c177(j: number): any {
       ).annotate({ identifier: "GetBooksProfitAndLossRequest" });
   }
 }
-function __c178(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12277,16 +12333,16 @@ function __c178(j: number): any {
         }),
       ).annotate({ identifier: "BooksAPISourceAccount" });
     case 2:
-      return S.Array(__S(5697, __c178, 1));
+      return S.Array(__S(5761, __c180, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          sourceAccounts: __S(5698, __c178, 2),
+          sourceAccounts: __S(5762, __c180, 2),
         }),
       ).annotate({ identifier: "GetBooksAPISourceAccountsResponse" });
   }
 }
-function __c179(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12297,18 +12353,18 @@ function __c179(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/books/tag-groups", code: 200 })),
       ).annotate({ identifier: "GetBooksTagGroupsRequest" });
     case 1:
-      return S.Array(__S(3392, __c106, 0));
+      return S.Array(__S(3456, __c108, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.NullOr(S.String)),
           prevPageToken: S.optional(S.NullOr(S.String)),
-          tagGroups: __S(5729, __c179, 1),
+          tagGroups: __S(5793, __c181, 1),
         }),
       ).annotate({ identifier: "GetBooksAPITagGroupsResponse" });
   }
 }
-function __c180(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12322,18 +12378,18 @@ function __c180(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/books/tags", code: 200 })),
       ).annotate({ identifier: "GetBooksTagsRequest" });
     case 1:
-      return S.Array(__S(3296, __c103, 0));
+      return S.Array(__S(3360, __c105, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.NullOr(S.String)),
           prevPageToken: S.optional(S.NullOr(S.String)),
-          tags: __S(5761, __c180, 1),
+          tags: __S(5825, __c182, 1),
         }),
       ).annotate({ identifier: "GetBooksAPITagsResponse" });
   }
 }
-function __c181(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12347,12 +12403,12 @@ function __c181(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          transaction: __S(5824, __c182, 0),
+          transaction: __S(5888, __c184, 0),
         }),
       ).annotate({ identifier: "GetBooksAPITransactionResponse" });
   }
 }
-function __c182(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12360,7 +12416,7 @@ function __c182(j: number): any {
           amount: S.Unknown,
           attachments: S.optional(S.NullOr(__S(6561, __c205, 1))),
           cardLastFourDigits: S.optional(S.NullOr(S.String)),
-          categorizationLines: __S(2561, __c80, 1),
+          categorizationLines: __S(2721, __c85, 1),
           categorizationMethod: S.optional(S.NullOr(S.Unknown)),
           counterpartyName: S.optional(S.NullOr(S.String)),
           customCategoryId: S.optional(S.NullOr(S.String)),
@@ -12384,7 +12440,7 @@ function __c182(j: number): any {
       ).annotate({ identifier: "GetBooksAPITransactionResponseTransaction" });
   }
 }
-function __c183(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12399,47 +12455,18 @@ function __c183(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/books/transactions", code: 200 })),
       ).annotate({ identifier: "GetBooksTransactionsRequest" });
     case 1:
-      return S.Array(__S(5824, __c182, 0));
+      return S.Array(__S(5888, __c184, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.NullOr(S.String)),
           prevPageToken: S.optional(S.NullOr(S.String)),
-          transactions: __S(5857, __c183, 1),
+          transactions: __S(5921, __c185, 1),
         }),
       ).annotate({ identifier: "GetBooksAPITransactionsResponse" });
   }
 }
-function __c184(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          booksId: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/books/vendors", code: 200 })),
-      ).annotate({ identifier: "GetBooksVendorsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          counterpartyId: S.optional(S.NullOr(S.Unknown)),
-          name: S.String,
-          recipientId: S.Unknown,
-        }),
-      ).annotate({ identifier: "BooksAPIVendor" });
-    case 2:
-      return S.Array(__S(5889, __c184, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.NullOr(S.String)),
-          vendors: __S(5890, __c184, 2),
-        }),
-      ).annotate({ identifier: "GetBooksAPIVendorsResponse" });
-  }
-}
-function __c185(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12467,7 +12494,36 @@ function __c185(j: number): any {
       ).annotate({ identifier: "ApiV1TransactionAttachmentResponse" });
   }
 }
-function __c186(j: number): any {
+function __c187(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          booksId: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/books/vendors", code: 200 })),
+      ).annotate({ identifier: "GetBooksVendorsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          counterpartyId: S.optional(S.NullOr(S.Unknown)),
+          name: S.String,
+          recipientId: S.Unknown,
+        }),
+      ).annotate({ identifier: "BooksAPIVendor" });
+    case 2:
+      return S.Array(__S(5985, __c187, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.NullOr(S.String)),
+          vendors: __S(5986, __c187, 2),
+        }),
+      ).annotate({ identifier: "GetBooksAPIVendorsResponse" });
+  }
+}
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12477,7 +12533,7 @@ function __c186(j: number): any {
       ).annotate({ identifier: "GetBudgetRequest" });
   }
 }
-function __c187(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12494,7 +12550,7 @@ function __c187(j: number): any {
       ).annotate({ identifier: "ApiV1SpendBudgetResponse" });
   }
 }
-function __c188(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12519,17 +12575,17 @@ function __c188(j: number): any {
         }),
       ).annotate({ identifier: "ApiV1BudgetExpenditure" });
     case 2:
-      return S.Array(__S(6017, __c188, 1));
+      return S.Array(__S(6081, __c190, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          expenditures: __S(6018, __c188, 2),
-          page: __S(4832, __c151, 0),
+          expenditures: __S(6082, __c190, 2),
+          page: __S(4896, __c153, 0),
         }),
       ).annotate({ identifier: "ApiV1BudgetExpendituresResponse" });
   }
 }
-function __c189(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12554,17 +12610,17 @@ function __c189(j: number): any {
         }),
       ).annotate({ identifier: "ApiV1BudgetMember" });
     case 2:
-      return S.Array(__S(6049, __c189, 1));
+      return S.Array(__S(6113, __c191, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          members: __S(6050, __c189, 2),
-          page: __S(4832, __c151, 0),
+          members: __S(6114, __c191, 2),
+          page: __S(4896, __c153, 0),
         }),
       ).annotate({ identifier: "ApiV1BudgetMembersResponse" });
   }
 }
-function __c190(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12574,7 +12630,7 @@ function __c190(j: number): any {
       ).annotate({ identifier: "GetCardRequest" });
   }
 }
-function __c191(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12598,30 +12654,30 @@ function __c191(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          companyLegalAddress: __S(4032, __c126, 0),
+          companyLegalAddress: __S(4096, __c128, 0),
           companyLegalName: S.String,
-          details: __S(6113, __c191, 1),
+          details: __S(6177, __c193, 1),
           downloadUrl: S.String,
           ein: S.optional(S.NullOr(S.String)),
           endDate: S.String,
           endingBalance: S.Number,
           id: S.String,
           startDate: S.String,
-          transactions: __S(4897, __c153, 1),
+          transactions: __S(4961, __c155, 1),
         }),
       ).annotate({ identifier: "AccountStatement" });
     case 3:
-      return S.Array(__S(6114, __c191, 2));
+      return S.Array(__S(6178, __c193, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          page: __S(4832, __c151, 0),
-          statements: __S(6115, __c191, 3),
+          page: __S(4896, __c153, 0),
+          statements: __S(6179, __c193, 3),
         }),
       ).annotate({ identifier: "CreditAccountStatementsPaginatedResponse" });
   }
 }
-function __c192(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12631,7 +12687,7 @@ function __c192(j: number): any {
       ).annotate({ identifier: "GetCustomerRequest" });
   }
 }
-function __c193(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12641,7 +12697,7 @@ function __c193(j: number): any {
       ).annotate({ identifier: "GetEventRequest" });
   }
 }
-function __c194(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12659,7 +12715,7 @@ function __c194(j: number): any {
       ).annotate({ identifier: "ApiEventResponse" });
   }
 }
-function __c195(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12673,34 +12729,14 @@ function __c195(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/events", code: 200 })),
       ).annotate({ identifier: "GetEventsRequest" });
     case 1:
-      return S.Array(__S(6208, __c194, 0));
+      return S.Array(__S(6272, __c196, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          events: __S(6241, __c195, 1),
-          page: __S(4832, __c151, 0),
+          events: __S(6305, __c197, 1),
+          page: __S(4896, __c153, 0),
         }),
       ).annotate({ identifier: "ApiEventsPaginatedResponse" });
-  }
-}
-function __c196(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          invoiceId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/ar/invoices/{invoiceId}", code: 200 })),
-      ).annotate({ identifier: "GetInvoiceRequest" });
-  }
-}
-function __c197(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          attachmentId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/ar/attachments/{attachmentId}", code: 200 })),
-      ).annotate({ identifier: "GetInvoiceAttachmentRequest" });
   }
 }
 function __c198(j: number): any {
@@ -12708,11 +12744,9 @@ function __c198(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fileName: S.String,
-          id: S.Unknown,
-          url: S.String,
-        }),
-      ).annotate({ identifier: "ApiV1ArAttachmentResponseData" });
+          invoiceId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/ar/invoices/{invoiceId}", code: 200 })),
+      ).annotate({ identifier: "GetInvoiceRequest" });
   }
 }
 function __c199(j: number): any {
@@ -13076,12 +13110,34 @@ function __c206(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          attachmentId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/ar/attachments/{attachmentId}", code: 200 })),
+      ).annotate({ identifier: "GetInvoiceAttachmentRequest" });
+  }
+}
+function __c207(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fileName: S.String,
+          id: S.Unknown,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "ApiV1ArAttachmentResponseData" });
+  }
+}
+function __c208(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           invoiceId: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/ar/invoices/{invoiceId}/pdf", code: 200 })),
       ).annotate({ identifier: "GetInvoicePdfRequest" });
   }
 }
-function __c207(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13095,12 +13151,12 @@ function __c207(j: number): any {
         }),
       ).annotate({ identifier: "OrganizationDBA" });
     case 2:
-      return S.Array(__S(6625, __c207, 1));
+      return S.Array(__S(6689, __c209, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           billingCadence: S.Unknown,
-          dbas: __S(6626, __c207, 2),
+          dbas: __S(6690, __c209, 2),
           ein: S.optional(S.NullOr(S.String)),
           id: S.Unknown,
           kind: S.Unknown,
@@ -13111,12 +13167,12 @@ function __c207(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          organization: __S(6627, __c207, 3),
+          organization: __S(6691, __c209, 3),
         }),
       ).annotate({ identifier: "OrganizationResponse" });
   }
 }
-function __c208(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13126,7 +13182,7 @@ function __c208(j: number): any {
       ).annotate({ identifier: "GetReceiptRequest" });
   }
 }
-function __c209(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13143,7 +13199,7 @@ function __c209(j: number): any {
       ).annotate({ identifier: "ApiV1ReceiptResponse" });
   }
 }
-function __c210(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13153,7 +13209,7 @@ function __c210(j: number): any {
       ).annotate({ identifier: "GetRecipientRequest" });
   }
 }
-function __c211(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13163,7 +13219,7 @@ function __c211(j: number): any {
       ).annotate({ identifier: "GetRecipientInviteRequest" });
   }
 }
-function __c212(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13175,18 +13231,18 @@ function __c212(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/recipients", code: 200 })),
       ).annotate({ identifier: "GetRecipientsRequest" });
     case 1:
-      return S.Array(__S(4067, __c127, 3));
+      return S.Array(__S(4131, __c129, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          page: __S(4832, __c151, 0),
-          recipients: __S(6785, __c212, 1),
+          page: __S(4896, __c153, 0),
+          recipients: __S(6849, __c214, 1),
           total: S.Unknown,
         }),
       ).annotate({ identifier: "RecipientsPaginatedResponse" });
   }
 }
-function __c213(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13200,7 +13256,7 @@ function __c213(j: number): any {
       return S.suspend(() =>
         S.Struct({
           amount: S.Number,
-          attachments: __S(6849, __c214, 1),
+          attachments: __S(6913, __c216, 1),
           categoryId: S.optional(S.NullOr(S.String)),
           currency: S.String,
           datePaidFor: S.String,
@@ -13216,7 +13272,7 @@ function __c213(j: number): any {
       ).annotate({ identifier: "ApiV1ReimbursementResponse" });
   }
 }
-function __c214(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13227,10 +13283,10 @@ function __c214(j: number): any {
         }),
       ).annotate({ identifier: "ApiV1ReimbursementAttachment" });
     case 1:
-      return S.Array(__S(6848, __c214, 0));
+      return S.Array(__S(6912, __c216, 0));
   }
 }
-function __c215(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13240,7 +13296,7 @@ function __c215(j: number): any {
       ).annotate({ identifier: "GetSafeRequestRequest" });
   }
 }
-function __c216(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13276,8 +13332,8 @@ function __c216(j: number): any {
           includesProRataRightsLetter: S.Boolean,
           investmentAmount: S.Number,
           investmentDate: S.String,
-          investor: __S(6912, __c216, 0),
-          organization: __S(6913, __c216, 1),
+          investor: __S(6976, __c218, 0),
+          organization: __S(6977, __c218, 1),
           paidAt: S.optional(S.NullOr(S.String)),
           signedByInvestorAt: S.optional(S.NullOr(S.String)),
           signedByOwnerAt: S.optional(S.NullOr(S.String)),
@@ -13287,7 +13343,7 @@ function __c216(j: number): any {
       ).annotate({ identifier: "APISafeRequest" });
   }
 }
-function __c217(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13295,20 +13351,6 @@ function __c217(j: number): any {
           safeRequestId: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/safes/{safeRequestId}/document", code: 200 })),
       ).annotate({ identifier: "GetSafeRequestDocumentRequest" });
-  }
-}
-function __c218(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/safes", code: 200 })),
-      ).annotate({ identifier: "GetSafeRequestsRequest" });
-    case 1:
-      return S.Array(__S(6914, __c216, 2));
-    case 2:
-      return S.suspend(() => __S(6977, __c218, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "GetSafeRequestsResponse",
-      });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

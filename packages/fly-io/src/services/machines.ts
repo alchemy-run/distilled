@@ -1120,7 +1120,7 @@ export interface CreateMachineRequest {
   lease_ttl?: number | undefined;
   /** The minimum version of the app's secrets the Machine must run with. Set it to the `version` returned by the endpoints that set or delete app secrets, so that the Machine is guaranteed to see those changes. This field belongs at the top level of the request body, not in `config`. If omitted, the app's current secrets version is looked up for you. */
   min_secrets_version?: number | undefined;
-  /** Name for this Machine. If omitted, one is generated for you. Names are not required to be unique. */
+  /** Unique name for this Machine within the app. If omitted, one is generated for you. Names of destroyed Machines can be reused. Uniqueness is enforced on a best-effort basis. */
   name?: string | undefined;
   /** The region to create the Machine in, such as `iad`. Also accepts a comma-separated list of regions and region groups (`any`, `us`, `na`, `sa`, `eu`, `apac`, `africa`, `asia_pacific`, `europe`, `north_america`, `south_america`), in which case Fly.io picks one with capacity. If the Machine mounts a volume, defaults to the volume's region; the region must include it. Otherwise defaults to the region of the API server handling the request, which is usually the one closest to you. */
   region?: string | undefined;
@@ -1212,7 +1212,7 @@ export interface Machine {
   instance_id?: string | undefined;
   /** The lease currently held on the Machine. Only returned when `include_leases=true` was requested and a lease is held. */
   lease?: StrippedLease | undefined;
-  /** Name of the Machine. Generated when not provided at creation. Names are not required to be unique. */
+  /** Name of the Machine, unique among non-destroyed Machines in the app (enforced on a best-effort basis). Generated when not provided at creation. */
   name?: string | undefined;
   /** Nonce of the lease acquired on the Machine at creation. Only returned when creating a Machine with `lease_ttl` set. Pass it in the `fly-machine-lease-nonce` header to act on the Machine while the lease is held. */
   nonce?: string | undefined;

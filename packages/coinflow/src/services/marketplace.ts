@@ -217,23 +217,11 @@ export interface GetSellerRegisterLinkRequest {
   /** Optional url for post registration navigation */
   redirectUrl?: string | undefined;
 }
-export type Blockchain =
-  | "solana"
-  | "eth"
-  | "polygon"
-  | "base"
-  | "user"
-  | "arbitrum"
-  | "stellar"
-  | "monad"
-  | "tempo";
 export interface GetVerifyTransactionRequest {
   /** - The submerchant onboarding token minted by the parent marketplace. The parent merchant is taken from this token. Required. */
   onboardingToken?: Redacted.Redacted<string> | undefined;
-  /** The web3 wallet of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authWallet: string;
-  /** The blockchain associated with the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authBlockchain: Blockchain | (string & {});
+  /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
+  authSessionKey: Redacted.Redacted<string>;
 }
 export type GetVerifyTransactionResponse = string;
 export interface RemoveUsdcWithdrawRecipientRequest {
@@ -468,8 +456,10 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           onboardingToken: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
-          authWallet: S.String.pipe(T.Header("x-coinflow-auth-wallet")),
-          authBlockchain: S.String.pipe(T.Header("x-coinflow-auth-blockchain")),
+          authSessionKey: S.String.pipe(
+            T.Header("x-coinflow-auth-session-key"),
+            T.SensitiveValue({}),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/seller/verifyTransaction", code: 200 })),
       ).annotate({ identifier: "GetVerifyTransactionRequest" });
     case 1:

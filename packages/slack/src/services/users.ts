@@ -1329,7 +1329,7 @@ export const usersConversations: API.PaginatedOperationMethod<
 ) as any;
 
 export type UsersIdentityError = EmailNotVerified | InvalidUserId | SlackOpError;
-/** Get a user's identity. Required scopes -- user: `identity:read` Rate limit tier: 3 Method-specific errors (each a typed error named after its slug): - `internal_error` -- Internal error - `invalid_user_id` -- Invalid user id provided - `email_not_verified` -- user email has not been verified See https://docs.slack.dev/reference/methods/users.identity */
+/** Get a user's identity. Required scopes -- user: `identity.basic` Rate limit tier: 3 Method-specific errors (each a typed error named after its slug): - `internal_error` -- Internal error - `invalid_user_id` -- Invalid user id provided - `email_not_verified` -- user email has not been verified See https://docs.slack.dev/reference/methods/users.identity */
 export const usersIdentity: API.OperationMethod<
   UsersIdentityRequest,
   UsersIdentityResponse,

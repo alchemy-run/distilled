@@ -665,6 +665,26 @@ export interface ReportMetric {
 export type SignalReportMetricsList = Array<ReportMetric>;
 /** Follow-up prompts the report's author suggests sending about it (questions to ask, or next-step actions to request), in the order they were written. The inbox offers them above the `Ask AI` box; clicking one fills the box with it. */
 export type SignalReportSuggestedPromptsList = Array<string>;
+/** * `pull_request` - Pull request * `skill_edit` - Skill edit * `in_product_change` - In-product change * `other` - Other */
+export type RecommendedActionKindEnum =
+  | "pull_request"
+  | "skill_edit"
+  | "in_product_change"
+  | "other";
+export interface SignalReportRecommendedActionTarget {
+  /** What kind of thing the action changes: `repository`, `skill`, or a PostHog object type such as `alert` or `feature_flag`. */
+  type: string;
+  /** Which one it changes: `owner/repo`, a skill name, or an object's name or id. */
+  name: string;
+}
+export interface SignalReportRecommendedAction {
+  /** The kind of change the action makes. * `pull_request` - Pull request * `skill_edit` - Skill edit * `in_product_change` - In-product change * `other` - Other */
+  kind: RecommendedActionKindEnum;
+  /** The exact request an agent run receives, with the report as context. */
+  prompt: string;
+  /** What the action changes. */
+  target: SignalReportRecommendedActionTarget;
+}
 /** Free-form lowercase kebab-case slug tags for grouping and filtering reports, at most 10. Empty when the report has no tags. */
 export type SignalReportTagsList = Array<string>;
 /** * `logs` - Logs * `session_replay` - Session replay * `error_tracking` - Error tracking * `llm_analytics` - AI observability */
@@ -1023,6 +1043,8 @@ export interface SignalReport {
   metrics: SignalReportMetricsList;
   /** Follow-up prompts the report's author suggests sending about it (questions to ask, or next-step actions to request), in the order they were written. The inbox offers them above the `Ask AI` box; clicking one fills the box with it. */
   suggested_prompts: SignalReportSuggestedPromptsList;
+  /** The one action the report recommends, or null when it recommends none. Only projects with recommended actions enabled can store one. */
+  recommended_action: SignalReportRecommendedAction | null;
   /** Free-form lowercase kebab-case slug tags for grouping and filtering reports, at most 10. Empty when the report has no tags. */
   tags: SignalReportTagsList;
   /** A product the team does not use that would have given this report better evidence, from the latest source suggestion artefact. Null when there is none, or when the team now uses the product. Always null in list responses, because its in-use check can query ClickHouse. */
@@ -1224,7 +1246,7 @@ export interface CreateSignalsConfigRequest {
     | undefined;
   /** Whether anomaly scoring runs while the Product analytics source (analytics / anomaly_investigation) is on. Scoring checks this project's active trends insights for anomalies and writes the results as $anomaly_score events, which are not billed. True by default. False stops new scores and keeps alert signals; events written before stay. Turning the source off stops scoring whatever this value is, and turning the source on again keeps this value. Turning it on does not enroll a project that anomaly_scoring_available reports as not covered. */
   anomaly_scoring_enabled?: boolean | undefined;
-  /** Days without activity after which PostHog closes an inbox report. 0 keeps inactive reports open. Accepted values: 0, 14. A report counts as active when a signal joined it, an agent or a person added to its work log, a person opened it, or one of its pull requests changed on GitHub. A closed report moves to the dismissed list with the reason `inactive`, and its open pull requests that PostHog opened are closed with a comment, except pull requests from work a person claimed. The report can be restored. A later signal about the same issue starts a new report. Reports written by a person are never closed this way. 14 by default for projects created on or after 2026-12-01, 0 by default for older projects. */
+  /** Days without activity after which PostHog closes an inbox report. 0 keeps inactive reports open. Accepted values: 0, 14. A report counts as active when a signal joined it, an agent or a person added to its work log, a person opened it, or one of its pull requests changed on GitHub. A closed report moves to the dismissed list with the reason `inactive`, and its open pull requests that PostHog opened are closed with a comment, except pull requests from work a person claimed. The report can be restored. A later signal about the same issue starts a new report. Reports written by a person are never closed this way. 14 by default. */
   auto_close_inactive_reports_after_days?: number | undefined;
 }
 /** Minimum report priority for the project's team Slack channel. P0 is highest. Null includes all reports, including reports without a priority. A set threshold excludes reports without a priority. Personal notification settings are separate. * `P0` - P0 * `P1` - P1 * `P2` - P2 * `P3` - P3 * `P4` - P4 */
@@ -1309,7 +1331,7 @@ export interface SignalTeamConfig {
   implementation_repositories?: SignalTeamConfigImplementationRepositoriesList | undefined;
   /** Whether anomaly scoring runs while the Product analytics source (analytics / anomaly_investigation) is on. Scoring checks this project's active trends insights for anomalies and writes the results as $anomaly_score events, which are not billed. True by default. False stops new scores and keeps alert signals; events written before stay. Turning the source off stops scoring whatever this value is, and turning the source on again keeps this value. Turning it on does not enroll a project that anomaly_scoring_available reports as not covered. */
   anomaly_scoring_enabled?: boolean | undefined;
-  /** Days without activity after which PostHog closes an inbox report. 0 keeps inactive reports open. Accepted values: 0, 14. A report counts as active when a signal joined it, an agent or a person added to its work log, a person opened it, or one of its pull requests changed on GitHub. A closed report moves to the dismissed list with the reason `inactive`, and its open pull requests that PostHog opened are closed with a comment, except pull requests from work a person claimed. The report can be restored. A later signal about the same issue starts a new report. Reports written by a person are never closed this way. 14 by default for projects created on or after 2026-12-01, 0 by default for older projects. */
+  /** Days without activity after which PostHog closes an inbox report. 0 keeps inactive reports open. Accepted values: 0, 14. A report counts as active when a signal joined it, an agent or a person added to its work log, a person opened it, or one of its pull requests changed on GitHub. A closed report moves to the dismissed list with the reason `inactive`, and its open pull requests that PostHog opened are closed with a comment, except pull requests from work a person claimed. The report can be restored. A later signal about the same issue starts a new report. Reports written by a person are never closed this way. 14 by default. */
   auto_close_inactive_reports_after_days?: number | undefined;
   /** Whether the anomaly scoring rollout covers this project. PostHog decides which projects it covers. A covered project is scored only while its Product analytics source is on. */
   anomaly_scoring_available: boolean;
@@ -1847,6 +1869,20 @@ export interface SourceIssueWrite {
 }
 /** The GitHub issues this report is about, when the finding came from an issue tracker. Pass the issue whenever the report is about one, so the report links back to it: a GitHub issue signal for the same issue then joins this report instead of opening a second one. When the project turned on GitHub issue comments, the issue gets one comment that links the report once its GitHub source ingests the issue. At most 5 per call. */
 export type CreateSignalsReportRequestSourceIssuesList = Array<SourceIssueWrite>;
+export interface RecommendedActionTargetWrite {
+  /** What kind of thing the action changes, as one lowercase snake_case word: `repository` for `pull_request`, `skill` for `skill_edit`, the PostHog object type for `in_product_change` (for example `alert`, `feature_flag`, `survey`), and your own word for `other`. */
+  type?: string | null | undefined;
+  /** Which one it changes: `owner/repo`, the skill name, or the object's name or id. At most 200 characters are stored. */
+  name?: string | null | undefined;
+}
+export interface RecommendedActionWrite {
+  /** The kind of change: `pull_request`, `skill_edit`, `in_product_change`, `other`. Use `other` only for an action that fits none of the rest, such as a change in a third-party tool. Another value leaves the action out. When unsure whether to recommend an action, send none. */
+  kind?: string | null | undefined;
+  /** The exact request an agent run receives to carry out the report's recommendation, with the report as context. At most 200 characters are stored. */
+  prompt?: string | null | undefined;
+  /** What the action changes, with its `type` and `name`. */
+  target?: RecommendedActionTargetWrite | null | undefined;
+}
 /** Optional slug tags that group the report with related ones, at most 10. Write lowercase kebab-case slugs that name the category of the report (`cost-spike`, `tracking-gap`), not the specific entity. Reuse a slug the project already uses before you coin a new one. Near-miss formats are normalized to slugs, and a tag that is empty or longer than 50 characters after normalization is rejected. */
 export type CreateSignalsReportRequestTagsList = Array<string>;
 export interface CreateSignalsReportRequest {
@@ -1882,6 +1918,8 @@ export interface CreateSignalsReportRequest {
   links?: CreateSignalsReportRequestLinksList | undefined;
   /** The GitHub issues this report is about, when the finding came from an issue tracker. Pass the issue whenever the report is about one, so the report links back to it: a GitHub issue signal for the same issue then joins this report instead of opening a second one. When the project turned on GitHub issue comments, the issue gets one comment that links the report once its GitHub source ingests the issue. At most 5 per call. */
   source_issues?: CreateSignalsReportRequestSourceIssuesList | undefined;
+  /** The one action the report recommends, as a structured request. It passes the same safety judge as the suggested prompts. Most projects do not have it enabled yet: there, and for an action that breaks a rule, the action is left out, the rest of the report is stored, and a quality hint says why. An action is stored only with a `kind`, a `prompt`, and a `target` that has a `type` and a `name`. A suggested prompt that repeats the action's prompt is left out. */
+  recommended_action?: RecommendedActionWrite | null | undefined;
   /** Optional slug tags that group the report with related ones, at most 10. Write lowercase kebab-case slugs that name the category of the report (`cost-spike`, `tracking-gap`), not the specific entity. Reuse a slug the project already uses before you coin a new one. Near-miss formats are normalized to slugs, and a tag that is empty or longer than 50 characters after normalization is rejected. */
   tags?: CreateSignalsReportRequestTagsList | undefined;
   /** Optional name for this emission, unique within a scout's run or within a person's own reports. Reuse it verbatim to retry a call whose outcome you don't know (a timeout, a dropped connection): the retry returns the report the first call authored, with `idempotent_replay` true, instead of a second report. Omit it and the report's own content is the key, which covers a retry of the identical call -- pass one when a retry might reword the report. */
@@ -1889,14 +1927,19 @@ export interface CreateSignalsReportRequest {
 }
 /** * `repair` - repair * `hint` - hint */
 export type ReportQualityHintSeverityEnum = "repair" | "hint";
-/** * `title` - title * `summary` - summary * `suggested_prompts` - suggested_prompts * `brief` - brief */
-export type ReportQualityHintFieldEnum = "title" | "summary" | "suggested_prompts" | "brief";
+/** * `title` - title * `summary` - summary * `suggested_prompts` - suggested_prompts * `brief` - brief * `recommended_action` - recommended_action */
+export type ReportQualityHintFieldEnum =
+  | "title"
+  | "summary"
+  | "suggested_prompts"
+  | "brief"
+  | "recommended_action";
 export interface ReportQualityHint {
   /** Stable id of the quality check, e.g. `literal_newline_escapes`. */
   check_id: string;
   /** `repair`: the text was fixed before it was stored. `hint`: the text was stored as sent. * `repair` - repair * `hint` - hint */
   severity: ReportQualityHintSeverityEnum;
-  /** The field the check matched. * `title` - title * `summary` - summary * `suggested_prompts` - suggested_prompts * `brief` - brief */
+  /** The field the check matched. * `title` - title * `summary` - summary * `suggested_prompts` - suggested_prompts * `brief` - brief * `recommended_action` - recommended_action */
   field: ReportQualityHintFieldEnum;
   /** What the check found and what to do next time. */
   message: string;
@@ -2340,9 +2383,9 @@ export type SignalScoutConfigOptionsMcpGatewayServerIdsList = Array<string>;
 export type SignalScoutConfigOptionsRepositoriesList = Array<string>;
 /** Write access granted to this one scout, as scope strings. The grantable set is `account_note:write`, `alert:write`, `annotation:write`, `canvas:write`, `customer_task:write`, `dashboard:write`, `event_definition:write`, `experiment:write`, `feature_request:write`, `hog_flow_proposal:write`, `insight:write`, `llm_skill:write`, `notebook:write`, `replay_scanner:write`, `ticket:write`, `warehouse_table:write`, `warehouse_view:write`. A new scout starts with `notebook:write` when this field is omitted. Empty means the scout reads the project and writes only its findings and its own memory. Each scope is project-wide, so a scout holding `dashboard:write` can change any dashboard in the project, not only ones it made. `ticket:write` lets the scout update tickets, manage saved views, and add private notes. Scouts cannot send public replies, compose emails, change existing notes, or change customer identity fields. Ticket changes can start workflows that message customers. `event_definition:write` lets the scout change the tags on event definitions and nothing else. `account_note:write` lets the scout write and retag notes on Customer analytics accounts. Its notes are always tagged `scout` and with its skill name, and the account notes API refuses its deletes. Account notes are also notebooks, so `notebook:write` can still edit or trash one. Grant only what this scout maintains. Only the person the scout's runs act as (whoever authored it) or a project admin can set it, and a scoped API key must itself carry each scope it grants. A dry run (`emit=false`) never holds the grant, and a run that acts as a project member other than the author holds only the default scopes. Applies from the scout's next run. */
 export type SignalScoutConfigOptionsWriteScopesList = Array<string>;
-/** Report actions this scout may start on inbox reports, from `make_it_green` and `resolve_conflicts`. Empty by default. A scout cannot send its own message with an action. Each action starts an agent run with the full access of the person the scout's runs act as, so only that person can add one. A project admin can remove one. A scoped API key needs `inbox:write` and `task:write`. A dry run never holds the grant. Applies from the scout's next run. */
+/** Report actions this scout may start on inbox reports, from `make_it_green` and `resolve_conflicts`, and `triage_reports`. Empty by default. A scout cannot send its own message with an action. Each action starts an agent run with the full access of the person the scout's runs act as, so only that person can add one. `triage_reports` starts no run: it lets the scout resolve, dismiss or snooze inbox reports, each with a reason and a note, skipping reports with an open pull request or a claim, up to 50 changes in 24 hours. A scout's change is recorded as the scout's, not as feedback from a person. A project admin can remove any of them. A scoped API key needs `inbox:write` and `task:write`. A dry run never holds the grant. Applies from the scout's next run. */
 export type SignalScoutConfigOptionsReportActionsList = Array<string>;
-/** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
+/** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means the scout's skill default applies when its skill ships one, otherwise no tool restriction, so clearing a list returns the scout to that default (see allowed_mcp_tools_source). An empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
 export type SignalScoutConfigOptionsAllowedMcpToolsList = Array<string>;
 /** * `read_only` - Read only * `support_notes` - Support notes */
 export type ToolPresetEnum = "read_only" | "support_notes";
@@ -2388,7 +2431,7 @@ export interface SignalScoutConfigOptions {
   repositories?: SignalScoutConfigOptionsRepositoriesList | undefined;
   /** Write access granted to this one scout, as scope strings. The grantable set is `account_note:write`, `alert:write`, `annotation:write`, `canvas:write`, `customer_task:write`, `dashboard:write`, `event_definition:write`, `experiment:write`, `feature_request:write`, `hog_flow_proposal:write`, `insight:write`, `llm_skill:write`, `notebook:write`, `replay_scanner:write`, `ticket:write`, `warehouse_table:write`, `warehouse_view:write`. A new scout starts with `notebook:write` when this field is omitted. Empty means the scout reads the project and writes only its findings and its own memory. Each scope is project-wide, so a scout holding `dashboard:write` can change any dashboard in the project, not only ones it made. `ticket:write` lets the scout update tickets, manage saved views, and add private notes. Scouts cannot send public replies, compose emails, change existing notes, or change customer identity fields. Ticket changes can start workflows that message customers. `event_definition:write` lets the scout change the tags on event definitions and nothing else. `account_note:write` lets the scout write and retag notes on Customer analytics accounts. Its notes are always tagged `scout` and with its skill name, and the account notes API refuses its deletes. Account notes are also notebooks, so `notebook:write` can still edit or trash one. Grant only what this scout maintains. Only the person the scout's runs act as (whoever authored it) or a project admin can set it, and a scoped API key must itself carry each scope it grants. A dry run (`emit=false`) never holds the grant, and a run that acts as a project member other than the author holds only the default scopes. Applies from the scout's next run. */
   write_scopes?: SignalScoutConfigOptionsWriteScopesList | undefined;
-  /** Report actions this scout may start on inbox reports, from `make_it_green` and `resolve_conflicts`. Empty by default. A scout cannot send its own message with an action. Each action starts an agent run with the full access of the person the scout's runs act as, so only that person can add one. A project admin can remove one. A scoped API key needs `inbox:write` and `task:write`. A dry run never holds the grant. Applies from the scout's next run. */
+  /** Report actions this scout may start on inbox reports, from `make_it_green` and `resolve_conflicts`, and `triage_reports`. Empty by default. A scout cannot send its own message with an action. Each action starts an agent run with the full access of the person the scout's runs act as, so only that person can add one. `triage_reports` starts no run: it lets the scout resolve, dismiss or snooze inbox reports, each with a reason and a note, skipping reports with an open pull request or a claim, up to 50 changes in 24 hours. A scout's change is recorded as the scout's, not as feedback from a person. A project admin can remove any of them. A scoped API key needs `inbox:write` and `task:write`. A dry run never holds the grant. Applies from the scout's next run. */
   report_actions?: SignalScoutConfigOptionsReportActionsList | undefined;
   /** Report actions this scout may start per rolling 24 hours, across all its runs. Defaults to 3. Only the person the scout's runs act as can raise it. A project admin can lower it. */
   max_report_actions_per_day?: number | undefined;
@@ -2398,7 +2441,7 @@ export interface SignalScoutConfigOptions {
   combine_messages?: boolean | null | undefined;
   /** Opt-in guard on this scout's lifecycle. Off by default, so anyone with scout write access may pause, resume, switch the scout to dry run, or delete it. On, only the person the scout's runs act as or a project admin may do any of those, or change this flag. Use it on a scout whose output people depend on: `signal_scout:write` is a project-wide scope held by people and by unattended agents alike, and a resume has to pass the project's enabled-scout maximum that a pause does not, so a bulk pause is not undone in one step. The lock never stops an automatic pause, such as the inactivity sweep or the repeated-failure breaker. */
   lifecycle_locked?: boolean | undefined;
-  /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
+  /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means the scout's skill default applies when its skill ships one, otherwise no tool restriction, so clearing a list returns the scout to that default (see allowed_mcp_tools_source). An empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
   allowed_mcp_tools?: SignalScoutConfigOptionsAllowedMcpToolsList | null | undefined;
   /** Expand this named preset into a saved tool list. Later preset changes do not alter the saved list. Send this field or allowed_mcp_tools, never both. Requires the scouts-tool-access feature flag. * `read_only` - Read only * `support_notes` - Support notes */
   tool_preset?: ToolPresetEnum | (string & {}) | undefined;
@@ -2546,10 +2589,13 @@ export type SignalScoutConfigMcpGatewayServerIdsList = Array<string>;
 export type SignalScoutConfigRepositoriesList = Array<string>;
 /** Write access granted to this one scout, as scope strings. The grantable set is `account_note:write`, `alert:write`, `annotation:write`, `canvas:write`, `customer_task:write`, `dashboard:write`, `event_definition:write`, `experiment:write`, `feature_request:write`, `hog_flow_proposal:write`, `insight:write`, `llm_skill:write`, `notebook:write`, `replay_scanner:write`, `ticket:write`, `warehouse_table:write`, `warehouse_view:write`. A new scout starts with `notebook:write` when this field is omitted. Empty means the scout reads the project and writes only its findings and its own memory. Each scope is project-wide, so a scout holding `dashboard:write` can change any dashboard in the project, not only ones it made. `ticket:write` lets the scout update tickets, manage saved views, and add private notes. Scouts cannot send public replies, compose emails, change existing notes, or change customer identity fields. Ticket changes can start workflows that message customers. `event_definition:write` lets the scout change the tags on event definitions and nothing else. `account_note:write` lets the scout write and retag notes on Customer analytics accounts. Its notes are always tagged `scout` and with its skill name, and the account notes API refuses its deletes. Account notes are also notebooks, so `notebook:write` can still edit or trash one. Grant only what this scout maintains. Only the person the scout's runs act as (whoever authored it) or a project admin can set it, and a scoped API key must itself carry each scope it grants. A dry run (`emit=false`) never holds the grant, and a run that acts as a project member other than the author holds only the default scopes. Applies from the scout's next run. */
 export type SignalScoutConfigWriteScopesList = Array<string>;
-/** Report actions this scout may start on inbox reports, from `make_it_green` and `resolve_conflicts`. Empty by default. A scout cannot send its own message with an action. Each action starts an agent run with the full access of the person the scout's runs act as, so only that person can add one. A project admin can remove one. A scoped API key needs `inbox:write` and `task:write`. A dry run never holds the grant. Applies from the scout's next run. */
+/** Report actions this scout may start on inbox reports, from `make_it_green` and `resolve_conflicts`, and `triage_reports`. Empty by default. A scout cannot send its own message with an action. Each action starts an agent run with the full access of the person the scout's runs act as, so only that person can add one. `triage_reports` starts no run: it lets the scout resolve, dismiss or snooze inbox reports, each with a reason and a note, skipping reports with an open pull request or a claim, up to 50 changes in 24 hours. A scout's change is recorded as the scout's, not as feedback from a person. A project admin can remove any of them. A scoped API key needs `inbox:write` and `task:write`. A dry run never holds the grant. Applies from the scout's next run. */
 export type SignalScoutConfigReportActionsList = Array<string>;
-/** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
+/** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means the scout's skill default applies when its skill ships one, otherwise no tool restriction, so clearing a list returns the scout to that default (see allowed_mcp_tools_source). An empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
 export type SignalScoutConfigAllowedMcpToolsList = Array<string>;
+/** The MCP tool list the next run is narrowed to, excluding its built-in run context tools: `allowed_mcp_tools`, or the default the scout's skill ships. Null when the run holds every tool its token scopes allow. */
+export type SignalScoutConfigEffectiveAllowedMcpToolsList = Array<string>;
+export type ScoutToolLimitSourceEnum = "config" | "skill_default" | "none";
 export type ScoutPrecheckQuerySourceEnum = "config" | "skill_default" | "off";
 export interface ScoutExperimentArm {
   /** The feature flag key of the scout experiment. */
@@ -2612,7 +2658,7 @@ export interface SignalScoutConfig {
   repositories?: SignalScoutConfigRepositoriesList | undefined;
   /** Write access granted to this one scout, as scope strings. The grantable set is `account_note:write`, `alert:write`, `annotation:write`, `canvas:write`, `customer_task:write`, `dashboard:write`, `event_definition:write`, `experiment:write`, `feature_request:write`, `hog_flow_proposal:write`, `insight:write`, `llm_skill:write`, `notebook:write`, `replay_scanner:write`, `ticket:write`, `warehouse_table:write`, `warehouse_view:write`. A new scout starts with `notebook:write` when this field is omitted. Empty means the scout reads the project and writes only its findings and its own memory. Each scope is project-wide, so a scout holding `dashboard:write` can change any dashboard in the project, not only ones it made. `ticket:write` lets the scout update tickets, manage saved views, and add private notes. Scouts cannot send public replies, compose emails, change existing notes, or change customer identity fields. Ticket changes can start workflows that message customers. `event_definition:write` lets the scout change the tags on event definitions and nothing else. `account_note:write` lets the scout write and retag notes on Customer analytics accounts. Its notes are always tagged `scout` and with its skill name, and the account notes API refuses its deletes. Account notes are also notebooks, so `notebook:write` can still edit or trash one. Grant only what this scout maintains. Only the person the scout's runs act as (whoever authored it) or a project admin can set it, and a scoped API key must itself carry each scope it grants. A dry run (`emit=false`) never holds the grant, and a run that acts as a project member other than the author holds only the default scopes. Applies from the scout's next run. */
   write_scopes: SignalScoutConfigWriteScopesList;
-  /** Report actions this scout may start on inbox reports, from `make_it_green` and `resolve_conflicts`. Empty by default. A scout cannot send its own message with an action. Each action starts an agent run with the full access of the person the scout's runs act as, so only that person can add one. A project admin can remove one. A scoped API key needs `inbox:write` and `task:write`. A dry run never holds the grant. Applies from the scout's next run. */
+  /** Report actions this scout may start on inbox reports, from `make_it_green` and `resolve_conflicts`, and `triage_reports`. Empty by default. A scout cannot send its own message with an action. Each action starts an agent run with the full access of the person the scout's runs act as, so only that person can add one. `triage_reports` starts no run: it lets the scout resolve, dismiss or snooze inbox reports, each with a reason and a note, skipping reports with an open pull request or a claim, up to 50 changes in 24 hours. A scout's change is recorded as the scout's, not as feedback from a person. A project admin can remove any of them. A scoped API key needs `inbox:write` and `task:write`. A dry run never holds the grant. Applies from the scout's next run. */
   report_actions: SignalScoutConfigReportActionsList;
   /** Report actions this scout may start per rolling 24 hours, across all its runs. Defaults to 3. Only the person the scout's runs act as can raise it. A project admin can lower it. */
   max_report_actions_per_day: number;
@@ -2640,10 +2686,14 @@ export interface SignalScoutConfig {
   spend_by_window_usd: ScoutSpendByWindow | null;
   /** Opt-in guard on this scout's lifecycle. Off by default, so anyone with scout write access may pause, resume, switch the scout to dry run, or delete it. On, only the person the scout's runs act as or a project admin may do any of those, or change this flag. Use it on a scout whose output people depend on: `signal_scout:write` is a project-wide scope held by people and by unattended agents alike, and a resume has to pass the project's enabled-scout maximum that a pause does not, so a bulk pause is not undone in one step. The lock never stops an automatic pause, such as the inactivity sweep or the repeated-failure breaker. */
   lifecycle_locked: boolean;
-  /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
+  /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means the scout's skill default applies when its skill ships one, otherwise no tool restriction, so clearing a list returns the scout to that default (see allowed_mcp_tools_source). An empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
   allowed_mcp_tools: SignalScoutConfigAllowedMcpToolsList | null;
   /** Preset used to select the saved tool list, custom for an explicit list, or null when unrestricted. */
   tool_preset: string | null;
+  /** The MCP tool list the next run is narrowed to, excluding its built-in run context tools: `allowed_mcp_tools`, or the default the scout's skill ships. Null when the run holds every tool its token scopes allow. */
+  effective_allowed_mcp_tools: SignalScoutConfigEffectiveAllowedMcpToolsList | null;
+  /** Where `effective_allowed_mcp_tools` comes from: `config` (this scout's `allowed_mcp_tools`), `skill_default` (the default its unedited canonical skill ships), or `none` (no tool limit, or the scouts-tool-access flag is off for this project). */
+  allowed_mcp_tools_source: ScoutToolLimitSourceEnum;
   /** Optional HogQL `SELECT` a scheduled run evaluates before it starts. When it returns no rows, or one row with one false value (`false`, `0`, null or empty), the run is skipped: no sandbox, no model call, and no run row. Any other result starts the run, and the scout reads the rows. A query error also starts the run. Use `{since}` (the start of the last run that ran, or when the scout was created) and `{now}` to look only at what is new, e.g. `SELECT count() FROM events WHERE event = '$exception' AND timestamp > {since}`. To run at least once a week however quiet it is, add `OR {since} < {now} - INTERVAL 7 DAY` to the condition. Only scheduled runs evaluate it: a manual or workflow run always starts. `{interval_minutes}` is the gap between two scheduled runs, so a backstop can follow the schedule: `{since} < {now} - toIntervalMinute(greatest(1440, 2 * {interval_minutes}))` runs at least daily and never more often than every two intervals. The query stops after 10 seconds and reads at most 50 rows. Try a query with `scout-config-precheck-test` before you save it. Null or blank uses the default pre-check the scout's skill ships, if any. To turn every pre-check off, set `precheck_disabled`. */
   precheck_query: string | null;
   /** True turns off the pre-check, both `precheck_query` and the default the skill ships, so every scheduled run starts. False (the default) uses `precheck_query`, or the skill default when that is null. */
@@ -2732,9 +2782,9 @@ export type CreateSignalsScoutConfigRequestMcpGatewayServerIdsList = Array<strin
 export type CreateSignalsScoutConfigRequestRepositoriesList = Array<string>;
 /** Write access granted to this one scout, as scope strings. The grantable set is `account_note:write`, `alert:write`, `annotation:write`, `canvas:write`, `customer_task:write`, `dashboard:write`, `event_definition:write`, `experiment:write`, `feature_request:write`, `hog_flow_proposal:write`, `insight:write`, `llm_skill:write`, `notebook:write`, `replay_scanner:write`, `ticket:write`, `warehouse_table:write`, `warehouse_view:write`. A new scout starts with `notebook:write` when this field is omitted. Empty means the scout reads the project and writes only its findings and its own memory. Each scope is project-wide, so a scout holding `dashboard:write` can change any dashboard in the project, not only ones it made. `ticket:write` lets the scout update tickets, manage saved views, and add private notes. Scouts cannot send public replies, compose emails, change existing notes, or change customer identity fields. Ticket changes can start workflows that message customers. `event_definition:write` lets the scout change the tags on event definitions and nothing else. `account_note:write` lets the scout write and retag notes on Customer analytics accounts. Its notes are always tagged `scout` and with its skill name, and the account notes API refuses its deletes. Account notes are also notebooks, so `notebook:write` can still edit or trash one. Grant only what this scout maintains. Only the person the scout's runs act as (whoever authored it) or a project admin can set it, and a scoped API key must itself carry each scope it grants. A dry run (`emit=false`) never holds the grant, and a run that acts as a project member other than the author holds only the default scopes. Applies from the scout's next run. */
 export type CreateSignalsScoutConfigRequestWriteScopesList = Array<string>;
-/** Report actions this scout may start on inbox reports, from `make_it_green` and `resolve_conflicts`. Empty by default. A scout cannot send its own message with an action. Each action starts an agent run with the full access of the person the scout's runs act as, so only that person can add one. A project admin can remove one. A scoped API key needs `inbox:write` and `task:write`. A dry run never holds the grant. Applies from the scout's next run. */
+/** Report actions this scout may start on inbox reports, from `make_it_green` and `resolve_conflicts`, and `triage_reports`. Empty by default. A scout cannot send its own message with an action. Each action starts an agent run with the full access of the person the scout's runs act as, so only that person can add one. `triage_reports` starts no run: it lets the scout resolve, dismiss or snooze inbox reports, each with a reason and a note, skipping reports with an open pull request or a claim, up to 50 changes in 24 hours. A scout's change is recorded as the scout's, not as feedback from a person. A project admin can remove any of them. A scoped API key needs `inbox:write` and `task:write`. A dry run never holds the grant. Applies from the scout's next run. */
 export type CreateSignalsScoutConfigRequestReportActionsList = Array<string>;
-/** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
+/** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means the scout's skill default applies when its skill ships one, otherwise no tool restriction, so clearing a list returns the scout to that default (see allowed_mcp_tools_source). An empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
 export type CreateSignalsScoutConfigRequestAllowedMcpToolsList = Array<string>;
 export interface CreateSignalsScoutConfigRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -2756,7 +2806,7 @@ export interface CreateSignalsScoutConfigRequest {
   repositories?: CreateSignalsScoutConfigRequestRepositoriesList | undefined;
   /** Write access granted to this one scout, as scope strings. The grantable set is `account_note:write`, `alert:write`, `annotation:write`, `canvas:write`, `customer_task:write`, `dashboard:write`, `event_definition:write`, `experiment:write`, `feature_request:write`, `hog_flow_proposal:write`, `insight:write`, `llm_skill:write`, `notebook:write`, `replay_scanner:write`, `ticket:write`, `warehouse_table:write`, `warehouse_view:write`. A new scout starts with `notebook:write` when this field is omitted. Empty means the scout reads the project and writes only its findings and its own memory. Each scope is project-wide, so a scout holding `dashboard:write` can change any dashboard in the project, not only ones it made. `ticket:write` lets the scout update tickets, manage saved views, and add private notes. Scouts cannot send public replies, compose emails, change existing notes, or change customer identity fields. Ticket changes can start workflows that message customers. `event_definition:write` lets the scout change the tags on event definitions and nothing else. `account_note:write` lets the scout write and retag notes on Customer analytics accounts. Its notes are always tagged `scout` and with its skill name, and the account notes API refuses its deletes. Account notes are also notebooks, so `notebook:write` can still edit or trash one. Grant only what this scout maintains. Only the person the scout's runs act as (whoever authored it) or a project admin can set it, and a scoped API key must itself carry each scope it grants. A dry run (`emit=false`) never holds the grant, and a run that acts as a project member other than the author holds only the default scopes. Applies from the scout's next run. */
   write_scopes?: CreateSignalsScoutConfigRequestWriteScopesList | undefined;
-  /** Report actions this scout may start on inbox reports, from `make_it_green` and `resolve_conflicts`. Empty by default. A scout cannot send its own message with an action. Each action starts an agent run with the full access of the person the scout's runs act as, so only that person can add one. A project admin can remove one. A scoped API key needs `inbox:write` and `task:write`. A dry run never holds the grant. Applies from the scout's next run. */
+  /** Report actions this scout may start on inbox reports, from `make_it_green` and `resolve_conflicts`, and `triage_reports`. Empty by default. A scout cannot send its own message with an action. Each action starts an agent run with the full access of the person the scout's runs act as, so only that person can add one. `triage_reports` starts no run: it lets the scout resolve, dismiss or snooze inbox reports, each with a reason and a note, skipping reports with an open pull request or a claim, up to 50 changes in 24 hours. A scout's change is recorded as the scout's, not as feedback from a person. A project admin can remove any of them. A scoped API key needs `inbox:write` and `task:write`. A dry run never holds the grant. Applies from the scout's next run. */
   report_actions?: CreateSignalsScoutConfigRequestReportActionsList | undefined;
   /** Report actions this scout may start per rolling 24 hours, across all its runs. Defaults to 3. Only the person the scout's runs act as can raise it. A project admin can lower it. */
   max_report_actions_per_day?: number | undefined;
@@ -2766,7 +2816,7 @@ export interface CreateSignalsScoutConfigRequest {
   combine_messages?: boolean | null | undefined;
   /** Opt-in guard on this scout's lifecycle. Off by default, so anyone with scout write access may pause, resume, switch the scout to dry run, or delete it. On, only the person the scout's runs act as or a project admin may do any of those, or change this flag. Use it on a scout whose output people depend on: `signal_scout:write` is a project-wide scope held by people and by unattended agents alike, and a resume has to pass the project's enabled-scout maximum that a pause does not, so a bulk pause is not undone in one step. The lock never stops an automatic pause, such as the inactivity sweep or the repeated-failure breaker. */
   lifecycle_locked?: boolean | undefined;
-  /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
+  /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means the scout's skill default applies when its skill ships one, otherwise no tool restriction, so clearing a list returns the scout to that default (see allowed_mcp_tools_source). An empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
   allowed_mcp_tools?: CreateSignalsScoutConfigRequestAllowedMcpToolsList | null | undefined;
   /** Expand this named preset into a saved tool list. Later preset changes do not alter the saved list. Send this field or allowed_mcp_tools, never both. Requires the scouts-tool-access feature flag. * `read_only` - Read only * `support_notes` - Support notes */
   tool_preset?: ToolPresetEnum | (string & {}) | undefined;
@@ -3343,6 +3393,8 @@ export interface EditSignalsScoutReportRequest {
   metrics?: EditSignalsScoutReportRequestMetricsList | null | undefined;
   /** The full set of follow-up prompts (questions or next-step actions) the report should offer above its `Ask AI` box. Replaces the report's prompts rather than adding to them, so send every one you want kept. Omit the field (or send null) to leave them untouched, and send an empty list to take them down, which is what you want once a rewrite has left them pointing at the old report. The report stores at most 3 unique prompts of up to 200 characters each. A prompt past those bounds is left out, not cut, and the rest of the report is stored. `quality_hints` says which bound left a prompt out. When every prompt you send is left out, the stored prompts stay as they were. */
   suggested_prompts?: EditSignalsScoutReportRequestSuggestedPromptsList | null | undefined;
+  /** The one action the report recommends, as a structured request. It passes the same safety judge as the suggested prompts. Most projects do not have it enabled yet: there, and for an action that breaks a rule, the action is left out, the rest of the report is stored, and a quality hint says why. An action is stored only with a `kind`, a `prompt`, and a `target` that has a `type` and a `name`. A suggested prompt that repeats the action's prompt is left out. Replaces the report's action. Omit the field (or send null) to keep it. */
+  recommended_action?: RecommendedActionWrite | null | undefined;
   /** Typed, directed links from this report to others, recording how the work relates. Use `depends_on` when you split one finding into a stack and the second report's fix cannot land until the first one's does, so the order is recorded rather than left to a reader of the diffs. Additive: links join what the report already has rather than replacing them, and only this report gets a row, so link from the side the sentence starts at. Links of the same kind must stay acyclic and every report must be in this project. */
   links?: EditSignalsScoutReportRequestLinksList | undefined;
   /** The GitHub issues this report is about, when the finding came from an issue tracker. Pass the issue whenever the report is about one, so the report links back to it: a GitHub issue signal for the same issue then joins this report instead of opening a second one. When the project turned on GitHub issue comments, the issue gets one comment that links the report once its GitHub source ingests the issue. At most 5 per call. Additive: issues join the ones the report already names, and an issue it already names is skipped. Only a newly added issue gets a comment. */
@@ -3405,6 +3457,8 @@ export interface EditReportResponse {
   metrics_set: number | null;
   /** How many prompts the report now suggests, or null if the edit left them as they were (the field omitted, or a re-send of what was already stored). 0 means the edit took the report's suggested prompts down. */
   suggested_prompts_set: number | null;
+  /** Whether the edit replaced the report's recommended action. False when the edit sent none, left it out (see `quality_hints`), or re-sent the stored one. */
+  recommended_action_set: boolean;
   /** How many tags the report now carries, or null if the edit left them as they were (the field omitted, or a re-send of what was already stored). 0 means the edit removed the report's tags. */
   tags_set: number | null;
   /** Whether this edit actually rewrote the report's title or summary. False for a note, a reviewer change, or a re-send of the text the report already had. */
@@ -7438,6 +7492,8 @@ export interface SignalReportList {
   metrics: SignalReportListMetricsList;
   /** Follow-up prompts the report's author suggests sending about it (questions to ask, or next-step actions to request), in the order they were written. The inbox offers them above the `Ask AI` box; clicking one fills the box with it. */
   suggested_prompts: SignalReportListSuggestedPromptsList;
+  /** The one action the report recommends, or null when it recommends none. Only projects with recommended actions enabled can store one. */
+  recommended_action: SignalReportRecommendedAction | null;
   /** Free-form lowercase kebab-case slug tags for grouping and filtering reports, at most 10. Empty when the report has no tags. */
   tags: SignalReportListTagsList;
   /** A product the team does not use that would have given this report better evidence, from the latest source suggestion artefact. Null when there is none, or when the team now uses the product. Always null in list responses, because its in-use check can query ClickHouse. */
@@ -7905,6 +7961,8 @@ export interface ListSignalsScoutRunsRequest {
   limit?: number | undefined;
   /** Exact-match filter on the scout skill (e.g. `signals-scout-errors`). Narrows the run dump to a single scout -- the primary scoping path when a specialist dedupes against its own past runs. Omit to span every scout on the team. */
   skill_name?: string | undefined;
+  /** Comma-separated scout skill names, e.g. `signals-scout-error-tracking,signals-scout-logs`. Returns the runs of any of them, up to 50 names. Cannot be combined with `skill_name`. Omit to span every scout on the team. */
+  skill_names?: string | undefined;
   /** Exact-match filter on the skill version. Pair with `skill_name` to pin one version; omit for all. */
   skill_version?: number | undefined;
   /** Keep runs in one state: `completed`, `failed` (failed or cancelled), `running`, or `queued` (queued or not started). Omit for every state. * `completed` - Completed * `failed` - Failed or cancelled * `running` - Running * `queued` - Queued or not started */
@@ -9427,6 +9485,8 @@ export interface SignalsScoutEmitReportRequest {
   links?: SignalsScoutEmitReportRequestLinksList | undefined;
   /** The GitHub issues this report is about, when the finding came from an issue tracker. Pass the issue whenever the report is about one, so the report links back to it: a GitHub issue signal for the same issue then joins this report instead of opening a second one. When the project turned on GitHub issue comments, the issue gets one comment that links the report once its GitHub source ingests the issue. At most 5 per call. */
   source_issues?: SignalsScoutEmitReportRequestSourceIssuesList | undefined;
+  /** The one action the report recommends, as a structured request. It passes the same safety judge as the suggested prompts. Most projects do not have it enabled yet: there, and for an action that breaks a rule, the action is left out, the rest of the report is stored, and a quality hint says why. An action is stored only with a `kind`, a `prompt`, and a `target` that has a `type` and a `name`. A suggested prompt that repeats the action's prompt is left out. */
+  recommended_action?: RecommendedActionWrite | null | undefined;
   /** Optional slug tags that group the report with related ones, at most 10. Write lowercase kebab-case slugs that name the category of the report (`cost-spike`, `tracking-gap`), not the specific entity. Reuse a slug the project already uses before you coin a new one. Near-miss formats are normalized to slugs, and a tag that is empty or longer than 50 characters after normalization is rejected. */
   tags?: SignalsScoutEmitReportRequestTagsList | undefined;
   /** Optional name for this emission, unique within a scout's run or within a person's own reports. Reuse it verbatim to retry a call whose outcome you don't know (a timeout, a dropped connection): the retry returns the report the first call authored, with `idempotent_replay` true, instead of a second report. Omit it and the report's own content is the key, which covers a retry of the identical call -- pass one when a retry might reword the report. */
@@ -10083,9 +10143,9 @@ export type UpdateSignalsScoutConfigRequestMcpGatewayServerIdsList = Array<strin
 export type UpdateSignalsScoutConfigRequestRepositoriesList = Array<string>;
 /** Write access granted to this one scout, as scope strings. The grantable set is `account_note:write`, `alert:write`, `annotation:write`, `canvas:write`, `customer_task:write`, `dashboard:write`, `event_definition:write`, `experiment:write`, `feature_request:write`, `hog_flow_proposal:write`, `insight:write`, `llm_skill:write`, `notebook:write`, `replay_scanner:write`, `ticket:write`, `warehouse_table:write`, `warehouse_view:write`. A new scout starts with `notebook:write` when this field is omitted. Empty means the scout reads the project and writes only its findings and its own memory. Each scope is project-wide, so a scout holding `dashboard:write` can change any dashboard in the project, not only ones it made. `ticket:write` lets the scout update tickets, manage saved views, and add private notes. Scouts cannot send public replies, compose emails, change existing notes, or change customer identity fields. Ticket changes can start workflows that message customers. `event_definition:write` lets the scout change the tags on event definitions and nothing else. `account_note:write` lets the scout write and retag notes on Customer analytics accounts. Its notes are always tagged `scout` and with its skill name, and the account notes API refuses its deletes. Account notes are also notebooks, so `notebook:write` can still edit or trash one. Grant only what this scout maintains. Only the person the scout's runs act as (whoever authored it) or a project admin can set it, and a scoped API key must itself carry each scope it grants. A dry run (`emit=false`) never holds the grant, and a run that acts as a project member other than the author holds only the default scopes. Applies from the scout's next run. */
 export type UpdateSignalsScoutConfigRequestWriteScopesList = Array<string>;
-/** Report actions this scout may start on inbox reports, from `make_it_green` and `resolve_conflicts`. Empty by default. A scout cannot send its own message with an action. Each action starts an agent run with the full access of the person the scout's runs act as, so only that person can add one. A project admin can remove one. A scoped API key needs `inbox:write` and `task:write`. A dry run never holds the grant. Applies from the scout's next run. */
+/** Report actions this scout may start on inbox reports, from `make_it_green` and `resolve_conflicts`, and `triage_reports`. Empty by default. A scout cannot send its own message with an action. Each action starts an agent run with the full access of the person the scout's runs act as, so only that person can add one. `triage_reports` starts no run: it lets the scout resolve, dismiss or snooze inbox reports, each with a reason and a note, skipping reports with an open pull request or a claim, up to 50 changes in 24 hours. A scout's change is recorded as the scout's, not as feedback from a person. A project admin can remove any of them. A scoped API key needs `inbox:write` and `task:write`. A dry run never holds the grant. Applies from the scout's next run. */
 export type UpdateSignalsScoutConfigRequestReportActionsList = Array<string>;
-/** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
+/** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means the scout's skill default applies when its skill ships one, otherwise no tool restriction, so clearing a list returns the scout to that default (see allowed_mcp_tools_source). An empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
 export type UpdateSignalsScoutConfigRequestAllowedMcpToolsList = Array<string>;
 export interface UpdateSignalsScoutConfigRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -10125,7 +10185,7 @@ export interface UpdateSignalsScoutConfigRequest {
   repositories?: UpdateSignalsScoutConfigRequestRepositoriesList | undefined;
   /** Write access granted to this one scout, as scope strings. The grantable set is `account_note:write`, `alert:write`, `annotation:write`, `canvas:write`, `customer_task:write`, `dashboard:write`, `event_definition:write`, `experiment:write`, `feature_request:write`, `hog_flow_proposal:write`, `insight:write`, `llm_skill:write`, `notebook:write`, `replay_scanner:write`, `ticket:write`, `warehouse_table:write`, `warehouse_view:write`. A new scout starts with `notebook:write` when this field is omitted. Empty means the scout reads the project and writes only its findings and its own memory. Each scope is project-wide, so a scout holding `dashboard:write` can change any dashboard in the project, not only ones it made. `ticket:write` lets the scout update tickets, manage saved views, and add private notes. Scouts cannot send public replies, compose emails, change existing notes, or change customer identity fields. Ticket changes can start workflows that message customers. `event_definition:write` lets the scout change the tags on event definitions and nothing else. `account_note:write` lets the scout write and retag notes on Customer analytics accounts. Its notes are always tagged `scout` and with its skill name, and the account notes API refuses its deletes. Account notes are also notebooks, so `notebook:write` can still edit or trash one. Grant only what this scout maintains. Only the person the scout's runs act as (whoever authored it) or a project admin can set it, and a scoped API key must itself carry each scope it grants. A dry run (`emit=false`) never holds the grant, and a run that acts as a project member other than the author holds only the default scopes. Applies from the scout's next run. */
   write_scopes?: UpdateSignalsScoutConfigRequestWriteScopesList | undefined;
-  /** Report actions this scout may start on inbox reports, from `make_it_green` and `resolve_conflicts`. Empty by default. A scout cannot send its own message with an action. Each action starts an agent run with the full access of the person the scout's runs act as, so only that person can add one. A project admin can remove one. A scoped API key needs `inbox:write` and `task:write`. A dry run never holds the grant. Applies from the scout's next run. */
+  /** Report actions this scout may start on inbox reports, from `make_it_green` and `resolve_conflicts`, and `triage_reports`. Empty by default. A scout cannot send its own message with an action. Each action starts an agent run with the full access of the person the scout's runs act as, so only that person can add one. `triage_reports` starts no run: it lets the scout resolve, dismiss or snooze inbox reports, each with a reason and a note, skipping reports with an open pull request or a claim, up to 50 changes in 24 hours. A scout's change is recorded as the scout's, not as feedback from a person. A project admin can remove any of them. A scoped API key needs `inbox:write` and `task:write`. A dry run never holds the grant. Applies from the scout's next run. */
   report_actions?: UpdateSignalsScoutConfigRequestReportActionsList | undefined;
   /** Report actions this scout may start per rolling 24 hours, across all its runs. Defaults to 3. Only the person the scout's runs act as can raise it. A project admin can lower it. */
   max_report_actions_per_day?: number | undefined;
@@ -10145,7 +10205,7 @@ export interface UpdateSignalsScoutConfigRequest {
   suggestion_id?: string | undefined;
   /** Opt-in guard on this scout's lifecycle. Off by default, so anyone with scout write access may pause, resume, switch the scout to dry run, or delete it. On, only the person the scout's runs act as or a project admin may do any of those, or change this flag. Use it on a scout whose output people depend on: `signal_scout:write` is a project-wide scope held by people and by unattended agents alike, and a resume has to pass the project's enabled-scout maximum that a pause does not, so a bulk pause is not undone in one step. The lock never stops an automatic pause, such as the inactivity sweep or the repeated-failure breaker. */
   lifecycle_locked?: boolean | undefined;
-  /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means no tool restriction; an empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
+  /** Exact MCP tool names selected for this scout, excluding its built-in run context tools. Null means the scout's skill default applies when its skill ships one, otherwise no tool restriction, so clearing a list returns the scout to that default (see allowed_mcp_tools_source). An empty list selects no additional tools. Write access is derived from selected write tools. Clearing to null preserves the last write scopes. Send this field or tool_preset, never both. Requires the scouts-tool-access feature flag. */
   allowed_mcp_tools?: UpdateSignalsScoutConfigRequestAllowedMcpToolsList | null | undefined;
   /** Expand this named preset into a saved tool list. Later preset changes do not alter the saved list. Send this field or allowed_mcp_tools, never both. Requires the scouts-tool-access feature flag. * `read_only` - Read only * `support_notes` - Support notes */
   tool_preset?: ToolPresetEnum | (string & {}) | undefined;
@@ -10357,8 +10417,8 @@ export const createSignalsAnomaliesPoint: API.OperationMethod<
   CreateSignalsAnomaliesPointError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6914, __c216, 2) as any as S.Schema<CreateSignalsAnomaliesPointRequest>,
-  output: __S(6917, __c216, 5) as any as S.Schema<AnomalyPointsResponse>,
+  input: __S(6946, __c217, 2) as any as S.Schema<CreateSignalsAnomaliesPointRequest>,
+  output: __S(6949, __c217, 5) as any as S.Schema<AnomalyPointsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -10476,7 +10536,7 @@ export const createSignalsOnboardingExpose: API.OperationMethod<
 }));
 
 export type CreateSignalsReportError = BadRequest | Forbidden | PosthogOpError;
-/** File an inbox report File a complete inbox report yourself, with the same validation and safety judge a scout report passes. The report surfaces at the status `actionability` implies, or is suppressed. It never starts an implementation run or opens a pull request on its own, now or after a later edit: start one from the report's actions. Safe to retry: a resend returns the first report with `idempotent_replay` true. Each person can file a limited number of reports per project per day. */
+/** File an inbox report File a complete inbox report yourself, with the same validation and safety judge a scout report passes. The report surfaces at the status `actionability` implies, or is suppressed. It never starts an implementation run or opens a pull request on its own, now or after a later edit: start one from the report's actions. Safe to retry: a resend returns the first report with `idempotent_replay` true. Each person can file a limited number of reports per project per day. A task a person started from PostHog Code or PostHog AI can file a report as that person, and the report counts toward that person's daily limit. Such a task cannot name `source_issues`. */
 export const createSignalsReport: API.OperationMethod<
   CreateSignalsReportRequest,
   EmitReportResponse,
@@ -11642,8 +11702,8 @@ export const listSignalsReportArtefacts: API.OperationMethod<
   ListSignalsReportArtefactsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6496, __c203, 0) as any as S.Schema<ListSignalsReportArtefactsRequest>,
-  output: __S(6498, __c203, 2) as any as S.Schema<PaginatedSignalReportArtefactList>,
+  input: __S(6528, __c204, 0) as any as S.Schema<ListSignalsReportArtefactsRequest>,
+  output: __S(6530, __c204, 2) as any as S.Schema<PaginatedSignalReportArtefactList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11660,8 +11720,8 @@ export const listSignalsReportChecks: API.OperationMethod<
   ListSignalsReportChecksError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6528, __c204, 0) as any as S.Schema<ListSignalsReportChecksRequest>,
-  output: __S(6530, __c204, 2) as any as S.Schema<PaginatedSignalReportCheckList>,
+  input: __S(6560, __c205, 0) as any as S.Schema<ListSignalsReportChecksRequest>,
+  output: __S(6562, __c205, 2) as any as S.Schema<PaginatedSignalReportCheckList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11677,8 +11737,8 @@ export const listSignalsReports: API.OperationMethod<
   ListSignalsReportsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6560, __c205, 0) as any as S.Schema<ListSignalsReportsRequest>,
-  output: __S(6582, __c205, 22) as any as S.Schema<PaginatedSignalReportListList>,
+  input: __S(6592, __c206, 0) as any as S.Schema<ListSignalsReportsRequest>,
+  output: __S(6614, __c206, 22) as any as S.Schema<PaginatedSignalReportListList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11695,8 +11755,8 @@ export const listSignalsReportsActions: API.OperationMethod<
   ListSignalsReportsActionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6656, __c208, 0) as any as S.Schema<ListSignalsReportsActionsRequest>,
-  output: __S(6659, __c208, 3) as any as S.Schema<SignalReportTaskActionListResponse>,
+  input: __S(6688, __c209, 0) as any as S.Schema<ListSignalsReportsActionsRequest>,
+  output: __S(6691, __c209, 3) as any as S.Schema<SignalReportTaskActionListResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11713,8 +11773,8 @@ export const listSignalsReportsRankingOutcomes: API.OperationMethod<
   ListSignalsReportsRankingOutcomesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6688, __c209, 0) as any as S.Schema<ListSignalsReportsRankingOutcomesRequest>,
-  output: __S(6691, __c209, 3) as any as S.Schema<RankingOutcomesResponse>,
+  input: __S(6720, __c210, 0) as any as S.Schema<ListSignalsReportsRankingOutcomesRequest>,
+  output: __S(6723, __c210, 3) as any as S.Schema<RankingOutcomesResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11731,8 +11791,8 @@ export const listSignalsReviewerExclusions: API.OperationMethod<
   ListSignalsReviewerExclusionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6720, __c210, 0) as any as S.Schema<ListSignalsReviewerExclusionsRequest>,
-  output: __S(6722, __c210, 2) as any as S.Schema<ListSignalsReviewerExclusionsResponse>,
+  input: __S(6752, __c211, 0) as any as S.Schema<ListSignalsReviewerExclusionsRequest>,
+  output: __S(6754, __c211, 2) as any as S.Schema<ListSignalsReviewerExclusionsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11749,8 +11809,8 @@ export const listSignalsScoutConfig: API.OperationMethod<
   ListSignalsScoutConfigError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6752, __c211, 0) as any as S.Schema<ListSignalsScoutConfigRequest>,
-  output: __S(6785, __c212, 1) as any as S.Schema<ListSignalsScoutConfigResponse>,
+  input: __S(6784, __c212, 0) as any as S.Schema<ListSignalsScoutConfigRequest>,
+  output: __S(6817, __c213, 1) as any as S.Schema<ListSignalsScoutConfigResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11767,8 +11827,8 @@ export const listSignalsScoutMembers: API.OperationMethod<
   ListSignalsScoutMembersError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6816, __c213, 0) as any as S.Schema<ListSignalsScoutMembersRequest>,
-  output: __S(6824, __c213, 8) as any as S.Schema<ListSignalsScoutMembersResponse>,
+  input: __S(6848, __c214, 0) as any as S.Schema<ListSignalsScoutMembersRequest>,
+  output: __S(6855, __c214, 7) as any as S.Schema<ListSignalsScoutMembersResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11785,8 +11845,8 @@ export const listSignalsScoutMessages: API.OperationMethod<
   ListSignalsScoutMessagesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6848, __c214, 0) as any as S.Schema<ListSignalsScoutMessagesRequest>,
-  output: __S(6853, __c214, 5) as any as S.Schema<ListSignalsScoutMessagesResponse>,
+  input: __S(6880, __c215, 0) as any as S.Schema<ListSignalsScoutMessagesRequest>,
+  output: __S(6885, __c215, 5) as any as S.Schema<ListSignalsScoutMessagesResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11803,8 +11863,8 @@ export const listSignalsScoutNotes: API.OperationMethod<
   ListSignalsScoutNotesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6880, __c215, 0) as any as S.Schema<ListSignalsScoutNotesRequest>,
-  output: __S(6882, __c215, 2) as any as S.Schema<ListSignalsScoutNotesResponse>,
+  input: __S(6912, __c216, 0) as any as S.Schema<ListSignalsScoutNotesRequest>,
+  output: __S(6914, __c216, 2) as any as S.Schema<ListSignalsScoutNotesResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11821,8 +11881,8 @@ export const listSignalsScoutReportCheck: API.OperationMethod<
   ListSignalsScoutReportCheckError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6976, __c218, 0) as any as S.Schema<ListSignalsScoutReportCheckRequest>,
-  output: __S(7009, __c219, 1) as any as S.Schema<ListSignalsScoutReportCheckResponse>,
+  input: __S(7008, __c219, 0) as any as S.Schema<ListSignalsScoutReportCheckRequest>,
+  output: __S(7041, __c220, 1) as any as S.Schema<ListSignalsScoutReportCheckResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11839,8 +11899,8 @@ export const listSignalsScoutReportChecks: API.OperationMethod<
   ListSignalsScoutReportChecksError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7040, __c220, 0) as any as S.Schema<ListSignalsScoutReportChecksRequest>,
-  output: __S(7009, __c219, 1) as any as S.Schema<ListSignalsScoutReportChecksResponse>,
+  input: __S(7072, __c221, 0) as any as S.Schema<ListSignalsScoutReportChecksRequest>,
+  output: __S(7041, __c220, 1) as any as S.Schema<ListSignalsScoutReportChecksResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11857,8 +11917,8 @@ export const listSignalsScoutReportDiscussions: API.OperationMethod<
   ListSignalsScoutReportDiscussionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7072, __c221, 0) as any as S.Schema<ListSignalsScoutReportDiscussionsRequest>,
-  output: __S(7076, __c221, 4) as any as S.Schema<ListSignalsScoutReportDiscussionsResponse>,
+  input: __S(7104, __c222, 0) as any as S.Schema<ListSignalsScoutReportDiscussionsRequest>,
+  output: __S(7108, __c222, 4) as any as S.Schema<ListSignalsScoutReportDiscussionsResponse>,
   errors: [Forbidden],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11868,15 +11928,15 @@ export const listSignalsScoutReportDiscussions: API.OperationMethod<
 }));
 
 export type ListSignalsScoutRunsError = PosthogOpError;
-/** Search recent agent runs Return the most recent `SignalScoutRun` summaries for this project, newest first. Used by the headless scout to dedupe against work other runs already covered. ILIKE matches on `summary`. `date_from` / `date_to` are a half-open window on `created_at` (`>= date_from`, `< date_to`); pass `date_to` and `before_id` (the oldest run's `created_at` and `run_id`) on subsequent calls to walk past the 100-row cap. Pass `emitted=true` to see only runs that surfaced a finding or authored or edited a report, `touched_report=true` for only runs that authored or edited a report, and `status` for one run state. Pass `skill_name` (optionally with `skill_version`) to scope to a single scout, or `exclude_skill_name` to leave one scout's runs out before `limit` applies. Results capped at 100. */
+/** Search recent agent runs Return the most recent `SignalScoutRun` summaries for this project, newest first. Used by the headless scout to dedupe against work other runs already covered. ILIKE matches on `summary`. `date_from` / `date_to` are a half-open window on `created_at` (`>= date_from`, `< date_to`); pass `date_to` and `before_id` (the oldest run's `created_at` and `run_id`) on subsequent calls to walk past the 100-row cap. Pass `emitted=true` to see only runs that surfaced a finding or authored or edited a report, `touched_report=true` for only runs that authored or edited a report, and `status` for one run state. Pass `skill_name` (optionally with `skill_version`) to scope to a single scout, `skill_names` (comma-separated) for several, or `exclude_skill_name` to leave one scout's runs out before `limit` applies. Results capped at 100. */
 export const listSignalsScoutRuns: API.OperationMethod<
   ListSignalsScoutRunsRequest,
   ListSignalsScoutRunsResponse,
   ListSignalsScoutRunsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7104, __c222, 0) as any as S.Schema<ListSignalsScoutRunsRequest>,
-  output: __S(7138, __c223, 2) as any as S.Schema<ListSignalsScoutRunsResponse>,
+  input: __S(7136, __c223, 0) as any as S.Schema<ListSignalsScoutRunsRequest>,
+  output: __S(7170, __c224, 2) as any as S.Schema<ListSignalsScoutRunsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11893,8 +11953,8 @@ export const listSignalsScoutSuggestions: API.OperationMethod<
   ListSignalsScoutSuggestionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7168, __c224, 0) as any as S.Schema<ListSignalsScoutSuggestionsRequest>,
-  output: __S(7169, __c224, 1) as any as S.Schema<ScoutSuggestionSet>,
+  input: __S(7200, __c225, 0) as any as S.Schema<ListSignalsScoutSuggestionsRequest>,
+  output: __S(7201, __c225, 1) as any as S.Schema<ScoutSuggestionSet>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11910,8 +11970,8 @@ export const listSignalsSourceConfigs: API.OperationMethod<
   ListSignalsSourceConfigsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7200, __c225, 0) as any as S.Schema<ListSignalsSourceConfigsRequest>,
-  output: __S(7202, __c225, 2) as any as S.Schema<PaginatedSignalSourceConfigListOutput>,
+  input: __S(7232, __c226, 0) as any as S.Schema<ListSignalsSourceConfigsRequest>,
+  output: __S(7234, __c226, 2) as any as S.Schema<PaginatedSignalSourceConfigListOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11928,8 +11988,8 @@ export const listSignalsSourceSpendLimits: API.OperationMethod<
   ListSignalsSourceSpendLimitsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7232, __c226, 0) as any as S.Schema<ListSignalsSourceSpendLimitsRequest>,
-  output: __S(7234, __c226, 2) as any as S.Schema<ListSignalsSourceSpendLimitsResponse>,
+  input: __S(7264, __c227, 0) as any as S.Schema<ListSignalsSourceSpendLimitsRequest>,
+  output: __S(7266, __c227, 2) as any as S.Schema<ListSignalsSourceSpendLimitsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11945,7 +12005,7 @@ export const listSignalsTrial: API.OperationMethod<
   ListSignalsTrialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7264, __c227, 0) as any as S.Schema<ListSignalsTrialRequest>,
+  input: __S(7296, __c228, 0) as any as S.Schema<ListSignalsTrialRequest>,
   output: __S(4576, __c143, 0) as any as S.Schema<SelfDrivingTrialStatus>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -11963,8 +12023,8 @@ export const pauseSignalsProcessingDestroy: API.OperationMethod<
   PauseSignalsProcessingDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7296, __c228, 0) as any as S.Schema<PauseSignalsProcessingDestroyRequest>,
-  output: __S(7328, __c229, 0) as any as S.Schema<PauseResponse>,
+  input: __S(7328, __c229, 0) as any as S.Schema<PauseSignalsProcessingDestroyRequest>,
+  output: __S(7360, __c230, 0) as any as S.Schema<PauseResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -11981,8 +12041,8 @@ export const publishSignalsScoutConfigHandover: API.OperationMethod<
   PublishSignalsScoutConfigHandoverError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7360, __c230, 0) as any as S.Schema<PublishSignalsScoutConfigHandoverRequest>,
-  output: __S(7363, __c230, 3) as any as S.Schema<ScoutPublishHandover>,
+  input: __S(7392, __c231, 0) as any as S.Schema<PublishSignalsScoutConfigHandoverRequest>,
+  output: __S(7395, __c231, 3) as any as S.Schema<ScoutPublishHandover>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -12837,7 +12897,7 @@ export const signalsScoutRunsRecentPerScout: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2016, __c63, 0) as any as S.Schema<SignalsScoutRunsRecentPerScoutRequest>,
-  output: __S(7138, __c223, 2) as any as S.Schema<SignalsScoutRunsRecentPerScoutResponse>,
+  output: __S(7170, __c224, 2) as any as S.Schema<SignalsScoutRunsRecentPerScoutResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13040,7 +13100,7 @@ export const syncSignalsScoutConfig: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2432, __c76, 0) as any as S.Schema<SyncSignalsScoutConfigRequest>,
-  output: __S(6785, __c212, 1) as any as S.Schema<SyncSignalsScoutConfigResponse>,
+  output: __S(6817, __c213, 1) as any as S.Schema<SyncSignalsScoutConfigResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13076,7 +13136,7 @@ export const updateSignalsProcessingPause: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2496, __c78, 0) as any as S.Schema<UpdateSignalsProcessingPauseRequest>,
-  output: __S(7328, __c229, 0) as any as S.Schema<PauseResponse>,
+  output: __S(7360, __c230, 0) as any as S.Schema<PauseResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -13886,7 +13946,7 @@ function __c16(j: number): any {
           last_flagged_bucket: S.NullOr(S.String),
           flagged_points: __S(516, __c16, 4),
           dashboards: __S(518, __c16, 6),
-          points: S.optional(__S(6945, __c217, 1)),
+          points: S.optional(__S(6977, __c218, 1)),
         }),
       ).annotate({ identifier: "AnomalySeries" });
     case 8:
@@ -14180,8 +14240,8 @@ function __c24(j: number): any {
         S.Struct({
           metric_id: S.optional(S.NullOr(S.String)),
           query: S.optional(S.NullOr(__S(3808, __c119, 0))),
-          monitoring: __S(6592, __c206, 0),
-          comparison: __S(6594, __c206, 2),
+          monitoring: __S(6624, __c207, 0),
+          comparison: __S(6626, __c207, 2),
           baseline_value: S.optional(S.NullOr(S.Number)),
           metric_kind: S.optional(S.NullOr(S.String)),
           value_format: S.optional(S.NullOr(S.String)),
@@ -14631,7 +14691,7 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          metrics: __S(6625, __c207, 1),
+          metrics: __S(6657, __c208, 1),
         }),
       ).annotate({ identifier: "SignalReportMetricSnapshots" });
     case 2:
@@ -15012,6 +15072,7 @@ function __c50(j: number): any {
           suggested_prompts: S.optional(__S(4288, __c134, 0)),
           links: S.optional(__S(2600, __c81, 8)),
           source_issues: S.optional(__S(2602, __c81, 10)),
+          recommended_action: S.optional(S.NullOr(__S(2604, __c81, 12))),
           tags: S.optional(__S(4288, __c134, 0)),
           idempotency_key: S.optional(S.NullOr(S.String)),
           brief: S.optional(S.NullOr(S.String)),
@@ -15686,6 +15747,7 @@ function __c79(j: number): any {
           suggested_prompts: S.optional(__S(4288, __c134, 0)),
           links: S.optional(__S(2600, __c81, 8)),
           source_issues: S.optional(__S(2602, __c81, 10)),
+          recommended_action: S.optional(S.NullOr(__S(2604, __c81, 12))),
           tags: S.optional(__S(4288, __c134, 0)),
           idempotency_key: S.optional(S.NullOr(S.String)),
         }).pipe(
@@ -15706,7 +15768,7 @@ function __c80(j: number): any {
           safety_explanation: S.NullOr(S.String),
           remediation: S.NullOr(S.String),
           idempotent_replay: S.Boolean,
-          quality_hints: __S(2604, __c81, 12),
+          quality_hints: __S(2606, __c81, 14),
         }),
       ).annotate({ identifier: "EmitReportResponse" });
   }
@@ -15779,14 +15841,29 @@ function __c81(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
+          type: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RecommendedActionTargetWrite" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.optional(S.NullOr(S.String)),
+          prompt: S.optional(S.NullOr(S.String)),
+          target: S.optional(S.NullOr(__S(2603, __c81, 11))),
+        }),
+      ).annotate({ identifier: "RecommendedActionWrite" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
           check_id: S.String,
           severity: S.String,
           field: S.String,
           message: S.String,
         }),
       ).annotate({ identifier: "ReportQualityHint" });
-    case 12:
-      return S.Array(__S(2603, __c81, 11));
+    case 14:
+      return S.Array(__S(2605, __c81, 13));
   }
 }
 function __c82(j: number): any {
@@ -16834,6 +16911,8 @@ function __c121(j: number): any {
           lifecycle_locked: S.Boolean,
           allowed_mcp_tools: S.NullOr(__S(4288, __c134, 0)),
           tool_preset: S.NullOr(S.String),
+          effective_allowed_mcp_tools: S.NullOr(__S(4288, __c134, 0)),
+          allowed_mcp_tools_source: S.String,
           precheck_query: S.NullOr(S.String),
           precheck_disabled: S.Boolean,
           precheck_needs_author: S.Boolean,
@@ -17651,6 +17730,7 @@ function __c145(j: number): any {
           charts: S.optional(S.NullOr(__S(6305, __c197, 1))),
           metrics: S.optional(S.NullOr(__S(2598, __c81, 6))),
           suggested_prompts: S.optional(S.NullOr(__S(4288, __c134, 0))),
+          recommended_action: S.optional(S.NullOr(__S(2604, __c81, 12))),
           links: S.optional(__S(2600, __c81, 8)),
           source_issues: S.optional(__S(2602, __c81, 10)),
           pull_requests: S.optional(__S(4288, __c134, 0)),
@@ -17694,13 +17774,14 @@ function __c145(j: number): any {
           charts_set: S.NullOr(S.Number),
           metrics_set: S.NullOr(S.Number),
           suggested_prompts_set: S.NullOr(S.Number),
+          recommended_action_set: S.Boolean,
           tags_set: S.NullOr(S.Number),
           is_content_revision: S.Boolean,
           content_revision_count: S.Number,
           supersedes_implementation: S.Boolean,
           decision_fields_set: __S(4288, __c134, 0),
           warnings: __S(4642, __c145, 2),
-          quality_hints: __S(2604, __c81, 12),
+          quality_hints: __S(2606, __c81, 14),
           corroboration_collapsed: S.Boolean,
         }),
       ).annotate({ identifier: "EditReportResponse" });
@@ -19742,24 +19823,25 @@ function __c201(j: number): any {
           charts: __S(6305, __c197, 1),
           metrics: __S(6433, __c201, 1),
           suggested_prompts: __S(4288, __c134, 0),
+          recommended_action: S.NullOr(__S(6466, __c202, 2)),
           tags: __S(4288, __c134, 0),
-          source_suggestion: S.NullOr(__S(6466, __c202, 2)),
+          source_suggestion: S.NullOr(__S(6467, __c202, 3)),
           priority: S.NullOr(S.String),
           actionability: S.NullOr(S.String),
           already_addressed: S.NullOr(S.Boolean),
-          decisions: S.NullOr(__S(6471, __c202, 7)),
+          decisions: S.NullOr(__S(6472, __c202, 8)),
           dismissal_reason: S.NullOr(S.String),
           dismissal_note: S.NullOr(S.String),
           suppression_source: S.NullOr(S.String),
           suppression_explanation: S.NullOr(S.String),
           repo_slug: S.NullOr(S.String),
           is_self_improvement_report: S.Boolean,
-          research_context: S.NullOr(__S(6472, __c202, 8)),
+          research_context: S.NullOr(__S(6473, __c202, 9)),
           is_suggested_reviewer: S.Boolean,
           source_products: __S(4288, __c134, 0),
           scout_name: S.NullOr(S.String),
           implementation_pr_url: S.NullOr(S.String),
-          pull_requests: __S(6475, __c202, 11),
+          pull_requests: __S(6476, __c202, 12),
           implementation_pr_state: S.NullOr(S.String),
           implementation_pr_merged: S.Boolean,
           tracker_issue_url: S.NullOr(S.String),
@@ -19767,16 +19849,16 @@ function __c201(j: number): any {
           tracker_issue_error: S.NullOr(S.String),
           source_issues: __S(4288, __c134, 0),
           work_state: S.String,
-          assignee: S.NullOr(__S(6476, __c202, 12)),
+          assignee: S.NullOr(__S(6477, __c202, 13)),
           implementation_in_flight: S.Boolean,
-          refund: S.NullOr(__S(6477, __c202, 13)),
+          refund: S.NullOr(__S(6478, __c202, 14)),
           refund_ineligibility_reason: S.NullOr(S.String),
           billing_exempt_reason: S.NullOr(S.String),
           channel_id: S.NullOr(S.String),
           ranking: __S(6402, __c200, 2),
-          plan: S.NullOr(__S(6480, __c202, 16)),
-          open_checks: S.NullOr(__S(6482, __c202, 18)),
-          relationships: S.NullOr(__S(6488, __c202, 24)),
+          plan: S.NullOr(__S(6481, __c202, 17)),
+          open_checks: S.NullOr(__S(6483, __c202, 19)),
+          relationships: S.NullOr(__S(6489, __c202, 25)),
         }),
       ).annotate({ identifier: "SignalReport" });
   }
@@ -19809,11 +19891,19 @@ function __c202(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          kind: S.String,
+          prompt: S.String,
+          target: __S(6496, __c203, 0),
+        }),
+      ).annotate({ identifier: "SignalReportRecommendedAction" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           product: S.String,
           reason: S.String,
         }),
       ).annotate({ identifier: "ReportSourceSuggestion" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
@@ -19822,50 +19912,50 @@ function __c202(j: number): any {
           task_id: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ReportDecisionSetBy" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          reason: S.NullOr(S.String),
-          set_by: __S(6467, __c202, 3),
-          set_at: S.String,
-          value: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "ReportRepositoryDecision" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           reason: S.NullOr(S.String),
-          set_by: __S(6467, __c202, 3),
+          set_by: __S(6468, __c202, 4),
           set_at: S.String,
           value: S.NullOr(S.String),
         }),
-      ).annotate({ identifier: "ReportPriorityDecision" });
+      ).annotate({ identifier: "ReportRepositoryDecision" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           reason: S.NullOr(S.String),
-          set_by: __S(6467, __c202, 3),
+          set_by: __S(6468, __c202, 4),
+          set_at: S.String,
+          value: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ReportPriorityDecision" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          reason: S.NullOr(S.String),
+          set_by: __S(6468, __c202, 4),
           set_at: S.String,
           value: S.NullOr(S.Boolean),
         }),
       ).annotate({ identifier: "ReportAlreadyAddressedDecision" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          repository: S.NullOr(__S(6468, __c202, 4)),
-          priority: S.NullOr(__S(6469, __c202, 5)),
-          actionability: S.NullOr(__S(6468, __c202, 4)),
-          already_addressed: S.NullOr(__S(6470, __c202, 6)),
+          repository: S.NullOr(__S(6469, __c202, 5)),
+          priority: S.NullOr(__S(6470, __c202, 6)),
+          actionability: S.NullOr(__S(6469, __c202, 5)),
+          already_addressed: S.NullOr(__S(6471, __c202, 7)),
         }),
       ).annotate({ identifier: "ReportDecisions" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
           repository_status: S.String,
         }),
       ).annotate({ identifier: "ReportResearchContext" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           kind: S.NullOr(S.String),
@@ -19874,7 +19964,7 @@ function __c202(j: number): any {
           task_id: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "SignalReportPullRequestAttachedBy" });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           id: S.NullOr(S.String),
@@ -19883,14 +19973,14 @@ function __c202(j: number): any {
           merged: S.Boolean,
           review_decision: S.NullOr(S.String),
           merged_at: S.NullOr(S.String),
-          attached_by: S.NullOr(__S(6473, __c202, 9)),
+          attached_by: S.NullOr(__S(6474, __c202, 10)),
           claim_id: S.NullOr(S.String),
           attached_at: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "SignalReportPullRequest" });
-    case 11:
-      return S.Array(__S(6474, __c202, 10));
     case 12:
+      return S.Array(__S(6475, __c202, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           claim_id: S.NullOr(S.String),
@@ -19902,7 +19992,7 @@ function __c202(j: number): any {
           responsible_user: S.NullOr(__S(6368, __c199, 0)),
         }),
       ).annotate({ identifier: "SignalReportAssignee" });
-    case 13:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -19917,7 +20007,7 @@ function __c202(j: number): any {
           created_at: S.String,
         }),
       ).annotate({ identifier: "SignalReportRefund" });
-    case 14:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -19929,18 +20019,18 @@ function __c202(j: number): any {
           suppression_source: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ReportPlanStep" });
-    case 15:
-      return S.Array(__S(6478, __c202, 14));
     case 16:
+      return S.Array(__S(6479, __c202, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           title: S.NullOr(S.String),
           status: S.String,
-          steps: __S(6479, __c202, 15),
+          steps: __S(6480, __c202, 16),
         }),
       ).annotate({ identifier: "ReportPlan" });
-    case 17:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -19949,9 +20039,9 @@ function __c202(j: number): any {
           status: S.String,
         }),
       ).annotate({ identifier: "ReportOpenCheck" });
-    case 18:
-      return S.Array(__S(6481, __c202, 17));
     case 19:
+      return S.Array(__S(6482, __c202, 18));
+    case 20:
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
@@ -19959,9 +20049,9 @@ function __c202(j: number): any {
           count: S.Number,
         }),
       ).annotate({ identifier: "RelationshipCount" });
-    case 20:
-      return S.Array(__S(6483, __c202, 19));
     case 21:
+      return S.Array(__S(6484, __c202, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -19969,30 +20059,41 @@ function __c202(j: number): any {
           status: S.String,
         }),
       ).annotate({ identifier: "RelatedReportRef" });
-    case 22:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
           direction: S.String,
-          report: __S(6485, __c202, 21),
+          report: __S(6486, __c202, 22),
           step_position: S.NullOr(S.Number),
           reason: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ReportRelationship" });
-    case 23:
-      return S.Array(__S(6486, __c202, 22));
     case 24:
+      return S.Array(__S(6487, __c202, 23));
+    case 25:
       return S.suspend(() =>
         S.Struct({
           total: S.Number,
-          counts: __S(6484, __c202, 20),
-          relationships: __S(6487, __c202, 23),
+          counts: __S(6485, __c202, 21),
+          relationships: __S(6488, __c202, 24),
           next_offset: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "ReportRelationshipPage" });
   }
 }
 function __c203(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "SignalReportRecommendedActionTarget" });
+  }
+}
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20018,12 +20119,12 @@ function __c203(j: number): any {
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(6497, __c203, 1),
+          results: __S(6529, __c204, 1),
         }),
       ).annotate({ identifier: "PaginatedSignalReportArtefactList" });
   }
 }
-function __c204(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20048,12 +20149,12 @@ function __c204(j: number): any {
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(6529, __c204, 1),
+          results: __S(6561, __c205, 1),
         }),
       ).annotate({ identifier: "PaginatedSignalReportCheckList" });
   }
 }
-function __c205(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20113,7 +20214,7 @@ function __c205(j: number): any {
         }),
       ).annotate({ identifier: "MonitoringReading" });
     case 2:
-      return S.Array(__S(6561, __c205, 1));
+      return S.Array(__S(6593, __c206, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -20123,12 +20224,12 @@ function __c205(j: number): any {
           metric_kind: S.NullOr(S.String),
           value_format: S.NullOr(S.String),
           unit: S.NullOr(S.String),
-          comparison: __S(6594, __c206, 2),
-          monitoring: __S(6592, __c206, 0),
+          comparison: __S(6626, __c207, 2),
+          monitoring: __S(6624, __c207, 0),
           baseline_value: S.NullOr(S.Number),
           ends_at: S.String,
           next_measurement_at: S.NullOr(S.String),
-          readings: __S(6562, __c205, 2),
+          readings: __S(6594, __c206, 2),
         }),
       ).annotate({ identifier: "MonitoringLeadCheck" });
     case 4:
@@ -20142,15 +20243,15 @@ function __c205(j: number): any {
         }),
       ).annotate({ identifier: "MonitoringCheckSummary" });
     case 5:
-      return S.Array(__S(6564, __c205, 4));
+      return S.Array(__S(6596, __c206, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           state: S.String,
           started_at: S.String,
           ends_at: S.String,
-          lead_check: S.NullOr(__S(6563, __c205, 3)),
-          checks: __S(6565, __c205, 5),
+          lead_check: S.NullOr(__S(6595, __c206, 3)),
+          checks: __S(6597, __c206, 5),
         }),
       ).annotate({ identifier: "ReportMonitoringSummary" });
     case 7:
@@ -20166,7 +20267,7 @@ function __c205(j: number): any {
         S.Struct({
           kind: S.String,
           ended_at: S.String,
-          follow_up: S.NullOr(__S(6567, __c205, 7)),
+          follow_up: S.NullOr(__S(6599, __c206, 7)),
         }),
       ).annotate({ identifier: "ReportMonitoringOutcome" });
     case 9:
@@ -20188,13 +20289,13 @@ function __c205(j: number): any {
         }),
       ).annotate({ identifier: "LinkPlanStep" });
     case 11:
-      return S.Array(__S(6570, __c205, 10));
+      return S.Array(__S(6602, __c206, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           title: S.NullOr(S.String),
-          steps: __S(6571, __c205, 11),
+          steps: __S(6603, __c206, 11),
           lead_step_id: S.String,
         }),
       ).annotate({ identifier: "LinkPlanSummary" });
@@ -20202,18 +20303,18 @@ function __c205(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
-          report: __S(6569, __c205, 9),
+          report: __S(6601, __c206, 9),
         }),
       ).annotate({ identifier: "OtherReportLink" });
     case 14:
-      return S.Array(__S(6573, __c205, 13));
+      return S.Array(__S(6605, __c206, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
-          report: S.NullOr(__S(6569, __c205, 9)),
-          plan: S.NullOr(__S(6572, __c205, 12)),
-          other_links: __S(6574, __c205, 14),
+          report: S.NullOr(__S(6601, __c206, 9)),
+          plan: S.NullOr(__S(6604, __c206, 12)),
+          other_links: __S(6606, __c206, 14),
         }),
       ).annotate({ identifier: "ReportLinkSummary" });
     case 16:
@@ -20221,18 +20322,18 @@ function __c205(j: number): any {
         S.Struct({
           kind: S.String,
           direction: S.String,
-          report: __S(6485, __c202, 21),
+          report: __S(6486, __c202, 22),
           step_position: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "ReportRelationshipPreview" });
     case 17:
-      return S.Array(__S(6576, __c205, 16));
+      return S.Array(__S(6608, __c206, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
           total: S.Number,
-          counts: __S(6484, __c202, 20),
-          preview: __S(6577, __c205, 17),
+          counts: __S(6485, __c202, 21),
+          preview: __S(6609, __c206, 17),
           has_more: S.Boolean,
         }),
       ).annotate({ identifier: "ReportRelationshipSummary" });
@@ -20257,26 +20358,27 @@ function __c205(j: number): any {
           updated_at: S.String,
           artefact_count: S.Number,
           charts: __S(6305, __c197, 1),
-          metrics: __S(6625, __c207, 1),
+          metrics: __S(6657, __c208, 1),
           suggested_prompts: __S(4288, __c134, 0),
+          recommended_action: S.NullOr(__S(6466, __c202, 2)),
           tags: __S(4288, __c134, 0),
-          source_suggestion: S.NullOr(__S(6466, __c202, 2)),
+          source_suggestion: S.NullOr(__S(6467, __c202, 3)),
           priority: S.NullOr(S.String),
           actionability: S.NullOr(S.String),
           already_addressed: S.NullOr(S.Boolean),
-          decisions: S.NullOr(__S(6471, __c202, 7)),
+          decisions: S.NullOr(__S(6472, __c202, 8)),
           dismissal_reason: S.NullOr(S.String),
           dismissal_note: S.NullOr(S.String),
           suppression_source: S.NullOr(S.String),
           suppression_explanation: S.NullOr(S.String),
           repo_slug: S.NullOr(S.String),
           is_self_improvement_report: S.Boolean,
-          research_context: S.NullOr(__S(6472, __c202, 8)),
+          research_context: S.NullOr(__S(6473, __c202, 9)),
           is_suggested_reviewer: S.Boolean,
           source_products: __S(4288, __c134, 0),
           scout_name: S.NullOr(S.String),
           implementation_pr_url: S.NullOr(S.String),
-          pull_requests: __S(6475, __c202, 11),
+          pull_requests: __S(6476, __c202, 12),
           implementation_pr_state: S.NullOr(S.String),
           implementation_pr_merged: S.Boolean,
           tracker_issue_url: S.NullOr(S.String),
@@ -20284,28 +20386,28 @@ function __c205(j: number): any {
           tracker_issue_error: S.NullOr(S.String),
           source_issues: __S(4288, __c134, 0),
           work_state: S.String,
-          assignee: S.NullOr(__S(6476, __c202, 12)),
+          assignee: S.NullOr(__S(6477, __c202, 13)),
           implementation_in_flight: S.Boolean,
-          refund: S.NullOr(__S(6477, __c202, 13)),
+          refund: S.NullOr(__S(6478, __c202, 14)),
           refund_ineligibility_reason: S.NullOr(S.String),
           billing_exempt_reason: S.NullOr(S.String),
           channel_id: S.NullOr(S.String),
           ranking: __S(6402, __c200, 2),
-          plan: S.NullOr(__S(6480, __c202, 16)),
-          open_checks: S.NullOr(__S(6482, __c202, 18)),
-          relationships: S.NullOr(__S(6488, __c202, 24)),
+          plan: S.NullOr(__S(6481, __c202, 17)),
+          open_checks: S.NullOr(__S(6483, __c202, 19)),
+          relationships: S.NullOr(__S(6489, __c202, 25)),
           inbox_merge_key: S.NullOr(S.Number),
           personal_tier: S.NullOr(S.String),
           personal_reason: S.NullOr(S.String),
           suggested_reviewer_count: S.Number,
-          monitoring_summary: S.NullOr(__S(6566, __c205, 6)),
-          monitoring_outcome: S.NullOr(__S(6568, __c205, 8)),
-          link_summary: S.NullOr(__S(6575, __c205, 15)),
-          relationship_summary: S.NullOr(__S(6578, __c205, 18)),
+          monitoring_summary: S.NullOr(__S(6598, __c206, 6)),
+          monitoring_outcome: S.NullOr(__S(6600, __c206, 8)),
+          link_summary: S.NullOr(__S(6607, __c206, 15)),
+          relationship_summary: S.NullOr(__S(6610, __c206, 18)),
         }),
       ).annotate({ identifier: "SignalReportList" });
     case 20:
-      return S.Array(__S(6579, __c205, 19));
+      return S.Array(__S(6611, __c206, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
@@ -20323,11 +20425,11 @@ function __c205(j: number): any {
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(6580, __c205, 20),
+          results: __S(6612, __c206, 20),
           ranker: S.optional(S.NullOr(S.String)),
           ranking_id: S.optional(S.NullOr(S.String)),
           list_id: S.optional(S.String),
-          personal_ranking_status: S.optional(S.NullOr(__S(6581, __c205, 21))),
+          personal_ranking_status: S.optional(S.NullOr(__S(6613, __c206, 21))),
           count_is_capped: S.optional(S.Boolean),
           ranking_pill: S.optional(S.NullOr(S.Boolean)),
           source_metadata_available: S.optional(S.Boolean),
@@ -20335,7 +20437,7 @@ function __c205(j: number): any {
       ).annotate({ identifier: "PaginatedSignalReportListList" });
   }
 }
-function __c206(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20358,12 +20460,12 @@ function __c206(j: number): any {
         S.Struct({
           operator: S.String,
           value: S.optional(S.NullOr(S.Number)),
-          bounds: S.optional(S.NullOr(__S(6593, __c206, 1))),
+          bounds: S.optional(S.NullOr(__S(6625, __c207, 1))),
         }),
       ).annotate({ identifier: "CheckComparison" });
   }
 }
-function __c207(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20388,10 +20490,10 @@ function __c207(j: number): any {
         }),
       ).annotate({ identifier: "ReportMetricList" });
     case 1:
-      return S.Array(__S(6624, __c207, 0));
+      return S.Array(__S(6656, __c208, 0));
   }
 }
-function __c208(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20417,16 +20519,16 @@ function __c208(j: number): any {
         }),
       ).annotate({ identifier: "SignalReportTaskAction" });
     case 2:
-      return S.Array(__S(6657, __c208, 1));
+      return S.Array(__S(6689, __c209, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: __S(6658, __c208, 2),
+          results: __S(6690, __c209, 2),
         }),
       ).annotate({ identifier: "SignalReportTaskActionListResponse" });
   }
 }
-function __c209(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20453,18 +20555,18 @@ function __c209(j: number): any {
         }),
       ).annotate({ identifier: "RankingOutcomeInfo" });
     case 2:
-      return S.Array(__S(6689, __c209, 1));
+      return S.Array(__S(6721, __c210, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
           model: S.NullOr(S.String),
-          outcomes: __S(6690, __c209, 2),
+          outcomes: __S(6722, __c210, 2),
         }),
       ).annotate({ identifier: "RankingOutcomesResponse" });
   }
 }
-function __c210(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20481,12 +20583,12 @@ function __c210(j: number): any {
     case 1:
       return S.Array(__S(3744, __c117, 0));
     case 2:
-      return S.suspend(() => __S(6721, __c210, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(6753, __c211, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSignalsReviewerExclusionsResponse",
       });
   }
 }
-function __c211(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20505,17 +20607,17 @@ function __c211(j: number): any {
       ).annotate({ identifier: "ListSignalsScoutConfigRequest" });
   }
 }
-function __c212(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(3883, __c121, 11));
     case 1:
-      return S.suspend(() => __S(6784, __c212, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(6816, __c213, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSignalsScoutConfigResponse",
       });
   }
 }
-function __c213(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20541,28 +20643,21 @@ function __c213(j: number): any {
         }),
       ).annotate({ identifier: "ScoutMemberTeam" });
     case 2:
-      return S.Array(__S(6817, __c213, 1));
+      return S.Array(__S(6849, __c214, 1));
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "ScoutMemberActivityObject" });
+      return S.Array(__S(6496, __c203, 0));
     case 4:
-      return S.Array(__S(6819, __c213, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
           headline: S.NullOr(S.String),
           themes: __S(4288, __c134, 0),
-          owned: __S(6820, __c213, 4),
-          watched: __S(6820, __c213, 4),
+          owned: __S(6851, __c214, 3),
+          watched: __S(6851, __c214, 3),
           generated_at: S.NullOr(S.String),
           stale: S.Boolean,
         }),
       ).annotate({ identifier: "ScoutMemberActivity" });
-    case 6:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           user_uuid: S.String,
@@ -20570,19 +20665,19 @@ function __c213(j: number): any {
           first_name: S.String,
           last_name: S.String,
           github_login: S.NullOr(S.String),
-          teams: __S(6818, __c213, 2),
-          activity: S.optional(S.NullOr(__S(6821, __c213, 5))),
+          teams: __S(6850, __c214, 2),
+          activity: S.optional(S.NullOr(__S(6852, __c214, 4))),
         }),
       ).annotate({ identifier: "ScoutMember" });
+    case 6:
+      return S.Array(__S(6853, __c214, 5));
     case 7:
-      return S.Array(__S(6822, __c213, 6));
-    case 8:
-      return S.suspend(() => __S(6823, __c213, 7).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(6854, __c214, 6).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSignalsScoutMembersResponse",
       });
   }
 }
-function __c214(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20616,7 +20711,7 @@ function __c214(j: number): any {
         }),
       ).annotate({ identifier: "ScoutMessageDelivery" });
     case 2:
-      return S.Array(__S(6849, __c214, 1));
+      return S.Array(__S(6881, __c215, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -20632,18 +20727,18 @@ function __c214(j: number): any {
           drop_reason: S.NullOr(S.String),
           created_at: S.String,
           sent_at: S.NullOr(S.String),
-          deliveries: __S(6850, __c214, 2),
+          deliveries: __S(6882, __c215, 2),
         }),
       ).annotate({ identifier: "ScoutMessage" });
     case 4:
-      return S.Array(__S(6851, __c214, 3));
+      return S.Array(__S(6883, __c215, 3));
     case 5:
-      return S.suspend(() => __S(6852, __c214, 4).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(6884, __c215, 4).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSignalsScoutMessagesResponse",
       });
   }
 }
-function __c215(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20669,12 +20764,12 @@ function __c215(j: number): any {
     case 1:
       return S.Array(__S(4064, __c127, 0));
     case 2:
-      return S.suspend(() => __S(6881, __c215, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(6913, __c216, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSignalsScoutNotesResponse",
       });
   }
 }
-function __c216(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20685,12 +20780,12 @@ function __c216(j: number): any {
         }),
       ).annotate({ identifier: "AnomalySeriesRef" });
     case 1:
-      return S.Array(__S(6912, __c216, 0));
+      return S.Array(__S(6944, __c217, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          series: __S(6913, __c216, 1),
+          series: __S(6945, __c217, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -20706,21 +20801,21 @@ function __c216(j: number): any {
           series_key: S.String,
           interval: S.String,
           date_from: S.String,
-          points: __S(6945, __c217, 1),
+          points: __S(6977, __c218, 1),
         }),
       ).annotate({ identifier: "AnomalySeriesPoints" });
     case 4:
-      return S.Array(__S(6915, __c216, 3));
+      return S.Array(__S(6947, __c217, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           date_to: S.String,
-          series: __S(6916, __c216, 4),
+          series: __S(6948, __c217, 4),
         }),
       ).annotate({ identifier: "AnomalyPointsResponse" });
   }
 }
-function __c217(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20733,10 +20828,10 @@ function __c217(j: number): any {
         }),
       ).annotate({ identifier: "AnomalySeriesPoint" });
     case 1:
-      return S.Array(__S(6944, __c217, 0));
+      return S.Array(__S(6976, __c218, 0));
   }
 }
-function __c218(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20753,17 +20848,17 @@ function __c218(j: number): any {
       ).annotate({ identifier: "ListSignalsScoutReportCheckRequest" });
   }
 }
-function __c219(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(5344, __c167, 0));
     case 1:
-      return S.suspend(() => __S(7008, __c219, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(7040, __c220, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSignalsScoutReportCheckResponse",
       });
   }
 }
-function __c220(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20781,7 +20876,7 @@ function __c220(j: number): any {
       ).annotate({ identifier: "ListSignalsScoutReportChecksRequest" });
   }
 }
-function __c221(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20819,18 +20914,18 @@ function __c221(j: number): any {
           status: S.NullOr(S.String),
           task_summary: S.NullOr(S.String),
           question: S.NullOr(S.String),
-          started_by: S.NullOr(__S(7073, __c221, 1)),
+          started_by: S.NullOr(__S(7105, __c222, 1)),
         }),
       ).annotate({ identifier: "ScoutReportDiscussion" });
     case 3:
-      return S.Array(__S(7074, __c221, 2));
+      return S.Array(__S(7106, __c222, 2));
     case 4:
-      return S.suspend(() => __S(7075, __c221, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(7107, __c222, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSignalsScoutReportDiscussionsResponse",
       });
   }
 }
-function __c222(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20843,6 +20938,7 @@ function __c222(j: number): any {
           exclude_skill_name: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           skill_name: S.optional(S.String.pipe(T.Query())),
+          skill_names: S.optional(S.String.pipe(T.Query())),
           skill_version: S.optional(S.Number.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
           text: S.optional(S.String.pipe(T.Query())),
@@ -20857,7 +20953,7 @@ function __c222(j: number): any {
       ).annotate({ identifier: "ListSignalsScoutRunsRequest" });
   }
 }
-function __c223(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20886,14 +20982,14 @@ function __c223(j: number): any {
         }),
       ).annotate({ identifier: "SignalScoutRunSummary" });
     case 1:
-      return S.Array(__S(7136, __c223, 0));
+      return S.Array(__S(7168, __c224, 0));
     case 2:
-      return S.suspend(() => __S(7137, __c223, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(7169, __c224, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSignalsScoutRunsResponse",
       });
   }
 }
-function __c224(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20919,7 +21015,7 @@ function __c224(j: number): any {
       ).annotate({ identifier: "ScoutSuggestionSet" });
   }
 }
-function __c225(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20943,12 +21039,12 @@ function __c225(j: number): any {
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(7201, __c225, 1)),
+          results: S.optional(__S(7233, __c226, 1)),
         }),
       ).annotate({ identifier: "PaginatedSignalSourceConfigListOutput" });
   }
 }
-function __c226(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20965,12 +21061,12 @@ function __c226(j: number): any {
     case 1:
       return S.Array(__S(5984, __c187, 0));
     case 2:
-      return S.suspend(() => __S(7233, __c226, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(7265, __c227, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSignalsSourceSpendLimitsResponse",
       });
   }
 }
-function __c227(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20982,7 +21078,7 @@ function __c227(j: number): any {
       ).annotate({ identifier: "ListSignalsTrialRequest" });
   }
 }
-function __c228(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20998,7 +21094,7 @@ function __c228(j: number): any {
       ).annotate({ identifier: "PauseSignalsProcessingDestroyRequest" });
   }
 }
-function __c229(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21009,7 +21105,7 @@ function __c229(j: number): any {
       ).annotate({ identifier: "PauseResponse" });
   }
 }
-function __c230(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21033,11 +21129,11 @@ function __c230(j: number): any {
         }),
       ).annotate({ identifier: "ScoutPublishHandoverScout" });
     case 2:
-      return S.Array(__S(7361, __c230, 1));
+      return S.Array(__S(7393, __c231, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          scouts: __S(7362, __c230, 2),
+          scouts: __S(7394, __c231, 2),
         }),
       ).annotate({ identifier: "ScoutPublishHandover" });
   }

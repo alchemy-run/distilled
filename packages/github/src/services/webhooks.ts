@@ -2715,6 +2715,63 @@ export interface CodeScanningAlertUpdatedAssignmentEvent {
   repository: RepositoryWebhooks;
   sender: NullableSimpleUser;
 }
+export type CodeScanningAnalysisCompletedEventAction = "completed";
+/** The result of processing the uploaded SARIF file. */
+export type CodeScanningAnalysisCompletedEventCodeScanningAnalysisConclusion =
+  | "success"
+  | "failure";
+export interface CodeScanningAnalysisCompletedEventCodeScanningAnalysisToolsItem {
+  /** The name of a tool represented in the uploaded SARIF file. */
+  name: string;
+}
+/** The unordered set of distinct tool names in the uploaded SARIF file. If this property is omitted, the tools are unknown. An empty array indicates that the upload authoritatively contained no tools. */
+export type CodeScanningAnalysisCompletedEventCodeScanningAnalysisToolsList =
+  Array<CodeScanningAnalysisCompletedEventCodeScanningAnalysisToolsItem>;
+/** Information about the workflow run that uploaded the SARIF file. This property is omitted for uploads that did not originate from GitHub Actions. */
+export interface CodeScanningAnalysisCompletedEventCodeScanningAnalysisWorkflowRun {
+  /** The identifier of the workflow run. */
+  id: number;
+  /** The attempt number of the workflow run. */
+  run_attempt: number;
+  /** The identifier of the workflow definition. This can be `null` if the workflow run is no longer available when the event is processed. */
+  workflow_id: number | null;
+}
+/** Sanitized error messages associated with the failed SARIF processing operation. */
+export type CodeScanningAnalysisCompletedEventCodeScanningAnalysisFailureErrorsList = Array<string>;
+/** Information about why processing failed. */
+export interface CodeScanningAnalysisCompletedEventCodeScanningAnalysisFailure {
+  /** Sanitized error messages associated with the failed SARIF processing operation. */
+  errors?: CodeScanningAnalysisCompletedEventCodeScanningAnalysisFailureErrorsList | undefined;
+}
+/** The completed SARIF upload processing operation. */
+export interface CodeScanningAnalysisCompletedEventCodeScanningAnalysis {
+  /** The result of processing the uploaded SARIF file. */
+  conclusion: CodeScanningAnalysisCompletedEventCodeScanningAnalysisConclusion;
+  /** The identifier of the uploaded SARIF file. Together with `repository.id`, this value identifies the upload. */
+  sarif_id: string;
+  /** The full Git reference of the code analyzed by the uploaded SARIF file. */
+  ref: string;
+  /** The SHA of the commit analyzed by the uploaded SARIF file. */
+  commit_sha: string;
+  /** The unordered set of distinct tool names in the uploaded SARIF file. If this property is omitted, the tools are unknown. An empty array indicates that the upload authoritatively contained no tools. */
+  tools?: CodeScanningAnalysisCompletedEventCodeScanningAnalysisToolsList | undefined;
+  /** Information about the workflow run that uploaded the SARIF file. This property is omitted for uploads that did not originate from GitHub Actions. */
+  workflow_run?: CodeScanningAnalysisCompletedEventCodeScanningAnalysisWorkflowRun | undefined;
+  /** The URL for retrieving code scanning analyses associated with the SARIF upload. */
+  analyses_url?: string | undefined;
+  /** Information about why processing failed. */
+  failure?: CodeScanningAnalysisCompletedEventCodeScanningAnalysisFailure | undefined;
+}
+export interface CodeScanningAnalysisCompletedEvent {
+  action: CodeScanningAnalysisCompletedEventAction;
+  /** The completed SARIF upload processing operation. */
+  code_scanning_analysis: CodeScanningAnalysisCompletedEventCodeScanningAnalysis;
+  repository?: RepositoryWebhooks | undefined;
+  enterprise?: EnterpriseWebhooks | undefined;
+  installation?: SimpleInstallation | undefined;
+  organization?: OrganizationSimpleWebhooks | undefined;
+  sender?: NullableSimpleUser | undefined;
+}
 /** The action performed. Can be `created`. */
 export type CommitCommentCreatedEventAction = "created";
 /** How the author is associated with the repository. */
@@ -44395,14 +44452,16 @@ export type SecretScanningScanCompletedEventAction = "completed";
 export type SecretScanningScanCompletedEventType =
   | "backfill"
   | "custom-pattern-backfill"
-  | "pattern-version-backfill";
+  | "pattern-version-backfill"
+  | "generic-secrets-backfill";
 /** What type of content was scanned */
 export type SecretScanningScanCompletedEventSource =
   | "git"
   | "issues"
   | "pull-requests"
   | "discussions"
-  | "wiki";
+  | "wiki"
+  | "mixed";
 /** List of patterns that were updated. This will be empty for normal backfill scans or custom pattern updates */
 export type SecretScanningScanCompletedEventSecretTypesList = Array<string>;
 /** If the scan was triggered by a custom pattern update, this will be the scope of the pattern that was updated */
@@ -44416,9 +44475,9 @@ export interface SecretScanningScanCompletedEvent {
   type: SecretScanningScanCompletedEventType;
   /** What type of content was scanned */
   source: SecretScanningScanCompletedEventSource;
-  /** The time that the alert was resolved in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
+  /** The time that the scan started in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
   started_at: string;
-  /** The time that the alert was resolved in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
+  /** The time that the scan completed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
   completed_at: string;
   /** List of patterns that were updated. This will be empty for normal backfill scans or custom pattern updates */
   secret_types?: SecretScanningScanCompletedEventSecretTypesList | null | undefined;
@@ -47384,6 +47443,7 @@ export interface WebhookEvents {
     | CodeScanningAlertReopenedByUserEvent
     | CodeScanningAlertReopenedEvent
     | CodeScanningAlertUpdatedAssignmentEvent;
+  code_scanning_analysis: CodeScanningAnalysisCompletedEvent;
   commit_comment: CommitCommentCreatedEvent;
   create: CreateEvent;
   custom_property:

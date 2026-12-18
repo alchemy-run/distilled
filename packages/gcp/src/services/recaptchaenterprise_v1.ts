@@ -165,13 +165,13 @@ export type GoogleCloudRecaptchaenterpriseV1IpOverrideDataOverrideTypeEnum =
   | "ALLOW";
 /** Information about the IP or IP range override. */
 export interface GoogleCloudRecaptchaenterpriseV1IpOverrideData {
-  /** Required. The IP address to override (can be IPv4, IPv6 or CIDR). The IP override must be a valid IPv4 or IPv6 address, or a CIDR range. The IP override must be a public IP address. Example of IPv4: 168.192.5.6 Example of IPv6: 2001:0000:130F:0000:0000:09C0:876A:130B Example of IPv4 with CIDR: 168.192.5.0/24 Example of IPv6 with CIDR: 2001:0DB8:1234::/48 */
-  ip?: string | undefined;
   /** Required. Describes the type of IP override. */
   overrideType?:
     | GoogleCloudRecaptchaenterpriseV1IpOverrideDataOverrideTypeEnum
     | (string & {})
     | undefined;
+  /** Required. The IP address to override (can be IPv4, IPv6 or CIDR). The IP override must be a valid IPv4 or IPv6 address, or a CIDR range. The IP override must be a public IP address. Example of IPv4: 168.192.5.6 Example of IPv6: 2001:0000:130F:0000:0000:09C0:876A:130B Example of IPv4 with CIDR: 168.192.5.0/24 Example of IPv6 with CIDR: 2001:0DB8:1234::/48 */
+  ip?: string | undefined;
 }
 /** The AddIpOverride request message. */
 export interface GoogleCloudRecaptchaenterpriseV1AddIpOverrideRequest {
@@ -186,6 +186,25 @@ export interface AddIpOverrideProjectsKeysRequest extends GoogleCloudRecaptchaen
 }
 /** Response for AddIpOverride. */
 export interface GoogleCloudRecaptchaenterpriseV1AddIpOverrideResponse {}
+export type GoogleCloudRecaptchaenterpriseV1AnnotateAssessmentRequestReasonsItemEnum =
+  | "REASON_UNSPECIFIED"
+  | "CHARGEBACK"
+  | "CHARGEBACK_FRAUD"
+  | "CHARGEBACK_DISPUTE"
+  | "REFUND"
+  | "REFUND_FRAUD"
+  | "TRANSACTION_ACCEPTED"
+  | "TRANSACTION_DECLINED"
+  | "PAYMENT_HEURISTICS"
+  | "INITIATED_TWO_FACTOR"
+  | "PASSED_TWO_FACTOR"
+  | "FAILED_TWO_FACTOR"
+  | "CORRECT_PASSWORD"
+  | "INCORRECT_PASSWORD"
+  | "SOCIAL_SPAM";
+export type GoogleCloudRecaptchaenterpriseV1AnnotateAssessmentRequestReasonsItemEnumList = Array<
+  GoogleCloudRecaptchaenterpriseV1AnnotateAssessmentRequestReasonsItemEnum | (string & {})
+>;
 /** Details on a phone authentication event */
 export interface GoogleCloudRecaptchaenterpriseV1PhoneAuthenticationEvent {
   /** Optional. The time at which the multi-factor authentication event (challenge or verification) occurred. */
@@ -193,12 +212,6 @@ export interface GoogleCloudRecaptchaenterpriseV1PhoneAuthenticationEvent {
   /** Required. Phone number in E.164 format for which a multi-factor authentication challenge was initiated, succeeded, or failed. */
   phoneNumber?: string | undefined;
 }
-export type GoogleCloudRecaptchaenterpriseV1AnnotateAssessmentRequestAnnotationEnum =
-  | "ANNOTATION_UNSPECIFIED"
-  | "LEGITIMATE"
-  | "FRAUDULENT"
-  | "PASSWORD_CORRECT"
-  | "PASSWORD_INCORRECT";
 export type GoogleCloudRecaptchaenterpriseV1TransactionEventEventTypeEnum =
   | "TRANSACTION_EVENT_TYPE_UNSPECIFIED"
   | "MERCHANT_APPROVE"
@@ -221,43 +234,36 @@ export type GoogleCloudRecaptchaenterpriseV1TransactionEventEventTypeEnum =
   | "REFUND_REVERSE";
 /** Describes an event in the lifecycle of a payment transaction. */
 export interface GoogleCloudRecaptchaenterpriseV1TransactionEvent {
-  /** Optional. The value that corresponds with this transaction event, if one exists. For example, a refund event where $5.00 was refunded. Currency is obtained from the original transaction data. */
-  value?: number | undefined;
+  /** Optional. The reason or standardized code that corresponds with this transaction event, if one exists. For example, a CHARGEBACK event with code 6005. */
+  reason?: string | undefined;
+  /** Optional. Timestamp when this transaction event occurred; otherwise assumed to be the time of the API call. */
+  eventTime?: string | undefined;
   /** Optional. The type of this transaction event. */
   eventType?:
     | GoogleCloudRecaptchaenterpriseV1TransactionEventEventTypeEnum
     | (string & {})
     | undefined;
-  /** Optional. Timestamp when this transaction event occurred; otherwise assumed to be the time of the API call. */
-  eventTime?: string | undefined;
-  /** Optional. The reason or standardized code that corresponds with this transaction event, if one exists. For example, a CHARGEBACK event with code 6005. */
-  reason?: string | undefined;
+  /** Optional. The value that corresponds with this transaction event, if one exists. For example, a refund event where $5.00 was refunded. Currency is obtained from the original transaction data. */
+  value?: number | undefined;
 }
-export type GoogleCloudRecaptchaenterpriseV1AnnotateAssessmentRequestReasonsItemEnum =
-  | "REASON_UNSPECIFIED"
-  | "CHARGEBACK"
-  | "CHARGEBACK_FRAUD"
-  | "CHARGEBACK_DISPUTE"
-  | "REFUND"
-  | "REFUND_FRAUD"
-  | "TRANSACTION_ACCEPTED"
-  | "TRANSACTION_DECLINED"
-  | "PAYMENT_HEURISTICS"
-  | "INITIATED_TWO_FACTOR"
-  | "PASSED_TWO_FACTOR"
-  | "FAILED_TWO_FACTOR"
-  | "CORRECT_PASSWORD"
-  | "INCORRECT_PASSWORD"
-  | "SOCIAL_SPAM";
-export type GoogleCloudRecaptchaenterpriseV1AnnotateAssessmentRequestReasonsItemEnumList = Array<
-  GoogleCloudRecaptchaenterpriseV1AnnotateAssessmentRequestReasonsItemEnum | (string & {})
->;
+export type GoogleCloudRecaptchaenterpriseV1AnnotateAssessmentRequestAnnotationEnum =
+  | "ANNOTATION_UNSPECIFIED"
+  | "LEGITIMATE"
+  | "FRAUDULENT"
+  | "PASSWORD_CORRECT"
+  | "PASSWORD_INCORRECT";
 /** The request message to annotate an Assessment. */
 export interface GoogleCloudRecaptchaenterpriseV1AnnotateAssessmentRequest {
-  /** Optional. A stable hashed account identifier to apply to the assessment. This is an alternative to setting `hashed_account_id` in `CreateAssessment`, for example when a stable account identifier is not yet known in the initial request. */
-  hashedAccountId?: string | undefined;
+  /** Optional. Reasons for the annotation that are assigned to the event. */
+  reasons?:
+    | GoogleCloudRecaptchaenterpriseV1AnnotateAssessmentRequestReasonsItemEnumList
+    | undefined;
   /** Optional. If using an external multi-factor authentication provider, provide phone authentication details for fraud detection purposes. */
   phoneAuthenticationEvent?: GoogleCloudRecaptchaenterpriseV1PhoneAuthenticationEvent | undefined;
+  /** Optional. If the assessment is part of a payment transaction, provide details on payment lifecycle events that occur in the transaction. */
+  transactionEvent?: GoogleCloudRecaptchaenterpriseV1TransactionEvent | undefined;
+  /** Optional. A stable hashed account identifier to apply to the assessment. This is an alternative to setting `hashed_account_id` in `CreateAssessment`, for example when a stable account identifier is not yet known in the initial request. */
+  hashedAccountId?: string | undefined;
   /** Optional. The annotation that is assigned to the Event. This field can be left empty to provide reasons that apply to an event without concluding whether the event is legitimate or fraudulent. */
   annotation?:
     | GoogleCloudRecaptchaenterpriseV1AnnotateAssessmentRequestAnnotationEnum
@@ -265,12 +271,6 @@ export interface GoogleCloudRecaptchaenterpriseV1AnnotateAssessmentRequest {
     | undefined;
   /** Optional. A stable account identifier to apply to the assessment. This is an alternative to setting `account_id` in `CreateAssessment`, for example when a stable account identifier is not yet known in the initial request. */
   accountId?: string | undefined;
-  /** Optional. If the assessment is part of a payment transaction, provide details on payment lifecycle events that occur in the transaction. */
-  transactionEvent?: GoogleCloudRecaptchaenterpriseV1TransactionEvent | undefined;
-  /** Optional. Reasons for the annotation that are assigned to the event. */
-  reasons?:
-    | GoogleCloudRecaptchaenterpriseV1AnnotateAssessmentRequestReasonsItemEnumList
-    | undefined;
 }
 export interface AnnotateProjectsAssessmentsRequest extends GoogleCloudRecaptchaenterpriseV1AnnotateAssessmentRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -289,22 +289,6 @@ export type GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentLabelsItemE
 export type GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentLabelsItemEnumList = Array<
   GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentLabelsItemEnum | (string & {})
 >;
-export type GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentAccountTrustReasonReasonEnum =
-  | "TRUST_REASON_UNSPECIFIED"
-  | "PROFILE_MATCH"
-  | "ACCOUNT_HISTORY_REPUTABLE"
-  | "IDENTITY_GLOBAL_ACTIVITY_REPUTABLE"
-  | "IDENTITY_HISTORY_REPUTABLE";
-/** Trust explainability reasons for Account defense. */
-export interface GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentAccountTrustReason {
-  /** Output only. A trust reason associated with this request. */
-  reason?:
-    | GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentAccountTrustReasonReasonEnum
-    | (string & {})
-    | undefined;
-}
-export type GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentAccountTrustReasonList =
-  Array<GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentAccountTrustReason>;
 export type GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentAccountRiskReasonReasonEnum =
   | "RISK_REASON_UNSPECIFIED"
   | "CLIENT_HISTORICAL_BOT_ACTIVITY"
@@ -321,18 +305,34 @@ export interface GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentAccoun
 }
 export type GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentAccountRiskReasonList =
   Array<GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentAccountRiskReason>;
+export type GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentAccountTrustReasonReasonEnum =
+  | "TRUST_REASON_UNSPECIFIED"
+  | "PROFILE_MATCH"
+  | "ACCOUNT_HISTORY_REPUTABLE"
+  | "IDENTITY_GLOBAL_ACTIVITY_REPUTABLE"
+  | "IDENTITY_HISTORY_REPUTABLE";
+/** Trust explainability reasons for Account defense. */
+export interface GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentAccountTrustReason {
+  /** Output only. A trust reason associated with this request. */
+  reason?:
+    | GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentAccountTrustReasonReasonEnum
+    | (string & {})
+    | undefined;
+}
+export type GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentAccountTrustReasonList =
+  Array<GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentAccountTrustReason>;
 /** Account takeover risk assessment. */
 export interface GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentAccountTakeoverVerdict {
+  /** Output only. Unordered list. Reasons why the request appears risky. Risk reasons can be returned even if the risk is low, as trustworthy requests can still have some risk signals. */
+  riskReasons?:
+    | GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentAccountRiskReasonList
+    | undefined;
   /** Output only. Unordered list. Reasons why the request appears trustworthy. Trust reasons can be returned even if the risk is high, as risky requests can still have some trust signals. */
   trustReasons?:
     | GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentAccountTrustReasonList
     | undefined;
   /** Output only. Account takeover attempt probability. Values are from 0.0 (lowest risk) to 1.0 (highest risk). */
   risk?: number | undefined;
-  /** Output only. Unordered list. Reasons why the request appears risky. Risk reasons can be returned even if the risk is low, as trustworthy requests can still have some risk signals. */
-  riskReasons?:
-    | GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentAccountRiskReasonList
-    | undefined;
 }
 /** Account defense risk assessment. */
 export interface GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessment {
@@ -343,76 +343,10 @@ export interface GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessment {
     | GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentAccountTakeoverVerdict
     | undefined;
 }
-/** A substitute action transparently serves a different page than the one requested. */
-export interface GoogleCloudRecaptchaenterpriseV1FirewallActionSubstituteAction {
-  /** Optional. The address to redirect to. The target is a relative path in the current host. Example: "/blog/404.html". */
-  path?: string | undefined;
-}
-/** An allow action continues processing a request unimpeded. */
-export interface GoogleCloudRecaptchaenterpriseV1FirewallActionAllowAction {}
-/** An include reCAPTCHA script action involves injecting reCAPTCHA JavaScript code into the HTML returned by the site backend. This reCAPTCHA script is tasked with collecting user signals on the requested web page, issuing tokens as a cookie within the site domain, and enabling their utilization in subsequent page requests. */
-export type GoogleCloudRecaptchaenterpriseV1FirewallActionIncludeRecaptchaScriptAction =
-  GoogleCloudRecaptchaenterpriseV1FirewallActionAllowAction;
-/** A redirect action returns a 307 (temporary redirect) response, pointing the user to a reCAPTCHA interstitial page to attach a token. */
-export type GoogleCloudRecaptchaenterpriseV1FirewallActionRedirectAction =
-  GoogleCloudRecaptchaenterpriseV1FirewallActionAllowAction;
-/** A block action serves an HTTP error code a prevents the request from hitting the backend. */
-export type GoogleCloudRecaptchaenterpriseV1FirewallActionBlockAction =
-  GoogleCloudRecaptchaenterpriseV1FirewallActionAllowAction;
-/** A set header action sets a header and forwards the request to the backend. This can be used to trigger custom protection implemented on the backend. */
-export interface GoogleCloudRecaptchaenterpriseV1FirewallActionSetHeaderAction {
-  /** Optional. The header value to set in the request to the backend server. */
-  value?: string | undefined;
-  /** Optional. The header key to set in the request to the backend server. */
-  key?: string | undefined;
-}
-/** An individual action. Each action represents what to do if a policy matches. */
-export interface GoogleCloudRecaptchaenterpriseV1FirewallAction {
-  /** This action transparently serves a different page to an offending user. */
-  substitute?: GoogleCloudRecaptchaenterpriseV1FirewallActionSubstituteAction | undefined;
-  /** The user request did not match any policy and should be allowed access to the requested resource. */
-  allow?: GoogleCloudRecaptchaenterpriseV1FirewallActionAllowAction | undefined;
-  /** This action injects reCAPTCHA JavaScript code into the HTML page returned by the site backend. */
-  includeRecaptchaScript?: GoogleCloudRecaptchaenterpriseV1FirewallActionAllowAction | undefined;
-  /** This action redirects the request to a reCAPTCHA interstitial to attach a token. */
-  redirect?: GoogleCloudRecaptchaenterpriseV1FirewallActionAllowAction | undefined;
-  /** This action denies access to a given page. The user gets an HTTP error code. */
-  block?: GoogleCloudRecaptchaenterpriseV1FirewallActionAllowAction | undefined;
-  /** This action sets a custom header but allow the request to continue to the customer backend. */
-  setHeader?: GoogleCloudRecaptchaenterpriseV1FirewallActionSetHeaderAction | undefined;
-}
-export type GoogleCloudRecaptchaenterpriseV1FirewallActionList =
-  Array<GoogleCloudRecaptchaenterpriseV1FirewallAction>;
-/** A FirewallPolicy represents a single matching pattern and resulting actions to take. */
-export interface GoogleCloudRecaptchaenterpriseV1FirewallPolicy {
-  /** Optional. A CEL (Common Expression Language) conditional expression that specifies if this policy applies to an incoming user request. If this condition evaluates to true and the requested path matched the path pattern, the associated actions should be executed by the caller. The condition string is checked for CEL syntax correctness on creation. For more information, see the [CEL spec](https://github.com/google/cel-spec) and its [language definition](https://github.com/google/cel-spec/blob/master/doc/langdef.md). A condition has a max length of 500 characters. */
-  condition?: string | undefined;
-  /** Optional. A description of what this policy aims to achieve, for convenience purposes. The description can at most include 256 UTF-8 characters. */
-  description?: string | undefined;
-  /** Optional. The path for which this policy applies, specified as a glob pattern. For more information on glob, see the [manual page](https://man7.org/linux/man-pages/man7/glob.7.html). A path has a max length of 200 characters. */
-  path?: string | undefined;
-  /** Identifier. The resource name for the FirewallPolicy in the format `projects/{project}/firewallpolicies/{firewallpolicy}`. */
-  name?: string | undefined;
-  /** Optional. The actions that the caller should take regarding user access. There should be at most one terminal action. A terminal action is any action that forces a response, such as `AllowAction`, `BlockAction` or `SubstituteAction`. Zero or more non-terminal actions such as `SetHeader` might be specified. A single policy can contain up to 16 actions. */
-  actions?: GoogleCloudRecaptchaenterpriseV1FirewallActionList | undefined;
-}
-export type DocumentMap = { [key: string]: unknown | undefined };
-export type DocumentMapList = Array<DocumentMap>;
-/** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
-export interface GoogleRpcStatus {
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
-}
-/** Policy config assessment. */
-export interface GoogleCloudRecaptchaenterpriseV1FirewallPolicyAssessment {
-  /** Output only. The policy that matched the request. If more than one policy may match, this is the first match. If no policy matches the incoming request, the policy field is left empty. */
-  firewallPolicy?: GoogleCloudRecaptchaenterpriseV1FirewallPolicy | undefined;
-  /** Output only. If the processing of a policy config fails, an error is populated and the firewall_policy is left empty. */
-  error?: GoogleRpcStatus | undefined;
+/** Information about behavioral trust of the transaction. */
+export interface GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentBehavioralTrustVerdict {
+  /** Output only. Probability of this transaction attempt being executed in a behaviorally trustworthy way. Values are from 0.0 (lowest) to 1.0 (highest). */
+  trust?: number | undefined;
 }
 export type GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentRiskReasonReasonEnum =
   | "REASON_UNSPECIFIED"
@@ -431,40 +365,412 @@ export interface GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentRiskRe
 }
 export type GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentRiskReasonList =
   Array<GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentRiskReason>;
-/** Information about card testing fraud, where an adversary is testing fraudulently obtained cards or brute forcing their details. */
-export interface GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentCardTestingVerdict {
-  /** Output only. Probability of this transaction attempt being part of a card testing attack. Values are from 0.0 (lowest) to 1.0 (highest). */
-  risk?: number | undefined;
-}
 /** Information about stolen instrument fraud, where the user is not the legitimate owner of the instrument being used for the purchase. */
 export interface GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentStolenInstrumentVerdict {
   /** Output only. Probability of this transaction being executed with a stolen instrument. Values are from 0.0 (lowest) to 1.0 (highest). */
   risk?: number | undefined;
 }
-/** Information about behavioral trust of the transaction. */
-export interface GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentBehavioralTrustVerdict {
-  /** Output only. Probability of this transaction attempt being executed in a behaviorally trustworthy way. Values are from 0.0 (lowest) to 1.0 (highest). */
-  trust?: number | undefined;
+/** Information about card testing fraud, where an adversary is testing fraudulently obtained cards or brute forcing their details. */
+export interface GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentCardTestingVerdict {
+  /** Output only. Probability of this transaction attempt being part of a card testing attack. Values are from 0.0 (lowest) to 1.0 (highest). */
+  risk?: number | undefined;
 }
 /** Assessment for Fraud Prevention. */
 export interface GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessment {
-  /** Output only. Reasons why the transaction is probably fraudulent and received a high transaction risk score. */
-  riskReasons?: GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentRiskReasonList | undefined;
-  /** Output only. Probability of this transaction being fraudulent. Summarizes the combined risk of attack vectors below. Values are from 0.0 (lowest) to 1.0 (highest). */
-  transactionRisk?: number | undefined;
-  /** Output only. Assessment of this transaction for risk of being part of a card testing attack. */
-  cardTestingVerdict?:
-    | GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentCardTestingVerdict
-    | undefined;
-  /** Output only. Assessment of this transaction for risk of a stolen instrument. */
-  stolenInstrumentVerdict?:
-    | GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentStolenInstrumentVerdict
-    | undefined;
   /** Output only. Assessment of this transaction for behavioral trust. */
   behavioralTrustVerdict?:
     | GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentBehavioralTrustVerdict
     | undefined;
+  /** Output only. Reasons why the transaction is probably fraudulent and received a high transaction risk score. */
+  riskReasons?: GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentRiskReasonList | undefined;
+  /** Output only. Assessment of this transaction for risk of a stolen instrument. */
+  stolenInstrumentVerdict?:
+    | GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentStolenInstrumentVerdict
+    | undefined;
+  /** Output only. Assessment of this transaction for risk of being part of a card testing attack. */
+  cardTestingVerdict?:
+    | GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentCardTestingVerdict
+    | undefined;
+  /** Output only. Probability of this transaction being fraudulent. Summarizes the combined risk of attack vectors below. Values are from 0.0 (lowest) to 1.0 (highest). */
+  transactionRisk?: number | undefined;
 }
+/** The environment creating the assessment. This describes your environment (the system invoking CreateAssessment), NOT the environment of your user. */
+export interface GoogleCloudRecaptchaenterpriseV1AssessmentEnvironment {
+  /** Optional. The version of the client module. For example, "1.0.0". */
+  version?: string | undefined;
+  /** Optional. Identifies the client module initiating the CreateAssessment request. This can be the link to the client module's project. Examples include: - "github.com/GoogleCloudPlatform/recaptcha-enterprise-google-tag-manager" - "wordpress.org/plugins/recaptcha-something" */
+  client?: string | undefined;
+}
+export type GoogleCloudRecaptchaenterpriseV1SmsTollFraudVerdictReasonsItemEnum =
+  | "SMS_TOLL_FRAUD_REASON_UNSPECIFIED"
+  | "INVALID_PHONE_NUMBER";
+export type GoogleCloudRecaptchaenterpriseV1SmsTollFraudVerdictReasonsItemEnumList = Array<
+  GoogleCloudRecaptchaenterpriseV1SmsTollFraudVerdictReasonsItemEnum | (string & {})
+>;
+/** Information about SMS toll fraud. */
+export interface GoogleCloudRecaptchaenterpriseV1SmsTollFraudVerdict {
+  /** Output only. Reasons contributing to the SMS toll fraud verdict. */
+  reasons?: GoogleCloudRecaptchaenterpriseV1SmsTollFraudVerdictReasonsItemEnumList | undefined;
+  /** Output only. Probability of an SMS event being fraudulent. Values are from 0.0 (lowest) to 1.0 (highest). */
+  risk?: number | undefined;
+}
+/** Assessment for Phone Fraud */
+export interface GoogleCloudRecaptchaenterpriseV1PhoneFraudAssessment {
+  /** Output only. Assessment of this phone event for risk of SMS toll fraud. */
+  smsTollFraudVerdict?: GoogleCloudRecaptchaenterpriseV1SmsTollFraudVerdict | undefined;
+}
+export type StringList = Array<string>;
+/** Private password leak verification info. */
+export interface GoogleCloudRecaptchaenterpriseV1PrivatePasswordLeakVerification {
+  /** Optional. Encrypted Scrypt hash of the canonicalized username+password. It is re-encrypted by the server and returned through `reencrypted_user_credentials_hash`. */
+  encryptedUserCredentialsHash?: string | undefined;
+  /** Required. Exactly 26-bit prefix of the SHA-256 hash of the canonicalized username. It is used to look up password leaks associated with that hash prefix. */
+  lookupHashPrefix?: string | undefined;
+  /** Output only. List of prefixes of the encrypted potential password leaks that matched the given parameters. They must be compared with the client-side decryption prefix of `reencrypted_user_credentials_hash` */
+  encryptedLeakMatchPrefixes?: StringList | undefined;
+  /** Output only. Corresponds to the re-encryption of the `encrypted_user_credentials_hash` field. It is used to match potential password leaks within `encrypted_leak_match_prefixes`. */
+  reencryptedUserCredentialsHash?: string | undefined;
+}
+/** Information about a verification endpoint that can be used for 2FA. */
+export interface GoogleCloudRecaptchaenterpriseV1EndpointVerificationInfo {
+  /** Output only. Token to provide to the client to trigger endpoint verification. It must be used within 15 minutes. */
+  requestToken?: string | undefined;
+  /** Phone number for which to trigger a verification request. Should be given in E.164 format. */
+  phoneNumber?: string | undefined;
+  /** Email address for which to trigger a verification request. */
+  emailAddress?: string | undefined;
+  /** Output only. Timestamp of the last successful verification for the endpoint, if any. */
+  lastVerificationTime?: string | undefined;
+}
+export type GoogleCloudRecaptchaenterpriseV1EndpointVerificationInfoList =
+  Array<GoogleCloudRecaptchaenterpriseV1EndpointVerificationInfo>;
+export type GoogleCloudRecaptchaenterpriseV1AccountVerificationInfoLatestVerificationResultEnum =
+  | "RESULT_UNSPECIFIED"
+  | "SUCCESS_USER_VERIFIED"
+  | "ERROR_USER_NOT_VERIFIED"
+  | "ERROR_SITE_ONBOARDING_INCOMPLETE"
+  | "ERROR_RECIPIENT_NOT_ALLOWED"
+  | "ERROR_RECIPIENT_ABUSE_LIMIT_EXHAUSTED"
+  | "ERROR_CRITICAL_INTERNAL"
+  | "ERROR_CUSTOMER_QUOTA_EXHAUSTED"
+  | "ERROR_VERIFICATION_BYPASSED"
+  | "ERROR_VERDICT_MISMATCH";
+/** Information about account verification, used for identity verification. */
+export interface GoogleCloudRecaptchaenterpriseV1AccountVerificationInfo {
+  /** Optional. Endpoints that can be used for identity verification. */
+  endpoints?: GoogleCloudRecaptchaenterpriseV1EndpointVerificationInfoList | undefined;
+  /** Output only. Result of the latest account verification challenge. */
+  latestVerificationResult?:
+    | GoogleCloudRecaptchaenterpriseV1AccountVerificationInfoLatestVerificationResultEnum
+    | (string & {})
+    | undefined;
+  /** Username of the account that is being verified. Deprecated. Customers should now provide the `account_id` field in `event.user_info`. */
+  username?: string | undefined;
+  /** Optional. Language code preference for the verification message, set as a IETF BCP 47 language code. */
+  languageCode?: string | undefined;
+}
+/** Information about the evaluation of a `ChallengeRule`. */
+export interface GoogleCloudRecaptchaenterpriseV1ChallengeRuleEvaluation {}
+/** Information about the policy evaluation. */
+export interface GoogleCloudRecaptchaenterpriseV1PolicyEvaluation {
+  /** Output only. Populated if one or more Challenge rules were matched. Its presence in the assessment indicates that at least one challenge rule was matched and determined whether a challenge was presented to the user. */
+  challengeRuleEvaluation?: GoogleCloudRecaptchaenterpriseV1ChallengeRuleEvaluation | undefined;
+}
+export type GoogleCloudRecaptchaenterpriseV1FraudSignalsCardSignalsCardLabelsItemEnum =
+  | "CARD_LABEL_UNSPECIFIED"
+  | "PREPAID"
+  | "VIRTUAL"
+  | "UNEXPECTED_LOCATION";
+export type GoogleCloudRecaptchaenterpriseV1FraudSignalsCardSignalsCardLabelsItemEnumList = Array<
+  GoogleCloudRecaptchaenterpriseV1FraudSignalsCardSignalsCardLabelsItemEnum | (string & {})
+>;
+/** Signals describing the payment card used in this transaction. */
+export interface GoogleCloudRecaptchaenterpriseV1FraudSignalsCardSignals {
+  /** Output only. The labels for the payment card in this transaction. */
+  cardLabels?:
+    | GoogleCloudRecaptchaenterpriseV1FraudSignalsCardSignalsCardLabelsItemEnumList
+    | undefined;
+}
+/** Signals describing the user involved in this transaction. */
+export interface GoogleCloudRecaptchaenterpriseV1FraudSignalsUserSignals {
+  /** Output only. Likelihood (from 0.0 to 1.0) this user includes synthetic components in their identity, such as a randomly generated email address, temporary phone number, or fake shipping address. */
+  syntheticRisk?: number | undefined;
+  /** Output only. This user (based on email, phone, and other identifiers) has been seen on the internet for at least this number of days. */
+  activeDaysLowerBound?: number | undefined;
+}
+/** Fraud signals describing users and cards involved in the transaction. */
+export interface GoogleCloudRecaptchaenterpriseV1FraudSignals {
+  /** Output only. Signals describing the payment card or cards used in this transaction. */
+  cardSignals?: GoogleCloudRecaptchaenterpriseV1FraudSignalsCardSignals | undefined;
+  /** Output only. Signals describing the end user in this transaction. */
+  userSignals?: GoogleCloudRecaptchaenterpriseV1FraudSignalsUserSignals | undefined;
+}
+/** Information collected by the reCAPTCHA Enterprise client-side integration when the token is generated. */
+export interface GoogleCloudRecaptchaenterpriseV1TokenPropertiesClientProperties {
+  /** Output only. The user's IP address at token generation. This can be either an IPv4 address (e.g., `192.0.2.1`) or an IPv6 address in canonical format per RFC 5952 section 4 (e.g., `2001:db8::1`). IPv4-mapped IPv6 addresses are canonicalized to standard IPv4. */
+  userIpAddress?: string | undefined;
+  /** Output only. The `User-Agent` header string observed by reCAPTCHA during token generation. This string is truncated to a maximum length of 1000 characters. */
+  userAgent?: string | undefined;
+}
+export type GoogleCloudRecaptchaenterpriseV1TokenPropertiesInvalidReasonEnum =
+  | "INVALID_REASON_UNSPECIFIED"
+  | "UNKNOWN_INVALID_REASON"
+  | "MALFORMED"
+  | "EXPIRED"
+  | "DUPE"
+  | "MISSING"
+  | "BROWSER_ERROR"
+  | "UNEXPECTED_ACTION"
+  | "KEY_MISMATCH"
+  | "DOMAIN_MISMATCH";
+/** Properties of the provided event token. */
+export interface GoogleCloudRecaptchaenterpriseV1TokenProperties {
+  /** Output only. Information collected by the reCAPTCHA Enterprise client-side integration when the token is generated. */
+  clientProperties?: GoogleCloudRecaptchaenterpriseV1TokenPropertiesClientProperties | undefined;
+  /** Output only. The ID of the iOS bundle with which the token was generated (iOS keys only). */
+  iosBundleId?: string | undefined;
+  /** Output only. The name of the Android package with which the token was generated (Android keys only). */
+  androidPackageName?: string | undefined;
+  /** Output only. Indicates whether the provided user response token is valid. If `false`, the token is invalid, either because the user failed the challenge or for a reason provided in the `invalid_reason` field. */
+  valid?: boolean | undefined;
+  /** Output only. Indicates a failure collecting reCAPTCHA signals at token generation. This might be a transient condition, or persistent for a user's environment. */
+  clientSignalsFailed?: boolean | undefined;
+  /** Output only. Action name provided at token generation. */
+  action?: string | undefined;
+  /** Output only. The hostname of the page on which the token was generated (Web keys only). */
+  hostname?: string | undefined;
+  /** Output only. Reason associated with the response when valid = false. */
+  invalidReason?:
+    | GoogleCloudRecaptchaenterpriseV1TokenPropertiesInvalidReasonEnum
+    | (string & {})
+    | undefined;
+  /** Output only. The timestamp corresponding to the generation of the token. */
+  createTime?: string | undefined;
+}
+/** A substitute action transparently serves a different page than the one requested. */
+export interface GoogleCloudRecaptchaenterpriseV1FirewallActionSubstituteAction {
+  /** Optional. The address to redirect to. The target is a relative path in the current host. Example: "/blog/404.html". */
+  path?: string | undefined;
+}
+/** A block action serves an HTTP error code a prevents the request from hitting the backend. */
+export type GoogleCloudRecaptchaenterpriseV1FirewallActionBlockAction =
+  GoogleCloudRecaptchaenterpriseV1ChallengeRuleEvaluation;
+/** An allow action continues processing a request unimpeded. */
+export type GoogleCloudRecaptchaenterpriseV1FirewallActionAllowAction =
+  GoogleCloudRecaptchaenterpriseV1ChallengeRuleEvaluation;
+/** An include reCAPTCHA script action involves injecting reCAPTCHA JavaScript code into the HTML returned by the site backend. This reCAPTCHA script is tasked with collecting user signals on the requested web page, issuing tokens as a cookie within the site domain, and enabling their utilization in subsequent page requests. */
+export type GoogleCloudRecaptchaenterpriseV1FirewallActionIncludeRecaptchaScriptAction =
+  GoogleCloudRecaptchaenterpriseV1ChallengeRuleEvaluation;
+/** A redirect action returns a 307 (temporary redirect) response, pointing the user to a reCAPTCHA interstitial page to attach a token. */
+export type GoogleCloudRecaptchaenterpriseV1FirewallActionRedirectAction =
+  GoogleCloudRecaptchaenterpriseV1ChallengeRuleEvaluation;
+/** A set header action sets a header and forwards the request to the backend. This can be used to trigger custom protection implemented on the backend. */
+export interface GoogleCloudRecaptchaenterpriseV1FirewallActionSetHeaderAction {
+  /** Optional. The header value to set in the request to the backend server. */
+  value?: string | undefined;
+  /** Optional. The header key to set in the request to the backend server. */
+  key?: string | undefined;
+}
+/** An individual action. Each action represents what to do if a policy matches. */
+export interface GoogleCloudRecaptchaenterpriseV1FirewallAction {
+  /** This action transparently serves a different page to an offending user. */
+  substitute?: GoogleCloudRecaptchaenterpriseV1FirewallActionSubstituteAction | undefined;
+  /** This action denies access to a given page. The user gets an HTTP error code. */
+  block?: GoogleCloudRecaptchaenterpriseV1ChallengeRuleEvaluation | undefined;
+  /** The user request did not match any policy and should be allowed access to the requested resource. */
+  allow?: GoogleCloudRecaptchaenterpriseV1ChallengeRuleEvaluation | undefined;
+  /** This action injects reCAPTCHA JavaScript code into the HTML page returned by the site backend. */
+  includeRecaptchaScript?: GoogleCloudRecaptchaenterpriseV1ChallengeRuleEvaluation | undefined;
+  /** This action redirects the request to a reCAPTCHA interstitial to attach a token. */
+  redirect?: GoogleCloudRecaptchaenterpriseV1ChallengeRuleEvaluation | undefined;
+  /** This action sets a custom header but allow the request to continue to the customer backend. */
+  setHeader?: GoogleCloudRecaptchaenterpriseV1FirewallActionSetHeaderAction | undefined;
+}
+export type GoogleCloudRecaptchaenterpriseV1FirewallActionList =
+  Array<GoogleCloudRecaptchaenterpriseV1FirewallAction>;
+/** A FirewallPolicy represents a single matching pattern and resulting actions to take. */
+export interface GoogleCloudRecaptchaenterpriseV1FirewallPolicy {
+  /** Optional. A description of what this policy aims to achieve, for convenience purposes. The description can at most include 256 UTF-8 characters. */
+  description?: string | undefined;
+  /** Identifier. The resource name for the FirewallPolicy in the format `projects/{project}/firewallpolicies/{firewallpolicy}`. */
+  name?: string | undefined;
+  /** Optional. The actions that the caller should take regarding user access. There should be at most one terminal action. A terminal action is any action that forces a response, such as `AllowAction`, `BlockAction` or `SubstituteAction`. Zero or more non-terminal actions such as `SetHeader` might be specified. A single policy can contain up to 16 actions. */
+  actions?: GoogleCloudRecaptchaenterpriseV1FirewallActionList | undefined;
+  /** Optional. The path for which this policy applies, specified as a glob pattern. For more information on glob, see the [manual page](https://man7.org/linux/man-pages/man7/glob.7.html). A path has a max length of 200 characters. */
+  path?: string | undefined;
+  /** Optional. A CEL (Common Expression Language) conditional expression that specifies if this policy applies to an incoming user request. If this condition evaluates to true and the requested path matched the path pattern, the associated actions should be executed by the caller. The condition string is checked for CEL syntax correctness on creation. For more information, see the [CEL spec](https://github.com/google/cel-spec) and its [language definition](https://github.com/google/cel-spec/blob/master/doc/langdef.md). A condition has a max length of 500 characters. */
+  condition?: string | undefined;
+}
+export type DocumentMap = { [key: string]: unknown | undefined };
+export type DocumentMapList = Array<DocumentMap>;
+/** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
+export interface GoogleRpcStatus {
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
+}
+/** Policy config assessment. */
+export interface GoogleCloudRecaptchaenterpriseV1FirewallPolicyAssessment {
+  /** Output only. The policy that matched the request. If more than one policy may match, this is the first match. If no policy matches the incoming request, the policy field is left empty. */
+  firewallPolicy?: GoogleCloudRecaptchaenterpriseV1FirewallPolicy | undefined;
+  /** Output only. If the processing of a policy config fails, an error is populated and the firewall_policy is left empty. */
+  error?: GoogleRpcStatus | undefined;
+}
+export type GoogleCloudRecaptchaenterpriseV1EventFraudPreventionEnum =
+  | "FRAUD_PREVENTION_UNSPECIFIED"
+  | "ENABLED"
+  | "DISABLED";
+/** Details about a user's account involved in the transaction. */
+export interface GoogleCloudRecaptchaenterpriseV1TransactionDataUser {
+  /** Optional. Whether the email has been verified to be accessible by the user (OTP or similar). */
+  emailVerified?: boolean | undefined;
+  /** Optional. The phone number of the user, with country code. */
+  phoneNumber?: string | undefined;
+  /** Optional. Whether the phone number has been verified to be accessible by the user (OTP or similar). */
+  phoneVerified?: boolean | undefined;
+  /** Optional. The email address of the user. */
+  email?: string | undefined;
+  /** Optional. Unique account identifier for this user. If using Account defense, this should match the `user_info.account_id` field. Otherwise, a unique and persistent identifier for this account. */
+  accountId?: string | undefined;
+  /** Optional. The epoch milliseconds of the user's account creation. */
+  creationMs?: string | undefined;
+}
+export type GoogleCloudRecaptchaenterpriseV1TransactionDataUserList =
+  Array<GoogleCloudRecaptchaenterpriseV1TransactionDataUser>;
+/** Structured address format for billing and shipping addresses. */
+export interface GoogleCloudRecaptchaenterpriseV1TransactionDataAddress {
+  /** Optional. The postal or ZIP code of the address. */
+  postalCode?: string | undefined;
+  /** Optional. The first lines of the address. The first line generally contains the street name and number, and further lines may include information such as an apartment number. */
+  address?: StringList | undefined;
+  /** Optional. The state, province, or otherwise administrative area of the address. */
+  administrativeArea?: string | undefined;
+  /** Optional. The CLDR country/region of the address. */
+  regionCode?: string | undefined;
+  /** Optional. The town/city of the address. */
+  locality?: string | undefined;
+  /** Optional. The recipient name, potentially including information such as "care of". */
+  recipient?: string | undefined;
+}
+/** Line items being purchased in this transaction. */
+export interface GoogleCloudRecaptchaenterpriseV1TransactionDataItem {
+  /** Optional. The full name of the item. */
+  name?: string | undefined;
+  /** Optional. When a merchant is specified, its corresponding account_id. Necessary to populate marketplace-style transactions. */
+  merchantAccountId?: string | undefined;
+  /** Optional. The quantity of this item that is being purchased. */
+  quantity?: string | undefined;
+  /** Optional. The value per item that the user is paying, in the transaction currency, after discounts. */
+  value?: number | undefined;
+}
+export type GoogleCloudRecaptchaenterpriseV1TransactionDataItemList =
+  Array<GoogleCloudRecaptchaenterpriseV1TransactionDataItem>;
+/** Details about the transaction from the gateway. */
+export interface GoogleCloudRecaptchaenterpriseV1TransactionDataGatewayInfo {
+  /** Optional. Name of the gateway service (for example, stripe, square, paypal). */
+  name?: string | undefined;
+  /** Optional. AVS response code from the gateway (available only when reCAPTCHA Enterprise is called after authorization). */
+  avsResponseCode?: string | undefined;
+  /** Optional. CVV response code from the gateway (available only when reCAPTCHA Enterprise is called after authorization). */
+  cvvResponseCode?: string | undefined;
+  /** Optional. Gateway response code describing the state of the transaction. */
+  gatewayResponseCode?: string | undefined;
+}
+/** Transaction data associated with a payment protected by reCAPTCHA Enterprise. */
+export interface GoogleCloudRecaptchaenterpriseV1TransactionData {
+  /** Optional. The value of shipping in the specified currency. 0 for free or no shipping. */
+  shippingValue?: number | undefined;
+  /** Optional. Information about the user paying/initiating the transaction. */
+  user?: GoogleCloudRecaptchaenterpriseV1TransactionDataUser | undefined;
+  /** Optional. The decimal value of the transaction in the specified currency. */
+  value?: number | undefined;
+  /** Optional. The payment method for the transaction. The allowed values are: * credit-card * debit-card * gift-card * processor-{name} (If a third-party is used, for example, processor-paypal) * custom-{name} (If an alternative method is used, for example, custom-crypto) */
+  paymentMethod?: string | undefined;
+  /** Optional. The last four digits of the card. */
+  cardLastFour?: string | undefined;
+  /** Optional. Information about the user or users fulfilling the transaction. */
+  merchants?: GoogleCloudRecaptchaenterpriseV1TransactionDataUserList | undefined;
+  /** Optional. Address associated with the payment method when applicable. */
+  billingAddress?: GoogleCloudRecaptchaenterpriseV1TransactionDataAddress | undefined;
+  /** Optional. Items purchased in this transaction. */
+  items?: GoogleCloudRecaptchaenterpriseV1TransactionDataItemList | undefined;
+  /** Unique identifier for the transaction. This custom identifier can be used to reference this transaction in the future, for example, labeling a refund or chargeback event. Two attempts at the same transaction should use the same transaction id. */
+  transactionId?: string | undefined;
+  /** Optional. The currency code in ISO-4217 format. */
+  currencyCode?: string | undefined;
+  /** Optional. Information about the payment gateway's response to the transaction. */
+  gatewayInfo?: GoogleCloudRecaptchaenterpriseV1TransactionDataGatewayInfo | undefined;
+  /** Optional. Destination address if this transaction involves shipping a physical item. */
+  shippingAddress?: GoogleCloudRecaptchaenterpriseV1TransactionDataAddress | undefined;
+  /** Optional. The Bank Identification Number - generally the first 6 or 8 digits of the card. */
+  cardBin?: string | undefined;
+}
+/** An identifier associated with a user. */
+export interface GoogleCloudRecaptchaenterpriseV1UserId {
+  /** Optional. A phone number. Should use the E.164 format. */
+  phoneNumber?: string | undefined;
+  /** Optional. An email address. */
+  email?: string | undefined;
+  /** Optional. A unique username, if different from all the other identifiers and `account_id` that are provided. Can be a unique login handle or display name for a user. */
+  username?: string | undefined;
+}
+export type GoogleCloudRecaptchaenterpriseV1UserIdList =
+  Array<GoogleCloudRecaptchaenterpriseV1UserId>;
+/** User information associated with a request protected by reCAPTCHA Enterprise. */
+export interface GoogleCloudRecaptchaenterpriseV1UserInfo {
+  /** Optional. Creation time for this account associated with this user. Leave blank for non logged-in actions, guest checkout, or when there is no account associated with the current user. */
+  createAccountTime?: string | undefined;
+  /** Optional. For logged-in requests or login/registration requests, the unique account identifier associated with this user. You can use the username if it is stable (meaning it is the same for every request associated with the same user), or any stable user ID of your choice. Leave blank for non logged-in actions or guest checkout. */
+  accountId?: string | undefined;
+  /** Optional. Identifiers associated with this user or request. */
+  userIds?: GoogleCloudRecaptchaenterpriseV1UserIdList | undefined;
+}
+/** The event being assessed. */
+export interface GoogleCloudRecaptchaenterpriseV1Event {
+  /** Optional. The Fraud Prevention setting for this assessment. */
+  fraudPrevention?:
+    | GoogleCloudRecaptchaenterpriseV1EventFraudPreventionEnum
+    | (string & {})
+    | undefined;
+  /** Optional. The expected action for this type of event. This should be the same action provided at token generation time on client-side platforms already integrated with recaptcha enterprise. Required for Universal keys. */
+  expectedAction?: string | undefined;
+  /** Optional. Flag for a reCAPTCHA express request for an assessment without a token. If enabled, `site_key` must reference an Express site key. */
+  express?: boolean | undefined;
+  /** Optional. Data describing a payment transaction to be assessed. Sending this data enables reCAPTCHA Enterprise Fraud Prevention and the FraudPreventionAssessment component in the response. */
+  transactionData?: GoogleCloudRecaptchaenterpriseV1TransactionData | undefined;
+  /** Optional. Flag for enabling firewall policy config assessment. If this flag is enabled, the firewall policy is evaluated and a suggested firewall action is returned in the response. */
+  firewallPolicyEvaluation?: boolean | undefined;
+  /** Optional. The site key that was used to invoke reCAPTCHA Enterprise on your site and generate the token. */
+  siteKey?: string | undefined;
+  /** Optional. The user response token provided by the reCAPTCHA Enterprise client-side integration on your site. */
+  token?: Redacted.Redacted<string> | undefined;
+  /** Optional. Deprecated: use `user_info.account_id` instead. Unique stable hashed user identifier for the request. The identifier must be hashed using hmac-sha256 with stable secret. */
+  hashedAccountId?: string | undefined;
+  /** Optional. Flag for running Web Application Firewall (WAF) token assessment. If enabled, the token must be specified, and have been created by a WAF-enabled key. */
+  wafTokenAssessment?: boolean | undefined;
+  /** Optional. JA4 fingerprint for SSL clients. To learn how to compute this fingerprint, please refer to https://github.com/FoxIO-LLC/ja4. */
+  ja4?: string | undefined;
+  /** Optional. The user agent present in the request from the user's device related to this event. */
+  userAgent?: string | undefined;
+  /** Optional. JA3 fingerprint for SSL clients. To learn how to compute this fingerprint, please refer to https://github.com/salesforce/ja3. */
+  ja3?: string | undefined;
+  /** Optional. HTTP header information about the request. */
+  headers?: StringList | undefined;
+  /** Optional. The IP address in the request from the user's device related to this event. */
+  userIpAddress?: string | undefined;
+  /** Optional. The URI resource the user requested that triggered an assessment. */
+  requestedUri?: string | undefined;
+  /** Optional. Information about the user that generates this event, when they can be identified. They are often identified through the use of an account for logged-in requests or login/registration requests, or by providing user identifiers for guest actions like checkout. */
+  userInfo?: GoogleCloudRecaptchaenterpriseV1UserInfo | undefined;
+}
+export type GoogleCloudRecaptchaenterpriseV1RiskAnalysisLastChallengeTypeEnum =
+  | "CHALLENGE_TYPE_UNSPECIFIED"
+  | "CHALLENGE_TYPE_VISUAL"
+  | "CHALLENGE_TYPE_AUDIO"
+  | "CHALLENGE_TYPE_QR_CODE";
 export type GoogleCloudRecaptchaenterpriseV1BotBotTypeEnum =
   | "BOT_TYPE_UNSPECIFIED"
   | "AI_AGENT"
@@ -494,6 +800,11 @@ export interface GoogleCloudRecaptchaenterpriseV1Bot {
   name?: string | undefined;
 }
 export type GoogleCloudRecaptchaenterpriseV1BotList = Array<GoogleCloudRecaptchaenterpriseV1Bot>;
+export type GoogleCloudRecaptchaenterpriseV1RiskAnalysisChallengeEnum =
+  | "CHALLENGE_UNSPECIFIED"
+  | "NOCAPTCHA"
+  | "PASSED"
+  | "FAILED";
 export type GoogleCloudRecaptchaenterpriseV1RiskAnalysisReasonsItemEnum =
   | "CLASSIFICATION_REASON_UNSPECIFIED"
   | "AUTOMATION"
@@ -506,367 +817,56 @@ export type GoogleCloudRecaptchaenterpriseV1RiskAnalysisReasonsItemEnum =
 export type GoogleCloudRecaptchaenterpriseV1RiskAnalysisReasonsItemEnumList = Array<
   GoogleCloudRecaptchaenterpriseV1RiskAnalysisReasonsItemEnum | (string & {})
 >;
-export type GoogleCloudRecaptchaenterpriseV1RiskAnalysisChallengeEnum =
-  | "CHALLENGE_UNSPECIFIED"
-  | "NOCAPTCHA"
-  | "PASSED"
-  | "FAILED";
-export type StringList = Array<string>;
-export type GoogleCloudRecaptchaenterpriseV1RiskAnalysisLastChallengeTypeEnum =
-  | "CHALLENGE_TYPE_UNSPECIFIED"
-  | "CHALLENGE_TYPE_VISUAL"
-  | "CHALLENGE_TYPE_AUDIO"
-  | "CHALLENGE_TYPE_QR_CODE";
 /** Risk analysis result for an event. */
 export interface GoogleCloudRecaptchaenterpriseV1RiskAnalysis {
-  /** Output only. Bots with identities that have been verified by reCAPTCHA and detected in the event. */
-  verifiedBots?: GoogleCloudRecaptchaenterpriseV1BotList | undefined;
-  /** Output only. Bots detected in the event, ordered from highest to lowest trust and confidence in the bot's identity (`VERIFIED`, `SELF_IDENTIFIED`, `UNDECLARED`, `SUSPECTED`). Empty when no bots are detected, and typically contains at most one entry unless multiple bot signatures match the event. */
-  detectedBots?: GoogleCloudRecaptchaenterpriseV1BotList | undefined;
   /** Output only. Legitimate event score from 0.0 to 1.0. (1.0 means very likely legitimate traffic while 0.0 means very likely non-legitimate traffic). */
   score?: number | undefined;
-  /** Output only. Reasons contributing to the risk analysis verdict. */
-  reasons?: GoogleCloudRecaptchaenterpriseV1RiskAnalysisReasonsItemEnumList | undefined;
-  /** Output only. Challenge information for Universal, `POLICY_BASED_CHALLENGE` and `INVISIBLE` keys. */
-  challenge?: GoogleCloudRecaptchaenterpriseV1RiskAnalysisChallengeEnum | (string & {}) | undefined;
-  /** Output only. Additional reasons contributing to the risk analysis verdict. These reasons are available to Enterprise tier projects only. Contact sales for more information. The set of reasons is subject to change. */
-  extendedVerdictReasons?: StringList | undefined;
   /** Output only. Type of the last challenge presented to the user for Universal, `POLICY_BASED_CHALLENGE` and `INVISIBLE` keys. The field is only set when a challenge was presented to the user. */
   lastChallengeType?:
     | GoogleCloudRecaptchaenterpriseV1RiskAnalysisLastChallengeTypeEnum
     | (string & {})
     | undefined;
-}
-/** The environment creating the assessment. This describes your environment (the system invoking CreateAssessment), NOT the environment of your user. */
-export interface GoogleCloudRecaptchaenterpriseV1AssessmentEnvironment {
-  /** Optional. Identifies the client module initiating the CreateAssessment request. This can be the link to the client module's project. Examples include: - "github.com/GoogleCloudPlatform/recaptcha-enterprise-google-tag-manager" - "wordpress.org/plugins/recaptcha-something" */
-  client?: string | undefined;
-  /** Optional. The version of the client module. For example, "1.0.0". */
-  version?: string | undefined;
-}
-export type GoogleCloudRecaptchaenterpriseV1SmsTollFraudVerdictReasonsItemEnum =
-  | "SMS_TOLL_FRAUD_REASON_UNSPECIFIED"
-  | "INVALID_PHONE_NUMBER";
-export type GoogleCloudRecaptchaenterpriseV1SmsTollFraudVerdictReasonsItemEnumList = Array<
-  GoogleCloudRecaptchaenterpriseV1SmsTollFraudVerdictReasonsItemEnum | (string & {})
->;
-/** Information about SMS toll fraud. */
-export interface GoogleCloudRecaptchaenterpriseV1SmsTollFraudVerdict {
-  /** Output only. Reasons contributing to the SMS toll fraud verdict. */
-  reasons?: GoogleCloudRecaptchaenterpriseV1SmsTollFraudVerdictReasonsItemEnumList | undefined;
-  /** Output only. Probability of an SMS event being fraudulent. Values are from 0.0 (lowest) to 1.0 (highest). */
-  risk?: number | undefined;
-}
-/** Assessment for Phone Fraud */
-export interface GoogleCloudRecaptchaenterpriseV1PhoneFraudAssessment {
-  /** Output only. Assessment of this phone event for risk of SMS toll fraud. */
-  smsTollFraudVerdict?: GoogleCloudRecaptchaenterpriseV1SmsTollFraudVerdict | undefined;
-}
-/** An identifier associated with a user. */
-export interface GoogleCloudRecaptchaenterpriseV1UserId {
-  /** Optional. An email address. */
-  email?: string | undefined;
-  /** Optional. A phone number. Should use the E.164 format. */
-  phoneNumber?: string | undefined;
-  /** Optional. A unique username, if different from all the other identifiers and `account_id` that are provided. Can be a unique login handle or display name for a user. */
-  username?: string | undefined;
-}
-export type GoogleCloudRecaptchaenterpriseV1UserIdList =
-  Array<GoogleCloudRecaptchaenterpriseV1UserId>;
-/** User information associated with a request protected by reCAPTCHA Enterprise. */
-export interface GoogleCloudRecaptchaenterpriseV1UserInfo {
-  /** Optional. Creation time for this account associated with this user. Leave blank for non logged-in actions, guest checkout, or when there is no account associated with the current user. */
-  createAccountTime?: string | undefined;
-  /** Optional. For logged-in requests or login/registration requests, the unique account identifier associated with this user. You can use the username if it is stable (meaning it is the same for every request associated with the same user), or any stable user ID of your choice. Leave blank for non logged-in actions or guest checkout. */
-  accountId?: string | undefined;
-  /** Optional. Identifiers associated with this user or request. */
-  userIds?: GoogleCloudRecaptchaenterpriseV1UserIdList | undefined;
-}
-export type GoogleCloudRecaptchaenterpriseV1EventFraudPreventionEnum =
-  | "FRAUD_PREVENTION_UNSPECIFIED"
-  | "ENABLED"
-  | "DISABLED";
-/** Details about a user's account involved in the transaction. */
-export interface GoogleCloudRecaptchaenterpriseV1TransactionDataUser {
-  /** Optional. The epoch milliseconds of the user's account creation. */
-  creationMs?: string | undefined;
-  /** Optional. Whether the email has been verified to be accessible by the user (OTP or similar). */
-  emailVerified?: boolean | undefined;
-  /** Optional. Whether the phone number has been verified to be accessible by the user (OTP or similar). */
-  phoneVerified?: boolean | undefined;
-  /** Optional. The email address of the user. */
-  email?: string | undefined;
-  /** Optional. The phone number of the user, with country code. */
-  phoneNumber?: string | undefined;
-  /** Optional. Unique account identifier for this user. If using Account defense, this should match the `user_info.account_id` field. Otherwise, a unique and persistent identifier for this account. */
-  accountId?: string | undefined;
-}
-export type GoogleCloudRecaptchaenterpriseV1TransactionDataUserList =
-  Array<GoogleCloudRecaptchaenterpriseV1TransactionDataUser>;
-/** Details about the transaction from the gateway. */
-export interface GoogleCloudRecaptchaenterpriseV1TransactionDataGatewayInfo {
-  /** Optional. Name of the gateway service (for example, stripe, square, paypal). */
-  name?: string | undefined;
-  /** Optional. CVV response code from the gateway (available only when reCAPTCHA Enterprise is called after authorization). */
-  cvvResponseCode?: string | undefined;
-  /** Optional. Gateway response code describing the state of the transaction. */
-  gatewayResponseCode?: string | undefined;
-  /** Optional. AVS response code from the gateway (available only when reCAPTCHA Enterprise is called after authorization). */
-  avsResponseCode?: string | undefined;
-}
-/** Structured address format for billing and shipping addresses. */
-export interface GoogleCloudRecaptchaenterpriseV1TransactionDataAddress {
-  /** Optional. The postal or ZIP code of the address. */
-  postalCode?: string | undefined;
-  /** Optional. The recipient name, potentially including information such as "care of". */
-  recipient?: string | undefined;
-  /** Optional. The first lines of the address. The first line generally contains the street name and number, and further lines may include information such as an apartment number. */
-  address?: StringList | undefined;
-  /** Optional. The CLDR country/region of the address. */
-  regionCode?: string | undefined;
-  /** Optional. The town/city of the address. */
-  locality?: string | undefined;
-  /** Optional. The state, province, or otherwise administrative area of the address. */
-  administrativeArea?: string | undefined;
-}
-/** Line items being purchased in this transaction. */
-export interface GoogleCloudRecaptchaenterpriseV1TransactionDataItem {
-  /** Optional. The quantity of this item that is being purchased. */
-  quantity?: string | undefined;
-  /** Optional. The full name of the item. */
-  name?: string | undefined;
-  /** Optional. When a merchant is specified, its corresponding account_id. Necessary to populate marketplace-style transactions. */
-  merchantAccountId?: string | undefined;
-  /** Optional. The value per item that the user is paying, in the transaction currency, after discounts. */
-  value?: number | undefined;
-}
-export type GoogleCloudRecaptchaenterpriseV1TransactionDataItemList =
-  Array<GoogleCloudRecaptchaenterpriseV1TransactionDataItem>;
-/** Transaction data associated with a payment protected by reCAPTCHA Enterprise. */
-export interface GoogleCloudRecaptchaenterpriseV1TransactionData {
-  /** Unique identifier for the transaction. This custom identifier can be used to reference this transaction in the future, for example, labeling a refund or chargeback event. Two attempts at the same transaction should use the same transaction id. */
-  transactionId?: string | undefined;
-  /** Optional. Information about the user or users fulfilling the transaction. */
-  merchants?: GoogleCloudRecaptchaenterpriseV1TransactionDataUserList | undefined;
-  /** Optional. The Bank Identification Number - generally the first 6 or 8 digits of the card. */
-  cardBin?: string | undefined;
-  /** Optional. The value of shipping in the specified currency. 0 for free or no shipping. */
-  shippingValue?: number | undefined;
-  /** Optional. The currency code in ISO-4217 format. */
-  currencyCode?: string | undefined;
-  /** Optional. Information about the payment gateway's response to the transaction. */
-  gatewayInfo?: GoogleCloudRecaptchaenterpriseV1TransactionDataGatewayInfo | undefined;
-  /** Optional. Destination address if this transaction involves shipping a physical item. */
-  shippingAddress?: GoogleCloudRecaptchaenterpriseV1TransactionDataAddress | undefined;
-  /** Optional. Information about the user paying/initiating the transaction. */
-  user?: GoogleCloudRecaptchaenterpriseV1TransactionDataUser | undefined;
-  /** Optional. The last four digits of the card. */
-  cardLastFour?: string | undefined;
-  /** Optional. Items purchased in this transaction. */
-  items?: GoogleCloudRecaptchaenterpriseV1TransactionDataItemList | undefined;
-  /** Optional. The payment method for the transaction. The allowed values are: * credit-card * debit-card * gift-card * processor-{name} (If a third-party is used, for example, processor-paypal) * custom-{name} (If an alternative method is used, for example, custom-crypto) */
-  paymentMethod?: string | undefined;
-  /** Optional. The decimal value of the transaction in the specified currency. */
-  value?: number | undefined;
-  /** Optional. Address associated with the payment method when applicable. */
-  billingAddress?: GoogleCloudRecaptchaenterpriseV1TransactionDataAddress | undefined;
-}
-/** The event being assessed. */
-export interface GoogleCloudRecaptchaenterpriseV1Event {
-  /** Optional. Information about the user that generates this event, when they can be identified. They are often identified through the use of an account for logged-in requests or login/registration requests, or by providing user identifiers for guest actions like checkout. */
-  userInfo?: GoogleCloudRecaptchaenterpriseV1UserInfo | undefined;
-  /** Optional. Flag for enabling firewall policy config assessment. If this flag is enabled, the firewall policy is evaluated and a suggested firewall action is returned in the response. */
-  firewallPolicyEvaluation?: boolean | undefined;
-  /** Optional. The site key that was used to invoke reCAPTCHA Enterprise on your site and generate the token. */
-  siteKey?: string | undefined;
-  /** Optional. The user response token provided by the reCAPTCHA Enterprise client-side integration on your site. */
-  token?: Redacted.Redacted<string> | undefined;
-  /** Optional. The URI resource the user requested that triggered an assessment. */
-  requestedUri?: string | undefined;
-  /** Optional. HTTP header information about the request. */
-  headers?: StringList | undefined;
-  /** Optional. JA3 fingerprint for SSL clients. To learn how to compute this fingerprint, please refer to https://github.com/salesforce/ja3. */
-  ja3?: string | undefined;
-  /** Optional. JA4 fingerprint for SSL clients. To learn how to compute this fingerprint, please refer to https://github.com/FoxIO-LLC/ja4. */
-  ja4?: string | undefined;
-  /** Optional. Flag for running Web Application Firewall (WAF) token assessment. If enabled, the token must be specified, and have been created by a WAF-enabled key. */
-  wafTokenAssessment?: boolean | undefined;
-  /** Optional. The Fraud Prevention setting for this assessment. */
-  fraudPrevention?:
-    | GoogleCloudRecaptchaenterpriseV1EventFraudPreventionEnum
-    | (string & {})
-    | undefined;
-  /** Optional. The IP address in the request from the user's device related to this event. */
-  userIpAddress?: string | undefined;
-  /** Optional. Deprecated: use `user_info.account_id` instead. Unique stable hashed user identifier for the request. The identifier must be hashed using hmac-sha256 with stable secret. */
-  hashedAccountId?: string | undefined;
-  /** Optional. The expected action for this type of event. This should be the same action provided at token generation time on client-side platforms already integrated with recaptcha enterprise. Required for Universal keys. */
-  expectedAction?: string | undefined;
-  /** Optional. Data describing a payment transaction to be assessed. Sending this data enables reCAPTCHA Enterprise Fraud Prevention and the FraudPreventionAssessment component in the response. */
-  transactionData?: GoogleCloudRecaptchaenterpriseV1TransactionData | undefined;
-  /** Optional. The user agent present in the request from the user's device related to this event. */
-  userAgent?: string | undefined;
-  /** Optional. Flag for a reCAPTCHA express request for an assessment without a token. If enabled, `site_key` must reference an Express site key. */
-  express?: boolean | undefined;
-}
-/** Information about a verification endpoint that can be used for 2FA. */
-export interface GoogleCloudRecaptchaenterpriseV1EndpointVerificationInfo {
-  /** Output only. Timestamp of the last successful verification for the endpoint, if any. */
-  lastVerificationTime?: string | undefined;
-  /** Phone number for which to trigger a verification request. Should be given in E.164 format. */
-  phoneNumber?: string | undefined;
-  /** Email address for which to trigger a verification request. */
-  emailAddress?: string | undefined;
-  /** Output only. Token to provide to the client to trigger endpoint verification. It must be used within 15 minutes. */
-  requestToken?: string | undefined;
-}
-export type GoogleCloudRecaptchaenterpriseV1EndpointVerificationInfoList =
-  Array<GoogleCloudRecaptchaenterpriseV1EndpointVerificationInfo>;
-export type GoogleCloudRecaptchaenterpriseV1AccountVerificationInfoLatestVerificationResultEnum =
-  | "RESULT_UNSPECIFIED"
-  | "SUCCESS_USER_VERIFIED"
-  | "ERROR_USER_NOT_VERIFIED"
-  | "ERROR_SITE_ONBOARDING_INCOMPLETE"
-  | "ERROR_RECIPIENT_NOT_ALLOWED"
-  | "ERROR_RECIPIENT_ABUSE_LIMIT_EXHAUSTED"
-  | "ERROR_CRITICAL_INTERNAL"
-  | "ERROR_CUSTOMER_QUOTA_EXHAUSTED"
-  | "ERROR_VERIFICATION_BYPASSED"
-  | "ERROR_VERDICT_MISMATCH";
-/** Information about account verification, used for identity verification. */
-export interface GoogleCloudRecaptchaenterpriseV1AccountVerificationInfo {
-  /** Optional. Endpoints that can be used for identity verification. */
-  endpoints?: GoogleCloudRecaptchaenterpriseV1EndpointVerificationInfoList | undefined;
-  /** Optional. Language code preference for the verification message, set as a IETF BCP 47 language code. */
-  languageCode?: string | undefined;
-  /** Output only. Result of the latest account verification challenge. */
-  latestVerificationResult?:
-    | GoogleCloudRecaptchaenterpriseV1AccountVerificationInfoLatestVerificationResultEnum
-    | (string & {})
-    | undefined;
-  /** Username of the account that is being verified. Deprecated. Customers should now provide the `account_id` field in `event.user_info`. */
-  username?: string | undefined;
-}
-/** Information about the evaluation of a `ChallengeRule`. */
-export type GoogleCloudRecaptchaenterpriseV1ChallengeRuleEvaluation =
-  GoogleCloudRecaptchaenterpriseV1FirewallActionAllowAction;
-/** Information about the policy evaluation. */
-export interface GoogleCloudRecaptchaenterpriseV1PolicyEvaluation {
-  /** Output only. Populated if one or more Challenge rules were matched. Its presence in the assessment indicates that at least one challenge rule was matched and determined whether a challenge was presented to the user. */
-  challengeRuleEvaluation?: GoogleCloudRecaptchaenterpriseV1FirewallActionAllowAction | undefined;
-}
-/** Signals describing the user involved in this transaction. */
-export interface GoogleCloudRecaptchaenterpriseV1FraudSignalsUserSignals {
-  /** Output only. Likelihood (from 0.0 to 1.0) this user includes synthetic components in their identity, such as a randomly generated email address, temporary phone number, or fake shipping address. */
-  syntheticRisk?: number | undefined;
-  /** Output only. This user (based on email, phone, and other identifiers) has been seen on the internet for at least this number of days. */
-  activeDaysLowerBound?: number | undefined;
-}
-export type GoogleCloudRecaptchaenterpriseV1FraudSignalsCardSignalsCardLabelsItemEnum =
-  | "CARD_LABEL_UNSPECIFIED"
-  | "PREPAID"
-  | "VIRTUAL"
-  | "UNEXPECTED_LOCATION";
-export type GoogleCloudRecaptchaenterpriseV1FraudSignalsCardSignalsCardLabelsItemEnumList = Array<
-  GoogleCloudRecaptchaenterpriseV1FraudSignalsCardSignalsCardLabelsItemEnum | (string & {})
->;
-/** Signals describing the payment card used in this transaction. */
-export interface GoogleCloudRecaptchaenterpriseV1FraudSignalsCardSignals {
-  /** Output only. The labels for the payment card in this transaction. */
-  cardLabels?:
-    | GoogleCloudRecaptchaenterpriseV1FraudSignalsCardSignalsCardLabelsItemEnumList
-    | undefined;
-}
-/** Fraud signals describing users and cards involved in the transaction. */
-export interface GoogleCloudRecaptchaenterpriseV1FraudSignals {
-  /** Output only. Signals describing the end user in this transaction. */
-  userSignals?: GoogleCloudRecaptchaenterpriseV1FraudSignalsUserSignals | undefined;
-  /** Output only. Signals describing the payment card or cards used in this transaction. */
-  cardSignals?: GoogleCloudRecaptchaenterpriseV1FraudSignalsCardSignals | undefined;
-}
-/** Private password leak verification info. */
-export interface GoogleCloudRecaptchaenterpriseV1PrivatePasswordLeakVerification {
-  /** Required. Exactly 26-bit prefix of the SHA-256 hash of the canonicalized username. It is used to look up password leaks associated with that hash prefix. */
-  lookupHashPrefix?: string | undefined;
-  /** Optional. Encrypted Scrypt hash of the canonicalized username+password. It is re-encrypted by the server and returned through `reencrypted_user_credentials_hash`. */
-  encryptedUserCredentialsHash?: string | undefined;
-  /** Output only. Corresponds to the re-encryption of the `encrypted_user_credentials_hash` field. It is used to match potential password leaks within `encrypted_leak_match_prefixes`. */
-  reencryptedUserCredentialsHash?: string | undefined;
-  /** Output only. List of prefixes of the encrypted potential password leaks that matched the given parameters. They must be compared with the client-side decryption prefix of `reencrypted_user_credentials_hash` */
-  encryptedLeakMatchPrefixes?: StringList | undefined;
-}
-/** Information collected by the reCAPTCHA Enterprise client-side integration when the token is generated. */
-export interface GoogleCloudRecaptchaenterpriseV1TokenPropertiesClientProperties {
-  /** Output only. The user's IP address at token generation. This can be either an IPv4 address (e.g., `192.0.2.1`) or an IPv6 address in canonical format per RFC 5952 section 4 (e.g., `2001:db8::1`). IPv4-mapped IPv6 addresses are canonicalized to standard IPv4. */
-  userIpAddress?: string | undefined;
-  /** Output only. The `User-Agent` header string observed by reCAPTCHA during token generation. This string is truncated to a maximum length of 1000 characters. */
-  userAgent?: string | undefined;
-}
-export type GoogleCloudRecaptchaenterpriseV1TokenPropertiesInvalidReasonEnum =
-  | "INVALID_REASON_UNSPECIFIED"
-  | "UNKNOWN_INVALID_REASON"
-  | "MALFORMED"
-  | "EXPIRED"
-  | "DUPE"
-  | "MISSING"
-  | "BROWSER_ERROR"
-  | "UNEXPECTED_ACTION"
-  | "KEY_MISMATCH"
-  | "DOMAIN_MISMATCH";
-/** Properties of the provided event token. */
-export interface GoogleCloudRecaptchaenterpriseV1TokenProperties {
-  /** Output only. Information collected by the reCAPTCHA Enterprise client-side integration when the token is generated. */
-  clientProperties?: GoogleCloudRecaptchaenterpriseV1TokenPropertiesClientProperties | undefined;
-  /** Output only. Indicates whether the provided user response token is valid. If `false`, the token is invalid, either because the user failed the challenge or for a reason provided in the `invalid_reason` field. */
-  valid?: boolean | undefined;
-  /** Output only. The hostname of the page on which the token was generated (Web keys only). */
-  hostname?: string | undefined;
-  /** Output only. The ID of the iOS bundle with which the token was generated (iOS keys only). */
-  iosBundleId?: string | undefined;
-  /** Output only. The timestamp corresponding to the generation of the token. */
-  createTime?: string | undefined;
-  /** Output only. Reason associated with the response when valid = false. */
-  invalidReason?:
-    | GoogleCloudRecaptchaenterpriseV1TokenPropertiesInvalidReasonEnum
-    | (string & {})
-    | undefined;
-  /** Output only. Action name provided at token generation. */
-  action?: string | undefined;
-  /** Output only. Indicates a failure collecting reCAPTCHA signals at token generation. This might be a transient condition, or persistent for a user's environment. */
-  clientSignalsFailed?: boolean | undefined;
-  /** Output only. The name of the Android package with which the token was generated (Android keys only). */
-  androidPackageName?: string | undefined;
+  /** Output only. Bots with identities that have been verified by reCAPTCHA and detected in the event. */
+  verifiedBots?: GoogleCloudRecaptchaenterpriseV1BotList | undefined;
+  /** Output only. Bots detected in the event, ordered from highest to lowest trust and confidence in the bot's identity (`VERIFIED`, `SELF_IDENTIFIED`, `UNDECLARED`, `SUSPECTED`). Empty when no bots are detected, and typically contains at most one entry unless multiple bot signatures match the event. */
+  detectedBots?: GoogleCloudRecaptchaenterpriseV1BotList | undefined;
+  /** Output only. Additional reasons contributing to the risk analysis verdict. These reasons are available to Enterprise tier projects only. Contact sales for more information. The set of reasons is subject to change. */
+  extendedVerdictReasons?: StringList | undefined;
+  /** Output only. Challenge information for Universal, `POLICY_BASED_CHALLENGE` and `INVISIBLE` keys. */
+  challenge?: GoogleCloudRecaptchaenterpriseV1RiskAnalysisChallengeEnum | (string & {}) | undefined;
+  /** Output only. Reasons contributing to the risk analysis verdict. */
+  reasons?: GoogleCloudRecaptchaenterpriseV1RiskAnalysisReasonsItemEnumList | undefined;
 }
 /** A reCAPTCHA Enterprise assessment resource. */
 export interface GoogleCloudRecaptchaenterpriseV1Assessment {
   /** Output only. Assessment returned by Account defense when an account identifier is provided. */
   accountDefenderAssessment?: GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessment | undefined;
-  /** Output only. Assessment returned when firewall policies belonging to the project are evaluated using the field firewall_policy_evaluation. */
-  firewallPolicyAssessment?: GoogleCloudRecaptchaenterpriseV1FirewallPolicyAssessment | undefined;
   /** Output only. Assessment returned by Fraud Prevention when TransactionData is provided. */
   fraudPreventionAssessment?: GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessment | undefined;
-  /** Output only. The risk analysis result for the event being assessed. */
-  riskAnalysis?: GoogleCloudRecaptchaenterpriseV1RiskAnalysis | undefined;
   /** Optional. The environment creating the assessment. This describes your environment (the system invoking CreateAssessment), NOT the environment of your user. */
   assessmentEnvironment?: GoogleCloudRecaptchaenterpriseV1AssessmentEnvironment | undefined;
   /** Output only. Assessment returned when a site key, a token, `user_info.account_id`, and a phone number in `user_info.user_ids` are provided. SMS defense must be enabled. */
   phoneFraudAssessment?: GoogleCloudRecaptchaenterpriseV1PhoneFraudAssessment | undefined;
-  /** Optional. The event being assessed. */
-  event?: GoogleCloudRecaptchaenterpriseV1Event | undefined;
-  /** Output only. Identifier. The resource name for the Assessment in the format `projects/{project}/assessments/{assessment}`. */
-  name?: string | undefined;
-  /** Optional. Account verification information for identity verification. The assessment event must include a token and site key to use this feature. */
-  accountVerification?: GoogleCloudRecaptchaenterpriseV1AccountVerificationInfo | undefined;
-  /** Output only. Provides information about the policy evaluation for this assessment. */
-  policyEvaluation?: GoogleCloudRecaptchaenterpriseV1PolicyEvaluation | undefined;
-  /** Output only. Fraud Signals specific to the users involved in a payment transaction. */
-  fraudSignals?: GoogleCloudRecaptchaenterpriseV1FraudSignals | undefined;
   /** Optional. The private password leak verification field contains the parameters that are used to to check for leaks privately without sharing user credentials. */
   privatePasswordLeakVerification?:
     | GoogleCloudRecaptchaenterpriseV1PrivatePasswordLeakVerification
     | undefined;
+  /** Optional. Account verification information for identity verification. The assessment event must include a token and site key to use this feature. */
+  accountVerification?: GoogleCloudRecaptchaenterpriseV1AccountVerificationInfo | undefined;
+  /** Output only. Identifier. The resource name for the Assessment in the format `projects/{project}/assessments/{assessment}`. */
+  name?: string | undefined;
+  /** Output only. Provides information about the policy evaluation for this assessment. */
+  policyEvaluation?: GoogleCloudRecaptchaenterpriseV1PolicyEvaluation | undefined;
+  /** Output only. Fraud Signals specific to the users involved in a payment transaction. */
+  fraudSignals?: GoogleCloudRecaptchaenterpriseV1FraudSignals | undefined;
   /** Output only. Properties of the provided event token. */
   tokenProperties?: GoogleCloudRecaptchaenterpriseV1TokenProperties | undefined;
+  /** Output only. Assessment returned when firewall policies belonging to the project are evaluated using the field firewall_policy_evaluation. */
+  firewallPolicyAssessment?: GoogleCloudRecaptchaenterpriseV1FirewallPolicyAssessment | undefined;
+  /** Optional. The event being assessed. */
+  event?: GoogleCloudRecaptchaenterpriseV1Event | undefined;
+  /** Output only. The risk analysis result for the event being assessed. */
+  riskAnalysis?: GoogleCloudRecaptchaenterpriseV1RiskAnalysis | undefined;
 }
 export interface CreateProjectsAssessmentsRequest extends GoogleCloudRecaptchaenterpriseV1Assessment {
   /** Selector specifying which fields to include in a partial response. */
@@ -880,9 +880,35 @@ export interface CreateProjectsFirewallpoliciesRequest extends GoogleCloudRecapt
   /** Required. The name of the project this policy applies to, in the format `projects/{project}`. */
   parent: string;
 }
+export type StringMap = { [key: string]: string | undefined };
 /** Settings specific to keys that can be used for reCAPTCHA Express. */
 export type GoogleCloudRecaptchaenterpriseV1ExpressKeySettings =
-  GoogleCloudRecaptchaenterpriseV1FirewallActionAllowAction;
+  GoogleCloudRecaptchaenterpriseV1ChallengeRuleEvaluation;
+export type GoogleCloudRecaptchaenterpriseV1WafSettingsWafFeatureEnum =
+  | "WAF_FEATURE_UNSPECIFIED"
+  | "CHALLENGE_PAGE"
+  | "SESSION_TOKEN"
+  | "ACTION_TOKEN"
+  | "EXPRESS";
+export type GoogleCloudRecaptchaenterpriseV1WafSettingsWafServiceEnum =
+  | "WAF_SERVICE_UNSPECIFIED"
+  | "CA"
+  | "FASTLY"
+  | "CLOUDFLARE"
+  | "AKAMAI";
+/** Settings specific to keys that can be used for WAF (Web Application Firewall). */
+export interface GoogleCloudRecaptchaenterpriseV1WafSettings {
+  /** Required. The Web Application Firewall (WAF) feature for which this key is enabled. */
+  wafFeature?:
+    | GoogleCloudRecaptchaenterpriseV1WafSettingsWafFeatureEnum
+    | (string & {})
+    | undefined;
+  /** Required. The Web Application Firewall (WAF) service that uses this key. */
+  wafService?:
+    | GoogleCloudRecaptchaenterpriseV1WafSettingsWafServiceEnum
+    | (string & {})
+    | undefined;
+}
 export type GoogleCloudRecaptchaenterpriseV1TestingOptionsTestingChallengeEnum =
   | "TESTING_CHALLENGE_UNSPECIFIED"
   | "NOCAPTCHA"
@@ -897,43 +923,6 @@ export interface GoogleCloudRecaptchaenterpriseV1TestingOptions {
     | (string & {})
     | undefined;
 }
-export type GoogleCloudRecaptchaenterpriseV1WafSettingsWafServiceEnum =
-  | "WAF_SERVICE_UNSPECIFIED"
-  | "CA"
-  | "FASTLY"
-  | "CLOUDFLARE"
-  | "AKAMAI";
-export type GoogleCloudRecaptchaenterpriseV1WafSettingsWafFeatureEnum =
-  | "WAF_FEATURE_UNSPECIFIED"
-  | "CHALLENGE_PAGE"
-  | "SESSION_TOKEN"
-  | "ACTION_TOKEN"
-  | "EXPRESS";
-/** Settings specific to keys that can be used for WAF (Web Application Firewall). */
-export interface GoogleCloudRecaptchaenterpriseV1WafSettings {
-  /** Required. The Web Application Firewall (WAF) service that uses this key. */
-  wafService?:
-    | GoogleCloudRecaptchaenterpriseV1WafSettingsWafServiceEnum
-    | (string & {})
-    | undefined;
-  /** Required. The Web Application Firewall (WAF) feature for which this key is enabled. */
-  wafFeature?:
-    | GoogleCloudRecaptchaenterpriseV1WafSettingsWafFeatureEnum
-    | (string & {})
-    | undefined;
-}
-export type StringMap = { [key: string]: string | undefined };
-export type GoogleCloudRecaptchaenterpriseV1WebKeySettingsChallengeSecurityPreferenceEnum =
-  | "CHALLENGE_SECURITY_PREFERENCE_UNSPECIFIED"
-  | "USABILITY"
-  | "BALANCE"
-  | "SECURITY";
-export type GoogleCloudRecaptchaenterpriseV1WebKeySettingsIntegrationTypeEnum =
-  | "INTEGRATION_TYPE_UNSPECIFIED"
-  | "SCORE"
-  | "CHECKBOX"
-  | "INVISIBLE"
-  | "POLICY_BASED_CHALLENGE";
 /** Per-action challenge settings. */
 export interface GoogleCloudRecaptchaenterpriseV1WebKeySettingsActionSettings {
   /** Required. A challenge is triggered if the end-user score is below that threshold. Value must be between 0 and 1 (inclusive). */
@@ -949,15 +938,21 @@ export interface GoogleCloudRecaptchaenterpriseV1WebKeySettingsChallengeSettings
   /** Optional. The action to score threshold map. The action name should be the same as the action name passed in the `data-action` attribute (see https://cloud.google.com/recaptcha/docs/actions-website). Action names are case-insensitive. There is a maximum of 100 action settings. An action name has a maximum length of 100. */
   actionSettings?: GoogleCloudRecaptchaenterpriseV1WebKeySettingsActionSettingsMap | undefined;
 }
+export type GoogleCloudRecaptchaenterpriseV1WebKeySettingsIntegrationTypeEnum =
+  | "INTEGRATION_TYPE_UNSPECIFIED"
+  | "SCORE"
+  | "CHECKBOX"
+  | "INVISIBLE"
+  | "POLICY_BASED_CHALLENGE";
+export type GoogleCloudRecaptchaenterpriseV1WebKeySettingsChallengeSecurityPreferenceEnum =
+  | "CHALLENGE_SECURITY_PREFERENCE_UNSPECIFIED"
+  | "USABILITY"
+  | "BALANCE"
+  | "SECURITY";
 /** Settings specific to keys that can be used by websites. */
 export interface GoogleCloudRecaptchaenterpriseV1WebKeySettings {
-  /** Optional. Settings for the frequency and difficulty at which this key triggers captcha challenges. This should only be specified for `IntegrationType` CHECKBOX (defaults to BALANCE), INVISIBLE (defaults to USABILITY), or POLICY_BASED_CHALLENGE (defaults to USABILITY). */
-  challengeSecurityPreference?:
-    | GoogleCloudRecaptchaenterpriseV1WebKeySettingsChallengeSecurityPreferenceEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Domains or subdomains of websites allowed to use the key. All subdomains of an allowed domain are automatically allowed. A valid domain requires a host and must not include any path, port, query or fragment. Examples: 'example.com' or 'subdomain.example.com' Each key supports a maximum of 250 domains. To use a key on more domains, set `allow_all_domains` to true. When this is set, you are responsible for validating the hostname by checking the `token_properties.hostname` field in each assessment response against your list of allowed domains. */
-  allowedDomains?: StringList | undefined;
+  /** Optional. Challenge settings. */
+  challengeSettings?: GoogleCloudRecaptchaenterpriseV1WebKeySettingsChallengeSettings | undefined;
   /** Required. Describes how this key is integrated with the website. */
   integrationType?:
     | GoogleCloudRecaptchaenterpriseV1WebKeySettingsIntegrationTypeEnum
@@ -965,19 +960,36 @@ export interface GoogleCloudRecaptchaenterpriseV1WebKeySettings {
     | undefined;
   /** Optional. If set to true, the key can be used on AMP (Accelerated Mobile Pages) websites. This is supported only for the SCORE integration type. */
   allowAmpTraffic?: boolean | undefined;
-  /** Optional. Challenge settings. */
-  challengeSettings?: GoogleCloudRecaptchaenterpriseV1WebKeySettingsChallengeSettings | undefined;
+  /** Optional. Settings for the frequency and difficulty at which this key triggers captcha challenges. This should only be specified for `IntegrationType` CHECKBOX (defaults to BALANCE), INVISIBLE (defaults to USABILITY), or POLICY_BASED_CHALLENGE (defaults to USABILITY). */
+  challengeSecurityPreference?:
+    | GoogleCloudRecaptchaenterpriseV1WebKeySettingsChallengeSecurityPreferenceEnum
+    | (string & {})
+    | undefined;
+  /** Optional. Domains or subdomains of websites allowed to use the key. All subdomains of an allowed domain are automatically allowed. A valid domain requires a host and must not include any path, port, query or fragment. Examples: 'example.com' or 'subdomain.example.com' Each key supports a maximum of 250 domains. To use a key on more domains, set `allow_all_domains` to true. When this is set, you are responsible for validating the hostname by checking the `token_properties.hostname` field in each assessment response against your list of allowed domains. */
+  allowedDomains?: StringList | undefined;
   /** Optional. If set to true, it means allowed_domains are not enforced. */
   allowAllDomains?: boolean | undefined;
 }
+/** Settings specific to keys that can be used by Android apps. */
+export interface GoogleCloudRecaptchaenterpriseV1AndroidKeySettings {
+  /** Optional. If set to true, allowed_package_names are not enforced. */
+  allowAllPackageNames?: boolean | undefined;
+  /** Optional. Set to true for keys that are used in an Android application that is available for download in app stores in addition to the Google Play Store. */
+  supportNonGoogleAppStoreDistribution?: boolean | undefined;
+  /** Optional. Android package names of apps allowed to use the key. Example: 'com.companyname.appname' Each key supports a maximum of 250 package names. To use a key on more apps, set `allow_all_package_names` to true. When this is set, you are responsible for validating the package name by checking the `token_properties.android_package_name` field in each assessment response against your list of allowed package names. */
+  allowedPackageNames?: StringList | undefined;
+}
+/** Settings for keys that are configured through their Policy. */
+export type GoogleCloudRecaptchaenterpriseV1UniversalKeySettings =
+  GoogleCloudRecaptchaenterpriseV1ChallengeRuleEvaluation;
 /** Contains fields that are required to perform Apple-specific integrity checks. */
 export interface GoogleCloudRecaptchaenterpriseV1AppleDeveloperId {
   /** Required. Input only. A private key (downloaded as a text file with a .p8 file extension) generated for your Apple Developer account. Ensure that Apple DeviceCheck is enabled for the private key. */
   privateKey?: Redacted.Redacted<string> | undefined;
-  /** Required. The Apple team ID (10-character string) owning the provisioning profile used to build your application. */
-  teamId?: string | undefined;
   /** Required. The Apple developer key ID (10-character string). */
   keyId?: string | undefined;
+  /** Required. The Apple team ID (10-character string) owning the provisioning profile used to build your application. */
+  teamId?: string | undefined;
 }
 /** Settings specific to keys that can be used by iOS apps. */
 export interface GoogleCloudRecaptchaenterpriseV1IOSKeySettings {
@@ -988,42 +1000,30 @@ export interface GoogleCloudRecaptchaenterpriseV1IOSKeySettings {
   /** Optional. If set to true, allowed_bundle_ids are not enforced. */
   allowAllBundleIds?: boolean | undefined;
 }
-/** Settings specific to keys that can be used by Android apps. */
-export interface GoogleCloudRecaptchaenterpriseV1AndroidKeySettings {
-  /** Optional. Android package names of apps allowed to use the key. Example: 'com.companyname.appname' Each key supports a maximum of 250 package names. To use a key on more apps, set `allow_all_package_names` to true. When this is set, you are responsible for validating the package name by checking the `token_properties.android_package_name` field in each assessment response against your list of allowed package names. */
-  allowedPackageNames?: StringList | undefined;
-  /** Optional. Set to true for keys that are used in an Android application that is available for download in app stores in addition to the Google Play Store. */
-  supportNonGoogleAppStoreDistribution?: boolean | undefined;
-  /** Optional. If set to true, allowed_package_names are not enforced. */
-  allowAllPackageNames?: boolean | undefined;
-}
-/** Settings for keys that are configured through their Policy. */
-export type GoogleCloudRecaptchaenterpriseV1UniversalKeySettings =
-  GoogleCloudRecaptchaenterpriseV1FirewallActionAllowAction;
 /** A key used to identify and configure applications (web and/or mobile) that use reCAPTCHA Enterprise. */
 export interface GoogleCloudRecaptchaenterpriseV1Key {
-  /** Settings for keys that can be used by reCAPTCHA Express. */
-  expressSettings?: GoogleCloudRecaptchaenterpriseV1FirewallActionAllowAction | undefined;
-  /** Optional. Options for user acceptance testing. */
-  testingOptions?: GoogleCloudRecaptchaenterpriseV1TestingOptions | undefined;
-  /** Output only. The timestamp corresponding to the creation of this key. */
-  createTime?: string | undefined;
-  /** Identifier. The resource name for the Key in the format `projects/{project}/keys/{key}`. */
-  name?: string | undefined;
-  /** Optional. Settings for Web Application Firewall (WAF). */
-  wafSettings?: GoogleCloudRecaptchaenterpriseV1WafSettings | undefined;
   /** Optional. See [Creating and managing labels] (https://cloud.google.com/recaptcha/docs/labels). */
   labels?: StringMap | undefined;
+  /** Settings for keys that can be used by reCAPTCHA Express. */
+  expressSettings?: GoogleCloudRecaptchaenterpriseV1ChallengeRuleEvaluation | undefined;
+  /** Optional. Settings for Web Application Firewall (WAF). */
+  wafSettings?: GoogleCloudRecaptchaenterpriseV1WafSettings | undefined;
   /** Required. Human-readable display name of this key. Modifiable by user. */
   displayName?: string | undefined;
+  /** Optional. Options for user acceptance testing. */
+  testingOptions?: GoogleCloudRecaptchaenterpriseV1TestingOptions | undefined;
+  /** Identifier. The resource name for the Key in the format `projects/{project}/keys/{key}`. */
+  name?: string | undefined;
   /** Settings for keys that can be used by websites. */
   webSettings?: GoogleCloudRecaptchaenterpriseV1WebKeySettings | undefined;
-  /** Settings for keys that can be used by iOS apps. */
-  iosSettings?: GoogleCloudRecaptchaenterpriseV1IOSKeySettings | undefined;
   /** Settings for keys that can be used by Android apps. */
   androidSettings?: GoogleCloudRecaptchaenterpriseV1AndroidKeySettings | undefined;
   /** Settings for keys that are configured through their Policy. */
-  universalSettings?: GoogleCloudRecaptchaenterpriseV1FirewallActionAllowAction | undefined;
+  universalSettings?: GoogleCloudRecaptchaenterpriseV1ChallengeRuleEvaluation | undefined;
+  /** Output only. The timestamp corresponding to the creation of this key. */
+  createTime?: string | undefined;
+  /** Settings for keys that can be used by iOS apps. */
+  iosSettings?: GoogleCloudRecaptchaenterpriseV1IOSKeySettings | undefined;
 }
 export interface CreateProjectsKeysRequest extends GoogleCloudRecaptchaenterpriseV1Key {
   /** Selector specifying which fields to include in a partial response. */
@@ -1060,19 +1060,6 @@ export interface GetMetricsProjectsKeysRequest {
   /** Required. The name of the requested metrics, in the format `projects/{project}/keys/{key}/metrics`. */
   name: string;
 }
-/** Metrics related to challenges. */
-export interface GoogleCloudRecaptchaenterpriseV1ChallengeMetrics {
-  /** Count of submitted challenge solutions that were incorrect or otherwise deemed suspicious such that a subsequent challenge was triggered. */
-  failedCount?: string | undefined;
-  /** Count of nocaptchas (successful verification without a challenge) issued. */
-  nocaptchaCount?: string | undefined;
-  /** Count of nocaptchas (successful verification without a challenge) plus submitted challenge solutions that were correct and resulted in verification. */
-  passedCount?: string | undefined;
-  /** Count of reCAPTCHA checkboxes or badges rendered. This is mostly equivalent to a count of pageloads for pages that include reCAPTCHA. */
-  pageloadCount?: string | undefined;
-}
-export type GoogleCloudRecaptchaenterpriseV1ChallengeMetricsList =
-  Array<GoogleCloudRecaptchaenterpriseV1ChallengeMetrics>;
 /** Score distribution. */
 export interface GoogleCloudRecaptchaenterpriseV1ScoreDistribution {
   /** Map key is score value multiplied by 100. The scores are discrete values between [0, 1]. The maximum number of buckets is on order of a few dozen, but typically much lower (ie. 10). */
@@ -1090,14 +1077,27 @@ export interface GoogleCloudRecaptchaenterpriseV1ScoreMetrics {
 }
 export type GoogleCloudRecaptchaenterpriseV1ScoreMetricsList =
   Array<GoogleCloudRecaptchaenterpriseV1ScoreMetrics>;
+/** Metrics related to challenges. */
+export interface GoogleCloudRecaptchaenterpriseV1ChallengeMetrics {
+  /** Count of nocaptchas (successful verification without a challenge) plus submitted challenge solutions that were correct and resulted in verification. */
+  passedCount?: string | undefined;
+  /** Count of nocaptchas (successful verification without a challenge) issued. */
+  nocaptchaCount?: string | undefined;
+  /** Count of submitted challenge solutions that were incorrect or otherwise deemed suspicious such that a subsequent challenge was triggered. */
+  failedCount?: string | undefined;
+  /** Count of reCAPTCHA checkboxes or badges rendered. This is mostly equivalent to a count of pageloads for pages that include reCAPTCHA. */
+  pageloadCount?: string | undefined;
+}
+export type GoogleCloudRecaptchaenterpriseV1ChallengeMetricsList =
+  Array<GoogleCloudRecaptchaenterpriseV1ChallengeMetrics>;
 /** Metrics for a single Key. */
 export interface GoogleCloudRecaptchaenterpriseV1Metrics {
-  /** Metrics are continuous and in order by dates, and in the granularity of day. Only challenge-based keys (CHECKBOX, INVISIBLE) have challenge-based data. */
-  challengeMetrics?: GoogleCloudRecaptchaenterpriseV1ChallengeMetricsList | undefined;
-  /** Output only. Identifier. The name of the metrics, in the format `projects/{project}/keys/{key}/metrics`. */
-  name?: string | undefined;
   /** Metrics are continuous and in order by dates, and in the granularity of day. All Key types should have score-based data. */
   scoreMetrics?: GoogleCloudRecaptchaenterpriseV1ScoreMetricsList | undefined;
+  /** Output only. Identifier. The name of the metrics, in the format `projects/{project}/keys/{key}/metrics`. */
+  name?: string | undefined;
+  /** Metrics are continuous and in order by dates, and in the granularity of day. Only challenge-based keys (CHECKBOX, INVISIBLE) have challenge-based data. */
+  challengeMetrics?: GoogleCloudRecaptchaenterpriseV1ChallengeMetricsList | undefined;
   /** Inclusive start time aligned to a day in the America/Los_Angeles (Pacific) timezone. */
   startTime?: string | undefined;
 }
@@ -1123,12 +1123,12 @@ export interface GoogleCloudRecaptchaenterpriseV1ProtectedEndpointGroup {
 }
 /** Configuration for clients to protect with reCAPTCHA. */
 export interface GoogleCloudRecaptchaenterpriseV1ClientSettings {
-  /** Optional. Configuration for all API endpoints to protect with reCAPTCHA. If this field is not set, reCAPTCHA will not automatically request tokens on any API endpoints. */
-  protectedEndpointGroup?: GoogleCloudRecaptchaenterpriseV1ProtectedEndpointGroup | undefined;
-  /** Optional. Domains or subdomains of websites allowed to use the policy. All subdomains of an allowed domain are automatically allowed. A valid domain requires a host and must not include any path, port, query or fragment. Examples: 'example.com' or 'subdomain.example.com' Each policy supports a maximum of 250 domains. To use a policy on more domains, set `allow_all_domains` to true. When this is set, you are responsible for validating the hostname by checking the `token_properties.hostname` field in each assessment response against your list of allowed domains. */
-  allowedDomains?: StringList | undefined;
   /** Optional. If set to true, it means allowed_domains are not enforced. */
   allowAllDomains?: boolean | undefined;
+  /** Optional. Domains or subdomains of websites allowed to use the policy. All subdomains of an allowed domain are automatically allowed. A valid domain requires a host and must not include any path, port, query or fragment. Examples: 'example.com' or 'subdomain.example.com' Each policy supports a maximum of 250 domains. To use a policy on more domains, set `allow_all_domains` to true. When this is set, you are responsible for validating the hostname by checking the `token_properties.hostname` field in each assessment response against your list of allowed domains. */
+  allowedDomains?: StringList | undefined;
+  /** Optional. Configuration for all API endpoints to protect with reCAPTCHA. If this field is not set, reCAPTCHA will not automatically request tokens on any API endpoints. */
+  protectedEndpointGroup?: GoogleCloudRecaptchaenterpriseV1ProtectedEndpointGroup | undefined;
 }
 export type GoogleCloudRecaptchaenterpriseV1ChallengeRuleChallengeOutcomeDifficultyEnum =
   | "CHALLENGE_SECURITY_PREFERENCE_UNSPECIFIED"
@@ -1145,7 +1145,7 @@ export interface GoogleCloudRecaptchaenterpriseV1ChallengeRuleChallengeOutcome {
 }
 /** Indicates that no challenge should be presented to the user. */
 export type GoogleCloudRecaptchaenterpriseV1ChallengeRuleNoChallengeOutcome =
-  GoogleCloudRecaptchaenterpriseV1FirewallActionAllowAction;
+  GoogleCloudRecaptchaenterpriseV1ChallengeRuleEvaluation;
 /** A rule to configure the behavior of reCAPTCHA for conditionally presenting a challenge. */
 export interface GoogleCloudRecaptchaenterpriseV1ChallengeRule {
   /** Optional. A CEL condition that must be met for this rule to apply. If unspecified, the rule applies unconditionally. The following fields can be referenced in the condition: * `score` * `user_ip_address` * `user_asn` * `user_agent` * `region_code` * `verified_bots.name` * `verified_bots.bot_type` Examples: * `score < 0.5` * `user_ip_address == "123.45.67.89"` * `user_agent.contains("Chrome")` * `score < 0.5 && user_ip_address == "123.45.67.89"` */
@@ -1153,7 +1153,7 @@ export interface GoogleCloudRecaptchaenterpriseV1ChallengeRule {
   /** Indicates that a challenge should be presented to the user. */
   challenge?: GoogleCloudRecaptchaenterpriseV1ChallengeRuleChallengeOutcome | undefined;
   /** Indicates that no challenge should be presented to the user. */
-  noChallenge?: GoogleCloudRecaptchaenterpriseV1FirewallActionAllowAction | undefined;
+  noChallenge?: GoogleCloudRecaptchaenterpriseV1ChallengeRuleEvaluation | undefined;
 }
 export type GoogleCloudRecaptchaenterpriseV1ChallengeRuleList =
   Array<GoogleCloudRecaptchaenterpriseV1ChallengeRule>;
@@ -1168,12 +1168,12 @@ export type GoogleCloudRecaptchaenterpriseV1ChallengeRuleGroupList =
   Array<GoogleCloudRecaptchaenterpriseV1ChallengeRuleGroup>;
 /** A complete configuration set containing multiple grouped rules defining the behavior of reCAPTCHA for fraud detection and prevention. */
 export interface GoogleCloudRecaptchaenterpriseV1Policy {
-  /** Identifier. Resource name for this policy. Format: "projects/{project}/keys/{key}/policy" for a policy under a key. */
-  name?: string | undefined;
   /** Required. Configuration for clients protected by this policy. */
   clientSettings?: GoogleCloudRecaptchaenterpriseV1ClientSettings | undefined;
   /** Optional. Rules to configure the behavior of reCAPTCHA for showing a challenge. Rule groups are evaluated in order. Evaluation stops when the first matching rule group is found. */
   challengeRuleGroups?: GoogleCloudRecaptchaenterpriseV1ChallengeRuleGroupList | undefined;
+  /** Identifier. Resource name for this policy. Format: "projects/{project}/keys/{key}/policy" for a policy under a key. */
+  name?: string | undefined;
 }
 export interface GetProjectsFirewallpoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1190,68 +1190,68 @@ export interface GetProjectsKeysRequest {
 export interface ListIpOverridesProjectsKeysRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The next_page_token value returned from a previous ListIpOverridesRequest, if any. */
-  pageToken?: string | undefined;
-  /** Optional. The maximum number of overrides to return. Default is 10. Max limit is 100. If the number of overrides is less than the page_size, all overrides are returned. If the page size is more than 100, it is coerced to 100. */
-  pageSize?: number | undefined;
   /** Required. The parent key for which the IP overrides are listed, in the format `projects/{project}/keys/{key}`. */
   parent: string;
+  /** Optional. The maximum number of overrides to return. Default is 10. Max limit is 100. If the number of overrides is less than the page_size, all overrides are returned. If the page size is more than 100, it is coerced to 100. */
+  pageSize?: number | undefined;
+  /** Optional. The next_page_token value returned from a previous ListIpOverridesRequest, if any. */
+  pageToken?: string | undefined;
 }
 export type GoogleCloudRecaptchaenterpriseV1IpOverrideDataList =
   Array<GoogleCloudRecaptchaenterpriseV1IpOverrideData>;
 /** Response for ListIpOverrides. */
 export interface GoogleCloudRecaptchaenterpriseV1ListIpOverridesResponse {
-  /** IP Overrides details. */
-  ipOverrides?: GoogleCloudRecaptchaenterpriseV1IpOverrideDataList | undefined;
   /** Token to retrieve the next page of results. If this field is empty, no keys remain in the results. */
   nextPageToken?: string | undefined;
+  /** IP Overrides details. */
+  ipOverrides?: GoogleCloudRecaptchaenterpriseV1IpOverrideDataList | undefined;
 }
 export interface ListProjectsFirewallpoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The maximum number of policies to return. Default is 10. Max limit is 1000. */
-  pageSize?: number | undefined;
-  /** Optional. The next_page_token value returned from a previous. ListFirewallPoliciesRequest, if any. */
-  pageToken?: string | undefined;
   /** Required. The name of the project to list the policies for, in the format `projects/{project}`. */
   parent: string;
+  /** Optional. The next_page_token value returned from a previous. ListFirewallPoliciesRequest, if any. */
+  pageToken?: string | undefined;
+  /** Optional. The maximum number of policies to return. Default is 10. Max limit is 1000. */
+  pageSize?: number | undefined;
 }
 export type GoogleCloudRecaptchaenterpriseV1FirewallPolicyList =
   Array<GoogleCloudRecaptchaenterpriseV1FirewallPolicy>;
 /** Response to request to list firewall policies belonging to a project. */
 export interface GoogleCloudRecaptchaenterpriseV1ListFirewallPoliciesResponse {
-  /** Policy details. */
-  firewallPolicies?: GoogleCloudRecaptchaenterpriseV1FirewallPolicyList | undefined;
   /** Token to retrieve the next page of results. It is set to empty if no policies remain in results. */
   nextPageToken?: string | undefined;
+  /** Policy details. */
+  firewallPolicies?: GoogleCloudRecaptchaenterpriseV1FirewallPolicyList | undefined;
 }
 export interface ListProjectsKeysRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. The name of the project that contains the keys that is listed, in the format `projects/{project}`. */
+  parent: string;
   /** Optional. The maximum number of keys to return. Default is 10. Max limit is 1000. */
   pageSize?: number | undefined;
   /** Optional. The next_page_token value returned from a previous. ListKeysRequest, if any. */
   pageToken?: string | undefined;
-  /** Required. The name of the project that contains the keys that is listed, in the format `projects/{project}`. */
-  parent: string;
 }
 export type GoogleCloudRecaptchaenterpriseV1KeyList = Array<GoogleCloudRecaptchaenterpriseV1Key>;
 /** Response to request to list keys in a project. */
 export interface GoogleCloudRecaptchaenterpriseV1ListKeysResponse {
-  /** Key details. */
-  keys?: GoogleCloudRecaptchaenterpriseV1KeyList | undefined;
   /** Token to retrieve the next page of results. It is set to empty if no keys remain in results. */
   nextPageToken?: string | undefined;
+  /** Key details. */
+  keys?: GoogleCloudRecaptchaenterpriseV1KeyList | undefined;
 }
 export interface ListProjectsRelatedaccountgroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A page token, received from a previous `ListRelatedAccountGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListRelatedAccountGroups` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Required. The name of the project to list related account groups from, in the format `projects/{project}`. */
-  parent: string;
   /** Optional. The maximum number of groups to return. The service might return fewer than this value. If unspecified, at most 50 groups are returned. The maximum value is 1000; values above 1000 are coerced to 1000. */
   pageSize?: number | undefined;
+  /** Required. The name of the project to list related account groups from, in the format `projects/{project}`. */
+  parent: string;
+  /** Optional. A page token, received from a previous `ListRelatedAccountGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListRelatedAccountGroups` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 /** A group of related accounts. */
 export interface GoogleCloudRecaptchaenterpriseV1RelatedAccountGroup {
@@ -1270,19 +1270,19 @@ export interface GoogleCloudRecaptchaenterpriseV1ListRelatedAccountGroupsRespons
 export interface ListProjectsRelatedaccountgroupsMembershipsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. The maximum number of accounts to return. The service might return fewer than this value. If unspecified, at most 50 accounts are returned. The maximum value is 1000; values above 1000 are coerced to 1000. */
+  pageSize?: number | undefined;
   /** Required. The resource name for the related account group in the format `projects/{project}/relatedaccountgroups/{relatedaccountgroup}`. */
   parent: string;
   /** Optional. A page token, received from a previous `ListRelatedAccountGroupMemberships` call. When paginating, all other parameters provided to `ListRelatedAccountGroupMemberships` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Optional. The maximum number of accounts to return. The service might return fewer than this value. If unspecified, at most 50 accounts are returned. The maximum value is 1000; values above 1000 are coerced to 1000. */
-  pageSize?: number | undefined;
 }
 /** A membership in a group of related accounts. */
 export interface GoogleCloudRecaptchaenterpriseV1RelatedAccountGroupMembership {
-  /** Deprecated: use `account_id` instead. The unique stable hashed account identifier of the member. The identifier corresponds to a `hashed_account_id` provided in a previous `CreateAssessment` or `AnnotateAssessment` call. */
-  hashedAccountId?: string | undefined;
   /** Required. Identifier. The resource name for this membership in the format `projects/{project}/relatedaccountgroups/{relatedaccountgroup}/memberships/{membership}`. */
   name?: string | undefined;
+  /** Deprecated: use `account_id` instead. The unique stable hashed account identifier of the member. The identifier corresponds to a `hashed_account_id` provided in a previous `CreateAssessment` or `AnnotateAssessment` call. */
+  hashedAccountId?: string | undefined;
   /** The unique stable account identifier of the member. The identifier corresponds to an `account_id` provided in a previous `CreateAssessment` or `AnnotateAssessment` call. */
   accountId?: string | undefined;
 }
@@ -1314,10 +1314,10 @@ export interface PatchProjectsFirewallpoliciesRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The mask to control which fields of the policy get updated. If the mask is not present, all fields are updated. */
-  updateMask?: string | undefined;
   /** Identifier. The resource name for the FirewallPolicy in the format `projects/{project}/firewallpolicies/{firewallpolicy}`. */
   name: string;
+  /** Optional. The mask to control which fields of the policy get updated. If the mask is not present, all fields are updated. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsKeysRequest extends Omit<
   GoogleCloudRecaptchaenterpriseV1Key,
@@ -1325,10 +1325,10 @@ export interface PatchProjectsKeysRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The mask to control which fields of the key get updated. If the mask is not present, all fields are updated. */
-  updateMask?: string | undefined;
   /** Identifier. The resource name for the Key in the format `projects/{project}/keys/{key}`. */
   name: string;
+  /** Optional. The mask to control which fields of the key get updated. If the mask is not present, all fields are updated. */
+  updateMask?: string | undefined;
 }
 /** The RemoveIpOverride request message. */
 export interface GoogleCloudRecaptchaenterpriseV1RemoveIpOverrideRequest {
@@ -1358,14 +1358,14 @@ export interface ReorderProjectsFirewallpoliciesRequest extends GoogleCloudRecap
 export interface GoogleCloudRecaptchaenterpriseV1ReorderFirewallPoliciesResponse {}
 /** The request message to search related account group memberships. */
 export interface GoogleCloudRecaptchaenterpriseV1SearchRelatedAccountGroupMembershipsRequest {
-  /** Optional. The maximum number of groups to return. The service might return fewer than this value. If unspecified, at most 50 groups are returned. The maximum value is 1000; values above 1000 are coerced to 1000. */
-  pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous `SearchRelatedAccountGroupMemberships` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `SearchRelatedAccountGroupMemberships` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Optional. The unique stable account identifier used to search connections. The identifier should correspond to an `account_id` provided in a previous `CreateAssessment` or `AnnotateAssessment` call. Either hashed_account_id or account_id must be set, but not both. */
-  accountId?: string | undefined;
   /** Optional. Deprecated: use `account_id` instead. The unique stable hashed account identifier used to search connections. The identifier should correspond to a `hashed_account_id` provided in a previous `CreateAssessment` or `AnnotateAssessment` call. Either hashed_account_id or account_id must be set, but not both. */
   hashedAccountId?: string | undefined;
+  /** Optional. A page token, received from a previous `SearchRelatedAccountGroupMemberships` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `SearchRelatedAccountGroupMemberships` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Optional. The maximum number of groups to return. The service might return fewer than this value. If unspecified, at most 50 groups are returned. The maximum value is 1000; values above 1000 are coerced to 1000. */
+  pageSize?: number | undefined;
+  /** Optional. The unique stable account identifier used to search connections. The identifier should correspond to an `account_id` provided in a previous `CreateAssessment` or `AnnotateAssessment` call. Either hashed_account_id or account_id must be set, but not both. */
+  accountId?: string | undefined;
 }
 export interface SearchProjectsRelatedaccountgroupmembershipsRequest extends GoogleCloudRecaptchaenterpriseV1SearchRelatedAccountGroupMembershipsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1388,10 +1388,10 @@ export interface UpdatePolicyProjectsKeysRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifier. Resource name for this policy. Format: "projects/{project}/keys/{key}/policy" for a policy under a key. */
-  name: string;
   /** Optional. The mask to control which fields of the policy get updated. If the mask is not present, all fields are updated. */
   updateMask?: string | undefined;
+  /** Identifier. Resource name for this policy. Format: "projects/{project}/keys/{key}/policy" for a policy under a key. */
+  name: string;
 }
 export type AddIpOverrideProjectsKeysError =
   | NotFound
@@ -1970,17 +1970,17 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          wafFeature: S.optional(S.String),
+          wafService: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1WafSettings" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           testingScore: S.optional(S.Number),
           testingChallenge: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1TestingOptions" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          wafService: S.optional(S.String),
-          wafFeature: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1WafSettings" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1999,52 +1999,52 @@ function __c2(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          challengeSecurityPreference: S.optional(S.String),
-          allowedDomains: S.optional(__S(1024, __c32, 0)),
+          challengeSettings: S.optional(__S(68, __c2, 4)),
           integrationType: S.optional(S.String),
           allowAmpTraffic: S.optional(S.Boolean),
-          challengeSettings: S.optional(__S(68, __c2, 4)),
+          challengeSecurityPreference: S.optional(S.String),
+          allowedDomains: S.optional(__S(1024, __c32, 0)),
           allowAllDomains: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1WebKeySettings" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          privateKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          teamId: S.optional(S.String),
-          keyId: S.optional(S.String),
+          allowAllPackageNames: S.optional(S.Boolean),
+          supportNonGoogleAppStoreDistribution: S.optional(S.Boolean),
+          allowedPackageNames: S.optional(__S(1024, __c32, 0)),
         }),
-      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1AppleDeveloperId" });
+      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1AndroidKeySettings" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          allowedBundleIds: S.optional(__S(1024, __c32, 0)),
-          appleDeveloperId: S.optional(__S(70, __c2, 6)),
-          allowAllBundleIds: S.optional(S.Boolean),
+          privateKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          keyId: S.optional(S.String),
+          teamId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1IOSKeySettings" });
+      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1AppleDeveloperId" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          allowedPackageNames: S.optional(__S(1024, __c32, 0)),
-          supportNonGoogleAppStoreDistribution: S.optional(S.Boolean),
-          allowAllPackageNames: S.optional(S.Boolean),
+          allowedBundleIds: S.optional(__S(1024, __c32, 0)),
+          appleDeveloperId: S.optional(__S(71, __c2, 7)),
+          allowAllBundleIds: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1AndroidKeySettings" });
+      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1IOSKeySettings" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          expressSettings: S.optional(__S(864, __c27, 0)),
-          testingOptions: S.optional(__S(64, __c2, 0)),
-          createTime: S.optional(S.String),
-          name: S.optional(S.String),
-          wafSettings: S.optional(__S(65, __c2, 1)),
           labels: S.optional(__S(32, __c1, 0)),
+          expressSettings: S.optional(__S(864, __c27, 0)),
+          wafSettings: S.optional(__S(64, __c2, 0)),
           displayName: S.optional(S.String),
+          testingOptions: S.optional(__S(65, __c2, 1)),
+          name: S.optional(S.String),
           webSettings: S.optional(__S(69, __c2, 5)),
-          iosSettings: S.optional(__S(71, __c2, 7)),
-          androidSettings: S.optional(__S(72, __c2, 8)),
+          androidSettings: S.optional(__S(70, __c2, 6)),
           universalSettings: S.optional(__S(864, __c27, 0)),
+          createTime: S.optional(S.String),
+          iosSettings: S.optional(__S(72, __c2, 8)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1Key" });
   }
@@ -2123,37 +2123,37 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          failedCount: S.optional(S.String),
-          nocaptchaCount: S.optional(S.String),
-          passedCount: S.optional(S.String),
-          pageloadCount: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1ChallengeMetrics" });
-    case 2:
-      return S.Array(__S(193, __c6, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           scoreBuckets: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1ScoreDistribution" });
+    case 2:
+      return S.Record(S.String, __S(193, __c6, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          actionMetrics: S.optional(__S(194, __c6, 2)),
+          overallMetrics: S.optional(__S(193, __c6, 1)),
+        }),
+      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1ScoreMetrics" });
     case 4:
-      return S.Record(S.String, __S(195, __c6, 3));
+      return S.Array(__S(195, __c6, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          actionMetrics: S.optional(__S(196, __c6, 4)),
-          overallMetrics: S.optional(__S(195, __c6, 3)),
+          passedCount: S.optional(S.String),
+          nocaptchaCount: S.optional(S.String),
+          failedCount: S.optional(S.String),
+          pageloadCount: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1ScoreMetrics" });
+      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1ChallengeMetrics" });
     case 6:
       return S.Array(__S(197, __c6, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          challengeMetrics: S.optional(__S(194, __c6, 2)),
+          scoreMetrics: S.optional(__S(196, __c6, 4)),
           name: S.optional(S.String),
-          scoreMetrics: S.optional(__S(198, __c6, 6)),
+          challengeMetrics: S.optional(__S(198, __c6, 6)),
           startTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1Metrics" });
@@ -2196,9 +2196,9 @@ function __c8(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          protectedEndpointGroup: S.optional(__S(258, __c8, 2)),
-          allowedDomains: S.optional(__S(1024, __c32, 0)),
           allowAllDomains: S.optional(S.Boolean),
+          allowedDomains: S.optional(__S(1024, __c32, 0)),
+          protectedEndpointGroup: S.optional(__S(258, __c8, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1ClientSettings" });
     case 4:
@@ -2229,9 +2229,9 @@ function __c8(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           clientSettings: S.optional(__S(259, __c8, 3)),
           challengeRuleGroups: S.optional(__S(264, __c8, 8)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1Policy" });
   }
@@ -2276,9 +2276,9 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2292,8 +2292,8 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          ipOverrides: S.optional(__S(353, __c11, 1)),
           nextPageToken: S.optional(S.String),
+          ipOverrides: S.optional(__S(353, __c11, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1ListIpOverridesResponse" });
   }
@@ -2304,9 +2304,9 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2320,8 +2320,8 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          firewallPolicies: S.optional(__S(385, __c12, 1)),
           nextPageToken: S.optional(S.String),
+          firewallPolicies: S.optional(__S(385, __c12, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1ListFirewallPoliciesResponse" });
   }
@@ -2332,9 +2332,9 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2348,8 +2348,8 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          keys: S.optional(__S(417, __c13, 1)),
           nextPageToken: S.optional(S.String),
+          keys: S.optional(__S(417, __c13, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1ListKeysResponse" });
   }
@@ -2360,9 +2360,9 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2396,9 +2396,9 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2414,8 +2414,8 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          hashedAccountId: S.optional(S.String),
           name: S.optional(S.String),
+          hashedAccountId: S.optional(S.String),
           accountId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1RelatedAccountGroupMembership" });
@@ -2466,8 +2466,8 @@ function __c18(j: number): any {
           __S(1060, __c33, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2487,8 +2487,8 @@ function __c19(j: number): any {
           __S(73, __c2, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2551,10 +2551,10 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number),
-          pageToken: S.optional(S.String),
-          accountId: S.optional(S.String),
           hashedAccountId: S.optional(S.String),
+          pageToken: S.optional(S.String),
+          pageSize: S.optional(S.Number),
+          accountId: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleCloudRecaptchaenterpriseV1SearchRelatedAccountGroupMembershipsRequest",
@@ -2585,8 +2585,8 @@ function __c23(j: number): any {
           __S(265, __c8, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2623,8 +2623,8 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ip: S.optional(S.String),
           overrideType: S.optional(S.String),
+          ip: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1IpOverrideData" });
   }
@@ -2659,21 +2659,21 @@ function __c28(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.Number),
-          eventType: S.optional(S.String),
-          eventTime: S.optional(S.String),
           reason: S.optional(S.String),
+          eventTime: S.optional(S.String),
+          eventType: S.optional(S.String),
+          value: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1TransactionEvent" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          hashedAccountId: S.optional(S.String),
+          reasons: S.optional(__S(928, __c29, 0)),
           phoneAuthenticationEvent: S.optional(__S(896, __c28, 0)),
+          transactionEvent: S.optional(__S(897, __c28, 1)),
+          hashedAccountId: S.optional(S.String),
           annotation: S.optional(S.String),
           accountId: S.optional(S.String),
-          transactionEvent: S.optional(__S(897, __c28, 1)),
-          reasons: S.optional(__S(928, __c29, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1AnnotateAssessmentRequest" });
     case 3:
@@ -2708,16 +2708,16 @@ function __c30(j: number): any {
           reason: S.optional(S.String),
         }),
       ).annotate({
-        identifier: "GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentAccountTrustReason",
+        identifier: "GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentAccountRiskReason",
       });
     case 1:
       return S.Array(__S(960, __c30, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          riskReasons: S.optional(__S(961, __c30, 1)),
           trustReasons: S.optional(__S(961, __c30, 1)),
           risk: S.optional(S.Number),
-          riskReasons: S.optional(__S(961, __c30, 1)),
         }),
       ).annotate({
         identifier:
@@ -2731,33 +2731,6 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessment" });
     case 4:
-      return S.Record(S.String, S.Unknown);
-    case 5:
-      return S.Array(__S(964, __c30, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          details: S.optional(__S(965, __c30, 5)),
-          code: S.optional(S.Number),
-          message: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleRpcStatus" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          firewallPolicy: S.optional(__S(1060, __c33, 4)),
-          error: S.optional(__S(966, __c30, 6)),
-        }),
-      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1FirewallPolicyAssessment" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          risk: S.optional(S.Number),
-        }),
-      ).annotate({
-        identifier: "GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentCardTestingVerdict",
-      });
-    case 9:
       return S.suspend(() =>
         S.Struct({
           trust: S.optional(S.Number),
@@ -2766,261 +2739,289 @@ function __c30(j: number): any {
         identifier:
           "GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentBehavioralTrustVerdict",
       });
-    case 10:
+    case 5:
       return S.suspend(() =>
         S.Struct({
+          risk: S.optional(S.Number),
+        }),
+      ).annotate({
+        identifier:
+          "GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentStolenInstrumentVerdict",
+      });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          behavioralTrustVerdict: S.optional(__S(964, __c30, 4)),
           riskReasons: S.optional(__S(961, __c30, 1)),
+          stolenInstrumentVerdict: S.optional(__S(965, __c30, 5)),
+          cardTestingVerdict: S.optional(__S(965, __c30, 5)),
           transactionRisk: S.optional(S.Number),
-          cardTestingVerdict: S.optional(__S(968, __c30, 8)),
-          stolenInstrumentVerdict: S.optional(__S(968, __c30, 8)),
-          behavioralTrustVerdict: S.optional(__S(969, __c30, 9)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessment" });
-    case 11:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          verificationLevel: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1BotVerificationInfo" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          botType: S.optional(S.String),
-          verificationInfo: S.optional(__S(971, __c30, 11)),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1Bot" });
-    case 13:
-      return S.Array(__S(972, __c30, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          verifiedBots: S.optional(__S(973, __c30, 13)),
-          detectedBots: S.optional(__S(973, __c30, 13)),
-          score: S.optional(S.Number),
-          reasons: S.optional(__S(928, __c29, 0)),
-          challenge: S.optional(S.String),
-          extendedVerdictReasons: S.optional(__S(1024, __c32, 0)),
-          lastChallengeType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1RiskAnalysis" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          client: S.optional(S.String),
           version: S.optional(S.String),
+          client: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1AssessmentEnvironment" });
-    case 16:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           reasons: S.optional(__S(928, __c29, 0)),
           risk: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1SmsTollFraudVerdict" });
-    case 17:
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          smsTollFraudVerdict: S.optional(__S(976, __c30, 16)),
+          smsTollFraudVerdict: S.optional(__S(968, __c30, 8)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1PhoneFraudAssessment" });
-    case 18:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          email: S.optional(S.String),
-          phoneNumber: S.optional(S.String),
-          username: S.optional(S.String),
+          encryptedUserCredentialsHash: S.optional(S.String),
+          lookupHashPrefix: S.optional(S.String),
+          encryptedLeakMatchPrefixes: S.optional(__S(1024, __c32, 0)),
+          reencryptedUserCredentialsHash: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1UserId" });
-    case 19:
-      return S.Array(__S(978, __c30, 18));
-    case 20:
+      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1PrivatePasswordLeakVerification" });
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          createAccountTime: S.optional(S.String),
-          accountId: S.optional(S.String),
-          userIds: S.optional(__S(979, __c30, 19)),
-        }),
-      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1UserInfo" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          creationMs: S.optional(S.String),
-          emailVerified: S.optional(S.Boolean),
-          phoneVerified: S.optional(S.Boolean),
-          email: S.optional(S.String),
-          phoneNumber: S.optional(S.String),
-          accountId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1TransactionDataUser" });
-    case 22:
-      return S.Array(__S(981, __c30, 21));
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          cvvResponseCode: S.optional(S.String),
-          gatewayResponseCode: S.optional(S.String),
-          avsResponseCode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1TransactionDataGatewayInfo" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          postalCode: S.optional(S.String),
-          recipient: S.optional(S.String),
-          address: S.optional(__S(1024, __c32, 0)),
-          regionCode: S.optional(S.String),
-          locality: S.optional(S.String),
-          administrativeArea: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1TransactionDataAddress" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          quantity: S.optional(S.String),
-          name: S.optional(S.String),
-          merchantAccountId: S.optional(S.String),
-          value: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1TransactionDataItem" });
-    case 26:
-      return S.Array(__S(985, __c30, 25));
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          transactionId: S.optional(S.String),
-          merchants: S.optional(__S(982, __c30, 22)),
-          cardBin: S.optional(S.String),
-          shippingValue: S.optional(S.Number),
-          currencyCode: S.optional(S.String),
-          gatewayInfo: S.optional(__S(983, __c30, 23)),
-          shippingAddress: S.optional(__S(984, __c30, 24)),
-          user: S.optional(__S(981, __c30, 21)),
-          cardLastFour: S.optional(S.String),
-          items: S.optional(__S(986, __c30, 26)),
-          paymentMethod: S.optional(S.String),
-          value: S.optional(S.Number),
-          billingAddress: S.optional(__S(984, __c30, 24)),
-        }),
-      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1TransactionData" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          userInfo: S.optional(__S(980, __c30, 20)),
-          firewallPolicyEvaluation: S.optional(S.Boolean),
-          siteKey: S.optional(S.String),
-          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          requestedUri: S.optional(S.String),
-          headers: S.optional(__S(1024, __c32, 0)),
-          ja3: S.optional(S.String),
-          ja4: S.optional(S.String),
-          wafTokenAssessment: S.optional(S.Boolean),
-          fraudPrevention: S.optional(S.String),
-          userIpAddress: S.optional(S.String),
-          hashedAccountId: S.optional(S.String),
-          expectedAction: S.optional(S.String),
-          transactionData: S.optional(__S(987, __c30, 27)),
-          userAgent: S.optional(S.String),
-          express: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1Event" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          lastVerificationTime: S.optional(S.String),
+          requestToken: S.optional(S.String),
           phoneNumber: S.optional(S.String),
           emailAddress: S.optional(S.String),
-          requestToken: S.optional(S.String),
+          lastVerificationTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1EndpointVerificationInfo" });
-    case 30:
-      return S.Array(__S(989, __c30, 29));
-    case 31:
+    case 12:
+      return S.Array(__S(971, __c30, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          endpoints: S.optional(__S(990, __c30, 30)),
-          languageCode: S.optional(S.String),
+          endpoints: S.optional(__S(972, __c30, 12)),
           latestVerificationResult: S.optional(S.String),
           username: S.optional(S.String),
+          languageCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1AccountVerificationInfo" });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           challengeRuleEvaluation: S.optional(__S(864, __c27, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1PolicyEvaluation" });
-    case 1:
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          cardLabels: S.optional(__S(928, __c29, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1FraudSignalsCardSignals" });
+    case 16:
       return S.suspend(() =>
         S.Struct({
           syntheticRisk: S.optional(S.Number),
           activeDaysLowerBound: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1FraudSignalsUserSignals" });
-    case 2:
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          cardLabels: S.optional(__S(928, __c29, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1FraudSignalsCardSignals" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          userSignals: S.optional(__S(993, __c31, 1)),
-          cardSignals: S.optional(__S(994, __c31, 2)),
+          cardSignals: S.optional(__S(975, __c30, 15)),
+          userSignals: S.optional(__S(976, __c30, 16)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1FraudSignals" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          lookupHashPrefix: S.optional(S.String),
-          encryptedUserCredentialsHash: S.optional(S.String),
-          reencryptedUserCredentialsHash: S.optional(S.String),
-          encryptedLeakMatchPrefixes: S.optional(__S(1024, __c32, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1PrivatePasswordLeakVerification" });
-    case 5:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           userIpAddress: S.optional(S.String),
           userAgent: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1TokenPropertiesClientProperties" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          clientProperties: S.optional(__S(978, __c30, 18)),
+          iosBundleId: S.optional(S.String),
+          androidPackageName: S.optional(S.String),
+          valid: S.optional(S.Boolean),
+          clientSignalsFailed: S.optional(S.Boolean),
+          action: S.optional(S.String),
+          hostname: S.optional(S.String),
+          invalidReason: S.optional(S.String),
+          createTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1TokenProperties" });
+    case 20:
+      return S.Record(S.String, S.Unknown);
+    case 21:
+      return S.Array(__S(980, __c30, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.Number),
+          message: S.optional(S.String),
+          details: S.optional(__S(981, __c30, 21)),
+        }),
+      ).annotate({ identifier: "GoogleRpcStatus" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          firewallPolicy: S.optional(__S(1060, __c33, 4)),
+          error: S.optional(__S(982, __c30, 22)),
+        }),
+      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1FirewallPolicyAssessment" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          emailVerified: S.optional(S.Boolean),
+          phoneNumber: S.optional(S.String),
+          phoneVerified: S.optional(S.Boolean),
+          email: S.optional(S.String),
+          accountId: S.optional(S.String),
+          creationMs: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1TransactionDataUser" });
+    case 25:
+      return S.Array(__S(984, __c30, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          postalCode: S.optional(S.String),
+          address: S.optional(__S(1024, __c32, 0)),
+          administrativeArea: S.optional(S.String),
+          regionCode: S.optional(S.String),
+          locality: S.optional(S.String),
+          recipient: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1TransactionDataAddress" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          merchantAccountId: S.optional(S.String),
+          quantity: S.optional(S.String),
+          value: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1TransactionDataItem" });
+    case 28:
+      return S.Array(__S(987, __c30, 27));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          avsResponseCode: S.optional(S.String),
+          cvvResponseCode: S.optional(S.String),
+          gatewayResponseCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1TransactionDataGatewayInfo" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          shippingValue: S.optional(S.Number),
+          user: S.optional(__S(984, __c30, 24)),
+          value: S.optional(S.Number),
+          paymentMethod: S.optional(S.String),
+          cardLastFour: S.optional(S.String),
+          merchants: S.optional(__S(985, __c30, 25)),
+          billingAddress: S.optional(__S(986, __c30, 26)),
+          items: S.optional(__S(988, __c30, 28)),
+          transactionId: S.optional(S.String),
+          currencyCode: S.optional(S.String),
+          gatewayInfo: S.optional(__S(989, __c30, 29)),
+          shippingAddress: S.optional(__S(986, __c30, 26)),
+          cardBin: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1TransactionData" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          phoneNumber: S.optional(S.String),
+          email: S.optional(S.String),
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1UserId" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(991, __c30, 31));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          createAccountTime: S.optional(S.String),
+          accountId: S.optional(S.String),
+          userIds: S.optional(__S(992, __c31, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1UserInfo" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          fraudPrevention: S.optional(S.String),
+          expectedAction: S.optional(S.String),
+          express: S.optional(S.Boolean),
+          transactionData: S.optional(__S(990, __c30, 30)),
+          firewallPolicyEvaluation: S.optional(S.Boolean),
+          siteKey: S.optional(S.String),
+          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          hashedAccountId: S.optional(S.String),
+          wafTokenAssessment: S.optional(S.Boolean),
+          ja4: S.optional(S.String),
+          userAgent: S.optional(S.String),
+          ja3: S.optional(S.String),
+          headers: S.optional(__S(1024, __c32, 0)),
+          userIpAddress: S.optional(S.String),
+          requestedUri: S.optional(S.String),
+          userInfo: S.optional(__S(993, __c31, 1)),
+        }),
+      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1Event" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          verificationLevel: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1BotVerificationInfo" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          botType: S.optional(S.String),
+          verificationInfo: S.optional(__S(995, __c31, 3)),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1Bot" });
+    case 5:
+      return S.Array(__S(996, __c31, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          clientProperties: S.optional(__S(997, __c31, 5)),
-          valid: S.optional(S.Boolean),
-          hostname: S.optional(S.String),
-          iosBundleId: S.optional(S.String),
-          createTime: S.optional(S.String),
-          invalidReason: S.optional(S.String),
-          action: S.optional(S.String),
-          clientSignalsFailed: S.optional(S.Boolean),
-          androidPackageName: S.optional(S.String),
+          score: S.optional(S.Number),
+          lastChallengeType: S.optional(S.String),
+          verifiedBots: S.optional(__S(997, __c31, 5)),
+          detectedBots: S.optional(__S(997, __c31, 5)),
+          extendedVerdictReasons: S.optional(__S(1024, __c32, 0)),
+          challenge: S.optional(S.String),
+          reasons: S.optional(__S(928, __c29, 0)),
         }),
-      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1TokenProperties" });
+      ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1RiskAnalysis" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           accountDefenderAssessment: S.optional(__S(963, __c30, 3)),
-          firewallPolicyAssessment: S.optional(__S(967, __c30, 7)),
-          fraudPreventionAssessment: S.optional(__S(970, __c30, 10)),
-          riskAnalysis: S.optional(__S(974, __c30, 14)),
-          assessmentEnvironment: S.optional(__S(975, __c30, 15)),
-          phoneFraudAssessment: S.optional(__S(977, __c30, 17)),
-          event: S.optional(__S(988, __c30, 28)),
+          fraudPreventionAssessment: S.optional(__S(966, __c30, 6)),
+          assessmentEnvironment: S.optional(__S(967, __c30, 7)),
+          phoneFraudAssessment: S.optional(__S(969, __c30, 9)),
+          privatePasswordLeakVerification: S.optional(__S(970, __c30, 10)),
+          accountVerification: S.optional(__S(973, __c30, 13)),
           name: S.optional(S.String),
-          accountVerification: S.optional(__S(991, __c30, 31)),
-          policyEvaluation: S.optional(__S(992, __c31, 0)),
-          fraudSignals: S.optional(__S(995, __c31, 3)),
-          privatePasswordLeakVerification: S.optional(__S(996, __c31, 4)),
-          tokenProperties: S.optional(__S(998, __c31, 6)),
+          policyEvaluation: S.optional(__S(974, __c30, 14)),
+          fraudSignals: S.optional(__S(977, __c30, 17)),
+          tokenProperties: S.optional(__S(979, __c30, 19)),
+          firewallPolicyAssessment: S.optional(__S(983, __c30, 23)),
+          event: S.optional(__S(994, __c31, 2)),
+          riskAnalysis: S.optional(__S(998, __c31, 6)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1Assessment" });
     case 8:
@@ -3066,10 +3067,10 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           substitute: S.optional(__S(1056, __c33, 0)),
+          block: S.optional(__S(864, __c27, 0)),
           allow: S.optional(__S(864, __c27, 0)),
           includeRecaptchaScript: S.optional(__S(864, __c27, 0)),
           redirect: S.optional(__S(864, __c27, 0)),
-          block: S.optional(__S(864, __c27, 0)),
           setHeader: S.optional(__S(1057, __c33, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1FirewallAction" });
@@ -3078,11 +3079,11 @@ function __c33(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          condition: S.optional(S.String),
           description: S.optional(S.String),
-          path: S.optional(S.String),
           name: S.optional(S.String),
           actions: S.optional(__S(1059, __c33, 3)),
+          path: S.optional(S.String),
+          condition: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1FirewallPolicy" });
   }

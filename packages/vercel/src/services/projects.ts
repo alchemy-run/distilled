@@ -1857,6 +1857,8 @@ export interface CreateProjectResponseMicrofrontendsCase1 {
   freeProjectForLegacyLimits?: boolean | undefined;
   /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
   groupIds: CreateProjectResponseMicrofrontendsCase1GroupIdsList;
+  /** Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments. */
+  inheritStandardProtectionAsAll?: boolean | undefined;
   isDefaultApp?: boolean | undefined;
   /** Whether observability data should be routed to this microfrontend project or a root project. */
   routeObservabilityToThisProject?: boolean | undefined;
@@ -5913,6 +5915,8 @@ export interface DeleteProjectAvatarResponseMicrofrontendsCase1 {
   freeProjectForLegacyLimits?: boolean | undefined;
   /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
   groupIds: DeleteProjectAvatarResponseMicrofrontendsCase1GroupIdsList;
+  /** Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments. */
+  inheritStandardProtectionAsAll?: boolean | undefined;
   isDefaultApp?: boolean | undefined;
   /** Whether observability data should be routed to this microfrontend project or a root project. */
   routeObservabilityToThisProject?: boolean | undefined;
@@ -10300,6 +10304,8 @@ export interface GetProjectResponseMicrofrontendsCase1 {
   freeProjectForLegacyLimits?: boolean | undefined;
   /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
   groupIds: GetProjectResponseMicrofrontendsCase1GroupIdsList;
+  /** Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments. */
+  inheritStandardProtectionAsAll?: boolean | undefined;
   isDefaultApp?: boolean | undefined;
   /** Whether observability data should be routed to this microfrontend project or a root project. */
   routeObservabilityToThisProject?: boolean | undefined;
@@ -18114,6 +18120,8 @@ export interface GetProjectsResponseBodyCase2ProjectsItemMicrofrontendsCase1 {
   freeProjectForLegacyLimits?: boolean | undefined;
   /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
   groupIds: GetProjectsResponseBodyCase2ProjectsItemMicrofrontendsCase1GroupIdsList;
+  /** Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments. */
+  inheritStandardProtectionAsAll?: boolean | undefined;
   isDefaultApp?: boolean | undefined;
   /** Whether observability data should be routed to this microfrontend project or a root project. */
   routeObservabilityToThisProject?: boolean | undefined;
@@ -21811,6 +21819,8 @@ export interface UpdateMicrofrontendsRequest {
   doNotRouteWithMicrofrontendsRouting?: boolean | undefined;
   /** Whether requests routed to this project skip the default application's managed rulesets, so only this project's own managed rulesets apply. Can only be set for child applications. */
   doNotInheritDefaultAppManagedRules?: boolean | undefined;
+  /** Whether the default application's Standard Protection also protects this project's production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. Can only be set for child applications. */
+  inheritStandardProtectionAsAll?: boolean | undefined;
 }
 export type UpdateMicrofrontendsResponseAliasItemConfiguredBy = "A" | "CNAME" | "dns-01" | "http";
 export type UpdateMicrofrontendsResponseAliasItemDeploymentAliasList = Array<string>;
@@ -23053,6 +23063,8 @@ export interface UpdateMicrofrontendsResponseMicrofrontendsCase1 {
   freeProjectForLegacyLimits?: boolean | undefined;
   /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
   groupIds: UpdateMicrofrontendsResponseMicrofrontendsCase1GroupIdsList;
+  /** Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments. */
+  inheritStandardProtectionAsAll?: boolean | undefined;
   isDefaultApp?: boolean | undefined;
   /** Whether observability data should be routed to this microfrontend project or a root project. */
   routeObservabilityToThisProject?: boolean | undefined;
@@ -27378,6 +27390,8 @@ export interface UpdateProjectResponseMicrofrontendsCase1 {
   freeProjectForLegacyLimits?: boolean | undefined;
   /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
   groupIds: UpdateProjectResponseMicrofrontendsCase1GroupIdsList;
+  /** Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments. */
+  inheritStandardProtectionAsAll?: boolean | undefined;
   isDefaultApp?: boolean | undefined;
   /** Whether observability data should be routed to this microfrontend project or a root project. */
   routeObservabilityToThisProject?: boolean | undefined;
@@ -31080,6 +31094,8 @@ export interface UploadProjectAvatarResponseMicrofrontendsCase1 {
   freeProjectForLegacyLimits?: boolean | undefined;
   /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
   groupIds: UploadProjectAvatarResponseMicrofrontendsCase1GroupIdsList;
+  /** Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments. */
+  inheritStandardProtectionAsAll?: boolean | undefined;
   isDefaultApp?: boolean | undefined;
   /** Whether observability data should be routed to this microfrontend project or a root project. */
   routeObservabilityToThisProject?: boolean | undefined;
@@ -34224,7 +34240,7 @@ export const uploadProjectAvatar: API.OperationMethod<
 }));
 
 export type VerifyProjectDomainError = BadRequest | Forbidden | NotFound | VercelOpError;
-/** Verify project domain Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain's `verification` challenge. */
+/** Verify project domain Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain's `verification` challenge. When HTTP verification is enabled and both probes fail, a verification error can include `error.httpVerification.attempts`. The array has one entry for `http://` and one for `https://`. Each entry contains the challenge `url`, a failure `reason`, and the HTTP `status` when available. Possible reasons are `redirect`, `unexpected_status`, `timeout`, `body_mismatch`, `response_too_large`, and `request_failed`. */
 export const verifyProjectDomain: API.OperationMethod<
   VerifyProjectDomainRequest,
   VerifyProjectDomainResponse,
@@ -35727,6 +35743,7 @@ function __c26(j: number): any {
           routeObservabilityToThisProject: S.optional(S.Boolean),
           doNotRouteWithMicrofrontendsRouting: S.optional(S.Boolean),
           doNotInheritDefaultAppManagedRules: S.optional(S.Boolean),
+          inheritStandardProtectionAsAll: S.optional(S.Boolean),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/v1/projects/{projectId}/microfrontends", code: 200 }),
         ),

@@ -128,19 +128,11 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface GoogleProtobufEmpty {}
-export type DocumentMap = { [key: string]: unknown | undefined };
-export type DocumentMapList = Array<DocumentMap>;
-/** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
-export interface Status {
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
+/** Configuration options for a custom domain. */
+export interface DomainConfig {
+  /** Immutable. Domain used by Workstations for HTTP ingress. */
+  domain?: string | undefined;
 }
-export type StatusList = Array<Status>;
-export type StringMap = { [key: string]: string | undefined };
 export type IntegerList = Array<number>;
 /** Configuration options for Cluster HTTP Gateway. */
 export interface GatewayConfig {
@@ -149,73 +141,81 @@ export interface GatewayConfig {
   /** Optional. Whether HTTP/2 is enabled for this workstation cluster. Defaults to false. */
   http2Enabled?: boolean | undefined;
 }
-/** Configuration options for a custom domain. */
-export interface DomainConfig {
-  /** Immutable. Domain used by Workstations for HTTP ingress. */
-  domain?: string | undefined;
-}
+export type StringMap = { [key: string]: string | undefined };
 export type StringList = Array<string>;
 /** Configuration options for private workstation clusters. */
 export interface PrivateClusterConfig {
+  /** Output only. Service attachment URI for the workstation cluster. The service attachment is created when private endpoint is enabled. To access workstations in the workstation cluster, configure access to the managed service using [Private Service Connect](https://cloud.google.com/vpc/docs/configure-private-service-connect-services). */
+  serviceAttachmentUri?: string | undefined;
   /** Output only. Hostname for the workstation cluster. This field will be populated only when private endpoint is enabled. To access workstations in the workstation cluster, create a new DNS zone mapping this domain name to an internal IP address and a forwarding rule mapping that address to the service attachment. */
   clusterHostname?: string | undefined;
   /** Optional. Additional projects that are allowed to attach to the workstation cluster's service attachment. By default, the workstation cluster's project and the VPC host project (if different) are allowed. */
   allowedProjects?: StringList | undefined;
-  /** Output only. Service attachment URI for the workstation cluster. The service attachment is created when private endpoint is enabled. To access workstations in the workstation cluster, configure access to the managed service using [Private Service Connect](https://cloud.google.com/vpc/docs/configure-private-service-connect-services). */
-  serviceAttachmentUri?: string | undefined;
   /** Immutable. Whether Workstations endpoint is private. */
   enablePrivateEndpoint?: boolean | undefined;
 }
+export type DocumentMap = { [key: string]: unknown | undefined };
+export type DocumentMapList = Array<DocumentMap>;
+/** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
+export interface Status {
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
+}
+export type StatusList = Array<Status>;
 /** A workstation cluster resource in the Cloud Workstations API. Defines a group of workstations in a particular region and the VPC network they're attached to. */
 export interface WorkstationCluster {
-  /** Immutable. Name of the Compute Engine subnetwork in which instances associated with this workstation cluster will be created. Must be part of the subnetwork specified for this workstation cluster. */
-  subnetwork?: string | undefined;
-  /** Optional. Specifies the redirect URL for unauthorized requests received by workstation VMs in this cluster. Redirects to this endpoint will send a base64 encoded `state` query param containing the target workstation name and original request hostname. The endpoint is responsible for retrieving a token using `GenerateAccessToken` and redirecting back to the original hostname with the token. */
-  workstationAuthorizationUrl?: string | undefined;
-  /** Output only. Indicates whether this workstation cluster is currently being updated to match its intended state. */
-  reconciling?: boolean | undefined;
-  /** Optional. Human-readable name for this workstation cluster. */
-  displayName?: string | undefined;
-  /** Identifier. Full name of this workstation cluster. */
-  name?: string | undefined;
-  /** Output only. Status conditions describing the workstation cluster's current state. */
-  conditions?: StatusList | undefined;
-  /** Optional. Client-specified annotations. */
-  annotations?: StringMap | undefined;
-  /** Optional. [Labels](https://cloud.google.com/workstations/docs/label-resources) that are applied to the workstation cluster and that are also propagated to the underlying Compute Engine resources. */
-  labels?: StringMap | undefined;
-  /** Output only. Time when this workstation cluster was soft-deleted. */
-  deleteTime?: string | undefined;
-  /** Output only. The private IP address of the control plane for this workstation cluster. Workstation VMs need access to this IP address to work with the service, so make sure that your firewall rules allow egress from the workstation VMs to this address. */
-  controlPlaneIp?: string | undefined;
-  /** Optional. Configuration options for Cluster HTTP Gateway. */
-  gatewayConfig?: GatewayConfig | undefined;
-  /** Output only. Time when this workstation cluster was created. */
-  createTime?: string | undefined;
-  /** Optional. Checksum computed by the server. May be sent on update and delete requests to make sure that the client has an up-to-date value before proceeding. */
-  etag?: string | undefined;
-  /** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: "123/environment": "production", "123/costCenter": "marketing" */
-  tags?: StringMap | undefined;
-  /** Optional. Specifies the launch URL for workstations in this cluster. Requests sent to unstarted workstations will be redirected to this URL. Requests redirected to the launch endpoint will be sent with a `workstation` and `project` query parameter containing the full workstation resource name and project ID, respectively. The launch endpoint is responsible for starting the workstation, polling it until it reaches `STATE_RUNNING`, and then issuing a redirect to the workstation's host URL. */
-  workstationLaunchUrl?: string | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzi?: boolean | undefined;
-  /** Output only. A system-assigned unique identifier for this workstation cluster. */
-  uid?: string | undefined;
-  /** Output only. Time when this workstation cluster was most recently updated. */
-  updateTime?: string | undefined;
-  /** Immutable. Name of the Compute Engine network in which instances associated with this workstation cluster will be created. */
-  network?: string | undefined;
-  /** Optional. Specifies a custom base URL for the Google Cloud Console. This field is intended to be user-configurable to support data residency for Cloud Workstations users. This will be used generally for user journeys where users need to go to the Cloud Console from Code OSS. When the Auth and Launch URLs are unset, this will be used as the base URL for those endpoints if set. */
-  consoleBaseUrl?: string | undefined;
   /** Optional. Configuration options for a custom domain. */
   domainConfig?: DomainConfig | undefined;
-  /** Optional. Configuration for private workstation cluster. */
-  privateClusterConfig?: PrivateClusterConfig | undefined;
-  /** Output only. Whether this workstation cluster is in degraded mode, in which case it may require user action to restore full functionality. The conditions field contains detailed information about the status of the cluster. */
-  degraded?: boolean | undefined;
+  /** Identifier. Full name of this workstation cluster. */
+  name?: string | undefined;
+  /** Immutable. Name of the Compute Engine network in which instances associated with this workstation cluster will be created. */
+  network?: string | undefined;
+  /** Output only. Indicates whether this workstation cluster is currently being updated to match its intended state. */
+  reconciling?: boolean | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzi?: boolean | undefined;
+  /** Output only. The private IP address of the control plane for this workstation cluster. Workstation VMs need access to this IP address to work with the service, so make sure that your firewall rules allow egress from the workstation VMs to this address. */
+  controlPlaneIp?: string | undefined;
+  /** Optional. Human-readable name for this workstation cluster. */
+  displayName?: string | undefined;
+  /** Immutable. Name of the Compute Engine subnetwork in which instances associated with this workstation cluster will be created. Must be part of the subnetwork specified for this workstation cluster. */
+  subnetwork?: string | undefined;
   /** Output only. Reserved for future use. */
   satisfiesPzs?: boolean | undefined;
+  /** Optional. Specifies the redirect URL for unauthorized requests received by workstation VMs in this cluster. Redirects to this endpoint will send a base64 encoded `state` query param containing the target workstation name and original request hostname. The endpoint is responsible for retrieving a token using `GenerateAccessToken` and redirecting back to the original hostname with the token. */
+  workstationAuthorizationUrl?: string | undefined;
+  /** Optional. Configuration options for Cluster HTTP Gateway. */
+  gatewayConfig?: GatewayConfig | undefined;
+  /** Optional. [Labels](https://cloud.google.com/workstations/docs/label-resources) that are applied to the workstation cluster and that are also propagated to the underlying Compute Engine resources. */
+  labels?: StringMap | undefined;
+  /** Output only. A system-assigned unique identifier for this workstation cluster. */
+  uid?: string | undefined;
+  /** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: "123/environment": "production", "123/costCenter": "marketing" */
+  tags?: StringMap | undefined;
+  /** Optional. Specifies a custom base URL for the Google Cloud Console. This field is intended to be user-configurable to support data residency for Cloud Workstations users. This will be used generally for user journeys where users need to go to the Cloud Console from Code OSS. When the Auth and Launch URLs are unset, this will be used as the base URL for those endpoints if set. */
+  consoleBaseUrl?: string | undefined;
+  /** Optional. Configuration for private workstation cluster. */
+  privateClusterConfig?: PrivateClusterConfig | undefined;
+  /** Optional. Specifies the launch URL for workstations in this cluster. Requests sent to unstarted workstations will be redirected to this URL. Requests redirected to the launch endpoint will be sent with a `workstation` and `project` query parameter containing the full workstation resource name and project ID, respectively. The launch endpoint is responsible for starting the workstation, polling it until it reaches `STATE_RUNNING`, and then issuing a redirect to the workstation's host URL. */
+  workstationLaunchUrl?: string | undefined;
+  /** Output only. Whether this workstation cluster is in degraded mode, in which case it may require user action to restore full functionality. The conditions field contains detailed information about the status of the cluster. */
+  degraded?: boolean | undefined;
+  /** Optional. Checksum computed by the server. May be sent on update and delete requests to make sure that the client has an up-to-date value before proceeding. */
+  etag?: string | undefined;
+  /** Output only. Time when this workstation cluster was most recently updated. */
+  updateTime?: string | undefined;
+  /** Output only. Time when this workstation cluster was soft-deleted. */
+  deleteTime?: string | undefined;
+  /** Optional. Client-specified annotations. */
+  annotations?: StringMap | undefined;
+  /** Output only. Time when this workstation cluster was created. */
+  createTime?: string | undefined;
+  /** Output only. Status conditions describing the workstation cluster's current state. */
+  conditions?: StatusList | undefined;
 }
 export interface CreateProjectsLocationsWorkstationClustersRequest extends WorkstationCluster {
   /** Selector specifying which fields to include in a partial response. */
@@ -229,16 +229,32 @@ export interface CreateProjectsLocationsWorkstationClustersRequest extends Works
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
+}
+export type WorkstationConfigIdleActionEnum = "IDLE_ACTION_UNSPECIFIED" | "STOP" | "SUSPEND";
+/** A Docker container. */
+export interface Container {
+  /** Optional. If set, overrides the default ENTRYPOINT specified by the image. */
+  command?: StringList | undefined;
+  /** Optional. Arguments passed to the entrypoint. */
+  args?: StringList | undefined;
+  /** Optional. If set, overrides the default DIR specified by the image. */
+  workingDir?: string | undefined;
+  /** Optional. Environment variables passed to the container's entrypoint. */
+  env?: StringMap | undefined;
+  /** Optional. Deprecated: Specify USER in your container image instead. This still runs the container in privileged mode. */
+  runAsUser?: number | undefined;
+  /** Optional. A Docker container image that defines a custom environment. Cloud Workstations provides a number of [preconfigured images](https://cloud.google.com/workstations/docs/preconfigured-base-images), but you can create your own [custom container images](https://cloud.google.com/workstations/docs/custom-container-images). If using a private image, the `host.gceInstance.serviceAccount` field must be specified in the workstation configuration. If using a custom container image, the service account must have [Artifact Registry Reader](https://cloud.google.com/artifact-registry/docs/access-control#roles) permission to pull the specified image. Otherwise, the image must be publicly accessible. */
+  image?: string | undefined;
 }
 export type GceRegionalPersistentDiskReclaimPolicyEnum =
   | "RECLAIM_POLICY_UNSPECIFIED"
@@ -246,18 +262,18 @@ export type GceRegionalPersistentDiskReclaimPolicyEnum =
   | "RETAIN";
 /** A Persistent Directory backed by a Compute Engine regional persistent disk. The persistent_directories field is repeated, but it may contain only one entry. It creates a [persistent disk](https://cloud.google.com/compute/docs/disks/persistent-disks) that mounts to the workstation VM at `/home` when the session starts and detaches when the session ends. If this field is empty, workstations created with this configuration do not have a persistent home directory. */
 export interface GceRegionalPersistentDisk {
-  /** Optional. Type of file system that the disk should be formatted with. The workstation image must support this file system type. Must be empty if source_snapshot is set. Defaults to `"ext4"`. */
-  fsType?: string | undefined;
-  /** Optional. The GB capacity of a persistent home directory for each workstation created with this configuration. Must be empty if source_snapshot is set. Valid values are `10`, `50`, `100`, `200`, `500`, or `1000`. Defaults to `200`. If less than `200` GB, the disk_type must be `"pd-balanced"` or `"pd-ssd"`. */
-  sizeGb?: number | undefined;
-  /** Optional. The [type of the persistent disk](https://cloud.google.com/compute/docs/disks#disk-types) for the home directory. Defaults to `"pd-standard"`. */
-  diskType?: string | undefined;
-  /** Optional. Maximum size in GB to which this persistent directory can be resized. Defaults to `0`, which indicates no maximum limit is enforced by this configuration. Resizing is still subject to the quotas and limits of the underlying disk type. */
-  maxSizeGb?: number | undefined;
   /** Optional. Name of the snapshot to use as the source for the disk. If set, size_gb and fs_type must be empty. Must be formatted as ext4 file system with no partitions. */
   sourceSnapshot?: string | undefined;
   /** Optional. Whether the persistent disk should be deleted when the workstation is deleted. Valid values are `DELETE` and `RETAIN`. Defaults to `DELETE`. */
   reclaimPolicy?: GceRegionalPersistentDiskReclaimPolicyEnum | (string & {}) | undefined;
+  /** Optional. The GB capacity of a persistent home directory for each workstation created with this configuration. Must be empty if source_snapshot is set. Valid values are `10`, `50`, `100`, `200`, `500`, or `1000`. Defaults to `200`. If less than `200` GB, the disk_type must be `"pd-balanced"` or `"pd-ssd"`. */
+  sizeGb?: number | undefined;
+  /** Optional. Maximum size in GB to which this persistent directory can be resized. Defaults to `0`, which indicates no maximum limit is enforced by this configuration. Resizing is still subject to the quotas and limits of the underlying disk type. */
+  maxSizeGb?: number | undefined;
+  /** Optional. The [type of the persistent disk](https://cloud.google.com/compute/docs/disks#disk-types) for the home directory. Defaults to `"pd-standard"`. */
+  diskType?: string | undefined;
+  /** Optional. Type of file system that the disk should be formatted with. The workstation image must support this file system type. Must be empty if source_snapshot is set. Defaults to `"ext4"`. */
+  fsType?: string | undefined;
   /** Optional. Number of seconds to wait after initially creating or subsequently shutting down the workstation before converting its disk into a snapshot. This generally saves costs at the expense of greater startup time on next workstation start, as the service will need to create a disk from the archival snapshot. A value of `"0s"` indicates that the disk will never be archived. */
   archiveTimeout?: string | undefined;
 }
@@ -267,79 +283,41 @@ export type GceHyperdiskBalancedHighAvailabilityReclaimPolicyEnum =
   | "RETAIN";
 /** A Persistent Directory backed by a Compute Engine [Hyperdisk Balanced High Availability Disk](https://cloud.google.com/compute/docs/disks/hd-types/hyperdisk-balanced-ha). This is a high-availability block storage solution that offers a balance between performance and cost for most general-purpose workloads. */
 export interface GceHyperdiskBalancedHighAvailability {
-  /** Optional. The GB capacity of a persistent home directory for each workstation created with this configuration. Must be empty if source_snapshot is set. Valid values are `10`, `50`, `100`, `200`, `500`, or `1000`. Defaults to `200`. */
-  sizeGb?: number | undefined;
+  /** Optional. Name of the snapshot to use as the source for the disk. If set, size_gb must be empty. Must be formatted as ext4 file system with no partitions. */
+  sourceSnapshot?: string | undefined;
   /** Optional. Whether the persistent disk should be deleted when the workstation is deleted. Valid values are `DELETE` and `RETAIN`. Defaults to `DELETE`. */
   reclaimPolicy?: GceHyperdiskBalancedHighAvailabilityReclaimPolicyEnum | (string & {}) | undefined;
   /** Optional. Maximum size in GB to which this persistent directory can be resized. Defaults to `0`, which indicates no maximum limit is enforced by this configuration. Resizing is still subject to the quotas and limits of the underlying disk type. */
   maxSizeGb?: number | undefined;
+  /** Optional. The GB capacity of a persistent home directory for each workstation created with this configuration. Must be empty if source_snapshot is set. Valid values are `10`, `50`, `100`, `200`, `500`, or `1000`. Defaults to `200`. */
+  sizeGb?: number | undefined;
   /** Optional. Indicates how many IOPS to provision for the disk. This sets the number of I/O operations per second that the disk can handle. Values must be between 3,000 and 100,000. */
   provisionedIops?: string | undefined;
-  /** Optional. Name of the snapshot to use as the source for the disk. If set, size_gb must be empty. Must be formatted as ext4 file system with no partitions. */
-  sourceSnapshot?: string | undefined;
-  /** Optional. Indicates how much throughput to provision for the disk. This sets the number of throughput MB per second that the disk can handle. Values must be between 1 and 2,400. */
-  provisionedThroughput?: string | undefined;
   /** Optional. Number of seconds to wait after initially creating or subsequently shutting down the workstation before converting its disk into a snapshot. This generally saves costs at the expense of greater startup time on next workstation start, as the service will need to create a disk from the archival snapshot. A value of `"0s"` indicates that the disk will never be archived. */
   archiveTimeout?: string | undefined;
+  /** Optional. Indicates how much throughput to provision for the disk. This sets the number of throughput MB per second that the disk can handle. Values must be between 1 and 2,400. */
+  provisionedThroughput?: string | undefined;
 }
 /** A directory to persist across workstation sessions. Updates to this field will not update existing workstations and will only take effect on new workstations. */
 export interface PersistentDirectory {
+  /** Optional. Location of this directory in the running workstation. */
+  mountPath?: string | undefined;
   /** A PersistentDirectory backed by a Compute Engine persistent disk. */
   gcePd?: GceRegionalPersistentDisk | undefined;
   /** A PersistentDirectory backed by a Compute Engine hyperdisk high availability disk. */
   gceHd?: GceHyperdiskBalancedHighAvailability | undefined;
-  /** Optional. Location of this directory in the running workstation. */
-  mountPath?: string | undefined;
 }
 export type PersistentDirectoryList = Array<PersistentDirectory>;
-/** HTTP options for the running workstations. */
-export interface HttpOptions {
-  /** Optional. By default, the workstations service replaces references to localhost, 127.0.0.1, and 0.0.0.0 with the workstation's hostname in http responses from the workstation so that applications under development run properly on the workstation. This may intefere with some applications, and so this option allows that behavior to be disabled. */
-  disableLocalhostReplacement?: boolean | undefined;
-  /** Optional. By default, the workstations service makes sure that all requests to the workstation are authenticated. CORS preflight requests do not include cookies or custom headers, and so are considered unauthenticated and blocked by the workstations service. Enabling this option allows these unauthenticated CORS preflight requests through to the workstation, where it becomes the responsibility of the destination server in the workstation to validate the request. */
-  allowedUnauthenticatedCorsPreflightRequests?: boolean | undefined;
-}
-/** A PortRange defines a range of ports. Both first and last are inclusive. To specify a single port, both first and last should be the same. */
-export interface PortRange {
-  /** Required. Starting port number for the current range of ports. Valid ports are 22, 80, and ports within the range 1024-65535. */
-  first?: number | undefined;
-  /** Required. Ending port number for the current range of ports. Valid ports are 22, 80, and ports within the range 1024-65535. */
-  last?: number | undefined;
-}
-export type PortRangeList = Array<PortRange>;
-/** A readiness check to be performed on a workstation. */
-export interface ReadinessCheck {
-  /** Optional. Path to which the request should be sent. */
-  path?: string | undefined;
-  /** Optional. Port to which the request should be sent. */
-  port?: number | undefined;
-}
-export type ReadinessCheckList = Array<ReadinessCheck>;
-/** A Docker container. */
-export interface Container {
-  /** Optional. Arguments passed to the entrypoint. */
-  args?: StringList | undefined;
-  /** Optional. A Docker container image that defines a custom environment. Cloud Workstations provides a number of [preconfigured images](https://cloud.google.com/workstations/docs/preconfigured-base-images), but you can create your own [custom container images](https://cloud.google.com/workstations/docs/custom-container-images). If using a private image, the `host.gceInstance.serviceAccount` field must be specified in the workstation configuration. If using a custom container image, the service account must have [Artifact Registry Reader](https://cloud.google.com/artifact-registry/docs/access-control#roles) permission to pull the specified image. Otherwise, the image must be publicly accessible. */
-  image?: string | undefined;
-  /** Optional. If set, overrides the default ENTRYPOINT specified by the image. */
-  command?: StringList | undefined;
-  /** Optional. If set, overrides the default DIR specified by the image. */
-  workingDir?: string | undefined;
-  /** Optional. Environment variables passed to the container's entrypoint. */
-  env?: StringMap | undefined;
-  /** Optional. Deprecated: Specify USER in your container image instead. This still runs the container in privileged mode. */
-  runAsUser?: number | undefined;
-}
 /** An EphemeralDirectory is backed by a Compute Engine persistent disk. */
 export interface GcePersistentDisk {
   /** Optional. Name of the disk image to use as the source for the disk. Must be empty if source_snapshot is set. Updating source_image will update content in the ephemeral directory after the workstation is restarted. Only file systems supported by Container-Optimized OS (COS) are explicitly supported. For a list of supported file systems, please refer to the [COS documentation](https://cloud.google.com/container-optimized-os/docs/concepts/supported-filesystems). This field is mutable. */
   sourceImage?: string | undefined;
   /** Optional. Whether the disk is read only. If true, the disk may be shared by multiple VMs and source_snapshot must be set. */
   readOnly?: boolean | undefined;
-  /** Optional. Name of the snapshot to use as the source for the disk. Must be empty if source_image is set. Must be empty if read_only is false. Updating source_snapshot will update content in the ephemeral directory after the workstation is restarted. Only file systems supported by Container-Optimized OS (COS) are explicitly supported. For a list of supported file systems, see [the filesystems available in Container-Optimized OS](https://cloud.google.com/container-optimized-os/docs/concepts/supported-filesystems). This field is mutable. */
-  sourceSnapshot?: string | undefined;
   /** Optional. Type of the disk to use. Defaults to `"pd-standard"`. */
   diskType?: string | undefined;
+  /** Optional. Name of the snapshot to use as the source for the disk. Must be empty if source_image is set. Must be empty if read_only is false. Updating source_snapshot will update content in the ephemeral directory after the workstation is restarted. Only file systems supported by Container-Optimized OS (COS) are explicitly supported. For a list of supported file systems, see [the filesystems available in Container-Optimized OS](https://cloud.google.com/container-optimized-os/docs/concepts/supported-filesystems). This field is mutable. */
+  sourceSnapshot?: string | undefined;
 }
 /** An ephemeral directory which won't persist across workstation sessions. It is freshly created on every workstation start operation. */
 export interface EphemeralDirectory {
@@ -349,6 +327,23 @@ export interface EphemeralDirectory {
   gcePd?: GcePersistentDisk | undefined;
 }
 export type EphemeralDirectoryList = Array<EphemeralDirectory>;
+/** A readiness check to be performed on a workstation. */
+export interface ReadinessCheck {
+  /** Optional. Port to which the request should be sent. */
+  port?: number | undefined;
+  /** Optional. Path to which the request should be sent. */
+  path?: string | undefined;
+}
+export type ReadinessCheckList = Array<ReadinessCheck>;
+/** A set of Compute Engine Shielded instance options. */
+export interface GceShieldedInstanceConfig {
+  /** Optional. Whether the instance has Secure Boot enabled. */
+  enableSecureBoot?: boolean | undefined;
+  /** Optional. Whether the instance has integrity monitoring enabled. */
+  enableIntegrityMonitoring?: boolean | undefined;
+  /** Optional. Whether the instance has the vTPM enabled. */
+  enableVtpm?: boolean | undefined;
+}
 export type ReservationAffinityConsumeReservationTypeEnum =
   | "TYPE_UNSPECIFIED"
   | "NO_RESERVATION"
@@ -356,8 +351,6 @@ export type ReservationAffinityConsumeReservationTypeEnum =
   | "SPECIFIC_RESERVATION";
 /** ReservationAffinity is the configuration of the desired reservation from which instances can consume resources. */
 export interface ReservationAffinity {
-  /** Optional. Corresponds to the label values of reservation resources. Valid values are either the name of a reservation in the same project or "projects/{project}/reservations/{reservation}" to target a shared reservation in the same zone but in a different project. */
-  values?: StringList | undefined;
   /** Optional. Corresponds to the label key of reservation resource. */
   key?: string | undefined;
   /** Optional. Corresponds to the type of reservation consumption. */
@@ -365,92 +358,100 @@ export interface ReservationAffinity {
     | ReservationAffinityConsumeReservationTypeEnum
     | (string & {})
     | undefined;
+  /** Optional. Corresponds to the label values of reservation resources. Valid values are either the name of a reservation in the same project or "projects/{project}/reservations/{reservation}" to target a shared reservation in the same zone but in a different project. */
+  values?: StringList | undefined;
 }
 /** An accelerator card attached to the instance. */
 export interface Accelerator {
-  /** Optional. Type of accelerator resource to attach to the instance, for example, `"nvidia-tesla-p100"`. */
-  type?: string | undefined;
   /** Optional. Number of accelerator cards exposed to the instance. */
   count?: number | undefined;
+  /** Optional. Type of accelerator resource to attach to the instance, for example, `"nvidia-tesla-p100"`. */
+  type?: string | undefined;
 }
 export type AcceleratorList = Array<Accelerator>;
-/** A boost configuration is a set of resources that a workstation can use to increase its performance. If you specify a boost configuration, upon startup, workstation users can choose to use a VM provisioned under the boost config by passing the boost config ID in the start request. If the workstation user does not provide a boost config ID in the start request, the system will choose a VM from the pool provisioned under the default config. */
-export interface BoostConfig {
-  /** Optional. A list of the type and count of accelerator cards attached to the boost instance. Defaults to `none`. */
-  accelerators?: AcceleratorList | undefined;
-  /** Optional. Indicates if this boost config is eligible for automatic failover when the service cannot provision the default VM type. Defaults to `false`. */
-  enableAutomaticFailover?: boolean | undefined;
-  /** Optional. The number of boost VMs that the system should keep idle so that workstations can be boosted quickly. Defaults to `0`. */
-  poolSize?: number | undefined;
-  /** Optional. [ReservationAffinity](https://cloud.google.com/compute/docs/instances/reserving-zonal-resources) specifies a reservation that can be consumed to create boost VM instances. If SPECIFIC_RESERVATION is specified, Cloud Workstations will only create VMs in the zone where the reservation is located. This would affect availability since the service will no longer be resilient to zonal outages. If ANY_RESERVATION is specified, creating reservations in both zones that the config creates VMs in will ensure higher availability. **Important Considerations for Reservation Affinity:** * This feature is intended for advanced users and requires familiarity with Google Compute Engine reservations. * Using reservations incurs charges, regardless of utilization. * The resources in the pool will consume the specified reservation. Take this into account when setting the pool size. */
-  reservationAffinity?: ReservationAffinity | undefined;
-  /** Optional. The type of machine that boosted VM instances will use--for example, `e2-standard-4`. For more information about machine types that Cloud Workstations supports, see the list of [available machine types](https://cloud.google.com/workstations/docs/available-machine-types). Defaults to `e2-standard-4`. */
-  machineType?: string | undefined;
-  /** Required. The ID to be used for the boost configuration. */
-  id?: string | undefined;
-  /** Optional. The size of the boot disk for the VM in gigabytes (GB). The minimum boot disk size is `30` GB. Defaults to `50` GB. */
-  bootDiskSizeGb?: number | undefined;
-  /** Optional. Whether to enable nested virtualization on boosted Cloud Workstations VMs running using this boost configuration. Defaults to false. Nested virtualization lets you run virtual machine (VM) instances inside your workstation. Before enabling nested virtualization, consider the following important considerations. Cloud Workstations instances are subject to the [same restrictions as Compute Engine instances](https://cloud.google.com/compute/docs/instances/nested-virtualization/overview#restrictions): * **Organization policy**: projects, folders, or organizations may be restricted from creating nested VMs if the **Disable VM nested virtualization** constraint is enforced in the organization policy. For more information, see the Compute Engine section, [Checking whether nested virtualization is allowed](https://cloud.google.com/compute/docs/instances/nested-virtualization/managing-constraint#checking_whether_nested_virtualization_is_allowed). * **Performance**: nested VMs might experience a 10% or greater decrease in performance for workloads that are CPU-bound and possibly greater than a 10% decrease for workloads that are input/output bound. * **Machine Type**: nested virtualization can only be enabled on boost configurations that specify a machine_type in the N1 or N2 machine series. */
-  enableNestedVirtualization?: boolean | undefined;
-}
-export type BoostConfigList = Array<BoostConfig>;
-/** A set of Compute Engine Shielded instance options. */
-export interface GceShieldedInstanceConfig {
-  /** Optional. Whether the instance has the vTPM enabled. */
-  enableVtpm?: boolean | undefined;
-  /** Optional. Whether the instance has integrity monitoring enabled. */
-  enableIntegrityMonitoring?: boolean | undefined;
-  /** Optional. Whether the instance has Secure Boot enabled. */
-  enableSecureBoot?: boolean | undefined;
-}
 /** A set of Compute Engine Confidential VM instance options. */
 export interface GceConfidentialInstanceConfig {
   /** Optional. Whether the instance has confidential compute enabled. */
   enableConfidentialCompute?: boolean | undefined;
 }
-/** A runtime using a Compute Engine instance. */
-export interface GceInstance {
-  /** Optional. Scopes to grant to the service_account. When specified, users of workstations under this configuration must have `iam.serviceAccounts.actAs` on the service account. */
-  serviceAccountScopes?: StringList | undefined;
-  /** Optional. Whether to enable nested virtualization on Cloud Workstations VMs created using this workstation configuration. Defaults to false. Nested virtualization lets you run virtual machine (VM) instances inside your workstation. Before enabling nested virtualization, consider the following important considerations. Cloud Workstations instances are subject to the [same restrictions as Compute Engine instances](https://cloud.google.com/compute/docs/instances/nested-virtualization/overview#restrictions): * **Organization policy**: projects, folders, or organizations may be restricted from creating nested VMs if the **Disable VM nested virtualization** constraint is enforced in the organization policy. For more information, see the Compute Engine section, [Checking whether nested virtualization is allowed](https://cloud.google.com/compute/docs/instances/nested-virtualization/managing-constraint#checking_whether_nested_virtualization_is_allowed). * **Performance**: nested VMs might experience a 10% or greater decrease in performance for workloads that are CPU-bound and possibly greater than a 10% decrease for workloads that are input/output bound. * **Machine Type**: nested virtualization can only be enabled on workstation configurations that specify a machine_type in the N1 or N2 machine series. */
-  enableNestedVirtualization?: boolean | undefined;
-  /** Optional. The email address of the service account for Cloud Workstations VMs created with this configuration. When specified, be sure that the service account has `logging.logEntries.create` and `monitoring.timeSeries.create` permissions on the project so it can write logs out to Cloud Logging. If using a custom container image, the service account must have [Artifact Registry Reader](https://cloud.google.com/artifact-registry/docs/access-control#roles) permission to pull the specified image. If you as the administrator want to be able to `ssh` into the underlying VM, you need to set this value to a service account for which you have the `iam.serviceAccounts.actAs` permission. Conversely, if you don't want anyone to be able to `ssh` into the underlying VM, use a service account where no one has that permission. If not set, VMs run with a service account provided by the Cloud Workstations service, and the image must be publicly accessible. */
-  serviceAccount?: string | undefined;
-  /** Optional. The type of machine to use for VM instances--for example, `"e2-standard-4"`. For more information about machine types that Cloud Workstations supports, see the list of [available machine types](https://cloud.google.com/workstations/docs/available-machine-types). */
-  machineType?: string | undefined;
-  /** Optional. [ReservationAffinity](https://cloud.google.com/compute/docs/instances/reserving-zonal-resources) specifies a reservation that can be consumed to create VM instances. If SPECIFIC_RESERVATION is specified, Cloud Workstations will only create VMs in the zone where the reservation is located. This would affect availability since the service will no longer be resilient to zonal outages. If ANY_RESERVATION is specified, creating reservations in both zones that the config creates VMs in will ensure higher availability. **Important Considerations for Reservation Affinity:** * This feature is intended for advanced users and requires familiarity with Google Compute Engine reservations. * Using reservations incurs charges, regardless of utilization. * The resources in the pool will consume the specified reservation. Take this into account when setting the pool size. */
+/** A boost configuration is a set of resources that a workstation can use to increase its performance. If you specify a boost configuration, upon startup, workstation users can choose to use a VM provisioned under the boost config by passing the boost config ID in the start request. If the workstation user does not provide a boost config ID in the start request, the system will choose a VM from the pool provisioned under the default config. */
+export interface BoostConfig {
+  /** Required. The ID to be used for the boost configuration. */
+  id?: string | undefined;
+  /** Optional. [ReservationAffinity](https://cloud.google.com/compute/docs/instances/reserving-zonal-resources) specifies a reservation that can be consumed to create boost VM instances. If SPECIFIC_RESERVATION is specified, Cloud Workstations will only create VMs in the zone where the reservation is located. This would affect availability since the service will no longer be resilient to zonal outages. If ANY_RESERVATION is specified, creating reservations in both zones that the config creates VMs in will ensure higher availability. **Important Considerations for Reservation Affinity:** * This feature is intended for advanced users and requires familiarity with Google Compute Engine reservations. * Using reservations incurs charges, regardless of utilization. * The resources in the pool will consume the specified reservation. Take this into account when setting the pool size. */
   reservationAffinity?: ReservationAffinity | undefined;
+  /** Optional. A list of the type and count of accelerator cards attached to the boost instance. Defaults to `none`. */
+  accelerators?: AcceleratorList | undefined;
+  /** Optional. The type of machine that boosted VM instances will use--for example, `e2-standard-4`. For more information about machine types that Cloud Workstations supports, see the list of [available machine types](https://cloud.google.com/workstations/docs/available-machine-types). Defaults to `e2-standard-4`. */
+  machineType?: string | undefined;
+  /** Optional. Whether to enable nested virtualization on boosted Cloud Workstations VMs running using this boost configuration. Defaults to false. Nested virtualization lets you run virtual machine (VM) instances inside your workstation. Before enabling nested virtualization, consider the following important considerations. Cloud Workstations instances are subject to the [same restrictions as Compute Engine instances](https://cloud.google.com/compute/docs/instances/nested-virtualization/overview#restrictions): * **Organization policy**: projects, folders, or organizations may be restricted from creating nested VMs if the **Disable VM nested virtualization** constraint is enforced in the organization policy. For more information, see the Compute Engine section, [Checking whether nested virtualization is allowed](https://cloud.google.com/compute/docs/instances/nested-virtualization/managing-constraint#checking_whether_nested_virtualization_is_allowed). * **Performance**: nested VMs might experience a 10% or greater decrease in performance for workloads that are CPU-bound and possibly greater than a 10% decrease for workloads that are input/output bound. * **Machine Type**: nested virtualization can only be enabled on boost configurations that specify a machine_type in the N1 or N2 machine series. */
+  enableNestedVirtualization?: boolean | undefined;
   /** Optional. The size of the boot disk for the VM in gigabytes (GB). The minimum boot disk size is `30` GB. Defaults to `50` GB. */
   bootDiskSizeGb?: number | undefined;
-  /** Optional. A list of the boost configurations that workstations created using this workstation configuration are allowed to use. If specified, users will have the option to choose from the list of boost configs when starting a workstation. */
-  boostConfigs?: BoostConfigList | undefined;
+  /** Optional. The number of boost VMs that the system should keep idle so that workstations can be boosted quickly. Defaults to `0`. */
+  poolSize?: number | undefined;
+  /** Optional. Indicates if this boost config is eligible for automatic failover when the service cannot provision the default VM type. Defaults to `false`. */
+  enableAutomaticFailover?: boolean | undefined;
+}
+export type BoostConfigList = Array<BoostConfig>;
+/** A runtime using a Compute Engine instance. */
+export interface GceInstance {
   /** Optional. A set of Compute Engine Shielded instance options. */
   shieldedInstanceConfig?: GceShieldedInstanceConfig | undefined;
+  /** Optional. [ReservationAffinity](https://cloud.google.com/compute/docs/instances/reserving-zonal-resources) specifies a reservation that can be consumed to create VM instances. If SPECIFIC_RESERVATION is specified, Cloud Workstations will only create VMs in the zone where the reservation is located. This would affect availability since the service will no longer be resilient to zonal outages. If ANY_RESERVATION is specified, creating reservations in both zones that the config creates VMs in will ensure higher availability. **Important Considerations for Reservation Affinity:** * This feature is intended for advanced users and requires familiarity with Google Compute Engine reservations. * Using reservations incurs charges, regardless of utilization. * The resources in the pool will consume the specified reservation. Take this into account when setting the pool size. */
+  reservationAffinity?: ReservationAffinity | undefined;
+  /** Optional. The number of VMs that the system should keep idle so that new workstations can be started quickly for new users. Defaults to `0` in the API. */
+  poolSize?: number | undefined;
+  /** Optional. The type of machine to use for VM instances--for example, `"e2-standard-4"`. For more information about machine types that Cloud Workstations supports, see the list of [available machine types](https://cloud.google.com/workstations/docs/available-machine-types). */
+  machineType?: string | undefined;
+  /** Optional. The size of the boot disk for the VM in gigabytes (GB). The minimum boot disk size is `30` GB. Defaults to `50` GB. */
+  bootDiskSizeGb?: number | undefined;
+  /** Optional. Network tags to add to the Compute Engine VMs backing the workstations. This option applies [network tags](https://cloud.google.com/vpc/docs/add-remove-network-tags) to VMs created with this configuration. These network tags enable the creation of [firewall rules](https://cloud.google.com/workstations/docs/configure-firewall-rules). */
+  tags?: StringList | undefined;
   /** Optional. A list of the type and count of accelerator cards attached to the instance. */
   accelerators?: AcceleratorList | undefined;
-  /** Optional. A set of Compute Engine Confidential VM instance options. */
-  confidentialInstanceConfig?: GceConfidentialInstanceConfig | undefined;
   /** Optional. Resource manager tags to be bound to this instance. Tag keys and values have the same definition as [resource manager tags](https://cloud.google.com/resource-manager/docs/tags/tags-overview). Keys must be in the format `tagKeys/{tag_key_id}`, and values are in the format `tagValues/456`. */
   vmTags?: StringMap | undefined;
   /** Optional. Whether to disable SSH access to the VM. */
   disableSsh?: boolean | undefined;
-  /** Optional. Custom metadata to apply to Compute Engine instances. */
-  instanceMetadata?: StringMap | undefined;
-  /** Optional. The number of VMs that the system should keep idle so that new workstations can be started quickly for new users. Defaults to `0` in the API. */
-  poolSize?: number | undefined;
-  /** Optional. Link to the startup script stored in Cloud Storage. This script will be run on the host workstation VM when the VM is created. The URI must be of the form gs://{bucket-name}/{object-name}. If specifying a startup script, the service account must have [Permission to access the bucket and script file in Cloud Storage](https://cloud.google.com/storage/docs/access-control/iam-permissions). Otherwise, the script must be publicly accessible. Note that the service regularly updates the OS version of the host VM, and it is the responsibility of the user to ensure the script stays compatible with the OS version. */
-  startupScriptUri?: string | undefined;
   /** Optional. When set to true, disables public IP addresses for VMs. If you disable public IP addresses, you must set up Private Google Access or Cloud NAT on your network. If you use Private Google Access and you use `private.googleapis.com` or `restricted.googleapis.com` for Container Registry and Artifact Registry, make sure that you set up DNS records for domains `*.gcr.io` and `*.pkg.dev`. Defaults to false (VMs have public IP addresses). */
   disablePublicIpAddresses?: boolean | undefined;
-  /** Optional. Network tags to add to the Compute Engine VMs backing the workstations. This option applies [network tags](https://cloud.google.com/vpc/docs/add-remove-network-tags) to VMs created with this configuration. These network tags enable the creation of [firewall rules](https://cloud.google.com/workstations/docs/configure-firewall-rules). */
-  tags?: StringList | undefined;
   /** Output only. Number of instances currently available in the pool for faster workstation startup. */
   pooledInstances?: number | undefined;
+  /** Optional. The email address of the service account for Cloud Workstations VMs created with this configuration. When specified, be sure that the service account has `logging.logEntries.create` and `monitoring.timeSeries.create` permissions on the project so it can write logs out to Cloud Logging. If using a custom container image, the service account must have [Artifact Registry Reader](https://cloud.google.com/artifact-registry/docs/access-control#roles) permission to pull the specified image. If you as the administrator want to be able to `ssh` into the underlying VM, you need to set this value to a service account for which you have the `iam.serviceAccounts.actAs` permission. Conversely, if you don't want anyone to be able to `ssh` into the underlying VM, use a service account where no one has that permission. If not set, VMs run with a service account provided by the Cloud Workstations service, and the image must be publicly accessible. */
+  serviceAccount?: string | undefined;
+  /** Optional. A set of Compute Engine Confidential VM instance options. */
+  confidentialInstanceConfig?: GceConfidentialInstanceConfig | undefined;
+  /** Optional. A list of the boost configurations that workstations created using this workstation configuration are allowed to use. If specified, users will have the option to choose from the list of boost configs when starting a workstation. */
+  boostConfigs?: BoostConfigList | undefined;
+  /** Optional. Whether to enable nested virtualization on Cloud Workstations VMs created using this workstation configuration. Defaults to false. Nested virtualization lets you run virtual machine (VM) instances inside your workstation. Before enabling nested virtualization, consider the following important considerations. Cloud Workstations instances are subject to the [same restrictions as Compute Engine instances](https://cloud.google.com/compute/docs/instances/nested-virtualization/overview#restrictions): * **Organization policy**: projects, folders, or organizations may be restricted from creating nested VMs if the **Disable VM nested virtualization** constraint is enforced in the organization policy. For more information, see the Compute Engine section, [Checking whether nested virtualization is allowed](https://cloud.google.com/compute/docs/instances/nested-virtualization/managing-constraint#checking_whether_nested_virtualization_is_allowed). * **Performance**: nested VMs might experience a 10% or greater decrease in performance for workloads that are CPU-bound and possibly greater than a 10% decrease for workloads that are input/output bound. * **Machine Type**: nested virtualization can only be enabled on workstation configurations that specify a machine_type in the N1 or N2 machine series. */
+  enableNestedVirtualization?: boolean | undefined;
+  /** Optional. Scopes to grant to the service_account. When specified, users of workstations under this configuration must have `iam.serviceAccounts.actAs` on the service account. */
+  serviceAccountScopes?: StringList | undefined;
+  /** Optional. Link to the startup script stored in Cloud Storage. This script will be run on the host workstation VM when the VM is created. The URI must be of the form gs://{bucket-name}/{object-name}. If specifying a startup script, the service account must have [Permission to access the bucket and script file in Cloud Storage](https://cloud.google.com/storage/docs/access-control/iam-permissions). Otherwise, the script must be publicly accessible. Note that the service regularly updates the OS version of the host VM, and it is the responsibility of the user to ensure the script stays compatible with the OS version. */
+  startupScriptUri?: string | undefined;
+  /** Optional. Custom metadata to apply to Compute Engine instances. */
+  instanceMetadata?: StringMap | undefined;
 }
 /** Runtime host for a workstation. */
 export interface Host {
   /** Specifies a Compute Engine instance as the host. */
   gceInstance?: GceInstance | undefined;
+}
+/** A PortRange defines a range of ports. Both first and last are inclusive. To specify a single port, both first and last should be the same. */
+export interface PortRange {
+  /** Required. Starting port number for the current range of ports. Valid ports are 22, 80, and ports within the range 1024-65535. */
+  first?: number | undefined;
+  /** Required. Ending port number for the current range of ports. Valid ports are 22, 80, and ports within the range 1024-65535. */
+  last?: number | undefined;
+}
+export type PortRangeList = Array<PortRange>;
+/** HTTP options for the running workstations. */
+export interface HttpOptions {
+  /** Optional. By default, the workstations service replaces references to localhost, 127.0.0.1, and 0.0.0.0 with the workstation's hostname in http responses from the workstation so that applications under development run properly on the workstation. This may intefere with some applications, and so this option allows that behavior to be disabled. */
+  disableLocalhostReplacement?: boolean | undefined;
+  /** Optional. By default, the workstations service makes sure that all requests to the workstation are authenticated. CORS preflight requests do not include cookies or custom headers, and so are considered unauthenticated and blocked by the workstations service. Enabling this option allows these unauthenticated CORS preflight requests through to the workstation, where it becomes the responsibility of the destination server in the workstation to validate the request. */
+  allowedUnauthenticatedCorsPreflightRequests?: boolean | undefined;
 }
 /** A customer-managed encryption key (CMEK) for the Compute Engine resources of the associated workstation configuration. Specify the name of your Cloud KMS encryption key and the default service account. We recommend that you use a separate service account and follow [Cloud KMS best practices](https://cloud.google.com/kms/docs/separation-of-duties). */
 export interface CustomerEncryptionKey {
@@ -459,90 +460,81 @@ export interface CustomerEncryptionKey {
   /** Immutable. The service account to use with the specified KMS key. We recommend that you use a separate service account and follow KMS best practices. For more information, see [Separation of duties](https://cloud.google.com/kms/docs/separation-of-duties) and `gcloud kms keys add-iam-policy-binding` [`--member`](https://cloud.google.com/sdk/gcloud/reference/kms/keys/add-iam-policy-binding#--member). */
   kmsKeyServiceAccount?: string | undefined;
 }
-export type WorkstationConfigIdleActionEnum = "IDLE_ACTION_UNSPECIFIED" | "STOP" | "SUSPEND";
 /** A workstation configuration resource in the Cloud Workstations API. Workstation configurations act as templates for workstations. The workstation configuration defines details such as the workstation virtual machine (VM) instance type, persistent storage, container image defining environment, which IDE or Code Editor to use, and more. Administrators and platform teams can also use [Identity and Access Management (IAM)](https://cloud.google.com/iam/docs/overview) rules to grant access to teams or to individual developers. */
 export interface WorkstationConfig {
-  /** Output only. Time when this workstation configuration was most recently updated. */
-  updateTime?: string | undefined;
-  /** Optional. Number of seconds to wait before automatically stopping or suspending a workstation after it last received user traffic. See idle_action to configure whether to stop or suspend idle workstations. A value of `"0s"` indicates that Cloud Workstations VMs created with this configuration should never time out due to idleness. Provide [duration](https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#duration) terminated by `s` for seconds--for example, `"7200s"` (2 hours). The default is `"1200s"` (20 minutes). */
-  idleTimeout?: string | undefined;
-  /** Optional. Directories to persist across workstation sessions. */
-  persistentDirectories?: PersistentDirectoryList | undefined;
-  /** Optional. HTTP options that customize the behavior of the workstation service's HTTP proxy. */
-  httpOptions?: HttpOptions | undefined;
   /** Optional. Maximum number of workstations under this configuration a user can have `workstations.workstation.use` permission on. Only enforced on CreateWorkstation API calls on the user issuing the API request. Can be overridden by: - granting a user workstations.workstationConfigs.exemptMaxUsableWorkstationLimit permission, or - having a user with that permission create a workstation and granting another user `workstations.workstation.use` permission on that workstation. If not specified, defaults to `0`, which indicates unlimited. */
   maxUsableWorkstations?: number | undefined;
-  /** Optional. Number of seconds to wait before automatically stopping a workstation. We recommend that workstations be stopped daily so that security updates can be applied upon restart. The idle_timeout and running_timeout fields are independent of each other. Note that the running_timeout field stops workstations after the specified time, regardless of whether or not the workstations are idle. Note: This timeout applies to workstations in the following states: - STATE_RUNNING - STATE_SUSPENDED Suspending a workstation does not reset this timeout. Provide duration terminated by `s` for seconds--for example, `"54000s"` (15 hours). Defaults to `"43200s"` (12 hours). A value of `"0s"` indicates that workstations using this configuration should never time out. If encryption_key is set, it must be greater than `"0s"` and less than `"86400s"` (24 hours). Warning: A value of `"0s"` indicates that Cloud Workstations VMs created with this configuration have no maximum running time. This is strongly discouraged because you incur costs and will not pick up security updates. */
-  runningTimeout?: string | undefined;
   /** Optional. Human-readable name for this workstation configuration. */
   displayName?: string | undefined;
+  /** Optional. The action to take when the workstation has been idle for the duration specified in idle_timeout. Defaults to STOP. */
+  idleAction?: WorkstationConfigIdleActionEnum | (string & {}) | undefined;
+  /** Optional. Container that runs upon startup for each workstation using this workstation configuration. */
+  container?: Container | undefined;
+  /** Optional. Directories to persist across workstation sessions. */
+  persistentDirectories?: PersistentDirectoryList | undefined;
+  /** Optional. Checksum computed by the server. May be sent on update and delete requests to make sure that the client has an up-to-date value before proceeding. */
+  etag?: string | undefined;
+  /** Optional. Immutable. Specifies the zones used to replicate the VM and disk resources within the region. If set, exactly two zones within the workstation cluster's region must be specified--for example, `['us-central1-a', 'us-central1-f']`. If this field is empty, two default zones within the region are used. Immutable after the workstation configuration is created. */
+  replicaZones?: StringList | undefined;
   /** Optional. Grant creator of a workstation `roles/workstations.policyAdmin` role along with `roles/workstations.user` role on the workstation created by them. This allows workstation users to share access to either their entire workstation, or individual ports. Defaults to false. */
   grantWorkstationAdminRoleOnCreate?: boolean | undefined;
+  /** Output only. Whether this workstation configuration is in degraded mode, in which case it may require user action to restore full functionality. The conditions field contains detailed information about the status of the configuration. */
+  degraded?: boolean | undefined;
+  /** Optional. Ephemeral directories which won't persist across workstation sessions. */
+  ephemeralDirectories?: EphemeralDirectoryList | undefined;
+  /** Output only. Status conditions describing the workstation configuration's current state. */
+  conditions?: StatusList | undefined;
+  /** Optional. Readiness checks to perform when starting a workstation using this workstation configuration. Mark a workstation as running only after all specified readiness checks return 200 status codes. */
+  readinessChecks?: ReadinessCheckList | undefined;
+  /** Optional. [Labels](https://cloud.google.com/workstations/docs/label-resources) that are applied to the workstation configuration and that are also propagated to the underlying Compute Engine resources. */
+  labels?: StringMap | undefined;
+  /** Optional. Runtime host for the workstation. */
+  host?: Host | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzs?: boolean | undefined;
   /** Optional. A list of PortRanges specifying single ports or ranges of ports that are externally accessible in the workstation. Allowed ports must be one of 22, 80, or within range 1024-65535. If not specified defaults to ports 22, 80, and ports 1024-65535. */
   allowedPorts?: PortRangeList | undefined;
+  /** Optional. Number of seconds to wait before automatically stopping a workstation. We recommend that workstations be stopped daily so that security updates can be applied upon restart. The idle_timeout and running_timeout fields are independent of each other. Note that the running_timeout field stops workstations after the specified time, regardless of whether or not the workstations are idle. Note: This timeout applies to workstations in the following states: - STATE_RUNNING - STATE_SUSPENDED Suspending a workstation does not reset this timeout. Provide duration terminated by `s` for seconds--for example, `"54000s"` (15 hours). Defaults to `"43200s"` (12 hours). A value of `"0s"` indicates that workstations using this configuration should never time out. If encryption_key is set, it must be greater than `"0s"` and less than `"86400s"` (24 hours). Warning: A value of `"0s"` indicates that Cloud Workstations VMs created with this configuration have no maximum running time. This is strongly discouraged because you incur costs and will not pick up security updates. */
+  runningTimeout?: string | undefined;
+  /** Optional. Disables support for plain TCP connections in the workstation. By default the service supports TCP connections through a websocket relay. Setting this option to true disables that relay, which prevents the usage of services that require plain TCP connections, such as SSH. When enabled, all communication must occur over HTTPS or WSS. */
+  disableTcpConnections?: boolean | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzi?: boolean | undefined;
+  /** Output only. Indicates whether this workstation configuration is currently being updated to match its intended state. */
+  reconciling?: boolean | undefined;
+  /** Output only. Time when this workstation configuration was most recently updated. */
+  updateTime?: string | undefined;
+  /** Optional. Client-specified annotations. */
+  annotations?: StringMap | undefined;
+  /** Optional. Number of seconds to wait before automatically stopping or suspending a workstation after it last received user traffic. See idle_action to configure whether to stop or suspend idle workstations. A value of `"0s"` indicates that Cloud Workstations VMs created with this configuration should never time out due to idleness. Provide [duration](https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#duration) terminated by `s` for seconds--for example, `"7200s"` (2 hours). The default is `"1200s"` (20 minutes). */
+  idleTimeout?: string | undefined;
+  /** Output only. Time when this workstation configuration was created. */
+  createTime?: string | undefined;
+  /** Identifier. Full name of this workstation configuration. */
+  name?: string | undefined;
+  /** Optional. HTTP options that customize the behavior of the workstation service's HTTP proxy. */
+  httpOptions?: HttpOptions | undefined;
+  /** Output only. Time when this workstation configuration was soft-deleted. */
+  deleteTime?: string | undefined;
   /** Output only. A system-assigned unique identifier for this workstation configuration. */
   uid?: string | undefined;
   /** Optional. Enables pushing user provided credentials to Workstations by calling workstations.pushCredentials. If application_default_credentials are supplied to pushCredentials, the provided token is returned when tools and applications running in the user container make a request for Default Application Credentials. Please note that any credentials supplied are made available to all users with access to the workstation. */
   enablePushingCredentials?: boolean | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzs?: boolean | undefined;
-  /** Identifier. Full name of this workstation configuration. */
-  name?: string | undefined;
-  /** Optional. Readiness checks to perform when starting a workstation using this workstation configuration. Mark a workstation as running only after all specified readiness checks return 200 status codes. */
-  readinessChecks?: ReadinessCheckList | undefined;
-  /** Optional. Container that runs upon startup for each workstation using this workstation configuration. */
-  container?: Container | undefined;
-  /** Optional. Ephemeral directories which won't persist across workstation sessions. */
-  ephemeralDirectories?: EphemeralDirectoryList | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzi?: boolean | undefined;
-  /** Optional. Disables support for plain TCP connections in the workstation. By default the service supports TCP connections through a websocket relay. Setting this option to true disables that relay, which prevents the usage of services that require plain TCP connections, such as SSH. When enabled, all communication must occur over HTTPS or WSS. */
-  disableTcpConnections?: boolean | undefined;
-  /** Output only. Time when this workstation configuration was soft-deleted. */
-  deleteTime?: string | undefined;
-  /** Output only. Status conditions describing the workstation configuration's current state. */
-  conditions?: StatusList | undefined;
-  /** Output only. Time when this workstation configuration was created. */
-  createTime?: string | undefined;
-  /** Optional. Runtime host for the workstation. */
-  host?: Host | undefined;
-  /** Optional. Client-specified annotations. */
-  annotations?: StringMap | undefined;
   /** Optional. Whether to enable Linux `auditd` logging on the workstation. When enabled, a service_account must also be specified that has `roles/logging.logWriter` and `roles/monitoring.metricWriter` on the project. Operating system audit logging is distinct from [Cloud Audit Logs](https://cloud.google.com/workstations/docs/audit-logging) and [Container output logging](https://cloud.google.com/workstations/docs/container-output-logging#overview). Operating system audit logs are available in the [Cloud Logging](https://cloud.google.com/logging/docs) console by querying: resource.type="gce_instance" log_name:"/logs/linux-auditd" */
   enableAuditAgent?: boolean | undefined;
-  /** Optional. Checksum computed by the server. May be sent on update and delete requests to make sure that the client has an up-to-date value before proceeding. */
-  etag?: string | undefined;
-  /** Output only. Indicates whether this workstation configuration is currently being updated to match its intended state. */
-  reconciling?: boolean | undefined;
   /** Immutable. Encrypts resources of this workstation configuration using a customer-managed encryption key (CMEK). If specified, the boot disk of the Compute Engine instance and the persistent disk are encrypted using this encryption key. If this field is not set, the disks are encrypted using a generated key. Customer-managed encryption keys do not protect disk metadata. If the customer-managed encryption key is rotated, when the workstation instance is stopped, the system attempts to recreate the persistent disk with the new version of the key. Be sure to keep older versions of the key until the persistent disk is recreated. Otherwise, data on the persistent disk might be lost. If the encryption key is revoked, the workstation session automatically stops within 7 hours. Immutable after the workstation configuration is created. */
   encryptionKey?: CustomerEncryptionKey | undefined;
-  /** Optional. [Labels](https://cloud.google.com/workstations/docs/label-resources) that are applied to the workstation configuration and that are also propagated to the underlying Compute Engine resources. */
-  labels?: StringMap | undefined;
-  /** Optional. The action to take when the workstation has been idle for the duration specified in idle_timeout. Defaults to STOP. */
-  idleAction?: WorkstationConfigIdleActionEnum | (string & {}) | undefined;
-  /** Output only. Whether this workstation configuration is in degraded mode, in which case it may require user action to restore full functionality. The conditions field contains detailed information about the status of the configuration. */
-  degraded?: boolean | undefined;
-  /** Optional. Immutable. Specifies the zones used to replicate the VM and disk resources within the region. If set, exactly two zones within the workstation cluster's region must be specified--for example, `['us-central1-a', 'us-central1-f']`. If this field is empty, two default zones within the region are used. Immutable after the workstation configuration is created. */
-  replicaZones?: StringList | undefined;
 }
 export interface CreateProjectsLocationsWorkstationClustersWorkstationConfigsRequest extends WorkstationConfig {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. Parent resource name. */
+  parent: string;
   /** Optional. If set, validate the request and preview the result, but do not actually apply it. */
   validateOnly?: boolean | undefined;
   /** Required. ID to use for the workstation configuration. */
   workstationConfigId?: string | undefined;
-  /** Required. Parent resource name. */
-  parent: string;
 }
-/** Boost configuration for this workstation. This object is populated from the parent workstation configuration. */
-export interface WorkstationBoostConfig {
-  /** Output only. Whether or not the current workstation is actively boosted with this id. */
-  running?: boolean | undefined;
-  /** Output only. Boost configuration ID. */
-  id?: string | undefined;
-}
-export type WorkstationBoostConfigList = Array<WorkstationBoostConfig>;
 /** The Compute Engine instance host. */
 export interface GceInstanceHost {
   /** Optional. Output only. The name of the Compute Engine instance. */
@@ -565,6 +557,14 @@ export type WorkstationStateEnum =
   | "STATE_STOPPED"
   | "STATE_SUSPENDING"
   | "STATE_SUSPENDED";
+/** Boost configuration for this workstation. This object is populated from the parent workstation configuration. */
+export interface WorkstationBoostConfig {
+  /** Output only. Whether or not the current workstation is actively boosted with this id. */
+  running?: boolean | undefined;
+  /** Output only. Boost configuration ID. */
+  id?: string | undefined;
+}
+export type WorkstationBoostConfigList = Array<WorkstationBoostConfig>;
 /** A directory to persist across workstation sessions. Updates to this field will only take effect on this workstation after it is restarted. */
 export interface WorkstationPersistentDirectory {
   /** Optional. Size of the persistent directory in GB. If specified in an update request, this is the desired size of the directory. */
@@ -575,62 +575,62 @@ export interface WorkstationPersistentDirectory {
 export type WorkstationPersistentDirectoryList = Array<WorkstationPersistentDirectory>;
 /** A single instance of a developer workstation with its own persistent storage. */
 export interface Workstation {
-  /** Output only. Whether this workstation is in degraded mode, in which case it may require user action to restore full functionality. The conditions field contains detailed information about the status of the workstation. */
-  degraded?: boolean | undefined;
-  /** Identifier. Full name of this workstation. */
-  name?: string | undefined;
   /** Output only. Reserved for future use. */
   satisfiesPzs?: boolean | undefined;
-  /** Optional. [Labels](https://cloud.google.com/workstations/docs/label-resources) that are applied to the workstation and that are also propagated to the underlying Compute Engine resources. */
-  labels?: StringMap | undefined;
-  /** Output only. Status conditions describing the workstation's current state. */
-  conditions?: StatusList | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzi?: boolean | undefined;
-  /** Output only. Time when this workstation was soft-deleted. */
-  deleteTime?: string | undefined;
-  /** Output only. The name of the Google Cloud KMS encryption key used to encrypt this workstation. The KMS key can only be configured in the WorkstationConfig. The expected format is `projects/*\/locations/*\/keyRings/*\/cryptoKeys/*`. */
-  kmsKey?: string | undefined;
-  /** Output only. A system-assigned unique identifier for this workstation. */
-  uid?: string | undefined;
-  /** Output only. Time when this workstation was created. */
-  createTime?: string | undefined;
-  /** Output only. Time when this workstation was most recently updated. */
-  updateTime?: string | undefined;
   /** Optional. Client-specified annotations. */
   annotations?: StringMap | undefined;
-  /** Output only. Host to which clients can send HTTPS traffic that will be received by the workstation. Authorized traffic will be received to the workstation as HTTP on port 80. To send traffic to a different port, clients may prefix the host with the destination port in the format `{port}-{host}`. */
-  host?: string | undefined;
-  /** Optional. The source workstation from which this workstation's persistent directories were cloned on creation. */
-  sourceWorkstation?: string | undefined;
-  /** Optional. Environment variables passed to the workstation container's entrypoint. */
-  env?: StringMap | undefined;
-  /** Output only. List of available boost configuration IDs that this workstation can be boosted up to. */
-  boostConfigs?: WorkstationBoostConfigList | undefined;
-  /** Optional. Output only. Runtime host for the workstation when in STATE_RUNNING. */
-  runtimeHost?: RuntimeHost | undefined;
-  /** Output only. Current state of the workstation. */
-  state?: WorkstationStateEnum | (string & {}) | undefined;
-  /** Optional. Directories to persist across workstation sessions. */
-  persistentDirectories?: WorkstationPersistentDirectoryList | undefined;
-  /** Output only. Indicates whether this workstation is currently being updated to match its intended state. */
-  reconciling?: boolean | undefined;
-  /** Output only. Time when this workstation was most recently successfully started, regardless of the workstation's initial state. */
-  startTime?: string | undefined;
-  /** Optional. Human-readable name for this workstation. */
-  displayName?: string | undefined;
   /** Optional. Checksum computed by the server. May be sent on update and delete requests to make sure that the client has an up-to-date value before proceeding. */
   etag?: string | undefined;
+  /** Output only. A system-assigned unique identifier for this workstation. */
+  uid?: string | undefined;
+  /** Optional. The source workstation from which this workstation's persistent directories were cloned on creation. */
+  sourceWorkstation?: string | undefined;
+  /** Output only. The name of the Google Cloud KMS encryption key used to encrypt this workstation. The KMS key can only be configured in the WorkstationConfig. The expected format is `projects/*\/locations/*\/keyRings/*\/cryptoKeys/*`. */
+  kmsKey?: string | undefined;
+  /** Output only. Whether this workstation is in degraded mode, in which case it may require user action to restore full functionality. The conditions field contains detailed information about the status of the workstation. */
+  degraded?: boolean | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzi?: boolean | undefined;
+  /** Optional. Output only. Runtime host for the workstation when in STATE_RUNNING. */
+  runtimeHost?: RuntimeHost | undefined;
+  /** Output only. Host to which clients can send HTTPS traffic that will be received by the workstation. Authorized traffic will be received to the workstation as HTTP on port 80. To send traffic to a different port, clients may prefix the host with the destination port in the format `{port}-{host}`. */
+  host?: string | undefined;
+  /** Optional. [Labels](https://cloud.google.com/workstations/docs/label-resources) that are applied to the workstation and that are also propagated to the underlying Compute Engine resources. */
+  labels?: StringMap | undefined;
+  /** Optional. Human-readable name for this workstation. */
+  displayName?: string | undefined;
+  /** Output only. Current state of the workstation. */
+  state?: WorkstationStateEnum | (string & {}) | undefined;
+  /** Identifier. Full name of this workstation. */
+  name?: string | undefined;
+  /** Output only. Time when this workstation was most recently successfully started, regardless of the workstation's initial state. */
+  startTime?: string | undefined;
+  /** Output only. List of available boost configuration IDs that this workstation can be boosted up to. */
+  boostConfigs?: WorkstationBoostConfigList | undefined;
+  /** Optional. Directories to persist across workstation sessions. */
+  persistentDirectories?: WorkstationPersistentDirectoryList | undefined;
+  /** Output only. Time when this workstation was most recently updated. */
+  updateTime?: string | undefined;
+  /** Output only. Indicates whether this workstation is currently being updated to match its intended state. */
+  reconciling?: boolean | undefined;
+  /** Output only. Time when this workstation was created. */
+  createTime?: string | undefined;
+  /** Output only. Status conditions describing the workstation's current state. */
+  conditions?: StatusList | undefined;
+  /** Output only. Time when this workstation was soft-deleted. */
+  deleteTime?: string | undefined;
+  /** Optional. Environment variables passed to the workstation container's entrypoint. */
+  env?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsWorkstationClustersWorkstationConfigsWorkstationsRequest extends Workstation {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. ID to use for the workstation. */
-  workstationId?: string | undefined;
   /** Optional. If set, validate the request and preview the result, but do not actually apply it. */
   validateOnly?: boolean | undefined;
   /** Required. Parent resource name. */
   parent: string;
+  /** Required. ID to use for the workstation. */
+  workstationId?: string | undefined;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -641,45 +641,45 @@ export interface DeleteProjectsLocationsOperationsRequest {
 export interface DeleteProjectsLocationsWorkstationClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. If set, the request will be rejected if the latest version of the workstation cluster on the server does not have this ETag. */
-  etag?: string | undefined;
-  /** Optional. If set, validate the request and preview the result, but do not apply it. */
-  validateOnly?: boolean | undefined;
   /** Optional. If set, any workstation configurations and workstations in the workstation cluster are also deleted. Otherwise, the request only works if the workstation cluster has no configurations or workstations. */
   force?: boolean | undefined;
   /** Required. Name of the workstation cluster to delete. */
   name: string;
+  /** Optional. If set, the request will be rejected if the latest version of the workstation cluster on the server does not have this ETag. */
+  etag?: string | undefined;
+  /** Optional. If set, validate the request and preview the result, but do not apply it. */
+  validateOnly?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsWorkstationClustersWorkstationConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. If set, the request is rejected if the latest version of the workstation configuration on the server does not have this ETag. */
-  etag?: string | undefined;
-  /** Optional. If set, validate the request and preview the result, but do not actually apply it. */
-  validateOnly?: boolean | undefined;
   /** Required. Name of the workstation configuration to delete. */
   name: string;
+  /** Optional. If set, validate the request and preview the result, but do not actually apply it. */
+  validateOnly?: boolean | undefined;
   /** Optional. If set, any workstations in the workstation configuration are also deleted. Otherwise, the request works only if the workstation configuration has no workstations. */
   force?: boolean | undefined;
+  /** Optional. If set, the request is rejected if the latest version of the workstation configuration on the server does not have this ETag. */
+  etag?: string | undefined;
 }
 export interface DeleteProjectsLocationsWorkstationClustersWorkstationConfigsWorkstationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. If set, the request will be rejected if the latest version of the workstation on the server does not have this ETag. */
-  etag?: string | undefined;
   /** Optional. If set, validate the request and preview the result, but do not actually apply it. */
   validateOnly?: boolean | undefined;
+  /** Optional. If set, the request will be rejected if the latest version of the workstation on the server does not have this ETag. */
+  etag?: string | undefined;
   /** Required. Name of the workstation to delete. */
   name: string;
 }
 /** Request message for GenerateAccessToken. */
 export interface GenerateAccessTokenRequest {
-  /** Desired lifetime duration of the access token. This value must be at most 24 hours. If a value is not specified, the token's lifetime will be set to a default value of 1 hour. */
-  ttl?: string | undefined;
   /** Desired expiration time of the access token. This value must be at most 24 hours in the future. If a value is not specified, the token's expiration time will be set to a default value of 1 hour in the future. */
   expireTime?: string | undefined;
   /** Optional. Port for which the access token should be generated. If specified, the generated access token grants access only to the specified port of the workstation. If specified, values must be within the range [1 - 65535]. If not specified, the generated access token grants access to all ports of the workstation. */
   port?: number | undefined;
+  /** Desired lifetime duration of the access token. This value must be at most 24 hours. If a value is not specified, the token's lifetime will be set to a default value of 1 hour. */
+  ttl?: string | undefined;
 }
 export interface GenerateAccessTokenProjectsLocationsWorkstationClustersWorkstationConfigsWorkstationsRequest extends GenerateAccessTokenRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -689,10 +689,10 @@ export interface GenerateAccessTokenProjectsLocationsWorkstationClustersWorkstat
 }
 /** Response message for GenerateAccessToken. */
 export interface GenerateAccessTokenResponse {
-  /** The generated bearer access token. To use this token, include it in an Authorization header of an HTTP request sent to the associated workstation's hostname--for example, `Authorization: Bearer `. */
-  accessToken?: Redacted.Redacted<string> | undefined;
   /** Time at which the generated token will expire. */
   expireTime?: string | undefined;
+  /** The generated bearer access token. To use this token, include it in an Authorization header of an HTTP request sent to the associated workstation's hostname--for example, `Authorization: Bearer `. */
+  accessToken?: Redacted.Redacted<string> | undefined;
 }
 export interface GetIamPolicyProjectsLocationsWorkstationClustersWorkstationConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -702,6 +702,27 @@ export interface GetIamPolicyProjectsLocationsWorkstationClustersWorkstationConf
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
+/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
+export interface Expr {
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
+}
+/** Associates `members`, or principals, with a `role`. */
+export interface Binding {
+  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
+  role?: string | undefined;
+  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  condition?: Expr | undefined;
+  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
+  members?: StringList | undefined;
+}
+export type BindingList = Array<Binding>;
 export type AuditLogConfigLogTypeEnum =
   | "LOG_TYPE_UNSPECIFIED"
   | "ADMIN_READ"
@@ -723,45 +744,24 @@ export interface AuditConfig {
   service?: string | undefined;
 }
 export type AuditConfigList = Array<AuditConfig>;
-/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
-export interface Expr {
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
-}
-/** Associates `members`, or principals, with a `role`. */
-export interface Binding {
-  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  condition?: Expr | undefined;
-  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
-  role?: string | undefined;
-  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
-  members?: StringList | undefined;
-}
-export type BindingList = Array<Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
-  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  version?: number | undefined;
-  /** Specifies cloud audit logging configuration for this policy. */
-  auditConfigs?: AuditConfigList | undefined;
   /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
   etag?: string | undefined;
   /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
   bindings?: BindingList | undefined;
+  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  version?: number | undefined;
+  /** Specifies cloud audit logging configuration for this policy. */
+  auditConfigs?: AuditConfigList | undefined;
 }
 export interface GetIamPolicyProjectsLocationsWorkstationClustersWorkstationConfigsWorkstationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  "options.requestedPolicyVersion"?: number | undefined;
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
+  /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  "options.requestedPolicyVersion"?: number | undefined;
 }
 export interface GetProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -792,100 +792,100 @@ export interface ListProjectsLocationsOperationsRequest {
   fields?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
   /** The standard list page token. */
   pageToken?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
-  /** A list of operations that matches the specified filter in the request. */
-  operations?: OperationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** A list of operations that matches the specified filter in the request. */
+  operations?: OperationList | undefined;
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsWorkstationClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. next_page_token value returned from a previous List request, if any. */
-  pageToken?: string | undefined;
-  /** Required. Parent resource name. */
-  parent: string;
-  /** Optional. Filter the WorkstationClusters to be listed. Possible filters are described in https://google.aip.dev/160. */
-  filter?: string | undefined;
   /** Optional. Maximum number of items to return. */
   pageSize?: number | undefined;
+  /** Optional. next_page_token value returned from a previous List request, if any. */
+  pageToken?: string | undefined;
+  /** Optional. Filter the WorkstationClusters to be listed. Possible filters are described in https://google.aip.dev/160. */
+  filter?: string | undefined;
+  /** Required. Parent resource name. */
+  parent: string;
 }
 export type WorkstationClusterList = Array<WorkstationCluster>;
 /** Response message for ListWorkstationClusters. */
 export interface ListWorkstationClustersResponse {
-  /** Unreachable resources. */
-  unreachable?: StringList | undefined;
-  /** The requested workstation clusters. */
-  workstationClusters?: WorkstationClusterList | undefined;
   /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
+  /** The requested workstation clusters. */
+  workstationClusters?: WorkstationClusterList | undefined;
+  /** Unreachable resources. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsWorkstationClustersWorkstationConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. next_page_token value returned from a previous List request, if any. */
   pageToken?: string | undefined;
-  /** Optional. Maximum number of items to return. */
-  pageSize?: number | undefined;
   /** Required. Parent resource name. */
   parent: string;
   /** Optional. Filter the WorkstationConfigs to be listed. Possible filters are described in https://google.aip.dev/160. */
   filter?: string | undefined;
+  /** Optional. Maximum number of items to return. */
+  pageSize?: number | undefined;
 }
 export type WorkstationConfigList = Array<WorkstationConfig>;
 /** Response message for ListWorkstationConfigs. */
 export interface ListWorkstationConfigsResponse {
   /** The requested configs. */
   workstationConfigs?: WorkstationConfigList | undefined;
-  /** Unreachable resources. */
-  unreachable?: StringList | undefined;
   /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
+  /** Unreachable resources. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsWorkstationClustersWorkstationConfigsWorkstationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Parent resource name. */
-  parent: string;
+  /** Optional. Maximum number of items to return. */
+  pageSize?: number | undefined;
   /** Optional. Filter the Workstations to be listed. Possible filters are described in https://google.aip.dev/160. */
   filter?: string | undefined;
   /** Optional. next_page_token value returned from a previous List request, if any. */
   pageToken?: string | undefined;
-  /** Optional. Maximum number of items to return. */
-  pageSize?: number | undefined;
+  /** Required. Parent resource name. */
+  parent: string;
 }
 export type WorkstationList = Array<Workstation>;
 /** Response message for ListWorkstations. */
 export interface ListWorkstationsResponse {
-  /** Optional. Unreachable resources. */
-  unreachable?: StringList | undefined;
   /** The requested workstations. */
   workstations?: WorkstationList | undefined;
   /** Optional. Token to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
+  /** Optional. Unreachable resources. */
+  unreachable?: StringList | undefined;
 }
 export interface ListUsableProjectsLocationsWorkstationClustersWorkstationConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. Maximum number of items to return. */
+  pageSize?: number | undefined;
   /** Required. Parent resource name. */
   parent: string;
   /** Optional. next_page_token value returned from a previous List request, if any. */
   pageToken?: string | undefined;
-  /** Optional. Maximum number of items to return. */
-  pageSize?: number | undefined;
 }
 /** Response message for ListUsableWorkstationConfigs. */
 export interface ListUsableWorkstationConfigsResponse {
@@ -921,14 +921,14 @@ export interface PatchProjectsLocationsWorkstationClustersRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. If set, and the workstation cluster is not found, a new workstation cluster will be created. In this situation, update_mask is ignored. */
-  allowMissing?: boolean | undefined;
-  /** Required. Mask that specifies which fields in the workstation cluster should be updated. */
-  updateMask?: string | undefined;
   /** Identifier. Full name of this workstation cluster. */
   name: string;
+  /** Optional. If set, and the workstation cluster is not found, a new workstation cluster will be created. In this situation, update_mask is ignored. */
+  allowMissing?: boolean | undefined;
   /** Optional. If set, validate the request and preview the result, but do not actually apply it. */
   validateOnly?: boolean | undefined;
+  /** Required. Mask that specifies which fields in the workstation cluster should be updated. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsWorkstationClustersWorkstationConfigsRequest extends Omit<
   WorkstationConfig,
@@ -936,14 +936,14 @@ export interface PatchProjectsLocationsWorkstationClustersWorkstationConfigsRequ
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. Mask specifying which fields in the workstation configuration should be updated. */
+  updateMask?: string | undefined;
   /** Optional. If set and the workstation configuration is not found, a new workstation configuration will be created. In this situation, update_mask is ignored. */
   allowMissing?: boolean | undefined;
   /** Optional. If set, validate the request and preview the result, but do not actually apply it. */
   validateOnly?: boolean | undefined;
   /** Identifier. Full name of this workstation configuration. */
   name: string;
-  /** Required. Mask specifying which fields in the workstation configuration should be updated. */
-  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsWorkstationClustersWorkstationConfigsWorkstationsRequest extends Omit<
   Workstation,
@@ -951,10 +951,10 @@ export interface PatchProjectsLocationsWorkstationClustersWorkstationConfigsWork
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. If set and the workstation is not found, a new workstation is created. In this situation, update_mask is ignored. */
-  allowMissing?: boolean | undefined;
   /** Optional. If set, validate the request and preview the result, but do not actually apply it. */
   validateOnly?: boolean | undefined;
+  /** Optional. If set and the workstation is not found, a new workstation is created. In this situation, update_mask is ignored. */
+  allowMissing?: boolean | undefined;
   /** Identifier. Full name of this workstation. */
   name: string;
   /** Required. Mask specifying which fields in the workstation should be updated. */
@@ -1020,10 +1020,10 @@ export interface StartProjectsLocationsWorkstationClustersWorkstationConfigsWork
 }
 /** Request message for StopWorkstation. */
 export interface StopWorkstationRequest {
-  /** Optional. If set, the request will be rejected if the latest version of the workstation on the server does not have this ETag. */
-  etag?: string | undefined;
   /** Optional. If set, validate the request and preview the result, but do not actually apply it. */
   validateOnly?: boolean | undefined;
+  /** Optional. If set, the request will be rejected if the latest version of the workstation on the server does not have this ETag. */
+  etag?: string | undefined;
 }
 export interface StopProjectsLocationsWorkstationClustersWorkstationConfigsWorkstationsRequest extends StopWorkstationRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1033,10 +1033,10 @@ export interface StopProjectsLocationsWorkstationClustersWorkstationConfigsWorks
 }
 /** Request message for SuspendWorkstation. */
 export interface SuspendWorkstationRequest {
-  /** Optional. If set, validate the request and preview the result, but do not actually apply it. */
-  validateOnly?: boolean | undefined;
   /** Optional. If set, the request will be rejected if the latest version of the workstation on the server does not have this ETag. */
   etag?: string | undefined;
+  /** Optional. If set, validate the request and preview the result, but do not actually apply it. */
+  validateOnly?: boolean | undefined;
 }
 export interface SuspendProjectsLocationsWorkstationClustersWorkstationConfigsWorkstationsRequest extends SuspendWorkstationRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1888,10 +1888,10 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          etag: S.optional(S.String.pipe(T.Query())),
-          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
+          etag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -1910,8 +1910,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          etag: S.optional(S.String.pipe(T.Query())),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+          etag: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1931,9 +1931,9 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ttl: S.optional(S.String),
           expireTime: S.optional(S.String),
           port: S.optional(S.Number),
+          ttl: S.optional(S.String),
         }),
       ).annotate({ identifier: "GenerateAccessTokenRequest" });
     case 1:
@@ -1958,8 +1958,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          accessToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           expireTime: S.optional(S.String),
+          accessToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "GenerateAccessTokenResponse" });
   }
@@ -1989,47 +1989,47 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          title: S.optional(S.String),
+          description: S.optional(S.String),
+          expression: S.optional(S.String),
+          location: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Expr" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          role: S.optional(S.String),
+          condition: S.optional(__S(128, __c4, 0)),
+          members: S.optional(__S(1120, __c35, 0)),
+        }),
+      ).annotate({ identifier: "Binding" });
+    case 2:
+      return S.Array(__S(129, __c4, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           logType: S.optional(S.String),
           exemptedMembers: S.optional(__S(1120, __c35, 0)),
         }),
       ).annotate({ identifier: "AuditLogConfig" });
-    case 1:
-      return S.Array(__S(128, __c4, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          auditLogConfigs: S.optional(__S(129, __c4, 1)),
-          service: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AuditConfig" });
-    case 3:
-      return S.Array(__S(130, __c4, 2));
     case 4:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          expression: S.optional(S.String),
-          title: S.optional(S.String),
-          location: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Expr" });
+      return S.Array(__S(131, __c4, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          condition: S.optional(__S(132, __c4, 4)),
-          role: S.optional(S.String),
-          members: S.optional(__S(1120, __c35, 0)),
+          auditLogConfigs: S.optional(__S(132, __c4, 4)),
+          service: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Binding" });
+      ).annotate({ identifier: "AuditConfig" });
     case 6:
       return S.Array(__S(133, __c4, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.Number),
-          auditConfigs: S.optional(__S(131, __c4, 3)),
           etag: S.optional(S.String),
-          bindings: S.optional(__S(134, __c4, 6)),
+          bindings: S.optional(__S(130, __c4, 2)),
+          version: S.optional(S.Number),
+          auditConfigs: S.optional(__S(134, __c4, 6)),
         }),
       ).annotate({ identifier: "Policy" });
   }
@@ -2040,8 +2040,8 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
+          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2134,10 +2134,10 @@ function __c10(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2151,9 +2151,9 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(1120, __c35, 0)),
-          operations: S.optional(__S(321, __c10, 1)),
           nextPageToken: S.optional(S.String),
+          operations: S.optional(__S(321, __c10, 1)),
+          unreachable: S.optional(__S(1120, __c35, 0)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -2164,10 +2164,10 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2181,9 +2181,9 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(1120, __c35, 0)),
-          workstationClusters: S.optional(__S(353, __c11, 1)),
           nextPageToken: S.optional(S.String),
+          workstationClusters: S.optional(__S(353, __c11, 1)),
+          unreachable: S.optional(__S(1120, __c35, 0)),
         }),
       ).annotate({ identifier: "ListWorkstationClustersResponse" });
   }
@@ -2195,9 +2195,9 @@ function __c12(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2212,8 +2212,8 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           workstationConfigs: S.optional(__S(416, __c13, 0)),
-          unreachable: S.optional(__S(1120, __c35, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(1120, __c35, 0)),
         }),
       ).annotate({ identifier: "ListWorkstationConfigsResponse" });
   }
@@ -2230,10 +2230,10 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2247,9 +2247,9 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(1120, __c35, 0)),
           workstations: S.optional(__S(480, __c15, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(1120, __c35, 0)),
         }),
       ).annotate({ identifier: "ListWorkstationsResponse" });
   }
@@ -2266,9 +2266,9 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2327,10 +2327,10 @@ function __c18(j: number): any {
           __S(1092, __c34, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2350,10 +2350,10 @@ function __c19(j: number): any {
           __S(1303, __c40, 23),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
-            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2375,8 +2375,8 @@ function __c20(j: number): any {
           __S(1350, __c42, 6),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2524,8 +2524,8 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
           validateOnly: S.optional(S.Boolean),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "StopWorkstationRequest" });
     case 1:
@@ -2553,8 +2553,8 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          validateOnly: S.optional(S.Boolean),
           etag: S.optional(S.String),
+          validateOnly: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SuspendWorkstationRequest" });
     case 1:
@@ -2683,56 +2683,56 @@ function __c33(j: number): any {
 function __c34(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Number);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          directAccessPorts: S.optional(__S(1088, __c34, 0)),
-          http2Enabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GatewayConfig" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           domain: S.optional(S.String),
         }),
       ).annotate({ identifier: "DomainConfig" });
+    case 1:
+      return S.Array(S.Number);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          directAccessPorts: S.optional(__S(1089, __c34, 1)),
+          http2Enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GatewayConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
+          serviceAttachmentUri: S.optional(S.String),
           clusterHostname: S.optional(S.String),
           allowedProjects: S.optional(__S(1120, __c35, 0)),
-          serviceAttachmentUri: S.optional(S.String),
           enablePrivateEndpoint: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "PrivateClusterConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          subnetwork: S.optional(S.String),
-          workstationAuthorizationUrl: S.optional(S.String),
-          reconciling: S.optional(S.Boolean),
-          displayName: S.optional(S.String),
+          domainConfig: S.optional(__S(1088, __c34, 0)),
           name: S.optional(S.String),
-          conditions: S.optional(__S(1152, __c36, 0)),
-          annotations: S.optional(__S(1153, __c36, 1)),
-          labels: S.optional(__S(1153, __c36, 1)),
-          deleteTime: S.optional(S.String),
-          controlPlaneIp: S.optional(S.String),
-          gatewayConfig: S.optional(__S(1089, __c34, 1)),
-          createTime: S.optional(S.String),
-          etag: S.optional(S.String),
-          tags: S.optional(__S(1153, __c36, 1)),
-          workstationLaunchUrl: S.optional(S.String),
-          satisfiesPzi: S.optional(S.Boolean),
-          uid: S.optional(S.String),
-          updateTime: S.optional(S.String),
           network: S.optional(S.String),
-          consoleBaseUrl: S.optional(S.String),
-          domainConfig: S.optional(__S(1090, __c34, 2)),
-          privateClusterConfig: S.optional(__S(1091, __c34, 3)),
-          degraded: S.optional(S.Boolean),
+          reconciling: S.optional(S.Boolean),
+          satisfiesPzi: S.optional(S.Boolean),
+          controlPlaneIp: S.optional(S.String),
+          displayName: S.optional(S.String),
+          subnetwork: S.optional(S.String),
           satisfiesPzs: S.optional(S.Boolean),
+          workstationAuthorizationUrl: S.optional(S.String),
+          gatewayConfig: S.optional(__S(1090, __c34, 2)),
+          labels: S.optional(__S(1152, __c36, 0)),
+          uid: S.optional(S.String),
+          tags: S.optional(__S(1152, __c36, 0)),
+          consoleBaseUrl: S.optional(S.String),
+          privateClusterConfig: S.optional(__S(1091, __c34, 3)),
+          workstationLaunchUrl: S.optional(S.String),
+          degraded: S.optional(S.Boolean),
+          etag: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          deleteTime: S.optional(S.String),
+          annotations: S.optional(__S(1152, __c36, 0)),
+          createTime: S.optional(S.String),
+          conditions: S.optional(__S(1153, __c36, 1)),
         }),
       ).annotate({ identifier: "WorkstationCluster" });
   }
@@ -2746,9 +2746,9 @@ function __c35(j: number): any {
 function __c36(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1186, __c37, 2));
-    case 1:
       return S.Record(S.String, S.String);
+    case 1:
+      return S.Array(__S(1186, __c37, 2));
   }
 }
 function __c37(j: number): any {
@@ -2761,8 +2761,8 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.Number),
-          details: S.optional(__S(1185, __c37, 1)),
           message: S.optional(S.String),
+          details: S.optional(__S(1185, __c37, 1)),
         }),
       ).annotate({ identifier: "Status" });
   }
@@ -2772,11 +2772,11 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          done: S.optional(S.Boolean),
-          name: S.optional(S.String),
           metadata: S.optional(__S(1184, __c37, 0)),
+          name: S.optional(S.String),
           response: S.optional(__S(1184, __c37, 0)),
           error: S.optional(__S(1186, __c37, 2)),
+          done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -2789,9 +2789,9 @@ function __c39(j: number): any {
           __S(1303, __c40, 23),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             workstationConfigId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2810,166 +2810,166 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fsType: S.optional(S.String),
-          sizeGb: S.optional(S.Number),
-          diskType: S.optional(S.String),
-          maxSizeGb: S.optional(S.Number),
-          sourceSnapshot: S.optional(S.String),
-          reclaimPolicy: S.optional(S.String),
-          archiveTimeout: S.optional(S.String),
+          command: S.optional(__S(1120, __c35, 0)),
+          args: S.optional(__S(1120, __c35, 0)),
+          workingDir: S.optional(S.String),
+          env: S.optional(__S(1152, __c36, 0)),
+          runAsUser: S.optional(S.Number),
+          image: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GceRegionalPersistentDisk" });
+      ).annotate({ identifier: "Container" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sizeGb: S.optional(S.Number),
-          reclaimPolicy: S.optional(S.String),
-          maxSizeGb: S.optional(S.Number),
-          provisionedIops: S.optional(S.String),
           sourceSnapshot: S.optional(S.String),
-          provisionedThroughput: S.optional(S.String),
+          reclaimPolicy: S.optional(S.String),
+          sizeGb: S.optional(S.Number),
+          maxSizeGb: S.optional(S.Number),
+          diskType: S.optional(S.String),
+          fsType: S.optional(S.String),
           archiveTimeout: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GceHyperdiskBalancedHighAvailability" });
+      ).annotate({ identifier: "GceRegionalPersistentDisk" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          gcePd: S.optional(__S(1280, __c40, 0)),
-          gceHd: S.optional(__S(1281, __c40, 1)),
-          mountPath: S.optional(S.String),
+          sourceSnapshot: S.optional(S.String),
+          reclaimPolicy: S.optional(S.String),
+          maxSizeGb: S.optional(S.Number),
+          sizeGb: S.optional(S.Number),
+          provisionedIops: S.optional(S.String),
+          archiveTimeout: S.optional(S.String),
+          provisionedThroughput: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PersistentDirectory" });
+      ).annotate({ identifier: "GceHyperdiskBalancedHighAvailability" });
     case 3:
-      return S.Array(__S(1282, __c40, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          disableLocalhostReplacement: S.optional(S.Boolean),
-          allowedUnauthenticatedCorsPreflightRequests: S.optional(S.Boolean),
+          mountPath: S.optional(S.String),
+          gcePd: S.optional(__S(1281, __c40, 1)),
+          gceHd: S.optional(__S(1282, __c40, 2)),
         }),
-      ).annotate({ identifier: "HttpOptions" });
+      ).annotate({ identifier: "PersistentDirectory" });
+    case 4:
+      return S.Array(__S(1283, __c40, 3));
     case 5:
+      return S.suspend(() =>
+        S.Struct({
+          sourceImage: S.optional(S.String),
+          readOnly: S.optional(S.Boolean),
+          diskType: S.optional(S.String),
+          sourceSnapshot: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GcePersistentDisk" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          mountPath: S.optional(S.String),
+          gcePd: S.optional(__S(1285, __c40, 5)),
+        }),
+      ).annotate({ identifier: "EphemeralDirectory" });
+    case 7:
+      return S.Array(__S(1286, __c40, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          port: S.optional(S.Number),
+          path: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ReadinessCheck" });
+    case 9:
+      return S.Array(__S(1288, __c40, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          enableSecureBoot: S.optional(S.Boolean),
+          enableIntegrityMonitoring: S.optional(S.Boolean),
+          enableVtpm: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GceShieldedInstanceConfig" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          consumeReservationType: S.optional(S.String),
+          values: S.optional(__S(1120, __c35, 0)),
+        }),
+      ).annotate({ identifier: "ReservationAffinity" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.Number),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Accelerator" });
+    case 13:
+      return S.Array(__S(1292, __c40, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          enableConfidentialCompute: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GceConfidentialInstanceConfig" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          reservationAffinity: S.optional(__S(1291, __c40, 11)),
+          accelerators: S.optional(__S(1293, __c40, 13)),
+          machineType: S.optional(S.String),
+          enableNestedVirtualization: S.optional(S.Boolean),
+          bootDiskSizeGb: S.optional(S.Number),
+          poolSize: S.optional(S.Number),
+          enableAutomaticFailover: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "BoostConfig" });
+    case 16:
+      return S.Array(__S(1295, __c40, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          shieldedInstanceConfig: S.optional(__S(1290, __c40, 10)),
+          reservationAffinity: S.optional(__S(1291, __c40, 11)),
+          poolSize: S.optional(S.Number),
+          machineType: S.optional(S.String),
+          bootDiskSizeGb: S.optional(S.Number),
+          tags: S.optional(__S(1120, __c35, 0)),
+          accelerators: S.optional(__S(1293, __c40, 13)),
+          vmTags: S.optional(__S(1152, __c36, 0)),
+          disableSsh: S.optional(S.Boolean),
+          disablePublicIpAddresses: S.optional(S.Boolean),
+          pooledInstances: S.optional(S.Number),
+          serviceAccount: S.optional(S.String),
+          confidentialInstanceConfig: S.optional(__S(1294, __c40, 14)),
+          boostConfigs: S.optional(__S(1296, __c40, 16)),
+          enableNestedVirtualization: S.optional(S.Boolean),
+          serviceAccountScopes: S.optional(__S(1120, __c35, 0)),
+          startupScriptUri: S.optional(S.String),
+          instanceMetadata: S.optional(__S(1152, __c36, 0)),
+        }),
+      ).annotate({ identifier: "GceInstance" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          gceInstance: S.optional(__S(1297, __c40, 17)),
+        }),
+      ).annotate({ identifier: "Host" });
+    case 19:
       return S.suspend(() =>
         S.Struct({
           first: S.optional(S.Number),
           last: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PortRange" });
-    case 6:
-      return S.Array(__S(1285, __c40, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          path: S.optional(S.String),
-          port: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ReadinessCheck" });
-    case 8:
-      return S.Array(__S(1287, __c40, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          args: S.optional(__S(1120, __c35, 0)),
-          image: S.optional(S.String),
-          command: S.optional(__S(1120, __c35, 0)),
-          workingDir: S.optional(S.String),
-          env: S.optional(__S(1153, __c36, 1)),
-          runAsUser: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Container" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          sourceImage: S.optional(S.String),
-          readOnly: S.optional(S.Boolean),
-          sourceSnapshot: S.optional(S.String),
-          diskType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GcePersistentDisk" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          mountPath: S.optional(S.String),
-          gcePd: S.optional(__S(1290, __c40, 10)),
-        }),
-      ).annotate({ identifier: "EphemeralDirectory" });
-    case 12:
-      return S.Array(__S(1291, __c40, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          values: S.optional(__S(1120, __c35, 0)),
-          key: S.optional(S.String),
-          consumeReservationType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ReservationAffinity" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          count: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Accelerator" });
-    case 15:
-      return S.Array(__S(1294, __c40, 14));
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          accelerators: S.optional(__S(1295, __c40, 15)),
-          enableAutomaticFailover: S.optional(S.Boolean),
-          poolSize: S.optional(S.Number),
-          reservationAffinity: S.optional(__S(1293, __c40, 13)),
-          machineType: S.optional(S.String),
-          id: S.optional(S.String),
-          bootDiskSizeGb: S.optional(S.Number),
-          enableNestedVirtualization: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "BoostConfig" });
-    case 17:
-      return S.Array(__S(1296, __c40, 16));
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          enableVtpm: S.optional(S.Boolean),
-          enableIntegrityMonitoring: S.optional(S.Boolean),
-          enableSecureBoot: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GceShieldedInstanceConfig" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          enableConfidentialCompute: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GceConfidentialInstanceConfig" });
     case 20:
-      return S.suspend(() =>
-        S.Struct({
-          serviceAccountScopes: S.optional(__S(1120, __c35, 0)),
-          enableNestedVirtualization: S.optional(S.Boolean),
-          serviceAccount: S.optional(S.String),
-          machineType: S.optional(S.String),
-          reservationAffinity: S.optional(__S(1293, __c40, 13)),
-          bootDiskSizeGb: S.optional(S.Number),
-          boostConfigs: S.optional(__S(1297, __c40, 17)),
-          shieldedInstanceConfig: S.optional(__S(1298, __c40, 18)),
-          accelerators: S.optional(__S(1295, __c40, 15)),
-          confidentialInstanceConfig: S.optional(__S(1299, __c40, 19)),
-          vmTags: S.optional(__S(1153, __c36, 1)),
-          disableSsh: S.optional(S.Boolean),
-          instanceMetadata: S.optional(__S(1153, __c36, 1)),
-          poolSize: S.optional(S.Number),
-          startupScriptUri: S.optional(S.String),
-          disablePublicIpAddresses: S.optional(S.Boolean),
-          tags: S.optional(__S(1120, __c35, 0)),
-          pooledInstances: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GceInstance" });
+      return S.Array(__S(1299, __c40, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
-          gceInstance: S.optional(__S(1300, __c40, 20)),
+          disableLocalhostReplacement: S.optional(S.Boolean),
+          allowedUnauthenticatedCorsPreflightRequests: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "Host" });
+      ).annotate({ identifier: "HttpOptions" });
     case 22:
       return S.suspend(() =>
         S.Struct({
@@ -2980,37 +2980,37 @@ function __c40(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          idleTimeout: S.optional(S.String),
-          persistentDirectories: S.optional(__S(1283, __c40, 3)),
-          httpOptions: S.optional(__S(1284, __c40, 4)),
           maxUsableWorkstations: S.optional(S.Number),
-          runningTimeout: S.optional(S.String),
           displayName: S.optional(S.String),
+          idleAction: S.optional(S.String),
+          container: S.optional(__S(1280, __c40, 0)),
+          persistentDirectories: S.optional(__S(1284, __c40, 4)),
+          etag: S.optional(S.String),
+          replicaZones: S.optional(__S(1120, __c35, 0)),
           grantWorkstationAdminRoleOnCreate: S.optional(S.Boolean),
-          allowedPorts: S.optional(__S(1286, __c40, 6)),
+          degraded: S.optional(S.Boolean),
+          ephemeralDirectories: S.optional(__S(1287, __c40, 7)),
+          conditions: S.optional(__S(1153, __c36, 1)),
+          readinessChecks: S.optional(__S(1289, __c40, 9)),
+          labels: S.optional(__S(1152, __c36, 0)),
+          host: S.optional(__S(1298, __c40, 18)),
+          satisfiesPzs: S.optional(S.Boolean),
+          allowedPorts: S.optional(__S(1300, __c40, 20)),
+          runningTimeout: S.optional(S.String),
+          disableTcpConnections: S.optional(S.Boolean),
+          satisfiesPzi: S.optional(S.Boolean),
+          reconciling: S.optional(S.Boolean),
+          updateTime: S.optional(S.String),
+          annotations: S.optional(__S(1152, __c36, 0)),
+          idleTimeout: S.optional(S.String),
+          createTime: S.optional(S.String),
+          name: S.optional(S.String),
+          httpOptions: S.optional(__S(1301, __c40, 21)),
+          deleteTime: S.optional(S.String),
           uid: S.optional(S.String),
           enablePushingCredentials: S.optional(S.Boolean),
-          satisfiesPzs: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          readinessChecks: S.optional(__S(1288, __c40, 8)),
-          container: S.optional(__S(1289, __c40, 9)),
-          ephemeralDirectories: S.optional(__S(1292, __c40, 12)),
-          satisfiesPzi: S.optional(S.Boolean),
-          disableTcpConnections: S.optional(S.Boolean),
-          deleteTime: S.optional(S.String),
-          conditions: S.optional(__S(1152, __c36, 0)),
-          createTime: S.optional(S.String),
-          host: S.optional(__S(1301, __c40, 21)),
-          annotations: S.optional(__S(1153, __c36, 1)),
           enableAuditAgent: S.optional(S.Boolean),
-          etag: S.optional(S.String),
-          reconciling: S.optional(S.Boolean),
           encryptionKey: S.optional(__S(1302, __c40, 22)),
-          labels: S.optional(__S(1153, __c36, 1)),
-          idleAction: S.optional(S.String),
-          degraded: S.optional(S.Boolean),
-          replicaZones: S.optional(__S(1120, __c35, 0)),
         }),
       ).annotate({ identifier: "WorkstationConfig" });
   }
@@ -3023,9 +3023,9 @@ function __c41(j: number): any {
           __S(1350, __c42, 6),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            workstationId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            workstationId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3045,26 +3045,26 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          running: S.optional(S.Boolean),
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WorkstationBoostConfig" });
-    case 1:
-      return S.Array(__S(1344, __c42, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           name: S.optional(S.String),
           zone: S.optional(S.String),
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "GceInstanceHost" });
-    case 3:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          gceInstanceHost: S.optional(__S(1346, __c42, 2)),
+          gceInstanceHost: S.optional(__S(1344, __c42, 0)),
         }),
       ).annotate({ identifier: "RuntimeHost" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          running: S.optional(S.Boolean),
+          id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WorkstationBoostConfig" });
+    case 3:
+      return S.Array(__S(1346, __c42, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -3077,29 +3077,29 @@ function __c42(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          degraded: S.optional(S.Boolean),
-          name: S.optional(S.String),
           satisfiesPzs: S.optional(S.Boolean),
-          labels: S.optional(__S(1153, __c36, 1)),
-          conditions: S.optional(__S(1152, __c36, 0)),
-          satisfiesPzi: S.optional(S.Boolean),
-          deleteTime: S.optional(S.String),
-          kmsKey: S.optional(S.String),
-          uid: S.optional(S.String),
-          createTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          annotations: S.optional(__S(1153, __c36, 1)),
-          host: S.optional(S.String),
-          sourceWorkstation: S.optional(S.String),
-          env: S.optional(__S(1153, __c36, 1)),
-          boostConfigs: S.optional(__S(1345, __c42, 1)),
-          runtimeHost: S.optional(__S(1347, __c42, 3)),
-          state: S.optional(S.String),
-          persistentDirectories: S.optional(__S(1349, __c42, 5)),
-          reconciling: S.optional(S.Boolean),
-          startTime: S.optional(S.String),
-          displayName: S.optional(S.String),
+          annotations: S.optional(__S(1152, __c36, 0)),
           etag: S.optional(S.String),
+          uid: S.optional(S.String),
+          sourceWorkstation: S.optional(S.String),
+          kmsKey: S.optional(S.String),
+          degraded: S.optional(S.Boolean),
+          satisfiesPzi: S.optional(S.Boolean),
+          runtimeHost: S.optional(__S(1345, __c42, 1)),
+          host: S.optional(S.String),
+          labels: S.optional(__S(1152, __c36, 0)),
+          displayName: S.optional(S.String),
+          state: S.optional(S.String),
+          name: S.optional(S.String),
+          startTime: S.optional(S.String),
+          boostConfigs: S.optional(__S(1347, __c42, 3)),
+          persistentDirectories: S.optional(__S(1349, __c42, 5)),
+          updateTime: S.optional(S.String),
+          reconciling: S.optional(S.Boolean),
+          createTime: S.optional(S.String),
+          conditions: S.optional(__S(1153, __c36, 1)),
+          deleteTime: S.optional(S.String),
+          env: S.optional(__S(1152, __c36, 0)),
         }),
       ).annotate({ identifier: "Workstation" });
   }
@@ -3127,10 +3127,10 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          etag: S.optional(S.String.pipe(T.Query())),
-          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          etag: S.optional(S.String.pipe(T.Query())),
+          validateOnly: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",

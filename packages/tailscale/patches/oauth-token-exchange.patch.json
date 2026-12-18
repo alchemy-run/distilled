@@ -1,0 +1,61 @@
+{
+  "description": "Adds `POST /oauth/token-exchange`, the workload identity federation endpoint, which the spec leaves out. Tailscale documents it at https://tailscale.com/docs/features/workload-identity-federation (\"Token exchange API\"): an `application/x-www-form-urlencoded` body with the federated identity's `client_id` and the workload's signed OIDC `jwt`, answered with a short-lived API token. The response has the same fields as `/oauth/token` (`OAuthTokenResponse`, from `oauth-token.patch.json`). The `jwt` and the returned `access_token` are credentials, so they are sensitive. Live 2026-12-18: an unknown client answers 400 `text/plain` \"invalid request\", the same with and without an empty bearer header; 2026-12-15 (#3008): a federated client with an invalid JWT answers 403 `{\"message\":\"Unauthorized. Visit … for details\"}`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#Tailscale/operations/-",
+      "value": {
+        "target": "com.tailscale.api#ExchangeOAuthToken"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#ExchangeOAuthToken",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.tailscale.api#ExchangeOAuthTokenRequest"
+        },
+        "output": {
+          "target": "com.tailscale.api#OAuthTokenResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/oauth/token-exchange",
+            "code": 200,
+            "contentType": "form-urlencoded"
+          },
+          "smithy.api#documentation": "Exchange a workload identity token\n\nExchanges a signed OIDC JWT from a cloud provider for a short-lived API access token, for a federated identity configured in the admin console."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#ExchangeOAuthTokenRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "client_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The federated identity's client ID."
+            }
+          },
+          "jwt": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The signed OIDC JWT that the cloud provider gave the workload.",
+              "smithy.api#sensitive": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    }
+  ]
+}

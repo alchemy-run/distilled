@@ -2352,7 +2352,6 @@ export interface IMerchantString {
   onboardingStepStates?: PartialRecordOnboardingStepKeyOnboardingStepState | undefined;
   creditSeed: string;
   withdrawSettlementLocation: SettlementLocations;
-  enforceJwt: boolean;
   enforceCheckoutJwt?: boolean | undefined;
   externalVerificationLinks?: boolean | undefined;
   whitelistedAncestorUrls?: IMerchantStringWhitelistedAncestorUrlsList | undefined;
@@ -3397,10 +3396,46 @@ export interface OrchestrationTraversalStep {
   operation?: string | undefined;
 }
 export type OrchestrationInfoGraphTraversalList = Array<OrchestrationTraversalStep>;
-export type OrchestrationInfoProcessorListList = Array<PaymentProcessor>;
+/** What an orchestration rule can route a payment to. */
+export type RoutingTarget =
+  | "payarc"
+  | "mock"
+  | "shift4"
+  | "greenlight"
+  | "netevia"
+  | "nmi_direct"
+  | "mvb"
+  | "fifththird"
+  | "natwest"
+  | "crb"
+  | "highnote"
+  | "highnote2"
+  | "nuveiv1"
+  | "koard"
+  | "fallback_payarc_shift4"
+  | "fallback_shift4_payarc"
+  | "fallback_shift4_nuvei"
+  | "fallback_nuvei_payarc"
+  | "fallback_payarc_nuvei"
+  | "fallback_shift4_greenlight"
+  | "fallback_greenlight_shift4"
+  | "fallback_natwest_shift4"
+  | "fallback_natwest_nuvei"
+  | "fallback_natwest_shift4_payarc"
+  | "fallback_natwest_shift4_nuvei"
+  | "fallback_shift4_natwest_payarc"
+  | "fallback_nuvei_natwest_payarc"
+  | "fallback_natwest_nuvei_payarc"
+  | "fallback_mvb_fifththird_shift4_payarc"
+  | "fallback_fifththird_mvb_shift4_payarc"
+  | "fallback_mvb_nuvei"
+  | "fallback_nuvei_fifththird"
+  | "fallback_fifththird_nuvei"
+  | (string & {});
+export type OrchestrationInfoProcessorListList = Array<RoutingTarget>;
 export type OrchestrationFailedAttemptModifiersList = Array<ProcessorModifierKind>;
 export interface OrchestrationFailedAttempt {
-  processor: PaymentProcessor;
+  processor: RoutingTarget;
   paymentId?: string | undefined;
   authCode?: string | undefined;
   panType?: PanType | undefined;
@@ -3415,7 +3450,7 @@ export interface OrchestrationInfo {
   resolvedPath?: string | undefined;
   graphTraversal?: OrchestrationInfoGraphTraversalList | undefined;
   processorList?: OrchestrationInfoProcessorListList | undefined;
-  successfulProcessor?: PaymentProcessor | undefined;
+  successfulProcessor?: RoutingTarget | undefined;
   usedFallback?: boolean | undefined;
   failedAttempts?: OrchestrationInfoFailedAttemptsList | undefined;
   storedCredentialSent?: StoredCredentialSent | undefined;
@@ -4391,7 +4426,6 @@ export interface IMerchantMongooseTypesObjectId {
   onboardingStepStates?: PartialRecordOnboardingStepKeyOnboardingStepState | undefined;
   creditSeed: string;
   withdrawSettlementLocation: SettlementLocations;
-  enforceJwt: boolean;
   enforceCheckoutJwt?: boolean | undefined;
   externalVerificationLinks?: boolean | undefined;
   whitelistedAncestorUrls?: IMerchantMongooseTypesObjectIdWhitelistedAncestorUrlsList | undefined;

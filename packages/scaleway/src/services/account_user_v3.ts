@@ -191,7 +191,8 @@ export type UserPreferencesPinnedProductsList = Array<string>;
 export type UserPreferencesSideBarTemplate =
   | "unknown_side_bar_template"
   | "default_template"
-  | "web_cloud";
+  | "web_cloud"
+  | "bare_metal";
 export type UserPreferencesProductsToDisplayProductsIdMap = { [key: string]: boolean | undefined };
 export interface UserPreferencesProductsToDisplay {
   products_id?: UserPreferencesProductsToDisplayProductsIdMap | undefined;

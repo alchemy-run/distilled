@@ -1,14 +1,14 @@
 /**
  * GraphQL Query algebra -- the runtime generated GraphQL SDKs target.
  *
- * U+2500U+2500 Why this exists U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500
+ * -- Why this exists --
  * A GraphQL document is a *selection*, not an RPC. Distilled used to bake a
  * max-depth selection into every operation (`Railway.me({})` downloaded the
  * world). This module instead treats every field as a lazy `Query<Value>`:
  * reading `user.email` records that field, and nothing is posted until
  * `Query.fn` evaluates the plan you returned.
  *
- * U+2500U+2500 The two phases U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500
+ * -- The two phases --
  * 1. Build (your function). `Railway.me()` / `user.email` / `Query.map` do
  *    not talk to the network. They construct an expression tree:
  *      Of | Map | Filter | FlatMap | Prop | Root
@@ -21,7 +21,7 @@
  *    against the JSON. Effects reached via FlatMap (e.g.
  *    `usernameIsAvailable(name)`) run *after* the POST, with real values.
  *
- * U+2500U+2500 Combinators U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500
+ * -- Combinators --
  * - `Query.of(x)` -- a literal; never selected.
  * - `Query.map` on a list -- callback receives `Query<Item>` so `p.name` is
  *   still a Query (selected). On a scalar, callback receives the value
@@ -34,13 +34,13 @@
  * - `Query.pages` / `Query.items` -- a Stream over every page / node of a
  *   Relay connection, one POST per page (see "Pagination").
  *
- * U+2500U+2500 Types U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500
+ * -- Types --
  * `Query<Value>` is `QueryNode<Value>` plus the GraphQL fields of `Value`,
  * so `user.name` type-checks. That copy is a circular type alias
  * (`Query<User>` contains `Query<Project[]>` which contains `Query<User>`
  * again). TypeScript leaves the cycle lazy; there is no depth cap.
  *
- * U+2500U+2500 Transport U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500
+ * -- Transport --
  * {@link GqlTransport.execute} posts `{ query, variables, operationName }`.
  * The Effect it returns may require Credentials / HttpClient; those leak
  * into `Query.fn`'s requirements. It returns the parsed `data` and raw
@@ -60,6 +60,7 @@ import * as Schedule from "effect/Schedule";
 import * as S from "effect/Schema";
 import * as Stream from "effect/Stream";
 import { unwrapRedactedDeep } from "./plain-values.ts";
+import { isValidating } from "./response-validation.ts";
 import * as Telemetry from "./telemetry.ts";
 
 export const QuerySymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/graphql/Query");
@@ -67,8 +68,7 @@ const inspect = /*@__PURE__*/ Symbol.for("nodejs.util.inspect.custom");
 
 /**
  * A plan that cannot be compiled (a programming error in the query). The
- * compiler throws it; `Query.fn`, `Query.pages` and `Query.items` fail with
- * it (see {@link compiling}).
+ * compiler throws it; `Query.fn`, `Query.pages` and `Query.items` fail with it.
  */
 export class GqlError
   extends /*@__PURE__*/ Data.TaggedError("GqlError")<{
@@ -80,15 +80,45 @@ export class GqlError
   }
 }
 
-/** `f()`, with what the compiler throws failed as a {@link GqlError}. */
-const compiling = <A>(f: () => A): Effect.Effect<A, GqlError> =>
-  Effect.try({
-    try: f,
-    catch: (e) =>
-      e instanceof GqlError ? e : new GqlError(e instanceof Error ? e.message : String(e)),
-  });
+/**
+ * A function the caller wrote for a query threw: the `Query.fn` builder, or a
+ * `Query.map` / `Query.filter` / `Query.flatMap` callback.
+ */
+export class QueryCallbackError
+  extends /*@__PURE__*/ Data.TaggedError("QueryCallbackError")<{
+    readonly message: string;
+    readonly cause: unknown;
+  }> {}
 
-// U+2500U+2500 Errors U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500
+/** The response `data` does not have the shape the query selected. */
+export class GraphQLParseError
+  extends /*@__PURE__*/ Data.TaggedError("GraphQLParseError")<{
+    readonly message: string;
+    /** Response path of the value, for example `project.services.0.name`. */
+    readonly path: string;
+    readonly status?: number;
+  }> {}
+
+const compileFailure = (cause: unknown): GqlError | QueryCallbackError | GraphQLParseError =>
+  cause instanceof GqlError ||
+  cause instanceof QueryCallbackError ||
+  cause instanceof GraphQLParseError
+    ? cause
+    : new GqlError(cause instanceof Error ? cause.message : String(cause));
+
+const callbackOrThrow = <A>(callback: () => A): A => {
+  try {
+    return callback();
+  } catch (cause) {
+    if (cause instanceof QueryCallbackError) throw cause;
+    throw new QueryCallbackError({
+      message: `a Query callback threw: ${cause instanceof Error ? cause.message : String(cause)}`,
+      cause,
+    });
+  }
+};
+
+// -- Errors --
 //
 // Every entry of a GraphQL `errors` array becomes one typed issue. Generated
 // SDKs declare tagged error classes plus the matchers that recognize them,
@@ -225,6 +255,13 @@ export interface GraphQLResponse {
 
 export type ArgMeta = Record<string, string>;
 
+/**
+ * The runtime type of a scalar's value, checked when responses are validated:
+ * `typeof` names joined by `|`, for example `"string"` or `"string|number"`.
+ * GraphQL's built-in scalars (`String`, `ID`, `Int`, `Float`, `Boolean`) need none.
+ */
+export type ScalarCheck = string;
+
 export type FieldMeta = {
   readonly name: string;
   readonly kind: "scalar" | "object" | "list" | "connection";
@@ -232,6 +269,9 @@ export type FieldMeta = {
   readonly argTypes?: ArgMeta;
   /** The value is a secret: extracted values are wrapped in `Redacted`. */
   readonly sensitive?: boolean;
+  /** The field's GraphQL type, for example `[String!]!`. */
+  readonly type?: string;
+  readonly check?: ScalarCheck;
 };
 
 export type TypeMeta = {
@@ -241,35 +281,56 @@ export type TypeMeta = {
 
 export const scalarField = (
   name: string,
-  options: { readonly sensitive?: boolean; readonly argTypes?: ArgMeta } = {},
+  options: {
+    readonly sensitive?: boolean;
+    readonly argTypes?: ArgMeta;
+    readonly type?: string;
+    readonly check?: ScalarCheck;
+  } = {},
 ): FieldMeta => ({
   name,
   kind: "scalar",
   ...(options.argTypes ? { argTypes: options.argTypes } : {}),
   ...(options.sensitive ? { sensitive: true } : {}),
+  ...(options.type ? { type: options.type } : {}),
+  ...(options.check ? { check: options.check } : {}),
 });
-export const objectField = (name: string, objectType: TypeMeta, argTypes?: ArgMeta): FieldMeta => ({
+export const objectField = (
+  name: string,
+  objectType: TypeMeta,
+  argTypes?: ArgMeta,
+  type?: string,
+): FieldMeta => ({
   name,
   kind: "object",
   of: objectType,
   ...(argTypes ? { argTypes } : {}),
+  ...(type ? { type } : {}),
 });
-export const listField = (name: string, itemType: TypeMeta, argTypes?: ArgMeta): FieldMeta => ({
+export const listField = (
+  name: string,
+  itemType: TypeMeta,
+  argTypes?: ArgMeta,
+  type?: string,
+): FieldMeta => ({
   name,
   kind: "list",
   of: itemType,
-  argTypes,
+  ...(argTypes ? { argTypes } : {}),
+  ...(type ? { type } : {}),
 });
 /** Relay connection: GraphQL `edges { node }` presented as `Query<Item[]>`. */
 export const connectionField = (
   name: string,
   nodeType: TypeMeta,
   argTypes?: ArgMeta,
+  type?: string,
 ): FieldMeta => ({
   name,
   kind: "connection",
   of: nodeType,
-  argTypes,
+  ...(argTypes ? { argTypes } : {}),
+  ...(type ? { type } : {}),
 });
 
 export type TypeRef =
@@ -292,8 +353,7 @@ const fieldResult = (parent: TypeRef, field: FieldMeta): TypeRef => {
   return parent.tag === "list" ? listRef(fieldResult(parent.of, field)) : inner();
 };
 
-const unwrapList = (typeRef: TypeRef): TypeRef => {
-  // oxlint-disable-next-line distilled/or-throw -- `Query.filter` and `Query.map` build a plan synchronously, in no Effect; their types take only a list Query, so only a call that bypasses the types gets here
+const unwrapListOrThrow = (typeRef: TypeRef): TypeRef => {
   if (typeRef.tag !== "list") throw new GqlError("expected a list Query");
   return typeRef.of;
 };
@@ -304,6 +364,9 @@ const fieldsOf = (typeRef: TypeRef): Record<string, FieldMeta> => {
   return {};
 };
 
+const isScalarTypeRef = (type: TypeRef): boolean =>
+  type.tag === "scalar" || (type.tag === "list" && isScalarTypeRef(type.of));
+
 export interface SelNode {
   field: string;
   alias: string | undefined;
@@ -313,6 +376,9 @@ export interface SelNode {
   isList: boolean;
   /** The value is a secret: its strings are wrapped in `Redacted`. */
   sensitive?: boolean;
+  /** The field's GraphQL type, for example `[String!]!`. */
+  type?: string;
+  check?: ScalarCheck;
 }
 
 export interface CompiledOperation {
@@ -349,7 +415,46 @@ export class GqlTransport
     }
   >()("@distilled.cloud/graphql/Transport") {}
 
-const log = (..._args: Array<unknown>): void => {};
+declare const OpaqueScalarSymbol: unique symbol;
+
+/**
+ * Marker for a GraphQL scalar whose TypeScript type is an object (for example
+ * a typed JSON document or a string map). GraphQL returns scalars whole, so
+ * `Query<OpaqueScalar<T>>` exposes no sub-field selections, `Query.map` and
+ * `Query.flatMap` receive plain `T`, and `UnwrapPlan` strips the marker to `T`.
+ */
+export interface OpaqueScalar<out Value> {
+  readonly [OpaqueScalarSymbol]: Value;
+}
+
+/** Values treated as opaque scalars rather than selectable GraphQL objects. */
+type ScalarObject = OpaqueScalar<any> | Redacted.Redacted<any>;
+
+/**
+ * Values treated as GraphQL scalars rather than selectable objects or object
+ * lists (primitives, enums, unknown, any, {@link ScalarObject}, and nested or
+ * nullable arrays thereof).
+ */
+type IsScalar<Value> = unknown extends Value
+  ? true
+  : [Value] extends [never]
+    ? true
+    : Value extends null | undefined | ScalarObject
+      ? true
+      : Value extends ReadonlyArray<infer Item>
+        ? IsScalar<Item>
+        : Value extends object
+          ? false
+          : true;
+
+/** Strip {@link OpaqueScalar} markers down to plain runtime values. */
+export type UnwrapOpaqueScalar<Value> = 0 extends 1 & Value
+  ? Value
+  : Value extends OpaqueScalar<infer Inner>
+    ? Inner
+    : Value extends ReadonlyArray<any>
+      ? { [Key in keyof Value]: UnwrapOpaqueScalar<Value[Key]> }
+      : Value;
 
 /**
  * GraphQL fields copied onto a Query so `user.name` type-checks.
@@ -357,25 +462,35 @@ const log = (..._args: Array<unknown>): void => {};
  * `owner: Query<User>` again -- TypeScript leaves the cycle lazy. Fields
  * inherit the errors of the root they were read from.
  */
-type QueryFields<Value, Error> = [NonNullable<Value>] extends [ReadonlyArray<infer Item>]
-  ? {
-      readonly [Field in keyof NonNullable<Item>]: FieldQuery<
-        NonNullable<Item>[Field],
-        Nullish<Item>,
-        Error
-      >;
-    } & {
-      (args: Record<string, unknown>): Query<Value, Error>;
-    }
-  : [NonNullable<Value>] extends [object]
-    ? {
-        readonly [Field in keyof NonNullable<Value>]: FieldQuery<
-          NonNullable<Value>[Field],
-          Nullish<Value>,
-          Error
-        >;
-      }
-    : {};
+type QueryFields<Value, Error> = unknown extends Value
+  ? {}
+  : [NonNullable<Value>] extends [never]
+    ? {}
+    : [NonNullable<Value>] extends [ReadonlyArray<infer Item>]
+      ? IsScalar<Item> extends true
+        ? {
+            (args: Record<string, unknown>): Query<Value, Error>;
+          }
+        : {
+            readonly [Field in keyof NonNullable<Item>]: FieldQuery<
+              NonNullable<Item>[Field],
+              Nullish<Item>,
+              Error
+            >;
+          } & {
+            (args: Record<string, unknown>): Query<Value, Error>;
+          }
+      : IsScalar<Value> extends true
+        ? {}
+        : [NonNullable<Value>] extends [object]
+          ? {
+              readonly [Field in keyof NonNullable<Value>]: FieldQuery<
+                NonNullable<Value>[Field],
+                Nullish<Value>,
+                Error
+              >;
+            }
+          : {};
 
 /**
  * A field that takes arguments, as it appears in a generated data type.
@@ -408,10 +523,10 @@ type Nullish<Value> = Extract<Value, null | undefined>;
  */
 export type Query<Value, Error = never> = QueryNode<Value, Error> & QueryFields<Value, Error>;
 
-/** Strip Query/Effect wrappers from a returned plan down to plain data. */
+/** Strip Query/Effect wrappers and {@link OpaqueScalar} markers from a returned plan down to plain data. */
 export type UnwrapPlan<Plan> =
   Plan extends QueryNode<infer Value, any>
-    ? Value
+    ? UnwrapOpaqueScalar<Value>
     : Plan extends Effect.Effect<infer Success, any, any>
       ? Success
       : Plan extends ReadonlyArray<infer Element>
@@ -438,6 +553,8 @@ export type QueryError<Error> =
   | GraphQLFailure<Extract<Error, GraphQLIssue> | UnknownGraphQLError>
   | UnknownGraphQLError
   | GraphQLTransportError
+  | GraphQLParseError
+  | QueryCallbackError
   | GqlError;
 
 type Expr =
@@ -463,6 +580,9 @@ type RootExpr = {
   readonly errors: ReadonlyArray<ErrorSpec>;
   /** Leaf root whose value is a secret: extracted strings are wrapped in `Redacted`. */
   readonly sensitive?: boolean;
+  /** The root field's GraphQL type, for example `[Project!]!`. */
+  readonly wireType?: string;
+  readonly check?: ScalarCheck;
 };
 
 type PropExpr = {
@@ -486,10 +606,23 @@ type MapValueExpr = {
   readonly type: TypeRef;
 };
 
+/** A value built on first use, then shared by every copy of the expression that holds it. */
+interface Lazy<A> {
+  readonly build: () => A;
+  value?: { readonly built: A };
+}
+
+const lazy = <A>(build: () => A): Lazy<A> => ({ build });
+
+const forceOrThrow = <A>(cell: Lazy<A>): A => {
+  if (cell.value === undefined) cell.value = { built: cell.build() };
+  return cell.value.built;
+};
+
 type MapItemsExpr = {
   readonly _tag: "MapItems";
   readonly parent: Expr;
-  readonly mapped: unknown;
+  readonly mapped: Lazy<unknown>;
   /** Map one object (`null` stays `null`) instead of every list item. */
   readonly single?: boolean;
   readonly type: TypeRef;
@@ -498,7 +631,7 @@ type MapItemsExpr = {
 type FilterExpr = {
   readonly _tag: "Filter";
   readonly parent: Expr;
-  readonly predicate: Expr;
+  readonly predicate: Lazy<Expr>;
   readonly type: TypeRef;
 };
 
@@ -517,8 +650,8 @@ type LiteralExpr = {
 
 export class QueryNode<out Value = unknown, out Error = never> {
   readonly [QuerySymbol] = QuerySymbol;
-  declare readonly valueType: Value;
-  declare readonly errorType: Error;
+  declare readonly "~value": Value;
+  declare readonly "~error": Error;
   readonly expr: Expr;
   constructor(expr: Expr) {
     this.expr = expr;
@@ -597,12 +730,15 @@ export const isQuery = (value: unknown): value is Query<unknown> =>
 const make = <Value, Error = never>(expr: Expr): Query<Value, Error> =>
   new QueryNode<Value, Error>(expr) as unknown as Query<Value, Error>;
 
-const itemQuery = (list: QueryNode): QueryNode =>
+const itemQueryOrThrow = (list: QueryNode): QueryNode =>
   new QueryNode({
     _tag: "Item",
     list: list.expr,
-    type: unwrapList(list.expr.type),
+    type: unwrapListOrThrow(list.expr.type),
   });
+
+/** `Query` members a GraphQL field can't shadow; any other name reads the field. */
+export const reservedQueryMembers: ReadonlySet<string> = /*@__PURE__*/ new Set(["pipe", "expr"]);
 
 function proxy(self: QueryNode<unknown, unknown>): Query<unknown> {
   const callable = Object.assign(function (bag?: Record<string, unknown>) {
@@ -613,24 +749,29 @@ function proxy(self: QueryNode<unknown, unknown>): Query<unknown> {
       prop === QuerySymbol ||
       prop === inspect ||
       prop in self ||
-      (typeof prop === "string" && prop in fieldsOf(self.expr.type)),
+      (typeof prop === "string" && Object.hasOwn(fieldsOf(self.expr.type), prop)),
     get: (_target, prop) => {
       if (prop === QuerySymbol) return QuerySymbol;
       if (prop === inspect) return self[inspect].bind(self);
-      if (prop === "pipe") return self.pipe.bind(self);
-      if (typeof prop === "string" && prop in self) {
-        const member = (self as unknown as Record<string, unknown>)[prop];
+      const fields = fieldsOf(self.expr.type);
+      if (
+        typeof prop === "string" &&
+        !reservedQueryMembers.has(prop) &&
+        Object.hasOwn(fields, prop)
+      ) {
+        const field = fields[prop]!;
+        return make({
+          _tag: "Prop",
+          parent: self.expr,
+          field,
+          type: fieldResult(self.expr.type, field),
+        });
+      }
+      if (prop in self) {
+        const member = (self as unknown as Record<PropertyKey, unknown>)[prop];
         return typeof member === "function" ? member.bind(self) : member;
       }
-      if (typeof prop !== "string") return undefined;
-      const field = fieldsOf(self.expr.type)[prop];
-      if (!field) return undefined;
-      return make({
-        _tag: "Prop",
-        parent: self.expr,
-        field,
-        type: fieldResult(self.expr.type, field),
-      });
+      return undefined;
     },
     apply: (_target, _thisArg, args) => applyBag(self, args[0] ?? {}),
   }) as unknown as Query<unknown>;
@@ -640,30 +781,45 @@ const applyBag = <Value, Error>(
   self: QueryNode<Value, Error>,
   bag: Record<string, unknown>,
 ): Query<Value, Error> => {
-  const argTypes =
-    self.expr._tag === "Prop"
-      ? self.expr.field.argTypes
-      : self.expr._tag === "Root"
-        ? self.expr.argTypes
-        : undefined;
-  const args: Record<string, unknown> = {};
-  for (const [argName, argValue] of Object.entries(bag)) {
-    if (argTypes && argName in argTypes) args[argName] = argValue;
-  }
-  if (self.expr._tag === "Prop") {
+  if (self.expr._tag === "Prop" || self.expr._tag === "Root") {
     return make<Value, Error>({
       ...self.expr,
-      args: { ...self.expr.args, ...args },
-    });
-  }
-  if (self.expr._tag === "Root") {
-    return make<Value, Error>({
-      ...self.expr,
-      args: { ...self.expr.args, ...args },
+      args: { ...self.expr.args, ...bag },
     });
   }
   return self as unknown as Query<Value, Error>;
 };
+
+export interface RootOptions {
+  /** A leaf root whose value is a secret: extracted strings are wrapped in `Redacted`. */
+  readonly sensitive?: boolean;
+  /** The root field's GraphQL type, for example `[Project!]!`. */
+  readonly type?: string;
+  readonly check?: ScalarCheck;
+}
+
+const rootExpr = (
+  op: "query" | "mutation",
+  field: string,
+  type: TypeRef,
+  args: Record<string, unknown> | undefined,
+  argTypes: ArgMeta | undefined,
+  errors: ReadonlyArray<ErrorSpec>,
+  options: RootOptions,
+  connection?: boolean,
+): RootExpr => ({
+  _tag: "Root",
+  op,
+  field,
+  args,
+  argTypes,
+  type,
+  errors,
+  ...(connection ? { connection: true } : {}),
+  ...(options.sensitive ? { sensitive: true } : {}),
+  ...(options.type ? { wireType: options.type } : {}),
+  ...(options.check ? { check: options.check } : {}),
+});
 
 export const root = <Value, Error = never>(
   op: "query" | "mutation",
@@ -672,16 +828,9 @@ export const root = <Value, Error = never>(
   args?: Record<string, unknown>,
   argTypes?: ArgMeta,
   errors: ReadonlyArray<ErrorSpec> = [],
+  options: RootOptions = {},
 ): Query<Value, Error> =>
-  make({
-    _tag: "Root",
-    op,
-    field,
-    args,
-    argTypes,
-    type: objectRef(meta),
-    errors,
-  });
+  make(rootExpr(op, field, objectRef(meta), args, argTypes, errors, options));
 
 export const rootList = <Item, Error = never>(
   op: "query" | "mutation",
@@ -690,16 +839,9 @@ export const rootList = <Item, Error = never>(
   args?: Record<string, unknown>,
   argTypes?: ArgMeta,
   errors: ReadonlyArray<ErrorSpec> = [],
+  options: RootOptions = {},
 ): Query<ReadonlyArray<Item>, Error> =>
-  make({
-    _tag: "Root",
-    op,
-    field,
-    args,
-    argTypes,
-    type: listRef(objectRef(meta)),
-    errors,
-  });
+  make(rootExpr(op, field, listRef(objectRef(meta)), args, argTypes, errors, options));
 
 /** Root Relay connection: typed as `Query<Item[]>`, document uses `edges { node }`. */
 export const rootConnection = <Item, Error = never>(
@@ -709,17 +851,9 @@ export const rootConnection = <Item, Error = never>(
   args?: Record<string, unknown>,
   argTypes?: ArgMeta,
   errors: ReadonlyArray<ErrorSpec> = [],
+  options: RootOptions = {},
 ): Query<ReadonlyArray<Item>, Error> =>
-  make({
-    _tag: "Root",
-    op,
-    field,
-    args,
-    argTypes,
-    type: listRef(objectRef(meta)),
-    connection: true,
-    errors,
-  });
+  make(rootExpr(op, field, listRef(objectRef(meta)), args, argTypes, errors, options, true));
 
 /** Root field whose GraphQL type is a scalar, enum, or list of those. */
 export const rootLeaf = <Value, Error = never>(
@@ -729,24 +863,24 @@ export const rootLeaf = <Value, Error = never>(
   args?: Record<string, unknown>,
   argTypes?: ArgMeta,
   errors: ReadonlyArray<ErrorSpec> = [],
-  options: { readonly sensitive?: boolean } = {},
+  options: RootOptions = {},
 ): Query<Value, Error> =>
-  make({
-    _tag: "Root",
-    op,
-    field,
-    args,
-    argTypes,
-    type: list ? listRef({ tag: "scalar" }) : { tag: "scalar" },
-    errors,
-    ...(options.sensitive ? { sensitive: true } : {}),
-  });
+  make(
+    rootExpr(
+      op,
+      field,
+      list ? listRef({ tag: "scalar" }) : { tag: "scalar" },
+      args,
+      argTypes,
+      errors,
+      options,
+    ),
+  );
 
 const printExpr = (expr: Expr): string => {
   switch (expr._tag) {
     case "Root":
-      // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- arguments JSON cannot carry (a BigInt, an object that contains itself) throw here, as on main; no request can send them either, and `Query.fn` fails with `GqlError` for them
-      return expr.args ? `${expr.field}(${JSON.stringify(expr.args)})` : expr.field;
+      return expr.args ? `${expr.field}(${Object.keys(expr.args).join(", ")})` : expr.field;
     case "Prop":
       return `${printExpr(expr.parent)}.${expr.field.name}`;
     case "Item":
@@ -760,7 +894,7 @@ const printExpr = (expr: Expr): string => {
     case "FlatMap":
       return `flatMap(${printExpr(expr.parent)})`;
     case "Literal":
-      return `of(${String(expr.value)})`;
+      return "of(...)";
   }
 };
 
@@ -773,12 +907,11 @@ const emptySel = (field: string): SelNode => ({
   isList: false,
 });
 
-/* oxlint-disable distilled/or-throw, distilled/no-unguarded-throwing-builtin -- the plan compiler and interpreter (down to `interpretValueSync`) throw `GqlError`, or what `JSON.stringify` throws on an argument; they are private to this file and run only inside `compiling`, which fails with `GqlError` */
-const stableStringify = (value: unknown): string => {
+const stableStringifyOrThrow = (value: unknown): string => {
   if (value === null || typeof value !== "object") return JSON.stringify(value);
-  if (Array.isArray(value)) return `[${value.map(stableStringify).join(",")}]`;
+  if (Array.isArray(value)) return `[${value.map(stableStringifyOrThrow).join(",")}]`;
   const keys = Object.keys(value as object).sort();
-  return `{${keys.map((key) => `${JSON.stringify(key)}:${stableStringify((value as Record<string, unknown>)[key])}`).join(",")}}`;
+  return `{${keys.map((key) => `${JSON.stringify(key)}:${stableStringifyOrThrow((value as Record<string, unknown>)[key])}`).join(",")}}`;
 };
 
 type Forest = {
@@ -797,8 +930,9 @@ interface RootErrors {
   readonly errors: ReadonlyArray<ErrorSpec>;
 }
 
-const bindArgs = (
+const bindArgsOrThrow = (
   forest: Forest,
+  field: string,
   args: Record<string, unknown> | undefined,
   argTypes: ArgMeta | undefined,
 ): Record<string, string> | undefined => {
@@ -807,17 +941,17 @@ const bindArgs = (
   let hasArgs = false;
   for (const [name, value] of Object.entries(args)) {
     if (value === undefined) continue;
-    forest.vars.set(`v${forest.varI}`, {
-      type: argTypes?.[name] ?? "String",
-      value,
-    });
+    const type =
+      argTypes !== undefined && Object.hasOwn(argTypes, name) ? argTypes[name] : undefined;
+    if (type === undefined) throw new GqlError(`${field} takes no argument "${name}"`);
+    forest.vars.set(`v${forest.varI}`, { type, value });
     bound[name] = `v${forest.varI++}`;
     hasArgs = true;
   }
   return hasArgs ? bound : undefined;
 };
 
-const ensureChild = (
+const ensureChildOrThrow = (
   forest: Forest,
   parent: SelNode,
   field: string,
@@ -827,10 +961,12 @@ const ensureChild = (
     isScalar?: boolean;
     isList?: boolean;
     sensitive?: boolean;
+    type?: string;
+    check?: ScalarCheck;
   },
 ): SelNode => {
   const args = unwrapRedactedDeep(options.args) as Record<string, unknown> | undefined;
-  const key = args === undefined ? field : `${field}:${stableStringify(args)}`;
+  const key = args === undefined ? field : `${field}:${stableStringifyOrThrow(args)}`;
   const existing = parent.children.get(key);
   if (existing) return existing;
   const taken = new Set([...parent.children.values()].map((c) => c.alias ?? c.field));
@@ -843,11 +979,13 @@ const ensureChild = (
   const sel: SelNode = {
     field,
     alias,
-    args: bindArgs(forest, args, options.argTypes),
+    args: bindArgsOrThrow(forest, field, args, options.argTypes),
     children: new Map(),
     isScalar: options.isScalar ?? false,
     isList: options.isList ?? false,
     ...(options.sensitive ? { sensitive: true } : {}),
+    ...(options.type ? { type: options.type } : {}),
+    ...(options.check ? { check: options.check } : {}),
   };
   parent.children.set(key, sel);
   return sel;
@@ -855,54 +993,66 @@ const ensureChild = (
 
 type Path = Array<string | "*">;
 
-const paintConnection = (forest: Forest, connection: SelNode): Path => {
-  const edges = ensureChild(forest, connection, "edges", { isList: true });
-  ensureChild(forest, edges, "node", {});
+const paintConnectionOrThrow = (forest: Forest, connection: SelNode): Path => {
+  const edges = ensureChildOrThrow(forest, connection, "edges", { isList: true });
+  ensureChildOrThrow(forest, edges, "node", {});
   return ["edges", "node"];
 };
 
-const paintAbs = (forest: Forest, expr: Expr): Path => {
+const fieldSelection = (field: FieldMeta, args: Record<string, unknown> | undefined) => ({
+  args,
+  argTypes: field.argTypes,
+  isScalar: field.kind === "scalar",
+  isList: field.kind === "list",
+  sensitive: field.sensitive,
+  type: field.type,
+  check: field.check,
+});
+
+const paintAbsOrThrow = (forest: Forest, expr: Expr): Path => {
   switch (expr._tag) {
     case "Root": {
       if (forest.kind !== undefined && forest.kind !== expr.op) {
         throw new GqlError(`cannot mix ${forest.kind} and ${expr.op} in one document`);
       }
       forest.kind = expr.op;
-      const node = ensureChild(forest, forest.roots, expr.field, {
+      const node = ensureChildOrThrow(forest, forest.roots, expr.field, {
         args: expr.args,
         argTypes: expr.argTypes,
         // Leaf roots (`projectDelete: Boolean!`) take no sub-selection.
-        isScalar:
-          expr.type.tag === "scalar" || (expr.type.tag === "list" && expr.type.of.tag === "scalar"),
+        isScalar: isScalarTypeRef(expr.type),
         isList: expr.type.tag === "list" && !expr.connection,
         sensitive: expr.sensitive,
+        type: expr.wireType,
+        check: expr.check,
       });
       const key = node.alias ?? node.field;
       forest.rootAlias.set(expr, key);
       forest.rootErrors.set(key, { field: expr.field, errors: expr.errors });
-      return expr.connection ? [key, ...paintConnection(forest, node)] : [key];
+      return expr.connection ? [key, ...paintConnectionOrThrow(forest, node)] : [key];
     }
     case "Prop": {
-      const parentPath = paintAbs(forest, expr.parent);
-      const parentSel = selAt(forest.roots, parentPath);
-      const node = ensureChild(forest, parentSel, expr.field.name, {
-        args: expr.args,
-        argTypes: expr.field.argTypes,
-        isScalar: expr.field.kind === "scalar",
-        isList: expr.field.kind === "list",
-        sensitive: expr.field.sensitive,
-      });
+      const parentPath = paintAbsOrThrow(forest, expr.parent);
+      const parentSel = selAtOrThrow(forest.roots, parentPath);
+      const node = ensureChildOrThrow(
+        forest,
+        parentSel,
+        expr.field.name,
+        fieldSelection(expr.field, expr.args),
+      );
       const key = node.alias ?? node.field;
       forest.rootAlias.set(expr, key);
       const path = [...parentPath, key];
-      return expr.field.kind === "connection" ? [...path, ...paintConnection(forest, node)] : path;
+      return expr.field.kind === "connection"
+        ? [...path, ...paintConnectionOrThrow(forest, node)]
+        : path;
     }
     default:
       throw new GqlError(`paintAbs: ${expr._tag}`);
   }
 };
 
-const selAt = (roots: SelNode, path: Path): SelNode => {
+const selAtOrThrow = (roots: SelNode, path: Path): SelNode => {
   let current = roots;
   for (const segment of path) {
     if (segment === "*") continue;
@@ -917,71 +1067,78 @@ const selAt = (roots: SelNode, path: Path): SelNode => {
   return current;
 };
 
-const connectionNodeSel = (connection: SelNode): SelNode => {
+const connectionNodeSelOrThrow = (connection: SelNode): SelNode => {
   const edges = [...connection.children.values()].find((c) => c.field === "edges");
   const node = edges ? [...edges.children.values()].find((c) => c.field === "node") : undefined;
   if (!node) throw new GqlError("internal: connection missing edges.node");
   return node;
 };
 
-const relSel = (forest: Forest, expr: Expr, listSel: SelNode): SelNode => {
+const relSelOrThrow = (forest: Forest, expr: Expr, listSel: SelNode): SelNode => {
   switch (expr._tag) {
     case "Item":
       return listSel;
     case "Prop": {
-      const parent = relSel(forest, expr.parent, listSel);
+      const parent = relSelOrThrow(forest, expr.parent, listSel);
       const key = forest.rootAlias.get(expr) ?? expr.field.name;
       const child = [...parent.children.values()].find((c) => (c.alias ?? c.field) === key);
       if (!child) {
         throw new GqlError(`missing ${expr.field.name} in list selection`);
       }
-      return expr.field.kind === "connection" ? connectionNodeSel(child) : child;
+      return expr.field.kind === "connection" ? connectionNodeSelOrThrow(child) : child;
     }
     default:
       return listSel;
   }
 };
 
-const paintRel = (forest: Forest, expr: Expr, listSel: SelNode): void => {
+const paintRelOrThrow = (forest: Forest, expr: Expr, listSel: SelNode): void => {
   switch (expr._tag) {
     case "Item":
     case "Literal":
       return;
     case "Prop": {
-      paintRel(forest, expr.parent, listSel);
-      const child = ensureChild(forest, relSel(forest, expr.parent, listSel), expr.field.name, {
-        args: expr.args,
-        argTypes: expr.field.argTypes,
-        isScalar: expr.field.kind === "scalar",
-        isList: expr.field.kind === "list",
-        sensitive: expr.field.sensitive,
-      });
+      paintRelOrThrow(forest, expr.parent, listSel);
+      const child = ensureChildOrThrow(
+        forest,
+        relSelOrThrow(forest, expr.parent, listSel),
+        expr.field.name,
+        fieldSelection(expr.field, expr.args),
+      );
       forest.rootAlias.set(expr, child.alias ?? child.field);
-      if (expr.field.kind === "connection") paintConnection(forest, child);
+      if (expr.field.kind === "connection") paintConnectionOrThrow(forest, child);
       return;
     }
     case "MapValue":
     case "FlatMap":
-      paintRel(forest, expr.parent, listSel);
+      paintRelOrThrow(forest, expr.parent, listSel);
       return;
     case "MapItems":
-      paintRel(forest, expr.parent, listSel);
-      visitRel(expr.mapped, forest, relSel(forest, expr.parent, listSel));
+      paintRelOrThrow(forest, expr.parent, listSel);
+      visitRelOrThrow(
+        forceOrThrow(expr.mapped),
+        forest,
+        relSelOrThrow(forest, expr.parent, listSel),
+      );
       return;
     case "Filter":
-      paintRel(forest, expr.parent, listSel);
-      paintRel(forest, expr.predicate, relSel(forest, expr.parent, listSel));
+      paintRelOrThrow(forest, expr.parent, listSel);
+      paintRelOrThrow(
+        forest,
+        forceOrThrow(expr.predicate),
+        relSelOrThrow(forest, expr.parent, listSel),
+      );
       return;
     case "Root":
       throw new GqlError("root inside list item");
   }
 };
 
-const visitExpr = (forest: Forest, expr: Expr): void => {
+const visitExprOrThrow = (forest: Forest, expr: Expr): void => {
   switch (expr._tag) {
     case "Root":
     case "Prop":
-      paintAbs(forest, expr);
+      paintAbsOrThrow(forest, expr);
       return;
     case "Item":
       return;
@@ -989,24 +1146,28 @@ const visitExpr = (forest: Forest, expr: Expr): void => {
       return;
     case "MapValue":
     case "FlatMap":
-      visitExpr(forest, expr.parent);
+      visitExprOrThrow(forest, expr.parent);
       return;
     case "MapItems": {
-      visitExpr(forest, expr.parent);
-      const path = paintAbs(forest, graphqlBase(expr.parent));
-      visitRel(expr.mapped, forest, selAt(forest.roots, path));
+      visitExprOrThrow(forest, expr.parent);
+      const path = paintAbsOrThrow(forest, graphqlBaseOrThrow(expr.parent));
+      visitRelOrThrow(forceOrThrow(expr.mapped), forest, selAtOrThrow(forest.roots, path));
       return;
     }
     case "Filter": {
-      visitExpr(forest, expr.parent);
-      const path = paintAbs(forest, graphqlBase(expr.parent));
-      paintRel(forest, expr.predicate, selAt(forest.roots, path));
+      visitExprOrThrow(forest, expr.parent);
+      if (isScalarTypeRef(expr.parent.type)) {
+        paintRelOrThrow(forest, forceOrThrow(expr.predicate), emptySel(""));
+        return;
+      }
+      const path = paintAbsOrThrow(forest, graphqlBaseOrThrow(expr.parent));
+      paintRelOrThrow(forest, forceOrThrow(expr.predicate), selAtOrThrow(forest.roots, path));
       return;
     }
   }
 };
 
-const graphqlBase = (expr: Expr): Expr => {
+const graphqlBaseOrThrow = (expr: Expr): Expr => {
   switch (expr._tag) {
     case "Root":
     case "Prop":
@@ -1016,20 +1177,20 @@ const graphqlBase = (expr: Expr): Expr => {
     case "MapItems":
     case "Filter":
     case "FlatMap":
-      return graphqlBase(expr.parent);
+      return graphqlBaseOrThrow(expr.parent);
     case "Literal":
       throw new GqlError("literal has no graphql base");
   }
 };
 
-const visitRel = (plan: unknown, forest: Forest, listSel: SelNode): void => {
+const visitRelOrThrow = (plan: unknown, forest: Forest, listSel: SelNode): void => {
   if (isQuery(plan)) {
-    paintRel(forest, (plan as QueryNode).expr, listSel);
+    paintRelOrThrow(forest, (plan as QueryNode).expr, listSel);
     return;
   }
   if (plan !== null && typeof plan === "object" && !Effect.isEffect(plan)) {
     for (const nested of Object.values(plan as Record<string, unknown>)) {
-      visitRel(nested, forest, listSel);
+      visitRelOrThrow(nested, forest, listSel);
     }
   }
 };
@@ -1038,16 +1199,15 @@ const visitRel = (plan: unknown, forest: Forest, listSel: SelNode): void => {
  * Recurse through a builder return value. Query nodes contribute GraphQL
  * fields to `forest`; Effects are ignored until interpret (FlatMap).
  */
-const visitPlan = (plan: unknown, forest: Forest): void => {
+const visitPlanOrThrow = (plan: unknown, forest: Forest): void => {
   if (isQuery(plan)) {
-    log("visit", printExpr((plan as QueryNode).expr));
-    visitExpr(forest, (plan as QueryNode).expr);
+    visitExprOrThrow(forest, (plan as QueryNode).expr);
     return;
   }
   if (Effect.isEffect(plan)) return;
   if (plan !== null && typeof plan === "object" && !Array.isArray(plan)) {
     for (const nested of Object.values(plan as Record<string, unknown>)) {
-      visitPlan(nested, forest);
+      visitPlanOrThrow(nested, forest);
     }
   }
 };
@@ -1094,7 +1254,7 @@ const emptyForest = (): Forest => ({
   rootErrors: new Map(),
 });
 
-const emit = (forest: Forest): Compiled => {
+const emitOrThrow = (forest: Forest): Compiled => {
   const err = validate(forest.roots);
   if (err) throw new GqlError(err);
   const kind = forest.kind ?? "query";
@@ -1119,6 +1279,98 @@ type Compiled = CompiledOperation & {
   readonly rootAlias: WeakMap<object, string>;
   readonly rootErrors: ReadonlyMap<string, RootErrors>;
 };
+
+interface CheckMode {
+  readonly validating: boolean;
+  readonly status: number | undefined;
+}
+
+/** The check of GraphQL's built-in scalars, which the generator leaves out. */
+const builtinChecks: Readonly<Record<string, ScalarCheck>> = {
+  String: "string",
+  ID: "string",
+  Int: "number",
+  Float: "number",
+  Boolean: "boolean",
+};
+
+const describeValue = (value: unknown): string =>
+  value === null ? "null" : Array.isArray(value) ? "a list" : typeof value;
+
+const parseFailure = (path: string, message: string, mode: CheckMode): GraphQLParseError =>
+  new GraphQLParseError({
+    message: `${path}: ${message}`,
+    path,
+    ...(mode.status !== undefined ? { status: mode.status } : {}),
+  });
+
+/**
+ * Check one selected value against its selection. `type` is the GraphQL type
+ * (`[String!]!`); `undefined` means the selection has no type, so its
+ * `isList` decides; `""` is an item of such a list.
+ */
+const checkValueOrThrow = (
+  sel: SelNode,
+  value: unknown,
+  type: string | undefined,
+  path: string,
+  mode: CheckMode,
+): void => {
+  if (value === undefined) {
+    if (mode.validating || !sel.isScalar) {
+      throw parseFailure(path, "missing from the response", mode);
+    }
+    return;
+  }
+  const nonNull = type?.endsWith("!") ?? false;
+  if (value === null) {
+    if (mode.validating && nonNull) {
+      throw parseFailure(path, `null for the non-null type ${type}`, mode);
+    }
+    return;
+  }
+  const inner = nonNull ? type!.slice(0, -1) : type;
+  const list = inner === undefined ? sel.isList : inner.startsWith("[");
+  if (list) {
+    if (!Array.isArray(value)) {
+      if (mode.validating || !sel.isScalar) {
+        throw parseFailure(path, `expected a list, got ${describeValue(value)}`, mode);
+      }
+      return;
+    }
+    const itemType = inner === undefined ? "" : inner.slice(1, -1);
+    value.forEach((item, index) =>
+      checkValueOrThrow(sel, item, itemType, `${path}.${index}`, mode),
+    );
+    return;
+  }
+  if (sel.isScalar) {
+    const check = sel.check ?? builtinChecks[inner?.replace(/[[\]!]/g, "") ?? ""];
+    if (mode.validating && check && !check.split("|").includes(typeof value)) {
+      throw parseFailure(path, `expected ${check}, got ${describeValue(value)}`, mode);
+    }
+    return;
+  }
+  if (!isRecord(value)) {
+    throw parseFailure(path, `expected an object, got ${describeValue(value)}`, mode);
+  }
+  checkSelectionOrThrow(sel, value, path, mode);
+};
+
+const checkSelectionOrThrow = (
+  sel: SelNode,
+  value: Record<string, unknown>,
+  path: string,
+  mode: CheckMode,
+): void => {
+  for (const child of sel.children.values()) {
+    const key = child.alias ?? child.field;
+    checkValueOrThrow(child, value[key], child.type, path ? `${path}.${key}` : key, mode);
+  }
+};
+
+const checkResponseOrThrow = (tree: SelNode, data: Record<string, unknown>, mode: CheckMode) =>
+  checkSelectionOrThrow(tree, data, "", mode);
 
 const nodesFromConnection = (value: unknown): unknown => {
   if (value == null) return value;
@@ -1159,7 +1411,11 @@ const redactSelected = (sel: SelNode, data: unknown): unknown => {
   return out;
 };
 
-const extractAbs = (expr: Expr, data: unknown, rootAlias: WeakMap<object, string>): unknown => {
+const extractAbsOrThrow = (
+  expr: Expr,
+  data: unknown,
+  rootAlias: WeakMap<object, string>,
+): unknown => {
   switch (expr._tag) {
     case "Root": {
       const raw = (data as Record<string, unknown>)[rootAlias.get(expr) ?? expr.field];
@@ -1167,7 +1423,7 @@ const extractAbs = (expr: Expr, data: unknown, rootAlias: WeakMap<object, string
     }
     case "Prop": {
       const value = readField(
-        extractAbs(expr.parent, data, rootAlias),
+        extractAbsOrThrow(expr.parent, data, rootAlias),
         rootAlias.get(expr) ?? expr.field.name,
       );
       return expr.field.kind === "connection" ? nodesFromConnection(value) : value;
@@ -1177,13 +1433,17 @@ const extractAbs = (expr: Expr, data: unknown, rootAlias: WeakMap<object, string
   }
 };
 
-const extractRel = (expr: Expr, item: unknown, rootAlias: WeakMap<object, string>): unknown => {
+const extractRelOrThrow = (
+  expr: Expr,
+  item: unknown,
+  rootAlias: WeakMap<object, string>,
+): unknown => {
   switch (expr._tag) {
     case "Item":
       return item;
     case "Prop": {
       const value = readField(
-        extractRel(expr.parent, item, rootAlias),
+        extractRelOrThrow(expr.parent, item, rootAlias),
         rootAlias.get(expr) ?? expr.field.name,
       );
       return expr.field.kind === "connection" ? nodesFromConnection(value) : value;
@@ -1208,7 +1468,12 @@ const inItem = (expr: Expr): boolean => {
   }
 };
 
-const interpretExpr = (
+const listOrThrow = (value: unknown, expr: Expr): ReadonlyArray<unknown> | null | undefined => {
+  if (value == null || Array.isArray(value)) return value as ReadonlyArray<unknown> | null;
+  throw new GqlError(`${printExpr(expr)} is not a list`);
+};
+
+const interpretExprOrThrow = (
   expr: Expr,
   data: unknown,
   rootAlias: WeakMap<object, string>,
@@ -1221,46 +1486,52 @@ const interpretExpr = (
       return item;
     case "Root":
     case "Prop":
-      return inItem(expr) ? extractRel(expr, item, rootAlias) : extractAbs(expr, data, rootAlias);
-    case "MapValue":
-      return expr.mapFn(interpretExpr(expr.parent, data, rootAlias, item));
+      return inItem(expr)
+        ? extractRelOrThrow(expr, item, rootAlias)
+        : extractAbsOrThrow(expr, data, rootAlias);
+    case "MapValue": {
+      const value = interpretExprOrThrow(expr.parent, data, rootAlias, item);
+      return callbackOrThrow(() => expr.mapFn(value));
+    }
     case "Filter": {
-      const list = interpretExpr(expr.parent, data, rootAlias, item);
-      const arr = Array.isArray(list) ? list : [];
-      return arr.filter((row) => Boolean(interpretExpr(expr.predicate, data, rootAlias, row)));
+      const list = listOrThrow(interpretExprOrThrow(expr.parent, data, rootAlias, item), expr);
+      if (list == null) return list;
+      const predicate = forceOrThrow(expr.predicate);
+      return list.filter((row) => Boolean(interpretExprOrThrow(predicate, data, rootAlias, row)));
     }
     case "MapItems": {
-      const list = interpretExpr(expr.parent, data, rootAlias, item);
+      const value = interpretExprOrThrow(expr.parent, data, rootAlias, item);
+      const mapped = forceOrThrow(expr.mapped);
       if (expr.single) {
-        return list == null ? null : interpretValueSync(expr.mapped, data, rootAlias, list);
+        return value == null ? null : interpretValueSyncOrThrow(mapped, data, rootAlias, value);
       }
-      const arr = Array.isArray(list) ? list : [];
-      return arr.map((row) => interpretValueSync(expr.mapped, data, rootAlias, row));
+      const list = listOrThrow(value, expr);
+      if (list == null) return list;
+      return list.map((row) => interpretValueSyncOrThrow(mapped, data, rootAlias, row));
     }
     case "FlatMap":
       throw new GqlError("FlatMap must be interpreted as Effect");
   }
 };
 
-const interpretValueSync = (
+const interpretValueSyncOrThrow = (
   plan: unknown,
   data: unknown,
   rootAlias: WeakMap<object, string>,
   item: unknown,
 ): unknown => {
   if (isQuery(plan)) {
-    return interpretExpr((plan as QueryNode).expr, data, rootAlias, item);
+    return interpretExprOrThrow((plan as QueryNode).expr, data, rootAlias, item);
   }
   if (plan !== null && typeof plan === "object" && !Effect.isEffect(plan)) {
     const out: Record<string, unknown> = {};
     for (const [key, nested] of Object.entries(plan as Record<string, unknown>)) {
-      out[key] = interpretValueSync(nested, data, rootAlias, item);
+      out[key] = interpretValueSyncOrThrow(nested, data, rootAlias, item);
     }
     return out;
   }
   return plan;
 };
-/* oxlint-enable distilled/or-throw, distilled/no-unguarded-throwing-builtin */
 
 const interpretPlan = (
   plan: unknown,
@@ -1271,15 +1542,22 @@ const interpretPlan = (
     if (isQuery(plan)) {
       const expr = (plan as QueryNode).expr;
       if (expr._tag === "FlatMap") {
-        const resolved = yield* compiling(() =>
-          interpretExpr(expr.parent, data, rootAlias, undefined),
-        );
-        const next = expr.flatMapFn(resolved);
+        const resolved = yield* Effect.try({
+          try: () => interpretExprOrThrow(expr.parent, data, rootAlias, undefined),
+          catch: compileFailure,
+        });
+        const next = yield* Effect.try({
+          try: () => callbackOrThrow(() => expr.flatMapFn(resolved)),
+          catch: compileFailure,
+        });
         if (Effect.isEffect(next)) return yield* next;
         if (isQuery(next)) return yield* interpretPlan(next, data, rootAlias);
         return next;
       }
-      return yield* compiling(() => interpretExpr(expr, data, rootAlias, undefined));
+      return yield* Effect.try({
+        try: () => interpretExprOrThrow(expr, data, rootAlias, undefined),
+        catch: compileFailure,
+      });
     }
     if (Effect.isEffect(plan)) return yield* plan;
     if (plan !== null && typeof plan === "object" && !Array.isArray(plan)) {
@@ -1301,14 +1579,16 @@ const evaluatePlan = <Plan>(
 ): Effect.Effect<UnwrapPlan<Plan>, QueryError<PlanError<Plan>>, GqlTransport> =>
   Effect.gen(function* () {
     const forest = emptyForest();
-    const compiled = yield* compiling(() => {
-      visitPlan(plan, forest);
-      return forest.roots.children.size > 0 ? emit(forest) : undefined;
+    const compiled = yield* Effect.try({
+      try: () => {
+        visitPlanOrThrow(plan, forest);
+        return forest.roots.children.size > 0 ? emitOrThrow(forest) : undefined;
+      },
+      catch: compileFailure,
     });
     let data: unknown = {};
     let rootAlias: WeakMap<object, string> = new WeakMap();
     if (compiled !== undefined) {
-      log("document\n" + compiled.document);
       data = yield* execute(compiled);
       rootAlias = compiled.rootAlias;
     }
@@ -1324,11 +1604,11 @@ const execute = (compiled: Compiled): Effect.Effect<unknown, ExecuteError, GqlTr
   const once = Effect.gen(function* () {
     const transport = yield* GqlTransport;
     const response = yield* transport.execute(compiled);
-    const data = redactSelected(compiled.tree, response.data);
     const raw = response.errors ?? [];
     if (raw.length === 0) {
       // Without errors, a GraphQL response must carry a `data` object.
-      if (!isRecord(response.data)) {
+      const responseData = response.data;
+      if (!isRecord(responseData)) {
         return yield* Effect.fail(
           new GraphQLTransportError({
             message: "GraphQL response has no data object and no errors",
@@ -1336,8 +1616,24 @@ const execute = (compiled: Compiled): Effect.Effect<unknown, ExecuteError, GqlTr
           }),
         );
       }
-      return data;
+      const validating = yield* isValidating;
+      yield* Effect.try({
+        try: () =>
+          checkResponseOrThrow(compiled.tree, responseData, {
+            validating,
+            status: response.status,
+          }),
+        catch: (cause) =>
+          cause instanceof GraphQLParseError
+            ? cause
+            : new GraphQLParseError({
+                message: cause instanceof Error ? cause.message : String(cause),
+                path: "",
+              }),
+      });
+      return redactSelected(compiled.tree, responseData);
     }
+    const data = redactSelected(compiled.tree, response.data);
     const issues = raw.map((error) => classify(compiled, error, response));
     const [first, ...rest] = issues as [GraphQLIssue, ...GraphQLIssue[]];
     return yield* Effect.fail(
@@ -1417,7 +1713,7 @@ const documentInfo = (
   return [info, input];
 };
 
-type ExecuteError = GraphQLIssue | GraphQLFailure | GraphQLTransportError;
+type ExecuteError = GraphQLIssue | GraphQLFailure | GraphQLTransportError | GraphQLParseError;
 
 const isRetryable = (compiled: Compiled, error: ExecuteError): boolean => {
   if (error instanceof GraphQLTransportError) {
@@ -1540,24 +1836,34 @@ const filterImpl = (
   source: QueryNode,
   predicate: (item: QueryNode) => QueryNode,
 ): Query<unknown> => {
-  const proto = itemQuery(source);
-  const predicateQuery = predicate(proto);
-  log("filter pred", printExpr(predicateQuery.expr));
+  const predicateExpr = lazy(function predicateOrThrow(): Expr {
+    const proto =
+      source.expr.type.tag === "scalar"
+        ? new QueryNode({ _tag: "Item", list: source.expr, type: { tag: "scalar" } })
+        : itemQueryOrThrow(source);
+    const result = callbackOrThrow(() => predicate(proto));
+    if (!isQuery(result)) throw new GqlError("a Query.filter predicate must return a Query");
+    return (result as QueryNode).expr;
+  });
   return make({
     _tag: "Filter",
     parent: source.expr,
-    predicate: predicateQuery.expr,
+    predicate: predicateExpr,
     type: source.expr.type,
   });
 };
 
-export function filterQuery<Item, Error = never>(
-  predicate: (item: Query<Item>) => QueryNode<boolean, any>,
-): (source: QueryNode<readonly Item[] | null, Error>) => Query<readonly Item[], Error>;
-export function filterQuery<Item, Error = never>(
-  source: QueryNode<readonly Item[] | null, Error>,
-  predicate: (item: Query<Item>) => QueryNode<boolean, any>,
-): Query<readonly Item[], Error>;
+type ListItem<Value> = [NonNullable<Value>] extends [ReadonlyArray<infer Item>] ? Item : never;
+
+type FilterOutput<Value> = ReadonlyArray<ListItem<Value>> | Nullish<Value>;
+
+export function filterQuery<Value extends ReadonlyArray<unknown> | null | undefined, Error = never>(
+  predicate: (item: Query<ListItem<Value>>) => QueryNode<boolean, any>,
+): (source: QueryNode<Value, Error>) => Query<FilterOutput<Value>, Error>;
+export function filterQuery<Value extends ReadonlyArray<unknown> | null | undefined, Error = never>(
+  source: QueryNode<Value, Error>,
+  predicate: (item: Query<ListItem<Value>>) => QueryNode<boolean, any>,
+): Query<FilterOutput<Value>, Error>;
 export function filterQuery(sourceOrPredicate: any, predicate?: any): any {
   if (predicate === undefined) {
     return (source: QueryNode) => filterImpl(source, sourceOrPredicate);
@@ -1566,52 +1872,65 @@ export function filterQuery(sourceOrPredicate: any, predicate?: any): any {
 }
 
 /**
- * What `Query.map`'s callback receives: a Query per item for lists, a Query
- * for an object (so its fields get selected), the plain value for scalars.
+ * What `Query.map`'s callback receives: a Query per item for lists of
+ * selectable objects, a Query for an object (so its fields get selected),
+ * and the plain value for scalars (including {@link OpaqueScalar},
+ * `Redacted`, and scalar lists).
  */
-type MapInput<Value> = [NonNullable<Value>] extends [ReadonlyArray<infer Item>]
-  ? Query<Item>
-  : [NonNullable<Value>] extends [object]
-    ? Query<NonNullable<Value>>
-    : Value;
+export type MapInput<Value> =
+  IsScalar<Value> extends true
+    ? UnwrapOpaqueScalar<Value>
+    : [NonNullable<Value>] extends [ReadonlyArray<infer Item>]
+      ? Query<Item>
+      : [NonNullable<Value>] extends [object]
+        ? Query<NonNullable<Value>>
+        : Value;
 
-/** An object mapped through a `null` value stays `null`. */
-type MapOutput<Value, Mapped> = [NonNullable<Value>] extends [ReadonlyArray<unknown>]
-  ? ReadonlyArray<UnwrapPlan<Mapped>>
-  : [NonNullable<Value>] extends [object]
-    ? UnwrapPlan<Mapped> | Nullish<Value>
-    : Mapped;
+/** Wrap non-scalar mapped values as opaque so chained queries match runtime `mapImpl`. */
+export type OpaqueMapped<Value> = 0 extends 1 & Value
+  ? Value
+  : Value extends null | undefined
+    ? Value
+    : Value extends ReadonlyArray<any>
+      ? { [Key in keyof Value]: OpaqueMapped<Value[Key]> }
+      : IsScalar<Value> extends true
+        ? Value
+        : OpaqueScalar<Value>;
+
+/** An object or list mapped through a `null` value stays `null`. */
+export type MapOutput<Value, Mapped> =
+  IsScalar<Value> extends true
+    ? OpaqueMapped<Mapped>
+    : [NonNullable<Value>] extends [ReadonlyArray<unknown>]
+      ? ReadonlyArray<OpaqueMapped<UnwrapPlan<Mapped>>> | Nullish<Value>
+      : [NonNullable<Value>] extends [object]
+        ? OpaqueMapped<UnwrapPlan<Mapped>> | Nullish<Value>
+        : OpaqueMapped<Mapped>;
 
 const mapImpl = (source: QueryNode, mapFn: (value: any) => unknown): Query<unknown> => {
   if (source.expr.type.tag === "object") {
-    const mapped = mapFn(
-      new QueryNode({
-        _tag: "Item",
-        list: source.expr,
-        type: source.expr.type,
-      }),
-    );
-    log("map object", printExpr(source.expr));
+    const item = new QueryNode({ _tag: "Item", list: source.expr, type: source.expr.type });
     return make({
       _tag: "MapItems",
       parent: source.expr,
-      mapped,
+      mapped: lazy(function mappedOrThrow() {
+        return callbackOrThrow(() => mapFn(item));
+      }),
       single: true,
       type: { tag: "scalar" },
     });
   }
-  if (source.expr.type.tag === "list") {
-    const proto = itemQuery(source);
-    const mapped = mapFn(proto);
-    log("map items", printExpr(source.expr));
+  if (source.expr.type.tag === "list" && !isScalarTypeRef(source.expr.type)) {
     return make({
       _tag: "MapItems",
       parent: source.expr,
-      mapped,
-      type: source.expr.type,
+      mapped: lazy(function mappedOrThrow() {
+        const item = itemQueryOrThrow(source);
+        return callbackOrThrow(() => mapFn(item));
+      }),
+      type: listRef({ tag: "scalar" }),
     });
   }
-  log("map value", printExpr(source.expr));
   return make({
     _tag: "MapValue",
     parent: source.expr,
@@ -1620,12 +1939,14 @@ const mapImpl = (source: QueryNode, mapFn: (value: any) => unknown): Query<unkno
   });
 };
 
+// Indexed conditional blocks reverse inference from callbacks without built-in `NoInfer<...>`,
+// avoiding sticky `NoInfer` leakage into generic callbacks like `Effect.succeed` and `Function.identity`.
 export function mapQuery<Value, Mapped, Error = never>(
-  mapFn: (value: NoInfer<MapInput<Value>>) => Mapped,
+  mapFn: (value: [MapInput<Value>][[Value] extends [any] ? 0 : never]) => Mapped,
 ): (source: QueryNode<Value, Error>) => Query<MapOutput<Value, Mapped>, Error>;
 export function mapQuery<Value, Mapped, Error = never>(
   source: QueryNode<Value, Error>,
-  mapFn: (value: NoInfer<MapInput<Value>>) => Mapped,
+  mapFn: (value: [MapInput<Value>][[Value] extends [any] ? 0 : never]) => Mapped,
 ): Query<MapOutput<Value, Mapped>, Error>;
 export function mapQuery(sourceOrMapFn: any, mapFn?: any): any {
   if (mapFn === undefined) {
@@ -1635,7 +1956,6 @@ export function mapQuery(sourceOrMapFn: any, mapFn?: any): any {
 }
 
 const flatMapImpl = (source: QueryNode, flatMapFn: (value: unknown) => unknown): Query<unknown> => {
-  log("flatMap", printExpr(source.expr));
   return make({
     _tag: "FlatMap",
     parent: source.expr,
@@ -1644,15 +1964,16 @@ const flatMapImpl = (source: QueryNode, flatMapFn: (value: unknown) => unknown):
   });
 };
 
+// Same non-sticky reverse-inference block as `mapQuery`.
 export function flatMapQuery<Value, Result, Error, Requirements, SourceError = never>(
   flatMapFn: (
-    value: Value,
+    value: [UnwrapOpaqueScalar<Value>][[Value] extends [any] ? 0 : never],
   ) => Effect.Effect<Result, Error, Requirements> | QueryNode<Result, Error>,
 ): (source: QueryNode<Value, SourceError>) => Query<Result, SourceError | Error>;
 export function flatMapQuery<Value, Result, Error, Requirements, SourceError = never>(
   source: QueryNode<Value, SourceError>,
   flatMapFn: (
-    value: Value,
+    value: [UnwrapOpaqueScalar<Value>][[Value] extends [any] ? 0 : never],
   ) => Effect.Effect<Result, Error, Requirements> | QueryNode<Result, Error>,
 ): Query<Result, SourceError | Error>;
 export function flatMapQuery(sourceOrFlatMapFn: any, flatMapFn?: any): any {
@@ -1673,22 +1994,25 @@ export const queryFn =
   ): ((
     ...args: Arguments
   ) => Effect.Effect<UnwrapPlan<Plan>, QueryError<PlanError<Plan>>, GqlTransport>) =>
-  (...args) => {
-    const plan = build(...args);
-    return evaluatePlan(plan);
-  };
+  (...args) =>
+    Effect.flatMap(
+      Effect.try({
+        try: () => callbackOrThrow(() => build(...args)),
+        catch: compileFailure,
+      }),
+      evaluatePlan,
+    ) as Effect.Effect<UnwrapPlan<Plan>, QueryError<PlanError<Plan>>, GqlTransport>;
 
-// U+2500U+2500 Pagination U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500
+// -- Pagination --
 //
 // A connection lens hides `edges`/`pageInfo`. `Query.pages` re-evaluates the
 // query once per page: it sets the connection's `after` argument, paints
 // `pageInfo { hasNextPage endCursor }` next to `edges`, and stops when
 // `hasNextPage` is false.
 
-/* oxlint-disable distilled/or-throw -- `connectionOf` and `withCursor` throw `GqlError`; they are private to this file and run only inside `compiling`, which fails with it */
 /** The connection a paged query reads, below any list-level Map/Filter. */
-const connectionOf = (expr: Expr): RootExpr | PropExpr => {
-  const base = graphqlBase(expr);
+const connectionOfOrThrow = (expr: Expr): RootExpr | PropExpr => {
+  const base = graphqlBaseOrThrow(expr);
   const isConnection =
     (base._tag === "Root" && base.connection === true) ||
     (base._tag === "Prop" && base.field.kind === "connection");
@@ -1703,7 +2027,7 @@ const connectionOf = (expr: Expr): RootExpr | PropExpr => {
 };
 
 /** Rebuild `expr` with the connection's `after` argument set. */
-const withCursor = (expr: Expr, connection: Expr, after: string | undefined): Expr => {
+const withCursorOrThrow = (expr: Expr, connection: Expr, after: string | undefined): Expr => {
   if (expr === connection) {
     const current = expr as RootExpr | PropExpr;
     return { ...current, args: { ...current.args, after } } as Expr;
@@ -1713,12 +2037,11 @@ const withCursor = (expr: Expr, connection: Expr, after: string | undefined): Ex
     case "Filter":
     case "MapValue":
     case "FlatMap":
-      return { ...expr, parent: withCursor(expr.parent, connection, after) };
+      return { ...expr, parent: withCursorOrThrow(expr.parent, connection, after) };
     default:
       throw new GqlError(`withCursor: ${expr._tag}`);
   }
 };
-/* oxlint-enable distilled/or-throw */
 
 /** The value at `path`, or the {@link GqlError} for a path that crosses a list. */
 const readPath = (data: unknown, path: Path): unknown => {
@@ -1744,21 +2067,31 @@ const fetchPage = <Item>(
   state: PageState,
 ) =>
   Effect.gen(function* () {
-    const { pageExpr, connectionPath, compiled } = yield* compiling(() => {
-      const pageExpr = withCursor(query.expr, connection, state.after);
-      const forest = emptyForest();
-      visitExpr(forest, pageExpr);
-      const nodePath = paintAbs(forest, withCursor(connection, connection, state.after));
-      const connectionPath = nodePath.slice(0, -2);
-      const pageInfo = ensureChild(forest, selAt(forest.roots, connectionPath), "pageInfo", {});
-      ensureChild(forest, pageInfo, "hasNextPage", { isScalar: true });
-      ensureChild(forest, pageInfo, "endCursor", { isScalar: true });
-      return { pageExpr, connectionPath, compiled: emit(forest) };
+    const { pageExpr, connectionPath, compiled } = yield* Effect.try({
+      try: () => {
+        const pageExpr = withCursorOrThrow(query.expr, connection, state.after);
+        const forest = emptyForest();
+        visitExprOrThrow(forest, pageExpr);
+        const nodePath = paintAbsOrThrow(
+          forest,
+          withCursorOrThrow(connection, connection, state.after),
+        );
+        const connectionPath = nodePath.slice(0, -2);
+        const pageInfo = ensureChildOrThrow(
+          forest,
+          selAtOrThrow(forest.roots, connectionPath),
+          "pageInfo",
+          {},
+        );
+        ensureChildOrThrow(forest, pageInfo, "hasNextPage", { isScalar: true });
+        ensureChildOrThrow(forest, pageInfo, "endCursor", { isScalar: true });
+        return { pageExpr, connectionPath, compiled: emitOrThrow(forest) };
+      },
+      catch: compileFailure,
     });
-    log("page\n" + compiled.document);
     const data = yield* execute(compiled);
     const items = (yield* interpretPlan(make(pageExpr), data, compiled.rootAlias)) as
-      | ReadonlyArray<Item>
+      | ReadonlyArray<UnwrapOpaqueScalar<Item>>
       | null
       | undefined;
     const info = readPath(data, [...connectionPath, "pageInfo"]) as
@@ -1792,15 +2125,19 @@ const fetchPage = <Item>(
  */
 export const pagesQuery = <Item, Error>(
   query: QueryNode<ReadonlyArray<Item> | null, Error>,
-): Stream.Stream<ReadonlyArray<Item>, QueryError<Error> | GraphQLPaginationError, GqlTransport> =>
+): Stream.Stream<
+  ReadonlyArray<UnwrapOpaqueScalar<Item>>,
+  QueryError<Error> | GraphQLPaginationError,
+  GqlTransport
+> =>
   Stream.unwrap(
     Effect.map(
-      compiling(() => connectionOf(query.expr)),
+      Effect.try({ try: () => connectionOfOrThrow(query.expr), catch: compileFailure }),
       (connection) => {
         const after = connection.args?.after;
         return Stream.paginate<
           PageState,
-          ReadonlyArray<Item>,
+          ReadonlyArray<UnwrapOpaqueScalar<Item>>,
           QueryError<Error> | GraphQLPaginationError,
           GqlTransport
         >(
@@ -1812,7 +2149,10 @@ export const pagesQuery = <Item, Error>(
             fetchPage(query, connection, state).pipe(
               Effect.map(([items, next]) => [[items], next] as const),
             ) as Effect.Effect<
-              readonly [ReadonlyArray<ReadonlyArray<Item>>, Option.Option<PageState>],
+              readonly [
+                ReadonlyArray<ReadonlyArray<UnwrapOpaqueScalar<Item>>>,
+                Option.Option<PageState>,
+              ],
               QueryError<Error> | GraphQLPaginationError,
               GqlTransport
             >,
@@ -1824,5 +2164,8 @@ export const pagesQuery = <Item, Error>(
 /** Every node of a Relay connection, across all pages. */
 export const itemsQuery = <Item, Error>(
   query: QueryNode<ReadonlyArray<Item> | null, Error>,
-): Stream.Stream<Item, QueryError<Error> | GraphQLPaginationError, GqlTransport> =>
-  pagesQuery(query).pipe(Stream.flatMap(Stream.fromIterable));
+): Stream.Stream<
+  UnwrapOpaqueScalar<Item>,
+  QueryError<Error> | GraphQLPaginationError,
+  GqlTransport
+> => pagesQuery(query).pipe(Stream.flatMap(Stream.fromIterable));

@@ -119,17 +119,17 @@ export type StringList = Array<string>;
 export interface BatchGetProjectsLocationsSessionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The parent resource shared by all sessions being retrieved. Format: `projects/{project}/locations/{location}`. The `parent` field in the `BatchGetSessionsRequest` message must match the `parent` of all `Session` resource names in `names`. */
-  parent: string;
   /** Required. The names of the sessions to retrieve. A maximum of 500 sessions can be retrieved in a batch. Format: `projects/{project}/locations/{location}/sessions/{session}`. */
   names?: StringList | undefined;
+  /** Required. The parent resource shared by all sessions being retrieved. Format: `projects/{project}/locations/{location}`. The `parent` field in the `BatchGetSessionsRequest` message must match the `parent` of all `Session` resource names in `names`. */
+  parent: string;
 }
 /** Information about the client which invoked the session. */
 export interface ClientInfo {
-  /** Required. Client name, such as gcloud. Maximum string size is 64 bytes (UTF-8 encoded). */
-  client?: string | undefined;
   /** Optional. Client version. Maximum string size is 64 bytes (UTF-8 encoded). */
   version?: string | undefined;
+  /** Required. Client name, such as gcloud. Maximum string size is 64 bytes (UTF-8 encoded). */
+  client?: string | undefined;
 }
 /** A path to a file or directory in Google Cloud Storage. */
 export interface GcsPath {
@@ -148,57 +148,65 @@ export interface SessionConfigSessionNotificationConfig {
   /** Optional. The Pub/Sub topics to which session events are published. Format: `projects/{project}/topics/{topic}`. See https://cloud.google.com/pubsub/docs/admin#topic_and_subscription_name_restrictions Each published Pub/Sub message includes the following attributes: - `eventType`: The type of event (`JOB_ENDED` or `SESSION_ENDED`). - `payloadFormat`: The format of the `data` field (`JSON`). - `sessionName`: The resource name of the session, in the format `projects/{project}/locations/{location}/sessions/{session}`, where `{project}` is the project number. The `data` field contains a UTF-8 JSON payload corresponding to `eventType`: - `JOB_ENDED`: UTF-8 JSON representation of JobReport. - `SESSION_ENDED`: UTF-8 JSON representation of SessionReport. */
   pubsubTopic?: StringList | undefined;
 }
-export type RetrySettingsFlakyTestRetryStrategyTestReductionModeEnum =
-  | "TEST_REDUCTION_MODE_UNSPECIFIED"
-  | "NO_REDUCTION"
-  | "REDUCE_TO_FAILED_TEST_CASES";
-/** Default retry strategy. It will retry on test failures for up to flaky_test_attempts (including the initial run). It also retries on infra issues for up to 2 attempts (including the initial run). So in total, an execution can run up to flaky_test_attempts * 2 times in the worst case. */
-export interface RetrySettingsFlakyTestRetryStrategy {
-  /** Required. The total attempts for flaky tests, including the initial run. Default value: 1 (no retry). Range: [1, 5]. */
-  flakyTestAttempts?: number | undefined;
-  /** Optional. The mode of test reduction for retry. If the test runner doesn't support the specified test reduction mode, the request will be rejected with an `INVALID_ARGUMENT` error. */
-  testReductionMode?:
-    | RetrySettingsFlakyTestRetryStrategyTestReductionModeEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Whether to retry the test failures in parallel. By default, the test is retried sequentially. If true, when the initial attempt fails, (flaky_test_attempts - 1) attempts will be triggered at the same time to run in parallel. */
-  parallelRetry?: boolean | undefined;
-}
-/** Retry settings. */
-export interface RetrySettings {
-  /** Optional. The default retry strategy. Allows an Execution to retry on test failures and infrastructure errors. */
-  flakyTestRetryStrategy?: RetrySettingsFlakyTestRetryStrategy | undefined;
-}
-/** Job settings to control the job execution. */
-export interface JobSettings {
-  /** Optional. The retry settings of the job. */
-  retrySettings?: RetrySettings | undefined;
-}
-/** The requirement of a device. */
-export interface DeviceRequirement {
-  /** The device ID of a device in the catalog. The device ID is the last part of a device's resource name. */
-  deviceId?: string | undefined;
-}
-/** Collects logcat output from the device. The output will be written to a file named `logcat.txt` in the execution output directory. */
-export interface AndroidLogcatDeviceAction {}
+export type StringMap = { [key: string]: string | undefined };
 /** Records videos of the iOS device screen, one per UI test case. Each video covers only the execution of its test case, and will be written to `testcases/{test_class}/{test_method}/video.mp4` in the execution output directory. No video is recorded for unit tests, or on devices running a version earlier than iOS 17. */
 export interface IosRecordVideoDeviceAction {
   /** Optional. Whether to discard the video of a test case when it passes. If not specified, the default is `false` (videos of all test cases are kept). */
   discardOnPass?: boolean | undefined;
+}
+/** Captures a bugreport from the device. The output will be written to a file named `bugreport.zip` in the execution output directory. */
+export interface AndroidBugreportDeviceAction {
+  /** Optional. Whether to deliver the bugreport when the test passes. If `false`, the bugreport is skipped on pass to save time (default behavior). If `true`, the bugreport is always delivered. */
+  collectOnPass?: boolean | undefined;
+}
+/** An object that represents a latitude/longitude pair. This is expressed as a pair of doubles to represent degrees latitude and degrees longitude. Unless specified otherwise, this object must conform to the WGS84 standard. Values must be within normalized ranges. */
+export interface LatLng {
+  /** The latitude in degrees. It must be in the range [-90.0, +90.0]. */
+  latitude?: number | undefined;
+  /** The longitude in degrees. It must be in the range [-180.0, +180.0]. */
+  longitude?: number | undefined;
+}
+/** Mocks the location of the Android device. */
+export interface AndroidMockLocationDeviceAction {
+  /** Required. The mock location to set on the device. */
+  location?: LatLng | undefined;
+}
+/** Switches the locale (language and region) of the iOS application. */
+export interface IosSwitchLocaleDeviceAction {
+  /** Required. The locale (language and region) to switch the app to. The format is `language-region` or `language`, e.g. "en-US", "zh-CN", "ja", etc. */
+  localeCode?: string | undefined;
 }
 /** Input file. */
 export interface InputFile {
   /** An input file in Google Cloud Storage. */
   gcsInputFile?: GcsPath | undefined;
 }
+export type InputFileList = Array<InputFile>;
+/** An Android Installable represents the file(s) for installing an Android package on a device. This can be an APK, an Android App Bundle (AAB), or an APK Set. */
+export interface AndroidInstallable {
+  /** Required. Files that make up the package. Supported formats are distinguished by their file extension: - APK: One or more files with extension `.apk`. - App Bundle: A single file with extension `.aab`. - APK Set: A single file with extension `.apks`. */
+  files?: InputFileList | undefined;
+}
+export type AndroidInstallableList = Array<AndroidInstallable>;
+/** Installs Android packages on the device. At least one installable is specified when using this device action. Limits: - A maximum of 20 installables in total are allowed. - A maximum of 100 files are allowed in total across all installables. */
+export interface AndroidInstallPackagesDeviceAction {
+  /** Optional. Deprecated: use `pre_target_app_installables`, `target_app` and `post_target_app_installables` instead. The Android packages to install on the device. The installation will be performed in the order specified, before the installables of all other fields. */
+  installables?: AndroidInstallableList | undefined;
+  /** Optional. The primary Android package to install, serving as the target package for subsequent actions and as the installation ordering anchor. Whether this package is treated as the application under test depends on the job action: - Actions that require an explicit target package (such as performance metrics collection, or accessibility scans) use this package to identify the application to inspect or drive. - Actions that discover or manage targets independently (such as Android instrumentation tests, where target packages are defined in the test runner manifest) treat this field primarily as an installation order anchor between pre- and post-installables. Optional. If omitted, all packages in `pre_target_app_installables` and `post_target_app_installables` are installed without a designated target package. */
+  targetApp?: AndroidInstallable | undefined;
+  /** Optional. The Android packages to install on the device before `target_app` (if specified) is installed. The installation will be performed in the order specified. */
+  preTargetAppInstallables?: AndroidInstallableList | undefined;
+  /** Optional. The Android packages to install on the device after `target_app` (if specified) is installed. The installation will be performed in the order specified. */
+  postTargetAppInstallables?: AndroidInstallableList | undefined;
+}
 /** The configuration of pushing a file to the iOS device. */
 export interface IosPushFilesDeviceActionFileConfig {
+  /** Required. The file to be pushed. */
+  sourceFile?: InputFile | undefined;
   /** Required. The bundle ID of the application sandbox. */
   bundleId?: string | undefined;
   /** Required. The destination path relative to the app sandbox, e.g. "/Documents/file.txt". It must be in the app's "/Documents" directory or under "/private/var/mobile/Media/". This is the path of the pushed file, and missing parent directories are created. If the path is an existing directory, such as "/Documents", the file is placed in it under the file name of `source_file`. A trailing "/" does not create a directory: "/Documents/foo/" pushes the file to "/Documents/foo" unless that directory already exists. */
   destinationPath?: string | undefined;
-  /** Required. The file to be pushed. */
-  sourceFile?: InputFile | undefined;
 }
 export type IosPushFilesDeviceActionFileConfigList = Array<IosPushFilesDeviceActionFileConfig>;
 /** Pushes files to the iOS device sandbox at the beginning of the run. */
@@ -219,87 +227,8 @@ export interface IosPullFilesDeviceAction {
   /** Required. Absolute directory or file paths to pull from the device. Limits: - A maximum of 10 paths are allowed. */
   paths?: IosPullFilesDeviceActionPathConfigList | undefined;
 }
-/** Pulls directories and files from the device at the end of the run. Files will be copied to the '/artifacts' directory, with the absolute path structure preserved. Note that: 1. A clean device is provided for the run. 2. Any existing files in the output directory may be overwritten. 3. Pulling files is best effort. Will skip files if they don't exist on the device. */
-export interface AndroidPullFilesDeviceAction {
-  /** Required. Absolute directory or file paths to pull from the device. Limits: - A maximum of 10 paths are allowed. */
-  paths?: StringList | undefined;
-}
-/** Collects the exported iOS App Privacy Report during the test run. When enabled, the iOS device records application activity (such as network access, domain requests, and sensitive resource access like photos, camera, or location) and exports Apple's official App Privacy Report. The report will be written to a file named `AppActivityReport.ndjson` in the execution output directory. */
-export type IosAppPrivacyReportDeviceAction = AndroidLogcatDeviceAction;
-/** The configuration of pushing a file to the device. */
-export interface AndroidPushFilesDeviceActionFileConfig {
-  /** Required. The destination path on the device. */
-  destinationPath?: string | undefined;
-  /** Required. The file to be pushed to the device. */
-  sourceFile?: InputFile | undefined;
-}
-export type AndroidPushFilesDeviceActionFileConfigList =
-  Array<AndroidPushFilesDeviceActionFileConfig>;
-/** Pushes files to the device at the beginning of the run. Files are overwritten if a file with the same path already exists on the device, if device permissions allow. */
-export interface AndroidPushFilesDeviceAction {
-  /** Required. Configs of pushing files to the device. Limits: - A maximum of 50 files are allowed. */
-  fileConfigs?: AndroidPushFilesDeviceActionFileConfigList | undefined;
-}
-/** Switches the locale (language and region) of the device. */
-export interface AndroidSwitchLocaleDeviceAction {
-  /** Required. The locale (language and region) to switch the device to. The format is `language-region`, e.g. "en-US", "zh-CN", etc. The typical language value is a two or three-letter language code as defined in ISO639. The typical region value is a two-letter ISO 3166 code or a three-digit UN M.49 area code. */
-  localeCode?: string | undefined;
-}
-export type InputFileList = Array<InputFile>;
-/** Installs iOS packages on the device. */
-export interface IosInstallPackagesDeviceAction {
-  /** Required. Additional iOS packages (IPAs) to install on the device. Limits: - A maximum of 20 IPAs are allowed. */
-  ipas?: InputFileList | undefined;
-}
-/** An object that represents a latitude/longitude pair. This is expressed as a pair of doubles to represent degrees latitude and degrees longitude. Unless specified otherwise, this object must conform to the WGS84 standard. Values must be within normalized ranges. */
-export interface LatLng {
-  /** The longitude in degrees. It must be in the range [-180.0, +180.0]. */
-  longitude?: number | undefined;
-  /** The latitude in degrees. It must be in the range [-90.0, +90.0]. */
-  latitude?: number | undefined;
-}
-/** Mocks the location of the Android device. */
-export interface AndroidMockLocationDeviceAction {
-  /** Required. The mock location to set on the device. */
-  location?: LatLng | undefined;
-}
-/** Captures a bugreport from the device. The output will be written to a file named `bugreport.zip` in the execution output directory. */
-export interface AndroidBugreportDeviceAction {
-  /** Optional. Whether to deliver the bugreport when the test passes. If `false`, the bugreport is skipped on pass to save time (default behavior). If `true`, the bugreport is always delivered. */
-  collectOnPass?: boolean | undefined;
-}
-/** Switches the locale (language and region) of the iOS application. */
-export interface IosSwitchLocaleDeviceAction {
-  /** Required. The locale (language and region) to switch the app to. The format is `language-region` or `language`, e.g. "en-US", "zh-CN", "ja", etc. */
-  localeCode?: string | undefined;
-}
-/** Sets the orientation of the device. */
-export interface AndroidOrientationDeviceAction {
-  /** Required. The orientation to set the device to. One of `portrait` or `landscape`. */
-  orientation?: string | undefined;
-}
-/** An Android Installable represents the file(s) for installing an Android package on a device. This can be an APK, an Android App Bundle (AAB), or an APK Set. */
-export interface AndroidInstallable {
-  /** Required. Files that make up the package. Supported formats are distinguished by their file extension: - APK: One or more files with extension `.apk`. - App Bundle: A single file with extension `.aab`. - APK Set: A single file with extension `.apks`. */
-  files?: InputFileList | undefined;
-}
-export type AndroidInstallableList = Array<AndroidInstallable>;
-/** Installs Android packages on the device. At least one installable is specified when using this device action. Limits: - A maximum of 20 installables in total are allowed. - A maximum of 100 files are allowed in total across all installables. */
-export interface AndroidInstallPackagesDeviceAction {
-  /** Optional. Deprecated: use `pre_target_app_installables`, `target_app` and `post_target_app_installables` instead. The Android packages to install on the device. The installation will be performed in the order specified, before the installables of all other fields. */
-  installables?: AndroidInstallableList | undefined;
-  /** Optional. The primary Android package to install, serving as the target package for subsequent actions and as the installation ordering anchor. Whether this package is treated as the application under test depends on the job action: - Actions that require an explicit target package (such as performance metrics collection, or accessibility scans) use this package to identify the application to inspect or drive. - Actions that discover or manage targets independently (such as Android instrumentation tests, where target packages are defined in the test runner manifest) treat this field primarily as an installation order anchor between pre- and post-installables. Optional. If omitted, all packages in `pre_target_app_installables` and `post_target_app_installables` are installed without a designated target package. */
-  targetApp?: AndroidInstallable | undefined;
-  /** Optional. The Android packages to install on the device before `target_app` (if specified) is installed. The installation will be performed in the order specified. */
-  preTargetAppInstallables?: AndroidInstallableList | undefined;
-  /** Optional. The Android packages to install on the device after `target_app` (if specified) is installed. The installation will be performed in the order specified. */
-  postTargetAppInstallables?: AndroidInstallableList | undefined;
-}
-/** Captures dumpsys output from the device. The output will be written to a file named `dumpsys.log` in the execution output directory. */
-export interface AndroidDumpsysDeviceAction {
-  /** Optional. Whether to deliver the dumpsys when the test passes. If `false`, the dumpsys is skipped on pass to save time (default behavior). If `true`, the dumpsys is always delivered. */
-  collectOnPass?: boolean | undefined;
-}
+/** Collects logcat output from the device. The output will be written to a file named `logcat.txt` in the execution output directory. */
+export interface AndroidLogcatDeviceAction {}
 /** Collects performance metrics of an Android application from the device. Collected on physical Android devices only. While the run is in progress, the CPU usage and total memory usage of the monitored application are sampled at a regular interval of a few seconds. The samples are written to the `perfmonitor` directory of the execution output directory, as one gzipped JSON Lines file per series: /perfmonitor/cpu_total.jsonl.gz /perfmonitor/memory_total.jsonl.gz Both files are written by default. More series may be added in the future, so consumers must ignore files they do not know. Each file is newline-delimited JSON: every line is one independent, self-describing sample, which loads as is into tools such as BigQuery or pandas. A line looks like: {"type":"MEMORY","subType":"MEMORY_TOTAL","unit":"KIBIBYTE", "sampleTime":"2026-09-10T10:00:01.250Z","value":45210.0} - `type`: the supertype of the metric, one of `CPU`, `MEMORY`. - `subType`: the series, one of `CPU_TOTAL`, `MEMORY_TOTAL`. - `unit`: the unit of `value`, `PERCENT` for CPU and `KIBIBYTE` for memory. - `sampleTime`: the time of the observation, an RFC 3339 UTC timestamp. - `value`: the observed value, a number. Fields may be added to a record in the future, so consumers must ignore fields they do not know. A file may contain no lines at all, for example when the application exited before the first sample was taken. An empty file means that no sample was collected, not that the run failed. Each record conforms to the JSON Schema at https://www.gstatic.com/devicerun/schemas/perf_metric_sample_v1.json. */
 export interface AndroidPerformanceMonitorDeviceAction {
   /** Optional. The name of the Android package to monitor, for example "com.example.app". Optional. If it is not specified, the package of the application installed as the `target_app` of the `android_install_packages` device action of the same device is monitored. The request is rejected if neither this field nor that `target_app` is specified. */
@@ -310,50 +239,96 @@ export interface AndroidRecordVideoDeviceAction {
   /** Optional. Whether to discard and not upload the recording when the test passes. Default is `false`. */
   discardOnPass?: boolean | undefined;
 }
+/** Installs iOS packages on the device. */
+export interface IosInstallPackagesDeviceAction {
+  /** Required. Additional iOS packages (IPAs) to install on the device. Limits: - A maximum of 20 IPAs are allowed. */
+  ipas?: InputFileList | undefined;
+}
+/** Switches the locale (language and region) of the device. */
+export interface AndroidSwitchLocaleDeviceAction {
+  /** Required. The locale (language and region) to switch the device to. The format is `language-region`, e.g. "en-US", "zh-CN", etc. The typical language value is a two or three-letter language code as defined in ISO639. The typical region value is a two-letter ISO 3166 code or a three-digit UN M.49 area code. */
+  localeCode?: string | undefined;
+}
+/** Sets the orientation of the device. */
+export interface AndroidOrientationDeviceAction {
+  /** Required. The orientation to set the device to. One of `portrait` or `landscape`. */
+  orientation?: string | undefined;
+}
+/** Pulls directories and files from the device at the end of the run. Files will be copied to the '/artifacts' directory, with the absolute path structure preserved. Note that: 1. A clean device is provided for the run. 2. Any existing files in the output directory may be overwritten. 3. Pulling files is best effort. Will skip files if they don't exist on the device. */
+export interface AndroidPullFilesDeviceAction {
+  /** Required. Absolute directory or file paths to pull from the device. Limits: - A maximum of 10 paths are allowed. */
+  paths?: StringList | undefined;
+}
+/** Collects the exported iOS App Privacy Report during the test run. When enabled, the iOS device records application activity (such as network access, domain requests, and sensitive resource access like photos, camera, or location) and exports Apple's official App Privacy Report. The report will be written to a file named `AppActivityReport.ndjson` in the execution output directory. */
+export type IosAppPrivacyReportDeviceAction = AndroidLogcatDeviceAction;
+/** Captures dumpsys output from the device. The output will be written to a file named `dumpsys.log` in the execution output directory. */
+export interface AndroidDumpsysDeviceAction {
+  /** Optional. Whether to deliver the dumpsys when the test passes. If `false`, the dumpsys is skipped on pass to save time (default behavior). If `true`, the dumpsys is always delivered. */
+  collectOnPass?: boolean | undefined;
+}
+/** The configuration of pushing a file to the device. */
+export interface AndroidPushFilesDeviceActionFileConfig {
+  /** Required. The file to be pushed to the device. */
+  sourceFile?: InputFile | undefined;
+  /** Required. The destination path on the device. */
+  destinationPath?: string | undefined;
+}
+export type AndroidPushFilesDeviceActionFileConfigList =
+  Array<AndroidPushFilesDeviceActionFileConfig>;
+/** Pushes files to the device at the beginning of the run. Files are overwritten if a file with the same path already exists on the device, if device permissions allow. */
+export interface AndroidPushFilesDeviceAction {
+  /** Required. Configs of pushing files to the device. Limits: - A maximum of 50 files are allowed. */
+  fileConfigs?: AndroidPushFilesDeviceActionFileConfigList | undefined;
+}
 /** The action to be performed on a device. */
 export interface DeviceAction {
-  /** Collects logcat output from the device. */
-  androidLogcat?: AndroidLogcatDeviceAction | undefined;
   /** Records videos of the iOS device screen, one per UI test case. */
   iosRecordVideo?: IosRecordVideoDeviceAction | undefined;
+  /** Captures a bugreport from the device unless the test result is pass. */
+  androidBugreport?: AndroidBugreportDeviceAction | undefined;
+  /** Mocks the location of the device. */
+  androidMockLocation?: AndroidMockLocationDeviceAction | undefined;
+  /** Switches the locale (language and region) of the iOS application. */
+  iosSwitchLocale?: IosSwitchLocaleDeviceAction | undefined;
+  /** Installs Android packages on the device. */
+  androidInstallPackages?: AndroidInstallPackagesDeviceAction | undefined;
   /** Pushes files to the iOS device sandbox at the beginning of the run. */
   iosPushFiles?: IosPushFilesDeviceAction | undefined;
   /** Pulls directories and files from the iOS device sandbox at the end of the run. */
   iosPullFiles?: IosPullFilesDeviceAction | undefined;
-  /** Pulls directories and files from the device at the end of the run. */
-  androidPullFiles?: AndroidPullFilesDeviceAction | undefined;
-  /** Collects the exported iOS App Privacy Report during the run. */
-  iosAppPrivacyReport?: AndroidLogcatDeviceAction | undefined;
-  /** Pushes files to the device at the beginning of the run. */
-  androidPushFiles?: AndroidPushFilesDeviceAction | undefined;
-  /** Switches the locale (language and region) of the device. */
-  androidSwitchLocale?: AndroidSwitchLocaleDeviceAction | undefined;
-  /** Installs additional iOS packages on the device. */
-  iosInstallPackages?: IosInstallPackagesDeviceAction | undefined;
-  /** Mocks the location of the device. */
-  androidMockLocation?: AndroidMockLocationDeviceAction | undefined;
-  /** Captures a bugreport from the device unless the test result is pass. */
-  androidBugreport?: AndroidBugreportDeviceAction | undefined;
-  /** Switches the locale (language and region) of the iOS application. */
-  iosSwitchLocale?: IosSwitchLocaleDeviceAction | undefined;
-  /** Sets the orientation of the device. */
-  androidOrientation?: AndroidOrientationDeviceAction | undefined;
-  /** Installs Android packages on the device. */
-  androidInstallPackages?: AndroidInstallPackagesDeviceAction | undefined;
-  /** Captures a dumpsys from the device. */
-  androidDumpsys?: AndroidDumpsysDeviceAction | undefined;
+  /** Collects logcat output from the device. */
+  androidLogcat?: AndroidLogcatDeviceAction | undefined;
   /** Collects performance metrics of an Android application from the device. */
   androidPerformanceMonitor?: AndroidPerformanceMonitorDeviceAction | undefined;
   /** Records a video of the device screen during the run. */
   androidRecordVideo?: AndroidRecordVideoDeviceAction | undefined;
+  /** Installs additional iOS packages on the device. */
+  iosInstallPackages?: IosInstallPackagesDeviceAction | undefined;
+  /** Switches the locale (language and region) of the device. */
+  androidSwitchLocale?: AndroidSwitchLocaleDeviceAction | undefined;
+  /** Sets the orientation of the device. */
+  androidOrientation?: AndroidOrientationDeviceAction | undefined;
+  /** Pulls directories and files from the device at the end of the run. */
+  androidPullFiles?: AndroidPullFilesDeviceAction | undefined;
+  /** Collects the exported iOS App Privacy Report during the run. */
+  iosAppPrivacyReport?: AndroidLogcatDeviceAction | undefined;
+  /** Captures a dumpsys from the device. */
+  androidDumpsys?: AndroidDumpsysDeviceAction | undefined;
+  /** Pushes files to the device at the beginning of the run. */
+  androidPushFiles?: AndroidPushFilesDeviceAction | undefined;
 }
 export type DeviceActionList = Array<DeviceAction>;
+/** The requirement of a device. */
+export interface DeviceRequirement {
+  /** The device ID of a device in the catalog. The device ID is the last part of a device's resource name. */
+  deviceId?: string | undefined;
+}
 /** The configuration of a run on a device. */
 export interface DeviceConfig {
-  /** Required. The requirement of the device. */
-  requirement?: DeviceRequirement | undefined;
   /** Optional. The actions to be performed on the device. Actions will be executed in the order they are specified in the list. Each action type can at most have 1 instance in the list. */
   actions?: DeviceActionList | undefined;
+  /** Required. The requirement of the device. */
+  requirement?: DeviceRequirement | undefined;
 }
 export type DeviceConfigList = Array<DeviceConfig>;
 /** Allocation config. */
@@ -361,65 +336,64 @@ export interface AllocationConfig {
   /** Required. At least one device config is required. If more than one device config is required, the multiple devices are allocated to each shard of the OmniLab job to run multi-device-interaction tests. */
   deviceConfigs?: DeviceConfigList | undefined;
 }
-export type StringMap = { [key: string]: string | undefined };
-/** The smart sharding strategy to split the job into multiple shards based on the test methods and their recorded execution time. */
-export interface SmartSharding {
-  /** Optional. The maximum number of shards to create. If unset or less than 1, system-defined max limits are used. This limit takes precedence if the targeted_shard_duration cannot be satisfied. Limits: - For physical devices, the number of shards must be <= 20. - For virtual devices, the number of shards must be <= 200. */
-  maxShardCount?: number | undefined;
-  /** Required. The timing record file to use for smart sharding. If the file does not exist, smart sharding will use default test time (30s) for each test method to shard the job into multiple shards. This file will be overwritten with the latest timing record after the job is completed. */
-  timingRecord?: InputFile | undefined;
-  /** Required. The targeted duration of each shard. Limits: - Must be at least 2 minutes. - Must be at most 3 hours. Shard duration is not guaranteed because smart sharding uses test case history and default durations which may not be accurate. Durations are calculated based on the following inputs: - Timing records from previous runs of the same test case. - For new test cases, the average duration of other known test cases. - A system-chosen, default duration if there are no previous timing records available. Because the actual shard duration can exceed the targeted shard duration, we recommend that you set the targeted value at least 5 minutes less than the maximum allowed test timeout. This approach avoids cancelling the shard before all tests can finish. */
-  targetedShardDuration?: string | undefined;
-}
 /** Uniformly shards test cases given a total number of shards. For Android instrumentation tests, it will be translated to `-e numShard` and `-e shardIndex` AndroidJUnitRunner arguments. With uniform sharding enabled, specifying either of these sharding arguments via `environment_variables` is invalid. There is no guarantee that test cases will be distributed uniformly across all shards. */
 export interface UniformSharding {
   /** Required. The total number of shards to create. This must always be a positive number that is no greater than the total number of test cases. Limits: - For physical devices, the number of shards must be <= 20. - For virtual devices, the number of shards must be <= 200. */
   shardCount?: number | undefined;
 }
+/** The smart sharding strategy to split the job into multiple shards based on the test methods and their recorded execution time. */
+export interface SmartSharding {
+  /** Required. The targeted duration of each shard. Limits: - Must be at least 2 minutes. - Must be at most 3 hours. Shard duration is not guaranteed because smart sharding uses test case history and default durations which may not be accurate. Durations are calculated based on the following inputs: - Timing records from previous runs of the same test case. - For new test cases, the average duration of other known test cases. - A system-chosen, default duration if there are no previous timing records available. Because the actual shard duration can exceed the targeted shard duration, we recommend that you set the targeted value at least 5 minutes less than the maximum allowed test timeout. This approach avoids cancelling the shard before all tests can finish. */
+  targetedShardDuration?: string | undefined;
+  /** Optional. The maximum number of shards to create. If unset or less than 1, system-defined max limits are used. This limit takes precedence if the targeted_shard_duration cannot be satisfied. Limits: - For physical devices, the number of shards must be <= 20. - For virtual devices, the number of shards must be <= 200. */
+  maxShardCount?: number | undefined;
+  /** Required. The timing record file to use for smart sharding. If the file does not exist, smart sharding will use default test time (30s) for each test method to shard the job into multiple shards. This file will be overwritten with the latest timing record after the job is completed. */
+  timingRecord?: InputFile | undefined;
+}
 /** The configuration of an Android instrumentation test. See https://developer.android.com/training/testing/instrumented-tests for more information on Android instrumentation tests. */
 export interface AndroidInstrumentationTest {
+  /** Optional. Additional test options to pass to the test runner. Passed to `am instrument` command as `-e` options, which will be passed to the instrumentation test runner using its `onCreate()` method. Formats supported in test_targets are not allowed to be used here. Limits: - Maximum number of entries: 32. - Maximum key size: 64 bytes (UTF-8). - Maximum value size: 1024 bytes (UTF-8). */
+  additionalTestOptions?: StringMap | undefined;
+  /** Optional. Full class name of the test runner class. The class must be `androidx.test.runner.AndroidJUnitRunner` or a subclass of it. The default value is determined by examining the application's manifest. If multiple instrumentations are found, the first one in the manifest will be used. */
+  testRunnerClass?: string | undefined;
   /** Optional. Whether to enable code coverage collection for the test. A coverage file `coverage.ec` will be uploaded to the results folder. For this to work, your classes have to be instrumented offline (build time) by EMMA/JaCoCo. */
   enableCodeCoverage?: boolean | undefined;
   /** Optional. A list of test targets or target filters to run. Each target must be fully qualified with the package name or class name, in one of these formats: - `package package_name` - `notPackage com.package.to.skip` - `class package_name.class_name` - `class package_name.class_name#method_name` - `notClass com.foo.ClassToSkip` - `notClass com.foo.ClassName#testMethodToSkip` - `annotation com.foo.AnnotationToRun` - `notAnnotation com.foo.AnnotationToSkip` - `size [small|medium|large]` Formats like `testfile` or `notTestfile` won't be supported. If empty, all targets in the module will be run. Limits: - Maximum number of entries: 1024. */
   testTargets?: StringList | undefined;
-  /** Optional. Full class name of the test runner class. The class must be `androidx.test.runner.AndroidJUnitRunner` or a subclass of it. The default value is determined by examining the application's manifest. If multiple instrumentations are found, the first one in the manifest will be used. */
-  testRunnerClass?: string | undefined;
-  /** Optional. Additional test options to pass to the test runner. Passed to `am instrument` command as `-e` options, which will be passed to the instrumentation test runner using its `onCreate()` method. Formats supported in test_targets are not allowed to be used here. Limits: - Maximum number of entries: 32. - Maximum key size: 64 bytes (UTF-8). - Maximum value size: 1024 bytes (UTF-8). */
-  additionalTestOptions?: StringMap | undefined;
-  /** Optional. The version of the Android Test Orchestrator to use for the test. The available orchestrator versions can be retrieved from the catalog service. If set to "auto", the default orchestrator is used. If not set, no orchestrator is used. */
-  orchestratorVersion?: string | undefined;
-  /** Optional. The timeout of the instrumentation test. Default value: 5 min. Range: [1 min, 3 hours]. */
-  instrumentationTimeout?: string | undefined;
   /** Required. The test package to install and run the test. */
   testInstallable?: AndroidInstallable | undefined;
-  /** Optional. Smart sharding strategy to split the job into multiple shards based on the test methods and their execution time. */
-  smartSharding?: SmartSharding | undefined;
+  /** Optional. The version of the Android Test Orchestrator to use for the test. The available orchestrator versions can be retrieved from the catalog service. If set to "auto", the default orchestrator is used. If not set, no orchestrator is used. */
+  orchestratorVersion?: string | undefined;
   /** Optional. Uniform sharding strategy to split the job into multiple shards with equal number of test methods. */
   uniformSharding?: UniformSharding | undefined;
+  /** Optional. The timeout of the instrumentation test. Default value: 5 min. Range: [1 min, 3 hours]. */
+  instrumentationTimeout?: string | undefined;
+  /** Optional. Smart sharding strategy to split the job into multiple shards based on the test methods and their execution time. */
+  smartSharding?: SmartSharding | undefined;
 }
 /** The configuration of an Android native binary execution. */
 export interface AndroidNativeBinary {
-  /** Optional. A map of environment variables to set for the binary process. The keys are the variable names and the values are the variable values. Limits: - Maximum number of entries: 32 - Maximum key size: 64 bytes (UTF-8) - Key regex: `a-zA-Z_*` - Maximum value size: 1024 bytes (UTF-8) */
-  envVars?: StringMap | undefined;
   /** Optional. Arguments for running the binary file. The flags will be appended to the command line that invokes the binary. Limits: - Maximum number of entries: 64 - Maximum entry size: 1024 bytes (UTF-8) */
   args?: StringList | undefined;
   /** Required. The file path of the Android native binary. */
   androidNativeBinary?: InputFile | undefined;
+  /** Optional. A map of environment variables to set for the binary process. The keys are the variable names and the values are the variable values. Limits: - Maximum number of entries: 32 - Maximum key size: 64 bytes (UTF-8) - Key regex: `a-zA-Z_*` - Maximum value size: 1024 bytes (UTF-8) */
+  envVars?: StringMap | undefined;
   /** Optional. The timeout of the execution. Default value: 5 min. Range: [1 min, 3 hours]. */
   executionTimeout?: string | undefined;
 }
 /** The configuration of an iOS XCTest. */
 export interface IosXcTest {
-  /** Required. The .zip containing the .xctestrun file and the contents of the DerivedData/Build/Products directory. */
-  testsZip?: InputFile | undefined;
-  /** Optional. The timeout of the test. Default value: 5 min. Range: [1 min, 3 hours]. */
-  xcTestTimeout?: string | undefined;
   /** Optional. Smart sharding strategy to split the job into multiple shards based on the test methods and their execution time. */
   smartSharding?: SmartSharding | undefined;
   /** Optional. An .xctestrun file that will override the .xctestrun file in the tests zip. */
   xctestrun?: InputFile | undefined;
+  /** Optional. The timeout of the test. Default value: 5 min. Range: [1 min, 3 hours]. */
+  xcTestTimeout?: string | undefined;
   /** Optional. The Xcode version that should be used for the test. If not set, a system-default Xcode version is used. The available Xcode versions can be retrieved from the catalog service. */
   xcodeVersion?: string | undefined;
+  /** Required. The .zip containing the .xctestrun file and the contents of the DerivedData/Build/Products directory. */
+  testsZip?: InputFile | undefined;
   /** Optional. Uniform sharding strategy to split the job into multiple shards with equal number of test methods. */
   uniformSharding?: UniformSharding | undefined;
 }
@@ -432,18 +406,44 @@ export interface JobAction {
   /** iOS XCTest. */
   iosXcTest?: IosXcTest | undefined;
 }
+export type RetrySettingsFlakyTestRetryStrategyTestReductionModeEnum =
+  | "TEST_REDUCTION_MODE_UNSPECIFIED"
+  | "NO_REDUCTION"
+  | "REDUCE_TO_FAILED_TEST_CASES";
+/** Default retry strategy. It will retry on test failures for up to flaky_test_attempts (including the initial run). It also retries on infra issues for up to 2 attempts (including the initial run). So in total, an execution can run up to flaky_test_attempts * 2 times in the worst case. */
+export interface RetrySettingsFlakyTestRetryStrategy {
+  /** Optional. Whether to retry the test failures in parallel. By default, the test is retried sequentially. If true, when the initial attempt fails, (flaky_test_attempts - 1) attempts will be triggered at the same time to run in parallel. */
+  parallelRetry?: boolean | undefined;
+  /** Optional. The mode of test reduction for retry. If the test runner doesn't support the specified test reduction mode, the request will be rejected with an `INVALID_ARGUMENT` error. */
+  testReductionMode?:
+    | RetrySettingsFlakyTestRetryStrategyTestReductionModeEnum
+    | (string & {})
+    | undefined;
+  /** Required. The total attempts for flaky tests, including the initial run. Default value: 1 (no retry). Range: [1, 5]. */
+  flakyTestAttempts?: number | undefined;
+}
+/** Retry settings. */
+export interface RetrySettings {
+  /** Optional. The default retry strategy. Allows an Execution to retry on test failures and infrastructure errors. */
+  flakyTestRetryStrategy?: RetrySettingsFlakyTestRetryStrategy | undefined;
+}
+/** Job settings to control the job execution. */
+export interface JobSettings {
+  /** Optional. The retry settings of the job. */
+  retrySettings?: RetrySettings | undefined;
+}
 /** The configuration of a job. */
 export interface JobConfig {
   /** Optional. User-settable, human-readable name for the job. If set, it must be unique within the session. If not set, the display name will default to `job-`, where `` is the 0-based index of the job in the session formatted as three digits (e.g., job-000, job-001, ...). Maximum size is 63 bytes when encoded as UTF-8. If set, must match regex: `^A-Za-z0-9*$`. */
   displayName?: string | undefined;
-  /** Optional. Job settings. */
-  settings?: JobSettings | undefined;
+  /** Optional. User-defined metadata for tracking or categorization. These labels do not affect job execution and are surfaced in the JobReport. Limits: - Maximum number of entries: 16. - Maximum key size: 32 bytes (UTF-8). - Maximum value size: 1024 bytes (UTF-8). */
+  labels?: StringMap | undefined;
   /** Required. Allocation config. */
   allocationConfig?: AllocationConfig | undefined;
   /** Required. Job action. */
   action?: JobAction | undefined;
-  /** Optional. User-defined metadata for tracking or categorization. These labels do not affect job execution and are surfaced in the JobReport. Limits: - Maximum number of entries: 16. - Maximum key size: 32 bytes (UTF-8). - Maximum value size: 1024 bytes (UTF-8). */
-  labels?: StringMap | undefined;
+  /** Optional. Job settings. */
+  settings?: JobSettings | undefined;
 }
 export type JobConfigList = Array<JobConfig>;
 /** SessionConfig is used to create a session. */
@@ -459,6 +459,37 @@ export interface SessionConfig {
   /** Required. Configs of the jobs in the session. */
   jobConfigs?: JobConfigList | undefined;
 }
+/** The billing information of a session/job/execution, calculated in the same way as the device time reported to Cloud Billing. */
+export interface BillingReport {
+  /** Output only. The billable physical device time, accumulated across all physical devices. Each device is billed for at least the minimum billable time per execution. */
+  physicalDeviceDuration?: string | undefined;
+  /** Output only. The billable virtual device time, accumulated across all virtual devices. Each device is billed for at least the minimum billable time per execution. */
+  virtualDeviceDuration?: string | undefined;
+}
+export type IssueSummaryTypeEnum = "ISSUE_TYPE_UNSPECIFIED" | "INFRA" | "CUSTOMER";
+/** Describes the summary of an issue (error or warning) with structured details. */
+export interface IssueSummary {
+  /** Output only. The reason of the issue. This is a constant value that identifies the proximate cause of the issue. This should be at most 63 characters and match a regular expression of `A-Z*[A-Z0-9]`, which represents UPPER_SNAKE_CASE. */
+  reason?: string | undefined;
+  /** Output only. Additional metadata about the issue. */
+  metadata?: StringMap | undefined;
+  /** Output only. Human-readable explanation of the issue in English. */
+  message?: string | undefined;
+  /** Output only. The issue classification based on responsibility. */
+  type?: IssueSummaryTypeEnum | (string & {}) | undefined;
+}
+/** Non-fatal operational anomaly, lint observation, or execution insight. */
+export interface Warning {
+  /** Output only. Detailed warning summary. */
+  summary?: IssueSummary | undefined;
+}
+export type WarningList = Array<Warning>;
+/** Output file. */
+export interface OutputFile {
+  /** An output file in Google Cloud Storage. */
+  gcsOutputFile?: GcsPath | undefined;
+}
+export type OutputFileList = Array<OutputFile>;
 export type StatusStatusTypeEnum =
   | "STATUS_TYPE_UNSPECIFIED"
   | "PENDING"
@@ -472,12 +503,6 @@ export interface Status {
   /** Output only. The status type of the session/job/execution. */
   statusType?: StatusStatusTypeEnum | (string & {}) | undefined;
 }
-/** Output file. */
-export interface OutputFile {
-  /** An output file in Google Cloud Storage. */
-  gcsOutputFile?: GcsPath | undefined;
-}
-export type OutputFileList = Array<OutputFile>;
 export type ResultResultTypeEnum =
   | "RESULT_TYPE_UNSPECIFIED"
   | "PASSED"
@@ -486,18 +511,6 @@ export type ResultResultTypeEnum =
   | "TIMED_OUT"
   | "CANCELLED"
   | "SKIPPED";
-export type IssueSummaryTypeEnum = "ISSUE_TYPE_UNSPECIFIED" | "INFRA" | "CUSTOMER";
-/** Describes the summary of an issue (error or warning) with structured details. */
-export interface IssueSummary {
-  /** Output only. Human-readable explanation of the issue in English. */
-  message?: string | undefined;
-  /** Output only. The issue classification based on responsibility. */
-  type?: IssueSummaryTypeEnum | (string & {}) | undefined;
-  /** Output only. Additional metadata about the issue. */
-  metadata?: StringMap | undefined;
-  /** Output only. The reason of the issue. This is a constant value that identifies the proximate cause of the issue. This should be at most 63 characters and match a regular expression of `A-Z*[A-Z0-9]`, which represents UPPER_SNAKE_CASE. */
-  reason?: string | undefined;
-}
 /** Describes the cause of the non-passed result occurred during the execution. */
 export interface ResultCause {
   /** Output only. Structured cause detail. */
@@ -510,83 +523,70 @@ export interface Result {
   /** Output only. Detailed result cause diagnostics. Set if type is not PASSED. */
   cause?: ResultCause | undefined;
 }
-/** Non-fatal operational anomaly, lint observation, or execution insight. */
-export interface Warning {
-  /** Output only. Detailed warning summary. */
-  summary?: IssueSummary | undefined;
-}
-export type WarningList = Array<Warning>;
-/** The billing information of a session/job/execution, calculated in the same way as the device time reported to Cloud Billing. */
-export interface BillingReport {
-  /** Output only. The billable virtual device time, accumulated across all virtual devices. Each device is billed for at least the minimum billable time per execution. */
-  virtualDeviceDuration?: string | undefined;
-  /** Output only. The billable physical device time, accumulated across all physical devices. Each device is billed for at least the minimum billable time per execution. */
-  physicalDeviceDuration?: string | undefined;
-}
 /** The runtime information and result report of a single on-device execution attempt. */
 export interface ExecutionReport {
-  /** Output only. Non-fatal warnings collected during the execution. */
-  warnings?: WarningList | undefined;
+  /** Output only. The display name of the execution, e.g. `execution-000` or `execution-001-rerun-000`, which is unique within the job. It is based on the shard index and the retry attempt of the execution, and is also the name of the execution directory in the output directory if set. */
+  displayName?: string | undefined;
   /** Output only. The unique identifier of the execution. */
   id?: string | undefined;
   /** Output only. The end time of the execution. */
   endTime?: string | undefined;
-  /** Output only. The output files of the execution. */
-  outputFiles?: OutputFileList | undefined;
-  /** Output only. The billing report of the execution. Set once the session is done, unless the billing information is unavailable. The billable device time is zero if the execution failed due to an infrastructure error. */
-  billingReport?: BillingReport | undefined;
-  /** Output only. The status of the execution. */
-  status?: Status | undefined;
-  /** Output only. The display name of the execution, e.g. `execution-000` or `execution-001-rerun-000`, which is unique within the job. It is based on the shard index and the retry attempt of the execution, and is also the name of the execution directory in the output directory if set. */
-  displayName?: string | undefined;
-  /** Output only. The result of the execution. */
-  result?: Result | undefined;
   /** Output only. The start time of the execution. */
   startTime?: string | undefined;
+  /** Output only. Non-fatal warnings collected during the execution. */
+  warnings?: WarningList | undefined;
+  /** Output only. The billing report of the execution. Set once the session is done, unless the billing information is unavailable. The billable device time is zero if the execution failed due to an infrastructure error. */
+  billingReport?: BillingReport | undefined;
+  /** Output only. The output files of the execution. */
+  outputFiles?: OutputFileList | undefined;
+  /** Output only. The status of the execution. */
+  status?: Status | undefined;
+  /** Output only. The result of the execution. */
+  result?: Result | undefined;
 }
 export type ExecutionReportList = Array<ExecutionReport>;
 /** The runtime information and result report of a job. */
 export interface JobReport {
-  /** Output only. The end time of the job. */
-  endTime?: string | undefined;
-  /** Output only. The output files of the job. */
-  outputFiles?: OutputFileList | undefined;
-  /** Output only. The status of the job. */
-  status?: Status | undefined;
-  /** Output only. The result of the job. */
-  result?: Result | undefined;
-  /** Output only. Reports of the execution attempts of the job. */
-  executionReports?: ExecutionReportList | undefined;
-  /** Output only. Non-fatal warnings collected during the job. */
-  warnings?: WarningList | undefined;
-  /** Output only. The billing report of the job, which aggregates the billing reports of all executions of the job. Set once the session is done, unless the billing information is unavailable. */
-  billingReport?: BillingReport | undefined;
-  /** Output only. The original labels provided by the user during job creation. */
-  labels?: StringMap | undefined;
-  /** Output only. The unique identifier of the job. */
-  id?: string | undefined;
   /** Output only. The display name of the job, which is unique within the session. It is the display_name set by users in the JobConfig, or `job-{index}` (e.g. `job-000`) based on the position of the job in the session if it is not set. */
   displayName?: string | undefined;
+  /** Output only. The billing report of the job, which aggregates the billing reports of all executions of the job. Set once the session is done, unless the billing information is unavailable. */
+  billingReport?: BillingReport | undefined;
+  /** Output only. The unique identifier of the job. */
+  id?: string | undefined;
+  /** Output only. Reports of the execution attempts of the job. */
+  executionReports?: ExecutionReportList | undefined;
+  /** Output only. The output files of the job. */
+  outputFiles?: OutputFileList | undefined;
+  /** Output only. The end time of the job. */
+  endTime?: string | undefined;
+  /** Output only. The original labels provided by the user during job creation. */
+  labels?: StringMap | undefined;
+  /** Output only. The result of the job. */
+  result?: Result | undefined;
   /** Output only. The start time of the job. */
   startTime?: string | undefined;
+  /** Output only. The status of the job. */
+  status?: Status | undefined;
+  /** Output only. Non-fatal warnings collected during the job. */
+  warnings?: WarningList | undefined;
 }
 export type JobReportList = Array<JobReport>;
 /** The runtime information and result report of a session. */
 export interface SessionReport {
-  /** Output only. The start time of the session. */
-  startTime?: string | undefined;
-  /** Output only. The status of the session. */
-  status?: Status | undefined;
   /** Output only. Reports of the jobs in the session. */
   jobReports?: JobReportList | undefined;
-  /** Output only. The end time of the session. */
-  endTime?: string | undefined;
-  /** Output only. The result of the session. */
-  result?: Result | undefined;
   /** Output only. The unique identifier of the session. */
   id?: string | undefined;
+  /** Output only. The start time of the session. */
+  startTime?: string | undefined;
+  /** Output only. The end time of the session. */
+  endTime?: string | undefined;
+  /** Output only. The status of the session. */
+  status?: Status | undefined;
   /** Output only. The billing report of the session, which aggregates the billing reports of all jobs in the session. Set once the session is done, unless the billing information is unavailable. */
   billingReport?: BillingReport | undefined;
+  /** Output only. The result of the session. */
+  result?: Result | undefined;
 }
 /** A session resource in the AutomationSession API. At a high level, `Session` describes the configuration of one or multiple jobs, the state transitions it goes through, and the results. */
 export interface Session {
@@ -639,12 +639,12 @@ export interface CancelSessionResponse {
 export interface CreateProjectsLocationsSessionsRequest extends Session {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The ID to use for the session, which will become the final component of the resource name. If not provided, the server will generate a value for this field. To make the request idempotent when `request_id` is specified, callers must also provide `session_id` so that retries target the same resource name. When provided, this value must be between 4 and 63 characters, and match the following regex: ^a-z{2,61}[a-z0-9]$. */
-  sessionId?: string | undefined;
-  /** Required. The parent resource where this session will be created. Format: `projects/{project}/locations/{location}`. */
-  parent: string;
   /** Optional. A unique identifier for this request. This request is only idempotent if both `request_id` and `session_id` are provided. If a retry with the same `request_id` and `session_id` is received, then the previous result will be returned. The server will guarantee that for at least 60 minutes after the first request. If `request_id` is provided without `session_id`, the server generates a new `session_id` on each attempt, and retries with the same `request_id` will fail with `INVALID_ARGUMENT`. The value must be a UUID (e.g., 123e4567-e89b-12d3-a456-426655440000). See github.com/google/uuid for more details. */
   requestId?: string | undefined;
+  /** Required. The parent resource where this session will be created. Format: `projects/{project}/locations/{location}`. */
+  parent: string;
+  /** Optional. The ID to use for the session, which will become the final component of the resource name. If not provided, the server will generate a value for this field. To make the request idempotent when `request_id` is specified, callers must also provide `session_id` so that retries target the same resource name. When provided, this value must be between 4 and 63 characters, and match the following regex: ^a-z{2,61}[a-z0-9]$. */
+  sessionId?: string | undefined;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
@@ -659,16 +659,16 @@ export interface GoogleRpcStatus {
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface GoogleLongrunningOperation {
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: GoogleRpcStatus | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: GoogleRpcStatus | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -679,10 +679,10 @@ export interface DeleteProjectsLocationsOperationsRequest {
 export interface DeleteProjectsLocationsSessionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A unique identifier for this request. This request is only idempotent if a `request_id` is provided, i.e. if a request with the same `request_id` is received, then the previous result will be returned. The server will guarantee that for at least 60 minutes after the first request. The value must be a UUID (e.g., 123e4567-e89b-12d3-a456-426655440000). See github.com/google/uuid for more details. */
-  requestId?: string | undefined;
   /** Required. The name of the session. Format: `projects/{project}/locations/{location}/sessions/{session}`. */
   name: string;
+  /** Optional. A unique identifier for this request. This request is only idempotent if a `request_id` is provided, i.e. if a request with the same `request_id` is received, then the previous result will be returned. The server will guarantee that for at least 60 minutes after the first request. The value must be a UUID (e.g., 123e4567-e89b-12d3-a456-426655440000). See github.com/google/uuid for more details. */
+  requestId?: string | undefined;
 }
 export interface GetProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -692,16 +692,16 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
 }
 export interface GetProjectsLocationsDevicesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -709,29 +709,86 @@ export interface GetProjectsLocationsDevicesRequest {
   /** Required. The name of the device. Format: `projects/{project}/locations/global/devices/{device}`. */
   name: string;
 }
+/** Android-specific device attributes. */
+export interface CatalogAndroidDeviceDetails {
+  /** Output only. Lists ABIs supported by the device (android.os.Build.SUPPORTED_ABIS), most preferred first, e.g. "arm64-v8a". */
+  supportedAbis?: StringList | undefined;
+  /** Output only. Mirrors the AOSP `ro.build.type` property, e.g. "user", "userdebug", "eng". Empty if unknown. */
+  buildType?: string | undefined;
+}
+export type CatalogDevicePlatformEnum = "PLATFORM_UNSPECIFIED" | "ANDROID" | "IOS";
+/** iOS-specific device attributes. Reserved for future iOS-only fields. */
+export type CatalogIosDeviceDetails = AndroidLogcatDeviceAction;
+export type CatalogDeviceHardwareTypeEnum = "HARDWARE_TYPE_UNSPECIFIED" | "PHYSICAL" | "VIRTUAL";
+export type CatalogDeviceAccessDeniedReasonsItemEnum =
+  | "ACCESS_DENIED_REASON_UNSPECIFIED"
+  | "EULA_NOT_ACCEPTED";
+export type CatalogDeviceAccessDeniedReasonsItemEnumList =
+  Array<CatalogDeviceAccessDeniedReasonsItemEnum>;
+/** Per-product metadata for the Automation (DeviceRun) product. */
+export type CatalogAutomationSupport = AndroidLogcatDeviceAction;
 /** Per-product metadata for the DeviceStreaming product. */
 export interface CatalogDeviceStreamingSupport {
   /** Output only. Specifies the minimum Android Studio version that supports this device. Optional; only set when the device is known to work only at or above a certain Android Studio version. Expected format "major.minor.micro.patch", e.g. "5921.22.2211.8881706". */
   minimumAndroidStudioVersion?: string | undefined;
 }
-/** Per-product metadata for the Automation (DeviceRun) product. */
-export type CatalogAutomationSupport = AndroidLogcatDeviceAction;
 /** Declares that a device supports a given Device Cloud product, with optional per-product metadata. Discriminated by which product-specific message is set; adding a new product = new oneof arm + new per-product message. */
 export interface CatalogSupportedProduct {
-  /** Output only. Represents DeviceStreaming, which is interactive remote device streaming. */
-  deviceStreaming?: CatalogDeviceStreamingSupport | undefined;
   /** Output only. Represents Automation, which is DeviceRun-backed automated test execution. */
   automation?: AndroidLogcatDeviceAction | undefined;
+  /** Output only. Represents DeviceStreaming, which is interactive remote device streaming. */
+  deviceStreaming?: CatalogDeviceStreamingSupport | undefined;
 }
 export type CatalogSupportedProductList = Array<CatalogSupportedProduct>;
+/** The lab hosting a device. */
+export interface CatalogLabInfo {
+  /** Output only. Display name of the lab where the device is hosted. If empty, the device is hosted in a Google owned lab. */
+  displayName?: string | undefined;
+  /** Output only. The Unicode country/region code (CLDR) of the lab where the device is hosted, e.g. "US" for United States, "KR" for South Korea. Empty when the hosting region is not published. */
+  regionCode?: string | undefined;
+}
+export type CatalogDeviceAvailabilityCapacityEnum =
+  | "CAPACITY_UNSPECIFIED"
+  | "CAPACITY_NONE"
+  | "CAPACITY_LOW"
+  | "CAPACITY_MEDIUM"
+  | "CAPACITY_HIGH";
+export type CatalogDeviceAvailabilityAvailableEnum =
+  | "AVAILABILITY_UNSPECIFIED"
+  | "AVAILABILITY_NONE"
+  | "AVAILABILITY_LOW"
+  | "AVAILABILITY_MEDIUM"
+  | "AVAILABILITY_HIGH";
+/** Fleet availability for a device configuration. */
+export interface CatalogDeviceAvailability {
+  /** Output only. Specifies the current capacity bucket for this device configuration. Represents the total number of online devices (idle or in use). */
+  capacity?: CatalogDeviceAvailabilityCapacityEnum | undefined;
+  /** Output only. Specifies the current availability bucket (idle, immediately allocatable devices) for this device configuration. This is a best-effort snapshot, refreshed periodically. It fluctuates depending on traffic as other requests allocate devices. */
+  available?: CatalogDeviceAvailabilityAvailableEnum | undefined;
+}
+export type CatalogDeviceFormFactorEnum =
+  | "FORM_FACTOR_UNSPECIFIED"
+  | "PHONE"
+  | "TABLET"
+  | "WEARABLE"
+  | "TV";
+/** Screen measurements of a device. */
+export interface CatalogScreenMetrics {
+  /** Output only. Width in pixels. */
+  widthPx?: number | undefined;
+  /** Output only. Height in pixels. */
+  heightPx?: number | undefined;
+  /** Output only. Pixel density in dots per inch (dpi). */
+  densityDpi?: number | undefined;
+}
 /** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
 export interface Devicerun_Date {
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  day?: number | undefined;
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  month?: number | undefined;
   /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
   year?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  day?: number | undefined;
 }
 export type CatalogLifecycleStateEnum = "STATE_UNSPECIFIED" | "PREVIEW" | "ACTIVE" | "DEPRECATED";
 /** Catalog resource lifecycle: maturity state plus key lifecycle dates. */
@@ -741,99 +798,42 @@ export interface CatalogLifecycle {
   /** Output only. Specifies the current maturity state of the resource. */
   state?: CatalogLifecycleStateEnum | undefined;
 }
-/** Android-specific device attributes. */
-export interface CatalogAndroidDeviceDetails {
-  /** Output only. Mirrors the AOSP `ro.build.type` property, e.g. "user", "userdebug", "eng". Empty if unknown. */
-  buildType?: string | undefined;
-  /** Output only. Lists ABIs supported by the device (android.os.Build.SUPPORTED_ABIS), most preferred first, e.g. "arm64-v8a". */
-  supportedAbis?: StringList | undefined;
-}
-/** iOS-specific device attributes. Reserved for future iOS-only fields. */
-export type CatalogIosDeviceDetails = AndroidLogcatDeviceAction;
-/** Screen measurements of a device. */
-export interface CatalogScreenMetrics {
-  /** Output only. Pixel density in dots per inch (dpi). */
-  densityDpi?: number | undefined;
-  /** Output only. Height in pixels. */
-  heightPx?: number | undefined;
-  /** Output only. Width in pixels. */
-  widthPx?: number | undefined;
-}
-export type CatalogDeviceHardwareTypeEnum = "HARDWARE_TYPE_UNSPECIFIED" | "PHYSICAL" | "VIRTUAL";
-export type CatalogDeviceAccessDeniedReasonsItemEnum =
-  | "ACCESS_DENIED_REASON_UNSPECIFIED"
-  | "EULA_NOT_ACCEPTED";
-export type CatalogDeviceAccessDeniedReasonsItemEnumList =
-  Array<CatalogDeviceAccessDeniedReasonsItemEnum>;
-export type CatalogDeviceFormFactorEnum =
-  | "FORM_FACTOR_UNSPECIFIED"
-  | "PHONE"
-  | "TABLET"
-  | "WEARABLE"
-  | "TV";
-export type CatalogDevicePlatformEnum = "PLATFORM_UNSPECIFIED" | "ANDROID" | "IOS";
-/** The lab hosting a device. */
-export interface CatalogLabInfo {
-  /** Output only. The Unicode country/region code (CLDR) of the lab where the device is hosted, e.g. "US" for United States, "KR" for South Korea. Empty when the hosting region is not published. */
-  regionCode?: string | undefined;
-  /** Output only. Display name of the lab where the device is hosted. If empty, the device is hosted in a Google owned lab. */
-  displayName?: string | undefined;
-}
-export type CatalogDeviceAvailabilityAvailableEnum =
-  | "AVAILABILITY_UNSPECIFIED"
-  | "AVAILABILITY_NONE"
-  | "AVAILABILITY_LOW"
-  | "AVAILABILITY_MEDIUM"
-  | "AVAILABILITY_HIGH";
-export type CatalogDeviceAvailabilityCapacityEnum =
-  | "CAPACITY_UNSPECIFIED"
-  | "CAPACITY_NONE"
-  | "CAPACITY_LOW"
-  | "CAPACITY_MEDIUM"
-  | "CAPACITY_HIGH";
-/** Fleet availability for a device configuration. */
-export interface CatalogDeviceAvailability {
-  /** Output only. Specifies the current availability bucket (idle, immediately allocatable devices) for this device configuration. This is a best-effort snapshot, refreshed periodically. It fluctuates depending on traffic as other requests allocate devices. */
-  available?: CatalogDeviceAvailabilityAvailableEnum | undefined;
-  /** Output only. Specifies the current capacity bucket for this device configuration. Represents the total number of online devices (idle or in use). */
-  capacity?: CatalogDeviceAvailabilityCapacityEnum | undefined;
-}
 /** A single routable device configuration in the catalog. */
 export interface CatalogDevice {
-  /** Output only. Products/Services supported by this device. */
-  supportedProducts?: CatalogSupportedProductList | undefined;
-  /** Output only. The device lifecycle (maturity stage and removal date). */
-  lifecycle?: CatalogLifecycle | undefined;
   /** Output only. Contains Android-specific attributes (set when platform == ANDROID). */
   androidDetails?: CatalogAndroidDeviceDetails | undefined;
-  /** Output only. Contains iOS-specific attributes (set when platform == IOS). */
-  iosDetails?: AndroidLogcatDeviceAction | undefined;
-  /** Output only. Measurements of the primary device screen. Informational only. Unset for devices without a screen (e.g. some wearables). */
-  primaryScreen?: CatalogScreenMetrics | undefined;
-  /** Output only. Provides a human-readable display name, e.g. "Pixel 5". */
-  displayName?: string | undefined;
-  /** Output only. Specifies the OS version, e.g. "30" (Android API level) or "17.4" (iOS). */
-  osVersion?: string | undefined;
-  /** Output only. Indicates whether the device is physical or virtual. */
-  hardwareType?: CatalogDeviceHardwareTypeEnum | undefined;
-  /** Output only. Additional information. Informational only. May change over the lifecycle of a device. */
-  labels?: StringMap | undefined;
-  /** Output only. Reasons for access denial. This model is accessible/usable if this list is empty, otherwise the model is viewable only. */
-  accessDeniedReasons?: CatalogDeviceAccessDeniedReasonsItemEnumList | undefined;
-  /** Output only. Specifies the form factor of the device. */
-  formFactor?: CatalogDeviceFormFactorEnum | undefined;
-  /** Output only. Provides a human-readable model identifier for this device, independent of OS version. May be empty. Platform-dependent: * Android physical: hardware codename (android.os.Build.DEVICE), e.g. "shiba". * Android virtual: AVD model identifier, e.g. "MediumPhone.arm". * iOS: model identifier, e.g. "iphone14pro". */
-  modelCode?: string | undefined;
-  /** Identifier. Identifies the device resource. Format: `projects/{project}/locations/{location}/devices/{device}`. The {device} segment is an opaque, stable string. Clients must not parse it to derive or assume device-specific details. */
-  name?: string | undefined;
   /** Output only. Specifies the platform of the device. */
   platform?: CatalogDevicePlatformEnum | undefined;
+  /** Output only. Contains iOS-specific attributes (set when platform == IOS). */
+  iosDetails?: AndroidLogcatDeviceAction | undefined;
+  /** Output only. Indicates whether the device is physical or virtual. */
+  hardwareType?: CatalogDeviceHardwareTypeEnum | undefined;
+  /** Output only. Reasons for access denial. This model is accessible/usable if this list is empty, otherwise the model is viewable only. */
+  accessDeniedReasons?: CatalogDeviceAccessDeniedReasonsItemEnumList | undefined;
+  /** Output only. Additional information. Informational only. May change over the lifecycle of a device. */
+  labels?: StringMap | undefined;
+  /** Output only. Products/Services supported by this device. */
+  supportedProducts?: CatalogSupportedProductList | undefined;
+  /** Output only. Provides a human-readable model identifier for this device, independent of OS version. May be empty. Platform-dependent: * Android physical: hardware codename (android.os.Build.DEVICE), e.g. "shiba". * Android virtual: AVD model identifier, e.g. "MediumPhone.arm". * iOS: model identifier, e.g. "iphone14pro". */
+  modelCode?: string | undefined;
   /** Output only. The lab hosting this device. */
   labInfo?: CatalogLabInfo | undefined;
+  /** Output only. Provides a human-readable display name, e.g. "Pixel 5". */
+  displayName?: string | undefined;
   /** Output only. Reports the current fleet availability for this device configuration. */
   availability?: CatalogDeviceAvailability | undefined;
+  /** Output only. Specifies the OS version, e.g. "30" (Android API level) or "17.4" (iOS). */
+  osVersion?: string | undefined;
+  /** Output only. Specifies the form factor of the device. */
+  formFactor?: CatalogDeviceFormFactorEnum | undefined;
+  /** Output only. Measurements of the primary device screen. Informational only. Unset for devices without a screen (e.g. some wearables). */
+  primaryScreen?: CatalogScreenMetrics | undefined;
+  /** Identifier. Identifies the device resource. Format: `projects/{project}/locations/{location}/devices/{device}`. The {device} segment is an opaque, stable string. Clients must not parse it to derive or assume device-specific details. */
+  name?: string | undefined;
   /** Output only. Specifies the hardware manufacturer of the device. */
   manufacturer?: string | undefined;
+  /** Output only. The device lifecycle (maturity stage and removal date). */
+  lifecycle?: CatalogLifecycle | undefined;
 }
 export interface GetProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -861,33 +861,33 @@ export interface GetProjectsLocationsSoftwareVersionsRequest {
 }
 /** AndroidX Test Orchestrator-specific attributes. Reserved for future orchestrator-only fields. */
 export type CatalogAndroidxTestOrchestratorDetails = AndroidLogcatDeviceAction;
+export type CatalogSoftwareVersionSoftwareTypeEnum =
+  | "SOFTWARE_TYPE_UNSPECIFIED"
+  | "ANDROIDX_TEST_ORCHESTRATOR"
+  | "XCODE";
 /** Xcode-specific attributes. */
 export interface CatalogXcodeDetails {
   /** Output only. Lists the iOS versions this Xcode can run tests against, e.g. "16.6". This is a property of the toolchain, so it says nothing about whether a device on that iOS version is available; list the `Device` collection to find out. */
   supportedIosVersions?: StringList | undefined;
 }
-export type CatalogSoftwareVersionSoftwareTypeEnum =
-  | "SOFTWARE_TYPE_UNSPECIFIED"
-  | "ANDROIDX_TEST_ORCHESTRATOR"
-  | "XCODE";
 /** A single software version in the catalog. */
 export interface CatalogSoftwareVersion {
-  /** Output only. Contains AndroidX Test Orchestrator-specific attributes (set when software_type == ANDROIDX_TEST_ORCHESTRATOR). */
-  androidxTestOrchestratorDetails?: AndroidLogcatDeviceAction | undefined;
-  /** Output only. Contains Xcode-specific attributes (set when software_type == XCODE). */
-  xcodeDetails?: CatalogXcodeDetails | undefined;
-  /** Identifier. Identifies the software version resource. Format: `projects/{project}/locations/{location}/softwareVersions/{software_version}`. The {software_version} segment is an opaque, stable string. Clients must not parse it to derive or assume the version. */
-  name?: string | undefined;
-  /** Output only. Indicates whether the system uses this version when a request does not select one explicitly. Exactly one version per `software_type` is the default, and it may change over time. */
-  isDefault?: boolean | undefined;
-  /** Output only. Provides a human-readable name for this version, e.g. "AndroidX Test Orchestrator 1.4.1". */
-  displayName?: string | undefined;
-  /** Output only. Specifies which software this is a version of. Filter on this field to narrow the collection to a single kind of software, for example `software_type = "ANDROIDX_TEST_ORCHESTRATOR"`. */
-  softwareType?: CatalogSoftwareVersionSoftwareTypeEnum | undefined;
   /** Output only. The version lifecycle (maturity stage and removal date). */
   lifecycle?: CatalogLifecycle | undefined;
+  /** Output only. Contains AndroidX Test Orchestrator-specific attributes (set when software_type == ANDROIDX_TEST_ORCHESTRATOR). */
+  androidxTestOrchestratorDetails?: AndroidLogcatDeviceAction | undefined;
+  /** Output only. Specifies which software this is a version of. Filter on this field to narrow the collection to a single kind of software, for example `software_type = "ANDROIDX_TEST_ORCHESTRATOR"`. */
+  softwareType?: CatalogSoftwareVersionSoftwareTypeEnum | undefined;
   /** Output only. Specifies the version identifier, e.g. "1.4.1". Unique within a `software_type`. */
   version?: string | undefined;
+  /** Output only. Provides a human-readable name for this version, e.g. "AndroidX Test Orchestrator 1.4.1". */
+  displayName?: string | undefined;
+  /** Output only. Contains Xcode-specific attributes (set when software_type == XCODE). */
+  xcodeDetails?: CatalogXcodeDetails | undefined;
+  /** Output only. Indicates whether the system uses this version when a request does not select one explicitly. Exactly one version per `software_type` is the default, and it may change over time. */
+  isDefault?: boolean | undefined;
+  /** Identifier. Identifies the software version resource. Format: `projects/{project}/locations/{location}/softwareVersions/{software_version}`. The {software_version} segment is an opaque, stable string. Clients must not parse it to derive or assume the version. */
+  name?: string | undefined;
 }
 export interface ListProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -906,10 +906,10 @@ export interface ListProjectsLocationsRequest {
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** A list of locations that matches the specified filter in the request. */
-  locations?: LocationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** A list of locations that matches the specified filter in the request. */
+  locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsDevicesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -938,22 +938,22 @@ export interface ListProjectsLocationsOperationsRequest {
   returnPartialSuccess?: boolean | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
-  /** The standard list filter. */
-  filter?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
 }
 export type GoogleLongrunningOperationList = Array<GoogleLongrunningOperation>;
 /** The response message for Operations.ListOperations. */
 export interface GoogleLongrunningListOperationsResponse {
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: GoogleLongrunningOperationList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
 }
 export type ListProjectsLocationsSessionsViewEnum =
   | "SESSION_VIEW_UNSPECIFIED"
@@ -962,39 +962,39 @@ export type ListProjectsLocationsSessionsViewEnum =
 export interface ListProjectsLocationsSessionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Parent value for ListSessionsRequest The parent of the collection of sessions. Format: `projects/{project}/locations/{location}`. */
-  parent: string;
   /** Optional. The raw filter text to constrain the results. */
   filter?: string | undefined;
+  /** Required. Parent value for ListSessionsRequest The parent of the collection of sessions. Format: `projects/{project}/locations/{location}`. */
+  parent: string;
   /** Optional. The order to sort results by. Supported values: `name`, `name desc`, `create_time`, `create_time desc`. Values must use the snake_case field name; `createTime` is not accepted. Ordering by `create_time` is not supported when listing across all locations (`locations/-`). If unspecified, results are returned in an unspecified order. */
   orderBy?: string | undefined;
   /** Optional. The maximum number of sessions to return. The server may return fewer items than this value. If unspecified, at most 500 sessions will be returned. The maximum value is 1000, values above will be coerced to 1000. */
   pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous `ListSessions` call. Provide this to receive the subsequent page. When paginating, all other parameters provided to `ListSessions` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. The view of the sessions to return. If not set, the `FULL` view will be returned. */
   view?: ListProjectsLocationsSessionsViewEnum | (string & {}) | undefined;
+  /** Optional. A page token, received from a previous `ListSessions` call. Provide this to receive the subsequent page. When paginating, all other parameters provided to `ListSessions` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 /** Response including listed sessions. */
 export interface ListSessionsResponse {
   /** The list of sessions. */
   sessions?: SessionList | undefined;
-  /** Unordered list. Sessions that could not be reached. */
-  unreachable?: StringList | undefined;
   /** Token to receive the next page of sessions. This will be absent if the end of the response list has been reached. */
   nextPageToken?: string | undefined;
+  /** Unordered list. Sessions that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsSoftwareVersionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. An AIP-160 (https://google.aip.dev/160) filter expression restricting which software versions are returned. An empty filter returns all software versions. Filtering is supported over the `SoftwareVersion` fields, including nested fields via dot-path. Enum and string values must be double-quoted. Examples: * `software_type = "ANDROIDX_TEST_ORCHESTRATOR"` * `software_type = "ANDROIDX_TEST_ORCHESTRATOR" AND is_default = true` * `lifecycle.state = "ACTIVE"` * `version = "1.4.1"` */
-  filter?: string | undefined;
   /** Optional. The maximum number of software versions to return. The server may return fewer items than this value. */
   pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous `ListSoftwareVersions` call. Provide this to receive the subsequent page. When paginating, all other parameters provided to `ListSoftwareVersions` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. The parent of the collection of software versions. Format: `projects/{project}/locations/global`. */
   parent: string;
+  /** Optional. An AIP-160 (https://google.aip.dev/160) filter expression restricting which software versions are returned. An empty filter returns all software versions. Filtering is supported over the `SoftwareVersion` fields, including nested fields via dot-path. Enum and string values must be double-quoted. Examples: * `software_type = "ANDROIDX_TEST_ORCHESTRATOR"` * `software_type = "ANDROIDX_TEST_ORCHESTRATOR" AND is_default = true` * `lifecycle.state = "ACTIVE"` * `version = "1.4.1"` */
+  filter?: string | undefined;
+  /** Optional. A page token, received from a previous `ListSoftwareVersions` call. Provide this to receive the subsequent page. When paginating, all other parameters provided to `ListSoftwareVersions` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type CatalogSoftwareVersionList = Array<CatalogSoftwareVersion>;
 /** Response including listed software versions. */
@@ -1350,11 +1350,11 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(768, __c24, 0)),
-          name: S.optional(S.String),
           labels: S.optional(__S(544, __c17, 0)),
           locationId: S.optional(S.String),
+          name: S.optional(S.String),
           displayName: S.optional(S.String),
+          metadata: S.optional(__S(768, __c24, 0)),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -1381,9 +1381,9 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.Number),
-          month: S.optional(S.Number),
           year: S.optional(S.Number),
+          month: S.optional(S.Number),
+          day: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Devicerun_Date" });
     case 1:
@@ -1400,69 +1400,69 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          supportedAbis: S.optional(__S(576, __c18, 0)),
+          buildType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CatalogAndroidDeviceDetails" });
+    case 1:
+      return S.Array(S.String);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           minimumAndroidStudioVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "CatalogDeviceStreamingSupport" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          deviceStreaming: S.optional(__S(128, __c4, 0)),
-          automation: S.optional(__S(512, __c16, 0)),
-        }),
-      ).annotate({ identifier: "CatalogSupportedProduct" });
-    case 2:
-      return S.Array(__S(129, __c4, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          buildType: S.optional(S.String),
-          supportedAbis: S.optional(__S(576, __c18, 0)),
+          automation: S.optional(__S(512, __c16, 0)),
+          deviceStreaming: S.optional(__S(130, __c4, 2)),
         }),
-      ).annotate({ identifier: "CatalogAndroidDeviceDetails" });
+      ).annotate({ identifier: "CatalogSupportedProduct" });
     case 4:
+      return S.Array(__S(131, __c4, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          densityDpi: S.optional(S.Number),
-          heightPx: S.optional(S.Number),
-          widthPx: S.optional(S.Number),
+          displayName: S.optional(S.String),
+          regionCode: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CatalogScreenMetrics" });
-    case 5:
-      return S.Array(S.String);
+      ).annotate({ identifier: "CatalogLabInfo" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          regionCode: S.optional(S.String),
-          displayName: S.optional(S.String),
+          capacity: S.optional(S.String),
+          available: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CatalogLabInfo" });
+      ).annotate({ identifier: "CatalogDeviceAvailability" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          available: S.optional(S.String),
-          capacity: S.optional(S.String),
+          widthPx: S.optional(S.Number),
+          heightPx: S.optional(S.Number),
+          densityDpi: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "CatalogDeviceAvailability" });
+      ).annotate({ identifier: "CatalogScreenMetrics" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          supportedProducts: S.optional(__S(130, __c4, 2)),
-          lifecycle: S.optional(__S(97, __c3, 1)),
-          androidDetails: S.optional(__S(131, __c4, 3)),
-          iosDetails: S.optional(__S(512, __c16, 0)),
-          primaryScreen: S.optional(__S(132, __c4, 4)),
-          displayName: S.optional(S.String),
-          osVersion: S.optional(S.String),
-          hardwareType: S.optional(S.String),
-          labels: S.optional(__S(544, __c17, 0)),
-          accessDeniedReasons: S.optional(__S(133, __c4, 5)),
-          formFactor: S.optional(S.String),
-          modelCode: S.optional(S.String),
-          name: S.optional(S.String),
+          androidDetails: S.optional(__S(128, __c4, 0)),
           platform: S.optional(S.String),
-          labInfo: S.optional(__S(134, __c4, 6)),
-          availability: S.optional(__S(135, __c4, 7)),
+          iosDetails: S.optional(__S(512, __c16, 0)),
+          hardwareType: S.optional(S.String),
+          accessDeniedReasons: S.optional(__S(129, __c4, 1)),
+          labels: S.optional(__S(544, __c17, 0)),
+          supportedProducts: S.optional(__S(132, __c4, 4)),
+          modelCode: S.optional(S.String),
+          labInfo: S.optional(__S(133, __c4, 5)),
+          displayName: S.optional(S.String),
+          availability: S.optional(__S(134, __c4, 6)),
+          osVersion: S.optional(S.String),
+          formFactor: S.optional(S.String),
+          primaryScreen: S.optional(__S(135, __c4, 7)),
+          name: S.optional(S.String),
           manufacturer: S.optional(S.String),
+          lifecycle: S.optional(__S(97, __c3, 1)),
         }),
       ).annotate({ identifier: "CatalogDevice" });
   }
@@ -1530,14 +1530,14 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          androidxTestOrchestratorDetails: S.optional(__S(512, __c16, 0)),
-          xcodeDetails: S.optional(__S(256, __c8, 0)),
-          name: S.optional(S.String),
-          isDefault: S.optional(S.Boolean),
-          displayName: S.optional(S.String),
-          softwareType: S.optional(S.String),
           lifecycle: S.optional(__S(97, __c3, 1)),
+          androidxTestOrchestratorDetails: S.optional(__S(512, __c16, 0)),
+          softwareType: S.optional(S.String),
           version: S.optional(S.String),
+          displayName: S.optional(S.String),
+          xcodeDetails: S.optional(__S(256, __c8, 0)),
+          isDefault: S.optional(S.Boolean),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "CatalogSoftwareVersion" });
   }
@@ -1566,8 +1566,8 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(289, __c9, 1)),
           nextPageToken: S.optional(S.String),
+          locations: S.optional(__S(289, __c9, 1)),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -1609,9 +1609,9 @@ function __c11(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1626,8 +1626,8 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           unreachable: S.optional(__S(576, __c18, 0)),
-          nextPageToken: S.optional(S.String),
           operations: S.optional(__S(353, __c11, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleLongrunningListOperationsResponse" });
   }
@@ -1638,12 +1638,12 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1656,8 +1656,8 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sessions: S.optional(__S(480, __c15, 0)),
-          unreachable: S.optional(__S(576, __c18, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(576, __c18, 0)),
         }),
       ).annotate({ identifier: "ListSessionsResponse" });
   }
@@ -1668,10 +1668,10 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1697,8 +1697,8 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           names: S.optional(__S(576, __c18, 0).pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1744,8 +1744,8 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          client: S.optional(S.String),
           version: S.optional(S.String),
+          client: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClientInfo" });
     case 1:
@@ -1770,35 +1770,34 @@ function __c19(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          flakyTestAttempts: S.optional(S.Number),
-          testReductionMode: S.optional(S.String),
-          parallelRetry: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "RetrySettingsFlakyTestRetryStrategy" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          flakyTestRetryStrategy: S.optional(__S(612, __c19, 4)),
-        }),
-      ).annotate({ identifier: "RetrySettings" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          retrySettings: S.optional(__S(613, __c19, 5)),
-        }),
-      ).annotate({ identifier: "JobSettings" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          deviceId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeviceRequirement" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
           discardOnPass: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "IosRecordVideoDeviceAction" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          collectOnPass: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "AndroidBugreportDeviceAction" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          latitude: S.optional(S.Number),
+          longitude: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "LatLng" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          location: S.optional(__S(614, __c19, 6)),
+        }),
+      ).annotate({ identifier: "AndroidMockLocationDeviceAction" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          localeCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IosSwitchLocaleDeviceAction" });
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -1806,226 +1805,227 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "InputFile" });
     case 10:
+      return S.Array(__S(617, __c19, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
+          files: S.optional(__S(618, __c19, 10)),
+        }),
+      ).annotate({ identifier: "AndroidInstallable" });
+    case 12:
+      return S.Array(__S(619, __c19, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          installables: S.optional(__S(620, __c19, 12)),
+          targetApp: S.optional(__S(619, __c19, 11)),
+          preTargetAppInstallables: S.optional(__S(620, __c19, 12)),
+          postTargetAppInstallables: S.optional(__S(620, __c19, 12)),
+        }),
+      ).annotate({ identifier: "AndroidInstallPackagesDeviceAction" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          sourceFile: S.optional(__S(617, __c19, 9)),
           bundleId: S.optional(S.String),
           destinationPath: S.optional(S.String),
-          sourceFile: S.optional(__S(617, __c19, 9)),
         }),
       ).annotate({ identifier: "IosPushFilesDeviceActionFileConfig" });
-    case 11:
-      return S.Array(__S(618, __c19, 10));
-    case 12:
+    case 15:
+      return S.Array(__S(622, __c19, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          fileConfigs: S.optional(__S(619, __c19, 11)),
+          fileConfigs: S.optional(__S(623, __c19, 15)),
         }),
       ).annotate({ identifier: "IosPushFilesDeviceAction" });
-    case 13:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           devicePath: S.optional(S.String),
           bundleId: S.optional(S.String),
         }),
       ).annotate({ identifier: "IosPullFilesDeviceActionPathConfig" });
-    case 14:
-      return S.Array(__S(621, __c19, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          paths: S.optional(__S(622, __c19, 14)),
-        }),
-      ).annotate({ identifier: "IosPullFilesDeviceAction" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          paths: S.optional(__S(576, __c18, 0)),
-        }),
-      ).annotate({ identifier: "AndroidPullFilesDeviceAction" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          destinationPath: S.optional(S.String),
-          sourceFile: S.optional(__S(617, __c19, 9)),
-        }),
-      ).annotate({ identifier: "AndroidPushFilesDeviceActionFileConfig" });
     case 18:
       return S.Array(__S(625, __c19, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          fileConfigs: S.optional(__S(626, __c19, 18)),
+          paths: S.optional(__S(626, __c19, 18)),
         }),
-      ).annotate({ identifier: "AndroidPushFilesDeviceAction" });
+      ).annotate({ identifier: "IosPullFilesDeviceAction" });
     case 20:
-      return S.suspend(() =>
-        S.Struct({
-          localeCode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AndroidSwitchLocaleDeviceAction" });
-    case 21:
-      return S.Array(__S(617, __c19, 9));
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          ipas: S.optional(__S(629, __c19, 21)),
-        }),
-      ).annotate({ identifier: "IosInstallPackagesDeviceAction" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          longitude: S.optional(S.Number),
-          latitude: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "LatLng" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          location: S.optional(__S(631, __c19, 23)),
-        }),
-      ).annotate({ identifier: "AndroidMockLocationDeviceAction" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          collectOnPass: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "AndroidBugreportDeviceAction" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          orientation: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AndroidOrientationDeviceAction" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          files: S.optional(__S(629, __c19, 21)),
-        }),
-      ).annotate({ identifier: "AndroidInstallable" });
-    case 28:
-      return S.Array(__S(635, __c19, 27));
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          installables: S.optional(__S(636, __c19, 28)),
-          targetApp: S.optional(__S(635, __c19, 27)),
-          preTargetAppInstallables: S.optional(__S(636, __c19, 28)),
-          postTargetAppInstallables: S.optional(__S(636, __c19, 28)),
-        }),
-      ).annotate({ identifier: "AndroidInstallPackagesDeviceAction" });
-    case 30:
       return S.suspend(() =>
         S.Struct({
           targetPackage: S.optional(S.String),
         }),
       ).annotate({ identifier: "AndroidPerformanceMonitorDeviceAction" });
-    case 31:
+    case 21:
       return S.suspend(() =>
         S.Struct({
+          ipas: S.optional(__S(618, __c19, 10)),
+        }),
+      ).annotate({ identifier: "IosInstallPackagesDeviceAction" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          orientation: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AndroidOrientationDeviceAction" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          paths: S.optional(__S(576, __c18, 0)),
+        }),
+      ).annotate({ identifier: "AndroidPullFilesDeviceAction" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          sourceFile: S.optional(__S(617, __c19, 9)),
+          destinationPath: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AndroidPushFilesDeviceActionFileConfig" });
+    case 25:
+      return S.Array(__S(632, __c19, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          fileConfigs: S.optional(__S(633, __c19, 25)),
+        }),
+      ).annotate({ identifier: "AndroidPushFilesDeviceAction" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          iosRecordVideo: S.optional(__S(612, __c19, 4)),
+          androidBugreport: S.optional(__S(613, __c19, 5)),
+          androidMockLocation: S.optional(__S(615, __c19, 7)),
+          iosSwitchLocale: S.optional(__S(616, __c19, 8)),
+          androidInstallPackages: S.optional(__S(621, __c19, 13)),
+          iosPushFiles: S.optional(__S(624, __c19, 16)),
+          iosPullFiles: S.optional(__S(627, __c19, 19)),
           androidLogcat: S.optional(__S(512, __c16, 0)),
-          iosRecordVideo: S.optional(__S(616, __c19, 8)),
-          iosPushFiles: S.optional(__S(620, __c19, 12)),
-          iosPullFiles: S.optional(__S(623, __c19, 15)),
-          androidPullFiles: S.optional(__S(624, __c19, 16)),
+          androidPerformanceMonitor: S.optional(__S(628, __c19, 20)),
+          androidRecordVideo: S.optional(__S(612, __c19, 4)),
+          iosInstallPackages: S.optional(__S(629, __c19, 21)),
+          androidSwitchLocale: S.optional(__S(616, __c19, 8)),
+          androidOrientation: S.optional(__S(630, __c19, 22)),
+          androidPullFiles: S.optional(__S(631, __c19, 23)),
           iosAppPrivacyReport: S.optional(__S(512, __c16, 0)),
-          androidPushFiles: S.optional(__S(627, __c19, 19)),
-          androidSwitchLocale: S.optional(__S(628, __c19, 20)),
-          iosInstallPackages: S.optional(__S(630, __c19, 22)),
-          androidMockLocation: S.optional(__S(632, __c19, 24)),
-          androidBugreport: S.optional(__S(633, __c19, 25)),
-          iosSwitchLocale: S.optional(__S(628, __c19, 20)),
-          androidOrientation: S.optional(__S(634, __c19, 26)),
-          androidInstallPackages: S.optional(__S(637, __c19, 29)),
-          androidDumpsys: S.optional(__S(633, __c19, 25)),
-          androidPerformanceMonitor: S.optional(__S(638, __c19, 30)),
-          androidRecordVideo: S.optional(__S(616, __c19, 8)),
+          androidDumpsys: S.optional(__S(613, __c19, 5)),
+          androidPushFiles: S.optional(__S(634, __c19, 26)),
         }),
       ).annotate({ identifier: "DeviceAction" });
+    case 28:
+      return S.Array(__S(635, __c19, 27));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          deviceId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeviceRequirement" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          actions: S.optional(__S(636, __c19, 28)),
+          requirement: S.optional(__S(637, __c19, 29)),
+        }),
+      ).annotate({ identifier: "DeviceConfig" });
+    case 31:
+      return S.Array(__S(638, __c19, 30));
   }
 }
 function __c20(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(639, __c19, 31));
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          requirement: S.optional(__S(615, __c19, 7)),
-          actions: S.optional(__S(640, __c20, 0)),
-        }),
-      ).annotate({ identifier: "DeviceConfig" });
-    case 2:
-      return S.Array(__S(641, __c20, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          deviceConfigs: S.optional(__S(642, __c20, 2)),
+          deviceConfigs: S.optional(__S(639, __c19, 31)),
         }),
       ).annotate({ identifier: "AllocationConfig" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          maxShardCount: S.optional(S.Number),
-          timingRecord: S.optional(__S(617, __c19, 9)),
-          targetedShardDuration: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SmartSharding" });
-    case 5:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           shardCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "UniformSharding" });
-    case 6:
+    case 2:
       return S.suspend(() =>
         S.Struct({
+          targetedShardDuration: S.optional(S.String),
+          maxShardCount: S.optional(S.Number),
+          timingRecord: S.optional(__S(617, __c19, 9)),
+        }),
+      ).annotate({ identifier: "SmartSharding" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          additionalTestOptions: S.optional(__S(544, __c17, 0)),
+          testRunnerClass: S.optional(S.String),
           enableCodeCoverage: S.optional(S.Boolean),
           testTargets: S.optional(__S(576, __c18, 0)),
-          testRunnerClass: S.optional(S.String),
-          additionalTestOptions: S.optional(__S(544, __c17, 0)),
+          testInstallable: S.optional(__S(619, __c19, 11)),
           orchestratorVersion: S.optional(S.String),
+          uniformSharding: S.optional(__S(641, __c20, 1)),
           instrumentationTimeout: S.optional(S.String),
-          testInstallable: S.optional(__S(635, __c19, 27)),
-          smartSharding: S.optional(__S(644, __c20, 4)),
-          uniformSharding: S.optional(__S(645, __c20, 5)),
+          smartSharding: S.optional(__S(642, __c20, 2)),
         }),
       ).annotate({ identifier: "AndroidInstrumentationTest" });
-    case 7:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          envVars: S.optional(__S(544, __c17, 0)),
           args: S.optional(__S(576, __c18, 0)),
           androidNativeBinary: S.optional(__S(617, __c19, 9)),
+          envVars: S.optional(__S(544, __c17, 0)),
           executionTimeout: S.optional(S.String),
         }),
       ).annotate({ identifier: "AndroidNativeBinary" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          smartSharding: S.optional(__S(642, __c20, 2)),
+          xctestrun: S.optional(__S(617, __c19, 9)),
+          xcTestTimeout: S.optional(S.String),
+          xcodeVersion: S.optional(S.String),
+          testsZip: S.optional(__S(617, __c19, 9)),
+          uniformSharding: S.optional(__S(641, __c20, 1)),
+        }),
+      ).annotate({ identifier: "IosXcTest" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          androidInstrumentationTest: S.optional(__S(643, __c20, 3)),
+          androidNativeBinary: S.optional(__S(644, __c20, 4)),
+          iosXcTest: S.optional(__S(645, __c20, 5)),
+        }),
+      ).annotate({ identifier: "JobAction" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          parallelRetry: S.optional(S.Boolean),
+          testReductionMode: S.optional(S.String),
+          flakyTestAttempts: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "RetrySettingsFlakyTestRetryStrategy" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          testsZip: S.optional(__S(617, __c19, 9)),
-          xcTestTimeout: S.optional(S.String),
-          smartSharding: S.optional(__S(644, __c20, 4)),
-          xctestrun: S.optional(__S(617, __c19, 9)),
-          xcodeVersion: S.optional(S.String),
-          uniformSharding: S.optional(__S(645, __c20, 5)),
+          flakyTestRetryStrategy: S.optional(__S(647, __c20, 7)),
         }),
-      ).annotate({ identifier: "IosXcTest" });
+      ).annotate({ identifier: "RetrySettings" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          androidInstrumentationTest: S.optional(__S(646, __c20, 6)),
-          androidNativeBinary: S.optional(__S(647, __c20, 7)),
-          iosXcTest: S.optional(__S(648, __c20, 8)),
+          retrySettings: S.optional(__S(648, __c20, 8)),
         }),
-      ).annotate({ identifier: "JobAction" });
+      ).annotate({ identifier: "JobSettings" });
     case 10:
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
-          settings: S.optional(__S(614, __c19, 6)),
-          allocationConfig: S.optional(__S(643, __c20, 3)),
-          action: S.optional(__S(649, __c20, 9)),
           labels: S.optional(__S(544, __c17, 0)),
+          allocationConfig: S.optional(__S(640, __c20, 0)),
+          action: S.optional(__S(646, __c20, 6)),
+          settings: S.optional(__S(649, __c20, 9)),
         }),
       ).annotate({ identifier: "JobConfig" });
     case 11:
@@ -2043,61 +2043,61 @@ function __c20(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          progressMessages: S.optional(__S(576, __c18, 0)),
-          statusType: S.optional(S.String),
+          physicalDeviceDuration: S.optional(S.String),
+          virtualDeviceDuration: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Status" });
+      ).annotate({ identifier: "BillingReport" });
     case 14:
+      return S.suspend(() =>
+        S.Struct({
+          reason: S.optional(S.String),
+          metadata: S.optional(__S(544, __c17, 0)),
+          message: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IssueSummary" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          summary: S.optional(__S(654, __c20, 14)),
+        }),
+      ).annotate({ identifier: "Warning" });
+    case 16:
+      return S.Array(__S(655, __c20, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           gcsOutputFile: S.optional(__S(609, __c19, 1)),
         }),
       ).annotate({ identifier: "OutputFile" });
-    case 15:
-      return S.Array(__S(654, __c20, 14));
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.optional(S.String),
-          type: S.optional(S.String),
-          metadata: S.optional(__S(544, __c17, 0)),
-          reason: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "IssueSummary" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          summary: S.optional(__S(656, __c20, 16)),
-        }),
-      ).annotate({ identifier: "ResultCause" });
     case 18:
+      return S.Array(__S(657, __c20, 17));
+    case 19:
       return S.suspend(() =>
         S.Struct({
-          resultType: S.optional(S.String),
-          cause: S.optional(__S(657, __c20, 17)),
+          progressMessages: S.optional(__S(576, __c18, 0)),
+          statusType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Result" });
-    case 19:
-      return S.Array(__S(657, __c20, 17));
+      ).annotate({ identifier: "Status" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          virtualDeviceDuration: S.optional(S.String),
-          physicalDeviceDuration: S.optional(S.String),
+          resultType: S.optional(S.String),
+          cause: S.optional(__S(655, __c20, 15)),
         }),
-      ).annotate({ identifier: "BillingReport" });
+      ).annotate({ identifier: "Result" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          warnings: S.optional(__S(659, __c20, 19)),
+          displayName: S.optional(S.String),
           id: S.optional(S.String),
           endTime: S.optional(S.String),
-          outputFiles: S.optional(__S(655, __c20, 15)),
-          billingReport: S.optional(__S(660, __c20, 20)),
-          status: S.optional(__S(653, __c20, 13)),
-          displayName: S.optional(S.String),
-          result: S.optional(__S(658, __c20, 18)),
           startTime: S.optional(S.String),
+          warnings: S.optional(__S(656, __c20, 16)),
+          billingReport: S.optional(__S(653, __c20, 13)),
+          outputFiles: S.optional(__S(658, __c20, 18)),
+          status: S.optional(__S(659, __c20, 19)),
+          result: S.optional(__S(660, __c20, 20)),
         }),
       ).annotate({ identifier: "ExecutionReport" });
     case 22:
@@ -2105,17 +2105,17 @@ function __c20(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          endTime: S.optional(S.String),
-          outputFiles: S.optional(__S(655, __c20, 15)),
-          status: S.optional(__S(653, __c20, 13)),
-          result: S.optional(__S(658, __c20, 18)),
-          executionReports: S.optional(__S(662, __c20, 22)),
-          warnings: S.optional(__S(659, __c20, 19)),
-          billingReport: S.optional(__S(660, __c20, 20)),
-          labels: S.optional(__S(544, __c17, 0)),
-          id: S.optional(S.String),
           displayName: S.optional(S.String),
+          billingReport: S.optional(__S(653, __c20, 13)),
+          id: S.optional(S.String),
+          executionReports: S.optional(__S(662, __c20, 22)),
+          outputFiles: S.optional(__S(658, __c20, 18)),
+          endTime: S.optional(S.String),
+          labels: S.optional(__S(544, __c17, 0)),
+          result: S.optional(__S(660, __c20, 20)),
           startTime: S.optional(S.String),
+          status: S.optional(__S(659, __c20, 19)),
+          warnings: S.optional(__S(656, __c20, 16)),
         }),
       ).annotate({ identifier: "JobReport" });
     case 24:
@@ -2123,13 +2123,13 @@ function __c20(j: number): any {
     case 25:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(S.String),
-          status: S.optional(__S(653, __c20, 13)),
           jobReports: S.optional(__S(664, __c20, 24)),
-          endTime: S.optional(S.String),
-          result: S.optional(__S(658, __c20, 18)),
           id: S.optional(S.String),
-          billingReport: S.optional(__S(660, __c20, 20)),
+          startTime: S.optional(S.String),
+          endTime: S.optional(S.String),
+          status: S.optional(__S(659, __c20, 19)),
+          billingReport: S.optional(__S(653, __c20, 13)),
+          result: S.optional(__S(660, __c20, 20)),
         }),
       ).annotate({ identifier: "SessionReport" });
     case 26:
@@ -2193,9 +2193,9 @@ function __c23(j: number): any {
           __S(666, __c20, 26),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            sessionId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
+            sessionId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2228,11 +2228,11 @@ function __c25(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          error: S.optional(__S(801, __c25, 1)),
           metadata: S.optional(__S(768, __c24, 0)),
           done: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          error: S.optional(__S(801, __c25, 1)),
           response: S.optional(__S(768, __c24, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleLongrunningOperation" });
   }
@@ -2260,8 +2260,8 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",

@@ -50,28 +50,24 @@ const run = <A, E>(
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 
-test("sends the merchant key as the raw Authorization header and the wallet headers", async () => {
-  const { result, requests } = await run(
-    Withdraw.getWithdrawer({ authWallet: "0xabc", authBlockchain: "base" }),
-    () => json(200, { withdrawer: {} }),
+test("sends the merchant key as the raw Authorization header and the user id header", async () => {
+  const { result, requests } = await run(Withdraw.getWithdrawer({ authUserId: "user-1" }), () =>
+    json(200, { withdrawer: {} }),
   );
   expect(result._tag).toBe("Success");
   expect(requests[0]!.method).toBe("GET");
   expect(requests[0]!.url).toBe("https://api-sandbox.coinflow.cash/api/withdraw");
   expect(requests[0]!.headers["authorization"]).toBe("merchant-key");
-  expect(requests[0]!.headers["x-coinflow-auth-wallet"]).toBe("0xabc");
-  expect(requests[0]!.headers["x-coinflow-auth-blockchain"]).toBe("base");
+  expect(requests[0]!.headers["x-coinflow-auth-user-id"]).toBe("user-1");
 });
 
 test("a 451 is VerificationRequired with the verification link", async () => {
-  const { result } = await run(
-    Withdraw.getWithdrawer({ authWallet: "0xabc", authBlockchain: "base" }),
-    () =>
-      json(451, {
-        verificationLink: "https://sandbox-merchant.coinflow.cash/verify/abc",
-        verification: { status: "pending" },
-        withdrawer: {},
-      }),
+  const { result } = await run(Withdraw.getWithdrawer({ authUserId: "user-1" }), () =>
+    json(451, {
+      verificationLink: "https://sandbox-merchant.coinflow.cash/verify/abc",
+      verification: { status: "pending" },
+      withdrawer: {},
+    }),
   );
   expect(result._tag).toBe("Failure");
   if (result._tag !== "Failure") return;
@@ -85,8 +81,7 @@ test("a 451 is VerificationRequired with the verification link", async () => {
 test("a 412 is PreconditionFailed with the `msg` as message", async () => {
   const { result } = await run(
     Redeem.getEvmCreditsAuthMsg({
-      authWallet: "0xabc",
-      authBlockchain: "base",
+      authSessionKey: Redacted.make("session-key"),
     } as Redeem.GetEvmCreditsAuthMsgRequest),
     () => json(412, { msg: "Wallet does not have enough credits" }),
   );

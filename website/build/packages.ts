@@ -132,7 +132,10 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "archil",
     ],
   ],
-  ["Identity", ["auth0", "better-auth", "clerk", "workos", "okta", "microsoft-graph"]],
+  [
+    "Identity",
+    ["auth0", "better-auth", "clerk", "workos", "okta", "microsoft-graph", "verified-inc"],
+  ],
   ["Secrets & certificates", ["onepassword", "doppler", "infisical", "unkey", "acme", "zerossl"]],
   [
     "Payments",
@@ -167,6 +170,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "launchdarkly",
       "growthbook",
       "vanta",
+      "runreveal",
       "braintrust",
     ],
   ],
@@ -239,12 +243,15 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "tiktok-business",
       "reddit",
       "verified",
+      "ticketco",
     ],
   ],
 ];
 
 /** Extra words the catalogue filter matches on, keyed by `packages/<dir>`. */
 export const SEARCH_HINTS: Record<string, string> = {
+  ticketco: "ticketing events tickets reservations bookings box office season passes",
+  runreveal: "security siem logs detections investigations alerts clickhouse",
   mux: "video streaming live hls playback analytics",
   n8n: "workflow automation executions credentials data tables low-code",
   telegram: "bot api messaging chat groups channels forum topics",
@@ -259,6 +266,8 @@ export const SEARCH_HINTS: Record<string, string> = {
   snapchat:
     "snap ads marketing api campaigns ad squads creatives audiences public profile stories spotlight conversions capi pixel",
   verified: "e-signature esign envelopes signing aml kyc compliance bankid",
+  "verified-inc":
+    "verified.inc identity verification kyc 1-click signup verify phone otp sms health insurance eligibility",
   whatsapp: "meta messaging cloud api business templates chat",
   line: "messaging api bot chat official account rich menu liff audiences insight",
   wechat: "weixin mp official accounts platform drafts publishing media comments messages china",

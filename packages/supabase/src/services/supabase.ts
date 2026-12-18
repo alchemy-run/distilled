@@ -1113,6 +1113,7 @@ export type OrganizationProjectsResponseOutputProjectsItemStatus =
   | "PROMOTING"
   | "RIGHTSIZING";
 export type OrganizationProjectsResponseOutputProjectsItemDatabasesItemInfraComputeSize =
+  | "spark"
   | "pico"
   | "nano"
   | "micro"

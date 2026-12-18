@@ -69,6 +69,14 @@ export interface Warehouse {
   /** All services in the warehouse that the caller can view: the primary service first, then by creation date, oldest first. Use the services endpoints for full service details. */
   services?: WarehouseServicesList | undefined;
 }
+export interface UpdateWarehouseRequest {
+  /** ID of the organization that owns the warehouse. */
+  organizationId: string;
+  /** ID of the requested warehouse. */
+  warehouseId: string;
+  /** New name of the warehouse. Alphanumerical string with whitespaces up to 50 characters. Names are unique within the organization, ignoring case. */
+  name?: string | undefined;
+}
 export interface WarehouseGetListRequest {
   /** ID of the requested organization. */
   organizationId: string;
@@ -111,6 +119,24 @@ export const getWarehouse: API.OperationMethod<
   span: "GetWarehouse",
 }));
 
+export type UpdateWarehouseError = ClickHouseCloudOpError;
+/** Update warehouse details **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Updates a warehouse that belongs to the organization and returns the updated warehouse. Only the fields sent are changed, and sending a field's current value changes nothing. Requires the `control-plane:service:manage` permission on the warehouse's primary service. */
+export const updateWarehouse: API.OperationMethod<
+  UpdateWarehouseRequest,
+  Warehouse,
+  UpdateWarehouseError,
+  ClickHouseCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(8, __c2, 0) as any as S.Schema<UpdateWarehouseRequest>,
+  output: __S(7, __c1, 3) as any as S.Schema<Warehouse>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
+  protocol: ClickHouseCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateWarehouse",
+}));
+
 export type WarehouseGetListError = ClickHouseCloudOpError;
 /** List of organization warehouses **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Returns the warehouses in the organization that contain at least one service the caller can view, ordered by creation date, oldest first. Archived warehouses are excluded. Results are capped at `limit` (default 250) per page; the server may return fewer and caps the value at its own maximum. Every response carries `limit`, `totalCount` and `nextCursor`; pass `nextCursor` as the `cursor` query parameter to fetch the next page, repeating until it is null. */
 export const warehouseGetList: API.PaginatedOperationMethod<
@@ -121,8 +147,8 @@ export const warehouseGetList: API.PaginatedOperationMethod<
   Warehouse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(8, __c2, 0) as any as S.Schema<WarehouseGetListRequest>,
-    output: __S(10, __c2, 2) as any as S.Schema<WarehouseGetListResponse>,
+    input: __S(12, __c3, 0) as any as S.Schema<WarehouseGetListRequest>,
+    output: __S(14, __c3, 2) as any as S.Schema<WarehouseGetListResponse>,
     errors: [],
     serviceErrors: ClickHouseCloudServiceErrors,
     protocol: ClickHouseCloudPaginatedProtocol,
@@ -198,6 +224,24 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
+          warehouseId: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/v1/organizations/{organizationId}/warehouses/{warehouseId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateWarehouseRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -215,7 +259,7 @@ function __c2(j: number): any {
         S.Struct({
           status: S.optional(S.Number),
           requestId: S.optional(S.String),
-          result: __S(9, __c2, 1),
+          result: __S(13, __c3, 1),
           limit: S.optional(S.Number),
           totalCount: S.optional(S.NullOr(S.Number)),
           nextCursor: S.optional(S.NullOr(S.String)),
