@@ -596,7 +596,7 @@ function __c1(j: number): any {
           expiresAt: S.optional(S.Number),
           aiGatewayQuota: S.optional(__S(9, __c1, 1)),
           metadata: S.optional(__S(10, __c1, 2)),
-        }).pipe(T.Http({ method: "POST", uri: "/api-keys", code: 200 })),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/api-keys", code: 200 })),
       ).annotate({ identifier: "CreateApiKeysRequest" });
     case 4:
       return S.Array(S.Number);
