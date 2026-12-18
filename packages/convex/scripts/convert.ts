@@ -62,6 +62,8 @@ await runOpenApiConvert({
           "GET /deployment_info": "getDeploymentInfo",
           "POST /data/sync": "startDataSync",
           "GET /data/sync/{sync_id}": "getActiveSync",
+          "PATCH /environment_variables": "patchEnvironmentVariables",
+          "POST /imports/{id}/confirm": "confirmImportJob",
         },
       },
     },
