@@ -135,6 +135,26 @@ export class DnsRecordAlreadyExists
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export class DnsRecordHostConflict
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<DnsRecordHostConflict>()("DnsRecordHostConflict", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [
+      { code: 81053 },
+      { status: 400, message: { includes: "record with that host already exists" } },
+    ],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export class DnsSettingNotAvailable
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<DnsSettingNotAvailable>()("DnsSettingNotAvailable", {
@@ -3874,7 +3894,11 @@ export const bulkApplyRecords: API.OperationMethod<
   span: "BulkApplyRecords",
 }));
 
-export type CreateRecordError = DnsRecordAlreadyExists | Forbidden | CloudflareOpError;
+export type CreateRecordError =
+  | DnsRecordAlreadyExists
+  | Forbidden
+  | DnsRecordHostConflict
+  | CloudflareOpError;
 /** Create DNS Record Create a new DNS record for a zone. Notes: - A/AAAA records cannot exist on the same name as CNAME records. - NS records cannot exist on the same name as any other record type. - Domain names are always represented in Punycode, even if Unicode characters were used when creating the record. */
 export const createRecord: API.OperationMethod<
   CreateRecordRequest,
@@ -3884,7 +3908,7 @@ export const createRecord: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<CreateRecordRequest>,
   output: __S(224, __c7, 0) as any as S.Schema<CreateRecordResponse>,
-  errors: [DnsRecordAlreadyExists, Forbidden],
+  errors: [DnsRecordAlreadyExists, Forbidden, DnsRecordHostConflict],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
