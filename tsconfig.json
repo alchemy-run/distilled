@@ -311,6 +311,9 @@
       "path": "./packages/confluence/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/nanocode/tsconfig.json"
+    },
+    {
       "path": "./packages/convex/tsconfig.json"
     },
     {
