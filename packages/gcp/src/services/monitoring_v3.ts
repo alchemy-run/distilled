@@ -32,6 +32,28 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+/** A condition's filter names a metric type Cloud Monitoring cannot find (HTTP 404). Retryable while a freshly created log-based metric propagates. */
+export class AlertPolicyMetricNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<AlertPolicyMetricNotFound>()("AlertPolicyMetricNotFound", {
+      code: /*@__PURE__*/ S.optional(S.Number),
+      message: S.String,
+      status: /*@__PURE__*/ S.optional(S.String),
+      details: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Array(S.Unknown)),
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ status: 404, message: { includes: "Cannot find metric(s)" } }],
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export class BadRequest
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<BadRequest>()("BadRequest", {
@@ -2434,6 +2456,7 @@ export type CreateProjectsAlertPoliciesError =
   | Forbidden
   | BadRequest
   | Conflict
+  | AlertPolicyMetricNotFound
   | GcpOpError;
 /** Creates a new alerting policy.Design your application to single-thread API calls that modify the state of alerting policies in a single project. This includes calls to CreateAlertPolicy, DeleteAlertPolicy and UpdateAlertPolicy. */
 export const createProjectsAlertPolicies: API.OperationMethod<
@@ -2442,9 +2465,9 @@ export const createProjectsAlertPolicies: API.OperationMethod<
   CreateProjectsAlertPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<CreateProjectsAlertPoliciesRequest>,
-  output: __S(1401, __c43, 25) as any as S.Schema<AlertPolicy>,
-  errors: [NotFound, Forbidden, BadRequest, Conflict],
+  input: __S(1728, __c54, 0) as any as S.Schema<CreateProjectsAlertPoliciesRequest>,
+  output: __S(1785, __c55, 25) as any as S.Schema<AlertPolicy>,
+  errors: [NotFound, Forbidden, BadRequest, Conflict, AlertPolicyMetricNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
@@ -2466,8 +2489,8 @@ export const createProjectsCollectdTimeSeries: API.OperationMethod<
   CreateProjectsCollectdTimeSeriesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1958, __c61, 6) as any as S.Schema<CreateProjectsCollectdTimeSeriesRequest>,
-  output: __S(1966, __c61, 14) as any as S.Schema<CreateCollectdTimeSeriesResponse>,
+  input: __S(2342, __c73, 6) as any as S.Schema<CreateProjectsCollectdTimeSeriesRequest>,
+  output: __S(2350, __c73, 14) as any as S.Schema<CreateCollectdTimeSeriesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2484,8 +2507,8 @@ export const createProjectsGroups: API.OperationMethod<
   CreateProjectsGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<CreateProjectsGroupsRequest>,
-  output: __S(2432, __c76, 0) as any as S.Schema<Group>,
+  input: __S(2496, __c78, 0) as any as S.Schema<CreateProjectsGroupsRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<Group>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2508,8 +2531,8 @@ export const createProjectsMetricDescriptors: API.OperationMethod<
   CreateProjectsMetricDescriptorsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<CreateProjectsMetricDescriptorsRequest>,
-  output: __S(2529, __c79, 1) as any as S.Schema<MetricDescriptor>,
+  input: __S(2560, __c80, 0) as any as S.Schema<CreateProjectsMetricDescriptorsRequest>,
+  output: __S(2625, __c82, 1) as any as S.Schema<MetricDescriptor>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2532,8 +2555,8 @@ export const createProjectsNotificationChannels: API.OperationMethod<
   CreateProjectsNotificationChannelsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<CreateProjectsNotificationChannelsRequest>,
-  output: __S(2593, __c81, 1) as any as S.Schema<NotificationChannel>,
+  input: __S(2656, __c83, 0) as any as S.Schema<CreateProjectsNotificationChannelsRequest>,
+  output: __S(2689, __c84, 1) as any as S.Schema<NotificationChannel>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2551,8 +2574,8 @@ export const createProjectsSnoozes: API.OperationMethod<
   CreateProjectsSnoozesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<CreateProjectsSnoozesRequest>,
-  output: __S(2689, __c84, 1) as any as S.Schema<Snooze>,
+  input: __S(0, __c0, 0) as any as S.Schema<CreateProjectsSnoozesRequest>,
+  output: __S(65, __c2, 1) as any as S.Schema<Snooze>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2575,8 +2598,8 @@ export const createProjectsTimeSeries: API.OperationMethod<
   CreateProjectsTimeSeriesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateProjectsTimeSeriesRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<Empty>,
+  input: __S(96, __c3, 0) as any as S.Schema<CreateProjectsTimeSeriesRequest>,
+  output: __S(160, __c5, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2599,8 +2622,8 @@ export const createProjectsUptimeCheckConfigs: API.OperationMethod<
   CreateProjectsUptimeCheckConfigsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<CreateProjectsUptimeCheckConfigsRequest>,
-  output: __S(207, __c6, 15) as any as S.Schema<UptimeCheckConfig>,
+  input: __S(256, __c8, 0) as any as S.Schema<CreateProjectsUptimeCheckConfigsRequest>,
+  output: __S(303, __c9, 15) as any as S.Schema<UptimeCheckConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2623,8 +2646,8 @@ export const createServiceProjectsTimeSeries: API.OperationMethod<
   CreateServiceProjectsTimeSeriesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<CreateServiceProjectsTimeSeriesRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<Empty>,
+  input: __S(320, __c10, 0) as any as S.Schema<CreateServiceProjectsTimeSeriesRequest>,
+  output: __S(160, __c5, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2641,8 +2664,8 @@ export const createServices: API.OperationMethod<
   CreateServicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<CreateServicesRequest>,
-  output: __S(299, __c9, 11) as any as S.Schema<Service>,
+  input: __S(352, __c11, 0) as any as S.Schema<CreateServicesRequest>,
+  output: __S(395, __c12, 11) as any as S.Schema<Service>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2665,8 +2688,8 @@ export const createServicesServiceLevelObjectives: API.OperationMethod<
   CreateServicesServiceLevelObjectivesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<CreateServicesServiceLevelObjectivesRequest>,
-  output: __S(361, __c11, 9) as any as S.Schema<ServiceLevelObjective>,
+  input: __S(416, __c13, 0) as any as S.Schema<CreateServicesServiceLevelObjectivesRequest>,
+  output: __S(457, __c14, 9) as any as S.Schema<ServiceLevelObjective>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2689,8 +2712,8 @@ export const deleteProjectsAlertPolicies: API.OperationMethod<
   DeleteProjectsAlertPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<DeleteProjectsAlertPoliciesRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<Empty>,
+  input: __S(480, __c15, 0) as any as S.Schema<DeleteProjectsAlertPoliciesRequest>,
+  output: __S(160, __c5, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2708,8 +2731,8 @@ export const deleteProjectsGroups: API.OperationMethod<
   DeleteProjectsGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<DeleteProjectsGroupsRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<Empty>,
+  input: __S(512, __c16, 0) as any as S.Schema<DeleteProjectsGroupsRequest>,
+  output: __S(160, __c5, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2732,8 +2755,8 @@ export const deleteProjectsMetricDescriptors: API.OperationMethod<
   DeleteProjectsMetricDescriptorsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<DeleteProjectsMetricDescriptorsRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<Empty>,
+  input: __S(544, __c17, 0) as any as S.Schema<DeleteProjectsMetricDescriptorsRequest>,
+  output: __S(160, __c5, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2756,8 +2779,8 @@ export const deleteProjectsNotificationChannels: API.OperationMethod<
   DeleteProjectsNotificationChannelsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<DeleteProjectsNotificationChannelsRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<Empty>,
+  input: __S(576, __c18, 0) as any as S.Schema<DeleteProjectsNotificationChannelsRequest>,
+  output: __S(160, __c5, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2780,8 +2803,8 @@ export const deleteProjectsUptimeCheckConfigs: API.OperationMethod<
   DeleteProjectsUptimeCheckConfigsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<DeleteProjectsUptimeCheckConfigsRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<Empty>,
+  input: __S(608, __c19, 0) as any as S.Schema<DeleteProjectsUptimeCheckConfigsRequest>,
+  output: __S(160, __c5, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2799,8 +2822,8 @@ export const deleteServices: API.OperationMethod<
   DeleteServicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<DeleteServicesRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<Empty>,
+  input: __S(640, __c20, 0) as any as S.Schema<DeleteServicesRequest>,
+  output: __S(160, __c5, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2823,8 +2846,8 @@ export const deleteServicesServiceLevelObjectives: API.OperationMethod<
   DeleteServicesServiceLevelObjectivesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<DeleteServicesServiceLevelObjectivesRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<Empty>,
+  input: __S(672, __c21, 0) as any as S.Schema<DeleteServicesServiceLevelObjectivesRequest>,
+  output: __S(160, __c5, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2842,8 +2865,8 @@ export const getProjectsAlertPolicies: API.OperationMethod<
   GetProjectsAlertPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<GetProjectsAlertPoliciesRequest>,
-  output: __S(1401, __c43, 25) as any as S.Schema<AlertPolicy>,
+  input: __S(704, __c22, 0) as any as S.Schema<GetProjectsAlertPoliciesRequest>,
+  output: __S(1785, __c55, 25) as any as S.Schema<AlertPolicy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2861,8 +2884,8 @@ export const getProjectsAlerts: API.OperationMethod<
   GetProjectsAlertsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<GetProjectsAlertsRequest>,
-  output: __S(674, __c21, 2) as any as S.Schema<Alert>,
+  input: __S(736, __c23, 0) as any as S.Schema<GetProjectsAlertsRequest>,
+  output: __S(770, __c24, 2) as any as S.Schema<Alert>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2879,8 +2902,8 @@ export const getProjectsGroups: API.OperationMethod<
   GetProjectsGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<GetProjectsGroupsRequest>,
-  output: __S(2432, __c76, 0) as any as S.Schema<Group>,
+  input: __S(800, __c25, 0) as any as S.Schema<GetProjectsGroupsRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<Group>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2898,8 +2921,8 @@ export const getProjectsMetricDescriptors: API.OperationMethod<
   GetProjectsMetricDescriptorsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<GetProjectsMetricDescriptorsRequest>,
-  output: __S(2529, __c79, 1) as any as S.Schema<MetricDescriptor>,
+  input: __S(832, __c26, 0) as any as S.Schema<GetProjectsMetricDescriptorsRequest>,
+  output: __S(2625, __c82, 1) as any as S.Schema<MetricDescriptor>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2917,8 +2940,8 @@ export const getProjectsMonitoredResourceDescriptors: API.OperationMethod<
   GetProjectsMonitoredResourceDescriptorsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<GetProjectsMonitoredResourceDescriptorsRequest>,
-  output: __S(800, __c25, 0) as any as S.Schema<MonitoredResourceDescriptor>,
+  input: __S(864, __c27, 0) as any as S.Schema<GetProjectsMonitoredResourceDescriptorsRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<MonitoredResourceDescriptor>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2936,8 +2959,8 @@ export const getProjectsNotificationChannelDescriptors: API.OperationMethod<
   GetProjectsNotificationChannelDescriptorsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<GetProjectsNotificationChannelDescriptorsRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<NotificationChannelDescriptor>,
+  input: __S(928, __c29, 0) as any as S.Schema<GetProjectsNotificationChannelDescriptorsRequest>,
+  output: __S(960, __c30, 0) as any as S.Schema<NotificationChannelDescriptor>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2955,8 +2978,8 @@ export const getProjectsNotificationChannels: API.OperationMethod<
   GetProjectsNotificationChannelsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<GetProjectsNotificationChannelsRequest>,
-  output: __S(2593, __c81, 1) as any as S.Schema<NotificationChannel>,
+  input: __S(992, __c31, 0) as any as S.Schema<GetProjectsNotificationChannelsRequest>,
+  output: __S(2689, __c84, 1) as any as S.Schema<NotificationChannel>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2974,8 +2997,8 @@ export const getProjectsSnoozes: API.OperationMethod<
   GetProjectsSnoozesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<GetProjectsSnoozesRequest>,
-  output: __S(2689, __c84, 1) as any as S.Schema<Snooze>,
+  input: __S(1024, __c32, 0) as any as S.Schema<GetProjectsSnoozesRequest>,
+  output: __S(65, __c2, 1) as any as S.Schema<Snooze>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2993,8 +3016,8 @@ export const getProjectsUptimeCheckConfigs: API.OperationMethod<
   GetProjectsUptimeCheckConfigsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<GetProjectsUptimeCheckConfigsRequest>,
-  output: __S(207, __c6, 15) as any as S.Schema<UptimeCheckConfig>,
+  input: __S(1056, __c33, 0) as any as S.Schema<GetProjectsUptimeCheckConfigsRequest>,
+  output: __S(303, __c9, 15) as any as S.Schema<UptimeCheckConfig>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3012,8 +3035,8 @@ export const getServices: API.OperationMethod<
   GetServicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<GetServicesRequest>,
-  output: __S(299, __c9, 11) as any as S.Schema<Service>,
+  input: __S(1088, __c34, 0) as any as S.Schema<GetServicesRequest>,
+  output: __S(395, __c12, 11) as any as S.Schema<Service>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3031,8 +3054,8 @@ export const getServicesServiceLevelObjectives: API.OperationMethod<
   GetServicesServiceLevelObjectivesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<GetServicesServiceLevelObjectivesRequest>,
-  output: __S(361, __c11, 9) as any as S.Schema<ServiceLevelObjective>,
+  input: __S(1120, __c35, 0) as any as S.Schema<GetServicesServiceLevelObjectivesRequest>,
+  output: __S(457, __c14, 9) as any as S.Schema<ServiceLevelObjective>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3056,11 +3079,11 @@ export const getVerificationCodeProjectsNotificationChannels: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1057,
-    __c33,
+    1153,
+    __c36,
     1,
   ) as any as S.Schema<GetVerificationCodeProjectsNotificationChannelsRequest>,
-  output: __S(1058, __c33, 2) as any as S.Schema<GetNotificationChannelVerificationCodeResponse>,
+  output: __S(1154, __c36, 2) as any as S.Schema<GetNotificationChannelVerificationCodeResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3079,8 +3102,8 @@ export const listFoldersTimeSeries: API.PaginatedOperationMethod<
   GcpOpContext,
   ListTimeSeriesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<ListFoldersTimeSeriesRequest>,
-  output: __S(1120, __c35, 0) as any as S.Schema<ListTimeSeriesResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<ListFoldersTimeSeriesRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<ListTimeSeriesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3100,8 +3123,8 @@ export const listOrganizationsTimeSeries: API.PaginatedOperationMethod<
   GcpOpContext,
   ListTimeSeriesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<ListOrganizationsTimeSeriesRequest>,
-  output: __S(1120, __c35, 0) as any as S.Schema<ListTimeSeriesResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<ListOrganizationsTimeSeriesRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<ListTimeSeriesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3121,8 +3144,8 @@ export const listProjectsAlertPolicies: API.PaginatedOperationMethod<
   GcpOpContext,
   ListAlertPoliciesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<ListProjectsAlertPoliciesRequest>,
-  output: __S(1218, __c38, 2) as any as S.Schema<ListAlertPoliciesResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<ListProjectsAlertPoliciesRequest>,
+  output: __S(1314, __c41, 2) as any as S.Schema<ListAlertPoliciesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3142,8 +3165,8 @@ export const listProjectsAlerts: API.PaginatedOperationMethod<
   GcpOpContext,
   ListAlertsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<ListProjectsAlertsRequest>,
-  output: __S(1250, __c39, 2) as any as S.Schema<ListAlertsResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<ListProjectsAlertsRequest>,
+  output: __S(1346, __c42, 2) as any as S.Schema<ListAlertsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3162,8 +3185,8 @@ export const listProjectsGroups: API.PaginatedOperationMethod<
   GcpOpContext,
   ListGroupsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<ListProjectsGroupsRequest>,
-  output: __S(1282, __c40, 2) as any as S.Schema<ListGroupsResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<ListProjectsGroupsRequest>,
+  output: __S(1378, __c43, 2) as any as S.Schema<ListGroupsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3183,8 +3206,8 @@ export const listProjectsGroupsMembers: API.PaginatedOperationMethod<
   GcpOpContext,
   ListGroupMembersResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<ListProjectsGroupsMembersRequest>,
-  output: __S(1314, __c41, 2) as any as S.Schema<ListGroupMembersResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<ListProjectsGroupsMembersRequest>,
+  output: __S(1410, __c44, 2) as any as S.Schema<ListGroupMembersResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3204,8 +3227,8 @@ export const listProjectsMetricDescriptors: API.PaginatedOperationMethod<
   GcpOpContext,
   ListMetricDescriptorsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<ListProjectsMetricDescriptorsRequest>,
-  output: __S(1634, __c51, 2) as any as S.Schema<ListMetricDescriptorsResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<ListProjectsMetricDescriptorsRequest>,
+  output: __S(1442, __c45, 2) as any as S.Schema<ListMetricDescriptorsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3225,8 +3248,8 @@ export const listProjectsMonitoredResourceDescriptors: API.PaginatedOperationMet
   GcpOpContext,
   ListMonitoredResourceDescriptorsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<ListProjectsMonitoredResourceDescriptorsRequest>,
-  output: __S(1666, __c52, 2) as any as S.Schema<ListMonitoredResourceDescriptorsResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<ListProjectsMonitoredResourceDescriptorsRequest>,
+  output: __S(1474, __c46, 2) as any as S.Schema<ListMonitoredResourceDescriptorsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3246,8 +3269,8 @@ export const listProjectsNotificationChannelDescriptors: API.PaginatedOperationM
   GcpOpContext,
   ListNotificationChannelDescriptorsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<ListProjectsNotificationChannelDescriptorsRequest>,
-  output: __S(1698, __c53, 2) as any as S.Schema<ListNotificationChannelDescriptorsResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<ListProjectsNotificationChannelDescriptorsRequest>,
+  output: __S(1506, __c47, 2) as any as S.Schema<ListNotificationChannelDescriptorsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3267,8 +3290,8 @@ export const listProjectsNotificationChannels: API.PaginatedOperationMethod<
   GcpOpContext,
   ListNotificationChannelsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<ListProjectsNotificationChannelsRequest>,
-  output: __S(1730, __c54, 2) as any as S.Schema<ListNotificationChannelsResponse>,
+  input: __S(1536, __c48, 0) as any as S.Schema<ListProjectsNotificationChannelsRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<ListNotificationChannelsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3288,8 +3311,8 @@ export const listProjectsSnoozes: API.PaginatedOperationMethod<
   GcpOpContext,
   ListSnoozesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<ListProjectsSnoozesRequest>,
-  output: __S(1762, __c55, 2) as any as S.Schema<ListSnoozesResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<ListProjectsSnoozesRequest>,
+  output: __S(1570, __c49, 2) as any as S.Schema<ListSnoozesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3309,8 +3332,8 @@ export const listProjectsTimeSeries: API.PaginatedOperationMethod<
   GcpOpContext,
   ListTimeSeriesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<ListProjectsTimeSeriesRequest>,
-  output: __S(1120, __c35, 0) as any as S.Schema<ListTimeSeriesResponse>,
+  input: __S(1600, __c50, 0) as any as S.Schema<ListProjectsTimeSeriesRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<ListTimeSeriesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3330,8 +3353,8 @@ export const listProjectsUptimeCheckConfigs: API.PaginatedOperationMethod<
   GcpOpContext,
   ListUptimeCheckConfigsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<ListProjectsUptimeCheckConfigsRequest>,
-  output: __S(1826, __c57, 2) as any as S.Schema<ListUptimeCheckConfigsResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<ListProjectsUptimeCheckConfigsRequest>,
+  output: __S(1634, __c51, 2) as any as S.Schema<ListUptimeCheckConfigsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3351,8 +3374,8 @@ export const listServices: API.PaginatedOperationMethod<
   GcpOpContext,
   ListServicesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<ListServicesRequest>,
-  output: __S(1858, __c58, 2) as any as S.Schema<ListServicesResponse>,
+  input: __S(1664, __c52, 0) as any as S.Schema<ListServicesRequest>,
+  output: __S(1666, __c52, 2) as any as S.Schema<ListServicesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3372,8 +3395,8 @@ export const listServicesServiceLevelObjectives: API.PaginatedOperationMethod<
   GcpOpContext,
   ListServiceLevelObjectivesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<ListServicesServiceLevelObjectivesRequest>,
-  output: __S(1890, __c59, 2) as any as S.Schema<ListServiceLevelObjectivesResponse>,
+  input: __S(1696, __c53, 0) as any as S.Schema<ListServicesServiceLevelObjectivesRequest>,
+  output: __S(1698, __c53, 2) as any as S.Schema<ListServiceLevelObjectivesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3393,8 +3416,8 @@ export const listUptimeCheckIps: API.PaginatedOperationMethod<
   GcpOpContext,
   ListUptimeCheckIpsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<ListUptimeCheckIpsRequest>,
-  output: __S(1923, __c60, 3) as any as S.Schema<ListUptimeCheckIpsResponse>,
+  input: __S(2016, __c63, 0) as any as S.Schema<ListUptimeCheckIpsRequest>,
+  output: __S(2019, __c63, 3) as any as S.Schema<ListUptimeCheckIpsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3410,6 +3433,7 @@ export type PatchProjectsAlertPoliciesError =
   | Forbidden
   | BadRequest
   | Conflict
+  | AlertPolicyMetricNotFound
   | GcpOpError;
 /** Updates an alerting policy. You can either replace the entire policy with a new one or replace only certain fields in the current alerting policy by specifying the fields to be updated via updateMask. Returns the updated alerting policy.Design your application to single-thread API calls that modify the state of alerting policies in a single project. This includes calls to CreateAlertPolicy, DeleteAlertPolicy and UpdateAlertPolicy. */
 export const patchProjectsAlertPolicies: API.OperationMethod<
@@ -3418,9 +3442,9 @@ export const patchProjectsAlertPolicies: API.OperationMethod<
   PatchProjectsAlertPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<PatchProjectsAlertPoliciesRequest>,
-  output: __S(1401, __c43, 25) as any as S.Schema<AlertPolicy>,
-  errors: [NotFound, Forbidden, BadRequest, Conflict],
+  input: __S(2048, __c64, 0) as any as S.Schema<PatchProjectsAlertPoliciesRequest>,
+  output: __S(1785, __c55, 25) as any as S.Schema<AlertPolicy>,
+  errors: [NotFound, Forbidden, BadRequest, Conflict, AlertPolicyMetricNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
@@ -3442,8 +3466,8 @@ export const patchProjectsNotificationChannels: API.OperationMethod<
   PatchProjectsNotificationChannelsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<PatchProjectsNotificationChannelsRequest>,
-  output: __S(2593, __c81, 1) as any as S.Schema<NotificationChannel>,
+  input: __S(2080, __c65, 0) as any as S.Schema<PatchProjectsNotificationChannelsRequest>,
+  output: __S(2689, __c84, 1) as any as S.Schema<NotificationChannel>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3461,8 +3485,8 @@ export const patchProjectsSnoozes: API.OperationMethod<
   PatchProjectsSnoozesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<PatchProjectsSnoozesRequest>,
-  output: __S(2689, __c84, 1) as any as S.Schema<Snooze>,
+  input: __S(2112, __c66, 0) as any as S.Schema<PatchProjectsSnoozesRequest>,
+  output: __S(65, __c2, 1) as any as S.Schema<Snooze>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3485,8 +3509,8 @@ export const patchProjectsUptimeCheckConfigs: API.OperationMethod<
   PatchProjectsUptimeCheckConfigsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<PatchProjectsUptimeCheckConfigsRequest>,
-  output: __S(207, __c6, 15) as any as S.Schema<UptimeCheckConfig>,
+  input: __S(2144, __c67, 0) as any as S.Schema<PatchProjectsUptimeCheckConfigsRequest>,
+  output: __S(303, __c9, 15) as any as S.Schema<UptimeCheckConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3504,8 +3528,8 @@ export const patchServices: API.OperationMethod<
   PatchServicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<PatchServicesRequest>,
-  output: __S(299, __c9, 11) as any as S.Schema<Service>,
+  input: __S(2176, __c68, 0) as any as S.Schema<PatchServicesRequest>,
+  output: __S(395, __c12, 11) as any as S.Schema<Service>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3528,8 +3552,8 @@ export const patchServicesServiceLevelObjectives: API.OperationMethod<
   PatchServicesServiceLevelObjectivesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<PatchServicesServiceLevelObjectivesRequest>,
-  output: __S(361, __c11, 9) as any as S.Schema<ServiceLevelObjective>,
+  input: __S(2208, __c69, 0) as any as S.Schema<PatchServicesServiceLevelObjectivesRequest>,
+  output: __S(457, __c14, 9) as any as S.Schema<ServiceLevelObjective>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3552,8 +3576,8 @@ export const queryProjectsTimeSeries: API.OperationMethod<
   QueryProjectsTimeSeriesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2273, __c71, 1) as any as S.Schema<QueryProjectsTimeSeriesRequest>,
-  output: __S(2284, __c71, 12) as any as S.Schema<QueryTimeSeriesResponse>,
+  input: __S(2241, __c70, 1) as any as S.Schema<QueryProjectsTimeSeriesRequest>,
+  output: __S(2252, __c70, 12) as any as S.Schema<QueryTimeSeriesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3576,11 +3600,11 @@ export const sendVerificationCodeProjectsNotificationChannels: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2304,
-    __c72,
+    2272,
+    __c71,
     0,
   ) as any as S.Schema<SendVerificationCodeProjectsNotificationChannelsRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<Empty>,
+  output: __S(160, __c5, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3598,8 +3622,8 @@ export const updateProjectsGroups: API.OperationMethod<
   UpdateProjectsGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<UpdateProjectsGroupsRequest>,
-  output: __S(2432, __c76, 0) as any as S.Schema<Group>,
+  input: __S(2304, __c72, 0) as any as S.Schema<UpdateProjectsGroupsRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<Group>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3622,8 +3646,8 @@ export const verifyProjectsNotificationChannels: API.OperationMethod<
   VerifyProjectsNotificationChannelsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2369, __c74, 1) as any as S.Schema<VerifyProjectsNotificationChannelsRequest>,
-  output: __S(2593, __c81, 1) as any as S.Schema<NotificationChannel>,
+  input: __S(2465, __c77, 1) as any as S.Schema<VerifyProjectsNotificationChannelsRequest>,
+  output: __S(2689, __c84, 1) as any as S.Schema<NotificationChannel>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3639,7 +3663,58 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(32, __c1, 0),
+          __S(65, __c2, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "v3/{+parent}/snoozes",
+            baseUrl: "https://monitoring.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "CreateProjectsSnoozesRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          endTime: S.optional(S.String),
+          startTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TimeInterval" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          policies: S.optional(__S(1888, __c59, 0)),
+          filter: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Criteria" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          criteria: S.optional(__S(64, __c2, 0)),
+          interval: S.optional(__S(32, __c1, 0)),
+          displayName: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Snooze" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(128, __c4, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -3654,74 +3729,74 @@ function __c0(j: number): any {
       ).annotate({ identifier: "CreateProjectsTimeSeriesRequest" });
   }
 }
-function __c1(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          timeSeries: S.optional(__S(131, __c4, 3)),
+          timeSeries: S.optional(__S(227, __c7, 3)),
         }),
       ).annotate({ identifier: "CreateTimeSeriesRequest" });
   }
 }
-function __c2(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "Empty" });
   }
 }
-function __c3(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          userLabels: S.optional(__S(1536, __c48, 0)),
-          systemLabels: S.optional(__S(1408, __c44, 0)),
+          userLabels: S.optional(__S(1920, __c60, 0)),
+          systemLabels: S.optional(__S(1792, __c56, 0)),
         }),
       ).annotate({ identifier: "MonitoredResourceMetadata" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          labels: S.optional(__S(1536, __c48, 0)),
+          labels: S.optional(__S(1920, __c60, 0)),
         }),
       ).annotate({ identifier: "Metric" });
   }
 }
-function __c4(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          interval: S.optional(__S(2656, __c83, 0)),
-          value: S.optional(__S(2056, __c64, 8)),
+          interval: S.optional(__S(32, __c1, 0)),
+          value: S.optional(__S(2440, __c76, 8)),
         }),
       ).annotate({ identifier: "Point" });
     case 1:
-      return S.Array(__S(128, __c4, 0));
+      return S.Array(__S(224, __c7, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          resource: S.optional(__S(1984, __c62, 0)),
-          metadata: S.optional(__S(96, __c3, 0)),
-          points: S.optional(__S(129, __c4, 1)),
+          resource: S.optional(__S(2368, __c74, 0)),
+          metadata: S.optional(__S(192, __c6, 0)),
+          points: S.optional(__S(225, __c7, 1)),
           unit: S.optional(S.String),
           valueType: S.optional(S.String),
           metricKind: S.optional(S.String),
-          metric: S.optional(__S(97, __c3, 1)),
+          metric: S.optional(__S(193, __c6, 1)),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "TimeSeries" });
     case 3:
-      return S.Array(__S(130, __c4, 2));
+      return S.Array(__S(226, __c7, 2));
   }
 }
-function __c5(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(207, __c6, 15),
+          __S(303, __c9, 15),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -3736,7 +3811,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CreateProjectsUptimeCheckConfigsRequest" });
   }
 }
-function __c6(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3748,20 +3823,20 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           port: S.optional(S.Number),
-          pingConfig: S.optional(__S(192, __c6, 0)),
+          pingConfig: S.optional(__S(288, __c9, 0)),
         }),
       ).annotate({ identifier: "TcpCheck" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          cloudRunRevision: S.optional(__S(1984, __c62, 0)),
+          cloudRunRevision: S.optional(__S(2368, __c74, 0)),
         }),
       ).annotate({ identifier: "CloudFunctionV2Target" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          cloudFunctionV2: S.optional(__S(194, __c6, 2)),
+          cloudFunctionV2: S.optional(__S(290, __c9, 2)),
         }),
       ).annotate({ identifier: "SyntheticMonitorTarget" });
     case 4:
@@ -3775,12 +3850,12 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           content: S.optional(S.String),
-          jsonPathMatcher: S.optional(__S(196, __c6, 4)),
+          jsonPathMatcher: S.optional(__S(292, __c9, 4)),
           matcher: S.optional(S.String),
         }),
       ).annotate({ identifier: "ContentMatcher" });
     case 6:
-      return S.Array(__S(197, __c6, 5));
+      return S.Array(__S(293, __c9, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -3793,7 +3868,7 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "InternalChecker" });
     case 8:
-      return S.Array(__S(199, __c6, 7));
+      return S.Array(__S(295, __c9, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -3809,7 +3884,7 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "ResponseStatusCode" });
     case 11:
-      return S.Array(__S(202, __c6, 10));
+      return S.Array(__S(298, __c9, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -3826,12 +3901,12 @@ function __c6(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          acceptedResponseStatusCodes: S.optional(__S(203, __c6, 11)),
+          acceptedResponseStatusCodes: S.optional(__S(299, __c9, 11)),
           requestMethod: S.optional(S.String),
-          headers: S.optional(__S(1536, __c48, 0)),
-          authInfo: S.optional(__S(204, __c6, 12)),
+          headers: S.optional(__S(1920, __c60, 0)),
+          authInfo: S.optional(__S(300, __c9, 12)),
           port: S.optional(S.Number),
-          serviceAgentAuthentication: S.optional(__S(205, __c6, 13)),
+          serviceAgentAuthentication: S.optional(__S(301, __c9, 13)),
           body: S.optional(S.String),
           maskHeaders: S.optional(S.Boolean),
           validateSsl: S.optional(S.Boolean),
@@ -3839,39 +3914,39 @@ function __c6(j: number): any {
           path: S.optional(S.String),
           customContentType: S.optional(S.String),
           contentType: S.optional(S.String),
-          pingConfig: S.optional(__S(192, __c6, 0)),
+          pingConfig: S.optional(__S(288, __c9, 0)),
         }),
       ).annotate({ identifier: "HttpCheck" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          tcpCheck: S.optional(__S(193, __c6, 1)),
+          tcpCheck: S.optional(__S(289, __c9, 1)),
           isInternal: S.optional(S.Boolean),
           checkerType: S.optional(S.String),
-          monitoredResource: S.optional(__S(1984, __c62, 0)),
-          syntheticMonitor: S.optional(__S(195, __c6, 3)),
-          contentMatchers: S.optional(__S(198, __c6, 6)),
+          monitoredResource: S.optional(__S(2368, __c74, 0)),
+          syntheticMonitor: S.optional(__S(291, __c9, 3)),
+          contentMatchers: S.optional(__S(294, __c9, 6)),
           timeout: S.optional(S.String),
-          internalCheckers: S.optional(__S(200, __c6, 8)),
+          internalCheckers: S.optional(__S(296, __c9, 8)),
           logCheckFailures: S.optional(S.Boolean),
           period: S.optional(S.String),
           name: S.optional(S.String),
-          resourceGroup: S.optional(__S(201, __c6, 9)),
+          resourceGroup: S.optional(__S(297, __c9, 9)),
           displayName: S.optional(S.String),
           disabled: S.optional(S.Boolean),
-          userLabels: S.optional(__S(1536, __c48, 0)),
-          httpCheck: S.optional(__S(206, __c6, 14)),
-          selectedRegions: S.optional(__S(1568, __c49, 0)),
+          userLabels: S.optional(__S(1920, __c60, 0)),
+          httpCheck: S.optional(__S(302, __c9, 14)),
+          selectedRegions: S.optional(__S(1952, __c61, 0)),
         }),
       ).annotate({ identifier: "UptimeCheckConfig" });
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(32, __c1, 0),
+          __S(128, __c4, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -3886,12 +3961,12 @@ function __c7(j: number): any {
       ).annotate({ identifier: "CreateServiceProjectsTimeSeriesRequest" });
   }
 }
-function __c8(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(299, __c9, 11),
+          __S(395, __c12, 11),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             serviceId: S.optional(S.String.pipe(T.Query())),
@@ -3907,7 +3982,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateServicesRequest" });
   }
 }
-function __c9(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3973,7 +4048,7 @@ function __c9(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          serviceLabels: S.optional(__S(1536, __c48, 0)),
+          serviceLabels: S.optional(__S(1920, __c60, 0)),
           serviceType: S.optional(S.String),
         }),
       ).annotate({ identifier: "BasicService" });
@@ -4000,30 +4075,30 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
-          appEngine: S.optional(__S(288, __c9, 0)),
-          istioCanonicalService: S.optional(__S(289, __c9, 1)),
-          gkeWorkload: S.optional(__S(290, __c9, 2)),
-          cloudRun: S.optional(__S(291, __c9, 3)),
-          telemetry: S.optional(__S(292, __c9, 4)),
-          custom: S.optional(__S(64, __c2, 0)),
-          gkeNamespace: S.optional(__S(293, __c9, 5)),
-          meshIstio: S.optional(__S(294, __c9, 6)),
-          cloudEndpoints: S.optional(__S(295, __c9, 7)),
-          basicService: S.optional(__S(296, __c9, 8)),
-          clusterIstio: S.optional(__S(297, __c9, 9)),
+          appEngine: S.optional(__S(384, __c12, 0)),
+          istioCanonicalService: S.optional(__S(385, __c12, 1)),
+          gkeWorkload: S.optional(__S(386, __c12, 2)),
+          cloudRun: S.optional(__S(387, __c12, 3)),
+          telemetry: S.optional(__S(388, __c12, 4)),
+          custom: S.optional(__S(160, __c5, 0)),
+          gkeNamespace: S.optional(__S(389, __c12, 5)),
+          meshIstio: S.optional(__S(390, __c12, 6)),
+          cloudEndpoints: S.optional(__S(391, __c12, 7)),
+          basicService: S.optional(__S(392, __c12, 8)),
+          clusterIstio: S.optional(__S(393, __c12, 9)),
           name: S.optional(S.String),
-          userLabels: S.optional(__S(1536, __c48, 0)),
-          gkeService: S.optional(__S(298, __c9, 10)),
+          userLabels: S.optional(__S(1920, __c60, 0)),
+          gkeService: S.optional(__S(394, __c12, 10)),
         }),
       ).annotate({ identifier: "Service" });
   }
 }
-function __c10(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(361, __c11, 9),
+          __S(457, __c14, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             serviceLevelObjectiveId: S.optional(S.String.pipe(T.Query())),
@@ -4039,7 +4114,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateServicesServiceLevelObjectivesRequest" });
   }
 }
-function __c11(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4050,25 +4125,25 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          latency: S.optional(__S(352, __c11, 0)),
-          location: S.optional(__S(1504, __c47, 0)),
-          version: S.optional(__S(1504, __c47, 0)),
-          method: S.optional(__S(1504, __c47, 0)),
-          availability: S.optional(__S(64, __c2, 0)),
+          latency: S.optional(__S(448, __c14, 0)),
+          location: S.optional(__S(1888, __c59, 0)),
+          version: S.optional(__S(1888, __c59, 0)),
+          method: S.optional(__S(1888, __c59, 0)),
+          availability: S.optional(__S(160, __c5, 0)),
         }),
       ).annotate({ identifier: "BasicSli" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           timeSeries: S.optional(S.String),
-          range: S.optional(__S(2016, __c63, 0)),
+          range: S.optional(__S(2400, __c75, 0)),
         }),
       ).annotate({ identifier: "MetricRange" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           distributionFilter: S.optional(S.String),
-          range: S.optional(__S(2016, __c63, 0)),
+          range: S.optional(__S(2400, __c75, 0)),
         }),
       ).annotate({ identifier: "DistributionCut" });
     case 4:
@@ -4082,34 +4157,34 @@ function __c11(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          distributionCut: S.optional(__S(355, __c11, 3)),
-          goodTotalRatio: S.optional(__S(356, __c11, 4)),
+          distributionCut: S.optional(__S(451, __c14, 3)),
+          goodTotalRatio: S.optional(__S(452, __c14, 4)),
         }),
       ).annotate({ identifier: "RequestBasedSli" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           threshold: S.optional(S.Number),
-          performance: S.optional(__S(357, __c11, 5)),
-          basicSliPerformance: S.optional(__S(353, __c11, 1)),
+          performance: S.optional(__S(453, __c14, 5)),
+          basicSliPerformance: S.optional(__S(449, __c14, 1)),
         }),
       ).annotate({ identifier: "PerformanceThreshold" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           goodBadMetricFilter: S.optional(S.String),
-          metricMeanInRange: S.optional(__S(354, __c11, 2)),
-          goodTotalRatioThreshold: S.optional(__S(358, __c11, 6)),
-          metricSumInRange: S.optional(__S(354, __c11, 2)),
+          metricMeanInRange: S.optional(__S(450, __c14, 2)),
+          goodTotalRatioThreshold: S.optional(__S(454, __c14, 6)),
+          metricSumInRange: S.optional(__S(450, __c14, 2)),
           windowPeriod: S.optional(S.String),
         }),
       ).annotate({ identifier: "WindowsBasedSli" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          basicSli: S.optional(__S(353, __c11, 1)),
-          windowsBased: S.optional(__S(359, __c11, 7)),
-          requestBased: S.optional(__S(357, __c11, 5)),
+          basicSli: S.optional(__S(449, __c14, 1)),
+          windowsBased: S.optional(__S(455, __c14, 7)),
+          requestBased: S.optional(__S(453, __c14, 5)),
         }),
       ).annotate({ identifier: "ServiceLevelIndicator" });
     case 9:
@@ -4117,16 +4192,16 @@ function __c11(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           displayName: S.optional(S.String),
-          userLabels: S.optional(__S(1536, __c48, 0)),
+          userLabels: S.optional(__S(1920, __c60, 0)),
           rollingPeriod: S.optional(S.String),
-          serviceLevelIndicator: S.optional(__S(360, __c11, 8)),
+          serviceLevelIndicator: S.optional(__S(456, __c14, 8)),
           calendarPeriod: S.optional(S.String),
           goal: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ServiceLevelObjective" });
   }
 }
-function __c12(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4143,7 +4218,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DeleteProjectsAlertPoliciesRequest" });
   }
 }
-function __c13(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4161,7 +4236,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DeleteProjectsGroupsRequest" });
   }
 }
-function __c14(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4178,7 +4253,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "DeleteProjectsMetricDescriptorsRequest" });
   }
 }
-function __c15(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4196,7 +4271,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "DeleteProjectsNotificationChannelsRequest" });
   }
 }
-function __c16(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4213,7 +4288,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "DeleteProjectsUptimeCheckConfigsRequest" });
   }
 }
-function __c17(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4230,7 +4305,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "DeleteServicesRequest" });
   }
 }
-function __c18(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4247,7 +4322,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "DeleteServicesServiceLevelObjectivesRequest" });
   }
 }
-function __c19(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4264,7 +4339,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetProjectsAlertPoliciesRequest" });
   }
 }
-function __c20(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4281,18 +4356,18 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetProjectsAlertsRequest" });
   }
 }
-function __c21(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          extractedLabels: S.optional(__S(1536, __c48, 0)),
+          extractedLabels: S.optional(__S(1920, __c60, 0)),
         }),
       ).annotate({ identifier: "LogMetadata" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          userLabels: S.optional(__S(1536, __c48, 0)),
+          userLabels: S.optional(__S(1920, __c60, 0)),
           displayName: S.optional(S.String),
           name: S.optional(S.String),
           severity: S.optional(S.String),
@@ -4302,19 +4377,19 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           closeTime: S.optional(S.String),
-          metadata: S.optional(__S(96, __c3, 0)),
+          metadata: S.optional(__S(192, __c6, 0)),
           name: S.optional(S.String),
-          resource: S.optional(__S(1984, __c62, 0)),
+          resource: S.optional(__S(2368, __c74, 0)),
           openTime: S.optional(S.String),
           state: S.optional(S.String),
-          log: S.optional(__S(672, __c21, 0)),
-          metric: S.optional(__S(97, __c3, 1)),
-          policy: S.optional(__S(673, __c21, 1)),
+          log: S.optional(__S(768, __c24, 0)),
+          metric: S.optional(__S(193, __c6, 1)),
+          policy: S.optional(__S(769, __c24, 1)),
         }),
       ).annotate({ identifier: "Alert" });
   }
 }
-function __c22(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4331,7 +4406,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "GetProjectsGroupsRequest" });
   }
 }
-function __c23(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4348,7 +4423,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetProjectsMetricDescriptorsRequest" });
   }
 }
-function __c24(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4365,12 +4440,12 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetProjectsMonitoredResourceDescriptorsRequest" });
   }
 }
-function __c25(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(2497, __c78, 1)),
+          labels: S.optional(__S(2593, __c81, 1)),
           name: S.optional(S.String),
           description: S.optional(S.String),
           displayName: S.optional(S.String),
@@ -4378,56 +4453,6 @@ function __c25(j: number): any {
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "MonitoredResourceDescriptor" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v3/{+name}",
-            baseUrl: "https://monitoring.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetProjectsNotificationChannelDescriptorsRequest" });
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          displayName: S.optional(S.String),
-          launchStage: S.optional(S.String),
-          description: S.optional(S.String),
-          type: S.optional(S.String),
-          supportedTiers: S.optional(__S(1568, __c49, 0)),
-          labels: S.optional(__S(2497, __c78, 1)),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NotificationChannelDescriptor" });
-  }
-}
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v3/{+name}",
-            baseUrl: "https://monitoring.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetProjectsNotificationChannelsRequest" });
   }
 }
 function __c29(j: number): any {
@@ -4444,7 +4469,7 @@ function __c29(j: number): any {
             baseUrl: "https://monitoring.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetProjectsSnoozesRequest" });
+      ).annotate({ identifier: "GetProjectsNotificationChannelDescriptorsRequest" });
   }
 }
 function __c30(j: number): any {
@@ -4452,16 +4477,15 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v3/{+name}",
-            baseUrl: "https://monitoring.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetProjectsUptimeCheckConfigsRequest" });
+          displayName: S.optional(S.String),
+          launchStage: S.optional(S.String),
+          description: S.optional(S.String),
+          type: S.optional(S.String),
+          supportedTiers: S.optional(__S(1952, __c61, 0)),
+          labels: S.optional(__S(2593, __c81, 1)),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NotificationChannelDescriptor" });
   }
 }
 function __c31(j: number): any {
@@ -4478,10 +4502,61 @@ function __c31(j: number): any {
             baseUrl: "https://monitoring.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetServicesRequest" });
+      ).annotate({ identifier: "GetProjectsNotificationChannelsRequest" });
   }
 }
 function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v3/{+name}",
+            baseUrl: "https://monitoring.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "GetProjectsSnoozesRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v3/{+name}",
+            baseUrl: "https://monitoring.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "GetProjectsUptimeCheckConfigsRequest" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v3/{+name}",
+            baseUrl: "https://monitoring.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "GetServicesRequest" });
+  }
+}
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4499,7 +4574,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "GetServicesServiceLevelObjectivesRequest" });
   }
 }
-function __c33(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4510,7 +4585,7 @@ function __c33(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1056, __c33, 0),
+          __S(1152, __c36, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -4532,7 +4607,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetNotificationChannelVerificationCodeResponse" });
   }
 }
-function __c34(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4544,8 +4619,8 @@ function __c34(j: number): any {
           "secondaryAggregation.perSeriesAligner": S.optional(S.String.pipe(T.Query())),
           "secondaryAggregation.crossSeriesReducer": S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          "aggregation.groupByFields": S.optional(__S(1504, __c47, 0).pipe(T.Query())),
-          "secondaryAggregation.groupByFields": S.optional(__S(1504, __c47, 0).pipe(T.Query())),
+          "aggregation.groupByFields": S.optional(__S(1888, __c59, 0).pipe(T.Query())),
+          "secondaryAggregation.groupByFields": S.optional(__S(1888, __c59, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           "secondaryAggregation.alignmentPeriod": S.optional(S.String.pipe(T.Query())),
@@ -4564,27 +4639,27 @@ function __c34(j: number): any {
       ).annotate({ identifier: "ListFoldersTimeSeriesRequest" });
   }
 }
-function __c35(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           unit: S.optional(S.String),
-          executionErrors: S.optional(__S(1152, __c36, 0)),
-          unreachable: S.optional(__S(1504, __c47, 0)),
-          timeSeries: S.optional(__S(131, __c4, 3)),
+          executionErrors: S.optional(__S(1248, __c39, 0)),
+          unreachable: S.optional(__S(1888, __c59, 0)),
+          timeSeries: S.optional(__S(227, __c7, 3)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListTimeSeriesResponse" });
   }
 }
-function __c36(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1472, __c46, 0));
+      return S.Array(__S(1856, __c58, 0));
   }
 }
-function __c37(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4596,11 +4671,11 @@ function __c37(j: number): any {
           "interval.endTime": S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          "secondaryAggregation.groupByFields": S.optional(__S(1504, __c47, 0).pipe(T.Query())),
+          "secondaryAggregation.groupByFields": S.optional(__S(1888, __c59, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           "secondaryAggregation.perSeriesAligner": S.optional(S.String.pipe(T.Query())),
-          "aggregation.groupByFields": S.optional(__S(1504, __c47, 0).pipe(T.Query())),
+          "aggregation.groupByFields": S.optional(__S(1888, __c59, 0).pipe(T.Query())),
           "aggregation.alignmentPeriod": S.optional(S.String.pipe(T.Query())),
           "secondaryAggregation.alignmentPeriod": S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -4616,7 +4691,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "ListOrganizationsTimeSeriesRequest" });
   }
 }
-function __c38(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4636,18 +4711,18 @@ function __c38(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsAlertPoliciesRequest" });
     case 1:
-      return S.Array(__S(1401, __c43, 25));
+      return S.Array(__S(1785, __c55, 25));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
           totalSize: S.optional(S.Number),
-          alertPolicies: S.optional(__S(1217, __c38, 1)),
+          alertPolicies: S.optional(__S(1313, __c41, 1)),
         }),
       ).annotate({ identifier: "ListAlertPoliciesResponse" });
   }
 }
-function __c39(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4667,18 +4742,18 @@ function __c39(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsAlertsRequest" });
     case 1:
-      return S.Array(__S(674, __c21, 2));
+      return S.Array(__S(770, __c24, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
           totalSize: S.optional(S.Number),
           nextPageToken: S.optional(S.String),
-          alerts: S.optional(__S(1249, __c39, 1)),
+          alerts: S.optional(__S(1345, __c42, 1)),
         }),
       ).annotate({ identifier: "ListAlertsResponse" });
   }
 }
-function __c40(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4699,17 +4774,17 @@ function __c40(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsGroupsRequest" });
     case 1:
-      return S.Array(__S(2432, __c76, 0));
+      return S.Array(__S(2528, __c79, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          group: S.optional(__S(1281, __c40, 1)),
+          group: S.optional(__S(1377, __c43, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListGroupsResponse" });
   }
 }
-function __c41(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4730,23 +4805,291 @@ function __c41(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsGroupsMembersRequest" });
     case 1:
-      return S.Array(__S(1984, __c62, 0));
+      return S.Array(__S(2368, __c74, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          members: S.optional(__S(1313, __c41, 1)),
+          members: S.optional(__S(1409, __c44, 1)),
           totalSize: S.optional(S.Number),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListGroupMembersResponse" });
   }
 }
-function __c42(j: number): any {
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          activeOnly: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v3/{+name}/metricDescriptors",
+            baseUrl: "https://monitoring.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListProjectsMetricDescriptorsRequest" });
+    case 1:
+      return S.Array(__S(2625, __c82, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          metricDescriptors: S.optional(__S(1441, __c45, 1)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListMetricDescriptorsResponse" });
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v3/{+name}/monitoredResourceDescriptors",
+            baseUrl: "https://monitoring.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListProjectsMonitoredResourceDescriptorsRequest" });
+    case 1:
+      return S.Array(__S(896, __c28, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          resourceDescriptors: S.optional(__S(1473, __c46, 1)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListMonitoredResourceDescriptorsResponse" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v3/{+name}/notificationChannelDescriptors",
+            baseUrl: "https://monitoring.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListProjectsNotificationChannelDescriptorsRequest" });
+    case 1:
+      return S.Array(__S(960, __c30, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          channelDescriptors: S.optional(__S(1505, __c47, 1)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListNotificationChannelDescriptorsResponse" });
+  }
+}
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v3/{+name}/notificationChannels",
+            baseUrl: "https://monitoring.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListProjectsNotificationChannelsRequest" });
+    case 1:
+      return S.Array(__S(2689, __c84, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          totalSize: S.optional(S.Number),
+          notificationChannels: S.optional(__S(1537, __c48, 1)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListNotificationChannelsResponse" });
+  }
+}
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v3/{+parent}/snoozes",
+            baseUrl: "https://monitoring.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListProjectsSnoozesRequest" });
+    case 1:
+      return S.Array(__S(65, __c2, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          snoozes: S.optional(__S(1569, __c49, 1)),
+        }),
+      ).annotate({ identifier: "ListSnoozesResponse" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          "secondaryAggregation.perSeriesAligner": S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          "aggregation.perSeriesAligner": S.optional(S.String.pipe(T.Query())),
+          "aggregation.alignmentPeriod": S.optional(S.String.pipe(T.Query())),
+          "secondaryAggregation.alignmentPeriod": S.optional(S.String.pipe(T.Query())),
+          "aggregation.groupByFields": S.optional(__S(1888, __c59, 0).pipe(T.Query())),
+          view: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          "interval.endTime": S.optional(S.String.pipe(T.Query())),
+          "aggregation.crossSeriesReducer": S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          "secondaryAggregation.crossSeriesReducer": S.optional(S.String.pipe(T.Query())),
+          "secondaryAggregation.groupByFields": S.optional(__S(1888, __c59, 0).pipe(T.Query())),
+          "interval.startTime": S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v3/{+name}/timeSeries",
+            baseUrl: "https://monitoring.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListProjectsTimeSeriesRequest" });
+  }
+}
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v3/{+parent}/uptimeCheckConfigs",
+            baseUrl: "https://monitoring.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListProjectsUptimeCheckConfigsRequest" });
+    case 1:
+      return S.Array(__S(303, __c9, 15));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          uptimeCheckConfigs: S.optional(__S(1633, __c51, 1)),
+          totalSize: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ListUptimeCheckConfigsResponse" });
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v3/{+parent}/services",
+            baseUrl: "https://monitoring.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListServicesRequest" });
+    case 1:
+      return S.Array(__S(395, __c12, 11));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          services: S.optional(__S(1665, __c52, 1)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListServicesResponse" });
+  }
+}
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          view: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v3/{+parent}/serviceLevelObjectives",
+            baseUrl: "https://monitoring.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListServicesServiceLevelObjectivesRequest" });
+    case 1:
+      return S.Array(__S(457, __c14, 9));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          serviceLevelObjectives: S.optional(__S(1697, __c53, 1)),
+        }),
+      ).annotate({ identifier: "ListServiceLevelObjectivesResponse" });
+  }
+}
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1401, __c43, 25),
+          __S(1785, __c55, 25),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -4761,7 +5104,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "CreateProjectsAlertPoliciesRequest" });
   }
 }
-function __c43(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4773,7 +5116,7 @@ function __c43(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          trigger: S.optional(__S(1376, __c43, 0)),
+          trigger: S.optional(__S(1760, __c55, 0)),
           evaluationMissingData: S.optional(S.String),
           query: S.optional(S.String),
           duration: S.optional(S.String),
@@ -4805,7 +5148,7 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           periodicity: S.optional(S.Number),
-          executionTime: S.optional(__S(1380, __c43, 4)),
+          executionTime: S.optional(__S(1764, __c55, 4)),
         }),
       ).annotate({ identifier: "Daily" });
     case 6:
@@ -4824,11 +5167,11 @@ function __c43(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          rowCountTest: S.optional(__S(1378, __c43, 2)),
-          minutes: S.optional(__S(1379, __c43, 3)),
-          daily: S.optional(__S(1381, __c43, 5)),
-          booleanTest: S.optional(__S(1382, __c43, 6)),
-          hourly: S.optional(__S(1383, __c43, 7)),
+          rowCountTest: S.optional(__S(1762, __c55, 2)),
+          minutes: S.optional(__S(1763, __c55, 3)),
+          daily: S.optional(__S(1765, __c55, 5)),
+          booleanTest: S.optional(__S(1766, __c55, 6)),
+          hourly: S.optional(__S(1767, __c55, 7)),
           query: S.optional(S.String),
         }),
       ).annotate({ identifier: "SqlCondition" });
@@ -4836,20 +5179,20 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           alignmentPeriod: S.optional(S.String),
-          groupByFields: S.optional(__S(1504, __c47, 0)),
+          groupByFields: S.optional(__S(1888, __c59, 0)),
           perSeriesAligner: S.optional(S.String),
           crossSeriesReducer: S.optional(S.String),
         }),
       ).annotate({ identifier: "Aggregation" });
     case 10:
-      return S.Array(__S(1385, __c43, 9));
+      return S.Array(__S(1769, __c55, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          trigger: S.optional(__S(1376, __c43, 0)),
+          trigger: S.optional(__S(1760, __c55, 0)),
           duration: S.optional(S.String),
           filter: S.optional(S.String),
-          aggregations: S.optional(__S(1386, __c43, 10)),
+          aggregations: S.optional(__S(1770, __c55, 10)),
         }),
       ).annotate({ identifier: "MetricAbsence" });
     case 12:
@@ -4859,7 +5202,7 @@ function __c43(j: number): any {
           query: S.optional(S.String),
           alertRule: S.optional(S.String),
           ruleGroup: S.optional(S.String),
-          labels: S.optional(__S(1536, __c48, 0)),
+          labels: S.optional(__S(1920, __c60, 0)),
           disableMetricValidation: S.optional(S.Boolean),
           evaluationInterval: S.optional(S.String),
         }),
@@ -4867,7 +5210,7 @@ function __c43(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          labelExtractors: S.optional(__S(1536, __c48, 0)),
+          labelExtractors: S.optional(__S(1920, __c60, 0)),
           filter: S.optional(S.String),
         }),
       ).annotate({ identifier: "LogMatch" });
@@ -4880,14 +5223,14 @@ function __c43(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          denominatorAggregations: S.optional(__S(1386, __c43, 10)),
-          trigger: S.optional(__S(1376, __c43, 0)),
+          denominatorAggregations: S.optional(__S(1770, __c55, 10)),
+          trigger: S.optional(__S(1760, __c55, 0)),
           duration: S.optional(S.String),
-          aggregations: S.optional(__S(1386, __c43, 10)),
+          aggregations: S.optional(__S(1770, __c55, 10)),
           thresholdValue: S.optional(S.Number),
           denominatorFilter: S.optional(S.String),
           filter: S.optional(S.String),
-          forecastOptions: S.optional(__S(1390, __c43, 14)),
+          forecastOptions: S.optional(__S(1774, __c55, 14)),
           evaluationMissingData: S.optional(S.String),
           comparison: S.optional(S.String),
         }),
@@ -4895,18 +5238,18 @@ function __c43(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          conditionMonitoringQueryLanguage: S.optional(__S(1377, __c43, 1)),
-          conditionSql: S.optional(__S(1384, __c43, 8)),
-          conditionAbsent: S.optional(__S(1387, __c43, 11)),
-          conditionPrometheusQueryLanguage: S.optional(__S(1388, __c43, 12)),
-          conditionMatchedLog: S.optional(__S(1389, __c43, 13)),
+          conditionMonitoringQueryLanguage: S.optional(__S(1761, __c55, 1)),
+          conditionSql: S.optional(__S(1768, __c55, 8)),
+          conditionAbsent: S.optional(__S(1771, __c55, 11)),
+          conditionPrometheusQueryLanguage: S.optional(__S(1772, __c55, 12)),
+          conditionMatchedLog: S.optional(__S(1773, __c55, 13)),
           displayName: S.optional(S.String),
           name: S.optional(S.String),
-          conditionThreshold: S.optional(__S(1391, __c43, 15)),
+          conditionThreshold: S.optional(__S(1775, __c55, 15)),
         }),
       ).annotate({ identifier: "Condition" });
     case 17:
-      return S.Array(__S(1392, __c43, 16));
+      return S.Array(__S(1776, __c55, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
@@ -4915,11 +5258,11 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "Link" });
     case 19:
-      return S.Array(__S(1394, __c43, 18));
+      return S.Array(__S(1778, __c55, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(1395, __c43, 19)),
+          links: S.optional(__S(1779, __c55, 19)),
           mimeType: S.optional(S.String),
           content: S.optional(S.String),
           subject: S.optional(S.String),
@@ -4935,83 +5278,83 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           renotifyInterval: S.optional(S.String),
-          notificationChannelNames: S.optional(__S(1504, __c47, 0)),
+          notificationChannelNames: S.optional(__S(1888, __c59, 0)),
         }),
       ).annotate({ identifier: "NotificationChannelStrategy" });
     case 23:
-      return S.Array(__S(1398, __c43, 22));
+      return S.Array(__S(1782, __c55, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
-          notificationPrompts: S.optional(__S(1568, __c49, 0)),
-          notificationRateLimit: S.optional(__S(1397, __c43, 21)),
-          notificationChannelStrategy: S.optional(__S(1399, __c43, 23)),
+          notificationPrompts: S.optional(__S(1952, __c61, 0)),
+          notificationRateLimit: S.optional(__S(1781, __c55, 21)),
+          notificationChannelStrategy: S.optional(__S(1783, __c55, 23)),
           autoClose: S.optional(S.String),
         }),
       ).annotate({ identifier: "AlertStrategy" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          validity: S.optional(__S(1472, __c46, 0)),
-          notificationChannels: S.optional(__S(1504, __c47, 0)),
-          conditions: S.optional(__S(1393, __c43, 17)),
-          documentation: S.optional(__S(1396, __c43, 20)),
+          validity: S.optional(__S(1856, __c58, 0)),
+          notificationChannels: S.optional(__S(1888, __c59, 0)),
+          conditions: S.optional(__S(1777, __c55, 17)),
+          documentation: S.optional(__S(1780, __c55, 20)),
           displayName: S.optional(S.String),
           name: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           severity: S.optional(S.String),
-          userLabels: S.optional(__S(1536, __c48, 0)),
-          alertStrategy: S.optional(__S(1400, __c43, 24)),
-          creationRecord: S.optional(__S(1600, __c50, 0)),
+          userLabels: S.optional(__S(1920, __c60, 0)),
+          alertStrategy: S.optional(__S(1784, __c55, 24)),
+          creationRecord: S.optional(__S(1984, __c62, 0)),
           combiner: S.optional(S.String),
-          mutationRecord: S.optional(__S(1600, __c50, 0)),
+          mutationRecord: S.optional(__S(1984, __c62, 0)),
         }),
       ).annotate({ identifier: "AlertPolicy" });
   }
 }
-function __c44(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c45(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1408, __c44, 0));
+      return S.Array(__S(1792, __c56, 0));
   }
 }
-function __c46(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.String),
-          details: S.optional(__S(1440, __c45, 0)),
+          details: S.optional(__S(1824, __c57, 0)),
           code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Status" });
   }
 }
-function __c47(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c48(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c49(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c50(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5022,275 +5365,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "MutationRecord" });
   }
 }
-function __c51(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          activeOnly: S.optional(S.Boolean.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v3/{+name}/metricDescriptors",
-            baseUrl: "https://monitoring.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ListProjectsMetricDescriptorsRequest" });
-    case 1:
-      return S.Array(__S(2529, __c79, 1));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          metricDescriptors: S.optional(__S(1633, __c51, 1)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListMetricDescriptorsResponse" });
-  }
-}
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v3/{+name}/monitoredResourceDescriptors",
-            baseUrl: "https://monitoring.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ListProjectsMonitoredResourceDescriptorsRequest" });
-    case 1:
-      return S.Array(__S(800, __c25, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          resourceDescriptors: S.optional(__S(1665, __c52, 1)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListMonitoredResourceDescriptorsResponse" });
-  }
-}
-function __c53(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v3/{+name}/notificationChannelDescriptors",
-            baseUrl: "https://monitoring.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ListProjectsNotificationChannelDescriptorsRequest" });
-    case 1:
-      return S.Array(__S(864, __c27, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          channelDescriptors: S.optional(__S(1697, __c53, 1)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListNotificationChannelDescriptorsResponse" });
-  }
-}
-function __c54(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v3/{+name}/notificationChannels",
-            baseUrl: "https://monitoring.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ListProjectsNotificationChannelsRequest" });
-    case 1:
-      return S.Array(__S(2593, __c81, 1));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          totalSize: S.optional(S.Number),
-          notificationChannels: S.optional(__S(1729, __c54, 1)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListNotificationChannelsResponse" });
-  }
-}
-function __c55(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v3/{+parent}/snoozes",
-            baseUrl: "https://monitoring.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ListProjectsSnoozesRequest" });
-    case 1:
-      return S.Array(__S(2689, __c84, 1));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.String),
-          snoozes: S.optional(__S(1761, __c55, 1)),
-        }),
-      ).annotate({ identifier: "ListSnoozesResponse" });
-  }
-}
-function __c56(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          "secondaryAggregation.perSeriesAligner": S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          "aggregation.perSeriesAligner": S.optional(S.String.pipe(T.Query())),
-          "aggregation.alignmentPeriod": S.optional(S.String.pipe(T.Query())),
-          "secondaryAggregation.alignmentPeriod": S.optional(S.String.pipe(T.Query())),
-          "aggregation.groupByFields": S.optional(__S(1504, __c47, 0).pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          "interval.endTime": S.optional(S.String.pipe(T.Query())),
-          "aggregation.crossSeriesReducer": S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          "secondaryAggregation.crossSeriesReducer": S.optional(S.String.pipe(T.Query())),
-          "secondaryAggregation.groupByFields": S.optional(__S(1504, __c47, 0).pipe(T.Query())),
-          "interval.startTime": S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v3/{+name}/timeSeries",
-            baseUrl: "https://monitoring.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ListProjectsTimeSeriesRequest" });
-  }
-}
-function __c57(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v3/{+parent}/uptimeCheckConfigs",
-            baseUrl: "https://monitoring.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ListProjectsUptimeCheckConfigsRequest" });
-    case 1:
-      return S.Array(__S(207, __c6, 15));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.String),
-          uptimeCheckConfigs: S.optional(__S(1825, __c57, 1)),
-          totalSize: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ListUptimeCheckConfigsResponse" });
-  }
-}
-function __c58(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v3/{+parent}/services",
-            baseUrl: "https://monitoring.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ListServicesRequest" });
-    case 1:
-      return S.Array(__S(299, __c9, 11));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          services: S.optional(__S(1857, __c58, 1)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListServicesResponse" });
-  }
-}
-function __c59(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v3/{+parent}/serviceLevelObjectives",
-            baseUrl: "https://monitoring.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ListServicesServiceLevelObjectivesRequest" });
-    case 1:
-      return S.Array(__S(361, __c11, 9));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.String),
-          serviceLevelObjectives: S.optional(__S(1889, __c59, 1)),
-        }),
-      ).annotate({ identifier: "ListServiceLevelObjectivesResponse" });
-  }
-}
-function __c60(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5315,210 +5390,22 @@ function __c60(j: number): any {
         }),
       ).annotate({ identifier: "UptimeCheckIp" });
     case 2:
-      return S.Array(__S(1921, __c60, 1));
+      return S.Array(__S(2017, __c63, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          uptimeCheckIps: S.optional(__S(1922, __c60, 2)),
+          uptimeCheckIps: S.optional(__S(2018, __c63, 2)),
         }),
       ).annotate({ identifier: "ListUptimeCheckIpsResponse" });
-  }
-}
-function __c61(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, __S(2056, __c64, 8));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          dataSourceType: S.optional(S.String),
-          dataSourceName: S.optional(S.String),
-          value: S.optional(__S(2056, __c64, 8)),
-        }),
-      ).annotate({ identifier: "CollectdValue" });
-    case 2:
-      return S.Array(__S(1953, __c61, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          metadata: S.optional(__S(1952, __c61, 0)),
-          pluginInstance: S.optional(S.String),
-          type: S.optional(S.String),
-          values: S.optional(__S(1954, __c61, 2)),
-          startTime: S.optional(S.String),
-          typeInstance: S.optional(S.String),
-          endTime: S.optional(S.String),
-          plugin: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CollectdPayload" });
-    case 4:
-      return S.Array(__S(1955, __c61, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          collectdVersion: S.optional(S.String),
-          resource: S.optional(__S(1984, __c62, 0)),
-          collectdPayloads: S.optional(__S(1956, __c61, 4)),
-        }),
-      ).annotate({ identifier: "CreateCollectdTimeSeriesRequest" });
-    case 6:
-      return S.suspend(() =>
-        S.Extend(
-          __S(1957, __c61, 5),
-          S.Struct({
-            fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "v3/{+name}/collectdTimeSeries",
-            baseUrl: "https://monitoring.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "CreateProjectsCollectdTimeSeriesRequest" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          error: S.optional(__S(1472, __c46, 0)),
-          index: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "CollectdValueError" });
-    case 8:
-      return S.Array(__S(1959, __c61, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          valueErrors: S.optional(__S(1960, __c61, 8)),
-          index: S.optional(S.Number),
-          error: S.optional(__S(1472, __c46, 0)),
-        }),
-      ).annotate({ identifier: "CollectdPayloadError" });
-    case 10:
-      return S.Array(__S(1961, __c61, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          pointCount: S.optional(S.Number),
-          status: S.optional(__S(1472, __c46, 0)),
-        }),
-      ).annotate({ identifier: "Monitoring_Error" });
-    case 12:
-      return S.Array(__S(1963, __c61, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          successPointCount: S.optional(S.Number),
-          errors: S.optional(__S(1964, __c61, 12)),
-          totalPointCount: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "CreateTimeSeriesSummary" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          payloadErrors: S.optional(__S(1962, __c61, 10)),
-          summary: S.optional(__S(1965, __c61, 13)),
-        }),
-      ).annotate({ identifier: "CreateCollectdTimeSeriesResponse" });
-  }
-}
-function __c62(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          labels: S.optional(__S(1536, __c48, 0)),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MonitoredResource" });
-  }
-}
-function __c63(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          min: S.optional(S.Number),
-          max: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Range" });
   }
 }
 function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          numFiniteBuckets: S.optional(S.Number),
-          scale: S.optional(S.Number),
-          growthFactor: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Exponential" });
-    case 1:
-      return S.Array(S.Number);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          bounds: S.optional(__S(2049, __c64, 1)),
-        }),
-      ).annotate({ identifier: "Explicit" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          width: S.optional(S.Number),
-          offset: S.optional(S.Number),
-          numFiniteBuckets: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Linear" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          exponentialBuckets: S.optional(__S(2048, __c64, 0)),
-          explicitBuckets: S.optional(__S(2050, __c64, 2)),
-          linearBuckets: S.optional(__S(2051, __c64, 3)),
-        }),
-      ).annotate({ identifier: "BucketOptions" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          timestamp: S.optional(S.String),
-          attachments: S.optional(__S(1440, __c45, 0)),
-          value: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Exemplar" });
-    case 6:
-      return S.Array(__S(2053, __c64, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          range: S.optional(__S(2016, __c63, 0)),
-          bucketOptions: S.optional(__S(2052, __c64, 4)),
-          bucketCounts: S.optional(__S(1504, __c47, 0)),
-          count: S.optional(S.String),
-          mean: S.optional(S.Number),
-          exemplars: S.optional(__S(2054, __c64, 6)),
-          sumOfSquaredDeviation: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Distribution" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          distributionValue: S.optional(__S(2055, __c64, 7)),
-          boolValue: S.optional(S.Boolean),
-          int64Value: S.optional(S.String),
-          doubleValue: S.optional(S.Number),
-          stringValue: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TypedValue" });
-  }
-}
-function __c65(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
         S.Extend(
-          __S(1401, __c43, 25),
+          __S(1785, __c55, 25),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -5534,28 +5421,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "PatchProjectsAlertPoliciesRequest" });
   }
 }
-function __c66(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(2593, __c81, 1),
-          S.Struct({
-            fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
-            updateMask: S.optional(S.String.pipe(T.Query())),
-          }),
-        ).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "v3/{+name}",
-            baseUrl: "https://monitoring.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "PatchProjectsNotificationChannelsRequest" });
-  }
-}
-function __c67(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5573,15 +5439,36 @@ function __c67(j: number): any {
             baseUrl: "https://monitoring.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "PatchProjectsSnoozesRequest" });
+      ).annotate({ identifier: "PatchProjectsNotificationChannelsRequest" });
   }
 }
-function __c68(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(207, __c6, 15),
+          __S(65, __c2, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "v3/{+name}",
+            baseUrl: "https://monitoring.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "PatchProjectsSnoozesRequest" });
+  }
+}
+function __c67(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(303, __c9, 15),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -5597,12 +5484,12 @@ function __c68(j: number): any {
       ).annotate({ identifier: "PatchProjectsUptimeCheckConfigsRequest" });
   }
 }
-function __c69(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(299, __c9, 11),
+          __S(395, __c12, 11),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -5618,12 +5505,12 @@ function __c69(j: number): any {
       ).annotate({ identifier: "PatchServicesRequest" });
   }
 }
-function __c70(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(361, __c11, 9),
+          __S(457, __c14, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -5639,7 +5526,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "PatchServicesServiceLevelObjectivesRequest" });
   }
 }
-function __c71(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5652,7 +5539,7 @@ function __c71(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(2272, __c71, 0),
+          __S(2240, __c70, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -5675,12 +5562,12 @@ function __c71(j: number): any {
         }),
       ).annotate({ identifier: "ValueDescriptor" });
     case 3:
-      return S.Array(__S(2274, __c71, 2));
+      return S.Array(__S(2242, __c70, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          pointDescriptors: S.optional(__S(2275, __c71, 3)),
-          labelDescriptors: S.optional(__S(2497, __c78, 1)),
+          pointDescriptors: S.optional(__S(2243, __c70, 3)),
+          labelDescriptors: S.optional(__S(2593, __c81, 1)),
         }),
       ).annotate({ identifier: "TimeSeriesDescriptor" });
     case 5:
@@ -5692,46 +5579,46 @@ function __c71(j: number): any {
         }),
       ).annotate({ identifier: "LabelValue" });
     case 6:
-      return S.Array(__S(2277, __c71, 5));
+      return S.Array(__S(2245, __c70, 5));
     case 7:
-      return S.Array(__S(2056, __c64, 8));
+      return S.Array(__S(2440, __c76, 8));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          timeInterval: S.optional(__S(2656, __c83, 0)),
-          values: S.optional(__S(2279, __c71, 7)),
+          timeInterval: S.optional(__S(32, __c1, 0)),
+          values: S.optional(__S(2247, __c70, 7)),
         }),
       ).annotate({ identifier: "PointData" });
     case 9:
-      return S.Array(__S(2280, __c71, 8));
+      return S.Array(__S(2248, __c70, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          labelValues: S.optional(__S(2278, __c71, 6)),
-          pointData: S.optional(__S(2281, __c71, 9)),
+          labelValues: S.optional(__S(2246, __c70, 6)),
+          pointData: S.optional(__S(2249, __c70, 9)),
         }),
       ).annotate({ identifier: "TimeSeriesData" });
     case 11:
-      return S.Array(__S(2282, __c71, 10));
+      return S.Array(__S(2250, __c70, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          partialErrors: S.optional(__S(1152, __c36, 0)),
-          timeSeriesDescriptor: S.optional(__S(2276, __c71, 4)),
-          timeSeriesData: S.optional(__S(2283, __c71, 11)),
+          partialErrors: S.optional(__S(1248, __c39, 0)),
+          timeSeriesDescriptor: S.optional(__S(2244, __c70, 4)),
+          timeSeriesData: S.optional(__S(2251, __c70, 11)),
         }),
       ).annotate({ identifier: "QueryTimeSeriesResponse" });
   }
 }
-function __c72(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(64, __c2, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(160, __c5, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5742,12 +5629,12 @@ function __c72(j: number): any {
       ).annotate({ identifier: "SendVerificationCodeProjectsNotificationChannelsRequest" });
   }
 }
-function __c73(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2432, __c76, 0),
+          __S(2528, __c79, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -5763,7 +5650,195 @@ function __c73(j: number): any {
       ).annotate({ identifier: "UpdateProjectsGroupsRequest" });
   }
 }
+function __c73(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, __S(2440, __c76, 8));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          dataSourceType: S.optional(S.String),
+          dataSourceName: S.optional(S.String),
+          value: S.optional(__S(2440, __c76, 8)),
+        }),
+      ).annotate({ identifier: "CollectdValue" });
+    case 2:
+      return S.Array(__S(2337, __c73, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          metadata: S.optional(__S(2336, __c73, 0)),
+          pluginInstance: S.optional(S.String),
+          type: S.optional(S.String),
+          values: S.optional(__S(2338, __c73, 2)),
+          startTime: S.optional(S.String),
+          typeInstance: S.optional(S.String),
+          endTime: S.optional(S.String),
+          plugin: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CollectdPayload" });
+    case 4:
+      return S.Array(__S(2339, __c73, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          collectdVersion: S.optional(S.String),
+          resource: S.optional(__S(2368, __c74, 0)),
+          collectdPayloads: S.optional(__S(2340, __c73, 4)),
+        }),
+      ).annotate({ identifier: "CreateCollectdTimeSeriesRequest" });
+    case 6:
+      return S.suspend(() =>
+        S.Extend(
+          __S(2341, __c73, 5),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "v3/{+name}/collectdTimeSeries",
+            baseUrl: "https://monitoring.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "CreateProjectsCollectdTimeSeriesRequest" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          error: S.optional(__S(1856, __c58, 0)),
+          index: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CollectdValueError" });
+    case 8:
+      return S.Array(__S(2343, __c73, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          valueErrors: S.optional(__S(2344, __c73, 8)),
+          index: S.optional(S.Number),
+          error: S.optional(__S(1856, __c58, 0)),
+        }),
+      ).annotate({ identifier: "CollectdPayloadError" });
+    case 10:
+      return S.Array(__S(2345, __c73, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          pointCount: S.optional(S.Number),
+          status: S.optional(__S(1856, __c58, 0)),
+        }),
+      ).annotate({ identifier: "Monitoring_Error" });
+    case 12:
+      return S.Array(__S(2347, __c73, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          successPointCount: S.optional(S.Number),
+          errors: S.optional(__S(2348, __c73, 12)),
+          totalPointCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CreateTimeSeriesSummary" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          payloadErrors: S.optional(__S(2346, __c73, 10)),
+          summary: S.optional(__S(2349, __c73, 13)),
+        }),
+      ).annotate({ identifier: "CreateCollectdTimeSeriesResponse" });
+  }
+}
 function __c74(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          labels: S.optional(__S(1920, __c60, 0)),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MonitoredResource" });
+  }
+}
+function __c75(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          min: S.optional(S.Number),
+          max: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Range" });
+  }
+}
+function __c76(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          numFiniteBuckets: S.optional(S.Number),
+          scale: S.optional(S.Number),
+          growthFactor: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Exponential" });
+    case 1:
+      return S.Array(S.Number);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          bounds: S.optional(__S(2433, __c76, 1)),
+        }),
+      ).annotate({ identifier: "Explicit" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          width: S.optional(S.Number),
+          offset: S.optional(S.Number),
+          numFiniteBuckets: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Linear" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          exponentialBuckets: S.optional(__S(2432, __c76, 0)),
+          explicitBuckets: S.optional(__S(2434, __c76, 2)),
+          linearBuckets: S.optional(__S(2435, __c76, 3)),
+        }),
+      ).annotate({ identifier: "BucketOptions" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          timestamp: S.optional(S.String),
+          attachments: S.optional(__S(1824, __c57, 0)),
+          value: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Exemplar" });
+    case 6:
+      return S.Array(__S(2437, __c76, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          range: S.optional(__S(2400, __c75, 0)),
+          bucketOptions: S.optional(__S(2436, __c76, 4)),
+          bucketCounts: S.optional(__S(1888, __c59, 0)),
+          count: S.optional(S.String),
+          mean: S.optional(S.Number),
+          exemplars: S.optional(__S(2438, __c76, 6)),
+          sumOfSquaredDeviation: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Distribution" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          distributionValue: S.optional(__S(2439, __c76, 7)),
+          boolValue: S.optional(S.Boolean),
+          int64Value: S.optional(S.String),
+          doubleValue: S.optional(S.Number),
+          stringValue: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TypedValue" });
+  }
+}
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5774,7 +5849,7 @@ function __c74(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(2368, __c74, 0),
+          __S(2464, __c77, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -5789,12 +5864,12 @@ function __c74(j: number): any {
       ).annotate({ identifier: "VerifyProjectsNotificationChannelsRequest" });
   }
 }
-function __c75(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2432, __c76, 0),
+          __S(2528, __c79, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
@@ -5810,7 +5885,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "CreateProjectsGroupsRequest" });
   }
 }
-function __c76(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5824,12 +5899,12 @@ function __c76(j: number): any {
       ).annotate({ identifier: "Group" });
   }
 }
-function __c77(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2529, __c79, 1),
+          __S(2625, __c82, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -5844,7 +5919,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "CreateProjectsMetricDescriptorsRequest" });
   }
 }
-function __c78(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5855,16 +5930,16 @@ function __c78(j: number): any {
         }),
       ).annotate({ identifier: "LabelDescriptor" });
     case 1:
-      return S.Array(__S(2496, __c78, 0));
+      return S.Array(__S(2592, __c81, 0));
   }
 }
-function __c79(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           launchStage: S.optional(S.String),
-          timeSeriesResourceHierarchyLevel: S.optional(__S(1568, __c49, 0)),
+          timeSeriesResourceHierarchyLevel: S.optional(__S(1952, __c61, 0)),
           samplePeriod: S.optional(S.String),
           ingestDelay: S.optional(S.String),
         }),
@@ -5880,19 +5955,19 @@ function __c79(j: number): any {
           displayName: S.optional(S.String),
           launchStage: S.optional(S.String),
           type: S.optional(S.String),
-          labels: S.optional(__S(2497, __c78, 1)),
-          metadata: S.optional(__S(2528, __c79, 0)),
-          monitoredResourceTypes: S.optional(__S(1504, __c47, 0)),
+          labels: S.optional(__S(2593, __c81, 1)),
+          metadata: S.optional(__S(2624, __c82, 0)),
+          monitoredResourceTypes: S.optional(__S(1888, __c59, 0)),
         }),
       ).annotate({ identifier: "MetricDescriptor" });
   }
 }
-function __c80(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2593, __c81, 1),
+          __S(2689, __c84, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -5907,76 +5982,25 @@ function __c80(j: number): any {
       ).annotate({ identifier: "CreateProjectsNotificationChannelsRequest" });
   }
 }
-function __c81(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1600, __c50, 0));
+      return S.Array(__S(1984, __c62, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
           displayName: S.optional(S.String),
           verificationStatus: S.optional(S.String),
-          creationRecord: S.optional(__S(1600, __c50, 0)),
+          creationRecord: S.optional(__S(1984, __c62, 0)),
           enabled: S.optional(S.Boolean),
           name: S.optional(S.String),
-          labels: S.optional(__S(1536, __c48, 0)),
-          mutationRecords: S.optional(__S(2592, __c81, 0)),
+          labels: S.optional(__S(1920, __c60, 0)),
+          mutationRecords: S.optional(__S(2688, __c84, 0)),
           type: S.optional(S.String),
-          userLabels: S.optional(__S(1536, __c48, 0)),
+          userLabels: S.optional(__S(1920, __c60, 0)),
         }),
       ).annotate({ identifier: "NotificationChannel" });
-  }
-}
-function __c82(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(2689, __c84, 1),
-          S.Struct({
-            fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "v3/{+parent}/snoozes",
-            baseUrl: "https://monitoring.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "CreateProjectsSnoozesRequest" });
-  }
-}
-function __c83(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          endTime: S.optional(S.String),
-          startTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TimeInterval" });
-  }
-}
-function __c84(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          policies: S.optional(__S(1504, __c47, 0)),
-          filter: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Criteria" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          criteria: S.optional(__S(2688, __c84, 0)),
-          interval: S.optional(__S(2656, __c83, 0)),
-          displayName: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Snooze" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
