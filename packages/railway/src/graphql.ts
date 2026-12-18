@@ -31,6 +31,17 @@ const RailwayBucketCredentialsNotReadySpec: ErrorSpec<RailwayBucketCredentialsNo
   { retryable: true },
 );
 
+/** Railway rejected linking a Config as Code file (railway.json or railway.toml) because Config as Code is deprecated on services that do not already use it. */
+export class RailwayConfigFileDeprecated extends S.TaggedError<RailwayConfigFileDeprecated>()(
+  "RailwayConfigFileDeprecated",
+  errorFields,
+).pipe(Category.withBadRequestError) {}
+const RailwayConfigFileDeprecatedSpec: ErrorSpec<RailwayConfigFileDeprecated> = errorSpec(
+  RailwayConfigFileDeprecated,
+  "RailwayConfigFileDeprecated",
+  [{ messageIncludes: "Config as Code (railway.json / railway.toml) is deprecated" }],
+);
+
 /** Railway could not create the custom domain. Observe whether it exists before retrying the mutation. */
 export class RailwayCustomDomainCreateFailed extends S.TaggedError<RailwayCustomDomainCreateFailed>()(
   "RailwayCustomDomainCreateFailed",
@@ -411,6 +422,7 @@ const globalErrors: ReadonlyArray<ErrorSpec> = [
 /** Every typed error the Railway SDK declares. */
 export type RailwayError =
   | RailwayBucketCredentialsNotReady
+  | RailwayConfigFileDeprecated
   | RailwayCustomDomainCreateFailed
   | RailwayDatabaseUnreachable
   | RailwayForbidden
@@ -18414,14 +18426,14 @@ export const Railway = {
     readonly input: ServiceInstanceUpdateInput;
     readonly serviceId: string;
     readonly environmentId?: string | null | undefined;
-  }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
+  }): Query<boolean, RailwayConfigFileDeprecated | RailwayNotFound | RailwayGlobalError> =>
     rootLeaf(
       "mutation",
       "serviceInstanceUpdate",
       false,
       args,
       { environmentId: "String", input: "ServiceInstanceUpdateInput!", serviceId: "String!" },
-      [RailwayNotFoundSpec, ...globalErrors],
+      [RailwayConfigFileDeprecatedSpec, RailwayNotFoundSpec, ...globalErrors],
       { type: "Boolean!" },
     ),
   serviceInstanceVulnRemediationDismiss: (args: {
