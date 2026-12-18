@@ -304,6 +304,9 @@ const fieldsOf = (typeRef: TypeRef): Record<string, FieldMeta> => {
   return {};
 };
 
+const isScalarTypeRef = (type: TypeRef): boolean =>
+  type.tag === "scalar" || (type.tag === "list" && isScalarTypeRef(type.of));
+
 export interface SelNode {
   field: string;
   alias: string | undefined;
@@ -351,31 +354,82 @@ export class GqlTransport
 
 const log = (..._args: Array<unknown>): void => {};
 
+declare const OpaqueScalarSymbol: unique symbol;
+
+/**
+ * Marker for a GraphQL scalar whose TypeScript type is an object (for example
+ * a typed JSON document or a string map). GraphQL returns scalars whole, so
+ * `Query<OpaqueScalar<T>>` exposes no sub-field selections, `Query.map` and
+ * `Query.flatMap` receive plain `T`, and `UnwrapPlan` strips the marker to `T`.
+ */
+export interface OpaqueScalar<out Value> {
+  readonly [OpaqueScalarSymbol]: Value;
+}
+
+/** Values treated as opaque scalars rather than selectable GraphQL objects. */
+type ScalarObject = OpaqueScalar<any> | Redacted.Redacted<any>;
+
+/**
+ * Values treated as GraphQL scalars rather than selectable objects or object
+ * lists (primitives, enums, unknown, any, {@link ScalarObject}, and nested or
+ * nullable arrays thereof).
+ */
+type IsScalar<Value> = unknown extends Value
+  ? true
+  : [Value] extends [never]
+    ? true
+    : Value extends null | undefined | ScalarObject
+      ? true
+      : Value extends ReadonlyArray<infer Item>
+        ? IsScalar<Item>
+        : Value extends object
+          ? false
+          : true;
+
+/** Strip {@link OpaqueScalar} markers down to plain runtime values. */
+export type UnwrapOpaqueScalar<Value> = 0 extends 1 & Value
+  ? Value
+  : Value extends OpaqueScalar<infer Inner>
+    ? Inner
+    : Value extends ReadonlyArray<any>
+      ? { [Key in keyof Value]: UnwrapOpaqueScalar<Value[Key]> }
+      : Value;
+
 /**
  * GraphQL fields copied onto a Query so `user.name` type-checks.
  * `Query<User>` contains `projects: Query<Project[]>`, which contains
  * `owner: Query<User>` again -- TypeScript leaves the cycle lazy. Fields
  * inherit the errors of the root they were read from.
  */
-type QueryFields<Value, Error> = [NonNullable<Value>] extends [ReadonlyArray<infer Item>]
-  ? {
-      readonly [Field in keyof NonNullable<Item>]: FieldQuery<
-        NonNullable<Item>[Field],
-        Nullish<Item>,
-        Error
-      >;
-    } & {
-      (args: Record<string, unknown>): Query<Value, Error>;
-    }
-  : [NonNullable<Value>] extends [object]
-    ? {
-        readonly [Field in keyof NonNullable<Value>]: FieldQuery<
-          NonNullable<Value>[Field],
-          Nullish<Value>,
-          Error
-        >;
-      }
-    : {};
+type QueryFields<Value, Error> = unknown extends Value
+  ? {}
+  : [NonNullable<Value>] extends [never]
+    ? {}
+    : [NonNullable<Value>] extends [ReadonlyArray<infer Item>]
+      ? IsScalar<Item> extends true
+        ? {
+            (args: Record<string, unknown>): Query<Value, Error>;
+          }
+        : {
+            readonly [Field in keyof NonNullable<Item>]: FieldQuery<
+              NonNullable<Item>[Field],
+              Nullish<Item>,
+              Error
+            >;
+          } & {
+            (args: Record<string, unknown>): Query<Value, Error>;
+          }
+      : IsScalar<Value> extends true
+        ? {}
+        : [NonNullable<Value>] extends [object]
+          ? {
+              readonly [Field in keyof NonNullable<Value>]: FieldQuery<
+                NonNullable<Value>[Field],
+                Nullish<Value>,
+                Error
+              >;
+            }
+          : {};
 
 /**
  * A field that takes arguments, as it appears in a generated data type.
@@ -408,10 +462,10 @@ type Nullish<Value> = Extract<Value, null | undefined>;
  */
 export type Query<Value, Error = never> = QueryNode<Value, Error> & QueryFields<Value, Error>;
 
-/** Strip Query/Effect wrappers from a returned plan down to plain data. */
+/** Strip Query/Effect wrappers and {@link OpaqueScalar} markers from a returned plan down to plain data. */
 export type UnwrapPlan<Plan> =
   Plan extends QueryNode<infer Value, any>
-    ? Value
+    ? UnwrapOpaqueScalar<Value>
     : Plan extends Effect.Effect<infer Success, any, any>
       ? Success
       : Plan extends ReadonlyArray<infer Element>
@@ -872,8 +926,7 @@ const paintAbs = (forest: Forest, expr: Expr): Path => {
         args: expr.args,
         argTypes: expr.argTypes,
         // Leaf roots (`projectDelete: Boolean!`) take no sub-selection.
-        isScalar:
-          expr.type.tag === "scalar" || (expr.type.tag === "list" && expr.type.of.tag === "scalar"),
+        isScalar: isScalarTypeRef(expr.type),
         isList: expr.type.tag === "list" && !expr.connection,
         sensitive: expr.sensitive,
       });
@@ -999,6 +1052,10 @@ const visitExpr = (forest: Forest, expr: Expr): void => {
     }
     case "Filter": {
       visitExpr(forest, expr.parent);
+      if (isScalarTypeRef(expr.parent.type)) {
+        paintRel(forest, expr.predicate, emptySel(""));
+        return;
+      }
       const path = paintAbs(forest, graphqlBase(expr.parent));
       paintRel(forest, expr.predicate, selAt(forest.roots, path));
       return;
@@ -1540,7 +1597,10 @@ const filterImpl = (
   source: QueryNode,
   predicate: (item: QueryNode) => QueryNode,
 ): Query<unknown> => {
-  const proto = itemQuery(source);
+  const proto =
+    source.expr.type.tag === "scalar"
+      ? new QueryNode({ _tag: "Item", list: source.expr, type: { tag: "scalar" } })
+      : itemQuery(source);
   const predicateQuery = predicate(proto);
   log("filter pred", printExpr(predicateQuery.expr));
   return make({
@@ -1566,21 +1626,40 @@ export function filterQuery(sourceOrPredicate: any, predicate?: any): any {
 }
 
 /**
- * What `Query.map`'s callback receives: a Query per item for lists, a Query
- * for an object (so its fields get selected), the plain value for scalars.
+ * What `Query.map`'s callback receives: a Query per item for lists of
+ * selectable objects, a Query for an object (so its fields get selected),
+ * and the plain value for scalars (including {@link OpaqueScalar},
+ * `Redacted`, and scalar lists).
  */
-type MapInput<Value> = [NonNullable<Value>] extends [ReadonlyArray<infer Item>]
-  ? Query<Item>
-  : [NonNullable<Value>] extends [object]
-    ? Query<NonNullable<Value>>
-    : Value;
+export type MapInput<Value> =
+  IsScalar<Value> extends true
+    ? UnwrapOpaqueScalar<Value>
+    : [NonNullable<Value>] extends [ReadonlyArray<infer Item>]
+      ? Query<Item>
+      : [NonNullable<Value>] extends [object]
+        ? Query<NonNullable<Value>>
+        : Value;
+
+/** Wrap non-scalar mapped values as opaque so chained queries match runtime `mapImpl`. */
+export type OpaqueMapped<Value> = 0 extends 1 & Value
+  ? Value
+  : Value extends null | undefined
+    ? Value
+    : Value extends ReadonlyArray<any>
+      ? { [Key in keyof Value]: OpaqueMapped<Value[Key]> }
+      : IsScalar<Value> extends true
+        ? Value
+        : OpaqueScalar<Value>;
 
 /** An object mapped through a `null` value stays `null`. */
-type MapOutput<Value, Mapped> = [NonNullable<Value>] extends [ReadonlyArray<unknown>]
-  ? ReadonlyArray<UnwrapPlan<Mapped>>
-  : [NonNullable<Value>] extends [object]
-    ? UnwrapPlan<Mapped> | Nullish<Value>
-    : Mapped;
+export type MapOutput<Value, Mapped> =
+  IsScalar<Value> extends true
+    ? OpaqueMapped<Mapped>
+    : [NonNullable<Value>] extends [ReadonlyArray<unknown>]
+      ? ReadonlyArray<OpaqueMapped<UnwrapPlan<Mapped>>>
+      : [NonNullable<Value>] extends [object]
+        ? OpaqueMapped<UnwrapPlan<Mapped>> | Nullish<Value>
+        : OpaqueMapped<Mapped>;
 
 const mapImpl = (source: QueryNode, mapFn: (value: any) => unknown): Query<unknown> => {
   if (source.expr.type.tag === "object") {
@@ -1600,7 +1679,7 @@ const mapImpl = (source: QueryNode, mapFn: (value: any) => unknown): Query<unkno
       type: { tag: "scalar" },
     });
   }
-  if (source.expr.type.tag === "list") {
+  if (source.expr.type.tag === "list" && !isScalarTypeRef(source.expr.type)) {
     const proto = itemQuery(source);
     const mapped = mapFn(proto);
     log("map items", printExpr(source.expr));
@@ -1608,7 +1687,7 @@ const mapImpl = (source: QueryNode, mapFn: (value: any) => unknown): Query<unkno
       _tag: "MapItems",
       parent: source.expr,
       mapped,
-      type: source.expr.type,
+      type: listRef({ tag: "scalar" }),
     });
   }
   log("map value", printExpr(source.expr));
@@ -1620,12 +1699,14 @@ const mapImpl = (source: QueryNode, mapFn: (value: any) => unknown): Query<unkno
   });
 };
 
+// Indexed conditional blocks reverse inference from callbacks without built-in `NoInfer<...>`,
+// avoiding sticky `NoInfer` leakage into generic callbacks like `Effect.succeed` and `Function.identity`.
 export function mapQuery<Value, Mapped, Error = never>(
-  mapFn: (value: NoInfer<MapInput<Value>>) => Mapped,
+  mapFn: (value: [MapInput<Value>][[Value] extends [any] ? 0 : never]) => Mapped,
 ): (source: QueryNode<Value, Error>) => Query<MapOutput<Value, Mapped>, Error>;
 export function mapQuery<Value, Mapped, Error = never>(
   source: QueryNode<Value, Error>,
-  mapFn: (value: NoInfer<MapInput<Value>>) => Mapped,
+  mapFn: (value: [MapInput<Value>][[Value] extends [any] ? 0 : never]) => Mapped,
 ): Query<MapOutput<Value, Mapped>, Error>;
 export function mapQuery(sourceOrMapFn: any, mapFn?: any): any {
   if (mapFn === undefined) {
@@ -1644,15 +1725,16 @@ const flatMapImpl = (source: QueryNode, flatMapFn: (value: unknown) => unknown):
   });
 };
 
+// Same non-sticky reverse-inference block as `mapQuery`.
 export function flatMapQuery<Value, Result, Error, Requirements, SourceError = never>(
   flatMapFn: (
-    value: Value,
+    value: [UnwrapOpaqueScalar<Value>][[Value] extends [any] ? 0 : never],
   ) => Effect.Effect<Result, Error, Requirements> | QueryNode<Result, Error>,
 ): (source: QueryNode<Value, SourceError>) => Query<Result, SourceError | Error>;
 export function flatMapQuery<Value, Result, Error, Requirements, SourceError = never>(
   source: QueryNode<Value, SourceError>,
   flatMapFn: (
-    value: Value,
+    value: [UnwrapOpaqueScalar<Value>][[Value] extends [any] ? 0 : never],
   ) => Effect.Effect<Result, Error, Requirements> | QueryNode<Result, Error>,
 ): Query<Result, SourceError | Error>;
 export function flatMapQuery(sourceOrFlatMapFn: any, flatMapFn?: any): any {
@@ -1758,7 +1840,7 @@ const fetchPage = <Item>(
     log("page\n" + compiled.document);
     const data = yield* execute(compiled);
     const items = (yield* interpretPlan(make(pageExpr), data, compiled.rootAlias)) as
-      | ReadonlyArray<Item>
+      | ReadonlyArray<UnwrapOpaqueScalar<Item>>
       | null
       | undefined;
     const info = readPath(data, [...connectionPath, "pageInfo"]) as
@@ -1792,7 +1874,11 @@ const fetchPage = <Item>(
  */
 export const pagesQuery = <Item, Error>(
   query: QueryNode<ReadonlyArray<Item> | null, Error>,
-): Stream.Stream<ReadonlyArray<Item>, QueryError<Error> | GraphQLPaginationError, GqlTransport> =>
+): Stream.Stream<
+  ReadonlyArray<UnwrapOpaqueScalar<Item>>,
+  QueryError<Error> | GraphQLPaginationError,
+  GqlTransport
+> =>
   Stream.unwrap(
     Effect.map(
       compiling(() => connectionOf(query.expr)),
@@ -1800,7 +1886,7 @@ export const pagesQuery = <Item, Error>(
         const after = connection.args?.after;
         return Stream.paginate<
           PageState,
-          ReadonlyArray<Item>,
+          ReadonlyArray<UnwrapOpaqueScalar<Item>>,
           QueryError<Error> | GraphQLPaginationError,
           GqlTransport
         >(
@@ -1812,7 +1898,10 @@ export const pagesQuery = <Item, Error>(
             fetchPage(query, connection, state).pipe(
               Effect.map(([items, next]) => [[items], next] as const),
             ) as Effect.Effect<
-              readonly [ReadonlyArray<ReadonlyArray<Item>>, Option.Option<PageState>],
+              readonly [
+                ReadonlyArray<ReadonlyArray<UnwrapOpaqueScalar<Item>>>,
+                Option.Option<PageState>,
+              ],
               QueryError<Error> | GraphQLPaginationError,
               GqlTransport
             >,
@@ -1824,5 +1913,8 @@ export const pagesQuery = <Item, Error>(
 /** Every node of a Relay connection, across all pages. */
 export const itemsQuery = <Item, Error>(
   query: QueryNode<ReadonlyArray<Item> | null, Error>,
-): Stream.Stream<Item, QueryError<Error> | GraphQLPaginationError, GqlTransport> =>
-  pagesQuery(query).pipe(Stream.flatMap(Stream.fromIterable));
+): Stream.Stream<
+  UnwrapOpaqueScalar<Item>,
+  QueryError<Error> | GraphQLPaginationError,
+  GqlTransport
+> => pagesQuery(query).pipe(Stream.flatMap(Stream.fromIterable));
