@@ -1811,6 +1811,7 @@ export type EmploymentLifecycleStage =
 export type EmploymentBasicResponseEorHiringModel =
   | "deu_solutions"
   | "deu_aug"
+  | "deu_aug_legacy"
   | "deu_aug_de3"
   | "deu_solutions_legacy"
   | "cze_consulting"
@@ -3836,13 +3837,13 @@ export type WebhookTriggerBillingParamsDocumentType =
   | "supplemental_service_credit_note"
   | "prefunding_credit_note"
   | "reconciliation_credit_note"
-  | "eor_reserve_invoice"
-  | "eor_reserve_credit_note"
-  | "contractor_management_invoice"
-  | "payroll_service_invoice"
-  | "credit_note"
-  | "peo_service_invoice"
   | "remote_plan_invoice"
+  | "payroll_service_invoice"
+  | "peo_service_invoice"
+  | "contractor_management_invoice"
+  | "credit_note"
+  | "eor_reserve_credit_note"
+  | "eor_reserve_invoice"
   | "cor_service_invoice"
   | "peo_payroll_invoice";
 export type WebhookTriggerBillingParamsEventType = "billing_document.issued";
@@ -4715,19 +4716,19 @@ export interface GetBillingDocumentPdfRequest {
 }
 export interface GetBillingDocumentPdfResponse {}
 export type GetBillingDocumentsRequestType =
+  | "prefunding_credit_note"
+  | "remote_plan_invoice"
+  | "payroll_service_invoice"
+  | "peo_service_invoice"
   | "reconciliation_invoice"
+  | "contractor_management_invoice"
+  | "credit_note"
+  | "prefunding_invoice"
+  | "reconciliation_credit_note"
+  | "supplemental_service_invoice"
+  | "eor_reserve_credit_note"
   | "supplemental_service_credit_note"
   | "eor_reserve_invoice"
-  | "eor_reserve_credit_note"
-  | "contractor_management_invoice"
-  | "prefunding_credit_note"
-  | "payroll_service_invoice"
-  | "credit_note"
-  | "reconciliation_credit_note"
-  | "peo_service_invoice"
-  | "supplemental_service_invoice"
-  | "remote_plan_invoice"
-  | "prefunding_invoice"
   | "cor_service_invoice"
   | "peo_payroll_invoice";
 export interface GetBillingDocumentsRequest {
@@ -4741,19 +4742,19 @@ export interface GetBillingDocumentsRequest {
   page_size?: number | undefined;
 }
 export type BillingDocumentsResponseDataBillingDocumentsItemBillingDocumentType =
+  | "prefunding_credit_note"
+  | "remote_plan_invoice"
+  | "payroll_service_invoice"
+  | "peo_service_invoice"
   | "reconciliation_invoice"
+  | "contractor_management_invoice"
+  | "credit_note"
+  | "prefunding_invoice"
+  | "reconciliation_credit_note"
+  | "supplemental_service_invoice"
+  | "eor_reserve_credit_note"
   | "supplemental_service_credit_note"
   | "eor_reserve_invoice"
-  | "eor_reserve_credit_note"
-  | "contractor_management_invoice"
-  | "prefunding_credit_note"
-  | "payroll_service_invoice"
-  | "credit_note"
-  | "reconciliation_credit_note"
-  | "peo_service_invoice"
-  | "supplemental_service_invoice"
-  | "remote_plan_invoice"
-  | "prefunding_invoice"
   | "cor_service_invoice"
   | "peo_payroll_invoice";
 export interface BillingDocumentsResponseDataBillingDocumentsItem {
@@ -4822,7 +4823,7 @@ export interface BulkEmploymentImportJobLastReuploadSummary {
 /** For a job that keeps money fields exact (`metadata.money_decimal_fields`), each currency's number of decimals by ISO 4217 code, such as `{"TND": 3, "EUR": 2, "JPY": 0}`. An opted-in field holds its amount in that currency's smallest unit: `12345` in TND is 12.345. Null for a job that keeps every amount in cents. */
 export type BulkEmploymentImportJobMoneyCurrencyDigitsMap = { [key: string]: number | undefined };
 export type BulkEmploymentImportJobJsonSchemaParamsCompanyAdminAccess = "delete" | "keep";
-/** The saved admin-access choice for a GP or EOR bulk offboarding, when enabled. */
+/** Deprecated. The bulk employment API never returns this field. It stays in the published schema until a later release removes it. */
 export interface BulkEmploymentImportJobJsonSchemaParams {
   company_admin_access?: BulkEmploymentImportJobJsonSchemaParamsCompanyAdminAccess | undefined;
 }
@@ -4850,6 +4851,8 @@ export interface ImportJobCombine {
   /** `merge`: rows with the same key became one row. `append`: the rows of each file were added in file order. */
   mode: ImportJobCombineMode;
 }
+/** File positions in combine order. Null for single-file jobs, open file sets, and jobs closed before file order was stored. Only on a single job's response, not in lists. */
+export type BulkEmploymentImportJobFileOrderList = Array<number>;
 export type PersonalDetailsNationalityList = Array<string>;
 /** Names of fields redacted because the caller lacks the required attribute permission */
 export type PersonalDetailsRedactedFieldsList = Array<string>;
@@ -5027,7 +5030,7 @@ export interface ImportJobFile {
   skipped_lines: ImportJobFileSkippedLinesList;
   status: ImportJobFileStatus;
 }
-/** The files added to the job, in order. Empty for a job that has no files yet. Only on a single job's response, not in lists. */
+/** The files added to the job, in position order. Empty for a job that has no files yet. Only on a single job's response, not in lists. */
 export type BulkEmploymentImportJobFilesList = Array<ImportJobFile>;
 /** Lists the identifiers of the file rows that don't match any existing row, exactly as the file wrote them. `last_reupload_summary.skipped` also counts rows that match an imported row, so it can be larger. Only the response to a `merge_only` re-upload, or to its Map fields confirm, fills this list. Every other single-job response sends an empty list, and job lists leave the field out. Tiger doesn't store the identifiers, because they can hold emails from the user's file and only describe that one upload. */
 export type BulkEmploymentImportJobReuploadUnmatchedIdentifiersList = Array<string>;
@@ -5059,7 +5062,7 @@ export type BulkEmploymentImportJobColumnMappingUnmappedColumnsList =
 export interface BulkEmploymentImportJobColumnMapping {
   /** The column names that have been automatically mapped by Tiger (rawr!) and maybe also by AI. */
   auto_mapped_columns?: BulkEmploymentImportJobColumnMappingAutoMappedColumnsList | undefined;
-  /** The map of schema fields paths to data columns. In a multi-file import job each data column also has `file_position`, and a header that is in several files is mapped once: that column stands for the header in every file. A header that one file has more than once is not shared with the other files: each of its columns is mapped by itself and stands for no column of another file. */
+  /** The map of schema field paths to data columns. AI-suggested columns may include `confidence_level` (`high`, `medium`, or `low`). In a multi-file import job each data column also has `file_position`, and a header that is in several files is mapped once: that column stands for the header in every file. A header that one file has more than once is not shared with the other files: each of its columns is mapped by itself and stands for no column of another file. */
   mapping: unknown;
   /** The data columns to map to. In a multi-file import job, the columns of all its files. */
   source_columns: BulkEmploymentImportJobColumnMappingSourceColumnsList;
@@ -5092,7 +5095,7 @@ export interface BulkEmploymentImportJob {
   money_currency_digits?: BulkEmploymentImportJobMoneyCurrencyDigitsMap | null | undefined;
   /** Identifies the columns of the job's current file: its headers, in order. It changes when a file with other columns is uploaded. */
   column_data_hash?: string | null | undefined;
-  /** The saved admin-access choice for a GP or EOR bulk offboarding, when enabled. */
+  /** Deprecated. The bulk employment API never returns this field. It stays in the published schema until a later release removes it. */
   json_schema_params?: BulkEmploymentImportJobJsonSchemaParams | undefined;
   /** * `draft` - **Deprecated**, the import job data has been uploaded and the job created, but not yet started * `uploaded` - **Deprecated**, replaced by the `draft` status * `in_progress` - Data is actively being imported * `finished` - The import job has finished processing * `failed` - The import job has failed completely, nothing has been imported */
   status: BulkEmploymentImportJobStatus;
@@ -5107,6 +5110,8 @@ export interface BulkEmploymentImportJob {
   agent_conversation_id?: string | null | undefined;
   legal_entity?: BulkEmploymentImportJobLegalEntity | null | undefined;
   combine?: ImportJobCombine | null | undefined;
+  /** File positions in combine order. Null for single-file jobs, open file sets, and jobs closed before file order was stored. Only on a single job's response, not in lists. */
+  file_order?: BulkEmploymentImportJobFileOrderList | null | undefined;
   /** Someone registered in Remote using a unique email address. */
   inserted_by: BulkEmploymentImportJobInsertedBy;
   /** How a re-uploaded CSV may be applied to this uploader's existing rows. The uploader lists them with `reupload_modes` in its config, and an empty list means none is offered. While the `bulk_uploader_reupload_modes` flag is off only `replace` is listed. */
@@ -5114,7 +5119,7 @@ export interface BulkEmploymentImportJob {
   errors?: BulkEmploymentImportJobErrorsList | undefined;
   /** File types this uploader accepts as an upload, as lowercase extensions without the dot (for example, csv, xlsx). Only an uploader that sets its own list refuses any other type, with a 422 that names these; an uploader without one publishes the default list and refuses nothing by type. */
   accepted_file_types?: BulkEmploymentImportJobAcceptedFileTypesList | undefined;
-  /** The files added to the job, in order. Empty for a job that has no files yet. Only on a single job's response, not in lists. */
+  /** The files added to the job, in position order. Empty for a job that has no files yet. Only on a single job's response, not in lists. */
   files?: BulkEmploymentImportJobFilesList | undefined;
   /** Metadata only Remote sets for the import job, for example whether it is a self-serve job */
   server_metadata?: unknown | undefined;
@@ -5806,16 +5811,20 @@ export interface PayCodeCustomConfiguration {
   /** JSON Schema the custom configuration values must match. Money values are whole numbers in the currency's minor unit, e.g. pence for GBP. */
   schema: unknown;
 }
+/** Incentive types mapped to this pay code in its country. Empty when no incentive type maps to it. */
+export type PayCodeIncentiveTypesList = Array<string>;
 export interface PayCode {
   /** Pay element category (e.g. time_and_attendance, bonus) */
   category: string;
-  /** Code to use in the `code` field of POST /v1/pay-items/bulk */
+  /** Pay item code. Global Payroll customers send it in the `code` field of POST /v1/pay-items/bulk. */
   code: string;
   custom_configuration?: PayCodeCustomConfiguration | undefined;
   /** Description of the pay code */
   description?: string | null | undefined;
   /** Customer-specific code used for bulk import mapping */
   external_import_code?: string | null | undefined;
+  /** Incentive types mapped to this pay code in its country. Empty when no incentive type maps to it. */
+  incentive_types?: PayCodeIncentiveTypesList | undefined;
   /** Human-readable name of the pay code */
   name: string;
   /** Unique identifier for this pay code */
@@ -7479,6 +7488,7 @@ export interface EmploymentShowResponseDataEmploymentContractorSettings {
 export type EmploymentShowResponseDataEmploymentEorHiringModel =
   | "deu_solutions"
   | "deu_aug"
+  | "deu_aug_legacy"
   | "deu_aug_de3"
   | "deu_solutions_legacy"
   | "cze_consulting"
@@ -7661,7 +7671,7 @@ export interface EmploymentShowResponseDataEmployment {
   bank_account_details: EmploymentShowResponseDataEmploymentBankAccountDetailsList;
   /** Documents associated with this employment (e.g., contracts, tax forms, identity documents). */
   files: EmploymentShowResponseDataEmploymentFilesList;
-  /** Whether an active discount fully waives the offboarding service charge (Termination) for this employment. The charge applies to a termination, and to a cancellation before the start date made by the customer. - `true`: a discount fully waives the charge, so the employer is not charged it on the reconciliation invoice. - `false`: no active discount fully waives the charge. Whether the charge applies to a given offboarding is decided separately, so `false` does not guarantee that the employer is charged. */
+  /** Whether an active discount fully waives the offboarding service charge (Termination) for this employment, for a termination requested now. The charge applies to a termination, and to a cancellation before the start date made by the customer. An offboarding that is already requested is judged on the waiver active when it was requested, which this field doesn't show. - `true`: a discount fully waives the charge, so the employer is not charged it on the reconciliation invoice. - `false`: no active discount fully waives the charge. Whether the charge applies to a given offboarding is decided separately, so `false` does not guarantee that the employer is charged. */
   is_offboarding_service_charge_waived?: boolean | null | undefined;
   /** The unique identifier (UUID) of the currently active contract for this employment. */
   active_contract_id?: string | undefined;
@@ -8529,6 +8539,7 @@ export type EmploymentContractorSettings = EmploymentShowResponseDataEmploymentC
 export type EmploymentEorHiringModel =
   | "deu_solutions"
   | "deu_aug"
+  | "deu_aug_legacy"
   | "deu_aug_de3"
   | "deu_solutions_legacy"
   | "cze_consulting"
@@ -8645,7 +8656,7 @@ export interface Employment {
   bank_account_details: EmploymentBankAccountDetailsList;
   /** Documents associated with this employment (e.g., contracts, tax forms, identity documents). */
   files: EmploymentFilesList;
-  /** Whether an active discount fully waives the offboarding service charge (Termination) for this employment. The charge applies to a termination, and to a cancellation before the start date made by the customer. - `true`: a discount fully waives the charge, so the employer is not charged it on the reconciliation invoice. - `false`: no active discount fully waives the charge. Whether the charge applies to a given offboarding is decided separately, so `false` does not guarantee that the employer is charged. */
+  /** Whether an active discount fully waives the offboarding service charge (Termination) for this employment, for a termination requested now. The charge applies to a termination, and to a cancellation before the start date made by the customer. An offboarding that is already requested is judged on the waiver active when it was requested, which this field doesn't show. - `true`: a discount fully waives the charge, so the employer is not charged it on the reconciliation invoice. - `false`: no active discount fully waives the charge. Whether the charge applies to a given offboarding is decided separately, so `false` does not guarantee that the employer is charged. */
   is_offboarding_service_charge_waived?: boolean | null | undefined;
   /** The unique identifier (UUID) of the currently active contract for this employment. */
   active_contract_id?: string | undefined;
@@ -9144,7 +9155,7 @@ export interface GetOnboardingEmploymentPreOnboardingRequirementsRequest {
 }
 /** Current status of this requirement for the given employment. */
 export type PreOnboardingRequirementStatus = "blocked" | "awaiting" | "finished" | "revised";
-/** Progress inside the requirement's own source, such as the right-to-work check or the customer's decision on the visa cost; null for document and acknowledgement requirements. */
+/** Progress inside the requirement's own source, such as the right-to-work check or the customer's decision on the visa cost; null for document, acknowledgement and minimum salary requirements. */
 export type PreOnboardingRequirementSubStatus =
   | "not_started"
   | "waiting_on_hire"
@@ -9160,8 +9171,9 @@ export type PreOnboardingRequirementType =
   | "document"
   | "acknowledgement"
   | "right_to_work"
-  | "visa_cost_approval";
-/** A pre-onboarding requirement (document, acknowledgement, right to work or visa cost approval) that must be fulfilled before an employee can be onboarded. */
+  | "visa_cost_approval"
+  | "minimum_salary";
+/** A pre-onboarding requirement (document, acknowledgement, right to work, visa cost approval or minimum salary) that must be fulfilled before an employee can be onboarded. */
 export interface PreOnboardingRequirement {
   /** The requirement that must be fulfilled before this one becomes available (if any). */
   depends_on_requirement: PreOnboardingRequirement | null;
@@ -9176,7 +9188,7 @@ export interface PreOnboardingRequirement {
   slug: string;
   /** Current status of this requirement for the given employment. */
   status: PreOnboardingRequirementStatus | null;
-  /** Progress inside the requirement's own source, such as the right-to-work check or the customer's decision on the visa cost; null for document and acknowledgement requirements. */
+  /** Progress inside the requirement's own source, such as the right-to-work check or the customer's decision on the visa cost; null for document, acknowledgement and minimum salary requirements. */
   sub_status: PreOnboardingRequirementSubStatus | null;
   /** Whether the requirement supports redlining (document requirements only). */
   supports_redlining: boolean | null;
@@ -9616,7 +9628,7 @@ export interface ResignationBeforeStartDate {
   contract_job_title: string;
   /** The original start date from the employee's contract. */
   contract_start_date: string;
-  /** Whether the offboarding service charge (Non-Termination) applies to this resignation today: true when the charge is effective for the company and no waiver covers it. Remote decides the final charge when it processes the offboarding, so a true value is not a guarantee of an invoice line. */
+  /** Whether the offboarding service charge (Non-Termination) applies to this resignation: true when, at the moment the resignation was requested, the charge was effective for the company and not waived. Remote decides the final charge when it processes the offboarding, so a true value is not a guarantee of an invoice line. */
   is_offboarding_service_charge_due: boolean;
   /** The date the employee submitted their resignation (UTC). */
   resignation_date: string;
@@ -9639,7 +9651,7 @@ export interface ResignationAfterStartDate {
   contract_start_date: string;
   /** The number of calendar days of notice required based on the contract terms and local labor laws. */
   days_of_notice: number;
-  /** Whether the offboarding service charge (Non-Termination) applies to this resignation today: true when the charge is effective for the company and no waiver covers it. Remote decides the final charge when it processes the offboarding, so a true value is not a guarantee of an invoice line. */
+  /** Whether the offboarding service charge (Non-Termination) applies to this resignation: true when, at the moment the resignation was requested, the charge was effective for the company and not waived. Remote decides the final charge when it processes the offboarding, so a true value is not a guarantee of an invoice line. */
   is_offboarding_service_charge_due: boolean;
   /** Human-readable breakdown of the employee's paid time off usage and balance (e.g., "Used until today: 60 days", "Waiting for approval: 0 days"). */
   paid_timeoffs_breakdown_labels: ResignationAfterStartDatePaidTimeoffsBreakdownLabelsList;
@@ -11954,8 +11966,8 @@ export type ResourceErrorResponseMessageCode =
   | "resource_not_found"
   | "resource_restricted"
   | "resource_invalid_state"
-  | "request_body_empty"
   | "parameter_value_unknown"
+  | "request_body_empty"
   | "request_internal_server_error"
   | "parameter_one_of_required_missing"
   | "parameter_too_many"
@@ -13108,7 +13120,7 @@ export const createJobTitleScreening: API.OperationMethod<
 }));
 
 export type CreateMagicLinkError = UnprocessableEntity | RemoteOpError;
-/** Magic links generator Generates a magic link for a passwordless authentication. To create a magic link for a company admin, you need to provide the `user_id` parameter. To create a magic link for an employee, you need to provide the `employment_id` parameter. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+/** Magic links generator Generates a magic link for a passwordless authentication. To create a magic link for a company admin, you need to provide the `user_id` parameter. To create a magic link for an employee, you need to provide the `employment_id` parameter. All non-deleted profiles on the user's account must belong to this company. When the account is not eligible, the request returns 422 and the user must sign in normally. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
 export const createMagicLink: API.OperationMethod<
   CreateMagicLinkRequest,
   MagicLinkResponse,
@@ -16353,7 +16365,7 @@ export type GetOnboardingEmploymentPreOnboardingRequirementsError =
   | Forbidden
   | NotFound
   | RemoteOpError;
-/** List pre-onboarding requirements for an employment Returns the list of pre-onboarding requirements -- both documents (e.g. master service agreements, individual labour agreements) and acknowledgements -- that must be fulfilled before the given employment can be onboarded. Each requirement carries its `type`, current `status`, and the requirement it `depends_on` (if any). ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
+/** List pre-onboarding requirements for an employment Returns the list of pre-onboarding requirements -- documents (e.g. master service agreements, individual labour agreements), acknowledgements, right to work checks, visa cost approvals and minimum salary checks -- that must be fulfilled before the given employment can be onboarded. Each requirement carries its `type`, current `status`, and the requirement it `depends_on` (if any). Right to work checks and visa cost approvals also report progress in `sub_status`. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
 export const getOnboardingEmploymentPreOnboardingRequirements: API.OperationMethod<
   GetOnboardingEmploymentPreOnboardingRequirementsRequest,
   IndexPreOnboardingRequirementsResponse,
@@ -18945,6 +18957,7 @@ function __c14(j: number): any {
           agent_conversation_id: S.optional(S.NullOr(S.String)),
           legal_entity: S.optional(S.NullOr(__S(454, __c14, 6))),
           combine: S.optional(S.NullOr(__S(455, __c14, 7))),
+          file_order: S.optional(S.NullOr(__S(10400, __c325, 0))),
           inserted_by: S.Unknown,
           reupload_modes: S.optional(__S(11200, __c350, 0)),
           errors: S.optional(__S(0, __c0, 0)),
@@ -19840,6 +19853,7 @@ function __c40(j: number): any {
           custom_configuration: S.optional(__S(1281, __c40, 1)),
           description: S.optional(S.NullOr(S.String)),
           external_import_code: S.optional(S.NullOr(S.String)),
+          incentive_types: S.optional(__S(0, __c0, 0)),
           name: S.String,
           slug: S.String,
           type: S.String,
