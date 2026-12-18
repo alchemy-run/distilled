@@ -132,7 +132,10 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "archil",
     ],
   ],
-  ["Identity", ["auth0", "better-auth", "clerk", "workos", "okta", "microsoft-graph"]],
+  [
+    "Identity",
+    ["auth0", "better-auth", "clerk", "workos", "okta", "microsoft-graph", "verified-inc"],
+  ],
   ["Secrets & certificates", ["onepassword", "doppler", "infisical", "unkey", "acme", "zerossl"]],
   [
     "Payments",
@@ -263,6 +266,8 @@ export const SEARCH_HINTS: Record<string, string> = {
   snapchat:
     "snap ads marketing api campaigns ad squads creatives audiences public profile stories spotlight conversions capi pixel",
   verified: "e-signature esign envelopes signing aml kyc compliance bankid",
+  "verified-inc":
+    "verified.inc identity verification kyc 1-click signup verify phone otp sms health insurance eligibility",
   whatsapp: "meta messaging cloud api business templates chat",
   line: "messaging api bot chat official account rich menu liff audiences insight",
   wechat: "weixin mp official accounts platform drafts publishing media comments messages china",
