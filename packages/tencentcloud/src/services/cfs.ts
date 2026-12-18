@@ -187,6 +187,7 @@ export interface CreateCfsRuleRequest {
   Priority: number;
   RWPermission?: string | undefined;
   UserPermission?: string | undefined;
+  RuleDescription?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -197,6 +198,7 @@ export interface CreateCfsRuleResponse {
   RWPermission?: string | undefined;
   UserPermission?: string | undefined;
   Priority?: number | undefined;
+  RuleDescription?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface CreateCfsSnapshotRequest {
@@ -692,6 +694,7 @@ export interface PGroupRuleInfo {
   RWPermission?: string | undefined;
   UserPermission?: string | undefined;
   Priority?: number | undefined;
+  RuleDescription?: string | undefined;
 }
 export type PGroupRuleInfoList = Array<PGroupRuleInfo>;
 export interface DescribeCfsRulesResponse {
@@ -1119,6 +1122,7 @@ export interface InputPermissionGroupRules {
   RWPermission: string;
   UserPermission: string;
   Priority: number;
+  RuleDescription?: string | undefined;
 }
 export type InputPermissionGroupRulesList = Array<InputPermissionGroupRules>;
 export interface OverrideCfsRulesRequest {
@@ -1287,6 +1291,7 @@ export interface UpdateCfsRuleRequest {
   RWPermission?: string | undefined;
   UserPermission?: string | undefined;
   Priority?: number | undefined;
+  RuleDescription?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1297,6 +1302,7 @@ export interface UpdateCfsRuleResponse {
   RWPermission?: string | undefined;
   UserPermission?: string | undefined;
   Priority?: number | undefined;
+  RuleDescription?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface UpdateCfsSnapshotAttributeRequest {
@@ -3494,6 +3500,7 @@ function __c40(j: number): any {
           RWPermission: S.optional(S.String),
           UserPermission: S.optional(S.String),
           Priority: S.optional(S.Number),
+          RuleDescription: S.optional(S.String),
         }),
       ).annotate({ identifier: "PGroupRuleInfo" });
     case 1:
@@ -4225,6 +4232,7 @@ function __c65(j: number): any {
           RWPermission: S.String,
           UserPermission: S.String,
           Priority: S.Number,
+          RuleDescription: S.optional(S.String),
         }),
       ).annotate({ identifier: "InputPermissionGroupRules" });
     case 1:
@@ -4567,6 +4575,7 @@ function __c82(j: number): any {
           RWPermission: S.optional(S.String),
           UserPermission: S.optional(S.String),
           Priority: S.optional(S.Number),
+          RuleDescription: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cfs", version: "2019-07-19", action: "UpdateCfsRule" })),
       ).annotate({ identifier: "UpdateCfsRuleRequest" });
@@ -4579,6 +4588,7 @@ function __c82(j: number): any {
           RWPermission: S.optional(S.String),
           UserPermission: S.optional(S.String),
           Priority: S.optional(S.Number),
+          RuleDescription: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateCfsRuleResponse" });
@@ -4627,6 +4637,7 @@ function __c85(j: number): any {
           Priority: S.Number,
           RWPermission: S.optional(S.String),
           UserPermission: S.optional(S.String),
+          RuleDescription: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cfs", version: "2019-07-19", action: "CreateCfsRule" })),
       ).annotate({ identifier: "CreateCfsRuleRequest" });
@@ -4639,6 +4650,7 @@ function __c85(j: number): any {
           RWPermission: S.optional(S.String),
           UserPermission: S.optional(S.String),
           Priority: S.optional(S.Number),
+          RuleDescription: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateCfsRuleResponse" });

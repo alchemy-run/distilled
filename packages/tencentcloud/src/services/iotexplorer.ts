@@ -3463,18 +3463,18 @@ export interface InvokeAISearchServiceRequest {
   ProductId: string;
   DeviceName: string;
   Query: string;
-  SummaryLang?: string | undefined;
-  ChannelId?: number | undefined;
   EnableSummary?: boolean | undefined;
+  SummaryLang?: string | undefined;
+  SearchMode?: number | undefined;
+  TimeZone?: string | undefined;
   StartTimeMs?: number | undefined;
   EndTimeMs?: number | undefined;
-  TimeZone?: string | undefined;
-  SearchMode?: number | undefined;
+  Order?: string | undefined;
   Limit?: number | undefined;
+  WithTaskInfo?: boolean | undefined;
+  ChannelId?: number | undefined;
   VectorSearchRadius?: number | undefined;
   VectorSearchTopK?: number | undefined;
-  Order?: string | undefined;
-  WithTaskInfo?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -12241,18 +12241,18 @@ function __c119(j: number): any {
           ProductId: S.String,
           DeviceName: S.String,
           Query: S.String,
-          SummaryLang: S.optional(S.String),
-          ChannelId: S.optional(S.Number),
           EnableSummary: S.optional(S.Boolean),
+          SummaryLang: S.optional(S.String),
+          SearchMode: S.optional(S.Number),
+          TimeZone: S.optional(S.String),
           StartTimeMs: S.optional(S.Number),
           EndTimeMs: S.optional(S.Number),
-          TimeZone: S.optional(S.String),
-          SearchMode: S.optional(S.Number),
+          Order: S.optional(S.String),
           Limit: S.optional(S.Number),
+          WithTaskInfo: S.optional(S.Boolean),
+          ChannelId: S.optional(S.Number),
           VectorSearchRadius: S.optional(S.Number),
           VectorSearchTopK: S.optional(S.Number),
-          Order: S.optional(S.String),
-          WithTaskInfo: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
