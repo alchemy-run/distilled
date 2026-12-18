@@ -24,6 +24,8 @@ import { toBase64 } from "@distilled.cloud/core/base64";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { reveal } from "@distilled.cloud/core/redacted";
+import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
@@ -167,16 +169,18 @@ const makePasswordCredentials = (
           authorization: basic,
           ...(config.withoutIpLock ? { withoutIpLock: 1 } : {}),
         }).pipe(
+          Effect.provide(lenient),
           Effect.provideService(Credentials, Effect.succeed({ ...checked, namespace: undefined })),
           Effect.provideService(HttpClient.HttpClient, tapped),
         ),
       ),
       Effect.mapError((cause) => loginFailed(cause.message || cause._tag, status)),
-      Effect.flatMap((response) =>
-        response.token === undefined
-          ? Effect.fail(loginFailed("the response has no token", status))
-          : Effect.succeed(response.token),
-      ),
+      Effect.flatMap((response) => {
+        const token: unknown = reveal(response?.token);
+        return typeof token === "string"
+          ? Effect.succeed(Redacted.make(token))
+          : Effect.fail(loginFailed("the response has no token", status));
+      }),
     );
     const mint = Effect.map(login, (token): CachedConfig => ({
       config: { ...checked, token },
