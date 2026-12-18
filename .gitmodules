@@ -818,3 +818,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-runreveal.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/ticketco/specs/spec-mirror-ticketco"]
+	path = packages/ticketco/specs/spec-mirror-ticketco
+	url = https://github.com/distilled-mirror/spec-mirror-ticketco.git
+	ignore = dirty
+	shallow = true

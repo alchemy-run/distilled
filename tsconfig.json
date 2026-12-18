@@ -686,6 +686,12 @@
       "path": "./packages/tencentcloud/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/ticketco/tsconfig.json"
+    },
+    {
+      "path": "./packages/ticketco/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/tiktok-business/tsconfig.json"
     },
     {
