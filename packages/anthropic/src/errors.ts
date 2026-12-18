@@ -80,7 +80,28 @@ export class MissingScopes
     /*@__PURE__*/ Schema.TaggedError<MissingScopes>()("MissingScopes", {
       message: Schema.String,
     }).pipe(Category.withAuthError),
-    [{ status: 403, message: { includes: "Missing required scopes" } }],
+    [
+      { status: 403, message: { includes: "Missing required scopes" } },
+      // The Claude Tag operations word it their own way: "the API key lacks
+      // the scope this request needs: `read:claude_tag` for a read, …".
+      { status: 403, message: { includes: "lacks the scope" } },
+    ],
+  ) {}
+
+/**
+ * HTTP 400 -- the organization is of a kind the endpoint does not serve:
+ * "this endpoint is not supported for this organization type" (probed
+ * 2026-12-17 on the spend-limit operations, with an API-billed
+ * organization; spend limits belong to organizations on a seat-based
+ * plan). The request was well formed, and no change to it will help.
+ */
+export class OrganizationTypeNotSupported
+  extends /*@__PURE__*/ applyErrorMatchers(
+    /*@__PURE__*/ Schema.TaggedError<OrganizationTypeNotSupported>()(
+      "OrganizationTypeNotSupported",
+      { message: Schema.String },
+    ).pipe(Category.withBadRequestError),
+    [{ status: 400, message: { includes: "not supported for this organization type" } }],
   ) {}
 
 /**
@@ -119,14 +140,20 @@ export type DefaultErrors =
   | CoreConflict
   | OAuthTokenRequired
   | MissingScopes
+  | OrganizationTypeNotSupported
   | ClientErrors;
 
 /**
  * The errors declared on the Anthropic service: any operation can return them,
  * and every generated operation lists them as its `serviceErrors`. Each of
  * core's status classes (401, 403, 404, 429, the 5xx ...), and the two 403s
- * that say which credential would have worked: {@link OAuthTokenRequired}
- * and {@link MissingScopes}.
+ * that say which credential would have worked ({@link OAuthTokenRequired}
+ * and {@link MissingScopes}), and {@link OrganizationTypeNotSupported}.
  */
-export const AnthropicServiceErrors = [...API_ERRORS, OAuthTokenRequired, MissingScopes] as const;
+export const AnthropicServiceErrors = [
+  ...API_ERRORS,
+  OAuthTokenRequired,
+  MissingScopes,
+  OrganizationTypeNotSupported,
+] as const;
 export type AnthropicServiceError = InstanceType<(typeof AnthropicServiceErrors)[number]>;
