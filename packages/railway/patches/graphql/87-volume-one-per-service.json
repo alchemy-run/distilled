@@ -1,0 +1,23 @@
+{
+  "description": "Observed live on 2026-11-10 (22:19Z, a throwaway project deleted by id afterwards): volumeCreate with serviceId set to a service that already had one attached volume returned HTTP 200, data null, {\"message\":\"Service <serviceId> would have 2 volumes attached after this patch (<attachedVolumeId>, <newVolumeId>). A service can only have one volume.\",\"path\":[\"volumeCreate\"],\"extensions\":{\"code\":\"BAD_USER_INPUT\"},\"traceId\":\"3320918038885003845\"}, which decoded as the catch-all RailwayValidationError. The refusal is not clean: the volume it names as new was created anyway and stayed in the project, detached, until deleted by id. Match the message to RailwayServiceHasVolume; messageIncludes outranks the BAD_USER_INPUT code matcher of RailwayValidationError.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/errors/RailwayServiceHasVolume",
+      "value": {
+        "description": "The service already has a volume attached, and Railway allows one volume per service. Railway may still have created the new volume, detached: observe the project's volumes before retrying or cleaning up.",
+        "category": "conflict",
+        "matchers": [
+          {
+            "messageIncludes": "A service can only have one volume"
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/volumeCreate/errors/-",
+      "value": "RailwayServiceHasVolume"
+    }
+  ]
+}

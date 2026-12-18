@@ -268,6 +268,17 @@ const RailwayServiceDomainCreateFailedSpec: ErrorSpec<RailwayServiceDomainCreate
   { retryable: true },
 );
 
+/** The service already has a volume attached, and Railway allows one volume per service. Railway may still have created the new volume, detached: observe the project's volumes before retrying or cleaning up. */
+export class RailwayServiceHasVolume extends S.TaggedError<RailwayServiceHasVolume>()(
+  "RailwayServiceHasVolume",
+  errorFields,
+).pipe(Category.withConflictError) {}
+const RailwayServiceHasVolumeSpec: ErrorSpec<RailwayServiceHasVolume> = errorSpec(
+  RailwayServiceHasVolume,
+  "RailwayServiceHasVolume",
+  [{ messageIncludes: "A service can only have one volume" }],
+);
+
 /** Service domain creation ran before the service instance became visible. Observed in Alchemy ServiceDomain lifecycle: ServiceInstance not found. */
 export class RailwayServiceInstanceNotFound extends S.TaggedError<RailwayServiceInstanceNotFound>()(
   "RailwayServiceInstanceNotFound",
@@ -348,6 +359,7 @@ export type RailwayError =
   | RailwaySandboxNotFound
   | RailwaySandboxValidationError
   | RailwayServiceDomainCreateFailed
+  | RailwayServiceHasVolume
   | RailwayServiceInstanceNotFound
   | RailwayUnauthenticated
   | RailwayValidationError;
@@ -18906,14 +18918,14 @@ export const Railway = {
     ),
   volumeCreate: (args: {
     readonly input: VolumeCreateInput;
-  }): Query<Volume, RailwayNotFound | RailwayGlobalError> =>
+  }): Query<Volume, RailwayNotFound | RailwayServiceHasVolume | RailwayGlobalError> =>
     root(
       "mutation",
       "volumeCreate",
       Volume,
       args,
       { input: "VolumeCreateInput!" },
-      [RailwayNotFoundSpec, ...globalErrors],
+      [RailwayNotFoundSpec, RailwayServiceHasVolumeSpec, ...globalErrors],
       { type: "Volume!" },
     ),
   volumeDelete: (args: {
