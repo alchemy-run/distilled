@@ -719,10 +719,10 @@ function collectPayloadUnionShapeIds(model: SmithyModel): Set<string> {
 const IDENTIFIER_SHAPE = /(Arn|ARN|Arns|Id|ID|Ids|IDs|Identifier|Identifiers|Name|Names|UID)$/;
 /** Names that still hold a secret, whatever their suffix. */
 const SECRET_SHAPE =
-  /secret|password|passwd|passphrase|token|credential|privatekey|apikey|signature|otp|ssn|cvv|sensitive/i;
-/** Names that identify a person rather than a resource (personal data). */
+  /secret|password|passwd|passphrase|token|credential|privatekey|apikey|signature|otp|ssn|cvv|sensitive|session|externalid/i;
+/** Names that identify a person, a business or a place rather than a resource (personal data). */
 const PERSONAL_SHAPE =
-  /^(user)?name$|user|first|last|given|surname|middle|legal|company|holder|calling|display|contact|person|full|nick|maiden|principal|player|speaker|fraudster|customer|attendee|host|member|patient|author|family|street|signatory|inviter|contributor|approver|responder|dicom|study|series/i;
+  /^(user)?name$|user|first|last|given|surname|middle|legal|company|holder|calling|display|contact|person|full|nick|maiden|principal|player|speaker|fraudster|customer|attendee|host|member|patient|author|family|street|signatory|inviter|contributor|approver|responder|dicom|study|series|tax|registration|handshake|distinguished|social|place/i;
 
 /**
  * Whether a `@sensitive` string shape is a resource identifier, which callers

@@ -309,14 +309,14 @@ export type TaxRegistrationType =
   | "NPWP"
   | "NCID"
   | (string & {});
-export type TaxRegistrationId = string;
+export type TaxRegistrationId = redacted.Redacted<string>;
 export type TaxLocalityCode = string;
 export interface TaxRegistration {
   countryCode: string;
   state?: redacted.Redacted<string> | undefined;
   collectionType: string;
   registrationType?: TaxRegistrationType | undefined;
-  registrationId?: string | undefined;
+  registrationId?: redacted.Redacted<string> | undefined;
   locality?: string | undefined;
 }
 export type TaxRegistrationList = TaxRegistration[];
@@ -3500,7 +3500,7 @@ function __c11(j: number): any {
           state: S.optional(SensitiveString),
           collectionType: S.String,
           registrationType: S.optional(S.String),
-          registrationId: S.optional(S.String),
+          registrationId: S.optional(SensitiveString),
           locality: S.optional(S.String),
         }),
       ).annotate({ identifier: "TaxRegistration" });

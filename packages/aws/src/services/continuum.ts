@@ -753,10 +753,10 @@ export interface CreateCodeScanOutput {
 }
 export type CollectorType = "AWS_COLLECTOR" | (string & {});
 export type KubernetesClusterRoleArn = string;
-export type KubernetesClusterExternalId = string;
+export type KubernetesClusterExternalId = redacted.Redacted<string>;
 export interface KubernetesClusterRoleConfiguration {
   roleArn: string;
-  externalId?: string | undefined;
+  externalId?: redacted.Redacted<string> | undefined;
 }
 export type CollectorClientToken = string;
 export type TagKey = string;
@@ -900,11 +900,11 @@ export interface GitLabConfiguration {
 }
 export type IntegrationS3BucketName = string;
 export type IntegrationS3RoleArn = string;
-export type IntegrationS3ExternalId = string;
+export type IntegrationS3ExternalId = redacted.Redacted<string>;
 export interface S3Configuration {
   bucket: string;
   roleArn: string;
-  externalId: string;
+  externalId: redacted.Redacted<string>;
 }
 export type ProviderConfiguration =
   | { github: GitHubConfiguration; gitlab?: undefined; s3?: undefined }
@@ -2738,7 +2738,7 @@ export interface UpdateEnvironmentOutput {
 }
 export interface UpdateS3Configuration {
   roleArn: string;
-  externalId?: string | undefined;
+  externalId?: redacted.Redacted<string> | undefined;
 }
 export type UpdateProviderConfiguration = { s3: UpdateS3Configuration };
 export interface UpdateIntegrationInput {
@@ -6124,7 +6124,7 @@ function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ roleArn: S.String, externalId: S.optional(S.String) }),
+        S.Struct({ roleArn: S.String, externalId: S.optional(SensitiveString) }),
       ).annotate({ identifier: "KubernetesClusterRoleConfiguration" });
   }
 }
@@ -6275,7 +6275,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GitLabConfiguration" });
     case 3:
       return S.suspend(() =>
-        S.Struct({ bucket: S.String, roleArn: S.String, externalId: S.String }),
+        S.Struct({ bucket: S.String, roleArn: S.String, externalId: SensitiveString }),
       ).annotate({ identifier: "S3Configuration" });
     case 4:
       return S.Union([

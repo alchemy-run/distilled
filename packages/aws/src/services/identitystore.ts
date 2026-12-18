@@ -323,10 +323,10 @@ export interface DescribeGroupRequest {
   GroupId: string;
 }
 export type ExternalIdIssuer = redacted.Redacted<string>;
-export type ExternalIdIdentifier = string;
+export type ExternalIdIdentifier = redacted.Redacted<string>;
 export interface ExternalId {
   Issuer: redacted.Redacted<string>;
-  Id: string;
+  Id: redacted.Redacted<string>;
 }
 export type ExternalIds = ExternalId[];
 export type StringType = string;
@@ -1482,7 +1482,7 @@ function __c4(j: number): any {
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ Issuer: SensitiveString, Id: S.String })).annotate({
+      return S.suspend(() => S.Struct({ Issuer: SensitiveString, Id: SensitiveString })).annotate({
         identifier: "ExternalId",
       });
   }

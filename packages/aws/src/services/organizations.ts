@@ -492,10 +492,10 @@ export interface AcceptHandshakeRequest {
   OneTimePasscode?: redacted.Redacted<string> | undefined;
 }
 export type HandshakeArn = string;
-export type HandshakePartyId = string;
+export type HandshakePartyId = redacted.Redacted<string>;
 export type HandshakePartyType = "ACCOUNT" | "ORGANIZATION" | "EMAIL" | (string & {});
 export interface HandshakeParty {
-  Id: string;
+  Id: redacted.Redacted<string>;
   Type: HandshakePartyType;
 }
 export type HandshakeParties = HandshakeParty[];
@@ -5107,7 +5107,7 @@ function __c16(j: number): any {
 function __c17(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ Id: S.String, Type: S.String })).annotate({
+      return S.suspend(() => S.Struct({ Id: SensitiveString, Type: S.String })).annotate({
         identifier: "HandshakeParty",
       });
     case 1:

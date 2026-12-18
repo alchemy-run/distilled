@@ -799,13 +799,13 @@ export interface ListSocialConnectionsRequest {
 }
 export type SocialConnectionStatus = "AUTHORIZED" | "EXPIRED" | "PAGE_REQUIRED" | (string & {});
 export type SocialPageName = string;
-export type SocialAccountName = string;
+export type SocialAccountName = redacted.Redacted<string>;
 export interface SocialConnectionSummary {
   Id: string;
   Platform: Platform;
   Status: SocialConnectionStatus;
   PageName?: string | undefined;
-  AccountName?: string | undefined;
+  AccountName?: redacted.Redacted<string> | undefined;
   ConnectedAt?: Date | undefined;
   ExpiresAt?: Date | undefined;
 }
@@ -2394,7 +2394,7 @@ function __c17(j: number): any {
           Platform: S.String,
           Status: S.String,
           PageName: S.optional(S.String),
-          AccountName: S.optional(S.String),
+          AccountName: S.optional(SensitiveString),
           ConnectedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           ExpiresAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
