@@ -268,8 +268,9 @@ describe("ok:false envelopes", () => {
     });
     expect(error).toBeInstanceOf(SlackError);
     expect(error).toMatchObject({ code: "some_future_slug" });
-    // The message is omitted when it would only repeat the slug.
-    expect((error as SlackError).message).toBe("");
+    // With no detail to add, the message is the slug, so the error never
+    // prints as a bare `SlackError: `.
+    expect((error as SlackError).message).toBe("some_future_slug");
   });
 
   test("missing_scope keeps needed/provided", async () => {

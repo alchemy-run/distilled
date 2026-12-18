@@ -4135,6 +4135,7 @@ export type UnarchiveConversationError =
   | MethodNotSupportedForChannelType
   | MissingScope
   | NotArchived
+  | NotInChannel
   | SlackOpError;
 /** Reverses conversation archival. Required scopes -- bot: `groups:write`, `im:write`, `mpim:write`, `channels:write`, `channels:manage`; user: `groups:write`, `im:write`, `mpim:write`, `channels:write` Rate limit tier: 2 Method-specific errors (each a typed error named after its slug): - `channel_not_found` -- Value passed for `channel` was invalid. - `method_not_supported_for_channel_type` -- This type of conversation cannot be used with this method. - `missing_scope` -- The calling token is not granted the necessary scopes to complete this operation. - `not_archived` -- Channel is not archived. - `channel_frozen` -- The channel is frozen and can't be unarchived. See https://docs.slack.dev/reference/methods/conversations.unarchive */
 export const unarchiveConversation: API.OperationMethod<
@@ -4151,6 +4152,7 @@ export const unarchiveConversation: API.OperationMethod<
     MethodNotSupportedForChannelType,
     MissingScope,
     NotArchived,
+    NotInChannel,
   ],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,

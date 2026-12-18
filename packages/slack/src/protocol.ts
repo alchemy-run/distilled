@@ -276,7 +276,8 @@ const decode = ({ response, outputAst, errors: errorClasses }: DecodeArgs) =>
       if (slug !== undefined) {
         const slackError = declaredError(errorClasses, SlackError, {
           code: slug,
-          ...(message !== slug ? { message } : {}),
+          // Always set: an error with no message prints as a bare `SlackError: `.
+          message,
           ...(typeof json?.needed === "string" ? { needed: json.needed } : {}),
           ...(typeof json?.provided === "string" ? { provided: json.provided } : {}),
           ...(detailMessages.length > 0 ? { messages: detailMessages } : {}),
