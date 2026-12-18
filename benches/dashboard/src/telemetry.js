@@ -13,7 +13,7 @@ const LEVELS = [
   {
     id: "debug",
     label: "debug",
-    how: "Operation, plus an Attempt span for every try (even the first) with the request's method, host and status, and spans for distilled's internals: setup, serialize, sign, deserialize, retry backoff, and the read of a GenAI stream.",
+    how: "Operation, plus an Attempt span for every try (even the first), Effect's HTTP span inside each, and spans for distilled's internals: setup, serialize, sign, deserialize, retry backoff, and the read of a GenAI stream.",
     enable: ["Effect.provide(TelemetryDebug.layer)"],
   },
 ];

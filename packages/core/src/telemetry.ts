@@ -702,13 +702,8 @@ const exporting = (fiber: Fiber.Fiber<unknown, unknown>): boolean => {
  *   operation:   one CLIENT span. Effect's HTTP span is switched off and
  *                protocols copy its facts (status, host, request id) onto
  *                this span, so one span per call.
- *   debug:       the span is the parent of one `Attempt` span per try,
- *                which gets the same request facts, and of distilled's
- *                internal spans.
- *
- * Effect's HTTP span stays off in every mode: it records the full URL, and
- * a URL can hold a secret Effect can't see (a sensitive path label, a
- * token in the base URL, a presigned signature).
+ *   debug:       the span is the parent of Effect's HTTP span (one per
+ *                attempt) and of distilled's internal spans.
  *
  * Effect's switches apply as Effect's HttpClient applies them, for one call
  * or for the operations bound under them (`yield* operation`):
@@ -754,7 +749,9 @@ const traceCall = <A, E, R>(
   const propagating = !traceOff && fiber.getRef(HttpClient.TracerPropagationEnabled);
   const propagate = propagating ? info.propagate : undefined;
   if (traceOff || !exporting(fiber)) {
-    let body = Effect.provideService(run(input), HttpClient.TracerDisabledWhen, always);
+    let body = run(input);
+    if (debug === undefined)
+      body = Effect.provideService(body, HttpClient.TracerDisabledWhen, always);
     if (propagate !== undefined) {
       const span = Context.getOrUndefined(fiber.context, Tracer.ParentSpan);
       if (span !== undefined) body = Effect.provideService(body, Forward, { span, propagate });
@@ -799,16 +796,16 @@ const traceCall = <A, E, R>(
       retryErrors: [],
       retryDelayMs: 0,
     };
-    return Effect.updateContext(body, (context: Context.Context<any>) => {
-      const traced = Context.add(
-        Context.add(context, OperationSpan, call),
-        HttpClient.TracerDisabledWhen,
-        always,
-      );
+    if (debug !== undefined) {
       // ParentSpan directly: withParentSpan would also push a name-only
       // stack frame, printed twice next to the failure frame.
-      return debug === undefined ? traced : Context.add(traced, Tracer.ParentSpan, span);
-    });
+      return Effect.updateContext(body, (context: Context.Context<any>) =>
+        Context.add(Context.add(context, OperationSpan, call), Tracer.ParentSpan, span),
+      );
+    }
+    return Effect.updateContext(body, (context: Context.Context<any>) =>
+      Context.add(Context.add(context, OperationSpan, call), HttpClient.TracerDisabledWhen, always),
+    );
   };
   const name = info.rename?.(attributes) ?? info.name;
   const options = { kind: info.kind, attributes };
