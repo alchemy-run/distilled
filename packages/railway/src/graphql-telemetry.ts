@@ -264,6 +264,10 @@ export const TELEMETRY: GraphQLTelemetry = {
       environmentId: [{ name: "railway.environment_id" }],
       serviceId: [{ name: "railway.service_id" }],
     },
+    "query.signalRollout": {
+      projectId: [{ name: "railway.project_id" }],
+      rolloutId: [{ name: "railway.rollout_id" }],
+    },
     "query.sshPublicKeys": { workspaceId: [{ name: "railway.workspace_id" }] },
     "query.tcpProxies": {
       environmentId: [{ name: "railway.environment_id" }],
