@@ -1012,6 +1012,7 @@ export interface SSHConfig {
   LoginCommand?: string | null | undefined;
   IsAddressChanged?: boolean | null | undefined;
   PodSSHInfo?: PodSSHInfo | null | undefined;
+  DisableSharedPublicAccess?: boolean | undefined;
 }
 export interface CreateNotebookRequest {
   Name: string;
@@ -11986,6 +11987,7 @@ function __c93(j: number): any {
           LoginCommand: S.optional(S.NullOr(S.String)),
           IsAddressChanged: S.optional(S.NullOr(S.Boolean)),
           PodSSHInfo: S.optional(S.NullOr(__S(2976, __c93, 0))),
+          DisableSharedPublicAccess: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SSHConfig" });
   }

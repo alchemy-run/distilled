@@ -5738,6 +5738,8 @@ export interface UserInfo {
   UserType?: string | undefined;
   UserAlias?: string | undefined;
   AccountType?: string | undefined;
+  PolicySetLength?: number | undefined;
+  WorkGroupSetLength?: number | undefined;
 }
 export type UserInfoList = Array<UserInfo>;
 export interface DescribeUsersResponse {
@@ -21613,6 +21615,8 @@ function __c185(j: number): any {
           UserType: S.optional(S.String),
           UserAlias: S.optional(S.String),
           AccountType: S.optional(S.String),
+          PolicySetLength: S.optional(S.Number),
+          WorkGroupSetLength: S.optional(S.Number),
         }),
       ).annotate({ identifier: "UserInfo" });
     case 2:
