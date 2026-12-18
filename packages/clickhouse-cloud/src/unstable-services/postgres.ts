@@ -260,6 +260,7 @@ export interface PostgresService {
   /** Hostname for the Postgres service */
   hostname?: string | undefined;
   deletionProtection?: boolean | undefined;
+  mcpEnabled?: boolean | undefined;
   /** Earliest point in time the service can be restored to with the restore endpoint. ISO-8601. Only present for a primary service once its first backup has completed. */
   earliestRestoreTime?: string | undefined;
 }
@@ -973,6 +974,7 @@ function __c0(j: number): any {
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           hostname: S.optional(S.String),
           deletionProtection: S.optional(S.Boolean),
+          mcpEnabled: S.optional(S.Boolean),
           earliestRestoreTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "PostgresService" });
