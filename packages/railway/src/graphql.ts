@@ -89,6 +89,20 @@ const RailwayLoginSessionNotFoundSpec: ErrorSpec<RailwayLoginSessionNotFound> = 
   [{ code: "BAD_USER_INPUT", messageIncludes: "does not exist" }],
 );
 
+/** Another environment, service, or volume in the project (including a volume deleted within the last 48 hours) already holds this name. */
+export class RailwayNameTaken extends S.TaggedError<RailwayNameTaken>()(
+  "RailwayNameTaken",
+  errorFields,
+).pipe(Category.withConflictError) {}
+const RailwayNameTakenSpec: ErrorSpec<RailwayNameTaken> = errorSpec(
+  RailwayNameTaken,
+  "RailwayNameTaken",
+  [
+    { messageIncludes: "An environment with that name already exists" },
+    { messageIncludes: "already exists in this project" },
+  ],
+);
+
 /** The selected resource or a required dependency was not found. */
 export class RailwayNotFound extends S.TaggedError<RailwayNotFound>()(
   "RailwayNotFound",
@@ -324,6 +338,7 @@ export type RailwayError =
   | RailwayInternalError
   | RailwayInvalidServiceName
   | RailwayLoginSessionNotFound
+  | RailwayNameTaken
   | RailwayNotFound
   | RailwayOperationInProgress
   | RailwayPlanLimitExceeded
@@ -16994,14 +17009,14 @@ export const Railway = {
     ),
   environmentCreate: (args: {
     readonly input: EnvironmentCreateInput;
-  }): Query<Environment, RailwayNotFound | RailwayGlobalError> =>
+  }): Query<Environment, RailwayNameTaken | RailwayNotFound | RailwayGlobalError> =>
     root(
       "mutation",
       "environmentCreate",
       Environment,
       args,
       { input: "EnvironmentCreateInput!" },
-      [RailwayNotFoundSpec, ...globalErrors],
+      [RailwayNameTakenSpec, RailwayNotFoundSpec, ...globalErrors],
       { type: "Environment!" },
     ),
   environmentDelete: (args: {
@@ -18066,14 +18081,17 @@ export const Railway = {
     ),
   serviceCreate: (args: {
     readonly input: ServiceCreateInput;
-  }): Query<Service, RailwayInvalidServiceName | RailwayNotFound | RailwayGlobalError> =>
+  }): Query<
+    Service,
+    RailwayInvalidServiceName | RailwayNameTaken | RailwayNotFound | RailwayGlobalError
+  > =>
     root(
       "mutation",
       "serviceCreate",
       Service,
       args,
       { input: "ServiceCreateInput!" },
-      [RailwayInvalidServiceNameSpec, RailwayNotFoundSpec, ...globalErrors],
+      [RailwayInvalidServiceNameSpec, RailwayNameTakenSpec, RailwayNotFoundSpec, ...globalErrors],
       { type: "Service!" },
     ),
   serviceDelete: (args: {
@@ -19021,14 +19039,14 @@ export const Railway = {
   volumeUpdate: (args: {
     readonly input: VolumeUpdateInput;
     readonly volumeId: string;
-  }): Query<Volume, RailwayNotFound | RailwayGlobalError> =>
+  }): Query<Volume, RailwayNameTaken | RailwayNotFound | RailwayGlobalError> =>
     root(
       "mutation",
       "volumeUpdate",
       Volume,
       args,
       { input: "VolumeUpdateInput!", volumeId: "String!" },
-      [RailwayNotFoundSpec, ...globalErrors],
+      [RailwayNameTakenSpec, RailwayNotFoundSpec, ...globalErrors],
       { type: "Volume!" },
     ),
   webhookTest: (args: {
