@@ -89,12 +89,19 @@ separate from the observed numeric IDs.
 
 ## Sensitive fields
 
-A string field that returns a credential is marked with
+A scalar output field that returns a credential (a string or JSON/variable map
+scalar) is marked with
 `{ "op": "add", "path": "/types/<Type>/fields/<field>/sensitive", "value": true }`
 ([90-sensitive-fields.json](90-sensitive-fields.json)). The generated type
-becomes `Redacted.Redacted<string>`, and the client wraps the value in
-`Redacted` when it reads the response. Conversion rejects the mark on an
-argument or input field, and on an output field that is not a string scalar,
-so fields typed `EnvironmentVariables`
-(`variables`, `variablesForServiceDeployment`, `DeploymentSnapshot.variables`)
-and JSON fields such as `Environment.config` stay unmarked.
+becomes `Redacted.Redacted<...>`, and the client wraps the value in `Redacted`
+when it reads the response. A scalar input field or operation argument that
+accepts a secret under a generic name not caught by the shared name rule is
+marked with `.../inputFields/<field>/sensitive` or `.../args/<arg>/sensitive`
+([91-sensitive-variable-inputs.json](91-sensitive-variable-inputs.json)) so
+their generated types become `Redacted.Redacted<T>`, and the client unwraps
+`Redacted` values before sending the request.
+Conversion rejects the mark on any input or output that is not a scalar;
+`EnvironmentVariables` maps and `DatabasePasswordResetResponse.updatedVariables`
+are marked in `90-sensitive-fields.json` and
+`91-sensitive-variable-inputs.json`, while JSON fields such as
+`Environment.config` stay plain.
