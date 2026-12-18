@@ -2479,7 +2479,6 @@ export interface IMerchantString {
   onboardingStepStates?: PartialRecordOnboardingStepKeyOnboardingStepState | undefined;
   creditSeed: string;
   withdrawSettlementLocation: SettlementLocations;
-  enforceJwt: boolean;
   enforceCheckoutJwt?: boolean | undefined;
   externalVerificationLinks?: boolean | undefined;
   whitelistedAncestorUrls?: IMerchantStringWhitelistedAncestorUrlsList | undefined;
@@ -2676,7 +2675,6 @@ export interface EditMerchantRequest {
     | MerchantPutRequestBodyContentApplicationJsonSchemaSettlementAddresses
     | undefined;
   brand?: MerchantBrandSettings | undefined;
-  enforceJwt?: boolean | undefined;
   cryptoPayinSettings?:
     | PickCryptoPayInSettingsCustomerEmailNotificationsOrMerchantEmailNotifications
     | undefined;
@@ -3087,7 +3085,6 @@ export interface ExternalMerchantResponse {
   isIsv?: boolean | undefined;
   globalOnboarding?: boolean | undefined;
   creditSeed: string;
-  enforceJwt: boolean;
   enforceCheckoutJwt?: boolean | undefined;
   externalVerificationLinks?: boolean | undefined;
   whitelistedAncestorUrls?: ExternalMerchantResponseWhitelistedAncestorUrlsList | undefined;
@@ -4874,10 +4871,46 @@ export interface OrchestrationTraversalStep {
   operation?: string | undefined;
 }
 export type OrchestrationInfoGraphTraversalList = Array<OrchestrationTraversalStep>;
-export type OrchestrationInfoProcessorListList = Array<PaymentProcessor>;
+/** What an orchestration rule can route a payment to. */
+export type RoutingTarget =
+  | "payarc"
+  | "mock"
+  | "shift4"
+  | "greenlight"
+  | "netevia"
+  | "nmi_direct"
+  | "mvb"
+  | "fifththird"
+  | "natwest"
+  | "crb"
+  | "highnote"
+  | "highnote2"
+  | "nuveiv1"
+  | "koard"
+  | "fallback_payarc_shift4"
+  | "fallback_shift4_payarc"
+  | "fallback_shift4_nuvei"
+  | "fallback_nuvei_payarc"
+  | "fallback_payarc_nuvei"
+  | "fallback_shift4_greenlight"
+  | "fallback_greenlight_shift4"
+  | "fallback_natwest_shift4"
+  | "fallback_natwest_nuvei"
+  | "fallback_natwest_shift4_payarc"
+  | "fallback_natwest_shift4_nuvei"
+  | "fallback_shift4_natwest_payarc"
+  | "fallback_nuvei_natwest_payarc"
+  | "fallback_natwest_nuvei_payarc"
+  | "fallback_mvb_fifththird_shift4_payarc"
+  | "fallback_fifththird_mvb_shift4_payarc"
+  | "fallback_mvb_nuvei"
+  | "fallback_nuvei_fifththird"
+  | "fallback_fifththird_nuvei"
+  | (string & {});
+export type OrchestrationInfoProcessorListList = Array<RoutingTarget>;
 export type OrchestrationFailedAttemptModifiersList = Array<ProcessorModifierKind>;
 export interface OrchestrationFailedAttempt {
-  processor: PaymentProcessor;
+  processor: RoutingTarget;
   paymentId?: string | undefined;
   authCode?: string | undefined;
   panType?: PanType | undefined;
@@ -4892,7 +4925,7 @@ export interface OrchestrationInfo {
   resolvedPath?: string | undefined;
   graphTraversal?: OrchestrationInfoGraphTraversalList | undefined;
   processorList?: OrchestrationInfoProcessorListList | undefined;
-  successfulProcessor?: PaymentProcessor | undefined;
+  successfulProcessor?: RoutingTarget | undefined;
   usedFallback?: boolean | undefined;
   failedAttempts?: OrchestrationInfoFailedAttemptsList | undefined;
   storedCredentialSent?: StoredCredentialSent | undefined;
@@ -9882,7 +9915,6 @@ function __c7(j: number): any {
           billingEmails: S.optional(__S(2656, __c83, 0)),
           settlementAddresses: S.optional(__S(224, __c7, 0)),
           brand: S.optional(__S(288, __c9, 0)),
-          enforceJwt: S.optional(S.Boolean),
           cryptoPayinSettings: S.optional(__S(225, __c7, 1)),
           achSettings: S.optional(__S(225, __c7, 1)),
           cardSettings: S.optional(__S(225, __c7, 1)),
@@ -10580,7 +10612,6 @@ function __c10(j: number): any {
           isIsv: S.optional(S.Boolean),
           globalOnboarding: S.optional(S.Boolean),
           creditSeed: S.String,
-          enforceJwt: S.Boolean,
           enforceCheckoutJwt: S.optional(S.Boolean),
           externalVerificationLinks: S.optional(S.Boolean),
           whitelistedAncestorUrls: S.optional(__S(2656, __c83, 0)),
