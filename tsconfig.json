@@ -278,6 +278,8 @@
     },
     { "path": "./packages/verified/tsconfig.json" },
     { "path": "./packages/verified/tsconfig.scripts.json" },
+    { "path": "./packages/verified-inc/tsconfig.json" },
+    { "path": "./packages/verified-inc/tsconfig.scripts.json" },
     { "path": "./packages/wechat/tsconfig.json" },
     { "path": "./packages/wechat/tsconfig.scripts.json" },
     {
@@ -689,6 +691,12 @@
       "path": "./packages/tencentcloud/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/ticketco/tsconfig.json"
+    },
+    {
+      "path": "./packages/ticketco/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/tiktok-business/tsconfig.json"
     },
     {
@@ -832,6 +840,12 @@
     },
     {
       "path": "./packages/rivet/tsconfig.scripts.json"
+    },
+    {
+      "path": "./packages/runreveal/tsconfig.json"
+    },
+    {
+      "path": "./packages/runreveal/tsconfig.scripts.json"
     },
     {
       "path": "./packages/s2/tsconfig.json"

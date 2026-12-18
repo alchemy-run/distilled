@@ -251,6 +251,7 @@ export interface CreateInvoiceUnitResponse {
 export type ProcurementPortalName =
   | "SAP_BUSINESS_NETWORK"
   | "COUPA"
+  | "JAGGAER"
   | "ZIP"
   | "CUSTOM"
   | (string & {});

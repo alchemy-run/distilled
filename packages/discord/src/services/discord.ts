@@ -2835,7 +2835,11 @@ export type MessageComponentTypes =
   | 19
   | 21
   | 22
-  | 23;
+  | 23
+  | 24
+  | 25
+  | 26
+  | 28;
 export type ButtonStyleTypes = 1 | 2 | 3 | 4 | 5 | 6;
 export interface ComponentEmojiForRequest {
   id?: string | null | undefined;
@@ -2892,6 +2896,30 @@ export interface MentionableSelectComponentForMessageRequest {
   required?: boolean | null | undefined;
   default_values?: MentionableSelectComponentForMessageRequestDefaultValuesList | null | undefined;
 }
+export type MenuActionItemStyleTypes = 1 | 2 | 3;
+export interface MenuActionItemComponentForMessageRequest {
+  type: MessageComponentTypes | (number & {});
+  id?: number | null | undefined;
+  label: string;
+  custom_id?: string | null | undefined;
+  url?: string | null | undefined;
+  style?: MenuActionItemStyleTypes | (number & {}) | null | undefined;
+  disabled?: boolean | null | undefined;
+  description?: string | null | undefined;
+  emoji?: ComponentEmojiForRequest | null | undefined;
+}
+export type OverflowMenuGroupRequestComponentsList =
+  Array<MenuActionItemComponentForMessageRequest>;
+export interface OverflowMenuGroupRequest {
+  label?: string | null | undefined;
+  components: OverflowMenuGroupRequestComponentsList;
+}
+export type OverflowMenuComponentForMessageRequestGroupsList = Array<OverflowMenuGroupRequest>;
+export interface OverflowMenuComponentForMessageRequest {
+  type: MessageComponentTypes | (number & {});
+  id?: number | null | undefined;
+  groups: OverflowMenuComponentForMessageRequestGroupsList;
+}
 export type RoleSelectComponentForMessageRequestDefaultValuesList =
   Array<ChannelSelectDefaultValue>;
 export interface RoleSelectComponentForMessageRequest {
@@ -2941,6 +2969,7 @@ export type ActionRowComponentForMessageRequestComponentsItem =
   | ButtonComponentForMessageRequest
   | ChannelSelectComponentForMessageRequest
   | MentionableSelectComponentForMessageRequest
+  | OverflowMenuComponentForMessageRequest
   | RoleSelectComponentForMessageRequest
   | StringSelectComponentForMessageRequest
   | UserSelectComponentForMessageRequest;
@@ -2980,15 +3009,18 @@ export interface TextDisplayComponentForMessageRequest {
 }
 export type SectionComponentForMessageRequestComponentsList =
   Array<TextDisplayComponentForMessageRequest>;
+export type ThumbnailComponentSizes = 0 | 1 | 2 | 3 | 4;
 export interface ThumbnailComponentForMessageRequest {
   type: MessageComponentTypes | (number & {});
   id?: number | null | undefined;
   description?: string | null | undefined;
   spoiler?: boolean | null | undefined;
+  size?: ThumbnailComponentSizes | (number & {}) | null | undefined;
   media: UnfurledMediaRequestWithAttachmentReferenceRequired;
 }
 export type SectionComponentForMessageRequestAccessory =
   | ButtonComponentForMessageRequest
+  | OverflowMenuComponentForMessageRequest
   | ThumbnailComponentForMessageRequest;
 export interface SectionComponentForMessageRequest {
   type: MessageComponentTypes | (number & {});
@@ -3003,8 +3035,29 @@ export interface SeparatorComponentForMessageRequest {
   spacing?: MessageComponentSeparatorSpacingSize | (number & {}) | null | undefined;
   divider?: boolean | null | undefined;
 }
+export type CollapsibleItemRequestComponentsItem =
+  | ActionRowComponentForMessageRequest
+  | FileComponentForMessageRequest
+  | MediaGalleryComponentForMessageRequest
+  | SectionComponentForMessageRequest
+  | SeparatorComponentForMessageRequest
+  | TextDisplayComponentForMessageRequest;
+export type CollapsibleItemRequestComponentsList = Array<CollapsibleItemRequestComponentsItem>;
+export interface CollapsibleItemRequest {
+  label: string;
+  description?: string | null | undefined;
+  expanded?: boolean | null | undefined;
+  components: CollapsibleItemRequestComponentsList;
+}
+export type CollapsibleComponentForMessageRequestItemsList = Array<CollapsibleItemRequest>;
+export interface CollapsibleComponentForMessageRequest {
+  type: MessageComponentTypes | (number & {});
+  id?: number | null | undefined;
+  items: CollapsibleComponentForMessageRequestItemsList;
+}
 export type ContainerComponentForMessageRequestComponentsItem =
   | ActionRowComponentForMessageRequest
+  | CollapsibleComponentForMessageRequest
   | FileComponentForMessageRequest
   | MediaGalleryComponentForMessageRequest
   | SectionComponentForMessageRequest
@@ -3021,6 +3074,7 @@ export interface ContainerComponentForMessageRequest {
 }
 export type IncomingWebhookInteractionRequestComponentsItem =
   | ActionRowComponentForMessageRequest
+  | CollapsibleComponentForMessageRequest
   | ContainerComponentForMessageRequest
   | FileComponentForMessageRequest
   | MediaGalleryComponentForMessageRequest
@@ -3150,6 +3204,13 @@ export interface CheckboxGroupComponentForModalRequest {
   required?: boolean | null | undefined;
   options: CheckboxGroupComponentForModalRequestOptionsList;
 }
+export interface ColorPickerComponentForModalRequest {
+  type: MessageComponentTypes | (number & {});
+  id?: number | null | undefined;
+  custom_id: string;
+  required?: boolean | null | undefined;
+  default?: number | null | undefined;
+}
 export type FileUploadComponentForModalRequestFileTypesList = Array<string>;
 export interface FileUploadComponentForModalRequest {
   type: MessageComponentTypes | (number & {});
@@ -3225,6 +3286,7 @@ export type LabelComponentForModalRequestComponent =
   | ChannelSelectComponentForModalRequest
   | CheckboxComponentForModalRequest
   | CheckboxGroupComponentForModalRequest
+  | ColorPickerComponentForModalRequest
   | FileUploadComponentForModalRequest
   | MentionableSelectComponentForModalRequest
   | RadioGroupComponentForModalRequest
@@ -3269,6 +3331,7 @@ export interface SocialLayerSKUPurchaseEligibilityInteractionCallbackRequest {
 export type IncomingWebhookUpdateForInteractionCallbackRequestPartialEmbedsList = Array<RichEmbed>;
 export type IncomingWebhookUpdateForInteractionCallbackRequestPartialComponentsItem =
   | ActionRowComponentForMessageRequest
+  | CollapsibleComponentForMessageRequest
   | ContainerComponentForMessageRequest
   | FileComponentForMessageRequest
   | MediaGalleryComponentForMessageRequest
@@ -3507,6 +3570,9 @@ export interface MentionableSelectComponentResponse {
   disabled?: boolean | undefined;
   default_values?: MentionableSelectComponentResponseDefaultValuesList | undefined;
 }
+export interface OverflowMenuComponentResponse {
+  id: number;
+}
 export type RoleSelectComponentResponseDefaultValuesList = Array<ChannelSelectDefaultValueResponse>;
 export interface RoleSelectComponentResponse {
   type: MessageComponentTypes;
@@ -3563,6 +3629,7 @@ export type ActionRowComponentResponseComponentsItem =
   | ButtonComponentResponse
   | ChannelSelectComponentResponse
   | MentionableSelectComponentResponse
+  | OverflowMenuComponentResponse
   | RoleSelectComponentResponse
   | StringSelectComponentResponse
   | TextInputComponentResponse
@@ -3574,6 +3641,7 @@ export interface ActionRowComponentResponse {
   id: number;
   components: ActionRowComponentResponseComponentsList;
 }
+export type CollapsibleComponentResponse = OverflowMenuComponentResponse;
 export interface ContentScanMetadataResponse {
   flags: number;
 }
@@ -3624,6 +3692,7 @@ export interface ThumbnailComponentResponse {
 }
 export type SectionComponentResponseAccessory =
   | ButtonComponentResponse
+  | OverflowMenuComponentResponse
   | ThumbnailComponentResponse;
 export interface SectionComponentResponse {
   type: MessageComponentTypes;
@@ -3639,6 +3708,7 @@ export interface SeparatorComponentResponse {
 }
 export type ContainerComponentResponseComponentsItem =
   | ActionRowComponentResponse
+  | OverflowMenuComponentResponse
   | FileComponentResponse
   | MediaGalleryComponentResponse
   | SectionComponentResponse
@@ -3675,6 +3745,7 @@ export interface MessageEmbedResponse {
 export type MessageResponseEmbedsList = Array<MessageEmbedResponse>;
 export type MessageResponseComponentsItem =
   | ActionRowComponentResponse
+  | OverflowMenuComponentResponse
   | ContainerComponentResponse
   | FileComponentResponse
   | MediaGalleryComponentResponse
@@ -3947,6 +4018,7 @@ export type MinimalContentMessageResponseAttachmentsList = Array<MessageAttachme
 export type MinimalContentMessageResponseEmbedsList = Array<MessageEmbedResponse>;
 export type MinimalContentMessageResponseComponentsItem =
   | ActionRowComponentResponse
+  | OverflowMenuComponentResponse
   | ContainerComponentResponse
   | FileComponentResponse
   | MediaGalleryComponentResponse
@@ -4002,6 +4074,7 @@ export type BasicMessageResponseAttachmentsList = Array<MessageAttachmentRespons
 export type BasicMessageResponseEmbedsList = Array<MessageEmbedResponse>;
 export type BasicMessageResponseComponentsItem =
   | ActionRowComponentResponse
+  | OverflowMenuComponentResponse
   | ContainerComponentResponse
   | FileComponentResponse
   | MediaGalleryComponentResponse
@@ -4165,6 +4238,7 @@ export type CreateLobbyMessageRequestEmbedsList = Array<RichEmbed>;
 export type CreateLobbyMessageRequestStickerIdsList = Array<string>;
 export type CreateLobbyMessageRequestComponentsItem =
   | ActionRowComponentForMessageRequest
+  | CollapsibleComponentForMessageRequest
   | ContainerComponentForMessageRequest
   | FileComponentForMessageRequest
   | MediaGalleryComponentForMessageRequest
@@ -4224,6 +4298,7 @@ export type CreateMessageRequestEmbedsList = Array<RichEmbed>;
 export type CreateMessageRequestStickerIdsList = Array<string>;
 export type CreateMessageRequestComponentsItem =
   | ActionRowComponentForMessageRequest
+  | CollapsibleComponentForMessageRequest
   | ContainerComponentForMessageRequest
   | FileComponentForMessageRequest
   | MediaGalleryComponentForMessageRequest
@@ -4287,6 +4362,7 @@ export type BaseCreateMessageCreateRequestEmbedsList = Array<RichEmbed>;
 export type BaseCreateMessageCreateRequestStickerIdsList = Array<string>;
 export type BaseCreateMessageCreateRequestComponentsItem =
   | ActionRowComponentForMessageRequest
+  | CollapsibleComponentForMessageRequest
   | ContainerComponentForMessageRequest
   | FileComponentForMessageRequest
   | MediaGalleryComponentForMessageRequest
@@ -4730,6 +4806,7 @@ export type ExecuteSlackCompatibleWebhookResponse = string | null;
 export type IncomingWebhookRequestPartialEmbedsList = Array<RichEmbed>;
 export type IncomingWebhookRequestPartialComponentsItem =
   | ActionRowComponentForMessageRequest
+  | CollapsibleComponentForMessageRequest
   | ContainerComponentForMessageRequest
   | FileComponentForMessageRequest
   | MediaGalleryComponentForMessageRequest
@@ -4757,6 +4834,7 @@ export interface IncomingWebhookRequestPartial {
 export type IncomingWebhookUpdateRequestPartialEmbedsList = Array<RichEmbed>;
 export type IncomingWebhookUpdateRequestPartialComponentsItem =
   | ActionRowComponentForMessageRequest
+  | CollapsibleComponentForMessageRequest
   | ContainerComponentForMessageRequest
   | FileComponentForMessageRequest
   | MediaGalleryComponentForMessageRequest
@@ -6600,6 +6678,7 @@ export type SearchMessageResponseAttachmentsList = Array<MessageAttachmentRespon
 export type SearchMessageResponseEmbedsList = Array<MessageEmbedResponse>;
 export type SearchMessageResponseComponentsItem =
   | ActionRowComponentResponse
+  | OverflowMenuComponentResponse
   | ContainerComponentResponse
   | FileComponentResponse
   | MediaGalleryComponentResponse
@@ -7344,6 +7423,7 @@ export type UpdateMessageRequestEmbedsList = Array<RichEmbed>;
 export type UpdateMessageRequestStickerIdsList = Array<string>;
 export type UpdateMessageRequestComponentsItem =
   | ActionRowComponentForMessageRequest
+  | CollapsibleComponentForMessageRequest
   | ContainerComponentForMessageRequest
   | FileComponentForMessageRequest
   | MediaGalleryComponentForMessageRequest
@@ -7414,6 +7494,7 @@ export interface UpdateMyUserRequest {
 export type UpdateOriginalWebhookMessageRequestEmbedsList = Array<RichEmbed>;
 export type UpdateOriginalWebhookMessageRequestComponentsItem =
   | ActionRowComponentForMessageRequest
+  | CollapsibleComponentForMessageRequest
   | ContainerComponentForMessageRequest
   | FileComponentForMessageRequest
   | MediaGalleryComponentForMessageRequest
@@ -16064,6 +16145,7 @@ function __c164(j: number): any {
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
           ["type", "id", "components"],
+          ["id"],
           ["type", "id", "accent_color", "components", "spoiler"],
           ["type", "id", "file", "name", "size", "spoiler"],
           ["type", "id", "items"],
@@ -17497,6 +17579,7 @@ function __c202(j: number): any {
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
           ["type", "id", "components"],
+          ["type", "id", "items"],
           ["type", "id", "accent_color", "components", "spoiler"],
           ["type", "id", "spoiler", "file"],
           ["type", "id", "items"],
@@ -17605,6 +17688,7 @@ function __c207(j: number): any {
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
           ["type", "id", "components"],
+          ["type", "id", "items"],
           ["type", "id", "accent_color", "components", "spoiler"],
           ["type", "id", "spoiler", "file"],
           ["type", "id", "items"],
@@ -17811,6 +17895,7 @@ function __c215(j: number): any {
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
           ["type", "id", "components"],
+          ["type", "id", "items"],
           ["type", "id", "accent_color", "components", "spoiler"],
           ["type", "id", "spoiler", "file"],
           ["type", "id", "items"],
@@ -19870,6 +19955,7 @@ function __c277(j: number): any {
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
           ["type", "id", "components"],
+          ["type", "id", "items"],
           ["type", "id", "accent_color", "components", "spoiler"],
           ["type", "id", "spoiler", "file"],
           ["type", "id", "items"],
@@ -20100,6 +20186,7 @@ function __c283(j: number): any {
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
           ["type", "id", "components"],
+          ["type", "id", "items"],
           ["type", "id", "accent_color", "components", "spoiler"],
           ["type", "id", "spoiler", "file"],
           ["type", "id", "items"],
@@ -20318,6 +20405,7 @@ function __c290(j: number): any {
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
           ["type", "id", "components"],
+          ["id"],
           ["type", "id", "file", "name", "size", "spoiler"],
           ["type", "id", "items"],
           ["type", "id", "components", "accessory"],
@@ -20625,6 +20713,7 @@ function __c291(j: number): any {
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
           ["type", "id", "components"],
+          ["id"],
           ["type", "id", "accent_color", "components", "spoiler"],
           ["type", "id", "file", "name", "size", "spoiler"],
           ["type", "id", "items"],
@@ -20703,6 +20792,7 @@ function __c291(j: number): any {
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
           ["type", "id", "components"],
+          ["id"],
           ["type", "id", "accent_color", "components", "spoiler"],
           ["type", "id", "file", "name", "size", "spoiler"],
           ["type", "id", "items"],
@@ -20843,6 +20933,7 @@ function __c293(j: number): any {
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
           ["type", "id", "components"],
+          ["id"],
           ["type", "id", "accent_color", "components", "spoiler"],
           ["type", "id", "file", "name", "size", "spoiler"],
           ["type", "id", "items"],

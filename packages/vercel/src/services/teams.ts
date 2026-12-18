@@ -459,6 +459,10 @@ export type TeamDeploymentStorageRolloutMeterReason =
 /** Pro deployment-storage pricing rollout cohort and milestones. Absent when the team has not been placed in a rollout cohort yet. */
 export interface TeamDeploymentStorageRollout {
   cohort: TeamDeploymentStorageRolloutCohort;
+  /** When a temporary 100% storage discount was applied ahead of metering. */
+  discountAppliedAt?: number | undefined;
+  /** How many days that discount was granted for. */
+  discountDays?: number | undefined;
   /** When team-wide metering was recorded for this rollout. */
   meteredAt?: number | undefined;
   meterReason?: TeamDeploymentStorageRolloutMeterReason | undefined;
@@ -2013,7 +2017,7 @@ export interface UpdateTeamMemberResponse {
   /** ID of the team. */
   id: string;
 }
-export type CreateTeamError = BadRequest | Forbidden | NotFound | VercelOpError;
+export type CreateTeamError = BadRequest | Forbidden | NotFound | Conflict | VercelOpError;
 /** Create a Team Create a new Team under your account. You need to send a POST request with the desired Team slug, and optionally the Team name. To create a team in an organization, use `POST /v1/organizations/{organizationId}/teams`. */
 export const createTeam: API.OperationMethod<
   CreateTeamRequest,
@@ -2023,7 +2027,7 @@ export const createTeam: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(514, __c16, 2) as any as S.Schema<CreateTeamRequest>,
   output: __S(515, __c16, 3) as any as S.Schema<CreateTeamResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -2177,7 +2181,7 @@ export const getTeams: API.OperationMethod<
   span: "GetTeams",
 }));
 
-export type InviteUserToTeamError = BadRequest | Forbidden | NotFound | VercelOpError;
+export type InviteUserToTeamError = BadRequest | Forbidden | NotFound | Conflict | VercelOpError;
 /** Invite a user Invite a user to join the team specified in the URL. The authenticated user needs to be an `OWNER` in order to successfully invoke this endpoint. The user to be invited must be specified by email. */
 export const inviteUserToTeam: API.OperationMethod<
   InviteUserToTeamRequest,
@@ -2187,7 +2191,7 @@ export const inviteUserToTeam: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(292, __c9, 4) as any as S.Schema<InviteUserToTeamRequest>,
   output: __S(293, __c9, 5) as any as S.Schema<InvitedTeamMember>,
-  errors: [BadRequest, Forbidden, NotFound],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -2237,7 +2241,7 @@ export const removeTeamMember: API.OperationMethod<
   span: "RemoveTeamMember",
 }));
 
-export type RequestAccessToTeamError = BadRequest | Forbidden | NotFound | VercelOpError;
+export type RequestAccessToTeamError = BadRequest | Forbidden | NotFound | Conflict | VercelOpError;
 /** Request access to a team Request access to a team as a member. An owner has to approve the request. Only 100 users can request access to a team at the same time. Organization-directory access must be granted through the directory administrator. */
 export const requestAccessToTeam: API.OperationMethod<
   RequestAccessToTeamRequest,
@@ -2247,7 +2251,7 @@ export const requestAccessToTeam: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(385, __c12, 1) as any as S.Schema<RequestAccessToTeamRequest>,
   output: __S(387, __c12, 3) as any as S.Schema<RequestAccessToTeamResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -2451,6 +2455,8 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cohort: S.String,
+          discountAppliedAt: S.optional(S.Number),
+          discountDays: S.optional(S.Number),
           meteredAt: S.optional(S.Number),
           meterReason: S.optional(S.String),
           retentionAppliedAt: S.optional(S.Number),

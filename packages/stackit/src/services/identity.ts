@@ -168,7 +168,6 @@ export interface ListGroupMembersRequest {
 }
 export type MemberType = "user" | "group" | "service_account";
 export interface Member {
-  display_name?: string | undefined;
   id?: string | undefined;
   type?: MemberType | undefined;
 }
@@ -176,7 +175,7 @@ export type ListMembersResponseMembersList = Array<Member>;
 /** Response object for group updates. */
 export interface ListMembersResponse {
   members: ListMembersResponseMembersList;
-  next_page_token: string;
+  next_page_token?: string | undefined;
   total_size: number;
 }
 export interface ListGroupsRequest {
@@ -195,7 +194,7 @@ export type ListGroupsResponseGroupsList = Array<Group>;
 /** Response object for group list. */
 export interface ListGroupsResponse {
   groups: ListGroupsResponseGroupsList;
-  next_page_token: string;
+  next_page_token?: string | undefined;
   total_size: number;
 }
 export interface ListUsersRequest {
@@ -213,7 +212,7 @@ export interface ListUsersRequest {
 export type ListUsersResponseUsersList = Array<User>;
 /** Response object for User list. */
 export interface ListUsersResponse {
-  next_page_token: string;
+  next_page_token?: string | undefined;
   total_size: number;
   users: ListUsersResponseUsersList;
 }
@@ -455,7 +454,7 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          next_page_token: S.String,
+          next_page_token: S.optional(S.String),
           total_size: S.Number,
           users: __S(5, __c1, 1),
         }),
@@ -661,7 +660,6 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          display_name: S.optional(S.String),
           id: S.optional(S.String),
           type: S.optional(S.String),
         }),
@@ -672,7 +670,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           members: __S(45, __c11, 1),
-          next_page_token: S.String,
+          next_page_token: S.optional(S.String),
           total_size: S.Number,
         }),
       ).annotate({ identifier: "ListMembersResponse" });
@@ -703,7 +701,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           groups: __S(49, __c12, 1),
-          next_page_token: S.String,
+          next_page_token: S.optional(S.String),
           total_size: S.Number,
         }),
       ).annotate({ identifier: "ListGroupsResponse" });

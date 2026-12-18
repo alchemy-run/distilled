@@ -3073,6 +3073,7 @@ export interface DescribeCcnPolicyBasedRoutingNextHopResponse {
 }
 export interface DescribeCcnPolicyBasedRoutingRuleRequest {
   CcnId: string;
+  Filters?: FilterList | undefined;
   Offset?: number | undefined;
   Limit?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -3345,6 +3346,7 @@ export interface CrossBorderCompliance {
   LegalPersonId?: string | undefined;
   LegalPersonIdCard?: string | undefined;
   WhiteListFlag?: boolean | undefined;
+  AccountType?: string | undefined;
 }
 export type CrossBorderComplianceList = Array<CrossBorderCompliance>;
 export interface DescribeCrossBorderComplianceResponse {
@@ -16293,6 +16295,7 @@ function __c95(j: number): any {
       return S.suspend(() =>
         S.Struct({
           CcnId: S.String,
+          Filters: S.optional(__S(600, __c75, 0)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -16778,6 +16781,7 @@ function __c113(j: number): any {
           LegalPersonId: S.optional(S.String),
           LegalPersonIdCard: S.optional(S.String),
           WhiteListFlag: S.optional(S.Boolean),
+          AccountType: S.optional(S.String),
         }),
       ).annotate({ identifier: "CrossBorderCompliance" });
     case 2:

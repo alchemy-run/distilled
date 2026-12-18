@@ -532,6 +532,13 @@ export interface TokenPlanPackageInfo {
   CurrentCycle?: number | undefined;
   RemainCycles?: number | undefined;
 }
+export type LongList = Array<number>;
+export interface TokenPlanDowngradeSpec {
+  Enabled?: boolean | undefined;
+  MinDowngradeSpec?: number | undefined;
+  Message?: string | undefined;
+  ReasonCodes?: LongList | undefined;
+}
 export interface TokenSummaryBillingItem {
   BillingItem?: string | undefined;
   TotalQty?: number | undefined;
@@ -557,9 +564,13 @@ export interface DescribeTokenPlanResponse {
   UpdatedAt?: string | undefined;
   PackageInfo?: TokenPlanPackageInfo | undefined;
   AutoRenewFlag?: number | undefined;
+  DowngradeSpec?: TokenPlanDowngradeSpec | undefined;
   ApiKeyCount?: number | undefined;
   TokenSummary?: TokenSummary | undefined;
   ProductType?: string | undefined;
+  SpecRuleStatus?: string | undefined;
+  SpecChargeMin?: number | undefined;
+  SpecChargeStep?: number | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeTokenPlanApiKeyRequest {
@@ -759,7 +770,6 @@ export interface DescribeUsageRankListRequest {
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
-export type LongList = Array<number>;
 export interface UsageStats {
   TotalToken?: number | undefined;
   InputTotalToken?: number | undefined;
@@ -968,8 +978,8 @@ export const createGlossaryEntries: API.OperationMethod<
   CreateGlossaryEntriesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(498, __c31, 2) as any as S.Schema<CreateGlossaryEntriesRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<CreateGlossaryEntriesResponse>,
+  input: __S(514, __c32, 2) as any as S.Schema<CreateGlossaryEntriesRequest>,
+  output: __S(544, __c34, 0) as any as S.Schema<CreateGlossaryEntriesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -985,8 +995,8 @@ export const createTokenPlanApiKeys: API.OperationMethod<
   CreateTokenPlanApiKeysError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<CreateTokenPlanApiKeysRequest>,
-  output: __S(661, __c41, 5) as any as S.Schema<CreateTokenPlanApiKeysResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<CreateTokenPlanApiKeysRequest>,
+  output: __S(677, __c42, 5) as any as S.Schema<CreateTokenPlanApiKeysResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1002,8 +1012,8 @@ export const createTokenPlanTeamOrderAndBuy: API.OperationMethod<
   CreateTokenPlanTeamOrderAndBuyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<CreateTokenPlanTeamOrderAndBuyRequest>,
-  output: __S(688, __c43, 0) as any as S.Schema<CreateTokenPlanTeamOrderAndBuyResponse>,
+  input: __S(688, __c43, 0) as any as S.Schema<CreateTokenPlanTeamOrderAndBuyRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<CreateTokenPlanTeamOrderAndBuyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1019,8 +1029,8 @@ export const deleteApiKey: API.OperationMethod<
   DeleteApiKeyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<DeleteApiKeyRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<DeleteApiKeyResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<DeleteApiKeyRequest>,
+  output: __S(736, __c46, 0) as any as S.Schema<DeleteApiKeyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1036,8 +1046,8 @@ export const deleteEndpoint: API.OperationMethod<
   DeleteEndpointError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<DeleteEndpointRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<DeleteEndpointResponse>,
+  input: __S(752, __c47, 0) as any as S.Schema<DeleteEndpointRequest>,
+  output: __S(736, __c46, 0) as any as S.Schema<DeleteEndpointResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1053,8 +1063,8 @@ export const deleteGlossary: API.OperationMethod<
   DeleteGlossaryError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<DeleteGlossaryRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<DeleteGlossaryResponse>,
+  input: __S(768, __c48, 0) as any as S.Schema<DeleteGlossaryRequest>,
+  output: __S(736, __c46, 0) as any as S.Schema<DeleteGlossaryResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1070,8 +1080,8 @@ export const deleteGlossaryEntries: API.OperationMethod<
   DeleteGlossaryEntriesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(770, __c48, 2) as any as S.Schema<DeleteGlossaryEntriesRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<DeleteGlossaryEntriesResponse>,
+  input: __S(786, __c49, 2) as any as S.Schema<DeleteGlossaryEntriesRequest>,
+  output: __S(736, __c46, 0) as any as S.Schema<DeleteGlossaryEntriesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1088,7 +1098,7 @@ export const deleteTokenPlanApiKey: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<DeleteTokenPlanApiKeyRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<DeleteTokenPlanApiKeyResponse>,
+  output: __S(736, __c46, 0) as any as S.Schema<DeleteTokenPlanApiKeyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1258,7 +1268,7 @@ export const describeTokenPlan: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(304, __c19, 0) as any as S.Schema<DescribeTokenPlanRequest>,
-  output: __S(308, __c19, 4) as any as S.Schema<DescribeTokenPlanResponse>,
+  output: __S(309, __c19, 5) as any as S.Schema<DescribeTokenPlanResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1274,8 +1284,8 @@ export const describeTokenPlanApiKey: API.OperationMethod<
   DescribeTokenPlanApiKeyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<DescribeTokenPlanApiKeyRequest>,
-  output: __S(338, __c21, 2) as any as S.Schema<DescribeTokenPlanApiKeyResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<DescribeTokenPlanApiKeyRequest>,
+  output: __S(354, __c22, 2) as any as S.Schema<DescribeTokenPlanApiKeyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1291,8 +1301,8 @@ export const describeTokenPlanApiKeyList: API.OperationMethod<
   DescribeTokenPlanApiKeyListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<DescribeTokenPlanApiKeyListRequest>,
-  output: __S(371, __c23, 3) as any as S.Schema<DescribeTokenPlanApiKeyListResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<DescribeTokenPlanApiKeyListRequest>,
+  output: __S(387, __c24, 3) as any as S.Schema<DescribeTokenPlanApiKeyListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1308,8 +1318,8 @@ export const describeTokenPlanApiKeySecret: API.OperationMethod<
   DescribeTokenPlanApiKeySecretError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<DescribeTokenPlanApiKeySecretRequest>,
-  output: __S(385, __c24, 1) as any as S.Schema<DescribeTokenPlanApiKeySecretResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<DescribeTokenPlanApiKeySecretRequest>,
+  output: __S(401, __c25, 1) as any as S.Schema<DescribeTokenPlanApiKeySecretResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1325,8 +1335,8 @@ export const describeTokenPlanApiKeyUsageDetail: API.OperationMethod<
   DescribeTokenPlanApiKeyUsageDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<DescribeTokenPlanApiKeyUsageDetailRequest>,
-  output: __S(403, __c25, 3) as any as S.Schema<DescribeTokenPlanApiKeyUsageDetailResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<DescribeTokenPlanApiKeyUsageDetailRequest>,
+  output: __S(419, __c26, 3) as any as S.Schema<DescribeTokenPlanApiKeyUsageDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1342,8 +1352,8 @@ export const describeTokenPlanList: API.OperationMethod<
   DescribeTokenPlanListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<DescribeTokenPlanListRequest>,
-  output: __S(419, __c26, 3) as any as S.Schema<DescribeTokenPlanListResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<DescribeTokenPlanListRequest>,
+  output: __S(435, __c27, 3) as any as S.Schema<DescribeTokenPlanListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1359,8 +1369,8 @@ export const describeTokenPlanPersonalPackage: API.OperationMethod<
   DescribeTokenPlanPersonalPackageError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<DescribeTokenPlanPersonalPackageRequest>,
-  output: __S(433, __c27, 1) as any as S.Schema<DescribeTokenPlanPersonalPackageResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<DescribeTokenPlanPersonalPackageRequest>,
+  output: __S(449, __c28, 1) as any as S.Schema<DescribeTokenPlanPersonalPackageResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1376,8 +1386,8 @@ export const describeUsageRankList: API.OperationMethod<
   DescribeUsageRankListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<DescribeUsageRankListRequest>,
-  output: __S(454, __c28, 6) as any as S.Schema<DescribeUsageRankListResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<DescribeUsageRankListRequest>,
+  output: __S(469, __c29, 5) as any as S.Schema<DescribeUsageRankListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1393,8 +1403,8 @@ export const modifyApiKeyBindings: API.OperationMethod<
   ModifyApiKeyBindingsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<ModifyApiKeyBindingsRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<ModifyApiKeyBindingsResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<ModifyApiKeyBindingsRequest>,
+  output: __S(736, __c46, 0) as any as S.Schema<ModifyApiKeyBindingsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1410,8 +1420,8 @@ export const modifyApiKeyInfo: API.OperationMethod<
   ModifyApiKeyInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<ModifyApiKeyInfoRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<ModifyApiKeyInfoResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<ModifyApiKeyInfoRequest>,
+  output: __S(736, __c46, 0) as any as S.Schema<ModifyApiKeyInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1427,8 +1437,8 @@ export const modifyApiKeyStatus: API.OperationMethod<
   ModifyApiKeyStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<ModifyApiKeyStatusRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<ModifyApiKeyStatusResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<ModifyApiKeyStatusRequest>,
+  output: __S(736, __c46, 0) as any as S.Schema<ModifyApiKeyStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1444,8 +1454,8 @@ export const modifyEndpoint: API.OperationMethod<
   ModifyEndpointError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<ModifyEndpointRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<ModifyEndpointResponse>,
+  input: __S(576, __c36, 0) as any as S.Schema<ModifyEndpointRequest>,
+  output: __S(736, __c46, 0) as any as S.Schema<ModifyEndpointResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1461,8 +1471,8 @@ export const modifyGlossaryEntries: API.OperationMethod<
   ModifyGlossaryEntriesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(578, __c36, 2) as any as S.Schema<ModifyGlossaryEntriesRequest>,
-  output: __S(528, __c33, 0) as any as S.Schema<ModifyGlossaryEntriesResponse>,
+  input: __S(594, __c37, 2) as any as S.Schema<ModifyGlossaryEntriesRequest>,
+  output: __S(544, __c34, 0) as any as S.Schema<ModifyGlossaryEntriesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1478,8 +1488,8 @@ export const modifyTokenPlanApiKey: API.OperationMethod<
   ModifyTokenPlanApiKeyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<ModifyTokenPlanApiKeyRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<ModifyTokenPlanApiKeyResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<ModifyTokenPlanApiKeyRequest>,
+  output: __S(736, __c46, 0) as any as S.Schema<ModifyTokenPlanApiKeyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1495,8 +1505,8 @@ export const modifyTokenPlanApiKeySecret: API.OperationMethod<
   ModifyTokenPlanApiKeySecretError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<ModifyTokenPlanApiKeySecretRequest>,
-  output: __S(609, __c38, 1) as any as S.Schema<ModifyTokenPlanApiKeySecretResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<ModifyTokenPlanApiKeySecretRequest>,
+  output: __S(625, __c39, 1) as any as S.Schema<ModifyTokenPlanApiKeySecretResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1512,8 +1522,8 @@ export const renewTokenPlanTeamOrder: API.OperationMethod<
   RenewTokenPlanTeamOrderError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<RenewTokenPlanTeamOrderRequest>,
-  output: __S(688, __c43, 0) as any as S.Schema<RenewTokenPlanTeamOrderResponse>,
+  input: __S(640, __c40, 0) as any as S.Schema<RenewTokenPlanTeamOrderRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<RenewTokenPlanTeamOrderResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1529,8 +1539,8 @@ export const upgradeTokenPlanTeamOrder: API.OperationMethod<
   UpgradeTokenPlanTeamOrderError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<UpgradeTokenPlanTeamOrderRequest>,
-  output: __S(688, __c43, 0) as any as S.Schema<UpgradeTokenPlanTeamOrderResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<UpgradeTokenPlanTeamOrderRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<UpgradeTokenPlanTeamOrderResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1875,7 +1885,7 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Entries: S.optional(__S(513, __c32, 1)),
+          Entries: S.optional(__S(529, __c33, 1)),
           Total: S.optional(S.Number),
           Page: S.optional(S.Number),
           PageSize: S.optional(S.Number),
@@ -2172,22 +2182,31 @@ function __c19(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          Enabled: S.optional(S.Boolean),
+          MinDowngradeSpec: S.optional(S.Number),
+          Message: S.optional(S.String),
+          ReasonCodes: S.optional(__S(336, __c21, 0)),
+        }),
+      ).annotate({ identifier: "TokenPlanDowngradeSpec" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           BillingItem: S.optional(S.String),
           TotalQty: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TokenSummaryBillingItem" });
-    case 2:
-      return S.Array(__S(305, __c19, 1));
     case 3:
+      return S.Array(__S(306, __c19, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           CycleSeq: S.optional(S.Number),
           CycleStartTime: S.optional(S.String),
           CycleEndTime: S.optional(S.String),
-          BillingItems: S.optional(__S(306, __c19, 2)),
+          BillingItems: S.optional(__S(307, __c19, 3)),
         }),
       ).annotate({ identifier: "TokenSummary" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           TeamId: S.optional(S.String),
@@ -2203,9 +2222,13 @@ function __c19(j: number): any {
           UpdatedAt: S.optional(S.String),
           PackageInfo: S.optional(__S(320, __c20, 0)),
           AutoRenewFlag: S.optional(S.Number),
+          DowngradeSpec: S.optional(__S(305, __c19, 1)),
           ApiKeyCount: S.optional(S.Number),
-          TokenSummary: S.optional(__S(307, __c19, 3)),
+          TokenSummary: S.optional(__S(308, __c19, 4)),
           ProductType: S.optional(S.String),
+          SpecRuleStatus: S.optional(S.String),
+          SpecChargeMin: S.optional(S.Number),
+          SpecChargeStep: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTokenPlanResponse" });
@@ -2234,6 +2257,12 @@ function __c20(j: number): any {
   }
 }
 function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Number);
+  }
+}
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2273,14 +2302,14 @@ function __c21(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          ApiKey: S.optional(__S(337, __c21, 1)),
-          Balance: S.optional(__S(352, __c22, 0)),
+          ApiKey: S.optional(__S(353, __c22, 1)),
+          Balance: S.optional(__S(368, __c23, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTokenPlanApiKeyResponse" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2297,7 +2326,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "SubPackageBalance" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2334,25 +2363,25 @@ function __c23(j: number): any {
           Creator: S.optional(S.String),
           CreatedAt: S.optional(S.String),
           UpdatedAt: S.optional(S.String),
-          Balance: S.optional(__S(352, __c22, 0)),
+          Balance: S.optional(__S(368, __c23, 0)),
           ProductType: S.optional(S.String),
           IpWhitelist: S.optional(__S(48, __c3, 0)),
           OverageEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "TokenPlanApiKeyListItem" });
     case 2:
-      return S.Array(__S(369, __c23, 1));
+      return S.Array(__S(385, __c24, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ApiKeySet: S.optional(__S(370, __c23, 2)),
+          ApiKeySet: S.optional(__S(386, __c24, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTokenPlanApiKeyListResponse" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2377,7 +2406,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DescribeTokenPlanApiKeySecretResponse" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2426,20 +2455,20 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "UsageDetailItem" });
     case 2:
-      return S.Array(__S(401, __c25, 1));
+      return S.Array(__S(417, __c26, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           Context: S.optional(S.String),
           ListOver: S.optional(S.Boolean),
-          List: S.optional(__S(402, __c25, 2)),
+          List: S.optional(__S(418, __c26, 2)),
           ProductType: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTokenPlanApiKeyUsageDetailResponse" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2474,18 +2503,18 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "TokenPlanListItem" });
     case 2:
-      return S.Array(__S(417, __c26, 1));
+      return S.Array(__S(433, __c27, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          TokenPlanSet: S.optional(__S(418, __c26, 2)),
+          TokenPlanSet: S.optional(__S(434, __c27, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTokenPlanListResponse" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2524,7 +2553,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DescribeTokenPlanPersonalPackageResponse" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2545,8 +2574,6 @@ function __c28(j: number): any {
         ),
       ).annotate({ identifier: "DescribeUsageRankListRequest" });
     case 1:
-      return S.Array(S.Number);
-    case 2:
       return S.suspend(() =>
         S.Struct({
           TotalToken: S.optional(S.Number),
@@ -2559,7 +2586,7 @@ function __c28(j: number): any {
           RequestFailCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "UsageStats" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           TotalToken: S.optional(S.String),
@@ -2572,19 +2599,19 @@ function __c28(j: number): any {
           RequestFailCount: S.optional(S.String),
         }),
       ).annotate({ identifier: "UsageSeries" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           Rank: S.optional(S.Number),
           Key: S.optional(S.String),
           Name: S.optional(S.String),
-          Stats: S.optional(S.NullOr(__S(450, __c28, 2))),
-          Series: S.optional(S.NullOr(__S(451, __c28, 3))),
+          Stats: S.optional(S.NullOr(__S(465, __c29, 1))),
+          Series: S.optional(S.NullOr(__S(466, __c29, 2))),
         }),
       ).annotate({ identifier: "UsageRankItem" });
+    case 4:
+      return S.Array(__S(467, __c29, 3));
     case 5:
-      return S.Array(__S(452, __c28, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
           Dimension: S.optional(S.String),
@@ -2597,17 +2624,17 @@ function __c28(j: number): any {
           Total: S.optional(S.Number),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
-          Timestamps: S.optional(__S(449, __c28, 1)),
-          TopList: S.optional(__S(453, __c28, 5)),
-          PageStats: S.optional(__S(450, __c28, 2)),
-          TotalStats: S.optional(__S(450, __c28, 2)),
+          Timestamps: S.optional(__S(336, __c21, 0)),
+          TopList: S.optional(__S(468, __c29, 4)),
+          PageStats: S.optional(__S(465, __c29, 1)),
+          TotalStats: S.optional(__S(465, __c29, 1)),
           SortKey: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeUsageRankListResponse" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2623,7 +2650,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "ModifyApiKeyBindingsRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2641,7 +2668,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "ModifyApiKeyInfoRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2651,12 +2678,12 @@ function __c31(j: number): any {
         }),
       ).annotate({ identifier: "GlossaryEntryInput" });
     case 1:
-      return S.Array(__S(496, __c31, 0));
+      return S.Array(__S(512, __c32, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           GlossaryId: S.String,
-          Entries: __S(497, __c31, 1),
+          Entries: __S(513, __c32, 1),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "tokenhub", version: "2026-03-22", action: "CreateGlossaryEntries" }),
@@ -2664,7 +2691,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "CreateGlossaryEntriesRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2676,21 +2703,21 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "GlossaryEntryItem" });
     case 1:
-      return S.Array(__S(512, __c32, 0));
+      return S.Array(__S(528, __c33, 0));
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Entries: S.optional(__S(513, __c32, 1)),
+          Entries: S.optional(__S(529, __c33, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateGlossaryEntriesResponse" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2705,7 +2732,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "ModifyApiKeyStatusRequest" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2716,7 +2743,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "ModifyEndpointRequest" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2727,12 +2754,12 @@ function __c36(j: number): any {
         }),
       ).annotate({ identifier: "ModifyGlossaryEntryInput" });
     case 1:
-      return S.Array(__S(576, __c36, 0));
+      return S.Array(__S(592, __c37, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           GlossaryId: S.String,
-          Entries: __S(577, __c36, 1),
+          Entries: __S(593, __c37, 1),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "tokenhub", version: "2026-03-22", action: "ModifyGlossaryEntries" }),
@@ -2740,7 +2767,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "ModifyGlossaryEntriesRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2759,7 +2786,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "ModifyTokenPlanApiKeyRequest" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2784,7 +2811,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "ModifyTokenPlanApiKeySecretResponse" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2802,7 +2829,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "RenewTokenPlanTeamOrderRequest" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2820,7 +2847,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "UpgradeTokenPlanTeamOrderRequest" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2850,7 +2877,7 @@ function __c41(j: number): any {
         }),
       ).annotate({ identifier: "CreateApiKeysResultItem" });
     case 2:
-      return S.Array(__S(657, __c41, 1));
+      return S.Array(__S(673, __c42, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2860,18 +2887,18 @@ function __c41(j: number): any {
         }),
       ).annotate({ identifier: "BatchCreateFailedItem" });
     case 4:
-      return S.Array(__S(659, __c41, 3));
+      return S.Array(__S(675, __c42, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          Items: S.optional(__S(658, __c41, 2)),
-          FailedItems: S.optional(__S(660, __c41, 4)),
+          Items: S.optional(__S(674, __c42, 2)),
+          FailedItems: S.optional(__S(676, __c42, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateTokenPlanApiKeysResponse" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2893,7 +2920,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "CreateTokenPlanTeamOrderAndBuyRequest" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2904,7 +2931,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "CreateTokenPlanTeamOrderAndBuyResponse" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2916,7 +2943,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "DeleteApiKeyRequest" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2926,7 +2953,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "DeleteApiKeyResponse" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2936,7 +2963,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "DeleteEndpointRequest" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2947,7 +2974,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "DeleteGlossaryRequest" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2956,12 +2983,12 @@ function __c48(j: number): any {
         }),
       ).annotate({ identifier: "DeleteGlossaryEntryInput" });
     case 1:
-      return S.Array(__S(768, __c48, 0));
+      return S.Array(__S(784, __c49, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           GlossaryId: S.String,
-          Entries: __S(769, __c48, 1),
+          Entries: __S(785, __c49, 1),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "tokenhub", version: "2026-03-22", action: "DeleteGlossaryEntries" }),

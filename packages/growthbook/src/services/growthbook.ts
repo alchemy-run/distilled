@@ -6307,8 +6307,8 @@ export type CreateCustomFieldRequestType =
   | "date"
   | "datetime";
 export type CreateCustomFieldRequestProjectsList = Array<string>;
-export type CreateCustomFieldRequestSectionsItem = "feature" | "experiment" | "attribute";
-/** What types of objects this custom field is applicable to (feature, experiment, attribute) */
+export type CreateCustomFieldRequestSectionsItem = "feature" | "experiment" | "attribute" | "phase";
+/** What types of objects this custom field is applicable to (feature, experiment, attribute, phase). Phase fields can't be required. */
 export type CreateCustomFieldRequestSectionsList = Array<
   CreateCustomFieldRequestSectionsItem | (string & {})
 >;
@@ -6328,7 +6328,7 @@ export interface CreateCustomFieldRequest {
   creatable?: boolean | undefined;
   required: boolean;
   projects?: CreateCustomFieldRequestProjectsList | undefined;
-  /** What types of objects this custom field is applicable to (feature, experiment, attribute) */
+  /** What types of objects this custom field is applicable to (feature, experiment, attribute, phase). Phase fields can't be required. */
   sections: CreateCustomFieldRequestSectionsList;
 }
 export type CustomFieldDefaultValueCase5List = Array<string>;
@@ -6357,7 +6357,7 @@ export type CustomFieldType =
   | "date"
   | "datetime";
 export type CustomFieldProjectsList = Array<string>;
-export type CustomFieldSectionsItem = "feature" | "experiment" | "attribute";
+export type CustomFieldSectionsItem = "feature" | "experiment" | "attribute" | "phase";
 export type CustomFieldSectionsList = Array<CustomFieldSectionsItem>;
 export interface CustomField {
   id: string;
@@ -11184,6 +11184,10 @@ export type CreateExperimentRequestPhasesItemTrafficSplitItem =
 /** Per-variation weights. Mirrors the GET response. */
 export type CreateExperimentRequestPhasesItemTrafficSplitList =
   Array<ContextualBanditVariationWeightsItem>;
+/** Values for custom fields that apply to phases. */
+export type CreateExperimentRequestPhasesItemCustomFieldsMap = {
+  [key: string]: string | undefined;
+};
 export interface CreateExperimentRequestPhasesItem {
   /** Short phase label (e.g. `Main`). */
   name: string;
@@ -11207,6 +11211,8 @@ export interface CreateExperimentRequestPhasesItem {
   variationWeights?: CreateExperimentRequestPhasesItemVariationWeightsList | undefined;
   /** Per-variation weights. Mirrors the GET response. */
   trafficSplit?: CreateExperimentRequestPhasesItemTrafficSplitList | undefined;
+  /** Values for custom fields that apply to phases. */
+  customFields?: CreateExperimentRequestPhasesItemCustomFieldsMap | undefined;
 }
 export type CreateExperimentRequestPhasesList = Array<CreateExperimentRequestPhasesItem>;
 export type CreateExperimentRequestShareLevel = "public" | "organization";
@@ -11424,6 +11430,7 @@ export interface ExperimentPhasesItemSavedGroupTargetingItem {
 }
 export type ExperimentPhasesItemSavedGroupTargetingList =
   Array<ExperimentPhasesItemSavedGroupTargetingItem>;
+export type ExperimentPhasesItemCustomFieldsMap = { [key: string]: unknown | undefined };
 export interface ExperimentPhasesItem {
   name: string;
   dateStarted: string;
@@ -11436,6 +11443,7 @@ export interface ExperimentPhasesItem {
   targetingCondition: string;
   prerequisites?: ExperimentPhasesItemPrerequisitesList | undefined;
   savedGroupTargeting?: ExperimentPhasesItemSavedGroupTargetingList | undefined;
+  customFields?: ExperimentPhasesItemCustomFieldsMap | undefined;
 }
 export type ExperimentPhasesList = Array<ExperimentPhasesItem>;
 /** The assignment query, grouping its ID with the identifier type analyzed on. */
@@ -11700,6 +11708,9 @@ export interface ExperimentWithEnhancedStatusPhasesItemSavedGroupTargetingItem {
 }
 export type ExperimentWithEnhancedStatusPhasesItemSavedGroupTargetingList =
   Array<ExperimentWithEnhancedStatusPhasesItemSavedGroupTargetingItem>;
+export type ExperimentWithEnhancedStatusPhasesItemCustomFieldsMap = {
+  [key: string]: unknown | undefined;
+};
 export interface ExperimentWithEnhancedStatusPhasesItem {
   name: string;
   dateStarted: string;
@@ -11712,6 +11723,7 @@ export interface ExperimentWithEnhancedStatusPhasesItem {
   targetingCondition: string;
   prerequisites?: ExperimentWithEnhancedStatusPhasesItemPrerequisitesList | undefined;
   savedGroupTargeting?: ExperimentWithEnhancedStatusPhasesItemSavedGroupTargetingList | undefined;
+  customFields?: ExperimentWithEnhancedStatusPhasesItemCustomFieldsMap | undefined;
 }
 export type ExperimentWithEnhancedStatusPhasesList = Array<ExperimentWithEnhancedStatusPhasesItem>;
 export type ExperimentWithEnhancedStatusResultSummary = ExperimentResultSummary;
@@ -29410,8 +29422,8 @@ export type UpdateCustomFieldRequestDefaultValue =
   | UpdateCustomFieldRequestDefaultValueCase8List
   | UpdateCustomFieldRequestDefaultValueCase9List;
 export type UpdateCustomFieldRequestProjectsList = Array<string>;
-export type UpdateCustomFieldRequestSectionsItem = "feature" | "experiment" | "attribute";
-/** What types of objects this custom field is applicable to (feature, experiment, attribute) */
+export type UpdateCustomFieldRequestSectionsItem = "feature" | "experiment" | "attribute" | "phase";
+/** What types of objects this custom field is applicable to (feature, experiment, attribute, phase). Phase fields can't be required. */
 export type UpdateCustomFieldRequestSectionsList = Array<
   UpdateCustomFieldRequestSectionsItem | (string & {})
 >;
@@ -29428,7 +29440,7 @@ export interface UpdateCustomFieldRequest {
   creatable?: boolean | undefined;
   required?: boolean | undefined;
   projects?: UpdateCustomFieldRequestProjectsList | undefined;
-  /** What types of objects this custom field is applicable to (feature, experiment, attribute) */
+  /** What types of objects this custom field is applicable to (feature, experiment, attribute, phase). Phase fields can't be required. */
   sections?: UpdateCustomFieldRequestSectionsList | undefined;
   active?: boolean | undefined;
 }
@@ -33894,6 +33906,10 @@ export type UpdateExperimentRequestPhasesItemTrafficSplitItem =
 /** Per-variation weights. Mirrors the GET response. */
 export type UpdateExperimentRequestPhasesItemTrafficSplitList =
   Array<ContextualBanditVariationWeightsItem>;
+/** Values for custom fields that apply to phases. Omit to keep the existing values of the phase at the same position. Required for every phase when removing phases from an experiment whose phases have custom field values. */
+export type UpdateExperimentRequestPhasesItemCustomFieldsMap = {
+  [key: string]: string | undefined;
+};
 export interface UpdateExperimentRequestPhasesItem {
   name: string;
   dateStarted: string;
@@ -33916,6 +33932,8 @@ export interface UpdateExperimentRequestPhasesItem {
   variationWeights?: UpdateExperimentRequestPhasesItemVariationWeightsList | undefined;
   /** Per-variation weights. Mirrors the GET response. */
   trafficSplit?: UpdateExperimentRequestPhasesItemTrafficSplitList | undefined;
+  /** Values for custom fields that apply to phases. Omit to keep the existing values of the phase at the same position. Required for every phase when removing phases from an experiment whose phases have custom field values. */
+  customFields?: UpdateExperimentRequestPhasesItemCustomFieldsMap | undefined;
 }
 export type UpdateExperimentRequestPhasesList = Array<UpdateExperimentRequestPhasesItem>;
 export type UpdateExperimentRequestShareLevel = "public" | "organization";
@@ -58764,6 +58782,7 @@ function __c582(j: number): any {
           savedGroupTargeting: S.optional(__S(18657, __c583, 1)),
           variationWeights: S.optional(__S(18784, __c587, 0)),
           trafficSplit: S.optional(__S(15425, __c482, 1)),
+          customFields: S.optional(__S(736, __c23, 0)),
         }),
       ).annotate({ identifier: "CreateExperimentRequestPhasesItem" });
     case 3:
@@ -58851,6 +58870,7 @@ function __c585(j: number): any {
           targetingCondition: S.String,
           prerequisites: S.optional(__S(17825, __c557, 1)),
           savedGroupTargeting: S.optional(__S(18657, __c583, 1)),
+          customFields: S.optional(__S(160, __c5, 0)),
         }),
       ).annotate({ identifier: "ExperimentPhasesItem" });
     case 7:

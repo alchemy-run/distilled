@@ -1,0 +1,118 @@
+{
+  "description": "Adds `POST /oauth/token`, the OAuth 2.0 client credentials token endpoint, which the spec leaves out. Tailscale documents it at https://tailscale.com/kb/1215/oauth-clients (\"Tailscale OAuth token endpoint\": RFC 6749 4.4.2 request, 4.4.3 response, optional space-delimited `scope` and `tags`; example response `{\"access_token\":\"tskey-…\",\"token_type\":\"Bearer\",\"expires_in\":3600,\"scope\":\"devices\"}`) and its `tailnet` parameter, which scopes the token to an API-only tailnet, at https://tailscale.com/docs/features/tailnets-api. The parameters are an `application/x-www-form-urlencoded` body (RFC 6749 4.4.2). `client_secret` and the returned `access_token` are credentials, so they are sensitive. Live 2026-12-18: an unknown client answers 401 `{\"message\":\"API token invalid\"}`, the same with no `Authorization` header, an empty bearer or a bogus one, so the bearer header the protocol sends is ignored.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#Tailscale/operations/-",
+      "value": {
+        "target": "com.tailscale.api#CreateOAuthToken"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#CreateOAuthToken",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.tailscale.api#CreateOAuthTokenRequest"
+        },
+        "output": {
+          "target": "com.tailscale.api#OAuthTokenResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/oauth/token",
+            "code": 200,
+            "contentType": "form-urlencoded"
+          },
+          "smithy.api#documentation": "Create an API access token\n\nExchanges an OAuth client's ID and secret for an API access token (OAuth 2.0 client credentials grant). The token expires after one hour."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#CreateOAuthTokenRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "grant_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Set this value to `client_credentials`."
+            }
+          },
+          "client_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The OAuth client's ID."
+            }
+          },
+          "client_secret": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The OAuth client's secret.",
+              "smithy.api#sensitive": {}
+            }
+          },
+          "scope": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Space-delimited scopes to request. The OAuth client must be allowed to grant them."
+            }
+          },
+          "tags": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Space-delimited tags to request. Only used with the `devices:core`, `auth_keys` or `all` scopes."
+            }
+          },
+          "tailnet": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The ID of an API-only tailnet to scope the token to."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#OAuthTokenResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "access_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "token_type": {
+            "target": "smithy.api#String"
+          },
+          "expires_in": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Seconds until the token expires."
+            }
+          },
+          "scope": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    }
+  ]
+}

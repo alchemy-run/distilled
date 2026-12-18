@@ -879,16 +879,27 @@ export interface GenerateTextResponseData {
 export interface GenerateTextResponse {
   data: GenerateTextResponseData;
 }
+export type ExperimentalGenerateTranscriptionRequestTimestamps = "segment" | "word";
 export interface ExperimentalGenerateTranscriptionRequest {
   model: ModelRef;
   audio: GenerateFile;
   language?: string | undefined;
   prompt?: string | undefined;
+  timestamps?: ExperimentalGenerateTranscriptionRequestTimestamps | (string & {}) | undefined;
 }
+export interface GenerateTranscriptionTiming {
+  text: string;
+  startSeconds: number;
+  endSeconds: number;
+}
+export type GenerateTranscriptionResultSegmentsList = Array<GenerateTranscriptionTiming>;
+export type GenerateTranscriptionResultWordsList = Array<GenerateTranscriptionTiming>;
 export interface GenerateTranscriptionResult {
   text: string;
   language?: string | undefined;
   duration?: number | undefined;
+  segments?: GenerateTranscriptionResultSegmentsList | undefined;
+  words?: GenerateTranscriptionResultWordsList | undefined;
   cost?: number | undefined;
   tokens?: GenerateUsage | undefined;
   native?: unknown | undefined;
@@ -4294,7 +4305,7 @@ export const experimentalGenerateTranscription: API.OperationMethod<
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1344, __c42, 0) as any as S.Schema<ExperimentalGenerateTranscriptionRequest>,
-  output: __S(1346, __c42, 2) as any as S.Schema<GenerateTranscriptionResponse>,
+  output: __S(1348, __c42, 4) as any as S.Schema<GenerateTranscriptionResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -6377,6 +6388,7 @@ function __c42(j: number): any {
           audio: __S(1216, __c38, 0),
           language: S.optional(S.String),
           prompt: S.optional(S.String),
+          timestamps: S.optional(S.String),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/experimental/generate/transcription", code: 200 }),
         ),
@@ -6385,17 +6397,29 @@ function __c42(j: number): any {
       return S.suspend(() =>
         S.Struct({
           text: S.String,
+          startSeconds: S.Number,
+          endSeconds: S.Number,
+        }),
+      ).annotate({ identifier: "GenerateTranscriptionTiming" });
+    case 2:
+      return S.Array(__S(1345, __c42, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.String,
           language: S.optional(S.String),
           duration: S.optional(S.Number),
+          segments: S.optional(__S(1346, __c42, 2)),
+          words: S.optional(__S(1346, __c42, 2)),
           cost: S.optional(S.Number),
           tokens: S.optional(__S(1152, __c36, 0)),
           native: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "GenerateTranscriptionResult" });
-    case 2:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1345, __c42, 1),
+          data: __S(1347, __c42, 3),
         }),
       ).annotate({ identifier: "GenerateTranscriptionResponse" });
   }

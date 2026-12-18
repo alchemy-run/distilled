@@ -45,13 +45,15 @@ export interface CreateAccelerateAreasResponse {
   TaskId?: string | undefined;
   RequestId?: string | undefined;
 }
-export interface EndpointConfigurations {
+export interface EndpointConfigurationInfo {
   EndpointType: string;
   EndpointService: string;
   Weight: number;
-  HealthCheckStatus?: string | undefined;
+  EndpointPrivateAddress?: string | undefined;
+  VpcId?: string | undefined;
+  SubnetId?: string | undefined;
 }
-export type EndpointConfigurationsList = Array<EndpointConfigurations>;
+export type EndpointConfigurationInfoList = Array<EndpointConfigurationInfo>;
 export type StringList = Array<string>;
 export interface PortOverride {
   ListenerPort: number | null;
@@ -61,7 +63,7 @@ export type PortOverrideList = Array<PortOverride>;
 export interface EndpointGroupConfiguration {
   Name: string;
   EndpointGroupRegion: string;
-  EndpointConfigurations: EndpointConfigurationsList;
+  EndpointConfigurations: EndpointConfigurationInfoList;
   CheckType?: string | undefined;
   Description?: string | undefined;
   CheckPort?: string | undefined;
@@ -109,8 +111,9 @@ export interface CreateForwardingPolicyResponse {
   RequestId?: string | undefined;
 }
 export interface RuleCondition {
-  RuleConditionType: string | null;
-  RuleConditionValue: StringList | null;
+  RuleConditionType: string;
+  RuleConditionValue: StringList;
+  PathMatchType?: string | undefined;
 }
 export type RuleConditionList = Array<RuleCondition>;
 export interface RuleAction {
@@ -441,6 +444,13 @@ export interface DescribeEndpointGroupsRequest {
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
+export interface EndpointConfigurations {
+  EndpointType: string;
+  EndpointService: string;
+  Weight: number;
+  HealthCheckStatus?: string | undefined;
+}
+export type EndpointConfigurationsList = Array<EndpointConfigurations>;
 export interface EndpointGroupConfigurationSet {
   GlobalAcceleratorId?: string | undefined;
   ListenerId?: string | undefined;
@@ -606,6 +616,7 @@ export interface DescribeGlobalAcceleratorsRequest {
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
+export type LongList = Array<number>;
 export interface GlobalAcceleratorSet {
   GlobalAcceleratorId?: string | undefined;
   Name?: string | undefined;
@@ -620,6 +631,7 @@ export interface GlobalAcceleratorSet {
   Cname?: string | undefined;
   CrossBorderType?: string | null | undefined;
   TagSet?: TagList | undefined;
+  WafProtectRegionType?: LongList | undefined;
 }
 export type GlobalAcceleratorSetList = Array<GlobalAcceleratorSet>;
 export interface DescribeGlobalAcceleratorsResponse {
@@ -876,8 +888,8 @@ export const createEndpointGroup: API.OperationMethod<
   CreateEndpointGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17, __c2, 1) as any as S.Schema<CreateEndpointGroupRequest>,
-  output: __S(18, __c2, 2) as any as S.Schema<CreateEndpointGroupResponse>,
+  input: __S(19, __c2, 3) as any as S.Schema<CreateEndpointGroupRequest>,
+  output: __S(20, __c2, 4) as any as S.Schema<CreateEndpointGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -910,8 +922,8 @@ export const createForwardingRule: API.OperationMethod<
   CreateForwardingRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<CreateForwardingRuleRequest>,
-  output: __S(225, __c28, 1) as any as S.Schema<CreateForwardingRuleResponse>,
+  input: __S(232, __c29, 0) as any as S.Schema<CreateForwardingRuleRequest>,
+  output: __S(233, __c29, 1) as any as S.Schema<CreateForwardingRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -927,8 +939,8 @@ export const createGlobalAccelerator: API.OperationMethod<
   CreateGlobalAcceleratorError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(328, __c41, 0) as any as S.Schema<CreateGlobalAcceleratorRequest>,
-  output: __S(329, __c41, 1) as any as S.Schema<CreateGlobalAcceleratorResponse>,
+  input: __S(336, __c42, 0) as any as S.Schema<CreateGlobalAcceleratorRequest>,
+  output: __S(337, __c42, 1) as any as S.Schema<CreateGlobalAcceleratorResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -944,8 +956,8 @@ export const createGlobalAcceleratorAccessLog: API.OperationMethod<
   CreateGlobalAcceleratorAccessLogError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<CreateGlobalAcceleratorAccessLogRequest>,
-  output: __S(369, __c46, 1) as any as S.Schema<CreateGlobalAcceleratorAccessLogResponse>,
+  input: __S(376, __c47, 0) as any as S.Schema<CreateGlobalAcceleratorAccessLogRequest>,
+  output: __S(377, __c47, 1) as any as S.Schema<CreateGlobalAcceleratorAccessLogResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -961,8 +973,8 @@ export const createGlobalAcceleratorAclPolicy: API.OperationMethod<
   CreateGlobalAcceleratorAclPolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<CreateGlobalAcceleratorAclPolicyRequest>,
-  output: __S(377, __c47, 1) as any as S.Schema<CreateGlobalAcceleratorAclPolicyResponse>,
+  input: __S(384, __c48, 0) as any as S.Schema<CreateGlobalAcceleratorAclPolicyRequest>,
+  output: __S(385, __c48, 1) as any as S.Schema<CreateGlobalAcceleratorAclPolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -978,8 +990,8 @@ export const createGlobalAcceleratorAclRule: API.OperationMethod<
   CreateGlobalAcceleratorAclRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(386, __c48, 2) as any as S.Schema<CreateGlobalAcceleratorAclRuleRequest>,
-  output: __S(387, __c48, 3) as any as S.Schema<CreateGlobalAcceleratorAclRuleResponse>,
+  input: __S(394, __c49, 2) as any as S.Schema<CreateGlobalAcceleratorAclRuleRequest>,
+  output: __S(395, __c49, 3) as any as S.Schema<CreateGlobalAcceleratorAclRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -995,8 +1007,8 @@ export const createListener: API.OperationMethod<
   CreateListenerError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(392, __c49, 0) as any as S.Schema<CreateListenerRequest>,
-  output: __S(393, __c49, 1) as any as S.Schema<CreateListenerResponse>,
+  input: __S(400, __c50, 0) as any as S.Schema<CreateListenerRequest>,
+  output: __S(401, __c50, 1) as any as S.Schema<CreateListenerResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1012,7 +1024,7 @@ export const createListenerAdditionalCert: API.OperationMethod<
   CreateListenerAdditionalCertError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(408, __c51, 0) as any as S.Schema<CreateListenerAdditionalCertRequest>,
+  input: __S(416, __c52, 0) as any as S.Schema<CreateListenerAdditionalCertRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<CreateListenerAdditionalCertResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1284,8 +1296,8 @@ export const describeForwardingPolicy: API.OperationMethod<
   DescribeForwardingPolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<DescribeForwardingPolicyRequest>,
-  output: __S(187, __c23, 3) as any as S.Schema<DescribeForwardingPolicyResponse>,
+  input: __S(192, __c24, 0) as any as S.Schema<DescribeForwardingPolicyRequest>,
+  output: __S(195, __c24, 3) as any as S.Schema<DescribeForwardingPolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1301,8 +1313,8 @@ export const describeForwardingRule: API.OperationMethod<
   DescribeForwardingRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<DescribeForwardingRuleRequest>,
-  output: __S(195, __c24, 3) as any as S.Schema<DescribeForwardingRuleResponse>,
+  input: __S(200, __c25, 0) as any as S.Schema<DescribeForwardingRuleRequest>,
+  output: __S(203, __c25, 3) as any as S.Schema<DescribeForwardingRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1318,8 +1330,8 @@ export const describeGlobalAcceleratorAccessLog: API.OperationMethod<
   DescribeGlobalAcceleratorAccessLogError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<DescribeGlobalAcceleratorAccessLogRequest>,
-  output: __S(203, __c25, 3) as any as S.Schema<DescribeGlobalAcceleratorAccessLogResponse>,
+  input: __S(208, __c26, 0) as any as S.Schema<DescribeGlobalAcceleratorAccessLogRequest>,
+  output: __S(211, __c26, 3) as any as S.Schema<DescribeGlobalAcceleratorAccessLogResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1335,8 +1347,8 @@ export const describeGlobalAcceleratorAclPolicies: API.OperationMethod<
   DescribeGlobalAcceleratorAclPoliciesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<DescribeGlobalAcceleratorAclPoliciesRequest>,
-  output: __S(211, __c26, 3) as any as S.Schema<DescribeGlobalAcceleratorAclPoliciesResponse>,
+  input: __S(216, __c27, 0) as any as S.Schema<DescribeGlobalAcceleratorAclPoliciesRequest>,
+  output: __S(219, __c27, 3) as any as S.Schema<DescribeGlobalAcceleratorAclPoliciesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1352,8 +1364,8 @@ export const describeGlobalAcceleratorAclRules: API.OperationMethod<
   DescribeGlobalAcceleratorAclRulesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<DescribeGlobalAcceleratorAclRulesRequest>,
-  output: __S(219, __c27, 3) as any as S.Schema<DescribeGlobalAcceleratorAclRulesResponse>,
+  input: __S(224, __c28, 0) as any as S.Schema<DescribeGlobalAcceleratorAclRulesRequest>,
+  output: __S(227, __c28, 3) as any as S.Schema<DescribeGlobalAcceleratorAclRulesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1369,8 +1381,8 @@ export const describeGlobalAccelerators: API.OperationMethod<
   DescribeGlobalAcceleratorsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<DescribeGlobalAcceleratorsRequest>,
-  output: __S(251, __c31, 3) as any as S.Schema<DescribeGlobalAcceleratorsResponse>,
+  input: __S(256, __c32, 0) as any as S.Schema<DescribeGlobalAcceleratorsRequest>,
+  output: __S(260, __c32, 4) as any as S.Schema<DescribeGlobalAcceleratorsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1386,8 +1398,8 @@ export const describeListeners: API.OperationMethod<
   DescribeListenersError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<DescribeListenersRequest>,
-  output: __S(259, __c32, 3) as any as S.Schema<DescribeListenersResponse>,
+  input: __S(264, __c33, 0) as any as S.Schema<DescribeListenersRequest>,
+  output: __S(267, __c33, 3) as any as S.Schema<DescribeListenersResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1403,8 +1415,8 @@ export const describeTaskResult: API.OperationMethod<
   DescribeTaskResultError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<DescribeTaskResultRequest>,
-  output: __S(265, __c33, 1) as any as S.Schema<DescribeTaskResultResponse>,
+  input: __S(272, __c34, 0) as any as S.Schema<DescribeTaskResultRequest>,
+  output: __S(273, __c34, 1) as any as S.Schema<DescribeTaskResultResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1420,7 +1432,7 @@ export const modifyAccelerateAreas: API.OperationMethod<
   ModifyAccelerateAreasError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(274, __c34, 2) as any as S.Schema<ModifyAccelerateAreasRequest>,
+  input: __S(282, __c35, 2) as any as S.Schema<ModifyAccelerateAreasRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyAccelerateAreasResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1437,7 +1449,7 @@ export const modifyAccessLogStatus: API.OperationMethod<
   ModifyAccessLogStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<ModifyAccessLogStatusRequest>,
+  input: __S(288, __c36, 0) as any as S.Schema<ModifyAccessLogStatusRequest>,
   output: __S(88, __c11, 0) as any as S.Schema<ModifyAccessLogStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1454,7 +1466,7 @@ export const modifyEndpointGroup: API.OperationMethod<
   ModifyEndpointGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<ModifyEndpointGroupRequest>,
+  input: __S(296, __c37, 0) as any as S.Schema<ModifyEndpointGroupRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyEndpointGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1471,7 +1483,7 @@ export const modifyForwardingPolicy: API.OperationMethod<
   ModifyForwardingPolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<ModifyForwardingPolicyRequest>,
+  input: __S(304, __c38, 0) as any as S.Schema<ModifyForwardingPolicyRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyForwardingPolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1488,7 +1500,7 @@ export const modifyForwardingRule: API.OperationMethod<
   ModifyForwardingRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c38, 0) as any as S.Schema<ModifyForwardingRuleRequest>,
+  input: __S(312, __c39, 0) as any as S.Schema<ModifyForwardingRuleRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyForwardingRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1505,7 +1517,7 @@ export const modifyGlobalAccelerator: API.OperationMethod<
   ModifyGlobalAcceleratorError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<ModifyGlobalAcceleratorRequest>,
+  input: __S(320, __c40, 0) as any as S.Schema<ModifyGlobalAcceleratorRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyGlobalAcceleratorResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1522,7 +1534,7 @@ export const modifyGlobalAcceleratorAccessLog: API.OperationMethod<
   ModifyGlobalAcceleratorAccessLogError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<ModifyGlobalAcceleratorAccessLogRequest>,
+  input: __S(328, __c41, 0) as any as S.Schema<ModifyGlobalAcceleratorAccessLogRequest>,
   output: __S(88, __c11, 0) as any as S.Schema<ModifyGlobalAcceleratorAccessLogResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1539,7 +1551,7 @@ export const modifyGlobalAcceleratorAclPolicy: API.OperationMethod<
   ModifyGlobalAcceleratorAclPolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<ModifyGlobalAcceleratorAclPolicyRequest>,
+  input: __S(344, __c43, 0) as any as S.Schema<ModifyGlobalAcceleratorAclPolicyRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyGlobalAcceleratorAclPolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1556,7 +1568,7 @@ export const modifyGlobalAcceleratorAclRule: API.OperationMethod<
   ModifyGlobalAcceleratorAclRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<ModifyGlobalAcceleratorAclRuleRequest>,
+  input: __S(352, __c44, 0) as any as S.Schema<ModifyGlobalAcceleratorAclRuleRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyGlobalAcceleratorAclRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1573,7 +1585,7 @@ export const modifyListener: API.OperationMethod<
   ModifyListenerError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<ModifyListenerRequest>,
+  input: __S(360, __c45, 0) as any as S.Schema<ModifyListenerRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyListenerResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1590,7 +1602,7 @@ export const replaceListenerAdditionalCert: API.OperationMethod<
   ReplaceListenerAdditionalCertError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(360, __c45, 0) as any as S.Schema<ReplaceListenerAdditionalCertRequest>,
+  input: __S(368, __c46, 0) as any as S.Schema<ReplaceListenerAdditionalCertRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ReplaceListenerAdditionalCertResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1642,9 +1654,22 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          EndpointType: S.String,
+          EndpointService: S.String,
+          Weight: S.Number,
+          EndpointPrivateAddress: S.optional(S.String),
+          VpcId: S.optional(S.String),
+          SubnetId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EndpointConfigurationInfo" });
+    case 1:
+      return S.Array(__S(16, __c2, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           Name: S.String,
           EndpointGroupRegion: S.String,
-          EndpointConfigurations: __S(25, __c3, 1),
+          EndpointConfigurations: __S(17, __c2, 1),
           CheckType: S.optional(S.String),
           Description: S.optional(S.String),
           CheckPort: S.optional(S.String),
@@ -1661,23 +1686,23 @@ function __c2(j: number): any {
           CheckPath: S.optional(S.String),
           CheckMethod: S.optional(S.String),
           StatusMask: S.optional(__S(32, __c4, 0)),
-          PortOverrides: S.optional(__S(27, __c3, 3)),
+          PortOverrides: S.optional(__S(25, __c3, 1)),
           IspType: S.optional(S.String),
           CipherPolicyId: S.optional(S.String),
           HttpVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "EndpointGroupConfiguration" });
-    case 1:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           GlobalAcceleratorId: S.String,
           ListenerId: S.String,
           EndpointGroupType: S.String,
-          EndpointGroupConfiguration: __S(16, __c2, 0),
+          EndpointGroupConfiguration: __S(18, __c2, 2),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "ga2", version: "2025-01-15", action: "CreateEndpointGroup" })),
       ).annotate({ identifier: "CreateEndpointGroupRequest" });
-    case 2:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           TaskId: S.optional(S.String),
@@ -1692,23 +1717,12 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          EndpointType: S.String,
-          EndpointService: S.String,
-          Weight: S.Number,
-          HealthCheckStatus: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EndpointConfigurations" });
-    case 1:
-      return S.Array(__S(24, __c3, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           ListenerPort: S.NullOr(S.Number),
           EndpointPort: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "PortOverride" });
-    case 3:
-      return S.Array(__S(26, __c3, 2));
+    case 1:
+      return S.Array(__S(24, __c3, 0));
   }
 }
 function __c4(j: number): any {
@@ -2075,7 +2089,7 @@ function __c22(j: number): any {
           Name: S.optional(S.String),
           EndpointGroupRegion: S.optional(S.String),
           Description: S.optional(S.String),
-          EndpointConfigurations: S.optional(__S(25, __c3, 1)),
+          EndpointConfigurations: S.optional(__S(185, __c23, 1)),
           EnableHealthCheck: S.optional(S.Boolean),
           ConnectTimeout: S.optional(S.Number),
           HealthCheckInterval: S.optional(S.Number),
@@ -2092,7 +2106,7 @@ function __c22(j: number): any {
           StatusMask: S.optional(__S(32, __c4, 0)),
           EndpointGroupType: S.optional(S.String),
           ForwardProtocol: S.optional(S.String),
-          PortOverrides: S.optional(__S(27, __c3, 3)),
+          PortOverrides: S.optional(__S(25, __c3, 1)),
           VirtualExistForwardingRuleFlag: S.optional(S.Boolean),
           OriginPublicIps: S.optional(__S(32, __c4, 0)),
           IspType: S.optional(S.String),
@@ -2119,6 +2133,21 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          EndpointType: S.String,
+          EndpointService: S.String,
+          Weight: S.Number,
+          HealthCheckStatus: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EndpointConfigurations" });
+    case 1:
+      return S.Array(__S(184, __c23, 0));
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           GlobalAcceleratorId: S.String,
           ListenerId: S.String,
           Offset: S.optional(S.Number),
@@ -2140,18 +2169,18 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "ForwardingPolicySet" });
     case 2:
-      return S.Array(__S(185, __c23, 1));
+      return S.Array(__S(193, __c24, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ForwardingPolicySet: S.optional(__S(186, __c23, 2)),
+          ForwardingPolicySet: S.optional(__S(194, __c24, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeForwardingPolicyResponse" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2170,33 +2199,33 @@ function __c24(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          RuleCondition: S.optional(__S(233, __c29, 1)),
-          RuleAction: S.optional(__S(235, __c29, 3)),
+          RuleCondition: S.optional(__S(241, __c30, 1)),
+          RuleAction: S.optional(__S(243, __c30, 3)),
           EnableOriginSni: S.optional(S.Boolean),
           OriginSni: S.optional(S.String),
-          OriginHeaders: S.optional(__S(237, __c29, 5)),
+          OriginHeaders: S.optional(__S(245, __c30, 5)),
           OriginHost: S.optional(S.String),
           GlobalAcceleratorId: S.optional(S.String),
           ListenerId: S.optional(S.String),
           ForwardingPolicyId: S.optional(S.String),
           ForwardingRuleId: S.optional(S.String),
-          HideResponseHeaders: S.optional(__S(241, __c30, 1)),
-          ResponseHeaders: S.optional(__S(241, __c30, 1)),
+          HideResponseHeaders: S.optional(__S(249, __c31, 1)),
+          ResponseHeaders: S.optional(__S(249, __c31, 1)),
         }),
       ).annotate({ identifier: "ForwardingRuleSet" });
     case 2:
-      return S.Array(__S(193, __c24, 1));
+      return S.Array(__S(201, __c25, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ForwardingRuleSet: S.optional(__S(194, __c24, 2)),
+          ForwardingRuleSet: S.optional(__S(202, __c25, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeForwardingRuleResponse" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2230,18 +2259,18 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "GlobalAcceleratorAccessLog" });
     case 2:
-      return S.Array(__S(201, __c25, 1));
+      return S.Array(__S(209, __c26, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          GlobalAcceleratorAccessLog: S.optional(__S(202, __c25, 2)),
+          GlobalAcceleratorAccessLog: S.optional(__S(210, __c26, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeGlobalAcceleratorAccessLogResponse" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2267,18 +2296,18 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "GlobalAcceleratorAclPolicies" });
     case 2:
-      return S.Array(__S(209, __c26, 1));
+      return S.Array(__S(217, __c27, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          GlobalAcceleratorAclPolicySet: S.optional(__S(210, __c26, 2)),
+          GlobalAcceleratorAclPolicySet: S.optional(__S(218, __c27, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeGlobalAcceleratorAclPoliciesResponse" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2309,18 +2338,18 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "GlobalAcceleratorAclRuleSet" });
     case 2:
-      return S.Array(__S(217, __c27, 1));
+      return S.Array(__S(225, __c28, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          GlobalAcceleratorAclRuleSet: S.optional(__S(218, __c27, 2)),
+          GlobalAcceleratorAclRuleSet: S.optional(__S(226, __c28, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeGlobalAcceleratorAclRulesResponse" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2328,14 +2357,14 @@ function __c28(j: number): any {
           GlobalAcceleratorId: S.String,
           ListenerId: S.String,
           ForwardingPolicyId: S.String,
-          RuleConditions: __S(233, __c29, 1),
-          RuleActions: __S(235, __c29, 3),
-          OriginHeaders: S.optional(__S(237, __c29, 5)),
+          RuleConditions: __S(241, __c30, 1),
+          RuleActions: __S(243, __c30, 3),
+          OriginHeaders: S.optional(__S(245, __c30, 5)),
           EnableOriginSni: S.optional(S.Boolean),
           OriginSni: S.optional(S.String),
           OriginHost: S.optional(S.String),
-          ResponseHeaders: S.optional(__S(241, __c30, 1)),
-          HideResponseHeaders: S.optional(__S(241, __c30, 1)),
+          ResponseHeaders: S.optional(__S(249, __c31, 1)),
+          HideResponseHeaders: S.optional(__S(249, __c31, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "ga2", version: "2025-01-15", action: "CreateForwardingRule" }),
@@ -2351,17 +2380,18 @@ function __c28(j: number): any {
       ).annotate({ identifier: "CreateForwardingRuleResponse" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          RuleConditionType: S.NullOr(S.String),
-          RuleConditionValue: S.NullOr(__S(32, __c4, 0)),
+          RuleConditionType: S.String,
+          RuleConditionValue: __S(32, __c4, 0),
+          PathMatchType: S.optional(S.String),
         }),
       ).annotate({ identifier: "RuleCondition" });
     case 1:
-      return S.Array(__S(232, __c29, 0));
+      return S.Array(__S(240, __c30, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2370,7 +2400,7 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "RuleAction" });
     case 3:
-      return S.Array(__S(234, __c29, 2));
+      return S.Array(__S(242, __c30, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -2379,10 +2409,10 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "OriginHeader" });
     case 5:
-      return S.Array(__S(236, __c29, 4));
+      return S.Array(__S(244, __c30, 4));
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2392,10 +2422,10 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "ResponseHeaders" });
     case 1:
-      return S.Array(__S(240, __c30, 0));
+      return S.Array(__S(248, __c31, 0));
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2409,6 +2439,8 @@ function __c31(j: number): any {
         ),
       ).annotate({ identifier: "DescribeGlobalAcceleratorsRequest" });
     case 1:
+      return S.Array(S.Number);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           GlobalAcceleratorId: S.optional(S.String),
@@ -2423,22 +2455,23 @@ function __c31(j: number): any {
           Status: S.optional(S.String),
           Cname: S.optional(S.String),
           CrossBorderType: S.optional(S.NullOr(S.String)),
-          TagSet: S.optional(__S(241, __c30, 1)),
+          TagSet: S.optional(__S(249, __c31, 1)),
+          WafProtectRegionType: S.optional(__S(257, __c32, 1)),
         }),
       ).annotate({ identifier: "GlobalAcceleratorSet" });
-    case 2:
-      return S.Array(__S(249, __c31, 1));
     case 3:
+      return S.Array(__S(258, __c32, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          GlobalAcceleratorSet: S.optional(__S(250, __c31, 2)),
+          GlobalAcceleratorSet: S.optional(__S(259, __c32, 3)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeGlobalAcceleratorsResponse" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2458,7 +2491,7 @@ function __c32(j: number): any {
           Name: S.optional(S.String),
           Description: S.optional(S.String),
           Protocol: S.optional(S.String),
-          PortRanges: S.optional(__S(400, __c50, 0)),
+          PortRanges: S.optional(__S(408, __c51, 0)),
           XForwardedForRealIp: S.optional(S.Boolean),
           ClientAffinity: S.optional(S.String),
           ClientAffinityTime: S.optional(S.Number),
@@ -2477,18 +2510,18 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "ListenerSet" });
     case 2:
-      return S.Array(__S(257, __c32, 1));
+      return S.Array(__S(265, __c33, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ListenerSet: S.optional(__S(258, __c32, 2)),
+          ListenerSet: S.optional(__S(266, __c33, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeListenersResponse" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2506,7 +2539,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "DescribeTaskResultResponse" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2518,12 +2551,12 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "ModifyAccelerateAreasInfo" });
     case 1:
-      return S.Array(__S(272, __c34, 0));
+      return S.Array(__S(280, __c35, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           GlobalAcceleratorId: S.String,
-          AcceleratorAreas: __S(273, __c34, 1),
+          AcceleratorAreas: __S(281, __c35, 1),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "ga2", version: "2025-01-15", action: "ModifyAccelerateAreas" }),
@@ -2531,7 +2564,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "ModifyAccelerateAreasRequest" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2546,7 +2579,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "ModifyAccessLogStatusRequest" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2554,7 +2587,7 @@ function __c36(j: number): any {
           GlobalAcceleratorId: S.String,
           ListenerId: S.String,
           EndpointGroupId: S.String,
-          EndpointConfigurations: S.optional(__S(25, __c3, 1)),
+          EndpointConfigurations: S.optional(__S(185, __c23, 1)),
           Name: S.optional(S.String),
           Description: S.optional(S.String),
           EnableHealthCheck: S.optional(S.Boolean),
@@ -2572,7 +2605,7 @@ function __c36(j: number): any {
           CheckMethod: S.optional(S.String),
           StatusMask: S.optional(__S(32, __c4, 0)),
           ForwardProtocol: S.optional(S.String),
-          PortOverrides: S.optional(__S(27, __c3, 3)),
+          PortOverrides: S.optional(__S(25, __c3, 1)),
           CipherPolicyId: S.optional(S.String),
           HttpVersion: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -2580,7 +2613,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "ModifyEndpointGroupRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2596,7 +2629,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "ModifyForwardingPolicyRequest" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2605,14 +2638,14 @@ function __c38(j: number): any {
           ListenerId: S.String,
           ForwardingPolicyId: S.String,
           ForwardingRuleId: S.String,
-          RuleConditions: S.optional(__S(233, __c29, 1)),
-          RuleActions: S.optional(__S(235, __c29, 3)),
-          OriginHeaders: S.optional(__S(237, __c29, 5)),
+          RuleConditions: S.optional(__S(241, __c30, 1)),
+          RuleActions: S.optional(__S(243, __c30, 3)),
+          OriginHeaders: S.optional(__S(245, __c30, 5)),
           EnableOriginSni: S.optional(S.Boolean),
           OriginSni: S.optional(S.String),
           OriginHost: S.optional(S.String),
-          ResponseHeaders: S.optional(__S(241, __c30, 1)),
-          HideResponseHeaders: S.optional(__S(241, __c30, 1)),
+          ResponseHeaders: S.optional(__S(249, __c31, 1)),
+          HideResponseHeaders: S.optional(__S(249, __c31, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "ga2", version: "2025-01-15", action: "ModifyForwardingRule" }),
@@ -2620,7 +2653,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "ModifyForwardingRuleRequest" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2637,7 +2670,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "ModifyGlobalAcceleratorRequest" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2659,7 +2692,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "ModifyGlobalAcceleratorAccessLogRequest" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2669,7 +2702,7 @@ function __c41(j: number): any {
           Description: S.optional(S.String),
           CrossBorderType: S.optional(S.String),
           CrossBorderPromiseFlag: S.optional(S.Boolean),
-          Tags: S.optional(__S(241, __c30, 1)),
+          Tags: S.optional(__S(249, __c31, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "ga2", version: "2025-01-15", action: "CreateGlobalAccelerator" }),
@@ -2685,7 +2718,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "CreateGlobalAcceleratorResponse" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2704,7 +2737,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "ModifyGlobalAcceleratorAclPolicyRequest" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2728,7 +2761,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "ModifyGlobalAcceleratorAclRuleRequest" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2753,7 +2786,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "ModifyListenerRequest" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2773,7 +2806,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "ReplaceListenerAdditionalCertRequest" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2804,7 +2837,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "CreateGlobalAcceleratorAccessLogResponse" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2830,7 +2863,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "CreateGlobalAcceleratorAclPolicyResponse" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2843,13 +2876,13 @@ function __c48(j: number): any {
         }),
       ).annotate({ identifier: "AclEntries" });
     case 1:
-      return S.Array(__S(384, __c48, 0));
+      return S.Array(__S(392, __c49, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           GlobalAcceleratorId: S.String,
           GlobalAcceleratorAclPolicyId: S.String,
-          AclEntries: __S(385, __c48, 1),
+          AclEntries: __S(393, __c49, 1),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -2869,14 +2902,14 @@ function __c48(j: number): any {
       ).annotate({ identifier: "CreateGlobalAcceleratorAclRuleResponse" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           GlobalAcceleratorId: S.String,
           Name: S.String,
-          PortRanges: __S(400, __c50, 0),
+          PortRanges: __S(408, __c51, 0),
           Description: S.optional(S.String),
           ListenerType: S.optional(S.String),
           Protocol: S.optional(S.String),
@@ -2903,7 +2936,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "CreateListenerResponse" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2914,7 +2947,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "PortRanges" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

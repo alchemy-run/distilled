@@ -1463,7 +1463,6 @@ export interface ExternalMerchantResponse {
   isIsv?: boolean | undefined;
   globalOnboarding?: boolean | undefined;
   creditSeed: string;
-  enforceJwt: boolean;
   enforceCheckoutJwt?: boolean | undefined;
   externalVerificationLinks?: boolean | undefined;
   whitelistedAncestorUrls?: ExternalMerchantResponseWhitelistedAncestorUrlsList | undefined;
@@ -1753,17 +1752,19 @@ export interface PatchSubmerchantResponse {
 export interface UpdateSubmerchantProfileRequest {
   submerchantId: string;
   /** Answers keyed by field slug. Fields left out keep their saved answer; `null` clears one. `business_phone` takes an E.164 number, or only the number's digits to keep the saved country code. */
-  fields: unknown;
+  fields?: unknown | undefined;
+  /** Your own policies, keyed by field slug, on any active field. Fields left out keep your saved policy; `null` removes it. A policy can only be stricter than Coinflow's on the same field, and allowed options can only narrow Coinflow's. Locking or concealing a field needs it to have a value, saved or sent in `fields`. Your policies never stop your own changes. */
+  policies?: unknown | undefined;
 }
 export type SubmerchantProfileUpdateResponseFieldsList = Array<SubmerchantProfileField>;
-/** Slugs that were ignored because they're unknown or retired, and fields that were cleared because an answer hid them. */
+/** Slugs that were ignored because they're unknown or retired, and fields that were cleared because an answer or one of your policies hid them. */
 export type SubmerchantProfileUpdateResponseWarningsList = Array<SubmerchantFieldWarning>;
 export interface SubmerchantProfileUpdateResponse {
   fields: SubmerchantProfileUpdateResponseFieldsList;
   /** Whether the sub-merchant has submitted its onboarding profile. */
   submitted: boolean;
   submittedAt?: string | undefined;
-  /** Slugs that were ignored because they're unknown or retired, and fields that were cleared because an answer hid them. */
+  /** Slugs that were ignored because they're unknown or retired, and fields that were cleared because an answer or one of your policies hid them. */
   warnings?: SubmerchantProfileUpdateResponseWarningsList | undefined;
 }
 export interface CreateSubmerchantRequestBadRequestError {
@@ -1921,7 +1922,7 @@ export type UpdateSubmerchantProfileError =
   | NotFound
   | Conflict
   | CoinflowOpError;
-/** Update Submerchant Profile Save answers to one of your sub-merchant's onboarding profile, by field `slug`, without submitting it. Only the fields you send change. The sub-merchant sees your answers pre-filled and can still change them; the last write wins. Each value is checked against its field's type and options. Unknown and retired slugs are ignored and listed in `warnings`. When an answer hides another field, that field's value is cleared and listed in `warnings`. Fields that Coinflow has locked or concealed, and options it doesn't allow, can't be changed. Your own policies don't apply to you. Only sub-merchants on the global onboarding application have a profile. */
+/** Update Submerchant Profile Save answers to one of your sub-merchant's onboarding profile, by field `slug`, without submitting it. Only the fields you send change. The sub-merchant sees your answers pre-filled and can still change them; the last write wins. Each value is checked against its field's type and options. Unknown and retired slugs are ignored and listed in `warnings`. When an answer hides another field, that field's value is cleared and listed in `warnings`. Fields that Coinflow has locked or concealed, and options it doesn't allow, can't be changed. Your own policies don't apply to you. Send `policies` to set, change or remove your own policy on any active field of this sub-merchant: restrict its options, lock it or conceal it. A policy can only be stricter than Coinflow's on the same field, and can only narrow the options Coinflow allows. Locking or concealing needs the field to have a value, saved or sent in `fields`. The sub-merchant's onboarding reflects the change the next time it loads. Only sub-merchants on the global onboarding application have a profile. */
 export const updateSubmerchantProfile: API.OperationMethod<
   UpdateSubmerchantProfileRequest,
   SubmerchantProfileUpdateResponse,
@@ -2003,7 +2004,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           submerchantId: S.String.pipe(T.Label()),
-          fields: S.Unknown,
+          fields: S.optional(S.Unknown),
+          policies: S.optional(S.Unknown),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/submerchant/{submerchantId}/profile", code: 200 }),
         ),
@@ -2851,7 +2853,6 @@ function __c9(j: number): any {
           isIsv: S.optional(S.Boolean),
           globalOnboarding: S.optional(S.Boolean),
           creditSeed: S.String,
-          enforceJwt: S.Boolean,
           enforceCheckoutJwt: S.optional(S.Boolean),
           externalVerificationLinks: S.optional(S.Boolean),
           whitelistedAncestorUrls: S.optional(__S(160, __c5, 0)),

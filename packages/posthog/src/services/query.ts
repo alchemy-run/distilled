@@ -1186,7 +1186,7 @@ export interface HogQLQueryModifiers {
   /** Remove provably redundant casts and nullability wrappers (e.g. `toString(String)`, `assumeNotNull(non_nullable)`, dead `ifNull` fallbacks) using inferred expression types */
   typeAwareCastSimplification?: boolean | null | undefined;
   useMaterializedViews?: boolean | null | undefined;
-  /** Read events from the native JSON events table (`true`) or the legacy events table (`false`). When unset, a staff person's tab switch or `ph_new_events_schema` cookie applies, then the project. A project reads the native table once PostHog has moved it there. Before that, it can opt in early by storing `true` here in its project settings. A stored `false` is ignored. */
+  /** Has no effect. Every query reads the events table of its project. The field stays so that requests and saved queries that still send it remain valid. */
   useNewEventsSchema?: boolean | null | undefined;
   usePreaggregatedIntermediateResults?: boolean | null | undefined;
   /** Try to automatically convert HogQL queries to use preaggregated tables at the AST level * */
@@ -6376,6 +6376,17 @@ export interface MarketingAnalyticsRecommendation {
 }
 export type MarketingAnalyticsRecommendationsQueryResponseResultsList =
   Array<MarketingAnalyticsRecommendation>;
+export type MarketingAnalyticsRecommendationRuleCategory = "waste" | "grow" | "organic" | "fix";
+export interface MarketingAnalyticsRecommendationRuleDescription {
+  category: MarketingAnalyticsRecommendationRuleCategory | (string & {});
+  /** What the rule checks. */
+  description: string;
+  /** The name the app shows for the rule. */
+  label: string;
+  rule: MarketingAnalyticsRecommendationRule | (string & {});
+}
+export type MarketingAnalyticsRecommendationsQueryResponseRuleDescriptionsList =
+  Array<MarketingAnalyticsRecommendationRuleDescription>;
 export type MarketingAnalyticsRecommendationsQueryResponseTimingsList = Array<QueryTiming>;
 export type MarketingAnalyticsRecommendationsQueryResponseUsedDataWarehouseSourcesList =
   Array<DataWarehouseSourceUsage>;
@@ -6407,6 +6418,11 @@ export interface MarketingAnalyticsRecommendationsQueryResponse {
   /** The date range used for the query */
   resolved_date_range?: ResolvedDateRangeResponse | null | undefined;
   results: MarketingAnalyticsRecommendationsQueryResponseResultsList;
+  /** What each rule in `results` checks. */
+  ruleDescriptions?:
+    | MarketingAnalyticsRecommendationsQueryResponseRuleDescriptionsList
+    | null
+    | undefined;
   /** Measured timings for different parts of the query generation process */
   timings?: MarketingAnalyticsRecommendationsQueryResponseTimingsList | null | undefined;
   /** Connector-synced data warehouse sources referenced by this query, if any. */
@@ -9620,6 +9636,8 @@ export interface TraceQuery {
   dateRange?: DateRange | null | undefined;
   /** Return only the earliest events of the trace by timestamp. The latency, token and cost totals still cover every matching event. Leave unset to return every event. */
   eventsLimit?: number | null | undefined;
+  /** Skip this many of the earliest events before `eventsLimit` applies, to read a long trace page by page. With `hasMore` true, the next page starts at `eventsOffset + eventsLimit`. */
+  eventsOffset?: number | null | undefined;
   /** Include stored sentiment evaluation results for the trace and its generations. */
   includeSentiment?: boolean | null | undefined;
   kind?: string | undefined;
@@ -16774,6 +16792,8 @@ export interface QueryResponseAlternative38 {
 export type QueryResponseAlternative39DataGapsList =
   Array<MarketingAnalyticsRecommendationsDataGap>;
 export type QueryResponseAlternative39ResultsList = Array<MarketingAnalyticsRecommendation>;
+export type QueryResponseAlternative39RuleDescriptionsList =
+  Array<MarketingAnalyticsRecommendationRuleDescription>;
 export type QueryResponseAlternative39TimingsList = Array<QueryTiming>;
 export type QueryResponseAlternative39UsedDataWarehouseSourcesList =
   Array<DataWarehouseSourceUsage>;
@@ -16803,6 +16823,8 @@ export interface QueryResponseAlternative39 {
   /** The date range used for the query */
   resolved_date_range?: ResolvedDateRangeResponse | null | undefined;
   results?: QueryResponseAlternative39ResultsList | undefined;
+  /** What each rule in `results` checks. */
+  ruleDescriptions?: QueryResponseAlternative39RuleDescriptionsList | null | undefined;
   /** Measured timings for different parts of the query generation process */
   timings?: QueryResponseAlternative39TimingsList | null | undefined;
   /** Connector-synced data warehouse sources referenced by this query, if any. */

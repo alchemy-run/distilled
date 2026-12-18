@@ -633,6 +633,8 @@ export interface Image {
   anonymous: boolean;
   /** The base image reference of the final stage of the Dockerfile, as written in its `FROM`. Null for an image that was not built from a Dockerfile, for a Dockerfile image built before this field existed, and for a base reference that the API does not store. */
   base_image?: string | null | undefined;
+  /** The storage size the image is billed at, in bytes: its own recorded size plus, for an image captured from a sandbox (`origin` is `capture`), the measured data of the captured disk it boots from. A missing part counts as 0, and the sum saturates at the largest 64-bit value. Null when neither part is recorded; `bytes` can still show a size then, summed from the image's layers, which is not billed. This is the size an image is charged at, not whether it is charged: for example, platform images, images that are not `ready`, and images in a region your organization runs are not charged. */
+  billed_bytes?: number | null | undefined;
   /** The image size in bytes, or null until the build completes. */
   bytes?: number | null | undefined;
   /** The sandbox class supported by the image. */
@@ -724,7 +726,7 @@ export type ImagePlatformFilter = "true" | "false" | "any";
 export type ImageSearchSort = "created_at" | "updated_at" | "name" | "bytes";
 export type SortOrder = "asc" | "desc";
 export interface SearchImagesRequest {
-  /** Free text over the image name. A value that is an image ID matches that image exactly. */
+  /** Free text over the image name, including any case-insensitive substring of it. A value that is an image ID matches that image exactly. */
   q?: string | undefined;
   /** Match this exact image name. */
   name?: string | undefined;
@@ -769,6 +771,8 @@ export interface ImageListItem {
   anonymous: boolean;
   /** The base image reference of the final stage of the Dockerfile, as written in its `FROM`. Null for an image that was not built from a Dockerfile, for a Dockerfile image built before this field existed, and for a base reference that the API does not store. */
   base_image?: string | null | undefined;
+  /** The storage size the image is billed at, in bytes: its own recorded size plus, for an image captured from a sandbox (`origin` is `capture`), the measured data of the captured disk it boots from. A missing part counts as 0, and the sum saturates at the largest 64-bit value. Null when neither part is recorded; `bytes` can still show a size then, summed from the image's layers, which is not billed. This is the size an image is charged at, not whether it is charged: for example, platform images, images that are not `ready`, and images in a region your organization runs are not charged. */
+  billed_bytes?: number | null | undefined;
   /** The image size in bytes, or null until the build completes. */
   bytes?: number | null | undefined;
   /** The sandbox class supported by the image. */
@@ -1169,7 +1173,7 @@ export type GetImageError =
   | LimitExceeded
   | DeleteLockTimeout
   | DaytonaOpError;
-/** Get an image Optionally waits for the image to reach a requested status. */
+/** Get an image Optionally waits for the image to reach a requested status. A platform image is returned by its ID; a name resolves the project's own images only. */
 export const getImage: API.OperationMethod<
   GetImageRequest,
   Image,
@@ -1538,6 +1542,7 @@ function __c11(j: number): any {
         S.Struct({
           anonymous: S.Boolean,
           base_image: S.optional(S.NullOr(S.String)),
+          billed_bytes: S.optional(S.NullOr(S.Number)),
           bytes: S.optional(S.NullOr(S.Number)),
           class: S.String,
           created_at: S.String,
@@ -1636,6 +1641,7 @@ function __c14(j: number): any {
         S.Struct({
           anonymous: S.Boolean,
           base_image: S.optional(S.NullOr(S.String)),
+          billed_bytes: S.optional(S.NullOr(S.Number)),
           bytes: S.optional(S.NullOr(S.Number)),
           class: S.String,
           created_at: S.String,

@@ -238,6 +238,8 @@ export interface PartnerReferralRequest {
   max_redemptions: number | null;
   /** The partner's member record this referral was created for, prefixed `mber_`, when their role on that business is held on their member record. `null` otherwise. */
   member_id: string | null;
+  /** Message from the partner to the business owner, sent with an attribution request. `null` when the partner sent no message. */
+  message: string | null;
   /** Name of the referral link, up to 255 characters. `null` when the link has no name or the request is not a link. */
   name: string | null;
   /** Public profile of the partner associated with this referral request. */
@@ -269,6 +271,8 @@ export interface CreatePartnerReferralRequestRequestBodyCase0 {
   authorized_user_id?: string | undefined;
   /** Your member record on the business this referral is made for, prefixed `mber_`, when your role there is held on your member record. Send this or `authorized_user_id`, not both. */
   member_id?: string | undefined;
+  /** Message to the business owner, up to 500 characters. The API removes surrounding spaces and saves a blank message as `null`. */
+  message?: string | undefined;
 }
 export interface CreatePartnerReferralRequestRequestBodyCase1 {
   /** HTTP or HTTPS Whop business or product link. */
@@ -277,6 +281,8 @@ export interface CreatePartnerReferralRequestRequestBodyCase1 {
   authorized_user_id?: string | undefined;
   /** Your member record on the business this referral is made for, prefixed `mber_`, when your role there is held on your member record. Send this or `authorized_user_id`, not both. */
   member_id?: string | undefined;
+  /** Message to the business owner, up to 500 characters. The API removes surrounding spaces and saves a blank message as `null`. */
+  message?: string | undefined;
 }
 export interface CreatePartnerReferralRequestRequestBodyCase2 {
   /** Your team membership on the business this referral is made for, prefixed `ausr_`. Omit for a personal referral. */
@@ -710,6 +716,7 @@ function __c3(j: number): any {
           lead: S.NullOr(__S(55, __c3, 7)),
           max_redemptions: S.NullOr(S.Number),
           member_id: S.NullOr(S.String),
+          message: S.NullOr(S.String),
           name: S.NullOr(S.String),
           partner: __S(54, __c3, 6),
           referring_account: S.NullOr(__S(56, __c3, 8)),

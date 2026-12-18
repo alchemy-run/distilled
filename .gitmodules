@@ -813,3 +813,18 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-confluence.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/runreveal/specs/spec-mirror-runreveal"]
+	path = packages/runreveal/specs/spec-mirror-runreveal
+	url = https://github.com/distilled-mirror/spec-mirror-runreveal.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/ticketco/specs/spec-mirror-ticketco"]
+	path = packages/ticketco/specs/spec-mirror-ticketco
+	url = https://github.com/distilled-mirror/spec-mirror-ticketco.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/verified-inc/specs/spec-mirror-verified-inc"]
+	path = packages/verified-inc/specs/spec-mirror-verified-inc
+	url = https://github.com/distilled-mirror/spec-mirror-verified-inc.git
+	ignore = dirty
+	shallow = true

@@ -9,16 +9,25 @@ Read the numbered rules in
 [External contributors](./AGENTS.md#external-contributors). Reviewers cite them
 by number. The ones that most often send a pull request back:
 
-- A wrong or missing type, error, nullable field or secret in an SDK is a
-  patch in `packages/<provider>/patches/`, followed by
-  `pnpm generate <provider>`. Do not edit `packages/*/src/services/` by hand.
+- A wrong or missing type, error, nullable field, secret or operation in an
+  SDK is a patch in `packages/<provider>/patches/`, followed by
+  `pnpm generate <provider>`. Do not edit `packages/*/src/services/` by hand,
+  and do not hand-write an operation the spec leaves out (rules 1 and 2).
+- Generate every SDK from the provider's official spec, through its spec
+  mirror (rule 8).
+- Do not add tests for single operations or patches. Tests for shared
+  behaviour, such as credentials and protocols, are welcome (rule 9).
+- A credentials layer calls the provider's token, sign-in or refresh
+  endpoint through a generated operation, not a hand-built request (rule 20).
 - Shipped SDK code fails only with typed Effect errors. Run `pnpm lint`
-  before you push.
+  before you push (rule 4).
 - The pull request body names the operation, the request and the real
-  response that show the bug.
+  response that show the bug (rule 7).
 - One change per pull request. A breaking change has `!` in its
-  conventional-commit title, for example `fix(axiom)!: redact API tokens`.
-- Keep "Allow edits by maintainers" ticked.
+  conventional-commit title, for example `fix(axiom)!: redact API tokens`
+  (rules 10 and 11).
+- Open a pull request or an issue for a problem, not both (rule 19).
+- Keep "Allow edits by maintainers" ticked (rule 14).
 - If a coding agent writes your pull request body, a review or a comment, it
   ends that text with the signed note in
   [rule 17](./AGENTS.md#external-contributors), word for word apart from the

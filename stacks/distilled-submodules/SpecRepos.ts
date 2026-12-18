@@ -177,6 +177,9 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "resend" },
   { package: "revenuecat" },
   { package: "rivet" },
+  // RunReveal serves its OpenAPI document only to signed-in callers; the
+  // mirror saves what its official CLI's `runreveal openapi` writes.
+  { package: "runreveal" },
   { package: "s2" },
   { package: "scaleway" },
   { package: "sentry" },
@@ -203,6 +206,9 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "telegram" },
   { package: "temporal" },
   { package: "tencentcloud" },
+  // One OpenAPI document per component, listed by the Swagger UI page
+  // ticketco.events/docs/api/index.html.
+  { package: "ticketco" },
   { package: "tiktok-business" },
   { package: "tinybird" },
   { package: "trigger-dev" },
@@ -215,6 +221,8 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "vanta" },
   { package: "vercel" },
   { package: "verified" },
+  // Markdown twins of the docs.verified.inc/reference/api pages (Verified Inc).
+  { package: "verified-inc" },
   // Viber publishes no API description: the mirror transcribes the REST Bot
   // API and Channels Post API reference pages.
   { package: "viber" },
