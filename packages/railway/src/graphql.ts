@@ -361,6 +361,7 @@ export type ActivePlatformFlag =
   | "CAC_T0_KILLSWITCH"
   | "CANVAS_CROSS_ENV_GUARD_ENFORCE"
   | "CLICKHOUSE_WORKSPACE_LIMIT_ENFORCE"
+  | "CONNECTOR_TUNNELS_KILLSWITCH"
   | "CS_MCP"
   | "CS_MCP_EXPRESS"
   | "CTRD_IMAGE_STORE_ROLLOUT"
@@ -385,7 +386,6 @@ export type ActivePlatformFlag =
   | "GEMINI_DECISIONS_ROLLOUT"
   | "INBOUND_HOOKS_RECEIVER"
   | "KAFKA_EPHEMERAL_ENVIRONMENT_UPDATES"
-  | "LIVENESS_DEFAULT_ON"
   | "LOGS_LONG_WINDOW_CHUNKING"
   | "MANAGED_VOLUME_MIGRATION_KILLSWITCH"
   | "MCP_OAUTH_AUDIENCE_ENFORCE"
@@ -421,6 +421,8 @@ export type ActivePlatformFlag =
   | "SECRET_SCANNING_EMAIL"
   | "SECRET_SCANNING_REVOKE"
   | "SERVICEINSTANCE_DATALOADER_FOR_STATIC_URL"
+  | "SIGNAL_ROLLOUTS"
+  | "SLIDING_BILLING_THRESHOLD"
   | "SPLIT_USAGE_QUERIES"
   | "SSH_ANON_PROVISIONING"
   | "SSH_ANON_REFUSE_NO_PTY"
@@ -454,7 +456,6 @@ export type ActiveProjectFeatureFlag =
 
 export type ActiveServiceFeatureFlag =
   | "COPY_VOLUME_TO_ENVIRONMENT"
-  | "LIVENESS_CHECKS"
   | "PLACEHOLDER"
   | "SKIPPED_BUILDS"
   | "USE_DEPLOYMENT_VMS"
@@ -776,6 +777,7 @@ export type PlatformFeatureFlag =
   | "CAC_T0_KILLSWITCH"
   | "CANVAS_CROSS_ENV_GUARD_ENFORCE"
   | "CLICKHOUSE_WORKSPACE_LIMIT_ENFORCE"
+  | "CONNECTOR_TUNNELS_KILLSWITCH"
   | "CS_MCP"
   | "CS_MCP_EXPRESS"
   | "CTRD_IMAGE_STORE_ROLLOUT"
@@ -800,7 +802,6 @@ export type PlatformFeatureFlag =
   | "GEMINI_DECISIONS_ROLLOUT"
   | "INBOUND_HOOKS_RECEIVER"
   | "KAFKA_EPHEMERAL_ENVIRONMENT_UPDATES"
-  | "LIVENESS_DEFAULT_ON"
   | "LOGS_LONG_WINDOW_CHUNKING"
   | "MANAGED_VOLUME_MIGRATION_KILLSWITCH"
   | "MCP_OAUTH_AUDIENCE_ENFORCE"
@@ -836,6 +837,8 @@ export type PlatformFeatureFlag =
   | "SECRET_SCANNING_EMAIL"
   | "SECRET_SCANNING_REVOKE"
   | "SERVICEINSTANCE_DATALOADER_FOR_STATIC_URL"
+  | "SIGNAL_ROLLOUTS"
+  | "SLIDING_BILLING_THRESHOLD"
   | "SPLIT_USAGE_QUERIES"
   | "SSH_ANON_PROVISIONING"
   | "SSH_ANON_REFUSE_NO_PTY"
@@ -947,6 +950,8 @@ export type ReplicateVolumeInstanceStatus =
   | "TRANSFERRING_OFFLINE"
   | "TRANSFERRING_ONLINE";
 
+export type ResourceLimitKind = "PROJECTS" | "SERVICES";
+
 export type ResourceOwnerType = "WORKSPACE";
 
 export type RestartPolicyType = "ALWAYS" | "NEVER" | "ON_FAILURE";
@@ -968,7 +973,13 @@ export type SandboxNetworkIsolation = "ISOLATED" | "PRIVATE";
 /** Whether a session is an interactive shell or a one-off exec command. */
 export type SandboxSessionKind = "EXEC" | "SHELL";
 
-export type SandboxStatus = "CREATING" | "DESTROYED" | "DESTROYING" | "FAILED" | "RUNNING";
+export type SandboxStatus =
+  | "CREATING"
+  | "DESTROYED"
+  | "DESTROYING"
+  | "FAILED"
+  | "RUNNING"
+  | "SLEEPING";
 
 export type SandboxTemplateBuildStatus = "BUILDING" | "FAILED" | "PENDING" | "READY";
 
@@ -1335,6 +1346,11 @@ export interface DatabasePasswordResetInput {
   readonly databaseType: string;
   readonly environmentId: string;
   readonly readOnly?: boolean | null | undefined;
+  readonly serviceId: string;
+}
+
+export interface DatabaseReadOnlyPublicUrlAddInput {
+  readonly environmentId: string;
   readonly serviceId: string;
 }
 
@@ -1886,8 +1902,8 @@ export interface RegistryCredentialsInput {
 }
 
 export interface SandboxCreateInput {
+  readonly destroyAfterIdleMinutes?: number | null | undefined;
   readonly environmentId: string;
-  readonly idleTimeoutMinutes?: number | null | undefined;
   readonly image?: string | null | undefined;
   readonly name?: string | null | undefined;
   readonly networkIsolation?: "ISOLATED" | "PRIVATE" | null | undefined;
@@ -1895,7 +1911,9 @@ export interface SandboxCreateInput {
   readonly region?: string | null | undefined;
   readonly registryCredentials?: RegistryCredentialsInput | null | undefined;
   readonly resources?: SandboxResourcesInput | null | undefined;
+  readonly sleepAfterIdleMinutes?: number | null | undefined;
   readonly sourceSandboxId?: string | null | undefined;
+  readonly tempVolumes?: ReadonlyArray<SandboxTempVolumeInput> | null | undefined;
   readonly template?: SandboxTemplateInput | null | undefined;
   readonly variables?: Redacted.Redacted<unknown> | null | undefined;
 }
@@ -1907,17 +1925,25 @@ export interface SandboxDomainInput {
 
 export interface SandboxForkInput {
   readonly count?: number | null | undefined;
+  readonly destroyAfterIdleMinutes?: number | null | undefined;
   readonly environmentId: string;
   readonly idempotencyKey?: string | null | undefined;
-  readonly idleTimeoutMinutes?: number | null | undefined;
   readonly name?: string | null | undefined;
   readonly resources?: SandboxResourcesInput | null | undefined;
   readonly sandboxId: string;
+  readonly sleepAfterIdleMinutes?: number | null | undefined;
 }
 
 export interface SandboxResourcesInput {
   readonly cpu?: number | null | undefined;
   readonly memoryGB?: number | null | undefined;
+}
+
+/** A temporary RBS volume mounted into the sandbox for its lifetime. Specify mountPath and exactly one of sizeMb or forkOfVolumeId. */
+export interface SandboxTempVolumeInput {
+  readonly forkOfVolumeId?: string | null | undefined;
+  readonly mountPath: string;
+  readonly sizeMb?: number | null | undefined;
 }
 
 export interface SandboxTemplateInput {
@@ -1964,7 +1990,6 @@ export interface ServiceDomainUpdateInput {
 export interface ServiceFeatureFlagToggleInput {
   readonly flag:
     | "COPY_VOLUME_TO_ENVIRONMENT"
-    | "LIVENESS_CHECKS"
     | "PLACEHOLDER"
     | "SKIPPED_BUILDS"
     | "USE_DEPLOYMENT_VMS"
@@ -2460,6 +2485,7 @@ export interface AccessGroupProjectsConnectionEdge {
 
 export interface AccessRule {
   readonly disallowed: string | null;
+  readonly limit: ResourceLimit | null;
 }
 
 export interface AdoptionInfo {
@@ -2722,6 +2748,7 @@ export interface CloudAgent {
   readonly sessions: ReadonlyArray<CloudAgentSnapshot>;
   readonly source: CloudAgentSource | null;
   readonly status: "CRASHED" | "DELETING" | "FAILED" | "RUNNING" | "SLEEPING" | "STARTING";
+  readonly viewerCanDrive: boolean;
   readonly workStatus: CloudAgentWorkStatus;
 }
 
@@ -4268,6 +4295,7 @@ export interface PlatformFeatureFlagStatus {
     | "CAC_T0_KILLSWITCH"
     | "CANVAS_CROSS_ENV_GUARD_ENFORCE"
     | "CLICKHOUSE_WORKSPACE_LIMIT_ENFORCE"
+    | "CONNECTOR_TUNNELS_KILLSWITCH"
     | "CS_MCP"
     | "CS_MCP_EXPRESS"
     | "CTRD_IMAGE_STORE_ROLLOUT"
@@ -4292,7 +4320,6 @@ export interface PlatformFeatureFlagStatus {
     | "GEMINI_DECISIONS_ROLLOUT"
     | "INBOUND_HOOKS_RECEIVER"
     | "KAFKA_EPHEMERAL_ENVIRONMENT_UPDATES"
-    | "LIVENESS_DEFAULT_ON"
     | "LOGS_LONG_WINDOW_CHUNKING"
     | "MANAGED_VOLUME_MIGRATION_KILLSWITCH"
     | "MCP_OAUTH_AUDIENCE_ENFORCE"
@@ -4328,6 +4355,8 @@ export interface PlatformFeatureFlagStatus {
     | "SECRET_SCANNING_EMAIL"
     | "SECRET_SCANNING_REVOKE"
     | "SERVICEINSTANCE_DATALOADER_FOR_STATIC_URL"
+    | "SIGNAL_ROLLOUTS"
+    | "SLIDING_BILLING_THRESHOLD"
     | "SPLIT_USAGE_QUERIES"
     | "SSH_ANON_PROVISIONING"
     | "SSH_ANON_REFUSE_NO_PTY"
@@ -5379,6 +5408,13 @@ export interface ResourceAccess {
   readonly project: AccessRule;
 }
 
+/** A plan's count limit that refuses a create, and how much of it the workspace uses. */
+export interface ResourceLimit {
+  readonly kind: "PROJECTS" | "SERVICES";
+  readonly max: number;
+  readonly used: number;
+}
+
 export interface SSHSignupClaimableWorkspace {
   readonly id: string;
   readonly name: string;
@@ -5408,6 +5444,7 @@ export interface SSHSignupTrial {
 
 export interface Sandbox {
   readonly createdAt: string;
+  readonly destroyAfterIdleMinutes: number | null;
   readonly domains: ReadonlyArray<SandboxDomain>;
   readonly environmentId: string;
   readonly failureReason:
@@ -5427,7 +5464,8 @@ export interface Sandbox {
   readonly networkIsolation: "ISOLATED" | "PRIVATE";
   readonly privateDomain: string | null;
   readonly region: string;
-  readonly status: "CREATING" | "DESTROYED" | "DESTROYING" | "FAILED" | "RUNNING";
+  readonly sleepAfterIdleMinutes: number | null;
+  readonly status: "CREATING" | "DESTROYED" | "DESTROYING" | "FAILED" | "RUNNING" | "SLEEPING";
 }
 
 /** A bootable snapshot of a sandbox's disk, scoped to an environment. Built from a template recipe or captured from a running sandbox. */
@@ -5485,7 +5523,6 @@ export interface Service {
   readonly deployments: ReadonlyArray<Deployment>;
   readonly featureFlags: ReadonlyArray<
     | "COPY_VOLUME_TO_ENVIRONMENT"
-    | "LIVENESS_CHECKS"
     | "PLACEHOLDER"
     | "SKIPPED_BUILDS"
     | "USE_DEPLOYMENT_VMS"
@@ -6081,6 +6118,7 @@ export interface User {
     | "CAC_T0_KILLSWITCH"
     | "CANVAS_CROSS_ENV_GUARD_ENFORCE"
     | "CLICKHOUSE_WORKSPACE_LIMIT_ENFORCE"
+    | "CONNECTOR_TUNNELS_KILLSWITCH"
     | "CS_MCP"
     | "CS_MCP_EXPRESS"
     | "CTRD_IMAGE_STORE_ROLLOUT"
@@ -6105,7 +6143,6 @@ export interface User {
     | "GEMINI_DECISIONS_ROLLOUT"
     | "INBOUND_HOOKS_RECEIVER"
     | "KAFKA_EPHEMERAL_ENVIRONMENT_UPDATES"
-    | "LIVENESS_DEFAULT_ON"
     | "LOGS_LONG_WINDOW_CHUNKING"
     | "MANAGED_VOLUME_MIGRATION_KILLSWITCH"
     | "MCP_OAUTH_AUDIENCE_ENFORCE"
@@ -6141,6 +6178,8 @@ export interface User {
     | "SECRET_SCANNING_EMAIL"
     | "SECRET_SCANNING_REVOKE"
     | "SERVICEINSTANCE_DATALOADER_FOR_STATIC_URL"
+    | "SIGNAL_ROLLOUTS"
+    | "SLIDING_BILLING_THRESHOLD"
     | "SPLIT_USAGE_QUERIES"
     | "SSH_ANON_PROVISIONING"
     | "SSH_ANON_REFUSE_NO_PTY"
@@ -8453,6 +8492,12 @@ export const ResourceAccess: TypeMeta = {
     return ResourceAccessFields;
   },
 };
+export const ResourceLimit: TypeMeta = {
+  name: "ResourceLimit",
+  get fields() {
+    return ResourceLimitFields;
+  },
+};
 export const SSHSignupClaimableWorkspace: TypeMeta = {
   name: "SSHSignupClaimableWorkspace",
   get fields() {
@@ -9147,6 +9192,7 @@ const AccessGroupProjectsConnectionEdgeFields: TypeMeta["fields"] = {
 
 const AccessRuleFields: TypeMeta["fields"] = {
   disallowed: scalarField("disallowed"),
+  limit: objectField("limit", ResourceLimit),
 };
 
 const AdoptionInfoFields: TypeMeta["fields"] = {
@@ -9381,6 +9427,7 @@ const CloudAgentFields: TypeMeta["fields"] = {
   sessions: listField("sessions", CloudAgentSnapshot),
   source: objectField("source", CloudAgentSource),
   status: scalarField("status"),
+  viewerCanDrive: scalarField("viewerCanDrive"),
   workStatus: objectField("workStatus", CloudAgentWorkStatus),
 };
 
@@ -11719,6 +11766,12 @@ const ResourceAccessFields: TypeMeta["fields"] = {
   project: objectField("project", AccessRule),
 };
 
+const ResourceLimitFields: TypeMeta["fields"] = {
+  kind: scalarField("kind"),
+  max: scalarField("max"),
+  used: scalarField("used"),
+};
+
 const SSHSignupClaimableWorkspaceFields: TypeMeta["fields"] = {
   id: scalarField("id"),
   name: scalarField("name"),
@@ -11746,6 +11799,7 @@ const SSHSignupTrialFields: TypeMeta["fields"] = {
 
 const SandboxFields: TypeMeta["fields"] = {
   createdAt: scalarField("createdAt"),
+  destroyAfterIdleMinutes: scalarField("destroyAfterIdleMinutes"),
   domains: listField("domains", SandboxDomain),
   environmentId: scalarField("environmentId"),
   failureReason: scalarField("failureReason"),
@@ -11756,6 +11810,7 @@ const SandboxFields: TypeMeta["fields"] = {
   networkIsolation: scalarField("networkIsolation"),
   privateDomain: scalarField("privateDomain"),
   region: scalarField("region"),
+  sleepAfterIdleMinutes: scalarField("sleepAfterIdleMinutes"),
   status: scalarField("status"),
 };
 
@@ -14538,6 +14593,18 @@ export const Railway = {
       { context: "JSON!", name: "String!", owner: "String" },
       globalErrors,
     ),
+  signalRollout: (args: {
+    readonly projectId: string;
+    readonly rolloutId: string;
+  }): Query<unknown | null, RailwayGlobalError> =>
+    rootLeaf(
+      "query",
+      "signalRollout",
+      false,
+      args,
+      { projectId: "String!", rolloutId: "String!" },
+      globalErrors,
+    ),
   signals: (args?: {
     readonly owner?: string | null | undefined;
   }): Query<ReadonlyArray<Signal>, RailwayGlobalError> =>
@@ -15569,6 +15636,17 @@ export const Railway = {
       DatabasePasswordResetResponse,
       args,
       { input: "DatabasePasswordResetInput!" },
+      globalErrors,
+    ),
+  databaseReadOnlyPublicUrlAdd: (args: {
+    readonly input: DatabaseReadOnlyPublicUrlAddInput;
+  }): Query<boolean, RailwayGlobalError> =>
+    rootLeaf(
+      "mutation",
+      "databaseReadOnlyPublicUrlAdd",
+      false,
+      args,
+      { input: "DatabaseReadOnlyPublicUrlAddInput!" },
       globalErrors,
     ),
   deploymentApprove: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
