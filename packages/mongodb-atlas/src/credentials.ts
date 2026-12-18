@@ -19,17 +19,18 @@
  * variable is a `ConfigError` at setup, and no call fails for it.
  */
 
+import { toBase64 } from "@distilled.cloud/core/base64";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { reveal } from "@distilled.cloud/core/redacted";
+import { lenient } from "@distilled.cloud/core/response-validation";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Equal from "effect/Equal";
 import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
-import * as Schema from "effect/Schema";
 import { TokenRequestFailed } from "./errors.ts";
 
 export const DEFAULT_API_BASE_URL = "https://cloud.mongodb.com";
@@ -62,17 +63,12 @@ interface ResolvedClientCredentials {
   readonly apiBaseUrl: string;
 }
 
-const TokenResponse = /*@__PURE__*/ Schema.Struct({
-  access_token: Schema.String,
-  expires_in: /*@__PURE__*/ Schema.optional(Schema.Number),
-});
-
 const exchangeFailed = (reason: string, status?: number) =>
   new TokenRequestFailed({ message: `OAuth2 token exchange failed: ${reason}`, status });
 
 /**
- * Exchange service-account credentials for an OAuth2 access token, through
- * the caller's `HttpClient` (so it is traced, interruptible and testable).
+ * Exchange service-account credentials for an OAuth2 access token with the
+ * `createOAuthToken` operation, through the caller's `HttpClient`.
  */
 const exchangeToken = (
   client: HttpClient.HttpClient,
@@ -80,42 +76,51 @@ const exchangeToken = (
 ): Effect.Effect<
   { accessToken: Redacted.Redacted<string>; expiresInSeconds: number },
   TokenRequestFailed
-> =>
-  Effect.gen(function* () {
-    const response = yield* client
-      .execute(
-        HttpClientRequest.post(`${config.apiBaseUrl}/api/oauth/token`).pipe(
-          HttpClientRequest.basicAuth(config.clientId, config.clientSecret),
-          HttpClientRequest.bodyUrlParams({ grant_type: "client_credentials" }),
+> => {
+  let status: number | undefined;
+  const tapped = HttpClient.tap(client, (response) =>
+    Effect.sync(() => {
+      status = response.status;
+    }),
+  );
+  return loadModule(() => import("./token-operation.ts")).pipe(
+    Effect.flatMap(({ createOAuthToken }) =>
+      createOAuthToken({
+        authorization: Redacted.make(
+          `Basic ${toBase64(`${config.clientId}:${Redacted.value(config.clientSecret)}`)}`,
         ),
-      )
-      .pipe(Effect.mapError((error) => exchangeFailed(error.message)));
-
-    if (response.status < 200 || response.status >= 300) {
-      const body = yield* response.text.pipe(
-        Effect.mapError((error) =>
-          exchangeFailed(
-            `${response.status}, and its body could not be read: ${error.message}`,
-            response.status,
-          ),
+        grant_type: "client_credentials",
+      }).pipe(
+        Effect.provide(lenient),
+        Effect.provideService(
+          Credentials,
+          Effect.succeed({ accessToken: Redacted.make(""), apiBaseUrl: config.apiBaseUrl }),
         ),
-      );
-      return yield* exchangeFailed(`${response.status} ${body}`, response.status);
-    }
-
-    const token = yield* HttpClientResponse.schemaBodyJson(TokenResponse)(response).pipe(
-      Effect.mapError((error) =>
-        exchangeFailed(`unexpected token response: ${error.message}`, response.status),
+        Effect.provideService(HttpClient.HttpClient, tapped),
       ),
-    );
-    return {
-      accessToken: Redacted.make(token.access_token),
-      expiresInSeconds:
-        token.expires_in !== undefined && token.expires_in > 0
-          ? token.expires_in
-          : DEFAULT_TOKEN_TTL_SECONDS,
-    };
-  });
+    ),
+    Effect.mapError((cause) =>
+      exchangeFailed(
+        status !== undefined && cause.message
+          ? `${status} ${cause.message}`
+          : cause.message || cause._tag,
+        status,
+      ),
+    ),
+    Effect.flatMap((token) => {
+      const accessToken = reveal(token?.access_token);
+      if (typeof accessToken !== "string" || accessToken === "") {
+        return Effect.fail(exchangeFailed("unexpected token response: no access_token", status));
+      }
+      const expiresIn = token.expires_in;
+      return Effect.succeed({
+        accessToken: Redacted.make(accessToken),
+        expiresInSeconds:
+          typeof expiresIn === "number" && expiresIn > 0 ? expiresIn : DEFAULT_TOKEN_TTL_SECONDS,
+      });
+    }),
+  );
+};
 
 /**
  * A per-layer cached resolver: exchanges once, reuses the token until
