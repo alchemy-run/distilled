@@ -128,10 +128,10 @@ export interface GoogleDatastoreAdminV1beta1EntityFilter {
 export interface GoogleDatastoreAdminV1beta1ExportEntitiesRequest {
   /** Client-assigned labels. */
   labels?: StringMap | undefined;
-  /** Description of what data from the project is included in the export. */
-  entityFilter?: GoogleDatastoreAdminV1beta1EntityFilter | undefined;
   /** Location for the export metadata and data files. The full resource URL of the external storage location. Currently, only Google Cloud Storage is supported. So output_url_prefix should be of the form: `gs://BUCKET_NAME[/NAMESPACE_PATH]`, where `BUCKET_NAME` is the name of the Cloud Storage bucket and `NAMESPACE_PATH` is an optional Cloud Storage namespace path (this is not a Cloud Datastore namespace). For more information about Cloud Storage namespace paths, see [Object name considerations](https://cloud.google.com/storage/docs/naming#object-considerations). The resulting files will be nested deeper than the specified URL prefix. The final output URL will be provided in the google.datastore.admin.v1beta1.ExportEntitiesResponse.output_url field. That value should be used for subsequent ImportEntities operations. By nesting the data files deeper, the same Cloud Storage bucket can be used in multiple ExportEntities operations without conflict. */
   outputUrlPrefix?: string | undefined;
+  /** Description of what data from the project is included in the export. */
+  entityFilter?: GoogleDatastoreAdminV1beta1EntityFilter | undefined;
 }
 export interface ExportProjectsRequest extends GoogleDatastoreAdminV1beta1ExportEntitiesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -152,25 +152,25 @@ export interface Status {
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface GoogleLongrunningOperation {
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
 }
 /** The request for google.datastore.admin.v1beta1.DatastoreAdmin.ImportEntities. */
 export interface GoogleDatastoreAdminV1beta1ImportEntitiesRequest {
   /** Client-assigned labels. */
   labels?: StringMap | undefined;
-  /** The full resource URL of the external storage location. Currently, only Google Cloud Storage is supported. So input_url should be of the form: `gs://BUCKET_NAME[/NAMESPACE_PATH]/OVERALL_EXPORT_METADATA_FILE`, where `BUCKET_NAME` is the name of the Cloud Storage bucket, `NAMESPACE_PATH` is an optional Cloud Storage namespace path (this is not a Cloud Datastore namespace), and `OVERALL_EXPORT_METADATA_FILE` is the metadata file written by the ExportEntities operation. For more information about Cloud Storage namespace paths, see [Object name considerations](https://cloud.google.com/storage/docs/naming#object-considerations). For more information, see google.datastore.admin.v1beta1.ExportEntitiesResponse.output_url. */
-  inputUrl?: string | undefined;
   /** Optionally specify which kinds/namespaces are to be imported. If provided, the list must be a subset of the EntityFilter used in creating the export, otherwise a FAILED_PRECONDITION error will be returned. If no filter is specified then all entities from the export are imported. */
   entityFilter?: GoogleDatastoreAdminV1beta1EntityFilter | undefined;
+  /** The full resource URL of the external storage location. Currently, only Google Cloud Storage is supported. So input_url should be of the form: `gs://BUCKET_NAME[/NAMESPACE_PATH]/OVERALL_EXPORT_METADATA_FILE`, where `BUCKET_NAME` is the name of the Cloud Storage bucket, `NAMESPACE_PATH` is an optional Cloud Storage namespace path (this is not a Cloud Datastore namespace), and `OVERALL_EXPORT_METADATA_FILE` is the metadata file written by the ExportEntities operation. For more information about Cloud Storage namespace paths, see [Object name considerations](https://cloud.google.com/storage/docs/naming#object-considerations). For more information, see google.datastore.admin.v1beta1.ExportEntitiesResponse.output_url. */
+  inputUrl?: string | undefined;
 }
 export interface ImportProjectsRequest extends GoogleDatastoreAdminV1beta1ImportEntitiesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -221,8 +221,8 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           labels: S.optional(__S(8, __c1, 0)),
-          entityFilter: S.optional(__S(10, __c1, 2)),
           outputUrlPrefix: S.optional(S.String),
+          entityFilter: S.optional(__S(10, __c1, 2)),
         }),
       ).annotate({ identifier: "GoogleDatastoreAdminV1beta1ExportEntitiesRequest" });
     case 1:
@@ -271,11 +271,11 @@ function __c1(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(__S(13, __c1, 5)),
-          metadata: S.optional(__S(11, __c1, 3)),
           response: S.optional(__S(11, __c1, 3)),
-          name: S.optional(S.String),
           done: S.optional(S.Boolean),
+          error: S.optional(__S(13, __c1, 5)),
+          name: S.optional(S.String),
+          metadata: S.optional(__S(11, __c1, 3)),
         }),
       ).annotate({ identifier: "GoogleLongrunningOperation" });
   }
@@ -286,8 +286,8 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           labels: S.optional(__S(8, __c1, 0)),
-          inputUrl: S.optional(S.String),
           entityFilter: S.optional(__S(10, __c1, 2)),
+          inputUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleDatastoreAdminV1beta1ImportEntitiesRequest" });
     case 1:
