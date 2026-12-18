@@ -374,6 +374,29 @@ export class UnknownVoiceState
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export class UsernameRateLimited
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<UsernameRateLimited>()("UsernameRateLimited", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [
+      {
+        status: 400,
+        code: 50035,
+        body: { "/errors/username/_errors/0/code": "USERNAME_RATE_LIMIT" },
+      },
+    ],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export class WidgetDisabled
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<WidgetDisabled>()("WidgetDisabled", {
@@ -7550,8 +7573,8 @@ export const addGroupDmUser: API.OperationMethod<
   AddGroupDmUserError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<AddGroupDmUserRequest>,
-  output: __S(4162, __c130, 2) as any as S.Schema<AddGroupDmUserResponse>,
+  input: __S(4512, __c141, 0) as any as S.Schema<AddGroupDmUserRequest>,
+  output: __S(4514, __c141, 2) as any as S.Schema<AddGroupDmUserResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -7567,8 +7590,8 @@ export const addGuildMember: API.OperationMethod<
   AddGuildMemberError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4544, __c142, 0) as any as S.Schema<AddGuildMemberRequest>,
-  output: __S(4672, __c146, 0) as any as S.Schema<GuildMemberResponse>,
+  input: __S(4864, __c152, 0) as any as S.Schema<AddGuildMemberRequest>,
+  output: __S(4992, __c156, 0) as any as S.Schema<GuildMemberResponse>,
   errors: [NotFound, InvalidOAuth2AccessToken],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -7584,8 +7607,8 @@ export const addGuildMemberRole: API.OperationMethod<
   AddGuildMemberRoleError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5024, __c157, 0) as any as S.Schema<AddGuildMemberRoleRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<AddGuildMemberRoleResponse>,
+  input: __S(5376, __c168, 0) as any as S.Schema<AddGuildMemberRoleRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<AddGuildMemberRoleResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -7602,8 +7625,8 @@ export const addInviteTargetUser: API.OperationMethod<
   AddInviteTargetUserError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5440, __c170, 0) as any as S.Schema<AddInviteTargetUserRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<AddInviteTargetUserResponse>,
+  input: __S(5792, __c181, 0) as any as S.Schema<AddInviteTargetUserRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<AddInviteTargetUserResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -7619,8 +7642,8 @@ export const addLobbyMember: API.OperationMethod<
   AddLobbyMemberError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5824, __c182, 0) as any as S.Schema<AddLobbyMemberRequest>,
-  output: __S(5888, __c184, 0) as any as S.Schema<LobbyMemberResponse>,
+  input: __S(6144, __c192, 0) as any as S.Schema<AddLobbyMemberRequest>,
+  output: __S(6208, __c194, 0) as any as S.Schema<LobbyMemberResponse>,
   errors: [NotFound, MissingAccess],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -7636,8 +7659,8 @@ export const addMyMessageReaction: API.OperationMethod<
   AddMyMessageReactionError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6240, __c195, 0) as any as S.Schema<AddMyMessageReactionRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<AddMyMessageReactionResponse>,
+  input: __S(6560, __c205, 0) as any as S.Schema<AddMyMessageReactionRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<AddMyMessageReactionResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -7653,8 +7676,8 @@ export const addThreadMember: API.OperationMethod<
   AddThreadMemberError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6592, __c206, 0) as any as S.Schema<AddThreadMemberRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<AddThreadMemberResponse>,
+  input: __S(6912, __c216, 0) as any as S.Schema<AddThreadMemberRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<AddThreadMemberResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -7670,8 +7693,8 @@ export const banUserFromGuild: API.OperationMethod<
   BanUserFromGuildError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6944, __c217, 0) as any as S.Schema<BanUserFromGuildRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<BanUserFromGuildResponse>,
+  input: __S(6976, __c218, 0) as any as S.Schema<BanUserFromGuildRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<BanUserFromGuildResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -7687,8 +7710,8 @@ export const botPartnerSdkToken: API.OperationMethod<
   BotPartnerSdkTokenError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6976, __c218, 0) as any as S.Schema<BotPartnerSdkTokenRequest>,
-  output: __S(7008, __c219, 0) as any as S.Schema<ProvisionalTokenResponse>,
+  input: __S(7008, __c219, 0) as any as S.Schema<BotPartnerSdkTokenRequest>,
+  output: __S(7040, __c220, 0) as any as S.Schema<ProvisionalTokenResponse>,
   errors: [UnknownApplication],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -7704,8 +7727,8 @@ export const botPartnerSdkUnmergeProvisionalAccount: API.OperationMethod<
   BotPartnerSdkUnmergeProvisionalAccountError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7040, __c220, 0) as any as S.Schema<BotPartnerSdkUnmergeProvisionalAccountRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<BotPartnerSdkUnmergeProvisionalAccountResponse>,
+  input: __S(7072, __c221, 0) as any as S.Schema<BotPartnerSdkUnmergeProvisionalAccountRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<BotPartnerSdkUnmergeProvisionalAccountResponse>,
   errors: [UnknownApplication],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -7722,8 +7745,8 @@ export const bulkAddInviteTargetUsers: API.OperationMethod<
   BulkAddInviteTargetUsersError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7072, __c221, 0) as any as S.Schema<BulkAddInviteTargetUsersRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<BulkAddInviteTargetUsersResponse>,
+  input: __S(7104, __c222, 0) as any as S.Schema<BulkAddInviteTargetUsersRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<BulkAddInviteTargetUsersResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -7739,8 +7762,8 @@ export const bulkBanUsersFromGuild: API.OperationMethod<
   BulkBanUsersFromGuildError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7104, __c222, 0) as any as S.Schema<BulkBanUsersFromGuildRequest>,
-  output: __S(7105, __c222, 1) as any as S.Schema<BulkBanUsersResponse>,
+  input: __S(7136, __c223, 0) as any as S.Schema<BulkBanUsersFromGuildRequest>,
+  output: __S(7137, __c223, 1) as any as S.Schema<BulkBanUsersResponse>,
   errors: [NotFound, BulkBanFailed],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -7756,8 +7779,8 @@ export const bulkDeleteMessages: API.OperationMethod<
   BulkDeleteMessagesError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7136, __c223, 0) as any as S.Schema<BulkDeleteMessagesRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<BulkDeleteMessagesResponse>,
+  input: __S(7168, __c224, 0) as any as S.Schema<BulkDeleteMessagesRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<BulkDeleteMessagesResponse>,
   errors: [NotFound, MessagesTooOldToBulkDelete],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -7774,8 +7797,8 @@ export const bulkRemoveInviteTargetUsers: API.OperationMethod<
   BulkRemoveInviteTargetUsersError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7168, __c224, 0) as any as S.Schema<BulkRemoveInviteTargetUsersRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<BulkRemoveInviteTargetUsersResponse>,
+  input: __S(7200, __c225, 0) as any as S.Schema<BulkRemoveInviteTargetUsersRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<BulkRemoveInviteTargetUsersResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -7791,8 +7814,8 @@ export const bulkSetApplicationCommands: API.OperationMethod<
   BulkSetApplicationCommandsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7200, __c225, 0) as any as S.Schema<BulkSetApplicationCommandsRequest>,
-  output: __S(7264, __c227, 0) as any as S.Schema<BulkSetApplicationCommandsResponse>,
+  input: __S(7232, __c226, 0) as any as S.Schema<BulkSetApplicationCommandsRequest>,
+  output: __S(7296, __c228, 0) as any as S.Schema<BulkSetApplicationCommandsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -7808,8 +7831,8 @@ export const bulkSetGuildApplicationCommands: API.OperationMethod<
   BulkSetGuildApplicationCommandsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7360, __c230, 0) as any as S.Schema<BulkSetGuildApplicationCommandsRequest>,
-  output: __S(7264, __c227, 0) as any as S.Schema<BulkSetGuildApplicationCommandsResponse>,
+  input: __S(7392, __c231, 0) as any as S.Schema<BulkSetGuildApplicationCommandsRequest>,
+  output: __S(7296, __c228, 0) as any as S.Schema<BulkSetGuildApplicationCommandsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -7825,8 +7848,8 @@ export const bulkUpdateGuildChannels: API.OperationMethod<
   BulkUpdateGuildChannelsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7394, __c231, 2) as any as S.Schema<BulkUpdateGuildChannelsRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<BulkUpdateGuildChannelsResponse>,
+  input: __S(7426, __c232, 2) as any as S.Schema<BulkUpdateGuildChannelsRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<BulkUpdateGuildChannelsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -7842,8 +7865,8 @@ export const bulkUpdateGuildRoles: API.OperationMethod<
   BulkUpdateGuildRolesError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7426, __c232, 2) as any as S.Schema<BulkUpdateGuildRolesRequest>,
-  output: __S(7488, __c234, 0) as any as S.Schema<BulkUpdateGuildRolesResponse>,
+  input: __S(7458, __c233, 2) as any as S.Schema<BulkUpdateGuildRolesRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<BulkUpdateGuildRolesResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -7859,8 +7882,8 @@ export const bulkUpdateLobbyMembers: API.OperationMethod<
   BulkUpdateLobbyMembersError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7586, __c237, 2) as any as S.Schema<BulkUpdateLobbyMembersRequest>,
-  output: __S(7587, __c237, 3) as any as S.Schema<BulkUpdateLobbyMembersResponse>,
+  input: __S(7618, __c238, 2) as any as S.Schema<BulkUpdateLobbyMembersRequest>,
+  output: __S(7619, __c238, 3) as any as S.Schema<BulkUpdateLobbyMembersResponse>,
   errors: [NotFound, MissingAccess],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -7876,8 +7899,8 @@ export const consumeEntitlement: API.OperationMethod<
   ConsumeEntitlementError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7648, __c239, 0) as any as S.Schema<ConsumeEntitlementRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<ConsumeEntitlementResponse>,
+  input: __S(7680, __c240, 0) as any as S.Schema<ConsumeEntitlementRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<ConsumeEntitlementResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -7894,8 +7917,8 @@ export const countGuildScheduledEventUsers: API.OperationMethod<
   CountGuildScheduledEventUsersError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7680, __c240, 0) as any as S.Schema<CountGuildScheduledEventUsersRequest>,
-  output: __S(7681, __c240, 1) as any as S.Schema<ScheduledEventUserCountResponse>,
+  input: __S(7712, __c241, 0) as any as S.Schema<CountGuildScheduledEventUsersRequest>,
+  output: __S(7713, __c241, 1) as any as S.Schema<ScheduledEventUserCountResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -7911,8 +7934,8 @@ export const createApplicationCommand: API.OperationMethod<
   CreateApplicationCommandError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7746, __c242, 2) as any as S.Schema<CreateApplicationCommandRequest>,
-  output: __S(7331, __c229, 3) as any as S.Schema<ApplicationCommandResponse>,
+  input: __S(7778, __c243, 2) as any as S.Schema<CreateApplicationCommandRequest>,
+  output: __S(7363, __c230, 3) as any as S.Schema<ApplicationCommandResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -7928,8 +7951,8 @@ export const createApplicationEmoji: API.OperationMethod<
   CreateApplicationEmojiError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7776, __c243, 0) as any as S.Schema<CreateApplicationEmojiRequest>,
-  output: __S(7808, __c244, 0) as any as S.Schema<EmojiResponse>,
+  input: __S(7808, __c244, 0) as any as S.Schema<CreateApplicationEmojiRequest>,
+  output: __S(7840, __c245, 0) as any as S.Schema<EmojiResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -7945,8 +7968,8 @@ export const createAutoModerationRule: API.OperationMethod<
   CreateAutoModerationRuleError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7841, __c245, 1) as any as S.Schema<CreateAutoModerationRuleRequest>,
-  output: __S(7843, __c245, 3) as any as S.Schema<CreateAutoModerationRuleResponse>,
+  input: __S(7873, __c246, 1) as any as S.Schema<CreateAutoModerationRuleRequest>,
+  output: __S(7875, __c246, 3) as any as S.Schema<CreateAutoModerationRuleResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -7962,8 +7985,8 @@ export const createChannelInvite: API.OperationMethod<
   CreateChannelInviteError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7873, __c246, 1) as any as S.Schema<CreateChannelInviteRequest>,
-  output: __S(7875, __c246, 3) as any as S.Schema<CreateChannelInviteResponse>,
+  input: __S(7905, __c247, 1) as any as S.Schema<CreateChannelInviteRequest>,
+  output: __S(7907, __c247, 3) as any as S.Schema<CreateChannelInviteResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -7979,8 +8002,8 @@ export const createDeprecatedPin: API.OperationMethod<
   CreateDeprecatedPinError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7904, __c247, 0) as any as S.Schema<CreateDeprecatedPinRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<CreateDeprecatedPinResponse>,
+  input: __S(7936, __c248, 0) as any as S.Schema<CreateDeprecatedPinRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<CreateDeprecatedPinResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -7996,8 +8019,8 @@ export const createDm: API.OperationMethod<
   CreateDmError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7937, __c248, 1) as any as S.Schema<CreateDmRequest>,
-  output: __S(7939, __c248, 3) as any as S.Schema<CreateDmResponse>,
+  input: __S(7969, __c249, 1) as any as S.Schema<CreateDmRequest>,
+  output: __S(7971, __c249, 3) as any as S.Schema<CreateDmResponse>,
   errors: [CannotMessageUser],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8013,8 +8036,8 @@ export const createEntitlement: API.OperationMethod<
   CreateEntitlementError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8000, __c250, 0) as any as S.Schema<CreateEntitlementRequest>,
-  output: __S(8032, __c251, 0) as any as S.Schema<EntitlementResponse>,
+  input: __S(8032, __c251, 0) as any as S.Schema<CreateEntitlementRequest>,
+  output: __S(8064, __c252, 0) as any as S.Schema<EntitlementResponse>,
   errors: [NotFound, UnknownSku],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8030,8 +8053,8 @@ export const createGuildApplicationCommand: API.OperationMethod<
   CreateGuildApplicationCommandError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8066, __c252, 2) as any as S.Schema<CreateGuildApplicationCommandRequest>,
-  output: __S(7331, __c229, 3) as any as S.Schema<ApplicationCommandResponse>,
+  input: __S(8098, __c253, 2) as any as S.Schema<CreateGuildApplicationCommandRequest>,
+  output: __S(7363, __c230, 3) as any as S.Schema<ApplicationCommandResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8047,8 +8070,8 @@ export const createGuildChannel: API.OperationMethod<
   CreateGuildChannelError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8101, __c253, 5) as any as S.Schema<CreateGuildChannelRequest>,
-  output: __S(8162, __c255, 2) as any as S.Schema<GuildChannelResponse>,
+  input: __S(8133, __c254, 5) as any as S.Schema<CreateGuildChannelRequest>,
+  output: __S(8194, __c256, 2) as any as S.Schema<GuildChannelResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8064,8 +8087,8 @@ export const createGuildEmoji: API.OperationMethod<
   CreateGuildEmojiError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8192, __c256, 0) as any as S.Schema<CreateGuildEmojiRequest>,
-  output: __S(7808, __c244, 0) as any as S.Schema<EmojiResponse>,
+  input: __S(8224, __c257, 0) as any as S.Schema<CreateGuildEmojiRequest>,
+  output: __S(7840, __c245, 0) as any as S.Schema<EmojiResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8081,8 +8104,8 @@ export const createGuildRole: API.OperationMethod<
   CreateGuildRoleError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8256, __c258, 0) as any as S.Schema<CreateGuildRoleRequest>,
-  output: __S(7553, __c236, 1) as any as S.Schema<GuildRoleResponse>,
+  input: __S(8288, __c259, 0) as any as S.Schema<CreateGuildRoleRequest>,
+  output: __S(7585, __c237, 1) as any as S.Schema<GuildRoleResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8098,8 +8121,8 @@ export const createGuildScheduledEvent: API.OperationMethod<
   CreateGuildScheduledEventError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8321, __c260, 1) as any as S.Schema<CreateGuildScheduledEventRequest>,
-  output: __S(8323, __c260, 3) as any as S.Schema<CreateGuildScheduledEventResponse>,
+  input: __S(8353, __c261, 1) as any as S.Schema<CreateGuildScheduledEventRequest>,
+  output: __S(8355, __c261, 3) as any as S.Schema<CreateGuildScheduledEventResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8116,8 +8139,8 @@ export const createGuildScheduledEventException: API.OperationMethod<
   CreateGuildScheduledEventExceptionError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8352, __c261, 0) as any as S.Schema<CreateGuildScheduledEventExceptionRequest>,
-  output: __S(8384, __c262, 0) as any as S.Schema<GuildScheduledEventExceptionResponse>,
+  input: __S(8384, __c262, 0) as any as S.Schema<CreateGuildScheduledEventExceptionRequest>,
+  output: __S(8416, __c263, 0) as any as S.Schema<GuildScheduledEventExceptionResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8133,8 +8156,8 @@ export const createGuildSoundboardSound: API.OperationMethod<
   CreateGuildSoundboardSoundError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8416, __c263, 0) as any as S.Schema<CreateGuildSoundboardSoundRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<SoundboardSoundResponse>,
+  input: __S(8448, __c264, 0) as any as S.Schema<CreateGuildSoundboardSoundRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<SoundboardSoundResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8150,8 +8173,8 @@ export const createGuildSticker: API.OperationMethod<
   CreateGuildStickerError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8480, __c265, 0) as any as S.Schema<CreateGuildStickerRequest>,
-  output: __S(8512, __c266, 0) as any as S.Schema<GuildStickerResponse>,
+  input: __S(8512, __c266, 0) as any as S.Schema<CreateGuildStickerRequest>,
+  output: __S(8544, __c267, 0) as any as S.Schema<GuildStickerResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8167,8 +8190,8 @@ export const createGuildTemplate: API.OperationMethod<
   CreateGuildTemplateError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8544, __c267, 0) as any as S.Schema<CreateGuildTemplateRequest>,
-  output: __S(8583, __c268, 7) as any as S.Schema<GuildTemplateResponse>,
+  input: __S(8576, __c268, 0) as any as S.Schema<CreateGuildTemplateRequest>,
+  output: __S(8615, __c269, 7) as any as S.Schema<GuildTemplateResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8184,8 +8207,8 @@ export const createInteractionResponse: API.OperationMethod<
   CreateInteractionResponseError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8609, __c269, 1) as any as S.Schema<CreateInteractionResponseRequest>,
-  output: __S(8612, __c269, 4) as any as S.Schema<InteractionCallbackResponse>,
+  input: __S(8641, __c270, 1) as any as S.Schema<CreateInteractionResponseRequest>,
+  output: __S(8644, __c270, 4) as any as S.Schema<InteractionCallbackResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8201,8 +8224,8 @@ export const createLinkedLobbyGuildInviteForSelf: API.OperationMethod<
   CreateLinkedLobbyGuildInviteForSelfError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8640, __c270, 0) as any as S.Schema<CreateLinkedLobbyGuildInviteForSelfRequest>,
-  output: __S(8672, __c271, 0) as any as S.Schema<LobbyGuildInviteResponse>,
+  input: __S(8672, __c271, 0) as any as S.Schema<CreateLinkedLobbyGuildInviteForSelfRequest>,
+  output: __S(8704, __c272, 0) as any as S.Schema<LobbyGuildInviteResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8218,8 +8241,8 @@ export const createLinkedLobbyGuildInviteForUser: API.OperationMethod<
   CreateLinkedLobbyGuildInviteForUserError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8704, __c272, 0) as any as S.Schema<CreateLinkedLobbyGuildInviteForUserRequest>,
-  output: __S(8672, __c271, 0) as any as S.Schema<LobbyGuildInviteResponse>,
+  input: __S(8736, __c273, 0) as any as S.Schema<CreateLinkedLobbyGuildInviteForUserRequest>,
+  output: __S(8704, __c272, 0) as any as S.Schema<LobbyGuildInviteResponse>,
   errors: [NotFound, MissingAccess],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8235,8 +8258,8 @@ export const createLobby: API.OperationMethod<
   CreateLobbyError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8736, __c273, 0) as any as S.Schema<CreateLobbyRequest>,
-  output: __S(8800, __c275, 0) as any as S.Schema<LobbyResponse>,
+  input: __S(8768, __c274, 0) as any as S.Schema<CreateLobbyRequest>,
+  output: __S(8832, __c276, 0) as any as S.Schema<LobbyResponse>,
   errors: [MissingAccess],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8252,8 +8275,8 @@ export const createLobbyMessage: API.OperationMethod<
   CreateLobbyMessageError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8835, __c276, 3) as any as S.Schema<CreateLobbyMessageRequest>,
-  output: __S(8864, __c277, 0) as any as S.Schema<LobbyMessageResponse>,
+  input: __S(8867, __c277, 3) as any as S.Schema<CreateLobbyMessageRequest>,
+  output: __S(8896, __c278, 0) as any as S.Schema<LobbyMessageResponse>,
   errors: [NotFound, MissingAccess],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8269,8 +8292,8 @@ export const createMessage: API.OperationMethod<
   CreateMessageError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9027, __c282, 3) as any as S.Schema<CreateMessageRequest>,
-  output: __S(9350, __c292, 6) as any as S.Schema<MessageResponse>,
+  input: __S(9059, __c283, 3) as any as S.Schema<CreateMessageRequest>,
+  output: __S(9382, __c293, 6) as any as S.Schema<MessageResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8286,8 +8309,8 @@ export const createOrJoinLobby: API.OperationMethod<
   CreateOrJoinLobbyError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9376, __c293, 0) as any as S.Schema<CreateOrJoinLobbyRequest>,
-  output: __S(8800, __c275, 0) as any as S.Schema<LobbyResponse>,
+  input: __S(9408, __c294, 0) as any as S.Schema<CreateOrJoinLobbyRequest>,
+  output: __S(8832, __c276, 0) as any as S.Schema<LobbyResponse>,
   errors: [],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8303,8 +8326,8 @@ export const createPin: API.OperationMethod<
   CreatePinError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9408, __c294, 0) as any as S.Schema<CreatePinRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<CreatePinResponse>,
+  input: __S(9440, __c295, 0) as any as S.Schema<CreatePinRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<CreatePinResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8320,8 +8343,8 @@ export const createStageInstance: API.OperationMethod<
   CreateStageInstanceError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9440, __c295, 0) as any as S.Schema<CreateStageInstanceRequest>,
-  output: __S(9472, __c296, 0) as any as S.Schema<StageInstanceResponse>,
+  input: __S(9472, __c296, 0) as any as S.Schema<CreateStageInstanceRequest>,
+  output: __S(9504, __c297, 0) as any as S.Schema<StageInstanceResponse>,
   errors: [],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8337,8 +8360,8 @@ export const createThread: API.OperationMethod<
   CreateThreadError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9505, __c297, 1) as any as S.Schema<CreateThreadRequest>,
-  output: __S(9089, __c284, 1) as any as S.Schema<CreatedThreadResponse>,
+  input: __S(9537, __c298, 1) as any as S.Schema<CreateThreadRequest>,
+  output: __S(9121, __c285, 1) as any as S.Schema<CreatedThreadResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8354,8 +8377,8 @@ export const createThreadFromMessage: API.OperationMethod<
   CreateThreadFromMessageError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9536, __c298, 0) as any as S.Schema<CreateThreadFromMessageRequest>,
-  output: __S(9089, __c284, 1) as any as S.Schema<ThreadResponse>,
+  input: __S(9568, __c299, 0) as any as S.Schema<CreateThreadFromMessageRequest>,
+  output: __S(9121, __c285, 1) as any as S.Schema<ThreadResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8371,8 +8394,8 @@ export const createWebhook: API.OperationMethod<
   CreateWebhookError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9568, __c299, 0) as any as S.Schema<CreateWebhookRequest>,
-  output: __S(9569, __c299, 1) as any as S.Schema<GuildIncomingWebhookResponse>,
+  input: __S(9600, __c300, 0) as any as S.Schema<CreateWebhookRequest>,
+  output: __S(9601, __c300, 1) as any as S.Schema<GuildIncomingWebhookResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8388,8 +8411,8 @@ export const crosspostMessage: API.OperationMethod<
   CrosspostMessageError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9600, __c300, 0) as any as S.Schema<CrosspostMessageRequest>,
-  output: __S(9350, __c292, 6) as any as S.Schema<MessageResponse>,
+  input: __S(9632, __c301, 0) as any as S.Schema<CrosspostMessageRequest>,
+  output: __S(9382, __c293, 6) as any as S.Schema<MessageResponse>,
   errors: [NotFound, MissingAccess],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8405,8 +8428,8 @@ export const deleteAllMessageReactions: API.OperationMethod<
   DeleteAllMessageReactionsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9632, __c301, 0) as any as S.Schema<DeleteAllMessageReactionsRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteAllMessageReactionsResponse>,
+  input: __S(9664, __c302, 0) as any as S.Schema<DeleteAllMessageReactionsRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteAllMessageReactionsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8422,8 +8445,8 @@ export const deleteAllMessageReactionsByEmoji: API.OperationMethod<
   DeleteAllMessageReactionsByEmojiError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9664, __c302, 0) as any as S.Schema<DeleteAllMessageReactionsByEmojiRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteAllMessageReactionsByEmojiResponse>,
+  input: __S(9696, __c303, 0) as any as S.Schema<DeleteAllMessageReactionsByEmojiRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteAllMessageReactionsByEmojiResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8439,8 +8462,8 @@ export const deleteApplicationCommand: API.OperationMethod<
   DeleteApplicationCommandError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9696, __c303, 0) as any as S.Schema<DeleteApplicationCommandRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteApplicationCommandResponse>,
+  input: __S(9728, __c304, 0) as any as S.Schema<DeleteApplicationCommandRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteApplicationCommandResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8456,8 +8479,8 @@ export const deleteApplicationEmoji: API.OperationMethod<
   DeleteApplicationEmojiError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9728, __c304, 0) as any as S.Schema<DeleteApplicationEmojiRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteApplicationEmojiResponse>,
+  input: __S(9760, __c305, 0) as any as S.Schema<DeleteApplicationEmojiRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteApplicationEmojiResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8473,8 +8496,8 @@ export const deleteApplicationUserRoleConnection: API.OperationMethod<
   DeleteApplicationUserRoleConnectionError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9760, __c305, 0) as any as S.Schema<DeleteApplicationUserRoleConnectionRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteApplicationUserRoleConnectionResponse>,
+  input: __S(9792, __c306, 0) as any as S.Schema<DeleteApplicationUserRoleConnectionRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteApplicationUserRoleConnectionResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8490,8 +8513,8 @@ export const deleteAutoModerationRule: API.OperationMethod<
   DeleteAutoModerationRuleError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9792, __c306, 0) as any as S.Schema<DeleteAutoModerationRuleRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteAutoModerationRuleResponse>,
+  input: __S(9824, __c307, 0) as any as S.Schema<DeleteAutoModerationRuleRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteAutoModerationRuleResponse>,
   errors: [NotFound, MentionSpamRuleUndeletable],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8507,8 +8530,8 @@ export const deleteChannel: API.OperationMethod<
   DeleteChannelError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9824, __c307, 0) as any as S.Schema<DeleteChannelRequest>,
-  output: __S(9826, __c307, 2) as any as S.Schema<DeleteChannelResponse>,
+  input: __S(9856, __c308, 0) as any as S.Schema<DeleteChannelRequest>,
+  output: __S(9858, __c308, 2) as any as S.Schema<DeleteChannelResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8524,8 +8547,8 @@ export const deleteChannelPermissionOverwrite: API.OperationMethod<
   DeleteChannelPermissionOverwriteError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9856, __c308, 0) as any as S.Schema<DeleteChannelPermissionOverwriteRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteChannelPermissionOverwriteResponse>,
+  input: __S(9888, __c309, 0) as any as S.Schema<DeleteChannelPermissionOverwriteRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteChannelPermissionOverwriteResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8541,8 +8564,8 @@ export const deleteDeprecatedPin: API.OperationMethod<
   DeleteDeprecatedPinError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9888, __c309, 0) as any as S.Schema<DeleteDeprecatedPinRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteDeprecatedPinResponse>,
+  input: __S(9920, __c310, 0) as any as S.Schema<DeleteDeprecatedPinRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteDeprecatedPinResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8558,8 +8581,8 @@ export const deleteEntitlement: API.OperationMethod<
   DeleteEntitlementError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9920, __c310, 0) as any as S.Schema<DeleteEntitlementRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteEntitlementResponse>,
+  input: __S(9952, __c311, 0) as any as S.Schema<DeleteEntitlementRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteEntitlementResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8575,8 +8598,8 @@ export const deleteGroupDmUser: API.OperationMethod<
   DeleteGroupDmUserError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9952, __c311, 0) as any as S.Schema<DeleteGroupDmUserRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteGroupDmUserResponse>,
+  input: __S(9984, __c312, 0) as any as S.Schema<DeleteGroupDmUserRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteGroupDmUserResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8592,8 +8615,8 @@ export const deleteGuildApplicationCommand: API.OperationMethod<
   DeleteGuildApplicationCommandError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9984, __c312, 0) as any as S.Schema<DeleteGuildApplicationCommandRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteGuildApplicationCommandResponse>,
+  input: __S(10016, __c313, 0) as any as S.Schema<DeleteGuildApplicationCommandRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteGuildApplicationCommandResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8609,8 +8632,8 @@ export const deleteGuildEmoji: API.OperationMethod<
   DeleteGuildEmojiError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10016, __c313, 0) as any as S.Schema<DeleteGuildEmojiRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteGuildEmojiResponse>,
+  input: __S(10048, __c314, 0) as any as S.Schema<DeleteGuildEmojiRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteGuildEmojiResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8626,8 +8649,8 @@ export const deleteGuildIntegration: API.OperationMethod<
   DeleteGuildIntegrationError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10048, __c314, 0) as any as S.Schema<DeleteGuildIntegrationRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteGuildIntegrationResponse>,
+  input: __S(10080, __c315, 0) as any as S.Schema<DeleteGuildIntegrationRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteGuildIntegrationResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8643,8 +8666,8 @@ export const deleteGuildMember: API.OperationMethod<
   DeleteGuildMemberError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10080, __c315, 0) as any as S.Schema<DeleteGuildMemberRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteGuildMemberResponse>,
+  input: __S(10112, __c316, 0) as any as S.Schema<DeleteGuildMemberRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteGuildMemberResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8660,8 +8683,8 @@ export const deleteGuildMemberRole: API.OperationMethod<
   DeleteGuildMemberRoleError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10112, __c316, 0) as any as S.Schema<DeleteGuildMemberRoleRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteGuildMemberRoleResponse>,
+  input: __S(10144, __c317, 0) as any as S.Schema<DeleteGuildMemberRoleRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteGuildMemberRoleResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8677,8 +8700,8 @@ export const deleteGuildRole: API.OperationMethod<
   DeleteGuildRoleError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10144, __c317, 0) as any as S.Schema<DeleteGuildRoleRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteGuildRoleResponse>,
+  input: __S(10176, __c318, 0) as any as S.Schema<DeleteGuildRoleRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteGuildRoleResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8694,8 +8717,8 @@ export const deleteGuildScheduledEvent: API.OperationMethod<
   DeleteGuildScheduledEventError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10176, __c318, 0) as any as S.Schema<DeleteGuildScheduledEventRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteGuildScheduledEventResponse>,
+  input: __S(10208, __c319, 0) as any as S.Schema<DeleteGuildScheduledEventRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteGuildScheduledEventResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8712,8 +8735,8 @@ export const deleteGuildScheduledEventException: API.OperationMethod<
   DeleteGuildScheduledEventExceptionError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10208, __c319, 0) as any as S.Schema<DeleteGuildScheduledEventExceptionRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteGuildScheduledEventExceptionResponse>,
+  input: __S(10240, __c320, 0) as any as S.Schema<DeleteGuildScheduledEventExceptionRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteGuildScheduledEventExceptionResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8729,8 +8752,8 @@ export const deleteGuildSoundboardSound: API.OperationMethod<
   DeleteGuildSoundboardSoundError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10240, __c320, 0) as any as S.Schema<DeleteGuildSoundboardSoundRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteGuildSoundboardSoundResponse>,
+  input: __S(10272, __c321, 0) as any as S.Schema<DeleteGuildSoundboardSoundRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteGuildSoundboardSoundResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8746,8 +8769,8 @@ export const deleteGuildSticker: API.OperationMethod<
   DeleteGuildStickerError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10272, __c321, 0) as any as S.Schema<DeleteGuildStickerRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteGuildStickerResponse>,
+  input: __S(10304, __c322, 0) as any as S.Schema<DeleteGuildStickerRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteGuildStickerResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8763,8 +8786,8 @@ export const deleteGuildTemplate: API.OperationMethod<
   DeleteGuildTemplateError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10304, __c322, 0) as any as S.Schema<DeleteGuildTemplateRequest>,
-  output: __S(8583, __c268, 7) as any as S.Schema<GuildTemplateResponse>,
+  input: __S(10336, __c323, 0) as any as S.Schema<DeleteGuildTemplateRequest>,
+  output: __S(8615, __c269, 7) as any as S.Schema<GuildTemplateResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8781,8 +8804,8 @@ export const deleteLobby: API.OperationMethod<
   DeleteLobbyError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10336, __c323, 0) as any as S.Schema<DeleteLobbyRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteLobbyResponse>,
+  input: __S(10368, __c324, 0) as any as S.Schema<DeleteLobbyRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteLobbyResponse>,
   errors: [NotFound, MissingAccess],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8798,8 +8821,8 @@ export const deleteLobbyMember: API.OperationMethod<
   DeleteLobbyMemberError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10368, __c324, 0) as any as S.Schema<DeleteLobbyMemberRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteLobbyMemberResponse>,
+  input: __S(10400, __c325, 0) as any as S.Schema<DeleteLobbyMemberRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteLobbyMemberResponse>,
   errors: [NotFound, MissingAccess],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8815,8 +8838,8 @@ export const deleteMessage: API.OperationMethod<
   DeleteMessageError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10400, __c325, 0) as any as S.Schema<DeleteMessageRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteMessageResponse>,
+  input: __S(10432, __c326, 0) as any as S.Schema<DeleteMessageRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteMessageResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8832,8 +8855,8 @@ export const deleteMyMessageReaction: API.OperationMethod<
   DeleteMyMessageReactionError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10432, __c326, 0) as any as S.Schema<DeleteMyMessageReactionRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteMyMessageReactionResponse>,
+  input: __S(10464, __c327, 0) as any as S.Schema<DeleteMyMessageReactionRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteMyMessageReactionResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8849,8 +8872,8 @@ export const deleteOriginalWebhookMessage: API.OperationMethod<
   DeleteOriginalWebhookMessageError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10464, __c327, 0) as any as S.Schema<DeleteOriginalWebhookMessageRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteOriginalWebhookMessageResponse>,
+  input: __S(10496, __c328, 0) as any as S.Schema<DeleteOriginalWebhookMessageRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteOriginalWebhookMessageResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8866,8 +8889,8 @@ export const deletePin: API.OperationMethod<
   DeletePinError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10496, __c328, 0) as any as S.Schema<DeletePinRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeletePinResponse>,
+  input: __S(10528, __c329, 0) as any as S.Schema<DeletePinRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeletePinResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8883,8 +8906,8 @@ export const deleteStageInstance: API.OperationMethod<
   DeleteStageInstanceError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10528, __c329, 0) as any as S.Schema<DeleteStageInstanceRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteStageInstanceResponse>,
+  input: __S(10560, __c330, 0) as any as S.Schema<DeleteStageInstanceRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteStageInstanceResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8900,8 +8923,8 @@ export const deleteThreadMember: API.OperationMethod<
   DeleteThreadMemberError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10560, __c330, 0) as any as S.Schema<DeleteThreadMemberRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteThreadMemberResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<DeleteThreadMemberRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteThreadMemberResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8917,8 +8940,8 @@ export const deleteUserMessageReaction: API.OperationMethod<
   DeleteUserMessageReactionError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<DeleteUserMessageReactionRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteUserMessageReactionResponse>,
+  input: __S(32, __c1, 0) as any as S.Schema<DeleteUserMessageReactionRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteUserMessageReactionResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8934,8 +8957,8 @@ export const deleteWebhook: API.OperationMethod<
   DeleteWebhookError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c1, 0) as any as S.Schema<DeleteWebhookRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteWebhookResponse>,
+  input: __S(64, __c2, 0) as any as S.Schema<DeleteWebhookRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteWebhookResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8951,8 +8974,8 @@ export const deleteWebhookByToken: API.OperationMethod<
   DeleteWebhookByTokenError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<DeleteWebhookByTokenRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteWebhookByTokenResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<DeleteWebhookByTokenRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteWebhookByTokenResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8968,8 +8991,8 @@ export const deleteWebhookMessage: API.OperationMethod<
   DeleteWebhookMessageError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<DeleteWebhookMessageRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<DeleteWebhookMessageResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<DeleteWebhookMessageRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<DeleteWebhookMessageResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -8985,8 +9008,8 @@ export const editLobby: API.OperationMethod<
   EditLobbyError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<EditLobbyRequest>,
-  output: __S(8800, __c275, 0) as any as S.Schema<LobbyResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<EditLobbyRequest>,
+  output: __S(8832, __c276, 0) as any as S.Schema<LobbyResponse>,
   errors: [NotFound, MissingAccess],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9002,8 +9025,8 @@ export const editLobbyChannelLink: API.OperationMethod<
   EditLobbyChannelLinkError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<EditLobbyChannelLinkRequest>,
-  output: __S(8800, __c275, 0) as any as S.Schema<LobbyResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<EditLobbyChannelLinkRequest>,
+  output: __S(8832, __c276, 0) as any as S.Schema<LobbyResponse>,
   errors: [NotFound, MissingAccess],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9019,8 +9042,8 @@ export const executeGithubCompatibleWebhook: API.OperationMethod<
   ExecuteGithubCompatibleWebhookError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(207, __c6, 15) as any as S.Schema<ExecuteGithubCompatibleWebhookRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<ExecuteGithubCompatibleWebhookResponse>,
+  input: __S(239, __c7, 15) as any as S.Schema<ExecuteGithubCompatibleWebhookRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<ExecuteGithubCompatibleWebhookResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9036,8 +9059,8 @@ export const executeSlackCompatibleWebhook: API.OperationMethod<
   ExecuteSlackCompatibleWebhookError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(260, __c8, 4) as any as S.Schema<ExecuteSlackCompatibleWebhookRequest>,
-  output: __S(261, __c8, 5) as any as S.Schema<ExecuteSlackCompatibleWebhookResponse>,
+  input: __S(292, __c9, 4) as any as S.Schema<ExecuteSlackCompatibleWebhookRequest>,
+  output: __S(293, __c9, 5) as any as S.Schema<ExecuteSlackCompatibleWebhookResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9053,8 +9076,8 @@ export const executeWebhook: API.OperationMethod<
   ExecuteWebhookError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(289, __c9, 1) as any as S.Schema<ExecuteWebhookRequest>,
-  output: __S(9350, __c292, 6) as any as S.Schema<MessageResponse>,
+  input: __S(321, __c10, 1) as any as S.Schema<ExecuteWebhookRequest>,
+  output: __S(9382, __c293, 6) as any as S.Schema<MessageResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9070,8 +9093,8 @@ export const followChannel: API.OperationMethod<
   FollowChannelError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<FollowChannelRequest>,
-  output: __S(321, __c10, 1) as any as S.Schema<ChannelFollowerResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<FollowChannelRequest>,
+  output: __S(353, __c11, 1) as any as S.Schema<ChannelFollowerResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9087,8 +9110,8 @@ export const getActiveGuildThreads: API.OperationMethod<
   GetActiveGuildThreadsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<GetActiveGuildThreadsRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<ThreadsResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<GetActiveGuildThreadsRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<ThreadsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9104,8 +9127,8 @@ export const getAnswerVoters: API.OperationMethod<
   GetAnswerVotersError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<GetAnswerVotersRequest>,
-  output: __S(513, __c16, 1) as any as S.Schema<PollAnswerDetailsResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<GetAnswerVotersRequest>,
+  output: __S(545, __c17, 1) as any as S.Schema<PollAnswerDetailsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9121,8 +9144,8 @@ export const getApplication: API.OperationMethod<
   GetApplicationError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<GetApplicationRequest>,
-  output: __S(579, __c18, 3) as any as S.Schema<PrivateApplicationResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<GetApplicationRequest>,
+  output: __S(611, __c19, 3) as any as S.Schema<PrivateApplicationResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9138,8 +9161,8 @@ export const getApplicationActivityInstance: API.OperationMethod<
   GetApplicationActivityInstanceError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<GetApplicationActivityInstanceRequest>,
-  output: __S(610, __c19, 2) as any as S.Schema<EmbeddedActivityInstance>,
+  input: __S(640, __c20, 0) as any as S.Schema<GetApplicationActivityInstanceRequest>,
+  output: __S(642, __c20, 2) as any as S.Schema<EmbeddedActivityInstance>,
   errors: [NotFound, InvalidActivityId],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9155,8 +9178,8 @@ export const getApplicationCommand: API.OperationMethod<
   GetApplicationCommandError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<GetApplicationCommandRequest>,
-  output: __S(7331, __c229, 3) as any as S.Schema<ApplicationCommandResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<GetApplicationCommandRequest>,
+  output: __S(7363, __c230, 3) as any as S.Schema<ApplicationCommandResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9172,8 +9195,8 @@ export const getApplicationEmoji: API.OperationMethod<
   GetApplicationEmojiError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<GetApplicationEmojiRequest>,
-  output: __S(7808, __c244, 0) as any as S.Schema<EmojiResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<GetApplicationEmojiRequest>,
+  output: __S(7840, __c245, 0) as any as S.Schema<EmojiResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9189,8 +9212,8 @@ export const getApplicationRoleConnectionsMetadata: API.OperationMethod<
   GetApplicationRoleConnectionsMetadataError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<GetApplicationRoleConnectionsMetadataRequest>,
-  output: __S(738, __c23, 2) as any as S.Schema<GetApplicationRoleConnectionsMetadataResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<GetApplicationRoleConnectionsMetadataRequest>,
+  output: __S(770, __c24, 2) as any as S.Schema<GetApplicationRoleConnectionsMetadataResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9206,8 +9229,8 @@ export const getApplicationUserRoleConnection: API.OperationMethod<
   GetApplicationUserRoleConnectionError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<GetApplicationUserRoleConnectionRequest>,
-  output: __S(800, __c25, 0) as any as S.Schema<ApplicationUserRoleConnectionResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<GetApplicationUserRoleConnectionRequest>,
+  output: __S(832, __c26, 0) as any as S.Schema<ApplicationUserRoleConnectionResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9223,8 +9246,8 @@ export const getAutoModerationRule: API.OperationMethod<
   GetAutoModerationRuleError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<GetAutoModerationRuleRequest>,
-  output: __S(834, __c26, 2) as any as S.Schema<GetAutoModerationRuleResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<GetAutoModerationRuleRequest>,
+  output: __S(866, __c27, 2) as any as S.Schema<GetAutoModerationRuleResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9240,8 +9263,8 @@ export const getBotGateway: API.OperationMethod<
   GetBotGatewayError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<GetBotGatewayRequest>,
-  output: __S(866, __c27, 2) as any as S.Schema<GatewayBotResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<GetBotGatewayRequest>,
+  output: __S(898, __c28, 2) as any as S.Schema<GatewayBotResponse>,
   errors: [],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9257,8 +9280,8 @@ export const getChannel: API.OperationMethod<
   GetChannelError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<GetChannelRequest>,
-  output: __S(898, __c28, 2) as any as S.Schema<GetChannelResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<GetChannelRequest>,
+  output: __S(930, __c29, 2) as any as S.Schema<GetChannelResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9275,8 +9298,8 @@ export const getChannelMemberPermissions: API.OperationMethod<
   GetChannelMemberPermissionsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<GetChannelMemberPermissionsRequest>,
-  output: __S(960, __c30, 0) as any as S.Schema<PermissionsResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<GetChannelMemberPermissionsRequest>,
+  output: __S(992, __c31, 0) as any as S.Schema<PermissionsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9293,8 +9316,8 @@ export const getChannelRolePermissions: API.OperationMethod<
   GetChannelRolePermissionsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<GetChannelRolePermissionsRequest>,
-  output: __S(960, __c30, 0) as any as S.Schema<PermissionsResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<GetChannelRolePermissionsRequest>,
+  output: __S(992, __c31, 0) as any as S.Schema<PermissionsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9310,8 +9333,8 @@ export const getCurrentUserApplicationEntitlements: API.OperationMethod<
   GetCurrentUserApplicationEntitlementsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1025, __c32, 1) as any as S.Schema<GetCurrentUserApplicationEntitlementsRequest>,
-  output: __S(1057, __c33, 1) as any as S.Schema<GetCurrentUserApplicationEntitlementsResponse>,
+  input: __S(1057, __c33, 1) as any as S.Schema<GetCurrentUserApplicationEntitlementsRequest>,
+  output: __S(1089, __c34, 1) as any as S.Schema<GetCurrentUserApplicationEntitlementsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9327,8 +9350,8 @@ export const getEntitlement: API.OperationMethod<
   GetEntitlementError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<GetEntitlementRequest>,
-  output: __S(8032, __c251, 0) as any as S.Schema<EntitlementResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<GetEntitlementRequest>,
+  output: __S(8064, __c252, 0) as any as S.Schema<EntitlementResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9344,8 +9367,8 @@ export const getEntitlements: API.OperationMethod<
   GetEntitlementsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1121, __c35, 1) as any as S.Schema<GetEntitlementsRequest>,
-  output: __S(1057, __c33, 1) as any as S.Schema<GetEntitlementsResponse>,
+  input: __S(1153, __c36, 1) as any as S.Schema<GetEntitlementsRequest>,
+  output: __S(1089, __c34, 1) as any as S.Schema<GetEntitlementsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9361,8 +9384,8 @@ export const getGateway: API.OperationMethod<
   GetGatewayError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1153, __c36, 1) as any as S.Schema<GetGatewayRequest>,
-  output: __S(1152, __c36, 0) as any as S.Schema<GatewayResponse>,
+  input: __S(1185, __c37, 1) as any as S.Schema<GetGatewayRequest>,
+  output: __S(1184, __c37, 0) as any as S.Schema<GatewayResponse>,
   errors: [],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9378,8 +9401,8 @@ export const getGuild: API.OperationMethod<
   GetGuildError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<GetGuildRequest>,
-  output: __S(1185, __c37, 1) as any as S.Schema<GuildWithCountsResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<GetGuildRequest>,
+  output: __S(1217, __c38, 1) as any as S.Schema<GuildWithCountsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9395,8 +9418,8 @@ export const getGuildApplicationCommand: API.OperationMethod<
   GetGuildApplicationCommandError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<GetGuildApplicationCommandRequest>,
-  output: __S(7331, __c229, 3) as any as S.Schema<ApplicationCommandResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<GetGuildApplicationCommandRequest>,
+  output: __S(7363, __c230, 3) as any as S.Schema<ApplicationCommandResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9412,8 +9435,8 @@ export const getGuildApplicationCommandPermissions: API.OperationMethod<
   GetGuildApplicationCommandPermissionsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<GetGuildApplicationCommandPermissionsRequest>,
-  output: __S(1378, __c43, 2) as any as S.Schema<CommandPermissionsResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<GetGuildApplicationCommandPermissionsRequest>,
+  output: __S(1410, __c44, 2) as any as S.Schema<CommandPermissionsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9429,8 +9452,8 @@ export const getGuildBan: API.OperationMethod<
   GetGuildBanError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<GetGuildBanRequest>,
-  output: __S(1440, __c45, 0) as any as S.Schema<GuildBanResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<GetGuildBanRequest>,
+  output: __S(1472, __c46, 0) as any as S.Schema<GuildBanResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9446,8 +9469,8 @@ export const getGuildEmoji: API.OperationMethod<
   GetGuildEmojiError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<GetGuildEmojiRequest>,
-  output: __S(7808, __c244, 0) as any as S.Schema<EmojiResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<GetGuildEmojiRequest>,
+  output: __S(7840, __c245, 0) as any as S.Schema<EmojiResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9464,8 +9487,8 @@ export const getGuildJoinRequests: API.OperationMethod<
   GetGuildJoinRequestsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<GetGuildJoinRequestsRequest>,
-  output: __S(1506, __c47, 2) as any as S.Schema<GuildJoinRequestsListResponse>,
+  input: __S(1536, __c48, 0) as any as S.Schema<GetGuildJoinRequestsRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<GuildJoinRequestsListResponse>,
   errors: [NotFound, FeatureTemporarilyDisabled],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9481,8 +9504,8 @@ export const getGuildMember: API.OperationMethod<
   GetGuildMemberError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<GetGuildMemberRequest>,
-  output: __S(4672, __c146, 0) as any as S.Schema<GuildMemberResponse>,
+  input: __S(1600, __c50, 0) as any as S.Schema<GetGuildMemberRequest>,
+  output: __S(4992, __c156, 0) as any as S.Schema<GuildMemberResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9499,8 +9522,8 @@ export const getGuildMemberPermissions: API.OperationMethod<
   GetGuildMemberPermissionsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<GetGuildMemberPermissionsRequest>,
-  output: __S(960, __c30, 0) as any as S.Schema<PermissionsResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<GetGuildMemberPermissionsRequest>,
+  output: __S(992, __c31, 0) as any as S.Schema<PermissionsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9516,8 +9539,8 @@ export const getGuildNewMemberWelcome: API.OperationMethod<
   GetGuildNewMemberWelcomeError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<GetGuildNewMemberWelcomeRequest>,
-  output: __S(1638, __c51, 6) as any as S.Schema<GuildHomeSettingsResponse>,
+  input: __S(1664, __c52, 0) as any as S.Schema<GetGuildNewMemberWelcomeRequest>,
+  output: __S(1670, __c52, 6) as any as S.Schema<GuildHomeSettingsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9533,8 +9556,8 @@ export const getGuildPreview: API.OperationMethod<
   GetGuildPreviewError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<GetGuildPreviewRequest>,
-  output: __S(1697, __c53, 1) as any as S.Schema<GuildPreviewResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<GetGuildPreviewRequest>,
+  output: __S(1729, __c54, 1) as any as S.Schema<GuildPreviewResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9550,8 +9573,8 @@ export const getGuildRole: API.OperationMethod<
   GetGuildRoleError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<GetGuildRoleRequest>,
-  output: __S(7553, __c236, 1) as any as S.Schema<GuildRoleResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<GetGuildRoleRequest>,
+  output: __S(7585, __c237, 1) as any as S.Schema<GuildRoleResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9568,8 +9591,8 @@ export const getGuildRolePermissions: API.OperationMethod<
   GetGuildRolePermissionsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<GetGuildRolePermissionsRequest>,
-  output: __S(960, __c30, 0) as any as S.Schema<PermissionsResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<GetGuildRolePermissionsRequest>,
+  output: __S(992, __c31, 0) as any as S.Schema<PermissionsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9585,8 +9608,8 @@ export const getGuildScheduledEvent: API.OperationMethod<
   GetGuildScheduledEventError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<GetGuildScheduledEventRequest>,
-  output: __S(1794, __c56, 2) as any as S.Schema<GetGuildScheduledEventResponse>,
+  input: __S(1856, __c58, 0) as any as S.Schema<GetGuildScheduledEventRequest>,
+  output: __S(1858, __c58, 2) as any as S.Schema<GetGuildScheduledEventResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9602,8 +9625,8 @@ export const getGuildsOnboarding: API.OperationMethod<
   GetGuildsOnboardingError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<GetGuildsOnboardingRequest>,
-  output: __S(1892, __c59, 4) as any as S.Schema<UserGuildOnboardingResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<GetGuildsOnboardingRequest>,
+  output: __S(1924, __c60, 4) as any as S.Schema<UserGuildOnboardingResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9619,8 +9642,8 @@ export const getGuildSoundboardSound: API.OperationMethod<
   GetGuildSoundboardSoundError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<GetGuildSoundboardSoundRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<SoundboardSoundResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<GetGuildSoundboardSoundRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<SoundboardSoundResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9636,8 +9659,8 @@ export const getGuildSticker: API.OperationMethod<
   GetGuildStickerError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<GetGuildStickerRequest>,
-  output: __S(8512, __c266, 0) as any as S.Schema<GuildStickerResponse>,
+  input: __S(1984, __c62, 0) as any as S.Schema<GetGuildStickerRequest>,
+  output: __S(8544, __c267, 0) as any as S.Schema<GuildStickerResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9653,8 +9676,8 @@ export const getGuildTemplate: API.OperationMethod<
   GetGuildTemplateError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<GetGuildTemplateRequest>,
-  output: __S(8583, __c268, 7) as any as S.Schema<GuildTemplateResponse>,
+  input: __S(2016, __c63, 0) as any as S.Schema<GetGuildTemplateRequest>,
+  output: __S(8615, __c269, 7) as any as S.Schema<GuildTemplateResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9670,8 +9693,8 @@ export const getGuildVanityUrl: API.OperationMethod<
   GetGuildVanityUrlError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<GetGuildVanityUrlRequest>,
-  output: __S(2018, __c63, 2) as any as S.Schema<VanityURLResponse>,
+  input: __S(2048, __c64, 0) as any as S.Schema<GetGuildVanityUrlRequest>,
+  output: __S(2050, __c64, 2) as any as S.Schema<VanityURLResponse>,
   errors: [NotFound, MissingAccess],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9687,8 +9710,8 @@ export const getGuildWebhooks: API.OperationMethod<
   GetGuildWebhooksError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<GetGuildWebhooksRequest>,
-  output: __S(2051, __c64, 3) as any as S.Schema<GetGuildWebhooksResponse>,
+  input: __S(2080, __c65, 0) as any as S.Schema<GetGuildWebhooksRequest>,
+  output: __S(2083, __c65, 3) as any as S.Schema<GetGuildWebhooksResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9704,8 +9727,8 @@ export const getGuildWelcomeScreen: API.OperationMethod<
   GetGuildWelcomeScreenError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<GetGuildWelcomeScreenRequest>,
-  output: __S(2114, __c66, 2) as any as S.Schema<GuildWelcomeScreenResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<GetGuildWelcomeScreenRequest>,
+  output: __S(2146, __c67, 2) as any as S.Schema<GuildWelcomeScreenResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9721,8 +9744,8 @@ export const getGuildWidget: API.OperationMethod<
   GetGuildWidgetError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<GetGuildWidgetRequest>,
-  output: __S(2149, __c67, 5) as any as S.Schema<WidgetResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<GetGuildWidgetRequest>,
+  output: __S(2181, __c68, 5) as any as S.Schema<WidgetResponse>,
   errors: [NotFound, WidgetDisabled],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9738,8 +9761,8 @@ export const getGuildWidgetPng: API.OperationMethod<
   GetGuildWidgetPngError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<GetGuildWidgetPngRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<GetGuildWidgetPngResponse>,
+  input: __S(2208, __c69, 0) as any as S.Schema<GetGuildWidgetPngRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<GetGuildWidgetPngResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9755,8 +9778,8 @@ export const getGuildWidgetSettings: API.OperationMethod<
   GetGuildWidgetSettingsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<GetGuildWidgetSettingsRequest>,
-  output: __S(2240, __c70, 0) as any as S.Schema<WidgetSettingsResponse>,
+  input: __S(2240, __c70, 0) as any as S.Schema<GetGuildWidgetSettingsRequest>,
+  output: __S(2272, __c71, 0) as any as S.Schema<WidgetSettingsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9773,8 +9796,8 @@ export const getInviteTargetUsers: API.OperationMethod<
   GetInviteTargetUsersError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<GetInviteTargetUsersRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<GetInviteTargetUsersResponse>,
+  input: __S(2304, __c72, 0) as any as S.Schema<GetInviteTargetUsersRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<GetInviteTargetUsersResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9791,8 +9814,8 @@ export const getInviteTargetUsersJobStatus: API.OperationMethod<
   GetInviteTargetUsersJobStatusError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<GetInviteTargetUsersJobStatusRequest>,
-  output: __S(2305, __c72, 1) as any as S.Schema<TargetUsersJobStatusResponse>,
+  input: __S(2336, __c73, 0) as any as S.Schema<GetInviteTargetUsersJobStatusRequest>,
+  output: __S(2337, __c73, 1) as any as S.Schema<TargetUsersJobStatusResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9808,8 +9831,8 @@ export const getLobby: API.OperationMethod<
   GetLobbyError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<GetLobbyRequest>,
-  output: __S(8800, __c275, 0) as any as S.Schema<LobbyResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<GetLobbyRequest>,
+  output: __S(8832, __c276, 0) as any as S.Schema<LobbyResponse>,
   errors: [NotFound, MissingAccess],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9825,8 +9848,8 @@ export const getLobbyMessages: API.OperationMethod<
   GetLobbyMessagesError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<GetLobbyMessagesRequest>,
-  output: __S(2370, __c74, 2) as any as S.Schema<GetLobbyMessagesResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<GetLobbyMessagesRequest>,
+  output: __S(2402, __c75, 2) as any as S.Schema<GetLobbyMessagesResponse>,
   errors: [NotFound, MissingAccess],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9842,8 +9865,8 @@ export const getMessage: API.OperationMethod<
   GetMessageError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<GetMessageRequest>,
-  output: __S(9350, __c292, 6) as any as S.Schema<MessageResponse>,
+  input: __S(2432, __c76, 0) as any as S.Schema<GetMessageRequest>,
+  output: __S(9382, __c293, 6) as any as S.Schema<MessageResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9859,8 +9882,8 @@ export const getMyApplication: API.OperationMethod<
   GetMyApplicationError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<GetMyApplicationRequest>,
-  output: __S(579, __c18, 3) as any as S.Schema<PrivateApplicationResponse>,
+  input: __S(2464, __c77, 0) as any as S.Schema<GetMyApplicationRequest>,
+  output: __S(611, __c19, 3) as any as S.Schema<PrivateApplicationResponse>,
   errors: [],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9876,8 +9899,8 @@ export const getMyGuildMember: API.OperationMethod<
   GetMyGuildMemberError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<GetMyGuildMemberRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<PrivateGuildMemberResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<GetMyGuildMemberRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<PrivateGuildMemberResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9893,8 +9916,8 @@ export const getMyOauth2Application: API.OperationMethod<
   GetMyOauth2ApplicationError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<GetMyOauth2ApplicationRequest>,
-  output: __S(579, __c18, 3) as any as S.Schema<PrivateApplicationResponse>,
+  input: __S(2560, __c80, 0) as any as S.Schema<GetMyOauth2ApplicationRequest>,
+  output: __S(611, __c19, 3) as any as S.Schema<PrivateApplicationResponse>,
   errors: [],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9910,8 +9933,8 @@ export const getMyOauth2Authorization: API.OperationMethod<
   GetMyOauth2AuthorizationError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<GetMyOauth2AuthorizationRequest>,
-  output: __S(2561, __c80, 1) as any as S.Schema<OAuth2GetAuthorizationResponse>,
+  input: __S(2592, __c81, 0) as any as S.Schema<GetMyOauth2AuthorizationRequest>,
+  output: __S(2593, __c81, 1) as any as S.Schema<OAuth2GetAuthorizationResponse>,
   errors: [],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9927,8 +9950,8 @@ export const getMyUser: API.OperationMethod<
   GetMyUserError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<GetMyUserRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<UserPIIResponse>,
+  input: __S(2624, __c82, 0) as any as S.Schema<GetMyUserRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<UserPIIResponse>,
   errors: [],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9944,8 +9967,8 @@ export const getOpenidConnectUserinfo: API.OperationMethod<
   GetOpenidConnectUserinfoError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<GetOpenidConnectUserinfoRequest>,
-  output: __S(2657, __c83, 1) as any as S.Schema<OAuth2GetOpenIDConnectUserInfoResponse>,
+  input: __S(2688, __c84, 0) as any as S.Schema<GetOpenidConnectUserinfoRequest>,
+  output: __S(2689, __c84, 1) as any as S.Schema<OAuth2GetOpenIDConnectUserInfoResponse>,
   errors: [],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9961,8 +9984,8 @@ export const getOriginalWebhookMessage: API.OperationMethod<
   GetOriginalWebhookMessageError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<GetOriginalWebhookMessageRequest>,
-  output: __S(9350, __c292, 6) as any as S.Schema<MessageResponse>,
+  input: __S(2720, __c85, 0) as any as S.Schema<GetOriginalWebhookMessageRequest>,
+  output: __S(9382, __c293, 6) as any as S.Schema<MessageResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9978,8 +10001,8 @@ export const getPublicKeys: API.OperationMethod<
   GetPublicKeysError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<GetPublicKeysRequest>,
-  output: __S(2723, __c85, 3) as any as S.Schema<OAuth2GetKeys>,
+  input: __S(2752, __c86, 0) as any as S.Schema<GetPublicKeysRequest>,
+  output: __S(2755, __c86, 3) as any as S.Schema<OAuth2GetKeys>,
   errors: [],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -9995,8 +10018,8 @@ export const getSelfVoiceState: API.OperationMethod<
   GetSelfVoiceStateError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<GetSelfVoiceStateRequest>,
-  output: __S(2784, __c87, 0) as any as S.Schema<VoiceStateResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<GetSelfVoiceStateRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<VoiceStateResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10013,8 +10036,8 @@ export const getSkuSubscription: API.OperationMethod<
   GetSkuSubscriptionError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<GetSkuSubscriptionRequest>,
-  output: __S(2848, __c89, 0) as any as S.Schema<SubscriptionResponse>,
+  input: __S(2848, __c89, 0) as any as S.Schema<GetSkuSubscriptionRequest>,
+  output: __S(2880, __c90, 0) as any as S.Schema<SubscriptionResponse>,
   errors: [NotFound, UnknownUser],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10031,8 +10054,8 @@ export const getSkuSubscriptions: API.OperationMethod<
   GetSkuSubscriptionsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<GetSkuSubscriptionsRequest>,
-  output: __S(2882, __c90, 2) as any as S.Schema<GetSkuSubscriptionsResponse>,
+  input: __S(2912, __c91, 0) as any as S.Schema<GetSkuSubscriptionsRequest>,
+  output: __S(2914, __c91, 2) as any as S.Schema<GetSkuSubscriptionsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10048,8 +10071,8 @@ export const getSoundboardDefaultSounds: API.OperationMethod<
   GetSoundboardDefaultSoundsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<GetSoundboardDefaultSoundsRequest>,
-  output: __S(2913, __c91, 1) as any as S.Schema<GetSoundboardDefaultSoundsResponse>,
+  input: __S(2944, __c92, 0) as any as S.Schema<GetSoundboardDefaultSoundsRequest>,
+  output: __S(2945, __c92, 1) as any as S.Schema<GetSoundboardDefaultSoundsResponse>,
   errors: [],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10065,8 +10088,8 @@ export const getStageInstance: API.OperationMethod<
   GetStageInstanceError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<GetStageInstanceRequest>,
-  output: __S(9472, __c296, 0) as any as S.Schema<StageInstanceResponse>,
+  input: __S(3008, __c94, 0) as any as S.Schema<GetStageInstanceRequest>,
+  output: __S(9504, __c297, 0) as any as S.Schema<StageInstanceResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10082,8 +10105,8 @@ export const getSticker: API.OperationMethod<
   GetStickerError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<GetStickerRequest>,
-  output: __S(3010, __c94, 2) as any as S.Schema<GetStickerResponse>,
+  input: __S(3040, __c95, 0) as any as S.Schema<GetStickerRequest>,
+  output: __S(3042, __c95, 2) as any as S.Schema<GetStickerResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10099,8 +10122,8 @@ export const getStickerPack: API.OperationMethod<
   GetStickerPackError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<GetStickerPackRequest>,
-  output: __S(3074, __c96, 2) as any as S.Schema<StickerPackResponse>,
+  input: __S(3072, __c96, 0) as any as S.Schema<GetStickerPackRequest>,
+  output: __S(3106, __c97, 2) as any as S.Schema<StickerPackResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10116,8 +10139,8 @@ export const getThreadMember: API.OperationMethod<
   GetThreadMemberError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<GetThreadMemberRequest>,
-  output: __S(9056, __c283, 0) as any as S.Schema<ThreadMemberResponse>,
+  input: __S(3136, __c98, 0) as any as S.Schema<GetThreadMemberRequest>,
+  output: __S(9088, __c284, 0) as any as S.Schema<ThreadMemberResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10133,8 +10156,8 @@ export const getUser: API.OperationMethod<
   GetUserError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<GetUserRequest>,
-  output: __S(4640, __c145, 0) as any as S.Schema<UserResponse>,
+  input: __S(3168, __c99, 0) as any as S.Schema<GetUserRequest>,
+  output: __S(4960, __c155, 0) as any as S.Schema<UserResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10150,8 +10173,8 @@ export const getVoiceState: API.OperationMethod<
   GetVoiceStateError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<GetVoiceStateRequest>,
-  output: __S(2784, __c87, 0) as any as S.Schema<VoiceStateResponse>,
+  input: __S(3200, __c100, 0) as any as S.Schema<GetVoiceStateRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<VoiceStateResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10167,8 +10190,8 @@ export const getWebhook: API.OperationMethod<
   GetWebhookError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<GetWebhookRequest>,
-  output: __S(3202, __c100, 2) as any as S.Schema<GetWebhookResponse>,
+  input: __S(3232, __c101, 0) as any as S.Schema<GetWebhookRequest>,
+  output: __S(3234, __c101, 2) as any as S.Schema<GetWebhookResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10184,8 +10207,8 @@ export const getWebhookByToken: API.OperationMethod<
   GetWebhookByTokenError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<GetWebhookByTokenRequest>,
-  output: __S(3234, __c101, 2) as any as S.Schema<GetWebhookByTokenResponse>,
+  input: __S(3264, __c102, 0) as any as S.Schema<GetWebhookByTokenRequest>,
+  output: __S(3266, __c102, 2) as any as S.Schema<GetWebhookByTokenResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10201,8 +10224,8 @@ export const getWebhookMessage: API.OperationMethod<
   GetWebhookMessageError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<GetWebhookMessageRequest>,
-  output: __S(9350, __c292, 6) as any as S.Schema<MessageResponse>,
+  input: __S(3296, __c103, 0) as any as S.Schema<GetWebhookMessageRequest>,
+  output: __S(9382, __c293, 6) as any as S.Schema<MessageResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10218,8 +10241,8 @@ export const guildRoleMemberCounts: API.OperationMethod<
   GuildRoleMemberCountsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<GuildRoleMemberCountsRequest>,
-  output: __S(3297, __c103, 1) as any as S.Schema<GuildRoleMemberCountsResponse>,
+  input: __S(3328, __c104, 0) as any as S.Schema<GuildRoleMemberCountsRequest>,
+  output: __S(3329, __c104, 1) as any as S.Schema<GuildRoleMemberCountsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10235,8 +10258,8 @@ export const inviteResolve: API.OperationMethod<
   InviteResolveError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<InviteResolveRequest>,
-  output: __S(3330, __c104, 2) as any as S.Schema<InviteResolveResponse>,
+  input: __S(3360, __c105, 0) as any as S.Schema<InviteResolveRequest>,
+  output: __S(3362, __c105, 2) as any as S.Schema<InviteResolveResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10253,8 +10276,8 @@ export const joinActionGuildRequest: API.OperationMethod<
   JoinActionGuildRequestError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<JoinActionGuildRequestRequest>,
-  output: __S(1538, __c48, 2) as any as S.Schema<GuildJoinRequestResponse>,
+  input: __S(3392, __c106, 0) as any as S.Schema<JoinActionGuildRequestRequest>,
+  output: __S(1570, __c49, 2) as any as S.Schema<GuildJoinRequestResponse>,
   errors: [NotFound, FeatureTemporarilyDisabled],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10270,8 +10293,8 @@ export const joinThread: API.OperationMethod<
   JoinThreadError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<JoinThreadRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<JoinThreadResponse>,
+  input: __S(3424, __c107, 0) as any as S.Schema<JoinThreadRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<JoinThreadResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10287,8 +10310,8 @@ export const leaveGuild: API.OperationMethod<
   LeaveGuildError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<LeaveGuildRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<LeaveGuildResponse>,
+  input: __S(3456, __c108, 0) as any as S.Schema<LeaveGuildRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<LeaveGuildResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10304,8 +10327,8 @@ export const leaveLobby: API.OperationMethod<
   LeaveLobbyError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<LeaveLobbyRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<LeaveLobbyResponse>,
+  input: __S(3488, __c109, 0) as any as S.Schema<LeaveLobbyRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<LeaveLobbyResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10321,8 +10344,8 @@ export const leaveThread: API.OperationMethod<
   LeaveThreadError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<LeaveThreadRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<LeaveThreadResponse>,
+  input: __S(3520, __c110, 0) as any as S.Schema<LeaveThreadRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<LeaveThreadResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10338,8 +10361,8 @@ export const listApplicationCommands: API.OperationMethod<
   ListApplicationCommandsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<ListApplicationCommandsRequest>,
-  output: __S(7264, __c227, 0) as any as S.Schema<ListApplicationCommandsResponse>,
+  input: __S(3552, __c111, 0) as any as S.Schema<ListApplicationCommandsRequest>,
+  output: __S(7296, __c228, 0) as any as S.Schema<ListApplicationCommandsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10355,8 +10378,8 @@ export const listApplicationEmojis: API.OperationMethod<
   ListApplicationEmojisError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<ListApplicationEmojisRequest>,
-  output: __S(3553, __c111, 1) as any as S.Schema<ListApplicationEmojisResponse>,
+  input: __S(3584, __c112, 0) as any as S.Schema<ListApplicationEmojisRequest>,
+  output: __S(3585, __c112, 1) as any as S.Schema<ListApplicationEmojisResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10372,8 +10395,8 @@ export const listAutoModerationRules: API.OperationMethod<
   ListAutoModerationRulesError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<ListAutoModerationRulesRequest>,
-  output: __S(3587, __c112, 3) as any as S.Schema<ListAutoModerationRulesResponse>,
+  input: __S(3616, __c113, 0) as any as S.Schema<ListAutoModerationRulesRequest>,
+  output: __S(3619, __c113, 3) as any as S.Schema<ListAutoModerationRulesResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10389,8 +10412,8 @@ export const listChannelInvites: API.OperationMethod<
   ListChannelInvitesError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<ListChannelInvitesRequest>,
-  output: __S(3619, __c113, 3) as any as S.Schema<ListChannelInvitesResponse>,
+  input: __S(3648, __c114, 0) as any as S.Schema<ListChannelInvitesRequest>,
+  output: __S(3651, __c114, 3) as any as S.Schema<ListChannelInvitesResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10406,8 +10429,8 @@ export const listChannelWebhooks: API.OperationMethod<
   ListChannelWebhooksError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<ListChannelWebhooksRequest>,
-  output: __S(3651, __c114, 3) as any as S.Schema<ListChannelWebhooksResponse>,
+  input: __S(3680, __c115, 0) as any as S.Schema<ListChannelWebhooksRequest>,
+  output: __S(3683, __c115, 3) as any as S.Schema<ListChannelWebhooksResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10423,8 +10446,8 @@ export const listDeprecatedPins: API.OperationMethod<
   ListDeprecatedPinsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<ListDeprecatedPinsRequest>,
-  output: __S(3712, __c116, 0) as any as S.Schema<ListDeprecatedPinsResponse>,
+  input: __S(3712, __c116, 0) as any as S.Schema<ListDeprecatedPinsRequest>,
+  output: __S(3744, __c117, 0) as any as S.Schema<ListDeprecatedPinsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10440,8 +10463,8 @@ export const listGuildApplicationCommandPermissions: API.OperationMethod<
   ListGuildApplicationCommandPermissionsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<ListGuildApplicationCommandPermissionsRequest>,
-  output: __S(3746, __c117, 2) as any as S.Schema<ListGuildApplicationCommandPermissionsResponse>,
+  input: __S(3776, __c118, 0) as any as S.Schema<ListGuildApplicationCommandPermissionsRequest>,
+  output: __S(3778, __c118, 2) as any as S.Schema<ListGuildApplicationCommandPermissionsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10457,8 +10480,8 @@ export const listGuildApplicationCommands: API.OperationMethod<
   ListGuildApplicationCommandsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<ListGuildApplicationCommandsRequest>,
-  output: __S(7264, __c227, 0) as any as S.Schema<ListGuildApplicationCommandsResponse>,
+  input: __S(3808, __c119, 0) as any as S.Schema<ListGuildApplicationCommandsRequest>,
+  output: __S(7296, __c228, 0) as any as S.Schema<ListGuildApplicationCommandsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10478,8 +10501,8 @@ export const listGuildAuditLogEntries: API.OperationMethod<
   ListGuildAuditLogEntriesError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<ListGuildAuditLogEntriesRequest>,
-  output: __S(3821, __c119, 13) as any as S.Schema<GuildAuditLogResponse>,
+  input: __S(3840, __c120, 0) as any as S.Schema<ListGuildAuditLogEntriesRequest>,
+  output: __S(3853, __c120, 13) as any as S.Schema<GuildAuditLogResponse>,
   errors: [NotFound, MissingPermissions, MissingAccess],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10495,8 +10518,8 @@ export const listGuildBans: API.OperationMethod<
   ListGuildBansError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<ListGuildBansRequest>,
-  output: __S(3842, __c120, 2) as any as S.Schema<ListGuildBansResponse>,
+  input: __S(3872, __c121, 0) as any as S.Schema<ListGuildBansRequest>,
+  output: __S(3874, __c121, 2) as any as S.Schema<ListGuildBansResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10512,8 +10535,8 @@ export const listGuildChannels: API.OperationMethod<
   ListGuildChannelsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<ListGuildChannelsRequest>,
-  output: __S(3875, __c121, 3) as any as S.Schema<ListGuildChannelsResponse>,
+  input: __S(3904, __c122, 0) as any as S.Schema<ListGuildChannelsRequest>,
+  output: __S(3907, __c122, 3) as any as S.Schema<ListGuildChannelsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10529,8 +10552,8 @@ export const listGuildEmojis: API.OperationMethod<
   ListGuildEmojisError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<ListGuildEmojisRequest>,
-  output: __S(3905, __c122, 1) as any as S.Schema<ListGuildEmojisResponse>,
+  input: __S(3936, __c123, 0) as any as S.Schema<ListGuildEmojisRequest>,
+  output: __S(3937, __c123, 1) as any as S.Schema<ListGuildEmojisResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10546,8 +10569,8 @@ export const listGuildIntegrations: API.OperationMethod<
   ListGuildIntegrationsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<ListGuildIntegrationsRequest>,
-  output: __S(3939, __c123, 3) as any as S.Schema<ListGuildIntegrationsResponse>,
+  input: __S(3968, __c124, 0) as any as S.Schema<ListGuildIntegrationsRequest>,
+  output: __S(3971, __c124, 3) as any as S.Schema<ListGuildIntegrationsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10563,8 +10586,8 @@ export const listGuildInvites: API.OperationMethod<
   ListGuildInvitesError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<ListGuildInvitesRequest>,
-  output: __S(3971, __c124, 3) as any as S.Schema<ListGuildInvitesResponse>,
+  input: __S(4000, __c125, 0) as any as S.Schema<ListGuildInvitesRequest>,
+  output: __S(4003, __c125, 3) as any as S.Schema<ListGuildInvitesResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10580,8 +10603,8 @@ export const listGuildMembers: API.OperationMethod<
   ListGuildMembersError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<ListGuildMembersRequest>,
-  output: __S(4033, __c126, 1) as any as S.Schema<ListGuildMembersResponse>,
+  input: __S(4032, __c126, 0) as any as S.Schema<ListGuildMembersRequest>,
+  output: __S(4065, __c127, 1) as any as S.Schema<ListGuildMembersResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10597,8 +10620,8 @@ export const listGuildRoles: API.OperationMethod<
   ListGuildRolesError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<ListGuildRolesRequest>,
-  output: __S(7488, __c234, 0) as any as S.Schema<ListGuildRolesResponse>,
+  input: __S(4096, __c128, 0) as any as S.Schema<ListGuildRolesRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<ListGuildRolesResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10615,8 +10638,8 @@ export const listGuildScheduledEventExceptionUsers: API.OperationMethod<
   ListGuildScheduledEventExceptionUsersError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c128, 0) as any as S.Schema<ListGuildScheduledEventExceptionUsersRequest>,
-  output: __S(4130, __c129, 2) as any as S.Schema<ListGuildScheduledEventExceptionUsersResponse>,
+  input: __S(4128, __c129, 0) as any as S.Schema<ListGuildScheduledEventExceptionUsersRequest>,
+  output: __S(4162, __c130, 2) as any as S.Schema<ListGuildScheduledEventExceptionUsersResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10650,7 +10673,7 @@ export const listGuildScheduledEventUsers: API.OperationMethod<
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4224, __c132, 0) as any as S.Schema<ListGuildScheduledEventUsersRequest>,
-  output: __S(4130, __c129, 2) as any as S.Schema<ListGuildScheduledEventUsersResponse>,
+  output: __S(4162, __c130, 2) as any as S.Schema<ListGuildScheduledEventUsersResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10752,7 +10775,7 @@ export const listMessages: API.OperationMethod<
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4448, __c139, 0) as any as S.Schema<ListMessagesRequest>,
-  output: __S(3712, __c116, 0) as any as S.Schema<ListMessagesResponse>,
+  output: __S(3744, __c117, 0) as any as S.Schema<ListMessagesResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10785,8 +10808,8 @@ export const listMyGuilds: API.OperationMethod<
   ListMyGuildsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4512, __c141, 0) as any as S.Schema<ListMyGuildsRequest>,
-  output: __S(4515, __c141, 3) as any as S.Schema<ListMyGuildsResponse>,
+  input: __S(4544, __c142, 0) as any as S.Schema<ListMyGuildsRequest>,
+  output: __S(4547, __c142, 3) as any as S.Schema<ListMyGuildsResponse>,
   errors: [],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10802,8 +10825,8 @@ export const listMyPrivateArchivedThreads: API.OperationMethod<
   ListMyPrivateArchivedThreadsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<ListMyPrivateArchivedThreadsRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<ThreadsResponse>,
+  input: __S(4576, __c143, 0) as any as S.Schema<ListMyPrivateArchivedThreadsRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<ThreadsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10819,8 +10842,8 @@ export const listPins: API.OperationMethod<
   ListPinsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4736, __c148, 0) as any as S.Schema<ListPinsRequest>,
-  output: __S(4739, __c148, 3) as any as S.Schema<PinnedMessagesResponse>,
+  input: __S(4608, __c144, 0) as any as S.Schema<ListPinsRequest>,
+  output: __S(4611, __c144, 3) as any as S.Schema<PinnedMessagesResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10836,8 +10859,8 @@ export const listPrivateArchivedThreads: API.OperationMethod<
   ListPrivateArchivedThreadsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4768, __c149, 0) as any as S.Schema<ListPrivateArchivedThreadsRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<ThreadsResponse>,
+  input: __S(4640, __c145, 0) as any as S.Schema<ListPrivateArchivedThreadsRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<ThreadsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10853,8 +10876,8 @@ export const listPublicArchivedThreads: API.OperationMethod<
   ListPublicArchivedThreadsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<ListPublicArchivedThreadsRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<ThreadsResponse>,
+  input: __S(4672, __c146, 0) as any as S.Schema<ListPublicArchivedThreadsRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<ThreadsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10870,8 +10893,8 @@ export const listStickerPacks: API.OperationMethod<
   ListStickerPacksError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<ListStickerPacksRequest>,
-  output: __S(4834, __c151, 2) as any as S.Schema<StickerPackCollectionResponse>,
+  input: __S(4704, __c147, 0) as any as S.Schema<ListStickerPacksRequest>,
+  output: __S(4706, __c147, 2) as any as S.Schema<StickerPackCollectionResponse>,
   errors: [],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10887,8 +10910,8 @@ export const listThreadMembers: API.OperationMethod<
   ListThreadMembersError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<ListThreadMembersRequest>,
-  output: __S(4865, __c152, 1) as any as S.Schema<ListThreadMembersResponse>,
+  input: __S(4736, __c148, 0) as any as S.Schema<ListThreadMembersRequest>,
+  output: __S(4737, __c148, 1) as any as S.Schema<ListThreadMembersResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10904,7 +10927,7 @@ export const listVoiceRegions: API.OperationMethod<
   ListVoiceRegionsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<ListVoiceRegionsRequest>,
+  input: __S(4768, __c149, 0) as any as S.Schema<ListVoiceRegionsRequest>,
   output: __S(4386, __c137, 2) as any as S.Schema<ListVoiceRegionsResponse>,
   errors: [],
   serviceErrors: DiscordServiceErrors,
@@ -10921,8 +10944,8 @@ export const partnerSdkToken: API.OperationMethod<
   PartnerSdkTokenError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4928, __c154, 0) as any as S.Schema<PartnerSdkTokenRequest>,
-  output: __S(7008, __c219, 0) as any as S.Schema<ProvisionalTokenResponse>,
+  input: __S(4800, __c150, 0) as any as S.Schema<PartnerSdkTokenRequest>,
+  output: __S(7040, __c220, 0) as any as S.Schema<ProvisionalTokenResponse>,
   errors: [],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10938,8 +10961,8 @@ export const partnerSdkUnmergeProvisionalAccount: API.OperationMethod<
   PartnerSdkUnmergeProvisionalAccountError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4960, __c155, 0) as any as S.Schema<PartnerSdkUnmergeProvisionalAccountRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<PartnerSdkUnmergeProvisionalAccountResponse>,
+  input: __S(4832, __c151, 0) as any as S.Schema<PartnerSdkUnmergeProvisionalAccountRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<PartnerSdkUnmergeProvisionalAccountResponse>,
   errors: [],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10955,8 +10978,8 @@ export const pollExpire: API.OperationMethod<
   PollExpireError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c156, 0) as any as S.Schema<PollExpireRequest>,
-  output: __S(9350, __c292, 6) as any as S.Schema<MessageResponse>,
+  input: __S(5024, __c157, 0) as any as S.Schema<PollExpireRequest>,
+  output: __S(9382, __c293, 6) as any as S.Schema<MessageResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10972,8 +10995,8 @@ export const previewPruneGuild: API.OperationMethod<
   PreviewPruneGuildError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5089, __c159, 1) as any as S.Schema<PreviewPruneGuildRequest>,
-  output: __S(5120, __c160, 0) as any as S.Schema<GuildPruneResponse>,
+  input: __S(5057, __c158, 1) as any as S.Schema<PreviewPruneGuildRequest>,
+  output: __S(5088, __c159, 0) as any as S.Schema<GuildPruneResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -10989,8 +11012,8 @@ export const pruneGuild: API.OperationMethod<
   PruneGuildError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5153, __c161, 1) as any as S.Schema<PruneGuildRequest>,
-  output: __S(5120, __c160, 0) as any as S.Schema<GuildPruneResponse>,
+  input: __S(5121, __c160, 1) as any as S.Schema<PruneGuildRequest>,
+  output: __S(5088, __c159, 0) as any as S.Schema<GuildPruneResponse>,
   errors: [NotFound, PruneLimitReached],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11006,8 +11029,8 @@ export const putGuildsOnboarding: API.OperationMethod<
   PutGuildsOnboardingError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5188, __c162, 4) as any as S.Schema<PutGuildsOnboardingRequest>,
-  output: __S(1892, __c59, 4) as any as S.Schema<GuildOnboardingResponse>,
+  input: __S(5156, __c161, 4) as any as S.Schema<PutGuildsOnboardingRequest>,
+  output: __S(1924, __c60, 4) as any as S.Schema<GuildOnboardingResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11024,8 +11047,8 @@ export const removeInviteTargetUser: API.OperationMethod<
   RemoveInviteTargetUserError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5216, __c163, 0) as any as S.Schema<RemoveInviteTargetUserRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<RemoveInviteTargetUserResponse>,
+  input: __S(5184, __c162, 0) as any as S.Schema<RemoveInviteTargetUserRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<RemoveInviteTargetUserResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11041,8 +11064,8 @@ export const revokeInvite: API.OperationMethod<
   RevokeInviteError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5248, __c164, 0) as any as S.Schema<RevokeInviteRequest>,
-  output: __S(5250, __c164, 2) as any as S.Schema<RevokeInviteResponse>,
+  input: __S(5216, __c163, 0) as any as S.Schema<RevokeInviteRequest>,
+  output: __S(5218, __c163, 2) as any as S.Schema<RevokeInviteResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11058,8 +11081,8 @@ export const searchGuild: API.OperationMethod<
   SearchGuildError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5280, __c165, 0) as any as S.Schema<SearchGuildRequest>,
-  output: __S(5290, __c165, 10) as any as S.Schema<GuildSearchResponse>,
+  input: __S(5248, __c164, 0) as any as S.Schema<SearchGuildRequest>,
+  output: __S(5258, __c164, 10) as any as S.Schema<GuildSearchResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11075,8 +11098,8 @@ export const searchGuildMembers: API.OperationMethod<
   SearchGuildMembersError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5312, __c166, 0) as any as S.Schema<SearchGuildMembersRequest>,
-  output: __S(4033, __c126, 1) as any as S.Schema<SearchGuildMembersResponse>,
+  input: __S(5280, __c165, 0) as any as S.Schema<SearchGuildMembersRequest>,
+  output: __S(4065, __c127, 1) as any as S.Schema<SearchGuildMembersResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11092,8 +11115,8 @@ export const searchThread: API.OperationMethod<
   SearchThreadError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5345, __c167, 1) as any as S.Schema<SearchThreadRequest>,
-  output: __S(5346, __c167, 2) as any as S.Schema<ThreadSearchResponse>,
+  input: __S(5313, __c166, 1) as any as S.Schema<SearchThreadRequest>,
+  output: __S(5314, __c166, 2) as any as S.Schema<ThreadSearchResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11109,8 +11132,8 @@ export const sendSoundboardSound: API.OperationMethod<
   SendSoundboardSoundError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5376, __c168, 0) as any as S.Schema<SendSoundboardSoundRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<SendSoundboardSoundResponse>,
+  input: __S(5344, __c167, 0) as any as S.Schema<SendSoundboardSoundRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<SendSoundboardSoundResponse>,
   errors: [NotFound, InvalidChannelType],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11126,8 +11149,8 @@ export const setChannelPermissionOverwrite: API.OperationMethod<
   SetChannelPermissionOverwriteError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5408, __c169, 0) as any as S.Schema<SetChannelPermissionOverwriteRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<SetChannelPermissionOverwriteResponse>,
+  input: __S(5440, __c170, 0) as any as S.Schema<SetChannelPermissionOverwriteRequest>,
+  output: __S(5408, __c169, 0) as any as S.Schema<SetChannelPermissionOverwriteResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11144,7 +11167,7 @@ export const setGuildApplicationCommandPermissions: API.OperationMethod<
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5472, __c171, 0) as any as S.Schema<SetGuildApplicationCommandPermissionsRequest>,
-  output: __S(1378, __c43, 2) as any as S.Schema<CommandPermissionsResponse>,
+  output: __S(1410, __c44, 2) as any as S.Schema<CommandPermissionsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11161,7 +11184,7 @@ export const syncGuildTemplate: API.OperationMethod<
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5504, __c172, 0) as any as S.Schema<SyncGuildTemplateRequest>,
-  output: __S(8583, __c268, 7) as any as S.Schema<GuildTemplateResponse>,
+  output: __S(8615, __c269, 7) as any as S.Schema<GuildTemplateResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11195,7 +11218,7 @@ export const unbanUserFromGuild: API.OperationMethod<
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5568, __c174, 0) as any as S.Schema<UnbanUserFromGuildRequest2>,
-  output: __S(5056, __c158, 0) as any as S.Schema<UnbanUserFromGuildResponse>,
+  output: __S(5408, __c169, 0) as any as S.Schema<UnbanUserFromGuildResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11217,7 +11240,7 @@ export const updateApplication: API.OperationMethod<
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5600, __c175, 0) as any as S.Schema<UpdateApplicationRequest>,
-  output: __S(579, __c18, 3) as any as S.Schema<PrivateApplicationResponse>,
+  output: __S(611, __c19, 3) as any as S.Schema<PrivateApplicationResponse>,
   errors: [NotFound, InteractionsEndpointUnverified, InvalidFormBody, EventWebhooksUnverified],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11234,7 +11257,7 @@ export const updateApplicationCommand: API.OperationMethod<
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5666, __c177, 2) as any as S.Schema<UpdateApplicationCommandRequest>,
-  output: __S(7331, __c229, 3) as any as S.Schema<ApplicationCommandResponse>,
+  output: __S(7363, __c230, 3) as any as S.Schema<ApplicationCommandResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11251,7 +11274,7 @@ export const updateApplicationEmoji: API.OperationMethod<
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5696, __c178, 0) as any as S.Schema<UpdateApplicationEmojiRequest>,
-  output: __S(7808, __c244, 0) as any as S.Schema<EmojiResponse>,
+  output: __S(7840, __c245, 0) as any as S.Schema<EmojiResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11268,7 +11291,7 @@ export const updateApplicationRoleConnectionsMetadata: API.OperationMethod<
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5730, __c179, 2) as any as S.Schema<UpdateApplicationRoleConnectionsMetadataRequest>,
-  output: __S(738, __c23, 2) as any as S.Schema<UpdateApplicationRoleConnectionsMetadataResponse>,
+  output: __S(770, __c24, 2) as any as S.Schema<UpdateApplicationRoleConnectionsMetadataResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11285,7 +11308,7 @@ export const updateApplicationUserRoleConnection: API.OperationMethod<
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5760, __c180, 0) as any as S.Schema<UpdateApplicationUserRoleConnectionRequest>,
-  output: __S(800, __c25, 0) as any as S.Schema<ApplicationUserRoleConnectionResponse>,
+  output: __S(832, __c26, 0) as any as S.Schema<ApplicationUserRoleConnectionResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11301,8 +11324,8 @@ export const updateAutoModerationRule: API.OperationMethod<
   UpdateAutoModerationRuleError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5793, __c181, 1) as any as S.Schema<UpdateAutoModerationRuleRequest>,
-  output: __S(5795, __c181, 3) as any as S.Schema<UpdateAutoModerationRuleResponse>,
+  input: __S(5825, __c182, 1) as any as S.Schema<UpdateAutoModerationRuleRequest>,
+  output: __S(5827, __c182, 3) as any as S.Schema<UpdateAutoModerationRuleResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11318,8 +11341,8 @@ export const updateChannel: API.OperationMethod<
   UpdateChannelError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5921, __c185, 1) as any as S.Schema<UpdateChannelRequest>,
-  output: __S(5923, __c185, 3) as any as S.Schema<UpdateChannelResponse>,
+  input: __S(5857, __c183, 1) as any as S.Schema<UpdateChannelRequest>,
+  output: __S(5859, __c183, 3) as any as S.Schema<UpdateChannelResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11335,8 +11358,8 @@ export const updateGuild: API.OperationMethod<
   UpdateGuildError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5952, __c186, 0) as any as S.Schema<UpdateGuildRequest>,
-  output: __S(5953, __c186, 1) as any as S.Schema<GuildResponse>,
+  input: __S(5888, __c184, 0) as any as S.Schema<UpdateGuildRequest>,
+  output: __S(5889, __c184, 1) as any as S.Schema<GuildResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11352,8 +11375,8 @@ export const updateGuildApplicationCommand: API.OperationMethod<
   UpdateGuildApplicationCommandError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5986, __c187, 2) as any as S.Schema<UpdateGuildApplicationCommandRequest>,
-  output: __S(7331, __c229, 3) as any as S.Schema<ApplicationCommandResponse>,
+  input: __S(5922, __c185, 2) as any as S.Schema<UpdateGuildApplicationCommandRequest>,
+  output: __S(7363, __c230, 3) as any as S.Schema<ApplicationCommandResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11369,8 +11392,8 @@ export const updateGuildEmoji: API.OperationMethod<
   UpdateGuildEmojiError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6016, __c188, 0) as any as S.Schema<UpdateGuildEmojiRequest>,
-  output: __S(7808, __c244, 0) as any as S.Schema<EmojiResponse>,
+  input: __S(5952, __c186, 0) as any as S.Schema<UpdateGuildEmojiRequest>,
+  output: __S(7840, __c245, 0) as any as S.Schema<EmojiResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11387,8 +11410,8 @@ export const updateGuildIncidentActions: API.OperationMethod<
   UpdateGuildIncidentActionsError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6048, __c189, 0) as any as S.Schema<UpdateGuildIncidentActionsRequest>,
-  output: __S(1280, __c40, 0) as any as S.Schema<GuildIncidentsDataResponse>,
+  input: __S(5984, __c187, 0) as any as S.Schema<UpdateGuildIncidentActionsRequest>,
+  output: __S(1312, __c41, 0) as any as S.Schema<GuildIncidentsDataResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11404,8 +11427,8 @@ export const updateGuildMember: API.OperationMethod<
   UpdateGuildMemberError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6080, __c190, 0) as any as S.Schema<UpdateGuildMemberRequest>,
-  output: __S(4672, __c146, 0) as any as S.Schema<GuildMemberResponse>,
+  input: __S(6016, __c188, 0) as any as S.Schema<UpdateGuildMemberRequest>,
+  output: __S(4992, __c156, 0) as any as S.Schema<GuildMemberResponse>,
   errors: [NotFound, MissingPermissions],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11421,8 +11444,8 @@ export const updateGuildRole: API.OperationMethod<
   UpdateGuildRoleError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6112, __c191, 0) as any as S.Schema<UpdateGuildRoleRequest>,
-  output: __S(7553, __c236, 1) as any as S.Schema<GuildRoleResponse>,
+  input: __S(6048, __c189, 0) as any as S.Schema<UpdateGuildRoleRequest>,
+  output: __S(7585, __c237, 1) as any as S.Schema<GuildRoleResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11438,8 +11461,8 @@ export const updateGuildScheduledEvent: API.OperationMethod<
   UpdateGuildScheduledEventError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6145, __c192, 1) as any as S.Schema<UpdateGuildScheduledEventRequest>,
-  output: __S(6147, __c192, 3) as any as S.Schema<UpdateGuildScheduledEventResponse>,
+  input: __S(6081, __c190, 1) as any as S.Schema<UpdateGuildScheduledEventRequest>,
+  output: __S(6083, __c190, 3) as any as S.Schema<UpdateGuildScheduledEventResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11456,8 +11479,8 @@ export const updateGuildScheduledEventException: API.OperationMethod<
   UpdateGuildScheduledEventExceptionError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6176, __c193, 0) as any as S.Schema<UpdateGuildScheduledEventExceptionRequest>,
-  output: __S(8384, __c262, 0) as any as S.Schema<GuildScheduledEventExceptionResponse>,
+  input: __S(6112, __c191, 0) as any as S.Schema<UpdateGuildScheduledEventExceptionRequest>,
+  output: __S(8416, __c263, 0) as any as S.Schema<GuildScheduledEventExceptionResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11473,8 +11496,8 @@ export const updateGuildSoundboardSound: API.OperationMethod<
   UpdateGuildSoundboardSoundError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6208, __c194, 0) as any as S.Schema<UpdateGuildSoundboardSoundRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<SoundboardSoundResponse>,
+  input: __S(6240, __c195, 0) as any as S.Schema<UpdateGuildSoundboardSoundRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<SoundboardSoundResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11491,7 +11514,7 @@ export const updateGuildSticker: API.OperationMethod<
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6272, __c196, 0) as any as S.Schema<UpdateGuildStickerRequest>,
-  output: __S(8512, __c266, 0) as any as S.Schema<GuildStickerResponse>,
+  output: __S(8544, __c267, 0) as any as S.Schema<GuildStickerResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11508,7 +11531,7 @@ export const updateGuildTemplate: API.OperationMethod<
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6304, __c197, 0) as any as S.Schema<UpdateGuildTemplateRequest>,
-  output: __S(8583, __c268, 7) as any as S.Schema<GuildTemplateResponse>,
+  output: __S(8615, __c269, 7) as any as S.Schema<GuildTemplateResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11525,7 +11548,7 @@ export const updateGuildWelcomeScreen: API.OperationMethod<
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6338, __c198, 2) as any as S.Schema<UpdateGuildWelcomeScreenRequest>,
-  output: __S(2114, __c66, 2) as any as S.Schema<GuildWelcomeScreenResponse>,
+  output: __S(2146, __c67, 2) as any as S.Schema<GuildWelcomeScreenResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11542,7 +11565,7 @@ export const updateGuildWidgetSettings: API.OperationMethod<
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6368, __c199, 0) as any as S.Schema<UpdateGuildWidgetSettingsRequest>,
-  output: __S(2240, __c70, 0) as any as S.Schema<WidgetSettingsResponse>,
+  output: __S(2272, __c71, 0) as any as S.Schema<WidgetSettingsResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11560,7 +11583,7 @@ export const updateInviteTargetUsers: API.OperationMethod<
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6400, __c200, 0) as any as S.Schema<UpdateInviteTargetUsersRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<UpdateInviteTargetUsersResponse>,
+  output: __S(5408, __c169, 0) as any as S.Schema<UpdateInviteTargetUsersResponse>,
   errors: [NotFound, InvalidFormBody],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11586,8 +11609,8 @@ export const updateLobbyMessageExternalModerationMetadata: API.OperationMethod<
     0,
   ) as any as S.Schema<UpdateLobbyMessageExternalModerationMetadataRequest>,
   output: __S(
-    5056,
-    __c158,
+    5408,
+    __c169,
     0,
   ) as any as S.Schema<UpdateLobbyMessageExternalModerationMetadataResponse>,
   errors: [NotFound, MissingAccess],
@@ -11606,7 +11629,7 @@ export const updateMessage: API.OperationMethod<
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6466, __c202, 2) as any as S.Schema<UpdateMessageRequest>,
-  output: __S(9350, __c292, 6) as any as S.Schema<MessageResponse>,
+  output: __S(9382, __c293, 6) as any as S.Schema<MessageResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11627,7 +11650,7 @@ export const updateMyApplication: API.OperationMethod<
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6496, __c203, 0) as any as S.Schema<UpdateMyApplicationRequest>,
-  output: __S(579, __c18, 3) as any as S.Schema<PrivateApplicationResponse>,
+  output: __S(611, __c19, 3) as any as S.Schema<PrivateApplicationResponse>,
   errors: [InteractionsEndpointUnverified, InvalidFormBody, EventWebhooksUnverified],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11644,7 +11667,7 @@ export const updateMyGuildMember: API.OperationMethod<
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6528, __c204, 0) as any as S.Schema<UpdateMyGuildMemberRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<PrivateGuildMemberResponse>,
+  output: __S(2528, __c79, 0) as any as S.Schema<PrivateGuildMemberResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11653,16 +11676,16 @@ export const updateMyGuildMember: API.OperationMethod<
   span: "UpdateMyGuildMember",
 }));
 
-export type UpdateMyUserError = DiscordOpError;
+export type UpdateMyUserError = UsernameRateLimited | DiscordOpError;
 export const updateMyUser: API.OperationMethod<
   UpdateMyUserRequest,
   UserPIIResponse,
   UpdateMyUserError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6560, __c205, 0) as any as S.Schema<UpdateMyUserRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<UserPIIResponse>,
-  errors: [],
+  input: __S(6592, __c206, 0) as any as S.Schema<UpdateMyUserRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<UserPIIResponse>,
+  errors: [UsernameRateLimited],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
   retry: Retry.Retry,
@@ -11678,7 +11701,7 @@ export const updateOriginalWebhookMessage: API.OperationMethod<
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6626, __c207, 2) as any as S.Schema<UpdateOriginalWebhookMessageRequest>,
-  output: __S(9350, __c292, 6) as any as S.Schema<MessageResponse>,
+  output: __S(9382, __c293, 6) as any as S.Schema<MessageResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11695,7 +11718,7 @@ export const updateSelfVoiceState: API.OperationMethod<
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6656, __c208, 0) as any as S.Schema<UpdateSelfVoiceStateRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<UpdateSelfVoiceStateResponse>,
+  output: __S(5408, __c169, 0) as any as S.Schema<UpdateSelfVoiceStateResponse>,
   errors: [NotFound, UnknownVoiceState],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11712,7 +11735,7 @@ export const updateStageInstance: API.OperationMethod<
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6688, __c209, 0) as any as S.Schema<UpdateStageInstanceRequest>,
-  output: __S(9472, __c296, 0) as any as S.Schema<StageInstanceResponse>,
+  output: __S(9504, __c297, 0) as any as S.Schema<StageInstanceResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11735,8 +11758,8 @@ export const updateUserMessageExternalModerationMetadata: API.OperationMethod<
     0,
   ) as any as S.Schema<UpdateUserMessageExternalModerationMetadataRequest>,
   output: __S(
-    5056,
-    __c158,
+    5408,
+    __c169,
     0,
   ) as any as S.Schema<UpdateUserMessageExternalModerationMetadataResponse>,
   errors: [NotFound],
@@ -11756,7 +11779,7 @@ export const updateVoiceChannelStatus: API.OperationMethod<
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6752, __c211, 0) as any as S.Schema<UpdateVoiceChannelStatusRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<UpdateVoiceChannelStatusResponse>,
+  output: __S(5408, __c169, 0) as any as S.Schema<UpdateVoiceChannelStatusResponse>,
   errors: [NotFound, InvalidChannelType],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11773,7 +11796,7 @@ export const updateVoiceState: API.OperationMethod<
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6784, __c212, 0) as any as S.Schema<UpdateVoiceStateRequest>,
-  output: __S(5056, __c158, 0) as any as S.Schema<UpdateVoiceStateResponse>,
+  output: __S(5408, __c169, 0) as any as S.Schema<UpdateVoiceStateResponse>,
   errors: [NotFound, UnknownVoiceState],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11824,7 +11847,7 @@ export const updateWebhookMessage: API.OperationMethod<
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6883, __c215, 3) as any as S.Schema<UpdateWebhookMessageRequest>,
-  output: __S(9350, __c292, 6) as any as S.Schema<MessageResponse>,
+  output: __S(9382, __c293, 6) as any as S.Schema<MessageResponse>,
   errors: [NotFound],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11840,8 +11863,8 @@ export const uploadApplicationAttachment: API.OperationMethod<
   UploadApplicationAttachmentError,
   DiscordOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6912, __c216, 0) as any as S.Schema<UploadApplicationAttachmentRequest>,
-  output: __S(6913, __c216, 1) as any as S.Schema<ActivitiesAttachmentResponse>,
+  input: __S(6944, __c217, 0) as any as S.Schema<UploadApplicationAttachmentRequest>,
+  output: __S(6945, __c217, 1) as any as S.Schema<ActivitiesAttachmentResponse>,
   errors: [NotFound, UnknownApplication],
   serviceErrors: DiscordServiceErrors,
   protocol: DiscordProtocol,
@@ -11852,6 +11875,23 @@ export const uploadApplicationAttachment: API.OperationMethod<
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          channel_id: S.String.pipe(T.Label()),
+          user_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/channels/{channel_id}/thread-members/{user_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteThreadMemberRequest" });
+  }
+}
+function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11870,7 +11910,7 @@ function __c0(j: number): any {
       ).annotate({ identifier: "DeleteUserMessageReactionRequest" });
   }
 }
-function __c1(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11880,7 +11920,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "DeleteWebhookRequest" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11893,7 +11933,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "DeleteWebhookByTokenRequest" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11912,15 +11952,15 @@ function __c3(j: number): any {
       ).annotate({ identifier: "DeleteWebhookMessageRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           lobby_id: S.String.pipe(T.Label()),
           idle_timeout_seconds: S.optional(S.NullOr(S.Number)),
-          metadata: S.optional(S.NullOr(__S(5856, __c183, 0))),
-          members: S.optional(S.NullOr(__S(8769, __c274, 1))),
+          metadata: S.optional(S.NullOr(__S(6176, __c193, 0))),
+          members: S.optional(S.NullOr(__S(8801, __c275, 1))),
           flags: S.optional(S.NullOr(S.Number)),
           override_event_webhooks_url: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
@@ -11928,7 +11968,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "EditLobbyRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11939,7 +11979,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "EditLobbyChannelLinkRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11955,7 +11995,7 @@ function __c6(j: number): any {
         S.Struct({
           id: S.Number,
           html_url: S.String,
-          user: __S(192, __c6, 0),
+          user: __S(224, __c7, 0),
           commit_id: S.optional(S.NullOr(S.String)),
           body: S.String,
         }),
@@ -11966,7 +12006,7 @@ function __c6(j: number): any {
           id: S.Number,
           number: S.Number,
           html_url: S.String,
-          user: __S(192, __c6, 0),
+          user: __S(224, __c7, 0),
           title: S.String,
           body: S.optional(S.NullOr(S.String)),
           pull_request: S.optional(S.Unknown),
@@ -11987,7 +12027,7 @@ function __c6(j: number): any {
           id: S.Number,
           tag_name: S.String,
           html_url: S.String,
-          author: __S(192, __c6, 0),
+          author: __S(224, __c7, 0),
         }),
       ).annotate({ identifier: "GithubRelease" });
     case 5:
@@ -12003,15 +12043,15 @@ function __c6(j: number): any {
           id: S.String,
           url: S.String,
           message: S.String,
-          author: __S(197, __c6, 5),
+          author: __S(229, __c7, 5),
         }),
       ).annotate({ identifier: "GithubCommit" });
     case 7:
-      return S.Array(__S(198, __c6, 6));
+      return S.Array(__S(230, __c7, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          user: __S(192, __c6, 0),
+          user: __S(224, __c7, 0),
           body: S.optional(S.NullOr(S.String)),
           html_url: S.String,
           state: S.String,
@@ -12024,15 +12064,15 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "GithubCheckPullRequest" });
     case 10:
-      return S.Array(__S(201, __c6, 9));
+      return S.Array(__S(233, __c7, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
           conclusion: S.optional(S.NullOr(S.String)),
           head_branch: S.optional(S.NullOr(S.String)),
           head_sha: S.String,
-          pull_requests: S.optional(S.NullOr(__S(202, __c6, 10))),
-          app: __S(224, __c7, 0),
+          pull_requests: S.optional(S.NullOr(__S(234, __c7, 10))),
+          app: __S(256, __c8, 0),
         }),
       ).annotate({ identifier: "GithubCheckSuite" });
     case 12:
@@ -12048,10 +12088,10 @@ function __c6(j: number): any {
           conclusion: S.optional(S.NullOr(S.String)),
           name: S.String,
           html_url: S.String,
-          check_suite: __S(203, __c6, 11),
+          check_suite: __S(235, __c7, 11),
           details_url: S.optional(S.NullOr(S.String)),
-          output: S.optional(S.NullOr(__S(204, __c6, 12))),
-          pull_requests: S.optional(S.NullOr(__S(202, __c6, 10))),
+          output: S.optional(S.NullOr(__S(236, __c7, 12))),
+          pull_requests: S.optional(S.NullOr(__S(234, __c7, 10))),
         }),
       ).annotate({ identifier: "GithubCheckRun" });
     case 14:
@@ -12062,7 +12102,7 @@ function __c6(j: number): any {
           html_url: S.String,
           answer_html_url: S.optional(S.NullOr(S.String)),
           body: S.optional(S.NullOr(S.String)),
-          user: __S(192, __c6, 0),
+          user: __S(224, __c7, 0),
         }),
       ).annotate({ identifier: "GithubDiscussion" });
     case 15:
@@ -12075,23 +12115,23 @@ function __c6(j: number): any {
           action: S.optional(S.NullOr(S.String)),
           ref: S.optional(S.NullOr(S.String)),
           ref_type: S.optional(S.NullOr(S.String)),
-          comment: S.optional(S.NullOr(__S(193, __c6, 1))),
-          issue: S.optional(S.NullOr(__S(194, __c6, 2))),
-          pull_request: S.optional(S.NullOr(__S(194, __c6, 2))),
-          repository: S.optional(S.NullOr(__S(195, __c6, 3))),
-          forkee: S.optional(S.NullOr(__S(195, __c6, 3))),
-          sender: __S(192, __c6, 0),
-          member: S.optional(S.NullOr(__S(192, __c6, 0))),
-          release: S.optional(S.NullOr(__S(196, __c6, 4))),
-          head_commit: S.optional(S.NullOr(__S(198, __c6, 6))),
-          commits: S.optional(S.NullOr(__S(199, __c6, 7))),
+          comment: S.optional(S.NullOr(__S(225, __c7, 1))),
+          issue: S.optional(S.NullOr(__S(226, __c7, 2))),
+          pull_request: S.optional(S.NullOr(__S(226, __c7, 2))),
+          repository: S.optional(S.NullOr(__S(227, __c7, 3))),
+          forkee: S.optional(S.NullOr(__S(227, __c7, 3))),
+          sender: __S(224, __c7, 0),
+          member: S.optional(S.NullOr(__S(224, __c7, 0))),
+          release: S.optional(S.NullOr(__S(228, __c7, 4))),
+          head_commit: S.optional(S.NullOr(__S(230, __c7, 6))),
+          commits: S.optional(S.NullOr(__S(231, __c7, 7))),
           forced: S.optional(S.NullOr(S.Boolean)),
           compare: S.optional(S.NullOr(S.String)),
-          review: S.optional(S.NullOr(__S(200, __c6, 8))),
-          check_run: S.optional(S.NullOr(__S(205, __c6, 13))),
-          check_suite: S.optional(S.NullOr(__S(203, __c6, 11))),
-          discussion: S.optional(S.NullOr(__S(206, __c6, 14))),
-          answer: S.optional(S.NullOr(__S(193, __c6, 1))),
+          review: S.optional(S.NullOr(__S(232, __c7, 8))),
+          check_run: S.optional(S.NullOr(__S(237, __c7, 13))),
+          check_suite: S.optional(S.NullOr(__S(235, __c7, 11))),
+          discussion: S.optional(S.NullOr(__S(238, __c7, 14))),
+          answer: S.optional(S.NullOr(__S(225, __c7, 1))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -12102,7 +12142,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "ExecuteGithubCompatibleWebhookRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12112,7 +12152,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GithubCheckApp" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12123,7 +12163,7 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "WebhookSlackEmbedField" });
     case 1:
-      return S.Array(__S(256, __c8, 0));
+      return S.Array(__S(288, __c9, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -12140,11 +12180,11 @@ function __c8(j: number): any {
           author_icon: S.optional(S.NullOr(S.String)),
           image_url: S.optional(S.NullOr(S.String)),
           thumb_url: S.optional(S.NullOr(S.String)),
-          fields: S.optional(S.NullOr(__S(257, __c8, 1))),
+          fields: S.optional(S.NullOr(__S(289, __c9, 1))),
         }),
       ).annotate({ identifier: "WebhookSlackEmbed" });
     case 3:
-      return S.Array(__S(258, __c8, 2));
+      return S.Array(__S(290, __c9, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -12155,7 +12195,7 @@ function __c8(j: number): any {
           text: S.optional(S.NullOr(S.String)),
           username: S.optional(S.NullOr(S.String)),
           icon_url: S.optional(S.NullOr(S.String)),
-          attachments: S.optional(S.NullOr(__S(259, __c8, 3))),
+          attachments: S.optional(S.NullOr(__S(291, __c9, 3))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -12170,7 +12210,7 @@ function __c8(j: number): any {
       });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -12200,7 +12240,7 @@ function __c9(j: number): any {
           wait: S.optional(S.Boolean.pipe(T.Query())),
           thread_id: S.optional(S.String.pipe(T.Query())),
           with_components: S.optional(S.Boolean.pipe(T.Query())),
-          body: __S(288, __c9, 0).pipe(T.Body("payload_json")),
+          body: __S(320, __c10, 0).pipe(T.Body("payload_json")),
           files_0_: S.optional(
             S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)]).pipe(
               T.Body("files[0]"),
@@ -12262,7 +12302,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "ExecuteWebhookRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12280,7 +12320,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "ChannelFollowerResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12290,38 +12330,38 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetActiveGuildThreadsRequest" });
   }
 }
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(9350, __c292, 6));
-  }
-}
 function __c13(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9089, __c284, 1));
+      return S.Array(__S(9382, __c293, 6));
   }
 }
 function __c14(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          threads: __S(416, __c13, 0),
-          members: __S(480, __c15, 0),
-          has_more: S.Boolean,
-          first_messages: S.optional(__S(384, __c12, 0)),
-        }),
-      ).annotate({ identifier: "ThreadsResponse" });
+      return S.Array(__S(9121, __c285, 1));
   }
 }
 function __c15(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9056, __c283, 0));
+      return S.suspend(() =>
+        S.Struct({
+          threads: __S(448, __c14, 0),
+          members: __S(512, __c16, 0),
+          has_more: S.Boolean,
+          first_messages: S.optional(__S(416, __c13, 0)),
+        }),
+      ).annotate({ identifier: "ThreadsResponse" });
   }
 }
 function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(9088, __c284, 0));
+  }
+}
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12342,12 +12382,12 @@ function __c16(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          users: __S(9120, __c285, 0),
+          users: __S(9152, __c286, 0),
         }),
       ).annotate({ identifier: "PollAnswerDetailsResponse" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12357,20 +12397,20 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetApplicationRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          user: __S(4640, __c145, 0),
+          user: __S(4960, __c155, 0),
           team_id: S.String,
           membership_state: S.Number,
           role: S.String,
-          permissions: __S(4576, __c143, 0),
+          permissions: __S(4896, __c153, 0),
         }),
       ).annotate({ identifier: "TeamMemberResponse" });
     case 1:
-      return S.Array(__S(576, __c18, 0));
+      return S.Array(__S(608, __c19, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -12378,7 +12418,7 @@ function __c18(j: number): any {
           icon: S.NullOr(S.String),
           name: S.String,
           owner_user_id: S.String,
-          members: __S(577, __c18, 1),
+          members: __S(609, __c19, 1),
         }),
       ).annotate({ identifier: "TeamResponse" });
     case 3:
@@ -12393,40 +12433,40 @@ function __c18(j: number): any {
           primary_sku_id: S.optional(S.String),
           flags: S.Number,
           flags_new: S.String,
-          bot: S.optional(__S(4640, __c145, 0)),
+          bot: S.optional(__S(4960, __c155, 0)),
           slug: S.optional(S.String),
           conjure_project_id: S.optional(S.String),
           vibegrations_project_id: S.optional(S.String),
           guild_id: S.optional(S.String),
-          rpc_origins: S.optional(__S(4576, __c143, 0)),
+          rpc_origins: S.optional(__S(4896, __c153, 0)),
           bot_public: S.optional(S.Boolean),
           bot_require_code_grant: S.optional(S.Boolean),
           terms_of_service_url: S.optional(S.String),
           privacy_policy_url: S.optional(S.String),
           custom_install_url: S.optional(S.String),
-          install_params: S.optional(__S(9184, __c287, 0)),
-          integration_types_config: S.optional(__S(9186, __c287, 2)),
+          install_params: S.optional(__S(9216, __c288, 0)),
+          integration_types_config: S.optional(__S(9218, __c288, 2)),
           verify_key: S.String,
           max_participants: S.optional(S.NullOr(S.Number)),
-          tags: S.optional(__S(4576, __c143, 0)),
-          redirect_uris: __S(4576, __c143, 0),
+          tags: S.optional(__S(4896, __c153, 0)),
+          redirect_uris: __S(4896, __c153, 0),
           interactions_endpoint_url: S.NullOr(S.String),
           role_connections_verification_url: S.NullOr(S.String),
-          owner: __S(4640, __c145, 0),
+          owner: __S(4960, __c155, 0),
           approximate_guild_count: S.Number,
           approximate_user_install_count: S.Number,
           approximate_user_authorization_count: S.Number,
           event_webhooks_url: S.optional(S.NullOr(S.String)),
           event_webhooks_status: S.optional(S.Number),
-          event_webhooks_types: S.optional(__S(9152, __c286, 0)),
+          event_webhooks_types: S.optional(__S(9184, __c287, 0)),
           explicit_content_filter: S.Number,
-          team: S.NullOr(__S(578, __c18, 2)),
-          eligible_oauth2_scopes: __S(9152, __c286, 0),
+          team: S.NullOr(__S(610, __c19, 2)),
+          eligible_oauth2_scopes: __S(9184, __c287, 0),
         }),
       ).annotate({ identifier: "PrivateApplicationResponse" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12454,13 +12494,13 @@ function __c19(j: number): any {
           application_id: S.String,
           instance_id: S.String,
           launch_id: S.String,
-          location: __S(609, __c19, 1),
-          users: __S(4576, __c143, 0),
+          location: __S(641, __c20, 1),
+          users: __S(4896, __c153, 0),
         }),
       ).annotate({ identifier: "EmbeddedActivityInstance" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12477,7 +12517,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetApplicationCommandRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12494,7 +12534,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetApplicationEmojiRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12510,7 +12550,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "GetApplicationRoleConnectionsMetadataRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12518,20 +12558,20 @@ function __c23(j: number): any {
           type: S.Number,
           key: S.String,
           name: S.String,
-          name_localizations: S.optional(S.NullOr(__S(5856, __c183, 0))),
+          name_localizations: S.optional(S.NullOr(__S(6176, __c193, 0))),
           description: S.String,
-          description_localizations: S.optional(S.NullOr(__S(5856, __c183, 0))),
+          description_localizations: S.optional(S.NullOr(__S(6176, __c193, 0))),
         }),
       ).annotate({ identifier: "ApplicationRoleConnectionsMetadataItemResponse" });
     case 1:
-      return S.Array(__S(736, __c23, 0));
+      return S.Array(__S(768, __c24, 0));
     case 2:
-      return S.suspend(() => S.NullOr(__S(737, __c23, 1)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(769, __c24, 1)).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetApplicationRoleConnectionsMetadataResponse",
       });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12547,19 +12587,19 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetApplicationUserRoleConnectionRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           platform_name: S.optional(S.String),
           platform_username: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(__S(5856, __c183, 0)),
+          metadata: S.optional(__S(6176, __c193, 0)),
         }),
       ).annotate({ identifier: "ApplicationUserRoleConnectionResponse" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12645,12 +12685,12 @@ function __c26(j: number): any {
         ]),
       );
     case 2:
-      return S.suspend(() => __S(833, __c26, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(865, __c27, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetAutoModerationRuleResponse",
       });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12669,13 +12709,13 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           url: S.String,
-          session_start_limit: __S(865, __c27, 1),
+          session_start_limit: __S(897, __c28, 1),
           shards: S.Number,
         }),
       ).annotate({ identifier: "GatewayBotResponse" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12753,12 +12793,12 @@ function __c28(j: number): any {
         ]),
       );
     case 2:
-      return S.suspend(() => __S(897, __c28, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(929, __c29, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetChannelResponse",
       });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12776,7 +12816,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetChannelMemberPermissionsRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12786,7 +12826,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "PermissionsResponse" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12804,7 +12844,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetChannelRolePermissionsRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
@@ -12812,7 +12852,7 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           application_id: S.String.pipe(T.Label()),
-          sku_ids: S.optional(__S(1024, __c32, 0).pipe(T.Query())),
+          sku_ids: S.optional(__S(1056, __c33, 0).pipe(T.Query())),
           exclude_consumed: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -12824,17 +12864,17 @@ function __c32(j: number): any {
       ).annotate({ identifier: "GetCurrentUserApplicationEntitlementsRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8032, __c251, 0));
+      return S.Array(__S(8064, __c252, 0));
     case 1:
-      return S.suspend(() => __S(1056, __c33, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1088, __c34, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetCurrentUserApplicationEntitlementsResponse",
       });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12851,7 +12891,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "GetEntitlementRequest" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
@@ -12860,7 +12900,7 @@ function __c35(j: number): any {
         S.Struct({
           application_id: S.String.pipe(T.Label()),
           user_id: S.optional(S.String.pipe(T.Query())),
-          sku_ids: S.optional(__S(1120, __c35, 0).pipe(T.Query())),
+          sku_ids: S.optional(__S(1152, __c36, 0).pipe(T.Query())),
           guild_id: S.optional(S.String.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -12874,7 +12914,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "GetEntitlementsRequest" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12888,7 +12928,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetGatewayRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12907,7 +12947,7 @@ function __c37(j: number): any {
           home_header: S.NullOr(S.String),
           splash: S.NullOr(S.String),
           discovery_splash: S.NullOr(S.String),
-          features: __S(9152, __c286, 0),
+          features: __S(9184, __c287, 0),
           banner: S.NullOr(S.String),
           owner_id: S.String,
           application_id: S.NullOr(S.String),
@@ -12919,7 +12959,7 @@ function __c37(j: number): any {
           widget_enabled: S.Boolean,
           widget_channel_id: S.NullOr(S.String),
           verification_level: S.Number,
-          roles: __S(7456, __c233, 0),
+          roles: __S(7488, __c234, 0),
           default_message_notifications: S.Number,
           mfa_level: S.Number,
           explicit_content_filter: S.Number,
@@ -12938,28 +12978,28 @@ function __c37(j: number): any {
           premium_progress_bar_enabled_user_updated_at: S.optional(S.NullOr(S.String)),
           nsfw: S.Boolean,
           nsfw_level: S.Number,
-          emojis: __S(1216, __c38, 0),
-          stickers: __S(1248, __c39, 0),
-          incidents_data: S.NullOr(__S(1280, __c40, 0)),
+          emojis: __S(1248, __c39, 0),
+          stickers: __S(1280, __c40, 0),
+          incidents_data: S.NullOr(__S(1312, __c41, 0)),
           approximate_member_count: S.optional(S.NullOr(S.Number)),
           approximate_presence_count: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "GuildWithCountsResponse" });
   }
 }
-function __c38(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(7808, __c244, 0));
-  }
-}
 function __c39(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8512, __c266, 0));
+      return S.Array(__S(7840, __c245, 0));
   }
 }
 function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(8544, __c267, 0));
+  }
+}
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12970,7 +13010,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "GuildIncidentsDataResponse" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12988,7 +13028,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "GetGuildApplicationCommandRequest" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13006,7 +13046,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "GetGuildApplicationCommandPermissionsRequest" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13017,19 +13057,19 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "CommandPermissionResponse" });
     case 1:
-      return S.Array(__S(1376, __c43, 0));
+      return S.Array(__S(1408, __c44, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           application_id: S.String,
           guild_id: S.String,
-          permissions: __S(1377, __c43, 1),
+          permissions: __S(1409, __c44, 1),
         }),
       ).annotate({ identifier: "CommandPermissionsResponse" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13040,18 +13080,18 @@ function __c44(j: number): any {
       ).annotate({ identifier: "GetGuildBanRequest" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          user: __S(4640, __c145, 0),
+          user: __S(4960, __c155, 0),
           reason: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "GuildBanResponse" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13062,7 +13102,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "GetGuildEmojiRequest" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13075,17 +13115,17 @@ function __c47(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/guilds/{guild_id}/requests", code: 200 })),
       ).annotate({ identifier: "GetGuildJoinRequestsRequest" });
     case 1:
-      return S.Array(__S(1538, __c48, 2));
+      return S.Array(__S(1570, __c49, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
           total: S.optional(S.Number),
-          guild_join_requests: S.optional(__S(1505, __c47, 1)),
+          guild_join_requests: S.optional(__S(1537, __c48, 1)),
         }),
       ).annotate({ identifier: "GuildJoinRequestsListResponse" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -13097,7 +13137,7 @@ function __c48(j: number): any {
         ]),
       );
     case 1:
-      return S.Array(__S(1536, __c48, 0));
+      return S.Array(__S(1568, __c49, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13108,14 +13148,14 @@ function __c48(j: number): any {
           rejection_reason: S.NullOr(S.String),
           guild_id: S.String,
           user_id: S.String,
-          user: S.optional(S.NullOr(__S(4640, __c145, 0))),
-          form_responses: S.optional(S.NullOr(__S(1537, __c48, 1))),
-          actioned_by_user: S.optional(S.NullOr(__S(4640, __c145, 0))),
+          user: S.optional(S.NullOr(__S(4960, __c155, 0))),
+          form_responses: S.optional(S.NullOr(__S(1569, __c49, 1))),
+          actioned_by_user: S.optional(S.NullOr(__S(4960, __c155, 0))),
         }),
       ).annotate({ identifier: "GuildJoinRequestResponse" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13126,7 +13166,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "GetGuildMemberRequest" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13143,7 +13183,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetGuildMemberPermissionsRequest" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13154,7 +13194,7 @@ function __c51(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          author_ids: __S(4576, __c143, 0),
+          author_ids: __S(4896, __c153, 0),
           message: S.String,
         }),
       ).annotate({ identifier: "WelcomeMessageResponse" });
@@ -13165,37 +13205,37 @@ function __c51(j: number): any {
           action_type: S.Number,
           title: S.String,
           description: S.String,
-          emoji: S.optional(__S(1664, __c52, 0)),
+          emoji: S.optional(__S(1696, __c53, 0)),
           icon: S.optional(S.String),
         }),
       ).annotate({ identifier: "NewMemberActionResponse" });
     case 3:
-      return S.Array(__S(1634, __c51, 2));
+      return S.Array(__S(1666, __c52, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           channel_id: S.String,
           title: S.String,
-          emoji: S.optional(__S(1664, __c52, 0)),
+          emoji: S.optional(__S(1696, __c53, 0)),
           icon: S.optional(S.String),
           description: S.String,
         }),
       ).annotate({ identifier: "ResourceChannelResponse" });
     case 5:
-      return S.Array(__S(1636, __c51, 4));
+      return S.Array(__S(1668, __c52, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           guild_id: S.String,
           enabled: S.Boolean,
-          welcome_message: S.optional(__S(1633, __c51, 1)),
-          new_member_actions: __S(1635, __c51, 3),
-          resource_channels: __S(1637, __c51, 5),
+          welcome_message: S.optional(__S(1665, __c52, 1)),
+          new_member_actions: __S(1667, __c52, 3),
+          resource_channels: __S(1669, __c52, 5),
         }),
       ).annotate({ identifier: "GuildHomeSettingsResponse" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13207,7 +13247,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "SettingsEmojiResponse" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13225,16 +13265,16 @@ function __c53(j: number): any {
           home_header: S.NullOr(S.String),
           splash: S.NullOr(S.String),
           discovery_splash: S.NullOr(S.String),
-          features: __S(9152, __c286, 0),
+          features: __S(9184, __c287, 0),
           approximate_member_count: S.Number,
           approximate_presence_count: S.Number,
-          emojis: __S(1216, __c38, 0),
-          stickers: __S(1248, __c39, 0),
+          emojis: __S(1248, __c39, 0),
+          stickers: __S(1280, __c40, 0),
         }),
       ).annotate({ identifier: "GuildPreviewResponse" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13245,7 +13285,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "GetGuildRoleRequest" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13262,7 +13302,20 @@ function __c55(j: number): any {
       ).annotate({ identifier: "GetGuildRolePermissionsRequest" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.Number,
+          message: S.String,
+          retry_after: S.Number,
+          global: S.Boolean,
+        }),
+      ).annotate({ identifier: "RatelimitedResponse" });
+  }
+}
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13347,25 +13400,12 @@ function __c56(j: number): any {
         ]),
       );
     case 2:
-      return S.suspend(() => __S(1793, __c56, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1857, __c58, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetGuildScheduledEventResponse",
       });
   }
 }
-function __c57(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.Number,
-          message: S.String,
-          retry_after: S.Number,
-          global: S.Boolean,
-        }),
-      ).annotate({ identifier: "RatelimitedResponse" });
-  }
-}
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13375,7 +13415,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "GetGuildsOnboardingRequest" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13383,19 +13423,19 @@ function __c59(j: number): any {
           id: S.String,
           title: S.String,
           description: S.String,
-          emoji: __S(1664, __c52, 0),
-          role_ids: __S(4576, __c143, 0),
-          channel_ids: __S(4576, __c143, 0),
+          emoji: __S(1696, __c53, 0),
+          role_ids: __S(4896, __c153, 0),
+          channel_ids: __S(4896, __c153, 0),
         }),
       ).annotate({ identifier: "OnboardingPromptOptionResponse" });
     case 1:
-      return S.Array(__S(1888, __c59, 0));
+      return S.Array(__S(1920, __c60, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           title: S.String,
-          options: __S(1889, __c59, 1),
+          options: __S(1921, __c60, 1),
           single_select: S.Boolean,
           required: S.Boolean,
           in_onboarding: S.Boolean,
@@ -13403,20 +13443,20 @@ function __c59(j: number): any {
         }),
       ).annotate({ identifier: "OnboardingPromptResponse" });
     case 3:
-      return S.Array(__S(1890, __c59, 2));
+      return S.Array(__S(1922, __c60, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           guild_id: S.String,
-          prompts: __S(1891, __c59, 3),
-          default_channel_ids: __S(4576, __c143, 0),
+          prompts: __S(1923, __c60, 3),
+          default_channel_ids: __S(4896, __c153, 0),
           enabled: S.Boolean,
           mode: S.Number,
         }),
       ).annotate({ identifier: "UserGuildOnboardingResponse" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13433,7 +13473,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "GetGuildSoundboardSoundRequest" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13446,7 +13486,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "GetGuildStickerRequest" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13456,7 +13496,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "GetGuildTemplateRequest" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13476,12 +13516,12 @@ function __c63(j: number): any {
         S.Struct({
           code: S.NullOr(S.String),
           uses: S.Number,
-          error: S.optional(S.NullOr(__S(2017, __c63, 1))),
+          error: S.optional(S.NullOr(__S(2049, __c64, 1))),
         }),
       ).annotate({ identifier: "VanityURLResponse" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13520,14 +13560,14 @@ function __c64(j: number): any {
         ]),
       );
     case 2:
-      return S.Array(__S(2049, __c64, 1));
+      return S.Array(__S(2081, __c65, 1));
     case 3:
-      return S.suspend(() => S.NullOr(__S(2050, __c64, 2)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(2082, __c65, 2)).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetGuildWebhooksResponse",
       });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13537,7 +13577,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "GetGuildWelcomeScreenRequest" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13549,17 +13589,17 @@ function __c66(j: number): any {
         }),
       ).annotate({ identifier: "GuildWelcomeScreenChannelResponse" });
     case 1:
-      return S.Array(__S(2112, __c66, 0));
+      return S.Array(__S(2144, __c67, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           description: S.NullOr(S.String),
-          welcome_channels: __S(2113, __c66, 1),
+          welcome_channels: __S(2145, __c67, 1),
         }),
       ).annotate({ identifier: "GuildWelcomeScreenResponse" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13576,7 +13616,7 @@ function __c67(j: number): any {
         }),
       ).annotate({ identifier: "WidgetChannel" });
     case 2:
-      return S.Array(__S(2145, __c67, 1));
+      return S.Array(__S(2177, __c68, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -13586,7 +13626,7 @@ function __c67(j: number): any {
           avatar: S.NullOr(S.Unknown),
           status: S.String,
           avatar_url: S.String,
-          activity: S.optional(__S(224, __c7, 0)),
+          activity: S.optional(__S(256, __c8, 0)),
           deaf: S.optional(S.Boolean),
           mute: S.optional(S.Boolean),
           self_deaf: S.optional(S.Boolean),
@@ -13596,21 +13636,21 @@ function __c67(j: number): any {
         }),
       ).annotate({ identifier: "WidgetMember" });
     case 4:
-      return S.Array(__S(2147, __c67, 3));
+      return S.Array(__S(2179, __c68, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           name: S.String,
           instant_invite: S.NullOr(S.String),
-          channels: __S(2146, __c67, 2),
-          members: __S(2148, __c67, 4),
+          channels: __S(2178, __c68, 2),
+          members: __S(2180, __c68, 4),
           presence_count: S.Number,
         }),
       ).annotate({ identifier: "WidgetResponse" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13621,7 +13661,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "GetGuildWidgetPngRequest" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13631,7 +13671,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "GetGuildWidgetSettingsRequest" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13642,7 +13682,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "WidgetSettingsResponse" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13652,7 +13692,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "GetInviteTargetUsersRequest" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13675,7 +13715,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "TargetUsersJobStatusResponse" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13685,7 +13725,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "GetLobbyRequest" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13695,14 +13735,14 @@ function __c74(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/lobbies/{lobby_id}/messages", code: 200 })),
       ).annotate({ identifier: "GetLobbyMessagesRequest" });
     case 1:
-      return S.Array(__S(8864, __c277, 0));
+      return S.Array(__S(8896, __c278, 0));
     case 2:
-      return S.suspend(() => S.NullOr(__S(2369, __c74, 1)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(2401, __c75, 1)).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetLobbyMessagesResponse",
       });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13715,7 +13755,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "GetMessageRequest" });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13723,7 +13763,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "GetMyApplicationRequest" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13733,13 +13773,13 @@ function __c77(j: number): any {
       ).annotate({ identifier: "GetMyGuildMemberRequest" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           avatar: S.NullOr(S.String),
-          avatar_decoration_data: S.optional(S.NullOr(__S(4608, __c144, 0))),
+          avatar_decoration_data: S.optional(S.NullOr(__S(4928, __c154, 0))),
           banner: S.NullOr(S.String),
           communication_disabled_until: S.NullOr(S.String),
           flags: S.Number,
@@ -13747,9 +13787,9 @@ function __c78(j: number): any {
           nick: S.NullOr(S.String),
           pending: S.Boolean,
           premium_since: S.NullOr(S.String),
-          roles: __S(4576, __c143, 0),
-          collectibles: S.optional(S.NullOr(__S(4610, __c144, 2))),
-          user: __S(4640, __c145, 0),
+          roles: __S(4896, __c153, 0),
+          collectibles: S.optional(S.NullOr(__S(4930, __c154, 2))),
+          user: __S(4960, __c155, 0),
           mute: S.Boolean,
           deaf: S.Boolean,
           permissions: S.optional(S.String),
@@ -13757,7 +13797,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "PrivateGuildMemberResponse" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13765,7 +13805,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "GetMyOauth2ApplicationRequest" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13774,15 +13814,15 @@ function __c80(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          application: __S(9216, __c288, 0),
+          application: __S(9248, __c289, 0),
           expires: S.String,
-          scopes: __S(9152, __c286, 0),
-          user: S.optional(__S(4640, __c145, 0)),
+          scopes: __S(9184, __c287, 0),
+          user: S.optional(__S(4960, __c155, 0)),
         }),
       ).annotate({ identifier: "OAuth2GetAuthorizationResponse" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13790,7 +13830,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "GetMyUserRequest" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13806,9 +13846,9 @@ function __c82(j: number): any {
           banner: S.optional(S.NullOr(S.String)),
           accent_color: S.optional(S.NullOr(S.Number)),
           global_name: S.NullOr(S.String),
-          avatar_decoration_data: S.optional(S.NullOr(__S(4608, __c144, 0))),
-          collectibles: S.optional(S.NullOr(__S(4610, __c144, 2))),
-          primary_guild: S.optional(S.NullOr(__S(4611, __c144, 3))),
+          avatar_decoration_data: S.optional(S.NullOr(__S(4928, __c154, 0))),
+          collectibles: S.optional(S.NullOr(__S(4930, __c154, 2))),
+          primary_guild: S.optional(S.NullOr(__S(4931, __c154, 3))),
           mfa_enabled: S.Boolean,
           locale: S.String,
           premium_type: S.optional(S.Number),
@@ -13818,7 +13858,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "UserPIIResponse" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13838,7 +13878,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "OAuth2GetOpenIDConnectUserInfoResponse" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13856,7 +13896,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "GetOriginalWebhookMessageRequest" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13874,16 +13914,16 @@ function __c85(j: number): any {
         }),
       ).annotate({ identifier: "OAuth2Key" });
     case 2:
-      return S.Array(__S(2721, __c85, 1));
+      return S.Array(__S(2753, __c86, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          keys: __S(2722, __c85, 2),
+          keys: __S(2754, __c86, 2),
         }),
       ).annotate({ identifier: "OAuth2GetKeys" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13893,7 +13933,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "GetSelfVoiceStateRequest" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13901,7 +13941,7 @@ function __c87(j: number): any {
           channel_id: S.NullOr(S.String),
           deaf: S.Boolean,
           guild_id: S.NullOr(S.String),
-          member: S.optional(__S(4672, __c146, 0)),
+          member: S.optional(__S(4992, __c156, 0)),
           mute: S.Boolean,
           request_to_speak_timestamp: S.NullOr(S.String),
           suppress: S.Boolean,
@@ -13915,7 +13955,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "VoiceStateResponse" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13933,16 +13973,16 @@ function __c88(j: number): any {
       ).annotate({ identifier: "GetSkuSubscriptionRequest" });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           user_id: S.String,
-          sku_ids: __S(4576, __c143, 0),
-          renewal_sku_ids: S.NullOr(__S(4576, __c143, 0)),
-          entitlement_ids: __S(4576, __c143, 0),
+          sku_ids: __S(4896, __c153, 0),
+          renewal_sku_ids: S.NullOr(__S(4896, __c153, 0)),
+          entitlement_ids: __S(4896, __c153, 0),
           current_period_start: S.String,
           current_period_end: S.String,
           status: S.Number,
@@ -13952,7 +13992,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "SubscriptionResponse" });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13965,32 +14005,32 @@ function __c90(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/skus/{sku_id}/subscriptions", code: 200 })),
       ).annotate({ identifier: "GetSkuSubscriptionsRequest" });
     case 1:
-      return S.Array(__S(2848, __c89, 0));
+      return S.Array(__S(2880, __c90, 0));
     case 2:
-      return S.suspend(() => __S(2881, __c90, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(2913, __c91, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetSkuSubscriptionsResponse",
-      });
-  }
-}
-function __c91(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/soundboard-default-sounds", code: 200 })),
-      ).annotate({ identifier: "GetSoundboardDefaultSoundsRequest" });
-    case 1:
-      return S.suspend(() => __S(2944, __c92, 0).pipe(T.RawResponseRoot())).annotate({
-        identifier: "GetSoundboardDefaultSoundsResponse",
       });
   }
 }
 function __c92(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8448, __c264, 0));
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/soundboard-default-sounds", code: 200 })),
+      ).annotate({ identifier: "GetSoundboardDefaultSoundsRequest" });
+    case 1:
+      return S.suspend(() => __S(2976, __c93, 0).pipe(T.RawResponseRoot())).annotate({
+        identifier: "GetSoundboardDefaultSoundsResponse",
+      });
   }
 }
 function __c93(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(8480, __c265, 0));
+  }
+}
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14000,7 +14040,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "GetStageInstanceRequest" });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14026,12 +14066,12 @@ function __c94(j: number): any {
         ]),
       );
     case 2:
-      return S.suspend(() => __S(3009, __c94, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3041, __c95, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetStickerResponse",
       });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14041,7 +14081,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "GetStickerPackRequest" });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14057,7 +14097,7 @@ function __c96(j: number): any {
         }),
       ).annotate({ identifier: "StandardStickerResponse" });
     case 1:
-      return S.Array(__S(3072, __c96, 0));
+      return S.Array(__S(3104, __c97, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -14065,14 +14105,14 @@ function __c96(j: number): any {
           sku_id: S.String,
           name: S.String,
           description: S.NullOr(S.String),
-          stickers: __S(3073, __c96, 1),
+          stickers: __S(3105, __c97, 1),
           cover_sticker_id: S.optional(S.String),
           banner_asset_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "StickerPackResponse" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14090,7 +14130,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "GetThreadMemberRequest" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14100,7 +14140,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "GetUserRequest" });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14113,7 +14153,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "GetVoiceStateRequest" });
   }
 }
-function __c100(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14152,12 +14192,12 @@ function __c100(j: number): any {
         ]),
       );
     case 2:
-      return S.suspend(() => __S(3201, __c100, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3233, __c101, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetWebhookResponse",
       });
   }
 }
-function __c101(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14199,12 +14239,12 @@ function __c101(j: number): any {
         ]),
       );
     case 2:
-      return S.suspend(() => __S(3233, __c101, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3265, __c102, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetWebhookByTokenResponse",
       });
   }
 }
-function __c102(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14223,7 +14263,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "GetWebhookMessageRequest" });
   }
 }
-function __c103(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14234,12 +14274,12 @@ function __c103(j: number): any {
         ),
       ).annotate({ identifier: "GuildRoleMemberCountsRequest" });
     case 1:
-      return S.suspend(() => __S(7712, __c241, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(7744, __c242, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "GuildRoleMemberCountsResponse",
       });
   }
 }
-function __c104(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14307,12 +14347,12 @@ function __c104(j: number): any {
         ]),
       );
     case 2:
-      return S.suspend(() => __S(3329, __c104, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3361, __c105, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "InviteResolveResponse",
       });
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14327,7 +14367,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "JoinActionGuildRequestRequest" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14339,7 +14379,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "JoinThreadRequest" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14349,7 +14389,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "LeaveGuildRequest" });
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14359,7 +14399,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "LeaveLobbyRequest" });
   }
 }
-function __c109(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14371,7 +14411,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "LeaveThreadRequest" });
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14384,7 +14424,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "ListApplicationCommandsRequest" });
   }
 }
-function __c111(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14395,12 +14435,12 @@ function __c111(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1216, __c38, 0),
+          items: __S(1248, __c39, 0),
         }),
       ).annotate({ identifier: "ListApplicationEmojisResponse" });
   }
 }
-function __c112(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14481,14 +14521,14 @@ function __c112(j: number): any {
         ]),
       );
     case 2:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(3585, __c112, 1)));
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(3617, __c113, 1)));
     case 3:
-      return S.suspend(() => S.NullOr(__S(3586, __c112, 2)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(3618, __c113, 2)).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAutoModerationRulesResponse",
       });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14552,14 +14592,14 @@ function __c113(j: number): any {
         ]),
       );
     case 2:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(3617, __c113, 1)));
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(3649, __c114, 1)));
     case 3:
-      return S.suspend(() => S.NullOr(__S(3618, __c113, 2)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(3650, __c114, 2)).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListChannelInvitesResponse",
       });
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14598,14 +14638,14 @@ function __c114(j: number): any {
         ]),
       );
     case 2:
-      return S.Array(__S(3649, __c114, 1));
+      return S.Array(__S(3681, __c115, 1));
     case 3:
-      return S.suspend(() => S.NullOr(__S(3650, __c114, 2)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(3682, __c115, 2)).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListChannelWebhooksResponse",
       });
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14615,15 +14655,15 @@ function __c115(j: number): any {
       ).annotate({ identifier: "ListDeprecatedPinsRequest" });
   }
 }
-function __c116(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.NullOr(__S(384, __c12, 0)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(416, __c13, 0)).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListDeprecatedPinsResponse",
       });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14639,14 +14679,14 @@ function __c117(j: number): any {
         ),
       ).annotate({ identifier: "ListGuildApplicationCommandPermissionsRequest" });
     case 1:
-      return S.Array(__S(1378, __c43, 2));
+      return S.Array(__S(1410, __c44, 2));
     case 2:
-      return S.suspend(() => __S(3745, __c117, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3777, __c118, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListGuildApplicationCommandPermissionsResponse",
       });
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14664,7 +14704,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "ListGuildApplicationCommandsRequest" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14687,7 +14727,7 @@ function __c119(j: number): any {
         }),
       ).annotate({ identifier: "AuditLogObjectChangeResponse" });
     case 2:
-      return S.Array(__S(3809, __c119, 1));
+      return S.Array(__S(3841, __c120, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -14695,13 +14735,13 @@ function __c119(j: number): any {
           action_type: S.Number,
           user_id: S.NullOr(S.String),
           target_id: S.NullOr(S.String),
-          changes: S.optional(__S(3810, __c119, 2)),
-          options: S.optional(__S(5856, __c183, 0)),
+          changes: S.optional(__S(3842, __c120, 2)),
+          options: S.optional(__S(6176, __c193, 0)),
           reason: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuditLogEntryResponse" });
     case 4:
-      return S.Array(__S(3811, __c119, 3));
+      return S.Array(__S(3843, __c120, 3));
     case 5:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
@@ -14711,7 +14751,7 @@ function __c119(j: number): any {
         ]),
       );
     case 6:
-      return S.Array(__S(3813, __c119, 5));
+      return S.Array(__S(3845, __c120, 5));
     case 7:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
@@ -14743,7 +14783,7 @@ function __c119(j: number): any {
         ]),
       );
     case 8:
-      return S.Array(__S(3815, __c119, 7));
+      return S.Array(__S(3847, __c120, 7));
     case 9:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
@@ -14813,7 +14853,7 @@ function __c119(j: number): any {
         ]),
       );
     case 10:
-      return S.Array(__S(3817, __c119, 9));
+      return S.Array(__S(3849, __c120, 9));
     case 11:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
@@ -14885,23 +14925,23 @@ function __c119(j: number): any {
         ]),
       );
     case 12:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(3819, __c119, 11)));
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(3851, __c120, 11)));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          audit_log_entries: __S(3812, __c119, 4),
-          users: __S(9120, __c285, 0),
-          integrations: __S(3814, __c119, 6),
-          webhooks: __S(3816, __c119, 8),
-          guild_scheduled_events: __S(3818, __c119, 10),
-          threads: __S(416, __c13, 0),
-          application_commands: __S(7296, __c228, 0),
-          auto_moderation_rules: __S(3820, __c119, 12),
+          audit_log_entries: __S(3844, __c120, 4),
+          users: __S(9152, __c286, 0),
+          integrations: __S(3846, __c120, 6),
+          webhooks: __S(3848, __c120, 8),
+          guild_scheduled_events: __S(3850, __c120, 10),
+          threads: __S(448, __c14, 0),
+          application_commands: __S(7328, __c229, 0),
+          auto_moderation_rules: __S(3852, __c120, 12),
         }),
       ).annotate({ identifier: "GuildAuditLogResponse" });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14913,14 +14953,14 @@ function __c120(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/guilds/{guild_id}/bans", code: 200 })),
       ).annotate({ identifier: "ListGuildBansRequest" });
     case 1:
-      return S.Array(__S(1440, __c45, 0));
+      return S.Array(__S(1472, __c46, 0));
     case 2:
-      return S.suspend(() => S.NullOr(__S(3841, __c120, 1)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(3873, __c121, 1)).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListGuildBansResponse",
       });
   }
 }
-function __c121(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14998,14 +15038,14 @@ function __c121(j: number): any {
         ]),
       );
     case 2:
-      return S.Array(__S(3873, __c121, 1));
+      return S.Array(__S(3905, __c122, 1));
     case 3:
-      return S.suspend(() => S.NullOr(__S(3874, __c121, 2)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(3906, __c122, 2)).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListGuildChannelsResponse",
       });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15014,12 +15054,12 @@ function __c122(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/guilds/{guild_id}/emojis", code: 200 })),
       ).annotate({ identifier: "ListGuildEmojisRequest" });
     case 1:
-      return S.suspend(() => S.NullOr(__S(1216, __c38, 0)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(1248, __c39, 0)).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListGuildEmojisResponse",
       });
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15051,14 +15091,14 @@ function __c123(j: number): any {
         ]),
       );
     case 2:
-      return S.Array(__S(3937, __c123, 1));
+      return S.Array(__S(3969, __c124, 1));
     case 3:
-      return S.suspend(() => S.NullOr(__S(3938, __c123, 2)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(3970, __c124, 2)).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListGuildIntegrationsResponse",
       });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15122,14 +15162,14 @@ function __c124(j: number): any {
         ]),
       );
     case 2:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(3969, __c124, 1)));
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(4001, __c125, 1)));
     case 3:
-      return S.suspend(() => S.NullOr(__S(3970, __c124, 2)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(4002, __c125, 2)).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListGuildInvitesResponse",
       });
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15141,17 +15181,17 @@ function __c125(j: number): any {
       ).annotate({ identifier: "ListGuildMembersRequest" });
   }
 }
-function __c126(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4672, __c146, 0));
+      return S.Array(__S(4992, __c156, 0));
     case 1:
-      return S.suspend(() => __S(4032, __c126, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(4064, __c127, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListGuildMembersResponse",
       });
   }
 }
-function __c127(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15161,7 +15201,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "ListGuildRolesRequest" });
   }
 }
-function __c128(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15183,7 +15223,7 @@ function __c128(j: number): any {
       ).annotate({ identifier: "ListGuildScheduledEventExceptionUsersRequest" });
   }
 }
-function __c129(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15191,54 +15231,16 @@ function __c129(j: number): any {
           guild_scheduled_event_id: S.String,
           guild_scheduled_event_exception_id: S.optional(S.NullOr(S.String)),
           user_id: S.String,
-          user: S.optional(__S(4640, __c145, 0)),
-          member: S.optional(__S(4672, __c146, 0)),
+          user: S.optional(__S(4960, __c155, 0)),
+          member: S.optional(__S(4992, __c156, 0)),
           response: S.Number,
         }),
       ).annotate({ identifier: "ScheduledEventUserResponse" });
     case 1:
-      return S.Array(__S(4128, __c129, 0));
+      return S.Array(__S(4160, __c130, 0));
     case 2:
-      return S.suspend(() => S.NullOr(__S(4129, __c129, 1)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(4161, __c130, 1)).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListGuildScheduledEventExceptionUsersResponse",
-      });
-  }
-}
-function __c130(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          channel_id: S.String.pipe(T.Label()),
-          user_id: S.String.pipe(T.Label()),
-          access_token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          nick: S.optional(S.NullOr(S.String)),
-        }).pipe(
-          T.Http({ method: "PUT", uri: "/channels/{channel_id}/recipients/{user_id}", code: 200 }),
-        ),
-      ).annotate({ identifier: "AddGroupDmUserRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["id", "type", "last_message_id", "flags", "last_pin_timestamp", "recipients"],
-          [
-            "id",
-            "type",
-            "last_message_id",
-            "flags",
-            "last_pin_timestamp",
-            "recipients",
-            "name",
-            "icon",
-            "owner_id",
-            "managed",
-            "application_id",
-          ],
-        ]),
-      );
-    case 2:
-      return S.suspend(() => __S(4161, __c130, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "AddGroupDmUserResponse",
       });
   }
 }
@@ -15359,7 +15361,7 @@ function __c133(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(2944, __c92, 0),
+          items: __S(2976, __c93, 0),
         }),
       ).annotate({ identifier: "ListGuildSoundboardSoundsResponse" });
   }
@@ -15373,7 +15375,7 @@ function __c134(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/guilds/{guild_id}/stickers", code: 200 })),
       ).annotate({ identifier: "ListGuildStickersRequest" });
     case 1:
-      return S.suspend(() => __S(1248, __c39, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1280, __c40, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListGuildStickersResponse",
       });
   }
@@ -15387,7 +15389,7 @@ function __c135(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/guilds/{guild_id}/templates", code: 200 })),
       ).annotate({ identifier: "ListGuildTemplatesRequest" });
     case 1:
-      return S.Array(__S(8583, __c268, 7));
+      return S.Array(__S(8615, __c269, 7));
     case 2:
       return S.suspend(() => S.NullOr(__S(4321, __c135, 1)).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListGuildTemplatesResponse",
@@ -15444,7 +15446,7 @@ function __c138(j: number): any {
         ),
       ).annotate({ identifier: "ListMessageReactionsByEmojiRequest" });
     case 1:
-      return S.suspend(() => __S(9120, __c285, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(9152, __c286, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListMessageReactionsByEmojiResponse",
       });
   }
@@ -15523,6 +15525,44 @@ function __c141(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          channel_id: S.String.pipe(T.Label()),
+          user_id: S.String.pipe(T.Label()),
+          access_token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          nick: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({ method: "PUT", uri: "/channels/{channel_id}/recipients/{user_id}", code: 200 }),
+        ),
+      ).annotate({ identifier: "AddGroupDmUserRequest" });
+    case 1:
+      return S.Unknown.pipe(
+        /*@__PURE__*/ T.UnionCases([
+          ["id", "type", "last_message_id", "flags", "last_pin_timestamp", "recipients"],
+          [
+            "id",
+            "type",
+            "last_message_id",
+            "flags",
+            "last_pin_timestamp",
+            "recipients",
+            "name",
+            "icon",
+            "owner_id",
+            "managed",
+            "application_id",
+          ],
+        ]),
+      );
+    case 2:
+      return S.suspend(() => __S(4513, __c141, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "AddGroupDmUserResponse",
+      });
+  }
+}
+function __c142(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           before: S.optional(S.String.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -15539,20 +15579,171 @@ function __c141(j: number): any {
           banner: S.NullOr(S.String),
           owner: S.Boolean,
           permissions: S.String,
-          features: __S(9152, __c286, 0),
+          features: __S(9184, __c287, 0),
           approximate_member_count: S.optional(S.NullOr(S.Number)),
           approximate_presence_count: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "MyGuildResponse" });
     case 2:
-      return S.Array(__S(4513, __c141, 1));
+      return S.Array(__S(4545, __c142, 1));
     case 3:
-      return S.suspend(() => S.NullOr(__S(4514, __c141, 2)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(4546, __c142, 2)).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListMyGuildsResponse",
       });
   }
 }
-function __c142(j: number): any {
+function __c143(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          channel_id: S.String.pipe(T.Label()),
+          before: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/channels/{channel_id}/users/@me/threads/archived/private",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListMyPrivateArchivedThreadsRequest" });
+  }
+}
+function __c144(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          channel_id: S.String.pipe(T.Label()),
+          before: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/channels/{channel_id}/messages/pins", code: 200 })),
+      ).annotate({ identifier: "ListPinsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          pinned_at: S.String,
+          message: __S(9382, __c293, 6),
+        }),
+      ).annotate({ identifier: "PinnedMessageResponse" });
+    case 2:
+      return S.Array(__S(4609, __c144, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(4610, __c144, 2),
+          has_more: S.Boolean,
+        }),
+      ).annotate({ identifier: "PinnedMessagesResponse" });
+  }
+}
+function __c145(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          channel_id: S.String.pipe(T.Label()),
+          before: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/channels/{channel_id}/threads/archived/private",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListPrivateArchivedThreadsRequest" });
+  }
+}
+function __c146(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          channel_id: S.String.pipe(T.Label()),
+          before: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/channels/{channel_id}/threads/archived/public",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListPublicArchivedThreadsRequest" });
+  }
+}
+function __c147(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/sticker-packs", code: 200 })),
+      ).annotate({ identifier: "ListStickerPacksRequest" });
+    case 1:
+      return S.Array(__S(3106, __c97, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          sticker_packs: __S(4705, __c147, 1),
+        }),
+      ).annotate({ identifier: "StickerPackCollectionResponse" });
+  }
+}
+function __c148(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          channel_id: S.String.pipe(T.Label()),
+          with_member: S.optional(S.Boolean.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/channels/{channel_id}/thread-members", code: 200 })),
+      ).annotate({ identifier: "ListThreadMembersRequest" });
+    case 1:
+      return S.suspend(() => __S(512, __c16, 0).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListThreadMembersResponse",
+      });
+  }
+}
+function __c149(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/voice/regions", code: 200 })),
+      ).annotate({ identifier: "ListVoiceRegionsRequest" });
+  }
+}
+function __c150(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.String,
+          client_secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          external_auth_token: S.String.pipe(T.SensitiveValue({})),
+          external_auth_type: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/partner-sdk/token", code: 200 })),
+      ).annotate({ identifier: "PartnerSdkTokenRequest" });
+  }
+}
+function __c151(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.String,
+          client_secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          external_auth_token: S.String.pipe(T.SensitiveValue({})),
+          external_auth_type: S.String,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/partner-sdk/provisional-accounts/unmerge", code: 200 }),
+        ),
+      ).annotate({ identifier: "PartnerSdkUnmergeProvisionalAccountRequest" });
+  }
+}
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15560,7 +15751,7 @@ function __c142(j: number): any {
           guild_id: S.String.pipe(T.Label()),
           user_id: S.String.pipe(T.Label()),
           nick: S.optional(S.NullOr(S.String)),
-          roles: S.optional(S.NullOr(__S(4576, __c143, 0))),
+          roles: S.optional(S.NullOr(__S(4896, __c153, 0))),
           mute: S.optional(S.NullOr(S.Boolean)),
           deaf: S.optional(S.NullOr(S.Boolean)),
           access_token: S.String.pipe(T.SensitiveValue({})),
@@ -15569,13 +15760,13 @@ function __c142(j: number): any {
       ).annotate({ identifier: "AddGuildMemberRequest" });
   }
 }
-function __c143(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c144(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15596,7 +15787,7 @@ function __c144(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nameplate: S.NullOr(__S(4609, __c144, 1)),
+          nameplate: S.NullOr(__S(4929, __c154, 1)),
         }),
       ).annotate({ identifier: "UserCollectiblesResponse" });
     case 3:
@@ -15610,7 +15801,7 @@ function __c144(j: number): any {
       ).annotate({ identifier: "UserPrimaryGuildResponse" });
   }
 }
-function __c145(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15626,20 +15817,20 @@ function __c145(j: number): any {
           banner: S.optional(S.NullOr(S.String)),
           accent_color: S.optional(S.NullOr(S.Number)),
           global_name: S.NullOr(S.String),
-          avatar_decoration_data: S.optional(S.NullOr(__S(4608, __c144, 0))),
-          collectibles: S.optional(S.NullOr(__S(4610, __c144, 2))),
-          primary_guild: S.NullOr(__S(4611, __c144, 3)),
+          avatar_decoration_data: S.optional(S.NullOr(__S(4928, __c154, 0))),
+          collectibles: S.optional(S.NullOr(__S(4930, __c154, 2))),
+          primary_guild: S.NullOr(__S(4931, __c154, 3)),
         }),
       ).annotate({ identifier: "UserResponse" });
   }
 }
-function __c146(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           avatar: S.NullOr(S.String),
-          avatar_decoration_data: S.optional(S.NullOr(__S(4608, __c144, 0))),
+          avatar_decoration_data: S.optional(S.NullOr(__S(4928, __c154, 0))),
           banner: S.NullOr(S.String),
           communication_disabled_until: S.NullOr(S.String),
           flags: S.Number,
@@ -15647,167 +15838,16 @@ function __c146(j: number): any {
           nick: S.NullOr(S.String),
           pending: S.Boolean,
           premium_since: S.NullOr(S.String),
-          roles: __S(4576, __c143, 0),
-          collectibles: S.optional(S.NullOr(__S(4610, __c144, 2))),
-          user: __S(4640, __c145, 0),
+          roles: __S(4896, __c153, 0),
+          collectibles: S.optional(S.NullOr(__S(4930, __c154, 2))),
+          user: __S(4960, __c155, 0),
           mute: S.Boolean,
           deaf: S.Boolean,
         }),
       ).annotate({ identifier: "GuildMemberResponse" });
   }
 }
-function __c147(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          channel_id: S.String.pipe(T.Label()),
-          before: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/channels/{channel_id}/users/@me/threads/archived/private",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListMyPrivateArchivedThreadsRequest" });
-  }
-}
-function __c148(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          channel_id: S.String.pipe(T.Label()),
-          before: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/channels/{channel_id}/messages/pins", code: 200 })),
-      ).annotate({ identifier: "ListPinsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          pinned_at: S.String,
-          message: __S(9350, __c292, 6),
-        }),
-      ).annotate({ identifier: "PinnedMessageResponse" });
-    case 2:
-      return S.Array(__S(4737, __c148, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          items: __S(4738, __c148, 2),
-          has_more: S.Boolean,
-        }),
-      ).annotate({ identifier: "PinnedMessagesResponse" });
-  }
-}
-function __c149(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          channel_id: S.String.pipe(T.Label()),
-          before: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/channels/{channel_id}/threads/archived/private",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListPrivateArchivedThreadsRequest" });
-  }
-}
-function __c150(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          channel_id: S.String.pipe(T.Label()),
-          before: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/channels/{channel_id}/threads/archived/public",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListPublicArchivedThreadsRequest" });
-  }
-}
-function __c151(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/sticker-packs", code: 200 })),
-      ).annotate({ identifier: "ListStickerPacksRequest" });
-    case 1:
-      return S.Array(__S(3074, __c96, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          sticker_packs: __S(4833, __c151, 1),
-        }),
-      ).annotate({ identifier: "StickerPackCollectionResponse" });
-  }
-}
-function __c152(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          channel_id: S.String.pipe(T.Label()),
-          with_member: S.optional(S.Boolean.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/channels/{channel_id}/thread-members", code: 200 })),
-      ).annotate({ identifier: "ListThreadMembersRequest" });
-    case 1:
-      return S.suspend(() => __S(480, __c15, 0).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListThreadMembersResponse",
-      });
-  }
-}
-function __c153(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/voice/regions", code: 200 })),
-      ).annotate({ identifier: "ListVoiceRegionsRequest" });
-  }
-}
-function __c154(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.String,
-          client_secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          external_auth_token: S.String.pipe(T.SensitiveValue({})),
-          external_auth_type: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/partner-sdk/token", code: 200 })),
-      ).annotate({ identifier: "PartnerSdkTokenRequest" });
-  }
-}
-function __c155(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.String,
-          client_secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          external_auth_token: S.String.pipe(T.SensitiveValue({})),
-          external_auth_type: S.String,
-        }).pipe(
-          T.Http({ method: "POST", uri: "/partner-sdk/provisional-accounts/unmerge", code: 200 }),
-        ),
-      ).annotate({ identifier: "PartnerSdkUnmergeProvisionalAccountRequest" });
-  }
-}
-function __c156(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15824,31 +15864,7 @@ function __c156(j: number): any {
       ).annotate({ identifier: "PollExpireRequest" });
   }
 }
-function __c157(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          guild_id: S.String.pipe(T.Label()),
-          user_id: S.String.pipe(T.Label()),
-          role_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/guilds/{guild_id}/members/{user_id}/roles/{role_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "AddGuildMemberRoleRequest" });
-  }
-}
 function __c158(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "AddGuildMemberRoleResponse" });
-  }
-}
-function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
@@ -15857,12 +15873,12 @@ function __c159(j: number): any {
         S.Struct({
           guild_id: S.String.pipe(T.Label()),
           days: S.optional(S.Number.pipe(T.Query())),
-          include_roles: S.optional(__S(5088, __c159, 0).pipe(T.Query())),
+          include_roles: S.optional(__S(5056, __c158, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/guilds/{guild_id}/prune", code: 200 })),
       ).annotate({ identifier: "PreviewPruneGuildRequest" });
   }
 }
-function __c160(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15872,7 +15888,7 @@ function __c160(j: number): any {
       ).annotate({ identifier: "GuildPruneResponse" });
   }
 }
-function __c161(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
@@ -15882,12 +15898,12 @@ function __c161(j: number): any {
           guild_id: S.String.pipe(T.Label()),
           days: S.optional(S.NullOr(S.Number)),
           compute_prune_count: S.optional(S.NullOr(S.Boolean)),
-          include_roles: S.optional(S.NullOr(__S(5152, __c161, 0))),
+          include_roles: S.optional(S.NullOr(__S(5120, __c160, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/guilds/{guild_id}/prune", code: 200 })),
       ).annotate({ identifier: "PruneGuildRequest" });
   }
 }
-function __c162(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15898,17 +15914,17 @@ function __c162(j: number): any {
           emoji_id: S.optional(S.NullOr(S.String)),
           emoji_name: S.optional(S.NullOr(S.String)),
           emoji_animated: S.optional(S.NullOr(S.Boolean)),
-          role_ids: S.optional(S.NullOr(__S(4576, __c143, 0))),
-          channel_ids: S.optional(S.NullOr(__S(4576, __c143, 0))),
+          role_ids: S.optional(S.NullOr(__S(4896, __c153, 0))),
+          channel_ids: S.optional(S.NullOr(__S(4896, __c153, 0))),
         }),
       ).annotate({ identifier: "OnboardingPromptOptionRequest" });
     case 1:
-      return S.Array(__S(5184, __c162, 0));
+      return S.Array(__S(5152, __c161, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           title: S.String,
-          options: __S(5185, __c162, 1),
+          options: __S(5153, __c161, 1),
           single_select: S.optional(S.NullOr(S.Boolean)),
           required: S.optional(S.NullOr(S.Boolean)),
           in_onboarding: S.optional(S.NullOr(S.Boolean)),
@@ -15917,20 +15933,20 @@ function __c162(j: number): any {
         }),
       ).annotate({ identifier: "UpdateOnboardingPromptRequest" });
     case 3:
-      return S.Array(__S(5186, __c162, 2));
+      return S.Array(__S(5154, __c161, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           guild_id: S.String.pipe(T.Label()),
-          prompts: S.optional(S.NullOr(__S(5187, __c162, 3))),
+          prompts: S.optional(S.NullOr(__S(5155, __c161, 3))),
           enabled: S.optional(S.NullOr(S.Boolean)),
-          default_channel_ids: S.optional(S.NullOr(__S(4576, __c143, 0))),
+          default_channel_ids: S.optional(S.NullOr(__S(4896, __c153, 0))),
           mode: S.optional(S.NullOr(S.Number)),
         }).pipe(T.Http({ method: "PUT", uri: "/guilds/{guild_id}/onboarding", code: 200 })),
       ).annotate({ identifier: "PutGuildsOnboardingRequest" });
   }
 }
-function __c163(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15943,7 +15959,7 @@ function __c163(j: number): any {
       ).annotate({ identifier: "RemoveInviteTargetUserRequest" });
   }
 }
-function __c164(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16007,12 +16023,12 @@ function __c164(j: number): any {
         ]),
       );
     case 2:
-      return S.suspend(() => __S(5249, __c164, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(5217, __c163, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "RevokeInviteResponse",
       });
   }
 }
-function __c165(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16022,26 +16038,26 @@ function __c165(j: number): any {
           sort_order: S.optional(S.String.pipe(T.Query())),
           content: S.optional(S.String.pipe(T.Query())),
           slop: S.optional(S.Number.pipe(T.Query())),
-          author_id: S.optional(__S(4576, __c143, 0).pipe(T.Query())),
-          author_type: S.optional(__S(9152, __c286, 0).pipe(T.Query())),
-          mentions: S.optional(__S(4576, __c143, 0).pipe(T.Query())),
-          mentions_role_id: S.optional(__S(4576, __c143, 0).pipe(T.Query())),
-          replied_to_user_id: S.optional(__S(4576, __c143, 0).pipe(T.Query())),
-          replied_to_message_id: S.optional(__S(4576, __c143, 0).pipe(T.Query())),
+          author_id: S.optional(__S(4896, __c153, 0).pipe(T.Query())),
+          author_type: S.optional(__S(9184, __c287, 0).pipe(T.Query())),
+          mentions: S.optional(__S(4896, __c153, 0).pipe(T.Query())),
+          mentions_role_id: S.optional(__S(4896, __c153, 0).pipe(T.Query())),
+          replied_to_user_id: S.optional(__S(4896, __c153, 0).pipe(T.Query())),
+          replied_to_message_id: S.optional(__S(4896, __c153, 0).pipe(T.Query())),
           mention_everyone: S.optional(S.Boolean.pipe(T.Query())),
           min_id: S.optional(S.String.pipe(T.Query())),
           max_id: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
-          has: S.optional(__S(9152, __c286, 0).pipe(T.Query())),
-          link_hostname: S.optional(__S(4576, __c143, 0).pipe(T.Query())),
-          embed_provider: S.optional(__S(4576, __c143, 0).pipe(T.Query())),
-          embed_type: S.optional(__S(9152, __c286, 0).pipe(T.Query())),
-          attachment_extension: S.optional(__S(4576, __c143, 0).pipe(T.Query())),
-          attachment_filename: S.optional(__S(4576, __c143, 0).pipe(T.Query())),
+          has: S.optional(__S(9184, __c287, 0).pipe(T.Query())),
+          link_hostname: S.optional(__S(4896, __c153, 0).pipe(T.Query())),
+          embed_provider: S.optional(__S(4896, __c153, 0).pipe(T.Query())),
+          embed_type: S.optional(__S(9184, __c287, 0).pipe(T.Query())),
+          attachment_extension: S.optional(__S(4896, __c153, 0).pipe(T.Query())),
+          attachment_filename: S.optional(__S(4896, __c153, 0).pipe(T.Query())),
           pinned: S.optional(S.Boolean.pipe(T.Query())),
           include_nsfw: S.optional(S.Boolean.pipe(T.Query())),
-          channel_id: S.optional(__S(4576, __c143, 0).pipe(T.Query())),
+          channel_id: S.optional(__S(4896, __c153, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/guilds/{guild_id}/messages/search", code: 200 })),
       ).annotate({ identifier: "SearchGuildRequest" });
     case 1:
@@ -16057,7 +16073,7 @@ function __c165(j: number): any {
         ]),
       );
     case 2:
-      return S.Array(__S(5281, __c165, 1));
+      return S.Array(__S(5249, __c164, 1));
     case 3:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
@@ -16076,7 +16092,7 @@ function __c165(j: number): any {
         ]),
       );
     case 4:
-      return S.Array(__S(5283, __c165, 3));
+      return S.Array(__S(5251, __c164, 3));
     case 5:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
     case 6:
@@ -16114,44 +16130,44 @@ function __c165(j: number): any {
         S.Struct({
           type: S.Number,
           content: S.String,
-          mentions: __S(9120, __c285, 0),
-          mention_roles: __S(4576, __c143, 0),
-          attachments: __S(9248, __c289, 0),
-          embeds: __S(9261, __c289, 13),
+          mentions: __S(9152, __c286, 0),
+          mention_roles: __S(4896, __c153, 0),
+          attachments: __S(9280, __c290, 0),
+          embeds: __S(9293, __c290, 13),
           timestamp: S.String,
           edited_timestamp: S.NullOr(S.String),
           flags: S.Number,
-          components: __S(5282, __c165, 2),
-          stickers: S.optional(__S(5284, __c165, 4)),
-          sticker_items: S.optional(__S(9263, __c289, 15)),
+          components: __S(5250, __c164, 2),
+          stickers: S.optional(__S(5252, __c164, 4)),
+          sticker_items: S.optional(__S(9295, __c290, 15)),
           id: S.String,
           channel_id: S.String,
-          author: __S(4640, __c145, 0),
+          author: __S(4960, __c155, 0),
           pinned: S.Boolean,
           mention_everyone: S.Boolean,
           tts: S.Boolean,
-          call: S.optional(__S(9264, __c289, 16)),
-          activity: S.optional(__S(9265, __c289, 17)),
-          application: S.optional(__S(9266, __c289, 18)),
+          call: S.optional(__S(9296, __c290, 16)),
+          activity: S.optional(__S(9297, __c290, 17)),
+          application: S.optional(__S(9298, __c290, 18)),
           application_id: S.optional(S.String),
-          interaction: S.optional(__S(9267, __c289, 19)),
-          nonce: S.optional(__S(5285, __c165, 5)),
+          interaction: S.optional(__S(9299, __c290, 19)),
+          nonce: S.optional(__S(5253, __c164, 5)),
           webhook_id: S.optional(S.String),
-          message_reference: S.optional(__S(9268, __c289, 20)),
-          thread: S.optional(__S(9089, __c284, 1)),
-          mention_channels: S.optional(__S(9270, __c289, 22)),
-          role_subscription_data: S.optional(__S(9271, __c289, 23)),
-          purchase_notification: S.optional(__S(9273, __c289, 25)),
+          message_reference: S.optional(__S(9300, __c290, 20)),
+          thread: S.optional(__S(9121, __c285, 1)),
+          mention_channels: S.optional(__S(9302, __c290, 22)),
+          role_subscription_data: S.optional(__S(9303, __c290, 23)),
+          purchase_notification: S.optional(__S(9305, __c290, 25)),
           position: S.optional(S.Number),
-          resolved: S.optional(__S(9280, __c290, 0)),
-          poll: S.optional(__S(9288, __c290, 8)),
-          shared_client_theme: S.optional(__S(9289, __c290, 9)),
-          interaction_metadata: S.optional(__S(5286, __c165, 6)),
-          message_snapshots: S.optional(__S(9296, __c290, 16)),
-          lobby_member: S.optional(__S(8992, __c281, 0)),
-          actor: S.optional(__S(4640, __c145, 0)),
-          reactions: S.optional(__S(9299, __c290, 19)),
-          referenced_message: S.optional(S.NullOr(__S(9306, __c290, 26))),
+          resolved: S.optional(__S(9312, __c291, 0)),
+          poll: S.optional(__S(9320, __c291, 8)),
+          shared_client_theme: S.optional(__S(9321, __c291, 9)),
+          interaction_metadata: S.optional(__S(5254, __c164, 6)),
+          message_snapshots: S.optional(__S(9328, __c291, 16)),
+          lobby_member: S.optional(__S(9024, __c282, 0)),
+          actor: S.optional(__S(4960, __c155, 0)),
+          reactions: S.optional(__S(9331, __c291, 19)),
+          referenced_message: S.optional(S.NullOr(__S(9338, __c291, 26))),
           hit: S.Boolean,
           restriction_count: S.optional(S.Number),
           author_restriction_count: S.optional(S.Number),
@@ -16160,23 +16176,23 @@ function __c165(j: number): any {
         }),
       ).annotate({ identifier: "SearchMessageResponse" });
     case 8:
-      return S.Array(__S(5287, __c165, 7));
+      return S.Array(__S(5255, __c164, 7));
     case 9:
-      return S.Array(__S(5288, __c165, 8));
+      return S.Array(__S(5256, __c164, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          messages: __S(5289, __c165, 9),
+          messages: __S(5257, __c164, 9),
           doing_deep_historical_index: S.Boolean,
           total_results: S.Number,
-          threads: S.optional(S.NullOr(__S(416, __c13, 0))),
-          members: S.optional(S.NullOr(__S(480, __c15, 0))),
+          threads: S.optional(S.NullOr(__S(448, __c14, 0))),
+          members: S.optional(S.NullOr(__S(512, __c16, 0))),
           documents_indexed: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "GuildSearchResponse" });
   }
 }
-function __c166(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16188,7 +16204,7 @@ function __c166(j: number): any {
       ).annotate({ identifier: "SearchGuildMembersRequest" });
   }
 }
-function __c167(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
@@ -16200,7 +16216,7 @@ function __c167(j: number): any {
           slop: S.optional(S.Number.pipe(T.Query())),
           min_id: S.optional(S.String.pipe(T.Query())),
           max_id: S.optional(S.String.pipe(T.Query())),
-          tag: S.optional(__S(5344, __c167, 0).pipe(T.Query())),
+          tag: S.optional(__S(5312, __c166, 0).pipe(T.Query())),
           tag_setting: S.optional(S.String.pipe(T.Query())),
           archived: S.optional(S.Boolean.pipe(T.Query())),
           sort_by: S.optional(S.String.pipe(T.Query())),
@@ -16212,16 +16228,16 @@ function __c167(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          threads: __S(416, __c13, 0),
-          members: __S(480, __c15, 0),
+          threads: __S(448, __c14, 0),
+          members: __S(512, __c16, 0),
           has_more: S.Boolean,
-          first_messages: S.optional(__S(384, __c12, 0)),
+          first_messages: S.optional(__S(416, __c13, 0)),
           total_results: S.Number,
         }),
       ).annotate({ identifier: "ThreadSearchResponse" });
   }
 }
-function __c168(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16239,7 +16255,31 @@ function __c168(j: number): any {
       ).annotate({ identifier: "SendSoundboardSoundRequest" });
   }
 }
+function __c168(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          guild_id: S.String.pipe(T.Label()),
+          user_id: S.String.pipe(T.Label()),
+          role_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/guilds/{guild_id}/members/{user_id}/roles/{role_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AddGuildMemberRoleRequest" });
+  }
+}
 function __c169(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "AddGuildMemberRoleResponse" });
+  }
+}
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16259,19 +16299,6 @@ function __c169(j: number): any {
       ).annotate({ identifier: "SetChannelPermissionOverwriteRequest" });
   }
 }
-function __c170(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.String.pipe(T.Label()),
-          user_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "PUT", uri: "/invites/{code}/target-users/{user_id}", code: 200 }),
-        ),
-      ).annotate({ identifier: "AddInviteTargetUserRequest" });
-  }
-}
 function __c171(j: number): any {
   switch (j) {
     case 0:
@@ -16280,7 +16307,7 @@ function __c171(j: number): any {
           application_id: S.String.pipe(T.Label()),
           guild_id: S.String.pipe(T.Label()),
           command_id: S.String.pipe(T.Label()),
-          permissions: S.optional(S.NullOr(__S(1377, __c43, 1))),
+          permissions: S.optional(S.NullOr(__S(1409, __c44, 1))),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -16342,14 +16369,14 @@ function __c175(j: number): any {
           explicit_content_filter: S.optional(S.NullOr(S.Number)),
           max_participants: S.optional(S.NullOr(S.Number)),
           type: S.optional(S.NullOr(S.Number)),
-          tags: S.optional(S.NullOr(__S(4576, __c143, 0))),
+          tags: S.optional(S.NullOr(__S(4896, __c153, 0))),
           custom_install_url: S.optional(S.NullOr(S.String)),
           install_params: S.optional(S.NullOr(__S(5633, __c176, 1))),
           role_connections_verification_url: S.optional(S.NullOr(S.String)),
           integration_types_config: S.optional(S.NullOr(__S(5635, __c176, 3))),
           event_webhooks_status: S.optional(S.NullOr(S.Number)),
           event_webhooks_url: S.optional(S.NullOr(S.String)),
-          event_webhooks_types: S.optional(S.NullOr(__S(9152, __c286, 0))),
+          event_webhooks_types: S.optional(S.NullOr(__S(9184, __c287, 0))),
         }).pipe(T.Http({ method: "PATCH", uri: "/applications/{application_id}", code: 200 })),
       ).annotate({ identifier: "UpdateApplicationRequest" });
   }
@@ -16360,13 +16387,13 @@ function __c176(j: number): any {
       return S.suspend(() =>
         S.Struct({
           default: S.String,
-          localizations: S.optional(S.NullOr(__S(5856, __c183, 0))),
+          localizations: S.optional(S.NullOr(__S(6176, __c193, 0))),
         }),
       ).annotate({ identifier: "UpdateApplicationRequestDescription" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          scopes: S.optional(S.NullOr(__S(9152, __c286, 0))),
+          scopes: S.optional(S.NullOr(__S(9184, __c287, 0))),
           permissions: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ApplicationOAuth2InstallParams" });
@@ -16499,14 +16526,14 @@ function __c177(j: number): any {
           application_id: S.String.pipe(T.Label()),
           command_id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          name_localizations: S.optional(S.NullOr(__S(5856, __c183, 0))),
+          name_localizations: S.optional(S.NullOr(__S(6176, __c193, 0))),
           description: S.optional(S.NullOr(S.String)),
-          description_localizations: S.optional(S.NullOr(__S(5856, __c183, 0))),
+          description_localizations: S.optional(S.NullOr(__S(6176, __c193, 0))),
           options: S.optional(S.NullOr(__S(5665, __c177, 1))),
           default_member_permissions: S.optional(S.NullOr(S.Number)),
           dm_permission: S.optional(S.NullOr(S.Boolean)),
-          contexts: S.optional(S.NullOr(__S(7328, __c229, 0))),
-          integration_types: S.optional(S.NullOr(__S(7328, __c229, 0))),
+          contexts: S.optional(S.NullOr(__S(7360, __c230, 0))),
+          integration_types: S.optional(S.NullOr(__S(7360, __c230, 0))),
           handler: S.optional(S.NullOr(S.Number)),
         }).pipe(
           T.Http({
@@ -16544,9 +16571,9 @@ function __c179(j: number): any {
           type: S.Number,
           key: S.String,
           name: S.String,
-          name_localizations: S.optional(S.NullOr(__S(7968, __c249, 0))),
+          name_localizations: S.optional(S.NullOr(__S(8000, __c250, 0))),
           description: S.String,
-          description_localizations: S.optional(S.NullOr(__S(7968, __c249, 0))),
+          description_localizations: S.optional(S.NullOr(__S(8000, __c250, 0))),
         }),
       ).annotate({ identifier: "ApplicationRoleConnectionsMetadataItemRequest" });
     case 1:
@@ -16574,7 +16601,7 @@ function __c180(j: number): any {
           application_id: S.String.pipe(T.Label()),
           platform_name: S.optional(S.NullOr(S.String)),
           platform_username: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(5856, __c183, 0))),
+          metadata: S.optional(S.NullOr(__S(6176, __c193, 0))),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -16586,6 +16613,19 @@ function __c180(j: number): any {
   }
 }
 function __c181(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String.pipe(T.Label()),
+          user_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "PUT", uri: "/invites/{code}/target-users/{user_id}", code: 200 }),
+        ),
+      ).annotate({ identifier: "AddInviteTargetUserRequest" });
+  }
+}
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -16647,7 +16687,7 @@ function __c181(j: number): any {
         S.Struct({
           guild_id: S.String.pipe(T.Label()),
           rule_id: S.String.pipe(T.Label()),
-          body: __S(5792, __c181, 0).pipe(T.HttpBody()),
+          body: __S(5824, __c182, 0).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -16727,45 +16767,12 @@ function __c181(j: number): any {
         ]),
       );
     case 3:
-      return S.suspend(() => __S(5794, __c181, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(5826, __c182, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "UpdateAutoModerationRuleResponse",
       });
   }
 }
-function __c182(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          lobby_id: S.String.pipe(T.Label()),
-          user_id: S.String.pipe(T.Label()),
-          metadata: S.optional(S.NullOr(__S(5856, __c183, 0))),
-          flags: S.optional(S.NullOr(S.Number)),
-          additional_name: S.optional(S.NullOr(S.String)),
-        }).pipe(T.Http({ method: "PUT", uri: "/lobbies/{lobby_id}/members/{user_id}", code: 200 })),
-      ).annotate({ identifier: "AddLobbyMemberRequest" });
-  }
-}
 function __c183(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.String);
-  }
-}
-function __c184(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          metadata: S.NullOr(__S(5856, __c183, 0)),
-          flags: S.Number,
-          additional_name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LobbyMemberResponse" });
-  }
-}
-function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -16814,7 +16821,7 @@ function __c185(j: number): any {
       return S.suspend(() =>
         S.Struct({
           channel_id: S.String.pipe(T.Label()),
-          body: __S(5920, __c185, 0).pipe(T.HttpBody()),
+          body: __S(5856, __c183, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PATCH", uri: "/channels/{channel_id}", code: 200 })),
       ).annotate({ identifier: "UpdateChannelRequest" });
     case 2:
@@ -16887,12 +16894,12 @@ function __c185(j: number): any {
         ]),
       );
     case 3:
-      return S.suspend(() => __S(5922, __c185, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(5858, __c183, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "UpdateChannelResponse",
       });
   }
 }
-function __c186(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16912,7 +16919,7 @@ function __c186(j: number): any {
           splash: S.optional(S.NullOr(S.String)),
           banner: S.optional(S.NullOr(S.String)),
           system_channel_flags: S.optional(S.NullOr(S.Number)),
-          features: S.optional(S.NullOr(__S(8224, __c257, 0))),
+          features: S.optional(S.NullOr(__S(8256, __c258, 0))),
           discovery_splash: S.optional(S.NullOr(S.String)),
           home_header: S.optional(S.NullOr(S.String)),
           rules_channel_id: S.optional(S.NullOr(S.String)),
@@ -16931,7 +16938,7 @@ function __c186(j: number): any {
           home_header: S.NullOr(S.String),
           splash: S.NullOr(S.String),
           discovery_splash: S.NullOr(S.String),
-          features: __S(9152, __c286, 0),
+          features: __S(9184, __c287, 0),
           banner: S.NullOr(S.String),
           owner_id: S.String,
           application_id: S.NullOr(S.String),
@@ -16943,7 +16950,7 @@ function __c186(j: number): any {
           widget_enabled: S.Boolean,
           widget_channel_id: S.NullOr(S.String),
           verification_level: S.Number,
-          roles: __S(7456, __c233, 0),
+          roles: __S(7488, __c234, 0),
           default_message_notifications: S.Number,
           mfa_level: S.Number,
           explicit_content_filter: S.Number,
@@ -16962,14 +16969,14 @@ function __c186(j: number): any {
           premium_progress_bar_enabled_user_updated_at: S.optional(S.NullOr(S.String)),
           nsfw: S.Boolean,
           nsfw_level: S.Number,
-          emojis: __S(1216, __c38, 0),
-          stickers: __S(1248, __c39, 0),
-          incidents_data: S.NullOr(__S(1280, __c40, 0)),
+          emojis: __S(1248, __c39, 0),
+          stickers: __S(1280, __c40, 0),
+          incidents_data: S.NullOr(__S(1312, __c41, 0)),
         }),
       ).annotate({ identifier: "GuildResponse" });
   }
 }
-function __c187(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -17081,7 +17088,7 @@ function __c187(j: number): any {
         ]),
       );
     case 1:
-      return S.Array(__S(5984, __c187, 0));
+      return S.Array(__S(5920, __c185, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -17089,14 +17096,14 @@ function __c187(j: number): any {
           guild_id: S.String.pipe(T.Label()),
           command_id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          name_localizations: S.optional(S.NullOr(__S(5856, __c183, 0))),
+          name_localizations: S.optional(S.NullOr(__S(6176, __c193, 0))),
           description: S.optional(S.NullOr(S.String)),
-          description_localizations: S.optional(S.NullOr(__S(5856, __c183, 0))),
-          options: S.optional(S.NullOr(__S(5985, __c187, 1))),
+          description_localizations: S.optional(S.NullOr(__S(6176, __c193, 0))),
+          options: S.optional(S.NullOr(__S(5921, __c185, 1))),
           default_member_permissions: S.optional(S.NullOr(S.Number)),
           dm_permission: S.optional(S.NullOr(S.Boolean)),
-          contexts: S.optional(S.NullOr(__S(7328, __c229, 0))),
-          integration_types: S.optional(S.NullOr(__S(7328, __c229, 0))),
+          contexts: S.optional(S.NullOr(__S(7360, __c230, 0))),
+          integration_types: S.optional(S.NullOr(__S(7360, __c230, 0))),
           handler: S.optional(S.NullOr(S.Number)),
         }).pipe(
           T.Http({
@@ -17108,7 +17115,7 @@ function __c187(j: number): any {
       ).annotate({ identifier: "UpdateGuildApplicationCommandRequest" });
   }
 }
-function __c188(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17116,14 +17123,14 @@ function __c188(j: number): any {
           guild_id: S.String.pipe(T.Label()),
           emoji_id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          roles: S.optional(S.NullOr(__S(8224, __c257, 0))),
+          roles: S.optional(S.NullOr(__S(8256, __c258, 0))),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/guilds/{guild_id}/emojis/{emoji_id}", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateGuildEmojiRequest" });
   }
 }
-function __c189(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17135,7 +17142,7 @@ function __c189(j: number): any {
       ).annotate({ identifier: "UpdateGuildIncidentActionsRequest" });
   }
 }
-function __c190(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17143,7 +17150,7 @@ function __c190(j: number): any {
           guild_id: S.String.pipe(T.Label()),
           user_id: S.String.pipe(T.Label()),
           nick: S.optional(S.NullOr(S.String)),
-          roles: S.optional(S.NullOr(__S(8224, __c257, 0))),
+          roles: S.optional(S.NullOr(__S(8256, __c258, 0))),
           mute: S.optional(S.NullOr(S.Boolean)),
           deaf: S.optional(S.NullOr(S.Boolean)),
           channel_id: S.optional(S.NullOr(S.String)),
@@ -17155,7 +17162,7 @@ function __c190(j: number): any {
       ).annotate({ identifier: "UpdateGuildMemberRequest" });
   }
 }
-function __c191(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17165,7 +17172,7 @@ function __c191(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           permissions: S.optional(S.NullOr(S.Number)),
           color: S.optional(S.NullOr(S.Number)),
-          colors: S.optional(S.NullOr(__S(8288, __c259, 0))),
+          colors: S.optional(S.NullOr(__S(8320, __c260, 0))),
           hoist: S.optional(S.NullOr(S.Boolean)),
           mentionable: S.optional(S.NullOr(S.Boolean)),
           icon: S.optional(S.NullOr(S.String)),
@@ -17174,7 +17181,7 @@ function __c191(j: number): any {
       ).annotate({ identifier: "UpdateGuildRoleRequest" });
   }
 }
-function __c192(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -17225,7 +17232,7 @@ function __c192(j: number): any {
         S.Struct({
           guild_id: S.String.pipe(T.Label()),
           guild_scheduled_event_id: S.String.pipe(T.Label()),
-          body: __S(6144, __c192, 0).pipe(T.HttpBody()),
+          body: __S(6080, __c190, 0).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -17303,12 +17310,12 @@ function __c192(j: number): any {
         ]),
       );
     case 3:
-      return S.suspend(() => __S(6146, __c192, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(6082, __c190, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "UpdateGuildScheduledEventResponse",
       });
   }
 }
-function __c193(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17329,7 +17336,40 @@ function __c193(j: number): any {
       ).annotate({ identifier: "UpdateGuildScheduledEventExceptionRequest" });
   }
 }
+function __c192(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          lobby_id: S.String.pipe(T.Label()),
+          user_id: S.String.pipe(T.Label()),
+          metadata: S.optional(S.NullOr(__S(6176, __c193, 0))),
+          flags: S.optional(S.NullOr(S.Number)),
+          additional_name: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "PUT", uri: "/lobbies/{lobby_id}/members/{user_id}", code: 200 })),
+      ).annotate({ identifier: "AddLobbyMemberRequest" });
+  }
+}
+function __c193(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+  }
+}
 function __c194(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          metadata: S.NullOr(__S(6176, __c193, 0)),
+          flags: S.Number,
+          additional_name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LobbyMemberResponse" });
+  }
+}
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17348,24 +17388,6 @@ function __c194(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateGuildSoundboardSoundRequest" });
-  }
-}
-function __c195(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          channel_id: S.String.pipe(T.Label()),
-          message_id: S.String.pipe(T.Label()),
-          emoji_name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/channels/{channel_id}/messages/{message_id}/reactions/{emoji_name}/@me",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "AddMyMessageReactionRequest" });
   }
 }
 function __c196(j: number): any {
@@ -17458,7 +17480,7 @@ function __c201(j: number): any {
         S.Struct({
           lobby_id: S.String.pipe(T.Label()),
           message_id: S.String.pipe(T.Label()),
-          body: __S(5856, __c183, 0).pipe(T.HttpBody()),
+          body: __S(6176, __c193, 0).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -17491,12 +17513,12 @@ function __c202(j: number): any {
           channel_id: S.String.pipe(T.Label()),
           message_id: S.String.pipe(T.Label()),
           content: S.optional(S.NullOr(S.String)),
-          embeds: S.optional(S.NullOr(__S(8936, __c279, 8))),
+          embeds: S.optional(S.NullOr(__S(8968, __c280, 8))),
           flags: S.optional(S.NullOr(S.Number)),
-          allowed_mentions: S.optional(S.NullOr(__S(8938, __c279, 10))),
-          sticker_ids: S.optional(S.NullOr(__S(4576, __c143, 0))),
+          allowed_mentions: S.optional(S.NullOr(__S(8970, __c280, 10))),
+          sticker_ids: S.optional(S.NullOr(__S(4896, __c153, 0))),
           components: S.optional(S.NullOr(__S(6465, __c202, 1))),
-          attachments: S.optional(S.NullOr(__S(8940, __c279, 12))),
+          attachments: S.optional(S.NullOr(__S(8972, __c280, 12))),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -17521,14 +17543,14 @@ function __c203(j: number): any {
           explicit_content_filter: S.optional(S.NullOr(S.Number)),
           max_participants: S.optional(S.NullOr(S.Number)),
           type: S.optional(S.NullOr(S.Number)),
-          tags: S.optional(S.NullOr(__S(4576, __c143, 0))),
+          tags: S.optional(S.NullOr(__S(4896, __c153, 0))),
           custom_install_url: S.optional(S.NullOr(S.String)),
           install_params: S.optional(S.NullOr(__S(5633, __c176, 1))),
           role_connections_verification_url: S.optional(S.NullOr(S.String)),
           integration_types_config: S.optional(S.NullOr(__S(5635, __c176, 3))),
           event_webhooks_status: S.optional(S.NullOr(S.Number)),
           event_webhooks_url: S.optional(S.NullOr(S.String)),
-          event_webhooks_types: S.optional(S.NullOr(__S(9152, __c286, 0))),
+          event_webhooks_types: S.optional(S.NullOr(__S(9184, __c287, 0))),
         }).pipe(T.Http({ method: "PATCH", uri: "/applications/@me", code: 200 })),
       ).annotate({ identifier: "UpdateMyApplicationRequest" });
   }
@@ -17552,11 +17574,17 @@ function __c205(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          username: S.String,
-          avatar: S.optional(S.NullOr(S.String)),
-          banner: S.optional(S.NullOr(S.String)),
-        }).pipe(T.Http({ method: "PATCH", uri: "/users/@me", code: 200 })),
-      ).annotate({ identifier: "UpdateMyUserRequest" });
+          channel_id: S.String.pipe(T.Label()),
+          message_id: S.String.pipe(T.Label()),
+          emoji_name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/channels/{channel_id}/messages/{message_id}/reactions/{emoji_name}/@me",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AddMyMessageReactionRequest" });
   }
 }
 function __c206(j: number): any {
@@ -17564,16 +17592,11 @@ function __c206(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          channel_id: S.String.pipe(T.Label()),
-          user_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/channels/{channel_id}/thread-members/{user_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "AddThreadMemberRequest" });
+          username: S.String,
+          avatar: S.optional(S.NullOr(S.String)),
+          banner: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/users/@me", code: 200 })),
+      ).annotate({ identifier: "UpdateMyUserRequest" });
   }
 }
 function __c207(j: number): any {
@@ -17600,11 +17623,11 @@ function __c207(j: number): any {
           thread_id: S.optional(S.String.pipe(T.Query())),
           with_components: S.optional(S.Boolean.pipe(T.Query())),
           content: S.optional(S.NullOr(S.String)),
-          embeds: S.optional(S.NullOr(__S(8936, __c279, 8))),
-          allowed_mentions: S.optional(S.NullOr(__S(8938, __c279, 10))),
+          embeds: S.optional(S.NullOr(__S(8968, __c280, 8))),
+          allowed_mentions: S.optional(S.NullOr(__S(8970, __c280, 10))),
           components: S.optional(S.NullOr(__S(6625, __c207, 1))),
-          attachments: S.optional(S.NullOr(__S(8940, __c279, 12))),
-          poll: S.optional(S.NullOr(__S(8964, __c280, 4))),
+          attachments: S.optional(S.NullOr(__S(8972, __c280, 12))),
+          poll: S.optional(S.NullOr(__S(8996, __c281, 4))),
           flags: S.optional(S.NullOr(S.Number)),
         }).pipe(
           T.Http({
@@ -17649,7 +17672,7 @@ function __c210(j: number): any {
           user_id_1: S.String.pipe(T.Label()),
           user_id_2: S.String.pipe(T.Label()),
           message_id: S.String.pipe(T.Label()),
-          body: __S(5856, __c183, 0).pipe(T.HttpBody()),
+          body: __S(6176, __c193, 0).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -17802,11 +17825,11 @@ function __c215(j: number): any {
       return S.suspend(() =>
         S.Struct({
           content: S.optional(S.NullOr(S.String)),
-          embeds: S.optional(S.NullOr(__S(8936, __c279, 8))),
-          allowed_mentions: S.optional(S.NullOr(__S(8938, __c279, 10))),
+          embeds: S.optional(S.NullOr(__S(8968, __c280, 8))),
+          allowed_mentions: S.optional(S.NullOr(__S(8970, __c280, 10))),
           components: S.optional(S.NullOr(__S(6881, __c215, 1))),
-          attachments: S.optional(S.NullOr(__S(8940, __c279, 12))),
-          poll: S.optional(S.NullOr(__S(8964, __c280, 4))),
+          attachments: S.optional(S.NullOr(__S(8972, __c280, 12))),
+          poll: S.optional(S.NullOr(__S(8996, __c281, 4))),
           flags: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "IncomingWebhookUpdateRequestPartial" });
@@ -17885,6 +17908,23 @@ function __c216(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          channel_id: S.String.pipe(T.Label()),
+          user_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/channels/{channel_id}/thread-members/{user_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AddThreadMemberRequest" });
+  }
+}
+function __c217(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           application_id: S.String.pipe(T.Label()),
           file: S.Unknown,
         }).pipe(
@@ -17899,12 +17939,12 @@ function __c216(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          attachment: __S(9312, __c291, 0),
+          attachment: __S(9344, __c292, 0),
         }),
       ).annotate({ identifier: "ActivitiesAttachmentResponse" });
   }
 }
-function __c217(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17917,7 +17957,7 @@ function __c217(j: number): any {
       ).annotate({ identifier: "BanUserFromGuildRequest" });
   }
 }
-function __c218(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17929,7 +17969,7 @@ function __c218(j: number): any {
       ).annotate({ identifier: "BotPartnerSdkTokenRequest" });
   }
 }
-function __c219(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17940,13 +17980,13 @@ function __c219(j: number): any {
           scope: S.String,
           id_token: S.String.pipe(T.SensitiveValue({})),
           refresh_token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          scopes: S.optional(S.NullOr(__S(4576, __c143, 0))),
+          scopes: S.optional(S.NullOr(__S(4896, __c153, 0))),
           expires_at_s: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ProvisionalTokenResponse" });
   }
 }
-function __c220(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17962,36 +18002,17 @@ function __c220(j: number): any {
       ).annotate({ identifier: "BotPartnerSdkUnmergeProvisionalAccountRequest" });
   }
 }
-function __c221(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.String.pipe(T.Label()),
-          user_ids: __S(4576, __c143, 0),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/invites/{code}/target-users/bulk-add", code: 200 }),
-        ),
-      ).annotate({ identifier: "BulkAddInviteTargetUsersRequest" });
-  }
-}
 function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          guild_id: S.String.pipe(T.Label()),
-          user_ids: __S(4576, __c143, 0),
-          delete_message_seconds: S.optional(S.NullOr(S.Number)),
-        }).pipe(T.Http({ method: "POST", uri: "/guilds/{guild_id}/bulk-ban", code: 200 })),
-      ).annotate({ identifier: "BulkBanUsersFromGuildRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          banned_users: __S(4576, __c143, 0),
-          failed_users: __S(4576, __c143, 0),
-        }),
-      ).annotate({ identifier: "BulkBanUsersResponse" });
+          code: S.String.pipe(T.Label()),
+          user_ids: __S(4896, __c153, 0),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/invites/{code}/target-users/bulk-add", code: 200 }),
+        ),
+      ).annotate({ identifier: "BulkAddInviteTargetUsersRequest" });
   }
 }
 function __c223(j: number): any {
@@ -17999,12 +18020,18 @@ function __c223(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          channel_id: S.String.pipe(T.Label()),
-          messages: __S(4576, __c143, 0),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/channels/{channel_id}/messages/bulk-delete", code: 200 }),
-        ),
-      ).annotate({ identifier: "BulkDeleteMessagesRequest" });
+          guild_id: S.String.pipe(T.Label()),
+          user_ids: __S(4896, __c153, 0),
+          delete_message_seconds: S.optional(S.NullOr(S.Number)),
+        }).pipe(T.Http({ method: "POST", uri: "/guilds/{guild_id}/bulk-ban", code: 200 })),
+      ).annotate({ identifier: "BulkBanUsersFromGuildRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          banned_users: __S(4896, __c153, 0),
+          failed_users: __S(4896, __c153, 0),
+        }),
+      ).annotate({ identifier: "BulkBanUsersResponse" });
   }
 }
 function __c224(j: number): any {
@@ -18012,12 +18039,12 @@ function __c224(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          code: S.String.pipe(T.Label()),
-          user_ids: __S(4576, __c143, 0),
+          channel_id: S.String.pipe(T.Label()),
+          messages: __S(4896, __c153, 0),
         }).pipe(
-          T.Http({ method: "POST", uri: "/invites/{code}/target-users/bulk-delete", code: 200 }),
+          T.Http({ method: "POST", uri: "/channels/{channel_id}/messages/bulk-delete", code: 200 }),
         ),
-      ).annotate({ identifier: "BulkRemoveInviteTargetUsersRequest" });
+      ).annotate({ identifier: "BulkDeleteMessagesRequest" });
   }
 }
 function __c225(j: number): any {
@@ -18025,15 +18052,28 @@ function __c225(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          code: S.String.pipe(T.Label()),
+          user_ids: __S(4896, __c153, 0),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/invites/{code}/target-users/bulk-delete", code: 200 }),
+        ),
+      ).annotate({ identifier: "BulkRemoveInviteTargetUsersRequest" });
+  }
+}
+function __c226(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           application_id: S.String.pipe(T.Label()),
-          body: S.NullOr(__S(7235, __c226, 3)).pipe(T.HttpBody()),
+          body: S.NullOr(__S(7267, __c227, 3)).pipe(T.HttpBody()),
         }).pipe(
           T.Http({ method: "PUT", uri: "/applications/{application_id}/commands", code: 200 }),
         ),
       ).annotate({ identifier: "BulkSetApplicationCommandsRequest" });
   }
 }
-function __c226(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -18145,43 +18185,43 @@ function __c226(j: number): any {
         ]),
       );
     case 1:
-      return S.Array(__S(7232, __c226, 0));
+      return S.Array(__S(7264, __c227, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          name_localizations: S.optional(S.NullOr(__S(5856, __c183, 0))),
+          name_localizations: S.optional(S.NullOr(__S(6176, __c193, 0))),
           description: S.optional(S.NullOr(S.String)),
-          description_localizations: S.optional(S.NullOr(__S(5856, __c183, 0))),
-          options: S.optional(S.NullOr(__S(7233, __c226, 1))),
+          description_localizations: S.optional(S.NullOr(__S(6176, __c193, 0))),
+          options: S.optional(S.NullOr(__S(7265, __c227, 1))),
           default_member_permissions: S.optional(S.NullOr(S.Number)),
           dm_permission: S.optional(S.NullOr(S.Boolean)),
-          contexts: S.optional(S.NullOr(__S(7328, __c229, 0))),
-          integration_types: S.optional(S.NullOr(__S(7328, __c229, 0))),
+          contexts: S.optional(S.NullOr(__S(7360, __c230, 0))),
+          integration_types: S.optional(S.NullOr(__S(7360, __c230, 0))),
           handler: S.optional(S.NullOr(S.Number)),
           type: S.optional(S.NullOr(S.Number)),
           id: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ApplicationCommandUpdateRequest" });
     case 3:
-      return S.Array(__S(7234, __c226, 2));
-  }
-}
-function __c227(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.NullOr(__S(7296, __c228, 0)).pipe(T.RawResponseRoot())).annotate({
-        identifier: "BulkSetApplicationCommandsResponse",
-      });
+      return S.Array(__S(7266, __c227, 2));
   }
 }
 function __c228(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7331, __c229, 3));
+      return S.suspend(() => S.NullOr(__S(7328, __c229, 0)).pipe(T.RawResponseRoot())).annotate({
+        identifier: "BulkSetApplicationCommandsResponse",
+      });
   }
 }
 function __c229(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(7363, __c230, 3));
+  }
+}
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
@@ -18317,7 +18357,7 @@ function __c229(j: number): any {
         ]),
       );
     case 2:
-      return S.Array(__S(7329, __c229, 1));
+      return S.Array(__S(7361, __c230, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -18328,29 +18368,29 @@ function __c229(j: number): any {
           type: S.Number,
           name: S.String,
           name_localized: S.optional(S.String),
-          name_localizations: S.optional(S.NullOr(__S(5856, __c183, 0))),
+          name_localizations: S.optional(S.NullOr(__S(6176, __c193, 0))),
           description: S.String,
           description_localized: S.optional(S.String),
-          description_localizations: S.optional(S.NullOr(__S(5856, __c183, 0))),
+          description_localizations: S.optional(S.NullOr(__S(6176, __c193, 0))),
           guild_id: S.optional(S.String),
           dm_permission: S.optional(S.Boolean),
-          contexts: S.optional(S.NullOr(__S(7328, __c229, 0))),
-          integration_types: S.optional(__S(7328, __c229, 0)),
-          options: S.optional(__S(7330, __c229, 2)),
+          contexts: S.optional(S.NullOr(__S(7360, __c230, 0))),
+          integration_types: S.optional(__S(7360, __c230, 0)),
+          options: S.optional(__S(7362, __c230, 2)),
           nsfw: S.optional(S.Boolean),
           handler: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ApplicationCommandResponse" });
   }
 }
-function __c230(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           application_id: S.String.pipe(T.Label()),
           guild_id: S.String.pipe(T.Label()),
-          body: S.NullOr(__S(7235, __c226, 3)).pipe(T.HttpBody()),
+          body: S.NullOr(__S(7267, __c227, 3)).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -18361,7 +18401,7 @@ function __c230(j: number): any {
       ).annotate({ identifier: "BulkSetGuildApplicationCommandsRequest" });
   }
 }
-function __c231(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18373,17 +18413,17 @@ function __c231(j: number): any {
         }),
       ).annotate({ identifier: "BulkUpdateGuildChannelsRequestBodyItem" });
     case 1:
-      return S.Array(__S(7392, __c231, 0));
+      return S.Array(__S(7424, __c232, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           guild_id: S.String.pipe(T.Label()),
-          body: __S(7393, __c231, 1).pipe(T.HttpBody()),
+          body: __S(7425, __c232, 1).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PATCH", uri: "/guilds/{guild_id}/channels", code: 200 })),
       ).annotate({ identifier: "BulkUpdateGuildChannelsRequest" });
   }
 }
-function __c232(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18393,31 +18433,31 @@ function __c232(j: number): any {
         }),
       ).annotate({ identifier: "UpdateRolePositionsRequest" });
     case 1:
-      return S.Array(__S(7424, __c232, 0));
+      return S.Array(__S(7456, __c233, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           guild_id: S.String.pipe(T.Label()),
-          body: __S(7425, __c232, 1).pipe(T.HttpBody()),
+          body: __S(7457, __c233, 1).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PATCH", uri: "/guilds/{guild_id}/roles", code: 200 })),
       ).annotate({ identifier: "BulkUpdateGuildRolesRequest" });
-  }
-}
-function __c233(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(7553, __c236, 1));
   }
 }
 function __c234(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(7456, __c233, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.Array(__S(7585, __c237, 1));
+  }
+}
+function __c235(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => __S(7488, __c234, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "BulkUpdateGuildRolesResponse",
       });
   }
 }
-function __c235(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18429,7 +18469,7 @@ function __c235(j: number): any {
       ).annotate({ identifier: "GuildRoleColorsResponse" });
   }
 }
-function __c236(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18450,52 +18490,52 @@ function __c236(j: number): any {
           permissions: S.String,
           position: S.Number,
           color: S.Number,
-          colors: __S(7520, __c235, 0),
+          colors: __S(7552, __c236, 0),
           hoist: S.Boolean,
           managed: S.Boolean,
           mentionable: S.Boolean,
           icon: S.NullOr(S.String),
           unicode_emoji: S.NullOr(S.String),
-          tags: S.optional(__S(7552, __c236, 0)),
+          tags: S.optional(__S(7584, __c237, 0)),
           flags: S.Number,
         }),
       ).annotate({ identifier: "GuildRoleResponse" });
   }
 }
-function __c237(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          metadata: S.optional(S.NullOr(__S(5856, __c183, 0))),
+          metadata: S.optional(S.NullOr(__S(6176, __c193, 0))),
           flags: S.optional(S.NullOr(S.Number)),
           additional_name: S.optional(S.NullOr(S.String)),
           remove_member: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "BulkLobbyMemberRequest" });
     case 1:
-      return S.Array(__S(7584, __c237, 0));
+      return S.Array(__S(7616, __c238, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           lobby_id: S.String.pipe(T.Label()),
-          body: S.NullOr(__S(7585, __c237, 1)).pipe(T.HttpBody()),
+          body: S.NullOr(__S(7617, __c238, 1)).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/lobbies/{lobby_id}/members/bulk", code: 200 })),
       ).annotate({ identifier: "BulkUpdateLobbyMembersRequest" });
     case 3:
-      return S.suspend(() => S.NullOr(__S(7616, __c238, 0)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(7648, __c239, 0)).pipe(T.RawResponseRoot())).annotate({
         identifier: "BulkUpdateLobbyMembersResponse",
       });
   }
 }
-function __c238(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5888, __c184, 0));
+      return S.Array(__S(6208, __c194, 0));
   }
 }
-function __c239(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18512,14 +18552,14 @@ function __c239(j: number): any {
       ).annotate({ identifier: "ConsumeEntitlementRequest" });
   }
 }
-function __c240(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           guild_id: S.String.pipe(T.Label()),
           guild_scheduled_event_id: S.String.pipe(T.Label()),
-          guild_scheduled_event_exception_ids: S.optional(__S(4576, __c143, 0).pipe(T.Query())),
+          guild_scheduled_event_exception_ids: S.optional(__S(4896, __c153, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -18532,18 +18572,18 @@ function __c240(j: number): any {
       return S.suspend(() =>
         S.Struct({
           guild_scheduled_event_count: S.Number,
-          guild_scheduled_event_exception_counts: __S(7712, __c241, 0),
+          guild_scheduled_event_exception_counts: __S(7744, __c242, 0),
         }),
       ).annotate({ identifier: "ScheduledEventUserCountResponse" });
   }
 }
-function __c241(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Number);
   }
 }
-function __c242(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -18655,20 +18695,20 @@ function __c242(j: number): any {
         ]),
       );
     case 1:
-      return S.Array(__S(7744, __c242, 0));
+      return S.Array(__S(7776, __c243, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           application_id: S.String.pipe(T.Label()),
           name: S.String,
-          name_localizations: S.optional(S.NullOr(__S(5856, __c183, 0))),
+          name_localizations: S.optional(S.NullOr(__S(6176, __c193, 0))),
           description: S.optional(S.NullOr(S.String)),
-          description_localizations: S.optional(S.NullOr(__S(5856, __c183, 0))),
-          options: S.optional(S.NullOr(__S(7745, __c242, 1))),
+          description_localizations: S.optional(S.NullOr(__S(6176, __c193, 0))),
+          options: S.optional(S.NullOr(__S(7777, __c243, 1))),
           default_member_permissions: S.optional(S.NullOr(S.Number)),
           dm_permission: S.optional(S.NullOr(S.Boolean)),
-          contexts: S.optional(S.NullOr(__S(7328, __c229, 0))),
-          integration_types: S.optional(S.NullOr(__S(7328, __c229, 0))),
+          contexts: S.optional(S.NullOr(__S(7360, __c230, 0))),
+          integration_types: S.optional(S.NullOr(__S(7360, __c230, 0))),
           handler: S.optional(S.NullOr(S.Number)),
           type: S.optional(S.NullOr(S.Number)),
         }).pipe(
@@ -18677,7 +18717,7 @@ function __c242(j: number): any {
       ).annotate({ identifier: "CreateApplicationCommandRequest" });
   }
 }
-function __c243(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18691,15 +18731,15 @@ function __c243(j: number): any {
       ).annotate({ identifier: "CreateApplicationEmojiRequest" });
   }
 }
-function __c244(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           name: S.String,
-          user: S.optional(__S(4640, __c145, 0)),
-          roles: __S(4576, __c143, 0),
+          user: S.optional(__S(4960, __c155, 0)),
+          roles: __S(4896, __c153, 0),
           require_colons: S.Boolean,
           managed: S.Boolean,
           animated: S.Boolean,
@@ -18708,7 +18748,7 @@ function __c244(j: number): any {
       ).annotate({ identifier: "EmojiResponse" });
   }
 }
-function __c245(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -18769,7 +18809,7 @@ function __c245(j: number): any {
       return S.suspend(() =>
         S.Struct({
           guild_id: S.String.pipe(T.Label()),
-          body: __S(7840, __c245, 0).pipe(T.HttpBody()),
+          body: __S(7872, __c246, 0).pipe(T.HttpBody()),
         }).pipe(
           T.Http({ method: "POST", uri: "/guilds/{guild_id}/auto-moderation/rules", code: 200 }),
         ),
@@ -18845,12 +18885,12 @@ function __c245(j: number): any {
         ]),
       );
     case 3:
-      return S.suspend(() => __S(7842, __c245, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(7874, __c246, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateAutoModerationRuleResponse",
       });
   }
 }
-function __c246(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -18873,7 +18913,7 @@ function __c246(j: number): any {
       return S.suspend(() =>
         S.Struct({
           channel_id: S.String.pipe(T.Label()),
-          body: __S(7872, __c246, 0).pipe(T.HttpBody()),
+          body: __S(7904, __c247, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/channels/{channel_id}/invites", code: 200 })),
       ).annotate({ identifier: "CreateChannelInviteRequest" });
     case 2:
@@ -18932,12 +18972,12 @@ function __c246(j: number): any {
         ]),
       );
     case 3:
-      return S.suspend(() => __S(7874, __c246, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(7906, __c247, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateChannelInviteResponse",
       });
   }
 }
-function __c247(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18950,7 +18990,7 @@ function __c247(j: number): any {
       ).annotate({ identifier: "CreateDeprecatedPinRequest" });
   }
 }
-function __c248(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.Array(/*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
@@ -18958,8 +18998,8 @@ function __c248(j: number): any {
       return S.suspend(() =>
         S.Struct({
           recipient_id: S.optional(S.NullOr(S.String)),
-          access_tokens: S.optional(S.NullOr(__S(7936, __c248, 0))),
-          nicks: S.optional(S.NullOr(__S(7968, __c249, 0))),
+          access_tokens: S.optional(S.NullOr(__S(7968, __c249, 0))),
+          nicks: S.optional(S.NullOr(__S(8000, __c250, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/users/@me/channels", code: 200 })),
       ).annotate({ identifier: "CreateDmRequest" });
     case 2:
@@ -18982,18 +19022,18 @@ function __c248(j: number): any {
         ]),
       );
     case 3:
-      return S.suspend(() => __S(7938, __c248, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(7970, __c249, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateDmResponse",
       });
   }
 }
-function __c249(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
   }
 }
-function __c250(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19008,7 +19048,7 @@ function __c250(j: number): any {
       ).annotate({ identifier: "CreateEntitlementRequest" });
   }
 }
-function __c251(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19031,7 +19071,7 @@ function __c251(j: number): any {
       ).annotate({ identifier: "EntitlementResponse" });
   }
 }
-function __c252(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -19143,21 +19183,21 @@ function __c252(j: number): any {
         ]),
       );
     case 1:
-      return S.Array(__S(8064, __c252, 0));
+      return S.Array(__S(8096, __c253, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           application_id: S.String.pipe(T.Label()),
           guild_id: S.String.pipe(T.Label()),
           name: S.String,
-          name_localizations: S.optional(S.NullOr(__S(5856, __c183, 0))),
+          name_localizations: S.optional(S.NullOr(__S(6176, __c193, 0))),
           description: S.optional(S.NullOr(S.String)),
-          description_localizations: S.optional(S.NullOr(__S(5856, __c183, 0))),
-          options: S.optional(S.NullOr(__S(8065, __c252, 1))),
+          description_localizations: S.optional(S.NullOr(__S(6176, __c193, 0))),
+          options: S.optional(S.NullOr(__S(8097, __c253, 1))),
           default_member_permissions: S.optional(S.NullOr(S.Number)),
           dm_permission: S.optional(S.NullOr(S.Boolean)),
-          contexts: S.optional(S.NullOr(__S(7328, __c229, 0))),
-          integration_types: S.optional(S.NullOr(__S(7328, __c229, 0))),
+          contexts: S.optional(S.NullOr(__S(7360, __c230, 0))),
+          integration_types: S.optional(S.NullOr(__S(7360, __c230, 0))),
           handler: S.optional(S.NullOr(S.Number)),
           type: S.optional(S.NullOr(S.Number)),
         }).pipe(
@@ -19170,7 +19210,7 @@ function __c252(j: number): any {
       ).annotate({ identifier: "CreateGuildApplicationCommandRequest" });
   }
 }
-function __c253(j: number): any {
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19182,7 +19222,7 @@ function __c253(j: number): any {
         }),
       ).annotate({ identifier: "ChannelPermissionOverwriteRequest" });
     case 1:
-      return S.Array(__S(8096, __c253, 0));
+      return S.Array(__S(8128, __c254, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -19200,7 +19240,7 @@ function __c253(j: number): any {
         }),
       ).annotate({ identifier: "CreateOrUpdateThreadTagRequest" });
     case 4:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(8099, __c253, 3)));
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(8131, __c254, 3)));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -19214,21 +19254,21 @@ function __c253(j: number): any {
           nsfw: S.optional(S.NullOr(S.Boolean)),
           rate_limit_per_user: S.optional(S.NullOr(S.Number)),
           parent_id: S.optional(S.NullOr(S.String)),
-          permission_overwrites: S.optional(S.NullOr(__S(8097, __c253, 1))),
+          permission_overwrites: S.optional(S.NullOr(__S(8129, __c254, 1))),
           rtc_region: S.optional(S.NullOr(S.String)),
           video_quality_mode: S.optional(S.NullOr(S.Number)),
           default_auto_archive_duration: S.optional(S.NullOr(S.Number)),
-          default_reaction_emoji: S.optional(S.NullOr(__S(8098, __c253, 2))),
+          default_reaction_emoji: S.optional(S.NullOr(__S(8130, __c254, 2))),
           default_thread_rate_limit_per_user: S.optional(S.NullOr(S.Number)),
           default_sort_order: S.optional(S.NullOr(S.Number)),
           default_forum_layout: S.optional(S.NullOr(S.Number)),
           default_tag_setting: S.optional(S.NullOr(S.String)),
-          available_tags: S.optional(S.NullOr(__S(8100, __c253, 4))),
+          available_tags: S.optional(S.NullOr(__S(8132, __c254, 4))),
         }).pipe(T.Http({ method: "POST", uri: "/guilds/{guild_id}/channels", code: 200 })),
       ).annotate({ identifier: "CreateGuildChannelRequest" });
   }
 }
-function __c254(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19240,7 +19280,7 @@ function __c254(j: number): any {
         }),
       ).annotate({ identifier: "ChannelPermissionOverwriteResponse" });
     case 1:
-      return S.Array(__S(8128, __c254, 0));
+      return S.Array(__S(8160, __c255, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -19250,7 +19290,7 @@ function __c254(j: number): any {
       ).annotate({ identifier: "DefaultReactionEmojiResponse" });
   }
 }
-function __c255(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19263,7 +19303,7 @@ function __c255(j: number): any {
         }),
       ).annotate({ identifier: "ForumTagResponse" });
     case 1:
-      return S.Array(__S(8160, __c255, 0));
+      return S.Array(__S(8192, __c256, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -19285,10 +19325,10 @@ function __c255(j: number): any {
           default_auto_archive_duration: S.optional(S.Number),
           default_thread_rate_limit_per_user: S.optional(S.Number),
           position: S.Number,
-          permission_overwrites: S.optional(__S(8129, __c254, 1)),
+          permission_overwrites: S.optional(__S(8161, __c255, 1)),
           nsfw: S.optional(S.Boolean),
-          available_tags: S.optional(__S(8161, __c255, 1)),
-          default_reaction_emoji: S.optional(S.NullOr(__S(8130, __c254, 2))),
+          available_tags: S.optional(__S(8193, __c256, 1)),
+          default_reaction_emoji: S.optional(S.NullOr(__S(8162, __c255, 2))),
           default_sort_order: S.optional(S.NullOr(S.Number)),
           default_forum_layout: S.optional(S.Number),
           default_tag_setting: S.optional(S.NullOr(S.String)),
@@ -19296,7 +19336,7 @@ function __c255(j: number): any {
       ).annotate({ identifier: "GuildChannelResponse" });
   }
 }
-function __c256(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19304,18 +19344,18 @@ function __c256(j: number): any {
           guild_id: S.String.pipe(T.Label()),
           name: S.String,
           image: S.String,
-          roles: S.optional(S.NullOr(__S(8224, __c257, 0))),
+          roles: S.optional(S.NullOr(__S(8256, __c258, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/guilds/{guild_id}/emojis", code: 200 })),
       ).annotate({ identifier: "CreateGuildEmojiRequest" });
   }
 }
-function __c257(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.Array(/*@__PURE__*/ S.NullOr(S.String));
   }
 }
-function __c258(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19324,7 +19364,7 @@ function __c258(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           permissions: S.optional(S.NullOr(S.Number)),
           color: S.optional(S.NullOr(S.Number)),
-          colors: S.optional(S.NullOr(__S(8288, __c259, 0))),
+          colors: S.optional(S.NullOr(__S(8320, __c260, 0))),
           hoist: S.optional(S.NullOr(S.Boolean)),
           mentionable: S.optional(S.NullOr(S.Boolean)),
           icon: S.optional(S.NullOr(S.String)),
@@ -19333,7 +19373,7 @@ function __c258(j: number): any {
       ).annotate({ identifier: "CreateGuildRoleRequest" });
   }
 }
-function __c259(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19345,7 +19385,7 @@ function __c259(j: number): any {
       ).annotate({ identifier: "RoleColors" });
   }
 }
-function __c260(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -19392,7 +19432,7 @@ function __c260(j: number): any {
       return S.suspend(() =>
         S.Struct({
           guild_id: S.String.pipe(T.Label()),
-          body: __S(8320, __c260, 0).pipe(T.HttpBody()),
+          body: __S(8352, __c261, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/guilds/{guild_id}/scheduled-events", code: 200 })),
       ).annotate({ identifier: "CreateGuildScheduledEventRequest" });
     case 2:
@@ -19464,12 +19504,12 @@ function __c260(j: number): any {
         ]),
       );
     case 3:
-      return S.suspend(() => __S(8322, __c260, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(8354, __c261, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateGuildScheduledEventResponse",
       });
   }
 }
-function __c261(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19490,7 +19530,7 @@ function __c261(j: number): any {
       ).annotate({ identifier: "CreateGuildScheduledEventExceptionRequest" });
   }
 }
-function __c262(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19504,7 +19544,7 @@ function __c262(j: number): any {
       ).annotate({ identifier: "GuildScheduledEventExceptionResponse" });
   }
 }
-function __c263(j: number): any {
+function __c264(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19519,7 +19559,7 @@ function __c263(j: number): any {
       ).annotate({ identifier: "CreateGuildSoundboardSoundRequest" });
   }
 }
-function __c264(j: number): any {
+function __c265(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19531,12 +19571,12 @@ function __c264(j: number): any {
           emoji_name: S.NullOr(S.String),
           guild_id: S.optional(S.String),
           available: S.Boolean,
-          user: S.optional(__S(4640, __c145, 0)),
+          user: S.optional(__S(4960, __c155, 0)),
         }),
       ).annotate({ identifier: "SoundboardSoundResponse" });
   }
 }
-function __c265(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19557,7 +19597,7 @@ function __c265(j: number): any {
       ).annotate({ identifier: "CreateGuildStickerRequest" });
   }
 }
-function __c266(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19570,12 +19610,12 @@ function __c266(j: number): any {
           description: S.NullOr(S.String),
           available: S.Boolean,
           guild_id: S.String,
-          user: S.optional(__S(4640, __c145, 0)),
+          user: S.optional(__S(4960, __c155, 0)),
         }),
       ).annotate({ identifier: "GuildStickerResponse" });
   }
 }
-function __c267(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19587,7 +19627,7 @@ function __c267(j: number): any {
       ).annotate({ identifier: "CreateGuildTemplateRequest" });
   }
 }
-function __c268(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19596,7 +19636,7 @@ function __c268(j: number): any {
           name: S.String,
           permissions: S.String,
           color: S.Number,
-          colors: S.NullOr(__S(7520, __c235, 0)),
+          colors: S.NullOr(__S(7552, __c236, 0)),
           hoist: S.Boolean,
           mentionable: S.Boolean,
           icon: S.NullOr(S.String),
@@ -19604,7 +19644,7 @@ function __c268(j: number): any {
         }),
       ).annotate({ identifier: "GuildTemplateRoleResponse" });
     case 1:
-      return S.Array(__S(8576, __c268, 0));
+      return S.Array(__S(8608, __c269, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -19616,7 +19656,7 @@ function __c268(j: number): any {
         }),
       ).annotate({ identifier: "GuildTemplateChannelTags" });
     case 3:
-      return S.Array(__S(8578, __c268, 2));
+      return S.Array(__S(8610, __c269, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -19631,10 +19671,10 @@ function __c268(j: number): any {
           rate_limit_per_user: S.Number,
           parent_id: S.NullOr(S.String),
           default_auto_archive_duration: S.NullOr(S.Number),
-          permission_overwrites: __S(8129, __c254, 1),
-          available_tags: S.NullOr(__S(8579, __c268, 3)),
+          permission_overwrites: __S(8161, __c255, 1),
+          available_tags: S.NullOr(__S(8611, __c269, 3)),
           template: S.String,
-          default_reaction_emoji: S.NullOr(__S(8130, __c254, 2)),
+          default_reaction_emoji: S.NullOr(__S(8162, __c255, 2)),
           default_thread_rate_limit_per_user: S.NullOr(S.Number),
           default_sort_order: S.NullOr(S.Number),
           default_forum_layout: S.NullOr(S.Number),
@@ -19643,7 +19683,7 @@ function __c268(j: number): any {
         }),
       ).annotate({ identifier: "GuildTemplateChannelResponse" });
     case 5:
-      return S.Array(__S(8580, __c268, 4));
+      return S.Array(__S(8612, __c269, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -19658,8 +19698,8 @@ function __c268(j: number): any {
           afk_timeout: S.Number,
           system_channel_id: S.NullOr(S.String),
           system_channel_flags: S.Number,
-          roles: __S(8577, __c268, 1),
-          channels: __S(8581, __c268, 5),
+          roles: __S(8609, __c269, 1),
+          channels: __S(8613, __c269, 5),
         }),
       ).annotate({ identifier: "GuildTemplateSnapshotResponse" });
     case 7:
@@ -19670,17 +19710,17 @@ function __c268(j: number): any {
           description: S.NullOr(S.String),
           usage_count: S.Number,
           creator_id: S.String,
-          creator: S.NullOr(__S(4640, __c145, 0)),
+          creator: S.NullOr(__S(4960, __c155, 0)),
           created_at: S.String,
           updated_at: S.String,
           source_guild_id: S.String,
-          serialized_source_guild: __S(8582, __c268, 6),
+          serialized_source_guild: __S(8614, __c269, 6),
           is_dirty: S.NullOr(S.Boolean),
         }),
       ).annotate({ identifier: "GuildTemplateResponse" });
   }
 }
-function __c269(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -19700,7 +19740,7 @@ function __c269(j: number): any {
           interaction_id: S.String.pipe(T.Label()),
           interaction_token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           with_response: S.optional(S.Boolean.pipe(T.Query())),
-          body: __S(8608, __c269, 0).pipe(T.HttpBody()),
+          body: __S(8640, __c270, 0).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -19733,13 +19773,13 @@ function __c269(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          interaction: __S(8610, __c269, 2),
-          resource: S.optional(__S(8611, __c269, 3)),
+          interaction: __S(8642, __c270, 2),
+          resource: S.optional(__S(8643, __c270, 3)),
         }),
       ).annotate({ identifier: "InteractionCallbackResponse" });
   }
 }
-function __c270(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19751,7 +19791,7 @@ function __c270(j: number): any {
       ).annotate({ identifier: "CreateLinkedLobbyGuildInviteForSelfRequest" });
   }
 }
-function __c271(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19761,7 +19801,7 @@ function __c271(j: number): any {
       ).annotate({ identifier: "LobbyGuildInviteResponse" });
   }
 }
-function __c272(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19778,34 +19818,19 @@ function __c272(j: number): any {
       ).annotate({ identifier: "CreateLinkedLobbyGuildInviteForUserRequest" });
   }
 }
-function __c273(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          idle_timeout_seconds: S.optional(S.NullOr(S.Number)),
-          members: S.optional(S.NullOr(__S(8769, __c274, 1))),
-          metadata: S.optional(S.NullOr(__S(5856, __c183, 0))),
-          flags: S.optional(S.NullOr(S.Number)),
-          override_event_webhooks_url: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-        }).pipe(T.Http({ method: "POST", uri: "/lobbies", code: 200 })),
-      ).annotate({ identifier: "CreateLobbyRequest" });
-  }
-}
 function __c274(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          metadata: S.optional(S.NullOr(__S(5856, __c183, 0))),
+          idle_timeout_seconds: S.optional(S.NullOr(S.Number)),
+          members: S.optional(S.NullOr(__S(8801, __c275, 1))),
+          metadata: S.optional(S.NullOr(__S(6176, __c193, 0))),
           flags: S.optional(S.NullOr(S.Number)),
-          additional_name: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "LobbyMemberRequest" });
-    case 1:
-      return S.Array(__S(8768, __c274, 0));
+          override_event_webhooks_url: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "POST", uri: "/lobbies", code: 200 })),
+      ).annotate({ identifier: "CreateLobbyRequest" });
   }
 }
 function __c275(j: number): any {
@@ -19814,17 +19839,32 @@ function __c275(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
+          metadata: S.optional(S.NullOr(__S(6176, __c193, 0))),
+          flags: S.optional(S.NullOr(S.Number)),
+          additional_name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "LobbyMemberRequest" });
+    case 1:
+      return S.Array(__S(8800, __c275, 0));
+  }
+}
+function __c276(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
           application_id: S.String,
-          metadata: S.NullOr(__S(5856, __c183, 0)),
-          members: __S(7616, __c238, 0),
-          linked_channel: S.optional(__S(8162, __c255, 2)),
+          metadata: S.NullOr(__S(6176, __c193, 0)),
+          members: __S(7648, __c239, 0),
+          linked_channel: S.optional(__S(8194, __c256, 2)),
           flags: S.Number,
           override_event_webhooks_url: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "LobbyResponse" });
   }
 }
-function __c276(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -19839,7 +19879,7 @@ function __c276(j: number): any {
         ]),
       );
     case 1:
-      return S.Array(__S(8832, __c276, 0));
+      return S.Array(__S(8864, __c277, 0));
     case 2:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
     case 3:
@@ -19847,23 +19887,23 @@ function __c276(j: number): any {
         S.Struct({
           lobby_id: S.String.pipe(T.Label()),
           content: S.optional(S.NullOr(S.String)),
-          embeds: S.optional(S.NullOr(__S(8936, __c279, 8))),
-          allowed_mentions: S.optional(S.NullOr(__S(8938, __c279, 10))),
-          sticker_ids: S.optional(S.NullOr(__S(4576, __c143, 0))),
-          components: S.optional(S.NullOr(__S(8833, __c276, 1))),
+          embeds: S.optional(S.NullOr(__S(8968, __c280, 8))),
+          allowed_mentions: S.optional(S.NullOr(__S(8970, __c280, 10))),
+          sticker_ids: S.optional(S.NullOr(__S(4896, __c153, 0))),
+          components: S.optional(S.NullOr(__S(8865, __c277, 1))),
           flags: S.optional(S.NullOr(S.Number)),
-          attachments: S.optional(S.NullOr(__S(8940, __c279, 12))),
-          poll: S.optional(S.NullOr(__S(8964, __c280, 4))),
-          shared_client_theme: S.optional(S.NullOr(__S(8896, __c278, 0))),
-          message_reference: S.optional(S.NullOr(__S(8897, __c278, 1))),
-          nonce: S.optional(S.NullOr(__S(8834, __c276, 2))),
+          attachments: S.optional(S.NullOr(__S(8972, __c280, 12))),
+          poll: S.optional(S.NullOr(__S(8996, __c281, 4))),
+          shared_client_theme: S.optional(S.NullOr(__S(8928, __c279, 0))),
+          message_reference: S.optional(S.NullOr(__S(8929, __c279, 1))),
+          nonce: S.optional(S.NullOr(__S(8866, __c277, 2))),
           enforce_nonce: S.optional(S.NullOr(S.Boolean)),
           tts: S.optional(S.NullOr(S.Boolean)),
         }).pipe(T.Http({ method: "POST", uri: "/lobbies/{lobby_id}/messages", code: 200 })),
       ).annotate({ identifier: "CreateLobbyMessageRequest" });
   }
 }
-function __c277(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19873,22 +19913,22 @@ function __c277(j: number): any {
           content: S.String,
           lobby_id: S.String,
           channel_id: S.String,
-          author: __S(4640, __c145, 0),
-          lobby_member: S.optional(__S(8992, __c281, 0)),
-          metadata: S.optional(__S(5856, __c183, 0)),
-          moderation_metadata: S.optional(__S(5856, __c183, 0)),
+          author: __S(4960, __c155, 0),
+          lobby_member: S.optional(__S(9024, __c282, 0)),
+          metadata: S.optional(__S(6176, __c193, 0)),
+          moderation_metadata: S.optional(__S(6176, __c193, 0)),
           flags: S.Number,
           application_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "LobbyMessageResponse" });
   }
 }
-function __c278(j: number): any {
+function __c279(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          colors: __S(4576, __c143, 0),
+          colors: __S(4896, __c153, 0),
           gradient_angle: S.Number,
           base_mix: S.Number,
           base_theme: S.optional(S.NullOr(S.Number)),
@@ -19906,7 +19946,7 @@ function __c278(j: number): any {
       ).annotate({ identifier: "MessageReferenceRequest" });
   }
 }
-function __c279(j: number): any {
+function __c280(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19944,7 +19984,7 @@ function __c279(j: number): any {
         }),
       ).annotate({ identifier: "RichEmbedField" });
     case 4:
-      return S.Array(__S(8931, __c279, 3));
+      return S.Array(__S(8963, __c280, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -19968,26 +20008,26 @@ function __c279(j: number): any {
           color: S.optional(S.NullOr(S.Number)),
           timestamp: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          author: S.optional(S.NullOr(__S(8928, __c279, 0))),
-          image: S.optional(S.NullOr(__S(8929, __c279, 1))),
-          thumbnail: S.optional(S.NullOr(__S(8929, __c279, 1))),
-          footer: S.optional(S.NullOr(__S(8930, __c279, 2))),
-          fields: S.optional(S.NullOr(__S(8932, __c279, 4))),
-          provider: S.optional(S.NullOr(__S(8933, __c279, 5))),
-          video: S.optional(S.NullOr(__S(8929, __c279, 1))),
-          audio: S.optional(S.NullOr(__S(8934, __c279, 6))),
+          author: S.optional(S.NullOr(__S(8960, __c280, 0))),
+          image: S.optional(S.NullOr(__S(8961, __c280, 1))),
+          thumbnail: S.optional(S.NullOr(__S(8961, __c280, 1))),
+          footer: S.optional(S.NullOr(__S(8962, __c280, 2))),
+          fields: S.optional(S.NullOr(__S(8964, __c280, 4))),
+          provider: S.optional(S.NullOr(__S(8965, __c280, 5))),
+          video: S.optional(S.NullOr(__S(8961, __c280, 1))),
+          audio: S.optional(S.NullOr(__S(8966, __c280, 6))),
         }),
       ).annotate({ identifier: "RichEmbed" });
     case 8:
-      return S.Array(__S(8935, __c279, 7));
+      return S.Array(__S(8967, __c280, 7));
     case 9:
       return S.Array(/*@__PURE__*/ S.NullOr(S.String));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          parse: S.optional(S.NullOr(__S(8937, __c279, 9))),
-          users: S.optional(S.NullOr(__S(8224, __c257, 0))),
-          roles: S.optional(S.NullOr(__S(8224, __c257, 0))),
+          parse: S.optional(S.NullOr(__S(8969, __c280, 9))),
+          users: S.optional(S.NullOr(__S(8256, __c258, 0))),
+          roles: S.optional(S.NullOr(__S(8256, __c258, 0))),
           replied_user: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "MessageAllowedMentionsRequest" });
@@ -20004,10 +20044,10 @@ function __c279(j: number): any {
         }),
       ).annotate({ identifier: "MessageAttachmentRequest" });
     case 12:
-      return S.Array(__S(8939, __c279, 11));
+      return S.Array(__S(8971, __c280, 11));
   }
 }
-function __c280(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20021,22 +20061,22 @@ function __c280(j: number): any {
       return S.suspend(() =>
         S.Struct({
           text: S.optional(S.NullOr(S.String)),
-          emoji: S.optional(S.NullOr(__S(8960, __c280, 0))),
+          emoji: S.optional(S.NullOr(__S(8992, __c281, 0))),
         }),
       ).annotate({ identifier: "PollMedia" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          poll_media: __S(8961, __c280, 1),
+          poll_media: __S(8993, __c281, 1),
         }),
       ).annotate({ identifier: "PollAnswerCreateRequest" });
     case 3:
-      return S.Array(__S(8962, __c280, 2));
+      return S.Array(__S(8994, __c281, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          question: __S(8961, __c280, 1),
-          answers: __S(8963, __c280, 3),
+          question: __S(8993, __c281, 1),
+          answers: __S(8995, __c281, 3),
           allow_multiselect: S.optional(S.NullOr(S.Boolean)),
           layout_type: S.optional(S.NullOr(S.Number)),
           duration: S.optional(S.NullOr(S.Number)),
@@ -20044,7 +20084,7 @@ function __c280(j: number): any {
       ).annotate({ identifier: "PollCreateRequest" });
   }
 }
-function __c281(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20054,7 +20094,7 @@ function __c281(j: number): any {
       ).annotate({ identifier: "MessageLobbyMemberResponse" });
   }
 }
-function __c282(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -20069,7 +20109,7 @@ function __c282(j: number): any {
         ]),
       );
     case 1:
-      return S.Array(__S(9024, __c282, 0));
+      return S.Array(__S(9056, __c283, 0));
     case 2:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
     case 3:
@@ -20077,23 +20117,23 @@ function __c282(j: number): any {
         S.Struct({
           channel_id: S.String.pipe(T.Label()),
           content: S.optional(S.NullOr(S.String)),
-          embeds: S.optional(S.NullOr(__S(8936, __c279, 8))),
-          allowed_mentions: S.optional(S.NullOr(__S(8938, __c279, 10))),
-          sticker_ids: S.optional(S.NullOr(__S(4576, __c143, 0))),
-          components: S.optional(S.NullOr(__S(9025, __c282, 1))),
+          embeds: S.optional(S.NullOr(__S(8968, __c280, 8))),
+          allowed_mentions: S.optional(S.NullOr(__S(8970, __c280, 10))),
+          sticker_ids: S.optional(S.NullOr(__S(4896, __c153, 0))),
+          components: S.optional(S.NullOr(__S(9057, __c283, 1))),
           flags: S.optional(S.NullOr(S.Number)),
-          attachments: S.optional(S.NullOr(__S(8940, __c279, 12))),
-          poll: S.optional(S.NullOr(__S(8964, __c280, 4))),
-          shared_client_theme: S.optional(S.NullOr(__S(8896, __c278, 0))),
-          message_reference: S.optional(S.NullOr(__S(8897, __c278, 1))),
-          nonce: S.optional(S.NullOr(__S(9026, __c282, 2))),
+          attachments: S.optional(S.NullOr(__S(8972, __c280, 12))),
+          poll: S.optional(S.NullOr(__S(8996, __c281, 4))),
+          shared_client_theme: S.optional(S.NullOr(__S(8928, __c279, 0))),
+          message_reference: S.optional(S.NullOr(__S(8929, __c279, 1))),
+          nonce: S.optional(S.NullOr(__S(9058, __c283, 2))),
           enforce_nonce: S.optional(S.NullOr(S.Boolean)),
           tts: S.optional(S.NullOr(S.Boolean)),
         }).pipe(T.Http({ method: "POST", uri: "/channels/{channel_id}/messages", code: 200 })),
       ).annotate({ identifier: "CreateMessageRequest" });
   }
 }
-function __c283(j: number): any {
+function __c284(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20102,12 +20142,12 @@ function __c283(j: number): any {
           user_id: S.String,
           join_timestamp: S.String,
           flags: S.Number,
-          member: S.optional(__S(4672, __c146, 0)),
+          member: S.optional(__S(4992, __c156, 0)),
         }),
       ).annotate({ identifier: "ThreadMemberResponse" });
   }
 }
-function __c284(j: number): any {
+function __c285(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20138,48 +20178,48 @@ function __c284(j: number): any {
           video_quality_mode: S.optional(S.Number),
           permissions: S.optional(S.String),
           owner_id: S.String,
-          thread_metadata: __S(9088, __c284, 0),
+          thread_metadata: __S(9120, __c285, 0),
           message_count: S.Number,
           member_count: S.Number,
           total_message_sent: S.Number,
-          applied_tags: S.optional(__S(4576, __c143, 0)),
-          member: S.optional(__S(9056, __c283, 0)),
+          applied_tags: S.optional(__S(4896, __c153, 0)),
+          member: S.optional(__S(9088, __c284, 0)),
         }),
       ).annotate({ identifier: "ThreadResponse" });
-  }
-}
-function __c285(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(4640, __c145, 0));
   }
 }
 function __c286(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.Array(__S(4960, __c155, 0));
   }
 }
 function __c287(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+  }
+}
+function __c288(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          scopes: __S(9152, __c286, 0),
+          scopes: __S(9184, __c287, 0),
           permissions: S.String,
         }),
       ).annotate({ identifier: "ApplicationOAuth2InstallParamsResponse" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          oauth2_install_params: S.optional(__S(9184, __c287, 0)),
+          oauth2_install_params: S.optional(__S(9216, __c288, 0)),
         }),
       ).annotate({ identifier: "ApplicationIntegrationTypeConfigurationResponse" });
     case 2:
-      return S.Record(S.String, __S(9185, __c287, 1));
+      return S.Record(S.String, __S(9217, __c288, 1));
   }
 }
-function __c288(j: number): any {
+function __c289(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20193,30 +20233,30 @@ function __c288(j: number): any {
           primary_sku_id: S.optional(S.String),
           flags: S.Number,
           flags_new: S.String,
-          bot: S.optional(__S(4640, __c145, 0)),
+          bot: S.optional(__S(4960, __c155, 0)),
           slug: S.optional(S.String),
           conjure_project_id: S.optional(S.String),
           vibegrations_project_id: S.optional(S.String),
           guild_id: S.optional(S.String),
-          rpc_origins: S.optional(__S(4576, __c143, 0)),
+          rpc_origins: S.optional(__S(4896, __c153, 0)),
           bot_public: S.optional(S.Boolean),
           bot_require_code_grant: S.optional(S.Boolean),
           terms_of_service_url: S.optional(S.String),
           privacy_policy_url: S.optional(S.String),
           custom_install_url: S.optional(S.String),
-          install_params: S.optional(__S(9184, __c287, 0)),
-          integration_types_config: S.optional(__S(9186, __c287, 2)),
+          install_params: S.optional(__S(9216, __c288, 0)),
+          integration_types_config: S.optional(__S(9218, __c288, 2)),
           verify_key: S.String,
           max_participants: S.optional(S.NullOr(S.Number)),
-          tags: S.optional(__S(4576, __c143, 0)),
+          tags: S.optional(__S(4896, __c153, 0)),
         }),
       ).annotate({ identifier: "InviteApplicationResponse" });
   }
 }
-function __c289(j: number): any {
+function __c290(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9312, __c291, 0));
+      return S.Array(__S(9344, __c292, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -20226,7 +20266,7 @@ function __c289(j: number): any {
         }),
       ).annotate({ identifier: "MessageEmbedFieldResponse" });
     case 2:
-      return S.Array(__S(9249, __c289, 1));
+      return S.Array(__S(9281, __c290, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -20286,19 +20326,19 @@ function __c289(j: number): any {
         ]),
       );
     case 9:
-      return S.Array(__S(9256, __c289, 8));
+      return S.Array(__S(9288, __c290, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           type: S.Number,
           id: S.Number,
           accent_color: S.NullOr(S.Number),
-          components: __S(9257, __c289, 9),
+          components: __S(9289, __c290, 9),
           spoiler: S.Boolean,
         }),
       ).annotate({ identifier: "ContainerComponentResponse" });
     case 11:
-      return S.Array(__S(9258, __c289, 10));
+      return S.Array(__S(9290, __c290, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -20308,20 +20348,20 @@ function __c289(j: number): any {
           description: S.optional(S.String),
           color: S.optional(S.Number),
           timestamp: S.optional(S.String),
-          fields: S.optional(__S(9250, __c289, 2)),
-          author: S.optional(__S(9251, __c289, 3)),
-          provider: S.optional(__S(9252, __c289, 4)),
-          image: S.optional(__S(9253, __c289, 5)),
-          thumbnail: S.optional(__S(9253, __c289, 5)),
-          video: S.optional(__S(9253, __c289, 5)),
-          audio: S.optional(__S(9254, __c289, 6)),
-          footer: S.optional(__S(9255, __c289, 7)),
+          fields: S.optional(__S(9282, __c290, 2)),
+          author: S.optional(__S(9283, __c290, 3)),
+          provider: S.optional(__S(9284, __c290, 4)),
+          image: S.optional(__S(9285, __c290, 5)),
+          thumbnail: S.optional(__S(9285, __c290, 5)),
+          video: S.optional(__S(9285, __c290, 5)),
+          audio: S.optional(__S(9286, __c290, 6)),
+          footer: S.optional(__S(9287, __c290, 7)),
           flags: S.optional(S.NullOr(S.Number)),
-          components: S.optional(__S(9259, __c289, 11)),
+          components: S.optional(__S(9291, __c290, 11)),
         }),
       ).annotate({ identifier: "MessageEmbedResponse" });
     case 13:
-      return S.Array(__S(9260, __c289, 12));
+      return S.Array(__S(9292, __c290, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
@@ -20331,12 +20371,12 @@ function __c289(j: number): any {
         }),
       ).annotate({ identifier: "MessageStickerItemResponse" });
     case 15:
-      return S.Array(__S(9262, __c289, 14));
+      return S.Array(__S(9294, __c290, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
           ended_timestamp: S.optional(S.NullOr(S.String)),
-          participants: __S(4576, __c143, 0),
+          participants: __S(4896, __c153, 0),
         }),
       ).annotate({ identifier: "MessageCallResponse" });
     case 17:
@@ -20358,7 +20398,7 @@ function __c289(j: number): any {
           primary_sku_id: S.optional(S.String),
           flags: S.Number,
           flags_new: S.String,
-          bot: S.optional(__S(4640, __c145, 0)),
+          bot: S.optional(__S(4960, __c155, 0)),
         }),
       ).annotate({ identifier: "BasicApplicationResponseWithBot" });
     case 19:
@@ -20367,7 +20407,7 @@ function __c289(j: number): any {
           id: S.String,
           type: S.Number,
           name: S.String,
-          user: S.optional(__S(4640, __c145, 0)),
+          user: S.optional(__S(4960, __c155, 0)),
           name_localized: S.optional(S.String),
         }),
       ).annotate({ identifier: "MessageInteractionResponse" });
@@ -20390,7 +20430,7 @@ function __c289(j: number): any {
         }),
       ).annotate({ identifier: "MessageMentionChannelResponse" });
     case 22:
-      return S.Array(__S(9269, __c289, 21));
+      return S.Array(__S(9301, __c290, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
@@ -20411,16 +20451,16 @@ function __c289(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.Number,
-          guild_product_purchase: S.optional(__S(9272, __c289, 24)),
+          guild_product_purchase: S.optional(__S(9304, __c290, 24)),
         }),
       ).annotate({ identifier: "PurchaseNotificationResponse" });
     case 26:
-      return S.Record(S.String, __S(4640, __c145, 0));
+      return S.Record(S.String, __S(4960, __c155, 0));
     case 27:
       return S.suspend(() =>
         S.Struct({
           avatar: S.NullOr(S.String),
-          avatar_decoration_data: S.optional(S.NullOr(__S(4608, __c144, 0))),
+          avatar_decoration_data: S.optional(S.NullOr(__S(4928, __c154, 0))),
           banner: S.NullOr(S.String),
           communication_disabled_until: S.NullOr(S.String),
           flags: S.Number,
@@ -20428,12 +20468,12 @@ function __c289(j: number): any {
           nick: S.NullOr(S.String),
           pending: S.Boolean,
           premium_since: S.NullOr(S.String),
-          roles: __S(4576, __c143, 0),
-          collectibles: S.optional(S.NullOr(__S(4610, __c144, 2))),
+          roles: __S(4896, __c153, 0),
+          collectibles: S.optional(S.NullOr(__S(4930, __c154, 2))),
         }),
       ).annotate({ identifier: "BasicGuildMemberResponse" });
     case 28:
-      return S.Record(S.String, __S(9275, __c289, 27));
+      return S.Record(S.String, __S(9307, __c290, 27));
     case 29:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
@@ -20504,20 +20544,20 @@ function __c289(j: number): any {
         ]),
       );
     case 30:
-      return S.Record(S.String, __S(9277, __c289, 29));
+      return S.Record(S.String, __S(9309, __c290, 29));
     case 31:
-      return S.Record(S.String, __S(7553, __c236, 1));
+      return S.Record(S.String, __S(7585, __c237, 1));
   }
 }
-function __c290(j: number): any {
+function __c291(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          users: S.optional(S.NullOr(__S(9274, __c289, 26))),
-          members: S.optional(S.NullOr(__S(9276, __c289, 28))),
-          channels: S.optional(S.NullOr(__S(9278, __c289, 30))),
-          roles: S.optional(S.NullOr(__S(9279, __c289, 31))),
+          users: S.optional(S.NullOr(__S(9306, __c290, 26))),
+          members: S.optional(S.NullOr(__S(9308, __c290, 28))),
+          channels: S.optional(S.NullOr(__S(9310, __c290, 30))),
+          roles: S.optional(S.NullOr(__S(9311, __c290, 31))),
         }),
       ).annotate({ identifier: "ResolvedObjectsResponse" });
     case 1:
@@ -20532,18 +20572,18 @@ function __c290(j: number): any {
       return S.suspend(() =>
         S.Struct({
           text: S.optional(S.String),
-          emoji: S.optional(__S(9281, __c290, 1)),
+          emoji: S.optional(__S(9313, __c291, 1)),
         }),
       ).annotate({ identifier: "PollMediaResponse" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           answer_id: S.Number,
-          poll_media: __S(9282, __c290, 2),
+          poll_media: __S(9314, __c291, 2),
         }),
       ).annotate({ identifier: "PollAnswerResponse" });
     case 4:
-      return S.Array(__S(9283, __c290, 3));
+      return S.Array(__S(9315, __c291, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -20553,29 +20593,29 @@ function __c290(j: number): any {
         }),
       ).annotate({ identifier: "PollResultsEntryResponse" });
     case 6:
-      return S.Array(__S(9285, __c290, 5));
+      return S.Array(__S(9317, __c291, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          answer_counts: __S(9286, __c290, 6),
+          answer_counts: __S(9318, __c291, 6),
           is_finalized: S.Boolean,
         }),
       ).annotate({ identifier: "PollResultsResponse" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          question: __S(9282, __c290, 2),
-          answers: __S(9284, __c290, 4),
+          question: __S(9314, __c291, 2),
+          answers: __S(9316, __c291, 4),
           expiry: S.String,
           allow_multiselect: S.Boolean,
           layout_type: S.Number,
-          results: __S(9287, __c290, 7),
+          results: __S(9319, __c291, 7),
         }),
       ).annotate({ identifier: "PollResponse" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          colors: __S(4576, __c143, 0),
+          colors: __S(4896, __c153, 0),
           gradient_angle: S.Number,
           base_mix: S.Number,
           base_theme: S.Number,
@@ -20594,7 +20634,7 @@ function __c290(j: number): any {
         ]),
       );
     case 11:
-      return S.Array(__S(9290, __c290, 10));
+      return S.Array(__S(9322, __c291, 10));
     case 12:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
@@ -20613,32 +20653,32 @@ function __c290(j: number): any {
         ]),
       );
     case 13:
-      return S.Array(__S(9292, __c290, 12));
+      return S.Array(__S(9324, __c291, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
           type: S.Number,
           content: S.String,
-          mentions: __S(9120, __c285, 0),
-          mention_roles: __S(4576, __c143, 0),
-          attachments: __S(9248, __c289, 0),
-          embeds: __S(9261, __c289, 13),
+          mentions: __S(9152, __c286, 0),
+          mention_roles: __S(4896, __c153, 0),
+          attachments: __S(9280, __c290, 0),
+          embeds: __S(9293, __c290, 13),
           timestamp: S.String,
           edited_timestamp: S.NullOr(S.String),
           flags: S.Number,
-          components: __S(9291, __c290, 11),
-          stickers: S.optional(__S(9293, __c290, 13)),
-          sticker_items: S.optional(__S(9263, __c289, 15)),
+          components: __S(9323, __c291, 11),
+          stickers: S.optional(__S(9325, __c291, 13)),
+          sticker_items: S.optional(__S(9295, __c290, 15)),
         }),
       ).annotate({ identifier: "MinimalContentMessageResponse" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          message: __S(9294, __c290, 14),
+          message: __S(9326, __c291, 14),
         }),
       ).annotate({ identifier: "MessageSnapshotResponse" });
     case 16:
-      return S.Array(__S(9295, __c290, 15));
+      return S.Array(__S(9327, __c291, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
@@ -20649,16 +20689,16 @@ function __c290(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          emoji: __S(9281, __c290, 1),
+          emoji: __S(9313, __c291, 1),
           count: S.Number,
-          count_details: __S(9297, __c290, 17),
-          burst_colors: __S(4576, __c143, 0),
+          count_details: __S(9329, __c291, 17),
+          burst_colors: __S(4896, __c153, 0),
           me_burst: S.Boolean,
           me: S.Boolean,
         }),
       ).annotate({ identifier: "MessageReactionResponse" });
     case 19:
-      return S.Array(__S(9298, __c290, 18));
+      return S.Array(__S(9330, __c291, 18));
     case 20:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
@@ -20672,7 +20712,7 @@ function __c290(j: number): any {
         ]),
       );
     case 21:
-      return S.Array(__S(9300, __c290, 20));
+      return S.Array(__S(9332, __c291, 20));
     case 22:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
@@ -20691,7 +20731,7 @@ function __c290(j: number): any {
         ]),
       );
     case 23:
-      return S.Array(__S(9302, __c290, 22));
+      return S.Array(__S(9334, __c291, 22));
     case 24:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
     case 25:
@@ -20729,47 +20769,47 @@ function __c290(j: number): any {
         S.Struct({
           type: S.Number,
           content: S.String,
-          mentions: __S(9120, __c285, 0),
-          mention_roles: __S(4576, __c143, 0),
-          attachments: __S(9248, __c289, 0),
-          embeds: __S(9261, __c289, 13),
+          mentions: __S(9152, __c286, 0),
+          mention_roles: __S(4896, __c153, 0),
+          attachments: __S(9280, __c290, 0),
+          embeds: __S(9293, __c290, 13),
           timestamp: S.String,
           edited_timestamp: S.NullOr(S.String),
           flags: S.Number,
-          components: __S(9301, __c290, 21),
-          stickers: S.optional(__S(9303, __c290, 23)),
-          sticker_items: S.optional(__S(9263, __c289, 15)),
+          components: __S(9333, __c291, 21),
+          stickers: S.optional(__S(9335, __c291, 23)),
+          sticker_items: S.optional(__S(9295, __c290, 15)),
           id: S.String,
           channel_id: S.String,
-          author: __S(4640, __c145, 0),
+          author: __S(4960, __c155, 0),
           pinned: S.Boolean,
           mention_everyone: S.Boolean,
           tts: S.Boolean,
-          call: S.optional(__S(9264, __c289, 16)),
-          activity: S.optional(__S(9265, __c289, 17)),
-          application: S.optional(__S(9266, __c289, 18)),
+          call: S.optional(__S(9296, __c290, 16)),
+          activity: S.optional(__S(9297, __c290, 17)),
+          application: S.optional(__S(9298, __c290, 18)),
           application_id: S.optional(S.String),
-          interaction: S.optional(__S(9267, __c289, 19)),
-          nonce: S.optional(__S(9304, __c290, 24)),
+          interaction: S.optional(__S(9299, __c290, 19)),
+          nonce: S.optional(__S(9336, __c291, 24)),
           webhook_id: S.optional(S.String),
-          message_reference: S.optional(__S(9268, __c289, 20)),
-          thread: S.optional(__S(9089, __c284, 1)),
-          mention_channels: S.optional(__S(9270, __c289, 22)),
-          role_subscription_data: S.optional(__S(9271, __c289, 23)),
-          purchase_notification: S.optional(__S(9273, __c289, 25)),
+          message_reference: S.optional(__S(9300, __c290, 20)),
+          thread: S.optional(__S(9121, __c285, 1)),
+          mention_channels: S.optional(__S(9302, __c290, 22)),
+          role_subscription_data: S.optional(__S(9303, __c290, 23)),
+          purchase_notification: S.optional(__S(9305, __c290, 25)),
           position: S.optional(S.Number),
-          resolved: S.optional(__S(9280, __c290, 0)),
-          poll: S.optional(__S(9288, __c290, 8)),
-          shared_client_theme: S.optional(__S(9289, __c290, 9)),
-          interaction_metadata: S.optional(__S(9305, __c290, 25)),
-          message_snapshots: S.optional(__S(9296, __c290, 16)),
-          lobby_member: S.optional(__S(8992, __c281, 0)),
-          actor: S.optional(__S(4640, __c145, 0)),
+          resolved: S.optional(__S(9312, __c291, 0)),
+          poll: S.optional(__S(9320, __c291, 8)),
+          shared_client_theme: S.optional(__S(9321, __c291, 9)),
+          interaction_metadata: S.optional(__S(9337, __c291, 25)),
+          message_snapshots: S.optional(__S(9328, __c291, 16)),
+          lobby_member: S.optional(__S(9024, __c282, 0)),
+          actor: S.optional(__S(4960, __c155, 0)),
         }),
       ).annotate({ identifier: "BasicMessageResponse" });
   }
 }
-function __c291(j: number): any {
+function __c292(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20790,14 +20830,14 @@ function __c291(j: number): any {
           placeholder: S.optional(S.String),
           placeholder_version: S.optional(S.Number),
           title: S.optional(S.NullOr(S.String)),
-          application: S.optional(__S(9216, __c288, 0)),
+          application: S.optional(__S(9248, __c289, 0)),
           clip_created_at: S.optional(S.String),
-          clip_participants: S.optional(__S(9120, __c285, 0)),
+          clip_participants: S.optional(__S(9152, __c286, 0)),
         }),
       ).annotate({ identifier: "MessageAttachmentResponse" });
   }
 }
-function __c292(j: number): any {
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -20812,7 +20852,7 @@ function __c292(j: number): any {
         ]),
       );
     case 1:
-      return S.Array(__S(9344, __c292, 0));
+      return S.Array(__S(9376, __c293, 0));
     case 2:
       return S.Unknown.pipe(
         /*@__PURE__*/ T.UnionCases([
@@ -20831,7 +20871,7 @@ function __c292(j: number): any {
         ]),
       );
     case 3:
-      return S.Array(__S(9346, __c292, 2));
+      return S.Array(__S(9378, __c293, 2));
     case 4:
       return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
     case 5:
@@ -20869,56 +20909,56 @@ function __c292(j: number): any {
         S.Struct({
           type: S.Number,
           content: S.String,
-          mentions: __S(9120, __c285, 0),
-          mention_roles: __S(4576, __c143, 0),
-          attachments: __S(9248, __c289, 0),
-          embeds: __S(9261, __c289, 13),
+          mentions: __S(9152, __c286, 0),
+          mention_roles: __S(4896, __c153, 0),
+          attachments: __S(9280, __c290, 0),
+          embeds: __S(9293, __c290, 13),
           timestamp: S.String,
           edited_timestamp: S.NullOr(S.String),
           flags: S.Number,
-          components: __S(9345, __c292, 1),
-          stickers: S.optional(__S(9347, __c292, 3)),
-          sticker_items: S.optional(__S(9263, __c289, 15)),
+          components: __S(9377, __c293, 1),
+          stickers: S.optional(__S(9379, __c293, 3)),
+          sticker_items: S.optional(__S(9295, __c290, 15)),
           id: S.String,
           channel_id: S.String,
-          author: __S(4640, __c145, 0),
+          author: __S(4960, __c155, 0),
           pinned: S.Boolean,
           mention_everyone: S.Boolean,
           tts: S.Boolean,
-          call: S.optional(__S(9264, __c289, 16)),
-          activity: S.optional(__S(9265, __c289, 17)),
-          application: S.optional(__S(9266, __c289, 18)),
+          call: S.optional(__S(9296, __c290, 16)),
+          activity: S.optional(__S(9297, __c290, 17)),
+          application: S.optional(__S(9298, __c290, 18)),
           application_id: S.optional(S.String),
-          interaction: S.optional(__S(9267, __c289, 19)),
-          nonce: S.optional(__S(9348, __c292, 4)),
+          interaction: S.optional(__S(9299, __c290, 19)),
+          nonce: S.optional(__S(9380, __c293, 4)),
           webhook_id: S.optional(S.String),
-          message_reference: S.optional(__S(9268, __c289, 20)),
-          thread: S.optional(__S(9089, __c284, 1)),
-          mention_channels: S.optional(__S(9270, __c289, 22)),
-          role_subscription_data: S.optional(__S(9271, __c289, 23)),
-          purchase_notification: S.optional(__S(9273, __c289, 25)),
+          message_reference: S.optional(__S(9300, __c290, 20)),
+          thread: S.optional(__S(9121, __c285, 1)),
+          mention_channels: S.optional(__S(9302, __c290, 22)),
+          role_subscription_data: S.optional(__S(9303, __c290, 23)),
+          purchase_notification: S.optional(__S(9305, __c290, 25)),
           position: S.optional(S.Number),
-          resolved: S.optional(__S(9280, __c290, 0)),
-          poll: S.optional(__S(9288, __c290, 8)),
-          shared_client_theme: S.optional(__S(9289, __c290, 9)),
-          interaction_metadata: S.optional(__S(9349, __c292, 5)),
-          message_snapshots: S.optional(__S(9296, __c290, 16)),
-          lobby_member: S.optional(__S(8992, __c281, 0)),
-          actor: S.optional(__S(4640, __c145, 0)),
-          reactions: S.optional(__S(9299, __c290, 19)),
-          referenced_message: S.optional(S.NullOr(__S(9306, __c290, 26))),
+          resolved: S.optional(__S(9312, __c291, 0)),
+          poll: S.optional(__S(9320, __c291, 8)),
+          shared_client_theme: S.optional(__S(9321, __c291, 9)),
+          interaction_metadata: S.optional(__S(9381, __c293, 5)),
+          message_snapshots: S.optional(__S(9328, __c291, 16)),
+          lobby_member: S.optional(__S(9024, __c282, 0)),
+          actor: S.optional(__S(4960, __c155, 0)),
+          reactions: S.optional(__S(9331, __c291, 19)),
+          referenced_message: S.optional(S.NullOr(__S(9338, __c291, 26))),
         }),
       ).annotate({ identifier: "MessageResponse" });
   }
 }
-function __c293(j: number): any {
+function __c294(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           idle_timeout_seconds: S.optional(S.NullOr(S.Number)),
-          lobby_metadata: S.optional(S.NullOr(__S(5856, __c183, 0))),
-          member_metadata: S.optional(S.NullOr(__S(5856, __c183, 0))),
+          lobby_metadata: S.optional(S.NullOr(__S(6176, __c193, 0))),
+          member_metadata: S.optional(S.NullOr(__S(6176, __c193, 0))),
           secret: S.String.pipe(T.SensitiveValue({})),
           flags: S.optional(S.NullOr(S.Number)),
           name: S.optional(S.NullOr(S.String)),
@@ -20926,7 +20966,7 @@ function __c293(j: number): any {
       ).annotate({ identifier: "CreateOrJoinLobbyRequest" });
   }
 }
-function __c294(j: number): any {
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20943,7 +20983,7 @@ function __c294(j: number): any {
       ).annotate({ identifier: "CreatePinRequest" });
   }
 }
-function __c295(j: number): any {
+function __c296(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20957,7 +20997,7 @@ function __c295(j: number): any {
       ).annotate({ identifier: "CreateStageInstanceRequest" });
   }
 }
-function __c296(j: number): any {
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20973,7 +21013,7 @@ function __c296(j: number): any {
       ).annotate({ identifier: "StageInstanceResponse" });
   }
 }
-function __c297(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.Unknown.pipe(
@@ -20986,12 +21026,12 @@ function __c297(j: number): any {
       return S.suspend(() =>
         S.Struct({
           channel_id: S.String.pipe(T.Label()),
-          body: __S(9504, __c297, 0).pipe(T.HttpBody()),
+          body: __S(9536, __c298, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/channels/{channel_id}/threads", code: 200 })),
       ).annotate({ identifier: "CreateThreadRequest" });
   }
 }
-function __c298(j: number): any {
+function __c299(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21011,7 +21051,7 @@ function __c298(j: number): any {
       ).annotate({ identifier: "CreateThreadFromMessageRequest" });
   }
 }
-function __c299(j: number): any {
+function __c300(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21031,14 +21071,14 @@ function __c299(j: number): any {
           id: S.String,
           name: S.String,
           type: S.Number,
-          user: S.optional(__S(4640, __c145, 0)),
+          user: S.optional(__S(4960, __c155, 0)),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           url: S.optional(S.String),
         }),
       ).annotate({ identifier: "GuildIncomingWebhookResponse" });
   }
 }
-function __c300(j: number): any {
+function __c301(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21055,7 +21095,7 @@ function __c300(j: number): any {
       ).annotate({ identifier: "CrosspostMessageRequest" });
   }
 }
-function __c301(j: number): any {
+function __c302(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21072,7 +21112,7 @@ function __c301(j: number): any {
       ).annotate({ identifier: "DeleteAllMessageReactionsRequest" });
   }
 }
-function __c302(j: number): any {
+function __c303(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21090,7 +21130,7 @@ function __c302(j: number): any {
       ).annotate({ identifier: "DeleteAllMessageReactionsByEmojiRequest" });
   }
 }
-function __c303(j: number): any {
+function __c304(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21107,7 +21147,7 @@ function __c303(j: number): any {
       ).annotate({ identifier: "DeleteApplicationCommandRequest" });
   }
 }
-function __c304(j: number): any {
+function __c305(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21124,7 +21164,7 @@ function __c304(j: number): any {
       ).annotate({ identifier: "DeleteApplicationEmojiRequest" });
   }
 }
-function __c305(j: number): any {
+function __c306(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21140,7 +21180,7 @@ function __c305(j: number): any {
       ).annotate({ identifier: "DeleteApplicationUserRoleConnectionRequest" });
   }
 }
-function __c306(j: number): any {
+function __c307(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21157,7 +21197,7 @@ function __c306(j: number): any {
       ).annotate({ identifier: "DeleteAutoModerationRuleRequest" });
   }
 }
-function __c307(j: number): any {
+function __c308(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21235,12 +21275,12 @@ function __c307(j: number): any {
         ]),
       );
     case 2:
-      return S.suspend(() => __S(9825, __c307, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(9857, __c308, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "DeleteChannelResponse",
       });
   }
 }
-function __c308(j: number): any {
+function __c309(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21257,7 +21297,7 @@ function __c308(j: number): any {
       ).annotate({ identifier: "DeleteChannelPermissionOverwriteRequest" });
   }
 }
-function __c309(j: number): any {
+function __c310(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21270,7 +21310,7 @@ function __c309(j: number): any {
       ).annotate({ identifier: "DeleteDeprecatedPinRequest" });
   }
 }
-function __c310(j: number): any {
+function __c311(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21287,7 +21327,7 @@ function __c310(j: number): any {
       ).annotate({ identifier: "DeleteEntitlementRequest" });
   }
 }
-function __c311(j: number): any {
+function __c312(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21304,7 +21344,7 @@ function __c311(j: number): any {
       ).annotate({ identifier: "DeleteGroupDmUserRequest" });
   }
 }
-function __c312(j: number): any {
+function __c313(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21322,7 +21362,7 @@ function __c312(j: number): any {
       ).annotate({ identifier: "DeleteGuildApplicationCommandRequest" });
   }
 }
-function __c313(j: number): any {
+function __c314(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21335,7 +21375,7 @@ function __c313(j: number): any {
       ).annotate({ identifier: "DeleteGuildEmojiRequest" });
   }
 }
-function __c314(j: number): any {
+function __c315(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21352,7 +21392,7 @@ function __c314(j: number): any {
       ).annotate({ identifier: "DeleteGuildIntegrationRequest" });
   }
 }
-function __c315(j: number): any {
+function __c316(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21365,7 +21405,7 @@ function __c315(j: number): any {
       ).annotate({ identifier: "DeleteGuildMemberRequest" });
   }
 }
-function __c316(j: number): any {
+function __c317(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21383,7 +21423,7 @@ function __c316(j: number): any {
       ).annotate({ identifier: "DeleteGuildMemberRoleRequest" });
   }
 }
-function __c317(j: number): any {
+function __c318(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21394,7 +21434,7 @@ function __c317(j: number): any {
       ).annotate({ identifier: "DeleteGuildRoleRequest" });
   }
 }
-function __c318(j: number): any {
+function __c319(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21411,7 +21451,7 @@ function __c318(j: number): any {
       ).annotate({ identifier: "DeleteGuildScheduledEventRequest" });
   }
 }
-function __c319(j: number): any {
+function __c320(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21429,7 +21469,7 @@ function __c319(j: number): any {
       ).annotate({ identifier: "DeleteGuildScheduledEventExceptionRequest" });
   }
 }
-function __c320(j: number): any {
+function __c321(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21446,7 +21486,7 @@ function __c320(j: number): any {
       ).annotate({ identifier: "DeleteGuildSoundboardSoundRequest" });
   }
 }
-function __c321(j: number): any {
+function __c322(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21459,7 +21499,7 @@ function __c321(j: number): any {
       ).annotate({ identifier: "DeleteGuildStickerRequest" });
   }
 }
-function __c322(j: number): any {
+function __c323(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21472,7 +21512,7 @@ function __c322(j: number): any {
       ).annotate({ identifier: "DeleteGuildTemplateRequest" });
   }
 }
-function __c323(j: number): any {
+function __c324(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21482,7 +21522,7 @@ function __c323(j: number): any {
       ).annotate({ identifier: "DeleteLobbyRequest" });
   }
 }
-function __c324(j: number): any {
+function __c325(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21495,7 +21535,7 @@ function __c324(j: number): any {
       ).annotate({ identifier: "DeleteLobbyMemberRequest" });
   }
 }
-function __c325(j: number): any {
+function __c326(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21512,7 +21552,7 @@ function __c325(j: number): any {
       ).annotate({ identifier: "DeleteMessageRequest" });
   }
 }
-function __c326(j: number): any {
+function __c327(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21530,7 +21570,7 @@ function __c326(j: number): any {
       ).annotate({ identifier: "DeleteMyMessageReactionRequest" });
   }
 }
-function __c327(j: number): any {
+function __c328(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21548,7 +21588,7 @@ function __c327(j: number): any {
       ).annotate({ identifier: "DeleteOriginalWebhookMessageRequest" });
   }
 }
-function __c328(j: number): any {
+function __c329(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21565,7 +21605,7 @@ function __c328(j: number): any {
       ).annotate({ identifier: "DeletePinRequest" });
   }
 }
-function __c329(j: number): any {
+function __c330(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21573,23 +21613,6 @@ function __c329(j: number): any {
           channel_id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "DELETE", uri: "/stage-instances/{channel_id}", code: 200 })),
       ).annotate({ identifier: "DeleteStageInstanceRequest" });
-  }
-}
-function __c330(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          channel_id: S.String.pipe(T.Label()),
-          user_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/channels/{channel_id}/thread-members/{user_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteThreadMemberRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
