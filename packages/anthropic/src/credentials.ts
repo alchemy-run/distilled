@@ -62,8 +62,9 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
 
 /**
  * Reads ANTHROPIC_API_KEY or ANTHROPIC_AUTH_TOKEN, and optionally
- * ANTHROPIC_BASE_URL and ANTHROPIC_VERSION. With both set, the auth token is
- * the credential sent.
+ * ANTHROPIC_BASE_URL and ANTHROPIC_VERSION. With both set, the API key is
+ * the credential sent, as in Anthropic's own SDKs and CLI: unset it to use
+ * the token.
  *
  * Its configuration is read and checked once, when the layer is built: a
  * problem there fails the layer with `ConfigError`.
@@ -89,7 +90,9 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
         : Effect.succeed(
             Effect.succeed({
               apiKey: Option.getOrElse(config.apiKey, () => Redacted.make("")),
-              authToken: Option.getOrUndefined(config.authToken),
+              authToken: Option.isSome(config.apiKey)
+                ? undefined
+                : Option.getOrUndefined(config.authToken),
               apiBaseUrl: config.apiBaseUrl,
               version: config.version,
             } satisfies Config),
