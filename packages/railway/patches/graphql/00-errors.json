@@ -203,7 +203,6 @@
         "category": "server",
         "matchers": [
           {
-            "code": "INTERNAL_SERVER_ERROR",
             "messageIncludes": "Failed to create service domain"
           }
         ],

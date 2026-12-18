@@ -303,7 +303,7 @@ export class RailwayServiceDomainCreateFailed extends S.TaggedError<RailwayServi
 const RailwayServiceDomainCreateFailedSpec: ErrorSpec<RailwayServiceDomainCreateFailed> = errorSpec(
   RailwayServiceDomainCreateFailed,
   "RailwayServiceDomainCreateFailed",
-  [{ code: "INTERNAL_SERVER_ERROR", messageIncludes: "Failed to create service domain" }],
+  [{ messageIncludes: "Failed to create service domain" }],
   { retryable: true },
 );
 
