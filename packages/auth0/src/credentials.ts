@@ -19,6 +19,8 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { invalidHostLabelConfig } from "@distilled.cloud/core/protocol-http";
+import { reveal } from "@distilled.cloud/core/redacted";
+import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
@@ -170,6 +172,7 @@ export const makeClientCredentials = (
             client_secret: config.clientSecret,
             audience: config.audience ?? managementAudienceForDomain(config.domain),
           }).pipe(
+            Effect.provide(lenient),
             Effect.provideService(
               Credentials,
               Effect.succeed({
@@ -185,13 +188,21 @@ export const makeClientCredentials = (
           const reason = failureReason(cause);
           return exchangeFailed(status === undefined ? reason : `${status} ${reason}`, status);
         }),
+        Effect.flatMap((issued): Effect.Effect<CachedToken, TokenRequestFailed> => {
+          const token = reveal(issued?.access_token);
+          if (typeof token !== "string" || typeof issued.expires_in !== "number") {
+            return Effect.fail(
+              exchangeFailed("unexpected token response: no access_token or expires_in", status),
+            );
+          }
+          return Effect.succeed({
+            config: { token: Redacted.make(token), domain: config.domain, apiBaseUrl },
+            refreshAt: Date.now() + issued.expires_in * 1000 - TOKEN_REFRESH_WINDOW_MS,
+          });
+        }),
       );
     });
-    const mint = Effect.map(exchange, (token): CachedToken => ({
-      config: { token: token.access_token, domain: config.domain, apiBaseUrl },
-      refreshAt: Date.now() + token.expires_in * 1000 - TOKEN_REFRESH_WINDOW_MS,
-    }));
-    return refreshing(mint, (cached) => cached.refreshAt, {
+    return refreshing(exchange, (cached) => cached.refreshAt, {
       onTimeout: (timeoutMs) =>
         new TokenRequestFailed({
           message: `Auth0 client-credentials exchange timed out after ${timeoutMs / 1000} s`,
