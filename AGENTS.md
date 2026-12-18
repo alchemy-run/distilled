@@ -174,9 +174,13 @@ number.
     call the generated operation. The call then gets the SDK's typed
     errors, retries, telemetry and response checks like any other call.
     Load the operation lazily, from a small module, so a bundle that never
-    exchanges a token leaves it out. Example: WeChat's `credentials.ts`
-    loads `getStableAccessToken` with
-    `loadModule(() => import("./token-operation.ts"))`; a hand-built
+    exchanges a token leaves it out. The token call must not follow the
+    caller's scope: run it under `lenient` response validation, and give
+    it its own `Credentials` and endpoint, not the caller's `Endpoint` or
+    proxy layer. Example: WeChat's `credentials.ts` loads
+    `getStableAccessToken` with
+    `loadModule(() => import("./token-operation.ts"))`; #2645 moved 9 such
+    calls in 7 SDKs and lists what changed for callers. A hand-built
     `POST /oauth/token` in `credentials.ts` is not accepted.
 
 ## Getting the repo
