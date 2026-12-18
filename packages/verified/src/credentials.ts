@@ -24,16 +24,14 @@ import { toBase64 } from "@distilled.cloud/core/base64";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
-import * as Schema from "effect/Schema";
 import { TokenRequestFailed } from "./errors.ts";
 
 /** The eSign API root. The AML API is under `<baseUrl>/aml/v1`. */
@@ -125,10 +123,6 @@ export interface PasswordConfig {
   readonly withoutIpLock?: boolean;
 }
 
-const TokenResponse = /*@__PURE__*/ Schema.Struct({
-  token: /*@__PURE__*/ Schema.Redacted(Schema.String),
-});
-
 const loginFailed = (reason: string, status: number | undefined) =>
   new TokenRequestFailed({ message: `Verified login failed: ${reason}`, status });
 
@@ -161,23 +155,31 @@ const makePasswordCredentials = (
     const basic = Redacted.make(
       `Basic ${toBase64(`${config.email}:${Redacted.value(config.password)}`)}`,
     );
-    const login = Effect.suspend(() =>
-      client.execute(
-        HttpClientRequest.post(
-          `${checked.baseUrl}/auth${config.withoutIpLock ? "?withoutIpLock=1" : ""}`,
-        ).pipe(HttpClientRequest.setHeader("Authorization", Redacted.value(basic))),
-      ),
-    ).pipe(
-      Effect.flatMap(HttpClientResponse.filterStatusOk),
-      Effect.mapError((cause) => loginFailed(cause.message, cause.response?.status)),
-      Effect.flatMap((response) =>
-        HttpClientResponse.schemaBodyJson(TokenResponse)(response).pipe(
-          Effect.mapError(() => loginFailed("the response has no token", response.status)),
+    let status: number | undefined;
+    const tapped = HttpClient.tap(client, (response) =>
+      Effect.sync(() => {
+        status = response.status;
+      }),
+    );
+    const login = loadModule(() => import("./login-operation.ts")).pipe(
+      Effect.flatMap(({ createAuth }) =>
+        createAuth({
+          authorization: basic,
+          ...(config.withoutIpLock ? { withoutIpLock: 1 } : {}),
+        }).pipe(
+          Effect.provideService(Credentials, Effect.succeed({ ...checked, namespace: undefined })),
+          Effect.provideService(HttpClient.HttpClient, tapped),
         ),
       ),
+      Effect.mapError((cause) => loginFailed(cause.message || cause._tag, status)),
+      Effect.flatMap((response) =>
+        response.token === undefined
+          ? Effect.fail(loginFailed("the response has no token", status))
+          : Effect.succeed(response.token),
+      ),
     );
-    const mint = Effect.map(login, (response): CachedConfig => ({
-      config: { ...checked, token: response.token },
+    const mint = Effect.map(login, (token): CachedConfig => ({
+      config: { ...checked, token },
       refreshAt: Date.now() + TOKEN_LIFETIME_MS - TOKEN_REFRESH_WINDOW_MS,
     }));
     return refreshing(mint, (cached) => cached.refreshAt, {
