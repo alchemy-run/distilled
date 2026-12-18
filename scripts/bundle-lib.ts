@@ -78,6 +78,7 @@ const CORE_GROUPS: Record<string, string[]> = {
     "config",
     "pagination",
     "retry",
+    "retry-after",
     "sdk-error",
     "trait",
     "unknown-error",
@@ -87,14 +88,7 @@ const CORE_GROUPS: Record<string, string[]> = {
     "schema-lite-typed",
   ],
   // REST/JSON SDKs (everything but AWS).
-  rest: [
-    "errors",
-    "schema-lite",
-    "error-category",
-    "protocol-http",
-    "protocol-rest",
-    "retry-after",
-  ],
+  rest: ["errors", "schema-lite", "error-category", "protocol-http", "protocol-rest"],
   // AWS: real Effect Schema, lazy schema tables, SigV4 crypto.
   aws: ["schema", "chunks", "crypto"],
   xml: ["xml"],

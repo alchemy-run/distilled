@@ -239,6 +239,11 @@ const ENV_SERVER_RETRY_HINT_CAP_MS = "DISTILLED_SERVER_RETRY_HINT_CAP_MS";
  * via `Layer.succeed(ServerRetryHintCapMs, n)`, that value wins over the
  * environment.
  *
+ * Built-in REST (`Backoff`) and GraphQL query retries fail fast without
+ * retrying when a server `Retry-After` hint exceeds this cap (and wait
+ * `max(backoff, hint)` when within it), whereas {@link serverHintMillis}
+ * clamps hints to this cap.
+ *
  * @example
  * ```ts
  * Effect.retry(op, policy).pipe(

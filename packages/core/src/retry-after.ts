@@ -16,7 +16,18 @@
  */
 
 import * as Duration from "effect/Duration";
-import { RETRYABLE_HTTP_STATUSES } from "./errors.ts";
+
+/**
+ * HTTP status codes whose corresponding error class in `HTTP_STATUS_MAP`
+ * declares a `retryAfter` field. The retry policy waits at least
+ * `error.retryAfter` for these.
+ *
+ * `matchError` implementations should only pass `retryAfter` into the
+ * constructor when the status is in this set; passing it on non-retryable
+ * classes (BadRequest/Unauthorized/etc.) would silently retain it as a
+ * stale field on the instance and pollute serialized output.
+ */
+export const RETRYABLE_HTTP_STATUSES = /*@__PURE__*/ new Set([408, 423, 429, 500, 502, 503, 504]);
 
 /**
  * Header bag -- case-insensitive lookup is the caller's responsibility.
