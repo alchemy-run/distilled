@@ -6527,6 +6527,7 @@ export interface Document {
   readonly cycle: Cycle | null;
   readonly documentContentId: string | null;
   readonly generalAccess: "edit" | "comment" | "view" | null;
+  readonly headings: ReadonlyArray<DocumentHeading>;
   readonly hiddenAt: string | null;
   readonly icon: string | null;
   readonly id: string;
@@ -6634,6 +6635,13 @@ export interface DocumentEdge {
   readonly node: Document;
 }
 
+/** A heading in a document, with a link that opens the document at that heading. */
+export interface DocumentHeading {
+  readonly level: number;
+  readonly title: string;
+  readonly url: string;
+}
+
 /** A notification related to a document, such as comments, mentions, content changes, or document lifecycle events. */
 export interface DocumentNotification {
   readonly actor: User | null;
@@ -6700,6 +6708,7 @@ export interface DocumentSearchResult {
   readonly cycle: Cycle | null;
   readonly documentContentId: string | null;
   readonly generalAccess: "edit" | "comment" | "view" | null;
+  readonly headings: ReadonlyArray<DocumentHeading>;
   readonly hiddenAt: string | null;
   readonly icon: string | null;
   readonly id: string;
@@ -12246,6 +12255,12 @@ export const DocumentEdge: TypeMeta = {
     return DocumentEdgeFields;
   },
 };
+export const DocumentHeading: TypeMeta = {
+  name: "DocumentHeading",
+  get fields() {
+    return DocumentHeadingFields;
+  },
+};
 export const DocumentNotification: TypeMeta = {
   name: "DocumentNotification",
   get fields() {
@@ -15501,6 +15516,7 @@ const DocumentFields: TypeMeta["fields"] = {
   cycle: objectField("cycle", Cycle),
   documentContentId: scalarField("documentContentId"),
   generalAccess: scalarField("generalAccess"),
+  headings: listField("headings", DocumentHeading),
   hiddenAt: scalarField("hiddenAt"),
   icon: scalarField("icon"),
   id: scalarField("id"),
@@ -15609,6 +15625,12 @@ const DocumentEdgeFields: TypeMeta["fields"] = {
   node: objectField("node", Document),
 };
 
+const DocumentHeadingFields: TypeMeta["fields"] = {
+  level: scalarField("level"),
+  title: scalarField("title"),
+  url: scalarField("url"),
+};
+
 const DocumentNotificationFields: TypeMeta["fields"] = {
   actor: objectField("actor", User),
   archivedAt: scalarField("archivedAt"),
@@ -15662,6 +15684,7 @@ const DocumentSearchResultFields: TypeMeta["fields"] = {
   cycle: objectField("cycle", Cycle),
   documentContentId: scalarField("documentContentId"),
   generalAccess: scalarField("generalAccess"),
+  headings: listField("headings", DocumentHeading),
   hiddenAt: scalarField("hiddenAt"),
   icon: scalarField("icon"),
   id: scalarField("id"),
