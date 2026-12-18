@@ -38,12 +38,6 @@
       "worker": "./src/traits.ts",
       "default": "./lib/traits.js"
     },
-    "./Pagination": {
-      "types": "./lib/pagination.d.ts",
-      "bun": "./src/pagination.ts",
-      "worker": "./src/pagination.ts",
-      "default": "./lib/pagination.js"
-    },
     "./Protocol": {
       "types": "./lib/protocol.d.ts",
       "bun": "./src/protocol.ts",
