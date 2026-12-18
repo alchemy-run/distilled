@@ -145,12 +145,14 @@ export interface PaymentAddress {
 export interface InvoiceLineItem {
   /** Text shown under the item on the invoice, its email, and its PDF, read from the variant's `description`. A custom charge sets it with the item's `description`. A product variant keeps its own. Null when the variant has none or has since been deleted. */
   description: string | null;
-  /** The promo discount applied to this item, in the payment's `currency`. Null when no discount was recorded. */
+  /** Everything taken off this item, in the payment's `currency`: its `item_discount_amount` plus its share of the invoice's own discount. Null when no discount was recorded. */
   discount_amount: Money | null;
   /** Line item ID, prefixed `li_`. Null when the payment predates item snapshots and the item is read from the payment's variant. */
   id: string | null;
   /** The part of `unit_amount` that is a recurring variant's one-time upfront fee, the variant's `initial_price`, charged on this invoice only. The rest of `unit_amount` is the first billing period. A trial has no first-period charge. Null for one-time items, renewal invoices, items with no upfront fee, and items whose variant prices changed after the invoice was priced. */
   initial_price: Money | null;
+  /** The amount taken off this item by itself, set with the item's `discount_amount` when the invoice was written, in the payment's `currency`. `0` when the item has none. */
+  item_discount_amount: Money;
   /** The item's name as shown at checkout (the product title, else the variant title). */
   label: string | null;
   /** The product the variant belongs to, prefixed `prod_`. Null for a variant with no product. */
@@ -239,6 +241,8 @@ export interface Invoice {
   customer_name: string | null;
   /** True when `DELETE /invoices/{id}` can delete this invoice. A draft qualifies unless it is scheduled or bills a subscription. A void invoice qualifies unless it collected money or still awaits a bank wire. */
   deletable: boolean;
+  /** The invoice's own discount, as written with `discount_amount`, before it is shared across the line items. Each line item's `item_discount_amount` is taken off on top of it. On a renewal invoice, what the subscription's promo code takes off. `0` when there is none. */
+  discount_amount: Money;
   due_at: string | null;
   email_address: string | null;
   id: string;
@@ -482,6 +486,8 @@ export interface CreateInvoiceRequest {
   charge_at_subscription_start?: boolean | undefined;
   /** The contact name when creating an email-only member. */
   customer_name?: string | null | undefined;
+  /** An amount taken off the invoice's items, in their currency. The items share it by what each has left after its own `discount_amount`, and the buyer fee is charged on what is left. It can't be more than the items come to after their own discounts. What is left must be 0, or at least $1.00 in the invoice's currency. It applies to this invoice only, never to renewals. `null` or `0` removes it. Can be updated on drafts. Above 0, requires plan:create. So does keeping it while items are added, removed or come to less, or while the first charge moves, unless the request removes it. */
+  discount_amount?: number | null | undefined;
   /** When payment is due, as an ISO 8601 timestamp. */
   due_at?: string | null | undefined;
   /** Resolve or create the member for this email, creating a Whop user when none exists. Mutually exclusive with member_id. */
@@ -758,6 +764,8 @@ export interface UpdateInvoiceRequest {
   buyer_fee_percentage?: number | undefined;
   /** When true, the customer pays only each item's initial fee now, and their payment method is first charged the renewal price at `subscription_starts_at`. The membership is `scheduled` and has no access until then. Needs `subscription_starts_at`, items that all renew, no split pay, and renewals that charge the payment method. With nothing due now, it also needs `payment_method_id`. Defaults to `false`. Can be updated on drafts. */
   charge_at_subscription_start?: boolean | undefined;
+  /** An amount taken off the invoice's items, in their currency. The items share it by what each has left after its own `discount_amount`, and the buyer fee is charged on what is left. It can't be more than the items come to after their own discounts. What is left must be 0, or at least $1.00 in the invoice's currency. It applies to this invoice only, never to renewals. `null` or `0` removes it. Can be updated on drafts. Above 0, requires plan:create. So does keeping it while items are added, removed or come to less, or while the first charge moves, unless the request removes it. */
+  discount_amount?: number | null | undefined;
   /** When payment is due, as an ISO 8601 timestamp. */
   due_at?: string | null | undefined;
   /** The variants being invoiced, all in the same currency. Each variant may appear once. Use quantity for multiple units. A recurring variant must belong to a product. Its first invoice charges `initial_price` plus `renewal_price`. Later invoices charge only `renewal_price`. When the variant has `trial_period_days`, the first invoice charges only `initial_price`. Paying it starts the trial, and the first renewal is billed when the trial ends. A customer who already had a subscription to the variant gets no trial, so paying starts a paid billing period immediately. Renewal invoices never start a trial. When the trial leaves nothing due, issuing or sending needs a `payment_method_id` or the `send_invoice` collection method. The subscription uses the `collection_method` the invoice was sent or issued with. A finite payment count includes the first paid invoice. With several items, every item that has a product must be a regular product, and all items need compatible payment, tax, access, and trial settings. */
@@ -1251,6 +1259,7 @@ function __c6(j: number): any {
           billing_address: S.optional(S.NullOr(__S(208, __c13, 0))),
           buyer_fee_percentage: S.optional(S.Number),
           charge_at_subscription_start: S.optional(S.Boolean),
+          discount_amount: S.optional(S.NullOr(S.Number)),
           due_at: S.optional(S.NullOr(S.String)),
           items: S.optional(__S(209, __c13, 1)),
           mailing_address_id: S.optional(S.NullOr(S.String)),
@@ -1337,6 +1346,7 @@ function __c10(j: number): any {
           discount_amount: S.NullOr(__S(161, __c10, 1)),
           id: S.NullOr(S.String),
           initial_price: S.NullOr(__S(161, __c10, 1)),
+          item_discount_amount: __S(161, __c10, 1),
           label: S.NullOr(S.String),
           product_id: S.NullOr(S.String),
           quantity: S.Number,
@@ -1396,6 +1406,7 @@ function __c10(j: number): any {
           created_at: S.String,
           customer_name: S.NullOr(S.String),
           deletable: S.Boolean,
+          discount_amount: __S(161, __c10, 1),
           due_at: S.NullOr(S.String),
           email_address: S.NullOr(S.String),
           id: S.String,
@@ -1444,6 +1455,7 @@ function __c11(j: number): any {
           buyer_fee_percentage: S.optional(S.Number),
           charge_at_subscription_start: S.optional(S.Boolean),
           customer_name: S.optional(S.NullOr(S.String)),
+          discount_amount: S.optional(S.NullOr(S.Number)),
           due_at: S.optional(S.NullOr(S.String)),
           email_address: S.optional(S.NullOr(S.String)),
           items: __S(209, __c13, 1),

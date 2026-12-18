@@ -831,6 +831,9 @@ export type GetPlatformTrendsReportResponseDataColumnsItemUnit =
   | "money"
   | "count"
   | "rate"
+  | "seconds"
+  | "days"
+  | "weeks"
   | "months"
   | "years";
 export interface GetPlatformTrendsReportResponseDataColumnsItem {
