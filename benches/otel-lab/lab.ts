@@ -238,7 +238,7 @@ const providers = Layer.mergeAll(
 
 const railway = Layer.mergeAll(
   GraphQLLive,
-  CredentialsFromToken({ token: Redacted.make("railway-token") }),
+  CredentialsFromToken({ token: Redacted.make("railway-token"), tokenKind: "account" }),
 );
 
 const aws = Layer.mergeAll(AwsCredentials.mock, Region.of("us-east-1"));
