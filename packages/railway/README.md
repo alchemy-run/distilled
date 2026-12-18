@@ -129,13 +129,36 @@ never produce a GraphQL body are `GraphQLTransportError`. Queries retry
 retryable errors up to 5 times; mutations never retry. The declarations
 live in [`patches/graphql/`](patches/graphql/README.md).
 
+## Environment config
+
+`Environment.config`, `environmentPatchCommit({ patch })` and
+`environmentStageChanges({ input })` are typed `EnvironmentConfig`, compiled
+from the JSON Schema Railway publishes for that scalar. The scalar is wrapped
+in `OpaqueScalar` on outputs so it is read whole (unwrapping to
+`EnvironmentConfig` in `Query.fn` and `Query.map`). Calling
+`Environment.config({ decryptVariables: true })` or
+`EnvironmentPatch.patch({ decryptVariables: true })` returns environment
+variable secrets unredacted in plain text (not wrapped in `Redacted`), so
+treat the returned object as sensitive when decryption is enabled:
+
+```ts
+import { Query } from "@distilled.cloud/core/query";
+import { Railway, type EnvironmentConfig } from "@distilled.cloud/railway";
+
+const readConfig = Query.fn((id: string) => Railway.environment({ id }).config);
+
+const commit = Query.fn((environmentId: string, patch: EnvironmentConfig) =>
+  Railway.environmentPatchCommit({ environmentId, patch, skipDeploys: true }),
+);
+```
+
 ## Generate
 
 ```sh
-node --conditions=bun scripts/convert.ts
-node --conditions=bun scripts/generate.ts
-pnpm exec oxfmt src/graphql.ts
+pnpm generate railway
 ```
 
-Conversion reads the mirrored introspection schema. Generation reads
-`.generated-graphql/railway.json`. Never edit `src/graphql.ts` by hand.
+Generation converts the mirrored introspection schema in memory, compiles the
+mirrored `environment.schema.json` to `src/environment-config.ts`, writes
+`src/graphql.ts`, and formats the generated files. Never edit `src/graphql.ts`
+or `src/environment-config.ts` by hand.
