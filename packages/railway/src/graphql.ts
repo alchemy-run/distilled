@@ -67,6 +67,17 @@ const RailwayInternalErrorSpec: ErrorSpec<RailwayInternalError> = errorSpec(
   { global: true },
 );
 
+/** Railway rejected the service name the caller sent. Sending it again fails the same way: choose a valid name. */
+export class RailwayInvalidServiceName extends S.TaggedError<RailwayInvalidServiceName>()(
+  "RailwayInvalidServiceName",
+  errorFields,
+).pipe(Category.withBadRequestError) {}
+const RailwayInvalidServiceNameSpec: ErrorSpec<RailwayInvalidServiceName> = errorSpec(
+  RailwayInvalidServiceName,
+  "RailwayInvalidServiceName",
+  [{ messageIncludes: "Invalid service name" }],
+);
+
 /** The login session does not exist: it was cancelled, consumed, or expired. Stop polling and start a new session. */
 export class RailwayLoginSessionNotFound extends S.TaggedError<RailwayLoginSessionNotFound>()(
   "RailwayLoginSessionNotFound",
@@ -311,6 +322,7 @@ export type RailwayError =
   | RailwayCustomDomainCreateFailed
   | RailwayForbidden
   | RailwayInternalError
+  | RailwayInvalidServiceName
   | RailwayLoginSessionNotFound
   | RailwayNotFound
   | RailwayOperationInProgress
@@ -18054,14 +18066,14 @@ export const Railway = {
     ),
   serviceCreate: (args: {
     readonly input: ServiceCreateInput;
-  }): Query<Service, RailwayNotFound | RailwayGlobalError> =>
+  }): Query<Service, RailwayInvalidServiceName | RailwayNotFound | RailwayGlobalError> =>
     root(
       "mutation",
       "serviceCreate",
       Service,
       args,
       { input: "ServiceCreateInput!" },
-      [RailwayNotFoundSpec, ...globalErrors],
+      [RailwayInvalidServiceNameSpec, RailwayNotFoundSpec, ...globalErrors],
       { type: "Service!" },
     ),
   serviceDelete: (args: {
