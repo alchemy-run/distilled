@@ -205,7 +205,19 @@ export type OperationAction =
   | "mark_migration_prepared"
   | "update_catalog"
   | "epc_sync"
-  | "epc_endpoint_intent";
+  | "epc_endpoint_intent"
+  | "upgrade_pg_version_precheck"
+  | "upgrade_pg_version_fence"
+  | "upgrade_pg_version_prepare"
+  | "upgrade_pg_version_run"
+  | "upgrade_pg_version_delete_worker"
+  | "upgrade_pg_version_create_target"
+  | "upgrade_pg_version_validate_target"
+  | "upgrade_pg_version_cutover"
+  | "upgrade_pg_version_restore"
+  | "upgrade_pg_version_restart_compute"
+  | "upgrade_pg_version_rollback"
+  | "upgrade_pg_version_cleanup";
 /** Lifecycle state of the operation. `scheduling`: queued, not yet started. `running`: actively executing. `finished`: completed successfully. `failed`: ended with a failure. `error`: ended with a terminal error. `cancelling`: cancellation requested but not yet complete. `cancelled`: stopped before completion. `skipped`: bypassed without executing. */
 export type OperationStatus =
   | "scheduling"
