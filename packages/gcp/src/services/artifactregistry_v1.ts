@@ -136,23 +136,23 @@ export type DocumentMapList = Array<DocumentMap>;
 export interface Status {
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
 }
 /** The request message for Operations.CancelOperation. */
 export interface CancelOperationRequest {}
@@ -168,12 +168,12 @@ export interface CancelProjectsLocationsOperationsRequest {
 export interface Empty {}
 /** The request for checking an artifact for streaming. */
 export interface CheckPrewarmedArtifactRequest {
-  /** Optional. The artifact version Format: projects/{project}/locations/{location}/repositories/{repository}/packages/{package}/versions/{version} */
-  version?: string | undefined;
-  /** Optional. The artifact tag Format:projects/{project}/locations/{location}/repositories/{repository}/packages/{package}/tags/{tag} */
-  tag?: string | undefined;
   /** Optional. The location of the prewarmed artifact. multi-region is not supported for this field. */
   streamLocation?: string | undefined;
+  /** Optional. The artifact tag Format:projects/{project}/locations/{location}/repositories/{repository}/packages/{package}/tags/{tag} */
+  tag?: string | undefined;
+  /** Optional. The artifact version Format: projects/{project}/locations/{location}/repositories/{repository}/packages/{package}/versions/{version} */
+  version?: string | undefined;
 }
 export interface CheckPrewarmedArtifactProjectsLocationsRepositoriesRequest extends CheckPrewarmedArtifactRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -184,102 +184,26 @@ export interface CheckPrewarmedArtifactProjectsLocationsRepositoriesRequest exte
 export type PrewarmedArtifactStateEnum = "STATE_UNSPECIFIED" | "CACHING" | "ACTIVE" | "FAILED";
 /** PrewarmedArtifact represents a streamed artifact. */
 export interface PrewarmedArtifact {
-  /** Output only. The time the artifact was first prewarmed. */
-  createTime?: string | undefined;
   /** URL to access the image. Example: us-west4-docker.pkg.dev/test-project/test-repo/nginx@sha256:e9954c1fc875017be1c3e36eca16be2d9e9bccc4bf072163515467d6a823c7cf */
   uri?: string | undefined;
-  /** The expiration time of the prewarmed artifact. */
-  expirationTime?: string | undefined;
-  /** The location of the prewarmed artifact. */
-  location?: string | undefined;
-  /** Output only. The compressed size of the prewarmed artifact in bytes. This is the size counted against the prewarm storage quota. */
-  sizeBytes?: string | undefined;
-  /** Output only. The error message if the state is `FAILED`. */
-  errorMessage?: string | undefined;
   /** Output only. The caching state of the prewarmed artifact. */
   state?: PrewarmedArtifactStateEnum | undefined;
+  /** The expiration time of the prewarmed artifact. */
+  expirationTime?: string | undefined;
+  /** Output only. The error message if the state is `FAILED`. */
+  errorMessage?: string | undefined;
+  /** Output only. The compressed size of the prewarmed artifact in bytes. This is the size counted against the prewarm storage quota. */
+  sizeBytes?: string | undefined;
+  /** Output only. The time the artifact was first prewarmed. */
+  createTime?: string | undefined;
+  /** The location of the prewarmed artifact. */
+  location?: string | undefined;
 }
 /** The response for checking an artifact for streaming. */
 export interface CheckPrewarmedArtifactResponse {
   /** The prewarmed artifact that was checked. */
   prewarmedArtifact?: PrewarmedArtifact | undefined;
 }
-export type PlatformLogsConfigLoggingStateEnum =
-  | "LOGGING_STATE_UNSPECIFIED"
-  | "ENABLED"
-  | "DISABLED";
-export type PlatformLogsConfigSeverityLevelEnum =
-  | "SEVERITY_LEVEL_UNSPECIFIED"
-  | "DEBUG"
-  | "INFO"
-  | "NOTICE"
-  | "WARNING"
-  | "ERROR"
-  | "CRITICAL"
-  | "ALERT"
-  | "EMERGENCY";
-/** The platform logs config for a project or a repository. */
-export interface PlatformLogsConfig {
-  /** Optional. The state of the platform logs: enabled or disabled. */
-  loggingState?: PlatformLogsConfigLoggingStateEnum | (string & {}) | undefined;
-  /** Optional. The severity level for the logs. Logs will be generated if their severity level is >= than the value of the severity level mentioned here. */
-  severityLevel?: PlatformLogsConfigSeverityLevelEnum | (string & {}) | undefined;
-}
-export type CleanupPolicyConditionTagStateEnum =
-  | "TAG_STATE_UNSPECIFIED"
-  | "TAGGED"
-  | "UNTAGGED"
-  | "ANY";
-/** CleanupPolicyCondition is a set of conditions attached to a CleanupPolicy. If multiple entries are set, all must be satisfied for the condition to be satisfied. */
-export interface CleanupPolicyCondition {
-  /** Match versions newer than a duration. */
-  newerThan?: string | undefined;
-  /** Match versions older than a duration. */
-  olderThan?: string | undefined;
-  /** Match versions by tag status. */
-  tagState?: CleanupPolicyConditionTagStateEnum | (string & {}) | undefined;
-  /** Match versions by tag prefix. Applied on any prefix match. */
-  tagPrefixes?: StringList | undefined;
-  /** Match versions by version name prefix. Applied on any prefix match. */
-  versionNamePrefixes?: StringList | undefined;
-  /** Match versions by package prefix. Applied on any prefix match. */
-  packageNamePrefixes?: StringList | undefined;
-}
-/** CleanupPolicyMostRecentVersions is an alternate condition of a CleanupPolicy for retaining a minimum number of versions. */
-export interface CleanupPolicyMostRecentVersions {
-  /** List of package name prefixes that will apply this rule. */
-  packageNamePrefixes?: StringList | undefined;
-  /** Minimum number of versions to keep. */
-  keepCount?: number | undefined;
-}
-export type CleanupPolicyActionEnum = "ACTION_UNSPECIFIED" | "DELETE" | "KEEP";
-/** Artifact policy configuration for repository cleanup policies. */
-export interface CleanupPolicy {
-  /** Policy condition for matching versions. */
-  condition?: CleanupPolicyCondition | undefined;
-  /** Policy condition for retaining a minimum number of versions. May only be specified with a Keep action. */
-  mostRecentVersions?: CleanupPolicyMostRecentVersions | undefined;
-  /** Policy action. */
-  action?: CleanupPolicyActionEnum | (string & {}) | undefined;
-  /** The user-provided ID of the cleanup policy. */
-  id?: string | undefined;
-}
-export type CleanupPolicyMap = { [key: string]: CleanupPolicy | undefined };
-export type RepositoryFormatEnum =
-  | "FORMAT_UNSPECIFIED"
-  | "DOCKER"
-  | "MAVEN"
-  | "NPM"
-  | "APT"
-  | "YUM"
-  | "GOOGET"
-  | "PYTHON"
-  | "KFP"
-  | "GO"
-  | "GENERIC"
-  | "RUBY"
-  | "CONDA";
-export type StringMap = { [key: string]: string | undefined };
 /** Artifact policy configuration for the repository contents. */
 export interface UpstreamPolicy {
   /** The user-provided ID of the upstream policy. */
@@ -294,38 +218,6 @@ export type UpstreamPolicyList = Array<UpstreamPolicy>;
 export interface VirtualRepositoryConfig {
   /** Policies that configure the upstream artifacts distributed by the Virtual Repository. Upstream policies cannot be set on a standard repository. */
   upstreamPolicies?: UpstreamPolicyList | undefined;
-}
-export type RepositoryModeEnum =
-  | "MODE_UNSPECIFIED"
-  | "STANDARD_REPOSITORY"
-  | "VIRTUAL_REPOSITORY"
-  | "REMOTE_REPOSITORY"
-  | "AOSS_REPOSITORY"
-  | "ASSURED_OSS_REPOSITORY";
-export type VulnerabilityScanningConfigEnablementConfigEnum =
-  | "ENABLEMENT_CONFIG_UNSPECIFIED"
-  | "INHERITED"
-  | "DISABLED";
-export type VulnerabilityScanningConfigEnablementStateEnum =
-  | "ENABLEMENT_STATE_UNSPECIFIED"
-  | "SCANNING_UNSUPPORTED"
-  | "SCANNING_DISABLED"
-  | "SCANNING_ACTIVE";
-/** Config on whether to perform vulnerability scanning for resources in this repository, as well as output fields describing current state. */
-export interface VulnerabilityScanningConfig {
-  /** Optional. Config for whether this repository has vulnerability scanning disabled. When unset (ENABLEMENT_CONFIG_UNSPECIFIED), this is treated as INHERITED for Docker repositories and DISABLED for non-Docker repositories. */
-  enablementConfig?: VulnerabilityScanningConfigEnablementConfigEnum | (string & {}) | undefined;
-  /** Output only. State of feature enablement, combining repository enablement config and API enablement state. */
-  enablementState?: VulnerabilityScanningConfigEnablementStateEnum | (string & {}) | undefined;
-  /** Output only. The last time this repository config was enabled. */
-  lastEnableTime?: string | undefined;
-  /** Output only. Reason for the repository state. */
-  enablementStateReason?: string | undefined;
-}
-/** DockerRepositoryConfig is docker related repository details. Provides additional configuration details for repositories of the docker format type. */
-export interface DockerRepositoryConfig {
-  /** The repository which enabled this flag prevents all tags from being modified, moved or deleted. This does not prevent tags from being created. */
-  immutableTags?: boolean | undefined;
 }
 /** Customer-specified publicly available remote repository. */
 export interface GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigMavenRepositoryCustomRepository {
@@ -342,13 +234,48 @@ export interface MavenRepository {
   /** One of the publicly available Maven repositories supported by Artifact Registry. */
   publicRepository?: MavenRepositoryPublicRepositoryEnum | (string & {}) | undefined;
 }
-/** Common remote repository settings type. */
-export interface CommonRemoteRepository {
-  /** Required. A common public repository base for remote repository. */
+/** Customer-specified publicly available remote repository. */
+export interface GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigDockerRepositoryCustomRepository {
+  /** An https uri reference to the custom remote repository, for ex: "https://registry-1.docker.io". */
   uri?: string | undefined;
 }
-/** The configuration for the no-cache fetching mode, which acts as a non-caching proxy. */
-export type NoCacheFetching = CancelOperationRequest;
+export type DockerRepositoryPublicRepositoryEnum = "PUBLIC_REPOSITORY_UNSPECIFIED" | "DOCKER_HUB";
+/** Configuration for a Docker remote repository. */
+export interface DockerRepository {
+  /** Customer-specified remote repository. */
+  customRepository?:
+    | GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigDockerRepositoryCustomRepository
+    | undefined;
+  /** One of the publicly available Docker repositories supported by Artifact Registry. */
+  publicRepository?: DockerRepositoryPublicRepositoryEnum | (string & {}) | undefined;
+}
+/** Customer-specified publicly available remote repository. */
+export interface GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigPythonRepositoryCustomRepository {
+  /** An https uri reference to the upstream remote repository, for ex: "https://my.python.registry/". */
+  uri?: string | undefined;
+}
+export type PythonRepositoryPublicRepositoryEnum = "PUBLIC_REPOSITORY_UNSPECIFIED" | "PYPI";
+/** Configuration for a Python remote repository. */
+export interface PythonRepository {
+  /** Customer-specified remote repository. */
+  customRepository?:
+    | GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigPythonRepositoryCustomRepository
+    | undefined;
+  /** One of the publicly available Python repositories supported by Artifact Registry. */
+  publicRepository?: PythonRepositoryPublicRepositoryEnum | (string & {}) | undefined;
+}
+/** Username and password credentials. */
+export interface UsernamePasswordCredentials {
+  /** The username to access the remote repository. */
+  username?: string | undefined;
+  /** The Secret Manager key version that holds the password to access the remote repository. Must be in the format of `projects/{project}/secrets/{secret}/versions/{version}`. */
+  passwordSecretVersion?: string | undefined;
+}
+/** The credentials to access the remote repository. */
+export interface UpstreamCredentials {
+  /** Use username and password to access the remote repository. */
+  usernamePasswordCredentials?: UsernamePasswordCredentials | undefined;
+}
 export type NpmRepositoryPublicRepositoryEnum = "PUBLIC_REPOSITORY_UNSPECIFIED" | "NPMJS";
 /** Customer-specified publicly available remote repository. */
 export interface GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigNpmRepositoryCustomRepository {
@@ -364,32 +291,46 @@ export interface NpmRepository {
     | GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigNpmRepositoryCustomRepository
     | undefined;
 }
-export type PythonRepositoryPublicRepositoryEnum = "PUBLIC_REPOSITORY_UNSPECIFIED" | "PYPI";
-/** Customer-specified publicly available remote repository. */
-export interface GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigPythonRepositoryCustomRepository {
-  /** An https uri reference to the upstream remote repository, for ex: "https://my.python.registry/". */
-  uri?: string | undefined;
-}
-/** Configuration for a Python remote repository. */
-export interface PythonRepository {
-  /** One of the publicly available Python repositories supported by Artifact Registry. */
-  publicRepository?: PythonRepositoryPublicRepositoryEnum | (string & {}) | undefined;
-  /** Customer-specified remote repository. */
-  customRepository?:
-    | GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigPythonRepositoryCustomRepository
+export type GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigAptRepositoryPublicRepositoryRepositoryBaseEnum =
+  | "REPOSITORY_BASE_UNSPECIFIED"
+  | "DEBIAN"
+  | "UBUNTU"
+  | "DEBIAN_SNAPSHOT";
+/** Publicly available Apt repositories constructed from a common repository base and a custom repository path. */
+export interface GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigAptRepositoryPublicRepository {
+  /** A custom field to define a path to a specific repository from the base. */
+  repositoryPath?: string | undefined;
+  /** A common public repository base for Apt. */
+  repositoryBase?:
+    | GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigAptRepositoryPublicRepositoryRepositoryBaseEnum
+    | (string & {})
     | undefined;
 }
-/** Username and password credentials. */
-export interface UsernamePasswordCredentials {
-  /** The username to access the remote repository. */
-  username?: string | undefined;
-  /** The Secret Manager key version that holds the password to access the remote repository. Must be in the format of `projects/{project}/secrets/{secret}/versions/{version}`. */
-  passwordSecretVersion?: string | undefined;
+/** Customer-specified publicly available remote repository. */
+export interface GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigAptRepositoryCustomRepository {
+  /** An https uri reference to the upstream remote repository, for ex: "https://my.apt.registry/". */
+  uri?: string | undefined;
 }
-/** The credentials to access the remote repository. */
-export interface UpstreamCredentials {
-  /** Use username and password to access the remote repository. */
-  usernamePasswordCredentials?: UsernamePasswordCredentials | undefined;
+/** Configuration for an Apt remote repository. */
+export interface AptRepository {
+  /** One of the publicly available Apt repositories supported by Artifact Registry. */
+  publicRepository?:
+    | GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigAptRepositoryPublicRepository
+    | undefined;
+  /** Customer-specified remote repository. */
+  customRepository?:
+    | GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigAptRepositoryCustomRepository
+    | undefined;
+}
+/** Common remote repository settings type. */
+export interface CommonRemoteRepository {
+  /** Required. A common public repository base for remote repository. */
+  uri?: string | undefined;
+}
+/** Customer-specified publicly available remote repository. */
+export interface GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigYumRepositoryCustomRepository {
+  /** An https uri reference to the upstream remote repository, for ex: "https://my.yum.registry/". */
+  uri?: string | undefined;
 }
 export type GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigYumRepositoryPublicRepositoryRepositoryBaseEnum =
   | "REPOSITORY_BASE_UNSPECIFIED"
@@ -409,92 +350,131 @@ export interface GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigYumReposi
     | (string & {})
     | undefined;
 }
-/** Customer-specified publicly available remote repository. */
-export interface GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigYumRepositoryCustomRepository {
-  /** An https uri reference to the upstream remote repository, for ex: "https://my.yum.registry/". */
-  uri?: string | undefined;
-}
 /** Configuration for a Yum remote repository. */
 export interface YumRepository {
-  /** One of the publicly available Yum repositories supported by Artifact Registry. */
-  publicRepository?:
-    | GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigYumRepositoryPublicRepository
-    | undefined;
   /** Customer-specified remote repository. */
   customRepository?:
     | GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigYumRepositoryCustomRepository
     | undefined;
-}
-export type DockerRepositoryPublicRepositoryEnum = "PUBLIC_REPOSITORY_UNSPECIFIED" | "DOCKER_HUB";
-/** Customer-specified publicly available remote repository. */
-export interface GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigDockerRepositoryCustomRepository {
-  /** An https uri reference to the custom remote repository, for ex: "https://registry-1.docker.io". */
-  uri?: string | undefined;
-}
-/** Configuration for a Docker remote repository. */
-export interface DockerRepository {
-  /** One of the publicly available Docker repositories supported by Artifact Registry. */
-  publicRepository?: DockerRepositoryPublicRepositoryEnum | (string & {}) | undefined;
-  /** Customer-specified remote repository. */
-  customRepository?:
-    | GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigDockerRepositoryCustomRepository
-    | undefined;
-}
-export type GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigAptRepositoryPublicRepositoryRepositoryBaseEnum =
-  | "REPOSITORY_BASE_UNSPECIFIED"
-  | "DEBIAN"
-  | "UBUNTU"
-  | "DEBIAN_SNAPSHOT";
-/** Publicly available Apt repositories constructed from a common repository base and a custom repository path. */
-export interface GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigAptRepositoryPublicRepository {
-  /** A common public repository base for Apt. */
-  repositoryBase?:
-    | GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigAptRepositoryPublicRepositoryRepositoryBaseEnum
-    | (string & {})
-    | undefined;
-  /** A custom field to define a path to a specific repository from the base. */
-  repositoryPath?: string | undefined;
-}
-/** Customer-specified publicly available remote repository. */
-export interface GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigAptRepositoryCustomRepository {
-  /** An https uri reference to the upstream remote repository, for ex: "https://my.apt.registry/". */
-  uri?: string | undefined;
-}
-/** Configuration for an Apt remote repository. */
-export interface AptRepository {
-  /** One of the publicly available Apt repositories supported by Artifact Registry. */
+  /** One of the publicly available Yum repositories supported by Artifact Registry. */
   publicRepository?:
-    | GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigAptRepositoryPublicRepository
-    | undefined;
-  /** Customer-specified remote repository. */
-  customRepository?:
-    | GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigAptRepositoryCustomRepository
+    | GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigYumRepositoryPublicRepository
     | undefined;
 }
+/** The configuration for the no-cache fetching mode, which acts as a non-caching proxy. */
+export type NoCacheFetching = CancelOperationRequest;
 /** Remote repository configuration. */
 export interface RemoteRepositoryConfig {
   /** Specific settings for a Maven remote repository. */
   mavenRepository?: MavenRepository | undefined;
-  /** Common remote repository settings. Used as the remote repository upstream URL. */
-  commonRepository?: CommonRemoteRepository | undefined;
-  /** Input only. A create/update remote repo option to avoid making a HEAD/GET request to validate a remote repo and any supplied upstream credentials. */
-  disableUpstreamValidation?: boolean | undefined;
-  /** The remote repository will act as a non-caching proxy. */
-  noCache?: CancelOperationRequest | undefined;
-  /** Specific settings for an Npm remote repository. */
-  npmRepository?: NpmRepository | undefined;
+  /** Specific settings for a Docker remote repository. */
+  dockerRepository?: DockerRepository | undefined;
   /** Specific settings for a Python remote repository. */
   pythonRepository?: PythonRepository | undefined;
   /** Optional. The credentials used to access the remote repository. */
   upstreamCredentials?: UpstreamCredentials | undefined;
-  /** Specific settings for a Yum remote repository. */
-  yumRepository?: YumRepository | undefined;
-  /** Specific settings for a Docker remote repository. */
-  dockerRepository?: DockerRepository | undefined;
+  /** Specific settings for an Npm remote repository. */
+  npmRepository?: NpmRepository | undefined;
   /** Specific settings for an Apt remote repository. */
   aptRepository?: AptRepository | undefined;
+  /** Input only. A create/update remote repo option to avoid making a HEAD/GET request to validate a remote repo and any supplied upstream credentials. */
+  disableUpstreamValidation?: boolean | undefined;
+  /** Common remote repository settings. Used as the remote repository upstream URL. */
+  commonRepository?: CommonRemoteRepository | undefined;
+  /** Specific settings for a Yum remote repository. */
+  yumRepository?: YumRepository | undefined;
+  /** The remote repository will act as a non-caching proxy. */
+  noCache?: CancelOperationRequest | undefined;
   /** The description of the remote source. */
   description?: string | undefined;
+}
+/** CleanupPolicyMostRecentVersions is an alternate condition of a CleanupPolicy for retaining a minimum number of versions. */
+export interface CleanupPolicyMostRecentVersions {
+  /** Minimum number of versions to keep. */
+  keepCount?: number | undefined;
+  /** List of package name prefixes that will apply this rule. */
+  packageNamePrefixes?: StringList | undefined;
+}
+export type CleanupPolicyConditionTagStateEnum =
+  | "TAG_STATE_UNSPECIFIED"
+  | "TAGGED"
+  | "UNTAGGED"
+  | "ANY";
+/** CleanupPolicyCondition is a set of conditions attached to a CleanupPolicy. If multiple entries are set, all must be satisfied for the condition to be satisfied. */
+export interface CleanupPolicyCondition {
+  /** Match versions by tag prefix. Applied on any prefix match. */
+  tagPrefixes?: StringList | undefined;
+  /** Match versions by package prefix. Applied on any prefix match. */
+  packageNamePrefixes?: StringList | undefined;
+  /** Match versions by tag status. */
+  tagState?: CleanupPolicyConditionTagStateEnum | (string & {}) | undefined;
+  /** Match versions by version name prefix. Applied on any prefix match. */
+  versionNamePrefixes?: StringList | undefined;
+  /** Match versions older than a duration. */
+  olderThan?: string | undefined;
+  /** Match versions newer than a duration. */
+  newerThan?: string | undefined;
+}
+export type CleanupPolicyActionEnum = "ACTION_UNSPECIFIED" | "DELETE" | "KEEP";
+/** Artifact policy configuration for repository cleanup policies. */
+export interface CleanupPolicy {
+  /** Policy condition for retaining a minimum number of versions. May only be specified with a Keep action. */
+  mostRecentVersions?: CleanupPolicyMostRecentVersions | undefined;
+  /** The user-provided ID of the cleanup policy. */
+  id?: string | undefined;
+  /** Policy condition for matching versions. */
+  condition?: CleanupPolicyCondition | undefined;
+  /** Policy action. */
+  action?: CleanupPolicyActionEnum | (string & {}) | undefined;
+}
+export type CleanupPolicyMap = { [key: string]: CleanupPolicy | undefined };
+export type PlatformLogsConfigSeverityLevelEnum =
+  | "SEVERITY_LEVEL_UNSPECIFIED"
+  | "DEBUG"
+  | "INFO"
+  | "NOTICE"
+  | "WARNING"
+  | "ERROR"
+  | "CRITICAL"
+  | "ALERT"
+  | "EMERGENCY";
+export type PlatformLogsConfigLoggingStateEnum =
+  | "LOGGING_STATE_UNSPECIFIED"
+  | "ENABLED"
+  | "DISABLED";
+/** The platform logs config for a project or a repository. */
+export interface PlatformLogsConfig {
+  /** Optional. The severity level for the logs. Logs will be generated if their severity level is >= than the value of the severity level mentioned here. */
+  severityLevel?: PlatformLogsConfigSeverityLevelEnum | (string & {}) | undefined;
+  /** Optional. The state of the platform logs: enabled or disabled. */
+  loggingState?: PlatformLogsConfigLoggingStateEnum | (string & {}) | undefined;
+}
+export type RepositoryModeEnum =
+  | "MODE_UNSPECIFIED"
+  | "STANDARD_REPOSITORY"
+  | "VIRTUAL_REPOSITORY"
+  | "REMOTE_REPOSITORY"
+  | "AOSS_REPOSITORY"
+  | "ASSURED_OSS_REPOSITORY";
+export type RepositoryFormatEnum =
+  | "FORMAT_UNSPECIFIED"
+  | "DOCKER"
+  | "MAVEN"
+  | "NPM"
+  | "APT"
+  | "YUM"
+  | "GOOGET"
+  | "PYTHON"
+  | "KFP"
+  | "GO"
+  | "GENERIC"
+  | "RUBY"
+  | "CONDA";
+export type StringMap = { [key: string]: string | undefined };
+/** DockerRepositoryConfig is docker related repository details. Provides additional configuration details for repositories of the docker format type. */
+export interface DockerRepositoryConfig {
+  /** The repository which enabled this flag prevents all tags from being modified, moved or deleted. This does not prevent tags from being created. */
+  immutableTags?: boolean | undefined;
 }
 export type MavenRepositoryConfigVersionPolicyEnum =
   | "VERSION_POLICY_UNSPECIFIED"
@@ -507,89 +487,109 @@ export interface MavenRepositoryConfig {
   /** The repository with this flag will allow publishing the same snapshot versions. */
   allowSnapshotOverwrites?: boolean | undefined;
 }
+export type VulnerabilityScanningConfigEnablementConfigEnum =
+  | "ENABLEMENT_CONFIG_UNSPECIFIED"
+  | "INHERITED"
+  | "DISABLED";
+export type VulnerabilityScanningConfigEnablementStateEnum =
+  | "ENABLEMENT_STATE_UNSPECIFIED"
+  | "SCANNING_UNSUPPORTED"
+  | "SCANNING_DISABLED"
+  | "SCANNING_ACTIVE";
+/** Config on whether to perform vulnerability scanning for resources in this repository, as well as output fields describing current state. */
+export interface VulnerabilityScanningConfig {
+  /** Optional. Config for whether this repository has vulnerability scanning disabled. When unset (ENABLEMENT_CONFIG_UNSPECIFIED), this is treated as INHERITED for Docker repositories and DISABLED for non-Docker repositories. */
+  enablementConfig?: VulnerabilityScanningConfigEnablementConfigEnum | (string & {}) | undefined;
+  /** Output only. The last time this repository config was enabled. */
+  lastEnableTime?: string | undefined;
+  /** Output only. State of feature enablement, combining repository enablement config and API enablement state. */
+  enablementState?: VulnerabilityScanningConfigEnablementStateEnum | (string & {}) | undefined;
+  /** Output only. Reason for the repository state. */
+  enablementStateReason?: string | undefined;
+}
 /** A Repository for storing artifacts with a specific format. */
 export interface Repository {
-  /** Optional. Configuration for platform logs. */
-  platformLogsConfig?: PlatformLogsConfig | undefined;
-  /** The Cloud KMS resource name of the customer managed encryption key that's used to encrypt the contents of the Repository. Has the form: `projects/my-project/locations/my-region/keyRings/my-kr/cryptoKeys/my-key`. This value may not be changed after the Repository has been created. */
-  kmsKeyName?: string | undefined;
-  /** Optional. Cleanup policies for this repository. Cleanup policies indicate when certain package versions can be automatically deleted. Map keys are policy IDs supplied by users during policy creation. They must unique within a repository and be under 128 characters in length. */
-  cleanupPolicies?: CleanupPolicyMap | undefined;
-  /** Optional. If true, the cleanup pipeline is prevented from deleting versions in this repository. */
-  cleanupPolicyDryRun?: boolean | undefined;
-  /** Optional. The format of packages that are stored in the repository. */
-  format?: RepositoryFormatEnum | (string & {}) | undefined;
-  /** Optional. The maximum allowed size of the repository in bytes. If set to a positive value, pushes and uploads to the repository will be rejected once the repository size reaches or exceeds this limit. If `0`, no size limit is enforced. Only supported for `STANDARD_REPOSITORY`. */
-  maxSizeBytes?: string | undefined;
-  /** Labels with user-defined metadata. This field may contain up to 64 entries. Label keys and values may be no longer than 63 characters. Label keys must begin with a lowercase letter and may only contain lowercase letters, numeric characters, underscores, and dashes. */
-  labels?: StringMap | undefined;
   /** Output only. The time when the repository was created. */
   createTime?: string | undefined;
-  /** Output only. Whether or not this repository satisfies PZI. */
-  satisfiesPzi?: boolean | undefined;
   /** Configuration specific for a Virtual Repository. */
   virtualRepositoryConfig?: VirtualRepositoryConfig | undefined;
+  /** The Cloud KMS resource name of the customer managed encryption key that's used to encrypt the contents of the Repository. Has the form: `projects/my-project/locations/my-region/keyRings/my-kr/cryptoKeys/my-key`. This value may not be changed after the Repository has been created. */
+  kmsKeyName?: string | undefined;
+  /** Output only. Whether or not this repository satisfies PZI. */
+  satisfiesPzi?: boolean | undefined;
   /** Output only. The repository endpoint, for example: `us-docker.pkg.dev/my-proj/my-repo`. */
   registryUri?: string | undefined;
+  /** Configuration specific for a Remote Repository. */
+  remoteRepositoryConfig?: RemoteRepositoryConfig | undefined;
+  /** Output only. Whether or not this repository satisfies PZS. */
+  satisfiesPzs?: boolean | undefined;
+  /** Optional. Cleanup policies for this repository. Cleanup policies indicate when certain package versions can be automatically deleted. Map keys are policy IDs supplied by users during policy creation. They must unique within a repository and be under 128 characters in length. */
+  cleanupPolicies?: CleanupPolicyMap | undefined;
+  /** Output only. The size, in bytes, of all artifact storage in this repository. Repositories that are generally available or in public preview use this to calculate storage costs. */
+  sizeBytes?: string | undefined;
+  /** Optional. Configuration for platform logs. */
+  platformLogsConfig?: PlatformLogsConfig | undefined;
   /** Optional. The mode of the repository. */
   mode?: RepositoryModeEnum | (string & {}) | undefined;
+  /** Optional. The format of packages that are stored in the repository. */
+  format?: RepositoryFormatEnum | (string & {}) | undefined;
+  /** Labels with user-defined metadata. This field may contain up to 64 entries. Label keys and values may be no longer than 63 characters. Label keys must begin with a lowercase letter and may only contain lowercase letters, numeric characters, underscores, and dashes. */
+  labels?: StringMap | undefined;
+  /** The name of the repository, for example: `projects/p1/locations/us-central1/repositories/repo1`. For each location in a project, repository names must be unique. */
+  name?: string | undefined;
   /** Output only. The time when the repository was last updated. */
   updateTime?: string | undefined;
   /** Optional. If this is true, an unspecified repo type will be treated as error rather than defaulting to standard. */
   disallowUnspecifiedMode?: boolean | undefined;
-  /** Optional. Config and state for vulnerability scanning of resources within this Repository. */
-  vulnerabilityScanningConfig?: VulnerabilityScanningConfig | undefined;
   /** Docker repository config contains repository level configuration for the repositories of docker type. */
   dockerConfig?: DockerRepositoryConfig | undefined;
-  /** The name of the repository, for example: `projects/p1/locations/us-central1/repositories/repo1`. For each location in a project, repository names must be unique. */
-  name?: string | undefined;
-  /** Configuration specific for a Remote Repository. */
-  remoteRepositoryConfig?: RemoteRepositoryConfig | undefined;
+  /** Optional. If true, the cleanup pipeline is prevented from deleting versions in this repository. */
+  cleanupPolicyDryRun?: boolean | undefined;
   /** Maven repository config contains repository level configuration for the repositories of maven type. */
   mavenConfig?: MavenRepositoryConfig | undefined;
   /** The user-provided description of the repository. */
   description?: string | undefined;
-  /** Output only. Whether or not this repository satisfies PZS. */
-  satisfiesPzs?: boolean | undefined;
-  /** Output only. The size, in bytes, of all artifact storage in this repository. Repositories that are generally available or in public preview use this to calculate storage costs. */
-  sizeBytes?: string | undefined;
+  /** Optional. Config and state for vulnerability scanning of resources within this Repository. */
+  vulnerabilityScanningConfig?: VulnerabilityScanningConfig | undefined;
+  /** Optional. The maximum allowed size of the repository in bytes. If set to a positive value, pushes and uploads to the repository will be rejected once the repository size reaches or exceeds this limit. If `0`, no size limit is enforced. Only supported for `STANDARD_REPOSITORY`. */
+  maxSizeBytes?: string | undefined;
 }
 export interface CreateProjectsLocationsRepositoriesRequest extends Repository {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the parent resource where the repository will be created. */
-  parent: string;
   /** Required. The repository id to use for this repository. */
   repositoryId?: string | undefined;
+  /** Required. The name of the parent resource where the repository will be created. */
+  parent: string;
 }
 /** An Attachment refers to additional metadata that can be attached to artifacts in Artifact Registry. An attachment consists of one or more files. */
 export interface Attachment {
-  /** Optional. User annotations. These attributes can only be set and used by the user, and not by Artifact Registry. See https://google.aip.dev/128#annotations for more details such as format and size limitations. */
-  annotations?: StringMap | undefined;
-  /** Type of attachment. E.g. `application/vnd.spdx+json` */
-  type?: string | undefined;
-  /** Output only. The time when the attachment was created. */
-  createTime?: string | undefined;
   /** Output only. The time when the attachment was last updated. */
   updateTime?: string | undefined;
-  /** The namespace this attachment belongs to. E.g. If an attachment is created by artifact analysis, namespace is set to `artifactanalysis.googleapis.com`. */
-  attachmentNamespace?: string | undefined;
-  /** Required. The files that belong to this attachment. If the file ID part contains slashes, they are escaped. E.g. `projects/p1/locations/us-central1/repositories/repo1/files/sha:`. */
-  files?: StringList | undefined;
-  /** The name of the attachment. E.g. `projects/p1/locations/us/repositories/repo/attachments/sbom`. */
-  name?: string | undefined;
+  /** Optional. User annotations. These attributes can only be set and used by the user, and not by Artifact Registry. See https://google.aip.dev/128#annotations for more details such as format and size limitations. */
+  annotations?: StringMap | undefined;
   /** Output only. The name of the OCI version that this attachment created. Only populated for Docker attachments. E.g. `projects/p1/locations/us-central1/repositories/repo1/packages/p1/versions/v1`. */
   ociVersionName?: string | undefined;
+  /** Output only. The time when the attachment was created. */
+  createTime?: string | undefined;
+  /** The name of the attachment. E.g. `projects/p1/locations/us/repositories/repo/attachments/sbom`. */
+  name?: string | undefined;
+  /** The namespace this attachment belongs to. E.g. If an attachment is created by artifact analysis, namespace is set to `artifactanalysis.googleapis.com`. */
+  attachmentNamespace?: string | undefined;
   /** Required. The target the attachment is for, can be a Version, Package or Repository. E.g. `projects/p1/locations/us-central1/repositories/repo1/packages/p1/versions/v1`. */
   target?: string | undefined;
+  /** Required. The files that belong to this attachment. If the file ID part contains slashes, they are escaped. E.g. `projects/p1/locations/us-central1/repositories/repo1/files/sha:`. */
+  files?: StringList | undefined;
+  /** Type of attachment. E.g. `application/vnd.spdx+json` */
+  type?: string | undefined;
 }
 export interface CreateProjectsLocationsRepositoriesAttachmentsRequest extends Attachment {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The attachment id to use for this attachment. */
-  attachmentId?: string | undefined;
   /** Required. The name of the parent resource where the attachment will be created. */
   parent: string;
+  /** Required. The attachment id to use for this attachment. */
+  attachmentId?: string | undefined;
 }
 /** Tags point to a version and represent an alternative name that can be used to access the version. */
 export interface Tag {
@@ -601,40 +601,40 @@ export interface Tag {
 export interface CreateProjectsLocationsRepositoriesPackagesTagsRequest extends Tag {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The name of the parent resource where the tag will be created. */
-  parent: string;
   /** The tag id to use for this repository. */
   tagId?: string | undefined;
+  /** The name of the parent resource where the tag will be created. */
+  parent: string;
 }
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
   /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
   description?: string | undefined;
   /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
   location?: string | undefined;
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
   /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
   title?: string | undefined;
 }
+export type GoogleDevtoolsArtifactregistryV1RuleOperationEnum =
+  | "OPERATION_UNSPECIFIED"
+  | "DOWNLOAD";
 export type GoogleDevtoolsArtifactregistryV1RuleActionEnum =
   | "ACTION_UNSPECIFIED"
   | "ALLOW"
   | "DENY";
-export type GoogleDevtoolsArtifactregistryV1RuleOperationEnum =
-  | "OPERATION_UNSPECIFIED"
-  | "DOWNLOAD";
 /** A rule defines the deny or allow action of the operation it applies to and the conditions required for the rule to apply. You can set one rule for an entire repository and one rule for each package within. */
 export interface GoogleDevtoolsArtifactregistryV1Rule {
-  /** The package ID the rule applies to. If empty, this rule applies to all packages inside the repository. */
-  packageId?: string | undefined;
   /** The name of the rule, for example: `projects/p1/locations/us-central1/repositories/repo1/rules/rule1`. */
   name?: string | undefined;
   /** Optional. A CEL expression for conditions that must be met in order for the rule to apply. If not provided, the rule matches all objects. */
   condition?: Expr | undefined;
+  operation?: GoogleDevtoolsArtifactregistryV1RuleOperationEnum | (string & {}) | undefined;
   /** The action this rule takes. */
   action?: GoogleDevtoolsArtifactregistryV1RuleActionEnum | (string & {}) | undefined;
-  operation?: GoogleDevtoolsArtifactregistryV1RuleOperationEnum | (string & {}) | undefined;
+  /** The package ID the rule applies to. If empty, this rule applies to all packages inside the repository. */
+  packageId?: string | undefined;
 }
 export interface CreateProjectsLocationsRepositoriesRulesRequest extends GoogleDevtoolsArtifactregistryV1Rule {
   /** Selector specifying which fields to include in a partial response. */
@@ -698,12 +698,12 @@ export interface DownloadProjectsLocationsRepositoriesFilesRequest {
 export interface DownloadFileResponse {}
 /** The request for exporting an artifact to a destination. */
 export interface ExportArtifactRequest {
-  /** The artifact version to export. Format: projects/{project}/locations/{location}/repositories/{repository}/packages/{package}/versions/{version} */
-  sourceVersion?: string | undefined;
-  /** The artifact tag to export. Format:projects/{project}/locations/{location}/repositories/{repository}/packages/{package}/tags/{tag} */
-  sourceTag?: string | undefined;
   /** The Cloud Storage path to export the artifact to. Should start with the bucket name, and optionally have a directory path. Examples: `dst_bucket`, `dst_bucket/sub_dir`. Existing objects with the same path will be overwritten. */
   gcsPath?: string | undefined;
+  /** The artifact tag to export. Format:projects/{project}/locations/{location}/repositories/{repository}/packages/{package}/tags/{tag} */
+  sourceTag?: string | undefined;
+  /** The artifact version to export. Format: projects/{project}/locations/{location}/repositories/{repository}/packages/{package}/versions/{version} */
+  sourceVersion?: string | undefined;
 }
 export interface ExportArtifactProjectsLocationsRepositoriesRequest extends ExportArtifactRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -714,10 +714,10 @@ export interface ExportArtifactProjectsLocationsRepositoriesRequest extends Expo
 export interface GetIamPolicyProjectsLocationsRepositoriesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
+  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
+  resource: string;
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
@@ -733,10 +733,10 @@ export type BindingList = Array<Binding>;
 export interface Policy {
   /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   version?: number | undefined;
-  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
-  bindings?: BindingList | undefined;
   /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
   etag?: string | undefined;
+  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
+  bindings?: BindingList | undefined;
 }
 export interface GetProjectConfigProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -766,12 +766,12 @@ export type ProjectSettingsLegacyRedirectionStateEnum =
   | "REDIRECTION_FROM_GCR_IO_PARTIAL_AND_COPYING";
 /** The Artifact Registry settings that apply to a Project. */
 export interface ProjectSettings {
-  /** The redirection state of the legacy repositories in this project. */
-  legacyRedirectionState?: ProjectSettingsLegacyRedirectionStateEnum | (string & {}) | undefined;
   /** The name of the project's settings. Always of the form: projects/{project-id}/projectSettings In update request: never set In response: always set */
   name?: string | undefined;
   /** The percentage of pull traffic to redirect from GCR to AR when using partial redirection. */
   pullPercent?: number | undefined;
+  /** The redirection state of the legacy repositories in this project. */
+  legacyRedirectionState?: ProjectSettingsLegacyRedirectionStateEnum | (string & {}) | undefined;
 }
 export interface GetProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -781,16 +781,16 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
 }
 export interface GetProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -818,44 +818,44 @@ export interface GetProjectsLocationsRepositoriesDockerImagesRequest {
 }
 /** Details of a single image manifest within a multi-arch image. */
 export interface ImageManifest {
-  /** Optional. The variant of the CPU in the image, for example `v7` to specify ARMv7 when architecture is `arm`. */
-  variant?: string | undefined;
-  /** Optional. The manifest digest, in the format "sha256:". */
-  digest?: string | undefined;
-  /** Optional. The CPU architecture of the image. Values are provided by the Docker client and are not validated by Artifact Registry. Example values include "amd64", "arm64", "ppc64le", "s390x", "riscv64", "mips64le", etc. */
-  architecture?: string | undefined;
   /** Optional. The media type of the manifest, e.g., "application/vnd.docker.distribution.manifest.v2+json" */
   mediaType?: string | undefined;
-  /** Optional. The operating system of the image. Values are provided by the Docker client and are not validated by Artifact Registry. Example values include "linux", "windows", "darwin", "aix", etc. */
-  os?: string | undefined;
+  /** Optional. The CPU architecture of the image. Values are provided by the Docker client and are not validated by Artifact Registry. Example values include "amd64", "arm64", "ppc64le", "s390x", "riscv64", "mips64le", etc. */
+  architecture?: string | undefined;
   /** Optional. The required OS features for the image, for example on Windows `win32k`. */
   osFeatures?: StringList | undefined;
   /** Optional. The OS version of the image, for example on Windows `10.0.14393.1066`. */
   osVersion?: string | undefined;
+  /** Optional. The operating system of the image. Values are provided by the Docker client and are not validated by Artifact Registry. Example values include "linux", "windows", "darwin", "aix", etc. */
+  os?: string | undefined;
+  /** Optional. The variant of the CPU in the image, for example `v7` to specify ARMv7 when architecture is `arm`. */
+  variant?: string | undefined;
+  /** Optional. The manifest digest, in the format "sha256:". */
+  digest?: string | undefined;
 }
 export type ImageManifestList = Array<ImageManifest>;
 /** DockerImage represents a docker artifact. The following fields are returned as untyped metadata in the Version resource, using camelcase keys (i.e. metadata.imageSizeBytes): * imageSizeBytes * mediaType * buildTime */
 export interface DockerImage {
+  /** Media type of this image, e.g. "application/vnd.docker.distribution.manifest.v2+json". This field is returned as the 'metadata.mediaType' field in the Version resource. */
+  mediaType?: string | undefined;
   /** Time the image was uploaded. */
   uploadTime?: string | undefined;
-  /** Tags attached to this image. */
-  tags?: StringList | undefined;
   /** Output only. The time when the docker image was last updated. */
   updateTime?: string | undefined;
   /** Required. registry_location, project_id, repository_name and image id forms a unique image name:`projects//locations//repositories//dockerImages/`. For example, "projects/test-project/locations/us-west4/repositories/test-repo/dockerImages/ nginx@sha256:e9954c1fc875017be1c3e36eca16be2d9e9bccc4bf072163515467d6a823c7cf", where "us-west4" is the registry_location, "test-project" is the project_id, "test-repo" is the repository_name and "nginx@sha256:e9954c1fc875017be1c3e36eca16be2d9e9bccc4bf072163515467d6a823c7cf" is the image's digest. */
   name?: string | undefined;
-  /** ArtifactType of this image, e.g. "application/vnd.example+type". If the `subject_digest` is set and no `artifact_type` is given, the `media_type` will be considered as the `artifact_type`. This field is returned as the `metadata.artifactType` field in the Version resource. */
-  artifactType?: string | undefined;
-  /** The time this image was built. This field is returned as the 'metadata.buildTime' field in the Version resource. The build time is returned to the client as an RFC 3339 string, which can be easily used with the JavaScript Date constructor. */
-  buildTime?: string | undefined;
-  /** Calculated size of the image. This field is returned as the 'metadata.imageSizeBytes' field in the Version resource. */
-  imageSizeBytes?: string | undefined;
+  /** Tags attached to this image. */
+  tags?: StringList | undefined;
   /** Optional. For multi-arch images (manifest lists), this field contains the list of image manifests. */
   imageManifests?: ImageManifestList | undefined;
   /** Required. URL to access the image. Example: us-west4-docker.pkg.dev/test-project/test-repo/nginx@sha256:e9954c1fc875017be1c3e36eca16be2d9e9bccc4bf072163515467d6a823c7cf */
   uri?: string | undefined;
-  /** Media type of this image, e.g. "application/vnd.docker.distribution.manifest.v2+json". This field is returned as the 'metadata.mediaType' field in the Version resource. */
-  mediaType?: string | undefined;
+  /** The time this image was built. This field is returned as the 'metadata.buildTime' field in the Version resource. The build time is returned to the client as an RFC 3339 string, which can be easily used with the JavaScript Date constructor. */
+  buildTime?: string | undefined;
+  /** ArtifactType of this image, e.g. "application/vnd.example+type". If the `subject_digest` is set and no `artifact_type` is given, the `media_type` will be considered as the `artifact_type`. This field is returned as the `metadata.artifactType` field in the Version resource. */
+  artifactType?: string | undefined;
+  /** Calculated size of the image. This field is returned as the 'metadata.imageSizeBytes' field in the Version resource. */
+  imageSizeBytes?: string | undefined;
 }
 export interface GetProjectsLocationsRepositoriesFilesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -874,22 +874,22 @@ export interface Hash {
 export type HashList = Array<Hash>;
 /** Files store content that is potentially associated with Packages or Versions. */
 export interface GoogleDevtoolsArtifactregistryV1File {
+  /** Output only. The time when the File was created. */
+  createTime?: string | undefined;
+  /** The size of the File in bytes. */
+  sizeBytes?: string | undefined;
+  /** Optional. Client specified annotations. */
+  annotations?: StringMap | undefined;
   /** Output only. The time when the File was last updated. */
   updateTime?: string | undefined;
   /** The name of the Package or Version that owns this file, if any. */
   owner?: string | undefined;
-  /** The name of the file, for example: `projects/p1/locations/us-central1/repositories/repo1/files/a%2Fb%2Fc.txt`. If the file ID part contains slashes, they are escaped. */
-  name?: string | undefined;
-  /** The size of the File in bytes. */
-  sizeBytes?: string | undefined;
-  /** Output only. The time when the last attempt to refresh the file's data was made. Only set when the repository is remote. */
-  fetchTime?: string | undefined;
-  /** Output only. The time when the File was created. */
-  createTime?: string | undefined;
   /** The hashes of the file content. */
   hashes?: HashList | undefined;
-  /** Optional. Client specified annotations. */
-  annotations?: StringMap | undefined;
+  /** The name of the file, for example: `projects/p1/locations/us-central1/repositories/repo1/files/a%2Fb%2Fc.txt`. If the file ID part contains slashes, they are escaped. */
+  name?: string | undefined;
+  /** Output only. The time when the last attempt to refresh the file's data was made. Only set when the repository is remote. */
+  fetchTime?: string | undefined;
 }
 export interface GetProjectsLocationsRepositoriesMavenArtifactsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -899,20 +899,20 @@ export interface GetProjectsLocationsRepositoriesMavenArtifactsRequest {
 }
 /** MavenArtifact represents a maven artifact. */
 export interface MavenArtifact {
-  /** Required. registry_location, project_id, repository_name and maven_artifact forms a unique artifact For example, "projects/test-project/locations/us-west4/repositories/test-repo/mavenArtifacts/ com.google.guava:guava:31.0-jre", where "us-west4" is the registry_location, "test-project" is the project_id, "test-repo" is the repository_name and "com.google.guava:guava:31.0-jre" is the maven artifact. */
-  name?: string | undefined;
-  /** Required. URL to access the pom file of the artifact. Example: us-west4-maven.pkg.dev/test-project/test-repo/com/google/guava/guava/31.0/guava-31.0.pom */
-  pomUri?: string | undefined;
-  /** Output only. Time the artifact was created. */
-  createTime?: string | undefined;
-  /** Version of this artifact. */
-  version?: string | undefined;
-  /** Artifact ID for the artifact. */
-  artifactId?: string | undefined;
-  /** Output only. Time the artifact was updated. */
-  updateTime?: string | undefined;
   /** Group ID for the artifact. Example: com.google.guava */
   groupId?: string | undefined;
+  /** Artifact ID for the artifact. */
+  artifactId?: string | undefined;
+  /** Version of this artifact. */
+  version?: string | undefined;
+  /** Output only. Time the artifact was updated. */
+  updateTime?: string | undefined;
+  /** Output only. Time the artifact was created. */
+  createTime?: string | undefined;
+  /** Required. URL to access the pom file of the artifact. Example: us-west4-maven.pkg.dev/test-project/test-repo/com/google/guava/guava/31.0/guava-31.0.pom */
+  pomUri?: string | undefined;
+  /** Required. registry_location, project_id, repository_name and maven_artifact forms a unique artifact For example, "projects/test-project/locations/us-west4/repositories/test-repo/mavenArtifacts/ com.google.guava:guava:31.0-jre", where "us-west4" is the registry_location, "test-project" is the project_id, "test-repo" is the repository_name and "com.google.guava:guava:31.0-jre" is the maven artifact. */
+  name?: string | undefined;
 }
 export interface GetProjectsLocationsRepositoriesNpmPackagesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -922,18 +922,18 @@ export interface GetProjectsLocationsRepositoriesNpmPackagesRequest {
 }
 /** NpmPackage represents an npm artifact. */
 export interface NpmPackage {
+  /** Output only. Time the package was created. */
+  createTime?: string | undefined;
   /** Version of this package. */
   version?: string | undefined;
   /** Output only. Time the package was updated. */
   updateTime?: string | undefined;
   /** Required. registry_location, project_id, repository_name and npm_package forms a unique package For example, "projects/test-project/locations/us-west4/repositories/test-repo/npmPackages/ npm_test:1.0.0", where "us-west4" is the registry_location, "test-project" is the project_id, "test-repo" is the repository_name and npm_test:1.0.0" is the npm package. */
   name?: string | undefined;
-  /** Output only. Time the package was created. */
-  createTime?: string | undefined;
-  /** Package for the artifact. */
-  packageName?: string | undefined;
   /** Tags attached to this package. */
   tags?: StringList | undefined;
+  /** Package for the artifact. */
+  packageName?: string | undefined;
 }
 export interface GetProjectsLocationsRepositoriesPackagesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -943,14 +943,14 @@ export interface GetProjectsLocationsRepositoriesPackagesRequest {
 }
 /** Packages are named collections of versions. */
 export interface Package {
-  /** The display name of the package. */
-  displayName?: string | undefined;
-  /** Optional. Client specified annotations. */
-  annotations?: StringMap | undefined;
-  /** The time when the package was last updated. This includes publishing a new version of the package. */
-  updateTime?: string | undefined;
   /** The name of the package, for example: `projects/p1/locations/us-central1/repositories/repo1/packages/pkg1`. If the package ID part contains slashes, the slashes are escaped. */
   name?: string | undefined;
+  /** Optional. Client specified annotations. */
+  annotations?: StringMap | undefined;
+  /** The display name of the package. */
+  displayName?: string | undefined;
+  /** The time when the package was last updated. This includes publishing a new version of the package. */
+  updateTime?: string | undefined;
   /** The time when the package was created. */
   createTime?: string | undefined;
 }
@@ -975,22 +975,22 @@ export interface GetProjectsLocationsRepositoriesPackagesVersionsRequest {
 export type TagList = Array<Tag>;
 /** The body of a version resource. A version resource represents a collection of components, such as files and other data. This may correspond to a version in many package management schemes. */
 export interface Version {
-  /** Output only. Immutable reference for the version, calculated based on the version's content. Currently we only support dirsum_sha256 hash algorithm. Additional hash algorithms may be added in the future. */
-  fingerprints?: HashList | undefined;
   /** Optional. Description of the version, as specified in its metadata. */
   description?: string | undefined;
-  /** The time when the version was created. */
-  createTime?: string | undefined;
-  /** Output only. Repository-specific Metadata stored against this version. The fields returned are defined by the underlying repository-specific resource. Currently, the resources could be: DockerImage MavenArtifact */
-  metadata?: DocumentMap | undefined;
-  /** Optional. Client specified annotations. */
-  annotations?: StringMap | undefined;
-  /** The time when the version was last updated. */
-  updateTime?: string | undefined;
   /** The name of the version, for example: `projects/p1/locations/us-central1/repositories/repo1/packages/pkg1/versions/art1`. If the package or version ID parts contain slashes, the slashes are escaped. */
   name?: string | undefined;
+  /** Optional. Client specified annotations. */
+  annotations?: StringMap | undefined;
   /** Output only. A list of related tags. Will contain up to 100 tags that reference this version. */
   relatedTags?: TagList | undefined;
+  /** The time when the version was last updated. */
+  updateTime?: string | undefined;
+  /** The time when the version was created. */
+  createTime?: string | undefined;
+  /** Output only. Immutable reference for the version, calculated based on the version's content. Currently we only support dirsum_sha256 hash algorithm. Additional hash algorithms may be added in the future. */
+  fingerprints?: HashList | undefined;
+  /** Output only. Repository-specific Metadata stored against this version. The fields returned are defined by the underlying repository-specific resource. Currently, the resources could be: DockerImage MavenArtifact */
+  metadata?: DocumentMap | undefined;
 }
 export interface GetProjectsLocationsRepositoriesPythonPackagesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1000,18 +1000,18 @@ export interface GetProjectsLocationsRepositoriesPythonPackagesRequest {
 }
 /** PythonPackage represents a python artifact. */
 export interface PythonPackage {
-  /** Required. URL to access the package. Example: us-west4-python.pkg.dev/test-project/test-repo/python_package/file-name-1.0.0.tar.gz */
-  uri?: string | undefined;
-  /** Package for the artifact. */
-  packageName?: string | undefined;
-  /** Output only. Time the package was updated. */
-  updateTime?: string | undefined;
   /** Required. registry_location, project_id, repository_name and python_package forms a unique package name:`projects//locations//repository//pythonPackages/`. For example, "projects/test-project/locations/us-west4/repositories/test-repo/pythonPackages/ python_package:1.0.0", where "us-west4" is the registry_location, "test-project" is the project_id, "test-repo" is the repository_name and python_package:1.0.0" is the python package. */
   name?: string | undefined;
+  /** Output only. Time the package was updated. */
+  updateTime?: string | undefined;
   /** Version of this package. */
   version?: string | undefined;
   /** Output only. Time the package was created. */
   createTime?: string | undefined;
+  /** Required. URL to access the package. Example: us-west4-python.pkg.dev/test-project/test-repo/python_package/file-name-1.0.0.tar.gz */
+  uri?: string | undefined;
+  /** Package for the artifact. */
+  packageName?: string | undefined;
 }
 export interface GetProjectsLocationsRepositoriesRulesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1028,17 +1028,17 @@ export interface GetVpcscConfigProjectsLocationsRequest {
 export type VPCSCConfigVpcscPolicyEnum = "VPCSC_POLICY_UNSPECIFIED" | "DENY" | "ALLOW";
 /** The Artifact Registry VPC SC config that apply to a Project. */
 export interface VPCSCConfig {
-  /** The name of the project's VPC SC Config. Always of the form: projects/{projectID}/locations/{location}/vpcscConfig In update request: never set In response: always set */
-  name?: string | undefined;
   /** The project per location VPC SC policy that defines the VPC SC behavior for the Remote Repository (Allow/Deny). */
   vpcscPolicy?: VPCSCConfigVpcscPolicyEnum | (string & {}) | undefined;
+  /** The name of the project's VPC SC Config. Always of the form: projects/{projectID}/locations/{location}/vpcscConfig In update request: never set In response: always set */
+  name?: string | undefined;
 }
 /** Google Cloud Storage location where the artifacts currently reside. */
 export interface ImportAptArtifactsGcsSource {
-  /** Supports URI wildcards for matching multiple objects from a single URI. */
-  useWildcards?: boolean | undefined;
   /** Cloud Storage paths URI (e.g., gs://my_bucket//my_object). */
   uris?: StringList | undefined;
+  /** Supports URI wildcards for matching multiple objects from a single URI. */
+  useWildcards?: boolean | undefined;
 }
 /** The request to import new apt artifacts. */
 export interface ImportAptArtifactsRequest {
@@ -1053,10 +1053,10 @@ export interface ImportProjectsLocationsRepositoriesAptArtifactsRequest extends 
 }
 /** Google Cloud Storage location where the artifacts currently reside. */
 export interface ImportGoogetArtifactsGcsSource {
-  /** Supports URI wildcards for matching multiple objects from a single URI. */
-  useWildcards?: boolean | undefined;
   /** Cloud Storage paths URI (e.g., `gs://my_bucket/my_object`). */
   uris?: StringList | undefined;
+  /** Supports URI wildcards for matching multiple objects from a single URI. */
+  useWildcards?: boolean | undefined;
 }
 /** The request to import new googet artifacts. */
 export interface ImportGoogetArtifactsRequest {
@@ -1082,116 +1082,116 @@ export interface ImportProjectsLocationsRepositoriesYumArtifactsRequest extends 
 export interface ListProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** A list of locations that matches the specified filter in the request. */
-  locations?: LocationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** A list of locations that matches the specified filter in the request. */
+  locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsRepositoriesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. The name of the parent resource whose repositories will be listed. */
+  parent: string;
+  /** The maximum number of repositories to return. Maximum page size is 1,000. */
+  pageSize?: number | undefined;
   /** The next_page_token value returned from a previous list request, if any. */
   pageToken?: string | undefined;
   /** Optional. The field to order the results by. */
   orderBy?: string | undefined;
-  /** The maximum number of repositories to return. Maximum page size is 1,000. */
-  pageSize?: number | undefined;
-  /** Required. The name of the parent resource whose repositories will be listed. */
-  parent: string;
   /** Optional. An expression for filtering the results of the request. Filter rules are case insensitive. The fields eligible for filtering are: * `name` Examples of using a filter: To filter the results of your request to repositories with the name `my-repo` in project `my-project` in the `us-central` region, append the following filter expression to your request: * `name="projects/my-project/locations/us-central1/repositories/my-repo"` You can also use wildcards to match any number of characters before or after the value: * `name="projects/my-project/locations/us-central1/repositories/my-*"` * `name="projects/my-project/locations/us-central1/repositories/*repo"` * `name="projects/my-project/locations/us-central1/repositories/*repo*"` */
   filter?: string | undefined;
 }
 export type RepositoryList = Array<Repository>;
 /** The response from listing repositories. */
 export interface ListRepositoriesResponse {
-  /** The repositories returned. */
-  repositories?: RepositoryList | undefined;
   /** The token to retrieve the next page of repositories, or empty if there are no more repositories to return. */
   nextPageToken?: string | undefined;
+  /** The repositories returned. */
+  repositories?: RepositoryList | undefined;
 }
 export interface ListProjectsLocationsRepositoriesAttachmentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The maximum number of attachments to return. Maximum page size is 1,000. */
-  pageSize?: number | undefined;
-  /** The next_page_token value returned from a previous list request, if any. */
-  pageToken?: string | undefined;
   /** Required. The name of the parent resource whose attachments will be listed. */
   parent: string;
   /** Optional. An expression for filtering the results of the request. Filter rules are case insensitive. The fields eligible for filtering are: * `target` * `type` * `attachment_namespace` */
   filter?: string | undefined;
+  /** The maximum number of attachments to return. Maximum page size is 1,000. */
+  pageSize?: number | undefined;
+  /** The next_page_token value returned from a previous list request, if any. */
+  pageToken?: string | undefined;
 }
 export type AttachmentList = Array<Attachment>;
 /** The response from listing attachments. */
 export interface ListAttachmentsResponse {
-  /** The attachments returned. */
-  attachments?: AttachmentList | undefined;
   /** The token to retrieve the next page of attachments, or empty if there are no more attachments to return. */
   nextPageToken?: string | undefined;
+  /** The attachments returned. */
+  attachments?: AttachmentList | undefined;
 }
 export interface ListProjectsLocationsRepositoriesDockerImagesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The next_page_token value returned from a previous list request, if any. */
   pageToken?: string | undefined;
-  /** The field to order the results by. */
-  orderBy?: string | undefined;
-  /** The maximum number of artifacts to return. Maximum page size is 1,000. */
-  pageSize?: number | undefined;
   /** Required. The name of the parent resource whose docker images will be listed. */
   parent: string;
+  /** The maximum number of artifacts to return. Maximum page size is 1,000. */
+  pageSize?: number | undefined;
+  /** The field to order the results by. */
+  orderBy?: string | undefined;
 }
 export type DockerImageList = Array<DockerImage>;
 /** The response from listing docker images. */
 export interface ListDockerImagesResponse {
-  /** The docker images returned. */
-  dockerImages?: DockerImageList | undefined;
   /** The token to retrieve the next page of artifacts, or empty if there are no more artifacts to return. */
   nextPageToken?: string | undefined;
+  /** The docker images returned. */
+  dockerImages?: DockerImageList | undefined;
 }
 export interface ListProjectsLocationsRepositoriesFilesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The name of the repository whose files will be listed. For example: "projects/p1/locations/us-central1/repositories/repo1 */
   parent: string;
-  /** An expression for filtering the results of the request. Filter rules are case insensitive. The fields eligible for filtering are: * `name` * `owner` * `annotations` Examples of using a filter: To filter the results of your request to files with the name `my_file.txt` in project `my-project` in the `us-central` region, in repository `my-repo`, append the following filter expression to your request: * `name="projects/my-project/locations/us-central1/repositories/my-repo/files/my-file.txt"` You can also use wildcards to match any number of characters before or after the value: * `name="projects/my-project/locations/us-central1/repositories/my-repo/files/my-*"` * `name="projects/my-project/locations/us-central1/repositories/my-repo/files/*file.txt"` * `name="projects/my-project/locations/us-central1/repositories/my-repo/files/*file*"` To filter the results of your request to files owned by the version `1.0` in package `pkg1`, append the following filter expression to your request: * `owner="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/versions/1.0"` To filter the results of your request to files with the annotation key-value pair [`external_link`: `external_link_value`], append the following filter expression to your request: * `"annotations.external_link:external_link_value"` To filter just for a specific annotation key `external_link`, append the following filter expression to your request: * `"annotations.external_link"` If the annotation key or value contains special characters, you can escape them by surrounding the value with backticks. For example, to filter the results of your request to files with the annotation key-value pair [`external.link`:`https://example.com/my-file`], append the following filter expression to your request: * `` "annotations.`external.link`:`https://example.com/my-file`" `` You can also filter with annotations with a wildcard to match any number of characters before or after the value: * `` "annotations.*_link:`*example.com*`" `` */
-  filter?: string | undefined;
-  /** The maximum number of files to return. Maximum page size is 1,000. */
-  pageSize?: number | undefined;
-  /** The next_page_token value returned from a previous list request, if any. */
-  pageToken?: string | undefined;
   /** The field to order the results by. */
   orderBy?: string | undefined;
+  /** The maximum number of files to return. Maximum page size is 1,000. */
+  pageSize?: number | undefined;
+  /** An expression for filtering the results of the request. Filter rules are case insensitive. The fields eligible for filtering are: * `name` * `owner` * `annotations` Examples of using a filter: To filter the results of your request to files with the name `my_file.txt` in project `my-project` in the `us-central` region, in repository `my-repo`, append the following filter expression to your request: * `name="projects/my-project/locations/us-central1/repositories/my-repo/files/my-file.txt"` You can also use wildcards to match any number of characters before or after the value: * `name="projects/my-project/locations/us-central1/repositories/my-repo/files/my-*"` * `name="projects/my-project/locations/us-central1/repositories/my-repo/files/*file.txt"` * `name="projects/my-project/locations/us-central1/repositories/my-repo/files/*file*"` To filter the results of your request to files owned by the version `1.0` in package `pkg1`, append the following filter expression to your request: * `owner="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/versions/1.0"` To filter the results of your request to files with the annotation key-value pair [`external_link`: `external_link_value`], append the following filter expression to your request: * `"annotations.external_link:external_link_value"` To filter just for a specific annotation key `external_link`, append the following filter expression to your request: * `"annotations.external_link"` If the annotation key or value contains special characters, you can escape them by surrounding the value with backticks. For example, to filter the results of your request to files with the annotation key-value pair [`external.link`:`https://example.com/my-file`], append the following filter expression to your request: * `` "annotations.`external.link`:`https://example.com/my-file`" `` You can also filter with annotations with a wildcard to match any number of characters before or after the value: * `` "annotations.*_link:`*example.com*`" `` */
+  filter?: string | undefined;
+  /** The next_page_token value returned from a previous list request, if any. */
+  pageToken?: string | undefined;
 }
 export type GoogleDevtoolsArtifactregistryV1FileList = Array<GoogleDevtoolsArtifactregistryV1File>;
 /** The response from listing files. */
 export interface ListFilesResponse {
-  /** The files returned. */
-  files?: GoogleDevtoolsArtifactregistryV1FileList | undefined;
   /** The token to retrieve the next page of files, or empty if there are no more files to return. */
   nextPageToken?: string | undefined;
+  /** The files returned. */
+  files?: GoogleDevtoolsArtifactregistryV1FileList | undefined;
 }
 export interface ListProjectsLocationsRepositoriesMavenArtifactsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The next_page_token value returned from a previous list request, if any. */
-  pageToken?: string | undefined;
   /** Required. The name of the parent resource whose maven artifacts will be listed. */
   parent: string;
+  /** The next_page_token value returned from a previous list request, if any. */
+  pageToken?: string | undefined;
   /** The maximum number of artifacts to return. Maximum page size is 1,000. */
   pageSize?: number | undefined;
 }
@@ -1206,32 +1206,32 @@ export interface ListMavenArtifactsResponse {
 export interface ListProjectsLocationsRepositoriesNpmPackagesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the parent resource whose npm packages will be listed. */
-  parent: string;
   /** The maximum number of artifacts to return. Maximum page size is 1,000. */
   pageSize?: number | undefined;
   /** The next_page_token value returned from a previous list request, if any. */
   pageToken?: string | undefined;
+  /** Required. The name of the parent resource whose npm packages will be listed. */
+  parent: string;
 }
 export type NpmPackageList = Array<NpmPackage>;
 /** The response from listing npm packages. */
 export interface ListNpmPackagesResponse {
-  /** The npm packages returned. */
-  npmPackages?: NpmPackageList | undefined;
   /** The token to retrieve the next page of artifacts, or empty if there are no more artifacts to return. */
   nextPageToken?: string | undefined;
+  /** The npm packages returned. */
+  npmPackages?: NpmPackageList | undefined;
 }
 export interface ListProjectsLocationsRepositoriesPackagesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The next_page_token value returned from a previous list request, if any. */
-  pageToken?: string | undefined;
   /** The maximum number of packages to return. Maximum page size is 1,000. */
   pageSize?: number | undefined;
   /** Optional. The field to order the results by. */
   orderBy?: string | undefined;
   /** Optional. An expression for filtering the results of the request. Filter rules are case insensitive. The fields eligible for filtering are: * `name` * `annotations` Examples of using a filter: To filter the results of your request to packages with the name `my-package` in project `my-project` in the `us-central` region, in repository `my-repo`, append the following filter expression to your request: * `name="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package"` You can also use wildcards to match any number of characters before or after the value: * `name="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-*"` * `name="projects/my-project/locations/us-central1/repositories/my-repo/packages/*package"` * `name="projects/my-project/locations/us-central1/repositories/my-repo/packages/*pack*"` To filter the results of your request to packages with the annotation key-value pair [`external_link`: `external_link_value`], append the following filter expression to your request": * `"annotations.external_link:external_link_value"` To filter the results just for a specific annotation key `external_link`, append the following filter expression to your request: * `"annotations.external_link"` If the annotation key or value contains special characters, you can escape them by surrounding the value with backticks. For example, to filter the results of your request to packages with the annotation key-value pair [`external.link`:`https://example.com/my-package`], append the following filter expression to your request: * `` "annotations.`external.link`:`https://example.com/my-package`" `` You can also filter with annotations with a wildcard to match any number of characters before or after the value: * `` "annotations.*_link:`*example.com*`" `` */
   filter?: string | undefined;
+  /** The next_page_token value returned from a previous list request, if any. */
+  pageToken?: string | undefined;
   /** Required. The name of the parent resource whose packages will be listed. */
   parent: string;
 }
@@ -1246,21 +1246,21 @@ export interface ListPackagesResponse {
 export interface ListProjectsLocationsRepositoriesPackagesTagsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The next_page_token value returned from a previous list request, if any. */
-  pageToken?: string | undefined;
-  /** An expression for filtering the results of the request. Filter rules are case insensitive. The fields eligible for filtering are: * `name` * `version` Examples of using a filter: To filter the results of your request to tags with the name `my-tag` in package `my-package` in repository `my-repo` in project "`y-project` in the us-central region, append the following filter expression to your request: * `name="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/tags/my-tag"` You can also use wildcards to match any number of characters before or after the value: * `name="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/tags/my*"` * `name="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/tags/*tag"` * `name="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/tags/*tag*"` To filter the results of your request to tags applied to the version `1.0` in package `my-package`, append the following filter expression to your request: * `version="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/versions/1.0"` */
-  filter?: string | undefined;
   /** The maximum number of tags to return. Maximum page size is 1,000. */
   pageSize?: number | undefined;
+  /** The next_page_token value returned from a previous list request, if any. */
+  pageToken?: string | undefined;
   /** The name of the parent package whose tags will be listed. For example: `projects/p1/locations/us-central1/repositories/repo1/packages/pkg1`. */
   parent: string;
+  /** An expression for filtering the results of the request. Filter rules are case insensitive. The fields eligible for filtering are: * `name` * `version` Examples of using a filter: To filter the results of your request to tags with the name `my-tag` in package `my-package` in repository `my-repo` in project "`y-project` in the us-central region, append the following filter expression to your request: * `name="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/tags/my-tag"` You can also use wildcards to match any number of characters before or after the value: * `name="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/tags/my*"` * `name="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/tags/*tag"` * `name="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/tags/*tag*"` To filter the results of your request to tags applied to the version `1.0` in package `my-package`, append the following filter expression to your request: * `version="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/versions/1.0"` */
+  filter?: string | undefined;
 }
 /** The response from listing tags. */
 export interface ListTagsResponse {
-  /** The token to retrieve the next page of tags, or empty if there are no more tags to return. */
-  nextPageToken?: string | undefined;
   /** The tags returned. */
   tags?: TagList | undefined;
+  /** The token to retrieve the next page of tags, or empty if there are no more tags to return. */
+  nextPageToken?: string | undefined;
 }
 export type ListProjectsLocationsRepositoriesPackagesVersionsViewEnum =
   | "VERSION_VIEW_UNSPECIFIED"
@@ -1271,36 +1271,36 @@ export interface ListProjectsLocationsRepositoriesPackagesVersionsRequest {
   fields?: string | undefined;
   /** The maximum number of versions to return. Maximum page size is 1,000. */
   pageSize?: number | undefined;
-  /** Optional. An expression for filtering the results of the request. Filter rules are case insensitive. The fields eligible for filtering are: * `name` * `annotations` Examples of using a filter: To filter the results of your request to versions with the name `my-version` in project `my-project` in the `us-central` region, in repository `my-repo`, append the following filter expression to your request: * `name="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/versions/my-version"` You can also use wildcards to match any number of characters before or after the value: * `name="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/versions/*version"` * `name="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/versions/my*"` * `name="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/versions/*version*"` To filter the results of your request to versions with the annotation key-value pair [`external_link`: `external_link_value`], append the following filter expression to your request: * `"annotations.external_link:external_link_value"` To filter just for a specific annotation key `external_link`, append the following filter expression to your request: * `"annotations.external_link"` If the annotation key or value contains special characters, you can escape them by surrounding the value with backticks. For example, to filter the results of your request to versions with the annotation key-value pair [`external.link`:`https://example.com/my-version`], append the following filter expression to your request: * `` "annotations.`external.link`:`https://example.com/my-version`" `` You can also filter with annotations with a wildcard to match any number of characters before or after the value: * `` "annotations.*_link:`*example.com*`" `` */
-  filter?: string | undefined;
-  /** The view that should be returned in the response. */
-  view?: ListProjectsLocationsRepositoriesPackagesVersionsViewEnum | (string & {}) | undefined;
-  /** The name of the parent resource whose versions will be listed. */
-  parent: string;
-  /** The next_page_token value returned from a previous list request, if any. */
-  pageToken?: string | undefined;
   /** Optional. The field to order the results by. */
   orderBy?: string | undefined;
+  /** The name of the parent resource whose versions will be listed. */
+  parent: string;
+  /** The view that should be returned in the response. */
+  view?: ListProjectsLocationsRepositoriesPackagesVersionsViewEnum | (string & {}) | undefined;
+  /** The next_page_token value returned from a previous list request, if any. */
+  pageToken?: string | undefined;
+  /** Optional. An expression for filtering the results of the request. Filter rules are case insensitive. The fields eligible for filtering are: * `name` * `annotations` Examples of using a filter: To filter the results of your request to versions with the name `my-version` in project `my-project` in the `us-central` region, in repository `my-repo`, append the following filter expression to your request: * `name="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/versions/my-version"` You can also use wildcards to match any number of characters before or after the value: * `name="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/versions/*version"` * `name="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/versions/my*"` * `name="projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/versions/*version*"` To filter the results of your request to versions with the annotation key-value pair [`external_link`: `external_link_value`], append the following filter expression to your request: * `"annotations.external_link:external_link_value"` To filter just for a specific annotation key `external_link`, append the following filter expression to your request: * `"annotations.external_link"` If the annotation key or value contains special characters, you can escape them by surrounding the value with backticks. For example, to filter the results of your request to versions with the annotation key-value pair [`external.link`:`https://example.com/my-version`], append the following filter expression to your request: * `` "annotations.`external.link`:`https://example.com/my-version`" `` You can also filter with annotations with a wildcard to match any number of characters before or after the value: * `` "annotations.*_link:`*example.com*`" `` */
+  filter?: string | undefined;
 }
 export type VersionList = Array<Version>;
 /** The response from listing versions. */
 export interface ListVersionsResponse {
-  /** The versions returned. */
-  versions?: VersionList | undefined;
   /** The token to retrieve the next page of versions, or empty if there are no more versions to return. */
   nextPageToken?: string | undefined;
+  /** The versions returned. */
+  versions?: VersionList | undefined;
 }
 export interface ListProjectsLocationsRepositoriesPrewarmedArtifactsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The next_page_token value returned from a previous list request, if any. */
-  pageToken?: string | undefined;
   /** Required. The repository of the artifact to list. Format: projects/{project}/locations/{location}/repositories/{repository} */
   parent: string;
-  /** Optional. The maximum number of prewarmed artifacts to return. Maximum page size is 1,000. Default page size is 100. */
-  pageSize?: number | undefined;
   /** Optional. Filter should only support The location of the prewarmed artifacts. multi-region is not supported for this field. */
   filter?: string | undefined;
+  /** Optional. The maximum number of prewarmed artifacts to return. Maximum page size is 1,000. Default page size is 100. */
+  pageSize?: number | undefined;
+  /** Optional. The next_page_token value returned from a previous list request, if any. */
+  pageToken?: string | undefined;
 }
 export type PrewarmedArtifactList = Array<PrewarmedArtifact>;
 /** The response for listing artifacts for streaming. */
@@ -1331,10 +1331,10 @@ export interface ListPythonPackagesResponse {
 export interface ListProjectsLocationsRepositoriesRulesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the parent repository whose rules will be listed. For example: `projects/p1/locations/us-central1/repositories/repo1`. */
-  parent: string;
   /** The maximum number of rules to return. Maximum page size is 1,000. */
   pageSize?: number | undefined;
+  /** Required. The name of the parent repository whose rules will be listed. For example: `projects/p1/locations/us-central1/repositories/repo1`. */
+  parent: string;
   /** The next_page_token value returned from a previous list request, if any. */
   pageToken?: string | undefined;
 }
@@ -1349,10 +1349,10 @@ export interface ListRulesResponse {
 export interface PatchProjectsLocationsRepositoriesRequest extends Omit<Repository, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The name of the repository, for example: `projects/p1/locations/us-central1/repositories/repo1`. For each location in a project, repository names must be unique. */
-  name: string;
   /** The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
   updateMask?: string | undefined;
+  /** The name of the repository, for example: `projects/p1/locations/us-central1/repositories/repo1`. For each location in a project, repository names must be unique. */
+  name: string;
 }
 export interface PatchProjectsLocationsRepositoriesFilesRequest extends Omit<
   GoogleDevtoolsArtifactregistryV1File,
@@ -1360,10 +1360,10 @@ export interface PatchProjectsLocationsRepositoriesFilesRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The name of the file, for example: `projects/p1/locations/us-central1/repositories/repo1/files/a%2Fb%2Fc.txt`. If the file ID part contains slashes, they are escaped. */
-  name: string;
   /** Required. The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
   updateMask?: string | undefined;
+  /** The name of the file, for example: `projects/p1/locations/us-central1/repositories/repo1/files/a%2Fb%2Fc.txt`. If the file ID part contains slashes, they are escaped. */
+  name: string;
 }
 export interface PatchProjectsLocationsRepositoriesPackagesRequest extends Omit<Package, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -1387,10 +1387,10 @@ export interface PatchProjectsLocationsRepositoriesPackagesVersionsRequest exten
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
-  updateMask?: string | undefined;
   /** The name of the version, for example: `projects/p1/locations/us-central1/repositories/repo1/packages/pkg1/versions/art1`. If the package or version ID parts contain slashes, the slashes are escaped. */
   name: string;
+  /** The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsRepositoriesRulesRequest extends Omit<
   GoogleDevtoolsArtifactregistryV1Rule,
@@ -1398,10 +1398,10 @@ export interface PatchProjectsLocationsRepositoriesRulesRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
-  updateMask?: string | undefined;
   /** The name of the rule, for example: `projects/p1/locations/us-central1/repositories/repo1/rules/rule1`. */
   name: string;
+  /** The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask */
+  updateMask?: string | undefined;
 }
 /** The platform (architecture and OS) of the image. This is a sub-message. */
 export interface PrewarmPlatform {
@@ -1412,18 +1412,18 @@ export interface PrewarmPlatform {
 }
 /** The request for prewarming an artifact for streaming. */
 export interface PrewarmArtifactRequest {
+  /** Optional. The platform (architecture and OS) of the image or tag. */
+  platform?: PrewarmPlatform | undefined;
+  /** Optional. If true, old artifact will be evicted to make room for the new artifact. */
+  force?: boolean | undefined;
+  /** Optional. The artifact version Format: projects/{project}/locations/{location}/repositories/{repository}/packages/{package}/versions/{version} */
+  version?: string | undefined;
+  /** Optional. The artifact tag Format:projects/{project}/locations/{location}/repositories/{repository}/packages/{package}/tags/{tag} */
+  tag?: string | undefined;
   /** Optional. The retention days of the prewarmed artifact. If not specified, the artifact will be cached for 3 days. */
   retentionDays?: string | undefined;
   /** Optional. The location to cache the artifact in. If not specified, the artifact will be cached in the same location as the artifact. multi-region is not supported for this field. */
   streamLocation?: string | undefined;
-  /** Optional. If true, old artifact will be evicted to make room for the new artifact. */
-  force?: boolean | undefined;
-  /** Optional. The artifact tag Format:projects/{project}/locations/{location}/repositories/{repository}/packages/{package}/tags/{tag} */
-  tag?: string | undefined;
-  /** Optional. The platform (architecture and OS) of the image or tag. */
-  platform?: PrewarmPlatform | undefined;
-  /** Optional. The artifact version Format: projects/{project}/locations/{location}/repositories/{repository}/packages/{package}/versions/{version} */
-  version?: string | undefined;
 }
 export interface PrewarmArtifactProjectsLocationsRepositoriesRequest extends PrewarmArtifactRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1433,10 +1433,10 @@ export interface PrewarmArtifactProjectsLocationsRepositoriesRequest extends Pre
 }
 /** The request for removing an artifact from streaming. */
 export interface RemovePrewarmedArtifactRequest {
-  /** Optional. The artifact version Format: projects/{project}/locations/{location}/repositories/{repository}/packages/{package}/versions/{version} */
-  version?: string | undefined;
   /** Optional. The location of the prewarmed artifact. multi-region is not supported for this field. */
   streamLocation?: string | undefined;
+  /** Optional. The artifact version Format: projects/{project}/locations/{location}/repositories/{repository}/packages/{package}/versions/{version} */
+  version?: string | undefined;
   /** Optional. The artifact tag Format:projects/{project}/locations/{location}/repositories/{repository}/packages/{package}/tags/{tag} */
   tag?: string | undefined;
 }
@@ -1489,18 +1489,18 @@ export interface UpdateProjectConfigProjectsLocationsRequest extends Omit<Projec
 export interface UpdateProjectSettingsProjectsRequest extends Omit<ProjectSettings, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Field mask to support partial updates. */
-  updateMask?: string | undefined;
   /** The name of the project's settings. Always of the form: projects/{project-id}/projectSettings In update request: never set In response: always set */
   name: string;
+  /** Field mask to support partial updates. */
+  updateMask?: string | undefined;
 }
 export interface UpdateVpcscConfigProjectsLocationsRequest extends Omit<VPCSCConfig, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Field mask to support partial updates. */
-  updateMask?: string | undefined;
   /** The name of the project's VPC SC Config. Always of the form: projects/{projectID}/locations/{location}/vpcscConfig In update request: never set In response: always set */
   name: string;
+  /** Field mask to support partial updates. */
+  updateMask?: string | undefined;
 }
 /** The request to upload an artifact. */
 export type UploadAptArtifactRequest = CancelOperationRequest;
@@ -1524,10 +1524,10 @@ export interface UploadAptArtifactMediaResponse {
 export type UploadFileRequestFileTypeEnum = "ATTACHMENT" | "ARTIFACT";
 /** The request to upload a file. */
 export interface UploadFileRequest {
-  /** Optional. The ID of the file. If left empty will default to sha256 digest of the content uploaded. */
-  fileId?: string | undefined;
   /** Optional. The type of the file to upload. Defaulting to ATTACHMENT if not specified. */
   fileType?: UploadFileRequestFileTypeEnum | (string & {}) | undefined;
+  /** Optional. The ID of the file. If left empty will default to sha256 digest of the content uploaded. */
+  fileId?: string | undefined;
 }
 export interface UploadProjectsLocationsRepositoriesFilesRequest extends UploadFileRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1546,14 +1546,14 @@ export interface UploadFileMediaResponse {
 }
 /** The request to upload a generic artifact. The created GenericArtifact will have the resource name {parent}/genericArtifacts/package_id:version_id. The created file will have the resource name {parent}/files/package_id:version_id:filename. */
 export interface UploadGenericArtifactRequest {
-  /** The ID of the package of the generic artifact. If the package does not exist, a new package will be created. The `package_id` should start and end with a letter or number, only contain letters, numbers, hyphens, underscores, and periods, and not exceed 256 characters. */
-  packageId?: string | undefined;
   /** Optional. Client specified annotations to attach to the version upon creation. This field is only applied if the Version is created during this upload. If the Version already exists and this field is set, the request will fail. */
   versionAnnotations?: StringMap | undefined;
-  /** The name of the file of the generic artifact to be uploaded. E.g. `example-file.zip` The filename is limited to letters, numbers, and url safe characters, i.e. [a-zA-Z0-9-_.~@]. */
-  filename?: string | undefined;
   /** The ID of the version of the generic artifact. If the version does not exist, a new version will be created. The version_id must start and end with a letter or number, can only contain lowercase letters, numbers, the following characters [-.+~:], i.e.[a-z0-9-.+~:] and cannot exceed a total of 128 characters. Creating a version called `latest` is not allowed. */
   versionId?: string | undefined;
+  /** The ID of the package of the generic artifact. If the package does not exist, a new package will be created. The `package_id` should start and end with a letter or number, only contain letters, numbers, hyphens, underscores, and periods, and not exceed 256 characters. */
+  packageId?: string | undefined;
+  /** The name of the file of the generic artifact to be uploaded. E.g. `example-file.zip` The filename is limited to letters, numbers, and url safe characters, i.e. [a-zA-Z0-9-_.~@]. */
+  filename?: string | undefined;
 }
 export interface UploadProjectsLocationsRepositoriesGenericArtifactsRequest extends UploadGenericArtifactRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1610,10 +1610,10 @@ export interface UploadGoogetArtifactMediaResponse {
 }
 /** The request to upload an artifact. */
 export interface UploadKfpArtifactRequest {
-  /** Description of the package version. */
-  description?: string | undefined;
   /** Tags to be created with the version. */
   tags?: StringList | undefined;
+  /** Description of the package version. */
+  description?: string | undefined;
 }
 export interface UploadProjectsLocationsRepositoriesKfpArtifactsRequest extends UploadKfpArtifactRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2139,7 +2139,7 @@ export const getProjectsLocationsRepositories: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<GetProjectsLocationsRepositoriesRequest>,
-  output: __S(2868, __c89, 20) as any as S.Schema<Repository>,
+  output: __S(2867, __c89, 19) as any as S.Schema<Repository>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2764,7 +2764,7 @@ export const patchProjectsLocationsRepositories: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2112, __c66, 0) as any as S.Schema<PatchProjectsLocationsRepositoriesRequest>,
-  output: __S(2868, __c89, 20) as any as S.Schema<Repository>,
+  output: __S(2867, __c89, 19) as any as S.Schema<Repository>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3281,9 +3281,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expression: S.optional(S.String),
           description: S.optional(S.String),
           location: S.optional(S.String),
+          expression: S.optional(S.String),
           title: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
@@ -3294,11 +3294,11 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          packageId: S.optional(S.String),
           name: S.optional(S.String),
           condition: S.optional(__S(32, __c1, 0)),
-          action: S.optional(S.String),
           operation: S.optional(S.String),
+          action: S.optional(S.String),
+          packageId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleDevtoolsArtifactregistryV1Rule" });
   }
@@ -3445,9 +3445,9 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sourceVersion: S.optional(S.String),
-          sourceTag: S.optional(S.String),
           gcsPath: S.optional(S.String),
+          sourceTag: S.optional(S.String),
+          sourceVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExportArtifactRequest" });
     case 1:
@@ -3474,8 +3474,8 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
+          resource: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3502,8 +3502,8 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.Number),
-          bindings: S.optional(__S(417, __c13, 1)),
           etag: S.optional(S.String),
+          bindings: S.optional(__S(417, __c13, 1)),
         }),
       ).annotate({ identifier: "Policy" });
   }
@@ -3558,9 +3558,9 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          legacyRedirectionState: S.optional(S.String),
           name: S.optional(S.String),
           pullPercent: S.optional(S.Number),
+          legacyRedirectionState: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProjectSettings" });
   }
@@ -3587,11 +3587,11 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(2880, __c90, 0)),
-          locationId: S.optional(S.String),
-          metadata: S.optional(__S(1536, __c48, 0)),
-          displayName: S.optional(S.String),
           name: S.optional(S.String),
+          displayName: S.optional(S.String),
+          labels: S.optional(__S(2880, __c90, 0)),
+          metadata: S.optional(__S(1536, __c48, 0)),
+          locationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -3669,13 +3669,13 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          variant: S.optional(S.String),
-          digest: S.optional(S.String),
-          architecture: S.optional(S.String),
           mediaType: S.optional(S.String),
-          os: S.optional(S.String),
+          architecture: S.optional(S.String),
           osFeatures: S.optional(__S(1600, __c50, 0)),
           osVersion: S.optional(S.String),
+          os: S.optional(S.String),
+          variant: S.optional(S.String),
+          digest: S.optional(S.String),
         }),
       ).annotate({ identifier: "ImageManifest" });
     case 1:
@@ -3683,16 +3683,16 @@ function __c24(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          mediaType: S.optional(S.String),
           uploadTime: S.optional(S.String),
-          tags: S.optional(__S(1600, __c50, 0)),
           updateTime: S.optional(S.String),
           name: S.optional(S.String),
-          artifactType: S.optional(S.String),
-          buildTime: S.optional(S.String),
-          imageSizeBytes: S.optional(S.String),
+          tags: S.optional(__S(1600, __c50, 0)),
           imageManifests: S.optional(__S(769, __c24, 1)),
           uri: S.optional(S.String),
-          mediaType: S.optional(S.String),
+          buildTime: S.optional(S.String),
+          artifactType: S.optional(S.String),
+          imageSizeBytes: S.optional(S.String),
         }),
       ).annotate({ identifier: "DockerImage" });
   }
@@ -3732,14 +3732,14 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          createTime: S.optional(S.String),
+          sizeBytes: S.optional(S.String),
+          annotations: S.optional(__S(2880, __c90, 0)),
           updateTime: S.optional(S.String),
           owner: S.optional(S.String),
-          name: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
-          fetchTime: S.optional(S.String),
-          createTime: S.optional(S.String),
           hashes: S.optional(__S(833, __c26, 1)),
-          annotations: S.optional(__S(2880, __c90, 0)),
+          name: S.optional(S.String),
+          fetchTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleDevtoolsArtifactregistryV1File" });
   }
@@ -3766,13 +3766,13 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          pomUri: S.optional(S.String),
-          createTime: S.optional(S.String),
-          version: S.optional(S.String),
-          artifactId: S.optional(S.String),
-          updateTime: S.optional(S.String),
           groupId: S.optional(S.String),
+          artifactId: S.optional(S.String),
+          version: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          createTime: S.optional(S.String),
+          pomUri: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "MavenArtifact" });
   }
@@ -3799,12 +3799,12 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          createTime: S.optional(S.String),
           version: S.optional(S.String),
           updateTime: S.optional(S.String),
           name: S.optional(S.String),
-          createTime: S.optional(S.String),
-          packageName: S.optional(S.String),
           tags: S.optional(__S(1600, __c50, 0)),
+          packageName: S.optional(S.String),
         }),
       ).annotate({ identifier: "NpmPackage" });
   }
@@ -3831,10 +3831,10 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          annotations: S.optional(__S(2880, __c90, 0)),
-          updateTime: S.optional(S.String),
           name: S.optional(S.String),
+          annotations: S.optional(__S(2880, __c90, 0)),
+          displayName: S.optional(S.String),
+          updateTime: S.optional(S.String),
           createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Package" });
@@ -3886,14 +3886,14 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fingerprints: S.optional(__S(833, __c26, 1)),
           description: S.optional(S.String),
-          createTime: S.optional(S.String),
-          metadata: S.optional(__S(1536, __c48, 0)),
-          annotations: S.optional(__S(2880, __c90, 0)),
-          updateTime: S.optional(S.String),
           name: S.optional(S.String),
+          annotations: S.optional(__S(2880, __c90, 0)),
           relatedTags: S.optional(__S(1152, __c36, 0)),
+          updateTime: S.optional(S.String),
+          createTime: S.optional(S.String),
+          fingerprints: S.optional(__S(833, __c26, 1)),
+          metadata: S.optional(__S(1536, __c48, 0)),
         }),
       ).annotate({ identifier: "Version" });
   }
@@ -3920,12 +3920,12 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          uri: S.optional(S.String),
-          packageName: S.optional(S.String),
-          updateTime: S.optional(S.String),
           name: S.optional(S.String),
+          updateTime: S.optional(S.String),
           version: S.optional(S.String),
           createTime: S.optional(S.String),
+          uri: S.optional(S.String),
+          packageName: S.optional(S.String),
         }),
       ).annotate({ identifier: "PythonPackage" });
   }
@@ -3969,8 +3969,8 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           vpcscPolicy: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "VPCSCConfig" });
   }
@@ -4000,8 +4000,8 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          useWildcards: S.optional(S.Boolean),
           uris: S.optional(__S(1600, __c50, 0)),
+          useWildcards: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ImportAptArtifactsGcsSource" });
     case 1:
@@ -4093,18 +4093,18 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           details: S.optional(__S(1568, __c49, 0)),
-          message: S.optional(S.String),
           code: S.optional(S.Number),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          metadata: S.optional(__S(1536, __c48, 0)),
-          done: S.optional(S.Boolean),
-          response: S.optional(__S(1536, __c48, 0)),
           error: S.optional(__S(1569, __c49, 1)),
+          name: S.optional(S.String),
+          done: S.optional(S.Boolean),
+          metadata: S.optional(__S(1536, __c48, 0)),
+          response: S.optional(__S(1536, __c48, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -4121,11 +4121,11 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           extraLocationTypes: S.optional(__S(1600, __c50, 0).pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4139,8 +4139,8 @@ function __c51(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(1633, __c51, 1)),
           nextPageToken: S.optional(S.String),
+          locations: S.optional(__S(1633, __c51, 1)),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -4151,10 +4151,10 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4165,12 +4165,12 @@ function __c52(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsRepositoriesRequest" });
     case 1:
-      return S.Array(__S(2868, __c89, 20));
+      return S.Array(__S(2867, __c89, 19));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          repositories: S.optional(__S(1665, __c52, 1)),
           nextPageToken: S.optional(S.String),
+          repositories: S.optional(__S(1665, __c52, 1)),
         }),
       ).annotate({ identifier: "ListRepositoriesResponse" });
   }
@@ -4181,10 +4181,10 @@ function __c53(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4198,8 +4198,8 @@ function __c53(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          attachments: S.optional(__S(1697, __c53, 1)),
           nextPageToken: S.optional(S.String),
+          attachments: S.optional(__S(1697, __c53, 1)),
         }),
       ).annotate({ identifier: "ListAttachmentsResponse" });
   }
@@ -4211,9 +4211,9 @@ function __c54(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4227,8 +4227,8 @@ function __c54(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dockerImages: S.optional(__S(1729, __c54, 1)),
           nextPageToken: S.optional(S.String),
+          dockerImages: S.optional(__S(1729, __c54, 1)),
         }),
       ).annotate({ identifier: "ListDockerImagesResponse" });
   }
@@ -4240,10 +4240,10 @@ function __c55(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4257,8 +4257,8 @@ function __c55(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          files: S.optional(__S(1761, __c55, 1)),
           nextPageToken: S.optional(S.String),
+          files: S.optional(__S(1761, __c55, 1)),
         }),
       ).annotate({ identifier: "ListFilesResponse" });
   }
@@ -4269,8 +4269,8 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4297,9 +4297,9 @@ function __c57(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4313,8 +4313,8 @@ function __c57(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          npmPackages: S.optional(__S(1825, __c57, 1)),
           nextPageToken: S.optional(S.String),
+          npmPackages: S.optional(__S(1825, __c57, 1)),
         }),
       ).annotate({ identifier: "ListNpmPackagesResponse" });
   }
@@ -4325,10 +4325,10 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4355,10 +4355,10 @@ function __c59(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4370,8 +4370,8 @@ function __c59(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           tags: S.optional(__S(1152, __c36, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListTagsResponse" });
   }
@@ -4383,11 +4383,11 @@ function __c60(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4401,8 +4401,8 @@ function __c60(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          versions: S.optional(__S(1921, __c60, 1)),
           nextPageToken: S.optional(S.String),
+          versions: S.optional(__S(1921, __c60, 1)),
         }),
       ).annotate({ identifier: "ListVersionsResponse" });
   }
@@ -4437,10 +4437,10 @@ function __c63(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4494,8 +4494,8 @@ function __c65(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4521,11 +4521,11 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2868, __c89, 20),
+          __S(2867, __c89, 19),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4545,8 +4545,8 @@ function __c67(j: number): any {
           __S(864, __c27, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4608,8 +4608,8 @@ function __c70(j: number): any {
           __S(1184, __c37, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4629,8 +4629,8 @@ function __c71(j: number): any {
           __S(64, __c2, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4654,12 +4654,12 @@ function __c72(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          platform: S.optional(__S(2304, __c72, 0)),
+          force: S.optional(S.Boolean),
+          version: S.optional(S.String),
+          tag: S.optional(S.String),
           retentionDays: S.optional(S.String),
           streamLocation: S.optional(S.String),
-          force: S.optional(S.Boolean),
-          tag: S.optional(S.String),
-          platform: S.optional(__S(2304, __c72, 0)),
-          version: S.optional(S.String),
         }),
       ).annotate({ identifier: "PrewarmArtifactRequest" });
     case 2:
@@ -4685,9 +4685,9 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
-          tag: S.optional(S.String),
           streamLocation: S.optional(S.String),
+          tag: S.optional(S.String),
+          version: S.optional(S.String),
         }),
       ).annotate({ identifier: "CheckPrewarmedArtifactRequest" });
     case 1:
@@ -4713,13 +4713,13 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
           uri: S.optional(S.String),
-          expirationTime: S.optional(S.String),
-          location: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
-          errorMessage: S.optional(S.String),
           state: S.optional(S.String),
+          expirationTime: S.optional(S.String),
+          errorMessage: S.optional(S.String),
+          sizeBytes: S.optional(S.String),
+          createTime: S.optional(S.String),
+          location: S.optional(S.String),
         }),
       ).annotate({ identifier: "PrewarmedArtifact" });
   }
@@ -4739,8 +4739,8 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
           streamLocation: S.optional(S.String),
+          version: S.optional(S.String),
           tag: S.optional(S.String),
         }),
       ).annotate({ identifier: "RemovePrewarmedArtifactRequest" });
@@ -4843,8 +4843,8 @@ function __c80(j: number): any {
           __S(544, __c17, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4864,8 +4864,8 @@ function __c81(j: number): any {
           __S(1344, __c42, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4917,8 +4917,8 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fileId: S.optional(S.String),
           fileType: S.optional(S.String),
+          fileId: S.optional(S.String),
         }),
       ).annotate({ identifier: "UploadFileRequest" });
     case 1:
@@ -4951,10 +4951,10 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          packageId: S.optional(S.String),
           versionAnnotations: S.optional(__S(2880, __c90, 0)),
-          filename: S.optional(S.String),
           versionId: S.optional(S.String),
+          packageId: S.optional(S.String),
+          filename: S.optional(S.String),
         }),
       ).annotate({ identifier: "UploadGenericArtifactRequest" });
     case 1:
@@ -5012,11 +5012,11 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2868, __c89, 20),
+          __S(2867, __c89, 19),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             repositoryId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5033,8 +5033,8 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          loggingState: S.optional(S.String),
           severityLevel: S.optional(S.String),
+          loggingState: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlatformLogsConfig" });
   }
@@ -5044,64 +5044,20 @@ function __c89(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          newerThan: S.optional(S.String),
-          olderThan: S.optional(S.String),
-          tagState: S.optional(S.String),
-          tagPrefixes: S.optional(__S(1600, __c50, 0)),
-          versionNamePrefixes: S.optional(__S(1600, __c50, 0)),
-          packageNamePrefixes: S.optional(__S(1600, __c50, 0)),
-        }),
-      ).annotate({ identifier: "CleanupPolicyCondition" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          packageNamePrefixes: S.optional(__S(1600, __c50, 0)),
-          keepCount: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "CleanupPolicyMostRecentVersions" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          condition: S.optional(__S(2848, __c89, 0)),
-          mostRecentVersions: S.optional(__S(2849, __c89, 1)),
-          action: S.optional(S.String),
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CleanupPolicy" });
-    case 3:
-      return S.Record(S.String, __S(2850, __c89, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
           id: S.optional(S.String),
           repository: S.optional(S.String),
           priority: S.optional(S.Number),
         }),
       ).annotate({ identifier: "UpstreamPolicy" });
-    case 5:
-      return S.Array(__S(2852, __c89, 4));
-    case 6:
+    case 1:
+      return S.Array(__S(2848, __c89, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          upstreamPolicies: S.optional(__S(2853, __c89, 5)),
+          upstreamPolicies: S.optional(__S(2849, __c89, 1)),
         }),
       ).annotate({ identifier: "VirtualRepositoryConfig" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          enablementConfig: S.optional(S.String),
-          enablementState: S.optional(S.String),
-          lastEnableTime: S.optional(S.String),
-          enablementStateReason: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VulnerabilityScanningConfig" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          immutableTags: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "DockerRepositoryConfig" });
-    case 9:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           uri: S.optional(S.String),
@@ -5110,115 +5066,149 @@ function __c89(j: number): any {
         identifier:
           "GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigMavenRepositoryCustomRepository",
       });
-    case 10:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          customRepository: S.optional(__S(2857, __c89, 9)),
+          customRepository: S.optional(__S(2851, __c89, 3)),
           publicRepository: S.optional(S.String),
         }),
       ).annotate({ identifier: "MavenRepository" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          publicRepository: S.optional(S.String),
-          customRepository: S.optional(__S(2857, __c89, 9)),
-        }),
-      ).annotate({ identifier: "NpmRepository" });
-    case 12:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           username: S.optional(S.String),
           passwordSecretVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "UsernamePasswordCredentials" });
-    case 13:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          usernamePasswordCredentials: S.optional(__S(2860, __c89, 12)),
+          usernamePasswordCredentials: S.optional(__S(2853, __c89, 5)),
         }),
       ).annotate({ identifier: "UpstreamCredentials" });
-    case 14:
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          publicRepository: S.optional(S.String),
+          customRepository: S.optional(__S(2851, __c89, 3)),
+        }),
+      ).annotate({ identifier: "NpmRepository" });
+    case 8:
       return S.suspend(() =>
         S.Struct({
           repositoryPath: S.optional(S.String),
           repositoryBase: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier:
-          "GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigYumRepositoryPublicRepository",
-      });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          publicRepository: S.optional(__S(2862, __c89, 14)),
-          customRepository: S.optional(__S(2857, __c89, 9)),
-        }),
-      ).annotate({ identifier: "YumRepository" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          repositoryBase: S.optional(S.String),
-          repositoryPath: S.optional(S.String),
         }),
       ).annotate({
         identifier:
           "GoogleDevtoolsArtifactregistryV1RemoteRepositoryConfigAptRepositoryPublicRepository",
       });
-    case 17:
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          publicRepository: S.optional(__S(2864, __c89, 16)),
-          customRepository: S.optional(__S(2857, __c89, 9)),
+          publicRepository: S.optional(__S(2856, __c89, 8)),
+          customRepository: S.optional(__S(2851, __c89, 3)),
         }),
       ).annotate({ identifier: "AptRepository" });
-    case 18:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          mavenRepository: S.optional(__S(2858, __c89, 10)),
-          commonRepository: S.optional(__S(2857, __c89, 9)),
+          customRepository: S.optional(__S(2851, __c89, 3)),
+          publicRepository: S.optional(__S(2856, __c89, 8)),
+        }),
+      ).annotate({ identifier: "YumRepository" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          mavenRepository: S.optional(__S(2852, __c89, 4)),
+          dockerRepository: S.optional(__S(2852, __c89, 4)),
+          pythonRepository: S.optional(__S(2852, __c89, 4)),
+          upstreamCredentials: S.optional(__S(2854, __c89, 6)),
+          npmRepository: S.optional(__S(2855, __c89, 7)),
+          aptRepository: S.optional(__S(2857, __c89, 9)),
           disableUpstreamValidation: S.optional(S.Boolean),
+          commonRepository: S.optional(__S(2851, __c89, 3)),
+          yumRepository: S.optional(__S(2858, __c89, 10)),
           noCache: S.optional(__S(1984, __c62, 0)),
-          npmRepository: S.optional(__S(2859, __c89, 11)),
-          pythonRepository: S.optional(__S(2859, __c89, 11)),
-          upstreamCredentials: S.optional(__S(2861, __c89, 13)),
-          yumRepository: S.optional(__S(2863, __c89, 15)),
-          dockerRepository: S.optional(__S(2859, __c89, 11)),
-          aptRepository: S.optional(__S(2865, __c89, 17)),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "RemoteRepositoryConfig" });
-    case 19:
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          keepCount: S.optional(S.Number),
+          packageNamePrefixes: S.optional(__S(1600, __c50, 0)),
+        }),
+      ).annotate({ identifier: "CleanupPolicyMostRecentVersions" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          tagPrefixes: S.optional(__S(1600, __c50, 0)),
+          packageNamePrefixes: S.optional(__S(1600, __c50, 0)),
+          tagState: S.optional(S.String),
+          versionNamePrefixes: S.optional(__S(1600, __c50, 0)),
+          olderThan: S.optional(S.String),
+          newerThan: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CleanupPolicyCondition" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          mostRecentVersions: S.optional(__S(2860, __c89, 12)),
+          id: S.optional(S.String),
+          condition: S.optional(__S(2861, __c89, 13)),
+          action: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CleanupPolicy" });
+    case 15:
+      return S.Record(S.String, __S(2862, __c89, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          immutableTags: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "DockerRepositoryConfig" });
+    case 17:
       return S.suspend(() =>
         S.Struct({
           versionPolicy: S.optional(S.String),
           allowSnapshotOverwrites: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "MavenRepositoryConfig" });
-    case 20:
+    case 18:
       return S.suspend(() =>
         S.Struct({
-          platformLogsConfig: S.optional(__S(2816, __c88, 0)),
-          kmsKeyName: S.optional(S.String),
-          cleanupPolicies: S.optional(__S(2851, __c89, 3)),
-          cleanupPolicyDryRun: S.optional(S.Boolean),
-          format: S.optional(S.String),
-          maxSizeBytes: S.optional(S.String),
-          labels: S.optional(__S(2880, __c90, 0)),
+          enablementConfig: S.optional(S.String),
+          lastEnableTime: S.optional(S.String),
+          enablementState: S.optional(S.String),
+          enablementStateReason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VulnerabilityScanningConfig" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
           createTime: S.optional(S.String),
+          virtualRepositoryConfig: S.optional(__S(2850, __c89, 2)),
+          kmsKeyName: S.optional(S.String),
           satisfiesPzi: S.optional(S.Boolean),
-          virtualRepositoryConfig: S.optional(__S(2854, __c89, 6)),
           registryUri: S.optional(S.String),
+          remoteRepositoryConfig: S.optional(__S(2859, __c89, 11)),
+          satisfiesPzs: S.optional(S.Boolean),
+          cleanupPolicies: S.optional(__S(2863, __c89, 15)),
+          sizeBytes: S.optional(S.String),
+          platformLogsConfig: S.optional(__S(2816, __c88, 0)),
           mode: S.optional(S.String),
+          format: S.optional(S.String),
+          labels: S.optional(__S(2880, __c90, 0)),
+          name: S.optional(S.String),
           updateTime: S.optional(S.String),
           disallowUnspecifiedMode: S.optional(S.Boolean),
-          vulnerabilityScanningConfig: S.optional(__S(2855, __c89, 7)),
-          dockerConfig: S.optional(__S(2856, __c89, 8)),
-          name: S.optional(S.String),
-          remoteRepositoryConfig: S.optional(__S(2866, __c89, 18)),
-          mavenConfig: S.optional(__S(2867, __c89, 19)),
+          dockerConfig: S.optional(__S(2864, __c89, 16)),
+          cleanupPolicyDryRun: S.optional(S.Boolean),
+          mavenConfig: S.optional(__S(2865, __c89, 17)),
           description: S.optional(S.String),
-          satisfiesPzs: S.optional(S.Boolean),
-          sizeBytes: S.optional(S.String),
+          vulnerabilityScanningConfig: S.optional(__S(2866, __c89, 18)),
+          maxSizeBytes: S.optional(S.String),
         }),
       ).annotate({ identifier: "Repository" });
   }
@@ -5259,8 +5249,8 @@ function __c92(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
           tags: S.optional(__S(1600, __c50, 0)),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "UploadKfpArtifactRequest" });
     case 1:
@@ -5321,8 +5311,8 @@ function __c94(j: number): any {
           __S(3040, __c95, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            attachmentId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            attachmentId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5339,15 +5329,15 @@ function __c95(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(__S(2880, __c90, 0)),
-          type: S.optional(S.String),
-          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          attachmentNamespace: S.optional(S.String),
-          files: S.optional(__S(1600, __c50, 0)),
-          name: S.optional(S.String),
+          annotations: S.optional(__S(2880, __c90, 0)),
           ociVersionName: S.optional(S.String),
+          createTime: S.optional(S.String),
+          name: S.optional(S.String),
+          attachmentNamespace: S.optional(S.String),
           target: S.optional(S.String),
+          files: S.optional(__S(1600, __c50, 0)),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "Attachment" });
   }
@@ -5360,8 +5350,8 @@ function __c96(j: number): any {
           __S(3104, __c97, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             tagId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({

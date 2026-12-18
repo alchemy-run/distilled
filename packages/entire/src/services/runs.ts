@@ -40,11 +40,11 @@ export interface ConfigActor {
   kind: string;
 }
 export interface RunAgent {
-  /** Agent id. A dashboard agent's is read at GET .../agents/{id}; a workflow agent's is one of the agents of the run's workflow. */
+  /** Agent id. A dashboard agent's is read at GET .../agents/{id}; a workflow step's is one of the steps of the run's workflow. */
   id: string;
   /** The agent's name as the run pinned it. */
   name: string;
-  /** The dashboard agent version the run pinned. Omitted for a workflow agent, which has no versions: the run's workflow says what it ran. */
+  /** The dashboard agent version the run pinned. Omitted for a workflow step, which has no versions: the run's workflow says what it ran. */
   version?: number | undefined;
 }
 export type RunBillingSubjectType = "org" | "account";
@@ -78,7 +78,7 @@ export interface RunEvent {
 export type RunEventsList = Array<RunEvent>;
 /** level only: the levels, lowest first. */
 export type WorkflowOutputFieldLevelsList = Array<string>;
-/** Only on the score, the one field the Change shows as the agent's reading: which values are good. */
+/** Only on the score, the one field the Change shows as the step's reading: which values are good. */
 export type WorkflowOutputFieldPolarity = "higher_is_better" | "lower_is_better";
 /** level: one of levels. text: a text, cut where it runs over the limit and stored as {text, truncated}. */
 export type WorkflowOutputFieldType = "boolean" | "level" | "text";
@@ -88,12 +88,12 @@ export interface WorkflowOutputField {
   /** level only: the levels, lowest first. */
   levels?: WorkflowOutputFieldLevelsList | null | undefined;
   name: string;
-  /** Only on the score, the one field the Change shows as the agent's reading: which values are good. */
+  /** Only on the score, the one field the Change shows as the step's reading: which values are good. */
   polarity?: WorkflowOutputFieldPolarity | undefined;
   /** level: one of levels. text: a text, cut where it runs over the limit and stored as {text, truncated}. */
   type: WorkflowOutputFieldType;
 }
-/** The fields a workflow agent's run reports, as the run pinned them; the one with a polarity is its score, the signal. Absent when there are none. */
+/** The fields a workflow step's run reports, as the run pinned them; the one with a polarity is its score, the signal. Absent when there are none. */
 export type RunModeFieldsList = Array<WorkflowOutputField>;
 export type RunModeKind = "review" | "write";
 /** Null for a write run, which is given no output schema. */
@@ -121,7 +121,7 @@ export interface AgentSignal {
 }
 export interface RunMode {
   contract_version: string;
-  /** The fields a workflow agent's run reports, as the run pinned them; the one with a polarity is its score, the signal. Absent when there are none. */
+  /** The fields a workflow step's run reports, as the run pinned them; the one with a polarity is its score, the signal. Absent when there are none. */
   fields?: RunModeFieldsList | null | undefined;
   kind: RunModeKind;
   /** Null for a write run, which is given no output schema. */
@@ -129,7 +129,7 @@ export interface RunMode {
   /** SHA-256 of the exact output schema the harness was given (full schema in the snapshot); empty for a write run. */
   output_schema_sha256: string;
   reviewed: RunModeReviewed;
-  /** The signal descriptor the run reports, as the run pinned it. A write run shows as boolean, higher_is_better, and reports no reading; null for the run of a workflow agent that declares no score. */
+  /** The signal descriptor the run reports, as the run pinned it. A write run shows as boolean, higher_is_better, and reports no reading; null for the run of a workflow step that declares no score. */
   signal: AgentSignal | null;
 }
 export interface RunOutput {
@@ -209,9 +209,9 @@ export interface RunReviewChangesResult {
   prior_findings: RunReviewChangesResultPriorFindingsList | null;
   /** The Trail review that published the findings (GET the review snapshot to see their status); null only if the link is unreadable. */
   review_id: string | null;
-  /** The signal reading; null for the run of a workflow agent that declares no score. */
+  /** The signal reading; null for the run of a workflow step that declares no score. */
   signal: RunSignalReading | null;
-  /** The review as a whole; null for a result from before summaries, and for a workflow agent's run, which reports none. */
+  /** The review as a whole; null for a result from before summaries, and for a workflow step's run, which reports none. */
   summary: string | null;
 }
 export interface RunRuntime {
@@ -262,7 +262,7 @@ export interface RunModelUsage {
   model: string | null;
   output_tokens: number;
 }
-/** Token usage the agent reported, as usageByModel on the runner runs' routes; null until the first report. One entry with the run's unsplit total until runs record a per-model split. Price an entry at its model's rate only when model is set; a null model means an unsplit total across several models or unavailable model attribution. */
+/** Token usage reported by the broker for hosted workflow reviews or by the agent for other runs; null until the first report. One entry with the run's unsplit total until runs record a per-model split. Price an entry at its model's rate only when model is set; a null model means an unsplit total across several models or unavailable model attribution. */
 export type RunUsageByModelList = Array<RunModelUsage>;
 /** What a queued run waits on besides a sandbox: self_hosted_runner while a self-hosted run waits for a runner to claim it. Omitted otherwise. */
 export type RunWaitingFor = "self_hosted_runner";
@@ -272,32 +272,24 @@ export interface WorkflowFileRef {
   /** The file's path in the repository, as .entire/workflows/<name>.yaml. */
   path: string;
 }
-/** inline: text written in the workflow file. file: a file in the workflow's repository. preset: one of Entire's. */
-export type WorkflowInstructionSource = "inline" | "file" | "preset";
-export interface WorkflowInstruction {
-  /** The reference as the file writes it: ./<path> for a file, entire/<name>@<version> for a preset; null for inline text. */
-  address: string | null;
-  /** The workflow's commit, which a file was read at; null otherwise. */
-  commit: string | null;
-  /** inline: text written in the workflow file. file: a file in the workflow's repository. preset: one of Entire's. */
-  source: WorkflowInstructionSource;
-  /** Inline text as the file writes it; null for a file or a preset. */
-  text: string | null;
-  /** A preset's version; null otherwise. */
-  version: number | null;
-}
-/** The instructions the agent applied, in order, as resolved when the run started. */
-export type RunWorkflowDetailInstructionsList = Array<WorkflowInstruction>;
+/** The conversation lifetime captured for this run. Empty for one turn, or [change.closed] to share the declared agent's conversation on this Change. */
+export type RunWorkflowDetailUntilList = Array<string>;
 export interface RunWorkflowDetail {
-  /** The agent's name in the workflow. */
-  agent: string;
+  /** What the step wrote under agent: an Entire catalog reference (entire/<id>@<version>) or the name of a declared agent of the workflow (when declared_agent_id is set); null for an inline step. */
+  agent: string | null;
+  /** The id (ULID) of the workflow's declared agent when agent names one; null for a direct Entire catalog reference or an inline step. */
+  declared_agent_id: string | null;
   file: WorkflowFileRef;
   /** The workflow (GET .../workflows/{id}). */
   id: string;
-  /** The instructions the agent applied, in order, as resolved when the run started. */
-  instructions: RunWorkflowDetailInstructionsList | null;
   /** The workflow's name. */
   name: string;
+  /** The step's prompt as written; null when none. */
+  prompt: string | null;
+  /** The step's name in the workflow. */
+  step: string;
+  /** The conversation lifetime captured for this run. Empty for one turn, or [change.closed] to share the declared agent's conversation on this Change. */
+  until: RunWorkflowDetailUntilList | null;
 }
 /** committed: the branch's tip is no longer the commit the run started from (head_sha). no_change: it still is. failed: the branch had no tip to read (reason). */
 export type RunWriteResultOutcome = "committed" | "no_change" | "failed";
@@ -353,11 +345,11 @@ export interface Run {
   target: RunTarget;
   trigger: RunTrigger;
   updated_at: string;
-  /** Token usage the agent reported, as usageByModel on the runner runs' routes; null until the first report. One entry with the run's unsplit total until runs record a per-model split. Price an entry at its model's rate only when model is set; a null model means an unsplit total across several models or unavailable model attribution. */
+  /** Token usage reported by the broker for hosted workflow reviews or by the agent for other runs; null until the first report. One entry with the run's unsplit total until runs record a per-model split. Price an entry at its model's rate only when model is set; a null model means an unsplit total across several models or unavailable model attribution. */
   usage_by_model: RunUsageByModelList | null;
   /** What a queued run waits on besides a sandbox: self_hosted_runner while a self-hosted run waits for a runner to claim it. Omitted otherwise. */
   waiting_for?: RunWaitingFor | undefined;
-  /** The workflow agent the run ran as, with the file and instructions it ran with; null for a run of an agent made in the dashboard. */
+  /** The workflow step the run ran as, with the file, agent reference and prompt it ran with; null for a run of an agent made in the dashboard. */
   workflow: RunWorkflowDetail | null;
   write_result: RunWriteResult;
 }
@@ -449,7 +441,7 @@ export interface ListProjectRunsRequest {
   project: string;
   /** Only runs of this agent. */
   agent_id?: string | undefined;
-  /** Only runs of this workflow's agents (ULID). */
+  /** Only runs of this workflow's steps (ULID). */
   workflow_id?: string | undefined;
   /** Only runs in this repository (ULID). Without pull on it the page is empty. */
   repository_id?: string | undefined;
@@ -481,17 +473,17 @@ export type RunSummaryStatus =
   | "failed"
   | "timed_out"
   | "canceled";
-/** Token usage the agent reported, as usageByModel on the runner runs' routes; null until the first report. One entry with the run's unsplit total until runs record a per-model split. Price an entry at its model's rate only when model is set; a null model means an unsplit total across several models or unavailable model attribution. */
+/** Token usage reported by the broker for hosted workflow reviews or by the agent for other runs; null until the first report. One entry with the run's unsplit total until runs record a per-model split. Price an entry at its model's rate only when model is set; a null model means an unsplit total across several models or unavailable model attribution. */
 export type RunSummaryUsageByModelList = Array<RunModelUsage>;
 /** What a queued run waits on besides a sandbox: self_hosted_runner while a self-hosted run waits for a runner to claim it. Omitted otherwise. */
 export type RunSummaryWaitingFor = "self_hosted_runner";
 export interface RunWorkflow {
-  /** The agent's name in the workflow. */
-  agent: string;
   /** The workflow (GET .../workflows/{id}). */
   id: string;
   /** The workflow's name. */
   name: string;
+  /** The step's name in the workflow. */
+  step: string;
 }
 export interface RunSummary {
   actor: ConfigActor;
@@ -517,11 +509,11 @@ export interface RunSummary {
   trail_id: string;
   trigger: RunTrigger;
   updated_at: string;
-  /** Token usage the agent reported, as usageByModel on the runner runs' routes; null until the first report. One entry with the run's unsplit total until runs record a per-model split. Price an entry at its model's rate only when model is set; a null model means an unsplit total across several models or unavailable model attribution. */
+  /** Token usage reported by the broker for hosted workflow reviews or by the agent for other runs; null until the first report. One entry with the run's unsplit total until runs record a per-model split. Price an entry at its model's rate only when model is set; a null model means an unsplit total across several models or unavailable model attribution. */
   usage_by_model: RunSummaryUsageByModelList | null;
   /** What a queued run waits on besides a sandbox: self_hosted_runner while a self-hosted run waits for a runner to claim it. Omitted otherwise. */
   waiting_for?: RunSummaryWaitingFor | undefined;
-  /** The workflow agent the run ran as; null for a run of an agent made in the dashboard. */
+  /** The workflow step the run ran as; null for a run of an agent made in the dashboard. */
   workflow: RunWorkflow | null;
 }
 export type ConfigPageRunSummaryItemsList = Array<RunSummary>;
@@ -545,7 +537,7 @@ export interface ListRepoRunsRequest {
   repo_id: string;
   /** Only runs of this agent. */
   agent_id?: string | undefined;
-  /** Only runs of this workflow's agents (ULID). */
+  /** Only runs of this workflow's steps (ULID). */
   workflow_id?: string | undefined;
   /** Only runs on Changes of this product Trail. */
   trail_id?: string | undefined;
@@ -571,7 +563,7 @@ export type RepositoryRunStatus =
   | "failed"
   | "timed_out"
   | "canceled";
-/** Token usage the agent reported, as usageByModel on the runner runs' routes; null until the first report. One entry with the run's unsplit total until runs record a per-model split. Price an entry at its model's rate only when model is set; a null model means an unsplit total across several models or unavailable model attribution. */
+/** Token usage reported by the broker for hosted workflow reviews or by the agent for other runs; null until the first report. One entry with the run's unsplit total until runs record a per-model split. Price an entry at its model's rate only when model is set; a null model means an unsplit total across several models or unavailable model attribution. */
 export type RepositoryRunUsageByModelList = Array<RunModelUsage>;
 /** What a queued run waits on besides a sandbox: self_hosted_runner while a self-hosted run waits for a runner to claim it. Omitted otherwise. */
 export type RepositoryRunWaitingFor = "self_hosted_runner";
@@ -596,11 +588,11 @@ export interface RepositoryRun {
   trail_id: string;
   trigger: RunTrigger;
   updated_at: string;
-  /** Token usage the agent reported, as usageByModel on the runner runs' routes; null until the first report. One entry with the run's unsplit total until runs record a per-model split. Price an entry at its model's rate only when model is set; a null model means an unsplit total across several models or unavailable model attribution. */
+  /** Token usage reported by the broker for hosted workflow reviews or by the agent for other runs; null until the first report. One entry with the run's unsplit total until runs record a per-model split. Price an entry at its model's rate only when model is set; a null model means an unsplit total across several models or unavailable model attribution. */
   usage_by_model: RepositoryRunUsageByModelList | null;
   /** What a queued run waits on besides a sandbox: self_hosted_runner while a self-hosted run waits for a runner to claim it. Omitted otherwise. */
   waiting_for?: RepositoryRunWaitingFor | undefined;
-  /** The workflow agent the run ran as; null for a run of an agent made in the dashboard. */
+  /** The workflow step the run ran as; null for a run of an agent made in the dashboard. */
   workflow: RunWorkflow | null;
 }
 export type ConfigPageRepositoryRunItemsList = Array<RepositoryRun>;
@@ -638,7 +630,7 @@ export const cancelProjectRun: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CancelProjectRunRequest>,
-  output: __S(59, __c1, 27) as any as S.Schema<Run>,
+  output: __S(57, __c1, 25) as any as S.Schema<Run>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -656,7 +648,7 @@ export const cancelRepoRun: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<CancelRepoRunRequest>,
-  output: __S(59, __c1, 27) as any as S.Schema<Run>,
+  output: __S(57, __c1, 25) as any as S.Schema<Run>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -674,7 +666,7 @@ export const createProjectAgentRun: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<CreateProjectAgentRunRequest>,
-  output: __S(59, __c1, 27) as any as S.Schema<Run>,
+  output: __S(57, __c1, 25) as any as S.Schema<Run>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -692,7 +684,7 @@ export const createRepoRun: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<CreateRepoRunRequest>,
-  output: __S(59, __c1, 27) as any as S.Schema<Run>,
+  output: __S(57, __c1, 25) as any as S.Schema<Run>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -710,7 +702,7 @@ export const getProjectRun: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<GetProjectRunRequest>,
-  output: __S(59, __c1, 27) as any as S.Schema<Run>,
+  output: __S(57, __c1, 25) as any as S.Schema<Run>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -746,7 +738,7 @@ export const getRepoRun: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<GetRepoRunRequest>,
-  output: __S(59, __c1, 27) as any as S.Schema<Run>,
+  output: __S(57, __c1, 25) as any as S.Schema<Run>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -838,7 +830,7 @@ export const retryProjectRun: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<RetryProjectRunRequest>,
-  output: __S(59, __c1, 27) as any as S.Schema<Run>,
+  output: __S(57, __c1, 25) as any as S.Schema<Run>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -856,7 +848,7 @@ export const retryRepoRun: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<RetryRepoRunRequest>,
-  output: __S(59, __c1, 27) as any as S.Schema<Run>,
+  output: __S(57, __c1, 25) as any as S.Schema<Run>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1056,26 +1048,17 @@ function __c1(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          address: S.NullOr(S.String),
-          commit: S.NullOr(S.String),
-          source: S.String,
-          text: S.NullOr(S.String),
-          version: S.NullOr(S.Number),
-        }),
-      ).annotate({ identifier: "WorkflowInstruction" });
-    case 24:
-      return S.Array(__S(55, __c1, 23));
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          agent: S.String,
+          agent: S.NullOr(S.String),
+          declared_agent_id: S.NullOr(S.String),
           file: __S(54, __c1, 22),
           id: S.String,
-          instructions: S.NullOr(__S(56, __c1, 24)),
           name: S.String,
+          prompt: S.NullOr(S.String),
+          step: S.String,
+          until: S.NullOr(__S(35, __c1, 3)),
         }),
       ).annotate({ identifier: "RunWorkflowDetail" });
-    case 26:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           head_sha: S.NullOr(S.String),
@@ -1086,7 +1069,7 @@ function __c1(j: number): any {
           start_sha: S.String,
         }),
       ).annotate({ identifier: "RunWriteResult" });
-    case 27:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
@@ -1120,8 +1103,8 @@ function __c1(j: number): any {
           updated_at: S.String,
           usage_by_model: S.NullOr(__S(101, __c3, 5)),
           waiting_for: S.optional(S.String),
-          workflow: S.NullOr(__S(57, __c1, 25)),
-          write_result: __S(58, __c1, 26),
+          workflow: S.NullOr(__S(55, __c1, 23)),
+          write_result: __S(56, __c1, 24),
         }),
       ).annotate({ identifier: "Run" });
   }
@@ -1418,9 +1401,9 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          agent: S.String,
           id: S.String,
           name: S.String,
+          step: S.String,
         }),
       ).annotate({ identifier: "RunWorkflow" });
   }

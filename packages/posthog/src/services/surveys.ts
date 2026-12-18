@@ -959,6 +959,8 @@ export interface Detail {
   name: string;
   short_id: string;
   type: string;
+  /** Scope-specific facts about the change, such as the summary of a feature flag configuration change. Absent when the change has none. */
+  context?: unknown | undefined;
 }
 export interface ActivityLogEntry {
   id: string;
@@ -3143,6 +3145,7 @@ function __c27(j: number): any {
           name: S.String,
           short_id: S.String,
           type: S.String,
+          context: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "Detail" });
     case 6:

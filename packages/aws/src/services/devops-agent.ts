@@ -5115,7 +5115,7 @@ export type ListTagsForResourceError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Lists tags for the specified AWS DevOps Agent resource.
+ * Lists tags for the specified AWS Ops Agent resource.
  */
 export const listTagsForResource: API.OperationMethod<
   ListTagsForResourceRequest & RegionInput,
@@ -5327,7 +5327,7 @@ export type TagResourceError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Adds or overwrites tags for the specified AWS DevOps Agent resource.
+ * Adds or overwrites tags for the specified AWS Ops Agent resource.
  */
 export const tagResource: API.OperationMethod<
   TagResourceRequest & RegionInput,
@@ -5368,7 +5368,7 @@ export type UntagResourceError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Removes tags from the specified AWS DevOps Agent resource.
+ * Removes tags from the specified AWS Ops Agent resource.
  */
 export const untagResource: API.OperationMethod<
   UntagResourceRequest & RegionInput,

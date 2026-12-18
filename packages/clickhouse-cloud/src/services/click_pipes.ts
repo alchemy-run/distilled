@@ -2192,7 +2192,7 @@ export const updateClickPipeCdcScaling: API.OperationMethod<
 }));
 
 export type UpdateClickPipeReversePrivateEndpointError = ClickHouseCloudOpError;
-/** Update reverse private endpoint Update mutable fields for an existing reverse private endpoint. customPrivateDnsMappings is a full replacement list. Use an empty array to clear mappings. */
+/** Update reverse private endpoint Update mutable fields for an existing reverse private endpoint. customPrivateDnsMappings is a full replacement list. Use an empty array to clear mappings. Non-empty customPrivateDnsMappings are rejected for MSK multi-VPC endpoints. */
 export const updateClickPipeReversePrivateEndpoint: API.OperationMethod<
   UpdateClickPipeReversePrivateEndpointRequest,
   ReversePrivateEndpoint,

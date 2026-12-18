@@ -1,0 +1,29 @@
+{
+  "description": "`GET /v1/user_profiles/eligibility_lists/{eligibility_list_id}/content` answers 200 with the list's file as `application/octet-stream`, but the spec types that body as `{ \"type\": \"string\" }` without `format: binary`, so the converter drops it and the operation returns an empty object. This is the same spec shape as the skill version and file downloads (see `beta_skills/binary-content.json`). Model the body as a raw `Blob` payload so the call returns the bytes as a `Uint8Array`, which a caller compares with the length and SHA-256 the list's version reports.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.beta_user_profiles#DownloadEligibilityListResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.anthropic.beta_user_profiles#BetaDownloadEligibilityList/output/target",
+      "value": "com.anthropic.beta_user_profiles#DownloadEligibilityListResponse"
+    }
+  ]
+}

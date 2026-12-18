@@ -243,10 +243,18 @@ export interface AuthUser {
   Phone?: string | undefined;
   PhoneConfirmedAt?: string | undefined;
   ConfirmedAt?: string | undefined;
+  ConfirmationSentAt?: string | undefined;
+  RecoverySentAt?: string | undefined;
+  EmailChangeSentAt?: string | undefined;
   AppMetadata?: string | undefined;
   UserMetadata?: string | undefined;
+  BannedUntil?: string | undefined;
+  IsAnonymous?: boolean | undefined;
+  IsSsoUser?: boolean | undefined;
   CreatedAt?: string | undefined;
   UpdatedAt?: string | undefined;
+  LastSignInAt?: string | undefined;
+  DeletedAt?: string | undefined;
   Identities?: AuthIdentityList | undefined;
 }
 export interface CreateAuthUserResponse {
@@ -1010,19 +1018,74 @@ export interface AuthConfig {
   ExternalAppleSecret?: Redacted.Redacted<string> | undefined;
   ExternalEmailEnabled?: boolean | undefined;
   ExternalEmailMagicLinkEnabled?: boolean | undefined;
+  ExternalGithubClientId?: string | undefined;
+  ExternalGithubEnabled?: boolean | undefined;
+  ExternalGithubSecret?: Redacted.Redacted<string> | undefined;
   ExternalPhoneEnabled?: boolean | undefined;
+  ExternalRedirectUrl?: string | undefined;
+  JwtExp?: number | undefined;
   MailerAllowUnverifiedEmailSignIns?: boolean | undefined;
   MailerAUTOCONFIRM?: boolean | undefined;
   MailerOtpExp?: number | undefined;
   MailerOtpLength?: number | undefined;
   MailerSecureEmailChangeEnabled?: boolean | undefined;
+  MailerSubjectsConfirmation?: string | undefined;
+  MailerSubjectsEmailChange?: string | undefined;
+  MailerSubjectsInvite?: string | undefined;
+  MailerSubjectsMagicLink?: string | undefined;
+  MailerSubjectsREAUTHENTICATION?: string | undefined;
+  MailerSubjectsRecovery?: string | undefined;
+  MailerSubjectsPasswordChangedNotification?: Redacted.Redacted<string> | undefined;
+  MailerSubjectsEmailChangedNotification?: string | undefined;
+  MailerSubjectsPhoneChangedNotification?: string | undefined;
+  MailerSubjectsIdentityLinkedNotification?: string | undefined;
+  MailerSubjectsIdentityUnLinkedNotification?: string | undefined;
+  MailerSubjectsMfaFactorEnrolledNotification?: string | undefined;
+  MailerSubjectsMfaFactorUnEnrolledNotification?: string | undefined;
+  MailerTemplatesConfirmationContent?: string | undefined;
+  MailerTemplatesEmailChangeContent?: string | undefined;
+  MailerTemplatesInviteContent?: string | undefined;
+  MailerTemplatesMagicLinkContent?: string | undefined;
+  MailerTemplatesREAUTHENTICATIONContent?: string | undefined;
+  MailerTemplatesRecoveryContent?: string | undefined;
+  MailerTemplatesPasswordChangedNotificationContent?: Redacted.Redacted<string> | undefined;
+  MailerTemplatesEmailChangedNotificationContent?: string | undefined;
+  MailerTemplatesPhoneChangedNotificationContent?: string | undefined;
+  MailerTemplatesIdentityLinkedNotificationContent?: string | undefined;
+  MailerTemplatesIdentityUnLinkedNotificationContent?: string | undefined;
+  MailerTemplatesMfaFactorEnrolledNotificationContent?: string | undefined;
+  MailerTemplatesMfaFactorUnEnrolledNotificationContent?: string | undefined;
+  MailerNotificationsPasswordChangedEnabled?: boolean | undefined;
+  MailerNotificationsEmailChangedEnabled?: boolean | undefined;
+  MailerNotificationsPhoneChangedEnabled?: boolean | undefined;
+  MailerNotificationsIdentityLinkedEnabled?: boolean | undefined;
+  MailerNotificationsIdentityUnLinkedEnabled?: boolean | undefined;
+  MailerNotificationsMfaFactorEnrolledEnabled?: boolean | undefined;
+  MailerNotificationsMfaFactorUnEnrolledEnabled?: boolean | undefined;
+  MailerUrlPathsConfirmation?: string | undefined;
+  MailerUrlPathsEmailChange?: string | undefined;
+  MailerUrlPathsInvite?: string | undefined;
+  MailerUrlPathsRecovery?: string | undefined;
+  PasswordMinLength?: number | undefined;
+  PasswordRequiredCharacters?: Redacted.Redacted<string> | undefined;
   RateLimitAnonymousUsers?: number | undefined;
   RateLimitEmailSent?: number | undefined;
   RateLimitOtp?: number | undefined;
   RateLimitSmsSent?: number | undefined;
   RateLimitTokenRefresh?: number | undefined;
   RateLimitVerify?: number | undefined;
+  SamlAllowEncryptedAssertions?: boolean | undefined;
+  SamlEnabled?: boolean | undefined;
+  SamlExternalUrl?: string | undefined;
+  SecurityCaptchaEnabled?: boolean | undefined;
+  SecurityCaptchaProvider?: string | undefined;
+  SecurityCaptchaSecret?: Redacted.Redacted<string> | undefined;
+  SecurityManualLinkingEnabled?: boolean | undefined;
+  SecurityRefreshTokenReuseInterval?: number | undefined;
+  SecurityUpdatePwdReAuth?: boolean | undefined;
+  SiteUrl?: string | undefined;
   SmsAUTOCONFIRM?: boolean | undefined;
+  SmsMaxFrequency?: number | undefined;
   SmsOtpExp?: number | undefined;
   SmsOtpLength?: number | undefined;
   SmsProvider?: string | undefined;
@@ -8337,19 +8400,78 @@ function __c107(j: number): any {
           ExternalAppleSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           ExternalEmailEnabled: S.optional(S.Boolean),
           ExternalEmailMagicLinkEnabled: S.optional(S.Boolean),
+          ExternalGithubClientId: S.optional(S.String),
+          ExternalGithubEnabled: S.optional(S.Boolean),
+          ExternalGithubSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           ExternalPhoneEnabled: S.optional(S.Boolean),
+          ExternalRedirectUrl: S.optional(S.String),
+          JwtExp: S.optional(S.Number),
           MailerAllowUnverifiedEmailSignIns: S.optional(S.Boolean),
           MailerAUTOCONFIRM: S.optional(S.Boolean),
           MailerOtpExp: S.optional(S.Number),
           MailerOtpLength: S.optional(S.Number),
           MailerSecureEmailChangeEnabled: S.optional(S.Boolean),
+          MailerSubjectsConfirmation: S.optional(S.String),
+          MailerSubjectsEmailChange: S.optional(S.String),
+          MailerSubjectsInvite: S.optional(S.String),
+          MailerSubjectsMagicLink: S.optional(S.String),
+          MailerSubjectsREAUTHENTICATION: S.optional(S.String),
+          MailerSubjectsRecovery: S.optional(S.String),
+          MailerSubjectsPasswordChangedNotification: S.optional(
+            S.String.pipe(T.SensitiveValue({})),
+          ),
+          MailerSubjectsEmailChangedNotification: S.optional(S.String),
+          MailerSubjectsPhoneChangedNotification: S.optional(S.String),
+          MailerSubjectsIdentityLinkedNotification: S.optional(S.String),
+          MailerSubjectsIdentityUnLinkedNotification: S.optional(S.String),
+          MailerSubjectsMfaFactorEnrolledNotification: S.optional(S.String),
+          MailerSubjectsMfaFactorUnEnrolledNotification: S.optional(S.String),
+          MailerTemplatesConfirmationContent: S.optional(S.String),
+          MailerTemplatesEmailChangeContent: S.optional(S.String),
+          MailerTemplatesInviteContent: S.optional(S.String),
+          MailerTemplatesMagicLinkContent: S.optional(S.String),
+          MailerTemplatesREAUTHENTICATIONContent: S.optional(S.String),
+          MailerTemplatesRecoveryContent: S.optional(S.String),
+          MailerTemplatesPasswordChangedNotificationContent: S.optional(
+            S.String.pipe(T.SensitiveValue({})),
+          ),
+          MailerTemplatesEmailChangedNotificationContent: S.optional(S.String),
+          MailerTemplatesPhoneChangedNotificationContent: S.optional(S.String),
+          MailerTemplatesIdentityLinkedNotificationContent: S.optional(S.String),
+          MailerTemplatesIdentityUnLinkedNotificationContent: S.optional(S.String),
+          MailerTemplatesMfaFactorEnrolledNotificationContent: S.optional(S.String),
+          MailerTemplatesMfaFactorUnEnrolledNotificationContent: S.optional(S.String),
+          MailerNotificationsPasswordChangedEnabled: S.optional(S.Boolean),
+          MailerNotificationsEmailChangedEnabled: S.optional(S.Boolean),
+          MailerNotificationsPhoneChangedEnabled: S.optional(S.Boolean),
+          MailerNotificationsIdentityLinkedEnabled: S.optional(S.Boolean),
+          MailerNotificationsIdentityUnLinkedEnabled: S.optional(S.Boolean),
+          MailerNotificationsMfaFactorEnrolledEnabled: S.optional(S.Boolean),
+          MailerNotificationsMfaFactorUnEnrolledEnabled: S.optional(S.Boolean),
+          MailerUrlPathsConfirmation: S.optional(S.String),
+          MailerUrlPathsEmailChange: S.optional(S.String),
+          MailerUrlPathsInvite: S.optional(S.String),
+          MailerUrlPathsRecovery: S.optional(S.String),
+          PasswordMinLength: S.optional(S.Number),
+          PasswordRequiredCharacters: S.optional(S.String.pipe(T.SensitiveValue({}))),
           RateLimitAnonymousUsers: S.optional(S.Number),
           RateLimitEmailSent: S.optional(S.Number),
           RateLimitOtp: S.optional(S.Number),
           RateLimitSmsSent: S.optional(S.Number),
           RateLimitTokenRefresh: S.optional(S.Number),
           RateLimitVerify: S.optional(S.Number),
+          SamlAllowEncryptedAssertions: S.optional(S.Boolean),
+          SamlEnabled: S.optional(S.Boolean),
+          SamlExternalUrl: S.optional(S.String),
+          SecurityCaptchaEnabled: S.optional(S.Boolean),
+          SecurityCaptchaProvider: S.optional(S.String),
+          SecurityCaptchaSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          SecurityManualLinkingEnabled: S.optional(S.Boolean),
+          SecurityRefreshTokenReuseInterval: S.optional(S.Number),
+          SecurityUpdatePwdReAuth: S.optional(S.Boolean),
+          SiteUrl: S.optional(S.String),
           SmsAUTOCONFIRM: S.optional(S.Boolean),
+          SmsMaxFrequency: S.optional(S.Number),
           SmsOtpExp: S.optional(S.Number),
           SmsOtpLength: S.optional(S.Number),
           SmsProvider: S.optional(S.String),
@@ -10654,10 +10776,18 @@ function __c177(j: number): any {
           Phone: S.optional(S.String),
           PhoneConfirmedAt: S.optional(S.String),
           ConfirmedAt: S.optional(S.String),
+          ConfirmationSentAt: S.optional(S.String),
+          RecoverySentAt: S.optional(S.String),
+          EmailChangeSentAt: S.optional(S.String),
           AppMetadata: S.optional(S.String),
           UserMetadata: S.optional(S.String),
+          BannedUntil: S.optional(S.String),
+          IsAnonymous: S.optional(S.Boolean),
+          IsSsoUser: S.optional(S.Boolean),
           CreatedAt: S.optional(S.String),
           UpdatedAt: S.optional(S.String),
+          LastSignInAt: S.optional(S.String),
+          DeletedAt: S.optional(S.String),
           Identities: S.optional(__S(5665, __c177, 1)),
         }),
       ).annotate({ identifier: "AuthUser" });

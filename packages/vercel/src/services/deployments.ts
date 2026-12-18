@@ -1913,6 +1913,12 @@ export interface CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSe
   sourceFilesOutsideRootDirectory?: boolean | undefined;
   vercelFlags?: CancelDeploymentResponseProjectSettingsVercelFlags | undefined;
 }
+export type CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesEntrypointFilesList =
+  Array<string>;
+/** Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule. */
+export interface CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesEntrypoint {
+  files: CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesEntrypointFilesList;
+}
 /** Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers. */
 export interface CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesModule {
   module: string;
@@ -1952,8 +1958,10 @@ export interface CancelDeploymentResponseServicesItemCase0BuilderConfig {
   /** When `true`, also pushes Dockerfile images to Vercel Container Registry when the deployment uses Build Output OCI layouts. */
   publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
-  /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
-  schedulesEntrypoint?: boolean | undefined;
+  /** Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule. */
+  schedulesEntrypoint?:
+    | CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesEntrypoint
+    | undefined;
   /** Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers. */
   schedulesModule?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesModule
@@ -2325,6 +2333,12 @@ export type CancelDeploymentResponseServicesItemCase1BuilderConfigProjectSetting
   CancelDeploymentResponseProjectSettingsVercelFlags;
 export type CancelDeploymentResponseServicesItemCase1BuilderConfigProjectSettings =
   CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings;
+export type CancelDeploymentResponseServicesItemCase1BuilderConfigSchedulesEntrypointFilesList =
+  Array<string>;
+/** Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule. */
+export interface CancelDeploymentResponseServicesItemCase1BuilderConfigSchedulesEntrypoint {
+  files: CancelDeploymentResponseServicesItemCase1BuilderConfigSchedulesEntrypointFilesList;
+}
 /** Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers. */
 export type CancelDeploymentResponseServicesItemCase1BuilderConfigSchedulesModule =
   CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesModule;
@@ -2363,8 +2377,10 @@ export interface CancelDeploymentResponseServicesItemCase1BuilderConfig {
   /** When `true`, also pushes Dockerfile images to Vercel Container Registry when the deployment uses Build Output OCI layouts. */
   publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
-  /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
-  schedulesEntrypoint?: boolean | undefined;
+  /** Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule. */
+  schedulesEntrypoint?:
+    | CancelDeploymentResponseServicesItemCase1BuilderConfigSchedulesEntrypoint
+    | undefined;
   /** Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers. */
   schedulesModule?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesModule
@@ -5691,6 +5707,12 @@ export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigProje
   CancelDeploymentResponseProjectSettingsVercelFlags;
 export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigProjectSettings =
   CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings;
+export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigSchedulesEntrypointFilesList =
+  Array<string>;
+/** Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule. */
+export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigSchedulesEntrypoint {
+  files: CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigSchedulesEntrypointFilesList;
+}
 /** Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers. */
 export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigSchedulesModule =
   CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesModule;
@@ -5735,8 +5757,10 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfig
   /** When `true`, also pushes Dockerfile images to Vercel Container Registry when the deployment uses Build Output OCI layouts. */
   publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
-  /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
-  schedulesEntrypoint?: boolean | undefined;
+  /** Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule. */
+  schedulesEntrypoint?:
+    | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigSchedulesEntrypoint
+    | undefined;
   /** Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers. */
   schedulesModule?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesModule
@@ -6133,6 +6157,12 @@ export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigProje
   CancelDeploymentResponseProjectSettingsVercelFlags;
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigProjectSettings =
   CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings;
+export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigSchedulesEntrypointFilesList =
+  Array<string>;
+/** Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule. */
+export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigSchedulesEntrypoint {
+  files: CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigSchedulesEntrypointFilesList;
+}
 /** Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers. */
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigSchedulesModule =
   CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesModule;
@@ -6177,8 +6207,10 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfig
   /** When `true`, also pushes Dockerfile images to Vercel Container Registry when the deployment uses Build Output OCI layouts. */
   publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
-  /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
-  schedulesEntrypoint?: boolean | undefined;
+  /** Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule. */
+  schedulesEntrypoint?:
+    | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigSchedulesEntrypoint
+    | undefined;
   /** Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers. */
   schedulesModule?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesModule
@@ -9259,6 +9291,12 @@ export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigProjectS
   CancelDeploymentResponseProjectSettingsVercelFlags;
 export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigProjectSettings =
   CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings;
+export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigSchedulesEntrypointFilesList =
+  Array<string>;
+/** Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule. */
+export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigSchedulesEntrypoint {
+  files: GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigSchedulesEntrypointFilesList;
+}
 /** Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers. */
 export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigSchedulesModule =
   CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesModule;
@@ -9301,8 +9339,10 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfig {
   /** When `true`, also pushes Dockerfile images to Vercel Container Registry when the deployment uses Build Output OCI layouts. */
   publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
-  /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
-  schedulesEntrypoint?: boolean | undefined;
+  /** Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule. */
+  schedulesEntrypoint?:
+    | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigSchedulesEntrypoint
+    | undefined;
   /** Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers. */
   schedulesModule?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesModule
@@ -9693,6 +9733,12 @@ export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigProjectS
   CancelDeploymentResponseProjectSettingsVercelFlags;
 export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigProjectSettings =
   CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings;
+export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigSchedulesEntrypointFilesList =
+  Array<string>;
+/** Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule. */
+export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigSchedulesEntrypoint {
+  files: GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigSchedulesEntrypointFilesList;
+}
 /** Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers. */
 export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigSchedulesModule =
   CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesModule;
@@ -9735,8 +9781,10 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfig {
   /** When `true`, also pushes Dockerfile images to Vercel Container Registry when the deployment uses Build Output OCI layouts. */
   publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
-  /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
-  schedulesEntrypoint?: boolean | undefined;
+  /** Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule. */
+  schedulesEntrypoint?:
+    | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigSchedulesEntrypoint
+    | undefined;
   /** Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers. */
   schedulesModule?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesModule

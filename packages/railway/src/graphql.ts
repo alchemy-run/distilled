@@ -154,16 +154,16 @@ const RailwayRateLimitedSpec: ErrorSpec<RailwayRateLimited> = errorSpec(
   { retryable: true, global: true },
 );
 
-/** Railway could not process the request and supplied no more specific cause. Inspect the preserved trace identifier; do not infer a retryable or entitlement failure. */
+/** Railway could not process the request and supplied no more specific cause. Preserve the trace identifier. Retryable for read-only queries; the GraphQL client never automatically retries mutations, so mutation callers must inspect cloud state before deciding whether to retry. */
 export class RailwayRequestProcessingError extends S.TaggedError<RailwayRequestProcessingError>()(
   "RailwayRequestProcessingError",
   errorFields,
-).pipe(Category.withServerError) {}
+).pipe(Category.withServerError, Category.withRetryable()) {}
 const RailwayRequestProcessingErrorSpec: ErrorSpec<RailwayRequestProcessingError> = errorSpec(
   RailwayRequestProcessingError,
   "RailwayRequestProcessingError",
   [{ message: "Problem processing request" }],
-  { global: true },
+  { retryable: true, global: true },
 );
 
 /** The named checkpoint to rename or boot does not exist. Both exact messages were observed live. */
@@ -339,11 +339,13 @@ export type ActiveFeatureFlag =
   | "CONNECTOR_TUNNELS"
   | "CS_MCP_EXPRESS"
   | "MAGIC_CONFIG"
+  | "MCP_APPS"
   | "PRIORITY_BOARDING"
   | "RAILQL"
   | "RAILWAY_AGENT_DASHBOARD"
   | "RAILWAY_AUTOMATIONS"
   | "TRACING"
+  | "USAGE_RAILQL"
   | "VERIFIERS"
   | "VM_STORAGE_TRACES";
 
@@ -361,6 +363,7 @@ export type ActivePlatformFlag =
   | "CAC_T0_KILLSWITCH"
   | "CANVAS_CROSS_ENV_GUARD_ENFORCE"
   | "CLICKHOUSE_WORKSPACE_LIMIT_ENFORCE"
+  | "CONNECTOR_TUNNELS_KILLSWITCH"
   | "CS_MCP"
   | "CS_MCP_EXPRESS"
   | "CTRD_IMAGE_STORE_ROLLOUT"
@@ -385,7 +388,6 @@ export type ActivePlatformFlag =
   | "GEMINI_DECISIONS_ROLLOUT"
   | "INBOUND_HOOKS_RECEIVER"
   | "KAFKA_EPHEMERAL_ENVIRONMENT_UPDATES"
-  | "LIVENESS_DEFAULT_ON"
   | "LOGS_LONG_WINDOW_CHUNKING"
   | "MANAGED_VOLUME_MIGRATION_KILLSWITCH"
   | "MCP_OAUTH_AUDIENCE_ENFORCE"
@@ -421,6 +423,8 @@ export type ActivePlatformFlag =
   | "SECRET_SCANNING_EMAIL"
   | "SECRET_SCANNING_REVOKE"
   | "SERVICEINSTANCE_DATALOADER_FOR_STATIC_URL"
+  | "SIGNAL_ROLLOUTS"
+  | "SLIDING_BILLING_THRESHOLD"
   | "SPLIT_USAGE_QUERIES"
   | "SSH_ANON_PROVISIONING"
   | "SSH_ANON_REFUSE_NO_PTY"
@@ -432,6 +436,7 @@ export type ActivePlatformFlag =
   | "STRIPE_WEBHOOK_DISPUTE_CANCELLATION"
   | "TRIAL_RELAY_MODEL_ALLOWLIST_KILLSWITCH"
   | "UPDATED_VM_QUERIES"
+  | "USAGE_RAILQL_ROLLOUT"
   | "USAGE_SETTLED_DAY_CACHE"
   | "VERIFIERS"
   | "VM_COUPON_MIGRATION"
@@ -454,7 +459,6 @@ export type ActiveProjectFeatureFlag =
 
 export type ActiveServiceFeatureFlag =
   | "COPY_VOLUME_TO_ENVIRONMENT"
-  | "LIVENESS_CHECKS"
   | "PLACEHOLDER"
   | "SKIPPED_BUILDS"
   | "USE_DEPLOYMENT_VMS"
@@ -776,6 +780,7 @@ export type PlatformFeatureFlag =
   | "CAC_T0_KILLSWITCH"
   | "CANVAS_CROSS_ENV_GUARD_ENFORCE"
   | "CLICKHOUSE_WORKSPACE_LIMIT_ENFORCE"
+  | "CONNECTOR_TUNNELS_KILLSWITCH"
   | "CS_MCP"
   | "CS_MCP_EXPRESS"
   | "CTRD_IMAGE_STORE_ROLLOUT"
@@ -800,7 +805,6 @@ export type PlatformFeatureFlag =
   | "GEMINI_DECISIONS_ROLLOUT"
   | "INBOUND_HOOKS_RECEIVER"
   | "KAFKA_EPHEMERAL_ENVIRONMENT_UPDATES"
-  | "LIVENESS_DEFAULT_ON"
   | "LOGS_LONG_WINDOW_CHUNKING"
   | "MANAGED_VOLUME_MIGRATION_KILLSWITCH"
   | "MCP_OAUTH_AUDIENCE_ENFORCE"
@@ -836,6 +840,8 @@ export type PlatformFeatureFlag =
   | "SECRET_SCANNING_EMAIL"
   | "SECRET_SCANNING_REVOKE"
   | "SERVICEINSTANCE_DATALOADER_FOR_STATIC_URL"
+  | "SIGNAL_ROLLOUTS"
+  | "SLIDING_BILLING_THRESHOLD"
   | "SPLIT_USAGE_QUERIES"
   | "SSH_ANON_PROVISIONING"
   | "SSH_ANON_REFUSE_NO_PTY"
@@ -847,6 +853,7 @@ export type PlatformFeatureFlag =
   | "STRIPE_WEBHOOK_DISPUTE_CANCELLATION"
   | "TRIAL_RELAY_MODEL_ALLOWLIST_KILLSWITCH"
   | "UPDATED_VM_QUERIES"
+  | "USAGE_RAILQL_ROLLOUT"
   | "USAGE_SETTLED_DAY_CACHE"
   | "VERIFIERS"
   | "VM_COUPON_MIGRATION"
@@ -947,6 +954,8 @@ export type ReplicateVolumeInstanceStatus =
   | "TRANSFERRING_OFFLINE"
   | "TRANSFERRING_ONLINE";
 
+export type ResourceLimitKind = "PROJECTS" | "SERVICES";
+
 export type ResourceOwnerType = "WORKSPACE";
 
 export type RestartPolicyType = "ALWAYS" | "NEVER" | "ON_FAILURE";
@@ -968,7 +977,13 @@ export type SandboxNetworkIsolation = "ISOLATED" | "PRIVATE";
 /** Whether a session is an interactive shell or a one-off exec command. */
 export type SandboxSessionKind = "EXEC" | "SHELL";
 
-export type SandboxStatus = "CREATING" | "DESTROYED" | "DESTROYING" | "FAILED" | "RUNNING";
+export type SandboxStatus =
+  | "CREATING"
+  | "DESTROYED"
+  | "DESTROYING"
+  | "FAILED"
+  | "RUNNING"
+  | "SLEEPING";
 
 export type SandboxTemplateBuildStatus = "BUILDING" | "FAILED" | "PENDING" | "READY";
 
@@ -1338,6 +1353,11 @@ export interface DatabasePasswordResetInput {
   readonly serviceId: string;
 }
 
+export interface DatabaseReadOnlyPublicUrlAddInput {
+  readonly environmentId: string;
+  readonly serviceId: string;
+}
+
 export interface DeploymentInstanceExecutionCreateInput {
   readonly serviceInstanceId: string;
 }
@@ -1525,11 +1545,13 @@ export interface FeatureFlagToggleInput {
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
     | "MAGIC_CONFIG"
+    | "MCP_APPS"
     | "PRIORITY_BOARDING"
     | "RAILQL"
     | "RAILWAY_AGENT_DASHBOARD"
     | "RAILWAY_AUTOMATIONS"
     | "TRACING"
+    | "USAGE_RAILQL"
     | "VERIFIERS"
     | "VM_STORAGE_TRACES";
 }
@@ -1886,8 +1908,8 @@ export interface RegistryCredentialsInput {
 }
 
 export interface SandboxCreateInput {
+  readonly destroyAfterIdleMinutes?: number | null | undefined;
   readonly environmentId: string;
-  readonly idleTimeoutMinutes?: number | null | undefined;
   readonly image?: string | null | undefined;
   readonly name?: string | null | undefined;
   readonly networkIsolation?: "ISOLATED" | "PRIVATE" | null | undefined;
@@ -1895,7 +1917,9 @@ export interface SandboxCreateInput {
   readonly region?: string | null | undefined;
   readonly registryCredentials?: RegistryCredentialsInput | null | undefined;
   readonly resources?: SandboxResourcesInput | null | undefined;
+  readonly sleepAfterIdleMinutes?: number | null | undefined;
   readonly sourceSandboxId?: string | null | undefined;
+  readonly tempVolumes?: ReadonlyArray<SandboxTempVolumeInput> | null | undefined;
   readonly template?: SandboxTemplateInput | null | undefined;
   readonly variables?: Redacted.Redacted<unknown> | null | undefined;
 }
@@ -1907,17 +1931,25 @@ export interface SandboxDomainInput {
 
 export interface SandboxForkInput {
   readonly count?: number | null | undefined;
+  readonly destroyAfterIdleMinutes?: number | null | undefined;
   readonly environmentId: string;
   readonly idempotencyKey?: string | null | undefined;
-  readonly idleTimeoutMinutes?: number | null | undefined;
   readonly name?: string | null | undefined;
   readonly resources?: SandboxResourcesInput | null | undefined;
   readonly sandboxId: string;
+  readonly sleepAfterIdleMinutes?: number | null | undefined;
 }
 
 export interface SandboxResourcesInput {
   readonly cpu?: number | null | undefined;
   readonly memoryGB?: number | null | undefined;
+}
+
+/** A temporary RBS volume mounted into the sandbox for its lifetime. Specify mountPath and exactly one of sizeMb or forkOfVolumeId. */
+export interface SandboxTempVolumeInput {
+  readonly forkOfVolumeId?: string | null | undefined;
+  readonly mountPath: string;
+  readonly sizeMb?: number | null | undefined;
 }
 
 export interface SandboxTemplateInput {
@@ -1964,7 +1996,6 @@ export interface ServiceDomainUpdateInput {
 export interface ServiceFeatureFlagToggleInput {
   readonly flag:
     | "COPY_VOLUME_TO_ENVIRONMENT"
-    | "LIVENESS_CHECKS"
     | "PLACEHOLDER"
     | "SKIPPED_BUILDS"
     | "USE_DEPLOYMENT_VMS"
@@ -2460,6 +2491,7 @@ export interface AccessGroupProjectsConnectionEdge {
 
 export interface AccessRule {
   readonly disallowed: string | null;
+  readonly limit: ResourceLimit | null;
 }
 
 export interface AdoptionInfo {
@@ -2722,6 +2754,7 @@ export interface CloudAgent {
   readonly sessions: ReadonlyArray<CloudAgentSnapshot>;
   readonly source: CloudAgentSource | null;
   readonly status: "CRASHED" | "DELETING" | "FAILED" | "RUNNING" | "SLEEPING" | "STARTING";
+  readonly viewerCanDrive: boolean;
   readonly workStatus: CloudAgentWorkStatus;
 }
 
@@ -4268,6 +4301,7 @@ export interface PlatformFeatureFlagStatus {
     | "CAC_T0_KILLSWITCH"
     | "CANVAS_CROSS_ENV_GUARD_ENFORCE"
     | "CLICKHOUSE_WORKSPACE_LIMIT_ENFORCE"
+    | "CONNECTOR_TUNNELS_KILLSWITCH"
     | "CS_MCP"
     | "CS_MCP_EXPRESS"
     | "CTRD_IMAGE_STORE_ROLLOUT"
@@ -4292,7 +4326,6 @@ export interface PlatformFeatureFlagStatus {
     | "GEMINI_DECISIONS_ROLLOUT"
     | "INBOUND_HOOKS_RECEIVER"
     | "KAFKA_EPHEMERAL_ENVIRONMENT_UPDATES"
-    | "LIVENESS_DEFAULT_ON"
     | "LOGS_LONG_WINDOW_CHUNKING"
     | "MANAGED_VOLUME_MIGRATION_KILLSWITCH"
     | "MCP_OAUTH_AUDIENCE_ENFORCE"
@@ -4328,6 +4361,8 @@ export interface PlatformFeatureFlagStatus {
     | "SECRET_SCANNING_EMAIL"
     | "SECRET_SCANNING_REVOKE"
     | "SERVICEINSTANCE_DATALOADER_FOR_STATIC_URL"
+    | "SIGNAL_ROLLOUTS"
+    | "SLIDING_BILLING_THRESHOLD"
     | "SPLIT_USAGE_QUERIES"
     | "SSH_ANON_PROVISIONING"
     | "SSH_ANON_REFUSE_NO_PTY"
@@ -4339,6 +4374,7 @@ export interface PlatformFeatureFlagStatus {
     | "STRIPE_WEBHOOK_DISPUTE_CANCELLATION"
     | "TRIAL_RELAY_MODEL_ALLOWLIST_KILLSWITCH"
     | "UPDATED_VM_QUERIES"
+    | "USAGE_RAILQL_ROLLOUT"
     | "USAGE_SETTLED_DAY_CACHE"
     | "VERIFIERS"
     | "VM_COUPON_MIGRATION"
@@ -5379,6 +5415,13 @@ export interface ResourceAccess {
   readonly project: AccessRule;
 }
 
+/** A plan's count limit that refuses a create, and how much of it the workspace uses. */
+export interface ResourceLimit {
+  readonly kind: "PROJECTS" | "SERVICES";
+  readonly max: number;
+  readonly used: number;
+}
+
 export interface SSHSignupClaimableWorkspace {
   readonly id: string;
   readonly name: string;
@@ -5408,6 +5451,7 @@ export interface SSHSignupTrial {
 
 export interface Sandbox {
   readonly createdAt: string;
+  readonly destroyAfterIdleMinutes: number | null;
   readonly domains: ReadonlyArray<SandboxDomain>;
   readonly environmentId: string;
   readonly failureReason:
@@ -5427,7 +5471,8 @@ export interface Sandbox {
   readonly networkIsolation: "ISOLATED" | "PRIVATE";
   readonly privateDomain: string | null;
   readonly region: string;
-  readonly status: "CREATING" | "DESTROYED" | "DESTROYING" | "FAILED" | "RUNNING";
+  readonly sleepAfterIdleMinutes: number | null;
+  readonly status: "CREATING" | "DESTROYED" | "DESTROYING" | "FAILED" | "RUNNING" | "SLEEPING";
 }
 
 /** A bootable snapshot of a sandbox's disk, scoped to an environment. Built from a template recipe or captured from a running sandbox. */
@@ -5485,7 +5530,6 @@ export interface Service {
   readonly deployments: ReadonlyArray<Deployment>;
   readonly featureFlags: ReadonlyArray<
     | "COPY_VOLUME_TO_ENVIRONMENT"
-    | "LIVENESS_CHECKS"
     | "PLACEHOLDER"
     | "SKIPPED_BUILDS"
     | "USE_DEPLOYMENT_VMS"
@@ -5796,11 +5840,13 @@ export interface TeamMember {
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
     | "MAGIC_CONFIG"
+    | "MCP_APPS"
     | "PRIORITY_BOARDING"
     | "RAILQL"
     | "RAILWAY_AGENT_DASHBOARD"
     | "RAILWAY_AUTOMATIONS"
     | "TRACING"
+    | "USAGE_RAILQL"
     | "VERIFIERS"
     | "VM_STORAGE_TRACES"
   > | null;
@@ -6048,11 +6094,13 @@ export interface User {
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
     | "MAGIC_CONFIG"
+    | "MCP_APPS"
     | "PRIORITY_BOARDING"
     | "RAILQL"
     | "RAILWAY_AGENT_DASHBOARD"
     | "RAILWAY_AUTOMATIONS"
     | "TRACING"
+    | "USAGE_RAILQL"
     | "VERIFIERS"
     | "VM_STORAGE_TRACES"
   >;
@@ -6081,6 +6129,7 @@ export interface User {
     | "CAC_T0_KILLSWITCH"
     | "CANVAS_CROSS_ENV_GUARD_ENFORCE"
     | "CLICKHOUSE_WORKSPACE_LIMIT_ENFORCE"
+    | "CONNECTOR_TUNNELS_KILLSWITCH"
     | "CS_MCP"
     | "CS_MCP_EXPRESS"
     | "CTRD_IMAGE_STORE_ROLLOUT"
@@ -6105,7 +6154,6 @@ export interface User {
     | "GEMINI_DECISIONS_ROLLOUT"
     | "INBOUND_HOOKS_RECEIVER"
     | "KAFKA_EPHEMERAL_ENVIRONMENT_UPDATES"
-    | "LIVENESS_DEFAULT_ON"
     | "LOGS_LONG_WINDOW_CHUNKING"
     | "MANAGED_VOLUME_MIGRATION_KILLSWITCH"
     | "MCP_OAUTH_AUDIENCE_ENFORCE"
@@ -6141,6 +6189,8 @@ export interface User {
     | "SECRET_SCANNING_EMAIL"
     | "SECRET_SCANNING_REVOKE"
     | "SERVICEINSTANCE_DATALOADER_FOR_STATIC_URL"
+    | "SIGNAL_ROLLOUTS"
+    | "SLIDING_BILLING_THRESHOLD"
     | "SPLIT_USAGE_QUERIES"
     | "SSH_ANON_PROVISIONING"
     | "SSH_ANON_REFUSE_NO_PTY"
@@ -6152,6 +6202,7 @@ export interface User {
     | "STRIPE_WEBHOOK_DISPUTE_CANCELLATION"
     | "TRIAL_RELAY_MODEL_ALLOWLIST_KILLSWITCH"
     | "UPDATED_VM_QUERIES"
+    | "USAGE_RAILQL_ROLLOUT"
     | "USAGE_SETTLED_DAY_CACHE"
     | "VERIFIERS"
     | "VM_COUPON_MIGRATION"
@@ -6468,11 +6519,13 @@ export interface WorkspaceMember {
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
     | "MAGIC_CONFIG"
+    | "MCP_APPS"
     | "PRIORITY_BOARDING"
     | "RAILQL"
     | "RAILWAY_AGENT_DASHBOARD"
     | "RAILWAY_AUTOMATIONS"
     | "TRACING"
+    | "USAGE_RAILQL"
     | "VERIFIERS"
     | "VM_STORAGE_TRACES"
   > | null;
@@ -8453,6 +8506,12 @@ export const ResourceAccess: TypeMeta = {
     return ResourceAccessFields;
   },
 };
+export const ResourceLimit: TypeMeta = {
+  name: "ResourceLimit",
+  get fields() {
+    return ResourceLimitFields;
+  },
+};
 export const SSHSignupClaimableWorkspace: TypeMeta = {
   name: "SSHSignupClaimableWorkspace",
   get fields() {
@@ -9083,3608 +9142,4262 @@ export const RailqlResult: TypeMeta = {
 };
 
 const AccessGroupFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  members: connectionField("members", AccessGroupMember, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
-  }),
-  name: scalarField("name"),
-  projects: connectionField("projects", AccessGroupProject, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
-  }),
-  role: scalarField("role"),
-  source: scalarField("source"),
-  updatedAt: scalarField("updatedAt"),
-  workspace: objectField("workspace", Workspace),
-  workspaceId: scalarField("workspaceId"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  members: connectionField(
+    "members",
+    AccessGroupMember,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "AccessGroupMembersConnection!",
+  ),
+  name: scalarField("name", { type: "String!" }),
+  projects: connectionField(
+    "projects",
+    AccessGroupProject,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "AccessGroupProjectsConnection!",
+  ),
+  role: scalarField("role", { type: "ProjectRole!", check: "string" }),
+  source: scalarField("source", { type: "AccessGroupSource!", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  workspace: objectField("workspace", Workspace, undefined, "Workspace!"),
+  workspaceId: scalarField("workspaceId", { type: "String!" }),
 };
 
 const AccessGroupMemberFields: TypeMeta["fields"] = {
-  accessGroup: objectField("accessGroup", AccessGroup),
-  accessGroupId: scalarField("accessGroupId"),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  updatedAt: scalarField("updatedAt"),
-  user: objectField("user", UserSummary),
-  userId: scalarField("userId"),
+  accessGroup: objectField("accessGroup", AccessGroup, undefined, "AccessGroup!"),
+  accessGroupId: scalarField("accessGroupId", { type: "String!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  user: objectField("user", UserSummary, undefined, "UserSummary!"),
+  userId: scalarField("userId", { type: "String!" }),
 };
 
 const AccessGroupMembersConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AccessGroupMembersConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    AccessGroupMembersConnectionEdge,
+    undefined,
+    "[AccessGroupMembersConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AccessGroupMembersConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", AccessGroupMember),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", AccessGroupMember, undefined, "AccessGroupMember!"),
 };
 
 const AccessGroupProjectFields: TypeMeta["fields"] = {
-  accessGroup: objectField("accessGroup", AccessGroup),
-  accessGroupId: scalarField("accessGroupId"),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  project: objectField("project", Project),
-  projectId: scalarField("projectId"),
-  updatedAt: scalarField("updatedAt"),
+  accessGroup: objectField("accessGroup", AccessGroup, undefined, "AccessGroup!"),
+  accessGroupId: scalarField("accessGroupId", { type: "String!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  project: objectField("project", Project, undefined, "Project!"),
+  projectId: scalarField("projectId", { type: "String!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const AccessGroupProjectsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AccessGroupProjectsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    AccessGroupProjectsConnectionEdge,
+    undefined,
+    "[AccessGroupProjectsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AccessGroupProjectsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", AccessGroupProject),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", AccessGroupProject, undefined, "AccessGroupProject!"),
 };
 
 const AccessRuleFields: TypeMeta["fields"] = {
-  disallowed: scalarField("disallowed"),
+  disallowed: scalarField("disallowed", { type: "String" }),
+  limit: objectField("limit", ResourceLimit, undefined, "ResourceLimit"),
 };
 
 const AdoptionInfoFields: TypeMeta["fields"] = {
-  adoptionLevel: scalarField("adoptionLevel"),
-  createdAt: scalarField("createdAt"),
-  deltaLevel: scalarField("deltaLevel"),
-  id: scalarField("id"),
-  matchedIcpEmail: scalarField("matchedIcpEmail"),
-  monthlyEstimatedUsage: scalarField("monthlyEstimatedUsage"),
-  numConfigFile: scalarField("numConfigFile"),
-  numCronSchedule: scalarField("numCronSchedule"),
-  numDeploys: scalarField("numDeploys"),
-  numEnvs: scalarField("numEnvs"),
-  numFailedDeploys: scalarField("numFailedDeploys"),
-  numHealthcheck: scalarField("numHealthcheck"),
-  numIconConfig: scalarField("numIconConfig"),
-  numRegion: scalarField("numRegion"),
-  numReplicas: scalarField("numReplicas"),
-  numRootDirectory: scalarField("numRootDirectory"),
-  numSeats: scalarField("numSeats"),
-  numServices: scalarField("numServices"),
-  numVariables: scalarField("numVariables"),
-  numWatchPatterns: scalarField("numWatchPatterns"),
-  totalCores: scalarField("totalCores"),
-  totalDisk: scalarField("totalDisk"),
-  totalNetwork: scalarField("totalNetwork"),
-  updatedAt: scalarField("updatedAt"),
-  workspace: objectField("workspace", Workspace),
+  adoptionLevel: scalarField("adoptionLevel", { type: "Float" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  deltaLevel: scalarField("deltaLevel", { type: "Float" }),
+  id: scalarField("id", { type: "ID!" }),
+  matchedIcpEmail: scalarField("matchedIcpEmail", { type: "String" }),
+  monthlyEstimatedUsage: scalarField("monthlyEstimatedUsage", { type: "Float" }),
+  numConfigFile: scalarField("numConfigFile", { type: "Int!" }),
+  numCronSchedule: scalarField("numCronSchedule", { type: "Int!" }),
+  numDeploys: scalarField("numDeploys", { type: "Int!" }),
+  numEnvs: scalarField("numEnvs", { type: "Int!" }),
+  numFailedDeploys: scalarField("numFailedDeploys", { type: "Int!" }),
+  numHealthcheck: scalarField("numHealthcheck", { type: "Int!" }),
+  numIconConfig: scalarField("numIconConfig", { type: "Int!" }),
+  numRegion: scalarField("numRegion", { type: "Int!" }),
+  numReplicas: scalarField("numReplicas", { type: "Int!" }),
+  numRootDirectory: scalarField("numRootDirectory", { type: "Int!" }),
+  numSeats: scalarField("numSeats", { type: "Int!" }),
+  numServices: scalarField("numServices", { type: "Int!" }),
+  numVariables: scalarField("numVariables", { type: "Int!" }),
+  numWatchPatterns: scalarField("numWatchPatterns", { type: "Int!" }),
+  totalCores: scalarField("totalCores", { type: "Float" }),
+  totalDisk: scalarField("totalDisk", { type: "Float" }),
+  totalNetwork: scalarField("totalNetwork", { type: "Float" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  workspace: objectField("workspace", Workspace, undefined, "Workspace!"),
 };
 
 const AgentUsageSummaryFields: TypeMeta["fields"] = {
-  billingPeriodEnd: scalarField("billingPeriodEnd"),
-  hardLimitCents: scalarField("hardLimitCents"),
-  hasCustomHardLimit: scalarField("hasCustomHardLimit"),
-  softLimitCents: scalarField("softLimitCents"),
-  totalUsedCents: scalarField("totalUsedCents"),
-  usageRemaining: scalarField("usageRemaining"),
+  billingPeriodEnd: scalarField("billingPeriodEnd", { type: "DateTime!", check: "string" }),
+  hardLimitCents: scalarField("hardLimitCents", { type: "Int" }),
+  hasCustomHardLimit: scalarField("hasCustomHardLimit", { type: "Boolean" }),
+  softLimitCents: scalarField("softLimitCents", { type: "Int" }),
+  totalUsedCents: scalarField("totalUsedCents", { type: "Int!" }),
+  usageRemaining: scalarField("usageRemaining", { type: "Float" }),
 };
 
 const AggregatedUsageFields: TypeMeta["fields"] = {
-  measurement: scalarField("measurement"),
-  tags: objectField("tags", MetricTags),
-  value: scalarField("value"),
+  measurement: scalarField("measurement", { type: "MetricMeasurement!", check: "string" }),
+  tags: objectField("tags", MetricTags, undefined, "MetricTags!"),
+  value: scalarField("value", { type: "Float!" }),
 };
 
 const AllDomainsFields: TypeMeta["fields"] = {
-  customDomains: listField("customDomains", CustomDomain),
-  serviceDomains: listField("serviceDomains", ServiceDomain),
+  customDomains: listField("customDomains", CustomDomain, undefined, "[CustomDomain!]!"),
+  serviceDomains: listField("serviceDomains", ServiceDomain, undefined, "[ServiceDomain!]!"),
 };
 
 const ApiTokenFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  creator: objectField("creator", UserSummary),
-  displayToken: scalarField("displayToken"),
-  expiresAt: scalarField("expiresAt"),
-  id: scalarField("id"),
-  name: scalarField("name"),
-  workspaceId: scalarField("workspaceId"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  creator: objectField("creator", UserSummary, undefined, "UserSummary!"),
+  displayToken: scalarField("displayToken", { type: "String!" }),
+  expiresAt: scalarField("expiresAt", { type: "DateTime", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  name: scalarField("name", { type: "String!" }),
+  workspaceId: scalarField("workspaceId", { type: "String" }),
 };
 
 const ApiTokenContextFields: TypeMeta["fields"] = {
-  workspaces: listField("workspaces", ApiTokenWorkspace),
+  workspaces: listField("workspaces", ApiTokenWorkspace, undefined, "[ApiTokenWorkspace!]!"),
 };
 
 const ApiTokenRateLimitFields: TypeMeta["fields"] = {
-  remainingPoints: scalarField("remainingPoints"),
-  resetsAt: scalarField("resetsAt"),
+  remainingPoints: scalarField("remainingPoints", { type: "Int!" }),
+  resetsAt: scalarField("resetsAt", { type: "String!" }),
 };
 
 const ApiTokenWorkspaceFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
-  name: scalarField("name"),
+  id: scalarField("id", { type: "String!" }),
+  name: scalarField("name", { type: "String!" }),
 };
 
 const AppliedByMemberFields: TypeMeta["fields"] = {
-  avatar: scalarField("avatar"),
-  email: scalarField("email"),
-  id: scalarField("id"),
-  name: scalarField("name"),
-  username: scalarField("username"),
+  avatar: scalarField("avatar", { type: "String" }),
+  email: scalarField("email", { type: "String!" }),
+  id: scalarField("id", { type: "String!" }),
+  name: scalarField("name", { type: "String" }),
+  username: scalarField("username", { type: "String" }),
 };
 
 const AuditLogFields: TypeMeta["fields"] = {
-  context: scalarField("context"),
-  createdAt: scalarField("createdAt"),
-  environment: objectField("environment", Environment),
-  environmentId: scalarField("environmentId"),
-  eventType: scalarField("eventType"),
-  id: scalarField("id"),
-  payload: scalarField("payload"),
-  project: objectField("project", Project),
-  projectId: scalarField("projectId"),
-  workspaceId: scalarField("workspaceId"),
+  context: scalarField("context", { type: "JSON" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  environment: objectField("environment", Environment, undefined, "Environment"),
+  environmentId: scalarField("environmentId", { type: "String" }),
+  eventType: scalarField("eventType", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  payload: scalarField("payload", { type: "JSON" }),
+  project: objectField("project", Project, undefined, "Project"),
+  projectId: scalarField("projectId", { type: "String" }),
+  workspaceId: scalarField("workspaceId", { type: "String" }),
 };
 
 const AuditLogEventTypeInfoFields: TypeMeta["fields"] = {
-  description: scalarField("description"),
-  eventType: scalarField("eventType"),
+  description: scalarField("description", { type: "String!" }),
+  eventType: scalarField("eventType", { type: "String!" }),
 };
 
 const BillingPeriodFields: TypeMeta["fields"] = {
-  end: scalarField("end"),
-  start: scalarField("start"),
+  end: scalarField("end", { type: "DateTime!", check: "string" }),
+  start: scalarField("start", { type: "DateTime!", check: "string" }),
 };
 
 const BotScopeBindingInfoFields: TypeMeta["fields"] = {
-  canRemove: scalarField("canRemove"),
-  id: scalarField("id"),
-  platform: scalarField("platform"),
-  scopeId: scalarField("scopeId"),
-  scopeName: scalarField("scopeName"),
-  scopeType: scalarField("scopeType"),
-  workspaceId: scalarField("workspaceId"),
-  workspaceName: scalarField("workspaceName"),
+  canRemove: scalarField("canRemove", { type: "Boolean!" }),
+  id: scalarField("id", { type: "String!" }),
+  platform: scalarField("platform", { type: "String!" }),
+  scopeId: scalarField("scopeId", { type: "String!" }),
+  scopeName: scalarField("scopeName", { type: "String" }),
+  scopeType: scalarField("scopeType", { type: "String!" }),
+  workspaceId: scalarField("workspaceId", { type: "String!" }),
+  workspaceName: scalarField("workspaceName", { type: "String!" }),
 };
 
 const BucketFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  deletedAt: scalarField("deletedAt"),
-  groupId: scalarField("groupId"),
-  id: scalarField("id"),
-  name: scalarField("name"),
-  parentServiceId: scalarField("parentServiceId"),
-  project: objectField("project", Project),
-  projectId: scalarField("projectId"),
-  updatedAt: scalarField("updatedAt"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  deletedAt: scalarField("deletedAt", { type: "DateTime", check: "string" }),
+  groupId: scalarField("groupId", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  name: scalarField("name", { type: "String!" }),
+  parentServiceId: scalarField("parentServiceId", { type: "String" }),
+  project: objectField("project", Project, undefined, "Project!"),
+  projectId: scalarField("projectId", { type: "String!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const BucketInstanceDetailsFields: TypeMeta["fields"] = {
-  isAccessSuspended: scalarField("isAccessSuspended"),
-  objectCount: scalarField("objectCount"),
-  sizeBytes: scalarField("sizeBytes"),
+  isAccessSuspended: scalarField("isAccessSuspended", { type: "Boolean" }),
+  objectCount: scalarField("objectCount", { type: "BigInt!", check: "string|number" }),
+  sizeBytes: scalarField("sizeBytes", { type: "BigInt!", check: "string|number" }),
 };
 
 const BucketS3CompatibleCredentialsFields: TypeMeta["fields"] = {
-  accessKeyId: scalarField("accessKeyId"),
-  bucketName: scalarField("bucketName"),
-  createdAt: scalarField("createdAt"),
-  endpoint: scalarField("endpoint"),
-  region: scalarField("region"),
-  secretAccessKey: scalarField("secretAccessKey", { sensitive: true }),
-  urlStyle: scalarField("urlStyle"),
+  accessKeyId: scalarField("accessKeyId", { type: "String!" }),
+  bucketName: scalarField("bucketName", { type: "String!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  endpoint: scalarField("endpoint", { type: "String!" }),
+  region: scalarField("region", { type: "String!" }),
+  secretAccessKey: scalarField("secretAccessKey", { sensitive: true, type: "String!" }),
+  urlStyle: scalarField("urlStyle", { type: "String!" }),
 };
 
 const CanvasViewMergePreviewFields: TypeMeta["fields"] = {
-  mutations: scalarField("mutations"),
-  state: scalarField("state"),
+  mutations: scalarField("mutations", { type: "[JSON!]!" }),
+  state: scalarField("state", { type: "JSON!" }),
 };
 
 const CertificatePublicDataFields: TypeMeta["fields"] = {
-  domainNames: scalarField("domainNames"),
-  expiresAt: scalarField("expiresAt"),
-  fingerprintSha256: scalarField("fingerprintSha256"),
-  issuedAt: scalarField("issuedAt"),
-  keyType: scalarField("keyType"),
+  domainNames: scalarField("domainNames", { type: "[String!]!" }),
+  expiresAt: scalarField("expiresAt", { type: "DateTime", check: "string" }),
+  fingerprintSha256: scalarField("fingerprintSha256", { type: "String!" }),
+  issuedAt: scalarField("issuedAt", { type: "DateTime", check: "string" }),
+  keyType: scalarField("keyType", { type: "KeyType!", check: "string" }),
 };
 
 const ChangeOperationResultFields: TypeMeta["fields"] = {
-  kind: scalarField("kind"),
-  outputs: scalarField("outputs"),
-  path: scalarField("path"),
-  status: scalarField("status"),
-  summary: scalarField("summary"),
+  kind: scalarField("kind", { type: "String!" }),
+  outputs: scalarField("outputs", { type: "JSON" }),
+  path: scalarField("path", { type: "String" }),
+  status: scalarField("status", { type: "String!" }),
+  summary: scalarField("summary", { type: "String" }),
 };
 
 const ChangeSetApplyResultFields: TypeMeta["fields"] = {
-  changes: listField("changes", ChangeOperationResult),
-  deploymentId: scalarField("deploymentId"),
-  diagnostics: scalarField("diagnostics"),
-  id: scalarField("id"),
-  operationId: scalarField("operationId"),
-  stagedPatchId: scalarField("stagedPatchId"),
-  status: scalarField("status"),
+  changes: listField("changes", ChangeOperationResult, undefined, "[ChangeOperationResult!]!"),
+  deploymentId: scalarField("deploymentId", { type: "String" }),
+  diagnostics: scalarField("diagnostics", { type: "JSON!" }),
+  id: scalarField("id", { type: "String!" }),
+  operationId: scalarField("operationId", { type: "String" }),
+  stagedPatchId: scalarField("stagedPatchId", { type: "String" }),
+  status: scalarField("status", { type: "String!" }),
 };
 
 const ChangeSetPreviewFields: TypeMeta["fields"] = {
-  changeSet: scalarField("changeSet"),
-  diagnostics: scalarField("diagnostics"),
-  effects: scalarField("effects"),
+  changeSet: scalarField("changeSet", { type: "JSON!" }),
+  diagnostics: scalarField("diagnostics", { type: "JSON!" }),
+  effects: scalarField("effects", { type: "JSON!" }),
 };
 
 const ChangelogEntryFields: TypeMeta["fields"] = {
-  content: scalarField("content"),
-  description: scalarField("description"),
-  id: scalarField("id"),
-  number: scalarField("number"),
-  previewImageUrl: scalarField("previewImageUrl"),
-  publishedAt: scalarField("publishedAt"),
-  slug: scalarField("slug"),
-  title: scalarField("title"),
-  updatedAt: scalarField("updatedAt"),
-  url: scalarField("url"),
+  content: scalarField("content", { type: "String" }),
+  description: scalarField("description", { type: "String" }),
+  id: scalarField("id", { type: "String!" }),
+  number: scalarField("number", { type: "String" }),
+  previewImageUrl: scalarField("previewImageUrl", { type: "String" }),
+  publishedAt: scalarField("publishedAt", { type: "DateTime!", check: "string" }),
+  slug: scalarField("slug", { type: "String!" }),
+  title: scalarField("title", { type: "String!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  url: scalarField("url", { type: "String!" }),
 };
 
 const ClearanceTokenFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  creator: objectField("creator", ClearanceTokenCreator),
-  environmentId: scalarField("environmentId"),
-  environmentName: scalarField("environmentName"),
-  expiresAt: scalarField("expiresAt"),
-  id: scalarField("id"),
-  name: scalarField("name"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  creator: objectField("creator", ClearanceTokenCreator, undefined, "ClearanceTokenCreator"),
+  environmentId: scalarField("environmentId", { type: "String" }),
+  environmentName: scalarField("environmentName", { type: "String" }),
+  expiresAt: scalarField("expiresAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "String!" }),
+  name: scalarField("name", { type: "String!" }),
 };
 
 const ClearanceTokenCreatePayloadFields: TypeMeta["fields"] = {
-  clearanceToken: objectField("clearanceToken", ClearanceToken),
-  token: scalarField("token", { sensitive: true }),
+  clearanceToken: objectField("clearanceToken", ClearanceToken, undefined, "ClearanceToken!"),
+  token: scalarField("token", { sensitive: true, type: "String!" }),
 };
 
 const ClearanceTokenCreatorFields: TypeMeta["fields"] = {
-  avatar: scalarField("avatar"),
-  email: scalarField("email"),
-  id: scalarField("id"),
-  name: scalarField("name"),
+  avatar: scalarField("avatar", { type: "String" }),
+  email: scalarField("email", { type: "String!" }),
+  id: scalarField("id", { type: "String!" }),
+  name: scalarField("name", { type: "String" }),
 };
 
 const CloudAgentFields: TypeMeta["fields"] = {
-  agentWsUrl: scalarField("agentWsUrl"),
-  archivedAt: scalarField("archivedAt"),
-  consoleTargetId: scalarField("consoleTargetId"),
-  createdAt: scalarField("createdAt"),
-  domain: scalarField("domain"),
-  domains: listField("domains", CloudAgentDomain),
-  environmentId: scalarField("environmentId"),
-  id: scalarField("id"),
-  name: scalarField("name"),
-  previewDomain: scalarField("previewDomain"),
-  privateDomain: scalarField("privateDomain"),
-  project: objectField("project", Project),
-  projectId: scalarField("projectId"),
-  region: scalarField("region"),
-  sessions: listField("sessions", CloudAgentSnapshot),
-  source: objectField("source", CloudAgentSource),
-  status: scalarField("status"),
-  workStatus: objectField("workStatus", CloudAgentWorkStatus),
+  agentWsUrl: scalarField("agentWsUrl", { type: "String" }),
+  archivedAt: scalarField("archivedAt", { type: "DateTime", check: "string" }),
+  consoleTargetId: scalarField("consoleTargetId", { type: "String" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  domain: scalarField("domain", { type: "String" }),
+  domains: listField("domains", CloudAgentDomain, undefined, "[CloudAgentDomain!]!"),
+  environmentId: scalarField("environmentId", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  name: scalarField("name", { type: "String!" }),
+  previewDomain: scalarField("previewDomain", { type: "String" }),
+  privateDomain: scalarField("privateDomain", { type: "String" }),
+  project: objectField("project", Project, undefined, "Project!"),
+  projectId: scalarField("projectId", { type: "String!" }),
+  region: scalarField("region", { type: "String" }),
+  sessions: listField("sessions", CloudAgentSnapshot, undefined, "[CloudAgentSnapshot!]!"),
+  source: objectField("source", CloudAgentSource, undefined, "CloudAgentSource"),
+  status: scalarField("status", { type: "CloudAgentStatus!", check: "string" }),
+  viewerCanDrive: scalarField("viewerCanDrive", { type: "Boolean!" }),
+  workStatus: objectField("workStatus", CloudAgentWorkStatus, undefined, "CloudAgentWorkStatus!"),
 };
 
 const CloudAgentCheckpointFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  environmentId: scalarField("environmentId"),
-  failureReason: scalarField("failureReason"),
-  id: scalarField("id"),
-  name: scalarField("name"),
-  projectId: scalarField("projectId"),
-  region: scalarField("region"),
-  status: scalarField("status"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  environmentId: scalarField("environmentId", { type: "String" }),
+  failureReason: scalarField("failureReason", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  name: scalarField("name", { type: "String" }),
+  projectId: scalarField("projectId", { type: "String!" }),
+  region: scalarField("region", { type: "String!" }),
+  status: scalarField("status", { type: "CloudAgentCheckpointStatus!", check: "string" }),
 };
 
 const CloudAgentDeployResultFields: TypeMeta["fields"] = {
-  deploymentId: scalarField("deploymentId"),
-  serviceId: scalarField("serviceId"),
+  deploymentId: scalarField("deploymentId", { type: "String!" }),
+  serviceId: scalarField("serviceId", { type: "String!" }),
 };
 
 const CloudAgentDomainFields: TypeMeta["fields"] = {
-  domain: scalarField("domain"),
-  port: scalarField("port"),
-  prefix: scalarField("prefix"),
+  domain: scalarField("domain", { type: "String!" }),
+  port: scalarField("port", { type: "Int!" }),
+  prefix: scalarField("prefix", { type: "String!" }),
 };
 
 const CloudAgentGithubAccessFields: TypeMeta["fields"] = {
-  action: scalarField("action"),
-  ask: scalarField("ask"),
-  fixUrl: scalarField("fixUrl"),
-  kind: scalarField("kind"),
-  login: scalarField("login"),
-  ok: scalarField("ok"),
-  owner: scalarField("owner"),
-  repo: scalarField("repo"),
+  action: scalarField("action", { type: "String!" }),
+  ask: scalarField("ask", { type: "String" }),
+  fixUrl: scalarField("fixUrl", { type: "String" }),
+  kind: scalarField("kind", { type: "String" }),
+  login: scalarField("login", { type: "String" }),
+  ok: scalarField("ok", { type: "Boolean!" }),
+  owner: scalarField("owner", { type: "String" }),
+  repo: scalarField("repo", { type: "String" }),
 };
 
 const CloudAgentOutputNameFields: TypeMeta["fields"] = {
-  name: scalarField("name"),
-  turnKey: scalarField("turnKey"),
+  name: scalarField("name", { type: "String!" }),
+  turnKey: scalarField("turnKey", { type: "String!" }),
 };
 
 const CloudAgentRepositoryFields: TypeMeta["fields"] = {
-  path: scalarField("path"),
-  repo: scalarField("repo"),
+  path: scalarField("path", { type: "String!" }),
+  repo: scalarField("repo", { type: "String!" }),
 };
 
 const CloudAgentSnapshotFields: TypeMeta["fields"] = {
-  harness: scalarField("harness"),
-  lastEventKind: scalarField("lastEventKind"),
-  latestPrompt: scalarField("latestPrompt"),
-  name: scalarField("name"),
-  prompt: scalarField("prompt"),
-  sessionId: scalarField("sessionId"),
-  sessionName: scalarField("sessionName"),
-  state: scalarField("state"),
-  taskId: scalarField("taskId"),
-  terminal: scalarField("terminal"),
-  title: scalarField("title"),
-  updatedAt: scalarField("updatedAt"),
-  workStatus: objectField("workStatus", CloudAgentWorkStatus),
+  harness: scalarField("harness", { type: "String!" }),
+  lastEventKind: scalarField("lastEventKind", { type: "String!" }),
+  latestPrompt: scalarField("latestPrompt", { type: "String" }),
+  name: scalarField("name", { type: "String" }),
+  prompt: scalarField("prompt", { type: "String" }),
+  sessionId: scalarField("sessionId", { type: "String!" }),
+  sessionName: scalarField("sessionName", { type: "String" }),
+  state: scalarField("state", { type: "String!" }),
+  taskId: scalarField("taskId", { type: "String" }),
+  terminal: scalarField("terminal", { type: "Boolean!" }),
+  title: scalarField("title", { type: "String" }),
+  updatedAt: scalarField("updatedAt", { type: "String!" }),
+  workStatus: objectField("workStatus", CloudAgentWorkStatus, undefined, "CloudAgentWorkStatus!"),
 };
 
 const CloudAgentSourceFields: TypeMeta["fields"] = {
-  branch: scalarField("branch"),
-  dir: scalarField("dir"),
-  failure: scalarField("failure"),
-  failureKind: scalarField("failureKind"),
-  githubAccess: objectField("githubAccess", CloudAgentGithubAccess),
-  repo: scalarField("repo"),
-  repos: listField("repos", CloudAgentRepository),
-  serviceId: scalarField("serviceId"),
-  stack: objectField("stack", CloudAgentStack),
-  status: scalarField("status"),
+  branch: scalarField("branch", { type: "String" }),
+  dir: scalarField("dir", { type: "String" }),
+  failure: scalarField("failure", { type: "String" }),
+  failureKind: scalarField("failureKind", { type: "String" }),
+  githubAccess: objectField(
+    "githubAccess",
+    CloudAgentGithubAccess,
+    undefined,
+    "CloudAgentGithubAccess",
+  ),
+  repo: scalarField("repo", { type: "String!" }),
+  repos: listField("repos", CloudAgentRepository, undefined, "[CloudAgentRepository!]"),
+  serviceId: scalarField("serviceId", { type: "String" }),
+  stack: objectField("stack", CloudAgentStack, undefined, "CloudAgentStack"),
+  status: scalarField("status", { type: "CloudAgentSourceStatus", check: "string" }),
 };
 
 const CloudAgentStackFields: TypeMeta["fields"] = {
-  basis: scalarField("basis"),
-  dependencies: scalarField("dependencies"),
-  failedServices: scalarField("failedServices"),
-  leftOut: scalarField("leftOut"),
-  reason: scalarField("reason"),
-  services: scalarField("services"),
-  state: scalarField("state"),
-  updatedAt: scalarField("updatedAt"),
-  why: scalarField("why"),
+  basis: scalarField("basis", { type: "String" }),
+  dependencies: scalarField("dependencies", { type: "[String!]!" }),
+  failedServices: scalarField("failedServices", { type: "[String!]" }),
+  leftOut: scalarField("leftOut", { type: "[String!]!" }),
+  reason: scalarField("reason", { type: "String" }),
+  services: scalarField("services", { type: "[String!]!" }),
+  state: scalarField("state", { type: "CloudAgentStackState!", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  why: scalarField("why", { type: "String" }),
 };
 
 const CloudAgentTaskFields: TypeMeta["fields"] = {
-  attachments: listField("attachments", CloudAgentTaskAttachment),
-  cloudAgentId: scalarField("cloudAgentId"),
-  completedAt: scalarField("completedAt"),
-  createdAt: scalarField("createdAt"),
-  createdVia: scalarField("createdVia"),
-  error: scalarField("error"),
-  externalRef: scalarField("externalRef"),
-  id: scalarField("id"),
-  metadata: scalarField("metadata"),
-  model: scalarField("model"),
-  promptPreview: scalarField("promptPreview"),
-  reasoningEffort: scalarField("reasoningEffort"),
-  requestedByUserId: scalarField("requestedByUserId"),
-  sessionId: scalarField("sessionId"),
-  startedAt: scalarField("startedAt"),
-  status: scalarField("status"),
-  structuredOutput: scalarField("structuredOutput"),
-  text: scalarField("text"),
+  attachments: listField(
+    "attachments",
+    CloudAgentTaskAttachment,
+    undefined,
+    "[CloudAgentTaskAttachment!]!",
+  ),
+  cloudAgentId: scalarField("cloudAgentId", { type: "ID" }),
+  completedAt: scalarField("completedAt", { type: "DateTime", check: "string" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  createdVia: scalarField("createdVia", { type: "CloudAgentTaskVia!", check: "string" }),
+  error: scalarField("error", { type: "String" }),
+  externalRef: scalarField("externalRef", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  metadata: scalarField("metadata", { type: "JSON" }),
+  model: scalarField("model", { type: "String" }),
+  promptPreview: scalarField("promptPreview", { type: "String" }),
+  reasoningEffort: scalarField("reasoningEffort", { type: "String" }),
+  requestedByUserId: scalarField("requestedByUserId", { type: "ID" }),
+  sessionId: scalarField("sessionId", { type: "String" }),
+  startedAt: scalarField("startedAt", { type: "DateTime", check: "string" }),
+  status: scalarField("status", { type: "CloudAgentTaskStatus!", check: "string" }),
+  structuredOutput: scalarField("structuredOutput", { type: "JSON" }),
+  text: scalarField("text", { type: "String" }),
 };
 
 const CloudAgentTaskAttachmentFields: TypeMeta["fields"] = {
-  bytes: scalarField("bytes"),
-  contentType: scalarField("contentType"),
-  expiresAt: scalarField("expiresAt"),
-  filename: scalarField("filename"),
-  id: scalarField("id"),
-  url: scalarField("url"),
+  bytes: scalarField("bytes", { type: "Int" }),
+  contentType: scalarField("contentType", { type: "String!" }),
+  expiresAt: scalarField("expiresAt", { type: "String!" }),
+  filename: scalarField("filename", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  url: scalarField("url", { type: "String!" }),
 };
 
 const CloudAgentTaskCancelResultFields: TypeMeta["fields"] = {
-  status: scalarField("status"),
-  taskId: scalarField("taskId"),
+  status: scalarField("status", { type: "CloudAgentTaskStatus!", check: "string" }),
+  taskId: scalarField("taskId", { type: "ID!" }),
 };
 
 const CloudAgentTaskHandleFields: TypeMeta["fields"] = {
-  cloudAgentId: scalarField("cloudAgentId"),
-  dashboardRunUrl: scalarField("dashboardRunUrl"),
-  deliveredAsReply: scalarField("deliveredAsReply"),
-  replayed: scalarField("replayed"),
-  sessionId: scalarField("sessionId"),
-  status: scalarField("status"),
-  taskId: scalarField("taskId"),
+  cloudAgentId: scalarField("cloudAgentId", { type: "ID!" }),
+  dashboardRunUrl: scalarField("dashboardRunUrl", { type: "String" }),
+  deliveredAsReply: scalarField("deliveredAsReply", { type: "Boolean!" }),
+  replayed: scalarField("replayed", { type: "Boolean!" }),
+  sessionId: scalarField("sessionId", { type: "String!" }),
+  status: scalarField("status", { type: "CloudAgentTaskStatus!", check: "string" }),
+  taskId: scalarField("taskId", { type: "ID!" }),
 };
 
 const CloudAgentTaskInteractionFields: TypeMeta["fields"] = {
-  actions: scalarField("actions"),
-  expiresAt: scalarField("expiresAt"),
-  fields: scalarField("fields"),
-  kind: scalarField("kind"),
-  message: scalarField("message"),
-  requestedAt: scalarField("requestedAt"),
-  requestId: scalarField("requestId"),
-  server: scalarField("server"),
-  summary: scalarField("summary"),
-  tool: scalarField("tool"),
+  actions: scalarField("actions", { type: "[CloudAgentTaskInteractionAction!]!", check: "string" }),
+  expiresAt: scalarField("expiresAt", { type: "String" }),
+  fields: scalarField("fields", { type: "JSON" }),
+  kind: scalarField("kind", { type: "String!" }),
+  message: scalarField("message", { type: "String" }),
+  requestedAt: scalarField("requestedAt", { type: "String" }),
+  requestId: scalarField("requestId", { type: "ID!" }),
+  server: scalarField("server", { type: "String" }),
+  summary: scalarField("summary", { type: "JSON" }),
+  tool: scalarField("tool", { type: "String" }),
 };
 
 const CloudAgentTaskModelFields: TypeMeta["fields"] = {
-  displayName: scalarField("displayName"),
-  id: scalarField("id"),
-  isDefault: scalarField("isDefault"),
-  provider: scalarField("provider"),
-  reasoningEfforts: scalarField("reasoningEfforts"),
+  displayName: scalarField("displayName", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  isDefault: scalarField("isDefault", { type: "Boolean!" }),
+  provider: scalarField("provider", { type: "String!" }),
+  reasoningEfforts: scalarField("reasoningEfforts", { type: "[String!]!" }),
 };
 
 const CloudAgentTaskModelsFields: TypeMeta["fields"] = {
-  defaultModel: scalarField("defaultModel"),
-  defaultReasoningEffort: scalarField("defaultReasoningEffort"),
-  models: listField("models", CloudAgentTaskModel),
+  defaultModel: scalarField("defaultModel", { type: "String!" }),
+  defaultReasoningEffort: scalarField("defaultReasoningEffort", { type: "String" }),
+  models: listField("models", CloudAgentTaskModel, undefined, "[CloudAgentTaskModel!]!"),
 };
 
 const CloudAgentTaskPageFields: TypeMeta["fields"] = {
-  nextCursor: scalarField("nextCursor"),
-  tasks: listField("tasks", CloudAgentTask),
+  nextCursor: scalarField("nextCursor", { type: "String" }),
+  tasks: listField("tasks", CloudAgentTask, undefined, "[CloudAgentTask!]!"),
 };
 
 const CloudAgentTaskProgressFields: TypeMeta["fields"] = {
-  attempt: scalarField("attempt"),
-  steps: scalarField("steps"),
-  todos: scalarField("todos"),
-  tools: scalarField("tools"),
-  updatedAt: scalarField("updatedAt"),
+  attempt: scalarField("attempt", { type: "Int" }),
+  steps: scalarField("steps", { type: "Int!" }),
+  todos: scalarField("todos", { type: "JSON" }),
+  tools: scalarField("tools", { type: "[String!]!" }),
+  updatedAt: scalarField("updatedAt", { type: "String!" }),
 };
 
 const CloudAgentTaskPublishFields: TypeMeta["fields"] = {
-  error: scalarField("error"),
-  fixUrl: scalarField("fixUrl"),
-  name: scalarField("name"),
-  private: scalarField("private"),
-  repo: scalarField("repo"),
-  serviceId: scalarField("serviceId"),
-  serviceName: scalarField("serviceName"),
-  status: scalarField("status"),
+  error: scalarField("error", { type: "String" }),
+  fixUrl: scalarField("fixUrl", { type: "String" }),
+  name: scalarField("name", { type: "String" }),
+  private: scalarField("private", { type: "Boolean!" }),
+  repo: scalarField("repo", { type: "String" }),
+  serviceId: scalarField("serviceId", { type: "ID" }),
+  serviceName: scalarField("serviceName", { type: "String" }),
+  status: scalarField("status", { type: "CloudAgentTaskPublishStatus!", check: "string" }),
 };
 
 const CloudAgentTaskRespondResultFields: TypeMeta["fields"] = {
-  outcome: scalarField("outcome"),
-  taskId: scalarField("taskId"),
+  outcome: scalarField("outcome", { type: "String!" }),
+  taskId: scalarField("taskId", { type: "ID!" }),
 };
 
 const CloudAgentTaskResultFields: TypeMeta["fields"] = {
-  attachments: listField("attachments", CloudAgentTaskAttachment),
-  cloudAgentId: scalarField("cloudAgentId"),
-  completedAt: scalarField("completedAt"),
-  error: scalarField("error"),
-  externalRef: scalarField("externalRef"),
-  metadata: scalarField("metadata"),
-  model: scalarField("model"),
-  pendingInteractions: listField("pendingInteractions", CloudAgentTaskInteraction),
-  progress: objectField("progress", CloudAgentTaskProgress),
-  publish: objectField("publish", CloudAgentTaskPublish),
-  reasoningEffort: scalarField("reasoningEffort"),
-  sessionId: scalarField("sessionId"),
-  sessionState: scalarField("sessionState"),
-  status: scalarField("status"),
-  structuredOutput: scalarField("structuredOutput"),
-  taskId: scalarField("taskId"),
-  text: scalarField("text"),
+  attachments: listField(
+    "attachments",
+    CloudAgentTaskAttachment,
+    undefined,
+    "[CloudAgentTaskAttachment!]!",
+  ),
+  cloudAgentId: scalarField("cloudAgentId", { type: "ID!" }),
+  completedAt: scalarField("completedAt", { type: "String" }),
+  error: scalarField("error", { type: "String" }),
+  externalRef: scalarField("externalRef", { type: "String" }),
+  metadata: scalarField("metadata", { type: "JSON" }),
+  model: scalarField("model", { type: "String" }),
+  pendingInteractions: listField(
+    "pendingInteractions",
+    CloudAgentTaskInteraction,
+    undefined,
+    "[CloudAgentTaskInteraction!]!",
+  ),
+  progress: objectField("progress", CloudAgentTaskProgress, undefined, "CloudAgentTaskProgress"),
+  publish: objectField("publish", CloudAgentTaskPublish, undefined, "CloudAgentTaskPublish"),
+  reasoningEffort: scalarField("reasoningEffort", { type: "String" }),
+  sessionId: scalarField("sessionId", { type: "String!" }),
+  sessionState: scalarField("sessionState", { type: "String" }),
+  status: scalarField("status", { type: "CloudAgentTaskStatus!", check: "string" }),
+  structuredOutput: scalarField("structuredOutput", { type: "JSON" }),
+  taskId: scalarField("taskId", { type: "ID!" }),
+  text: scalarField("text", { type: "String" }),
 };
 
 const CloudAgentWorkStatusFields: TypeMeta["fields"] = {
-  at: scalarField("at"),
-  kind: scalarField("kind"),
-  message: scalarField("message"),
-  state: scalarField("state"),
-  unseen: scalarField("unseen"),
+  at: scalarField("at", { type: "DateTime", check: "string" }),
+  kind: scalarField("kind", { type: "CloudAgentBlockedKind", check: "string" }),
+  message: scalarField("message", { type: "String" }),
+  state: scalarField("state", { type: "CloudAgentWorkState!", check: "string" }),
+  unseen: scalarField("unseen", { type: "Boolean!" }),
 };
 
 const CnameCheckFields: TypeMeta["fields"] = {
-  link: scalarField("link"),
-  message: scalarField("message"),
-  status: scalarField("status"),
+  link: scalarField("link", { type: "String" }),
+  message: scalarField("message", { type: "String!" }),
+  status: scalarField("status", { type: "CnameCheckStatus!", check: "string" }),
 };
 
 const ComplianceAgreementsInfoFields: TypeMeta["fields"] = {
-  hasBAA: scalarField("hasBAA"),
-  hasDPA: scalarField("hasDPA"),
+  hasBAA: scalarField("hasBAA", { type: "Boolean!" }),
+  hasDPA: scalarField("hasDPA", { type: "Boolean!" }),
 };
 
 const ConnectedServiceInstanceFields: TypeMeta["fields"] = {
-  environmentId: scalarField("environmentId"),
-  projectId: scalarField("projectId"),
-  serviceId: scalarField("serviceId"),
-  serviceName: scalarField("serviceName"),
+  environmentId: scalarField("environmentId", { type: "String!" }),
+  projectId: scalarField("projectId", { type: "String!" }),
+  serviceId: scalarField("serviceId", { type: "String!" }),
+  serviceName: scalarField("serviceName", { type: "String" }),
 };
 
 const ContainerFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  deletedAt: scalarField("deletedAt"),
-  environment: objectField("environment", Environment),
-  environmentId: scalarField("environmentId"),
-  id: scalarField("id"),
-  migratedAt: scalarField("migratedAt"),
-  plugin: objectField("plugin", Plugin),
-  pluginId: scalarField("pluginId"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  deletedAt: scalarField("deletedAt", { type: "DateTime", check: "string" }),
+  environment: objectField("environment", Environment, undefined, "Environment!"),
+  environmentId: scalarField("environmentId", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  migratedAt: scalarField("migratedAt", { type: "DateTime", check: "string" }),
+  plugin: objectField("plugin", Plugin, undefined, "Plugin!"),
+  pluginId: scalarField("pluginId", { type: "String!" }),
 };
 
 const CreditFields: TypeMeta["fields"] = {
-  amount: scalarField("amount"),
-  createdAt: scalarField("createdAt"),
-  customerId: scalarField("customerId"),
-  id: scalarField("id"),
-  memo: scalarField("memo"),
-  type: scalarField("type"),
-  updatedAt: scalarField("updatedAt"),
+  amount: scalarField("amount", { type: "Float!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  customerId: scalarField("customerId", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  memo: scalarField("memo", { type: "String" }),
+  type: scalarField("type", { type: "CreditType!", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const CustomDomainFields: TypeMeta["fields"] = {
-  cdnMode: scalarField("cdnMode"),
-  cnameCheck: objectField("cnameCheck", CnameCheck),
-  createdAt: scalarField("createdAt"),
-  deletedAt: scalarField("deletedAt"),
-  domain: scalarField("domain"),
-  edgeId: scalarField("edgeId"),
-  environmentId: scalarField("environmentId"),
-  id: scalarField("id"),
-  isRailwayDomain: scalarField("isRailwayDomain"),
-  projectId: scalarField("projectId"),
-  serviceId: scalarField("serviceId"),
-  status: objectField("status", CustomDomainStatus),
-  syncStatus: scalarField("syncStatus"),
-  targetPort: scalarField("targetPort"),
-  updatedAt: scalarField("updatedAt"),
+  cdnMode: scalarField("cdnMode", { type: "String" }),
+  cnameCheck: objectField("cnameCheck", CnameCheck, undefined, "CnameCheck!"),
+  createdAt: scalarField("createdAt", { type: "DateTime", check: "string" }),
+  deletedAt: scalarField("deletedAt", { type: "DateTime", check: "string" }),
+  domain: scalarField("domain", { type: "String!" }),
+  edgeId: scalarField("edgeId", { type: "String" }),
+  environmentId: scalarField("environmentId", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  isRailwayDomain: scalarField("isRailwayDomain", { type: "Boolean!" }),
+  projectId: scalarField("projectId", { type: "String" }),
+  serviceId: scalarField("serviceId", { type: "String!" }),
+  status: objectField("status", CustomDomainStatus, undefined, "CustomDomainStatus!"),
+  syncStatus: scalarField("syncStatus", { type: "CustomDomainSyncStatus!", check: "string" }),
+  targetPort: scalarField("targetPort", { type: "Int" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime", check: "string" }),
 };
 
 const CustomDomainStatusFields: TypeMeta["fields"] = {
-  cdnProvider: scalarField("cdnProvider"),
-  certificateErrorMessage: scalarField("certificateErrorMessage"),
-  certificateErrorType: scalarField("certificateErrorType"),
-  certificateRetryable: scalarField("certificateRetryable"),
-  certificates: listField("certificates", CertificatePublicData),
-  certificateStatus: scalarField("certificateStatus"),
-  certificateStatusDetailed: scalarField("certificateStatusDetailed"),
-  dnsRecords: listField("dnsRecords", DNSRecords),
-  verificationDnsHost: scalarField("verificationDnsHost"),
-  verificationToken: scalarField("verificationToken"),
-  verified: scalarField("verified"),
+  cdnProvider: scalarField("cdnProvider", { type: "CDNProvider", check: "string" }),
+  certificateErrorMessage: scalarField("certificateErrorMessage", { type: "String" }),
+  certificateErrorType: scalarField("certificateErrorType", {
+    type: "CertificateErrorType",
+    check: "string",
+  }),
+  certificateRetryable: scalarField("certificateRetryable", { type: "Boolean" }),
+  certificates: listField(
+    "certificates",
+    CertificatePublicData,
+    undefined,
+    "[CertificatePublicData!]",
+  ),
+  certificateStatus: scalarField("certificateStatus", {
+    type: "CertificateStatus!",
+    check: "string",
+  }),
+  certificateStatusDetailed: scalarField("certificateStatusDetailed", {
+    type: "CertificateStatusDetailed",
+    check: "string",
+  }),
+  dnsRecords: listField("dnsRecords", DNSRecords, undefined, "[DNSRecords!]!"),
+  verificationDnsHost: scalarField("verificationDnsHost", { type: "String" }),
+  verificationToken: scalarField("verificationToken", { type: "String" }),
+  verified: scalarField("verified", { type: "Boolean!" }),
 };
 
 const CustomerFields: TypeMeta["fields"] = {
-  appliedCredits: scalarField("appliedCredits"),
-  billingAddress: objectField("billingAddress", CustomerAddress),
-  billingEmail: scalarField("billingEmail"),
-  billingPeriod: objectField("billingPeriod", BillingPeriod),
-  creditBalance: scalarField("creditBalance"),
-  credits: connectionField("credits", Credit, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
+  appliedCredits: scalarField("appliedCredits", { type: "Float!" }),
+  billingAddress: objectField("billingAddress", CustomerAddress, undefined, "CustomerAddress"),
+  billingEmail: scalarField("billingEmail", { type: "String" }),
+  billingPeriod: objectField("billingPeriod", BillingPeriod, undefined, "BillingPeriod!"),
+  creditBalance: scalarField("creditBalance", { type: "Float!" }),
+  credits: connectionField(
+    "credits",
+    Credit,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "CustomerCreditsConnection!",
+  ),
+  currentUsage: scalarField("currentUsage", { type: "Float!" }),
+  defaultPaymentMethod: objectField(
+    "defaultPaymentMethod",
+    PaymentMethod,
+    undefined,
+    "PaymentMethod",
+  ),
+  defaultPaymentMethodId: scalarField("defaultPaymentMethodId", { type: "String" }),
+  hasExhaustedFreePlan: scalarField("hasExhaustedFreePlan", { type: "Boolean!" }),
+  id: scalarField("id", { type: "ID!" }),
+  invoices: listField("invoices", CustomerInvoice, undefined, "[CustomerInvoice!]!"),
+  isPrepaying: scalarField("isPrepaying", { type: "Boolean!" }),
+  isTrialing: scalarField("isTrialing", { type: "Boolean!" }),
+  isUsageSubscriber: scalarField("isUsageSubscriber", { type: "Boolean!" }),
+  isWithdrawingToCredits: scalarField("isWithdrawingToCredits", { type: "Boolean!" }),
+  planLimitOverride: objectField(
+    "planLimitOverride",
+    PlanLimitOverride,
+    undefined,
+    "PlanLimitOverride",
+  ),
+  previousBillingPeriod: objectField(
+    "previousBillingPeriod",
+    BillingPeriod,
+    undefined,
+    "BillingPeriod",
+  ),
+  remainingUsageCreditBalance: scalarField("remainingUsageCreditBalance", { type: "Float!" }),
+  spendCommitment: objectField("spendCommitment", SpendCommitment, undefined, "SpendCommitment"),
+  state: scalarField("state", { type: "SubscriptionState!", check: "string" }),
+  stripeCustomerId: scalarField("stripeCustomerId", { type: "String!" }),
+  subscriptions: listField(
+    "subscriptions",
+    CustomerSubscription,
+    undefined,
+    "[CustomerSubscription!]!",
+  ),
+  supportedWithdrawalPlatforms: scalarField("supportedWithdrawalPlatforms", {
+    type: "[WithdrawalPlatformTypes!]!",
+    check: "string",
   }),
-  currentUsage: scalarField("currentUsage"),
-  defaultPaymentMethod: objectField("defaultPaymentMethod", PaymentMethod),
-  defaultPaymentMethodId: scalarField("defaultPaymentMethodId"),
-  hasExhaustedFreePlan: scalarField("hasExhaustedFreePlan"),
-  id: scalarField("id"),
-  invoices: listField("invoices", CustomerInvoice),
-  isPrepaying: scalarField("isPrepaying"),
-  isTrialing: scalarField("isTrialing"),
-  isUsageSubscriber: scalarField("isUsageSubscriber"),
-  isWithdrawingToCredits: scalarField("isWithdrawingToCredits"),
-  planLimitOverride: objectField("planLimitOverride", PlanLimitOverride),
-  previousBillingPeriod: objectField("previousBillingPeriod", BillingPeriod),
-  remainingUsageCreditBalance: scalarField("remainingUsageCreditBalance"),
-  spendCommitment: objectField("spendCommitment", SpendCommitment),
-  state: scalarField("state"),
-  stripeCustomerId: scalarField("stripeCustomerId"),
-  subscriptions: listField("subscriptions", CustomerSubscription),
-  supportedWithdrawalPlatforms: scalarField("supportedWithdrawalPlatforms"),
-  taxIds: listField("taxIds", CustomerTaxId),
-  trialDaysRemaining: scalarField("trialDaysRemaining"),
-  usageLimit: objectField("usageLimit", UsageLimit),
-  workspace: objectField("workspace", Workspace),
+  taxIds: listField("taxIds", CustomerTaxId, undefined, "[CustomerTaxId!]!"),
+  trialDaysRemaining: scalarField("trialDaysRemaining", { type: "Int!" }),
+  usageLimit: objectField("usageLimit", UsageLimit, undefined, "UsageLimit"),
+  workspace: objectField("workspace", Workspace, undefined, "Workspace!"),
 };
 
 const CustomerAddressFields: TypeMeta["fields"] = {
-  city: scalarField("city"),
-  country: scalarField("country"),
-  line1: scalarField("line1"),
-  line2: scalarField("line2"),
-  name: scalarField("name"),
-  postalCode: scalarField("postalCode"),
-  state: scalarField("state"),
+  city: scalarField("city", { type: "String" }),
+  country: scalarField("country", { type: "String" }),
+  line1: scalarField("line1", { type: "String" }),
+  line2: scalarField("line2", { type: "String" }),
+  name: scalarField("name", { type: "String" }),
+  postalCode: scalarField("postalCode", { type: "String" }),
+  state: scalarField("state", { type: "String" }),
 };
 
 const CustomerCreditsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", CustomerCreditsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    CustomerCreditsConnectionEdge,
+    undefined,
+    "[CustomerCreditsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const CustomerCreditsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Credit),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Credit, undefined, "Credit!"),
 };
 
 const CustomerInvoiceFields: TypeMeta["fields"] = {
-  amountDue: scalarField("amountDue"),
-  amountPaid: scalarField("amountPaid"),
-  hostedURL: scalarField("hostedURL"),
-  invoiceId: scalarField("invoiceId"),
-  items: listField("items", SubscriptionItem),
-  lastPaymentError: scalarField("lastPaymentError"),
-  paymentIntentStatus: scalarField("paymentIntentStatus"),
-  pdfURL: scalarField("pdfURL"),
-  periodEnd: scalarField("periodEnd"),
-  periodStart: scalarField("periodStart"),
-  reissuedInvoiceFrom: scalarField("reissuedInvoiceFrom"),
-  reissuedInvoiceOf: scalarField("reissuedInvoiceOf"),
-  spendCommitmentPrepayment: scalarField("spendCommitmentPrepayment"),
-  status: scalarField("status"),
-  subscriptionId: scalarField("subscriptionId"),
-  subscriptionStatus: scalarField("subscriptionStatus"),
-  total: scalarField("total"),
+  amountDue: scalarField("amountDue", { type: "Float!" }),
+  amountPaid: scalarField("amountPaid", { type: "Float!" }),
+  hostedURL: scalarField("hostedURL", { type: "String" }),
+  invoiceId: scalarField("invoiceId", { type: "String!" }),
+  items: listField("items", SubscriptionItem, undefined, "[SubscriptionItem!]!"),
+  lastPaymentError: scalarField("lastPaymentError", { type: "String" }),
+  paymentIntentStatus: scalarField("paymentIntentStatus", { type: "String" }),
+  pdfURL: scalarField("pdfURL", { type: "String" }),
+  periodEnd: scalarField("periodEnd", { type: "String!" }),
+  periodStart: scalarField("periodStart", { type: "String!" }),
+  reissuedInvoiceFrom: scalarField("reissuedInvoiceFrom", { type: "String" }),
+  reissuedInvoiceOf: scalarField("reissuedInvoiceOf", { type: "String" }),
+  spendCommitmentPrepayment: scalarField("spendCommitmentPrepayment", { type: "Boolean" }),
+  status: scalarField("status", { type: "String" }),
+  subscriptionId: scalarField("subscriptionId", { type: "String" }),
+  subscriptionStatus: scalarField("subscriptionStatus", { type: "String" }),
+  total: scalarField("total", { type: "Int!" }),
 };
 
 const CustomerSubscriptionFields: TypeMeta["fields"] = {
-  billingCycleAnchor: scalarField("billingCycleAnchor"),
-  cancelAt: scalarField("cancelAt"),
-  cancelAtPeriodEnd: scalarField("cancelAtPeriodEnd"),
-  couponId: scalarField("couponId"),
-  discounts: listField("discounts", SubscriptionDiscount),
-  id: scalarField("id"),
-  items: listField("items", SubscriptionItem),
-  latestInvoiceId: scalarField("latestInvoiceId"),
-  nextInvoiceCurrentTotal: scalarField("nextInvoiceCurrentTotal"),
-  nextInvoiceDate: scalarField("nextInvoiceDate"),
-  status: scalarField("status"),
+  billingCycleAnchor: scalarField("billingCycleAnchor", { type: "DateTime!", check: "string" }),
+  cancelAt: scalarField("cancelAt", { type: "String" }),
+  cancelAtPeriodEnd: scalarField("cancelAtPeriodEnd", { type: "Boolean!" }),
+  couponId: scalarField("couponId", { type: "String" }),
+  discounts: listField("discounts", SubscriptionDiscount, undefined, "[SubscriptionDiscount!]!"),
+  id: scalarField("id", { type: "String!" }),
+  items: listField("items", SubscriptionItem, undefined, "[SubscriptionItem!]!"),
+  latestInvoiceId: scalarField("latestInvoiceId", { type: "String!" }),
+  nextInvoiceCurrentTotal: scalarField("nextInvoiceCurrentTotal", { type: "Int!" }),
+  nextInvoiceDate: scalarField("nextInvoiceDate", { type: "String!" }),
+  status: scalarField("status", { type: "String!" }),
 };
 
 const CustomerTaxIdFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
-  type: scalarField("type"),
-  value: scalarField("value"),
+  id: scalarField("id", { type: "String!" }),
+  type: scalarField("type", { type: "String!" }),
+  value: scalarField("value", { type: "String!" }),
 };
 
 const DNSRecordsFields: TypeMeta["fields"] = {
-  currentValue: scalarField("currentValue"),
-  fqdn: scalarField("fqdn"),
-  hostlabel: scalarField("hostlabel"),
-  purpose: scalarField("purpose"),
-  recordType: scalarField("recordType"),
-  requiredValue: scalarField("requiredValue"),
-  status: scalarField("status"),
-  zone: scalarField("zone"),
+  currentValue: scalarField("currentValue", { type: "String!" }),
+  fqdn: scalarField("fqdn", { type: "String!" }),
+  hostlabel: scalarField("hostlabel", { type: "String!" }),
+  purpose: scalarField("purpose", { type: "DNSRecordPurpose!", check: "string" }),
+  recordType: scalarField("recordType", { type: "DNSRecordType!", check: "string" }),
+  requiredValue: scalarField("requiredValue", { type: "String!" }),
+  status: scalarField("status", { type: "DNSRecordStatus!", check: "string" }),
+  zone: scalarField("zone", { type: "String!" }),
 };
 
 const DatabasePasswordResetResponseFields: TypeMeta["fields"] = {
-  newPassword: scalarField("newPassword"),
-  rotationInProgress: scalarField("rotationInProgress"),
-  updatedVariables: scalarField("updatedVariables"),
+  newPassword: scalarField("newPassword", { type: "String!" }),
+  rotationInProgress: scalarField("rotationInProgress", { type: "Boolean" }),
+  updatedVariables: scalarField("updatedVariables", { type: "JSON!" }),
 };
 
 const DatabasePasswordRotationProgressFields: TypeMeta["fields"] = {
-  completedMembers: scalarField("completedMembers"),
-  error: scalarField("error"),
-  memberServiceId: scalarField("memberServiceId"),
-  memberServiceName: scalarField("memberServiceName"),
-  phase: scalarField("phase"),
+  completedMembers: scalarField("completedMembers", { type: "[String!]!" }),
+  error: scalarField("error", { type: "String" }),
+  memberServiceId: scalarField("memberServiceId", { type: "String" }),
+  memberServiceName: scalarField("memberServiceName", { type: "String" }),
+  phase: scalarField("phase", { type: "String!" }),
 };
 
 const DeploymentFields: TypeMeta["fields"] = {
-  canRedeploy: scalarField("canRedeploy"),
-  canRollback: scalarField("canRollback"),
-  createdAt: scalarField("createdAt"),
-  creator: objectField("creator", DeploymentCreator),
-  deploymentStopped: scalarField("deploymentStopped"),
-  diagnosis: scalarField("diagnosis"),
-  environment: objectField("environment", Environment),
-  environmentId: scalarField("environmentId"),
-  id: scalarField("id"),
-  instances: listField("instances", DeploymentDeploymentInstance),
-  isArchived: scalarField("isArchived"),
-  meta: scalarField("meta"),
-  projectId: scalarField("projectId"),
-  service: objectField("service", Service),
-  serviceId: scalarField("serviceId"),
-  snapshotId: scalarField("snapshotId"),
-  sockets: listField("sockets", DeploymentSocket),
-  staticUrl: scalarField("staticUrl"),
-  status: scalarField("status"),
-  statusUpdatedAt: scalarField("statusUpdatedAt"),
-  suggestAddServiceDomain: scalarField("suggestAddServiceDomain"),
-  updatedAt: scalarField("updatedAt"),
-  url: scalarField("url"),
+  canRedeploy: scalarField("canRedeploy", { type: "Boolean!" }),
+  canRollback: scalarField("canRollback", { type: "Boolean!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  creator: objectField("creator", DeploymentCreator, undefined, "DeploymentCreator"),
+  deploymentStopped: scalarField("deploymentStopped", { type: "Boolean!" }),
+  diagnosis: scalarField("diagnosis", { type: "DeploymentDiagnosis" }),
+  environment: objectField("environment", Environment, undefined, "Environment!"),
+  environmentId: scalarField("environmentId", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  instances: listField(
+    "instances",
+    DeploymentDeploymentInstance,
+    undefined,
+    "[DeploymentDeploymentInstance!]!",
+  ),
+  isArchived: scalarField("isArchived", { type: "Boolean!" }),
+  meta: scalarField("meta", { type: "DeploymentMeta" }),
+  projectId: scalarField("projectId", { type: "String!" }),
+  service: objectField("service", Service, undefined, "Service!"),
+  serviceId: scalarField("serviceId", { type: "String" }),
+  snapshotId: scalarField("snapshotId", { type: "String" }),
+  sockets: listField("sockets", DeploymentSocket, undefined, "[DeploymentSocket!]!"),
+  staticUrl: scalarField("staticUrl", { type: "String" }),
+  status: scalarField("status", { type: "DeploymentStatus!", check: "string" }),
+  statusUpdatedAt: scalarField("statusUpdatedAt", { type: "DateTime", check: "string" }),
+  suggestAddServiceDomain: scalarField("suggestAddServiceDomain", { type: "Boolean!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  url: scalarField("url", { type: "String" }),
 };
 
 const DeploymentCreatorFields: TypeMeta["fields"] = {
-  avatar: scalarField("avatar"),
-  email: scalarField("email"),
-  id: scalarField("id"),
-  name: scalarField("name"),
+  avatar: scalarField("avatar", { type: "String" }),
+  email: scalarField("email", { type: "String!" }),
+  id: scalarField("id", { type: "String!" }),
+  name: scalarField("name", { type: "String" }),
 };
 
 const DeploymentDeploymentInstanceFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
-  region: scalarField("region"),
-  status: scalarField("status"),
+  id: scalarField("id", { type: "String!" }),
+  region: scalarField("region", { type: "String" }),
+  status: scalarField("status", { type: "DeploymentInstanceStatus!", check: "string" }),
 };
 
 const DeploymentEventFields: TypeMeta["fields"] = {
-  completedAt: scalarField("completedAt"),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  payload: objectField("payload", DeploymentEventPayload),
-  step: scalarField("step"),
+  completedAt: scalarField("completedAt", { type: "DateTime", check: "string" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  payload: objectField("payload", DeploymentEventPayload, undefined, "DeploymentEventPayload"),
+  step: scalarField("step", { type: "DeploymentEventStep!", check: "string" }),
 };
 
 const DeploymentEventPayloadFields: TypeMeta["fields"] = {
-  attempt: scalarField("attempt"),
-  detail: scalarField("detail"),
-  durationMs: scalarField("durationMs"),
-  error: scalarField("error"),
-  maxAttempts: scalarField("maxAttempts"),
-  reason: scalarField("reason"),
-  skipped: scalarField("skipped"),
+  attempt: scalarField("attempt", { type: "Int" }),
+  detail: scalarField("detail", { type: "String" }),
+  durationMs: scalarField("durationMs", { type: "Int" }),
+  error: scalarField("error", { type: "String" }),
+  maxAttempts: scalarField("maxAttempts", { type: "Int" }),
+  reason: scalarField("reason", { type: "String" }),
+  skipped: scalarField("skipped", { type: "Boolean" }),
 };
 
 const DeploymentInstanceExecutionFields: TypeMeta["fields"] = {
-  completedAt: scalarField("completedAt"),
-  createdAt: scalarField("createdAt"),
-  deploymentId: scalarField("deploymentId"),
-  deploymentMeta: scalarField("deploymentMeta"),
-  exitCode: scalarField("exitCode"),
-  id: scalarField("id"),
-  scheduledFor: scalarField("scheduledFor"),
-  status: scalarField("status"),
-  statusReason: scalarField("statusReason"),
-  trigger: scalarField("trigger"),
-  updatedAt: scalarField("updatedAt"),
+  completedAt: scalarField("completedAt", { type: "DateTime", check: "string" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  deploymentId: scalarField("deploymentId", { type: "String!" }),
+  deploymentMeta: scalarField("deploymentMeta", { type: "DeploymentMeta!" }),
+  exitCode: scalarField("exitCode", { type: "Int" }),
+  id: scalarField("id", { type: "ID!" }),
+  scheduledFor: scalarField("scheduledFor", { type: "DateTime", check: "string" }),
+  status: scalarField("status", { type: "DeploymentInstanceStatus!", check: "string" }),
+  statusReason: scalarField("statusReason", { type: "String" }),
+  trigger: scalarField("trigger", { type: "DeploymentInstanceExecutionTrigger", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const DeploymentSnapshotFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  updatedAt: scalarField("updatedAt"),
-  variables: scalarField("variables", { sensitive: true }),
-  variablesRedacted: scalarField("variablesRedacted"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  variables: scalarField("variables", { sensitive: true, type: "EnvironmentVariables!" }),
+  variablesRedacted: scalarField("variablesRedacted", { type: "Boolean!" }),
 };
 
 const DeploymentSocketFields: TypeMeta["fields"] = {
-  ipv6: scalarField("ipv6"),
-  port: scalarField("port"),
-  processName: scalarField("processName"),
-  updatedAt: scalarField("updatedAt"),
+  ipv6: scalarField("ipv6", { type: "Boolean!" }),
+  port: scalarField("port", { type: "Int!" }),
+  processName: scalarField("processName", { type: "String!" }),
+  updatedAt: scalarField("updatedAt", { type: "Int!" }),
 };
 
 const DeploymentTriggerFields: TypeMeta["fields"] = {
-  baseEnvironmentOverrideId: scalarField("baseEnvironmentOverrideId"),
-  branch: scalarField("branch"),
-  checkSuites: scalarField("checkSuites"),
-  environmentId: scalarField("environmentId"),
-  id: scalarField("id"),
-  projectId: scalarField("projectId"),
-  provider: scalarField("provider"),
-  repository: scalarField("repository"),
-  serviceId: scalarField("serviceId"),
-  validCheckSuites: scalarField("validCheckSuites"),
+  baseEnvironmentOverrideId: scalarField("baseEnvironmentOverrideId", { type: "String" }),
+  branch: scalarField("branch", { type: "String!" }),
+  checkSuites: scalarField("checkSuites", { type: "Boolean!" }),
+  environmentId: scalarField("environmentId", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  projectId: scalarField("projectId", { type: "String!" }),
+  provider: scalarField("provider", { type: "String!" }),
+  repository: scalarField("repository", { type: "String!" }),
+  serviceId: scalarField("serviceId", { type: "String" }),
+  validCheckSuites: scalarField("validCheckSuites", { type: "Int!" }),
 };
 
 const DnsQueryLogFields: TypeMeta["fields"] = {
-  answers: scalarField("answers"),
-  cnameChain: scalarField("cnameChain"),
-  deploymentId: scalarField("deploymentId"),
-  deploymentInstanceId: scalarField("deploymentInstanceId"),
-  qname: scalarField("qname"),
-  qtype: scalarField("qtype"),
-  queriedAt: scalarField("queriedAt"),
-  queryZone: scalarField("queryZone"),
-  rcode: scalarField("rcode"),
-  serviceId: scalarField("serviceId"),
+  answers: scalarField("answers", { type: "[String!]!" }),
+  cnameChain: scalarField("cnameChain", { type: "[String!]!" }),
+  deploymentId: scalarField("deploymentId", { type: "String!" }),
+  deploymentInstanceId: scalarField("deploymentInstanceId", { type: "String!" }),
+  qname: scalarField("qname", { type: "String!" }),
+  qtype: scalarField("qtype", { type: "String!" }),
+  queriedAt: scalarField("queriedAt", { type: "String!" }),
+  queryZone: scalarField("queryZone", { type: "DnsQueryZone!", check: "string" }),
+  rcode: scalarField("rcode", { type: "String!" }),
+  serviceId: scalarField("serviceId", { type: "String!" }),
 };
 
 const DockerComposeImportFields: TypeMeta["fields"] = {
-  errors: scalarField("errors"),
-  patch: scalarField("patch"),
+  errors: scalarField("errors", { type: "[String!]!" }),
+  patch: scalarField("patch", { type: "EnvironmentConfig" }),
 };
 
 const DomainFields: TypeMeta["fields"] = {
-  cdnMode: scalarField("cdnMode"),
-  createdAt: scalarField("createdAt"),
-  deletedAt: scalarField("deletedAt"),
-  domain: scalarField("domain"),
-  edgeId: scalarField("edgeId"),
-  environmentId: scalarField("environmentId"),
-  id: scalarField("id"),
-  projectId: scalarField("projectId"),
-  serviceId: scalarField("serviceId"),
-  targetPort: scalarField("targetPort"),
-  updatedAt: scalarField("updatedAt"),
+  cdnMode: scalarField("cdnMode", { type: "String" }),
+  createdAt: scalarField("createdAt", { type: "DateTime", check: "string" }),
+  deletedAt: scalarField("deletedAt", { type: "DateTime", check: "string" }),
+  domain: scalarField("domain", { type: "String!" }),
+  edgeId: scalarField("edgeId", { type: "String" }),
+  environmentId: scalarField("environmentId", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  projectId: scalarField("projectId", { type: "String" }),
+  serviceId: scalarField("serviceId", { type: "String!" }),
+  targetPort: scalarField("targetPort", { type: "Int" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime", check: "string" }),
 };
 
 const DomainAvailableFields: TypeMeta["fields"] = {
-  available: scalarField("available"),
-  message: scalarField("message"),
+  available: scalarField("available", { type: "Boolean!" }),
+  message: scalarField("message", { type: "String!" }),
 };
 
 const DomainWithStatusFields: TypeMeta["fields"] = {
-  cdnProvider: scalarField("cdnProvider"),
-  certificateErrorMessage: scalarField("certificateErrorMessage"),
-  certificateErrorType: scalarField("certificateErrorType"),
-  certificateRetryable: scalarField("certificateRetryable"),
-  certificates: listField("certificates", CertificatePublicData),
-  certificateStatus: scalarField("certificateStatus"),
-  certificateStatusDetailed: scalarField("certificateStatusDetailed"),
-  dnsRecords: listField("dnsRecords", DNSRecords),
-  domain: objectField("domain", Domain),
+  cdnProvider: scalarField("cdnProvider", { type: "CDNProvider", check: "string" }),
+  certificateErrorMessage: scalarField("certificateErrorMessage", { type: "String" }),
+  certificateErrorType: scalarField("certificateErrorType", {
+    type: "CertificateErrorType",
+    check: "string",
+  }),
+  certificateRetryable: scalarField("certificateRetryable", { type: "Boolean" }),
+  certificates: listField(
+    "certificates",
+    CertificatePublicData,
+    undefined,
+    "[CertificatePublicData!]",
+  ),
+  certificateStatus: scalarField("certificateStatus", {
+    type: "CertificateStatus!",
+    check: "string",
+  }),
+  certificateStatusDetailed: scalarField("certificateStatusDetailed", {
+    type: "CertificateStatusDetailed",
+    check: "string",
+  }),
+  dnsRecords: listField("dnsRecords", DNSRecords, undefined, "[DNSRecords!]!"),
+  domain: objectField("domain", Domain, undefined, "Domain"),
 };
 
 const EdgeCachingConfigFields: TypeMeta["fields"] = {
-  defaultTtlSeconds: scalarField("defaultTtlSeconds"),
-  htmlCaching: scalarField("htmlCaching"),
-  mode: scalarField("mode"),
-  purgeOnDeploy: scalarField("purgeOnDeploy"),
-  staleWhileRevalidate: objectField("staleWhileRevalidate", StaleWhileRevalidateConfig),
+  defaultTtlSeconds: scalarField("defaultTtlSeconds", { type: "Int!" }),
+  htmlCaching: scalarField("htmlCaching", { type: "String!" }),
+  mode: scalarField("mode", { type: "String!" }),
+  purgeOnDeploy: scalarField("purgeOnDeploy", { type: "PurgeOnDeploy!", check: "string" }),
+  staleWhileRevalidate: objectField(
+    "staleWhileRevalidate",
+    StaleWhileRevalidateConfig,
+    undefined,
+    "StaleWhileRevalidateConfig!",
+  ),
 };
 
 const EdgeConfigFields: TypeMeta["fields"] = {
-  caching: objectField("caching", EdgeCachingConfig),
-  edgeRules: scalarField("edgeRules"),
-  enabled: scalarField("enabled"),
-  id: scalarField("id"),
-  overrides: scalarField("overrides"),
-  purgeEpoch: scalarField("purgeEpoch"),
-  purgeEpochByKind: scalarField("purgeEpochByKind"),
-  tracing: objectField("tracing", EdgeTracingConfig),
-  underAttackModeUntil: scalarField("underAttackModeUntil"),
+  caching: objectField("caching", EdgeCachingConfig, undefined, "EdgeCachingConfig"),
+  edgeRules: scalarField("edgeRules", { type: "JSON" }),
+  enabled: scalarField("enabled", { type: "Boolean!" }),
+  id: scalarField("id", { type: "String!" }),
+  overrides: scalarField("overrides", { type: "JSON!" }),
+  purgeEpoch: scalarField("purgeEpoch", { type: "Int!" }),
+  purgeEpochByKind: scalarField("purgeEpochByKind", { type: "JSON!" }),
+  tracing: objectField("tracing", EdgeTracingConfig, undefined, "EdgeTracingConfig"),
+  underAttackModeUntil: scalarField("underAttackModeUntil", { type: "Int" }),
 };
 
 const EdgeRuleDiagnosticFields: TypeMeta["fields"] = {
-  code: scalarField("code"),
-  message: scalarField("message"),
-  path: scalarField("path"),
+  code: scalarField("code", { type: "String!" }),
+  message: scalarField("message", { type: "String!" }),
+  path: scalarField("path", { type: "String!" }),
 };
 
 const EdgeTracingConfigFields: TypeMeta["fields"] = {
-  enabled: scalarField("enabled"),
-  sampleRate: scalarField("sampleRate"),
+  enabled: scalarField("enabled", { type: "Boolean!" }),
+  sampleRate: scalarField("sampleRate", { type: "Float" }),
 };
 
 const EgressGatewayFields: TypeMeta["fields"] = {
-  ipv4: scalarField("ipv4"),
-  region: scalarField("region"),
-  zone: scalarField("zone"),
+  ipv4: scalarField("ipv4", { type: "String!" }),
+  region: scalarField("region", { type: "String!" }),
+  zone: scalarField("zone", { type: "String" }),
 };
 
 const EgressMigrationEnvironmentResultFields: TypeMeta["fields"] = {
-  environmentId: scalarField("environmentId"),
-  environmentName: scalarField("environmentName"),
-  error: scalarField("error"),
-  gateways: listField("gateways", EgressGateway),
-  success: scalarField("success"),
+  environmentId: scalarField("environmentId", { type: "String!" }),
+  environmentName: scalarField("environmentName", { type: "String!" }),
+  error: scalarField("error", { type: "String" }),
+  gateways: listField("gateways", EgressGateway, undefined, "[EgressGateway!]!"),
+  success: scalarField("success", { type: "Boolean!" }),
 };
 
 const EgressMigrationResultFields: TypeMeta["fields"] = {
-  environments: listField("environments", EgressMigrationEnvironmentResult),
-  ips: listField("ips", EgressGateway),
+  environments: listField(
+    "environments",
+    EgressMigrationEnvironmentResult,
+    undefined,
+    "[EgressMigrationEnvironmentResult!]!",
+  ),
+  ips: listField("ips", EgressGateway, undefined, "[EgressGateway!]!"),
 };
 
 const EnvironmentFields: TypeMeta["fields"] = {
-  canAccess: scalarField("canAccess"),
-  canvasGroupRefs: scalarField("canvasGroupRefs"),
-  clearanceCachingTurnedOff: scalarField("clearanceCachingTurnedOff"),
-  clearanceDefault: scalarField("clearanceDefault"),
-  clearanceDefaultUpdatedAt: scalarField("clearanceDefaultUpdatedAt"),
-  clearancePropagatedAt: scalarField("clearancePropagatedAt"),
-  clearancePropagationError: scalarField("clearancePropagationError"),
-  clearanceServiceCounts: objectField("clearanceServiceCounts", EnvironmentClearanceServiceCounts),
-  config: scalarField("config", { argTypes: { decryptVariables: "Boolean" } }),
-  configEtag: scalarField("configEtag"),
-  createdAt: scalarField("createdAt"),
-  deletedAt: scalarField("deletedAt"),
-  deployments: connectionField("deployments", Deployment, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
+  canAccess: scalarField("canAccess", { type: "Boolean!" }),
+  canvasGroupRefs: scalarField("canvasGroupRefs", { type: "JSON!" }),
+  clearanceCachingTurnedOff: scalarField("clearanceCachingTurnedOff", { type: "[String!]!" }),
+  clearanceDefault: scalarField("clearanceDefault", { type: "Boolean!" }),
+  clearanceDefaultUpdatedAt: scalarField("clearanceDefaultUpdatedAt", {
+    type: "DateTime",
+    check: "string",
   }),
-  deploymentTriggers: connectionField("deploymentTriggers", DeploymentTrigger, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
+  clearancePropagatedAt: scalarField("clearancePropagatedAt", {
+    type: "DateTime",
+    check: "string",
   }),
-  iacPartials: scalarField("iacPartials"),
-  id: scalarField("id"),
-  isEphemeral: scalarField("isEphemeral"),
-  meta: objectField("meta", EnvironmentMeta),
-  name: scalarField("name"),
-  projectId: scalarField("projectId"),
-  serviceInstances: connectionField("serviceInstances", ServiceInstance, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
+  clearancePropagationError: scalarField("clearancePropagationError", { type: "String" }),
+  clearanceServiceCounts: objectField(
+    "clearanceServiceCounts",
+    EnvironmentClearanceServiceCounts,
+    undefined,
+    "EnvironmentClearanceServiceCounts!",
+  ),
+  config: scalarField("config", {
+    argTypes: { decryptVariables: "Boolean" },
+    type: "EnvironmentConfig!",
   }),
-  sourceEnvironment: objectField("sourceEnvironment", Environment),
-  sourceEnvironmentName: scalarField("sourceEnvironmentName"),
-  unmergedChangesCount: scalarField("unmergedChangesCount"),
-  updatedAt: scalarField("updatedAt"),
-  variables: connectionField("variables", Variable, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
-  }),
-  volumeInstances: connectionField("volumeInstances", VolumeInstance, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
-  }),
+  configEtag: scalarField("configEtag", { type: "String!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  deletedAt: scalarField("deletedAt", { type: "DateTime", check: "string" }),
+  deployments: connectionField(
+    "deployments",
+    Deployment,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "EnvironmentDeploymentsConnection!",
+  ),
+  deploymentTriggers: connectionField(
+    "deploymentTriggers",
+    DeploymentTrigger,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "EnvironmentDeploymentTriggersConnection!",
+  ),
+  iacPartials: scalarField("iacPartials", { type: "JSON" }),
+  id: scalarField("id", { type: "ID!" }),
+  isEphemeral: scalarField("isEphemeral", { type: "Boolean!" }),
+  meta: objectField("meta", EnvironmentMeta, undefined, "EnvironmentMeta"),
+  name: scalarField("name", { type: "String!" }),
+  projectId: scalarField("projectId", { type: "String!" }),
+  serviceInstances: connectionField(
+    "serviceInstances",
+    ServiceInstance,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "EnvironmentServiceInstancesConnection!",
+  ),
+  sourceEnvironment: objectField("sourceEnvironment", Environment, undefined, "Environment"),
+  sourceEnvironmentName: scalarField("sourceEnvironmentName", { type: "String" }),
+  unmergedChangesCount: scalarField("unmergedChangesCount", { type: "Int" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  variables: connectionField(
+    "variables",
+    Variable,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "EnvironmentVariablesConnection!",
+  ),
+  volumeInstances: connectionField(
+    "volumeInstances",
+    VolumeInstance,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "EnvironmentVolumeInstancesConnection!",
+  ),
 };
 
 const EnvironmentClearanceServiceCountsFields: TypeMeta["fields"] = {
-  inheriting: scalarField("inheriting"),
-  off: scalarField("off"),
-  on: scalarField("on"),
+  inheriting: scalarField("inheriting", { type: "Int!" }),
+  off: scalarField("off", { type: "Int!" }),
+  on: scalarField("on", { type: "Int!" }),
 };
 
 const EnvironmentConfigPlanCommentUpsertResultFields: TypeMeta["fields"] = {
-  commentId: scalarField("commentId"),
-  url: scalarField("url"),
+  commentId: scalarField("commentId", { type: "String!" }),
+  url: scalarField("url", { type: "String!" }),
 };
 
 const EnvironmentDeploymentTriggersConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", EnvironmentDeploymentTriggersConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    EnvironmentDeploymentTriggersConnectionEdge,
+    undefined,
+    "[EnvironmentDeploymentTriggersConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const EnvironmentDeploymentTriggersConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", DeploymentTrigger),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", DeploymentTrigger, undefined, "DeploymentTrigger!"),
 };
 
 const EnvironmentDeploymentsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", EnvironmentDeploymentsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    EnvironmentDeploymentsConnectionEdge,
+    undefined,
+    "[EnvironmentDeploymentsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const EnvironmentDeploymentsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Deployment),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Deployment, undefined, "Deployment!"),
 };
 
 const EnvironmentMetaFields: TypeMeta["fields"] = {
-  baseBranch: scalarField("baseBranch"),
-  branch: scalarField("branch"),
-  latestSuccessfulGitHubDeploymentId: scalarField("latestSuccessfulGitHubDeploymentId"),
-  prCommentId: scalarField("prCommentId"),
-  prNumber: scalarField("prNumber"),
-  prRepo: scalarField("prRepo"),
-  prTitle: scalarField("prTitle"),
-  skippedResourceIds: scalarField("skippedResourceIds"),
+  baseBranch: scalarField("baseBranch", { type: "String" }),
+  branch: scalarField("branch", { type: "String" }),
+  latestSuccessfulGitHubDeploymentId: scalarField("latestSuccessfulGitHubDeploymentId", {
+    type: "Int",
+  }),
+  prCommentId: scalarField("prCommentId", { type: "Int" }),
+  prNumber: scalarField("prNumber", { type: "Int" }),
+  prRepo: scalarField("prRepo", { type: "String" }),
+  prTitle: scalarField("prTitle", { type: "String" }),
+  skippedResourceIds: scalarField("skippedResourceIds", { type: "SkippedResourceIds" }),
 };
 
 const EnvironmentPatchFields: TypeMeta["fields"] = {
-  appliedAt: scalarField("appliedAt"),
-  appliedBy: objectField("appliedBy", AppliedByMember),
-  createdAt: scalarField("createdAt"),
-  environment: objectField("environment", Environment),
-  environmentId: scalarField("environmentId"),
-  id: scalarField("id"),
-  lastAppliedError: scalarField("lastAppliedError"),
-  message: scalarField("message"),
-  patch: scalarField("patch", { argTypes: { decryptVariables: "Boolean" } }),
-  stagingLane: scalarField("stagingLane"),
-  status: scalarField("status"),
-  updatedAt: scalarField("updatedAt"),
-  variablesRedacted: scalarField("variablesRedacted"),
+  appliedAt: scalarField("appliedAt", { type: "DateTime", check: "string" }),
+  appliedBy: objectField("appliedBy", AppliedByMember, undefined, "AppliedByMember"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  environment: objectField("environment", Environment, undefined, "Environment!"),
+  environmentId: scalarField("environmentId", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  lastAppliedError: scalarField("lastAppliedError", { type: "String" }),
+  message: scalarField("message", { type: "String" }),
+  patch: scalarField("patch", {
+    argTypes: { decryptVariables: "Boolean" },
+    type: "EnvironmentConfig!",
+  }),
+  stagingLane: scalarField("stagingLane", { type: "String" }),
+  status: scalarField("status", { type: "EnvironmentPatchStatus!", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  variablesRedacted: scalarField("variablesRedacted", { type: "Boolean!" }),
 };
 
 const EnvironmentServiceInstancesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", EnvironmentServiceInstancesConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    EnvironmentServiceInstancesConnectionEdge,
+    undefined,
+    "[EnvironmentServiceInstancesConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const EnvironmentServiceInstancesConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", ServiceInstance),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", ServiceInstance, undefined, "ServiceInstance!"),
 };
 
 const EnvironmentVariablesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", EnvironmentVariablesConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    EnvironmentVariablesConnectionEdge,
+    undefined,
+    "[EnvironmentVariablesConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const EnvironmentVariablesConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Variable),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Variable, undefined, "Variable!"),
 };
 
 const EnvironmentVolumeInstancesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", EnvironmentVolumeInstancesConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    EnvironmentVolumeInstancesConnectionEdge,
+    undefined,
+    "[EnvironmentVolumeInstancesConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const EnvironmentVolumeInstancesConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", VolumeInstance),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", VolumeInstance, undefined, "VolumeInstance!"),
 };
 
 const EstimatedUsageFields: TypeMeta["fields"] = {
-  estimatedValue: scalarField("estimatedValue"),
-  measurement: scalarField("measurement"),
-  projectId: scalarField("projectId"),
+  estimatedValue: scalarField("estimatedValue", { type: "Float!" }),
+  measurement: scalarField("measurement", { type: "MetricMeasurement!", check: "string" }),
+  projectId: scalarField("projectId", { type: "String!" }),
 };
 
 const EventFields: TypeMeta["fields"] = {
-  action: scalarField("action"),
-  activityPayload: scalarField("activityPayload"),
-  createdAt: scalarField("createdAt"),
-  environment: objectField("environment", Environment),
-  environmentId: scalarField("environmentId"),
-  id: scalarField("id"),
-  object: scalarField("object"),
-  payload: scalarField("payload"),
-  project: objectField("project", Project),
-  projectId: scalarField("projectId"),
-  severity: scalarField("severity"),
+  action: scalarField("action", { type: "String!" }),
+  activityPayload: scalarField("activityPayload", { type: "JSON" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  environment: objectField("environment", Environment, undefined, "Environment"),
+  environmentId: scalarField("environmentId", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  object: scalarField("object", { type: "String!" }),
+  payload: scalarField("payload", { type: "JSON" }),
+  project: objectField("project", Project, undefined, "Project!"),
+  projectId: scalarField("projectId", { type: "String" }),
+  severity: scalarField("severity", { type: "EventSeverity!", check: "string" }),
 };
 
 const ExternalWorkspaceFields: TypeMeta["fields"] = {
-  allowDeprecatedRegions: scalarField("allowDeprecatedRegions"),
-  avatar: scalarField("avatar"),
-  banReason: scalarField("banReason"),
-  createdAt: scalarField("createdAt"),
-  currentSessionHasAccess: scalarField("currentSessionHasAccess"),
-  customerId: scalarField("customerId"),
-  customerState: scalarField("customerState"),
-  discordRole: scalarField("discordRole"),
-  has2FAEnforcement: scalarField("has2FAEnforcement"),
-  hasAutomaticDiagnosis: scalarField("hasAutomaticDiagnosis"),
-  hasBAA: scalarField("hasBAA"),
-  hasGuardrailsAccess: scalarField("hasGuardrailsAccess"),
-  hasRBAC: scalarField("hasRBAC"),
-  hasSAML: scalarField("hasSAML"),
-  id: scalarField("id"),
-  isTrialing: scalarField("isTrialing"),
-  name: scalarField("name"),
-  plan: scalarField("plan"),
-  preferredRegion: scalarField("preferredRegion"),
-  projects: listField("projects", Project),
-  redactedDueTo2FAPending: scalarField("redactedDueTo2FAPending"),
-  subscriptionPlanLimit: scalarField("subscriptionPlanLimit"),
-  teamId: scalarField("teamId"),
+  allowDeprecatedRegions: scalarField("allowDeprecatedRegions", { type: "Boolean" }),
+  avatar: scalarField("avatar", { type: "String" }),
+  banReason: scalarField("banReason", { type: "String" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  currentSessionHasAccess: scalarField("currentSessionHasAccess", { type: "Boolean" }),
+  customerId: scalarField("customerId", { type: "String" }),
+  customerState: scalarField("customerState", { type: "SubscriptionState!", check: "string" }),
+  discordRole: scalarField("discordRole", { type: "String" }),
+  has2FAEnforcement: scalarField("has2FAEnforcement", { type: "Boolean!" }),
+  hasAutomaticDiagnosis: scalarField("hasAutomaticDiagnosis", { type: "Boolean!" }),
+  hasBAA: scalarField("hasBAA", { type: "Boolean!" }),
+  hasGuardrailsAccess: scalarField("hasGuardrailsAccess", { type: "Boolean!" }),
+  hasRBAC: scalarField("hasRBAC", { type: "Boolean!" }),
+  hasSAML: scalarField("hasSAML", { type: "Boolean!" }),
+  id: scalarField("id", { type: "String!" }),
+  isTrialing: scalarField("isTrialing", { type: "Boolean" }),
+  name: scalarField("name", { type: "String!" }),
+  plan: scalarField("plan", { type: "Plan!", check: "string" }),
+  preferredRegion: scalarField("preferredRegion", { type: "String" }),
+  projects: listField("projects", Project, undefined, "[Project!]!"),
+  redactedDueTo2FAPending: scalarField("redactedDueTo2FAPending", { type: "Boolean!" }),
+  subscriptionPlanLimit: scalarField("subscriptionPlanLimit", { type: "SubscriptionPlanLimit" }),
+  teamId: scalarField("teamId", { type: "String" }),
 };
 
 const FunctionRuntimeFields: TypeMeta["fields"] = {
-  image: scalarField("image"),
-  latestVersion: objectField("latestVersion", FunctionRuntimeVersion),
-  name: scalarField("name"),
-  versions: listField("versions", FunctionRuntimeVersion),
+  image: scalarField("image", { type: "String!" }),
+  latestVersion: objectField(
+    "latestVersion",
+    FunctionRuntimeVersion,
+    undefined,
+    "FunctionRuntimeVersion!",
+  ),
+  name: scalarField("name", { type: "FunctionRuntimeName!", check: "string" }),
+  versions: listField("versions", FunctionRuntimeVersion, undefined, "[FunctionRuntimeVersion!]!"),
 };
 
 const FunctionRuntimeVersionFields: TypeMeta["fields"] = {
-  image: scalarField("image"),
-  tag: scalarField("tag"),
+  image: scalarField("image", { type: "String!" }),
+  tag: scalarField("tag", { type: "String!" }),
 };
 
 const GitHubAccessFields: TypeMeta["fields"] = {
-  hasAccess: scalarField("hasAccess"),
-  isPublic: scalarField("isPublic"),
+  hasAccess: scalarField("hasAccess", { type: "Boolean!" }),
+  isPublic: scalarField("isPublic", { type: "Boolean!" }),
 };
 
 const GitHubBranchFields: TypeMeta["fields"] = {
-  name: scalarField("name"),
+  name: scalarField("name", { type: "String!" }),
 };
 
 const GitHubCheckFields: TypeMeta["fields"] = {
-  name: scalarField("name"),
-  status: scalarField("status"),
+  name: scalarField("name", { type: "String!" }),
+  status: scalarField("status", { type: "String!" }),
 };
 
 const GitHubPRInfoFields: TypeMeta["fields"] = {
-  additions: scalarField("additions"),
-  author: scalarField("author"),
-  body: scalarField("body"),
-  changedFiles: scalarField("changedFiles"),
-  checks: listField("checks", GitHubCheck),
-  deletions: scalarField("deletions"),
-  mergeable: scalarField("mergeable"),
-  state: scalarField("state"),
-  title: scalarField("title"),
+  additions: scalarField("additions", { type: "Int!" }),
+  author: scalarField("author", { type: "String!" }),
+  body: scalarField("body", { type: "String!" }),
+  changedFiles: scalarField("changedFiles", { type: "Int!" }),
+  checks: listField("checks", GitHubCheck, undefined, "[GitHubCheck!]!"),
+  deletions: scalarField("deletions", { type: "Int!" }),
+  mergeable: scalarField("mergeable", { type: "Boolean" }),
+  state: scalarField("state", { type: "String!" }),
+  title: scalarField("title", { type: "String!" }),
 };
 
 const GitHubPRInfoResultFields: TypeMeta["fields"] = {
-  error: scalarField("error"),
-  prInfo: objectField("prInfo", GitHubPRInfo),
+  error: scalarField("error", { type: "String" }),
+  prInfo: objectField("prInfo", GitHubPRInfo, undefined, "GitHubPRInfo"),
 };
 
 const GitHubRepoFields: TypeMeta["fields"] = {
-  defaultBranch: scalarField("defaultBranch"),
-  description: scalarField("description"),
-  fullName: scalarField("fullName"),
-  id: scalarField("id"),
-  installationId: scalarField("installationId"),
-  isPrivate: scalarField("isPrivate"),
-  name: scalarField("name"),
-  ownerAvatarUrl: scalarField("ownerAvatarUrl"),
+  defaultBranch: scalarField("defaultBranch", { type: "String!" }),
+  description: scalarField("description", { type: "String" }),
+  fullName: scalarField("fullName", { type: "String!" }),
+  id: scalarField("id", { type: "Int!" }),
+  installationId: scalarField("installationId", { type: "String!" }),
+  isPrivate: scalarField("isPrivate", { type: "Boolean!" }),
+  name: scalarField("name", { type: "String!" }),
+  ownerAvatarUrl: scalarField("ownerAvatarUrl", { type: "String" }),
 };
 
 const GitHubRepoWithoutInstallationFields: TypeMeta["fields"] = {
-  defaultBranch: scalarField("defaultBranch"),
-  description: scalarField("description"),
-  fullName: scalarField("fullName"),
-  id: scalarField("id"),
-  isPrivate: scalarField("isPrivate"),
-  name: scalarField("name"),
+  defaultBranch: scalarField("defaultBranch", { type: "String!" }),
+  description: scalarField("description", { type: "String" }),
+  fullName: scalarField("fullName", { type: "String!" }),
+  id: scalarField("id", { type: "Int!" }),
+  isPrivate: scalarField("isPrivate", { type: "Boolean!" }),
+  name: scalarField("name", { type: "String!" }),
 };
 
 const GitHubSshKeyFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
-  key: scalarField("key"),
-  title: scalarField("title"),
+  id: scalarField("id", { type: "Int!" }),
+  key: scalarField("key", { type: "String!" }),
+  title: scalarField("title", { type: "String!" }),
 };
 
 const GroupFields: TypeMeta["fields"] = {
-  color: scalarField("color"),
-  groupId: scalarField("groupId"),
-  icon: scalarField("icon"),
-  id: scalarField("id"),
-  isCollapsed: scalarField("isCollapsed"),
-  name: scalarField("name"),
-  project: objectField("project", Project),
-  projectId: scalarField("projectId"),
+  color: scalarField("color", { type: "String" }),
+  groupId: scalarField("groupId", { type: "String" }),
+  icon: scalarField("icon", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  isCollapsed: scalarField("isCollapsed", { type: "Boolean" }),
+  name: scalarField("name", { type: "String" }),
+  project: objectField("project", Project, undefined, "Project!"),
+  projectId: scalarField("projectId", { type: "String!" }),
 };
 
 const HttpDurationMetricsResultFields: TypeMeta["fields"] = {
-  samples: listField("samples", HttpDurationMetricsSample),
+  samples: listField(
+    "samples",
+    HttpDurationMetricsSample,
+    undefined,
+    "[HttpDurationMetricsSample!]!",
+  ),
 };
 
 const HttpDurationMetricsSampleFields: TypeMeta["fields"] = {
-  p50: scalarField("p50"),
-  p90: scalarField("p90"),
-  p95: scalarField("p95"),
-  p99: scalarField("p99"),
-  ts: scalarField("ts"),
+  p50: scalarField("p50", { type: "Float!" }),
+  p90: scalarField("p90", { type: "Float!" }),
+  p95: scalarField("p95", { type: "Float!" }),
+  p99: scalarField("p99", { type: "Float!" }),
+  ts: scalarField("ts", { type: "Int!" }),
 };
 
 const HttpLogFields: TypeMeta["fields"] = {
-  clientUa: scalarField("clientUa"),
-  deploymentId: scalarField("deploymentId"),
-  deploymentInstanceId: scalarField("deploymentInstanceId"),
-  downstreamProto: scalarField("downstreamProto"),
-  edgeRegion: scalarField("edgeRegion"),
-  host: scalarField("host"),
-  httpStatus: scalarField("httpStatus"),
-  method: scalarField("method"),
-  path: scalarField("path"),
-  requestId: scalarField("requestId"),
-  responseDetails: scalarField("responseDetails"),
-  rxBytes: scalarField("rxBytes"),
-  srcIp: scalarField("srcIp"),
-  timestamp: scalarField("timestamp"),
-  totalDuration: scalarField("totalDuration"),
-  txBytes: scalarField("txBytes"),
-  upstreamAddress: scalarField("upstreamAddress"),
-  upstreamErrors: scalarField("upstreamErrors"),
-  upstreamProto: scalarField("upstreamProto"),
-  upstreamRqDuration: scalarField("upstreamRqDuration"),
+  clientUa: scalarField("clientUa", { type: "String!" }),
+  deploymentId: scalarField("deploymentId", { type: "String!" }),
+  deploymentInstanceId: scalarField("deploymentInstanceId", { type: "String!" }),
+  downstreamProto: scalarField("downstreamProto", { type: "String!" }),
+  edgeRegion: scalarField("edgeRegion", { type: "String!" }),
+  host: scalarField("host", { type: "String!" }),
+  httpStatus: scalarField("httpStatus", { type: "Int!" }),
+  method: scalarField("method", { type: "String!" }),
+  path: scalarField("path", { type: "String!" }),
+  requestId: scalarField("requestId", { type: "String!" }),
+  responseDetails: scalarField("responseDetails", { type: "String!" }),
+  rxBytes: scalarField("rxBytes", { type: "Int!" }),
+  srcIp: scalarField("srcIp", { type: "String!" }),
+  timestamp: scalarField("timestamp", { type: "String!" }),
+  totalDuration: scalarField("totalDuration", { type: "Int!" }),
+  txBytes: scalarField("txBytes", { type: "Int!" }),
+  upstreamAddress: scalarField("upstreamAddress", { type: "String!" }),
+  upstreamErrors: scalarField("upstreamErrors", { type: "String!" }),
+  upstreamProto: scalarField("upstreamProto", { type: "String!" }),
+  upstreamRqDuration: scalarField("upstreamRqDuration", { type: "Int!" }),
 };
 
 const HttpMetricsByStatusResultFields: TypeMeta["fields"] = {
-  samples: listField("samples", HttpMetricsSample),
-  statusCode: scalarField("statusCode"),
+  samples: listField("samples", HttpMetricsSample, undefined, "[HttpMetricsSample!]!"),
+  statusCode: scalarField("statusCode", { type: "Int!" }),
 };
 
 const HttpMetricsResultFields: TypeMeta["fields"] = {
-  samples: listField("samples", HttpMetricsSample),
+  samples: listField("samples", HttpMetricsSample, undefined, "[HttpMetricsSample!]!"),
 };
 
 const HttpMetricsSampleFields: TypeMeta["fields"] = {
-  ts: scalarField("ts"),
-  value: scalarField("value"),
+  ts: scalarField("ts", { type: "Int!" }),
+  value: scalarField("value", { type: "Float!" }),
 };
 
 const IacPartialOwnershipResultFields: TypeMeta["fields"] = {
-  affectedResources: scalarField("affectedResources"),
-  iacPartials: scalarField("iacPartials"),
+  affectedResources: scalarField("affectedResources", { type: "[String!]!" }),
+  iacPartials: scalarField("iacPartials", { type: "JSON!" }),
 };
 
 const IncidentFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  message: scalarField("message"),
-  status: scalarField("status"),
-  url: scalarField("url"),
+  createdAt: scalarField("createdAt", { type: "DateTime", check: "string" }),
+  id: scalarField("id", { type: "String!" }),
+  message: scalarField("message", { type: "String!" }),
+  status: scalarField("status", { type: "IncidentStatus!", check: "string" }),
+  url: scalarField("url", { type: "String!" }),
 };
 
 const InviteCodeFields: TypeMeta["fields"] = {
-  code: scalarField("code", { sensitive: true }),
-  createdAt: scalarField("createdAt"),
-  expiresAt: scalarField("expiresAt"),
-  id: scalarField("id"),
-  isExpired: scalarField("isExpired"),
-  project: objectField("project", Project),
-  projectId: scalarField("projectId"),
-  role: scalarField("role"),
+  code: scalarField("code", { sensitive: true, type: "String!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  expiresAt: scalarField("expiresAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  isExpired: scalarField("isExpired", { type: "Boolean!" }),
+  project: objectField("project", Project, undefined, "Project!"),
+  projectId: scalarField("projectId", { type: "String!" }),
+  role: scalarField("role", { type: "ProjectRole!", check: "string" }),
 };
 
 const LogFields: TypeMeta["fields"] = {
-  attributes: listField("attributes", LogAttribute),
-  message: scalarField("message"),
-  severity: scalarField("severity"),
-  tags: objectField("tags", LogTags),
-  timestamp: scalarField("timestamp"),
+  attributes: listField("attributes", LogAttribute, undefined, "[LogAttribute!]!"),
+  message: scalarField("message", { type: "String!" }),
+  severity: scalarField("severity", { type: "String" }),
+  tags: objectField("tags", LogTags, undefined, "LogTags"),
+  timestamp: scalarField("timestamp", { type: "String!" }),
 };
 
 const LogAttributeFields: TypeMeta["fields"] = {
-  key: scalarField("key"),
-  value: scalarField("value"),
+  key: scalarField("key", { type: "String!" }),
+  value: scalarField("value", { type: "String!" }),
 };
 
 const LogTagsFields: TypeMeta["fields"] = {
-  deploymentId: scalarField("deploymentId"),
-  deploymentInstanceId: scalarField("deploymentInstanceId"),
-  environmentId: scalarField("environmentId"),
-  pluginId: scalarField("pluginId"),
-  projectId: scalarField("projectId"),
-  serviceId: scalarField("serviceId"),
-  snapshotId: scalarField("snapshotId"),
+  deploymentId: scalarField("deploymentId", { type: "String" }),
+  deploymentInstanceId: scalarField("deploymentInstanceId", { type: "String" }),
+  environmentId: scalarField("environmentId", { type: "String" }),
+  pluginId: scalarField("pluginId", { type: "String" }),
+  projectId: scalarField("projectId", { type: "String" }),
+  serviceId: scalarField("serviceId", { type: "String" }),
+  snapshotId: scalarField("snapshotId", { type: "String" }),
 };
 
 const LoginSessionOriginFields: TypeMeta["fields"] = {
-  ip: scalarField("ip"),
-  requestedAt: scalarField("requestedAt"),
-  sameNetwork: scalarField("sameNetwork"),
+  ip: scalarField("ip", { type: "String" }),
+  requestedAt: scalarField("requestedAt", { type: "DateTime", check: "string" }),
+  sameNetwork: scalarField("sameNetwork", { type: "Boolean!" }),
 };
 
 const MaintainerWorkspaceFields: TypeMeta["fields"] = {
-  avatar: scalarField("avatar"),
-  id: scalarField("id"),
-  name: scalarField("name"),
-  partnerProfile: objectField("partnerProfile", PartnerProfile),
+  avatar: scalarField("avatar", { type: "String" }),
+  id: scalarField("id", { type: "String!" }),
+  name: scalarField("name", { type: "String!" }),
+  partnerProfile: objectField("partnerProfile", PartnerProfile, undefined, "PartnerProfile"),
 };
 
 const MaintenanceFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
-  message: scalarField("message"),
-  start: scalarField("start"),
-  status: scalarField("status"),
-  url: scalarField("url"),
+  id: scalarField("id", { type: "String!" }),
+  message: scalarField("message", { type: "String!" }),
+  start: scalarField("start", { type: "DateTime!", check: "string" }),
+  status: scalarField("status", { type: "MaintenanceStatus!", check: "string" }),
+  url: scalarField("url", { type: "String!" }),
 };
 
 const MetricFields: TypeMeta["fields"] = {
-  ts: scalarField("ts"),
-  value: scalarField("value"),
+  ts: scalarField("ts", { type: "Int!" }),
+  value: scalarField("value", { type: "Float!" }),
 };
 
 const MetricTagsFields: TypeMeta["fields"] = {
-  deploymentId: scalarField("deploymentId"),
-  deploymentInstanceId: scalarField("deploymentInstanceId"),
-  environmentId: scalarField("environmentId"),
-  pluginId: scalarField("pluginId"),
-  projectId: scalarField("projectId"),
-  region: scalarField("region"),
-  serviceId: scalarField("serviceId"),
-  volumeId: scalarField("volumeId"),
-  volumeInstanceId: scalarField("volumeInstanceId"),
+  deploymentId: scalarField("deploymentId", { type: "String" }),
+  deploymentInstanceId: scalarField("deploymentInstanceId", { type: "String" }),
+  environmentId: scalarField("environmentId", { type: "String" }),
+  pluginId: scalarField("pluginId", { type: "String" }),
+  projectId: scalarField("projectId", { type: "String" }),
+  region: scalarField("region", { type: "String" }),
+  serviceId: scalarField("serviceId", { type: "String" }),
+  volumeId: scalarField("volumeId", { type: "String" }),
+  volumeInstanceId: scalarField("volumeInstanceId", { type: "String" }),
 };
 
 const MetricsResultFields: TypeMeta["fields"] = {
-  measurement: scalarField("measurement"),
-  tags: objectField("tags", MetricTags),
-  values: listField("values", Metric),
+  measurement: scalarField("measurement", { type: "MetricMeasurement!", check: "string" }),
+  tags: objectField("tags", MetricTags, undefined, "MetricTags!"),
+  values: listField("values", Metric, undefined, "[Metric!]!"),
 };
 
 const MonitorThresholdConfigFields: TypeMeta["fields"] = {
-  condition: scalarField("condition"),
-  measurement: scalarField("measurement"),
-  threshold: scalarField("threshold"),
-  type: scalarField("type"),
+  condition: scalarField("condition", { type: "MonitorThresholdCondition!", check: "string" }),
+  measurement: scalarField("measurement", { type: "MetricMeasurement", check: "string" }),
+  threshold: scalarField("threshold", { type: "Float!" }),
+  type: scalarField("type", { type: "String!" }),
 };
 
 const MysqlPitrRestorableWindowFields: TypeMeta["fields"] = {
-  archiveConfigured: scalarField("archiveConfigured"),
-  ceilingAt: scalarField("ceilingAt"),
-  fetchedAt: scalarField("fetchedAt"),
-  floorAt: scalarField("floorAt"),
-  fullBackupCount: scalarField("fullBackupCount"),
-  fullBackupsTakenAt: scalarField("fullBackupsTakenAt"),
-  lineageCount: scalarField("lineageCount"),
-  listingTruncated: scalarField("listingTruncated"),
+  archiveConfigured: scalarField("archiveConfigured", { type: "Boolean!" }),
+  ceilingAt: scalarField("ceilingAt", { type: "String" }),
+  fetchedAt: scalarField("fetchedAt", { type: "String!" }),
+  floorAt: scalarField("floorAt", { type: "String" }),
+  fullBackupCount: scalarField("fullBackupCount", { type: "Int!" }),
+  fullBackupsTakenAt: scalarField("fullBackupsTakenAt", { type: "[String!]!" }),
+  lineageCount: scalarField("lineageCount", { type: "Int!" }),
+  listingTruncated: scalarField("listingTruncated", { type: "Boolean!" }),
 };
 
 const NetworkFlowLogFields: TypeMeta["fields"] = {
-  byteCount: scalarField("byteCount"),
-  captureEnd: scalarField("captureEnd"),
-  captureStart: scalarField("captureStart"),
-  deploymentId: scalarField("deploymentId"),
-  deploymentInstanceId: scalarField("deploymentInstanceId"),
-  direction: scalarField("direction"),
-  dropCause: scalarField("dropCause"),
-  dstAddr: scalarField("dstAddr"),
-  dstPort: scalarField("dstPort"),
-  flowId: scalarField("flowId"),
-  flowState: scalarField("flowState"),
-  l4LatencyMs: scalarField("l4LatencyMs"),
-  l4Protocol: scalarField("l4Protocol"),
-  packetCount: scalarField("packetCount"),
-  peerKind: scalarField("peerKind"),
-  peerServiceId: scalarField("peerServiceId"),
-  serviceId: scalarField("serviceId"),
-  srcAddr: scalarField("srcAddr"),
-  srcPort: scalarField("srcPort"),
+  byteCount: scalarField("byteCount", { type: "Int!" }),
+  captureEnd: scalarField("captureEnd", { type: "String!" }),
+  captureStart: scalarField("captureStart", { type: "String!" }),
+  deploymentId: scalarField("deploymentId", { type: "String!" }),
+  deploymentInstanceId: scalarField("deploymentInstanceId", { type: "String!" }),
+  direction: scalarField("direction", { type: "NetworkFlowDirection!", check: "string" }),
+  dropCause: scalarField("dropCause", { type: "String" }),
+  dstAddr: scalarField("dstAddr", { type: "String!" }),
+  dstPort: scalarField("dstPort", { type: "Int!" }),
+  flowId: scalarField("flowId", { type: "String!" }),
+  flowState: scalarField("flowState", { type: "NetworkFlowState!", check: "string" }),
+  l4LatencyMs: scalarField("l4LatencyMs", { type: "Float!" }),
+  l4Protocol: scalarField("l4Protocol", { type: "NetworkFlowL4Protocol!", check: "string" }),
+  packetCount: scalarField("packetCount", { type: "Int!" }),
+  peerKind: scalarField("peerKind", { type: "NetworkFlowPeerKind!", check: "string" }),
+  peerServiceId: scalarField("peerServiceId", { type: "String" }),
+  serviceId: scalarField("serviceId", { type: "String!" }),
+  srcAddr: scalarField("srcAddr", { type: "String!" }),
+  srcPort: scalarField("srcPort", { type: "Int!" }),
 };
 
 const NodeFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const NotificationChannelFields: TypeMeta["fields"] = {
-  config: scalarField("config"),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  updatedAt: scalarField("updatedAt"),
-  workspaceId: scalarField("workspaceId"),
+  config: scalarField("config", { type: "NotificationChannelConfig!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  workspaceId: scalarField("workspaceId", { type: "String!" }),
 };
 
 const NotificationDeliveryFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  notificationInstance: objectField("notificationInstance", NotificationInstance),
-  readAt: scalarField("readAt"),
-  status: scalarField("status"),
-  type: scalarField("type"),
-  updatedAt: scalarField("updatedAt"),
-  userId: scalarField("userId"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  notificationInstance: objectField(
+    "notificationInstance",
+    NotificationInstance,
+    undefined,
+    "NotificationInstance!",
+  ),
+  readAt: scalarField("readAt", { type: "DateTime", check: "string" }),
+  status: scalarField("status", { type: "NotificationDeliveryStatus!", check: "string" }),
+  type: scalarField("type", { type: "NotificationDeliveryType!", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  userId: scalarField("userId", { type: "String" }),
 };
 
 const NotificationDeliveryCreatedFields: TypeMeta["fields"] = {
-  delivery: objectField("delivery", NotificationDelivery),
-  type: scalarField("type"),
+  delivery: objectField("delivery", NotificationDelivery, undefined, "NotificationDelivery!"),
+  type: scalarField("type", { type: "String!" }),
 };
 
 const NotificationDeliveryResolvedFields: TypeMeta["fields"] = {
-  deliveryIds: scalarField("deliveryIds"),
-  type: scalarField("type"),
+  deliveryIds: scalarField("deliveryIds", { type: "[String!]!" }),
+  type: scalarField("type", { type: "String!" }),
 };
 
 const NotificationInstanceFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  environmentId: scalarField("environmentId"),
-  event: objectField("event", Event),
-  eventId: scalarField("eventId"),
-  eventType: scalarField("eventType"),
-  id: scalarField("id"),
-  payload: scalarField("payload"),
-  projectId: scalarField("projectId"),
-  resolvedAt: scalarField("resolvedAt"),
-  resourceId: scalarField("resourceId"),
-  resourceType: scalarField("resourceType"),
-  serviceId: scalarField("serviceId"),
-  severity: scalarField("severity"),
-  status: scalarField("status"),
-  updatedAt: scalarField("updatedAt"),
-  volumeId: scalarField("volumeId"),
-  workspaceId: scalarField("workspaceId"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  environmentId: scalarField("environmentId", { type: "String" }),
+  event: objectField("event", Event, undefined, "Event!"),
+  eventId: scalarField("eventId", { type: "String!" }),
+  eventType: scalarField("eventType", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  payload: scalarField("payload", { type: "NotificationPayload!" }),
+  projectId: scalarField("projectId", { type: "String" }),
+  resolvedAt: scalarField("resolvedAt", { type: "DateTime", check: "string" }),
+  resourceId: scalarField("resourceId", { type: "String" }),
+  resourceType: scalarField("resourceType", { type: "String" }),
+  serviceId: scalarField("serviceId", { type: "String" }),
+  severity: scalarField("severity", { type: "NotificationSeverity!", check: "string" }),
+  status: scalarField("status", { type: "NotificationStatus!", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  volumeId: scalarField("volumeId", { type: "String" }),
+  workspaceId: scalarField("workspaceId", { type: "String!" }),
 };
 
 const NotificationRuleFields: TypeMeta["fields"] = {
-  channels: listField("channels", NotificationChannel),
-  createdAt: scalarField("createdAt"),
-  environmentId: scalarField("environmentId"),
-  ephemeralEnvironments: scalarField("ephemeralEnvironments"),
-  eventTypes: scalarField("eventTypes"),
-  id: scalarField("id"),
-  projectId: scalarField("projectId"),
-  serviceId: scalarField("serviceId"),
-  severities: scalarField("severities"),
-  updatedAt: scalarField("updatedAt"),
-  workspaceId: scalarField("workspaceId"),
+  channels: listField("channels", NotificationChannel, undefined, "[NotificationChannel!]!"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  environmentId: scalarField("environmentId", { type: "String" }),
+  ephemeralEnvironments: scalarField("ephemeralEnvironments", { type: "Boolean" }),
+  eventTypes: scalarField("eventTypes", { type: "[String!]!" }),
+  id: scalarField("id", { type: "ID!" }),
+  projectId: scalarField("projectId", { type: "String" }),
+  serviceId: scalarField("serviceId", { type: "String" }),
+  severities: scalarField("severities", { type: "[NotificationSeverity!]!", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  workspaceId: scalarField("workspaceId", { type: "String!" }),
 };
 
 const ObservabilityDashboardFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
-  items: listField("items", ObservabilityDashboardItemInstance),
-  revision: scalarField("revision"),
+  id: scalarField("id", { type: "ID!" }),
+  items: listField(
+    "items",
+    ObservabilityDashboardItemInstance,
+    undefined,
+    "[ObservabilityDashboardItemInstance!]!",
+  ),
+  revision: scalarField("revision", { type: "String!" }),
 };
 
 const ObservabilityDashboardAlertFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  resolvedAt: scalarField("resolvedAt"),
-  resourceId: scalarField("resourceId"),
-  resourceType: scalarField("resourceType"),
-  status: scalarField("status"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  resolvedAt: scalarField("resolvedAt", { type: "DateTime", check: "string" }),
+  resourceId: scalarField("resourceId", { type: "String" }),
+  resourceType: scalarField("resourceType", { type: "MonitorAlertResourceType!", check: "string" }),
+  status: scalarField("status", { type: "MonitorStatus!", check: "string" }),
 };
 
 const ObservabilityDashboardItemFields: TypeMeta["fields"] = {
-  config: objectField("config", ObservabilityDashboardItemConfig),
-  description: scalarField("description"),
-  id: scalarField("id"),
-  monitors: listField("monitors", ObservabilityDashboardMonitor),
-  name: scalarField("name"),
-  type: scalarField("type"),
+  config: objectField(
+    "config",
+    ObservabilityDashboardItemConfig,
+    undefined,
+    "ObservabilityDashboardItemConfig!",
+  ),
+  description: scalarField("description", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  monitors: listField(
+    "monitors",
+    ObservabilityDashboardMonitor,
+    undefined,
+    "[ObservabilityDashboardMonitor!]!",
+  ),
+  name: scalarField("name", { type: "String!" }),
+  type: scalarField("type", { type: "ObservabilityDashboardItemType!", check: "string" }),
 };
 
 const ObservabilityDashboardItemConfigFields: TypeMeta["fields"] = {
-  httpMetric: scalarField("httpMetric"),
-  logsFilter: scalarField("logsFilter"),
-  measurements: scalarField("measurements"),
-  projectUsageProperties: scalarField("projectUsageProperties"),
-  query: scalarField("query"),
-  resourceIds: scalarField("resourceIds"),
-  visualization: scalarField("visualization"),
+  httpMetric: scalarField("httpMetric", { type: "HttpMetricKind", check: "string" }),
+  logsFilter: scalarField("logsFilter", { type: "String" }),
+  measurements: scalarField("measurements", { type: "[MetricMeasurement!]", check: "string" }),
+  projectUsageProperties: scalarField("projectUsageProperties", {
+    type: "[ProjectUsageProperty!]",
+    check: "string",
+  }),
+  query: scalarField("query", { type: "String" }),
+  resourceIds: scalarField("resourceIds", { type: "[String!]" }),
+  visualization: scalarField("visualization", { type: "String" }),
 };
 
 const ObservabilityDashboardItemInstanceFields: TypeMeta["fields"] = {
-  dashboardItem: objectField("dashboardItem", ObservabilityDashboardItem),
-  displayConfig: scalarField("displayConfig"),
-  id: scalarField("id"),
+  dashboardItem: objectField(
+    "dashboardItem",
+    ObservabilityDashboardItem,
+    undefined,
+    "ObservabilityDashboardItem!",
+  ),
+  displayConfig: scalarField("displayConfig", { type: "DisplayConfig!" }),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const ObservabilityDashboardMonitorFields: TypeMeta["fields"] = {
-  alerts: listField("alerts", ObservabilityDashboardAlert, {
-    endDate: "DateTime",
-    startDate: "DateTime",
-  }),
-  config: objectField("config", ObservabilityDashboardMonitorConfig),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  updatedAt: scalarField("updatedAt"),
+  alerts: listField(
+    "alerts",
+    ObservabilityDashboardAlert,
+    { endDate: "DateTime", startDate: "DateTime" },
+    "[ObservabilityDashboardAlert!]!",
+  ),
+  config: objectField(
+    "config",
+    ObservabilityDashboardMonitorConfig,
+    undefined,
+    "ObservabilityDashboardMonitorConfig!",
+  ),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const PageInfoFields: TypeMeta["fields"] = {
-  endCursor: scalarField("endCursor"),
-  hasNextPage: scalarField("hasNextPage"),
-  hasPreviousPage: scalarField("hasPreviousPage"),
-  startCursor: scalarField("startCursor"),
+  endCursor: scalarField("endCursor", { type: "String" }),
+  hasNextPage: scalarField("hasNextPage", { type: "Boolean!" }),
+  hasPreviousPage: scalarField("hasPreviousPage", { type: "Boolean!" }),
+  startCursor: scalarField("startCursor", { type: "String" }),
 };
 
 const PartnerProfileFields: TypeMeta["fields"] = {
-  category: scalarField("category"),
-  description: scalarField("description"),
-  slug: scalarField("slug"),
-  type: scalarField("type"),
-  website: scalarField("website"),
+  category: scalarField("category", { type: "String!" }),
+  description: scalarField("description", { type: "String!" }),
+  slug: scalarField("slug", { type: "String!" }),
+  type: scalarField("type", { type: "PartnerProfileType!", check: "string" }),
+  website: scalarField("website", { type: "String!" }),
 };
 
 const PasskeyFields: TypeMeta["fields"] = {
-  aaguid: scalarField("aaguid"),
-  backedUp: scalarField("backedUp"),
-  createdAt: scalarField("createdAt"),
-  credentialId: scalarField("credentialId"),
-  deviceName: scalarField("deviceName"),
-  deviceType: scalarField("deviceType"),
-  displayName: scalarField("displayName"),
-  id: scalarField("id"),
-  lastUsedAt: scalarField("lastUsedAt"),
-  lastUsedDevice: scalarField("lastUsedDevice"),
-  transports: scalarField("transports"),
-  updatedAt: scalarField("updatedAt"),
+  aaguid: scalarField("aaguid", { type: "String" }),
+  backedUp: scalarField("backedUp", { type: "Boolean!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  credentialId: scalarField("credentialId", { type: "String!" }),
+  deviceName: scalarField("deviceName", { type: "String!" }),
+  deviceType: scalarField("deviceType", { type: "String!" }),
+  displayName: scalarField("displayName", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  lastUsedAt: scalarField("lastUsedAt", { type: "DateTime", check: "string" }),
+  lastUsedDevice: scalarField("lastUsedDevice", { type: "String" }),
+  transports: scalarField("transports", { type: "[String!]!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const PaymentMethodFields: TypeMeta["fields"] = {
-  card: objectField("card", PaymentMethodCard),
-  id: scalarField("id"),
+  card: objectField("card", PaymentMethodCard, undefined, "PaymentMethodCard"),
+  id: scalarField("id", { type: "String!" }),
 };
 
 const PaymentMethodCardFields: TypeMeta["fields"] = {
-  brand: scalarField("brand"),
-  country: scalarField("country"),
-  last4: scalarField("last4"),
+  brand: scalarField("brand", { type: "String!" }),
+  country: scalarField("country", { type: "String" }),
+  last4: scalarField("last4", { type: "String!" }),
 };
 
 const PendingEmailChangeFields: TypeMeta["fields"] = {
-  email: scalarField("email"),
-  expiresAt: scalarField("expiresAt"),
-  requestedAt: scalarField("requestedAt"),
+  email: scalarField("email", { type: "String!" }),
+  expiresAt: scalarField("expiresAt", { type: "DateTime!", check: "string" }),
+  requestedAt: scalarField("requestedAt", { type: "DateTime!", check: "string" }),
 };
 
 const PitrHaClusterReplicationHealthFields: TypeMeta["fields"] = {
-  allHealthy: scalarField("allHealthy"),
-  checkedAt: scalarField("checkedAt"),
-  environmentId: scalarField("environmentId"),
-  members: listField("members", PitrHaMemberReplicationHealth),
-  reachable: scalarField("reachable"),
-  rootServiceId: scalarField("rootServiceId"),
+  allHealthy: scalarField("allHealthy", { type: "Boolean!" }),
+  checkedAt: scalarField("checkedAt", { type: "String!" }),
+  environmentId: scalarField("environmentId", { type: "String!" }),
+  members: listField(
+    "members",
+    PitrHaMemberReplicationHealth,
+    undefined,
+    "[PitrHaMemberReplicationHealth!]!",
+  ),
+  reachable: scalarField("reachable", { type: "Boolean!" }),
+  rootServiceId: scalarField("rootServiceId", { type: "String!" }),
 };
 
 const PitrHaMemberReplicationHealthFields: TypeMeta["fields"] = {
-  healthy: scalarField("healthy"),
-  isLeader: scalarField("isLeader"),
-  lagMb: scalarField("lagMb"),
-  patroniName: scalarField("patroniName"),
-  serviceId: scalarField("serviceId"),
-  serviceName: scalarField("serviceName"),
-  state: scalarField("state"),
+  healthy: scalarField("healthy", { type: "Boolean!" }),
+  isLeader: scalarField("isLeader", { type: "Boolean!" }),
+  lagMb: scalarField("lagMb", { type: "Int" }),
+  patroniName: scalarField("patroniName", { type: "String" }),
+  serviceId: scalarField("serviceId", { type: "String!" }),
+  serviceName: scalarField("serviceName", { type: "String!" }),
+  state: scalarField("state", { type: "String" }),
 };
 
 const PitrHaWorkflowMemberProgressFields: TypeMeta["fields"] = {
-  isLeader: scalarField("isLeader"),
-  serviceId: scalarField("serviceId"),
-  serviceName: scalarField("serviceName"),
-  status: scalarField("status"),
+  isLeader: scalarField("isLeader", { type: "Boolean!" }),
+  serviceId: scalarField("serviceId", { type: "String!" }),
+  serviceName: scalarField("serviceName", { type: "String!" }),
+  status: scalarField("status", { type: "PitrHaWorkflowMemberStatus!", check: "string" }),
 };
 
 const PitrHaWorkflowProgressFields: TypeMeta["fields"] = {
-  clusterMutated: scalarField("clusterMutated"),
-  completedAt: scalarField("completedAt"),
-  currentMemberServiceId: scalarField("currentMemberServiceId"),
-  direction: scalarField("direction"),
-  engine: scalarField("engine"),
-  environmentId: scalarField("environmentId"),
-  errorMessage: scalarField("errorMessage"),
-  failedAtPhase: scalarField("failedAtPhase"),
-  members: listField("members", PitrHaWorkflowMemberProgress),
-  newLeaderServiceId: scalarField("newLeaderServiceId"),
-  phase: scalarField("phase"),
-  projectId: scalarField("projectId"),
-  rootServiceId: scalarField("rootServiceId"),
-  startedAt: scalarField("startedAt"),
-  updatedAt: scalarField("updatedAt"),
-  workflowId: scalarField("workflowId"),
+  clusterMutated: scalarField("clusterMutated", { type: "Boolean!" }),
+  completedAt: scalarField("completedAt", { type: "String" }),
+  currentMemberServiceId: scalarField("currentMemberServiceId", { type: "String" }),
+  direction: scalarField("direction", { type: "PitrHaWorkflowDirection!", check: "string" }),
+  engine: scalarField("engine", { type: "String" }),
+  environmentId: scalarField("environmentId", { type: "String!" }),
+  errorMessage: scalarField("errorMessage", { type: "String" }),
+  failedAtPhase: scalarField("failedAtPhase", { type: "PitrHaWorkflowPhase", check: "string" }),
+  members: listField(
+    "members",
+    PitrHaWorkflowMemberProgress,
+    undefined,
+    "[PitrHaWorkflowMemberProgress!]!",
+  ),
+  newLeaderServiceId: scalarField("newLeaderServiceId", { type: "String" }),
+  phase: scalarField("phase", { type: "PitrHaWorkflowPhase!", check: "string" }),
+  projectId: scalarField("projectId", { type: "String!" }),
+  rootServiceId: scalarField("rootServiceId", { type: "String!" }),
+  startedAt: scalarField("startedAt", { type: "String!" }),
+  updatedAt: scalarField("updatedAt", { type: "String!" }),
+  workflowId: scalarField("workflowId", { type: "String!" }),
 };
 
 const PitrRestoreScratchEstimateFields: TypeMeta["fields"] = {
-  baseBackupLabel: scalarField("baseBackupLabel"),
-  dataMB: scalarField("dataMB"),
-  estimatedScratchMB: scalarField("estimatedScratchMB"),
-  likelyToFit: scalarField("likelyToFit"),
-  planMaxSizeMB: scalarField("planMaxSizeMB"),
-  walMB: scalarField("walMB"),
+  baseBackupLabel: scalarField("baseBackupLabel", { type: "String!" }),
+  dataMB: scalarField("dataMB", { type: "Int!" }),
+  estimatedScratchMB: scalarField("estimatedScratchMB", { type: "Int!" }),
+  likelyToFit: scalarField("likelyToFit", { type: "Boolean!" }),
+  planMaxSizeMB: scalarField("planMaxSizeMB", { type: "Int!" }),
+  walMB: scalarField("walMB", { type: "Int!" }),
 };
 
 const PlanLimitOverrideFields: TypeMeta["fields"] = {
-  config: scalarField("config"),
-  id: scalarField("id"),
+  config: scalarField("config", { type: "SubscriptionPlanLimit!" }),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const PlatformFeatureFlagStatusFields: TypeMeta["fields"] = {
-  flag: scalarField("flag"),
-  rolloutPercentage: scalarField("rolloutPercentage"),
-  status: scalarField("status"),
-  type: scalarField("type"),
+  flag: scalarField("flag", { type: "PlatformFeatureFlag!", check: "string" }),
+  rolloutPercentage: scalarField("rolloutPercentage", { type: "Int!" }),
+  status: scalarField("status", { type: "Boolean!" }),
+  type: scalarField("type", { type: "PlatformFeatureFlagType!", check: "string" }),
 };
 
 const PlatformStatusFields: TypeMeta["fields"] = {
-  incident: objectField("incident", Incident),
-  isStable: scalarField("isStable"),
-  maintenance: objectField("maintenance", Maintenance),
+  incident: objectField("incident", Incident, undefined, "Incident"),
+  isStable: scalarField("isStable", { type: "Boolean!" }),
+  maintenance: objectField("maintenance", Maintenance, undefined, "Maintenance"),
 };
 
 const PluginFields: TypeMeta["fields"] = {
-  containers: connectionField("containers", Container, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
-  }),
-  createdAt: scalarField("createdAt"),
-  deletedAt: scalarField("deletedAt"),
-  deprecatedAt: scalarField("deprecatedAt"),
-  friendlyName: scalarField("friendlyName"),
-  id: scalarField("id"),
-  logsEnabled: scalarField("logsEnabled"),
-  migrationDatabaseServiceId: scalarField("migrationDatabaseServiceId"),
-  name: scalarField("name"),
-  project: objectField("project", Project),
-  status: scalarField("status"),
-  variables: connectionField("variables", Variable, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
-  }),
+  containers: connectionField(
+    "containers",
+    Container,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "PluginContainersConnection!",
+  ),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  deletedAt: scalarField("deletedAt", { type: "DateTime", check: "string" }),
+  deprecatedAt: scalarField("deprecatedAt", { type: "DateTime", check: "string" }),
+  friendlyName: scalarField("friendlyName", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  logsEnabled: scalarField("logsEnabled", { type: "Boolean!" }),
+  migrationDatabaseServiceId: scalarField("migrationDatabaseServiceId", { type: "String" }),
+  name: scalarField("name", { type: "PluginType!", check: "string" }),
+  project: objectField("project", Project, undefined, "Project!"),
+  status: scalarField("status", { type: "PluginStatus!", check: "string" }),
+  variables: connectionField(
+    "variables",
+    Variable,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "PluginVariablesConnection!",
+  ),
 };
 
 const PluginContainersConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", PluginContainersConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    PluginContainersConnectionEdge,
+    undefined,
+    "[PluginContainersConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const PluginContainersConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Container),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Container, undefined, "Container!"),
 };
 
 const PluginVariablesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", PluginVariablesConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    PluginVariablesConnectionEdge,
+    undefined,
+    "[PluginVariablesConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const PluginVariablesConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Variable),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Variable, undefined, "Variable!"),
 };
 
 const PostgresHaUptimeClusterFields: TypeMeta["fields"] = {
-  availability: scalarField("availability"),
-  degradedMinutes: scalarField("degradedMinutes"),
-  downMinutes: scalarField("downMinutes"),
-  environmentId: scalarField("environmentId"),
-  environmentName: scalarField("environmentName"),
-  excludedMinutes: scalarField("excludedMinutes"),
-  lastRedundancyRound: scalarField("lastRedundancyRound"),
-  measuredMinutes: scalarField("measuredMinutes"),
-  openWindow: objectField("openWindow", PostgresHaUptimeOpenWindow),
-  platformDownMinutes: scalarField("platformDownMinutes"),
-  projectId: scalarField("projectId"),
-  projectName: scalarField("projectName"),
-  recent: scalarField("recent"),
-  redundancy: scalarField("redundancy"),
-  redundancyMeasuredMinutes: scalarField("redundancyMeasuredMinutes"),
-  region: scalarField("region"),
-  rootServiceId: scalarField("rootServiceId"),
-  rootServiceName: scalarField("rootServiceName"),
-  unknownMinutes: scalarField("unknownMinutes"),
-  upMinutes: scalarField("upMinutes"),
-  windows: scalarField("windows"),
-  workspaceName: scalarField("workspaceName"),
+  availability: scalarField("availability", { type: "Float" }),
+  degradedMinutes: scalarField("degradedMinutes", { type: "Int!" }),
+  downMinutes: scalarField("downMinutes", { type: "Int!" }),
+  environmentId: scalarField("environmentId", { type: "String!" }),
+  environmentName: scalarField("environmentName", { type: "String" }),
+  excludedMinutes: scalarField("excludedMinutes", { type: "Int!" }),
+  lastRedundancyRound: scalarField("lastRedundancyRound", { type: "String" }),
+  measuredMinutes: scalarField("measuredMinutes", { type: "Int!" }),
+  openWindow: objectField(
+    "openWindow",
+    PostgresHaUptimeOpenWindow,
+    undefined,
+    "PostgresHaUptimeOpenWindow",
+  ),
+  platformDownMinutes: scalarField("platformDownMinutes", { type: "Int!" }),
+  projectId: scalarField("projectId", { type: "String!" }),
+  projectName: scalarField("projectName", { type: "String" }),
+  recent: scalarField("recent", { type: "String!" }),
+  redundancy: scalarField("redundancy", { type: "Float" }),
+  redundancyMeasuredMinutes: scalarField("redundancyMeasuredMinutes", { type: "Int!" }),
+  region: scalarField("region", { type: "String" }),
+  rootServiceId: scalarField("rootServiceId", { type: "String!" }),
+  rootServiceName: scalarField("rootServiceName", { type: "String" }),
+  unknownMinutes: scalarField("unknownMinutes", { type: "Int!" }),
+  upMinutes: scalarField("upMinutes", { type: "Int!" }),
+  windows: scalarField("windows", { type: "Int!" }),
+  workspaceName: scalarField("workspaceName", { type: "String" }),
 };
 
 const PostgresHaUptimeClusterReportFields: TypeMeta["fields"] = {
-  cluster: objectField("cluster", PostgresHaUptimeCluster),
-  daily: listField("daily", PostgresHaUptimeDay),
-  windows: listField("windows", PostgresHaUptimeWindow),
+  cluster: objectField("cluster", PostgresHaUptimeCluster, undefined, "PostgresHaUptimeCluster"),
+  daily: listField("daily", PostgresHaUptimeDay, undefined, "[PostgresHaUptimeDay!]!"),
+  windows: listField("windows", PostgresHaUptimeWindow, undefined, "[PostgresHaUptimeWindow!]!"),
 };
 
 const PostgresHaUptimeDayFields: TypeMeta["fields"] = {
-  day: scalarField("day"),
-  degradedMinutes: scalarField("degradedMinutes"),
-  downMinutes: scalarField("downMinutes"),
-  excludedMinutes: scalarField("excludedMinutes"),
-  measuredMinutes: scalarField("measuredMinutes"),
-  redundancyMeasuredMinutes: scalarField("redundancyMeasuredMinutes"),
-  unknownMinutes: scalarField("unknownMinutes"),
-  upMinutes: scalarField("upMinutes"),
+  day: scalarField("day", { type: "String!" }),
+  degradedMinutes: scalarField("degradedMinutes", { type: "Int!" }),
+  downMinutes: scalarField("downMinutes", { type: "Int!" }),
+  excludedMinutes: scalarField("excludedMinutes", { type: "Int!" }),
+  measuredMinutes: scalarField("measuredMinutes", { type: "Int!" }),
+  redundancyMeasuredMinutes: scalarField("redundancyMeasuredMinutes", { type: "Int!" }),
+  unknownMinutes: scalarField("unknownMinutes", { type: "Int!" }),
+  upMinutes: scalarField("upMinutes", { type: "Int!" }),
 };
 
 const PostgresHaUptimeOpenWindowFields: TypeMeta["fields"] = {
-  customerInitiated: scalarField("customerInitiated"),
-  failureClass: scalarField("failureClass"),
-  id: scalarField("id"),
-  startedAt: scalarField("startedAt"),
+  customerInitiated: scalarField("customerInitiated", { type: "Boolean!" }),
+  failureClass: scalarField("failureClass", { type: "String" }),
+  id: scalarField("id", { type: "String!" }),
+  startedAt: scalarField("startedAt", { type: "String!" }),
 };
 
 const PostgresHaUptimeWindowFields: TypeMeta["fields"] = {
-  customerInitiated: scalarField("customerInitiated"),
-  endedAt: scalarField("endedAt"),
-  environmentId: scalarField("environmentId"),
-  environmentName: scalarField("environmentName"),
-  evidence: scalarField("evidence"),
-  failureClass: scalarField("failureClass"),
-  id: scalarField("id"),
-  minutes: scalarField("minutes"),
-  projectId: scalarField("projectId"),
-  projectName: scalarField("projectName"),
-  redundancyClass: scalarField("redundancyClass"),
-  rootServiceId: scalarField("rootServiceId"),
-  sli: scalarField("sli"),
-  startedAt: scalarField("startedAt"),
+  customerInitiated: scalarField("customerInitiated", { type: "Boolean!" }),
+  endedAt: scalarField("endedAt", { type: "String" }),
+  environmentId: scalarField("environmentId", { type: "String!" }),
+  environmentName: scalarField("environmentName", { type: "String" }),
+  evidence: scalarField("evidence", { type: "String" }),
+  failureClass: scalarField("failureClass", { type: "String" }),
+  id: scalarField("id", { type: "String!" }),
+  minutes: scalarField("minutes", { type: "Int!" }),
+  projectId: scalarField("projectId", { type: "String!" }),
+  projectName: scalarField("projectName", { type: "String" }),
+  redundancyClass: scalarField("redundancyClass", { type: "String" }),
+  rootServiceId: scalarField("rootServiceId", { type: "String!" }),
+  sli: scalarField("sli", { type: "String!" }),
+  startedAt: scalarField("startedAt", { type: "String!" }),
 };
 
 const PreferencesFields: TypeMeta["fields"] = {
-  buildFailedEmail: scalarField("buildFailedEmail"),
-  changelogEmail: scalarField("changelogEmail"),
-  communityEmail: scalarField("communityEmail"),
-  deployCrashedEmail: scalarField("deployCrashedEmail"),
-  ephemeralEnvironmentEmail: scalarField("ephemeralEnvironmentEmail"),
-  id: scalarField("id"),
-  marketingEmail: scalarField("marketingEmail"),
-  subprocessorUpdatesEmail: scalarField("subprocessorUpdatesEmail"),
-  templateQueueEmail: scalarField("templateQueueEmail"),
-  usageEmail: scalarField("usageEmail"),
+  buildFailedEmail: scalarField("buildFailedEmail", { type: "Boolean!" }),
+  changelogEmail: scalarField("changelogEmail", { type: "Boolean!" }),
+  communityEmail: scalarField("communityEmail", { type: "Boolean!" }),
+  deployCrashedEmail: scalarField("deployCrashedEmail", { type: "Boolean!" }),
+  ephemeralEnvironmentEmail: scalarField("ephemeralEnvironmentEmail", { type: "Boolean!" }),
+  id: scalarField("id", { type: "ID!" }),
+  marketingEmail: scalarField("marketingEmail", { type: "Boolean!" }),
+  subprocessorUpdatesEmail: scalarField("subprocessorUpdatesEmail", { type: "Boolean!" }),
+  templateQueueEmail: scalarField("templateQueueEmail", { type: "Boolean!" }),
+  usageEmail: scalarField("usageEmail", { type: "Boolean!" }),
 };
 
 const PrivateNetworkFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  deletedAt: scalarField("deletedAt"),
-  dnsName: scalarField("dnsName"),
-  environmentId: scalarField("environmentId"),
-  name: scalarField("name"),
-  networkId: scalarField("networkId"),
-  projectId: scalarField("projectId"),
-  publicId: scalarField("publicId"),
-  tags: scalarField("tags"),
+  createdAt: scalarField("createdAt", { type: "DateTime", check: "string" }),
+  deletedAt: scalarField("deletedAt", { type: "DateTime", check: "string" }),
+  dnsName: scalarField("dnsName", { type: "String!" }),
+  environmentId: scalarField("environmentId", { type: "String!" }),
+  name: scalarField("name", { type: "String!" }),
+  networkId: scalarField("networkId", { type: "BigInt!", check: "string|number" }),
+  projectId: scalarField("projectId", { type: "String!" }),
+  publicId: scalarField("publicId", { type: "String!" }),
+  tags: scalarField("tags", { type: "[String!]!" }),
 };
 
 const PrivateNetworkEndpointFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  deletedAt: scalarField("deletedAt"),
-  dnsName: scalarField("dnsName"),
-  newDnsName: scalarField("newDnsName"),
-  privateIps: scalarField("privateIps"),
-  publicId: scalarField("publicId"),
-  serviceInstanceId: scalarField("serviceInstanceId"),
-  syncStatus: scalarField("syncStatus"),
-  tags: scalarField("tags"),
+  createdAt: scalarField("createdAt", { type: "DateTime", check: "string" }),
+  deletedAt: scalarField("deletedAt", { type: "DateTime", check: "string" }),
+  dnsName: scalarField("dnsName", { type: "String!" }),
+  newDnsName: scalarField("newDnsName", { type: "String" }),
+  privateIps: scalarField("privateIps", { type: "[String!]!" }),
+  publicId: scalarField("publicId", { type: "String!" }),
+  serviceInstanceId: scalarField("serviceInstanceId", { type: "String!" }),
+  syncStatus: scalarField("syncStatus", {
+    type: "PrivateNetworkEndpointSyncStatus!",
+    check: "string",
+  }),
+  tags: scalarField("tags", { type: "[String!]!" }),
 };
 
 const ProjectFields: TypeMeta["fields"] = {
-  baseEnvironment: objectField("baseEnvironment", Environment),
-  baseEnvironmentId: scalarField("baseEnvironmentId"),
-  botPrEnvironments: scalarField("botPrEnvironments"),
-  buckets: connectionField("buckets", Bucket, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
+  baseEnvironment: objectField("baseEnvironment", Environment, undefined, "Environment"),
+  baseEnvironmentId: scalarField("baseEnvironmentId", { type: "String" }),
+  botPrEnvironments: scalarField("botPrEnvironments", { type: "Boolean!" }),
+  buckets: connectionField(
+    "buckets",
+    Bucket,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "ProjectBucketsConnection!",
+  ),
+  clearanceDefaultForNewEnvironments: scalarField("clearanceDefaultForNewEnvironments", {
+    type: "Boolean!",
   }),
-  clearanceDefaultForNewEnvironments: scalarField("clearanceDefaultForNewEnvironments"),
-  clearanceTokens: listField("clearanceTokens", ClearanceToken),
-  createdAt: scalarField("createdAt"),
-  deletedAt: scalarField("deletedAt"),
-  deployments: connectionField("deployments", Deployment, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
+  clearanceTokens: listField("clearanceTokens", ClearanceToken, undefined, "[ClearanceToken!]!"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  deletedAt: scalarField("deletedAt", { type: "DateTime", check: "string" }),
+  deployments: connectionField(
+    "deployments",
+    Deployment,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "ProjectDeploymentsConnection!",
+  ),
+  deploymentTriggers: connectionField(
+    "deploymentTriggers",
+    DeploymentTrigger,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "ProjectDeploymentTriggersConnection!",
+  ),
+  description: scalarField("description", { type: "String" }),
+  environments: connectionField(
+    "environments",
+    Environment,
+    {
+      after: "String",
+      before: "String",
+      first: "Int",
+      isEphemeral: "Boolean",
+      last: "Int",
+      sort: "SortOrder",
+    },
+    "ProjectEnvironmentsConnection!",
+  ),
+  expiredAt: scalarField("expiredAt", { type: "DateTime", check: "string" }),
+  featureFlags: scalarField("featureFlags", {
+    type: "[ActiveProjectFeatureFlag!]!",
+    check: "string",
   }),
-  deploymentTriggers: connectionField("deploymentTriggers", DeploymentTrigger, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
+  focusedPrEnvironments: scalarField("focusedPrEnvironments", { type: "Boolean!" }),
+  groups: connectionField(
+    "groups",
+    Group,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "ProjectGroupsConnection!",
+  ),
+  id: scalarField("id", { type: "ID!" }),
+  isPublic: scalarField("isPublic", { type: "Boolean!" }),
+  isScratchpad: scalarField("isScratchpad", { type: "Boolean!" }),
+  isTempProject: scalarField("isTempProject", { type: "Boolean!" }),
+  members: listField("members", ProjectMember, undefined, "[ProjectMember!]!"),
+  name: scalarField("name", { type: "String!" }),
+  plugins: connectionField(
+    "plugins",
+    Plugin,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "ProjectPluginsConnection!",
+  ),
+  prDeploys: scalarField("prDeploys", { type: "Boolean!" }),
+  primaryEnvironmentId: scalarField("primaryEnvironmentId", { type: "String" }),
+  projectPermissions: connectionField(
+    "projectPermissions",
+    ProjectPermission,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "ProjectProjectPermissionsConnection!",
+  ),
+  services: connectionField(
+    "services",
+    Service,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "ProjectServicesConnection!",
+  ),
+  subscriptionPlanLimit: scalarField("subscriptionPlanLimit", { type: "SubscriptionPlanLimit!" }),
+  subscriptionType: scalarField("subscriptionType", {
+    type: "SubscriptionPlanType!",
+    check: "string",
   }),
-  description: scalarField("description"),
-  environments: connectionField("environments", Environment, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    isEphemeral: "Boolean",
-    last: "Int",
-    sort: "SortOrder",
-  }),
-  expiredAt: scalarField("expiredAt"),
-  featureFlags: scalarField("featureFlags"),
-  focusedPrEnvironments: scalarField("focusedPrEnvironments"),
-  groups: connectionField("groups", Group, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
-  }),
-  id: scalarField("id"),
-  isPublic: scalarField("isPublic"),
-  isScratchpad: scalarField("isScratchpad"),
-  isTempProject: scalarField("isTempProject"),
-  members: listField("members", ProjectMember),
-  name: scalarField("name"),
-  plugins: connectionField("plugins", Plugin, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
-  }),
-  prDeploys: scalarField("prDeploys"),
-  primaryEnvironmentId: scalarField("primaryEnvironmentId"),
-  projectPermissions: connectionField("projectPermissions", ProjectPermission, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
-  }),
-  services: connectionField("services", Service, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
-  }),
-  subscriptionPlanLimit: scalarField("subscriptionPlanLimit"),
-  subscriptionType: scalarField("subscriptionType"),
-  team: objectField("team", Team),
-  teamId: scalarField("teamId"),
-  tracingEnabled: scalarField("tracingEnabled"),
-  tracingSampleRate: scalarField("tracingSampleRate"),
-  updatedAt: scalarField("updatedAt"),
-  viewerRole: scalarField("viewerRole"),
-  volumes: connectionField("volumes", Volume, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
-  }),
-  workspace: objectField("workspace", Workspace),
-  workspaceId: scalarField("workspaceId"),
+  team: objectField("team", Team, undefined, "Team"),
+  teamId: scalarField("teamId", { type: "String" }),
+  tracingEnabled: scalarField("tracingEnabled", { type: "Boolean!" }),
+  tracingSampleRate: scalarField("tracingSampleRate", { type: "Float" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  viewerRole: scalarField("viewerRole", { type: "ProjectRole", check: "string" }),
+  volumes: connectionField(
+    "volumes",
+    Volume,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "ProjectVolumesConnection!",
+  ),
+  workspace: objectField("workspace", Workspace, undefined, "Workspace"),
+  workspaceId: scalarField("workspaceId", { type: "String" }),
 };
 
 const ProjectBucketsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", ProjectBucketsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    ProjectBucketsConnectionEdge,
+    undefined,
+    "[ProjectBucketsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const ProjectBucketsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Bucket),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Bucket, undefined, "Bucket!"),
 };
 
 const ProjectComplianceInfoFields: TypeMeta["fields"] = {
-  memberPermissions: listField("memberPermissions", ProjectMemberPermissionsInfo),
-  projectId: scalarField("projectId"),
-  projectName: scalarField("projectName"),
-  serviceBackups: listField("serviceBackups", ServiceBackupInfo),
-  twoFactorMembers: listField("twoFactorMembers", ProjectMemberTwoFactorInfo),
-  workspaceId: scalarField("workspaceId"),
+  memberPermissions: listField(
+    "memberPermissions",
+    ProjectMemberPermissionsInfo,
+    undefined,
+    "[ProjectMemberPermissionsInfo!]!",
+  ),
+  projectId: scalarField("projectId", { type: "String!" }),
+  projectName: scalarField("projectName", { type: "String!" }),
+  serviceBackups: listField(
+    "serviceBackups",
+    ServiceBackupInfo,
+    undefined,
+    "[ServiceBackupInfo!]!",
+  ),
+  twoFactorMembers: listField(
+    "twoFactorMembers",
+    ProjectMemberTwoFactorInfo,
+    undefined,
+    "[ProjectMemberTwoFactorInfo!]!",
+  ),
+  workspaceId: scalarField("workspaceId", { type: "String!" }),
 };
 
 const ProjectDeploymentTriggersConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", ProjectDeploymentTriggersConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    ProjectDeploymentTriggersConnectionEdge,
+    undefined,
+    "[ProjectDeploymentTriggersConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const ProjectDeploymentTriggersConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", DeploymentTrigger),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", DeploymentTrigger, undefined, "DeploymentTrigger!"),
 };
 
 const ProjectDeploymentsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", ProjectDeploymentsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    ProjectDeploymentsConnectionEdge,
+    undefined,
+    "[ProjectDeploymentsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const ProjectDeploymentsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Deployment),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Deployment, undefined, "Deployment!"),
 };
 
 const ProjectEnvironmentsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", ProjectEnvironmentsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    ProjectEnvironmentsConnectionEdge,
+    undefined,
+    "[ProjectEnvironmentsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const ProjectEnvironmentsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Environment),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Environment, undefined, "Environment!"),
 };
 
 const ProjectGroupsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", ProjectGroupsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    ProjectGroupsConnectionEdge,
+    undefined,
+    "[ProjectGroupsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const ProjectGroupsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Group),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Group, undefined, "Group!"),
 };
 
 const ProjectHistoryConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", ProjectHistoryEntryEdge),
-  pageInfo: objectField("pageInfo", ProjectHistoryPageInfo),
+  edges: listField("edges", ProjectHistoryEntryEdge, undefined, "[ProjectHistoryEntryEdge!]!"),
+  pageInfo: objectField("pageInfo", ProjectHistoryPageInfo, undefined, "ProjectHistoryPageInfo!"),
 };
 
 const ProjectHistoryEntryFields: TypeMeta["fields"] = {
-  action: scalarField("action"),
-  activityPayload: scalarField("activityPayload"),
-  actor: objectField("actor", ProjectOperationActor),
-  changes: scalarField("changes"),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  object: scalarField("object"),
-  operationKind: scalarField("operationKind"),
-  outcome: scalarField("outcome"),
-  parentRef: scalarField("parentRef"),
-  payload: scalarField("payload"),
-  serviceIds: scalarField("serviceIds"),
-  severity: scalarField("severity"),
-  source: scalarField("source"),
-  workflowId: scalarField("workflowId"),
+  action: scalarField("action", { type: "String!" }),
+  activityPayload: scalarField("activityPayload", { type: "JSON" }),
+  actor: objectField("actor", ProjectOperationActor, undefined, "ProjectOperationActor!"),
+  changes: scalarField("changes", { type: "JSON!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "String!" }),
+  object: scalarField("object", { type: "String!" }),
+  operationKind: scalarField("operationKind", { type: "String!" }),
+  outcome: scalarField("outcome", { type: "String!" }),
+  parentRef: scalarField("parentRef", { type: "String" }),
+  payload: scalarField("payload", { type: "JSON" }),
+  serviceIds: scalarField("serviceIds", { type: "[String!]!" }),
+  severity: scalarField("severity", { type: "EventSeverity!", check: "string" }),
+  source: scalarField("source", { type: "String!" }),
+  workflowId: scalarField("workflowId", { type: "String" }),
 };
 
 const ProjectHistoryEntryEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", ProjectHistoryEntry),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", ProjectHistoryEntry, undefined, "ProjectHistoryEntry!"),
 };
 
 const ProjectHistoryPageInfoFields: TypeMeta["fields"] = {
-  endCursor: scalarField("endCursor"),
-  hasNextPage: scalarField("hasNextPage"),
+  endCursor: scalarField("endCursor", { type: "String" }),
+  hasNextPage: scalarField("hasNextPage", { type: "Boolean!" }),
 };
 
 const ProjectInvitationFields: TypeMeta["fields"] = {
-  email: scalarField("email"),
-  expiresAt: scalarField("expiresAt"),
-  id: scalarField("id"),
-  inviter: objectField("inviter", ProjectInvitationInviter),
-  isExpired: scalarField("isExpired"),
-  project: objectField("project", PublicProjectInformation),
+  email: scalarField("email", { type: "String!" }),
+  expiresAt: scalarField("expiresAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  inviter: objectField("inviter", ProjectInvitationInviter, undefined, "ProjectInvitationInviter"),
+  isExpired: scalarField("isExpired", { type: "Boolean!" }),
+  project: objectField("project", PublicProjectInformation, undefined, "PublicProjectInformation!"),
 };
 
 const ProjectInvitationInviterFields: TypeMeta["fields"] = {
-  email: scalarField("email"),
-  name: scalarField("name"),
+  email: scalarField("email", { type: "String!" }),
+  name: scalarField("name", { type: "String" }),
 };
 
 const ProjectMemberFields: TypeMeta["fields"] = {
-  avatar: scalarField("avatar"),
-  email: scalarField("email"),
-  id: scalarField("id"),
-  name: scalarField("name"),
-  role: scalarField("role"),
+  avatar: scalarField("avatar", { type: "String" }),
+  email: scalarField("email", { type: "String!" }),
+  id: scalarField("id", { type: "String!" }),
+  name: scalarField("name", { type: "String" }),
+  role: scalarField("role", { type: "ProjectRole!", check: "string" }),
 };
 
 const ProjectMemberPermissionsInfoFields: TypeMeta["fields"] = {
-  email: scalarField("email"),
-  name: scalarField("name"),
-  role: scalarField("role"),
+  email: scalarField("email", { type: "String!" }),
+  name: scalarField("name", { type: "String" }),
+  role: scalarField("role", { type: "ProjectRole!", check: "string" }),
 };
 
 const ProjectMemberTwoFactorInfoFields: TypeMeta["fields"] = {
-  email: scalarField("email"),
-  enabledMethods: scalarField("enabledMethods"),
-  name: scalarField("name"),
-  twoFactorAuthEnabled: scalarField("twoFactorAuthEnabled"),
+  email: scalarField("email", { type: "String!" }),
+  enabledMethods: scalarField("enabledMethods", {
+    type: "[TwoFactorMethodCompliance!]!",
+    check: "string",
+  }),
+  name: scalarField("name", { type: "String" }),
+  twoFactorAuthEnabled: scalarField("twoFactorAuthEnabled", { type: "Boolean!" }),
 };
 
 const ProjectOperationFields: TypeMeta["fields"] = {
-  actor: objectField("actor", ProjectOperationActor),
-  changes: scalarField("changes"),
-  children: listField("children", ProjectOperation),
-  environmentId: scalarField("environmentId"),
-  finishedAt: scalarField("finishedAt"),
-  id: scalarField("id"),
-  kind: scalarField("kind"),
-  parentRef: scalarField("parentRef"),
-  startedAt: scalarField("startedAt"),
-  status: scalarField("status"),
-  workflowId: scalarField("workflowId"),
+  actor: objectField("actor", ProjectOperationActor, undefined, "ProjectOperationActor!"),
+  changes: scalarField("changes", { type: "JSON!" }),
+  children: listField("children", ProjectOperation, undefined, "[ProjectOperation!]!"),
+  environmentId: scalarField("environmentId", { type: "String!" }),
+  finishedAt: scalarField("finishedAt", { type: "DateTime", check: "string" }),
+  id: scalarField("id", { type: "String!" }),
+  kind: scalarField("kind", { type: "String!" }),
+  parentRef: scalarField("parentRef", { type: "String" }),
+  startedAt: scalarField("startedAt", { type: "DateTime!", check: "string" }),
+  status: scalarField("status", { type: "OperationStatus!", check: "string" }),
+  workflowId: scalarField("workflowId", { type: "String" }),
 };
 
 const ProjectOperationActorFields: TypeMeta["fields"] = {
-  onBehalfOf: scalarField("onBehalfOf"),
-  principal: scalarField("principal"),
-  surface: scalarField("surface"),
+  onBehalfOf: scalarField("onBehalfOf", { type: "String" }),
+  principal: scalarField("principal", { type: "String" }),
+  surface: scalarField("surface", { type: "String" }),
 };
 
 const ProjectPermissionFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
-  projectId: scalarField("projectId"),
-  role: scalarField("role"),
-  userId: scalarField("userId"),
+  id: scalarField("id", { type: "ID!" }),
+  projectId: scalarField("projectId", { type: "String!" }),
+  role: scalarField("role", { type: "ProjectRole!", check: "string" }),
+  userId: scalarField("userId", { type: "String!" }),
 };
 
 const ProjectPluginsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", ProjectPluginsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    ProjectPluginsConnectionEdge,
+    undefined,
+    "[ProjectPluginsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const ProjectPluginsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Plugin),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Plugin, undefined, "Plugin!"),
 };
 
 const ProjectProjectPermissionsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", ProjectProjectPermissionsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    ProjectProjectPermissionsConnectionEdge,
+    undefined,
+    "[ProjectProjectPermissionsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const ProjectProjectPermissionsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", ProjectPermission),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", ProjectPermission, undefined, "ProjectPermission!"),
 };
 
 const ProjectResourceAccessFields: TypeMeta["fields"] = {
-  customDomain: objectField("customDomain", AccessRule),
-  databaseDeployment: objectField("databaseDeployment", AccessRule),
-  deployment: objectField("deployment", AccessRule),
-  environment: objectField("environment", AccessRule),
-  plugin: objectField("plugin", AccessRule),
-  sandbox: objectField("sandbox", AccessRule),
+  customDomain: objectField("customDomain", AccessRule, undefined, "AccessRule!"),
+  databaseDeployment: objectField("databaseDeployment", AccessRule, undefined, "AccessRule!"),
+  deployment: objectField("deployment", AccessRule, undefined, "AccessRule!"),
+  environment: objectField("environment", AccessRule, undefined, "AccessRule!"),
+  plugin: objectField("plugin", AccessRule, undefined, "AccessRule!"),
+  sandbox: objectField("sandbox", AccessRule, undefined, "AccessRule!"),
 };
 
 const ProjectServiceUsagePageFields: TypeMeta["fields"] = {
-  pageInfo: objectField("pageInfo", ProjectServiceUsagePageInfo),
-  usage: listField("usage", AggregatedUsage),
+  pageInfo: objectField(
+    "pageInfo",
+    ProjectServiceUsagePageInfo,
+    undefined,
+    "ProjectServiceUsagePageInfo!",
+  ),
+  usage: listField("usage", AggregatedUsage, undefined, "[AggregatedUsage!]!"),
 };
 
 const ProjectServiceUsagePageInfoFields: TypeMeta["fields"] = {
-  endCursor: scalarField("endCursor"),
-  hasNextPage: scalarField("hasNextPage"),
+  endCursor: scalarField("endCursor", { type: "String" }),
+  hasNextPage: scalarField("hasNextPage", { type: "Boolean!" }),
 };
 
 const ProjectServicesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", ProjectServicesConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    ProjectServicesConnectionEdge,
+    undefined,
+    "[ProjectServicesConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const ProjectServicesConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Service),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Service, undefined, "Service!"),
 };
 
 const ProjectTokenFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  displayToken: scalarField("displayToken"),
-  environment: objectField("environment", Environment),
-  environmentId: scalarField("environmentId"),
-  id: scalarField("id"),
-  name: scalarField("name"),
-  project: objectField("project", Project),
-  projectId: scalarField("projectId"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  displayToken: scalarField("displayToken", { type: "String!" }),
+  environment: objectField("environment", Environment, undefined, "Environment!"),
+  environmentId: scalarField("environmentId", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  name: scalarField("name", { type: "String!" }),
+  project: objectField("project", Project, undefined, "Project!"),
+  projectId: scalarField("projectId", { type: "String!" }),
 };
 
 const ProjectVolumesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", ProjectVolumesConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    ProjectVolumesConnectionEdge,
+    undefined,
+    "[ProjectVolumesConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const ProjectVolumesConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Volume),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Volume, undefined, "Volume!"),
 };
 
 const ProjectWorkspaceMemberFields: TypeMeta["fields"] = {
-  email: scalarField("email"),
-  enabledMethods: scalarField("enabledMethods"),
-  name: scalarField("name"),
-  twoFactorAuthEnabled: scalarField("twoFactorAuthEnabled"),
+  email: scalarField("email", { type: "String!" }),
+  enabledMethods: scalarField("enabledMethods", {
+    type: "[TwoFactorMethodProjectWorkspace!]!",
+    check: "string",
+  }),
+  name: scalarField("name", { type: "String" }),
+  twoFactorAuthEnabled: scalarField("twoFactorAuthEnabled", { type: "Boolean!" }),
 };
 
 const ProjectWorkspaceMembersResponseFields: TypeMeta["fields"] = {
-  members: listField("members", ProjectWorkspaceMember),
-  projectId: scalarField("projectId"),
-  projectName: scalarField("projectName"),
-  workspaceId: scalarField("workspaceId"),
+  members: listField("members", ProjectWorkspaceMember, undefined, "[ProjectWorkspaceMember!]!"),
+  projectId: scalarField("projectId", { type: "String!" }),
+  projectName: scalarField("projectName", { type: "String!" }),
+  workspaceId: scalarField("workspaceId", { type: "String!" }),
 };
 
 const ProviderAuthFields: TypeMeta["fields"] = {
-  email: scalarField("email"),
-  id: scalarField("id"),
-  isAuthEnabled: scalarField("isAuthEnabled"),
-  metadata: scalarField("metadata"),
-  provider: scalarField("provider"),
-  userId: scalarField("userId"),
+  email: scalarField("email", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  isAuthEnabled: scalarField("isAuthEnabled", { type: "Boolean!" }),
+  metadata: scalarField("metadata", { type: "JSON!" }),
+  provider: scalarField("provider", { type: "String!" }),
+  userId: scalarField("userId", { type: "String!" }),
 };
 
 const PublicProjectInformationFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
-  name: scalarField("name"),
+  id: scalarField("id", { type: "ID!" }),
+  name: scalarField("name", { type: "String!" }),
 };
 
 const PublicStatsFields: TypeMeta["fields"] = {
-  totalDeploymentsLastMonth: scalarField("totalDeploymentsLastMonth"),
-  totalLogsLastMonth: scalarField("totalLogsLastMonth"),
-  totalProjects: scalarField("totalProjects"),
-  totalRequestsLastMonth: scalarField("totalRequestsLastMonth"),
-  totalServices: scalarField("totalServices"),
-  totalUsers: scalarField("totalUsers"),
+  totalDeploymentsLastMonth: scalarField("totalDeploymentsLastMonth", { type: "Int!" }),
+  totalLogsLastMonth: scalarField("totalLogsLastMonth", {
+    type: "BigInt!",
+    check: "string|number",
+  }),
+  totalProjects: scalarField("totalProjects", { type: "Int!" }),
+  totalRequestsLastMonth: scalarField("totalRequestsLastMonth", {
+    type: "BigInt!",
+    check: "string|number",
+  }),
+  totalServices: scalarField("totalServices", { type: "Int!" }),
+  totalUsers: scalarField("totalUsers", { type: "Int!" }),
 };
 
 const QueryApiTokensConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QueryApiTokensConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    QueryApiTokensConnectionEdge,
+    undefined,
+    "[QueryApiTokensConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QueryApiTokensConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", ApiToken),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", ApiToken, undefined, "ApiToken!"),
 };
 
 const QueryAuditLogsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QueryAuditLogsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    QueryAuditLogsConnectionEdge,
+    undefined,
+    "[QueryAuditLogsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QueryAuditLogsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", AuditLog),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", AuditLog, undefined, "AuditLog!"),
 };
 
 const QueryCloudAgentCheckpointsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QueryCloudAgentCheckpointsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    QueryCloudAgentCheckpointsConnectionEdge,
+    undefined,
+    "[QueryCloudAgentCheckpointsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QueryCloudAgentCheckpointsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", CloudAgentCheckpoint),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", CloudAgentCheckpoint, undefined, "CloudAgentCheckpoint!"),
 };
 
 const QueryCloudAgentConsoleSessionsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QueryCloudAgentConsoleSessionsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    QueryCloudAgentConsoleSessionsConnectionEdge,
+    undefined,
+    "[QueryCloudAgentConsoleSessionsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QueryCloudAgentConsoleSessionsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", SandboxSession),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", SandboxSession, undefined, "SandboxSession!"),
 };
 
 const QueryDeploymentEventsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QueryDeploymentEventsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    QueryDeploymentEventsConnectionEdge,
+    undefined,
+    "[QueryDeploymentEventsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QueryDeploymentEventsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", DeploymentEvent),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", DeploymentEvent, undefined, "DeploymentEvent!"),
 };
 
 const QueryDeploymentInstanceExecutionsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QueryDeploymentInstanceExecutionsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    QueryDeploymentInstanceExecutionsConnectionEdge,
+    undefined,
+    "[QueryDeploymentInstanceExecutionsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QueryDeploymentInstanceExecutionsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", DeploymentInstanceExecution),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", DeploymentInstanceExecution, undefined, "DeploymentInstanceExecution!"),
 };
 
 const QueryDeploymentTriggersConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QueryDeploymentTriggersConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    QueryDeploymentTriggersConnectionEdge,
+    undefined,
+    "[QueryDeploymentTriggersConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QueryDeploymentTriggersConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", DeploymentTrigger),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", DeploymentTrigger, undefined, "DeploymentTrigger!"),
 };
 
 const QueryDeploymentsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QueryDeploymentsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    QueryDeploymentsConnectionEdge,
+    undefined,
+    "[QueryDeploymentsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QueryDeploymentsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Deployment),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Deployment, undefined, "Deployment!"),
 };
 
 const QueryEnvironmentPatchesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QueryEnvironmentPatchesConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    QueryEnvironmentPatchesConnectionEdge,
+    undefined,
+    "[QueryEnvironmentPatchesConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QueryEnvironmentPatchesConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", EnvironmentPatch),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", EnvironmentPatch, undefined, "EnvironmentPatch!"),
 };
 
 const QueryEnvironmentsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QueryEnvironmentsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    QueryEnvironmentsConnectionEdge,
+    undefined,
+    "[QueryEnvironmentsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QueryEnvironmentsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Environment),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Environment, undefined, "Environment!"),
 };
 
 const QueryEventsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QueryEventsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", QueryEventsConnectionEdge, undefined, "[QueryEventsConnectionEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QueryEventsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Event),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Event, undefined, "Event!"),
 };
 
 const QueryNotificationDeliveriesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QueryNotificationDeliveriesConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    QueryNotificationDeliveriesConnectionEdge,
+    undefined,
+    "[QueryNotificationDeliveriesConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QueryNotificationDeliveriesConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", NotificationDelivery),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", NotificationDelivery, undefined, "NotificationDelivery!"),
 };
 
 const QueryObservabilityDashboardsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QueryObservabilityDashboardsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    QueryObservabilityDashboardsConnectionEdge,
+    undefined,
+    "[QueryObservabilityDashboardsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QueryObservabilityDashboardsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", ObservabilityDashboard),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", ObservabilityDashboard, undefined, "ObservabilityDashboard!"),
 };
 
 const QueryPasskeysConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QueryPasskeysConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    QueryPasskeysConnectionEdge,
+    undefined,
+    "[QueryPasskeysConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QueryPasskeysConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Passkey),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Passkey, undefined, "Passkey!"),
 };
 
 const QueryProjectTokensConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QueryProjectTokensConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    QueryProjectTokensConnectionEdge,
+    undefined,
+    "[QueryProjectTokensConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QueryProjectTokensConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", ProjectToken),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", ProjectToken, undefined, "ProjectToken!"),
 };
 
 const QueryProjectsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QueryProjectsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    QueryProjectsConnectionEdge,
+    undefined,
+    "[QueryProjectsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QueryProjectsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Project),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Project, undefined, "Project!"),
 };
 
 const QuerySandboxSessionsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QuerySandboxSessionsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    QuerySandboxSessionsConnectionEdge,
+    undefined,
+    "[QuerySandboxSessionsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QuerySandboxSessionsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", SandboxSession),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", SandboxSession, undefined, "SandboxSession!"),
 };
 
 const QuerySandboxesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QuerySandboxesConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    QuerySandboxesConnectionEdge,
+    undefined,
+    "[QuerySandboxesConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QuerySandboxesConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Sandbox),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Sandbox, undefined, "Sandbox!"),
 };
 
 const QuerySessionsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QuerySessionsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    QuerySessionsConnectionEdge,
+    undefined,
+    "[QuerySessionsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QuerySessionsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Session),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Session, undefined, "Session!"),
 };
 
 const QuerySshPublicKeysConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QuerySshPublicKeysConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    QuerySshPublicKeysConnectionEdge,
+    undefined,
+    "[QuerySshPublicKeysConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QuerySshPublicKeysConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", SshPublicKey),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", SshPublicKey, undefined, "SshPublicKey!"),
 };
 
 const QueryTeamTemplatesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QueryTeamTemplatesConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    QueryTeamTemplatesConnectionEdge,
+    undefined,
+    "[QueryTeamTemplatesConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QueryTeamTemplatesConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Template),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Template, undefined, "Template!"),
 };
 
 const QueryTemplateSearchConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QueryTemplateSearchConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    QueryTemplateSearchConnectionEdge,
+    undefined,
+    "[QueryTemplateSearchConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QueryTemplateSearchConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", TemplateSearchResult),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", TemplateSearchResult, undefined, "TemplateSearchResult!"),
 };
 
 const QueryTemplatesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QueryTemplatesConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    QueryTemplatesConnectionEdge,
+    undefined,
+    "[QueryTemplatesConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QueryTemplatesConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Template),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Template, undefined, "Template!"),
 };
 
 const QueryTrustedDomainsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QueryTrustedDomainsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    QueryTrustedDomainsConnectionEdge,
+    undefined,
+    "[QueryTrustedDomainsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QueryTrustedDomainsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", TrustedDomain),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", TrustedDomain, undefined, "TrustedDomain!"),
 };
 
 const QueryUserTemplatesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QueryUserTemplatesConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    QueryUserTemplatesConnectionEdge,
+    undefined,
+    "[QueryUserTemplatesConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QueryUserTemplatesConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Template),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Template, undefined, "Template!"),
 };
 
 const QueryWorkspaceApiTokensConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QueryWorkspaceApiTokensConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    QueryWorkspaceApiTokensConnectionEdge,
+    undefined,
+    "[QueryWorkspaceApiTokensConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QueryWorkspaceApiTokensConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", ApiToken),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", ApiToken, undefined, "ApiToken!"),
 };
 
 const QueryWorkspaceIdentityProvidersConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QueryWorkspaceIdentityProvidersConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    QueryWorkspaceIdentityProvidersConnectionEdge,
+    undefined,
+    "[QueryWorkspaceIdentityProvidersConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QueryWorkspaceIdentityProvidersConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", WorkspaceIdentityProvider),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", WorkspaceIdentityProvider, undefined, "WorkspaceIdentityProvider!"),
 };
 
 const QueryWorkspaceTemplatesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", QueryWorkspaceTemplatesConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    QueryWorkspaceTemplatesConnectionEdge,
+    undefined,
+    "[QueryWorkspaceTemplatesConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const QueryWorkspaceTemplatesConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Template),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Template, undefined, "Template!"),
 };
 
 const RailqlCursorsFields: TypeMeta["fields"] = {
-  newest: scalarField("newest"),
-  oldest: scalarField("oldest"),
+  newest: scalarField("newest", { type: "String" }),
+  oldest: scalarField("oldest", { type: "String" }),
 };
 
 const RailqlDiagnosticFields: TypeMeta["fields"] = {
-  code: scalarField("code"),
-  details: scalarField("details"),
-  end: scalarField("end"),
-  fix: objectField("fix", RailqlFix),
-  message: scalarField("message"),
-  severity: scalarField("severity"),
-  start: scalarField("start"),
+  code: scalarField("code", { type: "String!" }),
+  details: scalarField("details", { type: "JSON" }),
+  end: scalarField("end", { type: "Int!" }),
+  fix: objectField("fix", RailqlFix, undefined, "RailqlFix"),
+  message: scalarField("message", { type: "String!" }),
+  severity: scalarField("severity", { type: "String!" }),
+  start: scalarField("start", { type: "Int!" }),
 };
 
 const RailqlEventSourceFields: TypeMeta["fields"] = {
-  attributes: scalarField("attributes"),
-  countUnit: scalarField("countUnit"),
-  description: scalarField("description"),
-  fields: listField("fields", RailqlFieldDefinition),
-  filterOnly: listField("filterOnly", RailqlFilterOnlyDefinition),
-  filterSource: scalarField("filterSource"),
-  foldLabels: scalarField("foldLabels"),
-  hasMessage: scalarField("hasMessage"),
-  labels: listField("labels", RailqlLabelDefinition),
-  retentionDays: scalarField("retentionDays"),
-  retired: listField("retired", RailqlRetiredName),
-  source: scalarField("source"),
+  attributes: scalarField("attributes", { type: "RailqlAttributes!", check: "string" }),
+  countUnit: scalarField("countUnit", { type: "String!" }),
+  description: scalarField("description", { type: "String!" }),
+  fields: listField("fields", RailqlFieldDefinition, undefined, "[RailqlFieldDefinition!]!"),
+  filterOnly: listField(
+    "filterOnly",
+    RailqlFilterOnlyDefinition,
+    undefined,
+    "[RailqlFilterOnlyDefinition!]!",
+  ),
+  filterSource: scalarField("filterSource", { type: "String" }),
+  foldLabels: scalarField("foldLabels", { type: "[String!]!" }),
+  hasMessage: scalarField("hasMessage", { type: "Boolean!" }),
+  labels: listField("labels", RailqlLabelDefinition, undefined, "[RailqlLabelDefinition!]!"),
+  retentionDays: scalarField("retentionDays", { type: "Int!" }),
+  retired: listField("retired", RailqlRetiredName, undefined, "[RailqlRetiredName!]!"),
+  source: scalarField("source", { type: "String!" }),
 };
 
 const RailqlFieldDefinitionFields: TypeMeta["fields"] = {
-  aliases: scalarField("aliases"),
-  description: scalarField("description"),
-  name: scalarField("name"),
-  type: scalarField("type"),
-  unit: scalarField("unit"),
+  aliases: scalarField("aliases", { type: "[String!]!" }),
+  description: scalarField("description", { type: "String!" }),
+  name: scalarField("name", { type: "String!" }),
+  type: scalarField("type", { type: "RailqlFieldType!", check: "string" }),
+  unit: scalarField("unit", { type: "String!" }),
 };
 
 const RailqlFilterOnlyDefinitionFields: TypeMeta["fields"] = {
-  aliases: scalarField("aliases"),
-  case: scalarField("case"),
-  name: scalarField("name"),
-  reason: scalarField("reason"),
-  topLevelOnly: scalarField("topLevelOnly"),
-  values: scalarField("values"),
+  aliases: scalarField("aliases", { type: "[String!]!" }),
+  case: scalarField("case", { type: "RailqlValueCase", check: "string" }),
+  name: scalarField("name", { type: "String!" }),
+  reason: scalarField("reason", { type: "String" }),
+  topLevelOnly: scalarField("topLevelOnly", { type: "Boolean!" }),
+  values: scalarField("values", { type: "[String!]" }),
 };
 
 const RailqlFixFields: TypeMeta["fields"] = {
-  query: scalarField("query"),
-  title: scalarField("title"),
+  query: scalarField("query", { type: "String!" }),
+  title: scalarField("title", { type: "String!" }),
 };
 
 const RailqlHasMoreFields: TypeMeta["fields"] = {
-  newer: scalarField("newer"),
-  older: scalarField("older"),
+  newer: scalarField("newer", { type: "Boolean!" }),
+  older: scalarField("older", { type: "Boolean!" }),
 };
 
 const RailqlLabelFields: TypeMeta["fields"] = {
-  display: scalarField("display"),
-  key: scalarField("key"),
-  value: scalarField("value"),
+  display: scalarField("display", { type: "String" }),
+  key: scalarField("key", { type: "String!" }),
+  value: scalarField("value", { type: "String!" }),
 };
 
 const RailqlLabelDefinitionFields: TypeMeta["fields"] = {
-  aliases: scalarField("aliases"),
-  case: scalarField("case"),
-  description: scalarField("description"),
-  identifier: scalarField("identifier"),
-  isId: scalarField("isId"),
-  name: scalarField("name"),
-  topLevelOnly: scalarField("topLevelOnly"),
-  values: scalarField("values"),
+  aliases: scalarField("aliases", { type: "[String!]!" }),
+  case: scalarField("case", { type: "RailqlValueCase", check: "string" }),
+  description: scalarField("description", { type: "String!" }),
+  identifier: scalarField("identifier", { type: "Boolean!" }),
+  isId: scalarField("isId", { type: "Boolean!" }),
+  name: scalarField("name", { type: "String!" }),
+  topLevelOnly: scalarField("topLevelOnly", { type: "Boolean!" }),
+  values: scalarField("values", { type: "[String!]" }),
 };
 
 const RailqlMetricDefinitionFields: TypeMeta["fields"] = {
-  description: scalarField("description"),
-  kind: scalarField("kind"),
-  name: scalarField("name"),
-  pointLabels: scalarField("pointLabels"),
-  resourceLabels: scalarField("resourceLabels"),
-  unit: scalarField("unit"),
+  description: scalarField("description", { type: "String!" }),
+  kind: scalarField("kind", { type: "RailqlKind!", check: "string" }),
+  name: scalarField("name", { type: "String!" }),
+  pointLabels: scalarField("pointLabels", { type: "[String!]!" }),
+  resourceLabels: scalarField("resourceLabels", { type: "[String!]!" }),
+  unit: scalarField("unit", { type: "String!" }),
 };
 
 const RailqlRankingFields: TypeMeta["fields"] = {
-  bound: scalarField("bound"),
-  end: scalarField("end"),
-  exact: scalarField("exact"),
-  start: scalarField("start"),
+  bound: scalarField("bound", { type: "Float" }),
+  end: scalarField("end", { type: "Int!" }),
+  exact: scalarField("exact", { type: "Boolean!" }),
+  start: scalarField("start", { type: "Int!" }),
 };
 
 const RailqlRetiredNameFields: TypeMeta["fields"] = {
-  name: scalarField("name"),
-  replacedBy: scalarField("replacedBy"),
+  name: scalarField("name", { type: "String!" }),
+  replacedBy: scalarField("replacedBy", { type: "[String!]!" }),
 };
 
 const RailqlRowFields: TypeMeta["fields"] = {
-  display: scalarField("display"),
-  values: scalarField("values"),
+  display: scalarField("display", { type: "[String]!" }),
+  values: scalarField("values", { type: "[JSON]!" }),
 };
 
 const RailqlRowColumnFields: TypeMeta["fields"] = {
-  name: scalarField("name"),
-  type: scalarField("type"),
+  name: scalarField("name", { type: "String!" }),
+  type: scalarField("type", { type: "RailqlFieldType!", check: "string" }),
 };
 
 const RailqlRowsResultFields: TypeMeta["fields"] = {
-  columns: listField("columns", RailqlRowColumn),
-  cursors: objectField("cursors", RailqlCursors),
-  hasMore: objectField("hasMore", RailqlHasMore),
-  histogram: objectField("histogram", RailqlSeriesResult),
-  rangeEnd: scalarField("rangeEnd"),
-  rangeStart: scalarField("rangeStart"),
-  rows: listField("rows", RailqlRow),
-  warnings: listField("warnings", RailqlWarning),
+  columns: listField("columns", RailqlRowColumn, undefined, "[RailqlRowColumn!]!"),
+  cursors: objectField("cursors", RailqlCursors, undefined, "RailqlCursors!"),
+  hasMore: objectField("hasMore", RailqlHasMore, undefined, "RailqlHasMore!"),
+  histogram: objectField("histogram", RailqlSeriesResult, undefined, "RailqlSeriesResult"),
+  rangeEnd: scalarField("rangeEnd", { type: "DateTime!", check: "string" }),
+  rangeStart: scalarField("rangeStart", { type: "DateTime!", check: "string" }),
+  rows: listField("rows", RailqlRow, undefined, "[RailqlRow!]!"),
+  warnings: listField("warnings", RailqlWarning, undefined, "[RailqlWarning!]!"),
 };
 
 const RailqlScalarResultFields: TypeMeta["fields"] = {
-  unit: scalarField("unit"),
-  value: scalarField("value"),
+  unit: scalarField("unit", { type: "String!" }),
+  value: scalarField("value", { type: "Float!" }),
 };
 
 const RailqlSchemaFields: TypeMeta["fields"] = {
-  events: listField("events", RailqlEventSource),
-  metricLabels: listField("metricLabels", RailqlLabelDefinition),
-  metrics: listField("metrics", RailqlMetricDefinition),
-  version: scalarField("version"),
+  events: listField("events", RailqlEventSource, undefined, "[RailqlEventSource!]!"),
+  metricLabels: listField(
+    "metricLabels",
+    RailqlLabelDefinition,
+    undefined,
+    "[RailqlLabelDefinition!]!",
+  ),
+  metrics: listField("metrics", RailqlMetricDefinition, undefined, "[RailqlMetricDefinition!]!"),
+  version: scalarField("version", { type: "String!" }),
 };
 
 const RailqlSeriesFields: TypeMeta["fields"] = {
-  labels: listField("labels", RailqlLabel),
-  other: scalarField("other"),
-  values: scalarField("values"),
+  labels: listField("labels", RailqlLabel, undefined, "[RailqlLabel!]!"),
+  other: scalarField("other", { type: "[String!]!" }),
+  values: scalarField("values", { type: "[JSON]!" }),
 };
 
 const RailqlSeriesResultFields: TypeMeta["fields"] = {
-  kind: scalarField("kind"),
-  liveTail: scalarField("liveTail"),
-  rangeEnd: scalarField("rangeEnd"),
-  rangeStart: scalarField("rangeStart"),
-  rankings: listField("rankings", RailqlRanking),
-  series: listField("series", RailqlSeries),
-  stepSeconds: scalarField("stepSeconds"),
-  timestamps: scalarField("timestamps"),
-  unit: scalarField("unit"),
-  warnings: listField("warnings", RailqlWarning),
-  windowSeconds: scalarField("windowSeconds"),
+  kind: scalarField("kind", { type: "RailqlKind!", check: "string" }),
+  liveTail: scalarField("liveTail", { type: "Boolean!" }),
+  rangeEnd: scalarField("rangeEnd", { type: "DateTime!", check: "string" }),
+  rangeStart: scalarField("rangeStart", { type: "DateTime!", check: "string" }),
+  rankings: listField("rankings", RailqlRanking, undefined, "[RailqlRanking!]!"),
+  series: listField("series", RailqlSeries, undefined, "[RailqlSeries!]!"),
+  stepSeconds: scalarField("stepSeconds", { type: "Int!" }),
+  timestamps: scalarField("timestamps", { type: "[Int!]!" }),
+  unit: scalarField("unit", { type: "String!" }),
+  warnings: listField("warnings", RailqlWarning, undefined, "[RailqlWarning!]!"),
+  windowSeconds: scalarField("windowSeconds", { type: "Int" }),
 };
 
 const RailqlValidationFields: TypeMeta["fields"] = {
-  canonical: scalarField("canonical"),
-  columns: listField("columns", RailqlRowColumn),
-  diagnostics: listField("diagnostics", RailqlDiagnostic),
-  keys: scalarField("keys"),
-  kind: scalarField("kind"),
-  resultType: scalarField("resultType"),
-  source: scalarField("source"),
-  unit: scalarField("unit"),
-  valid: scalarField("valid"),
-  windowSeconds: scalarField("windowSeconds"),
+  canonical: scalarField("canonical", { type: "String" }),
+  columns: listField("columns", RailqlRowColumn, undefined, "[RailqlRowColumn!]"),
+  diagnostics: listField("diagnostics", RailqlDiagnostic, undefined, "[RailqlDiagnostic!]!"),
+  keys: scalarField("keys", { type: "[String!]" }),
+  kind: scalarField("kind", { type: "RailqlKind", check: "string" }),
+  resultType: scalarField("resultType", { type: "RailqlResultType", check: "string" }),
+  source: scalarField("source", { type: "String" }),
+  unit: scalarField("unit", { type: "String" }),
+  valid: scalarField("valid", { type: "Boolean!" }),
+  windowSeconds: scalarField("windowSeconds", { type: "Int" }),
 };
 
 const RailqlWarningFields: TypeMeta["fields"] = {
-  code: scalarField("code"),
-  details: scalarField("details"),
-  message: scalarField("message"),
+  code: scalarField("code", { type: "String!" }),
+  details: scalarField("details", { type: "JSON" }),
+  message: scalarField("message", { type: "String!" }),
 };
 
 const RailwayDomainFields: TypeMeta["fields"] = {
-  autoRenewEnabled: scalarField("autoRenewEnabled"),
-  connectedServiceInstances: listField("connectedServiceInstances", ConnectedServiceInstance),
-  createdAt: scalarField("createdAt"),
-  domain: scalarField("domain"),
-  id: scalarField("id"),
-  nameservers: objectField("nameservers", RailwayDomainNameservers),
-  nextBillingDate: scalarField("nextBillingDate"),
-  purchasePrice: scalarField("purchasePrice"),
-  registrationYears: scalarField("registrationYears"),
-  renewalPrice: scalarField("renewalPrice"),
-  status: scalarField("status"),
-  workspaceId: scalarField("workspaceId"),
-  workspaceName: scalarField("workspaceName"),
+  autoRenewEnabled: scalarField("autoRenewEnabled", { type: "Boolean!" }),
+  connectedServiceInstances: listField(
+    "connectedServiceInstances",
+    ConnectedServiceInstance,
+    undefined,
+    "[ConnectedServiceInstance!]!",
+  ),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  domain: scalarField("domain", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  nameservers: objectField(
+    "nameservers",
+    RailwayDomainNameservers,
+    undefined,
+    "RailwayDomainNameservers!",
+  ),
+  nextBillingDate: scalarField("nextBillingDate", { type: "DateTime", check: "string" }),
+  purchasePrice: scalarField("purchasePrice", { type: "Int!" }),
+  registrationYears: scalarField("registrationYears", { type: "Int!" }),
+  renewalPrice: scalarField("renewalPrice", { type: "Int!" }),
+  status: scalarField("status", { type: "RailwayDomainStatus!", check: "string" }),
+  workspaceId: scalarField("workspaceId", { type: "String!" }),
+  workspaceName: scalarField("workspaceName", { type: "String" }),
 };
 
 const RailwayDomainDnsRecordFields: TypeMeta["fields"] = {
-  answer: scalarField("answer"),
-  domainName: scalarField("domainName"),
-  fqdn: scalarField("fqdn"),
-  host: scalarField("host"),
-  id: scalarField("id"),
-  priority: scalarField("priority"),
-  ttl: scalarField("ttl"),
-  type: scalarField("type"),
+  answer: scalarField("answer", { type: "String!" }),
+  domainName: scalarField("domainName", { type: "String!" }),
+  fqdn: scalarField("fqdn", { type: "String!" }),
+  host: scalarField("host", { type: "String!" }),
+  id: scalarField("id", { type: "Int!" }),
+  priority: scalarField("priority", { type: "Int" }),
+  ttl: scalarField("ttl", { type: "Int!" }),
+  type: scalarField("type", { type: "RailwayDomainDnsRecordType!", check: "string" }),
 };
 
 const RailwayDomainEmailForwardingLimitsFields: TypeMeta["fields"] = {
-  maxAliases: scalarField("maxAliases"),
+  maxAliases: scalarField("maxAliases", { type: "Int!" }),
 };
 
 const RailwayDomainEmailForwardingRuleFields: TypeMeta["fields"] = {
-  alias: scalarField("alias"),
-  destination: scalarField("destination"),
+  alias: scalarField("alias", { type: "String!" }),
+  destination: scalarField("destination", { type: "String!" }),
 };
 
 const RailwayDomainEmailForwardingTeardownFields: TypeMeta["fields"] = {
-  addressesRemoved: scalarField("addressesRemoved"),
-  mailRecordsRemoved: scalarField("mailRecordsRemoved"),
+  addressesRemoved: scalarField("addressesRemoved", { type: "Int!" }),
+  mailRecordsRemoved: scalarField("mailRecordsRemoved", { type: "Int!" }),
 };
 
 const RailwayDomainNameserversFields: TypeMeta["fields"] = {
-  isDefault: scalarField("isDefault"),
-  nameservers: scalarField("nameservers"),
+  isDefault: scalarField("isDefault", { type: "Boolean!" }),
+  nameservers: scalarField("nameservers", { type: "[String!]!" }),
 };
 
 const RecoveryCodesFields: TypeMeta["fields"] = {
-  recoveryCodes: scalarField("recoveryCodes", { sensitive: true }),
+  recoveryCodes: scalarField("recoveryCodes", { sensitive: true, type: "[String!]!" }),
 };
 
 const ReferralInfoFields: TypeMeta["fields"] = {
-  code: scalarField("code"),
-  id: scalarField("id"),
-  referralStats: objectField("referralStats", ReferralStats),
-  status: scalarField("status"),
+  code: scalarField("code", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  referralStats: objectField("referralStats", ReferralStats, undefined, "ReferralStats!"),
+  status: scalarField("status", { type: "String!" }),
 };
 
 const ReferralStatsFields: TypeMeta["fields"] = {
-  credited: scalarField("credited"),
-  pending: scalarField("pending"),
+  credited: scalarField("credited", { type: "Int!" }),
+  pending: scalarField("pending", { type: "Int!" }),
 };
 
 const ReferralUserFields: TypeMeta["fields"] = {
-  code: scalarField("code"),
-  id: scalarField("id"),
-  status: scalarField("status"),
+  code: scalarField("code", { type: "String!" }),
+  id: scalarField("id", { type: "String!" }),
+  status: scalarField("status", { type: "ReferralStatus!", check: "string" }),
 };
 
 const RegionFields: TypeMeta["fields"] = {
-  country: scalarField("country"),
-  deploymentConstraints: objectField("deploymentConstraints", RegionDeploymentConstraints),
-  id: scalarField("id"),
-  location: scalarField("location"),
-  name: scalarField("name"),
-  region: scalarField("region"),
-  workspaceId: scalarField("workspaceId"),
+  country: scalarField("country", { type: "String!" }),
+  deploymentConstraints: objectField(
+    "deploymentConstraints",
+    RegionDeploymentConstraints,
+    undefined,
+    "RegionDeploymentConstraints",
+  ),
+  id: scalarField("id", { type: "String" }),
+  location: scalarField("location", { type: "String!" }),
+  name: scalarField("name", { type: "String!" }),
+  region: scalarField("region", { type: "String" }),
+  workspaceId: scalarField("workspaceId", { type: "String" }),
 };
 
 const RegionDeploymentConstraintsFields: TypeMeta["fields"] = {
-  deprecationInfo: objectField("deprecationInfo", RegionDeprecationInfo),
+  deprecationInfo: objectField(
+    "deprecationInfo",
+    RegionDeprecationInfo,
+    undefined,
+    "RegionDeprecationInfo",
+  ),
 };
 
 const RegionDeprecationInfoFields: TypeMeta["fields"] = {
-  isDeprecated: scalarField("isDeprecated"),
-  replacementRegion: scalarField("replacementRegion"),
+  isDeprecated: scalarField("isDeprecated", { type: "Boolean!" }),
+  replacementRegion: scalarField("replacementRegion", { type: "String!" }),
 };
 
 const ResolvedFileConfigFields: TypeMeta["fields"] = {
-  commitHash: scalarField("commitHash"),
-  configFile: scalarField("configFile"),
-  deploymentId: scalarField("deploymentId"),
-  fileManifest: scalarField("fileManifest"),
-  propertyFileMapping: scalarField("propertyFileMapping"),
-  repo: scalarField("repo"),
-  resolvedAt: scalarField("resolvedAt"),
+  commitHash: scalarField("commitHash", { type: "String" }),
+  configFile: scalarField("configFile", { type: "String" }),
+  deploymentId: scalarField("deploymentId", { type: "String!" }),
+  fileManifest: scalarField("fileManifest", { type: "JSON!" }),
+  propertyFileMapping: scalarField("propertyFileMapping", { type: "JSON!" }),
+  repo: scalarField("repo", { type: "String" }),
+  resolvedAt: scalarField("resolvedAt", { type: "DateTime!", check: "string" }),
 };
 
 const ResourceAccessFields: TypeMeta["fields"] = {
-  deployment: objectField("deployment", AccessRule),
-  project: objectField("project", AccessRule),
+  deployment: objectField("deployment", AccessRule, undefined, "AccessRule!"),
+  project: objectField("project", AccessRule, undefined, "AccessRule!"),
+};
+
+const ResourceLimitFields: TypeMeta["fields"] = {
+  kind: scalarField("kind", { type: "ResourceLimitKind!", check: "string" }),
+  max: scalarField("max", { type: "Int!" }),
+  used: scalarField("used", { type: "Int!" }),
 };
 
 const SSHSignupClaimableWorkspaceFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
-  name: scalarField("name"),
+  id: scalarField("id", { type: "String!" }),
+  name: scalarField("name", { type: "String!" }),
 };
 
 const SSHSignupInfoFields: TypeMeta["fields"] = {
-  claimableWorkspaces: listField("claimableWorkspaces", SSHSignupClaimableWorkspace),
-  fingerprint: scalarField("fingerprint"),
-  origin: objectField("origin", SSHSignupOrigin),
-  trial: objectField("trial", SSHSignupTrial),
+  claimableWorkspaces: listField(
+    "claimableWorkspaces",
+    SSHSignupClaimableWorkspace,
+    undefined,
+    "[SSHSignupClaimableWorkspace!]!",
+  ),
+  fingerprint: scalarField("fingerprint", { type: "String!" }),
+  origin: objectField("origin", SSHSignupOrigin, undefined, "SSHSignupOrigin!"),
+  trial: objectField("trial", SSHSignupTrial, undefined, "SSHSignupTrial"),
 };
 
 const SSHSignupOriginFields: TypeMeta["fields"] = {
-  ip: scalarField("ip"),
-  requestedAt: scalarField("requestedAt"),
-  sameNetwork: scalarField("sameNetwork"),
+  ip: scalarField("ip", { type: "String" }),
+  requestedAt: scalarField("requestedAt", { type: "DateTime!", check: "string" }),
+  sameNetwork: scalarField("sameNetwork", { type: "Boolean!" }),
 };
 
 const SSHSignupTrialFields: TypeMeta["fields"] = {
-  buildExpiresAt: scalarField("buildExpiresAt"),
-  cloudAgentId: scalarField("cloudAgentId"),
-  projectId: scalarField("projectId"),
-  projectName: scalarField("projectName"),
+  buildExpiresAt: scalarField("buildExpiresAt", { type: "DateTime", check: "string" }),
+  cloudAgentId: scalarField("cloudAgentId", { type: "String" }),
+  projectId: scalarField("projectId", { type: "String!" }),
+  projectName: scalarField("projectName", { type: "String!" }),
 };
 
 const SandboxFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  domains: listField("domains", SandboxDomain),
-  environmentId: scalarField("environmentId"),
-  failureReason: scalarField("failureReason"),
-  id: scalarField("id"),
-  idleTimeoutMinutes: scalarField("idleTimeoutMinutes"),
-  image: scalarField("image"),
-  name: scalarField("name"),
-  networkIsolation: scalarField("networkIsolation"),
-  privateDomain: scalarField("privateDomain"),
-  region: scalarField("region"),
-  status: scalarField("status"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  destroyAfterIdleMinutes: scalarField("destroyAfterIdleMinutes", { type: "Int" }),
+  domains: listField("domains", SandboxDomain, undefined, "[SandboxDomain!]!"),
+  environmentId: scalarField("environmentId", { type: "String!" }),
+  failureReason: scalarField("failureReason", { type: "SandboxFailureReason", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  idleTimeoutMinutes: scalarField("idleTimeoutMinutes", { type: "Int" }),
+  image: scalarField("image", { type: "String" }),
+  name: scalarField("name", { type: "String" }),
+  networkIsolation: scalarField("networkIsolation", {
+    type: "SandboxNetworkIsolation!",
+    check: "string",
+  }),
+  privateDomain: scalarField("privateDomain", { type: "String" }),
+  region: scalarField("region", { type: "String!" }),
+  sleepAfterIdleMinutes: scalarField("sleepAfterIdleMinutes", { type: "Int" }),
+  status: scalarField("status", { type: "SandboxStatus!", check: "string" }),
 };
 
 const SandboxCheckpointFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  environmentId: scalarField("environmentId"),
-  id: scalarField("id"),
-  key: scalarField("key"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  environmentId: scalarField("environmentId", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  key: scalarField("key", { type: "String!" }),
 };
 
 const SandboxDomainFields: TypeMeta["fields"] = {
-  domain: scalarField("domain"),
-  port: scalarField("port"),
-  prefix: scalarField("prefix"),
+  domain: scalarField("domain", { type: "String!" }),
+  port: scalarField("port", { type: "Int!" }),
+  prefix: scalarField("prefix", { type: "String!" }),
 };
 
 const SandboxExecResultFields: TypeMeta["fields"] = {
-  exitCode: scalarField("exitCode"),
-  stderr: scalarField("stderr"),
-  stdout: scalarField("stdout"),
-  timedOut: scalarField("timedOut"),
-  truncated: scalarField("truncated"),
+  exitCode: scalarField("exitCode", { type: "Int!" }),
+  stderr: scalarField("stderr", { type: "String!" }),
+  stdout: scalarField("stdout", { type: "String!" }),
+  timedOut: scalarField("timedOut", { type: "Boolean!" }),
+  truncated: scalarField("truncated", { type: "Boolean!" }),
 };
 
 const SandboxSessionFields: TypeMeta["fields"] = {
-  attached: scalarField("attached"),
-  command: scalarField("command"),
-  createdAt: scalarField("createdAt"),
-  foregroundActive: scalarField("foregroundActive"),
-  kind: scalarField("kind"),
-  name: scalarField("name"),
-  runState: objectField("runState", SandboxSessionRunState),
+  attached: scalarField("attached", { type: "Boolean!" }),
+  command: scalarField("command", { type: "String!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime", check: "string" }),
+  foregroundActive: scalarField("foregroundActive", { type: "Boolean" }),
+  kind: scalarField("kind", { type: "SandboxSessionKind!", check: "string" }),
+  name: scalarField("name", { type: "String!" }),
+  runState: objectField("runState", SandboxSessionRunState, undefined, "SandboxSessionRunState!"),
 };
 
 const SandboxSessionRunStateFields: TypeMeta["fields"] = {
-  exitCode: scalarField("exitCode"),
-  exitedAt: scalarField("exitedAt"),
-  running: scalarField("running"),
+  exitCode: scalarField("exitCode", { type: "Int!" }),
+  exitedAt: scalarField("exitedAt", { type: "DateTime", check: "string" }),
+  running: scalarField("running", { type: "Boolean!" }),
 };
 
 const SandboxTemplateBuildFields: TypeMeta["fields"] = {
-  environmentId: scalarField("environmentId"),
-  id: scalarField("id"),
-  status: scalarField("status"),
+  environmentId: scalarField("environmentId", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  status: scalarField("status", { type: "SandboxTemplateBuildStatus!", check: "string" }),
 };
 
 const ServiceFields: TypeMeta["fields"] = {
-  autoInstrumentationEnabled: scalarField("autoInstrumentationEnabled"),
-  createdAt: scalarField("createdAt"),
-  deletedAt: scalarField("deletedAt"),
-  deployments: connectionField("deployments", Deployment, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
+  autoInstrumentationEnabled: scalarField("autoInstrumentationEnabled", { type: "Boolean!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  deletedAt: scalarField("deletedAt", { type: "DateTime", check: "string" }),
+  deployments: connectionField(
+    "deployments",
+    Deployment,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "ServiceDeploymentsConnection!",
+  ),
+  featureFlags: scalarField("featureFlags", {
+    type: "[ActiveServiceFeatureFlag!]!",
+    check: "string",
   }),
-  featureFlags: scalarField("featureFlags"),
-  groupId: scalarField("groupId"),
-  hasHiddenRegistryCredentialsFromTemplate: scalarField("hasHiddenRegistryCredentialsFromTemplate"),
-  icon: scalarField("icon"),
-  id: scalarField("id"),
-  isRestricted: scalarField("isRestricted"),
-  kind: scalarField("kind"),
-  livenessEnabled: scalarField("livenessEnabled"),
-  name: scalarField("name"),
+  groupId: scalarField("groupId", { type: "String" }),
+  hasHiddenRegistryCredentialsFromTemplate: scalarField(
+    "hasHiddenRegistryCredentialsFromTemplate",
+    { type: "Boolean!" },
+  ),
+  icon: scalarField("icon", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  isRestricted: scalarField("isRestricted", { type: "Boolean!" }),
+  kind: scalarField("kind", { type: "ServiceKind", check: "string" }),
+  livenessEnabled: scalarField("livenessEnabled", { type: "Boolean!" }),
+  name: scalarField("name", { type: "String!" }),
   pendingTakedownAcknowledgment: objectField(
     "pendingTakedownAcknowledgment",
     ServiceTakedownAcknowledgment,
+    undefined,
+    "ServiceTakedownAcknowledgment",
   ),
-  project: objectField("project", Project),
-  projectId: scalarField("projectId"),
-  repoTriggers: connectionField("repoTriggers", DeploymentTrigger, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
-  }),
-  serviceInstances: connectionField("serviceInstances", ServiceInstance, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
-  }),
-  takedownAcknowledgments: listField("takedownAcknowledgments", ServiceTakedownAcknowledgment),
-  templateId: scalarField("templateId"),
-  templateServiceId: scalarField("templateServiceId"),
-  templateThreadSlug: scalarField("templateThreadSlug"),
-  tracingEnabled: scalarField("tracingEnabled"),
-  updatedAt: scalarField("updatedAt"),
+  project: objectField("project", Project, undefined, "Project!"),
+  projectId: scalarField("projectId", { type: "String!" }),
+  repoTriggers: connectionField(
+    "repoTriggers",
+    DeploymentTrigger,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "ServiceRepoTriggersConnection!",
+  ),
+  serviceInstances: connectionField(
+    "serviceInstances",
+    ServiceInstance,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "ServiceServiceInstancesConnection!",
+  ),
+  takedownAcknowledgments: listField(
+    "takedownAcknowledgments",
+    ServiceTakedownAcknowledgment,
+    undefined,
+    "[ServiceTakedownAcknowledgment!]!",
+  ),
+  templateId: scalarField("templateId", { type: "String" }),
+  templateServiceId: scalarField("templateServiceId", { type: "String" }),
+  templateThreadSlug: scalarField("templateThreadSlug", { type: "String" }),
+  tracingEnabled: scalarField("tracingEnabled", { type: "Boolean" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const ServiceBackupInfoFields: TypeMeta["fields"] = {
-  schedules: scalarField("schedules"),
-  serviceId: scalarField("serviceId"),
-  serviceName: scalarField("serviceName"),
+  schedules: scalarField("schedules", {
+    type: "[VolumeInstanceBackupScheduleKind!]!",
+    check: "string",
+  }),
+  serviceId: scalarField("serviceId", { type: "String!" }),
+  serviceName: scalarField("serviceName", { type: "String!" }),
 };
 
 const ServiceDeploymentsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", ServiceDeploymentsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    ServiceDeploymentsConnectionEdge,
+    undefined,
+    "[ServiceDeploymentsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const ServiceDeploymentsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Deployment),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Deployment, undefined, "Deployment!"),
 };
 
 const ServiceDomainFields: TypeMeta["fields"] = {
-  cdnMode: scalarField("cdnMode"),
-  createdAt: scalarField("createdAt"),
-  deletedAt: scalarField("deletedAt"),
-  domain: scalarField("domain"),
-  edgeId: scalarField("edgeId"),
-  environmentId: scalarField("environmentId"),
-  id: scalarField("id"),
-  newDomainName: scalarField("newDomainName"),
-  newHostLabel: scalarField("newHostLabel"),
-  projectId: scalarField("projectId"),
-  serviceId: scalarField("serviceId"),
-  suffix: scalarField("suffix"),
-  syncStatus: scalarField("syncStatus"),
-  targetPort: scalarField("targetPort"),
-  updatedAt: scalarField("updatedAt"),
+  cdnMode: scalarField("cdnMode", { type: "String" }),
+  createdAt: scalarField("createdAt", { type: "DateTime", check: "string" }),
+  deletedAt: scalarField("deletedAt", { type: "DateTime", check: "string" }),
+  domain: scalarField("domain", { type: "String!" }),
+  edgeId: scalarField("edgeId", { type: "String" }),
+  environmentId: scalarField("environmentId", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  newDomainName: scalarField("newDomainName", { type: "String" }),
+  newHostLabel: scalarField("newHostLabel", { type: "String" }),
+  projectId: scalarField("projectId", { type: "String" }),
+  serviceId: scalarField("serviceId", { type: "String!" }),
+  suffix: scalarField("suffix", { type: "String" }),
+  syncStatus: scalarField("syncStatus", { type: "ServiceDomainSyncStatus!", check: "string" }),
+  targetPort: scalarField("targetPort", { type: "Int" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime", check: "string" }),
 };
 
 const ServiceInstanceFields: TypeMeta["fields"] = {
-  activeDeployments: listField("activeDeployments", Deployment),
-  autoInstrumentationEnabled: scalarField("autoInstrumentationEnabled"),
-  buildCommand: scalarField("buildCommand"),
-  builder: scalarField("builder"),
-  clearance: scalarField("clearance"),
-  clearanceEffective: scalarField("clearanceEffective"),
-  createdAt: scalarField("createdAt"),
-  cronSchedule: scalarField("cronSchedule"),
-  deletedAt: scalarField("deletedAt"),
-  dockerfilePath: scalarField("dockerfilePath"),
-  domains: objectField("domains", AllDomains),
-  drainingSeconds: scalarField("drainingSeconds"),
-  edgeConfig: objectField("edgeConfig", EdgeConfig),
-  environmentId: scalarField("environmentId"),
-  hasEverDeployed: scalarField("hasEverDeployed"),
-  healthcheckCommand: scalarField("healthcheckCommand"),
-  healthcheckPath: scalarField("healthcheckPath"),
-  healthcheckPort: scalarField("healthcheckPort"),
-  healthcheckTimeout: scalarField("healthcheckTimeout"),
-  healthcheckType: scalarField("healthcheckType"),
-  hideUnhealthyReplicas: scalarField("hideUnhealthyReplicas"),
-  id: scalarField("id"),
-  ipv6EgressEnabled: scalarField("ipv6EgressEnabled"),
-  isUpdatable: scalarField("isUpdatable"),
-  latestDeployment: objectField("latestDeployment", Deployment),
-  nextCronRunAt: scalarField("nextCronRunAt"),
-  nixpacksPlan: scalarField("nixpacksPlan"),
-  numReplicas: scalarField("numReplicas"),
-  overlapSeconds: scalarField("overlapSeconds"),
-  preDeployCommand: scalarField("preDeployCommand"),
-  preDeployTimeoutSeconds: scalarField("preDeployTimeoutSeconds"),
-  railpackInfo: scalarField("railpackInfo"),
-  railwayConfigFile: scalarField("railwayConfigFile"),
-  region: scalarField("region"),
-  resolvedFileConfig: objectField("resolvedFileConfig", ResolvedFileConfig),
-  restartPolicyMaxRetries: scalarField("restartPolicyMaxRetries"),
-  restartPolicyType: scalarField("restartPolicyType"),
-  rootDirectory: scalarField("rootDirectory"),
-  service: objectField("service", Service),
-  serviceId: scalarField("serviceId"),
-  serviceName: scalarField("serviceName"),
-  sleepApplication: scalarField("sleepApplication"),
-  source: objectField("source", ServiceSource),
-  startCommand: scalarField("startCommand"),
-  tracingEnabled: scalarField("tracingEnabled"),
-  updatedAt: scalarField("updatedAt"),
-  upstreamUrl: scalarField("upstreamUrl"),
-  usesConfigAsCode: scalarField("usesConfigAsCode"),
-  vmCronPhaseSeconds: scalarField("vmCronPhaseSeconds"),
-  watchPatterns: scalarField("watchPatterns"),
+  activeDeployments: listField("activeDeployments", Deployment, undefined, "[Deployment!]!"),
+  autoInstrumentationEnabled: scalarField("autoInstrumentationEnabled", { type: "Boolean!" }),
+  buildCommand: scalarField("buildCommand", { type: "String" }),
+  builder: scalarField("builder", { type: "Builder!", check: "string" }),
+  clearance: scalarField("clearance", { type: "Boolean" }),
+  clearanceEffective: scalarField("clearanceEffective", { type: "Boolean!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  cronSchedule: scalarField("cronSchedule", { type: "String" }),
+  deletedAt: scalarField("deletedAt", { type: "DateTime", check: "string" }),
+  dockerfilePath: scalarField("dockerfilePath", { type: "String" }),
+  domains: objectField("domains", AllDomains, undefined, "AllDomains!"),
+  drainingSeconds: scalarField("drainingSeconds", { type: "Int" }),
+  edgeConfig: objectField("edgeConfig", EdgeConfig, undefined, "EdgeConfig"),
+  environmentId: scalarField("environmentId", { type: "String!" }),
+  hasEverDeployed: scalarField("hasEverDeployed", { type: "Boolean!" }),
+  healthcheckCommand: scalarField("healthcheckCommand", { type: "String" }),
+  healthcheckPath: scalarField("healthcheckPath", { type: "String" }),
+  healthcheckPort: scalarField("healthcheckPort", { type: "Int" }),
+  healthcheckTimeout: scalarField("healthcheckTimeout", { type: "Int" }),
+  healthcheckType: scalarField("healthcheckType", { type: "HealthcheckType", check: "string" }),
+  hideUnhealthyReplicas: scalarField("hideUnhealthyReplicas", { type: "Boolean!" }),
+  id: scalarField("id", { type: "ID!" }),
+  ipv6EgressEnabled: scalarField("ipv6EgressEnabled", { type: "Boolean" }),
+  isUpdatable: scalarField("isUpdatable", { type: "Boolean!" }),
+  latestDeployment: objectField("latestDeployment", Deployment, undefined, "Deployment"),
+  nextCronRunAt: scalarField("nextCronRunAt", { type: "DateTime", check: "string" }),
+  nixpacksPlan: scalarField("nixpacksPlan", { type: "JSON" }),
+  numReplicas: scalarField("numReplicas", { type: "Int" }),
+  overlapSeconds: scalarField("overlapSeconds", { type: "Int" }),
+  preDeployCommand: scalarField("preDeployCommand", { type: "JSON" }),
+  preDeployTimeoutSeconds: scalarField("preDeployTimeoutSeconds", { type: "Int" }),
+  railpackInfo: scalarField("railpackInfo", { type: "RailpackInfo" }),
+  railwayConfigFile: scalarField("railwayConfigFile", { type: "String" }),
+  region: scalarField("region", { type: "String" }),
+  resolvedFileConfig: objectField(
+    "resolvedFileConfig",
+    ResolvedFileConfig,
+    undefined,
+    "ResolvedFileConfig",
+  ),
+  restartPolicyMaxRetries: scalarField("restartPolicyMaxRetries", { type: "Int!" }),
+  restartPolicyType: scalarField("restartPolicyType", {
+    type: "RestartPolicyType!",
+    check: "string",
+  }),
+  rootDirectory: scalarField("rootDirectory", { type: "String" }),
+  service: objectField("service", Service, undefined, "Service!"),
+  serviceId: scalarField("serviceId", { type: "String!" }),
+  serviceName: scalarField("serviceName", { type: "String!" }),
+  sleepApplication: scalarField("sleepApplication", { type: "Boolean" }),
+  source: objectField("source", ServiceSource, undefined, "ServiceSource"),
+  startCommand: scalarField("startCommand", { type: "String" }),
+  tracingEnabled: scalarField("tracingEnabled", { type: "Boolean!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  upstreamUrl: scalarField("upstreamUrl", { type: "String" }),
+  usesConfigAsCode: scalarField("usesConfigAsCode", { type: "Boolean!" }),
+  vmCronPhaseSeconds: scalarField("vmCronPhaseSeconds", { type: "Int" }),
+  watchPatterns: scalarField("watchPatterns", { type: "[String!]!" }),
 };
 
 const ServiceInstanceAutoDeployStatusFields: TypeMeta["fields"] = {
-  canEnable: scalarField("canEnable"),
-  enabled: scalarField("enabled"),
-  reason: scalarField("reason"),
+  canEnable: scalarField("canEnable", { type: "Boolean!" }),
+  enabled: scalarField("enabled", { type: "Boolean!" }),
+  reason: scalarField("reason", { type: "String" }),
 };
 
 const ServiceInstanceAutoDeployUpdateResultFields: TypeMeta["fields"] = {
-  enabled: scalarField("enabled"),
+  enabled: scalarField("enabled", { type: "Boolean!" }),
 };
 
 const ServiceRepoTriggersConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", ServiceRepoTriggersConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    ServiceRepoTriggersConnectionEdge,
+    undefined,
+    "[ServiceRepoTriggersConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const ServiceRepoTriggersConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", DeploymentTrigger),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", DeploymentTrigger, undefined, "DeploymentTrigger!"),
 };
 
 const ServiceServiceInstancesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", ServiceServiceInstancesConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    ServiceServiceInstancesConnectionEdge,
+    undefined,
+    "[ServiceServiceInstancesConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const ServiceServiceInstancesConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", ServiceInstance),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", ServiceInstance, undefined, "ServiceInstance!"),
 };
 
 const ServiceSourceFields: TypeMeta["fields"] = {
-  image: scalarField("image"),
-  repo: scalarField("repo"),
+  image: scalarField("image", { type: "String" }),
+  repo: scalarField("repo", { type: "String" }),
 };
 
 const ServiceTakedownAcknowledgmentFields: TypeMeta["fields"] = {
-  acknowledgedAt: scalarField("acknowledgedAt"),
-  acknowledgedBy: objectField("acknowledgedBy", UserSummary),
-  acknowledgedStatement: scalarField("acknowledgedStatement"),
-  clearedAt: scalarField("clearedAt"),
-  customerNotice: scalarField("customerNotice"),
-  hasExternalNotice: scalarField("hasExternalNotice"),
-  headline: scalarField("headline"),
-  id: scalarField("id"),
-  instruction: scalarField("instruction"),
-  isApplying: scalarField("isApplying"),
-  noticeKind: scalarField("noticeKind"),
-  noticeUrl: scalarField("noticeUrl"),
-  restrictionId: scalarField("restrictionId"),
-  statement: scalarField("statement"),
-  status: scalarField("status"),
-  takenDownAt: scalarField("takenDownAt"),
+  acknowledgedAt: scalarField("acknowledgedAt", { type: "DateTime", check: "string" }),
+  acknowledgedBy: objectField("acknowledgedBy", UserSummary, undefined, "UserSummary"),
+  acknowledgedStatement: scalarField("acknowledgedStatement", { type: "String" }),
+  clearedAt: scalarField("clearedAt", { type: "DateTime", check: "string" }),
+  customerNotice: scalarField("customerNotice", { type: "String" }),
+  hasExternalNotice: scalarField("hasExternalNotice", { type: "Boolean!" }),
+  headline: scalarField("headline", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  instruction: scalarField("instruction", { type: "String!" }),
+  isApplying: scalarField("isApplying", { type: "Boolean!" }),
+  noticeKind: scalarField("noticeKind", { type: "TakedownNoticeKind!", check: "string" }),
+  noticeUrl: scalarField("noticeUrl", { type: "String!" }),
+  restrictionId: scalarField("restrictionId", { type: "String!" }),
+  statement: scalarField("statement", { type: "String!" }),
+  status: scalarField("status", { type: "TakedownAcknowledgmentStatus!", check: "string" }),
+  takenDownAt: scalarField("takenDownAt", { type: "DateTime!", check: "string" }),
 };
 
 const ServiceTracingStatusFields: TypeMeta["fields"] = {
-  lastEdgeSpanAt: scalarField("lastEdgeSpanAt"),
-  lastServiceSpanAt: scalarField("lastServiceSpanAt"),
-  serviceId: scalarField("serviceId"),
+  lastEdgeSpanAt: scalarField("lastEdgeSpanAt", { type: "DateTime", check: "string" }),
+  lastServiceSpanAt: scalarField("lastServiceSpanAt", { type: "DateTime", check: "string" }),
+  serviceId: scalarField("serviceId", { type: "String!" }),
 };
 
 const SessionFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  expiredAt: scalarField("expiredAt"),
-  id: scalarField("id"),
-  isCurrent: scalarField("isCurrent"),
-  name: scalarField("name"),
-  type: scalarField("type"),
-  updatedAt: scalarField("updatedAt"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  expiredAt: scalarField("expiredAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  isCurrent: scalarField("isCurrent", { type: "Boolean!" }),
+  name: scalarField("name", { type: "String!" }),
+  type: scalarField("type", { type: "SessionType!", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const SignalFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  createdBy: scalarField("createdBy"),
-  default: scalarField("default"),
-  id: scalarField("id"),
-  name: scalarField("name"),
-  owner: scalarField("owner"),
-  rules: scalarField("rules"),
-  type: scalarField("type"),
-  updatedAt: scalarField("updatedAt"),
-  version: scalarField("version"),
-  writableBy: scalarField("writableBy"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  createdBy: scalarField("createdBy", { type: "String" }),
+  default: scalarField("default", { type: "JSON!" }),
+  id: scalarField("id", { type: "ID!" }),
+  name: scalarField("name", { type: "String!" }),
+  owner: scalarField("owner", { type: "String!" }),
+  rules: scalarField("rules", { type: "JSON!" }),
+  type: scalarField("type", { type: "SignalType!", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  version: scalarField("version", { type: "BigInt!", check: "string|number" }),
+  writableBy: scalarField("writableBy", { type: "[String!]!" }),
 };
 
 const SignalChangeFields: TypeMeta["fields"] = {
-  authorId: scalarField("authorId"),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  kind: scalarField("kind"),
-  payload: scalarField("payload"),
-  prevState: scalarField("prevState"),
-  seq: scalarField("seq"),
-  signalId: scalarField("signalId"),
+  authorId: scalarField("authorId", { type: "String" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  kind: scalarField("kind", { type: "SignalChangeKind!", check: "string" }),
+  payload: scalarField("payload", { type: "JSON!" }),
+  prevState: scalarField("prevState", { type: "JSON!" }),
+  seq: scalarField("seq", { type: "BigInt!", check: "string|number" }),
+  signalId: scalarField("signalId", { type: "String!" }),
 };
 
 const SignalEvaluationFields: TypeMeta["fields"] = {
-  reason: scalarField("reason"),
-  trace: scalarField("trace"),
-  value: scalarField("value"),
+  reason: scalarField("reason", { type: "SignalEvaluationReason!", check: "string" }),
+  trace: scalarField("trace", { type: "JSON!" }),
+  value: scalarField("value", { type: "JSON!" }),
 };
 
 const SimilarTemplateFields: TypeMeta["fields"] = {
-  code: scalarField("code"),
-  createdAt: scalarField("createdAt"),
-  creator: objectField("creator", TemplateCreator),
-  deploys: scalarField("deploys"),
-  description: scalarField("description"),
-  health: scalarField("health"),
-  image: scalarField("image"),
-  name: scalarField("name"),
-  teamId: scalarField("teamId"),
-  userId: scalarField("userId"),
-  workspaceId: scalarField("workspaceId"),
+  code: scalarField("code", { type: "String!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  creator: objectField("creator", TemplateCreator, undefined, "TemplateCreator"),
+  deploys: scalarField("deploys", { type: "Int!" }),
+  description: scalarField("description", { type: "String" }),
+  health: scalarField("health", { type: "Float" }),
+  image: scalarField("image", { type: "String" }),
+  name: scalarField("name", { type: "String!" }),
+  teamId: scalarField("teamId", { type: "String" }),
+  userId: scalarField("userId", { type: "String" }),
+  workspaceId: scalarField("workspaceId", { type: "String" }),
 };
 
 const SpendCommitmentFields: TypeMeta["fields"] = {
-  features: scalarField("features"),
-  id: scalarField("id"),
-  minSpendAmountCents: scalarField("minSpendAmountCents"),
+  features: scalarField("features", { type: "[SpendCommitmentFeatureId!]!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  minSpendAmountCents: scalarField("minSpendAmountCents", { type: "Int!" }),
 };
 
 const SshPublicKeyFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  fingerprint: scalarField("fingerprint"),
-  id: scalarField("id"),
-  name: scalarField("name"),
-  publicKey: scalarField("publicKey"),
-  updatedAt: scalarField("updatedAt"),
-  userId: scalarField("userId"),
-  workspaceId: scalarField("workspaceId"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  fingerprint: scalarField("fingerprint", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  name: scalarField("name", { type: "String!" }),
+  publicKey: scalarField("publicKey", { type: "String!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  userId: scalarField("userId", { type: "String" }),
+  workspaceId: scalarField("workspaceId", { type: "String" }),
 };
 
 const StaleWhileRevalidateConfigFields: TypeMeta["fields"] = {
-  enabled: scalarField("enabled"),
+  enabled: scalarField("enabled", { type: "Boolean!" }),
 };
 
 const SubscriptionDiscountFields: TypeMeta["fields"] = {
-  couponId: scalarField("couponId"),
-  couponName: scalarField("couponName"),
+  couponId: scalarField("couponId", { type: "String!" }),
+  couponName: scalarField("couponName", { type: "String!" }),
 };
 
 const SubscriptionItemFields: TypeMeta["fields"] = {
-  itemId: scalarField("itemId"),
-  priceDollars: scalarField("priceDollars"),
-  priceId: scalarField("priceId"),
-  productId: scalarField("productId"),
-  quantity: scalarField("quantity"),
+  itemId: scalarField("itemId", { type: "String!" }),
+  priceDollars: scalarField("priceDollars", { type: "Float" }),
+  priceId: scalarField("priceId", { type: "String!" }),
+  productId: scalarField("productId", { type: "String!" }),
+  quantity: scalarField("quantity", { type: "BigInt", check: "string|number" }),
 };
 
 const TCPProxyFields: TypeMeta["fields"] = {
-  applicationPort: scalarField("applicationPort"),
-  createdAt: scalarField("createdAt"),
-  deletedAt: scalarField("deletedAt"),
-  domain: scalarField("domain"),
-  environmentId: scalarField("environmentId"),
-  id: scalarField("id"),
-  proxyPort: scalarField("proxyPort"),
-  serviceId: scalarField("serviceId"),
-  syncStatus: scalarField("syncStatus"),
-  updatedAt: scalarField("updatedAt"),
+  applicationPort: scalarField("applicationPort", { type: "Int!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime", check: "string" }),
+  deletedAt: scalarField("deletedAt", { type: "DateTime", check: "string" }),
+  domain: scalarField("domain", { type: "String!" }),
+  environmentId: scalarField("environmentId", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  proxyPort: scalarField("proxyPort", { type: "Int!" }),
+  serviceId: scalarField("serviceId", { type: "String!" }),
+  syncStatus: scalarField("syncStatus", { type: "TCPProxySyncStatus!", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime", check: "string" }),
 };
 
 const TeamFields: TypeMeta["fields"] = {
-  adoptionHistory: listField("adoptionHistory", AdoptionInfo),
-  adoptionLevel: scalarField("adoptionLevel"),
-  apiTokenRateLimit: objectField("apiTokenRateLimit", ApiTokenRateLimit),
-  avatar: scalarField("avatar"),
-  createdAt: scalarField("createdAt"),
-  customer: objectField("customer", Customer),
-  id: scalarField("id"),
-  members: listField("members", TeamMember),
-  name: scalarField("name"),
-  preferredRegion: scalarField("preferredRegion"),
-  projects: connectionField("projects", Project, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
-  }),
-  slackChannelId: scalarField("slackChannelId"),
-  teamPermissions: listField("teamPermissions", TeamPermission),
-  updatedAt: scalarField("updatedAt"),
-  workspace: objectField("workspace", Workspace),
+  adoptionHistory: listField("adoptionHistory", AdoptionInfo, undefined, "[AdoptionInfo!]!"),
+  adoptionLevel: scalarField("adoptionLevel", { type: "Float!" }),
+  apiTokenRateLimit: objectField(
+    "apiTokenRateLimit",
+    ApiTokenRateLimit,
+    undefined,
+    "ApiTokenRateLimit",
+  ),
+  avatar: scalarField("avatar", { type: "String" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  customer: objectField("customer", Customer, undefined, "Customer!"),
+  id: scalarField("id", { type: "ID!" }),
+  members: listField("members", TeamMember, undefined, "[TeamMember!]!"),
+  name: scalarField("name", { type: "String!" }),
+  preferredRegion: scalarField("preferredRegion", { type: "String" }),
+  projects: connectionField(
+    "projects",
+    Project,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "TeamProjectsConnection!",
+  ),
+  slackChannelId: scalarField("slackChannelId", { type: "String" }),
+  teamPermissions: listField("teamPermissions", TeamPermission, undefined, "[TeamPermission!]!"),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  workspace: objectField("workspace", Workspace, undefined, "Workspace!"),
 };
 
 const TeamMemberFields: TypeMeta["fields"] = {
-  avatar: scalarField("avatar"),
-  email: scalarField("email"),
-  featureFlags: scalarField("featureFlags"),
-  id: scalarField("id"),
-  name: scalarField("name"),
-  role: scalarField("role"),
+  avatar: scalarField("avatar", { type: "String" }),
+  email: scalarField("email", { type: "String!" }),
+  featureFlags: scalarField("featureFlags", { type: "[ActiveFeatureFlag!]", check: "string" }),
+  id: scalarField("id", { type: "String!" }),
+  name: scalarField("name", { type: "String" }),
+  role: scalarField("role", { type: "TeamRole!", check: "string" }),
 };
 
 const TeamPermissionFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  role: scalarField("role"),
-  updatedAt: scalarField("updatedAt"),
-  userId: scalarField("userId"),
-  workspaceId: scalarField("workspaceId"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  role: scalarField("role", { type: "TeamRole!", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  userId: scalarField("userId", { type: "String!" }),
+  workspaceId: scalarField("workspaceId", { type: "String!" }),
 };
 
 const TeamProjectsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", TeamProjectsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    TeamProjectsConnectionEdge,
+    undefined,
+    "[TeamProjectsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const TeamProjectsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Project),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Project, undefined, "Project!"),
 };
 
 const TemplateFields: TypeMeta["fields"] = {
-  activeProjects: scalarField("activeProjects"),
-  canvasConfig: scalarField("canvasConfig"),
-  category: scalarField("category"),
-  code: scalarField("code"),
-  communityThreadSlug: scalarField("communityThreadSlug"),
-  config: scalarField("config"),
-  createdAt: scalarField("createdAt"),
-  creator: objectField("creator", TemplateCreator),
-  demoProjectId: scalarField("demoProjectId"),
-  description: scalarField("description"),
-  guides: objectField("guides", TemplateGuide),
-  health: scalarField("health"),
-  id: scalarField("id"),
-  image: scalarField("image"),
-  isApproved: scalarField("isApproved"),
-  isOuterEdge: scalarField("isOuterEdge"),
-  isV2Template: scalarField("isV2Template"),
-  isVerified: scalarField("isVerified"),
-  languages: scalarField("languages"),
-  maintainer: objectField("maintainer", MaintainerWorkspace),
-  metadata: scalarField("metadata"),
-  name: scalarField("name"),
-  projects: scalarField("projects"),
-  publishingAllowance: objectField("publishingAllowance", TemplatePublishingAllowance),
-  publishingRestrictionId: scalarField("publishingRestrictionId"),
-  readme: scalarField("readme"),
-  recentProjects: scalarField("recentProjects"),
-  serializedConfig: scalarField("serializedConfig"),
-  services: connectionField("services", TemplateService, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
-  }),
-  similarTemplates: listField("similarTemplates", SimilarTemplate),
-  status: scalarField("status"),
-  supportHealthMetrics: scalarField("supportHealthMetrics"),
-  tags: scalarField("tags"),
-  teamId: scalarField("teamId"),
-  totalPayout: scalarField("totalPayout"),
-  updatedAt: scalarField("updatedAt"),
-  workspaceId: scalarField("workspaceId"),
+  activeProjects: scalarField("activeProjects", { type: "Int!" }),
+  canvasConfig: scalarField("canvasConfig", { type: "CanvasConfig" }),
+  category: scalarField("category", { type: "String" }),
+  code: scalarField("code", { type: "String!" }),
+  communityThreadSlug: scalarField("communityThreadSlug", { type: "String" }),
+  config: scalarField("config", { type: "TemplateConfig!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  creator: objectField("creator", TemplateCreator, undefined, "TemplateCreator"),
+  demoProjectId: scalarField("demoProjectId", { type: "String" }),
+  description: scalarField("description", { type: "String" }),
+  guides: objectField("guides", TemplateGuide, undefined, "TemplateGuide"),
+  health: scalarField("health", { type: "Float" }),
+  id: scalarField("id", { type: "ID!" }),
+  image: scalarField("image", { type: "String" }),
+  isApproved: scalarField("isApproved", { type: "Boolean!" }),
+  isOuterEdge: scalarField("isOuterEdge", { type: "Boolean!" }),
+  isV2Template: scalarField("isV2Template", { type: "Boolean!" }),
+  isVerified: scalarField("isVerified", { type: "Boolean!" }),
+  languages: scalarField("languages", { type: "[String!]" }),
+  maintainer: objectField("maintainer", MaintainerWorkspace, undefined, "MaintainerWorkspace"),
+  metadata: scalarField("metadata", { type: "TemplateMetadata!" }),
+  name: scalarField("name", { type: "String!" }),
+  projects: scalarField("projects", { type: "Int!" }),
+  publishingAllowance: objectField(
+    "publishingAllowance",
+    TemplatePublishingAllowance,
+    undefined,
+    "TemplatePublishingAllowance",
+  ),
+  publishingRestrictionId: scalarField("publishingRestrictionId", { type: "String" }),
+  readme: scalarField("readme", { type: "String" }),
+  recentProjects: scalarField("recentProjects", { type: "Int!" }),
+  serializedConfig: scalarField("serializedConfig", { type: "SerializedTemplateConfig" }),
+  services: connectionField(
+    "services",
+    TemplateService,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "TemplateServicesConnection!",
+  ),
+  similarTemplates: listField(
+    "similarTemplates",
+    SimilarTemplate,
+    undefined,
+    "[SimilarTemplate!]!",
+  ),
+  status: scalarField("status", { type: "TemplateStatus!", check: "string" }),
+  supportHealthMetrics: scalarField("supportHealthMetrics", { type: "SupportHealthMetrics" }),
+  tags: scalarField("tags", { type: "[String!]" }),
+  teamId: scalarField("teamId", { type: "String" }),
+  totalPayout: scalarField("totalPayout", { type: "Float!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  workspaceId: scalarField("workspaceId", { type: "String" }),
 };
 
 const TemplateCreatorFields: TypeMeta["fields"] = {
-  avatar: scalarField("avatar"),
-  hasPublicProfile: scalarField("hasPublicProfile"),
-  name: scalarField("name"),
-  username: scalarField("username"),
+  avatar: scalarField("avatar", { type: "String" }),
+  hasPublicProfile: scalarField("hasPublicProfile", { type: "Boolean!" }),
+  name: scalarField("name", { type: "String" }),
+  username: scalarField("username", { type: "String" }),
 };
 
 const TemplateDeployPayloadFields: TypeMeta["fields"] = {
-  operationId: scalarField("operationId"),
-  projectId: scalarField("projectId"),
-  workflowId: scalarField("workflowId"),
+  operationId: scalarField("operationId", { type: "String" }),
+  projectId: scalarField("projectId", { type: "String!" }),
+  workflowId: scalarField("workflowId", { type: "String" }),
 };
 
 const TemplateGuideFields: TypeMeta["fields"] = {
-  post: scalarField("post"),
-  video: scalarField("video"),
+  post: scalarField("post", { type: "String" }),
+  video: scalarField("video", { type: "String" }),
 };
 
 const TemplateMetricsFields: TypeMeta["fields"] = {
-  activeDeployments: scalarField("activeDeployments"),
-  deploymentsLast90Days: scalarField("deploymentsLast90Days"),
-  earningsLast30Days: scalarField("earningsLast30Days"),
-  earningsLast90Days: scalarField("earningsLast90Days"),
-  eligibleForSupportBonus: scalarField("eligibleForSupportBonus"),
-  supportHealth: scalarField("supportHealth"),
-  templateHealth: scalarField("templateHealth"),
-  totalDeployments: scalarField("totalDeployments"),
-  totalEarnings: scalarField("totalEarnings"),
+  activeDeployments: scalarField("activeDeployments", { type: "Int!" }),
+  deploymentsLast90Days: scalarField("deploymentsLast90Days", { type: "Int!" }),
+  earningsLast30Days: scalarField("earningsLast30Days", { type: "Float!" }),
+  earningsLast90Days: scalarField("earningsLast90Days", { type: "Float!" }),
+  eligibleForSupportBonus: scalarField("eligibleForSupportBonus", { type: "Boolean!" }),
+  supportHealth: scalarField("supportHealth", { type: "Float!" }),
+  templateHealth: scalarField("templateHealth", { type: "Float!" }),
+  totalDeployments: scalarField("totalDeployments", { type: "Int!" }),
+  totalEarnings: scalarField("totalEarnings", { type: "Float!" }),
 };
 
 const TemplatePublishingAllowanceFields: TypeMeta["fields"] = {
-  blockedReason: scalarField("blockedReason"),
-  deployingWorkspaces: scalarField("deployingWorkspaces"),
-  deployingWorkspacesPerExtraLive: scalarField("deployingWorkspacesPerExtraLive"),
-  liveLimit: scalarField("liveLimit"),
-  liveTemplates: scalarField("liveTemplates"),
-  status: scalarField("status"),
-  workspaceAgeDays: scalarField("workspaceAgeDays"),
+  blockedReason: scalarField("blockedReason", { type: "String" }),
+  deployingWorkspaces: scalarField("deployingWorkspaces", { type: "Int!" }),
+  deployingWorkspacesPerExtraLive: scalarField("deployingWorkspacesPerExtraLive", { type: "Int!" }),
+  liveLimit: scalarField("liveLimit", { type: "Int" }),
+  liveTemplates: scalarField("liveTemplates", { type: "Int!" }),
+  status: scalarField("status", { type: "TemplatePublishingStatus!", check: "string" }),
+  workspaceAgeDays: scalarField("workspaceAgeDays", { type: "Int!" }),
 };
 
 const TemplateSearchResultFields: TypeMeta["fields"] = {
-  code: scalarField("code"),
-  creatorName: scalarField("creatorName"),
-  deploymentCount: scalarField("deploymentCount"),
-  description: scalarField("description"),
-  healthScore: scalarField("healthScore"),
-  id: scalarField("id"),
-  image: scalarField("image"),
-  isVerified: scalarField("isVerified"),
-  name: scalarField("name"),
+  code: scalarField("code", { type: "String!" }),
+  creatorName: scalarField("creatorName", { type: "String" }),
+  deploymentCount: scalarField("deploymentCount", { type: "Int!" }),
+  description: scalarField("description", { type: "String" }),
+  healthScore: scalarField("healthScore", { type: "Float" }),
+  id: scalarField("id", { type: "String!" }),
+  image: scalarField("image", { type: "String" }),
+  isVerified: scalarField("isVerified", { type: "Boolean!" }),
+  name: scalarField("name", { type: "String!" }),
 };
 
 const TemplateServiceFields: TypeMeta["fields"] = {
-  config: scalarField("config"),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  templateId: scalarField("templateId"),
-  updatedAt: scalarField("updatedAt"),
+  config: scalarField("config", { type: "TemplateServiceConfig!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  templateId: scalarField("templateId", { type: "String!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const TemplateServicesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", TemplateServicesConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    TemplateServicesConnectionEdge,
+    undefined,
+    "[TemplateServicesConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const TemplateServicesConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", TemplateService),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", TemplateService, undefined, "TemplateService!"),
 };
 
 const TraceSpanFields: TypeMeta["fields"] = {
-  component: scalarField("component"),
-  deploymentId: scalarField("deploymentId"),
-  deploymentInstanceId: scalarField("deploymentInstanceId"),
-  durationMs: scalarField("durationMs"),
-  events: listField("events", TraceSpanEvent),
-  kind: scalarField("kind"),
-  links: listField("links", TraceSpanLink),
-  name: scalarField("name"),
-  parentSpanId: scalarField("parentSpanId"),
-  resourceAttributes: scalarField("resourceAttributes"),
-  serviceId: scalarField("serviceId"),
-  serviceName: scalarField("serviceName"),
-  spanAttributes: scalarField("spanAttributes"),
-  spanId: scalarField("spanId"),
-  startedAt: scalarField("startedAt"),
-  statusCode: scalarField("statusCode"),
-  statusMessage: scalarField("statusMessage"),
-  traceId: scalarField("traceId"),
+  component: scalarField("component", { type: "String!" }),
+  deploymentId: scalarField("deploymentId", { type: "String" }),
+  deploymentInstanceId: scalarField("deploymentInstanceId", { type: "String" }),
+  durationMs: scalarField("durationMs", { type: "Float!" }),
+  events: listField("events", TraceSpanEvent, undefined, "[TraceSpanEvent!]!"),
+  kind: scalarField("kind", { type: "String!" }),
+  links: listField("links", TraceSpanLink, undefined, "[TraceSpanLink!]!"),
+  name: scalarField("name", { type: "String!" }),
+  parentSpanId: scalarField("parentSpanId", { type: "String" }),
+  resourceAttributes: scalarField("resourceAttributes", { type: "JSON!" }),
+  serviceId: scalarField("serviceId", { type: "String" }),
+  serviceName: scalarField("serviceName", { type: "String!" }),
+  spanAttributes: scalarField("spanAttributes", { type: "JSON!" }),
+  spanId: scalarField("spanId", { type: "String!" }),
+  startedAt: scalarField("startedAt", { type: "String!" }),
+  statusCode: scalarField("statusCode", { type: "String!" }),
+  statusMessage: scalarField("statusMessage", { type: "String!" }),
+  traceId: scalarField("traceId", { type: "String!" }),
 };
 
 const TraceSpanEventFields: TypeMeta["fields"] = {
-  attributes: scalarField("attributes"),
-  name: scalarField("name"),
-  timestamp: scalarField("timestamp"),
+  attributes: scalarField("attributes", { type: "JSON!" }),
+  name: scalarField("name", { type: "String!" }),
+  timestamp: scalarField("timestamp", { type: "String!" }),
 };
 
 const TraceSpanLinkFields: TypeMeta["fields"] = {
-  spanId: scalarField("spanId"),
-  traceId: scalarField("traceId"),
+  spanId: scalarField("spanId", { type: "String!" }),
+  traceId: scalarField("traceId", { type: "String!" }),
 };
 
 const TraceSummaryFields: TypeMeta["fields"] = {
-  durationMs: scalarField("durationMs"),
-  errorCount: scalarField("errorCount"),
-  hasEdge: scalarField("hasEdge"),
-  rootComponent: scalarField("rootComponent"),
-  rootServerAddress: scalarField("rootServerAddress"),
-  rootServiceId: scalarField("rootServiceId"),
-  rootServiceName: scalarField("rootServiceName"),
-  rootSpanName: scalarField("rootSpanName"),
-  rootUrlPath: scalarField("rootUrlPath"),
-  serviceName: scalarField("serviceName"),
-  spanCount: scalarField("spanCount"),
-  startedAt: scalarField("startedAt"),
-  traceId: scalarField("traceId"),
+  durationMs: scalarField("durationMs", { type: "Float!" }),
+  errorCount: scalarField("errorCount", { type: "Int!" }),
+  hasEdge: scalarField("hasEdge", { type: "Boolean!" }),
+  rootComponent: scalarField("rootComponent", { type: "String!" }),
+  rootServerAddress: scalarField("rootServerAddress", { type: "String" }),
+  rootServiceId: scalarField("rootServiceId", { type: "String!" }),
+  rootServiceName: scalarField("rootServiceName", { type: "String!" }),
+  rootSpanName: scalarField("rootSpanName", { type: "String!" }),
+  rootUrlPath: scalarField("rootUrlPath", { type: "String" }),
+  serviceName: scalarField("serviceName", { type: "String" }),
+  spanCount: scalarField("spanCount", { type: "Int!" }),
+  startedAt: scalarField("startedAt", { type: "String!" }),
+  traceId: scalarField("traceId", { type: "String!" }),
 };
 
 const TrustedDomainFields: TypeMeta["fields"] = {
-  autoJoinEnabled: scalarField("autoJoinEnabled"),
-  domainName: scalarField("domainName"),
-  id: scalarField("id"),
-  role: scalarField("role"),
-  status: scalarField("status"),
-  verificationData: objectField("verificationData", TrustedDomainVerificationData),
-  verificationType: scalarField("verificationType"),
-  workspaceId: scalarField("workspaceId"),
+  autoJoinEnabled: scalarField("autoJoinEnabled", { type: "Boolean!" }),
+  domainName: scalarField("domainName", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  role: scalarField("role", { type: "String!" }),
+  status: scalarField("status", { type: "TrustedDomainStatus!", check: "string" }),
+  verificationData: objectField(
+    "verificationData",
+    TrustedDomainVerificationData,
+    undefined,
+    "TrustedDomainVerificationData!",
+  ),
+  verificationType: scalarField("verificationType", { type: "String!" }),
+  workspaceId: scalarField("workspaceId", { type: "String!" }),
 };
 
 const TrustedDomainVerificationDataFields: TypeMeta["fields"] = {
-  dnsHost: scalarField("dnsHost"),
-  domainMatch: objectField("domainMatch", Domain),
-  domainStatus: objectField("domainStatus", CustomDomainStatus),
-  token: scalarField("token"),
+  dnsHost: scalarField("dnsHost", { type: "String" }),
+  domainMatch: objectField("domainMatch", Domain, undefined, "Domain"),
+  domainStatus: objectField("domainStatus", CustomDomainStatus, undefined, "CustomDomainStatus"),
+  token: scalarField("token", { type: "String" }),
 };
 
 const TwoFactorInfoFields: TypeMeta["fields"] = {
-  hasRecoveryCodes: scalarField("hasRecoveryCodes"),
-  isVerified: scalarField("isVerified"),
+  hasRecoveryCodes: scalarField("hasRecoveryCodes", { type: "Boolean!" }),
+  isVerified: scalarField("isVerified", { type: "Boolean!" }),
 };
 
 const TwoFactorInfoSecretFields: TypeMeta["fields"] = {
-  secret: scalarField("secret", { sensitive: true }),
-  uri: scalarField("uri", { sensitive: true }),
+  secret: scalarField("secret", { sensitive: true, type: "String!" }),
+  uri: scalarField("uri", { sensitive: true, type: "String!" }),
 };
 
 const UsageLimitFields: TypeMeta["fields"] = {
-  agentHardLimitCents: scalarField("agentHardLimitCents"),
-  agentSoftLimitCents: scalarField("agentSoftLimitCents"),
-  customerId: scalarField("customerId"),
-  hardLimit: scalarField("hardLimit"),
-  id: scalarField("id"),
-  isOverLimit: scalarField("isOverLimit"),
-  softLimit: scalarField("softLimit"),
+  agentHardLimitCents: scalarField("agentHardLimitCents", { type: "Int" }),
+  agentSoftLimitCents: scalarField("agentSoftLimitCents", { type: "Int" }),
+  customerId: scalarField("customerId", { type: "String!" }),
+  hardLimit: scalarField("hardLimit", { type: "Int" }),
+  id: scalarField("id", { type: "ID!" }),
+  isOverLimit: scalarField("isOverLimit", { type: "Boolean!" }),
+  softLimit: scalarField("softLimit", { type: "Int!" }),
 };
 
 const UserFields: TypeMeta["fields"] = {
-  agreedFairUse: scalarField("agreedFairUse"),
-  apiTokenRateLimit: objectField("apiTokenRateLimit", ApiTokenRateLimit),
-  avatar: scalarField("avatar"),
-  banReason: scalarField("banReason"),
-  createdAt: scalarField("createdAt"),
-  email: scalarField("email"),
-  featureFlags: scalarField("featureFlags"),
-  flags: scalarField("flags"),
-  githubProviderId: scalarField("githubProviderId"),
-  githubUsername: scalarField("githubUsername"),
-  has2FA: scalarField("has2FA"),
-  hasPasskeys: scalarField("hasPasskeys"),
-  id: scalarField("id"),
-  isAdmin: scalarField("isAdmin"),
-  isConductor: scalarField("isConductor"),
-  isVerified: scalarField("isVerified"),
-  lastLogin: scalarField("lastLogin"),
-  name: scalarField("name"),
-  platformFeatureFlags: scalarField("platformFeatureFlags"),
-  profile: objectField("profile", UserProfile),
-  projects: connectionField("projects", Project, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
+  agreedFairUse: scalarField("agreedFairUse", { type: "Boolean!" }),
+  apiTokenRateLimit: objectField(
+    "apiTokenRateLimit",
+    ApiTokenRateLimit,
+    undefined,
+    "ApiTokenRateLimit",
+  ),
+  avatar: scalarField("avatar", { type: "String" }),
+  banReason: scalarField("banReason", { type: "String" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  email: scalarField("email", { type: "String!" }),
+  featureFlags: scalarField("featureFlags", { type: "[ActiveFeatureFlag!]!", check: "string" }),
+  flags: scalarField("flags", { type: "[UserFlag!]!", check: "string" }),
+  githubProviderId: scalarField("githubProviderId", { type: "String" }),
+  githubUsername: scalarField("githubUsername", { type: "String" }),
+  has2FA: scalarField("has2FA", { type: "Boolean!" }),
+  hasPasskeys: scalarField("hasPasskeys", { type: "Boolean!" }),
+  id: scalarField("id", { type: "ID!" }),
+  isAdmin: scalarField("isAdmin", { type: "Boolean!" }),
+  isConductor: scalarField("isConductor", { type: "Boolean!" }),
+  isVerified: scalarField("isVerified", { type: "Boolean!" }),
+  lastLogin: scalarField("lastLogin", { type: "DateTime!", check: "string" }),
+  name: scalarField("name", { type: "String" }),
+  platformFeatureFlags: scalarField("platformFeatureFlags", {
+    type: "[ActivePlatformFlag!]!",
+    check: "string",
   }),
-  providerAuths: connectionField("providerAuths", ProviderAuth, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
+  profile: objectField("profile", UserProfile, undefined, "UserProfile"),
+  projects: connectionField(
+    "projects",
+    Project,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "UserProjectsConnection!",
+  ),
+  providerAuths: connectionField(
+    "providerAuths",
+    ProviderAuth,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "UserProviderAuthsConnection!",
+  ),
+  registrationStatus: scalarField("registrationStatus", {
+    type: "RegistrationStatus!",
+    check: "string",
   }),
-  registrationStatus: scalarField("registrationStatus"),
-  riskLevel: scalarField("riskLevel"),
-  termsAgreedOn: scalarField("termsAgreedOn"),
-  username: scalarField("username"),
-  workspace: objectField("workspace", Workspace),
-  workspaces: listField("workspaces", Workspace),
+  riskLevel: scalarField("riskLevel", { type: "Float" }),
+  termsAgreedOn: scalarField("termsAgreedOn", { type: "DateTime", check: "string" }),
+  username: scalarField("username", { type: "String" }),
+  workspace: objectField("workspace", Workspace, undefined, "Workspace"),
+  workspaces: listField("workspaces", Workspace, undefined, "[Workspace!]!"),
 };
 
 const UserKickbackEarningsFields: TypeMeta["fields"] = {
-  total_amount: scalarField("total_amount"),
+  total_amount: scalarField("total_amount", { type: "Float!" }),
 };
 
 const UserProfileFields: TypeMeta["fields"] = {
-  bio: scalarField("bio"),
-  isPublic: scalarField("isPublic"),
-  website: scalarField("website"),
+  bio: scalarField("bio", { type: "String" }),
+  isPublic: scalarField("isPublic", { type: "Boolean!" }),
+  website: scalarField("website", { type: "String" }),
 };
 
 const UserProfileResponseFields: TypeMeta["fields"] = {
-  avatar: scalarField("avatar"),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  name: scalarField("name"),
-  profile: objectField("profile", UserProfile),
-  publicProjects: connectionField("publicProjects", Project, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
-  }),
-  publishedTemplates: listField("publishedTemplates", SimilarTemplate),
-  totalDeploys: scalarField("totalDeploys"),
-  username: scalarField("username"),
+  avatar: scalarField("avatar", { type: "String" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "String!" }),
+  name: scalarField("name", { type: "String" }),
+  profile: objectField("profile", UserProfile, undefined, "UserProfile!"),
+  publicProjects: connectionField(
+    "publicProjects",
+    Project,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "UserProfileResponsePublicProjectsConnection!",
+  ),
+  publishedTemplates: listField(
+    "publishedTemplates",
+    SimilarTemplate,
+    undefined,
+    "[SimilarTemplate!]!",
+  ),
+  totalDeploys: scalarField("totalDeploys", { type: "Int!" }),
+  username: scalarField("username", { type: "String" }),
 };
 
 const UserProfileResponsePublicProjectsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", UserProfileResponsePublicProjectsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    UserProfileResponsePublicProjectsConnectionEdge,
+    undefined,
+    "[UserProfileResponsePublicProjectsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const UserProfileResponsePublicProjectsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Project),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Project, undefined, "Project!"),
 };
 
 const UserProjectsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", UserProjectsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    UserProjectsConnectionEdge,
+    undefined,
+    "[UserProjectsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const UserProjectsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Project),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Project, undefined, "Project!"),
 };
 
 const UserProviderAuthsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", UserProviderAuthsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    UserProviderAuthsConnectionEdge,
+    undefined,
+    "[UserProviderAuthsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const UserProviderAuthsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", ProviderAuth),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", ProviderAuth, undefined, "ProviderAuth!"),
 };
 
 const UserSummaryFields: TypeMeta["fields"] = {
-  avatar: scalarField("avatar"),
-  email: scalarField("email"),
-  id: scalarField("id"),
-  name: scalarField("name"),
-  username: scalarField("username"),
+  avatar: scalarField("avatar", { type: "String" }),
+  email: scalarField("email", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  name: scalarField("name", { type: "String" }),
+  username: scalarField("username", { type: "String" }),
 };
 
 const VariableFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  environment: objectField("environment", Environment),
-  environmentId: scalarField("environmentId"),
-  id: scalarField("id"),
-  isSealed: scalarField("isSealed"),
-  name: scalarField("name"),
-  plugin: objectField("plugin", Plugin),
-  pluginId: scalarField("pluginId"),
-  references: scalarField("references"),
-  service: objectField("service", Service),
-  serviceId: scalarField("serviceId"),
-  updatedAt: scalarField("updatedAt"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  environment: objectField("environment", Environment, undefined, "Environment!"),
+  environmentId: scalarField("environmentId", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  isSealed: scalarField("isSealed", { type: "Boolean!" }),
+  name: scalarField("name", { type: "String!" }),
+  plugin: objectField("plugin", Plugin, undefined, "Plugin!"),
+  pluginId: scalarField("pluginId", { type: "String" }),
+  references: scalarField("references", { type: "[String!]!" }),
+  service: objectField("service", Service, undefined, "Service!"),
+  serviceId: scalarField("serviceId", { type: "String" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const VolumeFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  name: scalarField("name"),
-  project: objectField("project", Project),
-  projectId: scalarField("projectId"),
-  volumeInstances: connectionField("volumeInstances", VolumeInstance, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
-  }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  name: scalarField("name", { type: "String!" }),
+  project: objectField("project", Project, undefined, "Project!"),
+  projectId: scalarField("projectId", { type: "String!" }),
+  volumeInstances: connectionField(
+    "volumeInstances",
+    VolumeInstance,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "VolumeVolumeInstancesConnection!",
+  ),
 };
 
 const VolumeInstanceFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  currentSizeMB: scalarField("currentSizeMB"),
-  deletedAt: scalarField("deletedAt"),
-  environment: objectField("environment", Environment),
-  environmentId: scalarField("environmentId"),
-  externalId: scalarField("externalId"),
-  id: scalarField("id"),
-  isPendingDeletion: scalarField("isPendingDeletion"),
-  mountPath: scalarField("mountPath"),
-  region: scalarField("region"),
-  service: objectField("service", Service),
-  serviceId: scalarField("serviceId"),
-  sizeMB: scalarField("sizeMB"),
-  state: scalarField("state"),
-  volume: objectField("volume", Volume),
-  volumeId: scalarField("volumeId"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  currentSizeMB: scalarField("currentSizeMB", { type: "Float!" }),
+  deletedAt: scalarField("deletedAt", { type: "DateTime", check: "string" }),
+  environment: objectField("environment", Environment, undefined, "Environment!"),
+  environmentId: scalarField("environmentId", { type: "String!" }),
+  externalId: scalarField("externalId", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  isPendingDeletion: scalarField("isPendingDeletion", { type: "Boolean!" }),
+  mountPath: scalarField("mountPath", { type: "String!" }),
+  region: scalarField("region", { type: "String" }),
+  service: objectField("service", Service, undefined, "Service!"),
+  serviceId: scalarField("serviceId", { type: "String" }),
+  sizeMB: scalarField("sizeMB", { type: "Int!" }),
+  state: scalarField("state", { type: "VolumeState", check: "string" }),
+  volume: objectField("volume", Volume, undefined, "Volume!"),
+  volumeId: scalarField("volumeId", { type: "String!" }),
 };
 
 const VolumeInstanceBackupFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  creatorId: scalarField("creatorId"),
-  expiresAt: scalarField("expiresAt"),
-  externalId: scalarField("externalId"),
-  id: scalarField("id"),
-  name: scalarField("name"),
-  referencedMB: scalarField("referencedMB"),
-  scheduleId: scalarField("scheduleId"),
-  usedMB: scalarField("usedMB"),
-  volumeInstanceSizeMB: scalarField("volumeInstanceSizeMB"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  creatorId: scalarField("creatorId", { type: "String" }),
+  expiresAt: scalarField("expiresAt", { type: "DateTime", check: "string" }),
+  externalId: scalarField("externalId", { type: "String!" }),
+  id: scalarField("id", { type: "String!" }),
+  name: scalarField("name", { type: "String" }),
+  referencedMB: scalarField("referencedMB", { type: "Int" }),
+  scheduleId: scalarField("scheduleId", { type: "String" }),
+  usedMB: scalarField("usedMB", { type: "Int" }),
+  volumeInstanceSizeMB: scalarField("volumeInstanceSizeMB", { type: "Int" }),
 };
 
 const VolumeInstanceBackupScheduleFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  cron: scalarField("cron"),
-  id: scalarField("id"),
-  kind: scalarField("kind"),
-  name: scalarField("name"),
-  retentionSeconds: scalarField("retentionSeconds"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  cron: scalarField("cron", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  kind: scalarField("kind", { type: "VolumeInstanceBackupScheduleKind!", check: "string" }),
+  name: scalarField("name", { type: "String!" }),
+  retentionSeconds: scalarField("retentionSeconds", { type: "Int" }),
 };
 
 const VolumeInstanceReplicationProgressFields: TypeMeta["fields"] = {
-  bytesTransferred: scalarField("bytesTransferred"),
-  percentComplete: scalarField("percentComplete"),
-  timestamp: scalarField("timestamp"),
-  transferRateMbps: scalarField("transferRateMbps"),
+  bytesTransferred: scalarField("bytesTransferred", { type: "BigInt!", check: "string|number" }),
+  percentComplete: scalarField("percentComplete", { type: "Float!" }),
+  timestamp: scalarField("timestamp", { type: "DateTime!", check: "string" }),
+  transferRateMbps: scalarField("transferRateMbps", { type: "Float" }),
 };
 
 const VolumeReplicationProgressUpdateFields: TypeMeta["fields"] = {
-  currentSnapshot: objectField("currentSnapshot", VolumeSnapshotReplicationProgressUpdate),
-  destExternalId: scalarField("destExternalId"),
-  destRegion: scalarField("destRegion"),
-  destStackerId: scalarField("destStackerId"),
-  error: scalarField("error"),
-  estimatedTimeRemainingMs: scalarField("estimatedTimeRemainingMs"),
-  history: listField("history", VolumeInstanceReplicationProgress),
-  nbSnapshots: scalarField("nbSnapshots"),
-  offlineBytesTransferred: scalarField("offlineBytesTransferred"),
-  offlineTotalBytes: scalarField("offlineTotalBytes"),
-  onlineBytesTransferred: scalarField("onlineBytesTransferred"),
-  onlineTotalBytes: scalarField("onlineTotalBytes"),
-  percentComplete: scalarField("percentComplete"),
-  snapshotsSizes: scalarField("snapshotsSizes"),
-  srcExternalId: scalarField("srcExternalId"),
-  srcRegion: scalarField("srcRegion"),
-  srcStackerId: scalarField("srcStackerId"),
-  status: scalarField("status"),
-  transferRateMbps: scalarField("transferRateMbps"),
+  currentSnapshot: objectField(
+    "currentSnapshot",
+    VolumeSnapshotReplicationProgressUpdate,
+    undefined,
+    "VolumeSnapshotReplicationProgressUpdate!",
+  ),
+  destExternalId: scalarField("destExternalId", { type: "String!" }),
+  destRegion: scalarField("destRegion", { type: "String" }),
+  destStackerId: scalarField("destStackerId", { type: "String" }),
+  error: scalarField("error", { type: "String" }),
+  estimatedTimeRemainingMs: scalarField("estimatedTimeRemainingMs", {
+    type: "BigInt",
+    check: "string|number",
+  }),
+  history: listField(
+    "history",
+    VolumeInstanceReplicationProgress,
+    undefined,
+    "[VolumeInstanceReplicationProgress!]!",
+  ),
+  nbSnapshots: scalarField("nbSnapshots", { type: "Int!" }),
+  offlineBytesTransferred: scalarField("offlineBytesTransferred", {
+    type: "BigInt!",
+    check: "string|number",
+  }),
+  offlineTotalBytes: scalarField("offlineTotalBytes", { type: "BigInt!", check: "string|number" }),
+  onlineBytesTransferred: scalarField("onlineBytesTransferred", {
+    type: "BigInt!",
+    check: "string|number",
+  }),
+  onlineTotalBytes: scalarField("onlineTotalBytes", { type: "BigInt!", check: "string|number" }),
+  percentComplete: scalarField("percentComplete", { type: "Float!" }),
+  snapshotsSizes: scalarField("snapshotsSizes", { type: "[BigInt!]!", check: "string|number" }),
+  srcExternalId: scalarField("srcExternalId", { type: "String!" }),
+  srcRegion: scalarField("srcRegion", { type: "String" }),
+  srcStackerId: scalarField("srcStackerId", { type: "String" }),
+  status: scalarField("status", { type: "ReplicateVolumeInstanceStatus!", check: "string" }),
+  transferRateMbps: scalarField("transferRateMbps", { type: "Float" }),
 };
 
 const VolumeSnapshotReplicationProgressUpdateFields: TypeMeta["fields"] = {
-  bytesTransferred: scalarField("bytesTransferred"),
-  compressedBytesTransferred: scalarField("compressedBytesTransferred"),
-  compressedTransferRateMbps: scalarField("compressedTransferRateMbps"),
-  elapsedMs: scalarField("elapsedMs"),
-  error: scalarField("error"),
-  estimatedTimeRemainingMs: scalarField("estimatedTimeRemainingMs"),
-  index: scalarField("index"),
-  percentComplete: scalarField("percentComplete"),
-  startedAt: scalarField("startedAt"),
-  status: scalarField("status"),
-  totalBytes: scalarField("totalBytes"),
-  transferRateMbps: scalarField("transferRateMbps"),
+  bytesTransferred: scalarField("bytesTransferred", { type: "BigInt!", check: "string|number" }),
+  compressedBytesTransferred: scalarField("compressedBytesTransferred", {
+    type: "BigInt!",
+    check: "string|number",
+  }),
+  compressedTransferRateMbps: scalarField("compressedTransferRateMbps", { type: "Float" }),
+  elapsedMs: scalarField("elapsedMs", { type: "Int!" }),
+  error: scalarField("error", { type: "String" }),
+  estimatedTimeRemainingMs: scalarField("estimatedTimeRemainingMs", {
+    type: "BigInt",
+    check: "string|number",
+  }),
+  index: scalarField("index", { type: "Int!" }),
+  percentComplete: scalarField("percentComplete", { type: "Float!" }),
+  startedAt: scalarField("startedAt", { type: "DateTime", check: "string" }),
+  status: scalarField("status", {
+    type: "ReplicateVolumeInstanceSnapshotStatus!",
+    check: "string",
+  }),
+  totalBytes: scalarField("totalBytes", { type: "BigInt!", check: "string|number" }),
+  transferRateMbps: scalarField("transferRateMbps", { type: "Float" }),
 };
 
 const VolumeVolumeInstancesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", VolumeVolumeInstancesConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    VolumeVolumeInstancesConnectionEdge,
+    undefined,
+    "[VolumeVolumeInstancesConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const VolumeVolumeInstancesConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", VolumeInstance),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", VolumeInstance, undefined, "VolumeInstance!"),
 };
 
 const WorkflowIdFields: TypeMeta["fields"] = {
-  archiveContinuityUnverifiedReason: scalarField("archiveContinuityUnverifiedReason"),
-  archiveContinuityVerified: scalarField("archiveContinuityVerified"),
-  workflowId: scalarField("workflowId"),
+  archiveContinuityUnverifiedReason: scalarField("archiveContinuityUnverifiedReason", {
+    type: "String",
+  }),
+  archiveContinuityVerified: scalarField("archiveContinuityVerified", { type: "Boolean" }),
+  workflowId: scalarField("workflowId", { type: "String" }),
 };
 
 const WorkflowResultFields: TypeMeta["fields"] = {
-  error: scalarField("error"),
-  status: scalarField("status"),
+  error: scalarField("error", { type: "String" }),
+  status: scalarField("status", { type: "WorkflowStatus!", check: "string" }),
 };
 
 const WorkspaceFields: TypeMeta["fields"] = {
-  accessGroups: connectionField("accessGroups", AccessGroup, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
+  accessGroups: connectionField(
+    "accessGroups",
+    AccessGroup,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "WorkspaceAccessGroupsConnection!",
+  ),
+  adoptionHistory: listField("adoptionHistory", AdoptionInfo, undefined, "[AdoptionInfo!]!"),
+  adoptionLevel: scalarField("adoptionLevel", { type: "Float!" }),
+  allowDeprecatedRegions: scalarField("allowDeprecatedRegions", { type: "Boolean" }),
+  apiTokenRateLimit: objectField(
+    "apiTokenRateLimit",
+    ApiTokenRateLimit,
+    undefined,
+    "ApiTokenRateLimit",
+  ),
+  avatar: scalarField("avatar", { type: "String" }),
+  banReason: scalarField("banReason", { type: "String" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  customer: objectField("customer", Customer, undefined, "Customer!"),
+  discordRole: scalarField("discordRole", { type: "String" }),
+  has2FAEnforcement: scalarField("has2FAEnforcement", { type: "Boolean!" }),
+  hasAutomaticDiagnosis: scalarField("hasAutomaticDiagnosis", { type: "Boolean!" }),
+  hasGuardrailsAccess: scalarField("hasGuardrailsAccess", { type: "Boolean!" }),
+  hasHipaaBAA: scalarField("hasHipaaBAA", { type: "Boolean!" }),
+  hasSAML: scalarField("hasSAML", { type: "Boolean!" }),
+  id: scalarField("id", { type: "ID!" }),
+  identityProviders: connectionField(
+    "identityProviders",
+    WorkspaceIdentityProvider,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "WorkspaceIdentityProvidersConnection!",
+  ),
+  members: listField("members", WorkspaceMember, undefined, "[WorkspaceMember!]!"),
+  name: scalarField("name", { type: "String!" }),
+  partnerProfile: objectField("partnerProfile", PartnerProfile, undefined, "PartnerProfile"),
+  plan: scalarField("plan", { type: "Plan!", check: "string" }),
+  preferredRegion: scalarField("preferredRegion", { type: "String" }),
+  projectCount: scalarField("projectCount", {
+    argTypes: { includeDeleted: "Boolean" },
+    type: "Int!",
   }),
-  adoptionHistory: listField("adoptionHistory", AdoptionInfo),
-  adoptionLevel: scalarField("adoptionLevel"),
-  allowDeprecatedRegions: scalarField("allowDeprecatedRegions"),
-  apiTokenRateLimit: objectField("apiTokenRateLimit", ApiTokenRateLimit),
-  avatar: scalarField("avatar"),
-  banReason: scalarField("banReason"),
-  createdAt: scalarField("createdAt"),
-  customer: objectField("customer", Customer),
-  discordRole: scalarField("discordRole"),
-  has2FAEnforcement: scalarField("has2FAEnforcement"),
-  hasAutomaticDiagnosis: scalarField("hasAutomaticDiagnosis"),
-  hasGuardrailsAccess: scalarField("hasGuardrailsAccess"),
-  hasHipaaBAA: scalarField("hasHipaaBAA"),
-  hasSAML: scalarField("hasSAML"),
-  id: scalarField("id"),
-  identityProviders: connectionField("identityProviders", WorkspaceIdentityProvider, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
+  projects: connectionField(
+    "projects",
+    Project,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "WorkspaceProjectsConnection!",
+  ),
+  redactedDueTo2FAPending: scalarField("redactedDueTo2FAPending", { type: "Boolean!" }),
+  referredUsers: listField("referredUsers", ReferralUser, undefined, "[ReferralUser!]!"),
+  restrictProjectVisibilityToGroups: scalarField("restrictProjectVisibilityToGroups", {
+    type: "Boolean!",
   }),
-  members: listField("members", WorkspaceMember),
-  name: scalarField("name"),
-  partnerProfile: objectField("partnerProfile", PartnerProfile),
-  plan: scalarField("plan"),
-  preferredRegion: scalarField("preferredRegion"),
-  projectCount: scalarField("projectCount", { argTypes: { includeDeleted: "Boolean" } }),
-  projects: connectionField("projects", Project, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
+  slackChannelId: scalarField("slackChannelId", { type: "String" }),
+  subscriptionModel: scalarField("subscriptionModel", {
+    type: "SubscriptionModel!",
+    check: "string",
   }),
-  redactedDueTo2FAPending: scalarField("redactedDueTo2FAPending"),
-  referredUsers: listField("referredUsers", ReferralUser),
-  restrictProjectVisibilityToGroups: scalarField("restrictProjectVisibilityToGroups"),
-  slackChannelId: scalarField("slackChannelId"),
-  subscriptionModel: scalarField("subscriptionModel"),
-  subscriptionPlanLimit: scalarField("subscriptionPlanLimit"),
-  team: objectField("team", Team),
-  updatedAt: scalarField("updatedAt"),
-  usersWithout2FA: scalarField("usersWithout2FA"),
+  subscriptionPlanLimit: scalarField("subscriptionPlanLimit", { type: "SubscriptionPlanLimit" }),
+  team: objectField("team", Team, undefined, "Team"),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  usersWithout2FA: scalarField("usersWithout2FA", { type: "[String!]!" }),
 };
 
 const WorkspaceAccessGroupsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", WorkspaceAccessGroupsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    WorkspaceAccessGroupsConnectionEdge,
+    undefined,
+    "[WorkspaceAccessGroupsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const WorkspaceAccessGroupsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", AccessGroup),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", AccessGroup, undefined, "AccessGroup!"),
 };
 
 const WorkspaceIdPConnectionFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  provider: scalarField("provider"),
-  status: scalarField("status"),
-  updatedAt: scalarField("updatedAt"),
+  createdAt: scalarField("createdAt", { type: "DateTime", check: "string" }),
+  provider: scalarField("provider", { type: "String" }),
+  status: scalarField("status", { type: "WorkspaceIdPConnectionStatus!", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime", check: "string" }),
 };
 
 const WorkspaceIdentityProviderFields: TypeMeta["fields"] = {
-  connection: objectField("connection", WorkspaceIdPConnection),
-  createdAt: scalarField("createdAt"),
-  enforcementEnabledAt: scalarField("enforcementEnabledAt"),
-  id: scalarField("id"),
-  updatedAt: scalarField("updatedAt"),
-  workspace: objectField("workspace", Workspace),
-  workspaceId: scalarField("workspaceId"),
+  connection: objectField(
+    "connection",
+    WorkspaceIdPConnection,
+    undefined,
+    "WorkspaceIdPConnection!",
+  ),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  enforcementEnabledAt: scalarField("enforcementEnabledAt", { type: "DateTime", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  workspace: objectField("workspace", Workspace, undefined, "Workspace!"),
+  workspaceId: scalarField("workspaceId", { type: "String!" }),
 };
 
 const WorkspaceIdentityProvidersConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", WorkspaceIdentityProvidersConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    WorkspaceIdentityProvidersConnectionEdge,
+    undefined,
+    "[WorkspaceIdentityProvidersConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const WorkspaceIdentityProvidersConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", WorkspaceIdentityProvider),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", WorkspaceIdentityProvider, undefined, "WorkspaceIdentityProvider!"),
 };
 
 const WorkspaceMemberFields: TypeMeta["fields"] = {
-  avatar: scalarField("avatar"),
-  email: scalarField("email"),
-  featureFlags: scalarField("featureFlags"),
-  id: scalarField("id"),
-  name: scalarField("name"),
-  role: scalarField("role"),
-  twoFactorAuthEnabled: scalarField("twoFactorAuthEnabled"),
+  avatar: scalarField("avatar", { type: "String" }),
+  email: scalarField("email", { type: "String!" }),
+  featureFlags: scalarField("featureFlags", { type: "[ActiveFeatureFlag!]", check: "string" }),
+  id: scalarField("id", { type: "String!" }),
+  name: scalarField("name", { type: "String" }),
+  role: scalarField("role", { type: "TeamRole!", check: "string" }),
+  twoFactorAuthEnabled: scalarField("twoFactorAuthEnabled", { type: "Boolean" }),
 };
 
 const WorkspacePolicyFields: TypeMeta["fields"] = {
@@ -12692,71 +13405,102 @@ const WorkspacePolicyFields: TypeMeta["fields"] = {
     "deploySourceAllowlist",
     WorkspacePolicyDeploySourceAllowlist,
     { after: "String", before: "String", first: "Int", last: "Int" },
+    "WorkspacePolicyDeploySourceAllowlistConnection!",
   ),
-  id: scalarField("id"),
-  restrictDeploysToAllowedSources: scalarField("restrictDeploysToAllowedSources"),
-  restrictPublicTcpProxies: scalarField("restrictPublicTcpProxies"),
-  restrictRailwayDomainGeneration: scalarField("restrictRailwayDomainGeneration"),
+  id: scalarField("id", { type: "ID!" }),
+  restrictDeploysToAllowedSources: scalarField("restrictDeploysToAllowedSources", {
+    type: "Boolean!",
+  }),
+  restrictPublicTcpProxies: scalarField("restrictPublicTcpProxies", { type: "Boolean!" }),
+  restrictRailwayDomainGeneration: scalarField("restrictRailwayDomainGeneration", {
+    type: "Boolean!",
+  }),
 };
 
 const WorkspacePolicyDeploySourceAllowlistFields: TypeMeta["fields"] = {
-  addedBy: objectField("addedBy", UserSummary),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  sourceIcon: scalarField("sourceIcon"),
-  sourceId: scalarField("sourceId"),
-  sourceName: scalarField("sourceName"),
-  sourceType: scalarField("sourceType"),
+  addedBy: objectField("addedBy", UserSummary, undefined, "UserSummary"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  sourceIcon: scalarField("sourceIcon", { type: "String" }),
+  sourceId: scalarField("sourceId", { type: "String!" }),
+  sourceName: scalarField("sourceName", { type: "String!" }),
+  sourceType: scalarField("sourceType", {
+    type: "WorkspacePolicyDeploySourceType!",
+    check: "string",
+  }),
 };
 
 const WorkspacePolicyDeploySourceAllowlistConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", WorkspacePolicyDeploySourceAllowlistConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    WorkspacePolicyDeploySourceAllowlistConnectionEdge,
+    undefined,
+    "[WorkspacePolicyDeploySourceAllowlistConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const WorkspacePolicyDeploySourceAllowlistConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", WorkspacePolicyDeploySourceAllowlist),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField(
+    "node",
+    WorkspacePolicyDeploySourceAllowlist,
+    undefined,
+    "WorkspacePolicyDeploySourceAllowlist!",
+  ),
 };
 
 const WorkspacePolicySelectableDeploySourceFields: TypeMeta["fields"] = {
-  sourceIcon: scalarField("sourceIcon"),
-  sourceId: scalarField("sourceId"),
-  sourceName: scalarField("sourceName"),
-  sourceType: scalarField("sourceType"),
+  sourceIcon: scalarField("sourceIcon", { type: "String" }),
+  sourceId: scalarField("sourceId", { type: "String!" }),
+  sourceName: scalarField("sourceName", { type: "String!" }),
+  sourceType: scalarField("sourceType", {
+    type: "WorkspacePolicyDeploySourceType!",
+    check: "string",
+  }),
 };
 
 const WorkspaceProjectsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", WorkspaceProjectsConnectionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    WorkspaceProjectsConnectionEdge,
+    undefined,
+    "[WorkspaceProjectsConnectionEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const WorkspaceProjectsConnectionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Project),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Project, undefined, "Project!"),
 };
 
 const XAgentClaimInfoFields: TypeMeta["fields"] = {
-  buildId: scalarField("buildId"),
-  claimableWorkspaces: listField("claimableWorkspaces", XAgentClaimWorkspace),
-  connectedXUsername: scalarField("connectedXUsername"),
-  expiresAt: scalarField("expiresAt"),
-  intent: scalarField("intent"),
-  matchesOwner: scalarField("matchesOwner"),
-  ownerUsername: scalarField("ownerUsername"),
-  previewUrl: scalarField("previewUrl"),
-  status: scalarField("status"),
+  buildId: scalarField("buildId", { type: "String!" }),
+  claimableWorkspaces: listField(
+    "claimableWorkspaces",
+    XAgentClaimWorkspace,
+    undefined,
+    "[XAgentClaimWorkspace!]!",
+  ),
+  connectedXUsername: scalarField("connectedXUsername", { type: "String" }),
+  expiresAt: scalarField("expiresAt", { type: "DateTime", check: "string" }),
+  intent: scalarField("intent", { type: "String!" }),
+  matchesOwner: scalarField("matchesOwner", { type: "Boolean!" }),
+  ownerUsername: scalarField("ownerUsername", { type: "String!" }),
+  previewUrl: scalarField("previewUrl", { type: "String!" }),
+  status: scalarField("status", { type: "XAgentClaimStatus!", check: "string" }),
 };
 
 const XAgentClaimResultFields: TypeMeta["fields"] = {
-  projectId: scalarField("projectId"),
-  projectUrl: scalarField("projectUrl"),
-  workspaceId: scalarField("workspaceId"),
+  projectId: scalarField("projectId", { type: "String!" }),
+  projectUrl: scalarField("projectUrl", { type: "String!" }),
+  workspaceId: scalarField("workspaceId", { type: "String!" }),
 };
 
 const XAgentClaimWorkspaceFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
-  name: scalarField("name"),
+  id: scalarField("id", { type: "String!" }),
+  name: scalarField("name", { type: "String!" }),
 };
 
 export const Railway = {
@@ -12770,11 +13514,14 @@ export const Railway = {
       args,
       { volumeId: "String!" },
       globalErrors,
+      { type: "[VolumeInstance!]!" },
     ),
   agentUsage: (args: {
     readonly workspaceId: string;
   }): Query<AgentUsageSummary, RailwayGlobalError> =>
-    root("query", "agentUsage", AgentUsageSummary, args, { workspaceId: "String!" }, globalErrors),
+    root("query", "agentUsage", AgentUsageSummary, args, { workspaceId: "String!" }, globalErrors, {
+      type: "AgentUsageSummary!",
+    }),
   allPlatformFeatureFlags: (): Query<
     ReadonlyArray<PlatformFeatureFlagStatus>,
     RailwayGlobalError
@@ -12786,9 +13533,12 @@ export const Railway = {
       undefined,
       undefined,
       globalErrors,
+      { type: "[PlatformFeatureFlagStatus!]!" },
     ),
   apiToken: (): Query<ApiTokenContext, RailwayGlobalError> =>
-    root("query", "apiToken", ApiTokenContext, undefined, undefined, globalErrors),
+    root("query", "apiToken", ApiTokenContext, undefined, undefined, globalErrors, {
+      type: "ApiTokenContext!",
+    }),
   apiTokens: (args?: {
     readonly after?: string | null | undefined;
     readonly before?: string | null | undefined;
@@ -12802,6 +13552,7 @@ export const Railway = {
       args,
       { after: "String", before: "String", first: "Int", last: "Int" },
       globalErrors,
+      { type: "QueryApiTokensConnection!" },
     ),
   auditLog: (args: {
     readonly id: string;
@@ -12814,6 +13565,7 @@ export const Railway = {
       args,
       { id: "String!", workspaceId: "String!" },
       globalErrors,
+      { type: "AuditLog!" },
     ),
   auditLogEventTypeInfo: (): Query<ReadonlyArray<AuditLogEventTypeInfo>, RailwayGlobalError> =>
     rootList(
@@ -12823,6 +13575,7 @@ export const Railway = {
       undefined,
       undefined,
       globalErrors,
+      { type: "[AuditLogEventTypeInfo!]!" },
     ),
   auditLogs: (args: {
     readonly workspaceId: string;
@@ -12848,9 +13601,12 @@ export const Railway = {
         workspaceId: "String!",
       },
       globalErrors,
+      { type: "QueryAuditLogsConnection!" },
     ),
   botScopeBindings: (): Query<ReadonlyArray<BotScopeBindingInfo>, RailwayGlobalError> =>
-    rootList("query", "botScopeBindings", BotScopeBindingInfo, undefined, undefined, globalErrors),
+    rootList("query", "botScopeBindings", BotScopeBindingInfo, undefined, undefined, globalErrors, {
+      type: "[BotScopeBindingInfo!]!",
+    }),
   bucketInstanceDetails: (args: {
     readonly bucketId: string;
     readonly environmentId: string;
@@ -12862,6 +13618,7 @@ export const Railway = {
       args,
       { bucketId: "String!", environmentId: "String!" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "BucketInstanceDetails" },
     ),
   bucketS3Credentials: (args: {
     readonly bucketId: string;
@@ -12879,6 +13636,7 @@ export const Railway = {
       args,
       { bucketId: "String!", environmentId: "String!", projectId: "String!", readOnly: "Boolean" },
       [RailwayBucketCredentialsNotReadySpec, RailwayNotFoundSpec, ...globalErrors],
+      { type: "[BucketS3CompatibleCredentials!]!" },
     ),
   buildLogs: (args: {
     readonly deploymentId: string;
@@ -12900,6 +13658,7 @@ export const Railway = {
         startDate: "DateTime",
       },
       globalErrors,
+      { type: "[Log!]!" },
     ),
   canvasViewMergePreview: (args: {
     readonly sourceEnvironmentId: string;
@@ -12912,6 +13671,7 @@ export const Railway = {
       args,
       { sourceEnvironmentId: "String!", targetEnvironmentId: "String!" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "CanvasViewMergePreview!" },
     ),
   changelogEntries: (args?: {
     readonly limit?: number | null | undefined;
@@ -12924,11 +13684,14 @@ export const Railway = {
       args,
       { limit: "Int", query: "String" },
       globalErrors,
+      { type: "[ChangelogEntry!]!" },
     ),
   changelogEntry: (args: {
     readonly slug: string;
   }): Query<ChangelogEntry | null, RailwayGlobalError> =>
-    root("query", "changelogEntry", ChangelogEntry, args, { slug: "String!" }, globalErrors),
+    root("query", "changelogEntry", ChangelogEntry, args, { slug: "String!" }, globalErrors, {
+      type: "ChangelogEntry",
+    }),
   cloudAgent: (args: {
     readonly environmentId: string;
     readonly id: string;
@@ -12940,11 +13703,14 @@ export const Railway = {
       args,
       { environmentId: "ID!", id: "ID!" },
       globalErrors,
+      { type: "CloudAgent" },
     ),
   cloudAgentCheckpoint: (args: {
     readonly id: string;
   }): Query<CloudAgentCheckpoint, RailwayGlobalError> =>
-    root("query", "cloudAgentCheckpoint", CloudAgentCheckpoint, args, { id: "ID!" }, globalErrors),
+    root("query", "cloudAgentCheckpoint", CloudAgentCheckpoint, args, { id: "ID!" }, globalErrors, {
+      type: "CloudAgentCheckpoint!",
+    }),
   cloudAgentCheckpoints: (args: {
     readonly environmentId: string;
     readonly after?: string | null | undefined;
@@ -12959,6 +13725,7 @@ export const Railway = {
       args,
       { after: "String", before: "String", environmentId: "ID!", first: "Int", last: "Int" },
       globalErrors,
+      { type: "QueryCloudAgentCheckpointsConnection!" },
     ),
   cloudAgentConsoleSessions: (args: {
     readonly cloudAgentId: string;
@@ -12974,6 +13741,7 @@ export const Railway = {
       args,
       { after: "String", before: "String", cloudAgentId: "ID!", first: "Int", last: "Int" },
       globalErrors,
+      { type: "QueryCloudAgentConsoleSessionsConnection" },
     ),
   cloudAgentOutputNames: (args: {
     readonly cloudAgentId: string;
@@ -12986,6 +13754,7 @@ export const Railway = {
       args,
       { cloudAgentId: "ID!", sessionId: "String!" },
       globalErrors,
+      { type: "[CloudAgentOutputName!]!" },
     ),
   cloudAgents: (args: {
     readonly environmentId: string;
@@ -12999,6 +13768,7 @@ export const Railway = {
       args,
       { archived: "Boolean", environmentId: "ID!", mine: "Boolean" },
       globalErrors,
+      { type: "[CloudAgent!]!" },
     ),
   cloudAgentTask: (args: {
     readonly cloudAgentId: string;
@@ -13012,6 +13782,7 @@ export const Railway = {
       args,
       { cloudAgentId: "String!", sessionId: "String!", taskId: "String" },
       globalErrors,
+      { type: "CloudAgentTaskResult!" },
     ),
   cloudAgentTaskModels: (args: {
     readonly environmentId: string;
@@ -13024,6 +13795,7 @@ export const Railway = {
       args,
       { environmentId: "String!", projectId: "String!" },
       globalErrors,
+      { type: "CloudAgentTaskModels!" },
     ),
   cloudAgentTasks: (args: {
     readonly environmentId: string;
@@ -13055,6 +13827,7 @@ export const Railway = {
         status: "CloudAgentTaskStatus",
       },
       globalErrors,
+      { type: "CloudAgentTaskPage!" },
     ),
   complianceAgreements: (args: {
     readonly workspaceId: string;
@@ -13066,15 +13839,21 @@ export const Railway = {
       args,
       { workspaceId: "String!" },
       globalErrors,
+      { type: "ComplianceAgreementsInfo!" },
     ),
   customDomain: (args: {
     readonly id: string;
     readonly projectId: string;
   }): Query<CustomDomain, RailwayNotFound | RailwayGlobalError> =>
-    root("query", "customDomain", CustomDomain, args, { id: "String!", projectId: "String!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    root(
+      "query",
+      "customDomain",
+      CustomDomain,
+      args,
+      { id: "String!", projectId: "String!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "CustomDomain!" },
+    ),
   customDomainAvailable: (args: {
     readonly domain: string;
   }): Query<DomainAvailable, RailwayGlobalError> =>
@@ -13085,6 +13864,7 @@ export const Railway = {
       args,
       { domain: "String!" },
       globalErrors,
+      { type: "DomainAvailable!" },
     ),
   databasePasswordRotationProgress: (args: {
     readonly environmentId: string;
@@ -13098,14 +13878,20 @@ export const Railway = {
       args,
       { environmentId: "String!", readOnly: "Boolean", serviceId: "String!" },
       globalErrors,
+      { type: "DatabasePasswordRotationProgress" },
     ),
   deployment: (args: {
     readonly id: string;
   }): Query<Deployment, RailwayNotFound | RailwayGlobalError> =>
-    root("query", "deployment", Deployment, args, { id: "String!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    root(
+      "query",
+      "deployment",
+      Deployment,
+      args,
+      { id: "String!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Deployment!" },
+    ),
   deploymentEvents: (args: {
     readonly id: string;
     readonly after?: string | null | undefined;
@@ -13120,6 +13906,7 @@ export const Railway = {
       args,
       { after: "String", before: "String", first: "Int", id: "String!", last: "Int" },
       globalErrors,
+      { type: "QueryDeploymentEventsConnection!" },
     ),
   deploymentInstanceExecutions: (args: {
     readonly input: DeploymentInstanceExecutionListInput;
@@ -13141,6 +13928,7 @@ export const Railway = {
         last: "Int",
       },
       globalErrors,
+      { type: "QueryDeploymentInstanceExecutionsConnection!" },
     ),
   deploymentLogs: (args: {
     readonly deploymentId: string;
@@ -13162,6 +13950,7 @@ export const Railway = {
         startDate: "DateTime",
       },
       globalErrors,
+      { type: "[Log!]!" },
     ),
   deployments: (args: {
     readonly input: DeploymentListInput;
@@ -13183,6 +13972,7 @@ export const Railway = {
         last: "Int",
       },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "QueryDeploymentsConnection!" },
     ),
   deploymentSnapshot: (args: {
     readonly deploymentId: string;
@@ -13194,6 +13984,7 @@ export const Railway = {
       args,
       { deploymentId: "String!" },
       globalErrors,
+      { type: "DeploymentSnapshot" },
     ),
   deploymentTriggers: (args: {
     readonly environmentId: string;
@@ -13219,9 +14010,12 @@ export const Railway = {
         serviceId: "String!",
       },
       globalErrors,
+      { type: "QueryDeploymentTriggersConnection!" },
     ),
   devNewLandingTarget: (): Query<CloudAgent | null, RailwayGlobalError> =>
-    root("query", "devNewLandingTarget", CloudAgent, undefined, undefined, globalErrors),
+    root("query", "devNewLandingTarget", CloudAgent, undefined, undefined, globalErrors, {
+      type: "CloudAgent",
+    }),
   dnsQueryLogs: (args: {
     readonly environmentId: string;
     readonly afterDate?: string | null | undefined;
@@ -13250,6 +14044,7 @@ export const Railway = {
         serviceId: "String",
       },
       globalErrors,
+      { type: "[DnsQueryLog!]!" },
     ),
   domains: (args: {
     readonly environmentId: string;
@@ -13263,6 +14058,7 @@ export const Railway = {
       args,
       { environmentId: "String!", projectId: "String!", serviceId: "String!" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "AllDomains!" },
     ),
   domainStatus: (args: {
     readonly id: string;
@@ -13275,6 +14071,7 @@ export const Railway = {
       args,
       { id: "String!", projectId: "String!" },
       globalErrors,
+      { type: "DomainWithStatus!" },
     ),
   egressGatewayHAPreview: (args: {
     readonly environmentId: string;
@@ -13287,6 +14084,7 @@ export const Railway = {
       args,
       { environmentId: "String!", serviceId: "String!" },
       globalErrors,
+      { type: "[EgressGateway!]!" },
     ),
   egressGatewayLegacyPreview: (args: {
     readonly environmentId: string;
@@ -13299,6 +14097,7 @@ export const Railway = {
       args,
       { environmentId: "String!", serviceId: "String!" },
       globalErrors,
+      { type: "[EgressGateway!]!" },
     ),
   egressGateways: (args: {
     readonly environmentId: string;
@@ -13311,15 +14110,21 @@ export const Railway = {
       args,
       { environmentId: "String!", serviceId: "String!" },
       globalErrors,
+      { type: "[EgressGateway!]!" },
     ),
   environment: (args: {
     readonly id: string;
     readonly projectId?: string | null | undefined;
   }): Query<Environment, RailwayNotFound | RailwayGlobalError> =>
-    root("query", "environment", Environment, args, { id: "String!", projectId: "String" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    root(
+      "query",
+      "environment",
+      Environment,
+      args,
+      { id: "String!", projectId: "String" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Environment!" },
+    ),
   environmentChangeSetApply: (args: {
     readonly environmentId: string;
     readonly id: string;
@@ -13331,6 +14136,7 @@ export const Railway = {
       args,
       { environmentId: "String!", id: "String!" },
       globalErrors,
+      { type: "ChangeSetApplyResult!" },
     ),
   environmentHasLegacyStaticEgress: (args: {
     readonly environmentId: string;
@@ -13342,6 +14148,7 @@ export const Railway = {
       args,
       { environmentId: "String!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   environmentHistory: (args: {
     readonly environmentId: string;
@@ -13356,6 +14163,7 @@ export const Railway = {
       args,
       { after: "String", environmentId: "String!", filter: "HistoryFilterInput", first: "Int" },
       globalErrors,
+      { type: "ProjectHistoryConnection!" },
     ),
   environmentLogs: (args: {
     readonly environmentId: string;
@@ -13381,6 +14189,7 @@ export const Railway = {
         filter: "String",
       },
       globalErrors,
+      { type: "[Log!]!" },
     ),
   environmentPatch: (args: {
     readonly id: string;
@@ -13393,6 +14202,7 @@ export const Railway = {
       args,
       { environmentId: "String", id: "String!" },
       globalErrors,
+      { type: "EnvironmentPatch!" },
     ),
   environmentPatches: (args: {
     readonly environmentId: string;
@@ -13408,6 +14218,7 @@ export const Railway = {
       args,
       { after: "String", before: "String", environmentId: "String!", first: "Int", last: "Int" },
       globalErrors,
+      { type: "QueryEnvironmentPatchesConnection!" },
     ),
   environmentPendingWork: (args: {
     readonly environmentId: string;
@@ -13419,6 +14230,7 @@ export const Railway = {
       args,
       { environmentId: "String!" },
       globalErrors,
+      { type: "[ProjectOperation!]!" },
     ),
   environments: (args: {
     readonly projectId: string;
@@ -13442,6 +14254,7 @@ export const Railway = {
         projectId: "String!",
       },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "QueryEnvironmentsConnection!" },
     ),
   environmentStagedChanges: (args: {
     readonly environmentId: string;
@@ -13453,6 +14266,7 @@ export const Railway = {
       args,
       { environmentId: "String!" },
       globalErrors,
+      { type: "EnvironmentPatch!" },
     ),
   estimatedUsage: (args: {
     readonly measurements: ReadonlyArray<
@@ -13490,6 +14304,7 @@ export const Railway = {
         workspaceId: "String",
       },
       globalErrors,
+      { type: "[EstimatedUsage!]!" },
     ),
   events: (args: {
     readonly projectId: string;
@@ -13515,6 +14330,7 @@ export const Railway = {
         projectId: "String!",
       },
       globalErrors,
+      { type: "QueryEventsConnection!" },
     ),
   externalWorkspaces: (args?: {
     readonly projectId?: string | null | undefined;
@@ -13526,6 +14342,7 @@ export const Railway = {
       args,
       { projectId: "String" },
       globalErrors,
+      { type: "[ExternalWorkspace!]!" },
     ),
   functionRuntime: (args: { readonly name: "bun" }): Query<FunctionRuntime, RailwayGlobalError> =>
     root(
@@ -13535,9 +14352,12 @@ export const Railway = {
       args,
       { name: "FunctionRuntimeName!" },
       globalErrors,
+      { type: "FunctionRuntime!" },
     ),
   functionRuntimes: (): Query<ReadonlyArray<FunctionRuntime>, RailwayGlobalError> =>
-    rootList("query", "functionRuntimes", FunctionRuntime, undefined, undefined, globalErrors),
+    rootList("query", "functionRuntimes", FunctionRuntime, undefined, undefined, globalErrors, {
+      type: "[FunctionRuntime!]!",
+    }),
   githubIsRepoNameAvailable: (args: {
     readonly fullRepoName: string;
   }): Query<boolean, RailwayGlobalError> =>
@@ -13548,6 +14368,7 @@ export const Railway = {
       args,
       { fullRepoName: "String!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   githubPRInfo: (args: {
     readonly prNumber: number;
@@ -13560,6 +14381,7 @@ export const Railway = {
       args,
       { prNumber: "Int!", serviceId: "String!" },
       globalErrors,
+      { type: "GitHubPRInfo" },
     ),
   githubPRInfoResult: (args: {
     readonly prNumber: number;
@@ -13572,6 +14394,7 @@ export const Railway = {
       args,
       { prNumber: "Int!", serviceId: "String!" },
       globalErrors,
+      { type: "GitHubPRInfoResult!" },
     ),
   githubRepo: (args: {
     readonly fullRepoName: string;
@@ -13583,6 +14406,7 @@ export const Railway = {
       args,
       { fullRepoName: "String!" },
       globalErrors,
+      { type: "GitHubRepoWithoutInstallation!" },
     ),
   gitHubRepoAccessAvailable: (args: {
     readonly fullRepoName: string;
@@ -13594,6 +14418,7 @@ export const Railway = {
       args,
       { fullRepoName: "String!" },
       globalErrors,
+      { type: "GitHubAccess!" },
     ),
   githubRepoBranches: (args: {
     readonly owner: string;
@@ -13606,13 +14431,20 @@ export const Railway = {
       args,
       { owner: "String!", repo: "String!" },
       globalErrors,
+      { type: "[GitHubBranch!]!" },
     ),
   githubRepos: (): Query<ReadonlyArray<GitHubRepo>, RailwayGlobalError> =>
-    rootList("query", "githubRepos", GitHubRepo, undefined, undefined, globalErrors),
+    rootList("query", "githubRepos", GitHubRepo, undefined, undefined, globalErrors, {
+      type: "[GitHubRepo!]!",
+    }),
   gitHubSshKeys: (): Query<ReadonlyArray<GitHubSshKey>, RailwayGlobalError> =>
-    rootList("query", "gitHubSshKeys", GitHubSshKey, undefined, undefined, globalErrors),
+    rootList("query", "gitHubSshKeys", GitHubSshKey, undefined, undefined, globalErrors, {
+      type: "[GitHubSshKey!]!",
+    }),
   githubWritableScopes: (): Query<ReadonlyArray<string>, RailwayGlobalError> =>
-    rootLeaf("query", "githubWritableScopes", true, undefined, undefined, globalErrors),
+    rootLeaf("query", "githubWritableScopes", true, undefined, undefined, globalErrors, {
+      type: "[String!]!",
+    }),
   httpDurationMetrics: (args: {
     readonly endDate: string;
     readonly environmentId: string;
@@ -13639,6 +14471,7 @@ export const Railway = {
         stepSeconds: "Int",
       },
       globalErrors,
+      { type: "HttpDurationMetricsResult!" },
     ),
   httpLogs: (args: {
     readonly deploymentId: string;
@@ -13666,6 +14499,7 @@ export const Railway = {
         limit: "Int",
       },
       globalErrors,
+      { type: "[HttpLog!]!" },
     ),
   httpMetrics: (args: {
     readonly endDate: string;
@@ -13693,6 +14527,7 @@ export const Railway = {
         stepSeconds: "Int",
       },
       globalErrors,
+      { type: "HttpMetricsResult!" },
     ),
   httpMetricsGroupedByStatus: (args: {
     readonly endDate: string;
@@ -13718,9 +14553,12 @@ export const Railway = {
         stepSeconds: "Int",
       },
       globalErrors,
+      { type: "[HttpMetricsByStatusResult!]!" },
     ),
   inviteCode: (args: { readonly code: string }): Query<InviteCode, RailwayGlobalError> =>
-    root("query", "inviteCode", InviteCode, args, { code: "String!" }, globalErrors),
+    root("query", "inviteCode", InviteCode, args, { code: "String!" }, globalErrors, {
+      type: "InviteCode!",
+    }),
   loginSessionOrigin: (args: {
     readonly code: string;
   }): Query<LoginSessionOrigin | null, RailwayGlobalError> =>
@@ -13731,9 +14569,10 @@ export const Railway = {
       args,
       { code: "String!" },
       globalErrors,
+      { type: "LoginSessionOrigin" },
     ),
   me: (): Query<User, RailwayGlobalError> =>
-    root("query", "me", User, undefined, undefined, globalErrors),
+    root("query", "me", User, undefined, undefined, globalErrors, { type: "User!" }),
   metrics: (args: {
     readonly measurements: ReadonlyArray<
       | "AGENT_CACHE_READ_TOKENS"
@@ -13809,11 +14648,14 @@ export const Railway = {
         workspaceId: "String",
       },
       globalErrors,
+      { type: "[MetricsResult!]!" },
     ),
   myCloudAgents: (args?: {
     readonly archived?: boolean | null | undefined;
   }): Query<ReadonlyArray<CloudAgent>, RailwayGlobalError> =>
-    rootList("query", "myCloudAgents", CloudAgent, args, { archived: "Boolean" }, globalErrors),
+    rootList("query", "myCloudAgents", CloudAgent, args, { archived: "Boolean" }, globalErrors, {
+      type: "[CloudAgent!]!",
+    }),
   mysqlPitrRestorableWindow: (args: {
     readonly environmentId: string;
     readonly serviceId: string;
@@ -13825,6 +14667,7 @@ export const Railway = {
       args,
       { environmentId: "String!", serviceId: "String!" },
       globalErrors,
+      { type: "MysqlPitrRestorableWindow!" },
     ),
   networkFlowLogs: (args: {
     readonly environmentId: string;
@@ -13854,6 +14697,7 @@ export const Railway = {
         serviceId: "String",
       },
       globalErrors,
+      { type: "[NetworkFlowLog!]!" },
     ),
   notificationDeliveries: (args?: {
     readonly after?: string | null | undefined;
@@ -13875,6 +14719,7 @@ export const Railway = {
         last: "Int",
       },
       globalErrors,
+      { type: "QueryNotificationDeliveriesConnection!" },
     ),
   notificationDelivery: (args: {
     readonly id: string;
@@ -13886,6 +14731,7 @@ export const Railway = {
       args,
       { id: "String!" },
       globalErrors,
+      { type: "NotificationDelivery" },
     ),
   notificationRules: (args: {
     readonly workspaceId: string;
@@ -13898,6 +14744,7 @@ export const Railway = {
       args,
       { projectId: "String", workspaceId: "String!" },
       globalErrors,
+      { type: "[NotificationRule!]!" },
     ),
   observabilityDashboards: (args: {
     readonly environmentId: string;
@@ -13913,6 +14760,7 @@ export const Railway = {
       args,
       { after: "String", before: "String", environmentId: "String!", first: "Int", last: "Int" },
       globalErrors,
+      { type: "QueryObservabilityDashboardsConnection!" },
     ),
   passkeys: (args?: {
     readonly after?: string | null | undefined;
@@ -13927,9 +14775,12 @@ export const Railway = {
       args,
       { after: "String", before: "String", first: "Int", last: "Int" },
       globalErrors,
+      { type: "QueryPasskeysConnection!" },
     ),
   pendingEmailChange: (): Query<PendingEmailChange | null, RailwayGlobalError> =>
-    root("query", "pendingEmailChange", PendingEmailChange, undefined, undefined, globalErrors),
+    root("query", "pendingEmailChange", PendingEmailChange, undefined, undefined, globalErrors, {
+      type: "PendingEmailChange",
+    }),
   pitrHaClusterReplicationHealth: (args: {
     readonly environmentId: string;
     readonly rootServiceId: string;
@@ -13941,6 +14792,7 @@ export const Railway = {
       args,
       { environmentId: "String!", rootServiceId: "String!" },
       globalErrors,
+      { type: "PitrHaClusterReplicationHealth" },
     ),
   pitrHaWorkflowProgress: (args: {
     readonly environmentId: string;
@@ -13953,9 +14805,12 @@ export const Railway = {
       args,
       { environmentId: "String!", rootServiceId: "String!" },
       globalErrors,
+      { type: "PitrHaWorkflowProgress" },
     ),
   platformStatus: (): Query<PlatformStatus, RailwayGlobalError> =>
-    root("query", "platformStatus", PlatformStatus, undefined, undefined, globalErrors),
+    root("query", "platformStatus", PlatformStatus, undefined, undefined, globalErrors, {
+      type: "PlatformStatus!",
+    }),
   postgresHaClusterUptime: (args: {
     readonly environmentId: string;
     readonly serviceId: string;
@@ -13968,11 +14823,14 @@ export const Railway = {
       args,
       { days: "Int", environmentId: "String!", serviceId: "String!" },
       globalErrors,
+      { type: "PostgresHaUptimeClusterReport!" },
     ),
   preferences: (args?: {
     readonly token?: Redacted.Redacted<string> | null | undefined;
   }): Query<Preferences, RailwayGlobalError> =>
-    root("query", "preferences", Preferences, args, { token: "String" }, globalErrors),
+    root("query", "preferences", Preferences, args, { token: "String" }, globalErrors, {
+      type: "Preferences!",
+    }),
   privateNetworkEndpoint: (args: {
     readonly environmentId: string;
     readonly privateNetworkId: string;
@@ -13985,6 +14843,7 @@ export const Railway = {
       args,
       { environmentId: "String!", privateNetworkId: "String!", serviceId: "String!" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "PrivateNetworkEndpoint" },
     ),
   privateNetworkEndpointNameAvailable: (args: {
     readonly environmentId: string;
@@ -13998,19 +14857,30 @@ export const Railway = {
       args,
       { environmentId: "String!", prefix: "String!", privateNetworkId: "String!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   privateNetworks: (args: {
     readonly environmentId: string;
   }): Query<ReadonlyArray<PrivateNetwork>, RailwayNotFound | RailwayGlobalError> =>
-    rootList("query", "privateNetworks", PrivateNetwork, args, { environmentId: "String!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    rootList(
+      "query",
+      "privateNetworks",
+      PrivateNetwork,
+      args,
+      { environmentId: "String!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "[PrivateNetwork!]!" },
+    ),
   project: (args: { readonly id: string }): Query<Project, RailwayNotFound | RailwayGlobalError> =>
-    root("query", "project", Project, args, { id: "String!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    root(
+      "query",
+      "project",
+      Project,
+      args,
+      { id: "String!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Project!" },
+    ),
   projectCompliance: (args: {
     readonly projectId: string;
   }): Query<ProjectComplianceInfo, RailwayGlobalError> =>
@@ -14021,6 +14891,7 @@ export const Railway = {
       args,
       { projectId: "String!" },
       globalErrors,
+      { type: "ProjectComplianceInfo!" },
     ),
   projectFavorites: (args: {
     readonly workspaceId: string;
@@ -14033,11 +14904,14 @@ export const Railway = {
       args,
       { orderBy: "ProjectsOrderBy", workspaceId: "String!" },
       globalErrors,
+      { type: "[String!]!" },
     ),
   projectInvitation: (args: {
     readonly code: string;
   }): Query<InviteCode | ProjectInvitation, RailwayGlobalError> =>
-    rootLeaf("query", "projectInvitation", false, args, { code: "String!" }, globalErrors),
+    rootLeaf("query", "projectInvitation", false, args, { code: "String!" }, globalErrors, {
+      type: "PublicProjectInvitation!",
+    }),
   projectInvitations: (args: {
     readonly id: string;
   }): Query<ReadonlyArray<ProjectInvitation>, RailwayGlobalError> =>
@@ -14048,6 +14922,7 @@ export const Railway = {
       args,
       { id: "String!" },
       globalErrors,
+      { type: "[ProjectInvitation!]!" },
     ),
   projectInviteCode: (args: {
     readonly projectId: string;
@@ -14060,6 +14935,7 @@ export const Railway = {
       args,
       { projectId: "String!", role: "ProjectRole!" },
       globalErrors,
+      { type: "InviteCode!" },
     ),
   projectMembers: (args: {
     readonly projectId: string;
@@ -14071,6 +14947,7 @@ export const Railway = {
       args,
       { projectId: "String!" },
       globalErrors,
+      { type: "[ProjectMember!]!" },
     ),
   projectResourceAccess: (args: {
     readonly projectId: string;
@@ -14082,6 +14959,7 @@ export const Railway = {
       args,
       { projectId: "String!" },
       globalErrors,
+      { type: "ProjectResourceAccess!" },
     ),
   projects: (args?: {
     readonly after?: string | null | undefined;
@@ -14109,14 +14987,20 @@ export const Railway = {
         workspaceId: "String",
       },
       globalErrors,
+      { type: "QueryProjectsConnection!" },
     ),
   projectsByIds: (args: {
     readonly ids: ReadonlyArray<string>;
   }): Query<ReadonlyArray<Project>, RailwayNotFound | RailwayGlobalError> =>
-    rootList("query", "projectsByIds", Project, args, { ids: "[String!]!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    rootList(
+      "query",
+      "projectsByIds",
+      Project,
+      args,
+      { ids: "[String!]!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "[Project!]!" },
+    ),
   projectServiceUsage: (args: {
     readonly endDate: string;
     readonly measurements: ReadonlyArray<
@@ -14159,12 +15043,18 @@ export const Railway = {
         workspaceId: "String!",
       },
       globalErrors,
+      { type: "ProjectServiceUsagePage!" },
     ),
   projectToken: (): Query<ProjectToken, RailwayNotFound | RailwayGlobalError> =>
-    root("query", "projectToken", ProjectToken, undefined, undefined, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    root(
+      "query",
+      "projectToken",
+      ProjectToken,
+      undefined,
+      undefined,
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "ProjectToken!" },
+    ),
   projectTokens: (args: {
     readonly projectId: string;
     readonly after?: string | null | undefined;
@@ -14179,6 +15069,7 @@ export const Railway = {
       args,
       { after: "String", before: "String", first: "Int", last: "Int", projectId: "String!" },
       globalErrors,
+      { type: "QueryProjectTokensConnection!" },
     ),
   projectWorkspaceMembers: (args: {
     readonly projectId: string;
@@ -14190,9 +15081,12 @@ export const Railway = {
       args,
       { projectId: "String!" },
       globalErrors,
+      { type: "ProjectWorkspaceMembersResponse!" },
     ),
   publicStats: (): Query<PublicStats, RailwayGlobalError> =>
-    root("query", "publicStats", PublicStats, undefined, undefined, globalErrors),
+    root("query", "publicStats", PublicStats, undefined, undefined, globalErrors, {
+      type: "PublicStats!",
+    }),
   railqlQuery: (args: {
     readonly query: string;
     readonly startDate: string;
@@ -14219,6 +15113,7 @@ export const Railway = {
         workspaceId: "String",
       },
       globalErrors,
+      { type: "RailqlResult!" },
     ),
   railqlSchema: (args?: {
     readonly environmentId?: string | null | undefined;
@@ -14231,6 +15126,7 @@ export const Railway = {
       args,
       { environmentId: "String", workspaceId: "String" },
       globalErrors,
+      { type: "RailqlSchema!" },
     ),
   railqlValidate: (args: {
     readonly query: string;
@@ -14244,9 +15140,12 @@ export const Railway = {
       args,
       { environmentId: "String", query: "String!", workspaceId: "String" },
       globalErrors,
+      { type: "RailqlValidation!" },
     ),
   railwayDomain: (args: { readonly id: string }): Query<RailwayDomain, RailwayGlobalError> =>
-    root("query", "railwayDomain", RailwayDomain, args, { id: "String!" }, globalErrors),
+    root("query", "railwayDomain", RailwayDomain, args, { id: "String!" }, globalErrors, {
+      type: "RailwayDomain!",
+    }),
   railwayDomainByName: (args: {
     readonly domain: string;
     readonly workspaceId: string;
@@ -14258,6 +15157,7 @@ export const Railway = {
       args,
       { domain: "String!", workspaceId: "String!" },
       globalErrors,
+      { type: "RailwayDomain!" },
     ),
   railwayDomainDnsRecords: (args: {
     readonly domain: string;
@@ -14270,6 +15170,7 @@ export const Railway = {
       args,
       { domain: "String!", workspaceId: "String!" },
       globalErrors,
+      { type: "[RailwayDomainDnsRecord!]!" },
     ),
   railwayDomainEmailForwardingEligibility: (args: {
     readonly domain: string;
@@ -14282,6 +15183,7 @@ export const Railway = {
       args,
       { domain: "String!", workspaceId: "String!" },
       globalErrors,
+      { type: "RailwayDomainEmailForwardingEligibility!", check: "string" },
     ),
   railwayDomainEmailForwardingLimits: (args?: {
     readonly workspaceId?: string | null | undefined;
@@ -14293,6 +15195,7 @@ export const Railway = {
       args,
       { workspaceId: "String" },
       globalErrors,
+      { type: "RailwayDomainEmailForwardingLimits!" },
     ),
   railwayDomainEmailForwardingRules: (args: {
     readonly domain: string;
@@ -14305,6 +15208,7 @@ export const Railway = {
       args,
       { domain: "String!", workspaceId: "String!" },
       globalErrors,
+      { type: "[RailwayDomainEmailForwardingRule!]!" },
     ),
   railwayDomains: (args: {
     readonly workspaceId: string;
@@ -14317,13 +15221,18 @@ export const Railway = {
       args,
       { status: "RailwayDomainStatus", workspaceId: "String!" },
       globalErrors,
+      { type: "[RailwayDomain!]!" },
     ),
   referralInfo: (args: { readonly workspaceId: string }): Query<ReferralInfo, RailwayGlobalError> =>
-    root("query", "referralInfo", ReferralInfo, args, { workspaceId: "String!" }, globalErrors),
+    root("query", "referralInfo", ReferralInfo, args, { workspaceId: "String!" }, globalErrors, {
+      type: "ReferralInfo!",
+    }),
   regions: (args?: {
     readonly projectId?: string | null | undefined;
   }): Query<ReadonlyArray<Region>, RailwayGlobalError> =>
-    rootList("query", "regions", Region, args, { projectId: "String" }, globalErrors),
+    rootList("query", "regions", Region, args, { projectId: "String" }, globalErrors, {
+      type: "[Region!]!",
+    }),
   resourceAccess: (args: {
     readonly explicitResourceOwner: ExplicitOwnerInput;
   }): Query<ResourceAccess, RailwayGlobalError> =>
@@ -14334,6 +15243,7 @@ export const Railway = {
       args,
       { explicitResourceOwner: "ExplicitOwnerInput!" },
       globalErrors,
+      { type: "ResourceAccess!" },
     ),
   sandbox: (args: {
     readonly environmentId: string;
@@ -14346,6 +15256,7 @@ export const Railway = {
       args,
       { environmentId: "String!", id: "String!" },
       globalErrors,
+      { type: "Sandbox" },
     ),
   sandboxCheckpoints: (args: {
     readonly environmentId: string;
@@ -14357,6 +15268,7 @@ export const Railway = {
       args,
       { environmentId: "String!" },
       globalErrors,
+      { type: "[SandboxCheckpoint!]!" },
     ),
   sandboxes: (args: {
     readonly environmentId: string;
@@ -14380,6 +15292,7 @@ export const Railway = {
         last: "Int",
       },
       globalErrors,
+      { type: "QuerySandboxesConnection!" },
     ),
   sandboxSessions: (args: {
     readonly environmentId: string;
@@ -14403,6 +15316,7 @@ export const Railway = {
         last: "Int",
       },
       globalErrors,
+      { type: "QuerySandboxSessionsConnection" },
     ),
   sandboxTemplateBuild: (args: {
     readonly environmentId: string;
@@ -14415,12 +15329,18 @@ export const Railway = {
       args,
       { environmentId: "String!", id: "ID!" },
       globalErrors,
+      { type: "SandboxTemplateBuild!" },
     ),
   service: (args: { readonly id: string }): Query<Service, RailwayNotFound | RailwayGlobalError> =>
-    root("query", "service", Service, args, { id: "String!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    root(
+      "query",
+      "service",
+      Service,
+      args,
+      { id: "String!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Service!" },
+    ),
   serviceDomainAvailable: (args: {
     readonly domain: string;
   }): Query<DomainAvailable, RailwayGlobalError> =>
@@ -14431,6 +15351,7 @@ export const Railway = {
       args,
       { domain: "String!" },
       globalErrors,
+      { type: "DomainAvailable!" },
     ),
   serviceInstance: (args: {
     readonly environmentId: string;
@@ -14443,6 +15364,7 @@ export const Railway = {
       args,
       { environmentId: "String!", serviceId: "String!" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "ServiceInstance!" },
     ),
   serviceInstanceAutoDeployStatus: (args: {
     readonly environmentId: string;
@@ -14456,6 +15378,7 @@ export const Railway = {
       args,
       { environmentId: "String!", projectId: "String!", serviceId: "String!" },
       globalErrors,
+      { type: "ServiceInstanceAutoDeployStatus!" },
     ),
   serviceInstanceIsUpdatable: (args: {
     readonly environmentId: string;
@@ -14468,6 +15391,7 @@ export const Railway = {
       args,
       { environmentId: "String!", serviceId: "String!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   serviceInstanceLimitOverride: (args: {
     readonly environmentId: string;
@@ -14480,6 +15404,7 @@ export const Railway = {
       args,
       { environmentId: "String!", serviceId: "String!" },
       globalErrors,
+      { type: "ServiceInstanceLimit" },
     ),
   serviceInstanceLimits: (args: {
     readonly environmentId: string;
@@ -14492,6 +15417,7 @@ export const Railway = {
       args,
       { environmentId: "String!", serviceId: "String!" },
       globalErrors,
+      { type: "ServiceInstanceLimit!" },
     ),
   sessions: (args?: {
     readonly after?: string | null | undefined;
@@ -14506,12 +15432,15 @@ export const Railway = {
       args,
       { after: "String", before: "String", first: "Int", last: "Int" },
       globalErrors,
+      { type: "QuerySessionsConnection!" },
     ),
   signal: (args: {
     readonly name: string;
     readonly owner?: string | null | undefined;
   }): Query<Signal | null, RailwayGlobalError> =>
-    root("query", "signal", Signal, args, { name: "String!", owner: "String" }, globalErrors),
+    root("query", "signal", Signal, args, { name: "String!", owner: "String" }, globalErrors, {
+      type: "Signal",
+    }),
   signalChanges: (args: {
     readonly name: string;
     readonly limit?: number | null | undefined;
@@ -14524,6 +15453,7 @@ export const Railway = {
       args,
       { limit: "Int", name: "String!", owner: "String" },
       globalErrors,
+      { type: "[SignalChange!]!" },
     ),
   signalEvaluate: (args: {
     readonly context: unknown;
@@ -14537,11 +15467,27 @@ export const Railway = {
       args,
       { context: "JSON!", name: "String!", owner: "String" },
       globalErrors,
+      { type: "SignalEvaluation!" },
+    ),
+  signalRollout: (args: {
+    readonly projectId: string;
+    readonly rolloutId: string;
+  }): Query<unknown | null, RailwayGlobalError> =>
+    rootLeaf(
+      "query",
+      "signalRollout",
+      false,
+      args,
+      { projectId: "String!", rolloutId: "String!" },
+      globalErrors,
+      { type: "JSON" },
     ),
   signals: (args?: {
     readonly owner?: string | null | undefined;
   }): Query<ReadonlyArray<Signal>, RailwayGlobalError> =>
-    rootList("query", "signals", Signal, args, { owner: "String" }, globalErrors),
+    rootList("query", "signals", Signal, args, { owner: "String" }, globalErrors, {
+      type: "[Signal!]!",
+    }),
   sshPublicKeys: (args?: {
     readonly after?: string | null | undefined;
     readonly before?: string | null | undefined;
@@ -14556,9 +15502,12 @@ export const Railway = {
       args,
       { after: "String", before: "String", first: "Int", last: "Int", workspaceId: "String" },
       globalErrors,
+      { type: "QuerySshPublicKeysConnection!" },
     ),
   sshSignupInfo: (args: { readonly code: string }): Query<SSHSignupInfo, RailwayGlobalError> =>
-    root("query", "sshSignupInfo", SSHSignupInfo, args, { code: "String!" }, globalErrors),
+    root("query", "sshSignupInfo", SSHSignupInfo, args, { code: "String!" }, globalErrors, {
+      type: "SSHSignupInfo!",
+    }),
   tcpProxies: (args: {
     readonly environmentId: string;
     readonly serviceId: string;
@@ -14570,9 +15519,12 @@ export const Railway = {
       args,
       { environmentId: "String!", serviceId: "String!" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "[TCPProxy!]!" },
     ),
   team: (args: { readonly id: string }): Query<Team, RailwayNotFound | RailwayGlobalError> =>
-    root("query", "team", Team, args, { id: "String!" }, [RailwayNotFoundSpec, ...globalErrors]),
+    root("query", "team", Team, args, { id: "String!" }, [RailwayNotFoundSpec, ...globalErrors], {
+      type: "Team!",
+    }),
   teamTemplates: (args: {
     readonly teamId: string;
     readonly after?: string | null | undefined;
@@ -14587,6 +15539,7 @@ export const Railway = {
       args,
       { after: "String", before: "String", first: "Int", last: "Int", teamId: "String!" },
       globalErrors,
+      { type: "QueryTeamTemplatesConnection!" },
     ),
   template: (args?: {
     readonly code?: string | null | undefined;
@@ -14601,9 +15554,12 @@ export const Railway = {
       args,
       { code: "String", id: "String", owner: "String", repo: "String" },
       globalErrors,
+      { type: "Template!" },
     ),
   templateMetrics: (args: { readonly id: string }): Query<TemplateMetrics, RailwayGlobalError> =>
-    root("query", "templateMetrics", TemplateMetrics, args, { id: "String!" }, globalErrors),
+    root("query", "templateMetrics", TemplateMetrics, args, { id: "String!" }, globalErrors, {
+      type: "TemplateMetrics!",
+    }),
   templates: (args?: {
     readonly after?: string | null | undefined;
     readonly before?: string | null | undefined;
@@ -14626,9 +15582,12 @@ export const Railway = {
         verified: "Boolean",
       },
       globalErrors,
+      { type: "QueryTemplatesConnection!" },
     ),
   templatesCount: (): Query<number, RailwayGlobalError> =>
-    rootLeaf("query", "templatesCount", false, undefined, undefined, globalErrors),
+    rootLeaf("query", "templatesCount", false, undefined, undefined, globalErrors, {
+      type: "Int!",
+    }),
   templateSearch: (args: {
     readonly query: string;
     readonly after?: string | null | undefined;
@@ -14653,6 +15612,7 @@ export const Railway = {
         verified: "Boolean",
       },
       globalErrors,
+      { type: "QueryTemplateSearchConnection!" },
     ),
   templateSourceForProject: (args: {
     readonly projectId: string;
@@ -14664,6 +15624,7 @@ export const Railway = {
       args,
       { projectId: "String!" },
       globalErrors,
+      { type: "Template" },
     ),
   trace: (args: {
     readonly environmentId: string;
@@ -14677,6 +15638,7 @@ export const Railway = {
       args,
       { environmentId: "String!", maxSpans: "Int", traceId: "String!" },
       globalErrors,
+      { type: "[TraceSpan!]!" },
     ),
   traces: (args: {
     readonly environmentId: string;
@@ -14700,6 +15662,7 @@ export const Railway = {
         startDate: "String",
       },
       globalErrors,
+      { type: "[TraceSummary!]!" },
     ),
   tracingStatus: (args: {
     readonly environmentId: string;
@@ -14711,6 +15674,7 @@ export const Railway = {
       args,
       { environmentId: "String!" },
       globalErrors,
+      { type: "[ServiceTracingStatus!]!" },
     ),
   trustedDomains: (args: {
     readonly workspaceId: string;
@@ -14726,9 +15690,12 @@ export const Railway = {
       args,
       { after: "String", before: "String", first: "Int", last: "Int", workspaceId: "String!" },
       globalErrors,
+      { type: "QueryTrustedDomainsConnection!" },
     ),
   twoFactorInfo: (): Query<TwoFactorInfo, RailwayGlobalError> =>
-    root("query", "twoFactorInfo", TwoFactorInfo, undefined, undefined, globalErrors),
+    root("query", "twoFactorInfo", TwoFactorInfo, undefined, undefined, globalErrors, {
+      type: "TwoFactorInfo!",
+    }),
   usage: (args: {
     readonly measurements: ReadonlyArray<
       | "AGENT_CACHE_READ_TOKENS"
@@ -14792,6 +15759,7 @@ export const Railway = {
         workspaceId: "String",
       },
       globalErrors,
+      { type: "[AggregatedUsage!]!" },
     ),
   userKickbackEarnings: (args: {
     readonly userId: string;
@@ -14803,11 +15771,14 @@ export const Railway = {
       args,
       { userId: "String!" },
       globalErrors,
+      { type: "UserKickbackEarnings!" },
     ),
   userProfile: (args: {
     readonly username: string;
   }): Query<UserProfileResponse, RailwayGlobalError> =>
-    root("query", "userProfile", UserProfileResponse, args, { username: "String!" }, globalErrors),
+    root("query", "userProfile", UserProfileResponse, args, { username: "String!" }, globalErrors, {
+      type: "UserProfileResponse!",
+    }),
   userTemplates: (args?: {
     readonly after?: string | null | undefined;
     readonly before?: string | null | undefined;
@@ -14821,6 +15792,7 @@ export const Railway = {
       args,
       { after: "String", before: "String", first: "Int", last: "Int" },
       globalErrors,
+      { type: "QueryUserTemplatesConnection!" },
     ),
   validateServiceEdgeRules: (args: {
     readonly input: ValidateServiceEdgeRulesInput;
@@ -14832,6 +15804,7 @@ export const Railway = {
       args,
       { input: "ValidateServiceEdgeRulesInput!" },
       globalErrors,
+      { type: "[EdgeRuleDiagnostic!]!" },
     ),
   variables: (args: {
     readonly environmentId: string;
@@ -14851,7 +15824,7 @@ export const Railway = {
         unrendered: "Boolean",
       },
       [RailwayNotFoundSpec, ...globalErrors],
-      { sensitive: true },
+      { sensitive: true, type: "EnvironmentVariables!" },
     ),
   variablesForServiceDeployment: (args: {
     readonly environmentId: string;
@@ -14865,15 +15838,20 @@ export const Railway = {
       args,
       { environmentId: "String!", projectId: "String!", serviceId: "String!" },
       [RailwayNotFoundSpec, ...globalErrors],
-      { sensitive: true },
+      { sensitive: true, type: "EnvironmentVariables!" },
     ),
   volumeInstance: (args: {
     readonly id: string;
   }): Query<VolumeInstance, RailwayNotFound | RailwayGlobalError> =>
-    root("query", "volumeInstance", VolumeInstance, args, { id: "String!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    root(
+      "query",
+      "volumeInstance",
+      VolumeInstance,
+      args,
+      { id: "String!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "VolumeInstance!" },
+    ),
   volumeInstanceBackupList: (args: {
     readonly volumeInstanceId: string;
   }): Query<ReadonlyArray<VolumeInstanceBackup>, RailwayNotFound | RailwayGlobalError> =>
@@ -14884,6 +15862,7 @@ export const Railway = {
       args,
       { volumeInstanceId: "String!" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "[VolumeInstanceBackup!]!" },
     ),
   volumeInstanceBackupScheduleList: (args: {
     readonly volumeInstanceId: string;
@@ -14895,6 +15874,7 @@ export const Railway = {
       args,
       { volumeInstanceId: "String!" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "[VolumeInstanceBackupSchedule!]!" },
     ),
   volumeInstancePitrRestoreEstimate: (args: {
     readonly targetTimestamp: string;
@@ -14908,18 +15888,26 @@ export const Railway = {
       args,
       { sourceRepoPath: "String", targetTimestamp: "DateTime!", volumeInstanceId: "String!" },
       globalErrors,
+      { type: "PitrRestoreScratchEstimate" },
     ),
   workflowStatus: (args: {
     readonly workflowId: string;
   }): Query<WorkflowResult, RailwayGlobalError> =>
-    root("query", "workflowStatus", WorkflowResult, args, { workflowId: "String!" }, globalErrors),
+    root("query", "workflowStatus", WorkflowResult, args, { workflowId: "String!" }, globalErrors, {
+      type: "WorkflowResult!",
+    }),
   workspace: (args: {
     readonly workspaceId: string;
   }): Query<Workspace, RailwayNotFound | RailwayGlobalError> =>
-    root("query", "workspace", Workspace, args, { workspaceId: "String!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    root(
+      "query",
+      "workspace",
+      Workspace,
+      args,
+      { workspaceId: "String!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Workspace!" },
+    ),
   workspaceApiTokens: (args: {
     readonly workspaceId: string;
     readonly after?: string | null | undefined;
@@ -14934,9 +15922,12 @@ export const Railway = {
       args,
       { after: "String", before: "String", first: "Int", last: "Int", workspaceId: "String!" },
       globalErrors,
+      { type: "QueryWorkspaceApiTokensConnection!" },
     ),
   workspaceByCode: (args: { readonly code: string }): Query<Workspace, RailwayGlobalError> =>
-    root("query", "workspaceByCode", Workspace, args, { code: "String!" }, globalErrors),
+    root("query", "workspaceByCode", Workspace, args, { code: "String!" }, globalErrors, {
+      type: "Workspace!",
+    }),
   workspaceIdentityProviders: (args: {
     readonly workspaceId: string;
     readonly after?: string | null | undefined;
@@ -14951,6 +15942,7 @@ export const Railway = {
       args,
       { after: "String", before: "String", first: "Int", last: "Int", workspaceId: "String!" },
       globalErrors,
+      { type: "QueryWorkspaceIdentityProvidersConnection!" },
     ),
   workspacePolicy: (args: {
     readonly workspaceId: string;
@@ -14962,6 +15954,7 @@ export const Railway = {
       args,
       { workspaceId: "String!" },
       globalErrors,
+      { type: "WorkspacePolicy" },
     ),
   workspacePolicySelectableDeploySources: (args: {
     readonly sourceType: "GITHUB_ORG";
@@ -14974,6 +15967,7 @@ export const Railway = {
       args,
       { sourceType: "WorkspacePolicyDeploySourceType!", workspaceId: "String!" },
       globalErrors,
+      { type: "[WorkspacePolicySelectableDeploySource!]!" },
     ),
   workspaceTemplates: (args: {
     readonly workspaceId: string;
@@ -14989,6 +15983,7 @@ export const Railway = {
       args,
       { after: "String", before: "String", first: "Int", last: "Int", workspaceId: "String!" },
       globalErrors,
+      { type: "QueryWorkspaceTemplatesConnection!" },
     ),
   workspaceUsageTotals: (args: {
     readonly measurements: ReadonlyArray<
@@ -15028,11 +16023,14 @@ export const Railway = {
         workspaceId: "String",
       },
       globalErrors,
+      { type: "[AggregatedUsage!]!" },
     ),
   xAgentClaimInfo: (args: {
     readonly buildId: string;
   }): Query<XAgentClaimInfo, RailwayGlobalError> =>
-    root("query", "xAgentClaimInfo", XAgentClaimInfo, args, { buildId: "String!" }, globalErrors),
+    root("query", "xAgentClaimInfo", XAgentClaimInfo, args, { buildId: "String!" }, globalErrors, {
+      type: "XAgentClaimInfo!",
+    }),
   accessGroupCreate: (args: {
     readonly input: AccessGroupCreateInput;
   }): Query<AccessGroup, RailwayGlobalError> =>
@@ -15043,9 +16041,12 @@ export const Railway = {
       args,
       { input: "AccessGroupCreateInput!" },
       globalErrors,
+      { type: "AccessGroup!" },
     ),
   accessGroupDelete: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "accessGroupDelete", false, args, { id: "String!" }, globalErrors),
+    rootLeaf("mutation", "accessGroupDelete", false, args, { id: "String!" }, globalErrors, {
+      type: "Boolean!",
+    }),
   accessGroupMemberAdd: (args: {
     readonly input: AccessGroupMemberInput;
   }): Query<AccessGroupMember, RailwayGlobalError> =>
@@ -15056,6 +16057,7 @@ export const Railway = {
       args,
       { input: "AccessGroupMemberInput!" },
       globalErrors,
+      { type: "AccessGroupMember!" },
     ),
   accessGroupMemberRemove: (args: {
     readonly input: AccessGroupMemberInput;
@@ -15067,6 +16069,7 @@ export const Railway = {
       args,
       { input: "AccessGroupMemberInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   accessGroupProjectAttach: (args: {
     readonly input: AccessGroupProjectInput;
@@ -15078,6 +16081,7 @@ export const Railway = {
       args,
       { input: "AccessGroupProjectInput!" },
       globalErrors,
+      { type: "AccessGroupProject!" },
     ),
   accessGroupProjectDetach: (args: {
     readonly input: AccessGroupProjectInput;
@@ -15089,6 +16093,7 @@ export const Railway = {
       args,
       { input: "AccessGroupProjectInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   accessGroupUpdate: (args: {
     readonly id: string;
@@ -15101,6 +16106,7 @@ export const Railway = {
       args,
       { id: "String!", input: "AccessGroupUpdateInput!" },
       globalErrors,
+      { type: "AccessGroup!" },
     ),
   agentDashboardFeedbackCreate: (args: {
     readonly input: AgentDashboardFeedbackInput;
@@ -15112,6 +16118,7 @@ export const Railway = {
       args,
       { input: "AgentDashboardFeedbackInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   agentUsageLimitSet: (args: {
     readonly input: AgentUsageLimitSetInput;
@@ -15123,6 +16130,7 @@ export const Railway = {
       args,
       { input: "AgentUsageLimitSetInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   apiTokenCreate: (args: {
     readonly input: ApiTokenCreateInput;
@@ -15134,10 +16142,12 @@ export const Railway = {
       args,
       { input: "ApiTokenCreateInput!" },
       globalErrors,
-      { sensitive: true },
+      { sensitive: true, type: "String!" },
     ),
   apiTokenDelete: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "apiTokenDelete", false, args, { id: "String!" }, globalErrors),
+    rootLeaf("mutation", "apiTokenDelete", false, args, { id: "String!" }, globalErrors, {
+      type: "Boolean!",
+    }),
   baseEnvironmentOverride: (args: {
     readonly id: string;
     readonly input: BaseEnvironmentOverrideInput;
@@ -15149,16 +16159,24 @@ export const Railway = {
       args,
       { id: "String!", input: "BaseEnvironmentOverrideInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   botScopeBindingRemove: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "botScopeBindingRemove", false, args, { id: "String!" }, globalErrors),
+    rootLeaf("mutation", "botScopeBindingRemove", false, args, { id: "String!" }, globalErrors, {
+      type: "Boolean!",
+    }),
   bucketCreate: (args: {
     readonly input: BucketCreateInput;
   }): Query<Bucket, RailwayNotFound | RailwayGlobalError> =>
-    root("mutation", "bucketCreate", Bucket, args, { input: "BucketCreateInput!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    root(
+      "mutation",
+      "bucketCreate",
+      Bucket,
+      args,
+      { input: "BucketCreateInput!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Bucket!" },
+    ),
   bucketCredentialsReset: (args: {
     readonly bucketId: string;
     readonly environmentId: string;
@@ -15179,15 +16197,21 @@ export const Railway = {
         redeployDependents: "Boolean",
       },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "BucketS3CompatibleCredentials!" },
     ),
   bucketUpdate: (args: {
     readonly id: string;
     readonly input: BucketUpdateInput;
   }): Query<Bucket, RailwayNotFound | RailwayGlobalError> =>
-    root("mutation", "bucketUpdate", Bucket, args, { id: "String!", input: "BucketUpdateInput!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    root(
+      "mutation",
+      "bucketUpdate",
+      Bucket,
+      args,
+      { id: "String!", input: "BucketUpdateInput!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Bucket!" },
+    ),
   cancelPitrHaWorkflow: (args: {
     readonly environmentId: string;
     readonly rootServiceId: string;
@@ -15199,6 +16223,7 @@ export const Railway = {
       args,
       { environmentId: "String!", rootServiceId: "String!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   canvasViewMerge: (args: {
     readonly sourceEnvironmentId: string;
@@ -15211,6 +16236,7 @@ export const Railway = {
       args,
       { sourceEnvironmentId: "String!", targetEnvironmentId: "String!" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Boolean!" },
     ),
   clearanceTokenCreate: (args: {
     readonly input: ClearanceTokenCreateInput;
@@ -15222,9 +16248,12 @@ export const Railway = {
       args,
       { input: "ClearanceTokenCreateInput!" },
       globalErrors,
+      { type: "ClearanceTokenCreatePayload!" },
     ),
   clearanceTokenRevoke: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "clearanceTokenRevoke", false, args, { id: "String!" }, globalErrors),
+    rootLeaf("mutation", "clearanceTokenRevoke", false, args, { id: "String!" }, globalErrors, {
+      type: "Boolean!",
+    }),
   clearPitrHaWorkflowProgress: (args: {
     readonly environmentId: string;
     readonly rootServiceId: string;
@@ -15236,6 +16265,7 @@ export const Railway = {
       args,
       { environmentId: "String!", rootServiceId: "String!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   cliAuthEventTrack: (args: {
     readonly input: CliAuthEventTrackInput;
@@ -15247,6 +16277,7 @@ export const Railway = {
       args,
       { input: "CliAuthEventTrackInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   cliEventTrack: (args: {
     readonly input: CliEventTrackInput;
@@ -15258,9 +16289,12 @@ export const Railway = {
       args,
       { input: "CliEventTrackInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   cloudAgentArchive: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "cloudAgentArchive", false, args, { id: "ID!" }, globalErrors),
+    rootLeaf("mutation", "cloudAgentArchive", false, args, { id: "ID!" }, globalErrors, {
+      type: "Boolean!",
+    }),
   cloudAgentCheckpointCreate: (args: {
     readonly id: string;
     readonly name?: string | null | undefined;
@@ -15272,9 +16306,12 @@ export const Railway = {
       args,
       { id: "ID!", name: "String" },
       globalErrors,
+      { type: "CloudAgentCheckpoint!" },
     ),
   cloudAgentCheckpointDelete: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "cloudAgentCheckpointDelete", false, args, { id: "ID!" }, globalErrors),
+    rootLeaf("mutation", "cloudAgentCheckpointDelete", false, args, { id: "ID!" }, globalErrors, {
+      type: "Boolean!",
+    }),
   cloudAgentCreate: (args: {
     readonly input: CloudAgentCreateInput;
   }): Query<CloudAgent, RailwayGlobalError> =>
@@ -15285,9 +16322,12 @@ export const Railway = {
       args,
       { input: "CloudAgentCreateInput!" },
       globalErrors,
+      { type: "CloudAgent!" },
     ),
   cloudAgentDelete: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "cloudAgentDelete", false, args, { id: "ID!" }, globalErrors),
+    rootLeaf("mutation", "cloudAgentDelete", false, args, { id: "ID!" }, globalErrors, {
+      type: "Boolean!",
+    }),
   cloudAgentDeploy: (args: {
     readonly id: string;
     readonly path?: string | null | undefined;
@@ -15301,6 +16341,7 @@ export const Railway = {
       args,
       { id: "ID!", path: "String", regions: "JSON", serviceName: "String" },
       globalErrors,
+      { type: "CloudAgentDeployResult!" },
     ),
   cloudAgentExperienceReport: (args: {
     readonly input: CloudAgentExperienceReportInput;
@@ -15312,6 +16353,7 @@ export const Railway = {
       args,
       { input: "CloudAgentExperienceReportInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   cloudAgentFeedbackCreate: (args: {
     readonly input: CloudAgentFeedbackInput;
@@ -15323,6 +16365,7 @@ export const Railway = {
       args,
       { input: "CloudAgentFeedbackInput!" },
       globalErrors,
+      { type: "String!" },
     ),
   cloudAgentFork: (args: {
     readonly id: string;
@@ -15338,6 +16381,7 @@ export const Railway = {
       args,
       { id: "ID!", name: "String", prompt: "String", sessionId: "String", variables: "JSON" },
       globalErrors,
+      { type: "CloudAgent!" },
     ),
   cloudAgentHarnessToken: (args: {
     readonly environmentId: string;
@@ -15350,7 +16394,7 @@ export const Railway = {
       args,
       { environmentId: "String!", id: "ID!" },
       globalErrors,
-      { sensitive: true },
+      { sensitive: true, type: "String!" },
     ),
   cloudAgentMarkSeen: (args: {
     readonly cloudAgentId: string;
@@ -15363,6 +16407,7 @@ export const Railway = {
       args,
       { cloudAgentId: "ID!", sessionId: "String" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   cloudAgentOutputName: (args: {
     readonly ask: string;
@@ -15388,6 +16433,7 @@ export const Railway = {
         turnKey: "String!",
       },
       globalErrors,
+      { type: "String" },
     ),
   cloudAgentScratchpadCreate: (args: {
     readonly input: CloudAgentScratchpadCreateInput;
@@ -15399,6 +16445,7 @@ export const Railway = {
       args,
       { input: "CloudAgentScratchpadCreateInput!" },
       globalErrors,
+      { type: "CloudAgent!" },
     ),
   cloudAgentScratchpadPromote: (args: {
     readonly id: string;
@@ -15411,6 +16458,7 @@ export const Railway = {
       args,
       { id: "String!", name: "String" },
       globalErrors,
+      { type: "CloudAgent!" },
     ),
   cloudAgentSessionRename: (args: {
     readonly cloudAgentId: string;
@@ -15424,9 +16472,12 @@ export const Railway = {
       args,
       { cloudAgentId: "ID!", sessionId: "String!", title: "String!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   cloudAgentSleep: (args: { readonly id: string }): Query<CloudAgent, RailwayGlobalError> =>
-    root("mutation", "cloudAgentSleep", CloudAgent, args, { id: "ID!" }, globalErrors),
+    root("mutation", "cloudAgentSleep", CloudAgent, args, { id: "ID!" }, globalErrors, {
+      type: "CloudAgent!",
+    }),
   cloudAgentStateReport: (args: {
     readonly input: CloudAgentStateReportInput;
   }): Query<boolean, RailwayGlobalError> =>
@@ -15437,6 +16488,7 @@ export const Railway = {
       args,
       { input: "CloudAgentStateReportInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   cloudAgentTaskCancel: (args: {
     readonly taskId: string;
@@ -15448,6 +16500,7 @@ export const Railway = {
       args,
       { taskId: "String!" },
       globalErrors,
+      { type: "CloudAgentTaskCancelResult!" },
     ),
   cloudAgentTaskDispatch: (args: {
     readonly input: CloudAgentTaskDispatchInput;
@@ -15459,6 +16512,7 @@ export const Railway = {
       args,
       { input: "CloudAgentTaskDispatchInput!" },
       globalErrors,
+      { type: "CloudAgentTaskHandle!" },
     ),
   cloudAgentTaskPublish: (args: {
     readonly taskId: string;
@@ -15470,6 +16524,7 @@ export const Railway = {
       args,
       { taskId: "String!" },
       globalErrors,
+      { type: "CloudAgentTaskPublish!" },
     ),
   cloudAgentTaskRecover: (args: {
     readonly cloudAgentId: string;
@@ -15482,6 +16537,7 @@ export const Railway = {
       args,
       { cloudAgentId: "String!", sessionId: "String!" },
       globalErrors,
+      { type: "CloudAgentTaskResult!" },
     ),
   cloudAgentTaskRespond: (args: {
     readonly input: CloudAgentTaskRespondInput;
@@ -15493,11 +16549,16 @@ export const Railway = {
       args,
       { input: "CloudAgentTaskRespondInput!" },
       globalErrors,
+      { type: "CloudAgentTaskRespondResult!" },
     ),
   cloudAgentUnarchive: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "cloudAgentUnarchive", false, args, { id: "ID!" }, globalErrors),
+    rootLeaf("mutation", "cloudAgentUnarchive", false, args, { id: "ID!" }, globalErrors, {
+      type: "Boolean!",
+    }),
   cloudAgentWake: (args: { readonly id: string }): Query<CloudAgent, RailwayGlobalError> =>
-    root("mutation", "cloudAgentWake", CloudAgent, args, { id: "ID!" }, globalErrors),
+    root("mutation", "cloudAgentWake", CloudAgent, args, { id: "ID!" }, globalErrors, {
+      type: "CloudAgent!",
+    }),
   customDomainCreate: (args: {
     readonly input: CustomDomainCreateInput;
   }): Query<CustomDomain, RailwayCustomDomainCreateFailed | RailwayNotFound | RailwayGlobalError> =>
@@ -15508,22 +16569,32 @@ export const Railway = {
       args,
       { input: "CustomDomainCreateInput!" },
       [RailwayCustomDomainCreateFailedSpec, RailwayNotFoundSpec, ...globalErrors],
+      { type: "CustomDomain!" },
     ),
   customDomainDelete: (args: {
     readonly id: string;
   }): Query<boolean, RailwayNotFound | RailwayOperationInProgress | RailwayGlobalError> =>
-    rootLeaf("mutation", "customDomainDelete", false, args, { id: "String!" }, [
-      RailwayNotFoundSpec,
-      RailwayOperationInProgressSpec,
-      ...globalErrors,
-    ]),
+    rootLeaf(
+      "mutation",
+      "customDomainDelete",
+      false,
+      args,
+      { id: "String!" },
+      [RailwayNotFoundSpec, RailwayOperationInProgressSpec, ...globalErrors],
+      { type: "Boolean!" },
+    ),
   customDomainIssueCertificate: (args: {
     readonly id: string;
   }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
-    rootLeaf("mutation", "customDomainIssueCertificate", false, args, { id: "String!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    rootLeaf(
+      "mutation",
+      "customDomainIssueCertificate",
+      false,
+      args,
+      { id: "String!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Boolean!" },
+    ),
   customDomainUpdate: (args: {
     readonly environmentId: string;
     readonly id: string;
@@ -15536,6 +16607,7 @@ export const Railway = {
       args,
       { environmentId: "String!", id: "String!", targetPort: "Int" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Boolean!" },
     ),
   customerCreateFreePlanSubscription: (args: {
     readonly id: string;
@@ -15547,6 +16619,7 @@ export const Railway = {
       args,
       { id: "String!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   customerTogglePayoutsToCredits: (args: {
     readonly customerId: string;
@@ -15559,6 +16632,7 @@ export const Railway = {
       args,
       { customerId: "String!", input: "customerTogglePayoutsToCreditsInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   databasePasswordReset: (args: {
     readonly input: DatabasePasswordResetInput;
@@ -15570,16 +16644,36 @@ export const Railway = {
       args,
       { input: "DatabasePasswordResetInput!" },
       globalErrors,
+      { type: "DatabasePasswordResetResponse!" },
+    ),
+  databaseReadOnlyPublicUrlAdd: (args: {
+    readonly input: DatabaseReadOnlyPublicUrlAddInput;
+  }): Query<boolean, RailwayGlobalError> =>
+    rootLeaf(
+      "mutation",
+      "databaseReadOnlyPublicUrlAdd",
+      false,
+      args,
+      { input: "DatabaseReadOnlyPublicUrlAddInput!" },
+      globalErrors,
+      { type: "Boolean!" },
     ),
   deploymentApprove: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "deploymentApprove", false, args, { id: "String!" }, globalErrors),
+    rootLeaf("mutation", "deploymentApprove", false, args, { id: "String!" }, globalErrors, {
+      type: "Boolean!",
+    }),
   deploymentCancel: (args: {
     readonly id: string;
   }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
-    rootLeaf("mutation", "deploymentCancel", false, args, { id: "String!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    rootLeaf(
+      "mutation",
+      "deploymentCancel",
+      false,
+      args,
+      { id: "String!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Boolean!" },
+    ),
   deploymentInstanceExecutionCreate: (args: {
     readonly input: DeploymentInstanceExecutionCreateInput;
   }): Query<boolean, RailwayGlobalError> =>
@@ -15590,6 +16684,7 @@ export const Railway = {
       args,
       { input: "DeploymentInstanceExecutionCreateInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   deploymentRedeploy: (args: {
     readonly id: string;
@@ -15602,32 +16697,52 @@ export const Railway = {
       args,
       { id: "String!", usePreviousImageTag: "Boolean" },
       globalErrors,
+      { type: "Deployment!" },
     ),
   deploymentRemove: (args: {
     readonly id: string;
   }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
-    rootLeaf("mutation", "deploymentRemove", false, args, { id: "String!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    rootLeaf(
+      "mutation",
+      "deploymentRemove",
+      false,
+      args,
+      { id: "String!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Boolean!" },
+    ),
   deploymentRestart: (args: {
     readonly id: string;
   }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
-    rootLeaf("mutation", "deploymentRestart", false, args, { id: "String!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    rootLeaf(
+      "mutation",
+      "deploymentRestart",
+      false,
+      args,
+      { id: "String!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Boolean!" },
+    ),
   deploymentRollback: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "deploymentRollback", false, args, { id: "String!" }, globalErrors),
+    rootLeaf("mutation", "deploymentRollback", false, args, { id: "String!" }, globalErrors, {
+      type: "Boolean!",
+    }),
   deploymentSleep: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "deploymentSleep", false, args, { id: "String!" }, globalErrors),
+    rootLeaf("mutation", "deploymentSleep", false, args, { id: "String!" }, globalErrors, {
+      type: "Boolean!",
+    }),
   deploymentStop: (args: {
     readonly id: string;
   }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
-    rootLeaf("mutation", "deploymentStop", false, args, { id: "String!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    rootLeaf(
+      "mutation",
+      "deploymentStop",
+      false,
+      args,
+      { id: "String!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Boolean!" },
+    ),
   deploymentTriggerCreate: (args: {
     readonly input: DeploymentTriggerCreateInput;
   }): Query<DeploymentTrigger, RailwayGlobalError> =>
@@ -15638,9 +16753,12 @@ export const Railway = {
       args,
       { input: "DeploymentTriggerCreateInput!" },
       globalErrors,
+      { type: "DeploymentTrigger!" },
     ),
   deploymentTriggerDelete: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "deploymentTriggerDelete", false, args, { id: "String!" }, globalErrors),
+    rootLeaf("mutation", "deploymentTriggerDelete", false, args, { id: "String!" }, globalErrors, {
+      type: "Boolean!",
+    }),
   deploymentTriggerUpdate: (args: {
     readonly id: string;
     readonly input: DeploymentTriggerUpdateInput;
@@ -15652,9 +16770,12 @@ export const Railway = {
       args,
       { id: "String!", input: "DeploymentTriggerUpdateInput!" },
       globalErrors,
+      { type: "DeploymentTrigger!" },
     ),
   devNewLandingTargetClear: (): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "devNewLandingTargetClear", false, undefined, undefined, globalErrors),
+    rootLeaf("mutation", "devNewLandingTargetClear", false, undefined, undefined, globalErrors, {
+      type: "Boolean!",
+    }),
   devNewLandingTargetSet: (args: {
     readonly cloudAgentId: string;
   }): Query<CloudAgent, RailwayGlobalError> =>
@@ -15665,6 +16786,7 @@ export const Railway = {
       args,
       { cloudAgentId: "ID!" },
       globalErrors,
+      { type: "CloudAgent!" },
     ),
   disablePitrForHaCluster: (args: {
     readonly input: DisablePitrForHaClusterInput;
@@ -15676,6 +16798,7 @@ export const Railway = {
       args,
       { input: "DisablePitrForHaClusterInput!" },
       globalErrors,
+      { type: "TemplateDeployPayload!" },
     ),
   disableServiceCdn: (args: {
     readonly input: DisableServiceCdnInput;
@@ -15687,6 +16810,7 @@ export const Railway = {
       args,
       { input: "DisableServiceCdnInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   dockerComposeImport: (args: {
     readonly environmentId: string;
@@ -15706,6 +16830,7 @@ export const Railway = {
         yaml: "String!",
       },
       globalErrors,
+      { type: "DockerComposeImport!" },
     ),
   egressGatewayAssociationCreate: (args: {
     readonly input: EgressGatewayCreateInput;
@@ -15717,6 +16842,7 @@ export const Railway = {
       args,
       { input: "EgressGatewayCreateInput!" },
       globalErrors,
+      { type: "[EgressGateway!]!" },
     ),
   egressGatewayAssociationsClear: (args: {
     readonly input: EgressGatewayServiceTargetInput;
@@ -15728,6 +16854,7 @@ export const Railway = {
       args,
       { input: "EgressGatewayServiceTargetInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   egressGatewayHAMigrationPreview: (args: {
     readonly input: EgressGatewayServiceTargetInput;
@@ -15739,6 +16866,7 @@ export const Railway = {
       args,
       { input: "EgressGatewayServiceTargetInput!" },
       globalErrors,
+      { type: "EgressMigrationResult!" },
     ),
   egressGatewayRollbackFromHA: (args: {
     readonly input: EgressGatewayServiceTargetInput;
@@ -15750,6 +16878,7 @@ export const Railway = {
       args,
       { input: "EgressGatewayServiceTargetInput!" },
       globalErrors,
+      { type: "[EgressGateway!]!" },
     ),
   egressGatewayUpgradeToHA: (args: {
     readonly input: EgressGatewayServiceTargetInput;
@@ -15761,13 +16890,26 @@ export const Railway = {
       args,
       { input: "EgressGatewayServiceTargetInput!" },
       globalErrors,
+      { type: "[EgressGateway!]!" },
     ),
   emailChangeCancel: (): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "emailChangeCancel", false, undefined, undefined, globalErrors),
+    rootLeaf("mutation", "emailChangeCancel", false, undefined, undefined, globalErrors, {
+      type: "Boolean!",
+    }),
   emailChangeConfirm: (args: { readonly nonce: string }): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "emailChangeConfirm", false, args, { nonce: "String!" }, globalErrors),
+    rootLeaf("mutation", "emailChangeConfirm", false, args, { nonce: "String!" }, globalErrors, {
+      type: "Boolean!",
+    }),
   emailChangeInitiate: (args: { readonly newEmail: string }): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "emailChangeInitiate", false, args, { newEmail: "String!" }, globalErrors),
+    rootLeaf(
+      "mutation",
+      "emailChangeInitiate",
+      false,
+      args,
+      { newEmail: "String!" },
+      globalErrors,
+      { type: "Boolean!" },
+    ),
   enablePitrForHaCluster: (args: {
     readonly input: EnablePitrForHaClusterInput;
   }): Query<TemplateDeployPayload, RailwayGlobalError> =>
@@ -15778,6 +16920,7 @@ export const Railway = {
       args,
       { input: "EnablePitrForHaClusterInput!" },
       globalErrors,
+      { type: "TemplateDeployPayload!" },
     ),
   enableServiceCdn: (args: {
     readonly input: EnableServiceCdnInput;
@@ -15789,6 +16932,7 @@ export const Railway = {
       args,
       { input: "EnableServiceCdnInput!" },
       globalErrors,
+      { type: "EdgeConfig!" },
     ),
   environmentApplyChangeSet: (args: {
     readonly environmentId: string;
@@ -15810,6 +16954,7 @@ export const Railway = {
         waitForCompletion: "Boolean",
       },
       globalErrors,
+      { type: "ChangeSetApplyResult!" },
     ),
   environmentClearanceDefaultUpdate: (args: {
     readonly input: EnvironmentClearanceDefaultUpdateInput;
@@ -15821,6 +16966,7 @@ export const Railway = {
       args,
       { input: "EnvironmentClearanceDefaultUpdateInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   environmentConfigPlanCommentUpsert: (args: {
     readonly input: EnvironmentConfigPlanCommentUpsertInput;
@@ -15832,21 +16978,32 @@ export const Railway = {
       args,
       { input: "EnvironmentConfigPlanCommentUpsertInput!" },
       globalErrors,
+      { type: "EnvironmentConfigPlanCommentUpsertResult!" },
     ),
   environmentCreate: (args: {
     readonly input: EnvironmentCreateInput;
   }): Query<Environment, RailwayNotFound | RailwayGlobalError> =>
-    root("mutation", "environmentCreate", Environment, args, { input: "EnvironmentCreateInput!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    root(
+      "mutation",
+      "environmentCreate",
+      Environment,
+      args,
+      { input: "EnvironmentCreateInput!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Environment!" },
+    ),
   environmentDelete: (args: {
     readonly id: string;
   }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
-    rootLeaf("mutation", "environmentDelete", false, args, { id: "String!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    rootLeaf(
+      "mutation",
+      "environmentDelete",
+      false,
+      args,
+      { id: "String!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Boolean!" },
+    ),
   environmentIacPartialRelease: (args: {
     readonly environmentId: string;
     readonly partial: string;
@@ -15865,6 +17022,7 @@ export const Railway = {
         resources: "[String!]",
       },
       globalErrors,
+      { type: "IacPartialOwnershipResult!" },
     ),
   environmentIacPartialTransfer: (args: {
     readonly environmentId: string;
@@ -15886,6 +17044,7 @@ export const Railway = {
         toPartial: "String!",
       },
       globalErrors,
+      { type: "IacPartialOwnershipResult!" },
     ),
   environmentPatchCommit: (args: {
     readonly environmentId: string;
@@ -15905,6 +17064,7 @@ export const Railway = {
         skipDeploys: "Boolean",
       },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "String!" },
     ),
   environmentPatchCommitStaged: (args: {
     readonly environmentId: string;
@@ -15918,6 +17078,7 @@ export const Railway = {
       args,
       { commitMessage: "String", environmentId: "String!", skipDeploys: "Boolean" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "String!" },
     ),
   environmentPatchDismissFailure: (args: {
     readonly patchId: string;
@@ -15929,6 +17090,7 @@ export const Railway = {
       args,
       { patchId: "String!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   environmentPatchRestage: (args: {
     readonly patchId: string;
@@ -15940,6 +17102,7 @@ export const Railway = {
       args,
       { patchId: "String!" },
       globalErrors,
+      { type: "EnvironmentPatch!" },
     ),
   environmentPreviewChangeSet: (args: {
     readonly environmentId: string;
@@ -15952,6 +17115,7 @@ export const Railway = {
       args,
       { environmentId: "String!", input: "JSON!" },
       globalErrors,
+      { type: "ChangeSetPreview!" },
     ),
   environmentRename: (args: {
     readonly id: string;
@@ -15964,6 +17128,7 @@ export const Railway = {
       args,
       { id: "String!", input: "EnvironmentRenameInput!" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Environment!" },
     ),
   environmentStageChanges: (args: {
     readonly environmentId: string;
@@ -15977,6 +17142,7 @@ export const Railway = {
       args,
       { environmentId: "String!", input: "EnvironmentConfig!", merge: "Boolean" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "EnvironmentPatch!" },
     ),
   environmentTriggersDeploy: (args: {
     readonly input: EnvironmentTriggersDeployInput;
@@ -15988,6 +17154,7 @@ export const Railway = {
       args,
       { input: "EnvironmentTriggersDeployInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   environmentUnskipService: (args: {
     readonly environmentId: string;
@@ -16000,9 +17167,12 @@ export const Railway = {
       args,
       { environmentId: "String!", serviceId: "String!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   fairUseAgree: (args: { readonly agree: boolean }): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "fairUseAgree", false, args, { agree: "Boolean!" }, globalErrors),
+    rootLeaf("mutation", "fairUseAgree", false, args, { agree: "Boolean!" }, globalErrors, {
+      type: "Boolean!",
+    }),
   featureFlagAdd: (args: {
     readonly input: FeatureFlagToggleInput;
   }): Query<boolean, RailwayGlobalError> =>
@@ -16013,6 +17183,7 @@ export const Railway = {
       args,
       { input: "FeatureFlagToggleInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   featureFlagRemove: (args: {
     readonly input: FeatureFlagToggleInput;
@@ -16024,6 +17195,7 @@ export const Railway = {
       args,
       { input: "FeatureFlagToggleInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   generateShellToken: (args: {
     readonly input: ShellTokenInput;
@@ -16035,7 +17207,7 @@ export const Railway = {
       args,
       { input: "ShellTokenInput!" },
       globalErrors,
-      { sensitive: true },
+      { sensitive: true, type: "String!" },
     ),
   githubRepoDeploy: (args: {
     readonly input: GitHubRepoDeployInput;
@@ -16047,6 +17219,7 @@ export const Railway = {
       args,
       { input: "GitHubRepoDeployInput!" },
       globalErrors,
+      { type: "String!" },
     ),
   githubRepoUpdate: (args: {
     readonly input: GitHubRepoUpdateInput;
@@ -16058,9 +17231,12 @@ export const Railway = {
       args,
       { input: "GitHubRepoUpdateInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   inviteCodeUse: (args: { readonly code: string }): Query<Project, RailwayGlobalError> =>
-    root("mutation", "inviteCodeUse", Project, args, { code: "String!" }, globalErrors),
+    root("mutation", "inviteCodeUse", Project, args, { code: "String!" }, globalErrors, {
+      type: "Project!",
+    }),
   jobApplicationCreate: (args: {
     readonly input: JobApplicationCreateInput;
     readonly resume: unknown;
@@ -16072,21 +17248,32 @@ export const Railway = {
       args,
       { input: "JobApplicationCreateInput!", resume: "Upload!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   loginSessionAuth: (args: {
     readonly input: LoginSessionAuthInput;
   }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
-    rootLeaf("mutation", "loginSessionAuth", false, args, { input: "LoginSessionAuthInput!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    rootLeaf(
+      "mutation",
+      "loginSessionAuth",
+      false,
+      args,
+      { input: "LoginSessionAuthInput!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Boolean!" },
+    ),
   loginSessionCancel: (args: {
     readonly code: string;
   }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
-    rootLeaf("mutation", "loginSessionCancel", false, args, { code: "String!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    rootLeaf(
+      "mutation",
+      "loginSessionCancel",
+      false,
+      args,
+      { code: "String!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Boolean!" },
+    ),
   loginSessionConsume: (args: {
     readonly code: string;
   }): Query<
@@ -16100,17 +17287,24 @@ export const Railway = {
       args,
       { code: "String!" },
       [RailwayLoginSessionNotFoundSpec, RailwayNotFoundSpec, ...globalErrors],
-      { sensitive: true },
+      { sensitive: true, type: "String" },
     ),
   loginSessionCreate: (): Query<string, RailwayGlobalError> =>
-    rootLeaf("mutation", "loginSessionCreate", false, undefined, undefined, globalErrors),
+    rootLeaf("mutation", "loginSessionCreate", false, undefined, undefined, globalErrors, {
+      type: "String!",
+    }),
   loginSessionVerify: (args: {
     readonly code: string;
   }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
-    rootLeaf("mutation", "loginSessionVerify", false, args, { code: "String!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    rootLeaf(
+      "mutation",
+      "loginSessionVerify",
+      false,
+      args,
+      { code: "String!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Boolean!" },
+    ),
   notificationDeliveriesMarkAsRead: (args: {
     readonly deliveryIds: ReadonlyArray<string>;
   }): Query<boolean, RailwayGlobalError> =>
@@ -16121,6 +17315,7 @@ export const Railway = {
       args,
       { deliveryIds: "[String!]!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   notificationRuleCreate: (args: {
     readonly input: CreateNotificationRuleInput;
@@ -16132,9 +17327,12 @@ export const Railway = {
       args,
       { input: "CreateNotificationRuleInput!" },
       globalErrors,
+      { type: "NotificationRule!" },
     ),
   notificationRuleDelete: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "notificationRuleDelete", false, args, { id: "String!" }, globalErrors),
+    rootLeaf("mutation", "notificationRuleDelete", false, args, { id: "String!" }, globalErrors, {
+      type: "Boolean!",
+    }),
   notificationRuleUpdate: (args: {
     readonly id: string;
     readonly input: UpdateNotificationRuleInput;
@@ -16146,6 +17344,7 @@ export const Railway = {
       args,
       { id: "String!", input: "UpdateNotificationRuleInput!" },
       globalErrors,
+      { type: "NotificationRule!" },
     ),
   observabilityDashboardCreate: (args: {
     readonly input: ObservabilityDashboardCreateInput;
@@ -16157,6 +17356,7 @@ export const Railway = {
       args,
       { input: "ObservabilityDashboardCreateInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   observabilityDashboardMonitorCreate: (args: {
     readonly dashboardItemId: string;
@@ -16169,6 +17369,7 @@ export const Railway = {
       args,
       { dashboardItemId: "String!", input: "ObservabilityDashboardMonitorCreateInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   observabilityDashboardMonitorRemove: (args: {
     readonly id: string;
@@ -16180,6 +17381,7 @@ export const Railway = {
       args,
       { id: "String!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   observabilityDashboardMonitorUpdate: (args: {
     readonly id: string;
@@ -16192,6 +17394,7 @@ export const Railway = {
       args,
       { id: "String!", input: "ObservabilityDashboardMonitorUpdateInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   observabilityDashboardReset: (args: {
     readonly id: string;
@@ -16203,6 +17406,7 @@ export const Railway = {
       args,
       { id: "String!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   observabilityDashboardUpdate: (args: {
     readonly id: string;
@@ -16216,9 +17420,12 @@ export const Railway = {
       args,
       { id: "String!", input: "[ObservabilityDashboardUpdateInput!]!", revision: "String" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   passkeyDelete: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "passkeyDelete", false, args, { id: "String!" }, globalErrors),
+    rootLeaf("mutation", "passkeyDelete", false, args, { id: "String!" }, globalErrors, {
+      type: "Boolean!",
+    }),
   preferencesUpdate: (args: {
     readonly input: PreferencesUpdateData;
   }): Query<Preferences, RailwayGlobalError> =>
@@ -16229,6 +17436,7 @@ export const Railway = {
       args,
       { input: "PreferencesUpdateData!" },
       globalErrors,
+      { type: "Preferences!" },
     ),
   privateNetworkEndpointRename: (args: {
     readonly dnsName: string;
@@ -16242,6 +17450,7 @@ export const Railway = {
       args,
       { dnsName: "String!", id: "String!", privateNetworkId: "String!" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Boolean!" },
     ),
   projectClaim: (args: {
     readonly id: string;
@@ -16254,6 +17463,7 @@ export const Railway = {
       args,
       { id: "String!", workspaceId: "String!" },
       globalErrors,
+      { type: "Project!" },
     ),
   projectClearanceDefaultUpdate: (args: {
     readonly input: ProjectClearanceDefaultUpdateInput;
@@ -16265,21 +17475,32 @@ export const Railway = {
       args,
       { input: "ProjectClearanceDefaultUpdateInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   projectCreate: (args: {
     readonly input: ProjectCreateInput;
   }): Query<Project, RailwayNotFound | RailwayGlobalError> =>
-    root("mutation", "projectCreate", Project, args, { input: "ProjectCreateInput!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    root(
+      "mutation",
+      "projectCreate",
+      Project,
+      args,
+      { input: "ProjectCreateInput!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Project!" },
+    ),
   projectDelete: (args: {
     readonly id: string;
   }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
-    rootLeaf("mutation", "projectDelete", false, args, { id: "String!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    rootLeaf(
+      "mutation",
+      "projectDelete",
+      false,
+      args,
+      { id: "String!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Boolean!" },
+    ),
   projectFavoriteSet: (args: {
     readonly favorite: boolean;
     readonly projectId: string;
@@ -16291,6 +17512,7 @@ export const Railway = {
       args,
       { favorite: "Boolean!", projectId: "String!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   projectFeatureFlagAdd: (args: {
     readonly input: ProjectFeatureFlagToggleInput;
@@ -16302,6 +17524,7 @@ export const Railway = {
       args,
       { input: "ProjectFeatureFlagToggleInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   projectFeatureFlagRemove: (args: {
     readonly input: ProjectFeatureFlagToggleInput;
@@ -16313,6 +17536,7 @@ export const Railway = {
       args,
       { input: "ProjectFeatureFlagToggleInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   projectInvitationAccept: (args: {
     readonly code: string;
@@ -16324,6 +17548,7 @@ export const Railway = {
       args,
       { code: "String!" },
       globalErrors,
+      { type: "ProjectPermission!" },
     ),
   projectInvitationCreate: (args: {
     readonly id: string;
@@ -16336,9 +17561,12 @@ export const Railway = {
       args,
       { id: "String!", input: "ProjectInvitee!" },
       globalErrors,
+      { type: "ProjectInvitation!" },
     ),
   projectInvitationDelete: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "projectInvitationDelete", false, args, { id: "String!" }, globalErrors),
+    rootLeaf("mutation", "projectInvitationDelete", false, args, { id: "String!" }, globalErrors, {
+      type: "Boolean!",
+    }),
   projectInvitationResend: (args: {
     readonly id: string;
   }): Query<ProjectInvitation, RailwayGlobalError> =>
@@ -16349,6 +17577,7 @@ export const Railway = {
       args,
       { id: "String!" },
       globalErrors,
+      { type: "ProjectInvitation!" },
     ),
   projectInviteCodeCreate: (args: {
     readonly projectId: string;
@@ -16361,9 +17590,12 @@ export const Railway = {
       args,
       { projectId: "String!", role: "ProjectRole!" },
       globalErrors,
+      { type: "InviteCode!" },
     ),
   projectLeave: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "projectLeave", false, args, { id: "String!" }, globalErrors),
+    rootLeaf("mutation", "projectLeave", false, args, { id: "String!" }, globalErrors, {
+      type: "Boolean!",
+    }),
   projectMemberAdd: (args: {
     readonly input: ProjectMemberAddInput;
   }): Query<ProjectMember, RailwayGlobalError> =>
@@ -16374,6 +17606,7 @@ export const Railway = {
       args,
       { input: "ProjectMemberAddInput!" },
       globalErrors,
+      { type: "ProjectMember!" },
     ),
   projectMemberRemove: (args: {
     readonly input: ProjectMemberRemoveInput;
@@ -16385,6 +17618,7 @@ export const Railway = {
       args,
       { input: "ProjectMemberRemoveInput!" },
       globalErrors,
+      { type: "[ProjectMember!]!" },
     ),
   projectMemberUpdate: (args: {
     readonly input: ProjectMemberUpdateInput;
@@ -16396,9 +17630,12 @@ export const Railway = {
       args,
       { input: "ProjectMemberUpdateInput!" },
       globalErrors,
+      { type: "ProjectMember!" },
     ),
   projectScheduleDelete: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "projectScheduleDelete", false, args, { id: "String!" }, globalErrors),
+    rootLeaf("mutation", "projectScheduleDelete", false, args, { id: "String!" }, globalErrors, {
+      type: "Boolean!",
+    }),
   projectScheduleDeleteCancel: (args: {
     readonly id: string;
   }): Query<boolean, RailwayGlobalError> =>
@@ -16409,6 +17646,7 @@ export const Railway = {
       args,
       { id: "String!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   projectScheduleDeleteForce: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
     rootLeaf(
@@ -16418,6 +17656,7 @@ export const Railway = {
       args,
       { id: "String!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   projectTokenCreate: (args: {
     readonly input: ProjectTokenCreateInput;
@@ -16429,15 +17668,20 @@ export const Railway = {
       args,
       { input: "ProjectTokenCreateInput!" },
       [RailwayNotFoundSpec, ...globalErrors],
-      { sensitive: true },
+      { sensitive: true, type: "String!" },
     ),
   projectTokenDelete: (args: {
     readonly id: string;
   }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
-    rootLeaf("mutation", "projectTokenDelete", false, args, { id: "String!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    rootLeaf(
+      "mutation",
+      "projectTokenDelete",
+      false,
+      args,
+      { id: "String!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Boolean!" },
+    ),
   projectTransfer: (args: {
     readonly input: ProjectTransferInput;
     readonly projectId: string;
@@ -16449,6 +17693,7 @@ export const Railway = {
       args,
       { input: "ProjectTransferInput!", projectId: "String!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   projectTransferConfirm: (args: {
     readonly input: ProjectTransferConfirmInput;
@@ -16460,6 +17705,7 @@ export const Railway = {
       args,
       { input: "ProjectTransferConfirmInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   projectTransferInitiate: (args: {
     readonly input: ProjectTransferInitiateInput;
@@ -16471,6 +17717,7 @@ export const Railway = {
       args,
       { input: "ProjectTransferInitiateInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   projectTransferToTeam: (args: {
     readonly id: string;
@@ -16483,6 +17730,7 @@ export const Railway = {
       args,
       { id: "String!", input: "ProjectTransferToTeamInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   projectUpdate: (args: {
     readonly id: string;
@@ -16495,9 +17743,12 @@ export const Railway = {
       args,
       { id: "String!", input: "ProjectUpdateInput!" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Project!" },
     ),
   providerAuthRemove: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "providerAuthRemove", false, args, { id: "String!" }, globalErrors),
+    rootLeaf("mutation", "providerAuthRemove", false, args, { id: "String!" }, globalErrors, {
+      type: "Boolean!",
+    }),
   purgeServiceCache: (args: {
     readonly input: PurgeServiceCacheInput;
   }): Query<boolean, RailwayGlobalError> =>
@@ -16508,6 +17759,7 @@ export const Railway = {
       args,
       { input: "PurgeServiceCacheInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   railwayDomainDnsRecordCreate: (args: {
     readonly input: RailwayDomainDnsRecordCreateInput;
@@ -16519,6 +17771,7 @@ export const Railway = {
       args,
       { input: "RailwayDomainDnsRecordCreateInput!" },
       globalErrors,
+      { type: "RailwayDomainDnsRecord!" },
     ),
   railwayDomainDnsRecordDelete: (args: {
     readonly input: RailwayDomainDnsRecordDeleteInput;
@@ -16530,6 +17783,7 @@ export const Railway = {
       args,
       { input: "RailwayDomainDnsRecordDeleteInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   railwayDomainDnsRecordUpdate: (args: {
     readonly input: RailwayDomainDnsRecordUpdateInput;
@@ -16541,6 +17795,7 @@ export const Railway = {
       args,
       { input: "RailwayDomainDnsRecordUpdateInput!" },
       globalErrors,
+      { type: "RailwayDomainDnsRecord!" },
     ),
   railwayDomainEmailForwardingRemoveAll: (args: {
     readonly input: RailwayDomainEmailForwardingRemoveAllInput;
@@ -16552,6 +17807,7 @@ export const Railway = {
       args,
       { input: "RailwayDomainEmailForwardingRemoveAllInput!" },
       globalErrors,
+      { type: "RailwayDomainEmailForwardingTeardown!" },
     ),
   railwayDomainEmailForwardingRuleCreate: (args: {
     readonly input: RailwayDomainEmailForwardingRuleCreateInput;
@@ -16563,6 +17819,7 @@ export const Railway = {
       args,
       { input: "RailwayDomainEmailForwardingRuleCreateInput!" },
       globalErrors,
+      { type: "RailwayDomainEmailForwardingRule!" },
     ),
   railwayDomainEmailForwardingRuleDelete: (args: {
     readonly input: RailwayDomainEmailForwardingRuleDeleteInput;
@@ -16574,6 +17831,7 @@ export const Railway = {
       args,
       { input: "RailwayDomainEmailForwardingRuleDeleteInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   railwayDomainEmailForwardingRuleSendTest: (args: {
     readonly input: RailwayDomainEmailForwardingRuleTestInput;
@@ -16585,6 +17843,7 @@ export const Railway = {
       args,
       { input: "RailwayDomainEmailForwardingRuleTestInput!" },
       globalErrors,
+      { type: "RailwayDomainEmailForwardingRule!" },
     ),
   railwayDomainEmailForwardingRuleUpdate: (args: {
     readonly input: RailwayDomainEmailForwardingRuleUpdateInput;
@@ -16596,6 +17855,7 @@ export const Railway = {
       args,
       { input: "RailwayDomainEmailForwardingRuleUpdateInput!" },
       globalErrors,
+      { type: "RailwayDomainEmailForwardingRule!" },
     ),
   railwayDomainNameserversSet: (args: {
     readonly input: RailwayDomainNameserversSetInput;
@@ -16607,6 +17867,7 @@ export const Railway = {
       args,
       { input: "RailwayDomainNameserversSetInput!" },
       globalErrors,
+      { type: "RailwayDomainNameservers!" },
     ),
   railwayDomainUpdate: (args: {
     readonly input: RailwayDomainUpdateInput;
@@ -16618,9 +17879,12 @@ export const Railway = {
       args,
       { input: "RailwayDomainUpdateInput!" },
       globalErrors,
+      { type: "RailwayDomain!" },
     ),
   recoveryCodeGenerate: (): Query<RecoveryCodes, RailwayGlobalError> =>
-    root("mutation", "recoveryCodeGenerate", RecoveryCodes, undefined, undefined, globalErrors),
+    root("mutation", "recoveryCodeGenerate", RecoveryCodes, undefined, undefined, globalErrors, {
+      type: "RecoveryCodes!",
+    }),
   recoveryCodeValidate: (args: {
     readonly input: RecoveryCodeValidateInput;
   }): Query<boolean, RailwayGlobalError> =>
@@ -16631,6 +17895,7 @@ export const Railway = {
       args,
       { input: "RecoveryCodeValidateInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   referralInfoUpdate: (args: {
     readonly input: ReferralInfoUpdateInput;
@@ -16642,6 +17907,7 @@ export const Railway = {
       args,
       { input: "ReferralInfoUpdateInput!" },
       globalErrors,
+      { type: "ReferralInfo!" },
     ),
   sandboxCheckpointCreate: (args: {
     readonly environmentId: string;
@@ -16655,6 +17921,7 @@ export const Railway = {
       args,
       { environmentId: "String!", name: "String!", sandboxId: "String!" },
       [RailwaySandboxNotFoundSpec, ...globalErrors],
+      { type: "SandboxCheckpoint!" },
     ),
   sandboxCheckpointDelete: (args: {
     readonly environmentId: string;
@@ -16667,6 +17934,7 @@ export const Railway = {
       args,
       { environmentId: "String!", id: "ID!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   sandboxCheckpointRename: (args: {
     readonly environmentId: string;
@@ -16680,6 +17948,7 @@ export const Railway = {
       args,
       { environmentId: "String!", id: "ID!", name: "String!" },
       [RailwaySandboxCheckpointNotFoundSpec, ...globalErrors],
+      { type: "SandboxCheckpoint!" },
     ),
   sandboxCreate: (args: {
     readonly input: SandboxCreateInput;
@@ -16690,12 +17959,20 @@ export const Railway = {
     | RailwaySandboxValidationError
     | RailwayGlobalError
   > =>
-    root("mutation", "sandboxCreate", Sandbox, args, { input: "SandboxCreateInput!" }, [
-      RailwaySandboxCheckpointNotFoundSpec,
-      RailwaySandboxNotFoundSpec,
-      RailwaySandboxValidationErrorSpec,
-      ...globalErrors,
-    ]),
+    root(
+      "mutation",
+      "sandboxCreate",
+      Sandbox,
+      args,
+      { input: "SandboxCreateInput!" },
+      [
+        RailwaySandboxCheckpointNotFoundSpec,
+        RailwaySandboxNotFoundSpec,
+        RailwaySandboxValidationErrorSpec,
+        ...globalErrors,
+      ],
+      { type: "Sandbox!" },
+    ),
   sandboxDestroy: (args: {
     readonly environmentId: string;
     readonly id: string;
@@ -16707,6 +17984,7 @@ export const Railway = {
       args,
       { environmentId: "String!", id: "String!" },
       globalErrors,
+      { type: "Sandbox" },
     ),
   sandboxExec: (args: {
     readonly command: string;
@@ -16721,6 +17999,7 @@ export const Railway = {
       args,
       { command: "String!", environmentId: "String!", id: "String!", timeoutSec: "Int" },
       [RailwaySandboxNotFoundSpec, ...globalErrors],
+      { type: "SandboxExecResult!" },
     ),
   sandboxFork: (args: {
     readonly input: SandboxForkInput;
@@ -16732,6 +18011,7 @@ export const Railway = {
       args,
       { input: "SandboxForkInput!" },
       globalErrors,
+      { type: "[Sandbox!]!" },
     ),
   sandboxHeartbeat: (args: {
     readonly environmentId: string;
@@ -16744,6 +18024,7 @@ export const Railway = {
       args,
       { environmentId: "String!", id: "String!" },
       globalErrors,
+      { type: "Sandbox" },
     ),
   sandboxTemplateBuildMutation: (args: {
     readonly environmentId: string;
@@ -16756,6 +18037,7 @@ export const Railway = {
       args,
       { environmentId: "String!", input: "SandboxTemplateInput!" },
       globalErrors,
+      { type: "SandboxTemplateBuild!" },
     ),
   serviceConnect: (args: {
     readonly id: string;
@@ -16768,24 +18050,37 @@ export const Railway = {
       args,
       { id: "String!", input: "ServiceConnectInput!" },
       globalErrors,
+      { type: "Service!" },
     ),
   serviceCreate: (args: {
     readonly input: ServiceCreateInput;
   }): Query<Service, RailwayNotFound | RailwayGlobalError> =>
-    root("mutation", "serviceCreate", Service, args, { input: "ServiceCreateInput!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    root(
+      "mutation",
+      "serviceCreate",
+      Service,
+      args,
+      { input: "ServiceCreateInput!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Service!" },
+    ),
   serviceDelete: (args: {
     readonly id: string;
     readonly environmentId?: string | null | undefined;
   }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
-    rootLeaf("mutation", "serviceDelete", false, args, { environmentId: "String", id: "String!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    rootLeaf(
+      "mutation",
+      "serviceDelete",
+      false,
+      args,
+      { environmentId: "String", id: "String!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Boolean!" },
+    ),
   serviceDisconnect: (args: { readonly id: string }): Query<Service, RailwayGlobalError> =>
-    root("mutation", "serviceDisconnect", Service, args, { id: "String!" }, globalErrors),
+    root("mutation", "serviceDisconnect", Service, args, { id: "String!" }, globalErrors, {
+      type: "Service!",
+    }),
   serviceDomainCreate: (args: {
     readonly input: ServiceDomainCreateInput;
   }): Query<
@@ -16807,14 +18102,20 @@ export const Railway = {
         RailwayServiceInstanceNotFoundSpec,
         ...globalErrors,
       ],
+      { type: "ServiceDomain!" },
     ),
   serviceDomainDelete: (args: {
     readonly id: string;
   }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
-    rootLeaf("mutation", "serviceDomainDelete", false, args, { id: "String!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    rootLeaf(
+      "mutation",
+      "serviceDomainDelete",
+      false,
+      args,
+      { id: "String!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Boolean!" },
+    ),
   serviceDomainUpdate: (args: {
     readonly input: ServiceDomainUpdateInput;
   }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
@@ -16825,6 +18126,7 @@ export const Railway = {
       args,
       { input: "ServiceDomainUpdateInput!" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Boolean!" },
     ),
   serviceDuplicate: (args: {
     readonly environmentId: string;
@@ -16837,6 +18139,7 @@ export const Railway = {
       args,
       { environmentId: "String!", serviceId: "String!" },
       globalErrors,
+      { type: "Service!" },
     ),
   serviceFeatureFlagAdd: (args: {
     readonly input: ServiceFeatureFlagToggleInput;
@@ -16848,6 +18151,7 @@ export const Railway = {
       args,
       { input: "ServiceFeatureFlagToggleInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   serviceFeatureFlagRemove: (args: {
     readonly input: ServiceFeatureFlagToggleInput;
@@ -16859,6 +18163,7 @@ export const Railway = {
       args,
       { input: "ServiceFeatureFlagToggleInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   serviceInstanceAutoDeployUpdate: (args: {
     readonly input: ServiceInstanceAutoDeployUpdateInput;
@@ -16870,6 +18175,7 @@ export const Railway = {
       args,
       { input: "ServiceInstanceAutoDeployUpdateInput!" },
       globalErrors,
+      { type: "ServiceInstanceAutoDeployUpdateResult!" },
     ),
   serviceInstanceAutoUpdateScheduleUpdate: (args: {
     readonly environmentId: string;
@@ -16887,6 +18193,7 @@ export const Railway = {
         serviceId: "String!",
       },
       globalErrors,
+      { type: "Boolean!" },
     ),
   serviceInstanceAutoUpdateSnooze: (args: {
     readonly environmentId: string;
@@ -16900,6 +18207,7 @@ export const Railway = {
       args,
       { environmentId: "String!", serviceId: "String!", snoozeDays: "Int" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   serviceInstanceAutoUpdateSnoozeClear: (args: {
     readonly environmentId: string;
@@ -16912,6 +18220,7 @@ export const Railway = {
       args,
       { environmentId: "String!", serviceId: "String!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   serviceInstanceClearanceUpdate: (args: {
     readonly input: ServiceInstanceClearanceUpdateInput;
@@ -16923,6 +18232,7 @@ export const Railway = {
       args,
       { input: "ServiceInstanceClearanceUpdateInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   serviceInstanceDeploy: (args: {
     readonly environmentId: string;
@@ -16942,6 +18252,7 @@ export const Railway = {
         serviceId: "String!",
       },
       globalErrors,
+      { type: "Boolean!" },
     ),
   serviceInstanceDeployV2: (args: {
     readonly environmentId: string;
@@ -16955,6 +18266,7 @@ export const Railway = {
       args,
       { commitSha: "String", environmentId: "String!", serviceId: "String!" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "String!" },
     ),
   serviceInstanceLimitsUpdate: (args: {
     readonly input: ServiceInstanceLimitsUpdateInput;
@@ -16966,6 +18278,7 @@ export const Railway = {
       args,
       { input: "ServiceInstanceLimitsUpdateInput!" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Boolean!" },
     ),
   serviceInstanceRedeploy: (args: {
     readonly environmentId: string;
@@ -16978,6 +18291,7 @@ export const Railway = {
       args,
       { environmentId: "String!", serviceId: "String!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   serviceInstanceUpdate: (args: {
     readonly input: ServiceInstanceUpdateInput;
@@ -16991,6 +18305,7 @@ export const Railway = {
       args,
       { environmentId: "String", input: "ServiceInstanceUpdateInput!", serviceId: "String!" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Boolean!" },
     ),
   serviceInstanceVulnRemediationDismiss: (args: {
     readonly environmentId: string;
@@ -17003,6 +18318,7 @@ export const Railway = {
       args,
       { environmentId: "String!", serviceId: "String!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   serviceInstanceVulnRemediationPatchNow: (args: {
     readonly environmentId: string;
@@ -17015,6 +18331,7 @@ export const Railway = {
       args,
       { environmentId: "String!", serviceId: "String!" },
       globalErrors,
+      { type: "String!" },
     ),
   serviceKindUpdate: (args: {
     readonly input: ServiceKindUpdateInput;
@@ -17026,9 +18343,12 @@ export const Railway = {
       args,
       { input: "ServiceKindUpdateInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   serviceRemoveUpstreamUrl: (args: { readonly id: string }): Query<Service, RailwayGlobalError> =>
-    root("mutation", "serviceRemoveUpstreamUrl", Service, args, { id: "String!" }, globalErrors),
+    root("mutation", "serviceRemoveUpstreamUrl", Service, args, { id: "String!" }, globalErrors, {
+      type: "Service!",
+    }),
   serviceTakedownAcknowledge: (args: {
     readonly input: TakedownAcknowledgeInput;
   }): Query<ServiceTakedownAcknowledgment, RailwayGlobalError> =>
@@ -17039,6 +18359,7 @@ export const Railway = {
       args,
       { input: "TakedownAcknowledgeInput!" },
       globalErrors,
+      { type: "ServiceTakedownAcknowledgment!" },
     ),
   serviceUpdate: (args: {
     readonly id: string;
@@ -17051,9 +18372,12 @@ export const Railway = {
       args,
       { id: "String!", input: "ServiceUpdateInput!" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Service!" },
     ),
   sessionDelete: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "sessionDelete", false, args, { id: "String!" }, globalErrors),
+    rootLeaf("mutation", "sessionDelete", false, args, { id: "String!" }, globalErrors, {
+      type: "Boolean!",
+    }),
   setServiceUnderAttackMode: (args: {
     readonly input: SetServiceUnderAttackModeInput;
   }): Query<EdgeConfig, RailwayGlobalError> =>
@@ -17064,6 +18388,7 @@ export const Railway = {
       args,
       { input: "SetServiceUnderAttackModeInput!" },
       globalErrors,
+      { type: "EdgeConfig!" },
     ),
   setupAgentEventTrack: (args: {
     readonly input: SetupAgentEventTrackInput;
@@ -17075,6 +18400,7 @@ export const Railway = {
       args,
       { input: "SetupAgentEventTrackInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   sharedVariableConfigure: (args: {
     readonly input: SharedVariableConfigureInput;
@@ -17086,9 +18412,12 @@ export const Railway = {
       args,
       { input: "SharedVariableConfigureInput!" },
       globalErrors,
+      { type: "Variable!" },
     ),
   signalCreate: (args: { readonly input: SignalCreateInput }): Query<Signal, RailwayGlobalError> =>
-    root("mutation", "signalCreate", Signal, args, { input: "SignalCreateInput!" }, globalErrors),
+    root("mutation", "signalCreate", Signal, args, { input: "SignalCreateInput!" }, globalErrors, {
+      type: "Signal!",
+    }),
   signalDefaultSet: (args: {
     readonly input: SignalDefaultSetInput;
   }): Query<Signal, RailwayGlobalError> =>
@@ -17099,13 +18428,24 @@ export const Railway = {
       args,
       { input: "SignalDefaultSetInput!" },
       globalErrors,
+      { type: "Signal!" },
     ),
   signalDelete: (args: { readonly input: SignalDeleteInput }): Query<Signal, RailwayGlobalError> =>
-    root("mutation", "signalDelete", Signal, args, { input: "SignalDeleteInput!" }, globalErrors),
+    root("mutation", "signalDelete", Signal, args, { input: "SignalDeleteInput!" }, globalErrors, {
+      type: "Signal!",
+    }),
   signalReplace: (args: {
     readonly input: SignalReplaceInput;
   }): Query<Signal, RailwayGlobalError> =>
-    root("mutation", "signalReplace", Signal, args, { input: "SignalReplaceInput!" }, globalErrors),
+    root(
+      "mutation",
+      "signalReplace",
+      Signal,
+      args,
+      { input: "SignalReplaceInput!" },
+      globalErrors,
+      { type: "Signal!" },
+    ),
   signalRollback: (args: {
     readonly input: SignalRollbackInput;
   }): Query<Signal, RailwayGlobalError> =>
@@ -17116,11 +18456,20 @@ export const Railway = {
       args,
       { input: "SignalRollbackInput!" },
       globalErrors,
+      { type: "Signal!" },
     ),
   signalRuleSet: (args: {
     readonly input: SignalRuleSetInput;
   }): Query<Signal, RailwayGlobalError> =>
-    root("mutation", "signalRuleSet", Signal, args, { input: "SignalRuleSetInput!" }, globalErrors),
+    root(
+      "mutation",
+      "signalRuleSet",
+      Signal,
+      args,
+      { input: "SignalRuleSetInput!" },
+      globalErrors,
+      { type: "Signal!" },
+    ),
   signalRuleUnset: (args: {
     readonly input: SignalRuleUnsetInput;
   }): Query<Signal, RailwayGlobalError> =>
@@ -17131,6 +18480,7 @@ export const Railway = {
       args,
       { input: "SignalRuleUnsetInput!" },
       globalErrors,
+      { type: "Signal!" },
     ),
   sshPublicKeyCreate: (args: {
     readonly input: SshPublicKeyCreateInput;
@@ -17142,9 +18492,12 @@ export const Railway = {
       args,
       { input: "SshPublicKeyCreateInput!" },
       globalErrors,
+      { type: "SshPublicKey!" },
     ),
   sshPublicKeyDelete: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "sshPublicKeyDelete", false, args, { id: "String!" }, globalErrors),
+    rootLeaf("mutation", "sshPublicKeyDelete", false, args, { id: "String!" }, globalErrors, {
+      type: "Boolean!",
+    }),
   sshSignupApprove: (args: {
     readonly code: string;
     readonly workspaceId?: string | null | undefined;
@@ -17156,22 +18509,32 @@ export const Railway = {
       args,
       { code: "String!", workspaceId: "String" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   tcpProxyCreate: (args: {
     readonly input: TCPProxyCreateInput;
   }): Query<TCPProxy, RailwayNotFound | RailwayGlobalError> =>
-    root("mutation", "tcpProxyCreate", TCPProxy, args, { input: "TCPProxyCreateInput!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    root(
+      "mutation",
+      "tcpProxyCreate",
+      TCPProxy,
+      args,
+      { input: "TCPProxyCreateInput!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "TCPProxy!" },
+    ),
   tcpProxyDelete: (args: {
     readonly id: string;
   }): Query<boolean, RailwayNotFound | RailwayOperationInProgress | RailwayGlobalError> =>
-    rootLeaf("mutation", "tcpProxyDelete", false, args, { id: "String!" }, [
-      RailwayNotFoundSpec,
-      RailwayOperationInProgressSpec,
-      ...globalErrors,
-    ]),
+    rootLeaf(
+      "mutation",
+      "tcpProxyDelete",
+      false,
+      args,
+      { id: "String!" },
+      [RailwayNotFoundSpec, RailwayOperationInProgressSpec, ...globalErrors],
+      { type: "Boolean!" },
+    ),
   templateClone: (args: {
     readonly input: TemplateCloneInput;
   }): Query<Template, RailwayGlobalError> =>
@@ -17182,6 +18545,7 @@ export const Railway = {
       args,
       { input: "TemplateCloneInput!" },
       globalErrors,
+      { type: "Template!" },
     ),
   templateDelete: (args: {
     readonly id: string;
@@ -17194,6 +18558,7 @@ export const Railway = {
       args,
       { id: "String!", input: "TemplateDeleteInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   templateDeploy: (args: {
     readonly input: TemplateDeployInput;
@@ -17205,6 +18570,7 @@ export const Railway = {
       args,
       { input: "TemplateDeployInput!" },
       globalErrors,
+      { type: "TemplateDeployPayload!" },
     ),
   templateDeployV2: (args: {
     readonly input: TemplateDeployV2Input;
@@ -17216,6 +18582,7 @@ export const Railway = {
       args,
       { input: "TemplateDeployV2Input!" },
       globalErrors,
+      { type: "TemplateDeployPayload!" },
     ),
   templateGenerate: (args: {
     readonly input: TemplateGenerateInput;
@@ -17227,6 +18594,7 @@ export const Railway = {
       args,
       { input: "TemplateGenerateInput!" },
       globalErrors,
+      { type: "Template!" },
     ),
   templatePublish: (args: {
     readonly id: string;
@@ -17239,6 +18607,7 @@ export const Railway = {
       args,
       { id: "String!", input: "TemplatePublishInput!" },
       globalErrors,
+      { type: "Template!" },
     ),
   templateRevert: (args: {
     readonly input: TemplateRevertInput;
@@ -17250,6 +18619,7 @@ export const Railway = {
       args,
       { input: "TemplateRevertInput!" },
       globalErrors,
+      { type: "TemplateDeployPayload!" },
     ),
   templateServiceSourceEject: (args: {
     readonly input: TemplateServiceSourceEjectInput;
@@ -17261,9 +18631,12 @@ export const Railway = {
       args,
       { input: "TemplateServiceSourceEjectInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   templateUnpublish: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "templateUnpublish", false, args, { id: "String!" }, globalErrors),
+    rootLeaf("mutation", "templateUnpublish", false, args, { id: "String!" }, globalErrors, {
+      type: "Boolean!",
+    }),
   templateVolumeUpdate: (args: {
     readonly serviceId: string;
     readonly templateId: string;
@@ -17277,6 +18650,7 @@ export const Railway = {
       args,
       { serviceId: "String!", sizeMB: "Int", templateId: "String!", volumeId: "String!" },
       globalErrors,
+      { type: "Template!" },
     ),
   trustedDomainCreate: (args: {
     readonly input: WorkspaceTrustedDomainCreateInput;
@@ -17288,9 +18662,12 @@ export const Railway = {
       args,
       { input: "WorkspaceTrustedDomainCreateInput!" },
       globalErrors,
+      { type: "TrustedDomain!" },
     ),
   trustedDomainDelete: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "trustedDomainDelete", false, args, { id: "String!" }, globalErrors),
+    rootLeaf("mutation", "trustedDomainDelete", false, args, { id: "String!" }, globalErrors, {
+      type: "Boolean!",
+    }),
   trustedDomainRetriggerVerification: (args: {
     readonly id: string;
   }): Query<TrustedDomain | null, RailwayGlobalError> =>
@@ -17301,6 +18678,7 @@ export const Railway = {
       args,
       { id: "String!" },
       globalErrors,
+      { type: "TrustedDomain" },
     ),
   trustedDomainUpdate: (args: {
     readonly input: WorkspaceTrustedDomainUpdateInput;
@@ -17312,6 +18690,7 @@ export const Railway = {
       args,
       { input: "WorkspaceTrustedDomainUpdateInput!" },
       globalErrors,
+      { type: "TrustedDomain!" },
     ),
   twoFactorInfoCreate: (args: {
     readonly input: TwoFactorInfoCreateInput;
@@ -17323,9 +18702,12 @@ export const Railway = {
       args,
       { input: "TwoFactorInfoCreateInput!" },
       globalErrors,
+      { type: "RecoveryCodes!" },
     ),
   twoFactorInfoDelete: (): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "twoFactorInfoDelete", false, undefined, undefined, globalErrors),
+    rootLeaf("mutation", "twoFactorInfoDelete", false, undefined, undefined, globalErrors, {
+      type: "Boolean!",
+    }),
   twoFactorInfoSecret: (): Query<TwoFactorInfoSecret, RailwayGlobalError> =>
     root(
       "mutation",
@@ -17334,6 +18716,7 @@ export const Railway = {
       undefined,
       undefined,
       globalErrors,
+      { type: "TwoFactorInfoSecret!" },
     ),
   twoFactorInfoValidate: (args: {
     readonly input: TwoFactorInfoValidateInput;
@@ -17345,6 +18728,7 @@ export const Railway = {
       args,
       { input: "TwoFactorInfoValidateInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   updateServiceEdgeConfig: (args: {
     readonly input: UpdateServiceEdgeConfigInput;
@@ -17356,6 +18740,7 @@ export const Railway = {
       args,
       { input: "UpdateServiceEdgeConfigInput!" },
       globalErrors,
+      { type: "EdgeConfig!" },
     ),
   updateServiceEdgeRules: (args: {
     readonly input: UpdateServiceEdgeRulesInput;
@@ -17367,6 +18752,7 @@ export const Railway = {
       args,
       { input: "UpdateServiceEdgeRulesInput!" },
       globalErrors,
+      { type: "EdgeConfig!" },
     ),
   upsertSlackChannel: (args: {
     readonly workspaceId: string;
@@ -17378,6 +18764,7 @@ export const Railway = {
       args,
       { workspaceId: "String!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   usageLimitRemove: (args: {
     readonly input: UsageLimitRemoveInput;
@@ -17389,6 +18776,7 @@ export const Railway = {
       args,
       { input: "UsageLimitRemoveInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   usageLimitSet: (args: {
     readonly input: UsageLimitSetInput;
@@ -17400,13 +18788,20 @@ export const Railway = {
       args,
       { input: "UsageLimitSetInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   userBetaLeave: (): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "userBetaLeave", false, undefined, undefined, globalErrors),
+    rootLeaf("mutation", "userBetaLeave", false, undefined, undefined, globalErrors, {
+      type: "Boolean!",
+    }),
   userDelete: (): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "userDelete", false, undefined, undefined, globalErrors),
+    rootLeaf("mutation", "userDelete", false, undefined, undefined, globalErrors, {
+      type: "Boolean!",
+    }),
   userDiscordDisconnect: (): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "userDiscordDisconnect", false, undefined, undefined, globalErrors),
+    rootLeaf("mutation", "userDiscordDisconnect", false, undefined, undefined, globalErrors, {
+      type: "Boolean!",
+    }),
   userFlagsRemove: (args: {
     readonly input: UserFlagsRemoveInput;
   }): Query<boolean, RailwayGlobalError> =>
@@ -17417,6 +18812,7 @@ export const Railway = {
       args,
       { input: "UserFlagsRemoveInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   userFlagsSet: (args: { readonly input: UserFlagsSetInput }): Query<boolean, RailwayGlobalError> =>
     rootLeaf(
@@ -17426,6 +18822,7 @@ export const Railway = {
       args,
       { input: "UserFlagsSetInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   userProfileUpdate: (args: {
     readonly input: UserProfileUpdateInput;
@@ -17437,9 +18834,10 @@ export const Railway = {
       args,
       { input: "UserProfileUpdateInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   userTermsUpdate: (): Query<User | null, RailwayGlobalError> =>
-    root("mutation", "userTermsUpdate", User, undefined, undefined, globalErrors),
+    root("mutation", "userTermsUpdate", User, undefined, undefined, globalErrors, { type: "User" }),
   variableCollectionUpsert: (args: {
     readonly input: VariableCollectionUpsertInput;
   }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
@@ -17450,35 +18848,56 @@ export const Railway = {
       args,
       { input: "VariableCollectionUpsertInput!" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Boolean!" },
     ),
   variableDelete: (args: {
     readonly input: VariableDeleteInput;
   }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
-    rootLeaf("mutation", "variableDelete", false, args, { input: "VariableDeleteInput!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    rootLeaf(
+      "mutation",
+      "variableDelete",
+      false,
+      args,
+      { input: "VariableDeleteInput!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Boolean!" },
+    ),
   variableUpsert: (args: {
     readonly input: VariableUpsertInput;
   }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
-    rootLeaf("mutation", "variableUpsert", false, args, { input: "VariableUpsertInput!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    rootLeaf(
+      "mutation",
+      "variableUpsert",
+      false,
+      args,
+      { input: "VariableUpsertInput!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Boolean!" },
+    ),
   volumeCreate: (args: {
     readonly input: VolumeCreateInput;
   }): Query<Volume, RailwayNotFound | RailwayGlobalError> =>
-    root("mutation", "volumeCreate", Volume, args, { input: "VolumeCreateInput!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    root(
+      "mutation",
+      "volumeCreate",
+      Volume,
+      args,
+      { input: "VolumeCreateInput!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Volume!" },
+    ),
   volumeDelete: (args: {
     readonly volumeId: string;
   }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
-    rootLeaf("mutation", "volumeDelete", false, args, { volumeId: "String!" }, [
-      RailwayNotFoundSpec,
-      ...globalErrors,
-    ]),
+    rootLeaf(
+      "mutation",
+      "volumeDelete",
+      false,
+      args,
+      { volumeId: "String!" },
+      [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Boolean!" },
+    ),
   volumeInstanceBackupCreate: (args: {
     readonly volumeInstanceId: string;
     readonly name?: string | null | undefined;
@@ -17490,6 +18909,7 @@ export const Railway = {
       args,
       { name: "String", volumeInstanceId: "String!" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "WorkflowId!" },
     ),
   volumeInstanceBackupDelete: (args: {
     readonly volumeInstanceBackupId: string;
@@ -17502,6 +18922,7 @@ export const Railway = {
       args,
       { volumeInstanceBackupId: "String!", volumeInstanceId: "String!" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "WorkflowId!" },
     ),
   volumeInstanceBackupLock: (args: {
     readonly volumeInstanceBackupId: string;
@@ -17514,6 +18935,7 @@ export const Railway = {
       args,
       { volumeInstanceBackupId: "String!", volumeInstanceId: "String!" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Boolean!" },
     ),
   volumeInstanceBackupRestore: (args: {
     readonly volumeInstanceBackupId: string;
@@ -17535,6 +18957,7 @@ export const Railway = {
         wipeServiceIds: "[String!]",
       },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "WorkflowId!" },
     ),
   volumeInstanceBackupScheduleUpdate: (args: {
     readonly kinds: ReadonlyArray<"DAILY" | "MONTHLY" | "WEEKLY">;
@@ -17547,6 +18970,7 @@ export const Railway = {
       args,
       { kinds: "[VolumeInstanceBackupScheduleKind!]!", volumeInstanceId: "String!" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Boolean!" },
     ),
   volumeInstancePITRRestore: (args: {
     readonly targetTimestamp: string;
@@ -17566,6 +18990,7 @@ export const Railway = {
         volumeInstanceId: "String!",
       },
       globalErrors,
+      { type: "WorkflowId!" },
     ),
   volumeInstanceUpdate: (args: {
     readonly input: VolumeInstanceUpdateInput;
@@ -17579,6 +19004,7 @@ export const Railway = {
       args,
       { environmentId: "String", input: "VolumeInstanceUpdateInput!", volumeId: "String!" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Boolean!" },
     ),
   volumeUpdate: (args: {
     readonly input: VolumeUpdateInput;
@@ -17591,6 +19017,7 @@ export const Railway = {
       args,
       { input: "VolumeUpdateInput!", volumeId: "String!" },
       [RailwayNotFoundSpec, ...globalErrors],
+      { type: "Volume!" },
     ),
   webhookTest: (args: {
     readonly payload: string;
@@ -17610,6 +19037,7 @@ export const Railway = {
         url: "String!",
       },
       globalErrors,
+      { type: "Int!" },
     ),
   workspaceApiTokenDelete: (args: {
     readonly id: string;
@@ -17622,9 +19050,12 @@ export const Railway = {
       args,
       { id: "String!", workspaceId: "String!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   workspaceDelete: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "workspaceDelete", false, args, { id: "String!" }, globalErrors),
+    rootLeaf("mutation", "workspaceDelete", false, args, { id: "String!" }, globalErrors, {
+      type: "Boolean!",
+    }),
   workspaceInviteCodeCreate: (args: {
     readonly input: WorkspaceInviteCodeCreateInput;
     readonly workspaceId: string;
@@ -17636,12 +19067,16 @@ export const Railway = {
       args,
       { input: "WorkspaceInviteCodeCreateInput!", workspaceId: "String!" },
       globalErrors,
-      { sensitive: true },
+      { sensitive: true, type: "String!" },
     ),
   workspaceInviteCodeUse: (args: { readonly code: string }): Query<Workspace, RailwayGlobalError> =>
-    root("mutation", "workspaceInviteCodeUse", Workspace, args, { code: "String!" }, globalErrors),
+    root("mutation", "workspaceInviteCodeUse", Workspace, args, { code: "String!" }, globalErrors, {
+      type: "Workspace!",
+    }),
   workspaceLeave: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
-    rootLeaf("mutation", "workspaceLeave", false, args, { id: "String!" }, globalErrors),
+    rootLeaf("mutation", "workspaceLeave", false, args, { id: "String!" }, globalErrors, {
+      type: "Boolean!",
+    }),
   workspacePermissionChange: (args: {
     readonly input: WorkspacePermissionChangeInput;
   }): Query<boolean, RailwayGlobalError> =>
@@ -17652,6 +19087,7 @@ export const Railway = {
       args,
       { input: "WorkspacePermissionChangeInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   workspacePolicyDeploySourceAllowlistAdd: (args: {
     readonly sourceId: string;
@@ -17669,6 +19105,7 @@ export const Railway = {
         workspaceId: "String!",
       },
       globalErrors,
+      { type: "WorkspacePolicyDeploySourceAllowlist!" },
     ),
   workspacePolicyDeploySourceAllowlistRemove: (args: {
     readonly id: string;
@@ -17680,6 +19117,7 @@ export const Railway = {
       args,
       { id: "String!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   workspacePolicyItemUpdate: (args: {
     readonly workspaceId: string;
@@ -17704,6 +19142,7 @@ export const Railway = {
         workspaceId: "String!",
       },
       globalErrors,
+      { type: "Boolean!" },
     ),
   workspaceSetRestrictProjectVisibilityToGroups: (args: {
     readonly enabled: boolean;
@@ -17716,6 +19155,7 @@ export const Railway = {
       args,
       { enabled: "Boolean!", workspaceId: "String!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   workspaceTwoFactorEnforcementUpdate: (args: {
     readonly enabled: boolean;
@@ -17728,6 +19168,7 @@ export const Railway = {
       args,
       { enabled: "Boolean!", workspaceId: "String!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   workspaceUpdate: (args: {
     readonly id: string;
@@ -17740,6 +19181,7 @@ export const Railway = {
       args,
       { id: "String!", input: "WorkspaceUpdateInput!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   workspaceUpsertSlackChannel: (args: {
     readonly id: string;
@@ -17751,6 +19193,7 @@ export const Railway = {
       args,
       { id: "String!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   workspaceUserInvite: (args: {
     readonly input: WorkspaceUserInviteInput;
@@ -17763,6 +19206,7 @@ export const Railway = {
       args,
       { input: "WorkspaceUserInviteInput!", workspaceId: "String!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   workspaceUserRemove: (args: {
     readonly input: WorkspaceUserRemoveInput;
@@ -17775,6 +19219,7 @@ export const Railway = {
       args,
       { input: "WorkspaceUserRemoveInput!", workspaceId: "String!" },
       globalErrors,
+      { type: "Boolean!" },
     ),
   xAgentProjectClaim: (args: {
     readonly buildId: string;
@@ -17787,5 +19232,6 @@ export const Railway = {
       args,
       { buildId: "String!", workspaceId: "String!" },
       globalErrors,
+      { type: "XAgentClaimResult!" },
     ),
 };

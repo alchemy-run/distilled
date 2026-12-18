@@ -466,6 +466,10 @@ export interface GetSandboxSnapshotFsAsyncRequest {
   imageId?: string | undefined;
   timeout?: number | undefined;
 }
+/** CPU architecture an image is built for and must run on. */
+export type Arch = "ARCH_UNSPECIFIED" | "ARCH_X86_64" | "ARCH_AARCH64" | (string & {});
+/** OS that an image is built for and runs on. */
+export type Os = "OS_UNSPECIFIED" | "OS_LINUX" | "OS_WINDOWS_SERVER" | "OS_DARWIN" | (string & {});
 export interface ImageMetadata {
   /** The output of `python -VV. Not set if missing */
   pythonVersionInfo?: string | undefined;
@@ -481,6 +485,10 @@ export interface ImageMetadata {
   entrypoint: StringList;
   /** The image's CMD: the default arguments to the entrypoint when a container is started without any, including a CMD inherited from a base image. Empty if unset. */
   cmd: StringList;
+  /** CPU architecture the image runs on. ARCH_UNSPECIFIED means x86_64. */
+  arch: Arch;
+  /** Operating system the image runs. OS_UNSPECIFIED means Linux. */
+  os: Os;
 }
 export interface GetSandboxSnapshotFsAsyncResponse {
   imageId: string;
@@ -3559,6 +3567,8 @@ function __c64(j: number): any {
           imageBuilderVersion: S.optional(S.String),
           entrypoint: __S(608, __c19, 0),
           cmd: __S(608, __c19, 0),
+          arch: S.String,
+          os: S.String,
         }),
       ).annotate({ identifier: "ImageMetadata" });
     case 1:

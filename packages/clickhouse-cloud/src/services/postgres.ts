@@ -278,6 +278,7 @@ export interface PostgresService {
   /** Hostname for the Postgres service */
   hostname?: string | undefined;
   deletionProtection?: boolean | undefined;
+  mcpEnabled?: boolean | undefined;
   /** Earliest point in time the service can be restored to with the restore endpoint. ISO-8601. Only present for a primary service once its first backup has completed. */
   earliestRestoreTime?: string | undefined;
 }
@@ -608,6 +609,7 @@ export interface PostgresServiceListItem {
   createdAt?: string | undefined;
   isPrimary?: boolean | undefined;
   deletionProtection?: boolean | undefined;
+  mcpEnabled?: boolean | undefined;
 }
 /** List of results. */
 export type ListPostgresServicesResponseBodyList = Array<PostgresServiceListItem>;
@@ -707,6 +709,7 @@ export interface UpdatePostgresServiceRequest {
   standbyCount?: PgStandbyCount | (number & {}) | undefined;
   tags?: PgTags | undefined;
   deletionProtection?: boolean | undefined;
+  mcpEnabled?: boolean | undefined;
 }
 export interface UpdatePostgresServiceConfigRequest {
   /** ID of the organization that owns the Postgres service. */
@@ -1144,6 +1147,7 @@ function __c3(j: number): any {
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           hostname: S.optional(S.String),
           deletionProtection: S.optional(S.Boolean),
+          mcpEnabled: S.optional(S.Boolean),
           earliestRestoreTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "PostgresService" });
@@ -1250,6 +1254,7 @@ function __c5(j: number): any {
           createdAt: S.optional(S.String),
           isPrimary: S.optional(S.Boolean),
           deletionProtection: S.optional(S.Boolean),
+          mcpEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "PostgresServiceListItem" });
     case 2:
@@ -1375,6 +1380,7 @@ function __c10(j: number): any {
           standbyCount: S.optional(S.Number),
           tags: S.optional(__S(17, __c2, 1)),
           deletionProtection: S.optional(S.Boolean),
+          mcpEnabled: S.optional(S.Boolean),
         }).pipe(
           T.Http({
             method: "PATCH",

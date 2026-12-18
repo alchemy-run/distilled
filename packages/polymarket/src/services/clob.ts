@@ -132,9 +132,9 @@ export interface CreateOrderRequest {
 }
 /** Status of the order after processing */
 export type SendOrderResponseStatus = "live" | "matched" | "delayed";
-/** Array of transaction hashes (present when status is 'matched') */
+/** Settlement transaction hashes when available. POST /order omits this field because settlement follows matching. */
 export type SendOrderResponseTransactionsHashesList = Array<string>;
-/** Array of trade IDs (present when status is 'matched') */
+/** Settlement group IDs for matched trades. Several maker fills can share one ID. */
 export type SendOrderResponseTradeIDsList = Array<string>;
 export interface SendOrderResponse {
   /** Whether the order was successfully processed */
@@ -147,9 +147,9 @@ export interface SendOrderResponse {
   makingAmount?: string | undefined;
   /** Amount the taker is providing in fixed-math with 6 decimals */
   takingAmount?: string | undefined;
-  /** Array of transaction hashes (present when status is 'matched') */
+  /** Settlement transaction hashes when available. POST /order omits this field because settlement follows matching. */
   transactionsHashes?: SendOrderResponseTransactionsHashesList | undefined;
-  /** Array of trade IDs (present when status is 'matched') */
+  /** Settlement group IDs for matched trades. Several maker fills can share one ID. */
   tradeIDs?: SendOrderResponseTradeIDsList | undefined;
   /** Error message (empty on success) */
   errorMsg?: string | undefined;
@@ -224,9 +224,9 @@ export interface OrderSummary {
   /** Order size */
   size: string;
 }
-/** List of bid orders (sorted by price descending) */
+/** List of bid orders sorted from lowest to highest price */
 export type OrderBookSummaryBidsList = Array<OrderSummary>;
-/** List of ask orders (sorted by price ascending) */
+/** List of ask orders sorted from highest to lowest price */
 export type OrderBookSummaryAsksList = Array<OrderSummary>;
 export interface OrderBookSummary {
   /** Market condition ID */
@@ -237,9 +237,9 @@ export interface OrderBookSummary {
   timestamp: string;
   /** Hash of the order book summary */
   hash: string;
-  /** List of bid orders (sorted by price descending) */
+  /** List of bid orders sorted from lowest to highest price */
   bids: OrderBookSummaryBidsList;
-  /** List of ask orders (sorted by price ascending) */
+  /** List of ask orders sorted from highest to lowest price */
   asks: OrderBookSummaryAsksList;
   /** Minimum order size */
   min_order_size: string;
@@ -776,7 +776,7 @@ export interface GetNotificationsRequest {
 }
 /** Type of notification: - 1: Order cancellation - 2: Order fill - 3: Market registered - 4: Market resolved - 5: Reward payout - 6: Child comment created - 11: Taker tier upgraded */
 export type NotificationType = 1 | 2 | 3 | 4 | 5 | 6 | 11;
-/** Notification-specific data. For type 11 (taker tier upgraded), previous_tier, tier, and rebate_bps are integers, and snapshot_date is the UTC snapshot day as a YYYY-MM-DD string. */
+/** Notification-specific data. For a fill (type 2), transaction_hash is empty. Deduplicate fill notifications by the pair (trade_id, order_id). For type 11 (taker tier upgraded), previous_tier, tier, and rebate_bps are integers, and snapshot_date is the UTC snapshot day as a YYYY-MM-DD string. */
 export type NotificationPayloadMap = { [key: string]: unknown | undefined };
 /** A notification event for the user */
 export interface Notification {
@@ -786,7 +786,7 @@ export interface Notification {
   owner?: string | undefined;
   /** Type of notification: - 1: Order cancellation - 2: Order fill - 3: Market registered - 4: Market resolved - 5: Reward payout - 6: Child comment created - 11: Taker tier upgraded */
   type: NotificationType;
-  /** Notification-specific data. For type 11 (taker tier upgraded), previous_tier, tier, and rebate_bps are integers, and snapshot_date is the UTC snapshot day as a YYYY-MM-DD string. */
+  /** Notification-specific data. For a fill (type 2), transaction_hash is empty. Deduplicate fill notifications by the pair (trade_id, order_id). For type 11 (taker tier upgraded), previous_tier, tier, and rebate_bps are integers, and snapshot_date is the UTC snapshot day as a YYYY-MM-DD string. */
   payload: NotificationPayloadMap;
   /** Unix timestamp when the notification was created */
   timestamp: number;
@@ -797,7 +797,7 @@ export interface GetOrderRequest {
   /** Order ID (order hash) */
   orderID: string;
 }
-/** Order status. CANCELED_MARKET_RESOLVED cancels the unfilled remainder when the market resolves; it does not undo settled fills. */
+/** MATCHED includes incoming orders that traded before their remainder was canceled. INVALID indicates that the exchange removed the order, for example when the book was cleared. CANCELED_MARKET_RESOLVED cancels the unfilled remainder when the market resolves. Earlier fills stand. */
 export type OpenOrderStatus =
   | "LIVE"
   | "INVALID"
@@ -813,7 +813,7 @@ export type OpenOrderAssociateTradesList = Array<string>;
 export interface OpenOrder {
   /** Order ID (order hash) */
   id: string;
-  /** Order status. CANCELED_MARKET_RESOLVED cancels the unfilled remainder when the market resolves; it does not undo settled fills. */
+  /** MATCHED includes incoming orders that traded before their remainder was canceled. INVALID indicates that the exchange removed the order, for example when the book was cleared. CANCELED_MARKET_RESOLVED cancels the unfilled remainder when the market resolves. Earlier fills stand. */
   status: OpenOrderStatus;
   /** UUID of the order owner */
   owner: string;
@@ -849,7 +849,7 @@ export interface GetOrdersRequest {
   market?: string | undefined;
   /** Outcome identifier (CTF token ID or Polymarket V2 position ID) to filter orders. Also supply market. */
   asset_id?: string | undefined;
-  /** Cursor for pagination (base64 encoded offset) */
+  /** Cursor returned in the previous response. Omit on the first request. */
   next_cursor?: string | undefined;
 }
 /** Array of open orders */
@@ -857,7 +857,7 @@ export type OrdersResponseDataList = Array<OpenOrder>;
 export interface OrdersResponse {
   /** Maximum number of results per page */
   limit: number;
-  /** Cursor for pagination (base64 encoded offset). Empty if no more results. */
+  /** Cursor for the next page. The final page returns "LTE=". */
   next_cursor: string;
   /** Number of orders in this response */
   count: number;
@@ -2158,7 +2158,7 @@ export const getOrder: API.OperationMethod<
 }));
 
 export type GetOrdersError = PolymarketOpError;
-/** Get user orders Retrieves live orders for the authenticated user. Returns paginated results. When filtering by asset_id, also include the market condition ID in market. From December 14, 2026, asset-only requests return HTTP 400 (asset_id requires market). Unfiltered and market-only queries remain supported. Filtering by id returns that order regardless of status, including canceled or fully matched orders. Builder-authenticated clients can also use this endpoint to retrieve orders attributed to their builder account. */
+/** Get user orders Retrieves live orders for the authenticated user. Pass the returned next_cursor with the same filters until it equals "LTE=", even when a page is short. When filtering by asset_id, also include the market condition ID in market. From December 14, 2026, asset-only requests return HTTP 400 (asset_id requires market). Unfiltered and market-only queries remain supported. Filtering by id returns that order regardless of status, including canceled or fully matched orders. Builder-authenticated clients can also use this endpoint to retrieve orders attributed to their builder account. */
 export const getOrders: API.OperationMethod<
   GetOrdersRequest,
   OrdersResponse,

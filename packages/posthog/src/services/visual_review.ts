@@ -172,7 +172,7 @@ export interface QuarantinedIdentifierEntry {
   created_by?: UserBasicInfo | null | undefined;
   /** Run whose failing snapshot prompted this quarantine. Null when quarantine was created without run context. */
   source_run?: QuarantineSourceRun | null | undefined;
-  /** Why visual review lifted this quarantine by itself, for example after 500 clean default-branch runs. Empty when a person, an agent, a merged fix, or the expiry ended it, and while it is active. */
+  /** Why visual review lifted this quarantine by itself, for example after 14 clean days on the default branch. Empty when a person, an agent, a merged fix, or the expiry ended it, and while it is active. */
   lift_reason: string;
   id?: string | undefined;
   identifier?: string | undefined;
@@ -1018,7 +1018,7 @@ export interface UpdateVisualReviewReposPartialRequest {
   enable_pr_comments?: boolean | null | undefined;
   /** Post the visual review debt digest to the Slack channels of the teams that own the snapshots. Off by default. The digest goes out every Monday morning. */
   debt_digest_enabled?: boolean | null | undefined;
-  /** Quarantine a snapshot that full runs on the default branch or in the merge queue prove flaky, and lift a quarantine once the last 500 default-branch runs render the snapshot unchanged. `off` (the default) does nothing. `preview` logs each finding and changes nothing. `on` quarantines the snapshot for 14 days and notifies the owning team, and lifts clean quarantines. * `off` - off * `preview` - preview * `on` - on */
+  /** Quarantine a snapshot that full runs on the default branch or in the merge queue prove flaky, and lift a quarantine once default-branch runs render the snapshot unchanged for 14 days. `off` (the default) does nothing. `preview` logs each finding and changes nothing. `on` quarantines the snapshot for 14 days and notifies the owning team, and lifts clean quarantines. * `off` - off * `preview` - preview * `on` - on */
   auto_quarantine_mode?: AutoQuarantineModeEnum | (string & {}) | null | undefined;
 }
 export type VisualReviewRunsAddSnapshotsCreateRequestSnapshotsList = Array<SnapshotManifestItem>;
