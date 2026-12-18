@@ -71,4 +71,4 @@ To include descendants, pass `subtree: true` on each event request. While `has_m
 
 If `can_message` is true, call `sendSubagentMessage` with `session`, `agentId`, `message`, and an optional `priority` of `deferred` or `urgent`. The receipt's `disposition` reports whether the runner queued, started, or steered the message.
 
-If `can_manage` is true, use `setSubagentBudget` with `budgetUsd` set to a dollar amount or `null` to clear the budget. `interruptSubagent` and `closeSubagent` return the affected agents. The runner checks the caller's authority on each request.
+If `can_manage` is true, use `setSubagentBudget` with `budgetUsd` set to a positive dollar amount or `null` to clear the budget. `interruptSubagent` and `closeSubagent` return the affected agents. The runner checks the caller's authority on each request.

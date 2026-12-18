@@ -274,7 +274,7 @@ export const setSubagentBudget = operation(
   "SetSubagentBudget",
   S.Struct({
     ...Subagent.fields,
-    budgetUsd: S.NullOr(S.Finite.check(S.isGreaterThanOrEqualTo(0))),
+    budgetUsd: S.NullOr(S.Finite.check(S.isGreaterThan(0))),
   }),
   S.Struct({ agent: AgentSummary }),
   (input) => ({

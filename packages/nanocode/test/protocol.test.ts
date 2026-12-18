@@ -271,9 +271,11 @@ test("questions, message receipts and management requests retain the addressed s
 
 test("invalid inputs fail before sending and runner refusals stay typed", async () => {
   const program = Effect.gen(function* () {
-    expect((yield* Effect.flip(Api.setSubagentBudget({ ...child, budgetUsd: NaN })))._tag).toBe(
-      "NanocodeProtocolError",
-    );
+    for (const budgetUsd of [0, -1, NaN, Infinity]) {
+      expect((yield* Effect.flip(Api.setSubagentBudget({ ...child, budgetUsd })))._tag).toBe(
+        "NanocodeProtocolError",
+      );
+    }
     expect((yield* Effect.flip(Api.listSubagents({ session, limit: 0 })))._tag).toBe(
       "NanocodeProtocolError",
     );
