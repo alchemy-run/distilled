@@ -66,6 +66,21 @@ const RailwayDatabaseUnreachableSpec: ErrorSpec<RailwayDatabaseUnreachable> = er
   { retryable: true },
 );
 
+/** Railway could not delete the domain. Observe whether it is already gone before retrying the mutation. */
+export class RailwayDomainDeleteFailed extends S.TaggedError<RailwayDomainDeleteFailed>()(
+  "RailwayDomainDeleteFailed",
+  errorFields,
+).pipe(Category.withServerError, Category.withRetryable()) {}
+const RailwayDomainDeleteFailedSpec: ErrorSpec<RailwayDomainDeleteFailed> = errorSpec(
+  RailwayDomainDeleteFailed,
+  "RailwayDomainDeleteFailed",
+  [
+    { message: "Failed to delete custom domain, please try again" },
+    { message: "Failed to delete service domain, please try again" },
+  ],
+  { retryable: true },
+);
+
 /** Token lacks access to the requested operation. */
 export class RailwayForbidden extends S.TaggedError<RailwayForbidden>()(
   "RailwayForbidden",
@@ -425,6 +440,7 @@ export type RailwayError =
   | RailwayConfigFileDeprecated
   | RailwayCustomDomainCreateFailed
   | RailwayDatabaseUnreachable
+  | RailwayDomainDeleteFailed
   | RailwayForbidden
   | RailwayIacPartialConflict
   | RailwayInternalError
@@ -16696,14 +16712,22 @@ export const Railway = {
     ),
   customDomainDelete: (args: {
     readonly id: string;
-  }): Query<boolean, RailwayNotFound | RailwayOperationInProgress | RailwayGlobalError> =>
+  }): Query<
+    boolean,
+    RailwayDomainDeleteFailed | RailwayNotFound | RailwayOperationInProgress | RailwayGlobalError
+  > =>
     rootLeaf(
       "mutation",
       "customDomainDelete",
       false,
       args,
       { id: "String!" },
-      [RailwayNotFoundSpec, RailwayOperationInProgressSpec, ...globalErrors],
+      [
+        RailwayDomainDeleteFailedSpec,
+        RailwayNotFoundSpec,
+        RailwayOperationInProgressSpec,
+        ...globalErrors,
+      ],
       { type: "Boolean!" },
     ),
   customDomainIssueCertificate: (args: {
@@ -18235,26 +18259,34 @@ export const Railway = {
     ),
   serviceDomainDelete: (args: {
     readonly id: string;
-  }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
+  }): Query<
+    boolean,
+    RailwayDomainDeleteFailed | RailwayNotFound | RailwayOperationInProgress | RailwayGlobalError
+  > =>
     rootLeaf(
       "mutation",
       "serviceDomainDelete",
       false,
       args,
       { id: "String!" },
-      [RailwayNotFoundSpec, ...globalErrors],
+      [
+        RailwayDomainDeleteFailedSpec,
+        RailwayNotFoundSpec,
+        RailwayOperationInProgressSpec,
+        ...globalErrors,
+      ],
       { type: "Boolean!" },
     ),
   serviceDomainUpdate: (args: {
     readonly input: ServiceDomainUpdateInput;
-  }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
+  }): Query<boolean, RailwayNotFound | RailwayOperationInProgress | RailwayGlobalError> =>
     rootLeaf(
       "mutation",
       "serviceDomainUpdate",
       false,
       args,
       { input: "ServiceDomainUpdateInput!" },
-      [RailwayNotFoundSpec, ...globalErrors],
+      [RailwayNotFoundSpec, RailwayOperationInProgressSpec, ...globalErrors],
       { type: "Boolean!" },
     ),
   serviceDuplicate: (args: {
