@@ -1,5 +1,6 @@
 import * as API from "@distilled.cloud/core/api";
 import type { Protocol } from "@distilled.cloud/core/protocol";
+import { redactPlain } from "@distilled.cloud/core/sensitive";
 import * as Sse from "@distilled.cloud/core/sse";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -9,6 +10,7 @@ import * as Layer from "effect/Layer";
 import type * as Redacted from "effect/Redacted";
 import * as S from "effect/Schema";
 import * as Stream from "effect/Stream";
+import { type NanocodeOpError, parseError, protocolError, serviceError } from "./errors.ts";
 
 export interface Config {
   readonly baseUrl: string;
@@ -19,39 +21,6 @@ export class Credentials extends Context.Service<Credentials, Effect.Effect<Conf
 ) {
   static fromConfig = (config: Config) => Layer.succeed(Credentials, Effect.succeed(config));
 }
-
-export class ProtocolError extends S.TaggedError<ProtocolError>()("NanocodeProtocolError", {
-  cause: S.Unknown,
-}) {}
-export class ServiceError extends S.TaggedError<ServiceError>()("NanocodeServiceError", {
-  status: S.Number,
-  kind: S.Literals([
-    "unauthorized",
-    "forbidden",
-    "notFound",
-    "conflict",
-    "throttled",
-    "invalidRequest",
-    "server",
-    "unknown",
-  ]),
-  body: S.String,
-}) {}
-const kinds: Partial<Record<number, ServiceError["kind"]>> = {
-  401: "unauthorized",
-  403: "forbidden",
-  404: "notFound",
-  409: "conflict",
-  429: "throttled",
-};
-const serviceError = (status: number, body: string) =>
-  new ServiceError({
-    status,
-    body,
-    kind:
-      kinds[status] ?? (status >= 500 ? "server" : status >= 400 ? "invalidRequest" : "unknown"),
-  });
-export const protocolError = (cause: unknown) => new ProtocolError({ cause });
 
 interface Route {
   readonly method: "GET" | "POST";
@@ -88,10 +57,18 @@ export const encode = (route: Route) =>
     return yield* Request.bodyJson(request, body).pipe(Effect.mapError(protocolError));
   });
 
-export type NanocodeOpError = ProtocolError | ServiceError;
 type Codec = S.Codec<unknown, unknown, never, never>;
 const json = <A extends Codec>(schema: A, response: HttpClientResponse) =>
-  response.json.pipe(Effect.flatMap(S.decodeUnknownEffect(schema)), Effect.mapError(protocolError));
+  response.json.pipe(
+    Effect.mapError((cause) => parseError(cause)),
+    Effect.flatMap((body) =>
+      S.decodeUnknownEffect(schema)(body).pipe(
+        Effect.mapError((cause) =>
+          parseError(redactPlain(schema.ast, cause), redactPlain(schema.ast, body)),
+        ),
+      ),
+    ),
+  );
 
 export function operation<I extends Codec, O extends Codec>(
   operationName: string,
@@ -112,7 +89,9 @@ export function operation<I extends Codec, O extends Codec>(
         ? read(response)
         : response.text.pipe(
             Effect.mapError(protocolError),
-            Effect.flatMap((body) => Effect.fail(serviceError(response.status, body))),
+            Effect.flatMap((body) =>
+              Effect.fail(serviceError(response.status, body, response.headers)),
+            ),
           ),
   };
   return API.make(() => ({ operationName, input, output, protocol }));
@@ -134,24 +113,26 @@ export const Frames = S.declare<Stream.Stream<Frame, NanocodeOpError>>(
 );
 export const frames = (response: HttpClientResponse) => {
   if (!response.headers["content-type"]?.includes("text/event-stream"))
-    return Effect.fail(protocolError("Expected text/event-stream"));
+    return Effect.fail(parseError("Expected text/event-stream"));
   const events = framing.stream<NanocodeOpError, never>(
     Effect.succeed({
       body: response.stream.pipe(Stream.mapError(protocolError)),
       item: Effect.succeed,
-      invalid: protocolError,
+      invalid: parseError,
       error: (json: unknown, text: string) => {
         const result = failure(json);
         return result._tag === "Some"
           ? serviceError(result.value.status, result.value.body)
-          : protocolError(text);
+          : parseError(text);
       },
     }),
   );
   return Effect.succeed(
     events.pipe(
       Stream.mapEffect((value) =>
-        S.decodeUnknownEffect(Frame)(value).pipe(Effect.mapError(protocolError)),
+        S.decodeUnknownEffect(Frame)(value).pipe(
+          Effect.mapError((cause) => parseError(cause, value)),
+        ),
       ),
     ),
   );

@@ -43,9 +43,7 @@ test("a bound operation resolves fresh credentials and preserves opaque IDs", as
     const turn = { session, requestId: body.request_id };
     expect(yield* get(turn)).toEqual(report);
     expect(yield* Effect.flip(get(turn))).toMatchObject({
-      _tag: "NanocodeServiceError",
-      kind: "forbidden",
-      status: 403,
+      _tag: "Forbidden",
     });
     expect(yield* Effect.flip(Api.listFiles({ session, path: "../other" }))).toMatchObject({
       _tag: "NanocodeProtocolError",
@@ -75,11 +73,11 @@ test("event envelopes, queued responses, and failures midway through a stream", 
     expect(yield* Stream.runCollect(queued)).toEqual([{ event: "report", data: report }]);
     const conflict = yield* Api.streamTurn({ session, body });
     expect(yield* Effect.flip(Stream.runDrain(conflict))).toMatchObject({
-      kind: "conflict",
+      _tag: "Conflict",
       body: "lease moved",
     });
     expect(yield* Effect.flip(Api.listEvents({ session }))).toMatchObject({
-      _tag: "NanocodeProtocolError",
+      _tag: "NanocodeParseError",
     });
   });
   await Effect.runPromise(

@@ -21,27 +21,24 @@
  * ```
  */
 
+export {
+  Conflict,
+  Forbidden,
+  NotFound,
+  ServiceUnavailable,
+  Unauthorized,
+  NanocodeProtocolError,
+  NanocodeParseError,
+  UnknownNanocodeError,
+  type NanocodeOpError,
+} from "./errors.ts";
 import { SensitiveValue } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import * as Request from "effect/http/HttpClientRequest";
 import * as S from "effect/Schema";
-import {
-  encode,
-  bytes,
-  frames,
-  Frames,
-  operation,
-  protocolError,
-  streamTurnResponse,
-} from "./protocol.ts";
-export {
-  Credentials,
-  ProtocolError,
-  ServiceError,
-  type NanocodeOpError,
-  type Config,
-  type Frame,
-} from "./protocol.ts";
+import { protocolError } from "./errors.ts";
+import { encode, bytes, frames, Frames, operation, streamTurnResponse } from "./protocol.ts";
+export { Credentials, type Config, type Frame } from "./protocol.ts";
 
 const Session = S.Struct({ session: S.String });
 const Turn = S.Struct({ ...Session.fields, requestId: S.String });
