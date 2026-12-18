@@ -273,6 +273,31 @@ export class UsageLimitNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export interface CancelImportJobRequest {
+  /** Import job ID */
+  id: string;
+}
+export interface CancelImportJobResponse {}
+export interface ConfirmImportJobRequest {
+  /** Import job ID */
+  id: string;
+}
+export interface ConfirmImportJobResponse {}
+export type ImportFormatArg = "csv" | "jsonLines" | "jsonArray" | "zip";
+export type CreateImportRequestMode = "append" | "replace" | "replaceAll" | "requireEmpty";
+export interface CreateImportRequest {
+  format: ImportFormatArg | (string & {});
+  mode?: CreateImportRequestMode | (string & {}) | undefined;
+  /** Required for CSV and JSON imports. Omit for ZIP imports. */
+  tableName?: string | undefined;
+  /** Defaults to the root app. */
+  componentPath?: string | undefined;
+  /** Send this field after all import options. */
+  file: Blob | Uint8Array | ArrayBuffer;
+}
+export interface CreateImportResponse {
+  importId: string;
+}
 /** The Datadog deployment locations, used to construct URLs */
 export type DatadogSiteLocation =
   | "US1"
@@ -587,7 +612,13 @@ export interface GetImportRequest {
   /** Import job ID */
   id: string;
 }
-export type GetImportResponseState = "preparing";
+export type GetImportResponseState =
+  | "uploading"
+  | "preparing"
+  | "awaiting_confirmation"
+  | "running"
+  | "completed"
+  | "failed";
 export interface ImportPlanTable {
   /** Null for the root app. */
   componentPath: string | null;
@@ -787,6 +818,20 @@ export interface ListActiveSyncsResponse {
   syncs: ListActiveSyncsResponseSyncsList;
   pagination: PaginationMetadata;
 }
+export interface ListAllEnvironmentVariablesRequest {}
+export interface EnvVarResponse {
+  name: string;
+  /** Null for a secret: its value can't be read. */
+  value?: string | null | undefined;
+  /** Whether the variable is a secret: functions can read it, but the dashboard, the CLI and this API can only overwrite or delete it. Null while that is undecided; the value is readable until then. */
+  secret?: boolean | null | undefined;
+}
+/** Every environment variable in the deployment, sorted by name. */
+export type ListAllEnvVarsResponseItemsList = Array<EnvVarResponse>;
+export interface ListAllEnvVarsResponse {
+  /** Every environment variable in the deployment, sorted by name. */
+  items: ListAllEnvVarsResponseItemsList;
+}
 export interface ListAuditLogEventsRequest {
   /** Only return events on or after this time, in milliseconds since epoch. Pass the same value on every page of a paginated request. */
   from: number;
@@ -898,6 +943,34 @@ export type ListUsageLimitsResponseUsageLimitsList = Array<UsageLimitConfigRespo
 export interface ListUsageLimitsResponse {
   usageLimits: ListUsageLimitsResponseUsageLimitsList;
 }
+/** One change of `PATCH /environment_variables`. */
+export interface EnvVarChangeRequest {
+  name: string;
+  value?: string | null | undefined;
+  /** Whether the variable is a secret: functions can read it, but the dashboard, the CLI and this API can only overwrite or delete it. When omitted, a variable that is already a secret or a config keeps its visibility. A new variable, or one whose visibility is undecided, gets the visibility that its name and value leave no doubt about, and is otherwise left undecided: readable like a config until a later update decides. */
+  secret?: boolean | null | undefined;
+}
+/** The changes to apply, unsets first. A request may set a variable only once, but may unset and set the same variable, as in swapping two variables' names. */
+export type PatchEnvironmentVariablesRequestChangesList = Array<EnvVarChangeRequest>;
+export interface PatchEnvironmentVariablesRequest {
+  /** The changes to apply, unsets first. A request may set a variable only once, but may unset and set the same variable, as in swapping two variables' names. */
+  changes: PatchEnvironmentVariablesRequestChangesList;
+  /** Report what the changes would do without applying them. A dry run never compares a new value with a secret's, so it reports `valueChanged` as null for a variable that is a secret. */
+  dryRun?: boolean | undefined;
+}
+export interface UpdateEnvVarResponse {
+  name: string;
+  before: unknown | null;
+  after: unknown | null;
+  /** Whether the variable's value differs from before: true when the update created the variable, deleted it or set a different value. A change of visibility alone leaves it false. Null when the server doesn't say: a dry run never compares a new value with a secret's. */
+  valueChanged: boolean | null;
+}
+/** What the changes did, or would do in a dry run, one entry per variable they name: an unset and a set of the same variable are reported together, comparing the variable before the first with the variable after the last. */
+export type UpdateEnvVarsResponseChangesList = Array<UpdateEnvVarResponse>;
+export interface UpdateEnvVarsResponse {
+  /** What the changes did, or would do in a dry run, one entry per variable they name: an unset and a set of the same variable are reported together, comparing the variable before the first with the variable after the last. */
+  changes: UpdateEnvVarsResponseChangesList;
+}
 export interface PauseDeploymentRequest {}
 export interface PauseDeploymentResponse {}
 export interface RotateIntegrationWebhookSecretRequest {
@@ -999,19 +1072,6 @@ export type UpdateEnvironmentVariablesRequestChangesList = Array<UpdateEnvVarReq
 export interface UpdateEnvironmentVariablesRequest {
   /** The changes to apply, unsets first. A request may set a variable only once, but may unset and set the same variable, as in swapping two variables' names. */
   changes: UpdateEnvironmentVariablesRequestChangesList;
-}
-export interface UpdateEnvVarResponse {
-  name: string;
-  before: unknown | null;
-  after: unknown | null;
-  /** Whether the variable's value differs from before: true when the update created the variable, deleted it or set a different value. A change of visibility alone leaves it false. Null when the server doesn't say: a dry run never compares a new value with a secret's. */
-  valueChanged: boolean | null;
-}
-/** What the changes did, or would do in a dry run, one entry per variable they name: an unset and a set of the same variable are reported together, comparing the variable before the first with the variable after the last. */
-export type UpdateEnvVarsResponseChangesList = Array<UpdateEnvVarResponse>;
-export interface UpdateEnvVarsResponse {
-  /** What the changes did, or would do in a dry run, one entry per variable they name: an unset and a set of the same variable are reported together, comparing the variable before the first with the variable after the last. */
-  changes: UpdateEnvVarsResponseChangesList;
 }
 export type UpdateEnvironmentVariablesDryRunRequestChangesList = Array<UpdateEnvVarRequest>;
 export interface UpdateEnvironmentVariablesDryRunRequest {
@@ -1125,6 +1185,60 @@ export interface UpdateUsageLimitRequest {
   limit: number;
   enabled: boolean;
 }
+export type CancelImportJobError = ConvexOpError;
+/** Cancel an import job */
+export const cancelImportJob: API.OperationMethod<
+  CancelImportJobRequest,
+  CancelImportJobResponse,
+  CancelImportJobError,
+  ConvexOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<CancelImportJobRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<CancelImportJobResponse>,
+  errors: [],
+  serviceErrors: ConvexServiceErrors,
+  protocol: ConvexDeploymentProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CancelImportJob",
+}));
+
+export type ConfirmImportJobError = ConvexOpError;
+/** Confirm an import job */
+export const confirmImportJob: API.OperationMethod<
+  ConfirmImportJobRequest,
+  ConfirmImportJobResponse,
+  ConfirmImportJobError,
+  ConvexOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c2, 0) as any as S.Schema<ConfirmImportJobRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<ConfirmImportJobResponse>,
+  errors: [],
+  serviceErrors: ConvexServiceErrors,
+  protocol: ConvexDeploymentProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ConfirmImportJob",
+}));
+
+export type CreateImportError = ConvexOpError;
+/** Create an import job from a file */
+export const createImport: API.OperationMethod<
+  CreateImportRequest,
+  CreateImportResponse,
+  CreateImportError,
+  ConvexOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c3, 0) as any as S.Schema<CreateImportRequest>,
+  output: __S(25, __c3, 1) as any as S.Schema<CreateImportResponse>,
+  errors: [],
+  serviceErrors: ConvexServiceErrors,
+  protocol: ConvexDeploymentProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateImport",
+}));
+
 export type CreateIntegrationError =
   | MalformedAccessToken
   | BadDeployKey
@@ -1139,8 +1253,8 @@ export const createIntegration: API.OperationMethod<
   CreateIntegrationError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateIntegrationRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<CreateIntegrationResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<CreateIntegrationRequest>,
+  output: __S(33, __c4, 1) as any as S.Schema<CreateIntegrationResponse>,
   errors: [
     MalformedAccessToken,
     BadDeployKey,
@@ -1168,8 +1282,8 @@ export const createUsageLimit: API.OperationMethod<
   CreateUsageLimitError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<CreateUsageLimitRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<UsageLimitResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<CreateUsageLimitRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<UsageLimitResponse>,
   errors: [DuplicateUsageLimit, MalformedAccessToken, BadDeployKey, OperationNotPermitted],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
@@ -1192,8 +1306,8 @@ export const deleteIntegration: API.OperationMethod<
   DeleteIntegrationError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<DeleteIntegrationRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<DeleteIntegrationResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<DeleteIntegrationRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<DeleteIntegrationResponse>,
   errors: [
     MalformedAccessToken,
     BadDeployKey,
@@ -1222,8 +1336,8 @@ export const deleteUsageLimit: API.OperationMethod<
   DeleteUsageLimitError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<DeleteUsageLimitRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<DeleteUsageLimitResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<DeleteUsageLimitRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<DeleteUsageLimitResponse>,
   errors: [
     UsageLimitNotFound,
     InvalidUsageLimitId,
@@ -1251,8 +1365,8 @@ export const getActiveSync: API.OperationMethod<
   GetActiveSyncError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<GetActiveSyncRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<ActiveDataSync>,
+  input: __S(80, __c10, 0) as any as S.Schema<GetActiveSyncRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<ActiveDataSync>,
   errors: [StreamingExportNotEnabled, MalformedAccessToken, BadDeployKey, OperationNotPermitted],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
@@ -1273,8 +1387,8 @@ export const getCanonicalUrls: API.OperationMethod<
   GetCanonicalUrlsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetCanonicalUrlsRequest>,
-  output: __S(73, __c9, 1) as any as S.Schema<GetCanonicalUrlsResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<GetCanonicalUrlsRequest>,
+  output: __S(97, __c12, 1) as any as S.Schema<GetCanonicalUrlsResponse>,
   errors: [MalformedAccessToken, BadDeployKey, OperationNotPermitted],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
@@ -1295,8 +1409,8 @@ export const getDeploymentInfo: API.OperationMethod<
   GetDeploymentInfoError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetDeploymentInfoRequest>,
-  output: __S(81, __c10, 1) as any as S.Schema<GetDeploymentInfoResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<GetDeploymentInfoRequest>,
+  output: __S(105, __c13, 1) as any as S.Schema<GetDeploymentInfoResponse>,
   errors: [MalformedAccessToken, BadDeployKey, OperationNotPermitted],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
@@ -1313,8 +1427,8 @@ export const getImport: API.OperationMethod<
   GetImportError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<GetImportRequest>,
-  output: __S(94, __c11, 6) as any as S.Schema<GetImportResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<GetImportRequest>,
+  output: __S(118, __c14, 6) as any as S.Schema<GetImportResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
@@ -1337,8 +1451,8 @@ export const getIntegration: API.OperationMethod<
   GetIntegrationError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetIntegrationRequest>,
-  output: __S(97, __c12, 1) as any as S.Schema<GetIntegrationResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<GetIntegrationRequest>,
+  output: __S(121, __c15, 1) as any as S.Schema<GetIntegrationResponse>,
   errors: [
     MalformedAccessToken,
     BadDeployKey,
@@ -1366,14 +1480,32 @@ export const listActiveSyncs: API.OperationMethod<
   ListActiveSyncsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<ListActiveSyncsRequest>,
-  output: __S(106, __c13, 2) as any as S.Schema<ListActiveSyncsResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<ListActiveSyncsRequest>,
+  output: __S(130, __c16, 2) as any as S.Schema<ListActiveSyncsResponse>,
   errors: [StreamingExportNotEnabled, MalformedAccessToken, BadDeployKey, OperationNotPermitted],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListActiveSyncs",
+}));
+
+export type ListAllEnvironmentVariablesError = ConvexOpError;
+/** List environment variables Get all environment variables in a deployment, secrets included. Secrets are listed without their value. */
+export const listAllEnvironmentVariables: API.OperationMethod<
+  ListAllEnvironmentVariablesRequest,
+  ListAllEnvVarsResponse,
+  ListAllEnvironmentVariablesError,
+  ConvexOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(144, __c18, 0) as any as S.Schema<ListAllEnvironmentVariablesRequest>,
+  output: __S(145, __c18, 1) as any as S.Schema<ListAllEnvVarsResponse>,
+  errors: [],
+  serviceErrors: ConvexServiceErrors,
+  protocol: ConvexDeploymentProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListAllEnvironmentVariables",
 }));
 
 export type ListAuditLogEventsError =
@@ -1391,8 +1523,8 @@ export const listAuditLogEvents: API.PaginatedOperationMethod<
   DeploymentAuditLogEventResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(120, __c15, 0) as any as S.Schema<ListAuditLogEventsRequest>,
-    output: __S(123, __c15, 3) as any as S.Schema<ListDeploymentAuditLogEventsResponse>,
+    input: __S(160, __c20, 0) as any as S.Schema<ListAuditLogEventsRequest>,
+    output: __S(163, __c20, 3) as any as S.Schema<ListDeploymentAuditLogEventsResponse>,
     errors: [AuditLogsTooOld, MalformedAccessToken, BadDeployKey, OperationNotPermitted],
     serviceErrors: ConvexServiceErrors,
     protocol: ConvexDeploymentProtocol,
@@ -1422,8 +1554,8 @@ export const listEnvironmentVariables: API.OperationMethod<
   ListEnvironmentVariablesError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(129, __c16, 1) as any as S.Schema<ListEnvironmentVariablesRequest>,
-  output: __S(130, __c16, 2) as any as S.Schema<ListEnvVarsResponse>,
+  input: __S(169, __c21, 1) as any as S.Schema<ListEnvironmentVariablesRequest>,
+  output: __S(170, __c21, 2) as any as S.Schema<ListEnvVarsResponse>,
   errors: [MalformedAccessToken, BadDeployKey, OperationNotPermitted],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
@@ -1444,8 +1576,8 @@ export const listIntegrations: API.OperationMethod<
   ListIntegrationsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<ListIntegrationsRequest>,
-  output: __S(138, __c17, 2) as any as S.Schema<ListIntegrationsResponse>,
+  input: __S(176, __c22, 0) as any as S.Schema<ListIntegrationsRequest>,
+  output: __S(178, __c22, 2) as any as S.Schema<ListIntegrationsResponse>,
   errors: [MalformedAccessToken, BadDeployKey, OperationNotPermitted],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
@@ -1466,14 +1598,32 @@ export const listUsageLimits: API.OperationMethod<
   ListUsageLimitsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<ListUsageLimitsRequest>,
-  output: __S(146, __c18, 2) as any as S.Schema<ListUsageLimitsResponse>,
+  input: __S(184, __c23, 0) as any as S.Schema<ListUsageLimitsRequest>,
+  output: __S(186, __c23, 2) as any as S.Schema<ListUsageLimitsResponse>,
   errors: [MalformedAccessToken, BadDeployKey, OperationNotPermitted],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListUsageLimits",
+}));
+
+export type PatchEnvironmentVariablesError = ConvexOpError;
+/** Update environment variables Set or unset one or many environment variables in a deployment, and report what each change did. With `dryRun`, report what the changes would do without applying them. Applying changes invalidates all subscriptions, since environment variables are accessible in queries but are not part of the cache key of a query result. */
+export const patchEnvironmentVariables: API.OperationMethod<
+  PatchEnvironmentVariablesRequest,
+  UpdateEnvVarsResponse,
+  PatchEnvironmentVariablesError,
+  ConvexOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(192, __c24, 0) as any as S.Schema<PatchEnvironmentVariablesRequest>,
+  output: __S(202, __c25, 2) as any as S.Schema<UpdateEnvVarsResponse>,
+  errors: [],
+  serviceErrors: ConvexServiceErrors,
+  protocol: ConvexDeploymentProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PatchEnvironmentVariables",
 }));
 
 export type PauseDeploymentError =
@@ -1488,8 +1638,8 @@ export const pauseDeployment: API.OperationMethod<
   PauseDeploymentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<PauseDeploymentRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<PauseDeploymentResponse>,
+  input: __S(208, __c26, 0) as any as S.Schema<PauseDeploymentRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<PauseDeploymentResponse>,
   errors: [MalformedAccessToken, BadDeployKey, OperationNotPermitted],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
@@ -1513,8 +1663,8 @@ export const rotateIntegrationWebhookSecret: API.OperationMethod<
   RotateIntegrationWebhookSecretError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<RotateIntegrationWebhookSecretRequest>,
-  output: __S(162, __c20, 2) as any as S.Schema<RotateIntegrationWebhookSecretResponse>,
+  input: __S(216, __c27, 0) as any as S.Schema<RotateIntegrationWebhookSecretRequest>,
+  output: __S(218, __c27, 2) as any as S.Schema<RotateIntegrationWebhookSecretResponse>,
   errors: [
     MalformedAccessToken,
     BadDeployKey,
@@ -1543,8 +1693,8 @@ export const startDataSync: API.OperationMethod<
   StartDataSyncError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(169, __c21, 1) as any as S.Schema<StartDataSyncRequest>,
-  output: __S(174, __c21, 6) as any as S.Schema<DataSyncResponse>,
+  input: __S(225, __c28, 1) as any as S.Schema<StartDataSyncRequest>,
+  output: __S(230, __c28, 6) as any as S.Schema<DataSyncResponse>,
   errors: [StreamingExportNotEnabled, MalformedAccessToken, BadDeployKey, OperationNotPermitted],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
@@ -1566,8 +1716,8 @@ export const unpauseDeployment: API.OperationMethod<
   UnpauseDeploymentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<UnpauseDeploymentRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<UnpauseDeploymentResponse>,
+  input: __S(232, __c29, 0) as any as S.Schema<UnpauseDeploymentRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<UnpauseDeploymentResponse>,
   errors: [UnpauseDeploymentFailed, MalformedAccessToken, BadDeployKey, OperationNotPermitted],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
@@ -1588,8 +1738,8 @@ export const updateCanonicalUrl: API.OperationMethod<
   UpdateCanonicalUrlError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<UpdateCanonicalUrlRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<UpdateCanonicalUrlResponse>,
+  input: __S(240, __c30, 0) as any as S.Schema<UpdateCanonicalUrlRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<UpdateCanonicalUrlResponse>,
   errors: [MalformedAccessToken, BadDeployKey, OperationNotPermitted],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
@@ -1613,8 +1763,8 @@ export const updateEnvironmentVariables: API.OperationMethod<
   UpdateEnvironmentVariablesError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<UpdateEnvironmentVariablesRequest>,
-  output: __S(204, __c25, 4) as any as S.Schema<UpdateEnvVarsResponse>,
+  input: __S(248, __c31, 0) as any as S.Schema<UpdateEnvironmentVariablesRequest>,
+  output: __S(202, __c25, 2) as any as S.Schema<UpdateEnvVarsResponse>,
   errors: [
     AuthConfigMissingEnvironmentVariable,
     RequiredEnvironmentVariable,
@@ -1638,8 +1788,8 @@ export const updateEnvironmentVariablesDryRun: API.OperationMethod<
   UpdateEnvironmentVariablesDryRunError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<UpdateEnvironmentVariablesDryRunRequest>,
-  output: __S(204, __c25, 4) as any as S.Schema<UpdateEnvVarsResponse>,
+  input: __S(264, __c33, 0) as any as S.Schema<UpdateEnvironmentVariablesDryRunRequest>,
+  output: __S(202, __c25, 2) as any as S.Schema<UpdateEnvVarsResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
@@ -1662,8 +1812,8 @@ export const updateIntegration: API.OperationMethod<
   UpdateIntegrationError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<UpdateIntegrationRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<UpdateIntegrationResponse>,
+  input: __S(272, __c34, 0) as any as S.Schema<UpdateIntegrationRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<UpdateIntegrationResponse>,
   errors: [
     MalformedAccessToken,
     BadDeployKey,
@@ -1692,8 +1842,8 @@ export const updateUsageLimit: API.OperationMethod<
   UpdateUsageLimitError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<UpdateUsageLimitRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<UsageLimitResponse>,
+  input: __S(280, __c35, 0) as any as S.Schema<UpdateUsageLimitRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<UsageLimitResponse>,
   errors: [
     UsageLimitNotFound,
     InvalidUsageLimitId,
@@ -1714,6 +1864,52 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/imports/{id}/cancel", code: 200 })),
+      ).annotate({ identifier: "CancelImportJobRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "CancelImportJobResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/imports/{id}/confirm", code: 200 })),
+      ).annotate({ identifier: "ConfirmImportJobRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          format: S.String,
+          mode: S.optional(S.String),
+          tableName: S.optional(S.String),
+          componentPath: S.optional(S.String),
+          file: S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)]),
+        }).pipe(T.Http({ method: "POST", uri: "/imports", code: 200, contentType: "multipart" })),
+      ).annotate({ identifier: "CreateImportRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          importId: S.String,
+        }),
+      ).annotate({ identifier: "CreateImportResponse" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           body: S.Unknown.pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/integrations", code: 200 })),
       ).annotate({ identifier: "CreateIntegrationRequest" });
@@ -1723,7 +1919,7 @@ function __c0(j: number): any {
       });
   }
 }
-function __c1(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1737,7 +1933,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "CreateUsageLimitRequest" });
   }
 }
-function __c2(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1752,17 +1948,17 @@ function __c2(j: number): any {
       ).annotate({ identifier: "UsageLimitConfigResponse" });
   }
 }
-function __c3(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          usageLimit: __S(16, __c2, 0),
+          usageLimit: __S(48, __c6, 0),
         }),
       ).annotate({ identifier: "UsageLimitResponse" });
   }
 }
-function __c4(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1772,13 +1968,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "DeleteIntegrationRequest" });
   }
 }
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteIntegrationResponse" });
-  }
-}
-function __c6(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1788,7 +1978,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeleteUsageLimitRequest" });
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1798,7 +1988,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetActiveSyncRequest" });
   }
 }
-function __c8(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1810,7 +2000,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "ActiveDataSync" });
   }
 }
-function __c9(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1825,7 +2015,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetCanonicalUrlsResponse" });
   }
 }
-function __c10(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1837,7 +2027,7 @@ function __c10(j: number): any {
       });
   }
 }
-function __c11(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1856,11 +2046,11 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "ImportPlanTable" });
     case 2:
-      return S.Array(__S(89, __c11, 1));
+      return S.Array(__S(113, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          tables: __S(90, __c11, 2),
+          tables: __S(114, __c14, 2),
         }),
       ).annotate({ identifier: "ImportPlan" });
     case 4:
@@ -1879,17 +2069,17 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           state: S.optional(S.String),
-          plan: S.optional(__S(91, __c11, 3)),
-          progress: S.optional(__S(92, __c11, 4)),
-          result: S.optional(__S(93, __c11, 5)),
-          error: S.optional(__S(92, __c11, 4)),
+          plan: S.optional(__S(115, __c14, 3)),
+          progress: S.optional(__S(116, __c14, 4)),
+          result: S.optional(__S(117, __c14, 5)),
+          error: S.optional(__S(116, __c14, 4)),
           importId: S.String,
           createdAt: S.String,
         }),
       ).annotate({ identifier: "GetImportResponse" });
   }
 }
-function __c12(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1903,7 +2093,7 @@ function __c12(j: number): any {
       });
   }
 }
-function __c13(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1913,17 +2103,17 @@ function __c13(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/data/list_active_syncs", code: 200 })),
       ).annotate({ identifier: "ListActiveSyncsRequest" });
     case 1:
-      return S.Array(__S(64, __c8, 0));
+      return S.Array(__S(88, __c11, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          syncs: __S(105, __c13, 1),
-          pagination: __S(112, __c14, 0),
+          syncs: __S(129, __c16, 1),
+          pagination: __S(136, __c17, 0),
         }),
       ).annotate({ identifier: "ListActiveSyncsResponse" });
   }
 }
-function __c14(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1934,7 +2124,35 @@ function __c14(j: number): any {
       ).annotate({ identifier: "PaginationMetadata" });
   }
 }
-function __c15(j: number): any {
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/environment_variables", code: 200 })),
+      ).annotate({ identifier: "ListAllEnvironmentVariablesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(153, __c19, 1),
+        }),
+      ).annotate({ identifier: "ListAllEnvVarsResponse" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          value: S.optional(S.NullOr(S.String)),
+          secret: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "EnvVarResponse" });
+    case 1:
+      return S.Array(__S(152, __c19, 0));
+  }
+}
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1958,17 +2176,17 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "DeploymentAuditLogEventResponse" });
     case 2:
-      return S.Array(__S(121, __c15, 1));
+      return S.Array(__S(161, __c20, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(122, __c15, 2),
-          pagination: __S(112, __c14, 0),
+          items: __S(162, __c20, 2),
+          pagination: __S(136, __c17, 0),
         }),
       ).annotate({ identifier: "ListDeploymentAuditLogEventsResponse" });
   }
 }
-function __c16(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
@@ -1979,12 +2197,12 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          environmentVariables: __S(128, __c16, 0),
+          environmentVariables: __S(168, __c21, 0),
         }),
       ).annotate({ identifier: "ListEnvVarsResponse" });
   }
 }
-function __c17(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1993,28 +2211,60 @@ function __c17(j: number): any {
     case 1:
       return S.Array(S.Unknown);
     case 2:
-      return S.suspend(() => __S(137, __c17, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(177, __c22, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListIntegrationsResponse",
       });
   }
 }
-function __c18(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/list_usage_limits", code: 200 })),
       ).annotate({ identifier: "ListUsageLimitsRequest" });
     case 1:
-      return S.Array(__S(16, __c2, 0));
+      return S.Array(__S(48, __c6, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          usageLimits: __S(145, __c18, 1),
+          usageLimits: __S(185, __c23, 1),
         }),
       ).annotate({ identifier: "ListUsageLimitsResponse" });
   }
 }
-function __c19(j: number): any {
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          changes: __S(153, __c19, 1),
+          dryRun: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "PATCH", uri: "/environment_variables", code: 200 })),
+      ).annotate({ identifier: "PatchEnvironmentVariablesRequest" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          before: S.NullOr(S.Unknown),
+          after: S.NullOr(S.Unknown),
+          valueChanged: S.NullOr(S.Boolean),
+        }),
+      ).annotate({ identifier: "UpdateEnvVarResponse" });
+    case 1:
+      return S.Array(__S(200, __c25, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          changes: __S(201, __c25, 1),
+        }),
+      ).annotate({ identifier: "UpdateEnvVarsResponse" });
+  }
+}
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2022,7 +2272,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "PauseDeploymentRequest" });
   }
 }
-function __c20(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2040,12 +2290,12 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "RotateLogStreamSecretResponse" });
     case 2:
-      return S.suspend(() => __S(161, __c20, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(217, __c27, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "RotateIntegrationWebhookSecretResponse",
       });
   }
 }
-function __c21(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2060,7 +2310,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cursor: S.optional(S.NullOr(S.String)),
-          selection: S.optional(__S(168, __c21, 0)),
+          selection: S.optional(__S(224, __c28, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/data/sync", code: 200 })),
       ).annotate({ identifier: "StartDataSyncRequest" });
     case 2:
@@ -2071,7 +2321,7 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "DataSyncTruncate" });
     case 3:
-      return S.Array(__S(170, __c21, 2));
+      return S.Array(__S(226, __c28, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -2083,20 +2333,20 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "DataSyncValue" });
     case 5:
-      return S.Array(__S(172, __c21, 4));
+      return S.Array(__S(228, __c28, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           status: S.Unknown,
-          truncates: __S(171, __c21, 3),
-          values: __S(173, __c21, 5),
+          truncates: __S(227, __c28, 3),
+          values: __S(229, __c28, 5),
           syncId: S.String,
-          pagination: __S(112, __c14, 0),
+          pagination: __S(136, __c17, 0),
         }),
       ).annotate({ identifier: "DataSyncResponse" });
   }
 }
-function __c22(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2104,7 +2354,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "UnpauseDeploymentRequest" });
   }
 }
-function __c23(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2115,17 +2365,17 @@ function __c23(j: number): any {
       ).annotate({ identifier: "UpdateCanonicalUrlRequest" });
   }
 }
-function __c24(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          changes: __S(201, __c25, 1),
+          changes: __S(257, __c32, 1),
         }).pipe(T.Http({ method: "POST", uri: "/update_environment_variables", code: 200 })),
       ).annotate({ identifier: "UpdateEnvironmentVariablesRequest" });
   }
 }
-function __c25(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2135,39 +2385,22 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "UpdateEnvVarRequest" });
     case 1:
-      return S.Array(__S(200, __c25, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          before: S.NullOr(S.Unknown),
-          after: S.NullOr(S.Unknown),
-          valueChanged: S.NullOr(S.Boolean),
-        }),
-      ).annotate({ identifier: "UpdateEnvVarResponse" });
-    case 3:
-      return S.Array(__S(202, __c25, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          changes: __S(203, __c25, 3),
-        }),
-      ).annotate({ identifier: "UpdateEnvVarsResponse" });
+      return S.Array(__S(256, __c32, 0));
   }
 }
-function __c26(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          changes: __S(201, __c25, 1),
+          changes: __S(257, __c32, 1),
         }).pipe(
           T.Http({ method: "POST", uri: "/update_environment_variables_dry_run", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateEnvironmentVariablesDryRunRequest" });
   }
 }
-function __c27(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2178,7 +2411,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "UpdateIntegrationRequest" });
   }
 }
-function __c28(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
