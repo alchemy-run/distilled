@@ -525,10 +525,10 @@ export interface CreateApplicationResult {
 export type DirectoryName = string;
 export type OrganizationalUnitDistinguishedName = string;
 export type OrganizationalUnitDistinguishedNamesList = string[];
-export type AccountName = redacted.Redacted<string>;
+export type AccountName = string;
 export type AccountPassword = redacted.Redacted<string>;
 export interface ServiceAccountCredentials {
-  AccountName?: redacted.Redacted<string> | undefined;
+  AccountName?: string | undefined;
   AccountPassword?: redacted.Redacted<string> | undefined;
 }
 export type CertificateBasedAuthStatus =
@@ -5380,7 +5380,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          AccountName: S.optional(SensitiveString),
+          AccountName: S.optional(S.String),
           AccountPassword: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "ServiceAccountCredentials" });

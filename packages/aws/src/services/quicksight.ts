@@ -8505,11 +8505,11 @@ export interface WebProxyCredentials {
   WebProxyUsername: string;
   WebProxyPassword: redacted.Redacted<string>;
 }
-export type OAuthClientId = redacted.Redacted<string>;
+export type OAuthClientId = string;
 export type OAuthClientSecret = redacted.Redacted<string>;
 export type OAuthUsername = redacted.Redacted<string>;
 export interface OAuthClientCredentials {
-  ClientId?: redacted.Redacted<string> | undefined;
+  ClientId?: string | undefined;
   ClientSecret?: redacted.Redacted<string> | undefined;
   Username?: redacted.Redacted<string> | undefined;
 }
@@ -8926,7 +8926,7 @@ export interface CreateOAuthClientApplicationRequest {
   OAuthClientApplicationId: string;
   Name: string;
   OAuthClientAuthenticationType: OAuthClientAuthenticationType;
-  ClientId: redacted.Redacted<string>;
+  ClientId: string;
   ClientSecret: redacted.Redacted<string>;
   OAuthTokenEndpointUrl: redacted.Redacted<string>;
   OAuthAuthorizationEndpointUrl?: redacted.Redacted<string> | undefined;
@@ -14696,7 +14696,7 @@ export interface UpdateOAuthClientApplicationRequest {
   AwsAccountId: string;
   OAuthClientApplicationId: string;
   Name: string;
-  ClientId?: redacted.Redacted<string> | undefined;
+  ClientId?: string | undefined;
   ClientSecret?: redacted.Redacted<string> | undefined;
   OAuthTokenEndpointUrl?: redacted.Redacted<string> | undefined;
   OAuthAuthorizationEndpointUrl?: redacted.Redacted<string> | undefined;
@@ -37502,7 +37502,7 @@ function __c306(j: number): any {
           AwsAccountId: S.String.pipe(T.HttpLabel("AwsAccountId")),
           OAuthClientApplicationId: S.String.pipe(T.HttpLabel("OAuthClientApplicationId")),
           Name: S.String,
-          ClientId: S.optional(SensitiveString),
+          ClientId: S.optional(S.String),
           ClientSecret: S.optional(SensitiveString),
           OAuthTokenEndpointUrl: S.optional(SensitiveString),
           OAuthAuthorizationEndpointUrl: S.optional(SensitiveString),
@@ -45294,7 +45294,7 @@ function __c397(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ClientId: S.optional(SensitiveString),
+          ClientId: S.optional(S.String),
           ClientSecret: S.optional(SensitiveString),
           Username: S.optional(SensitiveString),
         }),
@@ -45949,7 +45949,7 @@ function __c428(j: number): any {
           OAuthClientApplicationId: S.String,
           Name: S.String,
           OAuthClientAuthenticationType: S.String,
-          ClientId: SensitiveString,
+          ClientId: S.String,
           ClientSecret: SensitiveString,
           OAuthTokenEndpointUrl: SensitiveString,
           OAuthAuthorizationEndpointUrl: S.optional(SensitiveString),

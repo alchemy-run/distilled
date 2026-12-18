@@ -2299,13 +2299,13 @@ export type PostRegisterServiceSupportedService =
   | "remoteagentsigv4"
   | "agentspace"
   | (string & {});
-export type ClientId = redacted.Redacted<string>;
+export type ClientId = string;
 export type ExchangeParameterValue = redacted.Redacted<string>;
 export type ExchangeParameters = { [key: string]: redacted.Redacted<string> | undefined };
 export type ClientSecret = redacted.Redacted<string>;
 export interface DynatraceOAuthClientCredentialsConfig {
   clientName?: string | undefined;
-  clientId: redacted.Redacted<string>;
+  clientId: string;
   exchangeParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   clientSecret: redacted.Redacted<string>;
 }
@@ -2318,7 +2318,7 @@ export interface DynatraceServiceDetails {
 }
 export interface ServiceNowOAuthClientCredentialsConfig {
   clientName?: string | undefined;
-  clientId: redacted.Redacted<string>;
+  clientId: string;
   exchangeParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   clientSecret: redacted.Redacted<string>;
 }
@@ -2345,7 +2345,7 @@ export type OAuthScope = string;
 export type Scopes = string[];
 export interface MCPServerOAuthClientCredentialsConfig {
   clientName?: string | undefined;
-  clientId: redacted.Redacted<string>;
+  clientId: string;
   exchangeParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   clientSecret: redacted.Redacted<string>;
   exchangeUrl: string;
@@ -2353,7 +2353,7 @@ export interface MCPServerOAuthClientCredentialsConfig {
 }
 export interface MCPServerOAuth3LOConfig {
   clientName?: string | undefined;
-  clientId: redacted.Redacted<string>;
+  clientId: string;
   exchangeParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   returnToEndpoint: string;
   authorizationUrl: string;
@@ -2467,7 +2467,7 @@ export interface GrafanaServiceDetails {
 export type PagerDutyScopes = string[];
 export interface PagerDutyOAuthClientCredentialsConfig {
   clientName?: string | undefined;
-  clientId: redacted.Redacted<string>;
+  clientId: string;
   exchangeParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   clientSecret: redacted.Redacted<string>;
 }
@@ -2498,7 +2498,7 @@ export interface RemoteAgentAPIKeyConfig {
 }
 export interface RemoteAgentOAuthClientCredentialsConfig {
   clientName?: string | undefined;
-  clientId: redacted.Redacted<string>;
+  clientId: string;
   exchangeParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   clientSecret: redacted.Redacted<string>;
   exchangeUrl: string;
@@ -8064,7 +8064,7 @@ function __c76(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clientName: S.optional(S.String),
-          clientId: SensitiveString,
+          clientId: S.String,
           exchangeParameters: S.optional(__S(1729, __c54, 1)),
           clientSecret: SensitiveString,
         }),
@@ -8098,7 +8098,7 @@ function __c76(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clientName: S.optional(S.String),
-          clientId: SensitiveString,
+          clientId: S.String,
           exchangeParameters: S.optional(__S(1729, __c54, 1)),
           clientSecret: SensitiveString,
           exchangeUrl: S.String,
@@ -8109,7 +8109,7 @@ function __c76(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clientName: S.optional(S.String),
-          clientId: SensitiveString,
+          clientId: S.String,
           exchangeParameters: S.optional(__S(1729, __c54, 1)),
           returnToEndpoint: S.String,
           authorizationUrl: S.String,

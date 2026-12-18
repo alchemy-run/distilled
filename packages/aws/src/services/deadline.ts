@@ -276,11 +276,11 @@ export interface AssumeFleetRoleForReadRequest {
   farmId: string;
   fleetId: string;
 }
-export type AccessKeyId = redacted.Redacted<string>;
+export type AccessKeyId = string;
 export type SecretAccessKey = redacted.Redacted<string>;
 export type SessionToken = redacted.Redacted<string>;
 export interface AwsCredentials {
-  accessKeyId: redacted.Redacted<string>;
+  accessKeyId: string;
   secretAccessKey: redacted.Redacted<string>;
   sessionToken: redacted.Redacted<string>;
   expiration: Date;
@@ -9451,7 +9451,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accessKeyId: SensitiveString,
+          accessKeyId: S.String,
           secretAccessKey: SensitiveString,
           sessionToken: SensitiveString,
           expiration: T.DateFromString.pipe(T.TimestampFormat("date-time")),

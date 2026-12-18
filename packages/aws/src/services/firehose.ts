@@ -598,8 +598,8 @@ export type SnowflakeDataLoadingOption =
   | "VARIANT_CONTENT_MAPPING"
   | "VARIANT_CONTENT_AND_METADATA_MAPPING"
   | (string & {});
-export type SnowflakeMetaDataColumnName = redacted.Redacted<string>;
-export type SnowflakeContentColumnName = redacted.Redacted<string>;
+export type SnowflakeMetaDataColumnName = string;
+export type SnowflakeContentColumnName = string;
 export type SnowflakePrivateLinkVpceId = string;
 export interface SnowflakeVpcConfiguration {
   PrivateLinkVpceId: string;
@@ -625,8 +625,8 @@ export interface SnowflakeDestinationConfiguration {
   Table: redacted.Redacted<string>;
   SnowflakeRoleConfiguration?: SnowflakeRoleConfiguration | undefined;
   DataLoadingOption?: SnowflakeDataLoadingOption | undefined;
-  MetaDataColumnName?: redacted.Redacted<string> | undefined;
-  ContentColumnName?: redacted.Redacted<string> | undefined;
+  MetaDataColumnName?: string | undefined;
+  ContentColumnName?: string | undefined;
   SnowflakeVpcConfiguration?: SnowflakeVpcConfiguration | undefined;
   CloudWatchLoggingOptions?: CloudWatchLoggingOptions | undefined;
   ProcessingConfiguration?: ProcessingConfiguration | undefined;
@@ -972,8 +972,8 @@ export interface SnowflakeDestinationDescription {
   Table?: redacted.Redacted<string> | undefined;
   SnowflakeRoleConfiguration?: SnowflakeRoleConfiguration | undefined;
   DataLoadingOption?: SnowflakeDataLoadingOption | undefined;
-  MetaDataColumnName?: redacted.Redacted<string> | undefined;
-  ContentColumnName?: redacted.Redacted<string> | undefined;
+  MetaDataColumnName?: string | undefined;
+  ContentColumnName?: string | undefined;
   SnowflakeVpcConfiguration?: SnowflakeVpcConfiguration | undefined;
   CloudWatchLoggingOptions?: CloudWatchLoggingOptions | undefined;
   ProcessingConfiguration?: ProcessingConfiguration | undefined;
@@ -1234,8 +1234,8 @@ export interface SnowflakeDestinationUpdate {
   Table?: redacted.Redacted<string> | undefined;
   SnowflakeRoleConfiguration?: SnowflakeRoleConfiguration | undefined;
   DataLoadingOption?: SnowflakeDataLoadingOption | undefined;
-  MetaDataColumnName?: redacted.Redacted<string> | undefined;
-  ContentColumnName?: redacted.Redacted<string> | undefined;
+  MetaDataColumnName?: string | undefined;
+  ContentColumnName?: string | undefined;
   CloudWatchLoggingOptions?: CloudWatchLoggingOptions | undefined;
   ProcessingConfiguration?: ProcessingConfiguration | undefined;
   RoleARN?: string | undefined;
@@ -2157,8 +2157,8 @@ function __c0(j: number): any {
           Table: S.optional(SensitiveString),
           SnowflakeRoleConfiguration: S.optional(__S(477, __c14, 29)),
           DataLoadingOption: S.optional(S.String),
-          MetaDataColumnName: S.optional(SensitiveString),
-          ContentColumnName: S.optional(SensitiveString),
+          MetaDataColumnName: S.optional(S.String),
+          ContentColumnName: S.optional(S.String),
           SnowflakeVpcConfiguration: S.optional(__S(385, __c12, 1)),
           CloudWatchLoggingOptions: S.optional(__S(451, __c14, 3)),
           ProcessingConfiguration: S.optional(__S(456, __c14, 8)),
@@ -2494,8 +2494,8 @@ function __c10(j: number): any {
           Table: S.optional(SensitiveString),
           SnowflakeRoleConfiguration: S.optional(__S(477, __c14, 29)),
           DataLoadingOption: S.optional(S.String),
-          MetaDataColumnName: S.optional(SensitiveString),
-          ContentColumnName: S.optional(SensitiveString),
+          MetaDataColumnName: S.optional(S.String),
+          ContentColumnName: S.optional(S.String),
           CloudWatchLoggingOptions: S.optional(__S(451, __c14, 3)),
           ProcessingConfiguration: S.optional(__S(456, __c14, 8)),
           RoleARN: S.optional(S.String),
@@ -2684,8 +2684,8 @@ function __c11(j: number): any {
           Table: SensitiveString,
           SnowflakeRoleConfiguration: S.optional(__S(477, __c14, 29)),
           DataLoadingOption: S.optional(S.String),
-          MetaDataColumnName: S.optional(SensitiveString),
-          ContentColumnName: S.optional(SensitiveString),
+          MetaDataColumnName: S.optional(S.String),
+          ContentColumnName: S.optional(S.String),
           SnowflakeVpcConfiguration: S.optional(__S(385, __c12, 1)),
           CloudWatchLoggingOptions: S.optional(__S(451, __c14, 3)),
           ProcessingConfiguration: S.optional(__S(456, __c14, 8)),

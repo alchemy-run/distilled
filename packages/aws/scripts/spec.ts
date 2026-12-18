@@ -737,43 +737,12 @@ const isIdentifierShape = (shapeId: string): boolean => {
   return IDENTIFIER_SHAPE.test(name) && !SECRET_SHAPE.test(name) && !PERSONAL_SHAPE.test(name);
 };
 
-/** A member that holds a credential's secret half. */
-const CREDENTIAL_MEMBER = /password|secret|privatekey|passphrase/i;
-
-/**
- * Shapes a structure pairs with a password, secret or private key: the
- * identifier half of a credential (an access key id beside its secret, a
- * service-account name beside its password, an OAuth client id beside its
- * secret). They stay `Redacted` whatever their name.
- */
-function collectCredentialPartShapeIds(model: SmithyModel): Set<string> {
-  const ids = new Set<string>();
-  for (const shape of Object.values(model.shapes)) {
-    if (shape.type !== "structure" || !shape.members) continue;
-    const members = Object.entries(shape.members);
-    // A string member named for a secret (not a reference to one, like a
-    // `SecretArn`); AWS doesn't always mark its value `@sensitive`.
-    const holdsSecret = members.some(
-      ([name, member]) =>
-        CREDENTIAL_MEMBER.test(name) &&
-        !/(Arn|Id|Name)$/.test(name) &&
-        (member.target === "smithy.api#String" || model.shapes[member.target]?.type === "string"),
-    );
-    if (!holdsSecret) continue;
-    for (const [, member] of members) ids.add(member.target);
-  }
-  return ids;
-}
-
 /** Shape ids carrying the @sensitive trait, except string resource identifiers. */
 function collectSensitiveShapeIds(model: SmithyModel): Set<string> {
-  const credentialParts = collectCredentialPartShapeIds(model);
   const sensitiveShapeIds = new Set<string>();
   for (const [shapeId, shape] of Object.entries(model.shapes)) {
     if (!shape.traits?.["smithy.api#sensitive"]) continue;
-    if (shape.type === "string" && isIdentifierShape(shapeId) && !credentialParts.has(shapeId)) {
-      continue;
-    }
+    if (shape.type === "string" && isIdentifierShape(shapeId)) continue;
     sensitiveShapeIds.add(shapeId);
   }
   return sensitiveShapeIds;
