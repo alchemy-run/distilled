@@ -32,6 +32,17 @@ const RailwayBucketCredentialsNotReadySpec: ErrorSpec<RailwayBucketCredentialsNo
   { retryable: true },
 );
 
+/** Railway rejected linking a Config as Code file (railway.json or railway.toml) because Config as Code is deprecated on services that do not already use it. */
+export class RailwayConfigFileDeprecated extends S.TaggedError<RailwayConfigFileDeprecated>()(
+  "RailwayConfigFileDeprecated",
+  errorFields,
+).pipe(Category.withBadRequestError) {}
+const RailwayConfigFileDeprecatedSpec: ErrorSpec<RailwayConfigFileDeprecated> = errorSpec(
+  RailwayConfigFileDeprecated,
+  "RailwayConfigFileDeprecated",
+  [{ messageIncludes: "Config as Code (railway.json / railway.toml) is deprecated" }],
+);
+
 /** Railway could not create the custom domain. Observe whether it exists before retrying the mutation. */
 export class RailwayCustomDomainCreateFailed extends S.TaggedError<RailwayCustomDomainCreateFailed>()(
   "RailwayCustomDomainCreateFailed",
@@ -41,6 +52,33 @@ const RailwayCustomDomainCreateFailedSpec: ErrorSpec<RailwayCustomDomainCreateFa
   RailwayCustomDomainCreateFailed,
   "RailwayCustomDomainCreateFailed",
   [{ message: "Failed to create custom domain, please try again" }],
+  { retryable: true },
+);
+
+/** Railway could not connect to the database to change its password, for example while the database is still starting. The password was not changed. Wait for the database to serve, then call again, with a bound. */
+export class RailwayDatabaseUnreachable extends S.TaggedError<RailwayDatabaseUnreachable>()(
+  "RailwayDatabaseUnreachable",
+  errorFields,
+).pipe(Category.withServerError, Category.withRetryable()) {}
+const RailwayDatabaseUnreachableSpec: ErrorSpec<RailwayDatabaseUnreachable> = errorSpec(
+  RailwayDatabaseUnreachable,
+  "RailwayDatabaseUnreachable",
+  [{ messageIncludes: "Couldn't connect to the database to change its password" }],
+  { retryable: true },
+);
+
+/** Railway could not delete the domain. Observe whether it is already gone before retrying the mutation. */
+export class RailwayDomainDeleteFailed extends S.TaggedError<RailwayDomainDeleteFailed>()(
+  "RailwayDomainDeleteFailed",
+  errorFields,
+).pipe(Category.withServerError, Category.withRetryable()) {}
+const RailwayDomainDeleteFailedSpec: ErrorSpec<RailwayDomainDeleteFailed> = errorSpec(
+  RailwayDomainDeleteFailed,
+  "RailwayDomainDeleteFailed",
+  [
+    { message: "Failed to delete custom domain, please try again" },
+    { message: "Failed to delete service domain, please try again" },
+  ],
   { retryable: true },
 );
 
@@ -56,6 +94,17 @@ const RailwayForbiddenSpec: ErrorSpec<RailwayForbidden> = errorSpec(
   { global: true },
 );
 
+/** Another Railway config partial owns this IaC address, so the change is refused. Release or transfer the address first. */
+export class RailwayIacPartialConflict extends S.TaggedError<RailwayIacPartialConflict>()(
+  "RailwayIacPartialConflict",
+  errorFields,
+).pipe(Category.withConflictError) {}
+const RailwayIacPartialConflictSpec: ErrorSpec<RailwayIacPartialConflict> = errorSpec(
+  RailwayIacPartialConflict,
+  "RailwayIacPartialConflict",
+  [{ messageIncludes: "already managed by partial" }],
+);
+
 /** Railway resolver failed internally. */
 export class RailwayInternalError extends S.TaggedError<RailwayInternalError>()(
   "RailwayInternalError",
@@ -68,6 +117,17 @@ const RailwayInternalErrorSpec: ErrorSpec<RailwayInternalError> = errorSpec(
   { global: true },
 );
 
+/** Railway rejected the service name the caller sent. Sending it again fails the same way: choose a valid name. */
+export class RailwayInvalidServiceName extends S.TaggedError<RailwayInvalidServiceName>()(
+  "RailwayInvalidServiceName",
+  errorFields,
+).pipe(Category.withBadRequestError) {}
+const RailwayInvalidServiceNameSpec: ErrorSpec<RailwayInvalidServiceName> = errorSpec(
+  RailwayInvalidServiceName,
+  "RailwayInvalidServiceName",
+  [{ messageIncludes: "Invalid service name" }],
+);
+
 /** The login session does not exist: it was cancelled, consumed, or expired. Stop polling and start a new session. */
 export class RailwayLoginSessionNotFound extends S.TaggedError<RailwayLoginSessionNotFound>()(
   "RailwayLoginSessionNotFound",
@@ -77,6 +137,20 @@ const RailwayLoginSessionNotFoundSpec: ErrorSpec<RailwayLoginSessionNotFound> = 
   RailwayLoginSessionNotFound,
   "RailwayLoginSessionNotFound",
   [{ code: "BAD_USER_INPUT", messageIncludes: "does not exist" }],
+);
+
+/** Another environment, service, or volume in the project (including a volume deleted within the last 48 hours) already holds this name. */
+export class RailwayNameTaken extends S.TaggedError<RailwayNameTaken>()(
+  "RailwayNameTaken",
+  errorFields,
+).pipe(Category.withConflictError) {}
+const RailwayNameTakenSpec: ErrorSpec<RailwayNameTaken> = errorSpec(
+  RailwayNameTaken,
+  "RailwayNameTaken",
+  [
+    { messageIncludes: "An environment with that name already exists" },
+    { messageIncludes: "already exists in this project" },
+  ],
 );
 
 /** The selected resource or a required dependency was not found. */
@@ -96,11 +170,15 @@ const RailwayNotFoundSpec: ErrorSpec<RailwayNotFound> = errorSpec(
     { code: "BUCKET_NOT_FOUND" },
     { code: "RESOURCE_NOT_FOUND" },
     { code: "INTERNAL_SERVER_ERROR", messageIncludes: "Project not found" },
+    { messageIncludes: "Workspace not found" },
+    { messageIncludes: "not found in this project" },
+    { messageIncludes: "Project Token not found" },
     { code: "INTERNAL_SERVER_ERROR", messageIncludes: "ServiceInstance not found" },
     { code: "INTERNAL_SERVER_ERROR", messageIncludes: "BucketInstance not found" },
     { code: "INTERNAL_SERVER_ERROR", messageIncludes: "VolumeInstance not found" },
     { code: "INTERNAL_SERVER_ERROR", messageIncludes: "Source canvas view not found" },
     { code: "INTERNAL_SERVER_ERROR", messageIncludes: "Login session" },
+    { messageIncludes: "Template not found" },
   ],
 );
 
@@ -127,7 +205,12 @@ export class RailwayPlanLimitExceeded extends S.TaggedError<RailwayPlanLimitExce
 const RailwayPlanLimitExceededSpec: ErrorSpec<RailwayPlanLimitExceeded> = errorSpec(
   RailwayPlanLimitExceeded,
   "RailwayPlanLimitExceeded",
-  [{ code: "PLAN_LIMIT" }, { code: "SUBSCRIPTION_REQUIRED" }],
+  [
+    { code: "PLAN_LIMIT" },
+    { code: "SUBSCRIPTION_REQUIRED" },
+    { messageIncludes: "buckets in a single project. Upgrade your plan to increase it." },
+    { messageIncludes: "reached the limit for custom domains per service on your plan" },
+  ],
   { global: true },
 );
 
@@ -142,15 +225,11 @@ const RailwayRateLimitedSpec: ErrorSpec<RailwayRateLimited> = errorSpec(
   [
     { code: "RATE_LIMITED" },
     { code: "TOO_MANY_REQUESTS" },
-    { code: "INTERNAL_SERVER_ERROR", messageIncludes: "creating projects too quickly" },
-    { code: "INTERNAL_SERVER_ERROR", messageIncludes: "creating volumes too quickly" },
-    { code: "BAD_USER_INPUT", messageIncludes: "creating volumes too quickly" },
-    { code: "INTERNAL_SERVER_ERROR", messageIncludes: "creating environments too quickly" },
-    {
-      code: "INTERNAL_SERVER_ERROR",
-      messageIncludes: "one environment can be created per user every 30s",
-    },
-    { code: "BAD_USER_INPUT", messageIncludes: "creating environments too quickly" },
+    { messageIncludes: "creating projects too quickly" },
+    { messageIncludes: "creating volumes too quickly" },
+    { messageIncludes: "creating environments too quickly" },
+    { messageIncludes: "one environment can be created per user every 30s" },
+    { messageIncludes: "querying the template marketplace too fast" },
   ],
   { retryable: true, global: true },
 );
@@ -176,9 +255,8 @@ const RailwaySandboxCheckpointNotFoundSpec: ErrorSpec<RailwaySandboxCheckpointNo
   RailwaySandboxCheckpointNotFound,
   "RailwaySandboxCheckpointNotFound",
   [
-    { code: "INTERNAL_SERVER_ERROR", message: "Sandbox checkpoint not found" },
+    { message: "Sandbox checkpoint not found" },
     {
-      code: "INTERNAL_SERVER_ERROR",
       message:
         "Sandbox checkpoint not found. Build or capture it before creating a sandbox from it.",
     },
@@ -193,10 +271,10 @@ export class RailwaySandboxNotFound extends S.TaggedError<RailwaySandboxNotFound
 const RailwaySandboxNotFoundSpec: ErrorSpec<RailwaySandboxNotFound> = errorSpec(
   RailwaySandboxNotFound,
   "RailwaySandboxNotFound",
-  [{ code: "INTERNAL_SERVER_ERROR", message: "Sandbox not found" }],
+  [{ message: "Sandbox not found" }],
 );
 
-/** Invalid sandbox creation options. Live CPU and memory errors ended in 'at most 24 vCPU' and 'at most 24 GB'; the idle timeout range was 1 to 120 minutes. Match stable prefixes for workspace-dependent limits. The source-conflict message mentions checkpointName, but introspection exposes checkpoint restore only through template.name. */
+/** Invalid sandbox creation options. Live CPU and memory errors ended in 'at most 32 vCPU' and 'at most 32 GB'; destroyAfterIdleMinutes and sleepAfterIdleMinutes outside range fail with 'must be between 1 and 43200 minutes' and sleepAfterIdleMinutes >= destroyAfterIdleMinutes fails with 'sleepAfterIdleMinutes must be less than destroyAfterIdleMinutes (<n>)'. Match stable prefixes/suffixes for workspace-dependent limits, image references, and region names. The source-conflict message mentions checkpointName, but introspection exposes checkpoint restore only through template.name. */
 export class RailwaySandboxValidationError extends S.TaggedError<RailwaySandboxValidationError>()(
   "RailwaySandboxValidationError",
   errorFields,
@@ -205,30 +283,26 @@ const RailwaySandboxValidationErrorSpec: ErrorSpec<RailwaySandboxValidationError
   RailwaySandboxValidationError,
   "RailwaySandboxValidationError",
   [
+    { message: "Provide at most one of image, checkpointName, template, or sourceSandboxId" },
+    { message: "Provide either template.name or template.instructions, not both" },
+    { messageIncludes: "cpu must be greater than 0 and at most " },
+    { messageIncludes: "memoryGB must be at least 0.000000001 GB (1 byte) and at most " },
+    { messageIncludes: "destroyAfterIdleMinutes must be between 1 and " },
+    { messageIncludes: "sleepAfterIdleMinutes must be between 1 and " },
+    { messageIncludes: "sleepAfterIdleMinutes must be less than destroyAfterIdleMinutes" },
+    { message: "Public domains require PRIVATE network isolation" },
+    { message: "publicDomains ports must be between 1 and 65535" },
     {
-      code: "INTERNAL_SERVER_ERROR",
-      message: "Provide at most one of checkpointName, template, or sourceSandboxId",
-    },
-    {
-      code: "INTERNAL_SERVER_ERROR",
-      message: "Provide either template.name or template.instructions, not both",
-    },
-    { code: "INTERNAL_SERVER_ERROR", messageIncludes: "cpu must be greater than 0 and at most " },
-    {
-      code: "INTERNAL_SERVER_ERROR",
-      messageIncludes: "memoryGB must be at least 0.000000001 GB (1 byte) and at most ",
-    },
-    { code: "INTERNAL_SERVER_ERROR", messageIncludes: "idleTimeoutMinutes must be between 1 and " },
-    { code: "INTERNAL_SERVER_ERROR", message: "Public domains require PRIVATE network isolation" },
-    { code: "INTERNAL_SERVER_ERROR", message: "publicDomains ports must be between 1 and 65535" },
-    {
-      code: "INTERNAL_SERVER_ERROR",
       message:
         "publicDomains prefixes must be lowercase DNS label fragments of at most 46 characters",
     },
-    { code: "INTERNAL_SERVER_ERROR", message: "publicDomains ports must be unique" },
-    { code: "INTERNAL_SERVER_ERROR", message: "publicDomains prefixes must be unique" },
-    { code: "INTERNAL_SERVER_ERROR", message: "publicDomains supports at most 10 domains" },
+    { message: "publicDomains ports must be unique" },
+    { message: "publicDomains prefixes must be unique" },
+    { message: "publicDomains supports at most 10 domains" },
+    { message: "registryCredentials can only be used with image" },
+    { message: "image must not be empty" },
+    { messageIncludes: " is not a valid image reference" },
+    { messageIncludes: " is not available for sandboxes." },
   ],
 );
 
@@ -240,8 +314,19 @@ export class RailwayServiceDomainCreateFailed extends S.TaggedError<RailwayServi
 const RailwayServiceDomainCreateFailedSpec: ErrorSpec<RailwayServiceDomainCreateFailed> = errorSpec(
   RailwayServiceDomainCreateFailed,
   "RailwayServiceDomainCreateFailed",
-  [{ code: "INTERNAL_SERVER_ERROR", messageIncludes: "Failed to create service domain" }],
+  [{ messageIncludes: "Failed to create service domain" }],
   { retryable: true },
+);
+
+/** The service already has a volume attached, and Railway allows one volume per service. Railway may still have created the new volume, detached: observe the project's volumes before retrying or cleaning up. */
+export class RailwayServiceHasVolume extends S.TaggedError<RailwayServiceHasVolume>()(
+  "RailwayServiceHasVolume",
+  errorFields,
+).pipe(Category.withConflictError) {}
+const RailwayServiceHasVolumeSpec: ErrorSpec<RailwayServiceHasVolume> = errorSpec(
+  RailwayServiceHasVolume,
+  "RailwayServiceHasVolume",
+  [{ messageIncludes: "A service can only have one volume" }],
 );
 
 /** Service domain creation ran before the service instance became visible. Observed in Alchemy ServiceDomain lifecycle: ServiceInstance not found. */
@@ -254,6 +339,17 @@ const RailwayServiceInstanceNotFoundSpec: ErrorSpec<RailwayServiceInstanceNotFou
   "RailwayServiceInstanceNotFound",
   [{ code: "INTERNAL_SERVER_ERROR", message: "ServiceInstance not found" }],
   { retryable: true },
+);
+
+/** The environment changed after the caller read its configEtag, so Railway refused a write sent with that etag as baseConfigEtag. Read the environment again and decide again before retrying with the new etag. */
+export class RailwayStaleEnvironmentBase extends S.TaggedError<RailwayStaleEnvironmentBase>()(
+  "RailwayStaleEnvironmentBase",
+  errorFields,
+).pipe(Category.withConflictError) {}
+const RailwayStaleEnvironmentBaseSpec: ErrorSpec<RailwayStaleEnvironmentBase> = errorSpec(
+  RailwayStaleEnvironmentBase,
+  "RailwayStaleEnvironmentBase",
+  [{ code: "STALE_ENVIRONMENT_BASE" }],
 );
 
 /** Authentication token missing or rejected. */
@@ -287,6 +383,34 @@ const RailwayValidationErrorSpec: ErrorSpec<RailwayValidationError> = errorSpec(
   { global: true },
 );
 
+/** The volume instance already has a backup deletion running, so another one cannot start yet. Wait for it to finish, observing the backup list, before deleting another. */
+export class RailwayVolumeBackupDeletionInProgress extends S.TaggedError<RailwayVolumeBackupDeletionInProgress>()(
+  "RailwayVolumeBackupDeletionInProgress",
+  errorFields,
+).pipe(Category.withConflictError, Category.withRetryable()) {}
+const RailwayVolumeBackupDeletionInProgressSpec: ErrorSpec<RailwayVolumeBackupDeletionInProgress> =
+  errorSpec(
+    RailwayVolumeBackupDeletionInProgress,
+    "RailwayVolumeBackupDeletionInProgress",
+    [{ messageIncludes: "Backup deletion already in progress" }],
+    { retryable: true },
+  );
+
+/** The volume instance already has a backup running, so another one cannot start yet. Wait for it to finish, observing the backup list, before creating another. */
+export class RailwayVolumeBackupInProgress extends S.TaggedError<RailwayVolumeBackupInProgress>()(
+  "RailwayVolumeBackupInProgress",
+  errorFields,
+).pipe(Category.withConflictError, Category.withRetryable()) {}
+const RailwayVolumeBackupInProgressSpec: ErrorSpec<RailwayVolumeBackupInProgress> = errorSpec(
+  RailwayVolumeBackupInProgress,
+  "RailwayVolumeBackupInProgress",
+  [
+    { messageIncludes: "Backup already in progress" },
+    { messageIncludes: "This volume is busy (taking a backup)" },
+  ],
+  { retryable: true },
+);
+
 /** Errors every Railway root field can return. */
 export type RailwayGlobalError =
   | RailwayForbidden
@@ -309,10 +433,16 @@ const globalErrors: ReadonlyArray<ErrorSpec> = [
 /** Every typed error the Railway SDK declares. */
 export type RailwayError =
   | RailwayBucketCredentialsNotReady
+  | RailwayConfigFileDeprecated
   | RailwayCustomDomainCreateFailed
+  | RailwayDatabaseUnreachable
+  | RailwayDomainDeleteFailed
   | RailwayForbidden
+  | RailwayIacPartialConflict
   | RailwayInternalError
+  | RailwayInvalidServiceName
   | RailwayLoginSessionNotFound
+  | RailwayNameTaken
   | RailwayNotFound
   | RailwayOperationInProgress
   | RailwayPlanLimitExceeded
@@ -322,9 +452,13 @@ export type RailwayError =
   | RailwaySandboxNotFound
   | RailwaySandboxValidationError
   | RailwayServiceDomainCreateFailed
+  | RailwayServiceHasVolume
   | RailwayServiceInstanceNotFound
+  | RailwayStaleEnvironmentBase
   | RailwayUnauthenticated
-  | RailwayValidationError;
+  | RailwayValidationError
+  | RailwayVolumeBackupDeletionInProgress
+  | RailwayVolumeBackupInProgress;
 
 export type AccessGroupSource = "MANUAL";
 
@@ -1213,7 +1347,7 @@ export interface CloudAgentCreateInput {
   readonly name?: string | null | undefined;
   readonly region?: string | null | undefined;
   readonly source?: CloudAgentSourceInput | null | undefined;
-  readonly variables?: unknown | null | undefined;
+  readonly variables?: Redacted.Redacted<unknown> | null | undefined;
 }
 
 /** A chat client's timings for one flow (opening, resuming or starting a chat). Backboard emits only the flows, phases and tag values it defines. */
@@ -1328,7 +1462,7 @@ export interface CloudAgentTaskRespondInput {
 }
 
 export interface CreateNotificationRuleInput {
-  readonly channelConfigs: ReadonlyArray<unknown>;
+  readonly channelConfigs: ReadonlyArray<Redacted.Redacted<unknown>>;
   readonly ephemeralEnvironments?: boolean | null | undefined;
   readonly eventTypes: ReadonlyArray<string>;
   readonly projectId?: string | null | undefined;
@@ -1588,7 +1722,7 @@ export interface JobApplicationCreateInput {
 }
 
 export interface LoginSessionAuthInput {
-  readonly code: string;
+  readonly code: Redacted.Redacted<string>;
   readonly hostname?: string | null | undefined;
 }
 
@@ -1893,8 +2027,8 @@ export interface RailwayDomainUpdateInput {
 }
 
 export interface RecoveryCodeValidateInput {
-  readonly code: string;
-  readonly twoFactorLinkingKey?: string | null | undefined;
+  readonly code: Redacted.Redacted<string>;
+  readonly twoFactorLinkingKey?: Redacted.Redacted<string> | null | undefined;
 }
 
 export interface ReferralInfoUpdateInput {
@@ -2265,11 +2399,11 @@ export interface TwoFactorInfoCreateInput {
 
 export interface TwoFactorInfoValidateInput {
   readonly token: Redacted.Redacted<string>;
-  readonly twoFactorLinkingKey?: string | null | undefined;
+  readonly twoFactorLinkingKey?: Redacted.Redacted<string> | null | undefined;
 }
 
 export interface UpdateNotificationRuleInput {
-  readonly channelConfigs?: ReadonlyArray<unknown> | null | undefined;
+  readonly channelConfigs?: ReadonlyArray<Redacted.Redacted<unknown>> | null | undefined;
   readonly ephemeralEnvironments?: boolean | null | undefined;
   readonly eventTypes?: ReadonlyArray<string> | null | undefined;
   readonly severities?:
@@ -2377,7 +2511,7 @@ export interface VolumeUpdateInput {
 
 export interface WebhookHeaderInput {
   readonly name: string;
-  readonly value: string;
+  readonly value: Redacted.Redacted<string>;
 }
 
 export interface WorkspaceInviteCodeCreateInput {
@@ -2417,7 +2551,7 @@ export interface WorkspaceUpdateInput {
 }
 
 export interface WorkspaceUserInviteInput {
-  readonly code: string;
+  readonly code: Redacted.Redacted<string>;
   readonly email: string;
 }
 
@@ -3207,9 +3341,9 @@ export interface DNSRecords {
 }
 
 export interface DatabasePasswordResetResponse {
-  readonly newPassword: string;
+  readonly newPassword: Redacted.Redacted<string>;
   readonly rotationInProgress: boolean | null;
-  readonly updatedVariables: OpaqueScalar<Readonly<Record<string, string>>>;
+  readonly updatedVariables: Redacted.Redacted<Readonly<Record<string, string>>>;
 }
 
 export interface DatabasePasswordRotationProgress {
@@ -9910,9 +10044,12 @@ const DNSRecordsFields: TypeMeta["fields"] = {
 };
 
 const DatabasePasswordResetResponseFields: TypeMeta["fields"] = {
-  newPassword: scalarField("newPassword", { type: "String!" }),
+  newPassword: scalarField("newPassword", { sensitive: true, type: "String!" }),
   rotationInProgress: scalarField("rotationInProgress", { type: "Boolean" }),
-  updatedVariables: scalarField("updatedVariables", { type: "DatabasePasswordResetVariables!" }),
+  updatedVariables: scalarField("updatedVariables", {
+    sensitive: true,
+    type: "DatabasePasswordResetVariables!",
+  }),
 };
 
 const DatabasePasswordRotationProgressFields: TypeMeta["fields"] = {
@@ -14556,12 +14693,14 @@ export const Railway = {
       globalErrors,
       { type: "[HttpMetricsByStatusResult!]!" },
     ),
-  inviteCode: (args: { readonly code: string }): Query<InviteCode, RailwayGlobalError> =>
+  inviteCode: (args: {
+    readonly code: Redacted.Redacted<string>;
+  }): Query<InviteCode, RailwayGlobalError> =>
     root("query", "inviteCode", InviteCode, args, { code: "String!" }, globalErrors, {
       type: "InviteCode!",
     }),
   loginSessionOrigin: (args: {
-    readonly code: string;
+    readonly code: Redacted.Redacted<string>;
   }): Query<LoginSessionOrigin | null, RailwayGlobalError> =>
     root(
       "query",
@@ -14908,7 +15047,7 @@ export const Railway = {
       { type: "[String!]!" },
     ),
   projectInvitation: (args: {
-    readonly code: string;
+    readonly code: Redacted.Redacted<string>;
   }): Query<InviteCode | ProjectInvitation, RailwayGlobalError> =>
     rootLeaf("query", "projectInvitation", false, args, { code: "String!" }, globalErrors, {
       type: "PublicProjectInvitation!",
@@ -15505,7 +15644,9 @@ export const Railway = {
       globalErrors,
       { type: "QuerySshPublicKeysConnection!" },
     ),
-  sshSignupInfo: (args: { readonly code: string }): Query<SSHSignupInfo, RailwayGlobalError> =>
+  sshSignupInfo: (args: {
+    readonly code: Redacted.Redacted<string>;
+  }): Query<SSHSignupInfo, RailwayGlobalError> =>
     root("query", "sshSignupInfo", SSHSignupInfo, args, { code: "String!" }, globalErrors, {
       type: "SSHSignupInfo!",
     }),
@@ -15547,14 +15688,14 @@ export const Railway = {
     readonly id?: string | null | undefined;
     readonly owner?: string | null | undefined;
     readonly repo?: string | null | undefined;
-  }): Query<Template, RailwayGlobalError> =>
+  }): Query<Template, RailwayNotFound | RailwayGlobalError> =>
     root(
       "query",
       "template",
       Template,
       args,
       { code: "String", id: "String", owner: "String", repo: "String" },
-      globalErrors,
+      [RailwayNotFoundSpec, ...globalErrors],
       { type: "Template!" },
     ),
   templateMetrics: (args: { readonly id: string }): Query<TemplateMetrics, RailwayGlobalError> =>
@@ -15925,7 +16066,9 @@ export const Railway = {
       globalErrors,
       { type: "QueryWorkspaceApiTokensConnection!" },
     ),
-  workspaceByCode: (args: { readonly code: string }): Query<Workspace, RailwayGlobalError> =>
+  workspaceByCode: (args: {
+    readonly code: Redacted.Redacted<string>;
+  }): Query<Workspace, RailwayGlobalError> =>
     root("query", "workspaceByCode", Workspace, args, { code: "String!" }, globalErrors, {
       type: "Workspace!",
     }),
@@ -16373,7 +16516,7 @@ export const Railway = {
     readonly name?: string | null | undefined;
     readonly prompt?: string | null | undefined;
     readonly sessionId?: string | null | undefined;
-    readonly variables?: unknown | null | undefined;
+    readonly variables?: Redacted.Redacted<unknown> | null | undefined;
   }): Query<CloudAgent, RailwayGlobalError> =>
     root(
       "mutation",
@@ -16574,14 +16717,22 @@ export const Railway = {
     ),
   customDomainDelete: (args: {
     readonly id: string;
-  }): Query<boolean, RailwayNotFound | RailwayOperationInProgress | RailwayGlobalError> =>
+  }): Query<
+    boolean,
+    RailwayDomainDeleteFailed | RailwayNotFound | RailwayOperationInProgress | RailwayGlobalError
+  > =>
     rootLeaf(
       "mutation",
       "customDomainDelete",
       false,
       args,
       { id: "String!" },
-      [RailwayNotFoundSpec, RailwayOperationInProgressSpec, ...globalErrors],
+      [
+        RailwayDomainDeleteFailedSpec,
+        RailwayNotFoundSpec,
+        RailwayOperationInProgressSpec,
+        ...globalErrors,
+      ],
       { type: "Boolean!" },
     ),
   customDomainIssueCertificate: (args: {
@@ -16637,14 +16788,14 @@ export const Railway = {
     ),
   databasePasswordReset: (args: {
     readonly input: DatabasePasswordResetInput;
-  }): Query<DatabasePasswordResetResponse, RailwayGlobalError> =>
+  }): Query<DatabasePasswordResetResponse, RailwayDatabaseUnreachable | RailwayGlobalError> =>
     root(
       "mutation",
       "databasePasswordReset",
       DatabasePasswordResetResponse,
       args,
       { input: "DatabasePasswordResetInput!" },
-      globalErrors,
+      [RailwayDatabaseUnreachableSpec, ...globalErrors],
       { type: "DatabasePasswordResetResponse!" },
     ),
   databaseReadOnlyPublicUrlAdd: (args: {
@@ -16897,7 +17048,9 @@ export const Railway = {
     rootLeaf("mutation", "emailChangeCancel", false, undefined, undefined, globalErrors, {
       type: "Boolean!",
     }),
-  emailChangeConfirm: (args: { readonly nonce: string }): Query<boolean, RailwayGlobalError> =>
+  emailChangeConfirm: (args: {
+    readonly nonce: Redacted.Redacted<string>;
+  }): Query<boolean, RailwayGlobalError> =>
     rootLeaf("mutation", "emailChangeConfirm", false, args, { nonce: "String!" }, globalErrors, {
       type: "Boolean!",
     }),
@@ -16941,7 +17094,10 @@ export const Railway = {
     readonly baseConfigEtag?: string | null | undefined;
     readonly commitMessage?: string | null | undefined;
     readonly waitForCompletion?: boolean | null | undefined;
-  }): Query<ChangeSetApplyResult, RailwayGlobalError> =>
+  }): Query<
+    ChangeSetApplyResult,
+    RailwayIacPartialConflict | RailwayStaleEnvironmentBase | RailwayGlobalError
+  > =>
     root(
       "mutation",
       "environmentApplyChangeSet",
@@ -16954,7 +17110,7 @@ export const Railway = {
         input: "JSON!",
         waitForCompletion: "Boolean",
       },
-      globalErrors,
+      [RailwayIacPartialConflictSpec, RailwayStaleEnvironmentBaseSpec, ...globalErrors],
       { type: "ChangeSetApplyResult!" },
     ),
   environmentClearanceDefaultUpdate: (args: {
@@ -16983,14 +17139,14 @@ export const Railway = {
     ),
   environmentCreate: (args: {
     readonly input: EnvironmentCreateInput;
-  }): Query<Environment, RailwayNotFound | RailwayGlobalError> =>
+  }): Query<Environment, RailwayNameTaken | RailwayNotFound | RailwayGlobalError> =>
     root(
       "mutation",
       "environmentCreate",
       Environment,
       args,
       { input: "EnvironmentCreateInput!" },
-      [RailwayNotFoundSpec, ...globalErrors],
+      [RailwayNameTakenSpec, RailwayNotFoundSpec, ...globalErrors],
       { type: "Environment!" },
     ),
   environmentDelete: (args: {
@@ -17010,7 +17166,7 @@ export const Railway = {
     readonly partial: string;
     readonly baseConfigEtag?: string | null | undefined;
     readonly resources?: ReadonlyArray<string> | null | undefined;
-  }): Query<IacPartialOwnershipResult, RailwayGlobalError> =>
+  }): Query<IacPartialOwnershipResult, RailwayStaleEnvironmentBase | RailwayGlobalError> =>
     root(
       "mutation",
       "environmentIacPartialRelease",
@@ -17022,7 +17178,7 @@ export const Railway = {
         partial: "String!",
         resources: "[String!]",
       },
-      globalErrors,
+      [RailwayStaleEnvironmentBaseSpec, ...globalErrors],
       { type: "IacPartialOwnershipResult!" },
     ),
   environmentIacPartialTransfer: (args: {
@@ -17031,7 +17187,7 @@ export const Railway = {
     readonly toPartial: string;
     readonly baseConfigEtag?: string | null | undefined;
     readonly resources?: ReadonlyArray<string> | null | undefined;
-  }): Query<IacPartialOwnershipResult, RailwayGlobalError> =>
+  }): Query<IacPartialOwnershipResult, RailwayStaleEnvironmentBase | RailwayGlobalError> =>
     root(
       "mutation",
       "environmentIacPartialTransfer",
@@ -17044,7 +17200,7 @@ export const Railway = {
         resources: "[String!]",
         toPartial: "String!",
       },
-      globalErrors,
+      [RailwayStaleEnvironmentBaseSpec, ...globalErrors],
       { type: "IacPartialOwnershipResult!" },
     ),
   environmentPatchCommit: (args: {
@@ -17234,7 +17390,9 @@ export const Railway = {
       globalErrors,
       { type: "Boolean!" },
     ),
-  inviteCodeUse: (args: { readonly code: string }): Query<Project, RailwayGlobalError> =>
+  inviteCodeUse: (args: {
+    readonly code: Redacted.Redacted<string>;
+  }): Query<Project, RailwayGlobalError> =>
     root("mutation", "inviteCodeUse", Project, args, { code: "String!" }, globalErrors, {
       type: "Project!",
     }),
@@ -17264,7 +17422,7 @@ export const Railway = {
       { type: "Boolean!" },
     ),
   loginSessionCancel: (args: {
-    readonly code: string;
+    readonly code: Redacted.Redacted<string>;
   }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
     rootLeaf(
       "mutation",
@@ -17276,7 +17434,7 @@ export const Railway = {
       { type: "Boolean!" },
     ),
   loginSessionConsume: (args: {
-    readonly code: string;
+    readonly code: Redacted.Redacted<string>;
   }): Query<
     Redacted.Redacted<string> | null,
     RailwayLoginSessionNotFound | RailwayNotFound | RailwayGlobalError
@@ -17290,12 +17448,13 @@ export const Railway = {
       [RailwayLoginSessionNotFoundSpec, RailwayNotFoundSpec, ...globalErrors],
       { sensitive: true, type: "String" },
     ),
-  loginSessionCreate: (): Query<string, RailwayGlobalError> =>
+  loginSessionCreate: (): Query<Redacted.Redacted<string>, RailwayGlobalError> =>
     rootLeaf("mutation", "loginSessionCreate", false, undefined, undefined, globalErrors, {
+      sensitive: true,
       type: "String!",
     }),
   loginSessionVerify: (args: {
-    readonly code: string;
+    readonly code: Redacted.Redacted<string>;
   }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
     rootLeaf(
       "mutation",
@@ -17540,7 +17699,7 @@ export const Railway = {
       { type: "Boolean!" },
     ),
   projectInvitationAccept: (args: {
-    readonly code: string;
+    readonly code: Redacted.Redacted<string>;
   }): Query<ProjectPermission, RailwayGlobalError> =>
     root(
       "mutation",
@@ -18055,14 +18214,17 @@ export const Railway = {
     ),
   serviceCreate: (args: {
     readonly input: ServiceCreateInput;
-  }): Query<Service, RailwayNotFound | RailwayGlobalError> =>
+  }): Query<
+    Service,
+    RailwayInvalidServiceName | RailwayNameTaken | RailwayNotFound | RailwayGlobalError
+  > =>
     root(
       "mutation",
       "serviceCreate",
       Service,
       args,
       { input: "ServiceCreateInput!" },
-      [RailwayNotFoundSpec, ...globalErrors],
+      [RailwayInvalidServiceNameSpec, RailwayNameTakenSpec, RailwayNotFoundSpec, ...globalErrors],
       { type: "Service!" },
     ),
   serviceDelete: (args: {
@@ -18107,26 +18269,34 @@ export const Railway = {
     ),
   serviceDomainDelete: (args: {
     readonly id: string;
-  }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
+  }): Query<
+    boolean,
+    RailwayDomainDeleteFailed | RailwayNotFound | RailwayOperationInProgress | RailwayGlobalError
+  > =>
     rootLeaf(
       "mutation",
       "serviceDomainDelete",
       false,
       args,
       { id: "String!" },
-      [RailwayNotFoundSpec, ...globalErrors],
+      [
+        RailwayDomainDeleteFailedSpec,
+        RailwayNotFoundSpec,
+        RailwayOperationInProgressSpec,
+        ...globalErrors,
+      ],
       { type: "Boolean!" },
     ),
   serviceDomainUpdate: (args: {
     readonly input: ServiceDomainUpdateInput;
-  }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
+  }): Query<boolean, RailwayNotFound | RailwayOperationInProgress | RailwayGlobalError> =>
     rootLeaf(
       "mutation",
       "serviceDomainUpdate",
       false,
       args,
       { input: "ServiceDomainUpdateInput!" },
-      [RailwayNotFoundSpec, ...globalErrors],
+      [RailwayNotFoundSpec, RailwayOperationInProgressSpec, ...globalErrors],
       { type: "Boolean!" },
     ),
   serviceDuplicate: (args: {
@@ -18298,14 +18468,14 @@ export const Railway = {
     readonly input: ServiceInstanceUpdateInput;
     readonly serviceId: string;
     readonly environmentId?: string | null | undefined;
-  }): Query<boolean, RailwayNotFound | RailwayGlobalError> =>
+  }): Query<boolean, RailwayConfigFileDeprecated | RailwayNotFound | RailwayGlobalError> =>
     rootLeaf(
       "mutation",
       "serviceInstanceUpdate",
       false,
       args,
       { environmentId: "String", input: "ServiceInstanceUpdateInput!", serviceId: "String!" },
-      [RailwayNotFoundSpec, ...globalErrors],
+      [RailwayConfigFileDeprecatedSpec, RailwayNotFoundSpec, ...globalErrors],
       { type: "Boolean!" },
     ),
   serviceInstanceVulnRemediationDismiss: (args: {
@@ -18500,7 +18670,7 @@ export const Railway = {
       type: "Boolean!",
     }),
   sshSignupApprove: (args: {
-    readonly code: string;
+    readonly code: Redacted.Redacted<string>;
     readonly workspaceId?: string | null | undefined;
   }): Query<boolean, RailwayGlobalError> =>
     rootLeaf(
@@ -18877,14 +19047,14 @@ export const Railway = {
     ),
   volumeCreate: (args: {
     readonly input: VolumeCreateInput;
-  }): Query<Volume, RailwayNotFound | RailwayGlobalError> =>
+  }): Query<Volume, RailwayNotFound | RailwayServiceHasVolume | RailwayGlobalError> =>
     root(
       "mutation",
       "volumeCreate",
       Volume,
       args,
       { input: "VolumeCreateInput!" },
-      [RailwayNotFoundSpec, ...globalErrors],
+      [RailwayNotFoundSpec, RailwayServiceHasVolumeSpec, ...globalErrors],
       { type: "Volume!" },
     ),
   volumeDelete: (args: {
@@ -18902,27 +19072,30 @@ export const Railway = {
   volumeInstanceBackupCreate: (args: {
     readonly volumeInstanceId: string;
     readonly name?: string | null | undefined;
-  }): Query<WorkflowId, RailwayNotFound | RailwayGlobalError> =>
+  }): Query<WorkflowId, RailwayNotFound | RailwayVolumeBackupInProgress | RailwayGlobalError> =>
     root(
       "mutation",
       "volumeInstanceBackupCreate",
       WorkflowId,
       args,
       { name: "String", volumeInstanceId: "String!" },
-      [RailwayNotFoundSpec, ...globalErrors],
+      [RailwayNotFoundSpec, RailwayVolumeBackupInProgressSpec, ...globalErrors],
       { type: "WorkflowId!" },
     ),
   volumeInstanceBackupDelete: (args: {
     readonly volumeInstanceBackupId: string;
     readonly volumeInstanceId: string;
-  }): Query<WorkflowId, RailwayNotFound | RailwayGlobalError> =>
+  }): Query<
+    WorkflowId,
+    RailwayNotFound | RailwayVolumeBackupDeletionInProgress | RailwayGlobalError
+  > =>
     root(
       "mutation",
       "volumeInstanceBackupDelete",
       WorkflowId,
       args,
       { volumeInstanceBackupId: "String!", volumeInstanceId: "String!" },
-      [RailwayNotFoundSpec, ...globalErrors],
+      [RailwayNotFoundSpec, RailwayVolumeBackupDeletionInProgressSpec, ...globalErrors],
       { type: "WorkflowId!" },
     ),
   volumeInstanceBackupLock: (args: {
@@ -19010,14 +19183,14 @@ export const Railway = {
   volumeUpdate: (args: {
     readonly input: VolumeUpdateInput;
     readonly volumeId: string;
-  }): Query<Volume, RailwayNotFound | RailwayGlobalError> =>
+  }): Query<Volume, RailwayNameTaken | RailwayNotFound | RailwayGlobalError> =>
     root(
       "mutation",
       "volumeUpdate",
       Volume,
       args,
       { input: "VolumeUpdateInput!", volumeId: "String!" },
-      [RailwayNotFoundSpec, ...globalErrors],
+      [RailwayNameTakenSpec, RailwayNotFoundSpec, ...globalErrors],
       { type: "Volume!" },
     ),
   webhookTest: (args: {
@@ -19070,7 +19243,9 @@ export const Railway = {
       globalErrors,
       { sensitive: true, type: "String!" },
     ),
-  workspaceInviteCodeUse: (args: { readonly code: string }): Query<Workspace, RailwayGlobalError> =>
+  workspaceInviteCodeUse: (args: {
+    readonly code: Redacted.Redacted<string>;
+  }): Query<Workspace, RailwayGlobalError> =>
     root("mutation", "workspaceInviteCodeUse", Workspace, args, { code: "String!" }, globalErrors, {
       type: "Workspace!",
     }),
