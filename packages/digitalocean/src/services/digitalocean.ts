@@ -9199,6 +9199,8 @@ export interface CreateMicrovmRequest {
   entrypoint?: CreateMicrovmRequestEntrypointList | undefined;
   /** Replaces the container image's `CMD`, the arguments passed to the entrypoint. Set it alone to keep the image's `ENTRYPOINT`. Follows the same rules and limits as `entrypoint`. */
   command?: CreateMicrovmRequestCommandList | undefined;
+  /** Whether the workload runs under the privileged profile, which an image that runs its own container engine, such as Docker, needs. A privileged workload has every Linux capability, access to the MicroVM's devices, and a writable `/sys`. Fixed at create. Omit it to use your team's default: privileged when Docker workloads are enabled for your team, and unprivileged otherwise. Set it to `false` to run this MicroVM unprivileged on a team that has Docker workloads enabled. `true` is rejected for a team that does not. Only valid with `source.oci_ref`. With `source.checkpoint_id`, setting it at all is rejected: a MicroVM restored from a checkpoint captured from a MicroVM keeps its origin's value, and a MicroVM created from a checkpoint prepared from an image is unprivileged. */
+  privileged?: boolean | undefined;
   /** Tags to apply to the MicroVM. */
   tags?: CreateMicrovmRequestTagsList | undefined;
 }
@@ -9300,6 +9302,8 @@ export interface MicrovmOutput {
   auto_pause?: MicrovmAutoPause | undefined;
   /** Whether an HTTP request, command, or console session resumes the MicroVM when it is paused. */
   auto_resume?: boolean | undefined;
+  /** Whether the workload runs under the privileged profile, which an image that runs its own container engine, such as Docker, needs. Fixed at create. */
+  privileged?: boolean | undefined;
   /** The protocol the MicroVM's HTTP port serves. `null` if the protocol was not set when the MicroVM was created. */
   http_protocol?: MicrovmOutputHttpProtocol | null | undefined;
   /** The guest ports declared on the MicroVM, including the HTTP port. During the public preview, only the HTTP port is reachable through the MicroVM's endpoint. */
@@ -19846,7 +19850,7 @@ export interface ListDatabaseBackupsResponseScheduledBackupTime {
 export interface ListDatabaseBackupsResponse {
   backups: ListDatabaseBackupsResponseBackupsList;
   scheduled_backup_time?: ListDatabaseBackupsResponseScheduledBackupTime | undefined;
-  /** If a backup is currently in progress, this attribute shows the percentage of completion. If no backup is in progress, this attribute will be hidden. */
+  /** If a backup is currently in progress, this attribute shows the percentage of completion. If no backup is in progress, this attribute will be hidden. **Note**: This attribute is not available for PostgreSQL and MySQL Advanced Edition clusters. */
   backup_progress?: string | undefined;
 }
 export interface ListDatabaseClustersRequest {
@@ -24421,6 +24425,8 @@ export interface MicrovmBaseOutput {
   auto_pause?: MicrovmAutoPause | undefined;
   /** Whether an HTTP request, command, or console session resumes the MicroVM when it is paused. */
   auto_resume?: boolean | undefined;
+  /** Whether the workload runs under the privileged profile, which an image that runs its own container engine, such as Docker, needs. Fixed at create. */
+  privileged?: boolean | undefined;
   /** The protocol the MicroVM's HTTP port serves. `null` if the protocol was not set when the MicroVM was created. */
   http_protocol?: MicrovmBaseOutputHttpProtocol | null | undefined;
   /** The guest ports declared on the MicroVM, including the HTTP port. During the public preview, only the HTTP port is reachable through the MicroVM's endpoint. */
@@ -48258,6 +48264,7 @@ function __c53(j: number): any {
           environment: S.optional(__S(13856, __c433, 0)),
           entrypoint: S.optional(__S(160, __c5, 0)),
           command: S.optional(__S(160, __c5, 0)),
+          privileged: S.optional(S.Boolean),
           tags: S.optional(__S(160, __c5, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/microvms", code: 200 })),
       ).annotate({ identifier: "CreateMicrovmRequest" });
@@ -48362,6 +48369,7 @@ function __c58(j: number): any {
           egress_policy: S.optional(__S(1733, __c54, 5)),
           auto_pause: S.optional(__S(1824, __c57, 0)),
           auto_resume: S.optional(S.Boolean),
+          privileged: S.optional(S.Boolean),
           http_protocol: S.optional(S.NullOr(S.String)),
           ports: S.optional(__S(6080, __c190, 0)),
           urls: S.optional(__S(1826, __c57, 2)),
@@ -70147,6 +70155,7 @@ function __c1098(j: number): any {
           egress_policy: S.optional(__S(1733, __c54, 5)),
           auto_pause: S.optional(__S(1824, __c57, 0)),
           auto_resume: S.optional(S.Boolean),
+          privileged: S.optional(S.Boolean),
           http_protocol: S.optional(S.NullOr(S.String)),
           ports: S.optional(__S(6080, __c190, 0)),
           urls: S.optional(__S(1826, __c57, 2)),
