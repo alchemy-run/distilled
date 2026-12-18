@@ -1334,6 +1334,8 @@ export interface Sandbox {
   ssh_gateway_host?: string | null | undefined;
   /** SSH gateway port for the sandbox region. */
   ssh_gateway_port?: number | null | undefined;
+  /** Whether a start this sandbox accepted has not run yet: the start of a paused macOS sandbox, which stops it and boots its disk once the disk is saved, or a restart. The start runs without another call; `POST /sandboxes/{sandbox_id}/stop` cancels it. */
+  start_pending?: boolean | null | undefined;
   /** When the sandbox most recently started. */
   started_at?: string | null | undefined;
   /** Current lifecycle status. */
@@ -1552,7 +1554,7 @@ export type SandboxSearchSort =
   | "disk_mib";
 export type SortOrder = "asc" | "desc";
 export interface SearchSandboxesRequest {
-  /** Free text over the sandbox `name` and `image_ref`. A value that is a sandbox ID matches that sandbox exactly. */
+  /** Free text over the sandbox `name` and `image_ref`, plus any case-insensitive substring of the name. A value that is a sandbox ID matches that sandbox exactly. */
   q?: string | undefined;
   /** `name` starts with this string (case-sensitive). */
   name_prefix?: string | undefined;
@@ -1693,6 +1695,8 @@ export interface SandboxListItem {
   ssh_gateway_host?: string | null | undefined;
   /** SSH gateway port for the sandbox region. */
   ssh_gateway_port?: number | null | undefined;
+  /** Whether a start this sandbox accepted has not run yet: the start of a paused macOS sandbox, which stops it and boots its disk once the disk is saved, or a restart. The start runs without another call; `POST /sandboxes/{sandbox_id}/stop` cancels it. */
+  start_pending?: boolean | null | undefined;
   /** When the sandbox most recently started. */
   started_at?: string | null | undefined;
   /** Current lifecycle status. */
@@ -2812,7 +2816,7 @@ export type StartSandboxError =
   | LimitExceeded
   | DeleteLockTimeout
   | DaytonaOpError;
-/** Start a sandbox macOS: Starts the sandbox with its disk and size on any Mac of the organization. After a start on a different Mac, iCloud asks the user to sign in again. If the organization has no Mac reservation in the region and auto-reserve is on, the start buys one. */
+/** Start a sandbox Cold-boots a paused or stopped persistent sandbox from its disk, discarding saved memory and processes; use POST /sandboxes/{sandbox_id}/resume to restore memory from a paused sandbox. macOS first stops a paused sandbox, then boots its disk on an eligible Mac of the organization (sign in to iCloud again on a different Mac). macOS buys a reservation when the organization has none in the region and auto-reserve is enabled; a legacy disk instead requires its own Mac under its own active reservation. */
 export const startSandbox: API.OperationMethod<
   StartSandboxRequest,
   AsyncOperation,
@@ -3386,6 +3390,7 @@ function __c23(j: number): any {
           spot_evicted_at: S.optional(S.NullOr(S.String)),
           ssh_gateway_host: S.optional(S.NullOr(S.String)),
           ssh_gateway_port: S.optional(S.NullOr(S.Number)),
+          start_pending: S.optional(S.NullOr(S.Boolean)),
           started_at: S.optional(S.NullOr(S.String)),
           status: S.String,
           stopped_at: S.optional(S.NullOr(S.String)),
@@ -3729,6 +3734,7 @@ function __c41(j: number): any {
           spot_evicted_at: S.optional(S.NullOr(S.String)),
           ssh_gateway_host: S.optional(S.NullOr(S.String)),
           ssh_gateway_port: S.optional(S.NullOr(S.Number)),
+          start_pending: S.optional(S.NullOr(S.Boolean)),
           started_at: S.optional(S.NullOr(S.String)),
           status: S.String,
           stopped_at: S.optional(S.NullOr(S.String)),

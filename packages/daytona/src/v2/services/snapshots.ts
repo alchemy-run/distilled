@@ -294,6 +294,8 @@ export interface Snapshot {
   class: SnapshotClass;
   /** When the snapshot was created. */
   created_at: string;
+  /** The measured disk bytes of a `full` snapshot: the data its disk capture stores, as measured when the snapshot became ready. Null when no disk data was measured: a snapshot captured before the measurement existed, a failed measurement, a measurement of 0, or a snapshot that is not `full`. A `full` snapshot's billed storage size is `memory_bytes` plus `disk_bytes`, a null counting as 0; `bytes` is not part of it. */
+  disk_bytes?: number | null | undefined;
   /** The failure detail, or null when capture has not failed. */
   error?: string | null | undefined;
   /** The snapshot ID. */
@@ -326,7 +328,7 @@ export type SearchSnapshotsRequestKindList = Array<SnapshotKind | (string & {})>
 export type SnapshotSearchSort = "created_at" | "updated_at" | "name" | "bytes";
 export type SortOrder = "asc" | "desc";
 export interface SearchSnapshotsRequest {
-  /** Free text over the snapshot name. A value that is a snapshot ID matches that snapshot exactly. */
+  /** Free text over the snapshot name, including any case-insensitive substring of it. A value that is a snapshot ID matches that snapshot exactly. */
   q?: string | undefined;
   /** Match this exact snapshot name. */
   name?: string | undefined;
@@ -369,6 +371,8 @@ export interface SnapshotListItem {
   class: SnapshotClass;
   /** When the snapshot was created. */
   created_at: string;
+  /** The measured disk bytes of a `full` snapshot: the data its disk capture stores, as measured when the snapshot became ready. Null when no disk data was measured: a snapshot captured before the measurement existed, a failed measurement, a measurement of 0, or a snapshot that is not `full`. A `full` snapshot's billed storage size is `memory_bytes` plus `disk_bytes`, a null counting as 0; `bytes` is not part of it. */
+  disk_bytes?: number | null | undefined;
   /** The failure detail, or null when capture has not failed. */
   error?: string | null | undefined;
   /** The snapshot ID. */
@@ -750,6 +754,7 @@ function __c2(j: number): any {
           bytes: S.optional(S.NullOr(S.Number)),
           class: S.String,
           created_at: S.String,
+          disk_bytes: S.optional(S.NullOr(S.Number)),
           error: S.optional(S.NullOr(S.String)),
           id: S.String,
           kind: S.String,
@@ -801,6 +806,7 @@ function __c4(j: number): any {
           bytes: S.optional(S.NullOr(S.Number)),
           class: S.String,
           created_at: S.String,
+          disk_bytes: S.optional(S.NullOr(S.Number)),
           error: S.optional(S.NullOr(S.String)),
           id: S.String,
           kind: S.String,
