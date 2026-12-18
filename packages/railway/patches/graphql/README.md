@@ -1,7 +1,7 @@
 # Railway GraphQL error contracts
 
-The native GraphQL generator reads the complete mirrored introspection schema,
-normalizes it to `.generated-graphql/railway.json`, and applies the RFC 6902
+The native GraphQL generator reads the complete mirrored introspection schema
+in memory (`pnpm generate railway`), normalizes it, and applies the RFC 6902
 files in this directory in filename order.
 
 Patch schema coordinates, not generated TypeScript or baked query documents:
@@ -31,35 +31,41 @@ Patch schema coordinates, not generated TypeScript or baked query documents:
 
 The example tag/code above is illustrative. An actual patch must record the
 observed code/message and coordinate. Matchers support exact `code`, exact
-`message`, and case-sensitive `messageIncludes`. Combine code and message when
-Railway reuses `INTERNAL_SERVER_ERROR`. Use `globalErrors` only for errors that
-apply throughout the graph, such as token rejection or API throttling. The
-same model produces both selected-field error unions and runtime matchers.
+`message`, and case-sensitive `messageIncludes`. Matchers score by specificity
+(exact `message` scores 4, `messageIncludes` scores 2, `code` scores 1), so a
+message-only matcher outranks generic global code matchers (`BAD_USER_INPUT`,
+`INTERNAL_SERVER_ERROR`) without pinning Railway's unstable error code; combine
+`code` and message only when the code itself disambiguates the failure. Use
+`globalErrors` only for errors that apply throughout the graph, such as token
+rejection or API throttling. The same model produces both selected-field error
+unions and runtime matchers.
 
-Run from the package directory after editing a patch:
+Run from the repo root after editing a patch:
 
 ```sh
-node --conditions=bun scripts/convert.ts
-node --conditions=bun scripts/generate.ts
-pnpm exec oxfmt src/graphql.ts .generated-graphql/railway.json patches/graphql
+pnpm generate railway
 ```
 
-Conversion fails on stale JSON pointers, dangling type references, or unknown
-error tags. Generation consumes the committed patched model and requires no
-mirror checkout. The initial `00-errors` and `10-field-errors` patches seed
-contracts from the previous SDK's documented codes, live-tested message
-matchers, and provider lifecycle handling; they are not upstream GraphQL
-schema declarations.
+Conversion reads the mirrored introspection schema
+(`specs/spec-mirror-railway/specs/schema.json`) in memory and fails on stale
+JSON pointers, dangling type references, or unknown error tags. The initial
+`00-errors` and `10-field-errors` patches seed contracts from the previous
+SDK's documented codes, live-tested message matchers, and provider lifecycle
+handling; they are not upstream GraphQL schema declarations.
 
 ## Flywheel evidence
 
 The following contracts were promoted from observed Alchemy lifecycle failures
 or read-only probes. Dates refer to the 2026-09-12 UTC verification run unless
-noted. A message-only matcher deliberately avoids inventing a code that the
-captured log did not contain.
+noted. A message-only matcher deliberately avoids pinning an unstable GraphQL
+code (or inventing one absent from the captured log) because `message` and
+`messageIncludes` already outscore generic code-only global matchers.
 
 | Patch / generated tag | Schema coordinate | Exact wire matcher or observed value | Interpretation and retry choice |
 | --- | --- | --- | --- |
+| [00-errors.json](00-errors.json): `RailwayNotFound` | `Query.workspace` (declared by `10-field-errors.json`) | Message contains `Workspace not found`; no code required. Observed twice on 2026-10-09 under code `INTERNAL_SERVER_ERROR` for `workspace(workspaceId: "00000000-0000-0000-0000-000000000000")`: HTTP 200, path `["workspace"]`, trace ID `3460292109618481161` (the first). | The workspace does not exist (observed for an all-zero ID); previously decoded as `RailwayInternalError`. Nonretryable. |
+| [00-errors.json](00-errors.json): `RailwayNotFound` | All operations declaring `RailwayNotFound` (observed on `Mutation.environmentPatchCommit`, `Mutation.environmentStageChanges`) | Message contains `not found in this project`; no code required. Observed 2026-11-12 under code `BAD_USER_INPUT` on `environmentPatchCommit`: `Group e84785ba-4db3-46ba-b07f-362a8f131c63 not found in this project` (trace ID `4737198891511527492`) and `Service 00000000-0000-4000-8000-000000000000 not found in this project` (trace ID `4373638279441627630`), and on `environmentStageChanges`: `Service 481fcb27-7401-4fe6-828d-5028c62b275f not found in this project` (trace ID `3142758073972363882`). | A resource or dependency named in the request does not exist in the project; previously misclassified as `RailwayValidationError`. Adds the matcher to the shared `RailwayNotFound` error (covering every operation that declares it). Nonretryable not-found. |
+| [00-errors.json](00-errors.json): `RailwayNotFound` | `Query.projectToken` (declared by `10-field-errors.json`) | Message contains `Project Token not found`; no code required. Observed twice on 2026-11-11 under code `INTERNAL_SERVER_ERROR`: HTTP 200, no `data`, `Project Token not found`, trace IDs `9066564132912526932` and `15719222295368677110`. | The project token was deleted or never created; previously decoded as `RailwayInternalError` because `RailwayNotFound` matched `Project not found`. Nonretryable not-found. |
 | [20-lifecycle-errors.json](20-lifecycle-errors.json): `RailwayOperationInProgress` | `Mutation.tcpProxyDelete` | Code `INTERNAL_SERVER_ERROR` **and** message contains `operation is already in progress`. Previously observed full message: `Cannot delete TCP proxy: an operation is already in progress`. | Promoted from the existing TCP proxy lifecycle check. An earlier operation blocks deletion; marked retryable conflict. Re-observe the proxy and bound any deletion retry. |
 | [20-lifecycle-errors.json](20-lifecycle-errors.json): `RailwayServiceInstanceNotFound` | `Mutation.serviceDomainCreate` | Code `INTERNAL_SERVER_ERROR` **and** exact message `ServiceInstance not found`. | Promoted from the existing service-domain lifecycle check. The service instance may not yet be visible; marked retryable not-found. Observe instance/domain state before another create attempt. |
 | [30-custom-domain-create.json](30-custom-domain-create.json): `RailwayCustomDomainCreateFailed` | `Mutation.customDomainCreate` | Exact message `Failed to create custom domain, please try again`; no code required. | The custom-domain lifecycle failed during creation. The aggregate log preserved the message but not the raw envelope. Marked retryable server error; first check whether the domain was created, then bound any retry. The response does not establish a domain restriction or entitlement failure. |

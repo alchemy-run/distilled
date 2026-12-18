@@ -163,6 +163,15 @@
             "messageIncludes": "Project not found"
           },
           {
+            "messageIncludes": "Workspace not found"
+          },
+          {
+            "messageIncludes": "not found in this project"
+          },
+          {
+            "messageIncludes": "Project Token not found"
+          },
+          {
             "code": "INTERNAL_SERVER_ERROR",
             "messageIncludes": "ServiceInstance not found"
           },
