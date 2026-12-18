@@ -233,7 +233,9 @@ const decode = ({ response, outputAst, errors: errorClasses }: DecodeArgs) =>
         if (m === null || typeof m !== "object") return [];
         const { message, pointer } = m as { message?: unknown; pointer?: unknown };
         if (typeof message !== "string") return [];
-        return [typeof pointer === "string" && pointer !== "" ? `${message} (${pointer})` : message];
+        return [
+          typeof pointer === "string" && pointer !== "" ? `${message} (${pointer})` : message,
+        ];
       });
       const message =
         detailMessages[0] ??

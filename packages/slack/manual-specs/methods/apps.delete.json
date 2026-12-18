@@ -5,9 +5,7 @@
   "json_input_supported": true,
   "args": {
     "type": "object",
-    "required": [
-      "app_id"
-    ],
+    "required": ["app_id"],
     "properties": {
       "app_id": {
         "type": "string",
