@@ -199,6 +199,19 @@ export interface GetRequestAuthorizationPolicyInput {
 export interface GetRequestAuthorizationPolicyOutput {
   policyDocument: any;
 }
+export interface PolicyOverride {
+  policyUri: string;
+  policyDocument: any;
+}
+export type PolicyOverrideList = PolicyOverride[];
+export interface TestRequestAuthorizationPoliciesInput {
+  authorizationId: string;
+  policyOverrides: PolicyOverride[];
+}
+export interface TestRequestAuthorizationPoliciesOutput {
+  requestContext: { [key: string]: any | undefined };
+  evaluations: Evaluation[];
+}
 export type GetRequestAuthorizationDetailsError =
   | AccessDeniedException
   | InternalServerException
@@ -212,6 +225,8 @@ export type GetRequestAuthorizationDetailsError =
  *
  * To retrieve the content for a policy in the `policies` list, call `GetRequestAuthorizationPolicy`.
  *
+ * To test how the request would evaluate with one or more replacement policy documents, call `TestRequestAuthorizationPolicies`.
+ *
  * Authorization details are available for at least 24 hours after the denial.
  *
  * To use this operation, you must have the `iam:GetRequestAuthorizationDetails` permission.
@@ -224,7 +239,7 @@ export const getRequestAuthorizationDetails: API.PaginatedOperationMethod<
   Evaluation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetRequestAuthorizationDetailsInput>,
-  output: __S(16, __c0, 16) as any as S.Schema<GetRequestAuthorizationDetailsOutput>,
+  output: __S(6, __c0, 6) as any as S.Schema<GetRequestAuthorizationDetailsOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -249,11 +264,19 @@ export type GetRequestAuthorizationPolicyError =
 /**
  * Retrieves a policy that was evaluated for a specific access denied request. The operation returns the structured JSON document of the policy that was captured with the original authorization request. It doesn't retrieve the current version of the policy.
  *
- * For some AWS services and policy types, the returned policy document includes all actions relevant to the service that processed the denied request, but might omit actions for other services.
+ * For some AWS services and policy types, IAM might internally use an optimized version of the policy. The optimized policy contains only the parts of the policy that are necessary to evaluate the request. The optimization doesn't change the result of the evaluation. The returned policy document can differ from the original policy in the following ways:
+ *
+ * - Statements that apply to services that aren't involved in the authorization might be missing.
+ *
+ * - In the statements that remain, the `Action` element might list         only the actions required by the service to authorize your request.
+ *
+ * - If no statement is necessary to evaluate the request, IAM might replace the entire content of the policy with a single statement that has the `Sid` value `DummyImplicitDeny`. This statement uses `"Effect": "Allow"` with `"NotAction": "*"`, so it allows nothing.
+ *
+ * A `DummyImplicitDeny` statement doesn't mean that your policy is empty. Don't conclude from an optimized policy that a statement is missing from your policy, and don't use the returned document as a new version of the policy. To see the complete policy, use its source or its current version.
  *
  * Specify the authorization ID from the access denied error message and the policy URI returned by `GetRequestAuthorizationDetails` for the same authorization ID.
  *
- * Access depends on the account and organization recorded for the principal that made the denied request. If an organization was recorded, the calling principal must belong to that organization. Otherwise, the calling principal must belong to the recorded account.
+ * To call `GetRequestAuthorizationPolicy`, the calling principal must belong to the organization recorded for the principal that made the denied request. If no organization was recorded, the calling principal must belong to the recorded account.
  *
  * To use this operation, you must have the `iam:GetRequestAuthorizationPolicy` permission.
  */
@@ -263,8 +286,8 @@ export const getRequestAuthorizationPolicy: API.OperationMethod<
   GetRequestAuthorizationPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c1, 0) as any as S.Schema<GetRequestAuthorizationPolicyInput>,
-  output: __S(33, __c1, 1) as any as S.Schema<GetRequestAuthorizationPolicyOutput>,
+  input: __S(32, __c2, 0) as any as S.Schema<GetRequestAuthorizationPolicyInput>,
+  output: __S(33, __c2, 1) as any as S.Schema<GetRequestAuthorizationPolicyOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -277,6 +300,47 @@ export const getRequestAuthorizationPolicy: API.OperationMethod<
   operationName: "GetRequestAuthorizationPolicy",
   telemetry: TELEMETRY,
   span: "GetRequestAuthorizationPolicy",
+}));
+
+export type TestRequestAuthorizationPoliciesError =
+  | AccessDeniedException
+  | InternalServerException
+  | ResourceNotFoundException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Re-evaluates a copy of a captured authorization request after replacing one or more policies that were evaluated for the request. The operation uses the replacement documents that you provide and the captured versions of policies that you don't replace.
+ *
+ * This operation doesn't update any policy, change the captured authorization data, or make the original AWS API request.
+ *
+ * For each replacement, specify a policy URI returned by `GetRequestAuthorizationDetails` for the same authorization ID. For a managed policy, the URI is the policy ARN. For an inline policy, the URI is an identifier generated by AWS. Provide a complete replacement policy document as a JSON object. You can replace up to 10 policies in one request.
+ *
+ * Returns the request context and the evaluations the service produces with the replacement documents and the captured versions of policies that you don't replace. The response doesn't include the policy list. Call `GetRequestAuthorizationDetails` to retrieve the original policy list.
+ *
+ * To call `TestRequestAuthorizationPolicies`, the calling principal must belong to the organization recorded for the principal that made the denied request. If no organization was recorded, the calling principal must belong to the recorded account.
+ *
+ * To use this operation, you must have the `iam:TestRequestAuthorizationPolicies` permission.
+ */
+export const testRequestAuthorizationPolicies: API.OperationMethod<
+  TestRequestAuthorizationPoliciesInput & RegionInput,
+  TestRequestAuthorizationPoliciesOutput,
+  TestRequestAuthorizationPoliciesError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(50, __c3, 2) as any as S.Schema<TestRequestAuthorizationPoliciesInput>,
+  output: __S(51, __c3, 3) as any as S.Schema<TestRequestAuthorizationPoliciesOutput>,
+  errors: [
+    AccessDeniedException,
+    InternalServerException,
+    ResourceNotFoundException,
+    ValidationException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "TestRequestAuthorizationPolicies",
+  telemetry: TELEMETRY,
+  span: "TestRequestAuthorizationPolicies",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -299,78 +363,82 @@ function __c0(j: number): any {
         ),
       ).annotate({ identifier: "GetRequestAuthorizationDetailsInput" });
     case 1:
-      return S.Record(S.String, /*@__PURE__*/ S.Any.pipe(S.optional));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({ sid: S.optional(S.String), evaluatedEffect: S.optional(S.String) }),
-      ).annotate({ identifier: "MatchedStatement" });
-    case 3:
-      return S.Array(__S(2, __c0, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({ uri: S.String, matchedStatements: S.optional(__S(3, __c0, 3)) }),
-      ).annotate({ identifier: "MatchedPolicy" });
-    case 5:
-      return S.Array(__S(4, __c0, 4));
-    case 6:
-      return S.Array(S.String);
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          checkType: S.String,
-          evaluatedEffect: S.String,
-          targetArn: S.optional(S.String),
-          relevantPolicyTypes: S.optional(__S(6, __c0, 6)),
-          matchedPolicies: S.optional(__S(5, __c0, 5)),
-        }),
-      ).annotate({ identifier: "Check" });
-    case 8:
-      return S.Array(__S(7, __c0, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.String,
-          resource: S.String,
-          context: S.optional(__S(1, __c0, 1)),
-          evaluatedEffect: S.optional(S.String),
-          matchedPolicies: S.optional(__S(5, __c0, 5)),
-          checks: S.optional(__S(8, __c0, 8)),
-        }),
-      ).annotate({ identifier: "Evaluation" });
-    case 10:
-      return S.Array(__S(9, __c0, 9));
-    case 11:
       return S.suspend(() => S.Struct({ arn: S.optional(S.String) })).annotate({
         identifier: "AttachedTo",
       });
-    case 12:
-      return S.Array(__S(11, __c0, 11));
-    case 13:
+    case 2:
+      return S.Array(__S(1, __c0, 1));
+    case 3:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
-    case 14:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
           inline: S.optional(S.Boolean),
           uri: S.optional(S.String),
-          attachedTo: S.optional(__S(12, __c0, 12)),
-          policySource: S.optional(__S(13, __c0, 13)),
+          attachedTo: S.optional(__S(2, __c0, 2)),
+          policySource: S.optional(__S(3, __c0, 3)),
         }),
       ).annotate({ identifier: "PolicyInfo" });
-    case 15:
-      return S.Array(__S(14, __c0, 14));
-    case 16:
+    case 5:
+      return S.Array(__S(4, __c0, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          requestContext: __S(1, __c0, 1),
-          evaluations: __S(10, __c0, 10),
-          policies: __S(15, __c0, 15),
+          requestContext: __S(16, __c1, 0),
+          evaluations: __S(25, __c1, 9),
+          policies: __S(5, __c0, 5),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetRequestAuthorizationDetailsOutput" });
   }
 }
 function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.Any.pipe(S.optional));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ sid: S.optional(S.String), evaluatedEffect: S.optional(S.String) }),
+      ).annotate({ identifier: "MatchedStatement" });
+    case 2:
+      return S.Array(__S(17, __c1, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({ uri: S.String, matchedStatements: S.optional(__S(18, __c1, 2)) }),
+      ).annotate({ identifier: "MatchedPolicy" });
+    case 4:
+      return S.Array(__S(19, __c1, 3));
+    case 5:
+      return S.Array(S.String);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          checkType: S.String,
+          evaluatedEffect: S.String,
+          targetArn: S.optional(S.String),
+          relevantPolicyTypes: S.optional(__S(21, __c1, 5)),
+          matchedPolicies: S.optional(__S(20, __c1, 4)),
+        }),
+      ).annotate({ identifier: "Check" });
+    case 7:
+      return S.Array(__S(22, __c1, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          resource: S.String,
+          context: S.optional(__S(16, __c1, 0)),
+          evaluatedEffect: S.optional(S.String),
+          matchedPolicies: S.optional(__S(20, __c1, 4)),
+          checks: S.optional(__S(23, __c1, 7)),
+        }),
+      ).annotate({ identifier: "Evaluation" });
+    case 9:
+      return S.Array(__S(24, __c1, 8));
+  }
+}
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -392,6 +460,36 @@ function __c1(j: number): any {
       return S.suspend(() => S.Struct({ policyDocument: S.Any })).annotate({
         identifier: "GetRequestAuthorizationPolicyOutput",
       });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ policyUri: S.String, policyDocument: S.Any })).annotate({
+        identifier: "PolicyOverride",
+      });
+    case 1:
+      return S.Array(__S(48, __c3, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          authorizationId: S.String.pipe(T.HttpLabel("authorizationId")),
+          policyOverrides: __S(49, __c3, 1),
+        }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/authorization-details/{authorizationId}/test" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "TestRequestAuthorizationPoliciesInput" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({ requestContext: __S(16, __c1, 0), evaluations: __S(25, __c1, 9) }),
+      ).annotate({ identifier: "TestRequestAuthorizationPoliciesOutput" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

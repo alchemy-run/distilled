@@ -160,6 +160,7 @@ export interface FileContent {
 export type SlaName = redacted.Redacted<string>;
 export type SlaType = string;
 export type FieldId = string;
+export type FieldName = string;
 export interface EmptyFieldValue {}
 export type FieldValueUnion =
   | {
@@ -203,6 +204,7 @@ export interface SlaInputConfiguration {
   name: redacted.Redacted<string>;
   type: string;
   fieldId?: string | undefined;
+  fieldName?: string | undefined;
   targetFieldValues?: FieldValueUnion[] | undefined;
   targetSlaMinutes: number;
 }
@@ -212,8 +214,9 @@ export interface ConnectCaseInputContent {
   caseId: string;
 }
 export interface FieldValue {
-  id: string;
+  id?: string | undefined;
   value: FieldValueUnion;
+  name?: string | undefined;
 }
 export type FieldValueList = FieldValue[];
 export interface CustomInputContent {
@@ -313,15 +316,16 @@ export interface BatchCreateRelatedItemResponse {
   failedItems: BatchCreateRelatedItemErrorEntry[];
 }
 export type CaseRuleId = string;
+export type CaseRuleName = string;
 export interface CaseRuleIdentifier {
-  id: string;
+  id?: string | undefined;
+  name?: string | undefined;
 }
 export type CaseRuleIdentifierList = CaseRuleIdentifier[];
 export interface BatchGetCaseRuleRequest {
   domainId: string;
   caseRules: CaseRuleIdentifier[];
 }
-export type CaseRuleName = string;
 export type CaseRuleArn = string;
 export type OperandOne = { fieldId: string };
 export interface EmptyOperandValue {}
@@ -418,14 +422,14 @@ export interface BatchGetCaseRuleResponse {
   unprocessedCaseRules?: string[] | undefined;
 }
 export interface FieldIdentifier {
-  id: string;
+  id?: string | undefined;
+  name?: string | undefined;
 }
 export type BatchGetFieldIdentifierList = FieldIdentifier[];
 export interface BatchGetFieldRequest {
   domainId: string;
   fields: FieldIdentifier[];
 }
-export type FieldName = string;
 export type FieldArn = string;
 export type FieldDescription = string;
 export type FieldType = string;
@@ -523,13 +527,18 @@ export type TemplateId = string;
 export type MutableTagKey = string;
 export type TagValueString = string;
 export type MutableTags = { [key: string]: string | undefined };
+export type TemplateName = string;
 export interface CreateCaseRequest {
   domainId: string;
-  templateId: string;
-  fields: FieldValue[];
+  templateId?: string | undefined;
+  fields?: FieldValue[] | undefined;
   clientToken?: string | undefined;
   performedBy?: UserUnion | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
+  customerId?: string | undefined;
+  title?: redacted.Redacted<string> | undefined;
+  status?: string | undefined;
+  templateName?: string | undefined;
 }
 export type CaseArn = string;
 export interface CreateCaseResponse {
@@ -570,7 +579,8 @@ export interface CreateFieldResponse {
 }
 export type LayoutName = string;
 export interface FieldItem {
-  id: string;
+  id?: string | undefined;
+  name?: string | undefined;
 }
 export type FieldList = FieldItem[];
 export interface FieldGroup {
@@ -599,24 +609,27 @@ export interface CreateLayoutResponse {
   layoutArn: string;
 }
 export type RelatedItemType = string;
+export type IdentifierType = string;
 export interface CreateRelatedItemRequest {
   domainId: string;
   caseId: string;
   type: string;
   content: RelatedItemInputContent;
   performedBy?: UserUnion | undefined;
+  identifierType?: string | undefined;
 }
 export interface CreateRelatedItemResponse {
   relatedItemId: string;
   relatedItemArn: string;
 }
-export type TemplateName = string;
 export type TemplateDescription = string;
 export interface LayoutConfiguration {
   defaultLayout?: string | undefined;
+  defaultLayoutName?: string | undefined;
 }
 export interface RequiredField {
-  fieldId: string;
+  fieldId?: string | undefined;
+  name?: string | undefined;
 }
 export type RequiredFieldList = RequiredField[];
 export type TemplateStatus = string;
@@ -649,11 +662,13 @@ export interface CreateTemplateResponse {
 export interface DeleteCaseRequest {
   domainId: string;
   caseId: string;
+  identifierType?: string | undefined;
 }
 export interface DeleteCaseResponse {}
 export interface DeleteCaseRuleRequest {
   domainId: string;
   caseRuleId: string;
+  identifierType?: string | undefined;
 }
 export interface DeleteCaseRuleResponse {}
 export interface DeleteDomainRequest {
@@ -663,22 +678,26 @@ export interface DeleteDomainResponse {}
 export interface DeleteFieldRequest {
   domainId: string;
   fieldId: string;
+  identifierType?: string | undefined;
 }
 export interface DeleteFieldResponse {}
 export interface DeleteLayoutRequest {
   domainId: string;
   layoutId: string;
+  identifierType?: string | undefined;
 }
 export interface DeleteLayoutResponse {}
 export interface DeleteRelatedItemRequest {
   domainId: string;
   caseId: string;
   relatedItemId: string;
+  identifierType?: string | undefined;
 }
 export interface DeleteRelatedItemResponse {}
 export interface DeleteTemplateRequest {
   domainId: string;
   templateId: string;
+  identifierType?: string | undefined;
 }
 export interface DeleteTemplateResponse {}
 export type FieldIdentifierList = FieldIdentifier[];
@@ -686,8 +705,9 @@ export type NextToken = string;
 export interface GetCaseRequest {
   caseId: string;
   domainId: string;
-  fields: FieldIdentifier[];
+  fields?: FieldIdentifier[] | undefined;
   nextToken?: string | undefined;
+  identifierType?: string | undefined;
 }
 export interface GetCaseResponse {
   fields: FieldValue[];
@@ -807,6 +827,7 @@ export interface GetDomainResponse {
 export interface GetLayoutRequest {
   domainId: string;
   layoutId: string;
+  identifierType?: string | undefined;
 }
 export interface GetLayoutResponse {
   layoutId: string;
@@ -832,6 +853,7 @@ export interface GetMergeCasesStatusResponse {
 export interface GetTemplateRequest {
   domainId: string;
   templateId: string;
+  identifierType?: string | undefined;
 }
 export interface GetTemplateResponse {
   templateId: string;
@@ -1255,6 +1277,7 @@ export interface SearchRelatedItemsRequest {
   maxResults?: number | undefined;
   nextToken?: string | undefined;
   filters?: RelatedItemTypeFilter[] | undefined;
+  identifierType?: string | undefined;
 }
 export interface SearchRelatedItemsResponseItem {
   relatedItemId: string;
@@ -1304,8 +1327,12 @@ export interface UntagResourceResponse {}
 export interface UpdateCaseRequest {
   domainId: string;
   caseId: string;
-  fields: FieldValue[];
+  fields?: FieldValue[] | undefined;
   performedBy?: UserUnion | undefined;
+  customerId?: string | undefined;
+  title?: redacted.Redacted<string> | undefined;
+  status?: string | undefined;
+  identifierType?: string | undefined;
 }
 export interface UpdateCaseResponse {}
 export interface UpdateCaseRuleRequest {
@@ -1314,6 +1341,7 @@ export interface UpdateCaseRuleRequest {
   name?: string | undefined;
   description?: string | undefined;
   rule?: CaseRuleDetails | undefined;
+  identifierType?: string | undefined;
 }
 export interface UpdateCaseRuleResponse {}
 export interface UpdateFieldRequest {
@@ -1322,6 +1350,7 @@ export interface UpdateFieldRequest {
   name?: string | undefined;
   description?: string | undefined;
   attributes?: FieldAttributes | undefined;
+  identifierType?: string | undefined;
 }
 export interface UpdateFieldResponse {}
 export interface UpdateLayoutRequest {
@@ -1329,6 +1358,7 @@ export interface UpdateLayoutRequest {
   layoutId: string;
   name?: string | undefined;
   content?: LayoutContent | undefined;
+  identifierType?: string | undefined;
 }
 export interface UpdateLayoutResponse {}
 export interface CommentUpdateContent {
@@ -1352,6 +1382,7 @@ export interface UpdateRelatedItemRequest {
   relatedItemId: string;
   content: RelatedItemUpdateContent;
   performedBy?: UserUnion | undefined;
+  identifierType?: string | undefined;
 }
 export interface UpdateRelatedItemResponse {
   relatedItemId: string;
@@ -1373,6 +1404,7 @@ export interface UpdateTemplateRequest {
   status?: string | undefined;
   rules?: TemplateRule[] | undefined;
   tagPropagationConfigurations?: TagPropagationConfiguration[] | undefined;
+  identifierType?: string | undefined;
 }
 export interface UpdateTemplateResponse {}
 export type BatchCreateRelatedItemError =
@@ -1603,11 +1635,13 @@ export type CreateCaseError =
  *
  * Creates a case in the specified Cases domain. Case system and custom fields are taken as an array id/value pairs with a declared data types.
  *
+ * You can also set the title, status, and customer profile of the case through the top-level `title`, `status`, and `customerId` parameters. Don't set the same value both at the top level and in `fields`.
+ *
  * When creating a case from a template that has tag propagation configurations, the specified tags are automatically applied to the case.
  *
  * The following field is always required when creating a case:
  *
- * - `title`
+ * - `title` - Provide it in `fields` or through the top-level `title` parameter.
  *
  * The following field may be required depending on the template configuration:
  *
@@ -1803,9 +1837,7 @@ export type CreateRelatedItemError =
 /**
  * Creates a related item (comments, tasks, and contacts) and associates it with a case.
  *
- * There's a quota for the number of fields allowed in a Custom type related item. See Connect Customer Cases quotas.
- *
- * There's a quota for the number of SLAs that can be attached to a case. See Connect Customer Cases quotas.
+ * There are quotas for the number of fields that you can add to a Custom type related item and for the number of service level agreements (SLAs) that you can attach to a case. See Connect Customer Cases quotas.
  *
  * **Use cases**
  *
@@ -2221,6 +2253,8 @@ export type GetCaseError =
   | CommonErrors;
 /**
  * Returns information about a specific case if it exists.
+ *
+ * To return all fields on the case, omit `fields` or provide an empty list. For a case with many fields, the response can be large. If you need only some fields, list them in `fields`.
  */
 export const getCase: API.PaginatedOperationMethod<
   GetCaseRequest & RegionInput,
@@ -3105,6 +3139,8 @@ export type UpdateCaseError =
  *
  * Updates the values of fields on a case. Fields to be updated are received as an array of id/value pairs identical to the `CreateCase` input.
  *
+ * You can also update the title, status, and customer profile of the case through the top-level `title`, `status`, and `customerId` parameters. Don't set the same value both at the top level and in `fields`.
+ *
  * If the case is the secondary case of a merge that is running, the request fails with a `ConflictException`. For more information, see StartMergeCases.
  *
  * If the action is successful, the service sends back an HTTP 200 response with an empty HTTP body.
@@ -3264,7 +3300,7 @@ export type UpdateRelatedItemError =
  *
  * - **Custom** - Update the fields of a custom related item. You can add, modify, and remove fields from a custom related item. There's a quota for the number of fields allowed in a Custom type related item. See Connect Customer Cases quotas.
  *
- * - **Sla** - Update the target duration (`targetSlaMinutes`) of an SLA. The new deadline is counted from when the SLA was created. The SLA status is recalculated against the new deadline: an open SLA becomes Active or Overdue, and a completed SLA becomes Met or NotMet.
+ * - **Sla** - Update the target duration (`targetSlaMinutes`) of an SLA. The new deadline counts from the SLA's creation time, not from when you make the update. When you update the SLA, Cases recalculates its status against the new deadline: an open SLA becomes Active or Overdue, and a completed SLA becomes Met or NotMet.
  *
  * **Important things to know**
  *
@@ -3445,11 +3481,15 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domainId: S.String.pipe(T.HttpLabel("domainId")),
-          templateId: S.String,
-          fields: __S(913, __c57, 1),
+          templateId: S.optional(S.String),
+          fields: S.optional(__S(913, __c57, 1)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           performedBy: S.optional(__S(896, __c56, 0)),
           tags: S.optional(__S(64, __c4, 0)),
+          customerId: S.optional(S.String),
+          title: S.optional(SensitiveString),
+          status: S.optional(S.String),
+          templateName: S.optional(S.String),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/domains/{domainId}/cases" }),
@@ -3600,6 +3640,7 @@ function __c10(j: number): any {
           type: S.String,
           content: __S(931, __c58, 3),
           performedBy: S.optional(__S(896, __c56, 0)),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/domains/{domainId}/cases/{caseId}/related-items/" }),
@@ -3660,13 +3701,13 @@ function __c12(j: number): any {
 function __c13(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ defaultLayout: S.optional(S.String) })).annotate({
-        identifier: "LayoutConfiguration",
-      });
+      return S.suspend(() =>
+        S.Struct({ defaultLayout: S.optional(S.String), defaultLayoutName: S.optional(S.String) }),
+      ).annotate({ identifier: "LayoutConfiguration" });
     case 1:
-      return S.suspend(() => S.Struct({ fieldId: S.String })).annotate({
-        identifier: "RequiredField",
-      });
+      return S.suspend(() =>
+        S.Struct({ fieldId: S.optional(S.String), name: S.optional(S.String) }),
+      ).annotate({ identifier: "RequiredField" });
     case 2:
       return S.Array(__S(209, __c13, 1));
     case 3:
@@ -3684,6 +3725,7 @@ function __c14(j: number): any {
         S.Struct({
           domainId: S.String.pipe(T.HttpLabel("domainId")),
           caseId: S.String.pipe(T.HttpLabel("caseId")),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "DELETE", uri: "/domains/{domainId}/cases/{caseId}" }),
@@ -3704,6 +3746,7 @@ function __c15(j: number): any {
         S.Struct({
           domainId: S.String.pipe(T.HttpLabel("domainId")),
           caseRuleId: S.String.pipe(T.HttpLabel("caseRuleId")),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "DELETE", uri: "/domains/{domainId}/case-rules/{caseRuleId}" }),
@@ -3741,6 +3784,7 @@ function __c17(j: number): any {
         S.Struct({
           domainId: S.String.pipe(T.HttpLabel("domainId")),
           fieldId: S.String.pipe(T.HttpLabel("fieldId")),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "DELETE", uri: "/domains/{domainId}/fields/{fieldId}" }),
@@ -3761,6 +3805,7 @@ function __c18(j: number): any {
         S.Struct({
           domainId: S.String.pipe(T.HttpLabel("domainId")),
           layoutId: S.String.pipe(T.HttpLabel("layoutId")),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "DELETE", uri: "/domains/{domainId}/layouts/{layoutId}" }),
@@ -3782,6 +3827,7 @@ function __c19(j: number): any {
           domainId: S.String.pipe(T.HttpLabel("domainId")),
           caseId: S.String.pipe(T.HttpLabel("caseId")),
           relatedItemId: S.String.pipe(T.HttpLabel("relatedItemId")),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({
@@ -3805,6 +3851,7 @@ function __c20(j: number): any {
         S.Struct({
           domainId: S.String.pipe(T.HttpLabel("domainId")),
           templateId: S.String.pipe(T.HttpLabel("templateId")),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "DELETE", uri: "/domains/{domainId}/templates/{templateId}" }),
@@ -3825,8 +3872,9 @@ function __c21(j: number): any {
         S.Struct({
           caseId: S.String.pipe(T.HttpLabel("caseId")),
           domainId: S.String.pipe(T.HttpLabel("domainId")),
-          fields: __S(1041, __c65, 1),
+          fields: S.optional(__S(1041, __c65, 1)),
           nextToken: S.optional(S.String),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/domains/{domainId}/cases/{caseId}" }),
@@ -3986,6 +4034,7 @@ function __c26(j: number): any {
         S.Struct({
           domainId: S.String.pipe(T.HttpLabel("domainId")),
           layoutId: S.String.pipe(T.HttpLabel("layoutId")),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/domains/{domainId}/layouts/{layoutId}" }),
@@ -4047,6 +4096,7 @@ function __c28(j: number): any {
         S.Struct({
           domainId: S.String.pipe(T.HttpLabel("domainId")),
           templateId: S.String.pipe(T.HttpLabel("templateId")),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/domains/{domainId}/templates/{templateId}" }),
@@ -4585,6 +4635,7 @@ function __c43(j: number): any {
           maxResults: S.optional(S.Number),
           nextToken: S.optional(S.String),
           filters: S.optional(__S(648, __c40, 8)),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({
@@ -4687,8 +4738,12 @@ function __c47(j: number): any {
         S.Struct({
           domainId: S.String.pipe(T.HttpLabel("domainId")),
           caseId: S.String.pipe(T.HttpLabel("caseId")),
-          fields: __S(913, __c57, 1),
+          fields: S.optional(__S(913, __c57, 1)),
           performedBy: S.optional(__S(896, __c56, 0)),
+          customerId: S.optional(S.String),
+          title: S.optional(SensitiveString),
+          status: S.optional(S.String),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/domains/{domainId}/cases/{caseId}" }),
@@ -4712,6 +4767,7 @@ function __c48(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           rule: S.optional(__S(1018, __c63, 10)),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/domains/{domainId}/case-rules/{caseRuleId}" }),
@@ -4735,6 +4791,7 @@ function __c49(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           attributes: S.optional(__S(1089, __c68, 1)),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/domains/{domainId}/fields/{fieldId}" }),
@@ -4757,6 +4814,7 @@ function __c50(j: number): any {
           layoutId: S.String.pipe(T.HttpLabel("layoutId")),
           name: S.optional(S.String),
           content: S.optional(__S(149, __c9, 5)),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/domains/{domainId}/layouts/{layoutId}" }),
@@ -4792,6 +4850,7 @@ function __c51(j: number): any {
           relatedItemId: S.String.pipe(T.HttpLabel("relatedItemId")),
           content: __S(818, __c51, 2),
           performedBy: S.optional(__S(896, __c56, 0)),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({
@@ -4835,6 +4894,7 @@ function __c52(j: number): any {
           status: S.optional(S.String),
           rules: S.optional(__S(212, __c13, 4)),
           tagPropagationConfigurations: S.optional(__S(193, __c12, 1)),
+          identifierType: S.optional(S.String).pipe(T.HttpQuery("identifierType")),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/domains/{domainId}/templates/{templateId}" }),
@@ -4942,9 +5002,13 @@ function __c56(j: number): any {
 function __c57(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ id: S.String, value: __S(880, __c55, 0) })).annotate({
-        identifier: "FieldValue",
-      });
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          value: __S(880, __c55, 0),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FieldValue" });
     case 1:
       return S.Array(__S(912, __c57, 0));
   }
@@ -4961,6 +5025,7 @@ function __c58(j: number): any {
           name: SensitiveString,
           type: S.String,
           fieldId: S.optional(S.String),
+          fieldName: S.optional(S.String),
           targetFieldValues: S.optional(__S(946, __c59, 2)),
           targetSlaMinutes: S.Number,
         }),
@@ -5143,9 +5208,9 @@ function __c64(j: number): any {
 function __c65(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ id: S.String })).annotate({
-        identifier: "CaseRuleIdentifier",
-      });
+      return S.suspend(() =>
+        S.Struct({ id: S.optional(S.String), name: S.optional(S.String) }),
+      ).annotate({ identifier: "CaseRuleIdentifier" });
     case 1:
       return S.Array(__S(1040, __c65, 0));
   }
