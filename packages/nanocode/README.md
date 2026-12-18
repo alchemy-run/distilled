@@ -38,6 +38,8 @@ Provide a separate credentials layer for each principal. To refresh credentials 
 
 Use `createTurn` with a body containing `request_id`, `prompt`, `provider` and `model`. Keep the request ID stable for retries. The SDK never retries a submission on its own. Use `getTurn` for the persisted report and `cancelTurn` to request cancellation. `getSession` reads session metrics and `warmSession` prepares the selected model.
 
+A `RunnerLeaseMoved` failure allows a retry with the same request ID. A `SteeringUnavailable` failure means that no turn can take the message. You can submit it as a new turn. Other HTTP 409 responses remain `Conflict` errors.
+
 ## Streaming and files
 
 `listEvents` reads a log page. `streamEvents` and `streamTurn` yield Effect streams of server-sent events. Resume with `after` set to the last persisted sequence. Live deltas do not advance it. A queued JSON response to a streaming submission produces one `report` frame. An SSE error fails the stream with the same typed service error as HTTP.

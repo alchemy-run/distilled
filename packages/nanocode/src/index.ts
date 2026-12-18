@@ -23,6 +23,8 @@
 
 export {
   Conflict,
+  RunnerLeaseMoved,
+  SteeringUnavailable,
   Forbidden,
   NotFound,
   ServiceUnavailable,

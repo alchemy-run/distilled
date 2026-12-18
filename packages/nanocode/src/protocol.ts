@@ -41,15 +41,18 @@ export const encode = (route: Route) =>
     const { baseUrl, token } = yield* Effect.flatten(Credentials);
     const { method, path, query, body, live, upgrade } = yield* Effect.try({
       try: () => {
-        const input = route;
-        return { ...input, path: input.path.map(segmentOrThrow).join("/") };
+        return { ...route, path: route.path.map(segmentOrThrow).join("/") };
       },
       catch: protocolError,
     });
     let request = Request.make(method)(baseUrl.replace(/\/+$/, "") + "/sessions/" + path);
     if (query) request = Request.setUrlParams(request, query);
     if (token) request = Request.bearerToken(request, token);
-    if (upgrade) request = Request.setHeader(request, "upgrade", "websocket");
+    if (upgrade)
+      request = Request.setHeaders(request, {
+        upgrade: "websocket",
+        "nanocode-wire": "zstd-stream",
+      });
     request = Request.setHeader(request, "accept", live ? "text/event-stream" : "application/json");
     if (body instanceof Uint8Array)
       return Request.bodyUint8Array(request, body, "application/octet-stream");

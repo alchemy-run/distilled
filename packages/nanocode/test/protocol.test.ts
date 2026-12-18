@@ -93,3 +93,60 @@ test("event envelopes, queued responses, and failures midway through a stream", 
     ),
   );
 });
+
+test("only explicit runner conflicts allow a retry or a change in delivery", async () => {
+  const input = { session, body };
+  const moved = {
+    code: "lease_moved",
+    request_id: body.request_id,
+    error: "session ownership changed",
+  };
+  const program = Effect.gen(function* () {
+    const create = yield* Api.createTurn;
+    expect((yield* Effect.flip(create(input)))._tag).toBe("SteeringUnavailable");
+    expect((yield* Effect.flip(create(input)))._tag).toBe("RunnerLeaseMoved");
+    expect((yield* Effect.flip(create(input)))._tag).toBe("Conflict");
+    expect(yield* Effect.flip(create(input))).toMatchObject({
+      _tag: "UnknownNanocodeError",
+      status: 418,
+      body: "unrecognized",
+    });
+    const events = yield* Api.streamTurn(input);
+    expect(yield* Effect.flip(Stream.runDrain(events))).toMatchObject({
+      _tag: "RunnerLeaseMoved",
+      body: moved,
+    });
+  });
+  await Effect.runPromise(
+    program.pipe(
+      Effect.provide(
+        client([
+          Response.json(
+            { error: "no running turn takes steering; submit the message as a turn", extra: true },
+            { status: 409 },
+          ),
+          Response.json({ error: "runner lease moved; retry request" }, { status: 409 }),
+          Response.json({ error: "session provider is immutable" }, { status: 409 }),
+          new Response("unrecognized", { status: 418 }),
+          stream(
+            "event: error\ndata: " +
+              JSON.stringify({ status: 409, body: JSON.stringify(moved) }) +
+              "\n\n",
+          ),
+        ]),
+      ),
+    ),
+  );
+});
+
+test("a named hand negotiates the compressed protocol with its own bearer token", async () => {
+  const request = await Effect.runPromise(
+    Api.attachHand({ session, name: "workspace" }, Effect.succeed).pipe(
+      Effect.provide(Api.Credentials.fromConfig({ ...config, token: Redacted.make("hand-token") })),
+    ),
+  );
+  expect(request.url).toBe(config.baseUrl + "sessions/team%2Freport/hands/workspace");
+  expect(request.headers.get("authorization")).toBe("Bearer hand-token");
+  expect(request.headers.get("upgrade")).toBe("websocket");
+  expect(request.headers.get("nanocode-wire")).toBe("zstd-stream");
+});
