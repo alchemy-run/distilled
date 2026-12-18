@@ -108,6 +108,12 @@
           },
           {
             "code": "SUBSCRIPTION_REQUIRED"
+          },
+          {
+            "messageIncludes": "buckets in a single project. Upgrade your plan to increase it."
+          },
+          {
+            "messageIncludes": "reached the limit for custom domains per service on your plan"
           }
         ]
       }

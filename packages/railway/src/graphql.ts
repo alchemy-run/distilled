@@ -166,7 +166,12 @@ export class RailwayPlanLimitExceeded extends S.TaggedError<RailwayPlanLimitExce
 const RailwayPlanLimitExceededSpec: ErrorSpec<RailwayPlanLimitExceeded> = errorSpec(
   RailwayPlanLimitExceeded,
   "RailwayPlanLimitExceeded",
-  [{ code: "PLAN_LIMIT" }, { code: "SUBSCRIPTION_REQUIRED" }],
+  [
+    { code: "PLAN_LIMIT" },
+    { code: "SUBSCRIPTION_REQUIRED" },
+    { messageIncludes: "buckets in a single project. Upgrade your plan to increase it." },
+    { messageIncludes: "reached the limit for custom domains per service on your plan" },
+  ],
   { global: true },
 );
 
