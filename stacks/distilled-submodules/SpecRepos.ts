@@ -206,6 +206,9 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "telegram" },
   { package: "temporal" },
   { package: "tencentcloud" },
+  // One OpenAPI document per component, listed by the Swagger UI page
+  // ticketco.events/docs/api/index.html.
+  { package: "ticketco" },
   { package: "tiktok-business" },
   { package: "tinybird" },
   { package: "trigger-dev" },

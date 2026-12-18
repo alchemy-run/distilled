@@ -240,12 +240,14 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "tiktok-business",
       "reddit",
       "verified",
+      "ticketco",
     ],
   ],
 ];
 
 /** Extra words the catalogue filter matches on, keyed by `packages/<dir>`. */
 export const SEARCH_HINTS: Record<string, string> = {
+  ticketco: "ticketing events tickets reservations bookings box office season passes",
   runreveal: "security siem logs detections investigations alerts clickhouse",
   mux: "video streaming live hls playback analytics",
   n8n: "workflow automation executions credentials data tables low-code",
