@@ -103,6 +103,7 @@ const RailwayNotFoundSpec: ErrorSpec<RailwayNotFound> = errorSpec(
     { code: "INTERNAL_SERVER_ERROR", messageIncludes: "VolumeInstance not found" },
     { code: "INTERNAL_SERVER_ERROR", messageIncludes: "Source canvas view not found" },
     { code: "INTERNAL_SERVER_ERROR", messageIncludes: "Login session" },
+    { messageIncludes: "Template not found" },
   ],
 );
 
@@ -15545,14 +15546,14 @@ export const Railway = {
     readonly id?: string | null | undefined;
     readonly owner?: string | null | undefined;
     readonly repo?: string | null | undefined;
-  }): Query<Template, RailwayGlobalError> =>
+  }): Query<Template, RailwayNotFound | RailwayGlobalError> =>
     root(
       "query",
       "template",
       Template,
       args,
       { code: "String", id: "String", owner: "String", repo: "String" },
-      globalErrors,
+      [RailwayNotFoundSpec, ...globalErrors],
       { type: "Template!" },
     ),
   templateMetrics: (args: { readonly id: string }): Query<TemplateMetrics, RailwayGlobalError> =>
