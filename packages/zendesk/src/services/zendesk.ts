@@ -12800,9 +12800,19 @@ export interface ListCommentsRequest {
   /** One of "agent", "end_user". If not specified it does not filter */
   role?: string | undefined;
 }
-export type TicketCommentsResponseCommentsList = Array<TicketCommentObject>;
-export interface TicketCommentsResponse {
-  comments?: TicketCommentsResponseCommentsList | undefined;
+export type ListCommentsResponseCommentsList = Array<TicketCommentObject>;
+export type ListCommentsResponseLinks = ItamAssetsResponseLinks;
+export type ListCommentsResponseMeta = ItamAssetsResponseMeta;
+export interface ListCommentsResponse {
+  comments?: ListCommentsResponseCommentsList | undefined;
+  /** the total record count */
+  count?: number | undefined;
+  /** the URL of the next page */
+  next_page?: string | null | undefined;
+  /** the URL of the previous page */
+  previous_page?: string | null | undefined;
+  links?: ItamAssetsResponseLinks | undefined;
+  meta?: ItamAssetsResponseMeta | undefined;
 }
 export interface ListCompactViewsRequest {}
 export type ListConversationLogForTicketRequestPage = ListAuditLogsRequestPage;
@@ -14120,7 +14130,9 @@ export type ListTicketCollaboratorsResponse = { [key: string]: unknown | undefin
 export type ListTicketCollaboratorsResponse2 = ListTicketCollaboratorsResponse;
 export type ListTicketCommentsRequestSortOrder = "asc" | "desc";
 export type ListTicketCommentsRequestSort = "created_at" | "-created_at";
-export type ListTicketCommentsRequestPage = ListAuditLogsRequestPage;
+/** Cursor pagination parameters (JSON:API style) */
+export type ListTicketCommentsRequestPageCase1 = DynamicContentListVariantsRequestPageCase1;
+export type ListTicketCommentsRequestPage = number | DynamicContentListVariantsRequestPageCase1;
 export interface ListTicketCommentsRequest {
   /** The ID of the ticket */
   ticket_id: number;
@@ -14134,8 +14146,22 @@ export interface ListTicketCommentsRequest {
   sort_order?: ListTicketCommentsRequestSortOrder | (string & {}) | undefined;
   /** Cursor pagination sort value. Use `created_at` for ascending order or `-created_at` for descending order */
   sort?: ListTicketCommentsRequestSort | (string & {}) | undefined;
-  /** Cursor-based pagination parameters (JSON:API style). Supports nested parameters: - `page[size]` - Number of records per page (default varies by endpoint, typically 100) - `page[after]` - Cursor token to fetch records after this position - `page[before]` - Cursor token to fetch records before this position Example: `?page[size]=50&page[after]=eyJvIjoiaWQiLCJ2IjoiYVFFPSJ9` */
-  page?: ListAuditLogsRequestPage | undefined;
+  /** Pagination parameter. Supports both traditional offset and cursor-based pagination: - Traditional: `?page=2` (integer page number) - Cursor: `?page[size]=50&page[after]=cursor` (deepObject with size, after, before) These are mutually exclusive - use one format or the other, not both. */
+  page?: ListTicketCommentsRequestPage | undefined;
+}
+export type ListTicketCommentsResponseCommentsList = Array<TicketCommentObject>;
+export type ListTicketCommentsResponseLinks = ItamAssetsResponseLinks;
+export type ListTicketCommentsResponseMeta = ItamAssetsResponseMeta;
+export interface ListTicketCommentsResponse {
+  comments: ListTicketCommentsResponseCommentsList;
+  /** the total record count */
+  count?: number | undefined;
+  /** the URL of the next page */
+  next_page?: string | null | undefined;
+  /** the URL of the previous page */
+  previous_page?: string | null | undefined;
+  links?: ItamAssetsResponseLinks | undefined;
+  meta?: ItamAssetsResponseMeta | undefined;
 }
 export interface ListTicketContentPinsRequest {
   /** The id of the ticket for which to list content pins */
@@ -16657,7 +16683,7 @@ export interface AccountSettingsBrandingInput {
 }
 /** Multi-brand settings. See `settings_controller_support.rb` (`args_transformation_map['brands']`). */
 export interface AccountSettingsBrandsInput {
-  /** Silently dropped without effect unless the account has `has_brand_user_separation_scope_query_param?` (`settings_controller_support.rb`). */
+  /** Ignored unless the account is eligible for Full Separation EAP (`has_brand_user_separation_eap?` in `settings_controller_support.rb`). */
   brand_user_separation_scope_query_default?: string | undefined;
   default_brand_id?: number | undefined;
   end_user_across_brand_requests?: boolean | undefined;
@@ -17049,6 +17075,7 @@ export interface AccountSettingsTicketsInput {
   agent_email_ccs_become_followers?: boolean | undefined;
   agent_invitation_enabled?: boolean | undefined;
   agent_ticket_deletion?: boolean | undefined;
+  allow_group_agents_as_followers_via_email_ccs?: boolean | undefined;
   allow_group_reset?: boolean | undefined;
   app_shortcuts_context_panel_enabled?: boolean | undefined;
   assign_tickets_upon_solve?: boolean | undefined;
@@ -26755,12 +26782,12 @@ export type ListCommentsError = ZendeskOpError;
 /** Listing Comments #### Pagination - Cursor pagination (recommended) - Offset pagination See [Pagination](/api-reference/introduction/pagination/). #### Sorting By default, comments are sorted by creation date in ascending order. When using cursor pagination, use the following parameter to change the sort order: When using offset pagination, use the following parameters to change the sort order: #### Allowed For * End Users */
 export const listComments: API.OperationMethod<
   ListCommentsRequest,
-  TicketCommentsResponse,
+  ListCommentsResponse,
   ListCommentsError,
   ZendeskOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16288, __c509, 0) as any as S.Schema<ListCommentsRequest>,
-  output: __S(16321, __c510, 1) as any as S.Schema<TicketCommentsResponse>,
+  output: __S(16289, __c509, 1) as any as S.Schema<ListCommentsResponse>,
   errors: [],
   serviceErrors: ZendeskServiceErrors,
   protocol: ZendeskProtocol,
@@ -28415,21 +28442,31 @@ export const listTicketCollaborators: API.OperationMethod<
 
 export type ListTicketCommentsError = ZendeskOpError;
 /** List Comments Returns the comments added to the ticket. Each comment may include a `content_url` for an attachment or a `recording_url` for a voice comment that points to a file that may be hosted externally. For security reasons, take care not to inadvertently send Zendesk authentication credentials to third parties when attempting to access these files. See [Working with url properties](/documentation/api-basics/best-practices/working-with-url-properties/). #### Pagination - Cursor pagination (recommended) - Offset pagination See [Pagination](/api-reference/introduction/pagination/). Returns a maximum of 100 records per page. #### Sorting By default, comments are sorted by creation date in ascending order. When using cursor pagination, use the following parameter to change the sort order: When using offset pagination, use the following parameters to change the sort order: #### Allowed For * Agents */
-export const listTicketComments: API.OperationMethod<
+export const listTicketComments: API.PaginatedOperationMethod<
   ListTicketCommentsRequest,
-  TicketCommentsResponse,
+  ListTicketCommentsResponse,
   ListTicketCommentsError,
-  ZendeskOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(19744, __c617, 0) as any as S.Schema<ListTicketCommentsRequest>,
-  output: __S(16321, __c510, 1) as any as S.Schema<TicketCommentsResponse>,
-  errors: [],
-  serviceErrors: ZendeskServiceErrors,
-  protocol: ZendeskProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListTicketComments",
-}));
+  ZendeskOpContext,
+  TicketCommentObject
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(19744, __c617, 0) as any as S.Schema<ListTicketCommentsRequest>,
+    output: __S(19745, __c617, 1) as any as S.Schema<ListTicketCommentsResponse>,
+    errors: [],
+    serviceErrors: ZendeskServiceErrors,
+    protocol: ZendeskProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListTicketComments",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "next_page",
+      items: "comments",
+    } as const,
+  }),
+  paginatePageNumber,
+) as any;
 
 export type ListTicketContentPinsError = ZendeskOpError;
 /** List Ticket Content Pins Lists the content pins for a specific ticket. Content pins are used to pin related content such as articles to a ticket for quick access. This endpoint returns the content pins associated with the specified ticket id. #### Allowed For * Agents */
@@ -42492,18 +42529,23 @@ function __c509(j: number): any {
           T.Http({ method: "GET", uri: "/api/v2/requests/{request_id}/comments", code: 200 }),
         ),
       ).annotate({ identifier: "ListCommentsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          comments: S.optional(__S(16320, __c510, 0)),
+          count: S.optional(S.Number),
+          next_page: S.optional(S.NullOr(S.String)),
+          previous_page: S.optional(S.NullOr(S.String)),
+          links: S.optional(__S(7712, __c241, 0)),
+          meta: S.optional(__S(7713, __c241, 1)),
+        }),
+      ).annotate({ identifier: "ListCommentsResponse" });
   }
 }
 function __c510(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(1504, __c47, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          comments: S.optional(__S(16320, __c510, 0)),
-        }),
-      ).annotate({ identifier: "TicketCommentsResponse" });
   }
 }
 function __c511(j: number): any {
@@ -44415,9 +44457,20 @@ function __c617(j: number): any {
           per_page: S.optional(S.Number.pipe(T.Query())),
           sort_order: S.optional(S.String.pipe(T.Query())),
           sort: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(__S(10976, __c343, 0).pipe(T.Query(), T.DeepObject())),
+          page: S.optional(S.Unknown.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v2/tickets/{ticket_id}/comments", code: 200 })),
       ).annotate({ identifier: "ListTicketCommentsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          comments: __S(16320, __c510, 0),
+          count: S.optional(S.Number),
+          next_page: S.optional(S.NullOr(S.String)),
+          previous_page: S.optional(S.NullOr(S.String)),
+          links: S.optional(__S(7712, __c241, 0)),
+          meta: S.optional(__S(7713, __c241, 1)),
+        }),
+      ).annotate({ identifier: "ListTicketCommentsResponse" });
   }
 }
 function __c618(j: number): any {
@@ -47990,6 +48043,7 @@ function __c803(j: number): any {
           agent_email_ccs_become_followers: S.optional(S.Boolean),
           agent_invitation_enabled: S.optional(S.Boolean),
           agent_ticket_deletion: S.optional(S.Boolean),
+          allow_group_agents_as_followers_via_email_ccs: S.optional(S.Boolean),
           allow_group_reset: S.optional(S.Boolean),
           app_shortcuts_context_panel_enabled: S.optional(S.Boolean),
           assign_tickets_upon_solve: S.optional(S.Boolean),
