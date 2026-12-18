@@ -249,7 +249,7 @@ export interface SearchInfoResponse {
   /** Whether AI search is enabled for the team */
   is_ai_search_enabled: boolean;
 }
-/** The list of messages to rotate through as a loading indicator. Maximum of 10 messages. */
+/** The list of messages to rotate through as a loading indicator. Maximum of 10 messages, each 1 to 50 characters long. */
 export type SetStatusRequestLoadingMessagesList = Array<string>;
 export interface SetStatusRequest {
   /** Channel ID containing the assistant thread. */
@@ -258,7 +258,7 @@ export interface SetStatusRequest {
   thread_ts: string;
   /** Status of the specified bot user, e.g., 'is thinking...'. A two minute timeout applies, which will cause the status to be removed if no message has been sent. */
   status: string;
-  /** The list of messages to rotate through as a loading indicator. Maximum of 10 messages. */
+  /** The list of messages to rotate through as a loading indicator. Maximum of 10 messages, each 1 to 50 characters long. */
   loading_messages?: SetStatusRequestLoadingMessagesList | undefined;
   /** Emoji to use as the icon for this message. Overrides `icon_url`. */
   icon_emoji?: string | undefined;
