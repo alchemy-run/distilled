@@ -41,7 +41,10 @@ export const QuestradeProtocol = /*@__PURE__*/ restProtocol({
   // up.
   credentials: /*@__PURE__*/ Effect.flatten(Credentials),
   baseUrl: (creds) => creds.apiServer,
-  headers: (creds) => ({ authorization: `Bearer ${Redacted.value(creds.accessToken)}` }),
+  headers: (creds): Record<string, string> => {
+    const token = Redacted.value(creds.accessToken);
+    return token === "" ? {} : { authorization: `Bearer ${token}` };
+  },
   unknownError: (info) => new UnknownQuestradeError(unknownErrorProps(info)),
   parseError: ({ body, cause }) => new QuestradeParseError({ body, cause }),
 });
