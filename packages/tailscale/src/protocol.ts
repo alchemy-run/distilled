@@ -76,9 +76,10 @@ const decodeRawString = (
 const TailscaleProtocolRest = /*@__PURE__*/ restProtocol({
   credentials: /*@__PURE__*/ Effect.flatten(Credentials),
   baseUrl: (creds) => creds.apiBaseUrl,
-  headers: (creds) => ({
-    Authorization: `Bearer ${Redacted.value(creds.token)}`,
-  }),
+  headers: (creds): Record<string, string> => {
+    const token = Redacted.value(creds.token);
+    return token === "" ? {} : { Authorization: `Bearer ${token}` };
+  },
   unknownError: (info) => new UnknownTailscaleError(unknownErrorProps(info)),
   parseError: ({ body, cause }) => new TailscaleParseError({ body, cause }),
 });
