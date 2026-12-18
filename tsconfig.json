@@ -278,6 +278,8 @@
     },
     { "path": "./packages/verified/tsconfig.json" },
     { "path": "./packages/verified/tsconfig.scripts.json" },
+    { "path": "./packages/verified-inc/tsconfig.json" },
+    { "path": "./packages/verified-inc/tsconfig.scripts.json" },
     { "path": "./packages/wechat/tsconfig.json" },
     { "path": "./packages/wechat/tsconfig.scripts.json" },
     {

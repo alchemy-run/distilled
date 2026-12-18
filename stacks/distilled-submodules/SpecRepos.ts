@@ -221,6 +221,8 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "vanta" },
   { package: "vercel" },
   { package: "verified" },
+  // Markdown twins of the docs.verified.inc/reference/api pages (Verified Inc).
+  { package: "verified-inc" },
   // Viber publishes no API description: the mirror transcribes the REST Bot
   // API and Channels Post API reference pages.
   { package: "viber" },
