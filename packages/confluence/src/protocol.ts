@@ -5,7 +5,10 @@
  *   request:  credentials -> `Authorization: Basic ...` (API token) or
  *             `Bearer ...` (OAuth token) + base URL (the site URL, or the
  *             API gateway for a cloud ID) + `/wiki/api/v2`, resolved from
- *             the calling fiber on every request
+ *             the calling fiber on every request. The OAuth token exchange
+ *             (`T.Http({ server: "oauth" })`) goes to the credentials' base
+ *             URL as is, without an `Authorization` header when the
+ *             credentials carry none.
  *
  *   response: 2xx JSON is the payload; non-2xx `{ errors: [...] }` bodies
  *             map to the operation's typed error classes, then the shared
@@ -60,7 +63,8 @@ const str = (value: unknown): string | undefined =>
  * `ContentPermissionErrorResponse` and `DatabaseErrorResponse`). The code is
  * the first error's `code`; the message is each error's `title`, with its
  * `detail` after a colon, joined with `; `. The API gateway
- * (`api.atlassian.com`) answers `{ code, message }` instead.
+ * (`api.atlassian.com`) answers `{ code, message }` instead, and the OAuth
+ * token endpoint `{ error, error_description }`.
  */
 const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   if (body === null || typeof body !== "object") return undefined;
@@ -78,21 +82,25 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
       if (text !== undefined) parts.push(text);
     }
   }
-  code ??= str(rec.code) ?? (typeof rec.code === "number" ? rec.code : undefined);
-  const message = str(rec.message);
+  code ??= str(rec.code) ?? (typeof rec.code === "number" ? rec.code : undefined) ?? str(rec.error);
+  const message = str(rec.message) ?? str(rec.error_description);
   if (message !== undefined) parts.push(message);
   if (parts.length === 0 && code === undefined) return undefined;
   return { code, message: parts.length === 0 ? undefined : parts.join("; ") };
 };
 
+const OAUTH_SERVER = "oauth";
+
 export const ConfluenceProtocol = /*@__PURE__*/ restProtocol({
   // Resolved on the calling fiber per request, so a Credentials layer that
   // rotates tokens is picked up without rebuilding anything.
   credentials: /*@__PURE__*/ Effect.flatten(Credentials),
-  baseUrl: (creds) => `${creds.baseUrl}${API_PATH}`,
-  headers: (creds) => ({
-    Authorization: Redacted.value(creds.authorization),
-  }),
+  baseUrl: (creds, { server }) =>
+    server === OAUTH_SERVER ? creds.baseUrl : `${creds.baseUrl}${API_PATH}`,
+  headers: (creds): Record<string, string> => {
+    const authorization = Redacted.value(creds.authorization);
+    return authorization === "" ? {} : { Authorization: authorization };
+  },
   errorEnvelope,
   unknownError: (info) => new UnknownConfluenceError(unknownErrorProps(info)),
   parseError: ({ body, cause }) => new ConfluenceParseError({ body, cause }),

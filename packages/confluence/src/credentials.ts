@@ -12,7 +12,8 @@
  * - an OAuth 2.0 (3LO) access token, sent as `Bearer <token>`
  *   (https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/);
  * - an OAuth 2.0 (3LO) refresh token, exchanged for access tokens at
- *   `https://auth.atlassian.com/oauth/token`.
+ *   `https://auth.atlassian.com/oauth/token` with the `refreshOAuthToken`
+ *   operation.
  *
  * And two kinds of base URL. The site URL (`https://acme.atlassian.net`, the
  * host of the spec's server) takes an unscoped API token. OAuth tokens and scoped API
@@ -30,16 +31,15 @@ import { toBase64 } from "@distilled.cloud/core/base64";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { lenient } from "@distilled.cloud/core/response-validation";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
-import * as Schema from "effect/Schema";
 import { TokenRequestFailed } from "./errors.ts";
 
 /** The Atlassian API gateway that OAuth tokens and scoped API tokens call. */
@@ -184,15 +184,11 @@ export interface RefreshTokenConfig {
   readonly cloudId: string;
   /** Called with every exchange, to store `tokens.refreshToken`. */
   readonly onRefresh?: (tokens: Tokens) => Effect.Effect<void>;
-  /** Default {@link TOKEN_URL}. */
+  /** Default {@link TOKEN_URL}. It ends with `/oauth/token`. */
   readonly tokenUrl?: string;
 }
 
-const TokenResponse = /*@__PURE__*/ Schema.Struct({
-  access_token: Schema.String,
-  refresh_token: /*@__PURE__*/ Schema.optional(Schema.String),
-  expires_in: /*@__PURE__*/ Schema.optional(Schema.Number),
-});
+const TOKEN_PATH = "/oauth/token";
 
 const exchangeFailed = (reason: string, status?: number) =>
   new TokenRequestFailed({
@@ -200,12 +196,16 @@ const exchangeFailed = (reason: string, status?: number) =>
     status,
   });
 
+const reveal = (value: unknown): unknown =>
+  Redacted.isRedacted(value) ? Redacted.value(value) : value;
+
 /**
  * Builds the refresh-token cache. The returned effect exchanges the refresh
- * token through the captured `HttpClient` on first use, reuses the access
- * token until 60 seconds before it expires, then exchanges the refresh token
- * the last exchange returned. Concurrent calls on a cold or stale cache
- * share one exchange (core `refreshing`), so no refresh token is spent twice.
+ * token with the `refreshOAuthToken` operation, through the captured
+ * `HttpClient`, on first use, reuses the access token until 60 seconds
+ * before it expires, then exchanges the refresh token the last exchange
+ * returned. Concurrent calls on a cold or stale cache share one exchange
+ * (core `refreshing`), so no refresh token is spent twice.
  */
 export const makeRefreshToken = (
   config: RefreshTokenConfig,
@@ -220,31 +220,52 @@ export const makeRefreshToken = (
       return yield* new ConfigError({ message: "Confluence OAuth credentials need a clientId" });
     }
     const baseUrl = yield* siteBaseUrl({ cloudId: config.cloudId });
+    const tokenUrl = config.tokenUrl ?? TOKEN_URL;
+    if (!tokenUrl.endsWith(TOKEN_PATH)) {
+      return yield* new ConfigError({
+        message: `Confluence OAuth token URL does not end with ${TOKEN_PATH}: ${tokenUrl}`,
+      });
+    }
+    const tokenEndpoint = yield* check({
+      authorization: Redacted.make(""),
+      baseUrl: tokenUrl.slice(0, -TOKEN_PATH.length),
+    });
+    let status: number | undefined;
+    const tapped = HttpClient.tap(client, (response) =>
+      Effect.sync(() => {
+        status = response.status;
+      }),
+    );
     let next = config.refreshToken;
     const exchange = Effect.gen(function* () {
-      const response = yield* client
-        .execute(
-          HttpClientRequest.post(config.tokenUrl ?? TOKEN_URL).pipe(
-            HttpClientRequest.bodyJsonUnsafe({
-              grant_type: "refresh_token",
-              client_id: config.clientId,
-              client_secret: Redacted.value(config.clientSecret),
-              refresh_token: Redacted.value(next),
-            }),
-          ),
-        )
-        .pipe(
-          Effect.flatMap(HttpClientResponse.filterStatusOk),
-          Effect.mapError((cause) => exchangeFailed(cause.message, cause.response?.status)),
-        );
-      const body = yield* HttpClientResponse.schemaBodyJson(TokenResponse)(response).pipe(
-        Effect.mapError(() => exchangeFailed("the answer has no access_token", response.status)),
+      status = undefined;
+      const { refreshOAuthToken } = yield* loadModule(() => import("./token-operation.ts")).pipe(
+        Effect.mapError((cause) => exchangeFailed(cause.message)),
       );
+      const body = yield* refreshOAuthToken({
+        grant_type: "refresh_token",
+        client_id: config.clientId,
+        client_secret: config.clientSecret,
+        refresh_token: next,
+      }).pipe(
+        Effect.provide(lenient),
+        Effect.provideService(Credentials, Effect.succeed(tokenEndpoint)),
+        Effect.provideService(HttpClient.HttpClient, tapped),
+        Effect.mapError((cause) => exchangeFailed(cause.message || cause._tag, status)),
+      );
+      const accessToken = reveal(body?.access_token);
+      if (typeof accessToken !== "string" || accessToken === "") {
+        return yield* exchangeFailed("the answer has no access_token", status);
+      }
+      const refreshToken = reveal(body.refresh_token);
       const tokens: Tokens = {
-        accessToken: Redacted.make(body.access_token),
-        refreshToken: body.refresh_token === undefined ? next : Redacted.make(body.refresh_token),
+        accessToken: Redacted.make(accessToken),
+        refreshToken:
+          typeof refreshToken === "string" && refreshToken !== ""
+            ? Redacted.make(refreshToken)
+            : next,
         expiresInSeconds:
-          body.expires_in !== undefined && body.expires_in > 0 ? body.expires_in : 3600,
+          typeof body.expires_in === "number" && body.expires_in > 0 ? body.expires_in : 3600,
       };
       next = tokens.refreshToken;
       if (config.onRefresh) yield* config.onRefresh(tokens);
