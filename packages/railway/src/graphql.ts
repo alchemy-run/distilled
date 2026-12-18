@@ -322,6 +322,34 @@ const RailwayValidationErrorSpec: ErrorSpec<RailwayValidationError> = errorSpec(
   { global: true },
 );
 
+/** The volume instance already has a backup deletion running, so another one cannot start yet. Wait for it to finish, observing the backup list, before deleting another. */
+export class RailwayVolumeBackupDeletionInProgress extends S.TaggedError<RailwayVolumeBackupDeletionInProgress>()(
+  "RailwayVolumeBackupDeletionInProgress",
+  errorFields,
+).pipe(Category.withConflictError, Category.withRetryable()) {}
+const RailwayVolumeBackupDeletionInProgressSpec: ErrorSpec<RailwayVolumeBackupDeletionInProgress> =
+  errorSpec(
+    RailwayVolumeBackupDeletionInProgress,
+    "RailwayVolumeBackupDeletionInProgress",
+    [{ messageIncludes: "Backup deletion already in progress" }],
+    { retryable: true },
+  );
+
+/** The volume instance already has a backup running, so another one cannot start yet. Wait for it to finish, observing the backup list, before creating another. */
+export class RailwayVolumeBackupInProgress extends S.TaggedError<RailwayVolumeBackupInProgress>()(
+  "RailwayVolumeBackupInProgress",
+  errorFields,
+).pipe(Category.withConflictError, Category.withRetryable()) {}
+const RailwayVolumeBackupInProgressSpec: ErrorSpec<RailwayVolumeBackupInProgress> = errorSpec(
+  RailwayVolumeBackupInProgress,
+  "RailwayVolumeBackupInProgress",
+  [
+    { messageIncludes: "Backup already in progress" },
+    { messageIncludes: "This volume is busy (taking a backup)" },
+  ],
+  { retryable: true },
+);
+
 /** Errors every Railway root field can return. */
 export type RailwayGlobalError =
   | RailwayForbidden
@@ -362,7 +390,9 @@ export type RailwayError =
   | RailwayServiceHasVolume
   | RailwayServiceInstanceNotFound
   | RailwayUnauthenticated
-  | RailwayValidationError;
+  | RailwayValidationError
+  | RailwayVolumeBackupDeletionInProgress
+  | RailwayVolumeBackupInProgress;
 
 export type AccessGroupSource = "MANUAL";
 
@@ -18943,27 +18973,30 @@ export const Railway = {
   volumeInstanceBackupCreate: (args: {
     readonly volumeInstanceId: string;
     readonly name?: string | null | undefined;
-  }): Query<WorkflowId, RailwayNotFound | RailwayGlobalError> =>
+  }): Query<WorkflowId, RailwayNotFound | RailwayVolumeBackupInProgress | RailwayGlobalError> =>
     root(
       "mutation",
       "volumeInstanceBackupCreate",
       WorkflowId,
       args,
       { name: "String", volumeInstanceId: "String!" },
-      [RailwayNotFoundSpec, ...globalErrors],
+      [RailwayNotFoundSpec, RailwayVolumeBackupInProgressSpec, ...globalErrors],
       { type: "WorkflowId!" },
     ),
   volumeInstanceBackupDelete: (args: {
     readonly volumeInstanceBackupId: string;
     readonly volumeInstanceId: string;
-  }): Query<WorkflowId, RailwayNotFound | RailwayGlobalError> =>
+  }): Query<
+    WorkflowId,
+    RailwayNotFound | RailwayVolumeBackupDeletionInProgress | RailwayGlobalError
+  > =>
     root(
       "mutation",
       "volumeInstanceBackupDelete",
       WorkflowId,
       args,
       { volumeInstanceBackupId: "String!", volumeInstanceId: "String!" },
-      [RailwayNotFoundSpec, ...globalErrors],
+      [RailwayNotFoundSpec, RailwayVolumeBackupDeletionInProgressSpec, ...globalErrors],
       { type: "WorkflowId!" },
     ),
   volumeInstanceBackupLock: (args: {
