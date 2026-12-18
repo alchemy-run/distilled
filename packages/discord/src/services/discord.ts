@@ -16873,7 +16873,7 @@ function __c188(j: number): any {
       return S.suspend(() =>
         S.Struct({
           code: S.String.pipe(T.Label()),
-          target_users_file: S.Unknown.pipe(T.FormDataFile()),
+          target_users_file: S.Unknown,
         }).pipe(
           T.Http({
             method: "PUT",
@@ -17468,7 +17468,7 @@ function __c206(j: number): any {
       return S.suspend(() =>
         S.Struct({
           application_id: S.String.pipe(T.Label()),
-          file: S.Unknown.pipe(T.FormDataFile()),
+          file: S.Unknown,
         }).pipe(
           T.Http({
             method: "POST",
@@ -18354,7 +18354,7 @@ function __c229(j: number): any {
           name: S.String,
           tags: S.String,
           description: S.optional(S.NullOr(S.String)),
-          file: S.Unknown.pipe(T.FormDataFile()),
+          file: S.Unknown,
         }).pipe(
           T.Http({
             method: "POST",
