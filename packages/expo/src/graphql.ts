@@ -15721,63 +15721,86 @@ export const WorkflowRunCancelReason: TypeMeta = {
 };
 
 const AcceptUserInvitationResultFields: TypeMeta["fields"] = {
-  success: scalarField("success"),
+  success: scalarField("success", { type: "Boolean!" }),
 };
 
 const AccessTokenFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  lastUsedAt: scalarField("lastUsedAt"),
-  note: scalarField("note"),
-  owner: objectField("owner", Actor),
-  revokedAt: scalarField("revokedAt"),
-  scopes: listField("scopes", AccessTokenScope),
-  updatedAt: scalarField("updatedAt"),
-  visibleTokenPrefix: scalarField("visibleTokenPrefix"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  lastUsedAt: scalarField("lastUsedAt", { type: "DateTime", check: "string" }),
+  note: scalarField("note", { type: "String" }),
+  owner: objectField("owner", Actor, undefined, "Actor!"),
+  revokedAt: scalarField("revokedAt", { type: "DateTime", check: "string" }),
+  scopes: listField("scopes", AccessTokenScope, undefined, "[AccessTokenScope!]"),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  visibleTokenPrefix: scalarField("visibleTokenPrefix", { type: "String!" }),
 };
 
 const AccessTokenMutationFields: TypeMeta["fields"] = {
-  createAccessToken: objectField("createAccessToken", CreateAccessTokenResponse, {
-    createAccessTokenData: "CreateAccessTokenInput!",
-  }),
-  deleteAccessToken: objectField("deleteAccessToken", DeleteAccessTokenResult, { id: "ID!" }),
-  setAccessTokenRevoked: objectField("setAccessTokenRevoked", AccessToken, {
-    id: "ID!",
-    revoked: "Boolean",
-  }),
+  createAccessToken: objectField(
+    "createAccessToken",
+    CreateAccessTokenResponse,
+    { createAccessTokenData: "CreateAccessTokenInput!" },
+    "CreateAccessTokenResponse!",
+  ),
+  deleteAccessToken: objectField(
+    "deleteAccessToken",
+    DeleteAccessTokenResult,
+    { id: "ID!" },
+    "DeleteAccessTokenResult!",
+  ),
+  setAccessTokenRevoked: objectField(
+    "setAccessTokenRevoked",
+    AccessToken,
+    { id: "ID!", revoked: "Boolean" },
+    "AccessToken!",
+  ),
 };
 
 const AccessTokenScopeFields: TypeMeta["fields"] = {
-  accountID: scalarField("accountID"),
-  permissions: scalarField("permissions"),
-  type: scalarField("type"),
+  accountID: scalarField("accountID", { type: "ID" }),
+  permissions: scalarField("permissions", { type: "[Permission!]!", check: "string" }),
+  type: scalarField("type", { type: "AccessTokenScopeType!", check: "string" }),
 };
 
 const AccessibleGitHubAppInstallationFields: TypeMeta["fields"] = {
-  account: objectField("account", AccessibleGitHubAppInstallationAccount),
-  installationIdentifier: scalarField("installationIdentifier"),
+  account: objectField(
+    "account",
+    AccessibleGitHubAppInstallationAccount,
+    undefined,
+    "AccessibleGitHubAppInstallationAccount!",
+  ),
+  installationIdentifier: scalarField("installationIdentifier", { type: "Int!" }),
 };
 
 const AccessibleGitHubAppInstallationAccountFields: TypeMeta["fields"] = {
-  avatarUrl: scalarField("avatarUrl"),
-  login: scalarField("login"),
-  type: scalarField("type"),
+  avatarUrl: scalarField("avatarUrl", { type: "String!" }),
+  login: scalarField("login", { type: "String!" }),
+  type: scalarField("type", { type: "GitHubAppInstallationAccountType!", check: "string" }),
 };
 
 const AccessibleGitHubRepositoryFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
-  name: scalarField("name"),
-  nodeId: scalarField("nodeId"),
-  owner: objectField("owner", AccessibleGitHubRepositoryOwner),
-  private: scalarField("private"),
+  id: scalarField("id", { type: "Int!" }),
+  name: scalarField("name", { type: "String!" }),
+  nodeId: scalarField("nodeId", { type: "String!" }),
+  owner: objectField(
+    "owner",
+    AccessibleGitHubRepositoryOwner,
+    undefined,
+    "AccessibleGitHubRepositoryOwner!",
+  ),
+  private: scalarField("private", { type: "Boolean!" }),
 };
 
 const AccessibleGitHubRepositoryOwnerFields: TypeMeta["fields"] = {
-  login: scalarField("login"),
+  login: scalarField("login", { type: "String!" }),
 };
 
 const AccountFields: TypeMeta["fields"] = {
-  accountFeatureGates: scalarField("accountFeatureGates", { argTypes: { filter: "[String!]" } }),
+  accountFeatureGates: scalarField("accountFeatureGates", {
+    argTypes: { filter: "[String!]" },
+    type: "JSONObject!",
+  }),
   activityTimelineProjectActivities: listField(
     "activityTimelineProjectActivities",
     ActivityTimelineProjectActivity,
@@ -15786,107 +15809,183 @@ const AccountFields: TypeMeta["fields"] = {
       filterTypes: "[ActivityTimelineProjectActivityType!]",
       limit: "Int!",
     },
+    "[ActivityTimelineProjectActivity!]!",
   ),
-  agentProviderConnections: listField("agentProviderConnections", AgentProviderConnection),
-  appCount: scalarField("appCount"),
-  appleAppIdentifiers: listField("appleAppIdentifiers", AppleAppIdentifier, {
-    bundleIdentifier: "String",
-  }),
-  appleDevicesPaginated: connectionField("appleDevicesPaginated", AppleDevice, {
-    after: "String",
-    before: "String",
-    filter: "AppleDeviceFilterInput",
-    first: "Int",
-    last: "Int",
-  }),
+  agentProviderConnections: listField(
+    "agentProviderConnections",
+    AgentProviderConnection,
+    undefined,
+    "[AgentProviderConnection!]!",
+  ),
+  appCount: scalarField("appCount", { type: "Int!" }),
+  appleAppIdentifiers: listField(
+    "appleAppIdentifiers",
+    AppleAppIdentifier,
+    { bundleIdentifier: "String" },
+    "[AppleAppIdentifier!]!",
+  ),
+  appleDevicesPaginated: connectionField(
+    "appleDevicesPaginated",
+    AppleDevice,
+    {
+      after: "String",
+      before: "String",
+      filter: "AppleDeviceFilterInput",
+      first: "Int",
+      last: "Int",
+    },
+    "AccountAppleDevicesConnection!",
+  ),
   appleDistributionCertificates: listField(
     "appleDistributionCertificates",
     AppleDistributionCertificate,
+    undefined,
+    "[AppleDistributionCertificate!]!",
   ),
   appleDistributionCertificatesPaginated: connectionField(
     "appleDistributionCertificatesPaginated",
     AppleDistributionCertificate,
     { after: "String", before: "String", first: "Int", last: "Int" },
+    "AccountAppleDistributionCertificatesConnection!",
   ),
-  appleProvisioningProfiles: listField("appleProvisioningProfiles", AppleProvisioningProfile, {
-    appleAppIdentifierId: "ID",
-  }),
+  appleProvisioningProfiles: listField(
+    "appleProvisioningProfiles",
+    AppleProvisioningProfile,
+    { appleAppIdentifierId: "ID" },
+    "[AppleProvisioningProfile!]!",
+  ),
   appleProvisioningProfilesPaginated: connectionField(
     "appleProvisioningProfilesPaginated",
     AppleProvisioningProfile,
     { after: "String", before: "String", first: "Int", last: "Int" },
+    "AccountAppleProvisioningProfilesConnection!",
   ),
-  applePushKeys: listField("applePushKeys", ApplePushKey),
-  applePushKeysPaginated: connectionField("applePushKeysPaginated", ApplePushKey, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
-  }),
-  appleTeams: listField("appleTeams", AppleTeam, {
-    appleTeamIdentifier: "String",
-    limit: "Int",
-    offset: "Int",
-  }),
-  appleTeamsPaginated: connectionField("appleTeamsPaginated", AppleTeam, {
-    after: "String",
-    before: "String",
-    filter: "AppleTeamFilterInput",
-    first: "Int",
-    last: "Int",
-  }),
-  apps: listField("apps", App, { includeUnpublished: "Boolean", limit: "Int!", offset: "Int!" }),
-  appsPaginated: connectionField("appsPaginated", App, {
-    after: "String",
-    before: "String",
-    filter: "AccountAppsFilterInput",
-    first: "Int",
-    last: "Int",
-  }),
-  appStoreConnectApiKeys: listField("appStoreConnectApiKeys", AppStoreConnectApiKey),
+  applePushKeys: listField("applePushKeys", ApplePushKey, undefined, "[ApplePushKey!]!"),
+  applePushKeysPaginated: connectionField(
+    "applePushKeysPaginated",
+    ApplePushKey,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "AccountApplePushKeysConnection!",
+  ),
+  appleTeams: listField(
+    "appleTeams",
+    AppleTeam,
+    { appleTeamIdentifier: "String", limit: "Int", offset: "Int" },
+    "[AppleTeam!]!",
+  ),
+  appleTeamsPaginated: connectionField(
+    "appleTeamsPaginated",
+    AppleTeam,
+    {
+      after: "String",
+      before: "String",
+      filter: "AppleTeamFilterInput",
+      first: "Int",
+      last: "Int",
+    },
+    "AccountAppleTeamsConnection!",
+  ),
+  apps: listField(
+    "apps",
+    App,
+    { includeUnpublished: "Boolean", limit: "Int!", offset: "Int!" },
+    "[App!]!",
+  ),
+  appsPaginated: connectionField(
+    "appsPaginated",
+    App,
+    {
+      after: "String",
+      before: "String",
+      filter: "AccountAppsFilterInput",
+      first: "Int",
+      last: "Int",
+    },
+    "AccountAppsConnection!",
+  ),
+  appStoreConnectApiKeys: listField(
+    "appStoreConnectApiKeys",
+    AppStoreConnectApiKey,
+    undefined,
+    "[AppStoreConnectApiKey!]!",
+  ),
   appStoreConnectApiKeysPaginated: connectionField(
     "appStoreConnectApiKeysPaginated",
     AppStoreConnectApiKey,
     { after: "String", before: "String", first: "Int", last: "Int" },
+    "AccountAppStoreConnectApiKeysConnection!",
   ),
-  auditLogsPaginated: connectionField("auditLogsPaginated", AuditLog, {
-    after: "String",
-    before: "String",
-    filter: "AuditLogFilterInput",
-    first: "Int",
-    last: "Int",
-  }),
-  billing: objectField("billing", Billing),
-  billingManagedByExpo: scalarField("billingManagedByExpo"),
-  billingPeriod: objectField("billingPeriod", BillingPeriod, { date: "DateTime!" }),
-  billingPeriodUsage: objectField("billingPeriodUsage", AccountBillingPeriodUsage, {
-    date: "DateTime!",
-  }),
-  concurrencyConsumers: objectField("concurrencyConsumers", ConcurrencyConsumer, { limit: "Int!" }),
-  convexTeamConnections: listField("convexTeamConnections", ConvexTeamConnection),
-  createdAt: scalarField("createdAt"),
-  credentialsProtectionEnabled: scalarField("credentialsProtectionEnabled"),
-  deviceRunSessionsPaginated: connectionField("deviceRunSessionsPaginated", DeviceRunSession, {
-    after: "String",
-    before: "String",
-    filter: "AccountDeviceRunSessionFilterInput",
-    first: "Int",
-    last: "Int",
-  }),
-  displayName: scalarField("displayName"),
-  environmentSecrets: listField("environmentSecrets", EnvironmentSecret, {
-    excludeProductionOnly: "Boolean",
-    filterNames: "[String!]",
-  }),
+  auditLogsPaginated: connectionField(
+    "auditLogsPaginated",
+    AuditLog,
+    { after: "String", before: "String", filter: "AuditLogFilterInput", first: "Int", last: "Int" },
+    "AuditLogConnection!",
+  ),
+  billing: objectField("billing", Billing, undefined, "Billing"),
+  billingManagedByExpo: scalarField("billingManagedByExpo", { type: "Boolean!" }),
+  billingPeriod: objectField(
+    "billingPeriod",
+    BillingPeriod,
+    { date: "DateTime!" },
+    "BillingPeriod!",
+  ),
+  billingPeriodUsage: objectField(
+    "billingPeriodUsage",
+    AccountBillingPeriodUsage,
+    { date: "DateTime!" },
+    "AccountBillingPeriodUsage",
+  ),
+  concurrencyConsumers: objectField(
+    "concurrencyConsumers",
+    ConcurrencyConsumer,
+    { limit: "Int!" },
+    "[ConcurrencyConsumer!]!",
+  ),
+  convexTeamConnections: listField(
+    "convexTeamConnections",
+    ConvexTeamConnection,
+    undefined,
+    "[ConvexTeamConnection!]!",
+  ),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  credentialsProtectionEnabled: scalarField("credentialsProtectionEnabled", { type: "Boolean!" }),
+  deviceRunSessionsPaginated: connectionField(
+    "deviceRunSessionsPaginated",
+    DeviceRunSession,
+    {
+      after: "String",
+      before: "String",
+      filter: "AccountDeviceRunSessionFilterInput",
+      first: "Int",
+      last: "Int",
+    },
+    "AccountDeviceRunSessionsConnection!",
+  ),
+  displayName: scalarField("displayName", { type: "String" }),
+  environmentSecrets: listField(
+    "environmentSecrets",
+    EnvironmentSecret,
+    { excludeProductionOnly: "Boolean", filterNames: "[String!]" },
+    "[EnvironmentSecret!]!",
+  ),
   environmentVariableEnvironments: scalarField("environmentVariableEnvironments", {
     argTypes: { excludeProductionOnly: "Boolean" },
+    type: "[EnvironmentVariableEnvironment!]!",
+    check: "string",
   }),
-  environmentVariableProtectionEnabled: scalarField("environmentVariableProtectionEnabled"),
-  environmentVariables: listField("environmentVariables", EnvironmentVariable, {
-    environment: "EnvironmentVariableEnvironment",
-    excludeProductionOnly: "Boolean",
-    filterNames: "[String!]",
+  environmentVariableProtectionEnabled: scalarField("environmentVariableProtectionEnabled", {
+    type: "Boolean!",
   }),
+  environmentVariables: listField(
+    "environmentVariables",
+    EnvironmentVariable,
+    {
+      environment: "EnvironmentVariableEnvironment",
+      excludeProductionOnly: "Boolean",
+      filterNames: "[String!]",
+    },
+    "[EnvironmentVariable!]!",
+  ),
   environmentVariablesIncludingSensitive: listField(
     "environmentVariablesIncludingSensitive",
     EnvironmentVariableWithSecret,
@@ -15895,316 +15994,481 @@ const AccountFields: TypeMeta["fields"] = {
       excludeProductionOnly: "Boolean",
       filterNames: "[String!]",
     },
+    "[EnvironmentVariableWithSecret!]!",
   ),
-  githubAppInstallations: listField("githubAppInstallations", GitHubAppInstallation),
-  githubAppRegistration: objectField("githubAppRegistration", GitHubAppRegistration),
-  googleServiceAccountKeys: listField("googleServiceAccountKeys", GoogleServiceAccountKey),
+  githubAppInstallations: listField(
+    "githubAppInstallations",
+    GitHubAppInstallation,
+    undefined,
+    "[GitHubAppInstallation!]!",
+  ),
+  githubAppRegistration: objectField(
+    "githubAppRegistration",
+    GitHubAppRegistration,
+    undefined,
+    "GitHubAppRegistration",
+  ),
+  googleServiceAccountKeys: listField(
+    "googleServiceAccountKeys",
+    GoogleServiceAccountKey,
+    undefined,
+    "[GoogleServiceAccountKey!]!",
+  ),
   googleServiceAccountKeysPaginated: connectionField(
     "googleServiceAccountKeysPaginated",
     GoogleServiceAccountKey,
     { after: "String", before: "String", first: "Int", last: "Int" },
+    "AccountGoogleServiceAccountKeysConnection!",
   ),
-  id: scalarField("id"),
-  isCurrent: scalarField("isCurrent"),
-  isDisabled: scalarField("isDisabled"),
-  isFreeAppDevDomainTier: scalarField("isFreeAppDevDomainTier"),
-  isSSOEnabled: scalarField("isSSOEnabled"),
-  lastDeletionAttemptTime: scalarField("lastDeletionAttemptTime"),
-  logRocketOrganization: objectField("logRocketOrganization", LogRocketOrganization),
-  membersPaginated: connectionField("membersPaginated", UserPermission, {
-    after: "String",
-    before: "String",
-    filter: "AccountMembersFilterInput",
-    first: "Int",
-    last: "Int",
-    memberType: "AccountMemberType",
+  id: scalarField("id", { type: "ID!" }),
+  isCurrent: scalarField("isCurrent", { type: "Boolean!" }),
+  isDisabled: scalarField("isDisabled", { type: "Boolean!" }),
+  isFreeAppDevDomainTier: scalarField("isFreeAppDevDomainTier", { type: "Boolean!" }),
+  isSSOEnabled: scalarField("isSSOEnabled", { type: "Boolean!" }),
+  lastDeletionAttemptTime: scalarField("lastDeletionAttemptTime", {
+    type: "DateTime",
+    check: "string",
   }),
-  memberStats: objectField("memberStats", AccountMemberStats),
-  name: scalarField("name"),
-  observeIngestionPaused: scalarField("observeIngestionPaused"),
-  offers: listField("offers", Offer),
-  onboardingStats: objectField("onboardingStats", AccountOnboardingStats),
-  owner: objectField("owner", User),
-  ownerUserActor: objectField("ownerUserActor", UserActor),
-  pendingConcurrencyConsumers: objectField("pendingConcurrencyConsumers", ConcurrencyConsumer, {
-    limit: "Int!",
-  }),
-  pendingSentryInstallation: objectField("pendingSentryInstallation", PendingSentryInstallation),
+  logRocketOrganization: objectField(
+    "logRocketOrganization",
+    LogRocketOrganization,
+    undefined,
+    "LogRocketOrganization",
+  ),
+  membersPaginated: connectionField(
+    "membersPaginated",
+    UserPermission,
+    {
+      after: "String",
+      before: "String",
+      filter: "AccountMembersFilterInput",
+      first: "Int",
+      last: "Int",
+      memberType: "AccountMemberType",
+    },
+    "AccountMembersConnection!",
+  ),
+  memberStats: objectField("memberStats", AccountMemberStats, undefined, "AccountMemberStats!"),
+  name: scalarField("name", { type: "String!" }),
+  observeIngestionPaused: scalarField("observeIngestionPaused", { type: "Boolean!" }),
+  offers: listField("offers", Offer, undefined, "[Offer!]"),
+  onboardingStats: objectField(
+    "onboardingStats",
+    AccountOnboardingStats,
+    undefined,
+    "AccountOnboardingStats!",
+  ),
+  owner: objectField("owner", User, undefined, "User"),
+  ownerUserActor: objectField("ownerUserActor", UserActor, undefined, "UserActor"),
+  pendingConcurrencyConsumers: objectField(
+    "pendingConcurrencyConsumers",
+    ConcurrencyConsumer,
+    { limit: "Int!" },
+    "[ConcurrencyConsumer!]!",
+  ),
+  pendingSentryInstallation: objectField(
+    "pendingSentryInstallation",
+    PendingSentryInstallation,
+    undefined,
+    "PendingSentryInstallation",
+  ),
   posthogOrganizationConnection: objectField(
     "posthogOrganizationConnection",
     PostHogOrganizationConnection,
+    undefined,
+    "PostHogOrganizationConnection",
   ),
-  profileImageUrl: scalarField("profileImageUrl"),
-  pushSecurityEnabled: scalarField("pushSecurityEnabled"),
-  requireTwoFactor: scalarField("requireTwoFactor"),
-  sentryInstallation: objectField("sentryInstallation", SentryInstallation),
-  snacks: listField("snacks", Snack, { limit: "Int!", offset: "Int!" }),
-  snacksPaginated: connectionField("snacksPaginated", Snack, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
+  profileImageUrl: scalarField("profileImageUrl", { type: "String!" }),
+  pushSecurityEnabled: scalarField("pushSecurityEnabled", { type: "Boolean!" }),
+  requireTwoFactor: scalarField("requireTwoFactor", { type: "Boolean!" }),
+  sentryInstallation: objectField(
+    "sentryInstallation",
+    SentryInstallation,
+    undefined,
+    "SentryInstallation",
+  ),
+  snacks: listField("snacks", Snack, { limit: "Int!", offset: "Int!" }, "[Snack!]!"),
+  snacksPaginated: connectionField(
+    "snacksPaginated",
+    Snack,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "AccountSnacksConnection!",
+  ),
+  ssoAllowedAuthProviders: scalarField("ssoAllowedAuthProviders", {
+    type: "[AuthProviderIdentifier!]!",
+    check: "string",
   }),
-  ssoAllowedAuthProviders: scalarField("ssoAllowedAuthProviders"),
-  ssoConfiguration: objectField("ssoConfiguration", AccountSSOConfiguration),
-  subscription: objectField("subscription", SubscriptionDetails),
-  supabaseConnection: objectField("supabaseConnection", SupabaseConnection),
-  timelineActivity: connectionField("timelineActivity", ActivityTimelineProjectActivity, {
-    after: "String",
-    before: "String",
-    filter: "TimelineActivityFilterInput",
-    first: "Int",
-    last: "Int",
+  ssoConfiguration: objectField(
+    "ssoConfiguration",
+    AccountSSOConfiguration,
+    undefined,
+    "AccountSSOConfiguration",
+  ),
+  subscription: objectField("subscription", SubscriptionDetails, undefined, "SubscriptionDetails"),
+  supabaseConnection: objectField(
+    "supabaseConnection",
+    SupabaseConnection,
+    undefined,
+    "SupabaseConnection",
+  ),
+  timelineActivity: connectionField(
+    "timelineActivity",
+    ActivityTimelineProjectActivity,
+    {
+      after: "String",
+      before: "String",
+      filter: "TimelineActivityFilterInput",
+      first: "Int",
+      last: "Int",
+    },
+    "TimelineActivityConnection!",
+  ),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  usageMetrics: objectField("usageMetrics", AccountUsageMetrics, undefined, "AccountUsageMetrics!"),
+  userInvitations: listField("userInvitations", UserInvitation, undefined, "[UserInvitation!]!"),
+  users: listField("users", UserPermission, undefined, "[UserPermission!]!"),
+  userSpecifiedAccountUsage: scalarField("userSpecifiedAccountUsage", {
+    type: "UserSpecifiedAccountUsage",
+    check: "string",
   }),
-  updatedAt: scalarField("updatedAt"),
-  usageMetrics: objectField("usageMetrics", AccountUsageMetrics),
-  userInvitations: listField("userInvitations", UserInvitation),
-  users: listField("users", UserPermission),
-  userSpecifiedAccountUsage: scalarField("userSpecifiedAccountUsage"),
-  vexoAccountConnection: objectField("vexoAccountConnection", VexoAccountConnection),
+  vexoAccountConnection: objectField(
+    "vexoAccountConnection",
+    VexoAccountConnection,
+    undefined,
+    "VexoAccountConnection",
+  ),
   viewerNotificationPreferences: objectField(
     "viewerNotificationPreferences",
     NotificationPreferenceItem,
+    undefined,
+    "[NotificationPreferenceItem!]!",
   ),
-  viewerUserPermission: objectField("viewerUserPermission", UserPermission),
-  viewerUserPermission2: objectField("viewerUserPermission2", ViewerUserPermission),
+  viewerUserPermission: objectField(
+    "viewerUserPermission",
+    UserPermission,
+    undefined,
+    "UserPermission!",
+  ),
+  viewerUserPermission2: objectField(
+    "viewerUserPermission2",
+    ViewerUserPermission,
+    undefined,
+    "ViewerUserPermission!",
+  ),
 };
 
 const AccountAppStoreConnectApiKeysConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AccountAppStoreConnectApiKeysEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    AccountAppStoreConnectApiKeysEdge,
+    undefined,
+    "[AccountAppStoreConnectApiKeysEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AccountAppStoreConnectApiKeysEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", AppStoreConnectApiKey),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", AppStoreConnectApiKey, undefined, "AppStoreConnectApiKey!"),
 };
 
 const AccountAppleDevicesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AccountAppleDevicesEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", AccountAppleDevicesEdge, undefined, "[AccountAppleDevicesEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AccountAppleDevicesEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", AppleDevice),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", AppleDevice, undefined, "AppleDevice!"),
 };
 
 const AccountAppleDistributionCertificatesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AccountAppleDistributionCertificatesEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    AccountAppleDistributionCertificatesEdge,
+    undefined,
+    "[AccountAppleDistributionCertificatesEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AccountAppleDistributionCertificatesEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", AppleDistributionCertificate),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField(
+    "node",
+    AppleDistributionCertificate,
+    undefined,
+    "AppleDistributionCertificate!",
+  ),
 };
 
 const AccountAppleProvisioningProfilesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AccountAppleProvisioningProfilesEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    AccountAppleProvisioningProfilesEdge,
+    undefined,
+    "[AccountAppleProvisioningProfilesEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AccountAppleProvisioningProfilesEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", AppleProvisioningProfile),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", AppleProvisioningProfile, undefined, "AppleProvisioningProfile!"),
 };
 
 const AccountApplePushKeysConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AccountApplePushKeysEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", AccountApplePushKeysEdge, undefined, "[AccountApplePushKeysEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AccountApplePushKeysEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", ApplePushKey),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", ApplePushKey, undefined, "ApplePushKey!"),
 };
 
 const AccountAppleTeamsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AccountAppleTeamsEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", AccountAppleTeamsEdge, undefined, "[AccountAppleTeamsEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AccountAppleTeamsEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", AppleTeam),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", AppleTeam, undefined, "AppleTeam!"),
 };
 
 const AccountAppsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AccountAppsEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", AccountAppsEdge, undefined, "[AccountAppsEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AccountAppsEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", App),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", App, undefined, "App!"),
 };
 
 const AccountBillingPeriodLimitsFields: TypeMeta["fields"] = {
-  androidBuilds: scalarField("androidBuilds"),
-  buildCreditCents: scalarField("buildCreditCents"),
-  iosBuilds: scalarField("iosBuilds"),
-  lowerPriorityBuilds: scalarField("lowerPriorityBuilds"),
-  monthlyActiveUsers: scalarField("monthlyActiveUsers"),
-  observeEvents: scalarField("observeEvents"),
-  updateBandwidthBytes: scalarField("updateBandwidthBytes"),
-  uploadedBuilds: scalarField("uploadedBuilds"),
-  workflowMinutes: scalarField("workflowMinutes"),
+  androidBuilds: scalarField("androidBuilds", { type: "Int" }),
+  buildCreditCents: scalarField("buildCreditCents", { type: "Int" }),
+  iosBuilds: scalarField("iosBuilds", { type: "Int" }),
+  lowerPriorityBuilds: scalarField("lowerPriorityBuilds", { type: "Int" }),
+  monthlyActiveUsers: scalarField("monthlyActiveUsers", { type: "Float" }),
+  observeEvents: scalarField("observeEvents", { type: "Float" }),
+  updateBandwidthBytes: scalarField("updateBandwidthBytes", { type: "Float" }),
+  uploadedBuilds: scalarField("uploadedBuilds", { type: "Int" }),
+  workflowMinutes: scalarField("workflowMinutes", { type: "Float" }),
 };
 
 const AccountBillingPeriodMetricUsageFields: TypeMeta["fields"] = {
-  costCents: scalarField("costCents"),
-  isPriced: scalarField("isPriced"),
-  metricKey: scalarField("metricKey"),
-  quantity: scalarField("quantity"),
+  costCents: scalarField("costCents", { type: "Int!" }),
+  isPriced: scalarField("isPriced", { type: "Boolean" }),
+  metricKey: scalarField("metricKey", { type: "String!" }),
+  quantity: scalarField("quantity", { type: "Float!" }),
 };
 
 const AccountBillingPeriodUsageFields: TypeMeta["fields"] = {
-  billingPeriodEnd: scalarField("billingPeriodEnd"),
-  billingPeriodStart: scalarField("billingPeriodStart"),
-  limits: objectField("limits", AccountBillingPeriodLimits),
-  metrics: listField("metrics", AccountBillingPeriodMetricUsage),
-  planCode: scalarField("planCode"),
-  recurringCostCents: scalarField("recurringCostCents"),
-  totalCostCents: scalarField("totalCostCents"),
-  updatedAt: scalarField("updatedAt"),
-  usageCostAfterCreditCents: scalarField("usageCostAfterCreditCents"),
-  usageCostCents: scalarField("usageCostCents"),
+  billingPeriodEnd: scalarField("billingPeriodEnd", { type: "DateTime!", check: "string" }),
+  billingPeriodStart: scalarField("billingPeriodStart", { type: "DateTime!", check: "string" }),
+  limits: objectField(
+    "limits",
+    AccountBillingPeriodLimits,
+    undefined,
+    "AccountBillingPeriodLimits!",
+  ),
+  metrics: listField(
+    "metrics",
+    AccountBillingPeriodMetricUsage,
+    undefined,
+    "[AccountBillingPeriodMetricUsage!]!",
+  ),
+  planCode: scalarField("planCode", { type: "String!" }),
+  recurringCostCents: scalarField("recurringCostCents", { type: "Int!" }),
+  totalCostCents: scalarField("totalCostCents", { type: "Int!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  usageCostAfterCreditCents: scalarField("usageCostAfterCreditCents", { type: "Int!" }),
+  usageCostCents: scalarField("usageCostCents", { type: "Int!" }),
 };
 
 const AccountDeviceRunSessionsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AccountDeviceRunSessionsEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    AccountDeviceRunSessionsEdge,
+    undefined,
+    "[AccountDeviceRunSessionsEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AccountDeviceRunSessionsEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", DeviceRunSession),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", DeviceRunSession, undefined, "DeviceRunSession!"),
 };
 
 const AccountGoogleServiceAccountKeysConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AccountGoogleServiceAccountKeysEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    AccountGoogleServiceAccountKeysEdge,
+    undefined,
+    "[AccountGoogleServiceAccountKeysEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AccountGoogleServiceAccountKeysEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", GoogleServiceAccountKey),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", GoogleServiceAccountKey, undefined, "GoogleServiceAccountKey!"),
 };
 
 const AccountMemberStatsFields: TypeMeta["fields"] = {
-  allHave2FAEnabled: scalarField("allHave2FAEnabled"),
-  humanCount: scalarField("humanCount"),
-  ownerCount: scalarField("ownerCount"),
-  robotCount: scalarField("robotCount"),
-  ssoUserCount: scalarField("ssoUserCount"),
-  totalCount: scalarField("totalCount"),
+  allHave2FAEnabled: scalarField("allHave2FAEnabled", { type: "Boolean!" }),
+  humanCount: scalarField("humanCount", { type: "Int!" }),
+  ownerCount: scalarField("ownerCount", { type: "Int!" }),
+  robotCount: scalarField("robotCount", { type: "Int!" }),
+  ssoUserCount: scalarField("ssoUserCount", { type: "Int!" }),
+  totalCount: scalarField("totalCount", { type: "Int!" }),
 };
 
 const AccountMembersConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AccountMembersEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", AccountMembersEdge, undefined, "[AccountMembersEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AccountMembersEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", UserPermission),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", UserPermission, undefined, "UserPermission!"),
 };
 
 const AccountMutationFields: TypeMeta["fields"] = {
-  cancelAllSubscriptionsImmediately: objectField("cancelAllSubscriptionsImmediately", Account, {
-    accountID: "ID!",
-  }),
-  cancelScheduledSubscriptionChange: objectField("cancelScheduledSubscriptionChange", Account, {
-    accountID: "ID!",
-  }),
-  changeAdditionalConcurrenciesCount: objectField("changeAdditionalConcurrenciesCount", Account, {
-    accountID: "ID!",
-    newAdditionalConcurrenciesCount: "Int!",
-  }),
-  changePlan: objectField("changePlan", Account, {
-    accountID: "ID!",
-    couponCode: "String",
-    newPlanIdentifier: "String!",
-  }),
-  grantActorPermissions: objectField("grantActorPermissions", Account, {
-    accountID: "ID!",
-    actorID: "ID!",
-    permissions: "[Permission]",
-  }),
-  removeProfileImage: objectField("removeProfileImage", Account, { accountID: "ID!" }),
-  rename: objectField("rename", Account, { accountID: "ID!", newName: "String!" }),
+  cancelAllSubscriptionsImmediately: objectField(
+    "cancelAllSubscriptionsImmediately",
+    Account,
+    { accountID: "ID!" },
+    "Account!",
+  ),
+  cancelScheduledSubscriptionChange: objectField(
+    "cancelScheduledSubscriptionChange",
+    Account,
+    { accountID: "ID!" },
+    "Account!",
+  ),
+  changeAdditionalConcurrenciesCount: objectField(
+    "changeAdditionalConcurrenciesCount",
+    Account,
+    { accountID: "ID!", newAdditionalConcurrenciesCount: "Int!" },
+    "Account!",
+  ),
+  changePlan: objectField(
+    "changePlan",
+    Account,
+    { accountID: "ID!", couponCode: "String", newPlanIdentifier: "String!" },
+    "Account!",
+  ),
+  grantActorPermissions: objectField(
+    "grantActorPermissions",
+    Account,
+    { accountID: "ID!", actorID: "ID!", permissions: "[Permission]" },
+    "Account!",
+  ),
+  removeProfileImage: objectField("removeProfileImage", Account, { accountID: "ID!" }, "Account!"),
+  rename: objectField("rename", Account, { accountID: "ID!", newName: "String!" }, "Account!"),
   requestRefund: scalarField("requestRefund", {
     argTypes: { accountID: "ID!", chargeID: "ID!", description: "String", reason: "String" },
+    type: "Boolean",
   }),
-  revokeActorPermissions: objectField("revokeActorPermissions", Account, {
-    accountID: "ID!",
-    actorID: "ID!",
-    permissions: "[Permission]",
-  }),
-  setCredentialsProtectionEnabled: objectField("setCredentialsProtectionEnabled", Account, {
-    accountID: "ID!",
-    credentialsProtectionEnabled: "Boolean!",
-  }),
-  setDisplayName: objectField("setDisplayName", Account, {
-    accountID: "ID!",
-    displayName: "String",
-  }),
+  revokeActorPermissions: objectField(
+    "revokeActorPermissions",
+    Account,
+    { accountID: "ID!", actorID: "ID!", permissions: "[Permission]" },
+    "Account!",
+  ),
+  setCredentialsProtectionEnabled: objectField(
+    "setCredentialsProtectionEnabled",
+    Account,
+    { accountID: "ID!", credentialsProtectionEnabled: "Boolean!" },
+    "Account!",
+  ),
+  setDisplayName: objectField(
+    "setDisplayName",
+    Account,
+    { accountID: "ID!", displayName: "String" },
+    "Account!",
+  ),
   setEnvironmentVariableProtectionEnabled: objectField(
     "setEnvironmentVariableProtectionEnabled",
     Account,
     { accountID: "ID!", environmentVariableProtectionEnabled: "Boolean!" },
+    "Account!",
   ),
-  setObserveIngestionPaused: objectField("setObserveIngestionPaused", Account, {
-    accountID: "ID!",
-    paused: "Boolean!",
-  }),
-  setPushSecurityEnabled: objectField("setPushSecurityEnabled", Account, {
-    accountID: "ID!",
-    pushSecurityEnabled: "Boolean!",
-  }),
-  setRequireTwoFactor: objectField("setRequireTwoFactor", Account, {
-    accountID: "ID!",
-    requireTwoFactor: "Boolean!",
-  }),
-  setUserSpecifiedAccountUsage: objectField("setUserSpecifiedAccountUsage", Account, {
-    accountID: "ID!",
-    userSpecifiedAccountUsage: "UserSpecifiedAccountUsage!",
-  }),
+  setObserveIngestionPaused: objectField(
+    "setObserveIngestionPaused",
+    Account,
+    { accountID: "ID!", paused: "Boolean!" },
+    "Account!",
+  ),
+  setPushSecurityEnabled: objectField(
+    "setPushSecurityEnabled",
+    Account,
+    { accountID: "ID!", pushSecurityEnabled: "Boolean!" },
+    "Account!",
+  ),
+  setRequireTwoFactor: objectField(
+    "setRequireTwoFactor",
+    Account,
+    { accountID: "ID!", requireTwoFactor: "Boolean!" },
+    "Account!",
+  ),
+  setUserSpecifiedAccountUsage: objectField(
+    "setUserSpecifiedAccountUsage",
+    Account,
+    { accountID: "ID!", userSpecifiedAccountUsage: "UserSpecifiedAccountUsage!" },
+    "Account!",
+  ),
 };
 
 const AccountNotificationPreferenceFields: TypeMeta["fields"] = {
-  account: objectField("account", Account),
-  enabled: scalarField("enabled"),
-  event: scalarField("event"),
-  type: scalarField("type"),
+  account: objectField("account", Account, undefined, "Account!"),
+  enabled: scalarField("enabled", { type: "Boolean!" }),
+  event: scalarField("event", { type: "NotificationEvent!", check: "string" }),
+  type: scalarField("type", { type: "NotificationType!", check: "string" }),
 };
 
 const AccountOnboardingStatsFields: TypeMeta["fields"] = {
-  firstBuildCompletedAt: scalarField("firstBuildCompletedAt"),
-  firstProjectCreatedAt: scalarField("firstProjectCreatedAt"),
-  firstSubmissionCompletedAt: scalarField("firstSubmissionCompletedAt"),
-  firstUpdateCreatedAt: scalarField("firstUpdateCreatedAt"),
-  hasConfiguredUpdate: scalarField("hasConfiguredUpdate"),
-  hasConfiguredWorkflow: scalarField("hasConfiguredWorkflow"),
-  hasTeamMembers: scalarField("hasTeamMembers"),
+  firstBuildCompletedAt: scalarField("firstBuildCompletedAt", {
+    type: "DateTime",
+    check: "string",
+  }),
+  firstProjectCreatedAt: scalarField("firstProjectCreatedAt", {
+    type: "DateTime",
+    check: "string",
+  }),
+  firstSubmissionCompletedAt: scalarField("firstSubmissionCompletedAt", {
+    type: "DateTime",
+    check: "string",
+  }),
+  firstUpdateCreatedAt: scalarField("firstUpdateCreatedAt", { type: "DateTime", check: "string" }),
+  hasConfiguredUpdate: scalarField("hasConfiguredUpdate", { type: "Boolean!" }),
+  hasConfiguredWorkflow: scalarField("hasConfiguredWorkflow", { type: "Boolean!" }),
+  hasTeamMembers: scalarField("hasTeamMembers", { type: "Boolean!" }),
 };
 
 const AccountQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", Account, { accountId: "String!" }),
-  byName: objectField("byName", Account, { accountName: "String!" }),
+  byId: objectField("byId", Account, { accountId: "String!" }, "Account!"),
+  byName: objectField("byName", Account, { accountName: "String!" }, "Account!"),
 };
 
 const AccountSSOConfigurationFields: TypeMeta["fields"] = {
-  authProtocol: scalarField("authProtocol"),
-  authProviderIdentifier: scalarField("authProviderIdentifier"),
-  clientIdentifier: scalarField("clientIdentifier"),
-  clientSecret: scalarField("clientSecret"),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  issuer: scalarField("issuer"),
-  newMemberRole: scalarField("newMemberRole"),
-  updatedAt: scalarField("updatedAt"),
+  authProtocol: scalarField("authProtocol", { type: "AuthProtocolType!", check: "string" }),
+  authProviderIdentifier: scalarField("authProviderIdentifier", {
+    type: "AuthProviderIdentifier!",
+    check: "string",
+  }),
+  clientIdentifier: scalarField("clientIdentifier", { type: "String!" }),
+  clientSecret: scalarField("clientSecret", { type: "String!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  issuer: scalarField("issuer", { type: "String!" }),
+  newMemberRole: scalarField("newMemberRole", { type: "Role!", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const AccountSSOConfigurationMutationFields: TypeMeta["fields"] = {
@@ -16212,35 +16476,43 @@ const AccountSSOConfigurationMutationFields: TypeMeta["fields"] = {
     "createAccountSSOConfiguration",
     AccountSSOConfiguration,
     { accountId: "ID!", accountSSOConfigurationData: "AccountSSOConfigurationData!" },
+    "AccountSSOConfiguration!",
   ),
   deleteAccountSSOConfiguration: objectField(
     "deleteAccountSSOConfiguration",
     DeleteAccountSSOConfigurationResult,
     { id: "ID!" },
+    "DeleteAccountSSOConfigurationResult!",
   ),
   updateAccountSSOConfiguration: objectField(
     "updateAccountSSOConfiguration",
     AccountSSOConfiguration,
     { accountSSOConfigurationData: "AccountSSOConfigurationData!", id: "ID!" },
+    "AccountSSOConfiguration!",
   ),
   updateAccountSSOConfigurationClientSecret: objectField(
     "updateAccountSSOConfigurationClientSecret",
     AccountSSOConfiguration,
     { clientSecret: "String!", id: "ID!" },
+    "AccountSSOConfiguration!",
   ),
   updateAccountSSOConfigurationNewMemberRole: objectField(
     "updateAccountSSOConfigurationNewMemberRole",
     AccountSSOConfiguration,
     { id: "ID!", newMemberRole: "Role!" },
+    "AccountSSOConfiguration!",
   ),
 };
 
 const AccountSSOConfigurationPublicDataFields: TypeMeta["fields"] = {
-  authorizationUrl: scalarField("authorizationUrl"),
-  authProtocol: scalarField("authProtocol"),
-  authProviderIdentifier: scalarField("authProviderIdentifier"),
-  id: scalarField("id"),
-  issuer: scalarField("issuer"),
+  authorizationUrl: scalarField("authorizationUrl", { type: "String!" }),
+  authProtocol: scalarField("authProtocol", { type: "AuthProtocolType!", check: "string" }),
+  authProviderIdentifier: scalarField("authProviderIdentifier", {
+    type: "AuthProviderIdentifier!",
+    check: "string",
+  }),
+  id: scalarField("id", { type: "ID!" }),
+  issuer: scalarField("issuer", { type: "String!" }),
 };
 
 const AccountSSOConfigurationPublicDataQueryFields: TypeMeta["fields"] = {
@@ -16248,176 +16520,217 @@ const AccountSSOConfigurationPublicDataQueryFields: TypeMeta["fields"] = {
     "publicDataByAccountName",
     AccountSSOConfigurationPublicData,
     { accountName: "String!" },
+    "AccountSSOConfigurationPublicData!",
   ),
 };
 
 const AccountSnacksConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AccountSnacksEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", AccountSnacksEdge, undefined, "[AccountSnacksEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AccountSnacksEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Snack),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Snack, undefined, "Snack!"),
 };
 
 const AccountUsageEASBuildMetadataFields: TypeMeta["fields"] = {
-  billingResourceClass: scalarField("billingResourceClass"),
-  platform: scalarField("platform"),
-  waiverType: scalarField("waiverType"),
+  billingResourceClass: scalarField("billingResourceClass", {
+    type: "EASBuildBillingResourceClass",
+    check: "string",
+  }),
+  platform: scalarField("platform", { type: "AppPlatform", check: "string" }),
+  waiverType: scalarField("waiverType", { type: "EASBuildWaiverType", check: "string" }),
 };
 
 const AccountUsageMetricFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
-  metricType: scalarField("metricType"),
-  serviceMetric: scalarField("serviceMetric"),
-  timestamp: scalarField("timestamp"),
-  value: scalarField("value"),
+  id: scalarField("id", { type: "ID!" }),
+  metricType: scalarField("metricType", { type: "UsageMetricType!", check: "string" }),
+  serviceMetric: scalarField("serviceMetric", { type: "EASServiceMetric!", check: "string" }),
+  timestamp: scalarField("timestamp", { type: "DateTime!", check: "string" }),
+  value: scalarField("value", { type: "Float!" }),
 };
 
 const AccountUsageMetricsFields: TypeMeta["fields"] = {
-  byBillingPeriod: objectField("byBillingPeriod", UsageMetricTotal, {
-    date: "DateTime!",
-    service: "EASService",
-  }),
-  metricsForServiceMetric: listField("metricsForServiceMetric", AccountUsageMetric, {
-    filterParams: "JSONObject",
-    granularity: "UsageMetricsGranularity!",
-    serviceMetric: "EASServiceMetric!",
-    timespan: "UsageMetricsTimespan!",
-  }),
+  byBillingPeriod: objectField(
+    "byBillingPeriod",
+    UsageMetricTotal,
+    { date: "DateTime!", service: "EASService" },
+    "UsageMetricTotal!",
+  ),
+  metricsForServiceMetric: listField(
+    "metricsForServiceMetric",
+    AccountUsageMetric,
+    {
+      filterParams: "JSONObject",
+      granularity: "UsageMetricsGranularity!",
+      serviceMetric: "EASServiceMetric!",
+      timespan: "UsageMetricsTimespan!",
+    },
+    "[AccountUsageMetric!]!",
+  ),
 };
 
 const ActivityTimelineProjectActivityFields: TypeMeta["fields"] = {
-  activityTimestamp: scalarField("activityTimestamp"),
-  actor: objectField("actor", Actor),
-  id: scalarField("id"),
+  activityTimestamp: scalarField("activityTimestamp", { type: "DateTime!", check: "string" }),
+  actor: objectField("actor", Actor, undefined, "Actor"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const ActorFields: TypeMeta["fields"] = {
-  accessTokens: listField("accessTokens", AccessToken),
-  accounts: listField("accounts", Account),
-  created: scalarField("created"),
-  credentialLifetime: scalarField("credentialLifetime"),
-  displayName: scalarField("displayName"),
-  experiments: listField("experiments", ActorExperiment),
-  featureGates: scalarField("featureGates", { argTypes: { filter: "[String!]" } }),
-  firstName: scalarField("firstName"),
-  id: scalarField("id"),
-  isExpoAdmin: scalarField("isExpoAdmin"),
-  lastDeletionAttemptTime: scalarField("lastDeletionAttemptTime"),
+  accessTokens: listField("accessTokens", AccessToken, undefined, "[AccessToken!]!"),
+  accounts: listField("accounts", Account, undefined, "[Account!]!"),
+  created: scalarField("created", { type: "DateTime!", check: "string" }),
+  credentialLifetime: scalarField("credentialLifetime", {
+    type: "CredentialLifetime!",
+    check: "string",
+  }),
+  displayName: scalarField("displayName", { type: "String!" }),
+  experiments: listField("experiments", ActorExperiment, undefined, "[ActorExperiment!]!"),
+  featureGates: scalarField("featureGates", {
+    argTypes: { filter: "[String!]" },
+    type: "JSONObject!",
+  }),
+  firstName: scalarField("firstName", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  isExpoAdmin: scalarField("isExpoAdmin", { type: "Boolean!" }),
+  lastDeletionAttemptTime: scalarField("lastDeletionAttemptTime", {
+    type: "DateTime",
+    check: "string",
+  }),
 };
 
 const ActorExperimentFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  enabled: scalarField("enabled"),
-  experiment: scalarField("experiment"),
-  id: scalarField("id"),
-  updatedAt: scalarField("updatedAt"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  enabled: scalarField("enabled", { type: "Boolean!" }),
+  experiment: scalarField("experiment", { type: "Experiment!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const ActorExperimentMutationFields: TypeMeta["fields"] = {
-  createOrUpdateActorExperiment: objectField("createOrUpdateActorExperiment", ActorExperiment, {
-    enabled: "Boolean!",
-    experiment: "Experiment!",
-  }),
+  createOrUpdateActorExperiment: objectField(
+    "createOrUpdateActorExperiment",
+    ActorExperiment,
+    { enabled: "Boolean!", experiment: "Experiment!" },
+    "ActorExperiment!",
+  ),
 };
 
 const AddonDetailsFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
-  name: scalarField("name"),
-  nextInvoice: scalarField("nextInvoice"),
-  planId: scalarField("planId"),
-  quantity: scalarField("quantity"),
-  willCancel: scalarField("willCancel"),
+  id: scalarField("id", { type: "ID!" }),
+  name: scalarField("name", { type: "String!" }),
+  nextInvoice: scalarField("nextInvoice", { type: "DateTime", check: "string" }),
+  planId: scalarField("planId", { type: "String!" }),
+  quantity: scalarField("quantity", { type: "Int" }),
+  willCancel: scalarField("willCancel", { type: "Boolean" }),
 };
 
 const AgentDeviceRunSessionRemoteConfigFields: TypeMeta["fields"] = {
-  agentDeviceRemoteSessionToken: scalarField("agentDeviceRemoteSessionToken"),
-  agentDeviceRemoteSessionUrl: scalarField("agentDeviceRemoteSessionUrl"),
-  applicationIdentifier: scalarField("applicationIdentifier"),
-  egressFingerprint: scalarField("egressFingerprint"),
-  egressPort: scalarField("egressPort"),
-  egressToken: scalarField("egressToken"),
-  egressUrl: scalarField("egressUrl"),
-  previewApiUrl: scalarField("previewApiUrl"),
-  webPreviewToken: scalarField("webPreviewToken"),
-  webPreviewUrl: scalarField("webPreviewUrl"),
+  agentDeviceRemoteSessionToken: scalarField("agentDeviceRemoteSessionToken", { type: "String!" }),
+  agentDeviceRemoteSessionUrl: scalarField("agentDeviceRemoteSessionUrl", { type: "String!" }),
+  applicationIdentifier: scalarField("applicationIdentifier", { type: "String" }),
+  egressFingerprint: scalarField("egressFingerprint", { type: "String" }),
+  egressPort: scalarField("egressPort", { type: "Int" }),
+  egressToken: scalarField("egressToken", { type: "String" }),
+  egressUrl: scalarField("egressUrl", { type: "String" }),
+  previewApiUrl: scalarField("previewApiUrl", { type: "String" }),
+  webPreviewToken: scalarField("webPreviewToken", { type: "String" }),
+  webPreviewUrl: scalarField("webPreviewUrl", { type: "String" }),
 };
 
 const AgentProviderConnectionFields: TypeMeta["fields"] = {
-  account: objectField("account", Account),
-  createdAt: scalarField("createdAt"),
-  createdByActor: objectField("createdByActor", Actor),
-  expiresAt: scalarField("expiresAt"),
-  id: scalarField("id"),
-  name: scalarField("name"),
-  provider: scalarField("provider"),
-  providerAccountEmail: scalarField("providerAccountEmail"),
-  providerAccountId: scalarField("providerAccountId"),
-  providerPlan: scalarField("providerPlan"),
-  status: scalarField("status"),
-  updatedAt: scalarField("updatedAt"),
+  account: objectField("account", Account, undefined, "Account!"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  createdByActor: objectField("createdByActor", Actor, undefined, "Actor"),
+  expiresAt: scalarField("expiresAt", { type: "DateTime", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  name: scalarField("name", { type: "String" }),
+  provider: scalarField("provider", { type: "AgentProvider!", check: "string" }),
+  providerAccountEmail: scalarField("providerAccountEmail", { type: "String" }),
+  providerAccountId: scalarField("providerAccountId", { type: "String" }),
+  providerPlan: scalarField("providerPlan", { type: "String" }),
+  status: scalarField("status", { type: "AgentProviderConnectionStatus!", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const AgentProviderConnectionMutationFields: TypeMeta["fields"] = {
-  completeClaudeConnection: objectField("completeClaudeConnection", AgentProviderConnection, {
-    input: "CompleteClaudeConnectionInput!",
-  }),
+  completeClaudeConnection: objectField(
+    "completeClaudeConnection",
+    AgentProviderConnection,
+    { input: "CompleteClaudeConnectionInput!" },
+    "AgentProviderConnection!",
+  ),
   deleteAgentProviderConnection: objectField(
     "deleteAgentProviderConnection",
     AgentProviderConnection,
     { id: "ID!" },
+    "AgentProviderConnection!",
   ),
-  pollCodexConnection: objectField("pollCodexConnection", CodexConnectionPollResult, {
-    requestId: "ID!",
-  }),
-  startClaudeConnection: objectField("startClaudeConnection", ClaudeAuthorization, {
-    input: "StartClaudeConnectionInput!",
-  }),
-  startCodexConnection: objectField("startCodexConnection", CodexDeviceAuthorization, {
-    accountId: "ID!",
-  }),
+  pollCodexConnection: objectField(
+    "pollCodexConnection",
+    CodexConnectionPollResult,
+    { requestId: "ID!" },
+    "CodexConnectionPollResult!",
+  ),
+  startClaudeConnection: objectField(
+    "startClaudeConnection",
+    ClaudeAuthorization,
+    { input: "StartClaudeConnectionInput!" },
+    "ClaudeAuthorization!",
+  ),
+  startCodexConnection: objectField(
+    "startCodexConnection",
+    CodexDeviceAuthorization,
+    { accountId: "ID!" },
+    "CodexDeviceAuthorization!",
+  ),
   updateAgentProviderConnection: objectField(
     "updateAgentProviderConnection",
     AgentProviderConnection,
     { id: "ID!", input: "UpdateAgentProviderConnectionInput!" },
+    "AgentProviderConnection!",
   ),
 };
 
 const AgentRunFields: TypeMeta["fields"] = {
-  agentKind: scalarField("agentKind"),
-  artifactByName: objectField("artifactByName", SandboxArtifact, { name: "String!" }),
-  artifacts: listField("artifacts", SandboxArtifact),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  maxDurationSeconds: scalarField("maxDurationSeconds"),
-  prompt: scalarField("prompt"),
-  sandboxes: listField("sandboxes", Sandbox),
-  turtleJobRun: objectField("turtleJobRun", JobRun),
-  updatedAt: scalarField("updatedAt"),
+  agentKind: scalarField("agentKind", { type: "AgentKind!", check: "string" }),
+  artifactByName: objectField(
+    "artifactByName",
+    SandboxArtifact,
+    { name: "String!" },
+    "SandboxArtifact",
+  ),
+  artifacts: listField("artifacts", SandboxArtifact, undefined, "[SandboxArtifact!]!"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  maxDurationSeconds: scalarField("maxDurationSeconds", { type: "Int!" }),
+  prompt: scalarField("prompt", { type: "String" }),
+  sandboxes: listField("sandboxes", Sandbox, undefined, "[Sandbox!]!"),
+  turtleJobRun: objectField("turtleJobRun", JobRun, undefined, "JobRun!"),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const AgentRunConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AgentRunEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", AgentRunEdge, undefined, "[AgentRunEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AgentRunEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", AgentRun),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", AgentRun, undefined, "AgentRun!"),
 };
 
 const AgentRunQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", AgentRun, { agentRunId: "ID!" }),
+  byId: objectField("byId", AgentRun, { agentRunId: "ID!" }, "AgentRun!"),
 };
 
 const AndroidAppBuildCredentialsFields: TypeMeta["fields"] = {
-  androidKeystore: objectField("androidKeystore", AndroidKeystore),
-  id: scalarField("id"),
-  isDefault: scalarField("isDefault"),
-  isLegacy: scalarField("isLegacy"),
-  name: scalarField("name"),
+  androidKeystore: objectField("androidKeystore", AndroidKeystore, undefined, "AndroidKeystore"),
+  id: scalarField("id", { type: "ID!" }),
+  isDefault: scalarField("isDefault", { type: "Boolean!" }),
+  isLegacy: scalarField("isLegacy", { type: "Boolean!" }),
+  name: scalarField("name", { type: "String!" }),
 };
 
 const AndroidAppBuildCredentialsMutationFields: TypeMeta["fields"] = {
@@ -16428,133 +16741,187 @@ const AndroidAppBuildCredentialsMutationFields: TypeMeta["fields"] = {
       androidAppBuildCredentialsInput: "AndroidAppBuildCredentialsInput!",
       androidAppCredentialsId: "ID!",
     },
+    "AndroidAppBuildCredentials!",
   ),
   deleteAndroidAppBuildCredentials: objectField(
     "deleteAndroidAppBuildCredentials",
     deleteAndroidAppBuildCredentialsResult,
     { id: "ID!" },
+    "deleteAndroidAppBuildCredentialsResult!",
   ),
-  setDefault: objectField("setDefault", AndroidAppBuildCredentials, {
-    id: "ID!",
-    isDefault: "Boolean!",
-  }),
-  setKeystore: objectField("setKeystore", AndroidAppBuildCredentials, {
-    id: "ID!",
-    keystoreId: "ID!",
-  }),
-  setName: objectField("setName", AndroidAppBuildCredentials, { id: "ID!", name: "String!" }),
+  setDefault: objectField(
+    "setDefault",
+    AndroidAppBuildCredentials,
+    { id: "ID!", isDefault: "Boolean!" },
+    "AndroidAppBuildCredentials!",
+  ),
+  setKeystore: objectField(
+    "setKeystore",
+    AndroidAppBuildCredentials,
+    { id: "ID!", keystoreId: "ID!" },
+    "AndroidAppBuildCredentials!",
+  ),
+  setName: objectField(
+    "setName",
+    AndroidAppBuildCredentials,
+    { id: "ID!", name: "String!" },
+    "AndroidAppBuildCredentials!",
+  ),
 };
 
 const AndroidAppCredentialsFields: TypeMeta["fields"] = {
   androidAppBuildCredentialsArray: listField(
     "androidAppBuildCredentialsArray",
     AndroidAppBuildCredentials,
+    undefined,
+    "[AndroidAppBuildCredentials!]!",
   ),
   androidAppBuildCredentialsList: listField(
     "androidAppBuildCredentialsList",
     AndroidAppBuildCredentials,
+    undefined,
+    "[AndroidAppBuildCredentials!]!",
   ),
-  androidFcm: objectField("androidFcm", AndroidFcm),
-  app: objectField("app", App),
-  applicationIdentifier: scalarField("applicationIdentifier"),
+  androidFcm: objectField("androidFcm", AndroidFcm, undefined, "AndroidFcm"),
+  app: objectField("app", App, undefined, "App!"),
+  applicationIdentifier: scalarField("applicationIdentifier", { type: "String" }),
   googleServiceAccountKeyForFcmV1: objectField(
     "googleServiceAccountKeyForFcmV1",
     GoogleServiceAccountKey,
+    undefined,
+    "GoogleServiceAccountKey",
   ),
   googleServiceAccountKeyForSubmissions: objectField(
     "googleServiceAccountKeyForSubmissions",
     GoogleServiceAccountKey,
+    undefined,
+    "GoogleServiceAccountKey",
   ),
-  id: scalarField("id"),
-  isLegacy: scalarField("isLegacy"),
+  id: scalarField("id", { type: "ID!" }),
+  isLegacy: scalarField("isLegacy", { type: "Boolean!" }),
 };
 
 const AndroidAppCredentialsMutationFields: TypeMeta["fields"] = {
-  createAndroidAppCredentials: objectField("createAndroidAppCredentials", AndroidAppCredentials, {
-    androidAppCredentialsInput: "AndroidAppCredentialsInput!",
-    appId: "ID!",
-    applicationIdentifier: "String!",
-  }),
-  createFcmV1Credential: objectField("createFcmV1Credential", AndroidAppCredentials, {
-    androidAppCredentialsId: "String!",
-    credential: "String!",
-  }),
+  createAndroidAppCredentials: objectField(
+    "createAndroidAppCredentials",
+    AndroidAppCredentials,
+    {
+      androidAppCredentialsInput: "AndroidAppCredentialsInput!",
+      appId: "ID!",
+      applicationIdentifier: "String!",
+    },
+    "AndroidAppCredentials!",
+  ),
+  createFcmV1Credential: objectField(
+    "createFcmV1Credential",
+    AndroidAppCredentials,
+    { androidAppCredentialsId: "String!", credential: "String!" },
+    "AndroidAppCredentials!",
+  ),
   deleteAndroidAppCredentials: objectField(
     "deleteAndroidAppCredentials",
     DeleteAndroidAppCredentialsResult,
     { id: "ID!" },
+    "DeleteAndroidAppCredentialsResult!",
   ),
-  setFcm: objectField("setFcm", AndroidAppCredentials, { fcmId: "ID!", id: "ID!" }),
+  setFcm: objectField(
+    "setFcm",
+    AndroidAppCredentials,
+    { fcmId: "ID!", id: "ID!" },
+    "AndroidAppCredentials!",
+  ),
   setGoogleServiceAccountKeyForFcmV1: objectField(
     "setGoogleServiceAccountKeyForFcmV1",
     AndroidAppCredentials,
     { googleServiceAccountKeyId: "ID!", id: "ID!" },
+    "AndroidAppCredentials!",
   ),
   setGoogleServiceAccountKeyForSubmissions: objectField(
     "setGoogleServiceAccountKeyForSubmissions",
     AndroidAppCredentials,
     { googleServiceAccountKeyId: "ID!", id: "ID!" },
+    "AndroidAppCredentials!",
   ),
 };
 
 const AndroidDeviceRunSessionDeviceFields: TypeMeta["fields"] = {
-  displayName: scalarField("displayName"),
-  identifier: scalarField("identifier"),
-  isDefault: scalarField("isDefault"),
+  displayName: scalarField("displayName", { type: "String!" }),
+  identifier: scalarField("identifier", { type: "String!" }),
+  isDefault: scalarField("isDefault", { type: "Boolean!" }),
 };
 
 const AndroidDeviceRunSessionProfilesFields: TypeMeta["fields"] = {
-  devices: listField("devices", AndroidDeviceRunSessionDevice),
+  devices: listField(
+    "devices",
+    AndroidDeviceRunSessionDevice,
+    undefined,
+    "[AndroidDeviceRunSessionDevice!]!",
+  ),
 };
 
 const AndroidFcmFields: TypeMeta["fields"] = {
-  account: objectField("account", Account),
-  createdAt: scalarField("createdAt"),
-  credential: scalarField("credential"),
-  id: scalarField("id"),
-  snippet: objectField("snippet", FcmSnippet),
-  updatedAt: scalarField("updatedAt"),
-  version: scalarField("version"),
+  account: objectField("account", Account, undefined, "Account!"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  credential: scalarField("credential", { type: "JSON!" }),
+  id: scalarField("id", { type: "ID!" }),
+  snippet: objectField("snippet", FcmSnippet, undefined, "FcmSnippet!"),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  version: scalarField("version", { type: "AndroidFcmVersion!", check: "string" }),
 };
 
 const AndroidFcmMutationFields: TypeMeta["fields"] = {
-  createAndroidFcm: objectField("createAndroidFcm", AndroidFcm, {
-    accountId: "ID!",
-    androidFcmInput: "AndroidFcmInput!",
-  }),
-  deleteAndroidFcm: objectField("deleteAndroidFcm", deleteAndroidFcmResult, { id: "ID!" }),
+  createAndroidFcm: objectField(
+    "createAndroidFcm",
+    AndroidFcm,
+    { accountId: "ID!", androidFcmInput: "AndroidFcmInput!" },
+    "AndroidFcm!",
+  ),
+  deleteAndroidFcm: objectField(
+    "deleteAndroidFcm",
+    deleteAndroidFcmResult,
+    { id: "ID!" },
+    "deleteAndroidFcmResult!",
+  ),
 };
 
 const AndroidKeystoreFields: TypeMeta["fields"] = {
-  account: objectField("account", Account),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  keyAlias: scalarField("keyAlias"),
-  keyPassword: scalarField("keyPassword"),
-  keystore: scalarField("keystore"),
-  keystorePassword: scalarField("keystorePassword"),
-  md5CertificateFingerprint: scalarField("md5CertificateFingerprint"),
-  sha1CertificateFingerprint: scalarField("sha1CertificateFingerprint"),
-  sha256CertificateFingerprint: scalarField("sha256CertificateFingerprint"),
-  type: scalarField("type"),
-  updatedAt: scalarField("updatedAt"),
+  account: objectField("account", Account, undefined, "Account!"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  keyAlias: scalarField("keyAlias", { type: "String!" }),
+  keyPassword: scalarField("keyPassword", { type: "String" }),
+  keystore: scalarField("keystore", { type: "String!" }),
+  keystorePassword: scalarField("keystorePassword", { type: "String!" }),
+  md5CertificateFingerprint: scalarField("md5CertificateFingerprint", { type: "String" }),
+  sha1CertificateFingerprint: scalarField("sha1CertificateFingerprint", { type: "String" }),
+  sha256CertificateFingerprint: scalarField("sha256CertificateFingerprint", { type: "String" }),
+  type: scalarField("type", { type: "AndroidKeystoreType!", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const AndroidKeystoreMutationFields: TypeMeta["fields"] = {
-  createAndroidKeystore: objectField("createAndroidKeystore", AndroidKeystore, {
-    accountId: "ID!",
-    androidKeystoreInput: "AndroidKeystoreInput!",
-  }),
-  deleteAndroidKeystore: objectField("deleteAndroidKeystore", DeleteAndroidKeystoreResult, {
-    id: "ID!",
-  }),
+  createAndroidKeystore: objectField(
+    "createAndroidKeystore",
+    AndroidKeystore,
+    { accountId: "ID!", androidKeystoreInput: "AndroidKeystoreInput!" },
+    "AndroidKeystore",
+  ),
+  deleteAndroidKeystore: objectField(
+    "deleteAndroidKeystore",
+    DeleteAndroidKeystoreResult,
+    { id: "ID!" },
+    "DeleteAndroidKeystoreResult!",
+  ),
 };
 
 const AndroidSubmissionConfigFields: TypeMeta["fields"] = {
-  applicationIdentifier: scalarField("applicationIdentifier"),
-  releaseStatus: scalarField("releaseStatus"),
-  rollout: scalarField("rollout"),
-  track: scalarField("track"),
+  applicationIdentifier: scalarField("applicationIdentifier", { type: "String" }),
+  releaseStatus: scalarField("releaseStatus", {
+    type: "SubmissionAndroidReleaseStatus",
+    check: "string",
+  }),
+  rollout: scalarField("rollout", { type: "Float" }),
+  track: scalarField("track", { type: "String!" }),
 };
 
 const AppFields: TypeMeta["fields"] = {
@@ -16568,90 +16935,129 @@ const AppFields: TypeMeta["fields"] = {
       filterTypes: "[ActivityTimelineProjectActivityType!]",
       limit: "Int!",
     },
+    "[ActivityTimelineProjectActivity!]!",
   ),
-  agentRunsPaginated: connectionField("agentRunsPaginated", AgentRun, {
-    after: "String",
-    before: "String",
-    filter: "AgentRunFilterInput",
-    first: "Int",
-    last: "Int",
+  agentRunsPaginated: connectionField(
+    "agentRunsPaginated",
+    AgentRun,
+    { after: "String", before: "String", filter: "AgentRunFilterInput", first: "Int", last: "Int" },
+    "AgentRunConnection!",
+  ),
+  androidAppCredentials: listField(
+    "androidAppCredentials",
+    AndroidAppCredentials,
+    { filter: "AndroidAppCredentialsFilter" },
+    "[AndroidAppCredentials!]!",
+  ),
+  appStoreConnectApp: objectField(
+    "appStoreConnectApp",
+    AppStoreConnectApp,
+    undefined,
+    "AppStoreConnectApp",
+  ),
+  appStoreConnectWorkflowConnectionStatus: scalarField("appStoreConnectWorkflowConnectionStatus", {
+    type: "AppStoreConnectWorkflowConnectionStatus!",
+    check: "string",
   }),
-  androidAppCredentials: listField("androidAppCredentials", AndroidAppCredentials, {
-    filter: "AndroidAppCredentialsFilter",
-  }),
-  appStoreConnectApp: objectField("appStoreConnectApp", AppStoreConnectApp),
-  appStoreConnectWorkflowConnectionStatus: scalarField("appStoreConnectWorkflowConnectionStatus"),
-  assetLimitPerUpdateGroup: scalarField("assetLimitPerUpdateGroup"),
-  branchesPaginated: connectionField("branchesPaginated", UpdateBranch, {
-    after: "String",
-    before: "String",
-    filter: "BranchFilterInput",
-    first: "Int",
-    last: "Int",
-  }),
-  buildProfiles: scalarField("buildProfiles"),
-  builds: listField("builds", Build, {
-    filter: "BuildFilter",
-    limit: "Int!",
-    offset: "Int!",
-    platform: "AppPlatform",
-    status: "BuildStatus",
-  }),
-  buildsPaginated: connectionField("buildsPaginated", BuildOrBuildJob, {
-    after: "String",
-    before: "String",
-    filter: "BuildFilterInput",
-    first: "Int",
-    last: "Int",
-  }),
-  channelsPaginated: connectionField("channelsPaginated", UpdateChannel, {
-    after: "String",
-    before: "String",
-    filter: "ChannelFilterInput",
-    first: "Int",
-    last: "Int",
-  }),
-  convexProject: objectField("convexProject", ConvexProject),
-  deployment: objectField("deployment", Deployment, {
-    channel: "String!",
-    runtimeVersion: "String!",
-  }),
-  deployments: connectionField("deployments", Deployment, {
-    after: "String",
-    before: "String",
-    filter: "DeploymentFilterInput",
-    first: "Int",
-    last: "Int",
-  }),
-  description: scalarField("description"),
-  devDomainName: objectField("devDomainName", AppDevDomainName),
-  deviceRunSessionsPaginated: connectionField("deviceRunSessionsPaginated", DeviceRunSession, {
-    after: "String",
-    before: "String",
-    filter: "DeviceRunSessionFilterInput",
-    first: "Int",
-    last: "Int",
-  }),
-  deviceRunSessionTags: scalarField("deviceRunSessionTags"),
-  embeddedUpdatesPaginated: connectionField("embeddedUpdatesPaginated", EmbeddedUpdate, {
-    after: "String",
-    before: "String",
-    filter: "EmbeddedUpdateFilterInput",
-    first: "Int",
-    last: "Int",
-  }),
-  environmentSecrets: listField("environmentSecrets", EnvironmentSecret, {
-    excludeProductionOnly: "Boolean",
-    filterNames: "[String!]",
-  }),
+  assetLimitPerUpdateGroup: scalarField("assetLimitPerUpdateGroup", { type: "Int!" }),
+  branchesPaginated: connectionField(
+    "branchesPaginated",
+    UpdateBranch,
+    { after: "String", before: "String", filter: "BranchFilterInput", first: "Int", last: "Int" },
+    "AppBranchesConnection!",
+  ),
+  buildProfiles: scalarField("buildProfiles", { type: "[String!]!" }),
+  builds: listField(
+    "builds",
+    Build,
+    {
+      filter: "BuildFilter",
+      limit: "Int!",
+      offset: "Int!",
+      platform: "AppPlatform",
+      status: "BuildStatus",
+    },
+    "[Build!]!",
+  ),
+  buildsPaginated: connectionField(
+    "buildsPaginated",
+    BuildOrBuildJob,
+    { after: "String", before: "String", filter: "BuildFilterInput", first: "Int", last: "Int" },
+    "AppBuildsConnection!",
+  ),
+  channelsPaginated: connectionField(
+    "channelsPaginated",
+    UpdateChannel,
+    { after: "String", before: "String", filter: "ChannelFilterInput", first: "Int", last: "Int" },
+    "AppChannelsConnection!",
+  ),
+  convexProject: objectField("convexProject", ConvexProject, undefined, "ConvexProject"),
+  deployment: objectField(
+    "deployment",
+    Deployment,
+    { channel: "String!", runtimeVersion: "String!" },
+    "Deployment",
+  ),
+  deployments: connectionField(
+    "deployments",
+    Deployment,
+    {
+      after: "String",
+      before: "String",
+      filter: "DeploymentFilterInput",
+      first: "Int",
+      last: "Int",
+    },
+    "DeploymentsConnection!",
+  ),
+  description: scalarField("description", { type: "String!" }),
+  devDomainName: objectField("devDomainName", AppDevDomainName, undefined, "AppDevDomainName"),
+  deviceRunSessionsPaginated: connectionField(
+    "deviceRunSessionsPaginated",
+    DeviceRunSession,
+    {
+      after: "String",
+      before: "String",
+      filter: "DeviceRunSessionFilterInput",
+      first: "Int",
+      last: "Int",
+    },
+    "AppDeviceRunSessionsConnection!",
+  ),
+  deviceRunSessionTags: scalarField("deviceRunSessionTags", { type: "[String!]!" }),
+  embeddedUpdatesPaginated: connectionField(
+    "embeddedUpdatesPaginated",
+    EmbeddedUpdate,
+    {
+      after: "String",
+      before: "String",
+      filter: "EmbeddedUpdateFilterInput",
+      first: "Int",
+      last: "Int",
+    },
+    "AppEmbeddedUpdatesConnection!",
+  ),
+  environmentSecrets: listField(
+    "environmentSecrets",
+    EnvironmentSecret,
+    { excludeProductionOnly: "Boolean", filterNames: "[String!]" },
+    "[EnvironmentSecret!]!",
+  ),
   environmentVariableEnvironments: scalarField("environmentVariableEnvironments", {
     argTypes: { excludeProductionOnly: "Boolean" },
+    type: "[EnvironmentVariableEnvironment!]!",
+    check: "string",
   }),
-  environmentVariables: listField("environmentVariables", EnvironmentVariable, {
-    environment: "EnvironmentVariableEnvironment",
-    excludeProductionOnly: "Boolean",
-    filterNames: "[String!]",
-  }),
+  environmentVariables: listField(
+    "environmentVariables",
+    EnvironmentVariable,
+    {
+      environment: "EnvironmentVariableEnvironment",
+      excludeProductionOnly: "Boolean",
+      filterNames: "[String!]",
+    },
+    "[EnvironmentVariable!]!",
+  ),
   environmentVariablesIncludingSensitive: listField(
     "environmentVariablesIncludingSensitive",
     EnvironmentVariableWithSecret,
@@ -16660,83 +17066,141 @@ const AppFields: TypeMeta["fields"] = {
       excludeProductionOnly: "Boolean",
       filterNames: "[String!]",
     },
+    "[EnvironmentVariableWithSecret!]!",
   ),
-  fingerprintsPaginated: connectionField("fingerprintsPaginated", Fingerprint, {
-    after: "String",
-    before: "String",
-    filter: "FingerprintFilterInput",
-    first: "Int",
-    last: "Int",
+  fingerprintsPaginated: connectionField(
+    "fingerprintsPaginated",
+    Fingerprint,
+    {
+      after: "String",
+      before: "String",
+      filter: "FingerprintFilterInput",
+      first: "Int",
+      last: "Int",
+    },
+    "AppFingerprintsConnection!",
+  ),
+  fullName: scalarField("fullName", { type: "String!" }),
+  githubBuildTriggers: listField(
+    "githubBuildTriggers",
+    GitHubBuildTrigger,
+    undefined,
+    "[GitHubBuildTrigger!]!",
+  ),
+  githubJobRunTriggers: listField(
+    "githubJobRunTriggers",
+    GitHubJobRunTrigger,
+    undefined,
+    "[GitHubJobRunTrigger!]!",
+  ),
+  githubRepository: objectField(
+    "githubRepository",
+    GitHubRepository,
+    undefined,
+    "GitHubRepository",
+  ),
+  githubRepositorySettings: objectField(
+    "githubRepositorySettings",
+    GitHubRepositorySettings,
+    undefined,
+    "GitHubRepositorySettings",
+  ),
+  icon: objectField("icon", AppIcon, undefined, "AppIcon"),
+  iconUrl: scalarField("iconUrl", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  insights: objectField("insights", AppInsights, undefined, "AppInsights!"),
+  internalDistributionBuildPrivacy: scalarField("internalDistributionBuildPrivacy", {
+    type: "AppInternalDistributionBuildPrivacy!",
+    check: "string",
   }),
-  fullName: scalarField("fullName"),
-  githubBuildTriggers: listField("githubBuildTriggers", GitHubBuildTrigger),
-  githubJobRunTriggers: listField("githubJobRunTriggers", GitHubJobRunTrigger),
-  githubRepository: objectField("githubRepository", GitHubRepository),
-  githubRepositorySettings: objectField("githubRepositorySettings", GitHubRepositorySettings),
-  icon: objectField("icon", AppIcon),
-  iconUrl: scalarField("iconUrl"),
-  id: scalarField("id"),
-  insights: objectField("insights", AppInsights),
-  internalDistributionBuildPrivacy: scalarField("internalDistributionBuildPrivacy"),
-  iosAppCredentials: listField("iosAppCredentials", IosAppCredentials, {
-    filter: "IosAppCredentialsFilter",
-  }),
+  iosAppCredentials: listField(
+    "iosAppCredentials",
+    IosAppCredentials,
+    { filter: "IosAppCredentialsFilter" },
+    "[IosAppCredentials!]!",
+  ),
   isEligibleForObserveLapsedPaidNotification: scalarField(
     "isEligibleForObserveLapsedPaidNotification",
+    { type: "Boolean!" },
   ),
-  isEligibleForObserveNotice: scalarField("isEligibleForObserveNotice"),
-  lastDeletionAttemptTime: scalarField("lastDeletionAttemptTime"),
-  latestActivity: scalarField("latestActivity"),
+  isEligibleForObserveNotice: scalarField("isEligibleForObserveNotice", { type: "Boolean!" }),
+  lastDeletionAttemptTime: scalarField("lastDeletionAttemptTime", {
+    type: "DateTime",
+    check: "string",
+  }),
+  latestActivity: scalarField("latestActivity", { type: "DateTime!", check: "string" }),
   latestAppVersionByPlatformAndApplicationIdentifier: objectField(
     "latestAppVersionByPlatformAndApplicationIdentifier",
     AppVersion,
     { applicationIdentifier: "String!", platform: "AppPlatform!" },
+    "AppVersion",
   ),
-  logRocketProject: objectField("logRocketProject", LogRocketProject),
-  name: scalarField("name"),
-  observe: objectField("observe", AppObserve),
-  observeIngestionPaused: scalarField("observeIngestionPaused"),
-  ownerAccount: objectField("ownerAccount", Account),
-  packageName: scalarField("packageName"),
-  posthogProject: objectField("posthogProject", PostHogProject),
-  privacy: scalarField("privacy"),
-  profileImageUrl: scalarField("profileImageUrl", { argTypes: { width: "AppProfileImageWidth" } }),
-  published: scalarField("published"),
-  pushNotifications: objectField("pushNotifications", AppPushNotifications),
-  pushSecurityEnabled: scalarField("pushSecurityEnabled"),
-  resourceClassExperiment: scalarField("resourceClassExperiment"),
-  runtimes: connectionField("runtimes", Runtime, {
-    after: "String",
-    before: "String",
-    filter: "RuntimeFilterInput",
-    first: "Int",
-    last: "Int",
+  logRocketProject: objectField(
+    "logRocketProject",
+    LogRocketProject,
+    undefined,
+    "LogRocketProject",
+  ),
+  name: scalarField("name", { type: "String!" }),
+  observe: objectField("observe", AppObserve, undefined, "AppObserve!"),
+  observeIngestionPaused: scalarField("observeIngestionPaused", { type: "Boolean!" }),
+  ownerAccount: objectField("ownerAccount", Account, undefined, "Account!"),
+  packageName: scalarField("packageName", { type: "String!" }),
+  posthogProject: objectField("posthogProject", PostHogProject, undefined, "PostHogProject"),
+  privacy: scalarField("privacy", { type: "String!" }),
+  profileImageUrl: scalarField("profileImageUrl", {
+    argTypes: { width: "AppProfileImageWidth" },
+    type: "String",
   }),
-  scopeKey: scalarField("scopeKey"),
-  sdkVersion: scalarField("sdkVersion"),
-  sentryProject: objectField("sentryProject", SentryProject),
-  slug: scalarField("slug"),
-  snapbackHosting: objectField("snapbackHosting", SnapbackHosting),
-  submissions: listField("submissions", Submission, {
-    filter: "SubmissionFilter!",
-    limit: "Int!",
-    offset: "Int!",
+  published: scalarField("published", { type: "Boolean!" }),
+  pushNotifications: objectField(
+    "pushNotifications",
+    AppPushNotifications,
+    undefined,
+    "AppPushNotifications!",
+  ),
+  pushSecurityEnabled: scalarField("pushSecurityEnabled", { type: "Boolean!" }),
+  resourceClassExperiment: scalarField("resourceClassExperiment", {
+    type: "ResourceClassExperiment",
+    check: "string",
   }),
-  submissionsPaginated: connectionField("submissionsPaginated", Submission, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
-  }),
-  suggestedDevDomainName: scalarField("suggestedDevDomainName"),
-  supabaseProject: objectField("supabaseProject", SupabaseProject),
-  timelineActivity: connectionField("timelineActivity", ActivityTimelineProjectActivity, {
-    after: "String",
-    before: "String",
-    filter: "TimelineActivityFilterInput",
-    first: "Int",
-    last: "Int",
-  }),
+  runtimes: connectionField(
+    "runtimes",
+    Runtime,
+    { after: "String", before: "String", filter: "RuntimeFilterInput", first: "Int", last: "Int" },
+    "RuntimesConnection!",
+  ),
+  scopeKey: scalarField("scopeKey", { type: "String!" }),
+  sdkVersion: scalarField("sdkVersion", { type: "String!" }),
+  sentryProject: objectField("sentryProject", SentryProject, undefined, "SentryProject"),
+  slug: scalarField("slug", { type: "String!" }),
+  snapbackHosting: objectField("snapbackHosting", SnapbackHosting, undefined, "SnapbackHosting"),
+  submissions: listField(
+    "submissions",
+    Submission,
+    { filter: "SubmissionFilter!", limit: "Int!", offset: "Int!" },
+    "[Submission!]!",
+  ),
+  submissionsPaginated: connectionField(
+    "submissionsPaginated",
+    Submission,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "AppSubmissionsConnection!",
+  ),
+  suggestedDevDomainName: scalarField("suggestedDevDomainName", { type: "String!" }),
+  supabaseProject: objectField("supabaseProject", SupabaseProject, undefined, "SupabaseProject"),
+  timelineActivity: connectionField(
+    "timelineActivity",
+    ActivityTimelineProjectActivity,
+    {
+      after: "String",
+      before: "String",
+      filter: "TimelineActivityFilterInput",
+      first: "Int",
+      last: "Int",
+    },
+    "TimelineActivityConnection!",
+  ),
   turtleBrownfieldArtifactsPaginated: connectionField(
     "turtleBrownfieldArtifactsPaginated",
     BrownfieldArtifact,
@@ -16747,79 +17211,132 @@ const AppFields: TypeMeta["fields"] = {
       first: "Int",
       last: "Int",
     },
+    "BrownfieldArtifactsConnection!",
   ),
-  updateBranchByName: objectField("updateBranchByName", UpdateBranch, { name: "String!" }),
-  updateBranches: listField("updateBranches", UpdateBranch, { limit: "Int!", offset: "Int!" }),
-  updateChannelByName: objectField("updateChannelByName", UpdateChannel, { name: "String!" }),
-  updateChannels: listField("updateChannels", UpdateChannel, { limit: "Int!", offset: "Int!" }),
-  updated: scalarField("updated"),
+  updateBranchByName: objectField(
+    "updateBranchByName",
+    UpdateBranch,
+    { name: "String!" },
+    "UpdateBranch",
+  ),
+  updateBranches: listField(
+    "updateBranches",
+    UpdateBranch,
+    { limit: "Int!", offset: "Int!" },
+    "[UpdateBranch!]!",
+  ),
+  updateChannelByName: objectField(
+    "updateChannelByName",
+    UpdateChannel,
+    { name: "String!" },
+    "UpdateChannel",
+  ),
+  updateChannels: listField(
+    "updateChannels",
+    UpdateChannel,
+    { limit: "Int!", offset: "Int!" },
+    "[UpdateChannel!]!",
+  ),
+  updated: scalarField("updated", { type: "DateTime!", check: "string" }),
   updateGroups: scalarField("updateGroups", {
     argTypes: { filter: "UpdatesFilter", limit: "Int!", offset: "Int!" },
+    type: "[[Update!]!]!",
   }),
-  updates: listField("updates", Update, { limit: "Int!", offset: "Int!" }),
-  updatesPaginated: connectionField("updatesPaginated", Update, {
-    after: "String",
-    before: "String",
-    filter: "UpdateFilterInput",
-    first: "Int",
-    last: "Int",
-  }),
-  updatesTimeline: connectionField("updatesTimeline", UpdatesTimelineItem, {
-    after: "String",
-    before: "String",
-    filter: "UpdatesTimelineFilter",
-    first: "Int",
-    last: "Int",
-  }),
-  usageMetrics: objectField("usageMetrics", AppUsageMetrics),
-  username: scalarField("username"),
-  vexoApp: objectField("vexoApp", VexoApp),
+  updates: listField("updates", Update, { limit: "Int!", offset: "Int!" }, "[Update!]!"),
+  updatesPaginated: connectionField(
+    "updatesPaginated",
+    Update,
+    { after: "String", before: "String", filter: "UpdateFilterInput", first: "Int", last: "Int" },
+    "AppUpdatesConnection!",
+  ),
+  updatesTimeline: connectionField(
+    "updatesTimeline",
+    UpdatesTimelineItem,
+    {
+      after: "String",
+      before: "String",
+      filter: "UpdatesTimelineFilter",
+      first: "Int",
+      last: "Int",
+    },
+    "UpdatesTimelineConnection!",
+  ),
+  usageMetrics: objectField("usageMetrics", AppUsageMetrics, undefined, "AppUsageMetrics!"),
+  username: scalarField("username", { type: "String!" }),
+  vexoApp: objectField("vexoApp", VexoApp, undefined, "VexoApp"),
   viewerNotificationPreferences: objectField(
     "viewerNotificationPreferences",
     NotificationPreferenceItem,
+    undefined,
+    "[NotificationPreferenceItem!]!",
   ),
-  webhooks: listField("webhooks", Webhook, { filter: "WebhookFilter" }),
-  workerCustomDomain: objectField("workerCustomDomain", WorkerCustomDomain),
-  workerDeployment: objectField("workerDeployment", WorkerDeployment, {
-    deploymentIdentifier: "WorkerDeploymentIdentifier!",
-  }),
-  workerDeploymentAlias: objectField("workerDeploymentAlias", WorkerDeploymentAlias, {
-    aliasName: "WorkerDeploymentIdentifier",
-  }),
-  workerDeploymentAliases: connectionField("workerDeploymentAliases", WorkerDeploymentAlias, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
-  }),
-  workerDeployments: connectionField("workerDeployments", WorkerDeployment, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
-  }),
-  workerDeploymentsCrash: objectField("workerDeploymentsCrash", WorkerDeploymentCrashEdge, {
-    crashKey: "ID!",
-    sampleFor: "CrashSampleFor",
-  }),
-  workerDeploymentsCrashes: objectField("workerDeploymentsCrashes", WorkerDeploymentCrashes, {
-    filters: "CrashesFilters",
-    timespan: "DatasetTimespan!",
-  }),
-  workerDeploymentsRequest: objectField("workerDeploymentsRequest", WorkerDeploymentRequestEdge, {
-    requestKey: "ID!",
-  }),
-  workerDeploymentsRequests: objectField("workerDeploymentsRequests", WorkerDeploymentRequests, {
-    filters: "RequestsFilters",
-    timespan: "DatasetTimespan!",
-  }),
-  workflowCachesPaginated: connectionField("workflowCachesPaginated", WorkflowCache, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
-  }),
-  workflowCachingConfig: objectField("workflowCachingConfig", WorkflowCachingConfig),
+  webhooks: listField("webhooks", Webhook, { filter: "WebhookFilter" }, "[Webhook!]!"),
+  workerCustomDomain: objectField(
+    "workerCustomDomain",
+    WorkerCustomDomain,
+    undefined,
+    "WorkerCustomDomain",
+  ),
+  workerDeployment: objectField(
+    "workerDeployment",
+    WorkerDeployment,
+    { deploymentIdentifier: "WorkerDeploymentIdentifier!" },
+    "WorkerDeployment",
+  ),
+  workerDeploymentAlias: objectField(
+    "workerDeploymentAlias",
+    WorkerDeploymentAlias,
+    { aliasName: "WorkerDeploymentIdentifier" },
+    "WorkerDeploymentAlias",
+  ),
+  workerDeploymentAliases: connectionField(
+    "workerDeploymentAliases",
+    WorkerDeploymentAlias,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "WorkerDeploymentAliasesConnection!",
+  ),
+  workerDeployments: connectionField(
+    "workerDeployments",
+    WorkerDeployment,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "WorkerDeploymentsConnection!",
+  ),
+  workerDeploymentsCrash: objectField(
+    "workerDeploymentsCrash",
+    WorkerDeploymentCrashEdge,
+    { crashKey: "ID!", sampleFor: "CrashSampleFor" },
+    "WorkerDeploymentCrashEdge!",
+  ),
+  workerDeploymentsCrashes: objectField(
+    "workerDeploymentsCrashes",
+    WorkerDeploymentCrashes,
+    { filters: "CrashesFilters", timespan: "DatasetTimespan!" },
+    "WorkerDeploymentCrashes",
+  ),
+  workerDeploymentsRequest: objectField(
+    "workerDeploymentsRequest",
+    WorkerDeploymentRequestEdge,
+    { requestKey: "ID!" },
+    "WorkerDeploymentRequestEdge!",
+  ),
+  workerDeploymentsRequests: objectField(
+    "workerDeploymentsRequests",
+    WorkerDeploymentRequests,
+    { filters: "RequestsFilters", timespan: "DatasetTimespan!" },
+    "WorkerDeploymentRequests",
+  ),
+  workflowCachesPaginated: connectionField(
+    "workflowCachesPaginated",
+    WorkflowCache,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "AppWorkflowCachesConnection!",
+  ),
+  workflowCachingConfig: objectField(
+    "workflowCachingConfig",
+    WorkflowCachingConfig,
+    undefined,
+    "WorkflowCachingConfig!",
+  ),
   workflowDeviceTestCaseHistory: objectField(
     "workflowDeviceTestCaseHistory",
     WorkflowDeviceTestCaseHistory,
@@ -16828,6 +17345,7 @@ const AppFields: TypeMeta["fields"] = {
       path: "String!",
       timespan: "WorkflowDeviceTestCaseInsightsTimespanInput!",
     },
+    "WorkflowDeviceTestCaseHistory!",
   ),
   workflowDeviceTestCaseInsights: objectField(
     "workflowDeviceTestCaseInsights",
@@ -16836,6 +17354,7 @@ const AppFields: TypeMeta["fields"] = {
       filters: "WorkflowDeviceTestCaseInsightsFiltersInput",
       timespan: "WorkflowDeviceTestCaseInsightsTimespanInput!",
     },
+    "WorkflowDeviceTestCaseInsights!",
   ),
   workflowRunGitBranchesPaginated: connectionField(
     "workflowRunGitBranchesPaginated",
@@ -16847,201 +17366,252 @@ const AppFields: TypeMeta["fields"] = {
       first: "Int",
       last: "Int",
     },
+    "AppWorkflowRunGitBranchesConnection!",
   ),
-  workflowRunsPaginated: connectionField("workflowRunsPaginated", WorkflowRun, {
-    after: "String",
-    before: "String",
-    filter: "AppWorkflowRunFilterInput",
-    first: "Int",
-    last: "Int",
-  }),
-  workflows: listField("workflows", Workflow, { filter: "AppWorkflowFilterInput" }),
-  workflowsInsights: objectField("workflowsInsights", AppWorkflowsInsights),
+  workflowRunsPaginated: connectionField(
+    "workflowRunsPaginated",
+    WorkflowRun,
+    {
+      after: "String",
+      before: "String",
+      filter: "AppWorkflowRunFilterInput",
+      first: "Int",
+      last: "Int",
+    },
+    "AppWorkflowRunsConnection!",
+  ),
+  workflows: listField("workflows", Workflow, { filter: "AppWorkflowFilterInput" }, "[Workflow!]!"),
+  workflowsInsights: objectField(
+    "workflowsInsights",
+    AppWorkflowsInsights,
+    undefined,
+    "AppWorkflowsInsights!",
+  ),
 };
 
 const AppBranchEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", UpdateBranch),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", UpdateBranch, undefined, "UpdateBranch!"),
 };
 
 const AppBranchesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AppBranchEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", AppBranchEdge, undefined, "[AppBranchEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AppBuildEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", BuildOrBuildJob),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", BuildOrBuildJob, undefined, "BuildOrBuildJob!"),
 };
 
 const AppBuildsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AppBuildEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", AppBuildEdge, undefined, "[AppBuildEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AppChannelEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", UpdateChannel),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", UpdateChannel, undefined, "UpdateChannel!"),
 };
 
 const AppChannelsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AppChannelEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", AppChannelEdge, undefined, "[AppChannelEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AppDebugSymbolFields: TypeMeta["fields"] = {
-  arch: scalarField("arch"),
-  binaryName: scalarField("binaryName"),
-  createdAt: scalarField("createdAt"),
-  debugId: scalarField("debugId"),
-  id: scalarField("id"),
-  sizeBytes: scalarField("sizeBytes"),
+  arch: scalarField("arch", { type: "String!" }),
+  binaryName: scalarField("binaryName", { type: "String!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  debugId: scalarField("debugId", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  sizeBytes: scalarField("sizeBytes", { type: "ByteSize!", check: "number" }),
 };
 
 const AppDebugSymbolsUploadFields: TypeMeta["fields"] = {
-  app: objectField("app", App),
-  build: objectField("build", Build),
-  createdAt: scalarField("createdAt"),
-  debugSymbols: listField("debugSymbols", AppDebugSymbol),
-  errorMessage: scalarField("errorMessage"),
-  filename: scalarField("filename"),
-  id: scalarField("id"),
-  sizeBytes: scalarField("sizeBytes"),
-  source: scalarField("source"),
-  status: scalarField("status"),
-  symbolCount: scalarField("symbolCount"),
-  updatedAt: scalarField("updatedAt"),
-  uploadedBy: objectField("uploadedBy", Actor),
+  app: objectField("app", App, undefined, "App!"),
+  build: objectField("build", Build, undefined, "Build"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  debugSymbols: listField("debugSymbols", AppDebugSymbol, undefined, "[AppDebugSymbol!]!"),
+  errorMessage: scalarField("errorMessage", { type: "String" }),
+  filename: scalarField("filename", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  sizeBytes: scalarField("sizeBytes", { type: "ByteSize!", check: "number" }),
+  source: scalarField("source", { type: "AppDebugSymbolsUploadSource!", check: "string" }),
+  status: scalarField("status", { type: "AppDebugSymbolsUploadStatus!", check: "string" }),
+  symbolCount: scalarField("symbolCount", { type: "Int" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  uploadedBy: objectField("uploadedBy", Actor, undefined, "Actor"),
 };
 
 const AppDevDomainNameFields: TypeMeta["fields"] = {
-  app: objectField("app", App),
-  id: scalarField("id"),
-  name: scalarField("name"),
+  app: objectField("app", App, undefined, "App"),
+  id: scalarField("id", { type: "ID!" }),
+  name: scalarField("name", { type: "DevDomainName!", check: "string" }),
 };
 
 const AppDevDomainNameMutationFields: TypeMeta["fields"] = {
-  assignDevDomainName: objectField("assignDevDomainName", AppDevDomainName, {
-    appId: "ID!",
-    name: "DevDomainName!",
-  }),
-  changeDevDomainName: objectField("changeDevDomainName", AppDevDomainName, {
-    appId: "ID!",
-    name: "DevDomainName!",
-  }),
+  assignDevDomainName: objectField(
+    "assignDevDomainName",
+    AppDevDomainName,
+    { appId: "ID!", name: "DevDomainName!" },
+    "AppDevDomainName!",
+  ),
+  changeDevDomainName: objectField(
+    "changeDevDomainName",
+    AppDevDomainName,
+    { appId: "ID!", name: "DevDomainName!" },
+    "AppDevDomainName!",
+  ),
 };
 
 const AppDeviceRunSessionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", DeviceRunSession),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", DeviceRunSession, undefined, "DeviceRunSession!"),
 };
 
 const AppDeviceRunSessionsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AppDeviceRunSessionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", AppDeviceRunSessionEdge, undefined, "[AppDeviceRunSessionEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AppEmbeddedUpdateEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", EmbeddedUpdate),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", EmbeddedUpdate, undefined, "EmbeddedUpdate!"),
 };
 
 const AppEmbeddedUpdatesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AppEmbeddedUpdateEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", AppEmbeddedUpdateEdge, undefined, "[AppEmbeddedUpdateEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AppFingerprintEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Fingerprint),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Fingerprint, undefined, "Fingerprint!"),
 };
 
 const AppFingerprintsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AppFingerprintEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", AppFingerprintEdge, undefined, "[AppFingerprintEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AppIconFields: TypeMeta["fields"] = {
-  originalUrl: scalarField("originalUrl"),
-  primaryColor: scalarField("primaryColor"),
-  url: scalarField("url"),
+  originalUrl: scalarField("originalUrl", { type: "String!" }),
+  primaryColor: scalarField("primaryColor", { type: "String" }),
+  url: scalarField("url", { type: "String!" }),
 };
 
 const AppInsightsFields: TypeMeta["fields"] = {
-  hasEventsFromExpoInsightsClientModule: scalarField("hasEventsFromExpoInsightsClientModule"),
+  hasEventsFromExpoInsightsClientModule: scalarField("hasEventsFromExpoInsightsClientModule", {
+    type: "Boolean!",
+  }),
   totalUniqueUsers: scalarField("totalUniqueUsers", {
     argTypes: { timespan: "InsightsTimespan!" },
+    type: "Int",
   }),
   uniqueUsersByAppVersionOverTime: objectField(
     "uniqueUsersByAppVersionOverTime",
     UniqueUsersOverTimeData,
     { timespan: "InsightsTimespan!" },
+    "UniqueUsersOverTimeData!",
   ),
   uniqueUsersByPlatformOverTime: objectField(
     "uniqueUsersByPlatformOverTime",
     UniqueUsersOverTimeData,
     { timespan: "InsightsTimespan!" },
+    "UniqueUsersOverTimeData!",
   ),
 };
 
 const AppMutationFields: TypeMeta["fields"] = {
-  createApp: objectField("createApp", App, { appInput: "AppInput!" }),
-  removeProfileImage: objectField("removeProfileImage", App, { appId: "ID!" }),
-  scheduleAppDeletion: objectField("scheduleAppDeletion", BackgroundJobReceipt, { appId: "ID!" }),
-  setAppInfo: objectField("setAppInfo", App, { appId: "ID!", appInfo: "AppInfoInput!" }),
-  setObserveIngestionPaused: objectField("setObserveIngestionPaused", App, {
-    appId: "ID!",
-    paused: "Boolean!",
-  }),
-  setPushSecurityEnabled: objectField("setPushSecurityEnabled", App, {
-    appId: "ID!",
-    pushSecurityEnabled: "Boolean!",
-  }),
-  setResourceClassExperiment: objectField("setResourceClassExperiment", App, {
-    appId: "ID!",
-    resourceClassExperiment: "ResourceClassExperiment",
-  }),
-  setWorkflowCachingConfig: objectField("setWorkflowCachingConfig", App, {
-    appId: "ID!",
-    config: "WorkflowCachingConfigInput!",
-  }),
+  createApp: objectField("createApp", App, { appInput: "AppInput!" }, "App!"),
+  removeProfileImage: objectField("removeProfileImage", App, { appId: "ID!" }, "App!"),
+  scheduleAppDeletion: objectField(
+    "scheduleAppDeletion",
+    BackgroundJobReceipt,
+    { appId: "ID!" },
+    "BackgroundJobReceipt!",
+  ),
+  setAppInfo: objectField("setAppInfo", App, { appId: "ID!", appInfo: "AppInfoInput!" }, "App!"),
+  setObserveIngestionPaused: objectField(
+    "setObserveIngestionPaused",
+    App,
+    { appId: "ID!", paused: "Boolean!" },
+    "App!",
+  ),
+  setPushSecurityEnabled: objectField(
+    "setPushSecurityEnabled",
+    App,
+    { appId: "ID!", pushSecurityEnabled: "Boolean!" },
+    "App!",
+  ),
+  setResourceClassExperiment: objectField(
+    "setResourceClassExperiment",
+    App,
+    { appId: "ID!", resourceClassExperiment: "ResourceClassExperiment" },
+    "App!",
+  ),
+  setWorkflowCachingConfig: objectField(
+    "setWorkflowCachingConfig",
+    App,
+    { appId: "ID!", config: "WorkflowCachingConfigInput!" },
+    "App!",
+  ),
 };
 
 const AppNotificationPreferenceFields: TypeMeta["fields"] = {
-  app: objectField("app", App),
-  enabled: scalarField("enabled"),
-  event: scalarField("event"),
-  type: scalarField("type"),
+  app: objectField("app", App, undefined, "App!"),
+  enabled: scalarField("enabled", { type: "Boolean!" }),
+  event: scalarField("event", { type: "NotificationEvent!", check: "string" }),
+  type: scalarField("type", { type: "NotificationType!", check: "string" }),
 };
 
 const AppObserveFields: TypeMeta["fields"] = {
-  appVersions: listField("appVersions", AppObserveAppVersion, {
-    input: "AppObserveReleasesInput!",
-  }),
-  clients: listField("clients", AppObserveClient),
-  customEventList: connectionField("customEventList", AppObserveCustomEvent, {
-    after: "String",
-    before: "String",
-    filter: "AppObserveCustomEventListFilter",
-    first: "Int",
-    last: "Int",
-    orderBy: "AppObserveCustomEventListOrderBy",
-  }),
-  customEventNames: objectField("customEventNames", AppObserveCustomEventNames, {
-    appBuildNumber: "String",
-    appEasBuildId: "String",
-    appUpdateId: "String",
-    appVersion: "String",
-    endTime: "DateTime!",
-    environment: "String",
-    isEmbeddedUpdate: "Boolean",
-    orderBy: "AppObserveCustomEventNamesOrderBy",
-    platform: "AppObservePlatform",
-    platforms: "[AppObservePlatform!]",
-    startTime: "DateTime!",
-  }),
-  debugSymbols: objectField("debugSymbols", AppObserveDebugSymbols),
-  easUpdates: objectField("easUpdates", AppObserveEasUpdates),
+  appVersions: listField(
+    "appVersions",
+    AppObserveAppVersion,
+    { input: "AppObserveReleasesInput!" },
+    "[AppObserveAppVersion!]!",
+  ),
+  clients: listField("clients", AppObserveClient, undefined, "[AppObserveClient!]"),
+  customEventList: connectionField(
+    "customEventList",
+    AppObserveCustomEvent,
+    {
+      after: "String",
+      before: "String",
+      filter: "AppObserveCustomEventListFilter",
+      first: "Int",
+      last: "Int",
+      orderBy: "AppObserveCustomEventListOrderBy",
+    },
+    "AppObserveCustomEventListConnection!",
+  ),
+  customEventNames: objectField(
+    "customEventNames",
+    AppObserveCustomEventNames,
+    {
+      appBuildNumber: "String",
+      appEasBuildId: "String",
+      appUpdateId: "String",
+      appVersion: "String",
+      endTime: "DateTime!",
+      environment: "String",
+      isEmbeddedUpdate: "Boolean",
+      orderBy: "AppObserveCustomEventNamesOrderBy",
+      platform: "AppObservePlatform",
+      platforms: "[AppObservePlatform!]",
+      startTime: "DateTime!",
+    },
+    "AppObserveCustomEventNames!",
+  ),
+  debugSymbols: objectField(
+    "debugSymbols",
+    AppObserveDebugSymbols,
+    undefined,
+    "AppObserveDebugSymbols!",
+  ),
+  easUpdates: objectField("easUpdates", AppObserveEasUpdates, undefined, "AppObserveEasUpdates!"),
   environments: scalarField("environments", {
     argTypes: {
       endTime: "DateTime",
@@ -17049,1404 +17619,1917 @@ const AppObserveFields: TypeMeta["fields"] = {
       platforms: "[AppObservePlatform!]",
       startTime: "DateTime",
     },
+    type: "[String!]!",
   }),
-  errorGroups: objectField("errorGroups", AppObserveErrorGroups, {
-    input: "AppObserveErrorGroupsInput!",
-  }),
-  errorQueryAccess: objectField("errorQueryAccess", AppObserveQueryAccess),
-  errors: objectField("errors", AppObserveErrors),
-  errorStats: objectField("errorStats", AppObserveErrorStats, {
-    input: "AppObserveErrorStatsInput!",
-  }),
-  events: connectionField("events", AppObserveEvent, {
-    after: "String",
-    before: "String",
-    filter: "AppObserveEventsFilter",
-    first: "Int",
-    last: "Int",
-    orderBy: "AppObserveEventsOrderBy",
-  }),
-  feedback: objectField("feedback", AppObserveFeedback),
-  hasEvents: scalarField("hasEvents"),
-  latestExpoSdkVersion: scalarField("latestExpoSdkVersion"),
-  log: objectField("log", AppObserveLog, { id: "ID!" }),
-  metrics: objectField("metrics", AppObserveMetrics),
-  navigation: objectField("navigation", AppObserveNavigation),
-  navigationRoutes: connectionField("navigationRoutes", AppObserveNavigationRoute, {
-    after: "String",
-    before: "String",
-    filter: "AppObserveNavigationRoutesFilter!",
-    first: "Int",
-    last: "Int",
-    orderBy: "AppObserveNavigationRoutesOrderBy",
-  }),
-  overview: objectField("overview", AppObserveOverview),
-  overviewEngagement: objectField("overviewEngagement", AppObserveOverviewEngagement, {
-    input: "AppObserveOverviewEngagementInput!",
-  }),
-  overviewStability: objectField("overviewStability", AppObserveOverviewStability, {
-    input: "AppObserveOverviewStabilityInput!",
-  }),
-  session: objectField("session", AppObserveSession, { id: "ID!" }),
-  storeReviews: objectField("storeReviews", AppObserveStoreReviews),
-  timeSeries: objectField("timeSeries", AppObserveTimeSeries, {
-    input: "AppObserveTimeSeriesInput!",
-  }),
-  totalEventCount: scalarField("totalEventCount"),
-  traces: objectField("traces", AppObserveTraces),
+  errorGroups: objectField(
+    "errorGroups",
+    AppObserveErrorGroups,
+    { input: "AppObserveErrorGroupsInput!" },
+    "AppObserveErrorGroups!",
+  ),
+  errorQueryAccess: objectField(
+    "errorQueryAccess",
+    AppObserveQueryAccess,
+    undefined,
+    "AppObserveQueryAccess!",
+  ),
+  errors: objectField("errors", AppObserveErrors, undefined, "AppObserveErrors!"),
+  errorStats: objectField(
+    "errorStats",
+    AppObserveErrorStats,
+    { input: "AppObserveErrorStatsInput!" },
+    "AppObserveErrorStats!",
+  ),
+  events: connectionField(
+    "events",
+    AppObserveEvent,
+    {
+      after: "String",
+      before: "String",
+      filter: "AppObserveEventsFilter",
+      first: "Int",
+      last: "Int",
+      orderBy: "AppObserveEventsOrderBy",
+    },
+    "AppObserveEventsConnection!",
+  ),
+  feedback: objectField("feedback", AppObserveFeedback, undefined, "AppObserveFeedback!"),
+  hasEvents: scalarField("hasEvents", { type: "Boolean!" }),
+  latestExpoSdkVersion: scalarField("latestExpoSdkVersion", { type: "String" }),
+  log: objectField("log", AppObserveLog, { id: "ID!" }, "AppObserveLog"),
+  metrics: objectField("metrics", AppObserveMetrics, undefined, "AppObserveMetrics!"),
+  navigation: objectField("navigation", AppObserveNavigation, undefined, "AppObserveNavigation!"),
+  navigationRoutes: connectionField(
+    "navigationRoutes",
+    AppObserveNavigationRoute,
+    {
+      after: "String",
+      before: "String",
+      filter: "AppObserveNavigationRoutesFilter!",
+      first: "Int",
+      last: "Int",
+      orderBy: "AppObserveNavigationRoutesOrderBy",
+    },
+    "AppObserveNavigationRoutesConnection!",
+  ),
+  overview: objectField("overview", AppObserveOverview, undefined, "AppObserveOverview!"),
+  overviewEngagement: objectField(
+    "overviewEngagement",
+    AppObserveOverviewEngagement,
+    { input: "AppObserveOverviewEngagementInput!" },
+    "AppObserveOverviewEngagement!",
+  ),
+  overviewStability: objectField(
+    "overviewStability",
+    AppObserveOverviewStability,
+    { input: "AppObserveOverviewStabilityInput!" },
+    "AppObserveOverviewStability!",
+  ),
+  session: objectField("session", AppObserveSession, { id: "ID!" }, "AppObserveSession!"),
+  storeReviews: objectField(
+    "storeReviews",
+    AppObserveStoreReviews,
+    undefined,
+    "AppObserveStoreReviews!",
+  ),
+  timeSeries: objectField(
+    "timeSeries",
+    AppObserveTimeSeries,
+    { input: "AppObserveTimeSeriesInput!" },
+    "AppObserveTimeSeries!",
+  ),
+  totalEventCount: scalarField("totalEventCount", { type: "Int!" }),
+  traces: objectField("traces", AppObserveTraces, undefined, "AppObserveTraces!"),
   uniqueActiveUserCount: scalarField("uniqueActiveUserCount", {
     argTypes: { input: "AppObserveReleasesInput!" },
+    type: "Int!",
   }),
-  userEvents: objectField("userEvents", AppObserveUserEvents),
+  userEvents: objectField("userEvents", AppObserveUserEvents, undefined, "AppObserveUserEvents!"),
 };
 
 const AppObserveAppBuildEmbeddedSummaryFields: TypeMeta["fields"] = {
-  eventCount: scalarField("eventCount"),
-  firstSeenAt: scalarField("firstSeenAt"),
-  lastSeenUserCount: scalarField("lastSeenUserCount"),
-  uniqueUserCount: scalarField("uniqueUserCount"),
+  eventCount: scalarField("eventCount", { type: "Int!" }),
+  firstSeenAt: scalarField("firstSeenAt", { type: "DateTime!", check: "string" }),
+  lastSeenUserCount: scalarField("lastSeenUserCount", { type: "Int!" }),
+  uniqueUserCount: scalarField("uniqueUserCount", { type: "Int!" }),
 };
 
 const AppObserveAppBuildNumberFields: TypeMeta["fields"] = {
-  appBuildNumber: scalarField("appBuildNumber"),
-  easBuilds: listField("easBuilds", AppObserveAppEasBuild),
-  embedded: objectField("embedded", AppObserveAppBuildEmbeddedSummary),
-  eventCount: scalarField("eventCount"),
-  firstSeenAt: scalarField("firstSeenAt"),
-  lastSeenUserCount: scalarField("lastSeenUserCount"),
-  uniqueUserCount: scalarField("uniqueUserCount"),
-  updates: listField("updates", AppObserveAppUpdate),
+  appBuildNumber: scalarField("appBuildNumber", { type: "String!" }),
+  easBuilds: listField("easBuilds", AppObserveAppEasBuild, undefined, "[AppObserveAppEasBuild!]!"),
+  embedded: objectField(
+    "embedded",
+    AppObserveAppBuildEmbeddedSummary,
+    undefined,
+    "AppObserveAppBuildEmbeddedSummary",
+  ),
+  eventCount: scalarField("eventCount", { type: "Int!" }),
+  firstSeenAt: scalarField("firstSeenAt", { type: "DateTime!", check: "string" }),
+  lastSeenUserCount: scalarField("lastSeenUserCount", { type: "Int!" }),
+  uniqueUserCount: scalarField("uniqueUserCount", { type: "Int!" }),
+  updates: listField("updates", AppObserveAppUpdate, undefined, "[AppObserveAppUpdate!]!"),
 };
 
 const AppObserveAppEasBuildFields: TypeMeta["fields"] = {
-  easBuildId: scalarField("easBuildId"),
-  eventCount: scalarField("eventCount"),
-  firstSeenAt: scalarField("firstSeenAt"),
-  uniqueUserCount: scalarField("uniqueUserCount"),
+  easBuildId: scalarField("easBuildId", { type: "String!" }),
+  eventCount: scalarField("eventCount", { type: "Int!" }),
+  firstSeenAt: scalarField("firstSeenAt", { type: "DateTime!", check: "string" }),
+  uniqueUserCount: scalarField("uniqueUserCount", { type: "Int!" }),
 };
 
 const AppObserveAppUpdateFields: TypeMeta["fields"] = {
-  appUpdateId: scalarField("appUpdateId"),
-  appUpdateMessage: scalarField("appUpdateMessage"),
-  easBuilds: listField("easBuilds", AppObserveAppEasBuild),
-  eventCount: scalarField("eventCount"),
-  firstSeenAt: scalarField("firstSeenAt"),
-  lastSeenUserCount: scalarField("lastSeenUserCount"),
-  uniqueUserCount: scalarField("uniqueUserCount"),
+  appUpdateId: scalarField("appUpdateId", { type: "String!" }),
+  appUpdateMessage: scalarField("appUpdateMessage", { type: "String" }),
+  easBuilds: listField("easBuilds", AppObserveAppEasBuild, undefined, "[AppObserveAppEasBuild!]!"),
+  eventCount: scalarField("eventCount", { type: "Int!" }),
+  firstSeenAt: scalarField("firstSeenAt", { type: "DateTime!", check: "string" }),
+  lastSeenUserCount: scalarField("lastSeenUserCount", { type: "Int!" }),
+  uniqueUserCount: scalarField("uniqueUserCount", { type: "Int!" }),
 };
 
 const AppObserveAppVersionFields: TypeMeta["fields"] = {
-  appVersion: scalarField("appVersion"),
-  buildNumbers: listField("buildNumbers", AppObserveAppBuildNumber),
-  eventCount: scalarField("eventCount"),
-  firstSeenAt: scalarField("firstSeenAt"),
-  lastSeenUserCount: scalarField("lastSeenUserCount"),
-  metrics: listField("metrics", AppObserveAppVersionMetric),
-  uniqueUserCount: scalarField("uniqueUserCount"),
-  updates: listField("updates", AppObserveAppUpdate),
+  appVersion: scalarField("appVersion", { type: "String!" }),
+  buildNumbers: listField(
+    "buildNumbers",
+    AppObserveAppBuildNumber,
+    undefined,
+    "[AppObserveAppBuildNumber!]!",
+  ),
+  eventCount: scalarField("eventCount", { type: "Int!" }),
+  firstSeenAt: scalarField("firstSeenAt", { type: "DateTime!", check: "string" }),
+  lastSeenUserCount: scalarField("lastSeenUserCount", { type: "Int!" }),
+  metrics: listField(
+    "metrics",
+    AppObserveAppVersionMetric,
+    undefined,
+    "[AppObserveAppVersionMetric!]!",
+  ),
+  uniqueUserCount: scalarField("uniqueUserCount", { type: "Int!" }),
+  updates: listField("updates", AppObserveAppUpdate, undefined, "[AppObserveAppUpdate!]!"),
 };
 
 const AppObserveAppVersionMetricFields: TypeMeta["fields"] = {
-  eventCount: scalarField("eventCount"),
-  metricName: scalarField("metricName"),
-  statistics: objectField("statistics", AppObserveVersionMarkerStatistics),
+  eventCount: scalarField("eventCount", { type: "Int!" }),
+  metricName: scalarField("metricName", { type: "String!" }),
+  statistics: objectField(
+    "statistics",
+    AppObserveVersionMarkerStatistics,
+    undefined,
+    "AppObserveVersionMarkerStatistics!",
+  ),
 };
 
 const AppObserveClientFields: TypeMeta["fields"] = {
-  latestVersion: scalarField("latestVersion"),
-  name: scalarField("name"),
+  latestVersion: scalarField("latestVersion", { type: "String" }),
+  name: scalarField("name", { type: "String!" }),
 };
 
 const AppObserveCustomEventFields: TypeMeta["fields"] = {
-  appBuildNumber: scalarField("appBuildNumber"),
-  appEasBuildId: scalarField("appEasBuildId"),
-  appIdentifier: scalarField("appIdentifier"),
-  appUpdateId: scalarField("appUpdateId"),
-  appUpdateMessage: scalarField("appUpdateMessage"),
-  appVersion: scalarField("appVersion"),
-  body: scalarField("body"),
-  clientVersion: scalarField("clientVersion"),
-  countryCode: scalarField("countryCode"),
-  deviceLanguageTag: scalarField("deviceLanguageTag"),
-  deviceModel: scalarField("deviceModel"),
-  deviceOs: scalarField("deviceOs"),
-  deviceOsVersion: scalarField("deviceOsVersion"),
-  displayName: scalarField("displayName"),
-  easClientId: scalarField("easClientId"),
-  environment: scalarField("environment"),
-  errorFingerprint: scalarField("errorFingerprint"),
-  errorSource: scalarField("errorSource"),
-  eventName: scalarField("eventName"),
-  exceptionMessage: scalarField("exceptionMessage"),
-  exceptionStacktrace: scalarField("exceptionStacktrace"),
-  exceptionType: scalarField("exceptionType"),
-  expoSdkVersion: scalarField("expoSdkVersion"),
-  id: scalarField("id"),
-  ingestedAt: scalarField("ingestedAt"),
-  isFatal: scalarField("isFatal"),
-  properties: listField("properties", AppObserveEventProperty),
-  reactNativeVersion: scalarField("reactNativeVersion"),
-  sessionId: scalarField("sessionId"),
-  severityNumber: scalarField("severityNumber"),
-  severityText: scalarField("severityText"),
-  symbolicationBuild: objectField("symbolicationBuild", Build),
-  symbolicationUpdate: objectField("symbolicationUpdate", Update),
-  timestamp: scalarField("timestamp"),
+  appBuildNumber: scalarField("appBuildNumber", { type: "String!" }),
+  appEasBuildId: scalarField("appEasBuildId", { type: "String" }),
+  appIdentifier: scalarField("appIdentifier", { type: "String!" }),
+  appUpdateId: scalarField("appUpdateId", { type: "String" }),
+  appUpdateMessage: scalarField("appUpdateMessage", { type: "String" }),
+  appVersion: scalarField("appVersion", { type: "String!" }),
+  body: scalarField("body", { type: "String" }),
+  clientVersion: scalarField("clientVersion", { type: "String" }),
+  countryCode: scalarField("countryCode", { type: "String" }),
+  deviceLanguageTag: scalarField("deviceLanguageTag", { type: "String" }),
+  deviceModel: scalarField("deviceModel", { type: "String!" }),
+  deviceOs: scalarField("deviceOs", { type: "String!" }),
+  deviceOsVersion: scalarField("deviceOsVersion", { type: "String!" }),
+  displayName: scalarField("displayName", { type: "String" }),
+  easClientId: scalarField("easClientId", { type: "String!" }),
+  environment: scalarField("environment", { type: "String" }),
+  errorFingerprint: scalarField("errorFingerprint", { type: "String" }),
+  errorSource: scalarField("errorSource", { type: "String" }),
+  eventName: scalarField("eventName", { type: "String!" }),
+  exceptionMessage: scalarField("exceptionMessage", { type: "String" }),
+  exceptionStacktrace: scalarField("exceptionStacktrace", { type: "String" }),
+  exceptionType: scalarField("exceptionType", { type: "String" }),
+  expoSdkVersion: scalarField("expoSdkVersion", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  ingestedAt: scalarField("ingestedAt", { type: "DateTime", check: "string" }),
+  isFatal: scalarField("isFatal", { type: "Boolean" }),
+  properties: listField(
+    "properties",
+    AppObserveEventProperty,
+    undefined,
+    "[AppObserveEventProperty!]!",
+  ),
+  reactNativeVersion: scalarField("reactNativeVersion", { type: "String" }),
+  sessionId: scalarField("sessionId", { type: "String" }),
+  severityNumber: scalarField("severityNumber", { type: "Int" }),
+  severityText: scalarField("severityText", { type: "String" }),
+  symbolicationBuild: objectField("symbolicationBuild", Build, undefined, "Build"),
+  symbolicationUpdate: objectField("symbolicationUpdate", Update, undefined, "Update"),
+  timestamp: scalarField("timestamp", { type: "DateTime!", check: "string" }),
 };
 
 const AppObserveCustomEventEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", AppObserveCustomEvent),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", AppObserveCustomEvent, undefined, "AppObserveCustomEvent!"),
 };
 
 const AppObserveCustomEventListConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AppObserveCustomEventEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", AppObserveCustomEventEdge, undefined, "[AppObserveCustomEventEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AppObserveCustomEventNameFields: TypeMeta["fields"] = {
-  count: scalarField("count"),
-  eventName: scalarField("eventName"),
+  count: scalarField("count", { type: "Int!" }),
+  eventName: scalarField("eventName", { type: "String!" }),
 };
 
 const AppObserveCustomEventNamesFields: TypeMeta["fields"] = {
-  isTruncated: scalarField("isTruncated"),
-  names: listField("names", AppObserveCustomEventName),
+  isTruncated: scalarField("isTruncated", { type: "Boolean!" }),
+  names: listField("names", AppObserveCustomEventName, undefined, "[AppObserveCustomEventName!]!"),
 };
 
 const AppObserveDebugSymbolsFields: TypeMeta["fields"] = {
-  uploads: connectionField("uploads", AppDebugSymbolsUpload, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
-  }),
+  uploads: connectionField(
+    "uploads",
+    AppDebugSymbolsUpload,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "AppObserveDebugSymbolsUploadsConnection!",
+  ),
 };
 
 const AppObserveDebugSymbolsUploadEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", AppDebugSymbolsUpload),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", AppDebugSymbolsUpload, undefined, "AppDebugSymbolsUpload!"),
 };
 
 const AppObserveDebugSymbolsUploadsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AppObserveDebugSymbolsUploadEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    AppObserveDebugSymbolsUploadEdge,
+    undefined,
+    "[AppObserveDebugSymbolsUploadEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AppObserveEasUpdatesFields: TypeMeta["fields"] = {
-  list: connectionField("list", AppObserveUpdate, {
-    after: "String",
-    filter: "AppObserveEasUpdatesFilter!",
-    first: "Int",
-    orderBy: "AppObserveEasUpdatesOrderBy",
-  }),
+  list: connectionField(
+    "list",
+    AppObserveUpdate,
+    {
+      after: "String",
+      filter: "AppObserveEasUpdatesFilter!",
+      first: "Int",
+      orderBy: "AppObserveEasUpdatesOrderBy",
+    },
+    "AppObserveUpdatesConnection!",
+  ),
 };
 
 const AppObserveErrorFields: TypeMeta["fields"] = {
-  appBuildNumber: scalarField("appBuildNumber"),
-  appEasBuildId: scalarField("appEasBuildId"),
-  appIdentifier: scalarField("appIdentifier"),
-  appUpdateId: scalarField("appUpdateId"),
-  appUpdateMessage: scalarField("appUpdateMessage"),
-  appVersion: scalarField("appVersion"),
-  body: scalarField("body"),
-  clientVersion: scalarField("clientVersion"),
-  code: scalarField("code"),
-  countryCode: scalarField("countryCode"),
-  deviceLanguageTag: scalarField("deviceLanguageTag"),
-  deviceModel: scalarField("deviceModel"),
-  deviceOs: scalarField("deviceOs"),
-  deviceOsVersion: scalarField("deviceOsVersion"),
-  easClientId: scalarField("easClientId"),
-  environment: scalarField("environment"),
-  eventName: scalarField("eventName"),
-  expoSdkVersion: scalarField("expoSdkVersion"),
-  fingerprint: scalarField("fingerprint"),
-  id: scalarField("id"),
-  ingestedAt: scalarField("ingestedAt"),
-  isFatal: scalarField("isFatal"),
-  kind: scalarField("kind"),
-  message: scalarField("message"),
-  nativeSymbolication: objectField("nativeSymbolication", AppObserveErrorNativeSymbolication),
-  properties: listField("properties", AppObserveEventProperty),
-  reactNativeVersion: scalarField("reactNativeVersion"),
-  sessionId: scalarField("sessionId"),
-  severityNumber: scalarField("severityNumber"),
-  severityText: scalarField("severityText"),
-  source: scalarField("source"),
-  stacktrace: scalarField("stacktrace"),
-  symbolicationBuild: objectField("symbolicationBuild", Build),
-  symbolicationUpdate: objectField("symbolicationUpdate", Update),
-  timestamp: scalarField("timestamp"),
-  triggeredWorkflowRuns: listField("triggeredWorkflowRuns", WorkflowRun),
-  type: scalarField("type"),
+  appBuildNumber: scalarField("appBuildNumber", { type: "String!" }),
+  appEasBuildId: scalarField("appEasBuildId", { type: "String" }),
+  appIdentifier: scalarField("appIdentifier", { type: "String!" }),
+  appUpdateId: scalarField("appUpdateId", { type: "String" }),
+  appUpdateMessage: scalarField("appUpdateMessage", { type: "String" }),
+  appVersion: scalarField("appVersion", { type: "String!" }),
+  body: scalarField("body", { type: "String" }),
+  clientVersion: scalarField("clientVersion", { type: "String" }),
+  code: scalarField("code", { type: "String" }),
+  countryCode: scalarField("countryCode", { type: "String" }),
+  deviceLanguageTag: scalarField("deviceLanguageTag", { type: "String" }),
+  deviceModel: scalarField("deviceModel", { type: "String!" }),
+  deviceOs: scalarField("deviceOs", { type: "String!" }),
+  deviceOsVersion: scalarField("deviceOsVersion", { type: "String!" }),
+  easClientId: scalarField("easClientId", { type: "String!" }),
+  environment: scalarField("environment", { type: "String" }),
+  eventName: scalarField("eventName", { type: "String!" }),
+  expoSdkVersion: scalarField("expoSdkVersion", { type: "String" }),
+  fingerprint: scalarField("fingerprint", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  ingestedAt: scalarField("ingestedAt", { type: "DateTime", check: "string" }),
+  isFatal: scalarField("isFatal", { type: "Boolean" }),
+  kind: scalarField("kind", { type: "AppObserveErrorKind!", check: "string" }),
+  message: scalarField("message", { type: "String" }),
+  nativeSymbolication: objectField(
+    "nativeSymbolication",
+    AppObserveErrorNativeSymbolication,
+    undefined,
+    "AppObserveErrorNativeSymbolication!",
+  ),
+  properties: listField(
+    "properties",
+    AppObserveEventProperty,
+    undefined,
+    "[AppObserveEventProperty!]!",
+  ),
+  reactNativeVersion: scalarField("reactNativeVersion", { type: "String" }),
+  sessionId: scalarField("sessionId", { type: "String" }),
+  severityNumber: scalarField("severityNumber", { type: "Int" }),
+  severityText: scalarField("severityText", { type: "String" }),
+  source: scalarField("source", { type: "String" }),
+  stacktrace: scalarField("stacktrace", { type: "String" }),
+  symbolicationBuild: objectField("symbolicationBuild", Build, undefined, "Build"),
+  symbolicationUpdate: objectField("symbolicationUpdate", Update, undefined, "Update"),
+  timestamp: scalarField("timestamp", { type: "DateTime!", check: "string" }),
+  triggeredWorkflowRuns: listField(
+    "triggeredWorkflowRuns",
+    WorkflowRun,
+    undefined,
+    "[WorkflowRun!]!",
+  ),
+  type: scalarField("type", { type: "String" }),
 };
 
 const AppObserveErrorBreakdownBucketFields: TypeMeta["fields"] = {
-  count: scalarField("count"),
-  key: scalarField("key"),
-  uniqueUserCount: scalarField("uniqueUserCount"),
+  count: scalarField("count", { type: "Int!" }),
+  key: scalarField("key", { type: "String!" }),
+  uniqueUserCount: scalarField("uniqueUserCount", { type: "Int!" }),
 };
 
 const AppObserveErrorConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AppObserveErrorEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", AppObserveErrorEdge, undefined, "[AppObserveErrorEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AppObserveErrorEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", AppObserveError),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", AppObserveError, undefined, "AppObserveError!"),
 };
 
 const AppObserveErrorGroupFields: TypeMeta["fields"] = {
-  affectedSessionCount: scalarField("affectedSessionCount"),
-  code: scalarField("code"),
-  errorSource: scalarField("errorSource"),
-  eventCount: scalarField("eventCount"),
-  exceptionMessage: scalarField("exceptionMessage"),
-  exceptionType: scalarField("exceptionType"),
-  fingerprint: scalarField("fingerprint"),
-  firstSeenAt: scalarField("firstSeenAt"),
-  isFatal: scalarField("isFatal"),
-  kind: scalarField("kind"),
-  lastSeenAt: scalarField("lastSeenAt"),
-  platformCounts: listField("platformCounts", AppObserveErrorGroupPlatformCount),
-  platforms: scalarField("platforms"),
-  severity: scalarField("severity"),
-  timeSeries: listField("timeSeries", AppObserveErrorTimeSeriesBucket),
-  uniqueUserCount: scalarField("uniqueUserCount"),
+  affectedSessionCount: scalarField("affectedSessionCount", { type: "Int!" }),
+  code: scalarField("code", { type: "String" }),
+  errorSource: scalarField("errorSource", { type: "String" }),
+  eventCount: scalarField("eventCount", { type: "Int!" }),
+  exceptionMessage: scalarField("exceptionMessage", { type: "String" }),
+  exceptionType: scalarField("exceptionType", { type: "String" }),
+  fingerprint: scalarField("fingerprint", { type: "String!" }),
+  firstSeenAt: scalarField("firstSeenAt", { type: "DateTime!", check: "string" }),
+  isFatal: scalarField("isFatal", { type: "Boolean!" }),
+  kind: scalarField("kind", { type: "AppObserveErrorKind!", check: "string" }),
+  lastSeenAt: scalarField("lastSeenAt", { type: "DateTime!", check: "string" }),
+  platformCounts: listField(
+    "platformCounts",
+    AppObserveErrorGroupPlatformCount,
+    undefined,
+    "[AppObserveErrorGroupPlatformCount!]!",
+  ),
+  platforms: scalarField("platforms", { type: "[String!]!" }),
+  severity: scalarField("severity", { type: "AppObserveErrorSeverity!", check: "string" }),
+  timeSeries: listField(
+    "timeSeries",
+    AppObserveErrorTimeSeriesBucket,
+    undefined,
+    "[AppObserveErrorTimeSeriesBucket!]!",
+  ),
+  uniqueUserCount: scalarField("uniqueUserCount", { type: "Int!" }),
 };
 
 const AppObserveErrorGroupBreakdownFields: TypeMeta["fields"] = {
-  buckets: listField("buckets", AppObserveErrorBreakdownBucket),
-  isTruncated: scalarField("isTruncated"),
+  buckets: listField(
+    "buckets",
+    AppObserveErrorBreakdownBucket,
+    undefined,
+    "[AppObserveErrorBreakdownBucket!]!",
+  ),
+  isTruncated: scalarField("isTruncated", { type: "Boolean!" }),
 };
 
 const AppObserveErrorGroupPlatformCountFields: TypeMeta["fields"] = {
-  eventCount: scalarField("eventCount"),
-  platform: scalarField("platform"),
-  uniqueUserCount: scalarField("uniqueUserCount"),
+  eventCount: scalarField("eventCount", { type: "Int!" }),
+  platform: scalarField("platform", { type: "String!" }),
+  uniqueUserCount: scalarField("uniqueUserCount", { type: "Int!" }),
 };
 
 const AppObserveErrorGroupsFields: TypeMeta["fields"] = {
-  groups: listField("groups", AppObserveErrorGroup),
-  isTruncated: scalarField("isTruncated"),
+  groups: listField("groups", AppObserveErrorGroup, undefined, "[AppObserveErrorGroup!]!"),
+  isTruncated: scalarField("isTruncated", { type: "Boolean!" }),
 };
 
 const AppObserveErrorNativeSymbolicationFields: TypeMeta["fields"] = {
-  binaries: listField("binaries", AppObserveErrorNativeSymbolicationBinary),
-  status: scalarField("status"),
+  binaries: listField(
+    "binaries",
+    AppObserveErrorNativeSymbolicationBinary,
+    undefined,
+    "[AppObserveErrorNativeSymbolicationBinary!]!",
+  ),
+  status: scalarField("status", {
+    type: "AppObserveErrorNativeSymbolicationStatus!",
+    check: "string",
+  }),
 };
 
 const AppObserveErrorNativeSymbolicationBinaryFields: TypeMeta["fields"] = {
-  debugId: scalarField("debugId"),
-  debugSymbolsSource: scalarField("debugSymbolsSource"),
-  hasDebugSymbols: scalarField("hasDebugSymbols"),
-  kind: scalarField("kind"),
-  name: scalarField("name"),
+  debugId: scalarField("debugId", { type: "String!" }),
+  debugSymbolsSource: scalarField("debugSymbolsSource", {
+    type: "AppObserveErrorDebugSymbolsSource",
+    check: "string",
+  }),
+  hasDebugSymbols: scalarField("hasDebugSymbols", { type: "Boolean!" }),
+  kind: scalarField("kind", {
+    type: "AppObserveErrorNativeSymbolicationBinaryKind!",
+    check: "string",
+  }),
+  name: scalarField("name", { type: "String!" }),
 };
 
 const AppObserveErrorPlatformStatsFields: TypeMeta["fields"] = {
-  affectedSessions: scalarField("affectedSessions"),
-  affectedUsers: scalarField("affectedUsers"),
-  crashFreeSessions: scalarField("crashFreeSessions"),
-  crashFreeUsers: scalarField("crashFreeUsers"),
-  fatalCount: scalarField("fatalCount"),
-  nonFatalCount: scalarField("nonFatalCount"),
-  platform: scalarField("platform"),
-  totalErrors: scalarField("totalErrors"),
+  affectedSessions: scalarField("affectedSessions", { type: "Int!" }),
+  affectedUsers: scalarField("affectedUsers", { type: "Int!" }),
+  crashFreeSessions: scalarField("crashFreeSessions", { type: "Float!" }),
+  crashFreeUsers: scalarField("crashFreeUsers", { type: "Float!" }),
+  fatalCount: scalarField("fatalCount", { type: "Int!" }),
+  nonFatalCount: scalarField("nonFatalCount", { type: "Int!" }),
+  platform: scalarField("platform", { type: "AppObservePlatform!", check: "string" }),
+  totalErrors: scalarField("totalErrors", { type: "Int!" }),
 };
 
 const AppObserveErrorStatsFields: TypeMeta["fields"] = {
-  affectedSessions: scalarField("affectedSessions"),
-  affectedUsers: scalarField("affectedUsers"),
-  crashFreeSessions: scalarField("crashFreeSessions"),
-  crashFreeUsers: scalarField("crashFreeUsers"),
-  fatalCount: scalarField("fatalCount"),
-  nonFatalCount: scalarField("nonFatalCount"),
-  totalErrors: scalarField("totalErrors"),
+  affectedSessions: scalarField("affectedSessions", { type: "Int!" }),
+  affectedUsers: scalarField("affectedUsers", { type: "Int!" }),
+  crashFreeSessions: scalarField("crashFreeSessions", { type: "Float!" }),
+  crashFreeUsers: scalarField("crashFreeUsers", { type: "Float!" }),
+  fatalCount: scalarField("fatalCount", { type: "Int!" }),
+  nonFatalCount: scalarField("nonFatalCount", { type: "Int!" }),
+  totalErrors: scalarField("totalErrors", { type: "Int!" }),
 };
 
 const AppObserveErrorTimeSeriesFields: TypeMeta["fields"] = {
-  buckets: listField("buckets", AppObserveErrorTimeSeriesBucket),
-  totalFatalCount: scalarField("totalFatalCount"),
-  totalNonFatalCount: scalarField("totalNonFatalCount"),
+  buckets: listField(
+    "buckets",
+    AppObserveErrorTimeSeriesBucket,
+    undefined,
+    "[AppObserveErrorTimeSeriesBucket!]!",
+  ),
+  totalFatalCount: scalarField("totalFatalCount", { type: "Int!" }),
+  totalNonFatalCount: scalarField("totalNonFatalCount", { type: "Int!" }),
 };
 
 const AppObserveErrorTimeSeriesBucketFields: TypeMeta["fields"] = {
-  affectedUsers: scalarField("affectedUsers"),
-  bucket: scalarField("bucket"),
-  fatalCount: scalarField("fatalCount"),
-  nonFatalCount: scalarField("nonFatalCount"),
+  affectedUsers: scalarField("affectedUsers", { type: "Int!" }),
+  bucket: scalarField("bucket", { type: "DateTime!", check: "string" }),
+  fatalCount: scalarField("fatalCount", { type: "Int!" }),
+  nonFatalCount: scalarField("nonFatalCount", { type: "Int!" }),
 };
 
 const AppObserveErrorsFields: TypeMeta["fields"] = {
-  breakdown: objectField("breakdown", AppObserveErrorGroupBreakdown, {
-    input: "AppObserveErrorsBreakdownInput!",
-  }),
-  error: objectField("error", AppObserveError, { id: "ID!" }),
-  groups: objectField("groups", AppObserveErrorGroups, { input: "AppObserveErrorsGroupsInput!" }),
-  occurrences: connectionField("occurrences", AppObserveError, {
-    after: "String",
-    before: "String",
-    filter: "AppObserveErrorOccurrencesFilter",
-    first: "Int",
-    last: "Int",
-    orderBy: "AppObserveErrorOccurrencesOrderBy",
-  }),
-  stats: objectField("stats", AppObserveErrorStats, { input: "AppObserveErrorsStatsInput!" }),
-  timeSeries: objectField("timeSeries", AppObserveErrorTimeSeries, {
-    input: "AppObserveErrorsTimeSeriesInput!",
-  }),
+  breakdown: objectField(
+    "breakdown",
+    AppObserveErrorGroupBreakdown,
+    { input: "AppObserveErrorsBreakdownInput!" },
+    "AppObserveErrorGroupBreakdown!",
+  ),
+  error: objectField("error", AppObserveError, { id: "ID!" }, "AppObserveError"),
+  groups: objectField(
+    "groups",
+    AppObserveErrorGroups,
+    { input: "AppObserveErrorsGroupsInput!" },
+    "AppObserveErrorGroups!",
+  ),
+  occurrences: connectionField(
+    "occurrences",
+    AppObserveError,
+    {
+      after: "String",
+      before: "String",
+      filter: "AppObserveErrorOccurrencesFilter",
+      first: "Int",
+      last: "Int",
+      orderBy: "AppObserveErrorOccurrencesOrderBy",
+    },
+    "AppObserveErrorConnection!",
+  ),
+  stats: objectField(
+    "stats",
+    AppObserveErrorStats,
+    { input: "AppObserveErrorsStatsInput!" },
+    "AppObserveErrorStats!",
+  ),
+  timeSeries: objectField(
+    "timeSeries",
+    AppObserveErrorTimeSeries,
+    { input: "AppObserveErrorsTimeSeriesInput!" },
+    "AppObserveErrorTimeSeries!",
+  ),
 };
 
 const AppObserveEventFields: TypeMeta["fields"] = {
-  appBuildNumber: scalarField("appBuildNumber"),
-  appEasBuildId: scalarField("appEasBuildId"),
-  appIdentifier: scalarField("appIdentifier"),
-  appName: scalarField("appName"),
-  appUpdateId: scalarField("appUpdateId"),
-  appUpdateMessage: scalarField("appUpdateMessage"),
-  appVersion: scalarField("appVersion"),
-  clientVersion: scalarField("clientVersion"),
-  countryCode: scalarField("countryCode"),
-  customParams: scalarField("customParams"),
-  deviceLanguageTag: scalarField("deviceLanguageTag"),
-  deviceModel: scalarField("deviceModel"),
-  deviceName: scalarField("deviceName"),
-  deviceOs: scalarField("deviceOs"),
-  deviceOsVersion: scalarField("deviceOsVersion"),
-  easClientId: scalarField("easClientId"),
-  environment: scalarField("environment"),
-  eventBatchId: scalarField("eventBatchId"),
-  expoSdkVersion: scalarField("expoSdkVersion"),
-  id: scalarField("id"),
-  ingestedAt: scalarField("ingestedAt"),
-  metricName: scalarField("metricName"),
-  metricValue: scalarField("metricValue"),
-  parentSessionId: scalarField("parentSessionId"),
-  reactNativeVersion: scalarField("reactNativeVersion"),
-  routeName: scalarField("routeName"),
-  sessionEventCount: scalarField("sessionEventCount"),
-  sessionId: scalarField("sessionId"),
-  tags: scalarField("tags"),
-  timestamp: scalarField("timestamp"),
-  userEventCount: scalarField("userEventCount"),
+  appBuildNumber: scalarField("appBuildNumber", { type: "String!" }),
+  appEasBuildId: scalarField("appEasBuildId", { type: "String" }),
+  appIdentifier: scalarField("appIdentifier", { type: "String!" }),
+  appName: scalarField("appName", { type: "String!" }),
+  appUpdateId: scalarField("appUpdateId", { type: "String" }),
+  appUpdateMessage: scalarField("appUpdateMessage", { type: "String" }),
+  appVersion: scalarField("appVersion", { type: "String!" }),
+  clientVersion: scalarField("clientVersion", { type: "String" }),
+  countryCode: scalarField("countryCode", { type: "String" }),
+  customParams: scalarField("customParams", { type: "JSON" }),
+  deviceLanguageTag: scalarField("deviceLanguageTag", { type: "String" }),
+  deviceModel: scalarField("deviceModel", { type: "String!" }),
+  deviceName: scalarField("deviceName", { type: "String" }),
+  deviceOs: scalarField("deviceOs", { type: "String!" }),
+  deviceOsVersion: scalarField("deviceOsVersion", { type: "String!" }),
+  easClientId: scalarField("easClientId", { type: "String!" }),
+  environment: scalarField("environment", { type: "String" }),
+  eventBatchId: scalarField("eventBatchId", { type: "ID!" }),
+  expoSdkVersion: scalarField("expoSdkVersion", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  ingestedAt: scalarField("ingestedAt", { type: "DateTime", check: "string" }),
+  metricName: scalarField("metricName", { type: "String!" }),
+  metricValue: scalarField("metricValue", { type: "Float!" }),
+  parentSessionId: scalarField("parentSessionId", { type: "String" }),
+  reactNativeVersion: scalarField("reactNativeVersion", { type: "String" }),
+  routeName: scalarField("routeName", { type: "String" }),
+  sessionEventCount: scalarField("sessionEventCount", { type: "Int" }),
+  sessionId: scalarField("sessionId", { type: "String" }),
+  tags: scalarField("tags", { type: "JSON!" }),
+  timestamp: scalarField("timestamp", { type: "DateTime!", check: "string" }),
+  userEventCount: scalarField("userEventCount", { type: "Int" }),
 };
 
 const AppObserveEventEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", AppObserveEvent),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", AppObserveEvent, undefined, "AppObserveEvent!"),
 };
 
 const AppObserveEventPropertyFields: TypeMeta["fields"] = {
-  key: scalarField("key"),
-  type: scalarField("type"),
-  value: scalarField("value"),
+  key: scalarField("key", { type: "String!" }),
+  type: scalarField("type", { type: "AppObservePropertyType!", check: "string" }),
+  value: scalarField("value", { type: "String!" }),
 };
 
 const AppObserveEventsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AppObserveEventEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", AppObserveEventEdge, undefined, "[AppObserveEventEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AppObserveFeedbackFields: TypeMeta["fields"] = {
-  breakdown: objectField("breakdown", AppObserveUserEventBreakdown, {
-    input: "AppObserveFeedbackBreakdownInput!",
-  }),
-  list: connectionField("list", AppObserveFeedbackReport, {
-    after: "String",
-    before: "String",
-    filter: "AppObserveFeedbackListFilter!",
-    first: "Int",
-    last: "Int",
-    orderBy: "AppObserveFeedbackListOrderBy",
-  }),
-  report: objectField("report", AppObserveFeedbackReport, { id: "ID!" }),
-  summary: objectField("summary", AppObserveFeedbackSummary, {
-    input: "AppObserveFeedbackSummaryInput!",
-  }),
+  breakdown: objectField(
+    "breakdown",
+    AppObserveUserEventBreakdown,
+    { input: "AppObserveFeedbackBreakdownInput!" },
+    "AppObserveUserEventBreakdown!",
+  ),
+  list: connectionField(
+    "list",
+    AppObserveFeedbackReport,
+    {
+      after: "String",
+      before: "String",
+      filter: "AppObserveFeedbackListFilter!",
+      first: "Int",
+      last: "Int",
+      orderBy: "AppObserveFeedbackListOrderBy",
+    },
+    "AppObserveFeedbackReportConnection!",
+  ),
+  report: objectField(
+    "report",
+    AppObserveFeedbackReport,
+    { id: "ID!" },
+    "AppObserveFeedbackReport",
+  ),
+  summary: objectField(
+    "summary",
+    AppObserveFeedbackSummary,
+    { input: "AppObserveFeedbackSummaryInput!" },
+    "AppObserveFeedbackSummary!",
+  ),
 };
 
 const AppObserveFeedbackGroupFields: TypeMeta["fields"] = {
-  averageScore: scalarField("averageScore"),
-  feedbackId: scalarField("feedbackId"),
-  firstSeenAt: scalarField("firstSeenAt"),
-  lastSeenAt: scalarField("lastSeenAt"),
-  messageCount: scalarField("messageCount"),
-  ratingCount: scalarField("ratingCount"),
-  reportCount: scalarField("reportCount"),
-  scales: listField("scales", AppObserveFeedbackScaleSummary),
+  averageScore: scalarField("averageScore", { type: "Float" }),
+  feedbackId: scalarField("feedbackId", { type: "String!" }),
+  firstSeenAt: scalarField("firstSeenAt", { type: "DateTime!", check: "string" }),
+  lastSeenAt: scalarField("lastSeenAt", { type: "DateTime!", check: "string" }),
+  messageCount: scalarField("messageCount", { type: "Int!" }),
+  ratingCount: scalarField("ratingCount", { type: "Int!" }),
+  reportCount: scalarField("reportCount", { type: "Int!" }),
+  scales: listField(
+    "scales",
+    AppObserveFeedbackScaleSummary,
+    undefined,
+    "[AppObserveFeedbackScaleSummary!]!",
+  ),
 };
 
 const AppObserveFeedbackRatingCountFields: TypeMeta["fields"] = {
-  count: scalarField("count"),
-  rating: scalarField("rating"),
+  count: scalarField("count", { type: "Int!" }),
+  rating: scalarField("rating", { type: "Float!" }),
 };
 
 const AppObserveFeedbackRatingScaleFields: TypeMeta["fields"] = {
-  max: scalarField("max"),
-  min: scalarField("min"),
+  max: scalarField("max", { type: "Int!" }),
+  min: scalarField("min", { type: "Int!" }),
 };
 
 const AppObserveFeedbackReportFields: TypeMeta["fields"] = {
-  appBuildNumber: scalarField("appBuildNumber"),
-  appEasBuildId: scalarField("appEasBuildId"),
-  appIdentifier: scalarField("appIdentifier"),
-  appUpdateId: scalarField("appUpdateId"),
-  appUpdateMessage: scalarField("appUpdateMessage"),
-  appVersion: scalarField("appVersion"),
-  clientVersion: scalarField("clientVersion"),
-  countryCode: scalarField("countryCode"),
-  deviceLanguageTag: scalarField("deviceLanguageTag"),
-  deviceModel: scalarField("deviceModel"),
-  deviceOs: scalarField("deviceOs"),
-  deviceOsVersion: scalarField("deviceOsVersion"),
-  doneAt: scalarField("doneAt"),
-  doneBy: objectField("doneBy", Actor),
-  doneNotes: scalarField("doneNotes"),
-  easClientId: scalarField("easClientId"),
-  environment: scalarField("environment"),
-  expoSdkVersion: scalarField("expoSdkVersion"),
-  feedbackId: scalarField("feedbackId"),
-  id: scalarField("id"),
-  ingestedAt: scalarField("ingestedAt"),
-  message: scalarField("message"),
-  properties: listField("properties", AppObserveEventProperty),
-  rating: scalarField("rating"),
-  ratingScale: objectField("ratingScale", AppObserveFeedbackRatingScale),
-  reactNativeVersion: scalarField("reactNativeVersion"),
-  reviewedAt: scalarField("reviewedAt"),
-  reviewedBy: objectField("reviewedBy", Actor),
-  reviewNotes: scalarField("reviewNotes"),
-  sessionId: scalarField("sessionId"),
-  status: scalarField("status"),
-  timestamp: scalarField("timestamp"),
+  appBuildNumber: scalarField("appBuildNumber", { type: "String!" }),
+  appEasBuildId: scalarField("appEasBuildId", { type: "String" }),
+  appIdentifier: scalarField("appIdentifier", { type: "String!" }),
+  appUpdateId: scalarField("appUpdateId", { type: "String" }),
+  appUpdateMessage: scalarField("appUpdateMessage", { type: "String" }),
+  appVersion: scalarField("appVersion", { type: "String!" }),
+  clientVersion: scalarField("clientVersion", { type: "String" }),
+  countryCode: scalarField("countryCode", { type: "String" }),
+  deviceLanguageTag: scalarField("deviceLanguageTag", { type: "String" }),
+  deviceModel: scalarField("deviceModel", { type: "String!" }),
+  deviceOs: scalarField("deviceOs", { type: "String!" }),
+  deviceOsVersion: scalarField("deviceOsVersion", { type: "String!" }),
+  doneAt: scalarField("doneAt", { type: "DateTime", check: "string" }),
+  doneBy: objectField("doneBy", Actor, undefined, "Actor"),
+  doneNotes: scalarField("doneNotes", { type: "String" }),
+  easClientId: scalarField("easClientId", { type: "String!" }),
+  environment: scalarField("environment", { type: "String" }),
+  expoSdkVersion: scalarField("expoSdkVersion", { type: "String" }),
+  feedbackId: scalarField("feedbackId", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  ingestedAt: scalarField("ingestedAt", { type: "DateTime", check: "string" }),
+  message: scalarField("message", { type: "String" }),
+  properties: listField(
+    "properties",
+    AppObserveEventProperty,
+    undefined,
+    "[AppObserveEventProperty!]!",
+  ),
+  rating: scalarField("rating", { type: "Float" }),
+  ratingScale: objectField(
+    "ratingScale",
+    AppObserveFeedbackRatingScale,
+    undefined,
+    "AppObserveFeedbackRatingScale",
+  ),
+  reactNativeVersion: scalarField("reactNativeVersion", { type: "String" }),
+  reviewedAt: scalarField("reviewedAt", { type: "DateTime", check: "string" }),
+  reviewedBy: objectField("reviewedBy", Actor, undefined, "Actor"),
+  reviewNotes: scalarField("reviewNotes", { type: "String" }),
+  sessionId: scalarField("sessionId", { type: "String" }),
+  status: scalarField("status", { type: "AppObserveFeedbackReportStatus!", check: "string" }),
+  timestamp: scalarField("timestamp", { type: "DateTime!", check: "string" }),
 };
 
 const AppObserveFeedbackReportConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AppObserveFeedbackReportEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    AppObserveFeedbackReportEdge,
+    undefined,
+    "[AppObserveFeedbackReportEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AppObserveFeedbackReportEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", AppObserveFeedbackReport),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", AppObserveFeedbackReport, undefined, "AppObserveFeedbackReport!"),
 };
 
 const AppObserveFeedbackScaleSummaryFields: TypeMeta["fields"] = {
-  averageRating: scalarField("averageRating"),
-  firstSeenAt: scalarField("firstSeenAt"),
-  lastSeenAt: scalarField("lastSeenAt"),
-  max: scalarField("max"),
-  min: scalarField("min"),
-  ratingCount: scalarField("ratingCount"),
-  ratingCounts: listField("ratingCounts", AppObserveFeedbackRatingCount),
+  averageRating: scalarField("averageRating", { type: "Float!" }),
+  firstSeenAt: scalarField("firstSeenAt", { type: "DateTime!", check: "string" }),
+  lastSeenAt: scalarField("lastSeenAt", { type: "DateTime!", check: "string" }),
+  max: scalarField("max", { type: "Int!" }),
+  min: scalarField("min", { type: "Int!" }),
+  ratingCount: scalarField("ratingCount", { type: "Int!" }),
+  ratingCounts: listField(
+    "ratingCounts",
+    AppObserveFeedbackRatingCount,
+    undefined,
+    "[AppObserveFeedbackRatingCount!]!",
+  ),
 };
 
 const AppObserveFeedbackSummaryFields: TypeMeta["fields"] = {
-  groups: listField("groups", AppObserveFeedbackGroup),
-  isTruncated: scalarField("isTruncated"),
-  totalGroupCount: scalarField("totalGroupCount"),
-  totalReportCount: scalarField("totalReportCount"),
+  groups: listField("groups", AppObserveFeedbackGroup, undefined, "[AppObserveFeedbackGroup!]!"),
+  isTruncated: scalarField("isTruncated", { type: "Boolean!" }),
+  totalGroupCount: scalarField("totalGroupCount", { type: "Int!" }),
+  totalReportCount: scalarField("totalReportCount", { type: "Int!" }),
 };
 
 const AppObserveLogFields: TypeMeta["fields"] = {
-  appBuildNumber: scalarField("appBuildNumber"),
-  appEasBuildId: scalarField("appEasBuildId"),
-  appIdentifier: scalarField("appIdentifier"),
-  appUpdateId: scalarField("appUpdateId"),
-  appUpdateMessage: scalarField("appUpdateMessage"),
-  appVersion: scalarField("appVersion"),
-  body: scalarField("body"),
-  clientVersion: scalarField("clientVersion"),
-  countryCode: scalarField("countryCode"),
-  deviceLanguageTag: scalarField("deviceLanguageTag"),
-  deviceModel: scalarField("deviceModel"),
-  deviceOs: scalarField("deviceOs"),
-  deviceOsVersion: scalarField("deviceOsVersion"),
-  easClientId: scalarField("easClientId"),
-  environment: scalarField("environment"),
-  expoSdkVersion: scalarField("expoSdkVersion"),
-  id: scalarField("id"),
-  ingestedAt: scalarField("ingestedAt"),
-  properties: listField("properties", AppObserveEventProperty),
-  reactNativeVersion: scalarField("reactNativeVersion"),
-  sessionId: scalarField("sessionId"),
-  severityNumber: scalarField("severityNumber"),
-  severityText: scalarField("severityText"),
-  timestamp: scalarField("timestamp"),
+  appBuildNumber: scalarField("appBuildNumber", { type: "String!" }),
+  appEasBuildId: scalarField("appEasBuildId", { type: "String" }),
+  appIdentifier: scalarField("appIdentifier", { type: "String!" }),
+  appUpdateId: scalarField("appUpdateId", { type: "String" }),
+  appUpdateMessage: scalarField("appUpdateMessage", { type: "String" }),
+  appVersion: scalarField("appVersion", { type: "String!" }),
+  body: scalarField("body", { type: "String" }),
+  clientVersion: scalarField("clientVersion", { type: "String" }),
+  countryCode: scalarField("countryCode", { type: "String" }),
+  deviceLanguageTag: scalarField("deviceLanguageTag", { type: "String" }),
+  deviceModel: scalarField("deviceModel", { type: "String!" }),
+  deviceOs: scalarField("deviceOs", { type: "String!" }),
+  deviceOsVersion: scalarField("deviceOsVersion", { type: "String!" }),
+  easClientId: scalarField("easClientId", { type: "String!" }),
+  environment: scalarField("environment", { type: "String" }),
+  expoSdkVersion: scalarField("expoSdkVersion", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  ingestedAt: scalarField("ingestedAt", { type: "DateTime", check: "string" }),
+  properties: listField(
+    "properties",
+    AppObserveEventProperty,
+    undefined,
+    "[AppObserveEventProperty!]!",
+  ),
+  reactNativeVersion: scalarField("reactNativeVersion", { type: "String" }),
+  sessionId: scalarField("sessionId", { type: "String" }),
+  severityNumber: scalarField("severityNumber", { type: "Int" }),
+  severityText: scalarField("severityText", { type: "String" }),
+  timestamp: scalarField("timestamp", { type: "DateTime!", check: "string" }),
 };
 
 const AppObserveLogConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AppObserveLogEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", AppObserveLogEdge, undefined, "[AppObserveLogEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AppObserveLogEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", AppObserveLog),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", AppObserveLog, undefined, "AppObserveLog!"),
 };
 
 const AppObserveMetricFields: TypeMeta["fields"] = {
-  appBuildNumber: scalarField("appBuildNumber"),
-  appEasBuildId: scalarField("appEasBuildId"),
-  appIdentifier: scalarField("appIdentifier"),
-  appName: scalarField("appName"),
-  appUpdateId: scalarField("appUpdateId"),
-  appUpdateMessage: scalarField("appUpdateMessage"),
-  appVersion: scalarField("appVersion"),
-  clientVersion: scalarField("clientVersion"),
-  countryCode: scalarField("countryCode"),
-  customParams: scalarField("customParams"),
-  deviceLanguageTag: scalarField("deviceLanguageTag"),
-  deviceModel: scalarField("deviceModel"),
-  deviceName: scalarField("deviceName"),
-  deviceOs: scalarField("deviceOs"),
-  deviceOsVersion: scalarField("deviceOsVersion"),
-  easClientId: scalarField("easClientId"),
-  environment: scalarField("environment"),
-  eventBatchId: scalarField("eventBatchId"),
-  expoSdkVersion: scalarField("expoSdkVersion"),
-  id: scalarField("id"),
-  ingestedAt: scalarField("ingestedAt"),
-  name: scalarField("name"),
-  parentSessionId: scalarField("parentSessionId"),
-  reactNativeVersion: scalarField("reactNativeVersion"),
-  routeName: scalarField("routeName"),
-  sessionEventCount: scalarField("sessionEventCount"),
-  sessionId: scalarField("sessionId"),
-  tags: scalarField("tags"),
-  timestamp: scalarField("timestamp"),
-  userEventCount: scalarField("userEventCount"),
-  value: scalarField("value"),
+  appBuildNumber: scalarField("appBuildNumber", { type: "String!" }),
+  appEasBuildId: scalarField("appEasBuildId", { type: "String" }),
+  appIdentifier: scalarField("appIdentifier", { type: "String!" }),
+  appName: scalarField("appName", { type: "String!" }),
+  appUpdateId: scalarField("appUpdateId", { type: "String" }),
+  appUpdateMessage: scalarField("appUpdateMessage", { type: "String" }),
+  appVersion: scalarField("appVersion", { type: "String!" }),
+  clientVersion: scalarField("clientVersion", { type: "String" }),
+  countryCode: scalarField("countryCode", { type: "String" }),
+  customParams: scalarField("customParams", { type: "JSON" }),
+  deviceLanguageTag: scalarField("deviceLanguageTag", { type: "String" }),
+  deviceModel: scalarField("deviceModel", { type: "String!" }),
+  deviceName: scalarField("deviceName", { type: "String" }),
+  deviceOs: scalarField("deviceOs", { type: "String!" }),
+  deviceOsVersion: scalarField("deviceOsVersion", { type: "String!" }),
+  easClientId: scalarField("easClientId", { type: "String!" }),
+  environment: scalarField("environment", { type: "String" }),
+  eventBatchId: scalarField("eventBatchId", { type: "ID!" }),
+  expoSdkVersion: scalarField("expoSdkVersion", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  ingestedAt: scalarField("ingestedAt", { type: "DateTime", check: "string" }),
+  name: scalarField("name", { type: "String!" }),
+  parentSessionId: scalarField("parentSessionId", { type: "String" }),
+  reactNativeVersion: scalarField("reactNativeVersion", { type: "String" }),
+  routeName: scalarField("routeName", { type: "String" }),
+  sessionEventCount: scalarField("sessionEventCount", { type: "Int" }),
+  sessionId: scalarField("sessionId", { type: "String" }),
+  tags: scalarField("tags", { type: "JSON!" }),
+  timestamp: scalarField("timestamp", { type: "DateTime!", check: "string" }),
+  userEventCount: scalarField("userEventCount", { type: "Int" }),
+  value: scalarField("value", { type: "Float!" }),
 };
 
 const AppObserveMetricConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AppObserveMetricEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", AppObserveMetricEdge, undefined, "[AppObserveMetricEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AppObserveMetricEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", AppObserveMetric),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", AppObserveMetric, undefined, "AppObserveMetric!"),
 };
 
 const AppObserveMetricsFields: TypeMeta["fields"] = {
-  list: connectionField("list", AppObserveMetric, {
-    after: "String",
-    before: "String",
-    filter: "AppObserveMetricsListFilter",
-    first: "Int",
-    last: "Int",
-    orderBy: "AppObserveMetricsListOrderBy",
-  }),
-  metric: objectField("metric", AppObserveMetric, { id: "ID!" }),
-  timeSeries: objectField("timeSeries", AppObserveTimeSeries, {
-    input: "AppObserveMetricTimeSeriesInput!",
-  }),
+  list: connectionField(
+    "list",
+    AppObserveMetric,
+    {
+      after: "String",
+      before: "String",
+      filter: "AppObserveMetricsListFilter",
+      first: "Int",
+      last: "Int",
+      orderBy: "AppObserveMetricsListOrderBy",
+    },
+    "AppObserveMetricConnection!",
+  ),
+  metric: objectField("metric", AppObserveMetric, { id: "ID!" }, "AppObserveMetric"),
+  timeSeries: objectField(
+    "timeSeries",
+    AppObserveTimeSeries,
+    { input: "AppObserveMetricTimeSeriesInput!" },
+    "AppObserveTimeSeries!",
+  ),
 };
 
 const AppObserveNavigationFields: TypeMeta["fields"] = {
-  routes: connectionField("routes", AppObserveNavigationRoute, {
-    after: "String",
-    before: "String",
-    filter: "AppObserveNavigationFilter!",
-    first: "Int",
-    last: "Int",
-    orderBy: "AppObserveNavigationOrderBy",
-  }),
+  routes: connectionField(
+    "routes",
+    AppObserveNavigationRoute,
+    {
+      after: "String",
+      before: "String",
+      filter: "AppObserveNavigationFilter!",
+      first: "Int",
+      last: "Int",
+      orderBy: "AppObserveNavigationOrderBy",
+    },
+    "AppObserveNavigationRoutesConnection!",
+  ),
 };
 
 const AppObserveNavigationRouteFields: TypeMeta["fields"] = {
-  coldTtr: objectField("coldTtr", AppObserveNavigationStat),
-  routeName: scalarField("routeName"),
-  tti: objectField("tti", AppObserveNavigationStat),
-  warmTtr: objectField("warmTtr", AppObserveNavigationStat),
+  coldTtr: objectField("coldTtr", AppObserveNavigationStat, undefined, "AppObserveNavigationStat!"),
+  routeName: scalarField("routeName", { type: "String!" }),
+  tti: objectField("tti", AppObserveNavigationStat, undefined, "AppObserveNavigationStat!"),
+  warmTtr: objectField("warmTtr", AppObserveNavigationStat, undefined, "AppObserveNavigationStat!"),
 };
 
 const AppObserveNavigationRouteEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", AppObserveNavigationRoute),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", AppObserveNavigationRoute, undefined, "AppObserveNavigationRoute!"),
 };
 
 const AppObserveNavigationRoutesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AppObserveNavigationRouteEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    AppObserveNavigationRouteEdge,
+    undefined,
+    "[AppObserveNavigationRouteEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AppObserveNavigationStatFields: TypeMeta["fields"] = {
-  count: scalarField("count"),
-  median: scalarField("median"),
-  p90: scalarField("p90"),
+  count: scalarField("count", { type: "Int!" }),
+  median: scalarField("median", { type: "Float" }),
+  p90: scalarField("p90", { type: "Float" }),
 };
 
 const AppObserveOverviewFields: TypeMeta["fields"] = {
-  adoption: objectField("adoption", AppObserveOverviewAdoption, {
-    input: "AppObserveOverviewAdoptionInput!",
-  }),
-  engagement: objectField("engagement", AppObserveOverviewEngagement, {
-    input: "AppObserveEngagementInput!",
-  }),
-  errorGroups: objectField("errorGroups", AppObserveErrorGroups, {
-    input: "AppObserveErrorsGroupsInput!",
-  }),
-  stability: objectField("stability", AppObserveOverviewStability, {
-    input: "AppObserveStabilityInput!",
-  }),
-  updateComparison: objectField("updateComparison", AppObserveOverviewUpdateComparison, {
-    input: "AppObserveOverviewUpdateComparisonInput!",
-  }),
-  versionComparison: objectField("versionComparison", AppObserveOverviewVersionComparison, {
-    input: "AppObserveOverviewVersionComparisonInput!",
-  }),
+  adoption: objectField(
+    "adoption",
+    AppObserveOverviewAdoption,
+    { input: "AppObserveOverviewAdoptionInput!" },
+    "AppObserveOverviewAdoption!",
+  ),
+  engagement: objectField(
+    "engagement",
+    AppObserveOverviewEngagement,
+    { input: "AppObserveEngagementInput!" },
+    "AppObserveOverviewEngagement!",
+  ),
+  errorGroups: objectField(
+    "errorGroups",
+    AppObserveErrorGroups,
+    { input: "AppObserveErrorsGroupsInput!" },
+    "AppObserveErrorGroups!",
+  ),
+  stability: objectField(
+    "stability",
+    AppObserveOverviewStability,
+    { input: "AppObserveStabilityInput!" },
+    "AppObserveOverviewStability!",
+  ),
+  updateComparison: objectField(
+    "updateComparison",
+    AppObserveOverviewUpdateComparison,
+    { input: "AppObserveOverviewUpdateComparisonInput!" },
+    "AppObserveOverviewUpdateComparison!",
+  ),
+  versionComparison: objectField(
+    "versionComparison",
+    AppObserveOverviewVersionComparison,
+    { input: "AppObserveOverviewVersionComparisonInput!" },
+    "AppObserveOverviewVersionComparison!",
+  ),
 };
 
 const AppObserveOverviewAdoptionFields: TypeMeta["fields"] = {
-  series: listField("series", AppObserveOverviewAdoptionBucket),
+  series: listField(
+    "series",
+    AppObserveOverviewAdoptionBucket,
+    undefined,
+    "[AppObserveOverviewAdoptionBucket!]!",
+  ),
 };
 
 const AppObserveOverviewAdoptionBucketFields: TypeMeta["fields"] = {
-  activeUserCount: scalarField("activeUserCount"),
-  bucketStart: scalarField("bucketStart"),
-  versions: listField("versions", AppObserveOverviewAdoptionVersion),
+  activeUserCount: scalarField("activeUserCount", { type: "Int!" }),
+  bucketStart: scalarField("bucketStart", { type: "DateTime!", check: "string" }),
+  versions: listField(
+    "versions",
+    AppObserveOverviewAdoptionVersion,
+    undefined,
+    "[AppObserveOverviewAdoptionVersion!]!",
+  ),
 };
 
 const AppObserveOverviewAdoptionVersionFields: TypeMeta["fields"] = {
-  appVersion: scalarField("appVersion"),
-  userCount: scalarField("userCount"),
+  appVersion: scalarField("appVersion", { type: "String!" }),
+  userCount: scalarField("userCount", { type: "Int!" }),
 };
 
 const AppObserveOverviewAllReleasesFields: TypeMeta["fields"] = {
-  metrics: listField("metrics", AppObserveOverviewVersionMetric),
-  uniqueUserCount: scalarField("uniqueUserCount"),
+  metrics: listField(
+    "metrics",
+    AppObserveOverviewVersionMetric,
+    undefined,
+    "[AppObserveOverviewVersionMetric!]!",
+  ),
+  uniqueUserCount: scalarField("uniqueUserCount", { type: "Int!" }),
 };
 
 const AppObserveOverviewEngagementFields: TypeMeta["fields"] = {
-  activeUsers: objectField("activeUsers", AppObserveOverviewEngagementStat),
-  sessions: objectField("sessions", AppObserveOverviewEngagementStat),
+  activeUsers: objectField(
+    "activeUsers",
+    AppObserveOverviewEngagementStat,
+    undefined,
+    "AppObserveOverviewEngagementStat!",
+  ),
+  sessions: objectField(
+    "sessions",
+    AppObserveOverviewEngagementStat,
+    undefined,
+    "AppObserveOverviewEngagementStat!",
+  ),
 };
 
 const AppObserveOverviewEngagementBucketFields: TypeMeta["fields"] = {
-  bucketStart: scalarField("bucketStart"),
-  count: scalarField("count"),
+  bucketStart: scalarField("bucketStart", { type: "DateTime!", check: "string" }),
+  count: scalarField("count", { type: "Int!" }),
 };
 
 const AppObserveOverviewEngagementStatFields: TypeMeta["fields"] = {
-  previousPeriodTotal: scalarField("previousPeriodTotal"),
-  series: listField("series", AppObserveOverviewEngagementBucket),
-  total: scalarField("total"),
+  previousPeriodTotal: scalarField("previousPeriodTotal", { type: "Int" }),
+  series: listField(
+    "series",
+    AppObserveOverviewEngagementBucket,
+    undefined,
+    "[AppObserveOverviewEngagementBucket!]!",
+  ),
+  total: scalarField("total", { type: "Int!" }),
 };
 
 const AppObserveOverviewStabilityFields: TypeMeta["fields"] = {
-  crashCount: scalarField("crashCount"),
-  crashedUsers: scalarField("crashedUsers"),
-  crashFreeSessions: scalarField("crashFreeSessions"),
-  crashFreeUsers: scalarField("crashFreeUsers"),
-  previousPeriodCrashCount: scalarField("previousPeriodCrashCount"),
-  previousPeriodCrashedUsers: scalarField("previousPeriodCrashedUsers"),
-  previousPeriodCrashFreeSessions: scalarField("previousPeriodCrashFreeSessions"),
-  previousPeriodCrashFreeUsers: scalarField("previousPeriodCrashFreeUsers"),
-  series: listField("series", AppObserveOverviewStabilityBucket),
-  totalErrors: scalarField("totalErrors"),
+  crashCount: scalarField("crashCount", { type: "Int!" }),
+  crashedUsers: scalarField("crashedUsers", { type: "Int!" }),
+  crashFreeSessions: scalarField("crashFreeSessions", { type: "Float!" }),
+  crashFreeUsers: scalarField("crashFreeUsers", { type: "Float!" }),
+  previousPeriodCrashCount: scalarField("previousPeriodCrashCount", { type: "Int" }),
+  previousPeriodCrashedUsers: scalarField("previousPeriodCrashedUsers", { type: "Int" }),
+  previousPeriodCrashFreeSessions: scalarField("previousPeriodCrashFreeSessions", {
+    type: "Float",
+  }),
+  previousPeriodCrashFreeUsers: scalarField("previousPeriodCrashFreeUsers", { type: "Float" }),
+  series: listField(
+    "series",
+    AppObserveOverviewStabilityBucket,
+    undefined,
+    "[AppObserveOverviewStabilityBucket!]!",
+  ),
+  totalErrors: scalarField("totalErrors", { type: "Int!" }),
 };
 
 const AppObserveOverviewStabilityBucketFields: TypeMeta["fields"] = {
-  affectedUsers: scalarField("affectedUsers"),
-  bucketStart: scalarField("bucketStart"),
-  crashCount: scalarField("crashCount"),
+  affectedUsers: scalarField("affectedUsers", { type: "Int!" }),
+  bucketStart: scalarField("bucketStart", { type: "DateTime!", check: "string" }),
+  crashCount: scalarField("crashCount", { type: "Int!" }),
 };
 
 const AppObserveOverviewUpdateFields: TypeMeta["fields"] = {
-  appUpdateId: scalarField("appUpdateId"),
-  downloadCount: scalarField("downloadCount"),
-  downloads: listField("downloads", AppObserveOverviewUpdateDownload),
-  eventCount: scalarField("eventCount"),
-  firstSeenAt: scalarField("firstSeenAt"),
-  isEmbedded: scalarField("isEmbedded"),
-  message: scalarField("message"),
-  metrics: listField("metrics", AppObserveOverviewUpdateMetric),
-  publishedAt: scalarField("publishedAt"),
-  stability: listField("stability", AppObserveErrorPlatformStats),
-  uniqueUserCount: scalarField("uniqueUserCount"),
+  appUpdateId: scalarField("appUpdateId", { type: "ID" }),
+  downloadCount: scalarField("downloadCount", { type: "Int" }),
+  downloads: listField(
+    "downloads",
+    AppObserveOverviewUpdateDownload,
+    undefined,
+    "[AppObserveOverviewUpdateDownload!]!",
+  ),
+  eventCount: scalarField("eventCount", { type: "Int!" }),
+  firstSeenAt: scalarField("firstSeenAt", { type: "DateTime!", check: "string" }),
+  isEmbedded: scalarField("isEmbedded", { type: "Boolean!" }),
+  message: scalarField("message", { type: "String" }),
+  metrics: listField(
+    "metrics",
+    AppObserveOverviewUpdateMetric,
+    undefined,
+    "[AppObserveOverviewUpdateMetric!]!",
+  ),
+  publishedAt: scalarField("publishedAt", { type: "DateTime", check: "string" }),
+  stability: listField(
+    "stability",
+    AppObserveErrorPlatformStats,
+    undefined,
+    "[AppObserveErrorPlatformStats!]!",
+  ),
+  uniqueUserCount: scalarField("uniqueUserCount", { type: "Int!" }),
 };
 
 const AppObserveOverviewUpdateComparisonFields: TypeMeta["fields"] = {
-  updates: listField("updates", AppObserveOverviewUpdate),
+  updates: listField(
+    "updates",
+    AppObserveOverviewUpdate,
+    undefined,
+    "[AppObserveOverviewUpdate!]!",
+  ),
 };
 
 const AppObserveOverviewUpdateDownloadFields: TypeMeta["fields"] = {
-  downloadCount: scalarField("downloadCount"),
-  medianDownloadTime: scalarField("medianDownloadTime"),
-  platform: scalarField("platform"),
+  downloadCount: scalarField("downloadCount", { type: "Int!" }),
+  medianDownloadTime: scalarField("medianDownloadTime", { type: "Float!" }),
+  platform: scalarField("platform", { type: "AppObservePlatform!", check: "string" }),
 };
 
 const AppObserveOverviewUpdateMetricFields: TypeMeta["fields"] = {
-  eventCount: scalarField("eventCount"),
-  metricName: scalarField("metricName"),
-  platform: scalarField("platform"),
-  statistics: objectField("statistics", AppObserveVersionMarkerStatistics),
+  eventCount: scalarField("eventCount", { type: "Int!" }),
+  metricName: scalarField("metricName", { type: "String!" }),
+  platform: scalarField("platform", { type: "AppObservePlatform!", check: "string" }),
+  statistics: objectField(
+    "statistics",
+    AppObserveVersionMarkerStatistics,
+    undefined,
+    "AppObserveVersionMarkerStatistics!",
+  ),
 };
 
 const AppObserveOverviewVersionFields: TypeMeta["fields"] = {
-  appVersion: scalarField("appVersion"),
-  firstSeenAt: scalarField("firstSeenAt"),
-  metrics: listField("metrics", AppObserveOverviewVersionMetric),
-  stability: listField("stability", AppObserveErrorPlatformStats),
-  uniqueUserCount: scalarField("uniqueUserCount"),
+  appVersion: scalarField("appVersion", { type: "String!" }),
+  firstSeenAt: scalarField("firstSeenAt", { type: "DateTime!", check: "string" }),
+  metrics: listField(
+    "metrics",
+    AppObserveOverviewVersionMetric,
+    undefined,
+    "[AppObserveOverviewVersionMetric!]!",
+  ),
+  stability: listField(
+    "stability",
+    AppObserveErrorPlatformStats,
+    undefined,
+    "[AppObserveErrorPlatformStats!]!",
+  ),
+  uniqueUserCount: scalarField("uniqueUserCount", { type: "Int!" }),
 };
 
 const AppObserveOverviewVersionComparisonFields: TypeMeta["fields"] = {
-  allReleases: objectField("allReleases", AppObserveOverviewAllReleases),
-  allVersions: listField("allVersions", AppObserveOverviewVersionSummary),
-  versions: listField("versions", AppObserveOverviewVersion),
+  allReleases: objectField(
+    "allReleases",
+    AppObserveOverviewAllReleases,
+    undefined,
+    "AppObserveOverviewAllReleases!",
+  ),
+  allVersions: listField(
+    "allVersions",
+    AppObserveOverviewVersionSummary,
+    undefined,
+    "[AppObserveOverviewVersionSummary!]!",
+  ),
+  versions: listField(
+    "versions",
+    AppObserveOverviewVersion,
+    undefined,
+    "[AppObserveOverviewVersion!]!",
+  ),
 };
 
 const AppObserveOverviewVersionMetricFields: TypeMeta["fields"] = {
-  eventCount: scalarField("eventCount"),
-  metricName: scalarField("metricName"),
-  platform: scalarField("platform"),
-  statistics: objectField("statistics", AppObserveVersionMarkerStatistics),
+  eventCount: scalarField("eventCount", { type: "Int!" }),
+  metricName: scalarField("metricName", { type: "String!" }),
+  platform: scalarField("platform", { type: "AppObservePlatform!", check: "string" }),
+  statistics: objectField(
+    "statistics",
+    AppObserveVersionMarkerStatistics,
+    undefined,
+    "AppObserveVersionMarkerStatistics!",
+  ),
 };
 
 const AppObserveOverviewVersionSummaryFields: TypeMeta["fields"] = {
-  appVersion: scalarField("appVersion"),
-  firstSeenAt: scalarField("firstSeenAt"),
-  uniqueUserCount: scalarField("uniqueUserCount"),
+  appVersion: scalarField("appVersion", { type: "String!" }),
+  firstSeenAt: scalarField("firstSeenAt", { type: "DateTime!", check: "string" }),
+  uniqueUserCount: scalarField("uniqueUserCount", { type: "Int!" }),
 };
 
 const AppObserveQueryAccessFields: TypeMeta["fields"] = {
-  earliestAccessibleTime: scalarField("earliestAccessibleTime"),
-  maxLookbackDays: scalarField("maxLookbackDays"),
+  earliestAccessibleTime: scalarField("earliestAccessibleTime", {
+    type: "DateTime",
+    check: "string",
+  }),
+  maxLookbackDays: scalarField("maxLookbackDays", { type: "Int" }),
 };
 
 const AppObserveSessionFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
-  logs: connectionField("logs", AppObserveLog, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
-    orderBy: "AppObserveLogsOrderBy",
-  }),
-  metrics: connectionField("metrics", AppObserveMetric, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
-    orderBy: "AppObserveMetricsListOrderBy",
-  }),
-  spans: connectionField("spans", AppObserveSpan, {
-    after: "String",
-    filter: "AppObserveSessionSpanFilter",
-    first: "Int",
-    orderBy: "AppObserveSpanListOrderBy",
-  }),
+  id: scalarField("id", { type: "ID!" }),
+  logs: connectionField(
+    "logs",
+    AppObserveLog,
+    {
+      after: "String",
+      before: "String",
+      first: "Int",
+      last: "Int",
+      orderBy: "AppObserveLogsOrderBy",
+    },
+    "AppObserveLogConnection!",
+  ),
+  metrics: connectionField(
+    "metrics",
+    AppObserveMetric,
+    {
+      after: "String",
+      before: "String",
+      first: "Int",
+      last: "Int",
+      orderBy: "AppObserveMetricsListOrderBy",
+    },
+    "AppObserveMetricConnection!",
+  ),
+  spans: connectionField(
+    "spans",
+    AppObserveSpan,
+    {
+      after: "String",
+      filter: "AppObserveSessionSpanFilter",
+      first: "Int",
+      orderBy: "AppObserveSpanListOrderBy",
+    },
+    "AppObserveSpanConnection!",
+  ),
 };
 
 const AppObserveSpanFields: TypeMeta["fields"] = {
-  appBuildNumber: scalarField("appBuildNumber"),
-  appEasBuildId: scalarField("appEasBuildId"),
-  appIdentifier: scalarField("appIdentifier"),
-  appUpdateId: scalarField("appUpdateId"),
-  appVersion: scalarField("appVersion"),
-  attributes: listField("attributes", AppObserveEventProperty),
-  clientVersion: scalarField("clientVersion"),
-  countryCode: scalarField("countryCode"),
-  deviceLanguageTag: scalarField("deviceLanguageTag"),
-  deviceModel: scalarField("deviceModel"),
-  deviceOs: scalarField("deviceOs"),
-  deviceOsVersion: scalarField("deviceOsVersion"),
-  droppedAttributesCount: scalarField("droppedAttributesCount"),
-  droppedEventsCount: scalarField("droppedEventsCount"),
-  droppedLinksCount: scalarField("droppedLinksCount"),
-  durationMs: scalarField("durationMs"),
-  easClientId: scalarField("easClientId"),
-  endTimestamp: scalarField("endTimestamp"),
-  environment: scalarField("environment"),
-  events: listField("events", AppObserveSpanEvent),
-  expoSdkVersion: scalarField("expoSdkVersion"),
-  http: objectField("http", AppObserveSpanHttp),
-  id: scalarField("id"),
-  ingestedAt: scalarField("ingestedAt"),
-  kind: scalarField("kind"),
-  name: scalarField("name"),
-  parentSpanId: scalarField("parentSpanId"),
-  reactNativeVersion: scalarField("reactNativeVersion"),
-  scopeName: scalarField("scopeName"),
-  sessionId: scalarField("sessionId"),
-  spanId: scalarField("spanId"),
-  startTimestamp: scalarField("startTimestamp"),
-  statusCode: scalarField("statusCode"),
-  statusMessage: scalarField("statusMessage"),
-  traceId: scalarField("traceId"),
+  appBuildNumber: scalarField("appBuildNumber", { type: "String!" }),
+  appEasBuildId: scalarField("appEasBuildId", { type: "String" }),
+  appIdentifier: scalarField("appIdentifier", { type: "String!" }),
+  appUpdateId: scalarField("appUpdateId", { type: "String" }),
+  appVersion: scalarField("appVersion", { type: "String!" }),
+  attributes: listField(
+    "attributes",
+    AppObserveEventProperty,
+    undefined,
+    "[AppObserveEventProperty!]!",
+  ),
+  clientVersion: scalarField("clientVersion", { type: "String" }),
+  countryCode: scalarField("countryCode", { type: "String" }),
+  deviceLanguageTag: scalarField("deviceLanguageTag", { type: "String" }),
+  deviceModel: scalarField("deviceModel", { type: "String!" }),
+  deviceOs: scalarField("deviceOs", { type: "String!" }),
+  deviceOsVersion: scalarField("deviceOsVersion", { type: "String!" }),
+  droppedAttributesCount: scalarField("droppedAttributesCount", { type: "Int!" }),
+  droppedEventsCount: scalarField("droppedEventsCount", { type: "Int!" }),
+  droppedLinksCount: scalarField("droppedLinksCount", { type: "Int!" }),
+  durationMs: scalarField("durationMs", { type: "Float!" }),
+  easClientId: scalarField("easClientId", { type: "String!" }),
+  endTimestamp: scalarField("endTimestamp", { type: "DateTime!", check: "string" }),
+  environment: scalarField("environment", { type: "String" }),
+  events: listField("events", AppObserveSpanEvent, undefined, "[AppObserveSpanEvent!]!"),
+  expoSdkVersion: scalarField("expoSdkVersion", { type: "String" }),
+  http: objectField("http", AppObserveSpanHttp, undefined, "AppObserveSpanHttp"),
+  id: scalarField("id", { type: "ID!" }),
+  ingestedAt: scalarField("ingestedAt", { type: "DateTime", check: "string" }),
+  kind: scalarField("kind", { type: "AppObserveSpanKind!", check: "string" }),
+  name: scalarField("name", { type: "String!" }),
+  parentSpanId: scalarField("parentSpanId", { type: "String" }),
+  reactNativeVersion: scalarField("reactNativeVersion", { type: "String" }),
+  scopeName: scalarField("scopeName", { type: "String!" }),
+  sessionId: scalarField("sessionId", { type: "String" }),
+  spanId: scalarField("spanId", { type: "String!" }),
+  startTimestamp: scalarField("startTimestamp", { type: "DateTime!", check: "string" }),
+  statusCode: scalarField("statusCode", { type: "AppObserveSpanStatusCode!", check: "string" }),
+  statusMessage: scalarField("statusMessage", { type: "String" }),
+  traceId: scalarField("traceId", { type: "String!" }),
 };
 
 const AppObserveSpanConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AppObserveSpanEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", AppObserveSpanEdge, undefined, "[AppObserveSpanEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AppObserveSpanEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", AppObserveSpan),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", AppObserveSpan, undefined, "AppObserveSpan!"),
 };
 
 const AppObserveSpanEventFields: TypeMeta["fields"] = {
-  attributes: scalarField("attributes"),
-  name: scalarField("name"),
-  timestamp: scalarField("timestamp"),
+  attributes: scalarField("attributes", { type: "JSON!" }),
+  name: scalarField("name", { type: "String!" }),
+  timestamp: scalarField("timestamp", { type: "DateTime!", check: "string" }),
 };
 
 const AppObserveSpanHttpFields: TypeMeta["fields"] = {
-  errorType: scalarField("errorType"),
-  method: scalarField("method"),
-  protocolVersion: scalarField("protocolVersion"),
-  requestSize: scalarField("requestSize"),
-  responseSize: scalarField("responseSize"),
-  statusCode: scalarField("statusCode"),
-  urlFull: scalarField("urlFull"),
-  urlHost: scalarField("urlHost"),
+  errorType: scalarField("errorType", { type: "String" }),
+  method: scalarField("method", { type: "String" }),
+  protocolVersion: scalarField("protocolVersion", { type: "String" }),
+  requestSize: scalarField("requestSize", { type: "Int" }),
+  responseSize: scalarField("responseSize", { type: "Int" }),
+  statusCode: scalarField("statusCode", { type: "Int" }),
+  urlFull: scalarField("urlFull", { type: "String" }),
+  urlHost: scalarField("urlHost", { type: "String" }),
 };
 
 const AppObserveSpanNameFields: TypeMeta["fields"] = {
-  count: scalarField("count"),
-  kind: scalarField("kind"),
-  name: scalarField("name"),
-  scopeName: scalarField("scopeName"),
+  count: scalarField("count", { type: "Int!" }),
+  kind: scalarField("kind", { type: "AppObserveSpanKind!", check: "string" }),
+  name: scalarField("name", { type: "String!" }),
+  scopeName: scalarField("scopeName", { type: "String!" }),
 };
 
 const AppObserveSpanNamesFields: TypeMeta["fields"] = {
-  isTruncated: scalarField("isTruncated"),
-  names: listField("names", AppObserveSpanName),
+  isTruncated: scalarField("isTruncated", { type: "Boolean!" }),
+  names: listField("names", AppObserveSpanName, undefined, "[AppObserveSpanName!]!"),
 };
 
 const AppObserveStoreReviewFields: TypeMeta["fields"] = {
-  body: scalarField("body"),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  rating: scalarField("rating"),
-  reply: objectField("reply", AppObserveStoreReviewReply),
-  reviewerName: scalarField("reviewerName"),
-  storefront: scalarField("storefront"),
-  title: scalarField("title"),
+  body: scalarField("body", { type: "String" }),
+  createdAt: scalarField("createdAt", { type: "DateTime", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  rating: scalarField("rating", { type: "Int!" }),
+  reply: objectField("reply", AppObserveStoreReviewReply, undefined, "AppObserveStoreReviewReply"),
+  reviewerName: scalarField("reviewerName", { type: "String" }),
+  storefront: scalarField("storefront", { type: "String" }),
+  title: scalarField("title", { type: "String" }),
 };
 
 const AppObserveStoreReviewConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AppObserveStoreReviewEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", AppObserveStoreReviewEdge, undefined, "[AppObserveStoreReviewEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AppObserveStoreReviewEdgeFields: TypeMeta["fields"] = {
-  node: objectField("node", AppObserveStoreReview),
+  node: objectField("node", AppObserveStoreReview, undefined, "AppObserveStoreReview!"),
 };
 
 const AppObserveStoreReviewReplyFields: TypeMeta["fields"] = {
-  body: scalarField("body"),
-  state: scalarField("state"),
-  updatedAt: scalarField("updatedAt"),
+  body: scalarField("body", { type: "String!" }),
+  state: scalarField("state", { type: "AppObserveStoreReviewReplyState", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const AppObserveStoreReviewSourceFields: TypeMeta["fields"] = {
-  appIdentifier: scalarField("appIdentifier"),
-  appName: scalarField("appName"),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  maxReplyLength: scalarField("maxReplyLength"),
-  store: scalarField("store"),
-  storeAppIdentifier: scalarField("storeAppIdentifier"),
+  appIdentifier: scalarField("appIdentifier", { type: "String!" }),
+  appName: scalarField("appName", { type: "String!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  maxReplyLength: scalarField("maxReplyLength", { type: "Int!" }),
+  store: scalarField("store", { type: "AppObserveStoreReviewStore!", check: "string" }),
+  storeAppIdentifier: scalarField("storeAppIdentifier", { type: "String!" }),
 };
 
 const AppObserveStoreReviewsFields: TypeMeta["fields"] = {
-  list: connectionField("list", AppObserveStoreReview, {
-    after: "String",
-    filter: "AppObserveStoreReviewListFilter",
-    first: "Int",
-    orderBy: "AppObserveStoreReviewListOrderBy",
-    storeReviewSourceId: "ID!",
-  }),
-  review: objectField("review", AppObserveStoreReview, {
-    storeReviewId: "ID!",
-    storeReviewSourceId: "ID!",
-  }),
-  sources: listField("sources", AppObserveStoreReviewSource),
+  list: connectionField(
+    "list",
+    AppObserveStoreReview,
+    {
+      after: "String",
+      filter: "AppObserveStoreReviewListFilter",
+      first: "Int",
+      orderBy: "AppObserveStoreReviewListOrderBy",
+      storeReviewSourceId: "ID!",
+    },
+    "AppObserveStoreReviewConnection!",
+  ),
+  review: objectField(
+    "review",
+    AppObserveStoreReview,
+    { storeReviewId: "ID!", storeReviewSourceId: "ID!" },
+    "AppObserveStoreReview",
+  ),
+  sources: listField(
+    "sources",
+    AppObserveStoreReviewSource,
+    undefined,
+    "[AppObserveStoreReviewSource!]!",
+  ),
 };
 
 const AppObserveTimeSeriesFields: TypeMeta["fields"] = {
-  appVersionMarkers: listField("appVersionMarkers", AppObserveAppVersion),
-  buckets: listField("buckets", AppObserveTimeSeriesBucket),
-  eventCount: scalarField("eventCount"),
-  latestVersionStatistics: objectField("latestVersionStatistics", AppObserveVersionStatistics),
-  previousVersionStatistics: objectField("previousVersionStatistics", AppObserveVersionStatistics),
-  statistics: objectField("statistics", AppObserveTimeSeriesStatistics),
+  appVersionMarkers: listField(
+    "appVersionMarkers",
+    AppObserveAppVersion,
+    undefined,
+    "[AppObserveAppVersion!]!",
+  ),
+  buckets: listField(
+    "buckets",
+    AppObserveTimeSeriesBucket,
+    undefined,
+    "[AppObserveTimeSeriesBucket!]!",
+  ),
+  eventCount: scalarField("eventCount", { type: "Int!" }),
+  latestVersionStatistics: objectField(
+    "latestVersionStatistics",
+    AppObserveVersionStatistics,
+    undefined,
+    "AppObserveVersionStatistics",
+  ),
+  previousVersionStatistics: objectField(
+    "previousVersionStatistics",
+    AppObserveVersionStatistics,
+    undefined,
+    "AppObserveVersionStatistics",
+  ),
+  statistics: objectField(
+    "statistics",
+    AppObserveTimeSeriesStatistics,
+    undefined,
+    "AppObserveTimeSeriesStatistics!",
+  ),
 };
 
 const AppObserveTimeSeriesBucketFields: TypeMeta["fields"] = {
-  average: scalarField("average"),
-  bucket: scalarField("bucket"),
-  count: scalarField("count"),
-  max: scalarField("max"),
-  median: scalarField("median"),
-  min: scalarField("min"),
-  p80: scalarField("p80"),
-  p90: scalarField("p90"),
-  p99: scalarField("p99"),
+  average: scalarField("average", { type: "Float" }),
+  bucket: scalarField("bucket", { type: "DateTime!", check: "string" }),
+  count: scalarField("count", { type: "Int!" }),
+  max: scalarField("max", { type: "Float" }),
+  median: scalarField("median", { type: "Float" }),
+  min: scalarField("min", { type: "Float" }),
+  p80: scalarField("p80", { type: "Float" }),
+  p90: scalarField("p90", { type: "Float" }),
+  p99: scalarField("p99", { type: "Float" }),
 };
 
 const AppObserveTimeSeriesStatisticsFields: TypeMeta["fields"] = {
-  average: scalarField("average"),
-  count: scalarField("count"),
-  max: scalarField("max"),
-  median: scalarField("median"),
-  min: scalarField("min"),
-  p80: scalarField("p80"),
-  p90: scalarField("p90"),
-  p99: scalarField("p99"),
+  average: scalarField("average", { type: "Float" }),
+  count: scalarField("count", { type: "Int!" }),
+  max: scalarField("max", { type: "Float" }),
+  median: scalarField("median", { type: "Float" }),
+  min: scalarField("min", { type: "Float" }),
+  p80: scalarField("p80", { type: "Float" }),
+  p90: scalarField("p90", { type: "Float" }),
+  p99: scalarField("p99", { type: "Float" }),
 };
 
 const AppObserveTraceFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
-  isTruncated: scalarField("isTruncated"),
-  spans: listField("spans", AppObserveSpan),
+  id: scalarField("id", { type: "ID!" }),
+  isTruncated: scalarField("isTruncated", { type: "Boolean!" }),
+  spans: listField("spans", AppObserveSpan, undefined, "[AppObserveSpan!]!"),
 };
 
 const AppObserveTracesFields: TypeMeta["fields"] = {
-  names: objectField("names", AppObserveSpanNames, { input: "AppObserveSpanNamesInput!" }),
-  span: objectField("span", AppObserveSpan, { id: "ID!" }),
-  spans: connectionField("spans", AppObserveSpan, {
-    after: "String",
-    filter: "AppObserveSpanListFilter!",
-    first: "Int",
-    orderBy: "AppObserveSpanListOrderBy",
-  }),
-  trace: objectField("trace", AppObserveTrace, { id: "ID!" }),
+  names: objectField(
+    "names",
+    AppObserveSpanNames,
+    { input: "AppObserveSpanNamesInput!" },
+    "AppObserveSpanNames!",
+  ),
+  span: objectField("span", AppObserveSpan, { id: "ID!" }, "AppObserveSpan"),
+  spans: connectionField(
+    "spans",
+    AppObserveSpan,
+    {
+      after: "String",
+      filter: "AppObserveSpanListFilter!",
+      first: "Int",
+      orderBy: "AppObserveSpanListOrderBy",
+    },
+    "AppObserveSpanConnection!",
+  ),
+  trace: objectField("trace", AppObserveTrace, { id: "ID!" }, "AppObserveTrace"),
 };
 
 const AppObserveUpdateFields: TypeMeta["fields"] = {
-  appUpdateId: scalarField("appUpdateId"),
-  appUpdateMessage: scalarField("appUpdateMessage"),
-  appVersion: scalarField("appVersion"),
-  branchName: scalarField("branchName"),
-  downloadCount: scalarField("downloadCount"),
-  firstSeenAt: scalarField("firstSeenAt"),
-  gitCommitHash: scalarField("gitCommitHash"),
-  medianDownloadTime: scalarField("medianDownloadTime"),
-  p90DownloadTime: scalarField("p90DownloadTime"),
-  platform: scalarField("platform"),
-  publishedAt: scalarField("publishedAt"),
-  runtimeVersion: scalarField("runtimeVersion"),
-  updateGroupId: scalarField("updateGroupId"),
+  appUpdateId: scalarField("appUpdateId", { type: "String!" }),
+  appUpdateMessage: scalarField("appUpdateMessage", { type: "String" }),
+  appVersion: scalarField("appVersion", { type: "String!" }),
+  branchName: scalarField("branchName", { type: "String" }),
+  downloadCount: scalarField("downloadCount", { type: "Int!" }),
+  firstSeenAt: scalarField("firstSeenAt", { type: "DateTime!", check: "string" }),
+  gitCommitHash: scalarField("gitCommitHash", { type: "String" }),
+  medianDownloadTime: scalarField("medianDownloadTime", { type: "Float!" }),
+  p90DownloadTime: scalarField("p90DownloadTime", { type: "Float!" }),
+  platform: scalarField("platform", { type: "String" }),
+  publishedAt: scalarField("publishedAt", { type: "DateTime", check: "string" }),
+  runtimeVersion: scalarField("runtimeVersion", { type: "String" }),
+  updateGroupId: scalarField("updateGroupId", { type: "String" }),
 };
 
 const AppObserveUpdateEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", AppObserveUpdate),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", AppObserveUpdate, undefined, "AppObserveUpdate!"),
 };
 
 const AppObserveUpdatesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AppObserveUpdateEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
-  totalCount: scalarField("totalCount"),
-  totalDownloads: scalarField("totalDownloads"),
+  edges: listField("edges", AppObserveUpdateEdge, undefined, "[AppObserveUpdateEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
+  totalCount: scalarField("totalCount", { type: "Int!" }),
+  totalDownloads: scalarField("totalDownloads", { type: "Int!" }),
 };
 
 const AppObserveUserEventFields: TypeMeta["fields"] = {
-  appBuildNumber: scalarField("appBuildNumber"),
-  appEasBuildId: scalarField("appEasBuildId"),
-  appIdentifier: scalarField("appIdentifier"),
-  appUpdateId: scalarField("appUpdateId"),
-  appUpdateMessage: scalarField("appUpdateMessage"),
-  appVersion: scalarField("appVersion"),
-  body: scalarField("body"),
-  clientVersion: scalarField("clientVersion"),
-  countryCode: scalarField("countryCode"),
-  deviceLanguageTag: scalarField("deviceLanguageTag"),
-  deviceModel: scalarField("deviceModel"),
-  deviceOs: scalarField("deviceOs"),
-  deviceOsVersion: scalarField("deviceOsVersion"),
-  displayName: scalarField("displayName"),
-  easClientId: scalarField("easClientId"),
-  environment: scalarField("environment"),
-  expoSdkVersion: scalarField("expoSdkVersion"),
-  id: scalarField("id"),
-  ingestedAt: scalarField("ingestedAt"),
-  name: scalarField("name"),
-  properties: listField("properties", AppObserveEventProperty),
-  reactNativeVersion: scalarField("reactNativeVersion"),
-  sessionId: scalarField("sessionId"),
-  severityNumber: scalarField("severityNumber"),
-  severityText: scalarField("severityText"),
-  timestamp: scalarField("timestamp"),
+  appBuildNumber: scalarField("appBuildNumber", { type: "String!" }),
+  appEasBuildId: scalarField("appEasBuildId", { type: "String" }),
+  appIdentifier: scalarField("appIdentifier", { type: "String!" }),
+  appUpdateId: scalarField("appUpdateId", { type: "String" }),
+  appUpdateMessage: scalarField("appUpdateMessage", { type: "String" }),
+  appVersion: scalarField("appVersion", { type: "String!" }),
+  body: scalarField("body", { type: "String" }),
+  clientVersion: scalarField("clientVersion", { type: "String" }),
+  countryCode: scalarField("countryCode", { type: "String" }),
+  deviceLanguageTag: scalarField("deviceLanguageTag", { type: "String" }),
+  deviceModel: scalarField("deviceModel", { type: "String!" }),
+  deviceOs: scalarField("deviceOs", { type: "String!" }),
+  deviceOsVersion: scalarField("deviceOsVersion", { type: "String!" }),
+  displayName: scalarField("displayName", { type: "String" }),
+  easClientId: scalarField("easClientId", { type: "String!" }),
+  environment: scalarField("environment", { type: "String" }),
+  expoSdkVersion: scalarField("expoSdkVersion", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  ingestedAt: scalarField("ingestedAt", { type: "DateTime", check: "string" }),
+  name: scalarField("name", { type: "String!" }),
+  properties: listField(
+    "properties",
+    AppObserveEventProperty,
+    undefined,
+    "[AppObserveEventProperty!]!",
+  ),
+  reactNativeVersion: scalarField("reactNativeVersion", { type: "String" }),
+  sessionId: scalarField("sessionId", { type: "String" }),
+  severityNumber: scalarField("severityNumber", { type: "Int" }),
+  severityText: scalarField("severityText", { type: "String" }),
+  timestamp: scalarField("timestamp", { type: "DateTime!", check: "string" }),
 };
 
 const AppObserveUserEventBreakdownFields: TypeMeta["fields"] = {
-  buckets: listField("buckets", AppObserveUserEventBreakdownBucket),
-  isTruncated: scalarField("isTruncated"),
-  totalBucketCount: scalarField("totalBucketCount"),
+  buckets: listField(
+    "buckets",
+    AppObserveUserEventBreakdownBucket,
+    undefined,
+    "[AppObserveUserEventBreakdownBucket!]!",
+  ),
+  isTruncated: scalarField("isTruncated", { type: "Boolean!" }),
+  totalBucketCount: scalarField("totalBucketCount", { type: "Int!" }),
 };
 
 const AppObserveUserEventBreakdownBucketFields: TypeMeta["fields"] = {
-  count: scalarField("count"),
-  key: scalarField("key"),
-  uniqueUserCount: scalarField("uniqueUserCount"),
+  count: scalarField("count", { type: "Int!" }),
+  key: scalarField("key", { type: "String!" }),
+  uniqueUserCount: scalarField("uniqueUserCount", { type: "Int!" }),
 };
 
 const AppObserveUserEventConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AppObserveUserEventEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", AppObserveUserEventEdge, undefined, "[AppObserveUserEventEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AppObserveUserEventCountBucketFields: TypeMeta["fields"] = {
-  bucket: scalarField("bucket"),
-  count: scalarField("count"),
+  bucket: scalarField("bucket", { type: "DateTime!", check: "string" }),
+  count: scalarField("count", { type: "Int!" }),
 };
 
 const AppObserveUserEventCountSeriesFields: TypeMeta["fields"] = {
-  buckets: listField("buckets", AppObserveUserEventCountBucket),
-  name: scalarField("name"),
-  totalCount: scalarField("totalCount"),
+  buckets: listField(
+    "buckets",
+    AppObserveUserEventCountBucket,
+    undefined,
+    "[AppObserveUserEventCountBucket!]!",
+  ),
+  name: scalarField("name", { type: "String!" }),
+  totalCount: scalarField("totalCount", { type: "Int!" }),
 };
 
 const AppObserveUserEventCountsFields: TypeMeta["fields"] = {
-  series: listField("series", AppObserveUserEventCountSeries),
+  series: listField(
+    "series",
+    AppObserveUserEventCountSeries,
+    undefined,
+    "[AppObserveUserEventCountSeries!]!",
+  ),
 };
 
 const AppObserveUserEventEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", AppObserveUserEvent),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", AppObserveUserEvent, undefined, "AppObserveUserEvent!"),
 };
 
 const AppObserveUserEventNameFields: TypeMeta["fields"] = {
-  count: scalarField("count"),
-  firstSeenAt: scalarField("firstSeenAt"),
-  lastSeenAt: scalarField("lastSeenAt"),
-  name: scalarField("name"),
+  count: scalarField("count", { type: "Int!" }),
+  firstSeenAt: scalarField("firstSeenAt", { type: "DateTime!", check: "string" }),
+  lastSeenAt: scalarField("lastSeenAt", { type: "DateTime!", check: "string" }),
+  name: scalarField("name", { type: "String!" }),
 };
 
 const AppObserveUserEventNamesFields: TypeMeta["fields"] = {
-  isTruncated: scalarField("isTruncated"),
-  names: listField("names", AppObserveUserEventName),
+  isTruncated: scalarField("isTruncated", { type: "Boolean!" }),
+  names: listField("names", AppObserveUserEventName, undefined, "[AppObserveUserEventName!]!"),
 };
 
 const AppObserveUserEventsFields: TypeMeta["fields"] = {
-  breakdown: objectField("breakdown", AppObserveUserEventBreakdown, {
-    input: "AppObserveUserEventBreakdownInput!",
-  }),
-  counts: objectField("counts", AppObserveUserEventCounts, {
-    input: "AppObserveUserEventCountsInput!",
-  }),
-  event: objectField("event", AppObserveUserEvent, { id: "ID!" }),
-  list: connectionField("list", AppObserveUserEvent, {
-    after: "String",
-    before: "String",
-    filter: "AppObserveUserEventListFilter",
-    first: "Int",
-    last: "Int",
-    orderBy: "AppObserveUserEventListOrderBy",
-  }),
-  names: objectField("names", AppObserveUserEventNames, {
-    input: "AppObserveUserEventNamesInput!",
-  }),
+  breakdown: objectField(
+    "breakdown",
+    AppObserveUserEventBreakdown,
+    { input: "AppObserveUserEventBreakdownInput!" },
+    "AppObserveUserEventBreakdown!",
+  ),
+  counts: objectField(
+    "counts",
+    AppObserveUserEventCounts,
+    { input: "AppObserveUserEventCountsInput!" },
+    "AppObserveUserEventCounts!",
+  ),
+  event: objectField("event", AppObserveUserEvent, { id: "ID!" }, "AppObserveUserEvent"),
+  list: connectionField(
+    "list",
+    AppObserveUserEvent,
+    {
+      after: "String",
+      before: "String",
+      filter: "AppObserveUserEventListFilter",
+      first: "Int",
+      last: "Int",
+      orderBy: "AppObserveUserEventListOrderBy",
+    },
+    "AppObserveUserEventConnection!",
+  ),
+  names: objectField(
+    "names",
+    AppObserveUserEventNames,
+    { input: "AppObserveUserEventNamesInput!" },
+    "AppObserveUserEventNames!",
+  ),
 };
 
 const AppObserveVersionMarkerStatisticsFields: TypeMeta["fields"] = {
-  average: scalarField("average"),
-  max: scalarField("max"),
-  median: scalarField("median"),
-  min: scalarField("min"),
-  p80: scalarField("p80"),
-  p90: scalarField("p90"),
-  p99: scalarField("p99"),
+  average: scalarField("average", { type: "Float" }),
+  max: scalarField("max", { type: "Float" }),
+  median: scalarField("median", { type: "Float" }),
+  min: scalarField("min", { type: "Float" }),
+  p80: scalarField("p80", { type: "Float" }),
+  p90: scalarField("p90", { type: "Float" }),
+  p99: scalarField("p99", { type: "Float" }),
 };
 
 const AppObserveVersionStatisticsFields: TypeMeta["fields"] = {
-  appVersion: scalarField("appVersion"),
-  statistics: objectField("statistics", AppObserveVersionMarkerStatistics),
+  appVersion: scalarField("appVersion", { type: "String!" }),
+  statistics: objectField(
+    "statistics",
+    AppObserveVersionMarkerStatistics,
+    undefined,
+    "AppObserveVersionMarkerStatistics!",
+  ),
 };
 
 const AppPushNotificationsFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
-  insights: objectField("insights", AppPushNotificationsInsights),
+  id: scalarField("id", { type: "ID!" }),
+  insights: objectField(
+    "insights",
+    AppPushNotificationsInsights,
+    undefined,
+    "AppPushNotificationsInsights!",
+  ),
 };
 
 const AppPushNotificationsInsightsFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
   notificationsSentOverTime: objectField(
     "notificationsSentOverTime",
     NotificationsSentOverTimeData,
     { timespan: "InsightsTimespan!" },
+    "NotificationsSentOverTimeData!",
   ),
-  successFailureOverTime: objectField("successFailureOverTime", NotificationsSentOverTimeData, {
-    timespan: "InsightsTimespan!",
-  }),
+  successFailureOverTime: objectField(
+    "successFailureOverTime",
+    NotificationsSentOverTimeData,
+    { timespan: "InsightsTimespan!" },
+    "NotificationsSentOverTimeData!",
+  ),
   totalNotificationsSent: scalarField("totalNotificationsSent", {
     argTypes: { filters: "[JSON!]", timespan: "InsightsTimespan!" },
+    type: "Int!",
   }),
 };
 
 const AppQueryFields: TypeMeta["fields"] = {
-  byDevDomainName: objectField("byDevDomainName", App, { name: "DevDomainName!" }),
-  byFullName: objectField("byFullName", App, { fullName: "String!" }),
-  byId: objectField("byId", App, { appId: "String!" }),
+  byDevDomainName: objectField("byDevDomainName", App, { name: "DevDomainName!" }, "App!"),
+  byFullName: objectField("byFullName", App, { fullName: "String!" }, "App!"),
+  byId: objectField("byId", App, { appId: "String!" }, "App!"),
 };
 
 const AppStoreConnectApiKeyFields: TypeMeta["fields"] = {
-  account: objectField("account", Account),
-  appleTeam: objectField("appleTeam", AppleTeam),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  issuerIdentifier: scalarField("issuerIdentifier"),
-  keyIdentifier: scalarField("keyIdentifier"),
-  keyP8: scalarField("keyP8"),
-  name: scalarField("name"),
-  remoteAppStoreConnectApps: listField("remoteAppStoreConnectApps", RemoteAppStoreConnectApp, {
-    bundleIdentifier: "String",
-  }),
-  roles: scalarField("roles"),
-  updatedAt: scalarField("updatedAt"),
+  account: objectField("account", Account, undefined, "Account!"),
+  appleTeam: objectField("appleTeam", AppleTeam, undefined, "AppleTeam"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  issuerIdentifier: scalarField("issuerIdentifier", { type: "String" }),
+  keyIdentifier: scalarField("keyIdentifier", { type: "String!" }),
+  keyP8: scalarField("keyP8", { type: "String!" }),
+  name: scalarField("name", { type: "String" }),
+  remoteAppStoreConnectApps: listField(
+    "remoteAppStoreConnectApps",
+    RemoteAppStoreConnectApp,
+    { bundleIdentifier: "String" },
+    "[RemoteAppStoreConnectApp!]!",
+  ),
+  roles: scalarField("roles", { type: "[AppStoreConnectUserRole!]", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const AppStoreConnectApiKeyMutationFields: TypeMeta["fields"] = {
-  createAppStoreConnectApiKey: objectField("createAppStoreConnectApiKey", AppStoreConnectApiKey, {
-    accountId: "ID!",
-    appStoreConnectApiKeyInput: "AppStoreConnectApiKeyInput!",
-  }),
+  createAppStoreConnectApiKey: objectField(
+    "createAppStoreConnectApiKey",
+    AppStoreConnectApiKey,
+    { accountId: "ID!", appStoreConnectApiKeyInput: "AppStoreConnectApiKeyInput!" },
+    "AppStoreConnectApiKey!",
+  ),
   deleteAppStoreConnectApiKey: objectField(
     "deleteAppStoreConnectApiKey",
     deleteAppStoreConnectApiKeyResult,
     { id: "ID!" },
+    "deleteAppStoreConnectApiKeyResult!",
   ),
-  updateAppStoreConnectApiKey: objectField("updateAppStoreConnectApiKey", AppStoreConnectApiKey, {
-    appStoreConnectApiKeyUpdateInput: "AppStoreConnectApiKeyUpdateInput!",
-    id: "ID!",
-  }),
+  updateAppStoreConnectApiKey: objectField(
+    "updateAppStoreConnectApiKey",
+    AppStoreConnectApiKey,
+    { appStoreConnectApiKeyUpdateInput: "AppStoreConnectApiKeyUpdateInput!", id: "ID!" },
+    "AppStoreConnectApiKey!",
+  ),
 };
 
 const AppStoreConnectApiKeyQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", AppStoreConnectApiKey, { id: "ID!" }),
+  byId: objectField("byId", AppStoreConnectApiKey, { id: "ID!" }, "AppStoreConnectApiKey!"),
 };
 
 const AppStoreConnectAppFields: TypeMeta["fields"] = {
-  app: objectField("app", App),
-  appStoreConnectApiKey: objectField("appStoreConnectApiKey", AppStoreConnectApiKey),
-  ascAppIdentifier: scalarField("ascAppIdentifier"),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  remoteAppStoreConnectApp: objectField("remoteAppStoreConnectApp", RemoteAppStoreConnectApp),
-  updatedAt: scalarField("updatedAt"),
-  webhookEventTypes: scalarField("webhookEventTypes"),
-  webhookIdentifier: scalarField("webhookIdentifier"),
+  app: objectField("app", App, undefined, "App!"),
+  appStoreConnectApiKey: objectField(
+    "appStoreConnectApiKey",
+    AppStoreConnectApiKey,
+    undefined,
+    "AppStoreConnectApiKey!",
+  ),
+  ascAppIdentifier: scalarField("ascAppIdentifier", { type: "String!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  remoteAppStoreConnectApp: objectField(
+    "remoteAppStoreConnectApp",
+    RemoteAppStoreConnectApp,
+    undefined,
+    "RemoteAppStoreConnectApp",
+  ),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  webhookEventTypes: scalarField("webhookEventTypes", { type: "[String!]!" }),
+  webhookIdentifier: scalarField("webhookIdentifier", { type: "ID!" }),
 };
 
 const AppStoreConnectAppMutationFields: TypeMeta["fields"] = {
-  createAppStoreConnectApp: objectField("createAppStoreConnectApp", AppStoreConnectApp, {
-    appStoreConnectAppInput: "AppStoreConnectAppInput!",
-  }),
+  createAppStoreConnectApp: objectField(
+    "createAppStoreConnectApp",
+    AppStoreConnectApp,
+    { appStoreConnectAppInput: "AppStoreConnectAppInput!" },
+    "AppStoreConnectApp!",
+  ),
   deleteAppStoreConnectApp: objectField(
     "deleteAppStoreConnectApp",
     DeleteAppStoreConnectAppResult,
     { appStoreConnectAppId: "ID!" },
+    "DeleteAppStoreConnectAppResult!",
   ),
 };
 
 const AppStoreConnectBuildFields: TypeMeta["fields"] = {
-  ascBuildIdentifier: scalarField("ascBuildIdentifier"),
-  buildNumber: scalarField("buildNumber"),
-  expirationDate: scalarField("expirationDate"),
-  minOsVersion: scalarField("minOsVersion"),
-  processingState: scalarField("processingState"),
-  uploadedDate: scalarField("uploadedDate"),
+  ascBuildIdentifier: scalarField("ascBuildIdentifier", { type: "String!" }),
+  buildNumber: scalarField("buildNumber", { type: "String" }),
+  expirationDate: scalarField("expirationDate", { type: "DateTime", check: "string" }),
+  minOsVersion: scalarField("minOsVersion", { type: "String" }),
+  processingState: scalarField("processingState", {
+    type: "AppStoreConnectBuildProcessingState!",
+    check: "string",
+  }),
+  uploadedDate: scalarField("uploadedDate", { type: "DateTime", check: "string" }),
 };
 
 const AppStoreConnectBuildUploadFields: TypeMeta["fields"] = {
-  appStoreConnectBuild: objectField("appStoreConnectBuild", AppStoreConnectBuild),
-  ascBuildUploadIdentifier: scalarField("ascBuildUploadIdentifier"),
-  buildNumber: scalarField("buildNumber"),
-  createdDate: scalarField("createdDate"),
-  uploadedDate: scalarField("uploadedDate"),
-  uploadState: scalarField("uploadState"),
-  version: scalarField("version"),
+  appStoreConnectBuild: objectField(
+    "appStoreConnectBuild",
+    AppStoreConnectBuild,
+    undefined,
+    "AppStoreConnectBuild",
+  ),
+  ascBuildUploadIdentifier: scalarField("ascBuildUploadIdentifier", { type: "String!" }),
+  buildNumber: scalarField("buildNumber", { type: "String" }),
+  createdDate: scalarField("createdDate", { type: "DateTime", check: "string" }),
+  uploadedDate: scalarField("uploadedDate", { type: "DateTime", check: "string" }),
+  uploadState: scalarField("uploadState", {
+    type: "AppStoreConnectBuildUploadState!",
+    check: "string",
+  }),
+  version: scalarField("version", { type: "String" }),
 };
 
 const AppSubmissionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Submission),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Submission, undefined, "Submission!"),
 };
 
 const AppSubmissionsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AppSubmissionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", AppSubmissionEdge, undefined, "[AppSubmissionEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AppUpdateEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Update),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Update, undefined, "Update!"),
 };
 
 const AppUpdatesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AppUpdateEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", AppUpdateEdge, undefined, "[AppUpdateEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AppUsageMetricFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
-  metricType: scalarField("metricType"),
-  serviceMetric: scalarField("serviceMetric"),
-  timestamp: scalarField("timestamp"),
-  value: scalarField("value"),
+  id: scalarField("id", { type: "ID!" }),
+  metricType: scalarField("metricType", { type: "UsageMetricType!", check: "string" }),
+  serviceMetric: scalarField("serviceMetric", { type: "EASServiceMetric!", check: "string" }),
+  timestamp: scalarField("timestamp", { type: "DateTime!", check: "string" }),
+  value: scalarField("value", { type: "Float!" }),
 };
 
 const AppUsageMetricTotalFields: TypeMeta["fields"] = {
-  billingPeriod: objectField("billingPeriod", BillingPeriod),
-  id: scalarField("id"),
-  planMetrics: listField("planMetrics", EstimatedUsage),
-  totalCost: scalarField("totalCost"),
+  billingPeriod: objectField("billingPeriod", BillingPeriod, undefined, "BillingPeriod!"),
+  id: scalarField("id", { type: "ID!" }),
+  planMetrics: listField("planMetrics", EstimatedUsage, undefined, "[EstimatedUsage!]!"),
+  totalCost: scalarField("totalCost", { type: "Float!" }),
   unavailableServiceUsageMetrics: listField(
     "unavailableServiceUsageMetrics",
     UnavailableServiceUsageMetric,
+    undefined,
+    "[UnavailableServiceUsageMetric!]!",
   ),
 };
 
 const AppUsageMetricsFields: TypeMeta["fields"] = {
-  byBillingPeriod: objectField("byBillingPeriod", AppUsageMetricTotal, {
-    date: "DateTime!",
-    service: "EASService",
-  }),
-  metricsForServiceMetric: listField("metricsForServiceMetric", AppUsageMetric, {
-    filterParams: "JSONObject",
-    granularity: "UsageMetricsGranularity!",
-    serviceMetric: "EASServiceMetric!",
-    timespan: "UsageMetricsTimespan!",
-  }),
+  byBillingPeriod: objectField(
+    "byBillingPeriod",
+    AppUsageMetricTotal,
+    { date: "DateTime!", service: "EASService" },
+    "AppUsageMetricTotal!",
+  ),
+  metricsForServiceMetric: listField(
+    "metricsForServiceMetric",
+    AppUsageMetric,
+    {
+      filterParams: "JSONObject",
+      granularity: "UsageMetricsGranularity!",
+      serviceMetric: "EASServiceMetric!",
+      timespan: "UsageMetricsTimespan!",
+    },
+    "[AppUsageMetric!]!",
+  ),
 };
 
 const AppVersionFields: TypeMeta["fields"] = {
-  applicationIdentifier: scalarField("applicationIdentifier"),
-  buildVersion: scalarField("buildVersion"),
-  id: scalarField("id"),
-  platform: scalarField("platform"),
-  runtimeVersion: scalarField("runtimeVersion"),
-  storeVersion: scalarField("storeVersion"),
+  applicationIdentifier: scalarField("applicationIdentifier", { type: "String!" }),
+  buildVersion: scalarField("buildVersion", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  platform: scalarField("platform", { type: "AppPlatform!", check: "string" }),
+  runtimeVersion: scalarField("runtimeVersion", { type: "String" }),
+  storeVersion: scalarField("storeVersion", { type: "String!" }),
 };
 
 const AppVersionMutationFields: TypeMeta["fields"] = {
-  createAppVersion: objectField("createAppVersion", AppVersion, {
-    appVersionInput: "AppVersionInput!",
-  }),
+  createAppVersion: objectField(
+    "createAppVersion",
+    AppVersion,
+    { appVersionInput: "AppVersionInput!" },
+    "AppVersion!",
+  ),
 };
 
 const AppWorkflowCacheEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", WorkflowCache),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", WorkflowCache, undefined, "WorkflowCache!"),
 };
 
 const AppWorkflowCachesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AppWorkflowCacheEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", AppWorkflowCacheEdge, undefined, "[AppWorkflowCacheEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AppWorkflowRunEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", WorkflowRun),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", WorkflowRun, undefined, "WorkflowRun!"),
 };
 
 const AppWorkflowRunGitBranchEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", AppWorkflowRunGitBranchNode),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", AppWorkflowRunGitBranchNode, undefined, "AppWorkflowRunGitBranchNode!"),
 };
 
 const AppWorkflowRunGitBranchNodeFields: TypeMeta["fields"] = {
-  lastRunAt: scalarField("lastRunAt"),
-  name: scalarField("name"),
+  lastRunAt: scalarField("lastRunAt", { type: "DateTime!", check: "string" }),
+  name: scalarField("name", { type: "String!" }),
 };
 
 const AppWorkflowRunGitBranchesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AppWorkflowRunGitBranchEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    AppWorkflowRunGitBranchEdge,
+    undefined,
+    "[AppWorkflowRunGitBranchEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AppWorkflowRunsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AppWorkflowRunEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", AppWorkflowRunEdge, undefined, "[AppWorkflowRunEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AppWorkflowsInsightsFields: TypeMeta["fields"] = {
-  overviewMetrics: objectField("overviewMetrics", WorkflowsInsightsOverviewMetrics, {
-    filters: "WorkflowsInsightsFiltersInput",
-    timespan: "WorkflowsInsightsTimespanInput!",
-  }),
-  runsOverTime: objectField("runsOverTime", WorkflowsInsightsRunsOverTimeData, {
-    filters: "WorkflowsInsightsFiltersInput",
-    granularity: "WorkflowsInsightsRunsOverTimeGranularity!",
-    timespan: "WorkflowsInsightsTimespanInput!",
-  }),
-  workflows: connectionField("workflows", WorkflowsInsightsWorkflowNode, {
-    after: "String",
-    filters: "WorkflowsInsightsFiltersInput",
-    first: "Int!",
-    timespan: "WorkflowsInsightsTimespanInput!",
-  }),
+  overviewMetrics: objectField(
+    "overviewMetrics",
+    WorkflowsInsightsOverviewMetrics,
+    { filters: "WorkflowsInsightsFiltersInput", timespan: "WorkflowsInsightsTimespanInput!" },
+    "WorkflowsInsightsOverviewMetrics!",
+  ),
+  runsOverTime: objectField(
+    "runsOverTime",
+    WorkflowsInsightsRunsOverTimeData,
+    {
+      filters: "WorkflowsInsightsFiltersInput",
+      granularity: "WorkflowsInsightsRunsOverTimeGranularity!",
+      timespan: "WorkflowsInsightsTimespanInput!",
+    },
+    "WorkflowsInsightsRunsOverTimeData!",
+  ),
+  workflows: connectionField(
+    "workflows",
+    WorkflowsInsightsWorkflowNode,
+    {
+      after: "String",
+      filters: "WorkflowsInsightsFiltersInput",
+      first: "Int!",
+      timespan: "WorkflowsInsightsTimespanInput!",
+    },
+    "WorkflowsInsightsWorkflowConnection!",
+  ),
 };
 
 const AppiumRunSessionRemoteConfigFields: TypeMeta["fields"] = {
-  appiumUrl: scalarField("appiumUrl"),
-  capabilities: scalarField("capabilities"),
-  egressFingerprint: scalarField("egressFingerprint"),
-  egressPort: scalarField("egressPort"),
-  egressToken: scalarField("egressToken"),
-  egressUrl: scalarField("egressUrl"),
-  previewApiUrl: scalarField("previewApiUrl"),
-  webPreviewToken: scalarField("webPreviewToken"),
-  webPreviewUrl: scalarField("webPreviewUrl"),
+  appiumUrl: scalarField("appiumUrl", { type: "String!" }),
+  capabilities: scalarField("capabilities", { type: "JSONObject!" }),
+  egressFingerprint: scalarField("egressFingerprint", { type: "String" }),
+  egressPort: scalarField("egressPort", { type: "Int" }),
+  egressToken: scalarField("egressToken", { type: "String" }),
+  egressUrl: scalarField("egressUrl", { type: "String" }),
+  previewApiUrl: scalarField("previewApiUrl", { type: "String" }),
+  webPreviewToken: scalarField("webPreviewToken", { type: "String" }),
+  webPreviewUrl: scalarField("webPreviewUrl", { type: "String" }),
 };
 
 const AppleAppIdentifierFields: TypeMeta["fields"] = {
-  account: objectField("account", Account),
-  appleTeam: objectField("appleTeam", AppleTeam),
-  bundleIdentifier: scalarField("bundleIdentifier"),
-  id: scalarField("id"),
-  parentAppleAppIdentifier: objectField("parentAppleAppIdentifier", AppleAppIdentifier),
+  account: objectField("account", Account, undefined, "Account!"),
+  appleTeam: objectField("appleTeam", AppleTeam, undefined, "AppleTeam"),
+  bundleIdentifier: scalarField("bundleIdentifier", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  parentAppleAppIdentifier: objectField(
+    "parentAppleAppIdentifier",
+    AppleAppIdentifier,
+    undefined,
+    "AppleAppIdentifier",
+  ),
 };
 
 const AppleAppIdentifierMutationFields: TypeMeta["fields"] = {
-  createAppleAppIdentifier: objectField("createAppleAppIdentifier", AppleAppIdentifier, {
-    accountId: "ID!",
-    appleAppIdentifierInput: "AppleAppIdentifierInput!",
-  }),
+  createAppleAppIdentifier: objectField(
+    "createAppleAppIdentifier",
+    AppleAppIdentifier,
+    { accountId: "ID!", appleAppIdentifierInput: "AppleAppIdentifierInput!" },
+    "AppleAppIdentifier!",
+  ),
 };
 
 const AppleDeviceFields: TypeMeta["fields"] = {
-  account: objectField("account", Account),
-  appleTeam: objectField("appleTeam", AppleTeam),
-  createdAt: scalarField("createdAt"),
-  deviceClass: scalarField("deviceClass"),
-  enabled: scalarField("enabled"),
-  id: scalarField("id"),
-  identifier: scalarField("identifier"),
-  model: scalarField("model"),
-  name: scalarField("name"),
-  softwareVersion: scalarField("softwareVersion"),
+  account: objectField("account", Account, undefined, "Account!"),
+  appleTeam: objectField("appleTeam", AppleTeam, undefined, "AppleTeam!"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  deviceClass: scalarField("deviceClass", { type: "AppleDeviceClass", check: "string" }),
+  enabled: scalarField("enabled", { type: "Boolean" }),
+  id: scalarField("id", { type: "ID!" }),
+  identifier: scalarField("identifier", { type: "String!" }),
+  model: scalarField("model", { type: "String" }),
+  name: scalarField("name", { type: "String" }),
+  softwareVersion: scalarField("softwareVersion", { type: "String" }),
 };
 
 const AppleDeviceMutationFields: TypeMeta["fields"] = {
-  createAppleDevice: objectField("createAppleDevice", AppleDevice, {
-    accountId: "ID!",
-    appleDeviceInput: "AppleDeviceInput!",
-  }),
-  deleteAppleDevice: objectField("deleteAppleDevice", DeleteAppleDeviceResult, { id: "ID!" }),
-  updateAppleDevice: objectField("updateAppleDevice", AppleDevice, {
-    appleDeviceUpdateInput: "AppleDeviceUpdateInput!",
-    id: "ID!",
-  }),
+  createAppleDevice: objectField(
+    "createAppleDevice",
+    AppleDevice,
+    { accountId: "ID!", appleDeviceInput: "AppleDeviceInput!" },
+    "AppleDevice!",
+  ),
+  deleteAppleDevice: objectField(
+    "deleteAppleDevice",
+    DeleteAppleDeviceResult,
+    { id: "ID!" },
+    "DeleteAppleDeviceResult!",
+  ),
+  updateAppleDevice: objectField(
+    "updateAppleDevice",
+    AppleDevice,
+    { appleDeviceUpdateInput: "AppleDeviceUpdateInput!", id: "ID!" },
+    "AppleDevice!",
+  ),
 };
 
 const AppleDeviceRegistrationRequestFields: TypeMeta["fields"] = {
-  account: objectField("account", Account),
-  appleTeam: objectField("appleTeam", AppleTeam),
-  closedAt: scalarField("closedAt"),
-  id: scalarField("id"),
-  resolvedAppleDevice: objectField("resolvedAppleDevice", AppleDevice),
-  workflowJob: objectField("workflowJob", WorkflowJob),
+  account: objectField("account", Account, undefined, "Account!"),
+  appleTeam: objectField("appleTeam", AppleTeam, undefined, "AppleTeam!"),
+  closedAt: scalarField("closedAt", { type: "DateTime", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  resolvedAppleDevice: objectField("resolvedAppleDevice", AppleDevice, undefined, "AppleDevice"),
+  workflowJob: objectField("workflowJob", WorkflowJob, undefined, "WorkflowJob"),
 };
 
 const AppleDeviceRegistrationRequestMutationFields: TypeMeta["fields"] = {
@@ -18454,35 +19537,51 @@ const AppleDeviceRegistrationRequestMutationFields: TypeMeta["fields"] = {
     "createAppleDeviceRegistrationRequest",
     AppleDeviceRegistrationRequest,
     { accountId: "ID!", appleTeamId: "ID!", singleUse: "Boolean" },
+    "AppleDeviceRegistrationRequest!",
   ),
 };
 
 const AppleDeviceRegistrationRequestPublicDataFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const AppleDeviceRegistrationRequestPublicDataQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", AppleDeviceRegistrationRequestPublicData, { id: "ID!" }),
+  byId: objectField(
+    "byId",
+    AppleDeviceRegistrationRequestPublicData,
+    { id: "ID!" },
+    "AppleDeviceRegistrationRequestPublicData",
+  ),
 };
 
 const AppleDeviceRegistrationRequestQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", AppleDeviceRegistrationRequest, { id: "ID!" }),
+  byId: objectField(
+    "byId",
+    AppleDeviceRegistrationRequest,
+    { id: "ID!" },
+    "AppleDeviceRegistrationRequest!",
+  ),
 };
 
 const AppleDistributionCertificateFields: TypeMeta["fields"] = {
-  account: objectField("account", Account),
-  appleTeam: objectField("appleTeam", AppleTeam),
-  certificateP12: scalarField("certificateP12"),
-  certificatePassword: scalarField("certificatePassword"),
-  certificatePrivateSigningKey: scalarField("certificatePrivateSigningKey"),
-  createdAt: scalarField("createdAt"),
-  developerPortalIdentifier: scalarField("developerPortalIdentifier"),
-  id: scalarField("id"),
-  iosAppBuildCredentialsList: listField("iosAppBuildCredentialsList", IosAppBuildCredentials),
-  serialNumber: scalarField("serialNumber"),
-  updatedAt: scalarField("updatedAt"),
-  validityNotAfter: scalarField("validityNotAfter"),
-  validityNotBefore: scalarField("validityNotBefore"),
+  account: objectField("account", Account, undefined, "Account!"),
+  appleTeam: objectField("appleTeam", AppleTeam, undefined, "AppleTeam"),
+  certificateP12: scalarField("certificateP12", { type: "String" }),
+  certificatePassword: scalarField("certificatePassword", { type: "String" }),
+  certificatePrivateSigningKey: scalarField("certificatePrivateSigningKey", { type: "String" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  developerPortalIdentifier: scalarField("developerPortalIdentifier", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  iosAppBuildCredentialsList: listField(
+    "iosAppBuildCredentialsList",
+    IosAppBuildCredentials,
+    undefined,
+    "[IosAppBuildCredentials!]!",
+  ),
+  serialNumber: scalarField("serialNumber", { type: "String!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  validityNotAfter: scalarField("validityNotAfter", { type: "DateTime!", check: "string" }),
+  validityNotBefore: scalarField("validityNotBefore", { type: "DateTime!", check: "string" }),
 };
 
 const AppleDistributionCertificateMutationFields: TypeMeta["fields"] = {
@@ -18490,31 +19589,43 @@ const AppleDistributionCertificateMutationFields: TypeMeta["fields"] = {
     "createAppleDistributionCertificate",
     AppleDistributionCertificate,
     { accountId: "ID!", appleDistributionCertificateInput: "AppleDistributionCertificateInput!" },
+    "AppleDistributionCertificate",
   ),
   deleteAppleDistributionCertificate: objectField(
     "deleteAppleDistributionCertificate",
     DeleteAppleDistributionCertificateResult,
     { id: "ID!" },
+    "DeleteAppleDistributionCertificateResult!",
   ),
 };
 
 const AppleDistributionCertificateQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", AppleDistributionCertificate, { id: "ID!" }),
+  byId: objectField(
+    "byId",
+    AppleDistributionCertificate,
+    { id: "ID!" },
+    "AppleDistributionCertificate!",
+  ),
 };
 
 const AppleProvisioningProfileFields: TypeMeta["fields"] = {
-  account: objectField("account", Account),
-  appleAppIdentifier: objectField("appleAppIdentifier", AppleAppIdentifier),
-  appleDevices: listField("appleDevices", AppleDevice),
-  appleTeam: objectField("appleTeam", AppleTeam),
-  appleUUID: scalarField("appleUUID"),
-  createdAt: scalarField("createdAt"),
-  developerPortalIdentifier: scalarField("developerPortalIdentifier"),
-  expiration: scalarField("expiration"),
-  id: scalarField("id"),
-  provisioningProfile: scalarField("provisioningProfile"),
-  status: scalarField("status"),
-  updatedAt: scalarField("updatedAt"),
+  account: objectField("account", Account, undefined, "Account!"),
+  appleAppIdentifier: objectField(
+    "appleAppIdentifier",
+    AppleAppIdentifier,
+    undefined,
+    "AppleAppIdentifier!",
+  ),
+  appleDevices: listField("appleDevices", AppleDevice, undefined, "[AppleDevice!]!"),
+  appleTeam: objectField("appleTeam", AppleTeam, undefined, "AppleTeam"),
+  appleUUID: scalarField("appleUUID", { type: "String!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  developerPortalIdentifier: scalarField("developerPortalIdentifier", { type: "String" }),
+  expiration: scalarField("expiration", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  provisioningProfile: scalarField("provisioningProfile", { type: "String" }),
+  status: scalarField("status", { type: "String!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const AppleProvisioningProfileMutationFields: TypeMeta["fields"] = {
@@ -18526,113 +19637,154 @@ const AppleProvisioningProfileMutationFields: TypeMeta["fields"] = {
       appleAppIdentifierId: "ID!",
       appleProvisioningProfileInput: "AppleProvisioningProfileInput!",
     },
+    "AppleProvisioningProfile!",
   ),
   deleteAppleProvisioningProfile: objectField(
     "deleteAppleProvisioningProfile",
     DeleteAppleProvisioningProfileResult,
     { id: "ID!" },
+    "DeleteAppleProvisioningProfileResult!",
   ),
   deleteAppleProvisioningProfiles: listField(
     "deleteAppleProvisioningProfiles",
     DeleteAppleProvisioningProfileResult,
     { ids: "[ID!]!" },
+    "[DeleteAppleProvisioningProfileResult!]!",
   ),
   updateAppleProvisioningProfile: objectField(
     "updateAppleProvisioningProfile",
     AppleProvisioningProfile,
     { appleProvisioningProfileInput: "AppleProvisioningProfileInput!", id: "ID!" },
+    "AppleProvisioningProfile!",
   ),
 };
 
 const AppleProvisioningProfileQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", AppleProvisioningProfile, { id: "ID!" }),
+  byId: objectField("byId", AppleProvisioningProfile, { id: "ID!" }, "AppleProvisioningProfile!"),
 };
 
 const ApplePushKeyFields: TypeMeta["fields"] = {
-  account: objectField("account", Account),
-  appleTeam: objectField("appleTeam", AppleTeam),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  iosAppCredentialsList: listField("iosAppCredentialsList", IosAppCredentials),
-  keyIdentifier: scalarField("keyIdentifier"),
-  keyP8: scalarField("keyP8"),
-  updatedAt: scalarField("updatedAt"),
+  account: objectField("account", Account, undefined, "Account!"),
+  appleTeam: objectField("appleTeam", AppleTeam, undefined, "AppleTeam"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  iosAppCredentialsList: listField(
+    "iosAppCredentialsList",
+    IosAppCredentials,
+    undefined,
+    "[IosAppCredentials!]!",
+  ),
+  keyIdentifier: scalarField("keyIdentifier", { type: "String!" }),
+  keyP8: scalarField("keyP8", { type: "String!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const ApplePushKeyMutationFields: TypeMeta["fields"] = {
-  createApplePushKey: objectField("createApplePushKey", ApplePushKey, {
-    accountId: "ID!",
-    applePushKeyInput: "ApplePushKeyInput!",
-  }),
-  deleteApplePushKey: objectField("deleteApplePushKey", deleteApplePushKeyResult, { id: "ID!" }),
+  createApplePushKey: objectField(
+    "createApplePushKey",
+    ApplePushKey,
+    { accountId: "ID!", applePushKeyInput: "ApplePushKeyInput!" },
+    "ApplePushKey!",
+  ),
+  deleteApplePushKey: objectField(
+    "deleteApplePushKey",
+    deleteApplePushKeyResult,
+    { id: "ID!" },
+    "deleteApplePushKeyResult!",
+  ),
 };
 
 const AppleTeamFields: TypeMeta["fields"] = {
-  account: objectField("account", Account),
-  appleAppIdentifiers: listField("appleAppIdentifiers", AppleAppIdentifier, {
-    bundleIdentifier: "String",
-  }),
-  appleDevices: listField("appleDevices", AppleDevice, { limit: "Int", offset: "Int" }),
+  account: objectField("account", Account, undefined, "Account!"),
+  appleAppIdentifiers: listField(
+    "appleAppIdentifiers",
+    AppleAppIdentifier,
+    { bundleIdentifier: "String" },
+    "[AppleAppIdentifier!]!",
+  ),
+  appleDevices: listField(
+    "appleDevices",
+    AppleDevice,
+    { limit: "Int", offset: "Int" },
+    "[AppleDevice!]!",
+  ),
   appleDistributionCertificates: listField(
     "appleDistributionCertificates",
     AppleDistributionCertificate,
+    undefined,
+    "[AppleDistributionCertificate!]!",
   ),
-  appleProvisioningProfiles: listField("appleProvisioningProfiles", AppleProvisioningProfile, {
-    appleAppIdentifierId: "ID",
+  appleProvisioningProfiles: listField(
+    "appleProvisioningProfiles",
+    AppleProvisioningProfile,
+    { appleAppIdentifierId: "ID" },
+    "[AppleProvisioningProfile!]!",
+  ),
+  applePushKeys: listField("applePushKeys", ApplePushKey, undefined, "[ApplePushKey!]!"),
+  appleTeamIdentifier: scalarField("appleTeamIdentifier", { type: "String!" }),
+  appleTeamName: scalarField("appleTeamName", { type: "String" }),
+  appleTeamType: scalarField("appleTeamType", { type: "AppleTeamType", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  lastDeletionAttemptTime: scalarField("lastDeletionAttemptTime", {
+    type: "DateTime",
+    check: "string",
   }),
-  applePushKeys: listField("applePushKeys", ApplePushKey),
-  appleTeamIdentifier: scalarField("appleTeamIdentifier"),
-  appleTeamName: scalarField("appleTeamName"),
-  appleTeamType: scalarField("appleTeamType"),
-  id: scalarField("id"),
-  lastDeletionAttemptTime: scalarField("lastDeletionAttemptTime"),
 };
 
 const AppleTeamMutationFields: TypeMeta["fields"] = {
-  createAppleTeam: objectField("createAppleTeam", AppleTeam, {
-    accountId: "ID!",
-    appleTeamInput: "AppleTeamInput!",
-  }),
-  scheduleAppleTeamDeletion: objectField("scheduleAppleTeamDeletion", BackgroundJobReceipt, {
-    id: "ID!",
-  }),
-  updateAppleTeam: objectField("updateAppleTeam", AppleTeam, {
-    appleTeamUpdateInput: "AppleTeamUpdateInput!",
-    id: "ID!",
-  }),
+  createAppleTeam: objectField(
+    "createAppleTeam",
+    AppleTeam,
+    { accountId: "ID!", appleTeamInput: "AppleTeamInput!" },
+    "AppleTeam!",
+  ),
+  scheduleAppleTeamDeletion: objectField(
+    "scheduleAppleTeamDeletion",
+    BackgroundJobReceipt,
+    { id: "ID!" },
+    "BackgroundJobReceipt!",
+  ),
+  updateAppleTeam: objectField(
+    "updateAppleTeam",
+    AppleTeam,
+    { appleTeamUpdateInput: "AppleTeamUpdateInput!", id: "ID!" },
+    "AppleTeam!",
+  ),
 };
 
 const AppleTeamQueryFields: TypeMeta["fields"] = {
-  byAppleTeamIdentifier: objectField("byAppleTeamIdentifier", AppleTeam, {
-    accountId: "ID!",
-    identifier: "String!",
-  }),
+  byAppleTeamIdentifier: objectField(
+    "byAppleTeamIdentifier",
+    AppleTeam,
+    { accountId: "ID!", identifier: "String!" },
+    "AppleTeam",
+  ),
 };
 
 const ArgentRunSessionRemoteConfigFields: TypeMeta["fields"] = {
-  egressFingerprint: scalarField("egressFingerprint"),
-  egressPort: scalarField("egressPort"),
-  egressToken: scalarField("egressToken"),
-  egressUrl: scalarField("egressUrl"),
-  previewApiUrl: scalarField("previewApiUrl"),
-  toolsAuthToken: scalarField("toolsAuthToken"),
-  toolsUrl: scalarField("toolsUrl"),
-  webPreviewToken: scalarField("webPreviewToken"),
-  webPreviewUrl: scalarField("webPreviewUrl"),
+  egressFingerprint: scalarField("egressFingerprint", { type: "String" }),
+  egressPort: scalarField("egressPort", { type: "Int" }),
+  egressToken: scalarField("egressToken", { type: "String" }),
+  egressUrl: scalarField("egressUrl", { type: "String" }),
+  previewApiUrl: scalarField("previewApiUrl", { type: "String" }),
+  toolsAuthToken: scalarField("toolsAuthToken", { type: "String" }),
+  toolsUrl: scalarField("toolsUrl", { type: "String!" }),
+  webPreviewToken: scalarField("webPreviewToken", { type: "String" }),
+  webPreviewUrl: scalarField("webPreviewUrl", { type: "String" }),
 };
 
 const AssetFields: TypeMeta["fields"] = {
-  contentType: scalarField("contentType"),
-  fileSHA256: scalarField("fileSHA256"),
-  fileSize: scalarField("fileSize"),
-  finalFileSize: scalarField("finalFileSize"),
-  id: scalarField("id"),
-  storageKey: scalarField("storageKey"),
+  contentType: scalarField("contentType", { type: "String!" }),
+  fileSHA256: scalarField("fileSHA256", { type: "String!" }),
+  fileSize: scalarField("fileSize", { type: "Int!" }),
+  finalFileSize: scalarField("finalFileSize", { type: "Int" }),
+  id: scalarField("id", { type: "ID!" }),
+  storageKey: scalarField("storageKey", { type: "String!" }),
 };
 
 const AssetMetadataResultFields: TypeMeta["fields"] = {
-  status: scalarField("status"),
-  storageKey: scalarField("storageKey"),
+  status: scalarField("status", { type: "AssetMetadataStatus!", check: "string" }),
+  storageKey: scalarField("storageKey", { type: "String!" }),
 };
 
 const AssetMutationFields: TypeMeta["fields"] = {
@@ -18640,881 +19792,1090 @@ const AssetMutationFields: TypeMeta["fields"] = {
     "getSignedAssetUploadSpecifications",
     GetSignedAssetUploadSpecificationsResult,
     { assetContentTypes: "[String]!" },
+    "GetSignedAssetUploadSpecificationsResult!",
   ),
 };
 
 const AssetQueryFields: TypeMeta["fields"] = {
-  byStorageKeys: listField("byStorageKeys", Asset, { storageKeys: "[String!]!" }),
-  metadata: listField("metadata", AssetMetadataResult, { storageKeys: "[String!]!" }),
-  signedUrls: listField("signedUrls", AssetSignedUrlResult, {
-    storageKeys: "[String!]!",
-    updateId: "ID!",
-  }),
+  byStorageKeys: listField("byStorageKeys", Asset, { storageKeys: "[String!]!" }, "[Asset!]!"),
+  metadata: listField(
+    "metadata",
+    AssetMetadataResult,
+    { storageKeys: "[String!]!" },
+    "[AssetMetadataResult!]!",
+  ),
+  signedUrls: listField(
+    "signedUrls",
+    AssetSignedUrlResult,
+    { storageKeys: "[String!]!", updateId: "ID!" },
+    "[AssetSignedUrlResult!]!",
+  ),
 };
 
 const AssetSignedUrlResultFields: TypeMeta["fields"] = {
-  headers: scalarField("headers"),
-  storageKey: scalarField("storageKey"),
-  url: scalarField("url"),
+  headers: scalarField("headers", { type: "JSON" }),
+  storageKey: scalarField("storageKey", { type: "String!" }),
+  url: scalarField("url", { type: "String!" }),
 };
 
 const AuditLogFields: TypeMeta["fields"] = {
-  account: objectField("account", Account),
-  actor: objectField("actor", Actor),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  metadata: scalarField("metadata"),
-  targetEntityId: scalarField("targetEntityId"),
-  targetEntityMutationType: scalarField("targetEntityMutationType"),
-  targetEntityTypeName: scalarField("targetEntityTypeName"),
-  targetEntityTypePublicName: scalarField("targetEntityTypePublicName"),
-  websiteMessage: scalarField("websiteMessage"),
+  account: objectField("account", Account, undefined, "Account"),
+  actor: objectField("actor", Actor, undefined, "Actor"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  metadata: scalarField("metadata", { type: "JSONObject" }),
+  targetEntityId: scalarField("targetEntityId", { type: "ID!" }),
+  targetEntityMutationType: scalarField("targetEntityMutationType", {
+    type: "TargetEntityMutationType!",
+    check: "string",
+  }),
+  targetEntityTypeName: scalarField("targetEntityTypeName", {
+    type: "EntityTypeName!",
+    check: "string",
+  }),
+  targetEntityTypePublicName: scalarField("targetEntityTypePublicName", { type: "String!" }),
+  websiteMessage: scalarField("websiteMessage", { type: "String!" }),
 };
 
 const AuditLogConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", AuditLogEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", AuditLogEdge, undefined, "[AuditLogEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const AuditLogEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", AuditLog),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", AuditLog, undefined, "AuditLog!"),
 };
 
 const AuditLogMutationFields: TypeMeta["fields"] = {
-  exportAuditLogs: objectField("exportAuditLogs", BackgroundJobReceipt, {
-    exportInput: "AuditLogExportInput!",
-  }),
+  exportAuditLogs: objectField(
+    "exportAuditLogs",
+    BackgroundJobReceipt,
+    { exportInput: "AuditLogExportInput!" },
+    "BackgroundJobReceipt!",
+  ),
 };
 
 const AuditLogQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", AuditLog, { auditLogId: "ID!" }),
-  typeNamesMap: listField("typeNamesMap", LogNameTypeMapping),
+  byId: objectField("byId", AuditLog, { auditLogId: "ID!" }, "AuditLog!"),
+  typeNamesMap: listField("typeNamesMap", LogNameTypeMapping, undefined, "[LogNameTypeMapping!]!"),
 };
 
 const AverageAssetMetricsFields: TypeMeta["fields"] = {
-  averageDownloadSizeBytes: scalarField("averageDownloadSizeBytes"),
-  baseUpdate: objectField("baseUpdate", Update),
-  baseUpdateDownloadUrl: scalarField("baseUpdateDownloadUrl"),
-  baseUpdateId: scalarField("baseUpdateId"),
-  count: scalarField("count"),
-  storageKey: scalarField("storageKey"),
+  averageDownloadSizeBytes: scalarField("averageDownloadSizeBytes", { type: "Int!" }),
+  baseUpdate: objectField("baseUpdate", Update, undefined, "Update"),
+  baseUpdateDownloadUrl: scalarField("baseUpdateDownloadUrl", { type: "String" }),
+  baseUpdateId: scalarField("baseUpdateId", { type: "ID" }),
+  count: scalarField("count", { type: "Int!" }),
+  storageKey: scalarField("storageKey", { type: "String!" }),
 };
 
 const BackgroundJobReceiptFields: TypeMeta["fields"] = {
-  account: objectField("account", Account),
-  createdAt: scalarField("createdAt"),
-  errorCode: scalarField("errorCode"),
-  errorMessage: scalarField("errorMessage"),
-  id: scalarField("id"),
-  resultData: scalarField("resultData"),
-  resultId: scalarField("resultId"),
-  resultType: scalarField("resultType"),
-  state: scalarField("state"),
-  tries: scalarField("tries"),
-  updatedAt: scalarField("updatedAt"),
-  willRetry: scalarField("willRetry"),
+  account: objectField("account", Account, undefined, "Account!"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  errorCode: scalarField("errorCode", { type: "String" }),
+  errorMessage: scalarField("errorMessage", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  resultData: scalarField("resultData", { type: "JSONObject" }),
+  resultId: scalarField("resultId", { type: "ID" }),
+  resultType: scalarField("resultType", { type: "BackgroundJobResultType!", check: "string" }),
+  state: scalarField("state", { type: "BackgroundJobState!", check: "string" }),
+  tries: scalarField("tries", { type: "Int!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  willRetry: scalarField("willRetry", { type: "Boolean!" }),
 };
 
 const BackgroundJobReceiptQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", BackgroundJobReceipt, { id: "ID!" }),
+  byId: objectField("byId", BackgroundJobReceipt, { id: "ID!" }, "BackgroundJobReceipt!"),
 };
 
 const BillingFields: TypeMeta["fields"] = {
-  charges: listField("charges", Charge),
-  id: scalarField("id"),
-  subscription: objectField("subscription", SubscriptionDetails),
+  charges: listField("charges", Charge, undefined, "[Charge]"),
+  id: scalarField("id", { type: "ID!" }),
+  subscription: objectField("subscription", SubscriptionDetails, undefined, "SubscriptionDetails"),
 };
 
 const BillingPeriodFields: TypeMeta["fields"] = {
-  anchor: scalarField("anchor"),
-  end: scalarField("end"),
-  id: scalarField("id"),
-  start: scalarField("start"),
+  anchor: scalarField("anchor", { type: "DateTime!", check: "string" }),
+  end: scalarField("end", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  start: scalarField("start", { type: "DateTime!", check: "string" }),
 };
 
 const BranchQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", UpdateBranch, { branchId: "ID!" }),
+  byId: objectField("byId", UpdateBranch, { branchId: "ID!" }, "UpdateBranch!"),
 };
 
 const BrownfieldArtifactFields: TypeMeta["fields"] = {
-  bundleName: scalarField("bundleName"),
-  createdAt: scalarField("createdAt"),
-  downloadUrl: scalarField("downloadUrl"),
-  id: scalarField("id"),
-  platform: scalarField("platform"),
-  sizeBytes: scalarField("sizeBytes"),
-  updatedAt: scalarField("updatedAt"),
-  version: scalarField("version"),
+  bundleName: scalarField("bundleName", { type: "String!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  downloadUrl: scalarField("downloadUrl", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  platform: scalarField("platform", { type: "AppPlatform!", check: "string" }),
+  sizeBytes: scalarField("sizeBytes", { type: "Int" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  version: scalarField("version", { type: "String!" }),
 };
 
 const BrownfieldArtifactEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", BrownfieldArtifact),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", BrownfieldArtifact, undefined, "BrownfieldArtifact!"),
 };
 
 const BrownfieldArtifactsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", BrownfieldArtifactEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", BrownfieldArtifactEdge, undefined, "[BrownfieldArtifactEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const BuildFields: TypeMeta["fields"] = {
-  activityTimestamp: scalarField("activityTimestamp"),
-  actor: objectField("actor", Actor),
-  app: objectField("app", App),
-  appBuildVersion: scalarField("appBuildVersion"),
-  appIdentifier: scalarField("appIdentifier"),
-  appVersion: scalarField("appVersion"),
-  artifacts: objectField("artifacts", BuildArtifacts),
-  builder: scalarField("builder"),
-  buildMode: scalarField("buildMode"),
-  buildProfile: scalarField("buildProfile"),
-  cancelingActor: objectField("cancelingActor", Actor),
-  canRetry: scalarField("canRetry", { argTypes: { newMode: "BuildMode" } }),
-  channel: scalarField("channel"),
-  childBuild: objectField("childBuild", Build),
-  cliVersion: scalarField("cliVersion"),
-  completedAt: scalarField("completedAt"),
-  createdAt: scalarField("createdAt"),
-  customNodeVersion: scalarField("customNodeVersion"),
-  customWorkflowName: scalarField("customWorkflowName"),
-  deployment: objectField("deployment", Deployment),
-  developmentClient: scalarField("developmentClient"),
-  distribution: scalarField("distribution"),
-  embeddedUpdate: objectField("embeddedUpdate", EmbeddedUpdate),
-  enqueuedAt: scalarField("enqueuedAt"),
-  error: objectField("error", BuildError),
-  estimatedWaitTimeLeftSeconds: scalarField("estimatedWaitTimeLeftSeconds"),
-  expirationDate: scalarField("expirationDate"),
-  fingerprint: objectField("fingerprint", Fingerprint),
-  gitCommitHash: scalarField("gitCommitHash"),
-  gitCommitMessage: scalarField("gitCommitMessage"),
-  gitRef: scalarField("gitRef"),
-  id: scalarField("id"),
-  initialQueuePosition: scalarField("initialQueuePosition"),
-  initiatingActor: objectField("initiatingActor", Actor),
-  iosEnterpriseProvisioning: scalarField("iosEnterpriseProvisioning"),
-  isForIosSimulator: scalarField("isForIosSimulator"),
-  isGitWorkingTreeDirty: scalarField("isGitWorkingTreeDirty"),
-  isWaived: scalarField("isWaived"),
-  logFiles: scalarField("logFiles"),
-  logFileUrls: scalarField("logFileUrls"),
-  maxBuildTimeSeconds: scalarField("maxBuildTimeSeconds"),
-  maxRetryTimeMinutes: scalarField("maxRetryTimeMinutes"),
-  message: scalarField("message"),
-  metrics: objectField("metrics", BuildMetrics),
-  parentBuild: objectField("parentBuild", Build),
-  platform: scalarField("platform"),
-  priority: scalarField("priority"),
-  project: objectField("project", Project),
-  projectMetadataFileUrl: scalarField("projectMetadataFileUrl"),
-  projectRootDirectory: scalarField("projectRootDirectory"),
-  provisioningStartedAt: scalarField("provisioningStartedAt"),
-  queuePosition: scalarField("queuePosition"),
-  reactNativeVersion: scalarField("reactNativeVersion"),
-  releaseChannel: scalarField("releaseChannel"),
-  requiredPackageManager: scalarField("requiredPackageManager"),
-  resolvedEnvironment: scalarField("resolvedEnvironment"),
-  resolvedImage: scalarField("resolvedImage"),
-  resourceClass: scalarField("resourceClass"),
-  resourceClassDisplayName: scalarField("resourceClassDisplayName"),
-  retryDisabledReason: scalarField("retryDisabledReason", { argTypes: { newMode: "BuildMode" } }),
-  runFromCI: scalarField("runFromCI"),
-  runtime: objectField("runtime", Runtime),
-  runtimeVersion: scalarField("runtimeVersion"),
-  sdkVersion: scalarField("sdkVersion"),
-  selectedImage: scalarField("selectedImage"),
-  sshSession: objectField("sshSession", TurtleSshSession),
-  status: scalarField("status"),
-  submissions: listField("submissions", Submission),
-  submissionsPaginated: connectionField("submissionsPaginated", Submission, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
+  activityTimestamp: scalarField("activityTimestamp", { type: "DateTime!", check: "string" }),
+  actor: objectField("actor", Actor, undefined, "Actor"),
+  app: objectField("app", App, undefined, "App!"),
+  appBuildVersion: scalarField("appBuildVersion", { type: "String" }),
+  appIdentifier: scalarField("appIdentifier", { type: "String" }),
+  appVersion: scalarField("appVersion", { type: "String" }),
+  artifacts: objectField("artifacts", BuildArtifacts, undefined, "BuildArtifacts"),
+  builder: scalarField("builder", { type: "BuildBuilder", check: "string" }),
+  buildMode: scalarField("buildMode", { type: "BuildMode", check: "string" }),
+  buildProfile: scalarField("buildProfile", { type: "String" }),
+  cancelingActor: objectField("cancelingActor", Actor, undefined, "Actor"),
+  canRetry: scalarField("canRetry", { argTypes: { newMode: "BuildMode" }, type: "Boolean!" }),
+  channel: scalarField("channel", { type: "String" }),
+  childBuild: objectField("childBuild", Build, undefined, "Build"),
+  cliVersion: scalarField("cliVersion", { type: "String" }),
+  completedAt: scalarField("completedAt", { type: "DateTime", check: "string" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  customNodeVersion: scalarField("customNodeVersion", { type: "String" }),
+  customWorkflowName: scalarField("customWorkflowName", { type: "String" }),
+  deployment: objectField("deployment", Deployment, undefined, "Deployment"),
+  developmentClient: scalarField("developmentClient", { type: "Boolean" }),
+  distribution: scalarField("distribution", { type: "DistributionType", check: "string" }),
+  embeddedUpdate: objectField("embeddedUpdate", EmbeddedUpdate, undefined, "EmbeddedUpdate"),
+  enqueuedAt: scalarField("enqueuedAt", { type: "DateTime", check: "string" }),
+  error: objectField("error", BuildError, undefined, "BuildError"),
+  estimatedWaitTimeLeftSeconds: scalarField("estimatedWaitTimeLeftSeconds", { type: "Int" }),
+  expirationDate: scalarField("expirationDate", { type: "DateTime", check: "string" }),
+  fingerprint: objectField("fingerprint", Fingerprint, undefined, "Fingerprint"),
+  gitCommitHash: scalarField("gitCommitHash", { type: "String" }),
+  gitCommitMessage: scalarField("gitCommitMessage", { type: "String" }),
+  gitRef: scalarField("gitRef", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  initialQueuePosition: scalarField("initialQueuePosition", { type: "Int" }),
+  initiatingActor: objectField("initiatingActor", Actor, undefined, "Actor"),
+  iosEnterpriseProvisioning: scalarField("iosEnterpriseProvisioning", {
+    type: "BuildIosEnterpriseProvisioning",
+    check: "string",
   }),
-  updateChannel: objectField("updateChannel", UpdateChannel),
-  updatedAt: scalarField("updatedAt"),
-  waiverType: scalarField("waiverType"),
-  workerStartedAt: scalarField("workerStartedAt"),
-  workflowJob: objectField("workflowJob", WorkflowJob),
+  isForIosSimulator: scalarField("isForIosSimulator", { type: "Boolean!" }),
+  isGitWorkingTreeDirty: scalarField("isGitWorkingTreeDirty", { type: "Boolean" }),
+  isWaived: scalarField("isWaived", { type: "Boolean!" }),
+  logFiles: scalarField("logFiles", { type: "[String!]!" }),
+  logFileUrls: scalarField("logFileUrls", { type: "[String!]!" }),
+  maxBuildTimeSeconds: scalarField("maxBuildTimeSeconds", { type: "Int!" }),
+  maxRetryTimeMinutes: scalarField("maxRetryTimeMinutes", { type: "Int" }),
+  message: scalarField("message", { type: "String" }),
+  metrics: objectField("metrics", BuildMetrics, undefined, "BuildMetrics"),
+  parentBuild: objectField("parentBuild", Build, undefined, "Build"),
+  platform: scalarField("platform", { type: "AppPlatform!", check: "string" }),
+  priority: scalarField("priority", { type: "BuildPriority!", check: "string" }),
+  project: objectField("project", Project, undefined, "Project!"),
+  projectMetadataFileUrl: scalarField("projectMetadataFileUrl", { type: "String" }),
+  projectRootDirectory: scalarField("projectRootDirectory", { type: "String" }),
+  provisioningStartedAt: scalarField("provisioningStartedAt", {
+    type: "DateTime",
+    check: "string",
+  }),
+  queuePosition: scalarField("queuePosition", { type: "Int" }),
+  reactNativeVersion: scalarField("reactNativeVersion", { type: "String" }),
+  releaseChannel: scalarField("releaseChannel", { type: "String" }),
+  requiredPackageManager: scalarField("requiredPackageManager", { type: "String" }),
+  resolvedEnvironment: scalarField("resolvedEnvironment", {
+    type: "EnvironmentVariableEnvironment",
+    check: "string",
+  }),
+  resolvedImage: scalarField("resolvedImage", { type: "String" }),
+  resourceClass: scalarField("resourceClass", { type: "BuildResourceClass!", check: "string" }),
+  resourceClassDisplayName: scalarField("resourceClassDisplayName", { type: "String!" }),
+  retryDisabledReason: scalarField("retryDisabledReason", {
+    argTypes: { newMode: "BuildMode" },
+    type: "BuildRetryDisabledReason",
+    check: "string",
+  }),
+  runFromCI: scalarField("runFromCI", { type: "Boolean" }),
+  runtime: objectField("runtime", Runtime, undefined, "Runtime"),
+  runtimeVersion: scalarField("runtimeVersion", { type: "String" }),
+  sdkVersion: scalarField("sdkVersion", { type: "String" }),
+  selectedImage: scalarField("selectedImage", { type: "String" }),
+  sshSession: objectField("sshSession", TurtleSshSession, undefined, "TurtleSshSession"),
+  status: scalarField("status", { type: "BuildStatus!", check: "string" }),
+  submissions: listField("submissions", Submission, undefined, "[Submission!]!"),
+  submissionsPaginated: connectionField(
+    "submissionsPaginated",
+    Submission,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "BuildSubmissionsConnection!",
+  ),
+  updateChannel: objectField("updateChannel", UpdateChannel, undefined, "UpdateChannel"),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  waiverType: scalarField("waiverType", { type: "EASBuildWaiverType", check: "string" }),
+  workerStartedAt: scalarField("workerStartedAt", { type: "DateTime", check: "string" }),
+  workflowJob: objectField("workflowJob", WorkflowJob, undefined, "WorkflowJob"),
 };
 
 const BuildAnnotationFields: TypeMeta["fields"] = {
-  authorUsername: scalarField("authorUsername"),
-  buildPhase: scalarField("buildPhase"),
-  exampleBuildLog: scalarField("exampleBuildLog"),
-  id: scalarField("id"),
-  internalNotes: scalarField("internalNotes"),
-  message: scalarField("message"),
-  regexFlags: scalarField("regexFlags"),
-  regexString: scalarField("regexString"),
-  title: scalarField("title"),
-  type: scalarField("type"),
+  authorUsername: scalarField("authorUsername", { type: "String" }),
+  buildPhase: scalarField("buildPhase", { type: "String!" }),
+  exampleBuildLog: scalarField("exampleBuildLog", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  internalNotes: scalarField("internalNotes", { type: "String" }),
+  message: scalarField("message", { type: "String!" }),
+  regexFlags: scalarField("regexFlags", { type: "String" }),
+  regexString: scalarField("regexString", { type: "String!" }),
+  title: scalarField("title", { type: "String!" }),
+  type: scalarField("type", { type: "BuildAnnotationType!", check: "string" }),
 };
 
 const BuildAnnotationMutationFields: TypeMeta["fields"] = {
-  createBuildAnnotation: objectField("createBuildAnnotation", BuildAnnotation, {
-    buildAnnotationData: "BuildAnnotationDataInput!",
-  }),
-  deleteBuildAnnotation: objectField("deleteBuildAnnotation", DeleteBuildAnnotationResult, {
-    buildAnnotationId: "ID!",
-  }),
-  updateBuildAnnotation: objectField("updateBuildAnnotation", BuildAnnotation, {
-    buildAnnotationData: "BuildAnnotationDataInput!",
-    buildAnnotationId: "ID!",
-  }),
+  createBuildAnnotation: objectField(
+    "createBuildAnnotation",
+    BuildAnnotation,
+    { buildAnnotationData: "BuildAnnotationDataInput!" },
+    "BuildAnnotation!",
+  ),
+  deleteBuildAnnotation: objectField(
+    "deleteBuildAnnotation",
+    DeleteBuildAnnotationResult,
+    { buildAnnotationId: "ID!" },
+    "DeleteBuildAnnotationResult!",
+  ),
+  updateBuildAnnotation: objectField(
+    "updateBuildAnnotation",
+    BuildAnnotation,
+    { buildAnnotationData: "BuildAnnotationDataInput!", buildAnnotationId: "ID!" },
+    "BuildAnnotation!",
+  ),
 };
 
 const BuildAnnotationsQueryFields: TypeMeta["fields"] = {
-  all: listField("all", BuildAnnotation, { filters: "BuildAnnotationFiltersInput" }),
-  byId: objectField("byId", BuildAnnotation, { buildAnnotationId: "ID!" }),
+  all: listField(
+    "all",
+    BuildAnnotation,
+    { filters: "BuildAnnotationFiltersInput" },
+    "[BuildAnnotation!]!",
+  ),
+  byId: objectField("byId", BuildAnnotation, { buildAnnotationId: "ID!" }, "BuildAnnotation!"),
 };
 
 const BuildArtifactsFields: TypeMeta["fields"] = {
-  applicationArchiveUrl: scalarField("applicationArchiveUrl"),
-  buildArtifactsUrl: scalarField("buildArtifactsUrl"),
-  buildUrl: scalarField("buildUrl"),
-  xcodeBuildLogsUrl: scalarField("xcodeBuildLogsUrl"),
+  applicationArchiveUrl: scalarField("applicationArchiveUrl", { type: "String" }),
+  buildArtifactsUrl: scalarField("buildArtifactsUrl", { type: "String" }),
+  buildUrl: scalarField("buildUrl", { type: "String" }),
+  xcodeBuildLogsUrl: scalarField("xcodeBuildLogsUrl", { type: "String" }),
 };
 
 const BuildErrorFields: TypeMeta["fields"] = {
-  buildPhase: scalarField("buildPhase"),
-  docsUrl: scalarField("docsUrl"),
-  errorCode: scalarField("errorCode"),
-  message: scalarField("message"),
+  buildPhase: scalarField("buildPhase", { type: "BuildPhase", check: "string" }),
+  docsUrl: scalarField("docsUrl", { type: "String" }),
+  errorCode: scalarField("errorCode", { type: "String!" }),
+  message: scalarField("message", { type: "String!" }),
 };
 
 const BuildLimitThresholdExceededMetadataFields: TypeMeta["fields"] = {
-  account: objectField("account", Account),
-  thresholdsExceeded: listField("thresholdsExceeded", NotificationThresholdExceeded),
+  account: objectField("account", Account, undefined, "Account!"),
+  thresholdsExceeded: listField(
+    "thresholdsExceeded",
+    NotificationThresholdExceeded,
+    undefined,
+    "[NotificationThresholdExceeded!]!",
+  ),
 };
 
 const BuildMetricsFields: TypeMeta["fields"] = {
-  buildDuration: scalarField("buildDuration"),
-  buildQueueTime: scalarField("buildQueueTime"),
-  buildWaitTime: scalarField("buildWaitTime"),
+  buildDuration: scalarField("buildDuration", { type: "Int" }),
+  buildQueueTime: scalarField("buildQueueTime", { type: "Int" }),
+  buildWaitTime: scalarField("buildWaitTime", { type: "Int" }),
 };
 
 const BuildMutationFields: TypeMeta["fields"] = {
-  cancel: objectField("cancel", Build),
-  cancelBuild: objectField("cancelBuild", Build, { buildId: "ID!" }),
-  createAndroidBuild: objectField("createAndroidBuild", CreateBuildResult, {
-    appId: "ID!",
-    buildParams: "BuildParamsInput",
-    job: "AndroidJobInput!",
-    metadata: "BuildMetadataInput",
-  }),
-  createIosBuild: objectField("createIosBuild", CreateBuildResult, {
-    appId: "ID!",
-    buildParams: "BuildParamsInput",
-    job: "IosJobInput!",
-    metadata: "BuildMetadataInput",
-  }),
-  createLocalBuild: objectField("createLocalBuild", CreateBuildResult, {
-    appId: "ID!",
-    artifactSource: "LocalBuildArchiveSourceInput!",
-    job: "LocalBuildJobInput!",
-    metadata: "BuildMetadataInput",
-  }),
-  deleteBuild: objectField("deleteBuild", Build, { buildId: "ID!" }),
-  retryAndroidBuild: objectField("retryAndroidBuild", Build, {
-    buildId: "ID!",
-    jobOverrides: "AndroidJobOverridesInput",
-  }),
-  retryIosBuild: objectField("retryIosBuild", Build, {
-    buildId: "ID!",
-    jobOverrides: "IosJobOverridesInput",
-  }),
-  updateBuildMetadata: objectField("updateBuildMetadata", Build, {
-    buildId: "ID!",
-    metadata: "BuildMetadataInput!",
-  }),
+  cancel: objectField("cancel", Build, undefined, "Build!"),
+  cancelBuild: objectField("cancelBuild", Build, { buildId: "ID!" }, "Build!"),
+  createAndroidBuild: objectField(
+    "createAndroidBuild",
+    CreateBuildResult,
+    {
+      appId: "ID!",
+      buildParams: "BuildParamsInput",
+      job: "AndroidJobInput!",
+      metadata: "BuildMetadataInput",
+    },
+    "CreateBuildResult!",
+  ),
+  createIosBuild: objectField(
+    "createIosBuild",
+    CreateBuildResult,
+    {
+      appId: "ID!",
+      buildParams: "BuildParamsInput",
+      job: "IosJobInput!",
+      metadata: "BuildMetadataInput",
+    },
+    "CreateBuildResult!",
+  ),
+  createLocalBuild: objectField(
+    "createLocalBuild",
+    CreateBuildResult,
+    {
+      appId: "ID!",
+      artifactSource: "LocalBuildArchiveSourceInput!",
+      job: "LocalBuildJobInput!",
+      metadata: "BuildMetadataInput",
+    },
+    "CreateBuildResult!",
+  ),
+  deleteBuild: objectField("deleteBuild", Build, { buildId: "ID!" }, "Build!"),
+  retryAndroidBuild: objectField(
+    "retryAndroidBuild",
+    Build,
+    { buildId: "ID!", jobOverrides: "AndroidJobOverridesInput" },
+    "Build!",
+  ),
+  retryIosBuild: objectField(
+    "retryIosBuild",
+    Build,
+    { buildId: "ID!", jobOverrides: "IosJobOverridesInput" },
+    "Build!",
+  ),
+  updateBuildMetadata: objectField(
+    "updateBuildMetadata",
+    Build,
+    { buildId: "ID!", metadata: "BuildMetadataInput!" },
+    "Build!",
+  ),
 };
 
 const BuildOrBuildJobFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const BuildPlanCreditThresholdExceededMetadataFields: TypeMeta["fields"] = {
-  account: objectField("account", Account),
-  buildCreditUsage: scalarField("buildCreditUsage"),
-  planLimit: scalarField("planLimit"),
-  threshold: scalarField("threshold"),
+  account: objectField("account", Account, undefined, "Account!"),
+  buildCreditUsage: scalarField("buildCreditUsage", { type: "Int!" }),
+  planLimit: scalarField("planLimit", { type: "Int!" }),
+  threshold: scalarField("threshold", { type: "Int!" }),
 };
 
 const BuildPublicDataFields: TypeMeta["fields"] = {
-  artifacts: objectField("artifacts", PublicArtifacts),
-  buildMode: scalarField("buildMode"),
-  distribution: scalarField("distribution"),
-  id: scalarField("id"),
-  isForIosSimulator: scalarField("isForIosSimulator"),
-  platform: scalarField("platform"),
-  project: objectField("project", ProjectPublicData),
-  status: scalarField("status"),
+  artifacts: objectField("artifacts", PublicArtifacts, undefined, "PublicArtifacts!"),
+  buildMode: scalarField("buildMode", { type: "BuildMode", check: "string" }),
+  distribution: scalarField("distribution", { type: "DistributionType", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  isForIosSimulator: scalarField("isForIosSimulator", { type: "Boolean!" }),
+  platform: scalarField("platform", { type: "AppPlatform!", check: "string" }),
+  project: objectField("project", ProjectPublicData, undefined, "ProjectPublicData!"),
+  status: scalarField("status", { type: "BuildStatus!", check: "string" }),
 };
 
 const BuildPublicDataQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", BuildPublicData, { id: "ID!" }),
+  byId: objectField("byId", BuildPublicData, { id: "ID!" }, "BuildPublicData"),
 };
 
 const BuildQueryFields: TypeMeta["fields"] = {
-  allForApp: listField("allForApp", Build, {
-    appId: "String!",
-    limit: "Int",
-    offset: "Int",
-    platform: "AppPlatform",
-    status: "BuildStatus",
-  }),
-  byId: objectField("byId", Build, { buildId: "ID!" }),
+  allForApp: listField(
+    "allForApp",
+    Build,
+    {
+      appId: "String!",
+      limit: "Int",
+      offset: "Int",
+      platform: "AppPlatform",
+      status: "BuildStatus",
+    },
+    "[Build]!",
+  ),
+  byId: objectField("byId", Build, { buildId: "ID!" }, "Build!"),
 };
 
 const BuildSubmissionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Submission),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Submission, undefined, "Submission!"),
 };
 
 const BuildSubmissionsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", BuildSubmissionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", BuildSubmissionEdge, undefined, "[BuildSubmissionEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const ChannelBuildOrEmbeddedUpdateEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", ChannelBuildOrEmbeddedUpdate),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField(
+    "node",
+    ChannelBuildOrEmbeddedUpdate,
+    undefined,
+    "ChannelBuildOrEmbeddedUpdate!",
+  ),
 };
 
 const ChannelBuildsAndEmbeddedUpdatesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", ChannelBuildOrEmbeddedUpdateEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    ChannelBuildOrEmbeddedUpdateEdge,
+    undefined,
+    "[ChannelBuildOrEmbeddedUpdateEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const ChannelQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", UpdateChannel, { channelId: "ID!" }),
+  byId: objectField("byId", UpdateChannel, { channelId: "ID!" }, "UpdateChannel!"),
 };
 
 const ChannelRuntimeCumulativeMetricsOverTimeDataFields: TypeMeta["fields"] = {
-  data: objectField("data", LineChartData),
-  metricsAtLastTimestamp: listField("metricsAtLastTimestamp", LineDatapoint),
-  mostPopularUpdates: listField("mostPopularUpdates", Update),
+  data: objectField("data", LineChartData, undefined, "LineChartData!"),
+  metricsAtLastTimestamp: listField(
+    "metricsAtLastTimestamp",
+    LineDatapoint,
+    undefined,
+    "[LineDatapoint!]!",
+  ),
+  mostPopularUpdates: listField("mostPopularUpdates", Update, undefined, "[Update!]!"),
 };
 
 const ChannelRuntimeEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", RuntimeWithLastActivity),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", RuntimeWithLastActivity, undefined, "RuntimeWithLastActivity!"),
 };
 
 const ChannelRuntimesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", ChannelRuntimeEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", ChannelRuntimeEdge, undefined, "[ChannelRuntimeEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const ChargeFields: TypeMeta["fields"] = {
-  amount: scalarField("amount"),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  invoiceId: scalarField("invoiceId"),
-  paid: scalarField("paid"),
-  receiptUrl: scalarField("receiptUrl"),
-  wasRefunded: scalarField("wasRefunded"),
+  amount: scalarField("amount", { type: "Int!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  invoiceId: scalarField("invoiceId", { type: "String" }),
+  paid: scalarField("paid", { type: "Boolean!" }),
+  receiptUrl: scalarField("receiptUrl", { type: "String" }),
+  wasRefunded: scalarField("wasRefunded", { type: "Boolean!" }),
 };
 
 const ClaudeAuthorizationFields: TypeMeta["fields"] = {
-  authorizationUrl: scalarField("authorizationUrl"),
-  expiresAt: scalarField("expiresAt"),
-  requestId: scalarField("requestId"),
+  authorizationUrl: scalarField("authorizationUrl", { type: "String!" }),
+  expiresAt: scalarField("expiresAt", { type: "DateTime!", check: "string" }),
+  requestId: scalarField("requestId", { type: "ID!" }),
 };
 
 const CodeSigningInfoFields: TypeMeta["fields"] = {
-  alg: scalarField("alg"),
-  keyid: scalarField("keyid"),
-  sig: scalarField("sig"),
+  alg: scalarField("alg", { type: "String!" }),
+  keyid: scalarField("keyid", { type: "String!" }),
+  sig: scalarField("sig", { type: "String!" }),
 };
 
 const CodexConnectionPollResultFields: TypeMeta["fields"] = {
-  connection: objectField("connection", AgentProviderConnection),
-  status: scalarField("status"),
+  connection: objectField(
+    "connection",
+    AgentProviderConnection,
+    undefined,
+    "AgentProviderConnection",
+  ),
+  status: scalarField("status", {
+    type: "AgentProviderConnectionAuthorizationStatus!",
+    check: "string",
+  }),
 };
 
 const CodexDeviceAuthorizationFields: TypeMeta["fields"] = {
-  expiresAt: scalarField("expiresAt"),
-  pollingIntervalSeconds: scalarField("pollingIntervalSeconds"),
-  requestId: scalarField("requestId"),
-  userCode: scalarField("userCode"),
-  verificationUrl: scalarField("verificationUrl"),
+  expiresAt: scalarField("expiresAt", { type: "DateTime!", check: "string" }),
+  pollingIntervalSeconds: scalarField("pollingIntervalSeconds", { type: "Int!" }),
+  requestId: scalarField("requestId", { type: "ID!" }),
+  userCode: scalarField("userCode", { type: "String!" }),
+  verificationUrl: scalarField("verificationUrl", { type: "String!" }),
 };
 
 const ConcurrenciesFields: TypeMeta["fields"] = {
-  android: scalarField("android"),
-  ios: scalarField("ios"),
-  total: scalarField("total"),
+  android: scalarField("android", { type: "Int!" }),
+  ios: scalarField("ios", { type: "Int!" }),
+  total: scalarField("total", { type: "Int!" }),
 };
 
 const ConvexIntegrationQueryFields: TypeMeta["fields"] = {
-  clientIdentifier: scalarField("clientIdentifier"),
+  clientIdentifier: scalarField("clientIdentifier", { type: "String!" }),
 };
 
 const ConvexProjectFields: TypeMeta["fields"] = {
-  app: objectField("app", App),
-  convexProjectIdentifier: scalarField("convexProjectIdentifier"),
-  convexProjectName: scalarField("convexProjectName"),
-  convexProjectSlug: scalarField("convexProjectSlug"),
-  convexTeamConnection: objectField("convexTeamConnection", ConvexTeamConnection),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  updatedAt: scalarField("updatedAt"),
+  app: objectField("app", App, undefined, "App!"),
+  convexProjectIdentifier: scalarField("convexProjectIdentifier", { type: "String!" }),
+  convexProjectName: scalarField("convexProjectName", { type: "String!" }),
+  convexProjectSlug: scalarField("convexProjectSlug", { type: "String!" }),
+  convexTeamConnection: objectField(
+    "convexTeamConnection",
+    ConvexTeamConnection,
+    undefined,
+    "ConvexTeamConnection!",
+  ),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const ConvexProjectMutationFields: TypeMeta["fields"] = {
-  deleteConvexProject: scalarField("deleteConvexProject", { argTypes: { convexProjectId: "ID!" } }),
-  setupConvexProject: objectField("setupConvexProject", SetupConvexProjectResult, {
-    input: "SetupConvexProjectInput!",
+  deleteConvexProject: scalarField("deleteConvexProject", {
+    argTypes: { convexProjectId: "ID!" },
+    type: "ID!",
   }),
+  setupConvexProject: objectField(
+    "setupConvexProject",
+    SetupConvexProjectResult,
+    { input: "SetupConvexProjectInput!" },
+    "SetupConvexProjectResult!",
+  ),
 };
 
 const ConvexTeamConnectionFields: TypeMeta["fields"] = {
-  account: objectField("account", Account),
-  convexProjects: listField("convexProjects", ConvexProject),
-  convexTeamIdentifier: scalarField("convexTeamIdentifier"),
-  convexTeamName: scalarField("convexTeamName"),
-  convexTeamSlug: scalarField("convexTeamSlug"),
-  createdAt: scalarField("createdAt"),
-  hasBeenClaimed: scalarField("hasBeenClaimed"),
-  id: scalarField("id"),
-  invitedAt: scalarField("invitedAt"),
-  invitedEmail: scalarField("invitedEmail"),
-  updatedAt: scalarField("updatedAt"),
+  account: objectField("account", Account, undefined, "Account!"),
+  convexProjects: listField("convexProjects", ConvexProject, undefined, "[ConvexProject!]!"),
+  convexTeamIdentifier: scalarField("convexTeamIdentifier", { type: "String!" }),
+  convexTeamName: scalarField("convexTeamName", { type: "String!" }),
+  convexTeamSlug: scalarField("convexTeamSlug", { type: "String!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  hasBeenClaimed: scalarField("hasBeenClaimed", { type: "Boolean!" }),
+  id: scalarField("id", { type: "ID!" }),
+  invitedAt: scalarField("invitedAt", { type: "DateTime", check: "string" }),
+  invitedEmail: scalarField("invitedEmail", { type: "String" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const ConvexTeamConnectionMutationFields: TypeMeta["fields"] = {
-  createConvexTeamConnection: objectField("createConvexTeamConnection", ConvexTeamConnection, {
-    convexTeamConnectionData: "CreateConvexTeamConnectionInput!",
-  }),
-  deleteConvexTeamConnection: objectField("deleteConvexTeamConnection", ConvexTeamConnection, {
-    convexTeamConnectionId: "ID!",
-  }),
+  createConvexTeamConnection: objectField(
+    "createConvexTeamConnection",
+    ConvexTeamConnection,
+    { convexTeamConnectionData: "CreateConvexTeamConnectionInput!" },
+    "ConvexTeamConnection!",
+  ),
+  deleteConvexTeamConnection: objectField(
+    "deleteConvexTeamConnection",
+    ConvexTeamConnection,
+    { convexTeamConnectionId: "ID!" },
+    "ConvexTeamConnection!",
+  ),
   sendConvexTeamInviteToVerifiedEmail: scalarField("sendConvexTeamInviteToVerifiedEmail", {
     argTypes: { input: "SendConvexTeamInviteToVerifiedEmailInput!" },
+    type: "Boolean!",
   }),
 };
 
 const CreateAccessTokenResponseFields: TypeMeta["fields"] = {
-  accessToken: objectField("accessToken", AccessToken),
-  token: scalarField("token"),
+  accessToken: objectField("accessToken", AccessToken, undefined, "AccessToken!"),
+  token: scalarField("token", { type: "String!" }),
 };
 
 const CreateBrownfieldArtifactResultFields: TypeMeta["fields"] = {
-  artifact: objectField("artifact", BrownfieldArtifact),
-  uploadHeaders: scalarField("uploadHeaders"),
-  uploadUrl: scalarField("uploadUrl"),
+  artifact: objectField("artifact", BrownfieldArtifact, undefined, "BrownfieldArtifact!"),
+  uploadHeaders: scalarField("uploadHeaders", { type: "JSONObject!" }),
+  uploadUrl: scalarField("uploadUrl", { type: "String!" }),
 };
 
 const CreateBuildResultFields: TypeMeta["fields"] = {
-  build: objectField("build", Build),
-  deprecationInfo: objectField("deprecationInfo", EASBuildDeprecationInfo),
+  build: objectField("build", Build, undefined, "Build!"),
+  deprecationInfo: objectField(
+    "deprecationInfo",
+    EASBuildDeprecationInfo,
+    undefined,
+    "EASBuildDeprecationInfo",
+  ),
 };
 
 const CreateSubmissionResultFields: TypeMeta["fields"] = {
-  submission: objectField("submission", Submission),
+  submission: objectField("submission", Submission, undefined, "Submission!"),
 };
 
 const CumulativeAverageMetricsFields: TypeMeta["fields"] = {
-  averageUpdatePayloadBytes: scalarField("averageUpdatePayloadBytes"),
-  launchAssetCount: scalarField("launchAssetCount"),
+  averageUpdatePayloadBytes: scalarField("averageUpdatePayloadBytes", { type: "Int!" }),
+  launchAssetCount: scalarField("launchAssetCount", { type: "Int!" }),
 };
 
 const CumulativeMetricsFields: TypeMeta["fields"] = {
-  data: objectField("data", UpdatesMetricsData),
-  metricsAtLastTimestamp: objectField("metricsAtLastTimestamp", CumulativeMetricsTotals),
+  data: objectField("data", UpdatesMetricsData, undefined, "UpdatesMetricsData!"),
+  metricsAtLastTimestamp: objectField(
+    "metricsAtLastTimestamp",
+    CumulativeMetricsTotals,
+    undefined,
+    "CumulativeMetricsTotals!",
+  ),
 };
 
 const CumulativeMetricsOverTimeDataFields: TypeMeta["fields"] = {
-  data: objectField("data", LineChartData),
-  metricsAtLastTimestamp: listField("metricsAtLastTimestamp", LineDatapoint),
+  data: objectField("data", LineChartData, undefined, "LineChartData!"),
+  metricsAtLastTimestamp: listField(
+    "metricsAtLastTimestamp",
+    LineDatapoint,
+    undefined,
+    "[LineDatapoint!]!",
+  ),
 };
 
 const CumulativeMetricsTotalsFields: TypeMeta["fields"] = {
-  totalFailedInstalls: scalarField("totalFailedInstalls"),
-  totalInstalls: scalarField("totalInstalls"),
+  totalFailedInstalls: scalarField("totalFailedInstalls", { type: "Int!" }),
+  totalInstalls: scalarField("totalInstalls", { type: "Int!" }),
 };
 
 const CumulativeUpdatesDatasetFields: TypeMeta["fields"] = {
-  cumulative: scalarField("cumulative"),
-  difference: scalarField("difference"),
-  id: scalarField("id"),
-  label: scalarField("label"),
+  cumulative: scalarField("cumulative", { type: "[Int!]!" }),
+  difference: scalarField("difference", { type: "[Int!]!" }),
+  id: scalarField("id", { type: "String!" }),
+  label: scalarField("label", { type: "String!" }),
 };
 
 const CustomDomainDNSRecordFields: TypeMeta["fields"] = {
-  dnsContent: scalarField("dnsContent"),
-  dnsName: scalarField("dnsName"),
-  dnsType: scalarField("dnsType"),
-  isConfigured: scalarField("isConfigured"),
+  dnsContent: scalarField("dnsContent", { type: "String!" }),
+  dnsName: scalarField("dnsName", { type: "String!" }),
+  dnsType: scalarField("dnsType", { type: "CustomDomainDNSRecordType!", check: "string" }),
+  isConfigured: scalarField("isConfigured", { type: "Boolean!" }),
 };
 
 const CustomDomainMutationFields: TypeMeta["fields"] = {
-  deleteCustomDomain: objectField("deleteCustomDomain", DeleteCustomDomainResult, {
-    customDomainId: "ID!",
-  }),
-  refreshCustomDomain: objectField("refreshCustomDomain", WorkerCustomDomain, {
-    customDomainId: "ID!",
-  }),
-  registerCustomDomain: objectField("registerCustomDomain", WorkerCustomDomain, {
-    aliasName: "WorkerDeploymentIdentifier",
-    appId: "ID!",
-    hostname: "String!",
-  }),
+  deleteCustomDomain: objectField(
+    "deleteCustomDomain",
+    DeleteCustomDomainResult,
+    { customDomainId: "ID!" },
+    "DeleteCustomDomainResult!",
+  ),
+  refreshCustomDomain: objectField(
+    "refreshCustomDomain",
+    WorkerCustomDomain,
+    { customDomainId: "ID!" },
+    "WorkerCustomDomain!",
+  ),
+  registerCustomDomain: objectField(
+    "registerCustomDomain",
+    WorkerCustomDomain,
+    { aliasName: "WorkerDeploymentIdentifier", appId: "ID!", hostname: "String!" },
+    "WorkerCustomDomain!",
+  ),
 };
 
 const CustomDomainSetupFields: TypeMeta["fields"] = {
-  sslErrors: scalarField("sslErrors"),
-  sslStatus: scalarField("sslStatus"),
-  status: scalarField("status"),
-  verificationErrors: scalarField("verificationErrors"),
-  verificationStatus: scalarField("verificationStatus"),
+  sslErrors: scalarField("sslErrors", { type: "[String!]" }),
+  sslStatus: scalarField("sslStatus", { type: "CustomDomainStatus", check: "string" }),
+  status: scalarField("status", { type: "CustomDomainStatus!", check: "string" }),
+  verificationErrors: scalarField("verificationErrors", { type: "[String!]" }),
+  verificationStatus: scalarField("verificationStatus", {
+    type: "CustomDomainStatus",
+    check: "string",
+  }),
 };
 
 const DeleteAccessTokenResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteAccountResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteAccountSSOConfigurationResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteAliasResultFields: TypeMeta["fields"] = {
-  aliasName: scalarField("aliasName"),
-  id: scalarField("id"),
+  aliasName: scalarField("aliasName", { type: "WorkerDeploymentIdentifier", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteAndroidAppCredentialsResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteAndroidKeystoreResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteAppStoreConnectAppResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteAppleDeviceResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteAppleDistributionCertificateResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteAppleProvisioningProfileResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteBuildAnnotationResultFields: TypeMeta["fields"] = {
-  buildAnnotationId: scalarField("buildAnnotationId"),
+  buildAnnotationId: scalarField("buildAnnotationId", { type: "ID!" }),
 };
 
 const DeleteCustomDomainResultFields: TypeMeta["fields"] = {
-  appId: scalarField("appId"),
-  hostname: scalarField("hostname"),
-  id: scalarField("id"),
+  appId: scalarField("appId", { type: "ID!" }),
+  hostname: scalarField("hostname", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteDeviceRunSessionResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteDiscordUserResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteEmbeddedUpdateResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteEnvironmentSecretResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteEnvironmentVariableResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteGitHubUserResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteGoogleServiceAccountKeyResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteIosAppBuildCredentialsResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteIosAppCredentialsResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteLogRocketOrganizationResultFields: TypeMeta["fields"] = {
-  accountId: scalarField("accountId"),
+  accountId: scalarField("accountId", { type: "ID!" }),
 };
 
 const DeleteLogRocketProjectResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteObserveDebugSymbolsUploadResultFields: TypeMeta["fields"] = {
-  uploadId: scalarField("uploadId"),
+  uploadId: scalarField("uploadId", { type: "ID!" }),
 };
 
 const DeleteRobotResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteSSOUserResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteSentryInstallationResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteSentryProjectResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteStoreReviewReplyResultFields: TypeMeta["fields"] = {
-  storeReviewId: scalarField("storeReviewId"),
+  storeReviewId: scalarField("storeReviewId", { type: "ID!" }),
 };
 
 const DeleteStoreReviewSourceResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteUpdateBranchResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteUpdateChannelResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteWebhookResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeleteWorkerDeploymentResultFields: TypeMeta["fields"] = {
-  deploymentIdentifier: scalarField("deploymentIdentifier"),
-  id: scalarField("id"),
+  deploymentIdentifier: scalarField("deploymentIdentifier", {
+    type: "WorkerDeploymentIdentifier!",
+    check: "string",
+  }),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const DeploymentFields: TypeMeta["fields"] = {
-  buildCount: scalarField("buildCount", { argTypes: { statuses: "[BuildStatus!]" } }),
-  builds: connectionField("builds", Build, {
-    after: "String",
-    before: "String",
-    filter: "DeploymentBuildFilterInput",
-    first: "Int",
-    last: "Int",
-  }),
-  channel: objectField("channel", UpdateChannel),
-  id: scalarField("id"),
-  latestUpdatesPerBranch: listField("latestUpdatesPerBranch", LatestUpdateOnBranch, {
-    limit: "Int!",
-    offset: "Int!",
-  }),
-  runtime: objectField("runtime", Runtime),
+  buildCount: scalarField("buildCount", { argTypes: { statuses: "[BuildStatus!]" }, type: "Int!" }),
+  builds: connectionField(
+    "builds",
+    Build,
+    {
+      after: "String",
+      before: "String",
+      filter: "DeploymentBuildFilterInput",
+      first: "Int",
+      last: "Int",
+    },
+    "DeploymentBuildsConnection!",
+  ),
+  channel: objectField("channel", UpdateChannel, undefined, "UpdateChannel!"),
+  id: scalarField("id", { type: "ID!" }),
+  latestUpdatesPerBranch: listField(
+    "latestUpdatesPerBranch",
+    LatestUpdateOnBranch,
+    { limit: "Int!", offset: "Int!" },
+    "[LatestUpdateOnBranch!]!",
+  ),
+  runtime: objectField("runtime", Runtime, undefined, "Runtime!"),
 };
 
 const DeploymentBuildEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Build),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Build, undefined, "Build!"),
 };
 
 const DeploymentBuildsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", DeploymentBuildEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", DeploymentBuildEdge, undefined, "[DeploymentBuildEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const DeploymentCumulativeMetricsOverTimeDataFields: TypeMeta["fields"] = {
-  data: objectField("data", LineChartData),
-  metricsAtLastTimestamp: listField("metricsAtLastTimestamp", LineDatapoint),
-  mostPopularUpdates: listField("mostPopularUpdates", Update),
+  data: objectField("data", LineChartData, undefined, "LineChartData!"),
+  metricsAtLastTimestamp: listField(
+    "metricsAtLastTimestamp",
+    LineDatapoint,
+    undefined,
+    "[LineDatapoint!]!",
+  ),
+  mostPopularUpdates: listField("mostPopularUpdates", Update, undefined, "[Update!]!"),
 };
 
 const DeploymentEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Deployment),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Deployment, undefined, "Deployment!"),
 };
 
 const DeploymentQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", Deployment, { deploymentId: "ID!" }),
+  byId: objectField("byId", Deployment, { deploymentId: "ID!" }, "Deployment!"),
 };
 
 const DeploymentResultFields: TypeMeta["fields"] = {
-  data: connectionField("data", Deployment),
-  error: scalarField("error"),
-  success: scalarField("success"),
+  data: connectionField("data", Deployment, undefined, "UpdateDeploymentsConnection"),
+  error: scalarField("error", { type: "String" }),
+  success: scalarField("success", { type: "Boolean!" }),
 };
 
 const DeploymentSignedUrlResultFields: TypeMeta["fields"] = {
-  deploymentIdentifier: scalarField("deploymentIdentifier"),
-  pendingWorkerDeploymentId: scalarField("pendingWorkerDeploymentId"),
-  url: scalarField("url"),
+  deploymentIdentifier: scalarField("deploymentIdentifier", { type: "ID!" }),
+  pendingWorkerDeploymentId: scalarField("pendingWorkerDeploymentId", { type: "ID!" }),
+  url: scalarField("url", { type: "String!" }),
 };
 
 const DeploymentsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", DeploymentEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", DeploymentEdge, undefined, "[DeploymentEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const DeploymentsMutationFields: TypeMeta["fields"] = {
-  assignAlias: objectField("assignAlias", WorkerDeploymentAlias, {
-    aliasName: "WorkerDeploymentIdentifier",
-    appId: "ID!",
-    deploymentIdentifier: "ID!",
-  }),
-  createSignedDeploymentUrl: objectField("createSignedDeploymentUrl", DeploymentSignedUrlResult, {
-    appId: "ID!",
-    deploymentIdentifier: "ID",
-  }),
-  deleteAlias: objectField("deleteAlias", DeleteAliasResult, {
-    aliasName: "WorkerDeploymentIdentifier",
-    appId: "ID!",
-  }),
-  deleteWorkerDeployment: objectField("deleteWorkerDeployment", DeleteWorkerDeploymentResult, {
-    workerDeploymentId: "ID!",
-  }),
+  assignAlias: objectField(
+    "assignAlias",
+    WorkerDeploymentAlias,
+    { aliasName: "WorkerDeploymentIdentifier", appId: "ID!", deploymentIdentifier: "ID!" },
+    "WorkerDeploymentAlias!",
+  ),
+  createSignedDeploymentUrl: objectField(
+    "createSignedDeploymentUrl",
+    DeploymentSignedUrlResult,
+    { appId: "ID!", deploymentIdentifier: "ID" },
+    "DeploymentSignedUrlResult!",
+  ),
+  deleteAlias: objectField(
+    "deleteAlias",
+    DeleteAliasResult,
+    { aliasName: "WorkerDeploymentIdentifier", appId: "ID!" },
+    "DeleteAliasResult!",
+  ),
+  deleteWorkerDeployment: objectField(
+    "deleteWorkerDeployment",
+    DeleteWorkerDeploymentResult,
+    { workerDeploymentId: "ID!" },
+    "DeleteWorkerDeploymentResult!",
+  ),
   deleteWorkerDeploymentByIdentifier: objectField(
     "deleteWorkerDeploymentByIdentifier",
     DeleteWorkerDeploymentResult,
     { appId: "ID!", deploymentIdentifier: "ID!" },
+    "DeleteWorkerDeploymentResult!",
   ),
 };
 
 const DeviceRunSessionFields: TypeMeta["fields"] = {
-  activityTimestamp: scalarField("activityTimestamp"),
-  actor: objectField("actor", Actor),
-  app: objectField("app", App),
-  applicationArchiveUrl: scalarField("applicationArchiveUrl"),
-  artifacts: listField("artifacts", DeviceRunSessionArtifact),
-  build: objectField("build", Build),
-  createdAt: scalarField("createdAt"),
-  deviceIdentifier: scalarField("deviceIdentifier"),
-  finishedAt: scalarField("finishedAt"),
-  hasEmbedOrigins: scalarField("hasEmbedOrigins"),
-  id: scalarField("id"),
-  initiatingActor: objectField("initiatingActor", Actor),
-  maxIdleTimeMinutes: scalarField("maxIdleTimeMinutes"),
-  name: scalarField("name"),
-  packageVersion: scalarField("packageVersion"),
-  platform: scalarField("platform"),
-  publicPreview: scalarField("publicPreview"),
-  remoteConfig: objectField("remoteConfig", DeviceRunSessionRemoteConfig),
-  startedAt: scalarField("startedAt"),
-  status: scalarField("status"),
-  tags: scalarField("tags"),
-  turtleJobRun: objectField("turtleJobRun", JobRun),
-  type: scalarField("type"),
-  updatedAt: scalarField("updatedAt"),
+  activityTimestamp: scalarField("activityTimestamp", { type: "DateTime!", check: "string" }),
+  actor: objectField("actor", Actor, undefined, "Actor"),
+  app: objectField("app", App, undefined, "App!"),
+  applicationArchiveUrl: scalarField("applicationArchiveUrl", { type: "String" }),
+  artifacts: listField(
+    "artifacts",
+    DeviceRunSessionArtifact,
+    undefined,
+    "[DeviceRunSessionArtifact!]!",
+  ),
+  build: objectField("build", Build, undefined, "Build"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  deviceIdentifier: scalarField("deviceIdentifier", { type: "String" }),
+  finishedAt: scalarField("finishedAt", { type: "DateTime", check: "string" }),
+  hasEmbedOrigins: scalarField("hasEmbedOrigins", { type: "Boolean!" }),
+  id: scalarField("id", { type: "ID!" }),
+  initiatingActor: objectField("initiatingActor", Actor, undefined, "Actor"),
+  maxIdleTimeMinutes: scalarField("maxIdleTimeMinutes", { type: "Int" }),
+  name: scalarField("name", { type: "String" }),
+  packageVersion: scalarField("packageVersion", { type: "String" }),
+  platform: scalarField("platform", { type: "AppPlatform!", check: "string" }),
+  publicPreview: scalarField("publicPreview", { type: "Boolean!" }),
+  remoteConfig: objectField(
+    "remoteConfig",
+    DeviceRunSessionRemoteConfig,
+    undefined,
+    "DeviceRunSessionRemoteConfig",
+  ),
+  startedAt: scalarField("startedAt", { type: "DateTime", check: "string" }),
+  status: scalarField("status", { type: "DeviceRunSessionStatus!", check: "string" }),
+  tags: scalarField("tags", { type: "[String!]!" }),
+  turtleJobRun: objectField("turtleJobRun", JobRun, undefined, "JobRun"),
+  type: scalarField("type", { type: "DeviceRunSessionType!", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const DeviceRunSessionArtifactFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  deviceRunSession: objectField("deviceRunSession", DeviceRunSession),
-  downloadUrl: scalarField("downloadUrl"),
-  filename: scalarField("filename"),
-  fileSizeBytes: scalarField("fileSizeBytes"),
-  id: scalarField("id"),
-  kind: scalarField("kind"),
-  metadata: scalarField("metadata"),
-  name: scalarField("name"),
-  updatedAt: scalarField("updatedAt"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  deviceRunSession: objectField(
+    "deviceRunSession",
+    DeviceRunSession,
+    undefined,
+    "DeviceRunSession!",
+  ),
+  downloadUrl: scalarField("downloadUrl", { type: "String!" }),
+  filename: scalarField("filename", { type: "String!" }),
+  fileSizeBytes: scalarField("fileSizeBytes", { type: "Float" }),
+  id: scalarField("id", { type: "ID!" }),
+  kind: scalarField("kind", { type: "String" }),
+  metadata: scalarField("metadata", { type: "JSONObject" }),
+  name: scalarField("name", { type: "String!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const DeviceRunSessionArtifactQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", DeviceRunSessionArtifact, { deviceRunSessionArtifactId: "ID!" }),
+  byId: objectField(
+    "byId",
+    DeviceRunSessionArtifact,
+    { deviceRunSessionArtifactId: "ID!" },
+    "DeviceRunSessionArtifact!",
+  ),
 };
 
 const DeviceRunSessionMutationFields: TypeMeta["fields"] = {
-  createDeviceRunSession: objectField("createDeviceRunSession", DeviceRunSession, {
-    deviceRunSessionInput: "CreateDeviceRunSessionInput!",
-  }),
-  deleteDeviceRunSession: objectField("deleteDeviceRunSession", DeleteDeviceRunSessionResult, {
-    deviceRunSessionId: "ID!",
-  }),
-  ensureDeviceRunSessionStopped: objectField("ensureDeviceRunSessionStopped", DeviceRunSession, {
-    deviceRunSessionId: "ID!",
-    reason: "DeviceRunSessionClientStopReason",
-  }),
-  updateDeviceRunSession: objectField("updateDeviceRunSession", DeviceRunSession, {
-    deviceRunSessionId: "ID!",
-    input: "UpdateDeviceRunSessionInput!",
-  }),
+  createDeviceRunSession: objectField(
+    "createDeviceRunSession",
+    DeviceRunSession,
+    { deviceRunSessionInput: "CreateDeviceRunSessionInput!" },
+    "DeviceRunSession!",
+  ),
+  deleteDeviceRunSession: objectField(
+    "deleteDeviceRunSession",
+    DeleteDeviceRunSessionResult,
+    { deviceRunSessionId: "ID!" },
+    "DeleteDeviceRunSessionResult!",
+  ),
+  ensureDeviceRunSessionStopped: objectField(
+    "ensureDeviceRunSessionStopped",
+    DeviceRunSession,
+    { deviceRunSessionId: "ID!", reason: "DeviceRunSessionClientStopReason" },
+    "DeviceRunSession!",
+  ),
+  updateDeviceRunSession: objectField(
+    "updateDeviceRunSession",
+    DeviceRunSession,
+    { deviceRunSessionId: "ID!", input: "UpdateDeviceRunSessionInput!" },
+    "DeviceRunSession!",
+  ),
 };
 
 const DeviceRunSessionProfilesFields: TypeMeta["fields"] = {
-  android: objectField("android", AndroidDeviceRunSessionProfiles),
-  ios: objectField("ios", IosDeviceRunSessionProfiles),
+  android: objectField(
+    "android",
+    AndroidDeviceRunSessionProfiles,
+    undefined,
+    "AndroidDeviceRunSessionProfiles!",
+  ),
+  ios: objectField("ios", IosDeviceRunSessionProfiles, undefined, "IosDeviceRunSessionProfiles!"),
 };
 
 const DeviceRunSessionQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", DeviceRunSession, { deviceRunSessionId: "ID!" }),
-  profiles: objectField("profiles", DeviceRunSessionProfiles),
+  byId: objectField("byId", DeviceRunSession, { deviceRunSessionId: "ID!" }, "DeviceRunSession!"),
+  profiles: objectField(
+    "profiles",
+    DeviceRunSessionProfiles,
+    undefined,
+    "DeviceRunSessionProfiles!",
+  ),
 };
 
 const DiscordUserFields: TypeMeta["fields"] = {
-  discordIdentifier: scalarField("discordIdentifier"),
-  id: scalarField("id"),
-  metadata: objectField("metadata", DiscordUserMetadata),
-  userActor: objectField("userActor", UserActor),
+  discordIdentifier: scalarField("discordIdentifier", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  metadata: objectField("metadata", DiscordUserMetadata, undefined, "DiscordUserMetadata"),
+  userActor: objectField("userActor", UserActor, undefined, "UserActor!"),
 };
 
 const DiscordUserMetadataFields: TypeMeta["fields"] = {
-  discordAvatarUrl: scalarField("discordAvatarUrl"),
-  discordDiscriminator: scalarField("discordDiscriminator"),
-  discordUsername: scalarField("discordUsername"),
+  discordAvatarUrl: scalarField("discordAvatarUrl", { type: "String!" }),
+  discordDiscriminator: scalarField("discordDiscriminator", { type: "String!" }),
+  discordUsername: scalarField("discordUsername", { type: "String!" }),
 };
 
 const DiscordUserMutationFields: TypeMeta["fields"] = {
-  deleteDiscordUser: objectField("deleteDiscordUser", DeleteDiscordUserResult, { id: "ID!" }),
+  deleteDiscordUser: objectField(
+    "deleteDiscordUser",
+    DeleteDiscordUserResult,
+    { id: "ID!" },
+    "DeleteDiscordUserResult!",
+  ),
 };
 
 const EASBuildDeprecationInfoFields: TypeMeta["fields"] = {
-  message: scalarField("message"),
-  type: scalarField("type"),
+  message: scalarField("message", { type: "String!" }),
+  type: scalarField("type", { type: "EASBuildDeprecationInfoType!", check: "string" }),
 };
 
 const EASTotalPlanEnablementFields: TypeMeta["fields"] = {
-  total: scalarField("total"),
-  unit: scalarField("unit"),
+  total: scalarField("total", { type: "Int!" }),
+  unit: scalarField("unit", { type: "EASTotalPlanEnablementUnit", check: "string" }),
 };
 
 const EmbeddedUpdateFields: TypeMeta["fields"] = {
-  build: objectField("build", Build),
-  channel: scalarField("channel"),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  launchAsset: objectField("launchAsset", EmbeddedUpdateAsset),
-  platform: scalarField("platform"),
-  runtime: objectField("runtime", Runtime),
-  runtimeVersion: scalarField("runtimeVersion"),
-  signedAssetUrl: scalarField("signedAssetUrl"),
+  build: objectField("build", Build, undefined, "Build"),
+  channel: scalarField("channel", { type: "String!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  launchAsset: objectField("launchAsset", EmbeddedUpdateAsset, undefined, "EmbeddedUpdateAsset!"),
+  platform: scalarField("platform", { type: "AppPlatform!", check: "string" }),
+  runtime: objectField("runtime", Runtime, undefined, "Runtime"),
+  runtimeVersion: scalarField("runtimeVersion", { type: "String!" }),
+  signedAssetUrl: scalarField("signedAssetUrl", { type: "String!" }),
 };
 
 const EmbeddedUpdateAssetFields: TypeMeta["fields"] = {
-  contentType: scalarField("contentType"),
-  fileSHA256: scalarField("fileSHA256"),
-  fileSize: scalarField("fileSize"),
-  finalFileSize: scalarField("finalFileSize"),
-  id: scalarField("id"),
-  storageKey: scalarField("storageKey"),
+  contentType: scalarField("contentType", { type: "String!" }),
+  fileSHA256: scalarField("fileSHA256", { type: "String!" }),
+  fileSize: scalarField("fileSize", { type: "Int!" }),
+  finalFileSize: scalarField("finalFileSize", { type: "Int" }),
+  id: scalarField("id", { type: "ID!" }),
+  storageKey: scalarField("storageKey", { type: "String!" }),
 };
 
 const EmbeddedUpdateAssetMutationFields: TypeMeta["fields"] = {
@@ -19522,34 +20883,46 @@ const EmbeddedUpdateAssetMutationFields: TypeMeta["fields"] = {
     "getSignedEmbeddedUpdateAssetUploadSpecifications",
     EmbeddedUpdateAssetUploadSpec,
     { appId: "ID!", contentType: "String!", embeddedUpdateId: "ID!" },
+    "EmbeddedUpdateAssetUploadSpec!",
   ),
 };
 
 const EmbeddedUpdateAssetUploadSpecFields: TypeMeta["fields"] = {
-  fields: scalarField("fields"),
-  presignedUrl: scalarField("presignedUrl"),
-  storageKey: scalarField("storageKey"),
+  fields: scalarField("fields", { type: "JSONObject!" }),
+  presignedUrl: scalarField("presignedUrl", { type: "String!" }),
+  storageKey: scalarField("storageKey", { type: "String!" }),
 };
 
 const EmbeddedUpdateMutationFields: TypeMeta["fields"] = {
-  deleteEmbeddedUpdate: objectField("deleteEmbeddedUpdate", DeleteEmbeddedUpdateResult, {
-    id: "ID!",
-  }),
-  uploadEmbeddedUpdate: objectField("uploadEmbeddedUpdate", EmbeddedUpdate, {
-    input: "UploadEmbeddedUpdateInput!",
-  }),
+  deleteEmbeddedUpdate: objectField(
+    "deleteEmbeddedUpdate",
+    DeleteEmbeddedUpdateResult,
+    { id: "ID!" },
+    "DeleteEmbeddedUpdateResult!",
+  ),
+  uploadEmbeddedUpdate: objectField(
+    "uploadEmbeddedUpdate",
+    EmbeddedUpdate,
+    { input: "UploadEmbeddedUpdateInput!" },
+    "EmbeddedUpdate!",
+  ),
 };
 
 const EmbeddedUpdateQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", EmbeddedUpdate, { appId: "ID!", embeddedUpdateId: "ID!" }),
+  byId: objectField(
+    "byId",
+    EmbeddedUpdate,
+    { appId: "ID!", embeddedUpdateId: "ID!" },
+    "EmbeddedUpdate!",
+  ),
 };
 
 const EnvironmentSecretFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  name: scalarField("name"),
-  type: scalarField("type"),
-  updatedAt: scalarField("updatedAt"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  name: scalarField("name", { type: "String!" }),
+  type: scalarField("type", { type: "EnvironmentSecretType!", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const EnvironmentSecretMutationFields: TypeMeta["fields"] = {
@@ -19557,31 +20930,42 @@ const EnvironmentSecretMutationFields: TypeMeta["fields"] = {
     "createEnvironmentSecretForAccount",
     EnvironmentSecret,
     { accountId: "String!", environmentSecretData: "CreateEnvironmentSecretInput!" },
+    "EnvironmentSecret!",
   ),
-  createEnvironmentSecretForApp: objectField("createEnvironmentSecretForApp", EnvironmentSecret, {
-    appId: "String!",
-    environmentSecretData: "CreateEnvironmentSecretInput!",
-  }),
-  deleteEnvironmentSecret: objectField("deleteEnvironmentSecret", DeleteEnvironmentSecretResult, {
-    id: "String!",
-  }),
+  createEnvironmentSecretForApp: objectField(
+    "createEnvironmentSecretForApp",
+    EnvironmentSecret,
+    { appId: "String!", environmentSecretData: "CreateEnvironmentSecretInput!" },
+    "EnvironmentSecret!",
+  ),
+  deleteEnvironmentSecret: objectField(
+    "deleteEnvironmentSecret",
+    DeleteEnvironmentSecretResult,
+    { id: "String!" },
+    "DeleteEnvironmentSecretResult!",
+  ),
 };
 
 const EnvironmentVariableFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  environments: scalarField("environments"),
-  fileName: scalarField("fileName"),
-  id: scalarField("id"),
-  isGlobal: scalarField("isGlobal"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  environments: scalarField("environments", {
+    type: "[EnvironmentVariableEnvironment!]",
+    check: "string",
+  }),
+  fileName: scalarField("fileName", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  isGlobal: scalarField("isGlobal", { type: "Boolean" }),
   linkedEnvironments: scalarField("linkedEnvironments", {
     argTypes: { appFullName: "String", appId: "String" },
+    type: "[EnvironmentVariableEnvironment!]",
+    check: "string",
   }),
-  name: scalarField("name"),
-  scope: scalarField("scope"),
-  type: scalarField("type"),
-  updatedAt: scalarField("updatedAt"),
-  value: scalarField("value", { argTypes: { includeFileContent: "Boolean" } }),
-  visibility: scalarField("visibility"),
+  name: scalarField("name", { type: "String!" }),
+  scope: scalarField("scope", { type: "EnvironmentVariableScope!", check: "string" }),
+  type: scalarField("type", { type: "EnvironmentSecretType!", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  value: scalarField("value", { argTypes: { includeFileContent: "Boolean" }, type: "String" }),
+  visibility: scalarField("visibility", { type: "EnvironmentVariableVisibility", check: "string" }),
 };
 
 const EnvironmentVariableMutationFields: TypeMeta["fields"] = {
@@ -19589,260 +20973,348 @@ const EnvironmentVariableMutationFields: TypeMeta["fields"] = {
     "createBulkEnvironmentVariablesForAccount",
     EnvironmentVariable,
     { accountId: "ID!", environmentVariablesData: "[CreateSharedEnvironmentVariableInput!]!" },
+    "[EnvironmentVariable!]!",
   ),
   createBulkEnvironmentVariablesForApp: listField(
     "createBulkEnvironmentVariablesForApp",
     EnvironmentVariable,
     { appId: "ID!", environmentVariablesData: "[CreateEnvironmentVariableInput!]!" },
+    "[EnvironmentVariable!]!",
   ),
   createEnvironmentVariableForAccount: objectField(
     "createEnvironmentVariableForAccount",
     EnvironmentVariable,
     { accountId: "ID!", environmentVariableData: "CreateSharedEnvironmentVariableInput!" },
+    "EnvironmentVariable!",
   ),
   createEnvironmentVariableForApp: objectField(
     "createEnvironmentVariableForApp",
     EnvironmentVariable,
     { appId: "ID!", environmentVariableData: "CreateEnvironmentVariableInput!" },
+    "EnvironmentVariable!",
   ),
   deleteBulkEnvironmentVariables: listField(
     "deleteBulkEnvironmentVariables",
     DeleteEnvironmentVariableResult,
     { ids: "[ID!]!" },
+    "[DeleteEnvironmentVariableResult!]!",
   ),
   deleteEnvironmentVariable: objectField(
     "deleteEnvironmentVariable",
     DeleteEnvironmentVariableResult,
     { id: "ID!" },
+    "DeleteEnvironmentVariableResult!",
   ),
-  updateBulkEnvironmentVariables: listField("updateBulkEnvironmentVariables", EnvironmentVariable, {
-    environmentVariablesData: "[UpdateEnvironmentVariableInput!]!",
-  }),
-  updateEnvironmentVariable: objectField("updateEnvironmentVariable", EnvironmentVariable, {
-    environmentVariableData: "UpdateEnvironmentVariableInput!",
-  }),
+  updateBulkEnvironmentVariables: listField(
+    "updateBulkEnvironmentVariables",
+    EnvironmentVariable,
+    { environmentVariablesData: "[UpdateEnvironmentVariableInput!]!" },
+    "[EnvironmentVariable!]!",
+  ),
+  updateEnvironmentVariable: objectField(
+    "updateEnvironmentVariable",
+    EnvironmentVariable,
+    { environmentVariableData: "UpdateEnvironmentVariableInput!" },
+    "EnvironmentVariable!",
+  ),
 };
 
 const EnvironmentVariableWithSecretFields: TypeMeta["fields"] = {
-  apps: listField("apps", App),
-  createdAt: scalarField("createdAt"),
-  environments: scalarField("environments"),
-  fileName: scalarField("fileName"),
-  id: scalarField("id"),
-  isGlobal: scalarField("isGlobal"),
+  apps: listField("apps", App, undefined, "[App!]!"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  environments: scalarField("environments", {
+    type: "[EnvironmentVariableEnvironment!]",
+    check: "string",
+  }),
+  fileName: scalarField("fileName", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  isGlobal: scalarField("isGlobal", { type: "Boolean!" }),
   linkedEnvironments: scalarField("linkedEnvironments", {
     argTypes: { appFullName: "String", appId: "String" },
+    type: "[EnvironmentVariableEnvironment!]",
+    check: "string",
   }),
-  name: scalarField("name"),
-  scope: scalarField("scope"),
-  sensitive: scalarField("sensitive"),
-  type: scalarField("type"),
-  updatedAt: scalarField("updatedAt"),
-  value: scalarField("value", { argTypes: { includeFileContent: "Boolean" } }),
-  visibility: scalarField("visibility"),
+  name: scalarField("name", { type: "String!" }),
+  scope: scalarField("scope", { type: "EnvironmentVariableScope!", check: "string" }),
+  sensitive: scalarField("sensitive", { type: "Boolean!" }),
+  type: scalarField("type", { type: "EnvironmentSecretType!", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  value: scalarField("value", { argTypes: { includeFileContent: "Boolean" }, type: "String" }),
+  visibility: scalarField("visibility", {
+    type: "EnvironmentVariableVisibility!",
+    check: "string",
+  }),
 };
 
 const EstimatedOverageAndCostFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
-  limit: scalarField("limit"),
-  metadata: objectField("metadata", AccountUsageMetadata),
-  metricType: scalarField("metricType"),
-  service: scalarField("service"),
-  serviceMetric: scalarField("serviceMetric"),
-  totalCost: scalarField("totalCost"),
-  value: scalarField("value"),
+  id: scalarField("id", { type: "ID!" }),
+  limit: scalarField("limit", { type: "Float!" }),
+  metadata: objectField("metadata", AccountUsageMetadata, undefined, "AccountUsageMetadata"),
+  metricType: scalarField("metricType", { type: "UsageMetricType!", check: "string" }),
+  service: scalarField("service", { type: "EASService!", check: "string" }),
+  serviceMetric: scalarField("serviceMetric", { type: "EASServiceMetric!", check: "string" }),
+  totalCost: scalarField("totalCost", { type: "Int!" }),
+  value: scalarField("value", { type: "Float!" }),
 };
 
 const EstimatedUsageFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
-  jobTypeBreakdown: objectField("jobTypeBreakdown", EstimatedUsageJobTypeBreakdown),
-  limit: scalarField("limit"),
-  metricType: scalarField("metricType"),
-  platformBreakdown: objectField("platformBreakdown", EstimatedUsagePlatformBreakdown),
-  service: scalarField("service"),
-  serviceMetric: scalarField("serviceMetric"),
-  value: scalarField("value"),
+  id: scalarField("id", { type: "ID!" }),
+  jobTypeBreakdown: objectField(
+    "jobTypeBreakdown",
+    EstimatedUsageJobTypeBreakdown,
+    undefined,
+    "EstimatedUsageJobTypeBreakdown",
+  ),
+  limit: scalarField("limit", { type: "Float!" }),
+  metricType: scalarField("metricType", { type: "UsageMetricType!", check: "string" }),
+  platformBreakdown: objectField(
+    "platformBreakdown",
+    EstimatedUsagePlatformBreakdown,
+    undefined,
+    "EstimatedUsagePlatformBreakdown",
+  ),
+  service: scalarField("service", { type: "EASService!", check: "string" }),
+  serviceMetric: scalarField("serviceMetric", { type: "EASServiceMetric!", check: "string" }),
+  value: scalarField("value", { type: "Float!" }),
 };
 
 const EstimatedUsageJobTypeBreakdownFields: TypeMeta["fields"] = {
-  other: scalarField("other"),
-  simulator: scalarField("simulator"),
-  workflows: scalarField("workflows"),
+  other: scalarField("other", { type: "Float!" }),
+  simulator: scalarField("simulator", { type: "Float!" }),
+  workflows: scalarField("workflows", { type: "Float!" }),
 };
 
 const EstimatedUsagePlatformBreakdownFields: TypeMeta["fields"] = {
-  android: objectField("android", EstimatedUsagePlatformDetail),
-  ios: objectField("ios", EstimatedUsagePlatformDetail),
+  android: objectField(
+    "android",
+    EstimatedUsagePlatformDetail,
+    undefined,
+    "EstimatedUsagePlatformDetail!",
+  ),
+  ios: objectField("ios", EstimatedUsagePlatformDetail, undefined, "EstimatedUsagePlatformDetail!"),
 };
 
 const EstimatedUsagePlatformDetailFields: TypeMeta["fields"] = {
-  limit: scalarField("limit"),
-  value: scalarField("value"),
+  limit: scalarField("limit", { type: "Float!" }),
+  value: scalarField("value", { type: "Float!" }),
 };
 
 const ExitInterviewBeginChatTurnResultFields: TypeMeta["fields"] = {
-  ok: scalarField("ok"),
+  ok: scalarField("ok", { type: "Boolean!" }),
 };
 
 const ExitInterviewCompleteResultFields: TypeMeta["fields"] = {
-  success: scalarField("success"),
+  success: scalarField("success", { type: "Boolean!" }),
 };
 
 const ExitInterviewFeedbackResultFields: TypeMeta["fields"] = {
-  success: scalarField("success"),
+  success: scalarField("success", { type: "Boolean!" }),
 };
 
 const ExitInterviewMutationFields: TypeMeta["fields"] = {
-  beginChatTurn: objectField("beginChatTurn", ExitInterviewBeginChatTurnResult, {
-    input: "ExitInterviewBeginChatTurnInput!",
-  }),
-  complete: objectField("complete", ExitInterviewCompleteResult, {
-    input: "ExitInterviewCompleteInput!",
-  }),
-  submitFeedback: objectField("submitFeedback", ExitInterviewFeedbackResult, {
-    input: "ExitInterviewFeedbackInput!",
-  }),
+  beginChatTurn: objectField(
+    "beginChatTurn",
+    ExitInterviewBeginChatTurnResult,
+    { input: "ExitInterviewBeginChatTurnInput!" },
+    "ExitInterviewBeginChatTurnResult!",
+  ),
+  complete: objectField(
+    "complete",
+    ExitInterviewCompleteResult,
+    { input: "ExitInterviewCompleteInput!" },
+    "ExitInterviewCompleteResult!",
+  ),
+  submitFeedback: objectField(
+    "submitFeedback",
+    ExitInterviewFeedbackResult,
+    { input: "ExitInterviewFeedbackInput!" },
+    "ExitInterviewFeedbackResult!",
+  ),
 };
 
 const ExperimentationQueryFields: TypeMeta["fields"] = {
-  accountConfig: scalarField("accountConfig"),
-  deviceConfig: scalarField("deviceConfig"),
-  deviceExperimentationUnit: scalarField("deviceExperimentationUnit"),
-  userConfig: scalarField("userConfig"),
+  accountConfig: scalarField("accountConfig", { type: "JSONObject!" }),
+  deviceConfig: scalarField("deviceConfig", { type: "JSONObject!" }),
+  deviceExperimentationUnit: scalarField("deviceExperimentationUnit", { type: "ID!" }),
+  userConfig: scalarField("userConfig", { type: "JSONObject!" }),
 };
 
 const ExpoGoBuildQueryFields: TypeMeta["fields"] = {
-  repackConfiguration: objectField("repackConfiguration", ExpoGoProjectConfiguration, {
-    input: "ExpoGoRepackInput!",
-  }),
-  supportedSdkVersionKeys: scalarField("supportedSdkVersionKeys"),
-  supportedSdkVersions: listField("supportedSdkVersions", ExpoGoSdkVersion),
+  repackConfiguration: objectField(
+    "repackConfiguration",
+    ExpoGoProjectConfiguration,
+    { input: "ExpoGoRepackInput!" },
+    "ExpoGoProjectConfiguration!",
+  ),
+  supportedSdkVersionKeys: scalarField("supportedSdkVersionKeys", { type: "[String!]!" }),
+  supportedSdkVersions: listField(
+    "supportedSdkVersions",
+    ExpoGoSdkVersion,
+    undefined,
+    "[ExpoGoSdkVersion!]!",
+  ),
 };
 
 const ExpoGoProjectConfigurationFields: TypeMeta["fields"] = {
-  files: listField("files", ExpoGoProjectFile),
-  sdkVersion: scalarField("sdkVersion"),
+  files: listField("files", ExpoGoProjectFile, undefined, "[ExpoGoProjectFile!]!"),
+  sdkVersion: scalarField("sdkVersion", { type: "String!" }),
 };
 
 const ExpoGoProjectFileFields: TypeMeta["fields"] = {
-  fileContents: scalarField("fileContents"),
-  fileName: scalarField("fileName"),
+  fileContents: scalarField("fileContents", { type: "String!" }),
+  fileName: scalarField("fileName", { type: "String!" }),
 };
 
 const ExpoGoSdkVersionFields: TypeMeta["fields"] = {
-  isBeta: scalarField("isBeta"),
-  isDeprecated: scalarField("isDeprecated"),
-  isLatest: scalarField("isLatest"),
-  sdkVersion: scalarField("sdkVersion"),
-  sourceIpaUrl: scalarField("sourceIpaUrl"),
+  isBeta: scalarField("isBeta", { type: "Boolean!" }),
+  isDeprecated: scalarField("isDeprecated", { type: "Boolean!" }),
+  isLatest: scalarField("isLatest", { type: "Boolean!" }),
+  sdkVersion: scalarField("sdkVersion", { type: "String!" }),
+  sourceIpaUrl: scalarField("sourceIpaUrl", { type: "String!" }),
 };
 
 const ExpoServicesAppNotificationRegistrationFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  maskedExpoPushToken: scalarField("maskedExpoPushToken"),
-  updatedAt: scalarField("updatedAt"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  maskedExpoPushToken: scalarField("maskedExpoPushToken", { type: "String!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const ExpoServicesAppNotificationRegistrationMutationFields: TypeMeta["fields"] = {
-  register: objectField("register", ExpoServicesAppNotificationRegistration, {
-    input: "ExpoServicesAppNotificationRegistrationInput!",
-  }),
-  unregister: objectField("unregister", ExpoServicesAppNotificationRegistration, { id: "ID!" }),
+  register: objectField(
+    "register",
+    ExpoServicesAppNotificationRegistration,
+    { input: "ExpoServicesAppNotificationRegistrationInput!" },
+    "ExpoServicesAppNotificationRegistration!",
+  ),
+  unregister: objectField(
+    "unregister",
+    ExpoServicesAppNotificationRegistration,
+    { id: "ID!" },
+    "ExpoServicesAppNotificationRegistration!",
+  ),
 };
 
 const FcmSnippetLegacyFields: TypeMeta["fields"] = {
-  firstFourCharacters: scalarField("firstFourCharacters"),
-  lastFourCharacters: scalarField("lastFourCharacters"),
+  firstFourCharacters: scalarField("firstFourCharacters", { type: "String!" }),
+  lastFourCharacters: scalarField("lastFourCharacters", { type: "String!" }),
 };
 
 const FcmSnippetV1Fields: TypeMeta["fields"] = {
-  clientId: scalarField("clientId"),
-  keyId: scalarField("keyId"),
-  projectId: scalarField("projectId"),
-  serviceAccountEmail: scalarField("serviceAccountEmail"),
+  clientId: scalarField("clientId", { type: "String" }),
+  keyId: scalarField("keyId", { type: "String!" }),
+  projectId: scalarField("projectId", { type: "String!" }),
+  serviceAccountEmail: scalarField("serviceAccountEmail", { type: "String!" }),
 };
 
 const FingerprintFields: TypeMeta["fields"] = {
-  app: objectField("app", App),
-  buildCount: scalarField("buildCount"),
-  builds: connectionField("builds", BuildOrBuildJob, {
-    after: "String",
-    before: "String",
-    filter: "FingerprintBuildsFilterInput",
-    first: "Int",
-    last: "Int",
-  }),
-  createdAt: scalarField("createdAt"),
-  debugInfoUrl: scalarField("debugInfoUrl"),
-  hash: scalarField("hash"),
-  id: scalarField("id"),
-  source: objectField("source", FingerprintSource),
-  updateCount: scalarField("updateCount"),
-  updatedAt: scalarField("updatedAt"),
-  updates: connectionField("updates", Update, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
-  }),
+  app: objectField("app", App, undefined, "App!"),
+  buildCount: scalarField("buildCount", { type: "Int!" }),
+  builds: connectionField(
+    "builds",
+    BuildOrBuildJob,
+    {
+      after: "String",
+      before: "String",
+      filter: "FingerprintBuildsFilterInput",
+      first: "Int",
+      last: "Int",
+    },
+    "AppBuildsConnection!",
+  ),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  debugInfoUrl: scalarField("debugInfoUrl", { type: "String" }),
+  hash: scalarField("hash", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  source: objectField("source", FingerprintSource, undefined, "FingerprintSource"),
+  updateCount: scalarField("updateCount", { type: "Int!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  updates: connectionField(
+    "updates",
+    Update,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "AppUpdatesConnection!",
+  ),
 };
 
 const FingerprintMutationFields: TypeMeta["fields"] = {
-  createOrGetExistingFingerprint: objectField("createOrGetExistingFingerprint", Fingerprint, {
-    appId: "ID!",
-    fingerprintData: "CreateFingerprintInput!",
-  }),
+  createOrGetExistingFingerprint: objectField(
+    "createOrGetExistingFingerprint",
+    Fingerprint,
+    { appId: "ID!", fingerprintData: "CreateFingerprintInput!" },
+    "Fingerprint!",
+  ),
 };
 
 const FingerprintSourceFields: TypeMeta["fields"] = {
-  bucketKey: scalarField("bucketKey"),
-  isDebugFingerprint: scalarField("isDebugFingerprint"),
-  type: scalarField("type"),
+  bucketKey: scalarField("bucketKey", { type: "String!" }),
+  isDebugFingerprint: scalarField("isDebugFingerprint", { type: "Boolean" }),
+  type: scalarField("type", { type: "FingerprintSourceType!", check: "string" }),
 };
 
 const FutureSubscriptionFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  meteredBillingStatus: objectField("meteredBillingStatus", MeteredBillingStatus),
-  planId: scalarField("planId"),
-  recurringCents: scalarField("recurringCents"),
-  startDate: scalarField("startDate"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  meteredBillingStatus: objectField(
+    "meteredBillingStatus",
+    MeteredBillingStatus,
+    undefined,
+    "MeteredBillingStatus!",
+  ),
+  planId: scalarField("planId", { type: "String!" }),
+  recurringCents: scalarField("recurringCents", { type: "Int" }),
+  startDate: scalarField("startDate", { type: "DateTime!", check: "string" }),
 };
 
 const GenerateLogRocketOrganizationLinkResultFields: TypeMeta["fields"] = {
-  url: scalarField("url"),
+  url: scalarField("url", { type: "String!" }),
 };
 
 const GenerateLogRocketReplayTokenResultFields: TypeMeta["fields"] = {
-  orgSlug: scalarField("orgSlug"),
-  replayToken: scalarField("replayToken"),
+  orgSlug: scalarField("orgSlug", { type: "String!" }),
+  replayToken: scalarField("replayToken", { type: "String!" }),
 };
 
 const GenerateSentryTokenResultFields: TypeMeta["fields"] = {
-  installationId: scalarField("installationId"),
-  orgSlug: scalarField("orgSlug"),
-  token: scalarField("token"),
+  installationId: scalarField("installationId", { type: "ID!" }),
+  orgSlug: scalarField("orgSlug", { type: "String!" }),
+  token: scalarField("token", { type: "String!" }),
 };
 
 const GetSignedAssetUploadSpecificationsResultFields: TypeMeta["fields"] = {
-  specifications: scalarField("specifications"),
+  specifications: scalarField("specifications", { type: "[String!]!" }),
 };
 
 const GitHubAppInstallationFields: TypeMeta["fields"] = {
-  account: objectField("account", Account),
-  actor: objectField("actor", Actor),
-  id: scalarField("id"),
-  installationIdentifier: scalarField("installationIdentifier"),
-  metadata: objectField("metadata", GitHubAppInstallationMetadata),
-  registration: objectField("registration", GitHubAppRegistration),
+  account: objectField("account", Account, undefined, "Account!"),
+  actor: objectField("actor", Actor, undefined, "Actor"),
+  id: scalarField("id", { type: "ID!" }),
+  installationIdentifier: scalarField("installationIdentifier", { type: "Int!" }),
+  metadata: objectField(
+    "metadata",
+    GitHubAppInstallationMetadata,
+    undefined,
+    "GitHubAppInstallationMetadata!",
+  ),
+  registration: objectField(
+    "registration",
+    GitHubAppRegistration,
+    undefined,
+    "GitHubAppRegistration",
+  ),
 };
 
 const GitHubAppInstallationMetadataFields: TypeMeta["fields"] = {
-  githubAccountAvatarUrl: scalarField("githubAccountAvatarUrl"),
-  githubAccountName: scalarField("githubAccountName"),
-  githubAccountType: scalarField("githubAccountType"),
-  installationStatus: scalarField("installationStatus"),
+  githubAccountAvatarUrl: scalarField("githubAccountAvatarUrl", { type: "String" }),
+  githubAccountName: scalarField("githubAccountName", { type: "String" }),
+  githubAccountType: scalarField("githubAccountType", {
+    type: "GitHubAppInstallationAccountType",
+    check: "string",
+  }),
+  installationStatus: scalarField("installationStatus", {
+    type: "GitHubAppInstallationStatus!",
+    check: "string",
+  }),
 };
 
 const GitHubAppInstallationMutationFields: TypeMeta["fields"] = {
@@ -19850,184 +21322,264 @@ const GitHubAppInstallationMutationFields: TypeMeta["fields"] = {
     "createGitHubAppInstallationForAccount",
     GitHubAppInstallation,
     { githubAppInstallationData: "CreateGitHubAppInstallationInput!" },
+    "GitHubAppInstallation!",
   ),
-  deleteGitHubAppInstallation: objectField("deleteGitHubAppInstallation", GitHubAppInstallation, {
-    githubAppInstallationId: "ID!",
-  }),
+  deleteGitHubAppInstallation: objectField(
+    "deleteGitHubAppInstallation",
+    GitHubAppInstallation,
+    { githubAppInstallationId: "ID!" },
+    "GitHubAppInstallation!",
+  ),
 };
 
 const GitHubAppMutationFields: TypeMeta["fields"] = {
-  createGitHubBuild: objectField("createGitHubBuild", BackgroundJobReceipt, {
-    buildInput: "GitHubBuildInput!",
-  }),
+  createGitHubBuild: objectField(
+    "createGitHubBuild",
+    BackgroundJobReceipt,
+    { buildInput: "GitHubBuildInput!" },
+    "BackgroundJobReceipt!",
+  ),
 };
 
 const GitHubAppQueryFields: TypeMeta["fields"] = {
-  appIdentifier: scalarField("appIdentifier"),
-  clientIdentifier: scalarField("clientIdentifier"),
-  environment: scalarField("environment"),
-  installation: objectField("installation", GitHubAppInstallation, { id: "ID!" }),
-  name: scalarField("name"),
+  appIdentifier: scalarField("appIdentifier", { type: "String!" }),
+  clientIdentifier: scalarField("clientIdentifier", { type: "String!" }),
+  environment: scalarField("environment", { type: "GitHubAppEnvironment!", check: "string" }),
+  installation: objectField(
+    "installation",
+    GitHubAppInstallation,
+    { id: "ID!" },
+    "GitHubAppInstallation!",
+  ),
+  name: scalarField("name", { type: "String!" }),
 };
 
 const GitHubAppRegistrationFields: TypeMeta["fields"] = {
-  account: objectField("account", Account),
+  account: objectField("account", Account, undefined, "Account"),
   appInstallationsForViewer: listField(
     "appInstallationsForViewer",
     AccessibleGitHubAppInstallation,
+    undefined,
+    "[AccessibleGitHubAppInstallation!]",
   ),
-  githubAppUrl: scalarField("githubAppUrl"),
-  githubClientIdentifier: scalarField("githubClientIdentifier"),
-  id: scalarField("id"),
-  origin: scalarField("origin"),
-  repositoriesForViewer: connectionField("repositoriesForViewer", AccessibleGitHubRepository, {
-    after: "String",
-    first: "Int!",
-    installationIdentifier: "Int!",
-  }),
-  slug: scalarField("slug"),
+  githubAppUrl: scalarField("githubAppUrl", { type: "String!" }),
+  githubClientIdentifier: scalarField("githubClientIdentifier", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  origin: scalarField("origin", { type: "String!" }),
+  repositoriesForViewer: connectionField(
+    "repositoriesForViewer",
+    AccessibleGitHubRepository,
+    { after: "String", first: "Int!", installationIdentifier: "Int!" },
+    "GitHubAppRegistrationRepositoriesConnection!",
+  ),
+  slug: scalarField("slug", { type: "String!" }),
 };
 
 const GitHubAppRegistrationManifestFields: TypeMeta["fields"] = {
-  githubManifestCreateUrl: scalarField("githubManifestCreateUrl"),
-  manifestJson: scalarField("manifestJson"),
-  state: scalarField("state"),
+  githubManifestCreateUrl: scalarField("githubManifestCreateUrl", { type: "String!" }),
+  manifestJson: scalarField("manifestJson", { type: "String!" }),
+  state: scalarField("state", { type: "String!" }),
 };
 
 const GitHubAppRegistrationMutationFields: TypeMeta["fields"] = {
-  deleteGitHubAppRegistration: objectField("deleteGitHubAppRegistration", GitHubAppRegistration, {
-    githubAppRegistrationId: "ID!",
-  }),
+  deleteGitHubAppRegistration: objectField(
+    "deleteGitHubAppRegistration",
+    GitHubAppRegistration,
+    { githubAppRegistrationId: "ID!" },
+    "GitHubAppRegistration!",
+  ),
   finalizeGitHubAppRegistration: objectField(
     "finalizeGitHubAppRegistration",
     GitHubAppRegistration,
     { input: "FinalizeGitHubAppRegistrationInput!" },
+    "GitHubAppRegistration!",
   ),
   startGitHubAppRegistration: objectField(
     "startGitHubAppRegistration",
     GitHubAppRegistrationManifest,
     { input: "StartGitHubAppRegistrationInput!" },
+    "GitHubAppRegistrationManifest!",
   ),
 };
 
 const GitHubAppRegistrationQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", GitHubAppRegistration, { githubAppRegistrationId: "ID!" }),
+  byId: objectField(
+    "byId",
+    GitHubAppRegistration,
+    { githubAppRegistrationId: "ID!" },
+    "GitHubAppRegistration!",
+  ),
 };
 
 const GitHubAppRegistrationRepositoriesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", GitHubAppRegistrationRepositoryEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    GitHubAppRegistrationRepositoryEdge,
+    undefined,
+    "[GitHubAppRegistrationRepositoryEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const GitHubAppRegistrationRepositoryEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", AccessibleGitHubRepository),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", AccessibleGitHubRepository, undefined, "AccessibleGitHubRepository!"),
 };
 
 const GitHubBuildTriggerFields: TypeMeta["fields"] = {
-  app: objectField("app", App),
-  autoSubmit: scalarField("autoSubmit"),
-  buildProfile: scalarField("buildProfile"),
-  createdAt: scalarField("createdAt"),
-  environment: scalarField("environment"),
-  executionBehavior: scalarField("executionBehavior"),
-  id: scalarField("id"),
-  isActive: scalarField("isActive"),
-  lastRunAt: scalarField("lastRunAt"),
-  lastRunBuild: objectField("lastRunBuild", Build),
-  lastRunErrorCode: scalarField("lastRunErrorCode"),
-  lastRunErrorMessage: scalarField("lastRunErrorMessage"),
-  lastRunStatus: scalarField("lastRunStatus"),
-  platform: scalarField("platform"),
-  sourcePattern: scalarField("sourcePattern"),
-  submitProfile: scalarField("submitProfile"),
-  targetPattern: scalarField("targetPattern"),
-  type: scalarField("type"),
-  updatedAt: scalarField("updatedAt"),
+  app: objectField("app", App, undefined, "App!"),
+  autoSubmit: scalarField("autoSubmit", { type: "Boolean!" }),
+  buildProfile: scalarField("buildProfile", { type: "String!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  environment: scalarField("environment", {
+    type: "EnvironmentVariableEnvironment",
+    check: "string",
+  }),
+  executionBehavior: scalarField("executionBehavior", {
+    type: "GitHubBuildTriggerExecutionBehavior!",
+    check: "string",
+  }),
+  id: scalarField("id", { type: "ID!" }),
+  isActive: scalarField("isActive", { type: "Boolean!" }),
+  lastRunAt: scalarField("lastRunAt", { type: "DateTime", check: "string" }),
+  lastRunBuild: objectField("lastRunBuild", Build, undefined, "Build"),
+  lastRunErrorCode: scalarField("lastRunErrorCode", { type: "String" }),
+  lastRunErrorMessage: scalarField("lastRunErrorMessage", { type: "String" }),
+  lastRunStatus: scalarField("lastRunStatus", {
+    type: "GitHubBuildTriggerRunStatus",
+    check: "string",
+  }),
+  platform: scalarField("platform", { type: "AppPlatform!", check: "string" }),
+  sourcePattern: scalarField("sourcePattern", { type: "String!" }),
+  submitProfile: scalarField("submitProfile", { type: "String" }),
+  targetPattern: scalarField("targetPattern", { type: "String" }),
+  type: scalarField("type", { type: "GitHubBuildTriggerType!", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const GitHubBuildTriggerMutationFields: TypeMeta["fields"] = {
-  createGitHubBuildTrigger: objectField("createGitHubBuildTrigger", GitHubBuildTrigger, {
-    githubBuildTriggerData: "CreateGitHubBuildTriggerInput!",
-  }),
-  deleteGitHubBuildTrigger: objectField("deleteGitHubBuildTrigger", GitHubBuildTrigger, {
-    githubBuildTriggerId: "ID!",
-  }),
-  updateGitHubBuildTrigger: objectField("updateGitHubBuildTrigger", GitHubBuildTrigger, {
-    githubBuildTriggerData: "UpdateGitHubBuildTriggerInput!",
-    githubBuildTriggerId: "ID!",
-  }),
+  createGitHubBuildTrigger: objectField(
+    "createGitHubBuildTrigger",
+    GitHubBuildTrigger,
+    { githubBuildTriggerData: "CreateGitHubBuildTriggerInput!" },
+    "GitHubBuildTrigger!",
+  ),
+  deleteGitHubBuildTrigger: objectField(
+    "deleteGitHubBuildTrigger",
+    GitHubBuildTrigger,
+    { githubBuildTriggerId: "ID!" },
+    "GitHubBuildTrigger!",
+  ),
+  updateGitHubBuildTrigger: objectField(
+    "updateGitHubBuildTrigger",
+    GitHubBuildTrigger,
+    { githubBuildTriggerData: "UpdateGitHubBuildTriggerInput!", githubBuildTriggerId: "ID!" },
+    "GitHubBuildTrigger!",
+  ),
 };
 
 const GitHubJobRunTriggerFields: TypeMeta["fields"] = {
-  app: objectField("app", App),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  isActive: scalarField("isActive"),
-  jobType: scalarField("jobType"),
-  lastRunAt: scalarField("lastRunAt"),
-  lastRunErrorCode: scalarField("lastRunErrorCode"),
-  lastRunErrorMessage: scalarField("lastRunErrorMessage"),
-  lastRunStatus: scalarField("lastRunStatus"),
-  sourcePattern: scalarField("sourcePattern"),
-  targetPattern: scalarField("targetPattern"),
-  triggerType: scalarField("triggerType"),
+  app: objectField("app", App, undefined, "App!"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  isActive: scalarField("isActive", { type: "Boolean!" }),
+  jobType: scalarField("jobType", { type: "GitHubJobRunJobType", check: "string" }),
+  lastRunAt: scalarField("lastRunAt", { type: "DateTime", check: "string" }),
+  lastRunErrorCode: scalarField("lastRunErrorCode", { type: "String" }),
+  lastRunErrorMessage: scalarField("lastRunErrorMessage", { type: "String" }),
+  lastRunStatus: scalarField("lastRunStatus", {
+    type: "GitHubJobRunTriggerRunStatus",
+    check: "string",
+  }),
+  sourcePattern: scalarField("sourcePattern", { type: "String!" }),
+  targetPattern: scalarField("targetPattern", { type: "String" }),
+  triggerType: scalarField("triggerType", { type: "GitHubJobRunTriggerType!", check: "string" }),
 };
 
 const GitHubJobRunTriggerMutationFields: TypeMeta["fields"] = {
-  createGitHubJobRunTrigger: objectField("createGitHubJobRunTrigger", GitHubJobRunTrigger, {
-    gitHubJobRunTriggerData: "CreateGitHubJobRunTriggerInput!",
-  }),
-  deleteGitHubJobRunTrigger: objectField("deleteGitHubJobRunTrigger", GitHubJobRunTrigger, {
-    gitHubJobRunTriggerId: "ID!",
-  }),
-  updateGitHubJobRunTrigger: objectField("updateGitHubJobRunTrigger", GitHubJobRunTrigger, {
-    gitHubJobRunTriggerData: "UpdateGitHubJobRunTriggerInput!",
-    gitHubJobRunTriggerId: "ID!",
-  }),
+  createGitHubJobRunTrigger: objectField(
+    "createGitHubJobRunTrigger",
+    GitHubJobRunTrigger,
+    { gitHubJobRunTriggerData: "CreateGitHubJobRunTriggerInput!" },
+    "GitHubJobRunTrigger!",
+  ),
+  deleteGitHubJobRunTrigger: objectField(
+    "deleteGitHubJobRunTrigger",
+    GitHubJobRunTrigger,
+    { gitHubJobRunTriggerId: "ID!" },
+    "GitHubJobRunTrigger!",
+  ),
+  updateGitHubJobRunTrigger: objectField(
+    "updateGitHubJobRunTrigger",
+    GitHubJobRunTrigger,
+    { gitHubJobRunTriggerData: "UpdateGitHubJobRunTriggerInput!", gitHubJobRunTriggerId: "ID!" },
+    "GitHubJobRunTrigger!",
+  ),
 };
 
 const GitHubRepositoryFields: TypeMeta["fields"] = {
-  app: objectField("app", App),
-  branchesForViewer: scalarField("branchesForViewer"),
-  createdAt: scalarField("createdAt"),
-  githubAppInstallation: objectField("githubAppInstallation", GitHubAppInstallation),
-  githubRepositoryIdentifier: scalarField("githubRepositoryIdentifier"),
-  githubRepositoryUrl: scalarField("githubRepositoryUrl"),
-  id: scalarField("id"),
-  lastDeletionAttemptTime: scalarField("lastDeletionAttemptTime"),
-  metadata: objectField("metadata", GitHubRepositoryMetadata),
-  nodeIdentifier: scalarField("nodeIdentifier"),
+  app: objectField("app", App, undefined, "App!"),
+  branchesForViewer: scalarField("branchesForViewer", { type: "[String!]!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  githubAppInstallation: objectField(
+    "githubAppInstallation",
+    GitHubAppInstallation,
+    undefined,
+    "GitHubAppInstallation!",
+  ),
+  githubRepositoryIdentifier: scalarField("githubRepositoryIdentifier", { type: "Int!" }),
+  githubRepositoryUrl: scalarField("githubRepositoryUrl", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  lastDeletionAttemptTime: scalarField("lastDeletionAttemptTime", {
+    type: "DateTime",
+    check: "string",
+  }),
+  metadata: objectField(
+    "metadata",
+    GitHubRepositoryMetadata,
+    undefined,
+    "GitHubRepositoryMetadata!",
+  ),
+  nodeIdentifier: scalarField("nodeIdentifier", { type: "String!" }),
 };
 
 const GitHubRepositoryMetadataFields: TypeMeta["fields"] = {
-  defaultBranch: scalarField("defaultBranch"),
-  githubRepoDescription: scalarField("githubRepoDescription"),
-  githubRepoName: scalarField("githubRepoName"),
-  githubRepoOwnerName: scalarField("githubRepoOwnerName"),
-  githubRepoUrl: scalarField("githubRepoUrl"),
-  id: scalarField("id"),
-  lastPushed: scalarField("lastPushed"),
-  lastUpdated: scalarField("lastUpdated"),
-  private: scalarField("private"),
+  defaultBranch: scalarField("defaultBranch", { type: "String!" }),
+  githubRepoDescription: scalarField("githubRepoDescription", { type: "String" }),
+  githubRepoName: scalarField("githubRepoName", { type: "String!" }),
+  githubRepoOwnerName: scalarField("githubRepoOwnerName", { type: "String!" }),
+  githubRepoUrl: scalarField("githubRepoUrl", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  lastPushed: scalarField("lastPushed", { type: "DateTime!", check: "string" }),
+  lastUpdated: scalarField("lastUpdated", { type: "DateTime!", check: "string" }),
+  private: scalarField("private", { type: "Boolean!" }),
 };
 
 const GitHubRepositoryMutationFields: TypeMeta["fields"] = {
-  configureEAS: objectField("configureEAS", BackgroundJobReceipt, { githubRepositoryId: "ID!" }),
-  createGitHubRepository: objectField("createGitHubRepository", GitHubRepository, {
-    githubRepositoryData: "CreateGitHubRepositoryInput!",
-  }),
+  configureEAS: objectField(
+    "configureEAS",
+    BackgroundJobReceipt,
+    { githubRepositoryId: "ID!" },
+    "BackgroundJobReceipt!",
+  ),
+  createGitHubRepository: objectField(
+    "createGitHubRepository",
+    GitHubRepository,
+    { githubRepositoryData: "CreateGitHubRepositoryInput!" },
+    "GitHubRepository!",
+  ),
   scheduleGitHubRepositoryDeletion: objectField(
     "scheduleGitHubRepositoryDeletion",
     BackgroundJobReceipt,
     { githubRepositoryId: "ID!" },
+    "BackgroundJobReceipt!",
   ),
 };
 
 const GitHubRepositorySettingsFields: TypeMeta["fields"] = {
-  app: objectField("app", App),
-  baseDirectory: scalarField("baseDirectory"),
-  id: scalarField("id"),
+  app: objectField("app", App, undefined, "App!"),
+  baseDirectory: scalarField("baseDirectory", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const GitHubRepositorySettingsMutationFields: TypeMeta["fields"] = {
@@ -20035,11 +21587,13 @@ const GitHubRepositorySettingsMutationFields: TypeMeta["fields"] = {
     "createGitHubRepositorySettings",
     GitHubRepositorySettings,
     { githubRepositorySettingsData: "CreateGitHubRepositorySettingsInput!" },
+    "GitHubRepositorySettings!",
   ),
   deleteGitHubRepositorySettings: objectField(
     "deleteGitHubRepositorySettings",
     GitHubRepositorySettings,
     { githubRepositorySettingsId: "ID!" },
+    "GitHubRepositorySettings!",
   ),
   updateGitHubRepositorySettings: objectField(
     "updateGitHubRepositorySettings",
@@ -20048,38 +21602,49 @@ const GitHubRepositorySettingsMutationFields: TypeMeta["fields"] = {
       githubRepositorySettingsData: "UpdateGitHubRepositorySettingsInput!",
       githubRepositorySettingsId: "ID!",
     },
+    "GitHubRepositorySettings!",
   ),
 };
 
 const GitHubUserFields: TypeMeta["fields"] = {
-  githubUserIdentifier: scalarField("githubUserIdentifier"),
-  id: scalarField("id"),
-  metadata: objectField("metadata", GitHubUserMetadata),
-  registration: objectField("registration", GitHubAppRegistration),
-  userActor: objectField("userActor", UserActor),
+  githubUserIdentifier: scalarField("githubUserIdentifier", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  metadata: objectField("metadata", GitHubUserMetadata, undefined, "GitHubUserMetadata"),
+  registration: objectField(
+    "registration",
+    GitHubAppRegistration,
+    undefined,
+    "GitHubAppRegistration",
+  ),
+  userActor: objectField("userActor", UserActor, undefined, "UserActor!"),
 };
 
 const GitHubUserMetadataFields: TypeMeta["fields"] = {
-  avatarUrl: scalarField("avatarUrl"),
-  login: scalarField("login"),
-  name: scalarField("name"),
-  url: scalarField("url"),
+  avatarUrl: scalarField("avatarUrl", { type: "String!" }),
+  login: scalarField("login", { type: "String!" }),
+  name: scalarField("name", { type: "String" }),
+  url: scalarField("url", { type: "String!" }),
 };
 
 const GitHubUserMutationFields: TypeMeta["fields"] = {
-  deleteGitHubUser: objectField("deleteGitHubUser", DeleteGitHubUserResult, { id: "ID!" }),
+  deleteGitHubUser: objectField(
+    "deleteGitHubUser",
+    DeleteGitHubUserResult,
+    { id: "ID!" },
+    "DeleteGitHubUserResult!",
+  ),
 };
 
 const GoogleServiceAccountKeyFields: TypeMeta["fields"] = {
-  account: objectField("account", Account),
-  clientEmail: scalarField("clientEmail"),
-  clientIdentifier: scalarField("clientIdentifier"),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  keyJson: scalarField("keyJson"),
-  privateKeyIdentifier: scalarField("privateKeyIdentifier"),
-  projectIdentifier: scalarField("projectIdentifier"),
-  updatedAt: scalarField("updatedAt"),
+  account: objectField("account", Account, undefined, "Account!"),
+  clientEmail: scalarField("clientEmail", { type: "String!" }),
+  clientIdentifier: scalarField("clientIdentifier", { type: "String!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  keyJson: scalarField("keyJson", { type: "String!" }),
+  privateKeyIdentifier: scalarField("privateKeyIdentifier", { type: "String!" }),
+  projectIdentifier: scalarField("projectIdentifier", { type: "String!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const GoogleServiceAccountKeyMutationFields: TypeMeta["fields"] = {
@@ -20087,56 +21652,58 @@ const GoogleServiceAccountKeyMutationFields: TypeMeta["fields"] = {
     "createGoogleServiceAccountKey",
     GoogleServiceAccountKey,
     { accountId: "ID!", googleServiceAccountKeyInput: "GoogleServiceAccountKeyInput!" },
+    "GoogleServiceAccountKey!",
   ),
   deleteGoogleServiceAccountKey: objectField(
     "deleteGoogleServiceAccountKey",
     DeleteGoogleServiceAccountKeyResult,
     { id: "ID!" },
+    "DeleteGoogleServiceAccountKeyResult!",
   ),
 };
 
 const GoogleServiceAccountKeyQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", GoogleServiceAccountKey, { id: "ID!" }),
+  byId: objectField("byId", GoogleServiceAccountKey, { id: "ID!" }, "GoogleServiceAccountKey!"),
 };
 
 const InvoiceFields: TypeMeta["fields"] = {
-  amountDue: scalarField("amountDue"),
-  amountPaid: scalarField("amountPaid"),
-  amountRemaining: scalarField("amountRemaining"),
-  discount: objectField("discount", InvoiceDiscount),
-  id: scalarField("id"),
-  lineItems: listField("lineItems", InvoiceLineItem),
-  period: objectField("period", InvoicePeriod),
-  startingBalance: scalarField("startingBalance"),
-  subtotal: scalarField("subtotal"),
-  total: scalarField("total"),
-  totalDiscountedAmount: scalarField("totalDiscountedAmount"),
+  amountDue: scalarField("amountDue", { type: "Int!" }),
+  amountPaid: scalarField("amountPaid", { type: "Int!" }),
+  amountRemaining: scalarField("amountRemaining", { type: "Int!" }),
+  discount: objectField("discount", InvoiceDiscount, undefined, "InvoiceDiscount"),
+  id: scalarField("id", { type: "ID!" }),
+  lineItems: listField("lineItems", InvoiceLineItem, undefined, "[InvoiceLineItem!]!"),
+  period: objectField("period", InvoicePeriod, undefined, "InvoicePeriod!"),
+  startingBalance: scalarField("startingBalance", { type: "Int!" }),
+  subtotal: scalarField("subtotal", { type: "Int!" }),
+  total: scalarField("total", { type: "Int!" }),
+  totalDiscountedAmount: scalarField("totalDiscountedAmount", { type: "Int!" }),
 };
 
 const InvoiceDiscountFields: TypeMeta["fields"] = {
-  amount: scalarField("amount"),
-  duration: scalarField("duration"),
-  durationInMonths: scalarField("durationInMonths"),
-  id: scalarField("id"),
-  name: scalarField("name"),
-  type: scalarField("type"),
+  amount: scalarField("amount", { type: "Int!" }),
+  duration: scalarField("duration", { type: "String!" }),
+  durationInMonths: scalarField("durationInMonths", { type: "Int" }),
+  id: scalarField("id", { type: "ID!" }),
+  name: scalarField("name", { type: "String!" }),
+  type: scalarField("type", { type: "InvoiceDiscountType!", check: "string" }),
 };
 
 const InvoiceLineItemFields: TypeMeta["fields"] = {
-  amount: scalarField("amount"),
-  description: scalarField("description"),
-  id: scalarField("id"),
-  metadata: scalarField("metadata"),
-  period: objectField("period", InvoicePeriod),
-  price: objectField("price", StripePrice),
-  proration: scalarField("proration"),
-  quantity: scalarField("quantity"),
-  unitAmountExcludingTax: scalarField("unitAmountExcludingTax"),
+  amount: scalarField("amount", { type: "Int!" }),
+  description: scalarField("description", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  metadata: scalarField("metadata", { type: "JSONObject!" }),
+  period: objectField("period", InvoicePeriod, undefined, "InvoicePeriod!"),
+  price: objectField("price", StripePrice, undefined, "StripePrice"),
+  proration: scalarField("proration", { type: "Boolean!" }),
+  quantity: scalarField("quantity", { type: "Int!" }),
+  unitAmountExcludingTax: scalarField("unitAmountExcludingTax", { type: "Float" }),
 };
 
 const InvoicePeriodFields: TypeMeta["fields"] = {
-  end: scalarField("end"),
-  start: scalarField("start"),
+  end: scalarField("end", { type: "DateTime!", check: "string" }),
+  start: scalarField("start", { type: "DateTime!", check: "string" }),
 };
 
 const InvoiceQueryFields: TypeMeta["fields"] = {
@@ -20144,20 +21711,40 @@ const InvoiceQueryFields: TypeMeta["fields"] = {
     "previewInvoiceForAdditionalConcurrenciesCountUpdate",
     Invoice,
     { accountID: "ID!", additionalConcurrenciesCount: "Int!" },
+    "Invoice",
   ),
-  previewInvoiceForSubscriptionUpdate: objectField("previewInvoiceForSubscriptionUpdate", Invoice, {
-    accountId: "String!",
-    couponCode: "String",
-    newPlanIdentifier: "String!",
-  }),
+  previewInvoiceForSubscriptionUpdate: objectField(
+    "previewInvoiceForSubscriptionUpdate",
+    Invoice,
+    { accountId: "String!", couponCode: "String", newPlanIdentifier: "String!" },
+    "Invoice!",
+  ),
 };
 
 const IosAppBuildCredentialsFields: TypeMeta["fields"] = {
-  distributionCertificate: objectField("distributionCertificate", AppleDistributionCertificate),
-  id: scalarField("id"),
-  iosAppCredentials: objectField("iosAppCredentials", IosAppCredentials),
-  iosDistributionType: scalarField("iosDistributionType"),
-  provisioningProfile: objectField("provisioningProfile", AppleProvisioningProfile),
+  distributionCertificate: objectField(
+    "distributionCertificate",
+    AppleDistributionCertificate,
+    undefined,
+    "AppleDistributionCertificate",
+  ),
+  id: scalarField("id", { type: "ID!" }),
+  iosAppCredentials: objectField(
+    "iosAppCredentials",
+    IosAppCredentials,
+    undefined,
+    "IosAppCredentials!",
+  ),
+  iosDistributionType: scalarField("iosDistributionType", {
+    type: "IosDistributionType!",
+    check: "string",
+  }),
+  provisioningProfile: objectField(
+    "provisioningProfile",
+    AppleProvisioningProfile,
+    undefined,
+    "AppleProvisioningProfile",
+  ),
 };
 
 const IosAppBuildCredentialsMutationFields: TypeMeta["fields"] = {
@@ -20165,170 +21752,217 @@ const IosAppBuildCredentialsMutationFields: TypeMeta["fields"] = {
     "createIosAppBuildCredentials",
     IosAppBuildCredentials,
     { iosAppBuildCredentialsInput: "IosAppBuildCredentialsInput!", iosAppCredentialsId: "ID!" },
+    "IosAppBuildCredentials!",
   ),
   deleteIosAppBuildCredentials: objectField(
     "deleteIosAppBuildCredentials",
     DeleteIosAppBuildCredentialsResult,
     { id: "ID!" },
+    "DeleteIosAppBuildCredentialsResult!",
   ),
-  setDistributionCertificate: objectField("setDistributionCertificate", IosAppBuildCredentials, {
-    distributionCertificateId: "ID!",
-    id: "ID!",
-  }),
-  setProvisioningProfile: objectField("setProvisioningProfile", IosAppBuildCredentials, {
-    id: "ID!",
-    provisioningProfileId: "ID!",
-  }),
+  setDistributionCertificate: objectField(
+    "setDistributionCertificate",
+    IosAppBuildCredentials,
+    { distributionCertificateId: "ID!", id: "ID!" },
+    "IosAppBuildCredentials!",
+  ),
+  setProvisioningProfile: objectField(
+    "setProvisioningProfile",
+    IosAppBuildCredentials,
+    { id: "ID!", provisioningProfileId: "ID!" },
+    "IosAppBuildCredentials!",
+  ),
 };
 
 const IosAppCredentialsFields: TypeMeta["fields"] = {
-  app: objectField("app", App),
-  appleAppIdentifier: objectField("appleAppIdentifier", AppleAppIdentifier),
-  appleTeam: objectField("appleTeam", AppleTeam),
+  app: objectField("app", App, undefined, "App!"),
+  appleAppIdentifier: objectField(
+    "appleAppIdentifier",
+    AppleAppIdentifier,
+    undefined,
+    "AppleAppIdentifier!",
+  ),
+  appleTeam: objectField("appleTeam", AppleTeam, undefined, "AppleTeam"),
   appStoreConnectApiKeyForBuilds: objectField(
     "appStoreConnectApiKeyForBuilds",
     AppStoreConnectApiKey,
+    undefined,
+    "AppStoreConnectApiKey",
   ),
   appStoreConnectApiKeyForSubmissions: objectField(
     "appStoreConnectApiKeyForSubmissions",
     AppStoreConnectApiKey,
+    undefined,
+    "AppStoreConnectApiKey",
   ),
-  id: scalarField("id"),
-  iosAppBuildCredentialsArray: listField("iosAppBuildCredentialsArray", IosAppBuildCredentials, {
-    filter: "IosAppBuildCredentialsFilter",
-  }),
-  iosAppBuildCredentialsList: listField("iosAppBuildCredentialsList", IosAppBuildCredentials, {
-    filter: "IosAppBuildCredentialsFilter",
-  }),
-  pushKey: objectField("pushKey", ApplePushKey),
+  id: scalarField("id", { type: "ID!" }),
+  iosAppBuildCredentialsArray: listField(
+    "iosAppBuildCredentialsArray",
+    IosAppBuildCredentials,
+    { filter: "IosAppBuildCredentialsFilter" },
+    "[IosAppBuildCredentials!]!",
+  ),
+  iosAppBuildCredentialsList: listField(
+    "iosAppBuildCredentialsList",
+    IosAppBuildCredentials,
+    { filter: "IosAppBuildCredentialsFilter" },
+    "[IosAppBuildCredentials!]!",
+  ),
+  pushKey: objectField("pushKey", ApplePushKey, undefined, "ApplePushKey"),
 };
 
 const IosAppCredentialsMutationFields: TypeMeta["fields"] = {
-  createIosAppCredentials: objectField("createIosAppCredentials", IosAppCredentials, {
-    appId: "ID!",
-    appleAppIdentifierId: "ID!",
-    iosAppCredentialsInput: "IosAppCredentialsInput!",
-  }),
-  deleteIosAppCredentials: objectField("deleteIosAppCredentials", DeleteIosAppCredentialsResult, {
-    id: "ID!",
-  }),
+  createIosAppCredentials: objectField(
+    "createIosAppCredentials",
+    IosAppCredentials,
+    {
+      appId: "ID!",
+      appleAppIdentifierId: "ID!",
+      iosAppCredentialsInput: "IosAppCredentialsInput!",
+    },
+    "IosAppCredentials!",
+  ),
+  deleteIosAppCredentials: objectField(
+    "deleteIosAppCredentials",
+    DeleteIosAppCredentialsResult,
+    { id: "ID!" },
+    "DeleteIosAppCredentialsResult!",
+  ),
   setAppStoreConnectApiKeyForSubmissions: objectField(
     "setAppStoreConnectApiKeyForSubmissions",
     IosAppCredentials,
     { ascApiKeyId: "ID!", id: "ID!" },
+    "IosAppCredentials!",
   ),
-  setPushKey: objectField("setPushKey", IosAppCredentials, { id: "ID!", pushKeyId: "ID!" }),
-  updateIosAppCredentials: objectField("updateIosAppCredentials", IosAppCredentials, {
-    id: "ID!",
-    iosAppCredentialsInput: "IosAppCredentialsInput!",
-  }),
+  setPushKey: objectField(
+    "setPushKey",
+    IosAppCredentials,
+    { id: "ID!", pushKeyId: "ID!" },
+    "IosAppCredentials!",
+  ),
+  updateIosAppCredentials: objectField(
+    "updateIosAppCredentials",
+    IosAppCredentials,
+    { id: "ID!", iosAppCredentialsInput: "IosAppCredentialsInput!" },
+    "IosAppCredentials!",
+  ),
 };
 
 const IosDeviceRunSessionDeviceFields: TypeMeta["fields"] = {
-  displayName: scalarField("displayName"),
-  identifier: scalarField("identifier"),
-  isDefault: scalarField("isDefault"),
+  displayName: scalarField("displayName", { type: "String!" }),
+  identifier: scalarField("identifier", { type: "String!" }),
+  isDefault: scalarField("isDefault", { type: "Boolean!" }),
 };
 
 const IosDeviceRunSessionProfilesFields: TypeMeta["fields"] = {
-  devices: listField("devices", IosDeviceRunSessionDevice),
+  devices: listField(
+    "devices",
+    IosDeviceRunSessionDevice,
+    undefined,
+    "[IosDeviceRunSessionDevice!]!",
+  ),
 };
 
 const IosSubmissionConfigFields: TypeMeta["fields"] = {
-  appleIdUsername: scalarField("appleIdUsername"),
-  ascApiKeyId: scalarField("ascApiKeyId"),
-  ascAppIdentifier: scalarField("ascAppIdentifier"),
+  appleIdUsername: scalarField("appleIdUsername", { type: "String" }),
+  ascApiKeyId: scalarField("ascApiKeyId", { type: "String" }),
+  ascAppIdentifier: scalarField("ascAppIdentifier", { type: "String!" }),
 };
 
 const JobRunFields: TypeMeta["fields"] = {
-  agentRun: objectField("agentRun", AgentRun),
-  app: objectField("app", App),
-  artifacts: listField("artifacts", WorkflowArtifact),
-  createdAt: scalarField("createdAt"),
-  displayName: scalarField("displayName"),
-  endedAt: scalarField("endedAt"),
-  enqueuedAt: scalarField("enqueuedAt"),
-  errors: listField("errors", JobRunError),
-  expiresAt: scalarField("expiresAt"),
-  gitCommitHash: scalarField("gitCommitHash"),
-  gitCommitMessage: scalarField("gitCommitMessage"),
-  gitRef: scalarField("gitRef"),
-  id: scalarField("id"),
-  initiatingActor: objectField("initiatingActor", Actor),
-  isWaived: scalarField("isWaived"),
-  logFileUrls: scalarField("logFileUrls"),
-  maxRunTimeSeconds: scalarField("maxRunTimeSeconds"),
-  name: scalarField("name"),
-  priority: scalarField("priority"),
-  resourceClassDisplayName: scalarField("resourceClassDisplayName"),
-  sshSession: objectField("sshSession", TurtleSshSession),
-  startedAt: scalarField("startedAt"),
-  status: scalarField("status"),
-  updateGroups: scalarField("updateGroups"),
-  workflowJob: objectField("workflowJob", WorkflowJob),
+  agentRun: objectField("agentRun", AgentRun, undefined, "AgentRun"),
+  app: objectField("app", App, undefined, "App!"),
+  artifacts: listField("artifacts", WorkflowArtifact, undefined, "[WorkflowArtifact!]!"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  displayName: scalarField("displayName", { type: "String" }),
+  endedAt: scalarField("endedAt", { type: "DateTime", check: "string" }),
+  enqueuedAt: scalarField("enqueuedAt", { type: "DateTime", check: "string" }),
+  errors: listField("errors", JobRunError, undefined, "[JobRunError!]!"),
+  expiresAt: scalarField("expiresAt", { type: "DateTime!", check: "string" }),
+  gitCommitHash: scalarField("gitCommitHash", { type: "String" }),
+  gitCommitMessage: scalarField("gitCommitMessage", { type: "String" }),
+  gitRef: scalarField("gitRef", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  initiatingActor: objectField("initiatingActor", Actor, undefined, "Actor"),
+  isWaived: scalarField("isWaived", { type: "Boolean!" }),
+  logFileUrls: scalarField("logFileUrls", { type: "[String!]!" }),
+  maxRunTimeSeconds: scalarField("maxRunTimeSeconds", { type: "Int!" }),
+  name: scalarField("name", { type: "String!" }),
+  priority: scalarField("priority", { type: "JobRunPriority!", check: "string" }),
+  resourceClassDisplayName: scalarField("resourceClassDisplayName", { type: "String!" }),
+  sshSession: objectField("sshSession", TurtleSshSession, undefined, "TurtleSshSession"),
+  startedAt: scalarField("startedAt", { type: "DateTime", check: "string" }),
+  status: scalarField("status", { type: "JobRunStatus!", check: "string" }),
+  updateGroups: scalarField("updateGroups", { type: "[[Update!]!]!" }),
+  workflowJob: objectField("workflowJob", WorkflowJob, undefined, "WorkflowJob"),
 };
 
 const JobRunErrorFields: TypeMeta["fields"] = {
-  buildPhase: scalarField("buildPhase"),
-  docsUrl: scalarField("docsUrl"),
-  errorCode: scalarField("errorCode"),
-  message: scalarField("message"),
+  buildPhase: scalarField("buildPhase", { type: "String" }),
+  docsUrl: scalarField("docsUrl", { type: "String" }),
+  errorCode: scalarField("errorCode", { type: "String!" }),
+  message: scalarField("message", { type: "String!" }),
 };
 
 const JobRunMutationFields: TypeMeta["fields"] = {
-  cancelJobRun: objectField("cancelJobRun", JobRun, { jobRunId: "ID!" }),
+  cancelJobRun: objectField("cancelJobRun", JobRun, { jobRunId: "ID!" }, "JobRun!"),
 };
 
 const JobRunQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", JobRun, { jobRunId: "ID!" }),
+  byId: objectField("byId", JobRun, { jobRunId: "ID!" }, "JobRun!"),
 };
 
 const KeystoreGenerationUrlFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
-  url: scalarField("url"),
+  id: scalarField("id", { type: "ID!" }),
+  url: scalarField("url", { type: "String!" }),
 };
 
 const KeystoreGenerationUrlMutationFields: TypeMeta["fields"] = {
-  createKeystoreGenerationUrl: objectField("createKeystoreGenerationUrl", KeystoreGenerationUrl),
+  createKeystoreGenerationUrl: objectField(
+    "createKeystoreGenerationUrl",
+    KeystoreGenerationUrl,
+    undefined,
+    "KeystoreGenerationUrl!",
+  ),
 };
 
 const LatestUpdateOnBranchFields: TypeMeta["fields"] = {
-  branchId: scalarField("branchId"),
-  update: objectField("update", Update),
+  branchId: scalarField("branchId", { type: "String!" }),
+  update: objectField("update", Update, undefined, "Update"),
 };
 
 const LeaveAccountResultFields: TypeMeta["fields"] = {
-  success: scalarField("success"),
+  success: scalarField("success", { type: "Boolean!" }),
 };
 
 const LineChartDataFields: TypeMeta["fields"] = {
-  datasets: listField("datasets", LineDataset),
-  labels: scalarField("labels"),
+  datasets: listField("datasets", LineDataset, undefined, "[LineDataset!]!"),
+  labels: scalarField("labels", { type: "[String!]!" }),
 };
 
 const LineDatapointFields: TypeMeta["fields"] = {
-  data: scalarField("data"),
-  id: scalarField("id"),
-  label: scalarField("label"),
+  data: scalarField("data", { type: "Int!" }),
+  id: scalarField("id", { type: "ID!" }),
+  label: scalarField("label", { type: "String!" }),
 };
 
 const LineDatasetFields: TypeMeta["fields"] = {
-  data: scalarField("data"),
-  id: scalarField("id"),
-  label: scalarField("label"),
+  data: scalarField("data", { type: "[Int]!" }),
+  id: scalarField("id", { type: "ID!" }),
+  label: scalarField("label", { type: "String!" }),
 };
 
 const LogNameTypeMappingFields: TypeMeta["fields"] = {
-  publicName: scalarField("publicName"),
-  typeName: scalarField("typeName"),
+  publicName: scalarField("publicName", { type: "String!" }),
+  typeName: scalarField("typeName", { type: "EntityTypeName!", check: "string" }),
 };
 
 const LogRocketOrganizationFields: TypeMeta["fields"] = {
-  account: objectField("account", Account),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  orgName: scalarField("orgName"),
-  orgSlug: scalarField("orgSlug"),
+  account: objectField("account", Account, undefined, "Account!"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  orgName: scalarField("orgName", { type: "String!" }),
+  orgSlug: scalarField("orgSlug", { type: "String!" }),
 };
 
 const LogRocketOrganizationMutationFields: TypeMeta["fields"] = {
@@ -20336,41 +21970,50 @@ const LogRocketOrganizationMutationFields: TypeMeta["fields"] = {
     "deleteLogRocketOrganization",
     DeleteLogRocketOrganizationResult,
     { accountId: "ID!" },
+    "DeleteLogRocketOrganizationResult!",
   ),
   generateLogRocketOrganizationLinkingURL: objectField(
     "generateLogRocketOrganizationLinkingURL",
     GenerateLogRocketOrganizationLinkResult,
     { input: "GenerateLogRocketOrganizationLinkingURLInput!" },
+    "GenerateLogRocketOrganizationLinkResult!",
   ),
   generateLogRocketReplayToken: objectField(
     "generateLogRocketReplayToken",
     GenerateLogRocketReplayTokenResult,
     { accountId: "ID!" },
+    "GenerateLogRocketReplayTokenResult!",
   ),
   linkLogRocketOrganizationToExpoAccount: objectField(
     "linkLogRocketOrganizationToExpoAccount",
     LogRocketOrganization,
     { input: "LinkLogRocketOrganizationToExpoAccountInput!" },
+    "LogRocketOrganization!",
   ),
 };
 
 const LogRocketProjectFields: TypeMeta["fields"] = {
-  app: objectField("app", App),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  logRocketOrgId: scalarField("logRocketOrgId"),
-  logRocketProjectSlug: scalarField("logRocketProjectSlug"),
-  updatedAt: scalarField("updatedAt"),
+  app: objectField("app", App, undefined, "App!"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  logRocketOrgId: scalarField("logRocketOrgId", { type: "ID!" }),
+  logRocketProjectSlug: scalarField("logRocketProjectSlug", { type: "String!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const LogRocketProjectMutationFields: TypeMeta["fields"] = {
-  createLogRocketProject: objectField("createLogRocketProject", LogRocketProject, {
-    appId: "ID!",
-    logRocketProjectSlug: "String!",
-  }),
-  deleteLogRocketProject: objectField("deleteLogRocketProject", DeleteLogRocketProjectResult, {
-    logRocketProjectId: "ID!",
-  }),
+  createLogRocketProject: objectField(
+    "createLogRocketProject",
+    LogRocketProject,
+    { appId: "ID!", logRocketProjectSlug: "String!" },
+    "LogRocketProject!",
+  ),
+  deleteLogRocketProject: objectField(
+    "deleteLogRocketProject",
+    DeleteLogRocketProjectResult,
+    { logRocketProjectId: "ID!" },
+    "DeleteLogRocketProjectResult!",
+  ),
 };
 
 const MeMutationFields: TypeMeta["fields"] = {
@@ -20378,77 +22021,118 @@ const MeMutationFields: TypeMeta["fields"] = {
     "addSecondFactorDevice",
     SecondFactorDeviceConfigurationResult,
     { deviceConfiguration: "SecondFactorDeviceConfiguration!", otp: "String" },
+    "SecondFactorDeviceConfigurationResult!",
   ),
-  certifySecondFactorDevice: objectField("certifySecondFactorDevice", SecondFactorBooleanResult, {
-    otp: "String!",
-  }),
-  createAccount: objectField("createAccount", Account, { accountData: "AccountDataInput!" }),
-  deleteSecondFactorDevice: objectField("deleteSecondFactorDevice", SecondFactorBooleanResult, {
-    otp: "String",
-    userSecondFactorDeviceId: "ID!",
-  }),
-  deleteSnack: objectField("deleteSnack", Snack, { snackId: "ID!" }),
+  certifySecondFactorDevice: objectField(
+    "certifySecondFactorDevice",
+    SecondFactorBooleanResult,
+    { otp: "String!" },
+    "SecondFactorBooleanResult!",
+  ),
+  createAccount: objectField(
+    "createAccount",
+    Account,
+    { accountData: "AccountDataInput!" },
+    "Account!",
+  ),
+  deleteSecondFactorDevice: objectField(
+    "deleteSecondFactorDevice",
+    SecondFactorBooleanResult,
+    { otp: "String", userSecondFactorDeviceId: "ID!" },
+    "SecondFactorBooleanResult!",
+  ),
+  deleteSnack: objectField("deleteSnack", Snack, { snackId: "ID!" }, "Snack!"),
   disableSecondFactorAuthentication: objectField(
     "disableSecondFactorAuthentication",
     SecondFactorBooleanResult,
     { otp: "String" },
+    "SecondFactorBooleanResult!",
   ),
   initiateSecondFactorAuthentication: objectField(
     "initiateSecondFactorAuthentication",
     SecondFactorInitiationResult,
     { deviceConfigurations: "[SecondFactorDeviceConfiguration!]!" },
+    "SecondFactorInitiationResult!",
   ),
-  leaveAccount: objectField("leaveAccount", LeaveAccountResult, { accountId: "ID!" }),
+  leaveAccount: objectField(
+    "leaveAccount",
+    LeaveAccountResult,
+    { accountId: "ID!" },
+    "LeaveAccountResult!",
+  ),
   purgeUnfinishedSecondFactorAuthentication: objectField(
     "purgeUnfinishedSecondFactorAuthentication",
     SecondFactorBooleanResult,
+    undefined,
+    "SecondFactorBooleanResult!",
   ),
   regenerateSecondFactorBackupCodes: objectField(
     "regenerateSecondFactorBackupCodes",
     SecondFactorRegenerateBackupCodesResult,
     { otp: "String" },
+    "SecondFactorRegenerateBackupCodesResult!",
   ),
-  scheduleAccountDeletion: objectField("scheduleAccountDeletion", BackgroundJobReceipt, {
-    accountId: "ID!",
-  }),
-  scheduleCurrentUserDeletion: objectField("scheduleCurrentUserDeletion", BackgroundJobReceipt),
+  scheduleAccountDeletion: objectField(
+    "scheduleAccountDeletion",
+    BackgroundJobReceipt,
+    { accountId: "ID!" },
+    "BackgroundJobReceipt!",
+  ),
+  scheduleCurrentUserDeletion: objectField(
+    "scheduleCurrentUserDeletion",
+    BackgroundJobReceipt,
+    undefined,
+    "BackgroundJobReceipt!",
+  ),
   scheduleSSOUserDeletionAsSSOAccountOwner: objectField(
     "scheduleSSOUserDeletionAsSSOAccountOwner",
     BackgroundJobReceipt,
     { ssoUserId: "ID!" },
+    "BackgroundJobReceipt!",
   ),
   setPrimarySecondFactorDevice: objectField(
     "setPrimarySecondFactorDevice",
     SecondFactorBooleanResult,
     { userSecondFactorDeviceId: "ID!" },
+    "SecondFactorBooleanResult!",
   ),
-  transferApp: objectField("transferApp", App, { appId: "ID!", destinationAccountId: "ID!" }),
-  updateApp: objectField("updateApp", App, { appData: "AppDataInput!" }),
-  updateProfile: objectField("updateProfile", User, { userData: "UserDataInput!" }),
-  updateSSOProfile: objectField("updateSSOProfile", SSOUser, { userData: "SSOUserDataInput!" }),
+  transferApp: objectField(
+    "transferApp",
+    App,
+    { appId: "ID!", destinationAccountId: "ID!" },
+    "App!",
+  ),
+  updateApp: objectField("updateApp", App, { appData: "AppDataInput!" }, "App!"),
+  updateProfile: objectField("updateProfile", User, { userData: "UserDataInput!" }, "User!"),
+  updateSSOProfile: objectField(
+    "updateSSOProfile",
+    SSOUser,
+    { userData: "SSOUserDataInput!" },
+    "SSOUser!",
+  ),
 };
 
 const MeteredBillingStatusFields: TypeMeta["fields"] = {
-  EAS_BUILD: scalarField("EAS_BUILD"),
-  EAS_UPDATE: scalarField("EAS_UPDATE"),
+  EAS_BUILD: scalarField("EAS_BUILD", { type: "Boolean!" }),
+  EAS_UPDATE: scalarField("EAS_UPDATE", { type: "Boolean!" }),
 };
 
 const NotificationFields: TypeMeta["fields"] = {
-  accountName: scalarField("accountName"),
-  createdAt: scalarField("createdAt"),
-  event: scalarField("event"),
-  id: scalarField("id"),
-  isRead: scalarField("isRead"),
-  metadata: objectField("metadata", NotificationMetadata),
-  type: scalarField("type"),
-  updatedAt: scalarField("updatedAt"),
-  websiteMessage: scalarField("websiteMessage"),
+  accountName: scalarField("accountName", { type: "String!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  event: scalarField("event", { type: "NotificationEvent!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  isRead: scalarField("isRead", { type: "Boolean!" }),
+  metadata: objectField("metadata", NotificationMetadata, undefined, "NotificationMetadata"),
+  type: scalarField("type", { type: "NotificationType!", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  websiteMessage: scalarField("websiteMessage", { type: "String!" }),
 };
 
 const NotificationPreferenceFields: TypeMeta["fields"] = {
-  enabled: scalarField("enabled"),
-  event: scalarField("event"),
-  type: scalarField("type"),
+  enabled: scalarField("enabled", { type: "Boolean!" }),
+  event: scalarField("event", { type: "NotificationEvent!", check: "string" }),
+  type: scalarField("type", { type: "NotificationType!", check: "string" }),
 };
 
 const NotificationPreferenceMutationFields: TypeMeta["fields"] = {
@@ -20456,30 +22140,32 @@ const NotificationPreferenceMutationFields: TypeMeta["fields"] = {
     "setAccountNotificationPreference",
     NotificationPreferenceItem,
     { input: "AccountNotificationPreferenceInput!" },
+    "NotificationPreferenceItem!",
   ),
   setAppNotificationPreference: objectField(
     "setAppNotificationPreference",
     NotificationPreferenceItem,
     { input: "AppNotificationPreferenceInput!" },
+    "NotificationPreferenceItem!",
   ),
 };
 
 const NotificationThresholdExceededFields: TypeMeta["fields"] = {
-  count: scalarField("count"),
-  limit: scalarField("limit"),
-  threshold: scalarField("threshold"),
-  type: scalarField("type"),
+  count: scalarField("count", { type: "Int!" }),
+  limit: scalarField("limit", { type: "Int!" }),
+  threshold: scalarField("threshold", { type: "Int!" }),
+  type: scalarField("type", { type: "BuildLimitThresholdExceededMetadataType!", check: "string" }),
 };
 
 const NotificationsSentOverTimeDataFields: TypeMeta["fields"] = {
-  data: objectField("data", LineChartData),
+  data: objectField("data", LineChartData, undefined, "LineChartData!"),
 };
 
 const OAuthIdentityFields: TypeMeta["fields"] = {
-  email: scalarField("email"),
-  id: scalarField("id"),
-  login: scalarField("login"),
-  provider: scalarField("provider"),
+  email: scalarField("email", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  login: scalarField("login", { type: "String" }),
+  provider: scalarField("provider", { type: "OAuthProvider!", check: "string" }),
 };
 
 const ObserveDebugSymbolsMutationFields: TypeMeta["fields"] = {
@@ -20487,21 +22173,23 @@ const ObserveDebugSymbolsMutationFields: TypeMeta["fields"] = {
     "deleteObserveDebugSymbolsUpload",
     DeleteObserveDebugSymbolsUploadResult,
     { appId: "ID!", uploadId: "ID!" },
+    "DeleteObserveDebugSymbolsUploadResult!",
   ),
   registerObserveDebugSymbolsUpload: objectField(
     "registerObserveDebugSymbolsUpload",
     AppDebugSymbolsUpload,
     { appId: "ID!", input: "RegisterObserveDebugSymbolsUploadInput!" },
+    "AppDebugSymbolsUpload!",
   ),
 };
 
 const ObserveFeedbackMutationFields: TypeMeta["fields"] = {
-  setReportStatus: objectField("setReportStatus", AppObserveFeedbackReport, {
-    appId: "ID!",
-    notes: "String",
-    reportId: "ID!",
-    status: "AppObserveFeedbackReportStatus!",
-  }),
+  setReportStatus: objectField(
+    "setReportStatus",
+    AppObserveFeedbackReport,
+    { appId: "ID!", notes: "String", reportId: "ID!", status: "AppObserveFeedbackReportStatus!" },
+    "AppObserveFeedbackReport!",
+  ),
 };
 
 const ObserveStoreReviewsMutationFields: TypeMeta["fields"] = {
@@ -20509,92 +22197,108 @@ const ObserveStoreReviewsMutationFields: TypeMeta["fields"] = {
     "createAppStoreReviewSource",
     AppObserveStoreReviewSource,
     { input: "CreateAppStoreReviewSourceInput!" },
+    "AppObserveStoreReviewSource!",
   ),
-  deleteStoreReviewReply: objectField("deleteStoreReviewReply", DeleteStoreReviewReplyResult, {
-    storeReviewId: "ID!",
-    storeReviewSourceId: "ID!",
-  }),
-  deleteStoreReviewSource: objectField("deleteStoreReviewSource", DeleteStoreReviewSourceResult, {
-    storeReviewSourceId: "ID!",
-  }),
-  setStoreReviewReply: objectField("setStoreReviewReply", AppObserveStoreReviewReply, {
-    body: "String!",
-    storeReviewId: "ID!",
-    storeReviewSourceId: "ID!",
-  }),
+  deleteStoreReviewReply: objectField(
+    "deleteStoreReviewReply",
+    DeleteStoreReviewReplyResult,
+    { storeReviewId: "ID!", storeReviewSourceId: "ID!" },
+    "DeleteStoreReviewReplyResult!",
+  ),
+  deleteStoreReviewSource: objectField(
+    "deleteStoreReviewSource",
+    DeleteStoreReviewSourceResult,
+    { storeReviewSourceId: "ID!" },
+    "DeleteStoreReviewSourceResult!",
+  ),
+  setStoreReviewReply: objectField(
+    "setStoreReviewReply",
+    AppObserveStoreReviewReply,
+    { body: "String!", storeReviewId: "ID!", storeReviewSourceId: "ID!" },
+    "AppObserveStoreReviewReply!",
+  ),
 };
 
 const OfferFields: TypeMeta["fields"] = {
-  features: scalarField("features"),
-  id: scalarField("id"),
-  prerequisite: objectField("prerequisite", OfferPrerequisite),
-  price: scalarField("price"),
-  quantity: scalarField("quantity"),
-  stripeId: scalarField("stripeId"),
-  trialLength: scalarField("trialLength"),
-  type: scalarField("type"),
+  features: scalarField("features", { type: "[Feature]", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  prerequisite: objectField("prerequisite", OfferPrerequisite, undefined, "OfferPrerequisite"),
+  price: scalarField("price", { type: "Int!" }),
+  quantity: scalarField("quantity", { type: "Int" }),
+  stripeId: scalarField("stripeId", { type: "ID!" }),
+  trialLength: scalarField("trialLength", { type: "Int" }),
+  type: scalarField("type", { type: "OfferType!", check: "string" }),
 };
 
 const OfferPrerequisiteFields: TypeMeta["fields"] = {
-  stripeIds: scalarField("stripeIds"),
-  type: scalarField("type"),
+  stripeIds: scalarField("stripeIds", { type: "[String!]!" }),
+  type: scalarField("type", { type: "String!" }),
 };
 
 const PageInfoFields: TypeMeta["fields"] = {
-  endCursor: scalarField("endCursor"),
-  hasNextPage: scalarField("hasNextPage"),
-  hasPreviousPage: scalarField("hasPreviousPage"),
-  startCursor: scalarField("startCursor"),
+  endCursor: scalarField("endCursor", { type: "String" }),
+  hasNextPage: scalarField("hasNextPage", { type: "Boolean!" }),
+  hasPreviousPage: scalarField("hasPreviousPage", { type: "Boolean!" }),
+  startCursor: scalarField("startCursor", { type: "String" }),
 };
 
 const PartnerActorFields: TypeMeta["fields"] = {
-  accessTokens: listField("accessTokens", AccessToken),
-  accounts: listField("accounts", Account),
-  created: scalarField("created"),
-  credentialLifetime: scalarField("credentialLifetime"),
-  displayName: scalarField("displayName"),
-  email: scalarField("email"),
-  experiments: listField("experiments", ActorExperiment),
-  featureGates: scalarField("featureGates", { argTypes: { filter: "[String!]" } }),
-  firstName: scalarField("firstName"),
-  id: scalarField("id"),
-  isExpoAdmin: scalarField("isExpoAdmin"),
-  lastDeletionAttemptTime: scalarField("lastDeletionAttemptTime"),
-  primaryAccount: objectField("primaryAccount", Account),
-  username: scalarField("username"),
+  accessTokens: listField("accessTokens", AccessToken, undefined, "[AccessToken!]!"),
+  accounts: listField("accounts", Account, undefined, "[Account!]!"),
+  created: scalarField("created", { type: "DateTime!", check: "string" }),
+  credentialLifetime: scalarField("credentialLifetime", {
+    type: "CredentialLifetime!",
+    check: "string",
+  }),
+  displayName: scalarField("displayName", { type: "String!" }),
+  email: scalarField("email", { type: "String!" }),
+  experiments: listField("experiments", ActorExperiment, undefined, "[ActorExperiment!]!"),
+  featureGates: scalarField("featureGates", {
+    argTypes: { filter: "[String!]" },
+    type: "JSONObject!",
+  }),
+  firstName: scalarField("firstName", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  isExpoAdmin: scalarField("isExpoAdmin", { type: "Boolean!" }),
+  lastDeletionAttemptTime: scalarField("lastDeletionAttemptTime", {
+    type: "DateTime",
+    check: "string",
+  }),
+  primaryAccount: objectField("primaryAccount", Account, undefined, "Account!"),
+  username: scalarField("username", { type: "String!" }),
 };
 
 const PendingSentryInstallationFields: TypeMeta["fields"] = {
-  account: objectField("account", Account),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  installationId: scalarField("installationId"),
-  orgSlug: scalarField("orgSlug"),
+  account: objectField("account", Account, undefined, "Account!"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  installationId: scalarField("installationId", { type: "String!" }),
+  orgSlug: scalarField("orgSlug", { type: "String!" }),
 };
 
 const PinnedDashboardViewFields: TypeMeta["fields"] = {
-  account: objectField("account", Account),
-  view: scalarField("view"),
+  account: objectField("account", Account, undefined, "Account!"),
+  view: scalarField("view", { type: "DashboardViewPin!", check: "string" }),
 };
 
 const PostHogDeepLinkFields: TypeMeta["fields"] = {
-  expiresAt: scalarField("expiresAt"),
-  url: scalarField("url"),
+  expiresAt: scalarField("expiresAt", { type: "DateTime!", check: "string" }),
+  url: scalarField("url", { type: "String!" }),
 };
 
 const PostHogIntegrationQueryFields: TypeMeta["fields"] = {
-  clientIdentifier: scalarField("clientIdentifier"),
+  clientIdentifier: scalarField("clientIdentifier", { type: "String!" }),
 };
 
 const PostHogOrganizationConnectionFields: TypeMeta["fields"] = {
-  account: objectField("account", Account),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  posthogOrganizationIdentifier: scalarField("posthogOrganizationIdentifier"),
-  posthogOrganizationName: scalarField("posthogOrganizationName"),
-  posthogProjects: listField("posthogProjects", PostHogProject),
-  posthogRegion: scalarField("posthogRegion"),
-  updatedAt: scalarField("updatedAt"),
+  account: objectField("account", Account, undefined, "Account!"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  posthogOrganizationIdentifier: scalarField("posthogOrganizationIdentifier", { type: "String!" }),
+  posthogOrganizationName: scalarField("posthogOrganizationName", { type: "String!" }),
+  posthogProjects: listField("posthogProjects", PostHogProject, undefined, "[PostHogProject!]!"),
+  posthogRegion: scalarField("posthogRegion", { type: "PostHogRegion!", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const PostHogOrganizationConnectionMutationFields: TypeMeta["fields"] = {
@@ -20602,187 +22306,253 @@ const PostHogOrganizationConnectionMutationFields: TypeMeta["fields"] = {
     "completePostHogConnection",
     PostHogOrganizationConnection,
     { input: "CompletePostHogConnectionInput!" },
+    "PostHogOrganizationConnection!",
   ),
   createPostHogAccountRequest: objectField(
     "createPostHogAccountRequest",
     PostHogOrganizationConnection,
     { input: "CreatePostHogAccountRequestInput!" },
+    "PostHogOrganizationConnection!",
   ),
-  createPostHogDeepLink: objectField("createPostHogDeepLink", PostHogDeepLink, {
-    input: "CreatePostHogDeepLinkInput!",
-  }),
+  createPostHogDeepLink: objectField(
+    "createPostHogDeepLink",
+    PostHogDeepLink,
+    { input: "CreatePostHogDeepLinkInput!" },
+    "PostHogDeepLink!",
+  ),
   deletePostHogOrganizationConnection: scalarField("deletePostHogOrganizationConnection", {
     argTypes: { id: "ID!" },
+    type: "ID!",
   }),
-  startPostHogConnection: objectField("startPostHogConnection", StartPostHogConnectionResult, {
-    input: "CreatePostHogAccountRequestInput!",
-  }),
+  startPostHogConnection: objectField(
+    "startPostHogConnection",
+    StartPostHogConnectionResult,
+    { input: "CreatePostHogAccountRequestInput!" },
+    "StartPostHogConnectionResult!",
+  ),
 };
 
 const PostHogPendingConnectionFields: TypeMeta["fields"] = {
-  state: scalarField("state"),
-  url: scalarField("url"),
+  state: scalarField("state", { type: "ID!" }),
+  url: scalarField("url", { type: "String!" }),
 };
 
 const PostHogProjectFields: TypeMeta["fields"] = {
-  app: objectField("app", App),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  posthogHost: scalarField("posthogHost"),
+  app: objectField("app", App, undefined, "App!"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  posthogHost: scalarField("posthogHost", { type: "String!" }),
   posthogOrganizationConnection: objectField(
     "posthogOrganizationConnection",
     PostHogOrganizationConnection,
+    undefined,
+    "PostHogOrganizationConnection!",
   ),
-  posthogProjectIdentifier: scalarField("posthogProjectIdentifier"),
-  posthogProjectName: scalarField("posthogProjectName"),
-  posthogProjectToken: scalarField("posthogProjectToken"),
-  updatedAt: scalarField("updatedAt"),
+  posthogProjectIdentifier: scalarField("posthogProjectIdentifier", { type: "String!" }),
+  posthogProjectName: scalarField("posthogProjectName", { type: "String!" }),
+  posthogProjectToken: scalarField("posthogProjectToken", { type: "String!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const PostHogProjectMutationFields: TypeMeta["fields"] = {
-  deletePostHogProject: scalarField("deletePostHogProject", { argTypes: { id: "ID!" } }),
-  setupPostHogProject: objectField("setupPostHogProject", PostHogProject, {
-    input: "SetupPostHogProjectInput!",
+  deletePostHogProject: scalarField("deletePostHogProject", {
+    argTypes: { id: "ID!" },
+    type: "ID!",
   }),
+  setupPostHogProject: objectField(
+    "setupPostHogProject",
+    PostHogProject,
+    { input: "SetupPostHogProjectInput!" },
+    "PostHogProject!",
+  ),
 };
 
 const ProjectFields: TypeMeta["fields"] = {
-  description: scalarField("description"),
-  fullName: scalarField("fullName"),
-  id: scalarField("id"),
-  name: scalarField("name"),
-  published: scalarField("published"),
-  slug: scalarField("slug"),
-  updated: scalarField("updated"),
-  username: scalarField("username"),
+  description: scalarField("description", { type: "String!" }),
+  fullName: scalarField("fullName", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  name: scalarField("name", { type: "String!" }),
+  published: scalarField("published", { type: "Boolean!" }),
+  slug: scalarField("slug", { type: "String!" }),
+  updated: scalarField("updated", { type: "DateTime!", check: "string" }),
+  username: scalarField("username", { type: "String!" }),
 };
 
 const ProjectPublicDataFields: TypeMeta["fields"] = {
-  fullName: scalarField("fullName"),
-  id: scalarField("id"),
+  fullName: scalarField("fullName", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const PublicArtifactsFields: TypeMeta["fields"] = {
-  applicationArchiveUrl: scalarField("applicationArchiveUrl"),
-  buildUrl: scalarField("buildUrl"),
+  applicationArchiveUrl: scalarField("applicationArchiveUrl", { type: "String" }),
+  buildUrl: scalarField("buildUrl", { type: "String" }),
 };
 
 const RealtimeLogsCentrifugoConnectionTokenFields: TypeMeta["fields"] = {
-  token: scalarField("token"),
+  token: scalarField("token", { type: "String!" }),
 };
 
 const RealtimeLogsCentrifugoSubscriptionTokenFields: TypeMeta["fields"] = {
-  channel: scalarField("channel"),
-  token: scalarField("token"),
+  channel: scalarField("channel", { type: "String!" }),
+  token: scalarField("token", { type: "String!" }),
 };
 
 const RealtimeLogsMutationFields: TypeMeta["fields"] = {
   generateCentrifugoConnectionToken: objectField(
     "generateCentrifugoConnectionToken",
     RealtimeLogsCentrifugoConnectionToken,
+    undefined,
+    "RealtimeLogsCentrifugoConnectionToken!",
   ),
   generateCentrifugoSubscriptionToken: objectField(
     "generateCentrifugoSubscriptionToken",
     RealtimeLogsCentrifugoSubscriptionToken,
     { target: "RealtimeLogsTargetInput!", thread: "String" },
+    "RealtimeLogsCentrifugoSubscriptionToken!",
   ),
 };
 
 const RemoteAppStoreConnectAppFields: TypeMeta["fields"] = {
-  appStoreIconUrl: scalarField("appStoreIconUrl"),
-  ascAppIdentifier: scalarField("ascAppIdentifier"),
-  bundleIdentifier: scalarField("bundleIdentifier"),
-  name: scalarField("name"),
+  appStoreIconUrl: scalarField("appStoreIconUrl", { type: "String" }),
+  ascAppIdentifier: scalarField("ascAppIdentifier", { type: "String!" }),
+  bundleIdentifier: scalarField("bundleIdentifier", { type: "String!" }),
+  name: scalarField("name", { type: "String" }),
 };
 
 const RescindUserInvitationResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const RobotFields: TypeMeta["fields"] = {
-  accessTokens: listField("accessTokens", AccessToken),
-  accounts: listField("accounts", Account),
-  created: scalarField("created"),
-  credentialLifetime: scalarField("credentialLifetime"),
-  displayName: scalarField("displayName"),
-  experiments: listField("experiments", ActorExperiment),
-  featureGates: scalarField("featureGates", { argTypes: { filter: "[String!]" } }),
-  firstName: scalarField("firstName"),
-  githubAppInstallations: listField("githubAppInstallations", GitHubAppInstallation),
-  id: scalarField("id"),
-  isExpoAdmin: scalarField("isExpoAdmin"),
-  isManagedByGitHubApp: scalarField("isManagedByGitHubApp"),
-  lastDeletionAttemptTime: scalarField("lastDeletionAttemptTime"),
+  accessTokens: listField("accessTokens", AccessToken, undefined, "[AccessToken!]!"),
+  accounts: listField("accounts", Account, undefined, "[Account!]!"),
+  created: scalarField("created", { type: "DateTime!", check: "string" }),
+  credentialLifetime: scalarField("credentialLifetime", {
+    type: "CredentialLifetime!",
+    check: "string",
+  }),
+  displayName: scalarField("displayName", { type: "String!" }),
+  experiments: listField("experiments", ActorExperiment, undefined, "[ActorExperiment!]!"),
+  featureGates: scalarField("featureGates", {
+    argTypes: { filter: "[String!]" },
+    type: "JSONObject!",
+  }),
+  firstName: scalarField("firstName", { type: "String" }),
+  githubAppInstallations: listField(
+    "githubAppInstallations",
+    GitHubAppInstallation,
+    undefined,
+    "[GitHubAppInstallation!]!",
+  ),
+  id: scalarField("id", { type: "ID!" }),
+  isExpoAdmin: scalarField("isExpoAdmin", { type: "Boolean!" }),
+  isManagedByGitHubApp: scalarField("isManagedByGitHubApp", { type: "Boolean!" }),
+  lastDeletionAttemptTime: scalarField("lastDeletionAttemptTime", {
+    type: "DateTime",
+    check: "string",
+  }),
 };
 
 const RobotMutationFields: TypeMeta["fields"] = {
-  createRobotForAccount: objectField("createRobotForAccount", Robot, {
-    accountID: "String!",
-    permissions: "[Permission]!",
-    robotData: "RobotDataInput",
-  }),
-  scheduleRobotDeletion: objectField("scheduleRobotDeletion", BackgroundJobReceipt, { id: "ID!" }),
-  updateRobot: objectField("updateRobot", Robot, { id: "String!", robotData: "RobotDataInput!" }),
+  createRobotForAccount: objectField(
+    "createRobotForAccount",
+    Robot,
+    { accountID: "String!", permissions: "[Permission]!", robotData: "RobotDataInput" },
+    "Robot!",
+  ),
+  scheduleRobotDeletion: objectField(
+    "scheduleRobotDeletion",
+    BackgroundJobReceipt,
+    { id: "ID!" },
+    "BackgroundJobReceipt!",
+  ),
+  updateRobot: objectField(
+    "updateRobot",
+    Robot,
+    { id: "String!", robotData: "RobotDataInput!" },
+    "Robot!",
+  ),
 };
 
 const RuntimeFields: TypeMeta["fields"] = {
-  app: objectField("app", App),
+  app: objectField("app", App, undefined, "App!"),
   buildCount: scalarField("buildCount", {
     argTypes: { channel: "String", statuses: "[BuildStatus!]" },
+    type: "Int!",
   }),
-  builds: connectionField("builds", BuildOrBuildJob, {
-    after: "String",
-    before: "String",
-    filter: "RuntimeBuildsFilterInput",
-    first: "Int",
-    last: "Int",
+  builds: connectionField(
+    "builds",
+    BuildOrBuildJob,
+    {
+      after: "String",
+      before: "String",
+      filter: "RuntimeBuildsFilterInput",
+      first: "Int",
+      last: "Int",
+    },
+    "AppBuildsConnection!",
+  ),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  deployments: connectionField(
+    "deployments",
+    Deployment,
+    {
+      after: "String",
+      before: "String",
+      filter: "RuntimeDeploymentsFilterInput",
+      first: "Int",
+      last: "Int",
+    },
+    "DeploymentsConnection!",
+  ),
+  embeddedUpdateCount: scalarField("embeddedUpdateCount", {
+    argTypes: { channel: "String" },
+    type: "Int!",
   }),
-  createdAt: scalarField("createdAt"),
-  deployments: connectionField("deployments", Deployment, {
-    after: "String",
-    before: "String",
-    filter: "RuntimeDeploymentsFilterInput",
-    first: "Int",
-    last: "Int",
-  }),
-  embeddedUpdateCount: scalarField("embeddedUpdateCount", { argTypes: { channel: "String" } }),
-  fingerprint: objectField("fingerprint", Fingerprint),
-  firstBuildCreatedAt: scalarField("firstBuildCreatedAt"),
-  id: scalarField("id"),
-  isFingerprint: scalarField("isFingerprint"),
-  updatedAt: scalarField("updatedAt"),
-  updates: connectionField("updates", Update, {
-    after: "String",
-    before: "String",
-    filter: "RuntimeUpdatesFilterInput",
-    first: "Int",
-    last: "Int",
-  }),
-  version: scalarField("version"),
+  fingerprint: objectField("fingerprint", Fingerprint, undefined, "Fingerprint"),
+  firstBuildCreatedAt: scalarField("firstBuildCreatedAt", { type: "DateTime", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  isFingerprint: scalarField("isFingerprint", { type: "Boolean!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  updates: connectionField(
+    "updates",
+    Update,
+    {
+      after: "String",
+      before: "String",
+      filter: "RuntimeUpdatesFilterInput",
+      first: "Int",
+      last: "Int",
+    },
+    "AppUpdatesConnection!",
+  ),
+  version: scalarField("version", { type: "String!" }),
 };
 
 const RuntimeEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Runtime),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Runtime, undefined, "Runtime!"),
 };
 
 const RuntimeQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", Runtime, { runtimeId: "ID!" }),
+  byId: objectField("byId", Runtime, { runtimeId: "ID!" }, "Runtime!"),
 };
 
 const RuntimeWithLastActivityFields: TypeMeta["fields"] = {
-  lastActivityPostgresSerialized: scalarField("lastActivityPostgresSerialized"),
-  runtime: objectField("runtime", Runtime),
+  lastActivityPostgresSerialized: scalarField("lastActivityPostgresSerialized", {
+    type: "String!",
+  }),
+  runtime: objectField("runtime", Runtime, undefined, "Runtime!"),
 };
 
 const RuntimesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", RuntimeEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", RuntimeEdge, undefined, "[RuntimeEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const SSOUserFields: TypeMeta["fields"] = {
-  accessTokens: listField("accessTokens", AccessToken),
-  accounts: listField("accounts", Account),
+  accessTokens: listField("accessTokens", AccessToken, undefined, "[AccessToken!]!"),
+  accounts: listField("accounts", Account, undefined, "[Account!]!"),
   activityTimelineProjectActivities: listField(
     "activityTimelineProjectActivities",
     ActivityTimelineProjectActivity,
@@ -20791,128 +22561,170 @@ const SSOUserFields: TypeMeta["fields"] = {
       filterTypes: "[ActivityTimelineProjectActivityType!]",
       limit: "Int!",
     },
+    "[ActivityTimelineProjectActivity!]!",
   ),
-  appCount: scalarField("appCount"),
-  bestContactEmail: scalarField("bestContactEmail"),
-  created: scalarField("created"),
-  credentialLifetime: scalarField("credentialLifetime"),
-  discordUser: objectField("discordUser", DiscordUser),
-  displayName: scalarField("displayName"),
-  experiments: listField("experiments", ActorExperiment),
+  appCount: scalarField("appCount", { type: "Int!" }),
+  bestContactEmail: scalarField("bestContactEmail", { type: "String" }),
+  created: scalarField("created", { type: "DateTime!", check: "string" }),
+  credentialLifetime: scalarField("credentialLifetime", {
+    type: "CredentialLifetime!",
+    check: "string",
+  }),
+  discordUser: objectField("discordUser", DiscordUser, undefined, "DiscordUser"),
+  displayName: scalarField("displayName", { type: "String!" }),
+  experiments: listField("experiments", ActorExperiment, undefined, "[ActorExperiment!]!"),
   expoServicesAppNotificationRegistrations: listField(
     "expoServicesAppNotificationRegistrations",
     ExpoServicesAppNotificationRegistration,
+    undefined,
+    "[ExpoServicesAppNotificationRegistration!]!",
   ),
-  featureGates: scalarField("featureGates", { argTypes: { filter: "[String!]" } }),
-  firstName: scalarField("firstName"),
-  fullName: scalarField("fullName"),
-  githubAppRegistrations: listField("githubAppRegistrations", GitHubAppRegistration),
-  githubUser: objectField("githubUser", GitHubUser),
-  githubUsers: listField("githubUsers", GitHubUser),
-  id: scalarField("id"),
-  isExpoAdmin: scalarField("isExpoAdmin"),
-  isStaffModeEnabled: scalarField("isStaffModeEnabled"),
-  lastDeletionAttemptTime: scalarField("lastDeletionAttemptTime"),
-  lastName: scalarField("lastName"),
-  pinnedApps: listField("pinnedApps", App),
-  pinnedDashboardViews: listField("pinnedDashboardViews", PinnedDashboardView),
-  preferences: objectField("preferences", UserPreferences),
-  primaryAccount: objectField("primaryAccount", Account),
-  primaryAccountProfileImageUrl: scalarField("primaryAccountProfileImageUrl"),
-  profilePhoto: scalarField("profilePhoto"),
-  snacks: listField("snacks", Snack, { limit: "Int!", offset: "Int!" }),
-  username: scalarField("username"),
-  websiteNotificationsPaginated: connectionField("websiteNotificationsPaginated", Notification, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
+  featureGates: scalarField("featureGates", {
+    argTypes: { filter: "[String!]" },
+    type: "JSONObject!",
   }),
+  firstName: scalarField("firstName", { type: "String" }),
+  fullName: scalarField("fullName", { type: "String" }),
+  githubAppRegistrations: listField(
+    "githubAppRegistrations",
+    GitHubAppRegistration,
+    undefined,
+    "[GitHubAppRegistration]!",
+  ),
+  githubUser: objectField("githubUser", GitHubUser, undefined, "GitHubUser"),
+  githubUsers: listField("githubUsers", GitHubUser, undefined, "[GitHubUser!]!"),
+  id: scalarField("id", { type: "ID!" }),
+  isExpoAdmin: scalarField("isExpoAdmin", { type: "Boolean!" }),
+  isStaffModeEnabled: scalarField("isStaffModeEnabled", { type: "Boolean!" }),
+  lastDeletionAttemptTime: scalarField("lastDeletionAttemptTime", {
+    type: "DateTime",
+    check: "string",
+  }),
+  lastName: scalarField("lastName", { type: "String" }),
+  pinnedApps: listField("pinnedApps", App, undefined, "[App!]!"),
+  pinnedDashboardViews: listField(
+    "pinnedDashboardViews",
+    PinnedDashboardView,
+    undefined,
+    "[PinnedDashboardView!]!",
+  ),
+  preferences: objectField("preferences", UserPreferences, undefined, "UserPreferences!"),
+  primaryAccount: objectField("primaryAccount", Account, undefined, "Account!"),
+  primaryAccountProfileImageUrl: scalarField("primaryAccountProfileImageUrl", { type: "String!" }),
+  profilePhoto: scalarField("profilePhoto", { type: "String!" }),
+  snacks: listField("snacks", Snack, { limit: "Int!", offset: "Int!" }, "[Snack!]!"),
+  username: scalarField("username", { type: "String!" }),
+  websiteNotificationsPaginated: connectionField(
+    "websiteNotificationsPaginated",
+    Notification,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "WebsiteNotificationsConnection!",
+  ),
 };
 
 const SandboxFields: TypeMeta["fields"] = {
-  agentRun: objectField("agentRun", AgentRun),
-  app: objectField("app", App),
-  artifacts: listField("artifacts", SandboxArtifact),
-  createdAt: scalarField("createdAt"),
-  finishedAt: scalarField("finishedAt"),
-  id: scalarField("id"),
-  lastUsedAt: scalarField("lastUsedAt"),
-  maxDurationSeconds: scalarField("maxDurationSeconds"),
-  startedAt: scalarField("startedAt"),
-  status: scalarField("status"),
-  turtleJobRun: objectField("turtleJobRun", JobRun),
-  updatedAt: scalarField("updatedAt"),
+  agentRun: objectField("agentRun", AgentRun, undefined, "AgentRun"),
+  app: objectField("app", App, undefined, "App!"),
+  artifacts: listField("artifacts", SandboxArtifact, undefined, "[SandboxArtifact!]!"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  finishedAt: scalarField("finishedAt", { type: "DateTime", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  lastUsedAt: scalarField("lastUsedAt", { type: "DateTime!", check: "string" }),
+  maxDurationSeconds: scalarField("maxDurationSeconds", { type: "Int" }),
+  startedAt: scalarField("startedAt", { type: "DateTime", check: "string" }),
+  status: scalarField("status", { type: "SandboxStatus!", check: "string" }),
+  turtleJobRun: objectField("turtleJobRun", JobRun, undefined, "JobRun!"),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const SandboxArtifactFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  downloadUrl: scalarField("downloadUrl"),
-  filename: scalarField("filename"),
-  fileSizeBytes: scalarField("fileSizeBytes"),
-  id: scalarField("id"),
-  name: scalarField("name"),
-  sandbox: objectField("sandbox", Sandbox),
-  updatedAt: scalarField("updatedAt"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  downloadUrl: scalarField("downloadUrl", { type: "String" }),
+  filename: scalarField("filename", { type: "String!" }),
+  fileSizeBytes: scalarField("fileSizeBytes", { type: "ByteSize", check: "number" }),
+  id: scalarField("id", { type: "ID!" }),
+  name: scalarField("name", { type: "String!" }),
+  sandbox: objectField("sandbox", Sandbox, undefined, "Sandbox!"),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const SandboxArtifactQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", SandboxArtifact, { sandboxArtifactId: "ID!" }),
+  byId: objectField("byId", SandboxArtifact, { sandboxArtifactId: "ID!" }, "SandboxArtifact!"),
 };
 
 const SandboxConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", SandboxEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", SandboxEdge, undefined, "[SandboxEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const SandboxEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Sandbox),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Sandbox, undefined, "Sandbox!"),
 };
 
 const SandboxMutationFields: TypeMeta["fields"] = {
-  createSandbox: objectField("createSandbox", Sandbox, { input: "CreateSandboxInput!" }),
-  stopSandbox: objectField("stopSandbox", Sandbox, { sandboxId: "ID!" }),
-  touchSandbox: objectField("touchSandbox", Sandbox, { sandboxId: "ID!" }),
+  createSandbox: objectField(
+    "createSandbox",
+    Sandbox,
+    { input: "CreateSandboxInput!" },
+    "Sandbox!",
+  ),
+  stopSandbox: objectField("stopSandbox", Sandbox, { sandboxId: "ID!" }, "Sandbox!"),
+  touchSandbox: objectField("touchSandbox", Sandbox, { sandboxId: "ID!" }, "Sandbox!"),
 };
 
 const SandboxQueryFields: TypeMeta["fields"] = {
-  byAppIdPaginated: connectionField("byAppIdPaginated", Sandbox, {
-    after: "String",
-    appId: "ID!",
-    before: "String",
-    filter: "SandboxFilterInput",
-    first: "Int",
-    last: "Int",
-  }),
-  byId: objectField("byId", Sandbox, { sandboxId: "ID!" }),
+  byAppIdPaginated: connectionField(
+    "byAppIdPaginated",
+    Sandbox,
+    {
+      after: "String",
+      appId: "ID!",
+      before: "String",
+      filter: "SandboxFilterInput",
+      first: "Int",
+      last: "Int",
+    },
+    "SandboxConnection!",
+  ),
+  byId: objectField("byId", Sandbox, { sandboxId: "ID!" }, "Sandbox!"),
 };
 
 const SecondFactorBooleanResultFields: TypeMeta["fields"] = {
-  success: scalarField("success"),
+  success: scalarField("success", { type: "Boolean!" }),
 };
 
 const SecondFactorDeviceConfigurationResultFields: TypeMeta["fields"] = {
-  keyURI: scalarField("keyURI"),
-  secondFactorDevice: objectField("secondFactorDevice", UserSecondFactorDevice),
-  secret: scalarField("secret"),
+  keyURI: scalarField("keyURI", { type: "String!" }),
+  secondFactorDevice: objectField(
+    "secondFactorDevice",
+    UserSecondFactorDevice,
+    undefined,
+    "UserSecondFactorDevice!",
+  ),
+  secret: scalarField("secret", { type: "String!" }),
 };
 
 const SecondFactorInitiationResultFields: TypeMeta["fields"] = {
-  configurationResults: listField("configurationResults", SecondFactorDeviceConfigurationResult),
-  plaintextBackupCodes: scalarField("plaintextBackupCodes"),
+  configurationResults: listField(
+    "configurationResults",
+    SecondFactorDeviceConfigurationResult,
+    undefined,
+    "[SecondFactorDeviceConfigurationResult!]!",
+  ),
+  plaintextBackupCodes: scalarField("plaintextBackupCodes", { type: "[String!]!" }),
 };
 
 const SecondFactorRegenerateBackupCodesResultFields: TypeMeta["fields"] = {
-  plaintextBackupCodes: scalarField("plaintextBackupCodes"),
+  plaintextBackupCodes: scalarField("plaintextBackupCodes", { type: "[String!]!" }),
 };
 
 const SentryInstallationFields: TypeMeta["fields"] = {
-  account: objectField("account", Account),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  installationId: scalarField("installationId"),
-  orgSlug: scalarField("orgSlug"),
+  account: objectField("account", Account, undefined, "Account!"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  installationId: scalarField("installationId", { type: "String!" }),
+  orgSlug: scalarField("orgSlug", { type: "String!" }),
 };
 
 const SentryInstallationMutationFields: TypeMeta["fields"] = {
@@ -20920,396 +22732,521 @@ const SentryInstallationMutationFields: TypeMeta["fields"] = {
     "confirmPendingSentryInstallation",
     SentryInstallation,
     { installationId: "ID!" },
+    "SentryInstallation!",
   ),
   deleteSentryInstallation: objectField(
     "deleteSentryInstallation",
     DeleteSentryInstallationResult,
     { accountId: "ID!" },
+    "DeleteSentryInstallationResult!",
   ),
-  generateSentryToken: objectField("generateSentryToken", GenerateSentryTokenResult, {
-    accountId: "ID!",
-  }),
+  generateSentryToken: objectField(
+    "generateSentryToken",
+    GenerateSentryTokenResult,
+    { accountId: "ID!" },
+    "GenerateSentryTokenResult!",
+  ),
   linkSentryInstallationToExpoAccount: objectField(
     "linkSentryInstallationToExpoAccount",
     PendingSentryInstallation,
     { input: "LinkSentryInstallationToExpoAccountInput!" },
+    "PendingSentryInstallation!",
   ),
 };
 
 const SentryIssueFields: TypeMeta["fields"] = {
-  count: scalarField("count"),
-  culprit: scalarField("culprit"),
-  firstSeen: scalarField("firstSeen"),
-  id: scalarField("id"),
-  lastSeen: scalarField("lastSeen"),
-  latestEvent: objectField("latestEvent", SentryIssueEvent),
-  level: scalarField("level"),
-  permalink: scalarField("permalink"),
-  platform: scalarField("platform"),
-  shortId: scalarField("shortId"),
-  status: scalarField("status"),
-  title: scalarField("title"),
-  userCount: scalarField("userCount"),
+  count: scalarField("count", { type: "Int" }),
+  culprit: scalarField("culprit", { type: "String" }),
+  firstSeen: scalarField("firstSeen", { type: "DateTime", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  lastSeen: scalarField("lastSeen", { type: "DateTime", check: "string" }),
+  latestEvent: objectField("latestEvent", SentryIssueEvent, undefined, "SentryIssueEvent"),
+  level: scalarField("level", { type: "String" }),
+  permalink: scalarField("permalink", { type: "String" }),
+  platform: scalarField("platform", { type: "String" }),
+  shortId: scalarField("shortId", { type: "String!" }),
+  status: scalarField("status", { type: "String" }),
+  title: scalarField("title", { type: "String!" }),
+  userCount: scalarField("userCount", { type: "Int" }),
 };
 
 const SentryIssueEventFields: TypeMeta["fields"] = {
-  dist: scalarField("dist"),
-  environment: scalarField("environment"),
-  exceptionType: scalarField("exceptionType"),
-  exceptionValue: scalarField("exceptionValue"),
-  id: scalarField("id"),
-  message: scalarField("message"),
-  platform: scalarField("platform"),
-  release: scalarField("release"),
-  stacktrace: scalarField("stacktrace"),
-  tags: listField("tags", SentryIssueEventTag),
-  timestamp: scalarField("timestamp"),
+  dist: scalarField("dist", { type: "String" }),
+  environment: scalarField("environment", { type: "String" }),
+  exceptionType: scalarField("exceptionType", { type: "String" }),
+  exceptionValue: scalarField("exceptionValue", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  message: scalarField("message", { type: "String" }),
+  platform: scalarField("platform", { type: "String" }),
+  release: scalarField("release", { type: "String" }),
+  stacktrace: scalarField("stacktrace", { type: "String" }),
+  tags: listField("tags", SentryIssueEventTag, undefined, "[SentryIssueEventTag!]!"),
+  timestamp: scalarField("timestamp", { type: "DateTime", check: "string" }),
 };
 
 const SentryIssueEventTagFields: TypeMeta["fields"] = {
-  key: scalarField("key"),
-  value: scalarField("value"),
+  key: scalarField("key", { type: "String!" }),
+  value: scalarField("value", { type: "String!" }),
 };
 
 const SentryProjectFields: TypeMeta["fields"] = {
-  app: objectField("app", App),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  issue: objectField("issue", SentryIssue, { id: "ID!" }),
-  sentryInstallationId: scalarField("sentryInstallationId"),
-  sentryProjectId: scalarField("sentryProjectId"),
-  sentryProjectSlug: scalarField("sentryProjectSlug"),
-  updatedAt: scalarField("updatedAt"),
+  app: objectField("app", App, undefined, "App!"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  issue: objectField("issue", SentryIssue, { id: "ID!" }, "SentryIssue"),
+  sentryInstallationId: scalarField("sentryInstallationId", { type: "ID!" }),
+  sentryProjectId: scalarField("sentryProjectId", { type: "String!" }),
+  sentryProjectSlug: scalarField("sentryProjectSlug", { type: "String!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const SentryProjectMutationFields: TypeMeta["fields"] = {
-  createSentryProject: objectField("createSentryProject", SentryProject, {
-    input: "CreateSentryProjectInput!",
-  }),
-  deleteSentryProject: objectField("deleteSentryProject", DeleteSentryProjectResult, {
-    sentryProjectId: "ID!",
-  }),
+  createSentryProject: objectField(
+    "createSentryProject",
+    SentryProject,
+    { input: "CreateSentryProjectInput!" },
+    "SentryProject!",
+  ),
+  deleteSentryProject: objectField(
+    "deleteSentryProject",
+    DeleteSentryProjectResult,
+    { sentryProjectId: "ID!" },
+    "DeleteSentryProjectResult!",
+  ),
 };
 
 const ServeSimRunSessionRemoteConfigFields: TypeMeta["fields"] = {
-  egressFingerprint: scalarField("egressFingerprint"),
-  egressPort: scalarField("egressPort"),
-  egressToken: scalarField("egressToken"),
-  egressUrl: scalarField("egressUrl"),
-  previewApiUrl: scalarField("previewApiUrl"),
-  previewToken: scalarField("previewToken"),
-  previewUrl: scalarField("previewUrl"),
+  egressFingerprint: scalarField("egressFingerprint", { type: "String" }),
+  egressPort: scalarField("egressPort", { type: "Int" }),
+  egressToken: scalarField("egressToken", { type: "String" }),
+  egressUrl: scalarField("egressUrl", { type: "String" }),
+  previewApiUrl: scalarField("previewApiUrl", { type: "String" }),
+  previewToken: scalarField("previewToken", { type: "String" }),
+  previewUrl: scalarField("previewUrl", { type: "String!" }),
 };
 
 const SetupConvexProjectResultFields: TypeMeta["fields"] = {
-  convexDeploymentName: scalarField("convexDeploymentName"),
-  convexDeploymentUrl: scalarField("convexDeploymentUrl"),
-  convexProject: objectField("convexProject", ConvexProject),
-  deployKey: scalarField("deployKey"),
+  convexDeploymentName: scalarField("convexDeploymentName", { type: "String!" }),
+  convexDeploymentUrl: scalarField("convexDeploymentUrl", { type: "String!" }),
+  convexProject: objectField("convexProject", ConvexProject, undefined, "ConvexProject!"),
+  deployKey: scalarField("deployKey", { type: "String!" }),
 };
 
 const SizeBreakdownCategoryFields: TypeMeta["fields"] = {
-  assetCount: scalarField("assetCount"),
-  category: scalarField("category"),
-  totalBytes: scalarField("totalBytes"),
+  assetCount: scalarField("assetCount", { type: "Int!" }),
+  category: scalarField("category", { type: "String!" }),
+  totalBytes: scalarField("totalBytes", { type: "Float!" }),
 };
 
 const SnackFields: TypeMeta["fields"] = {
-  description: scalarField("description"),
-  fullName: scalarField("fullName"),
-  hasBeenRunSuccessfully: scalarField("hasBeenRunSuccessfully"),
-  hashId: scalarField("hashId"),
-  id: scalarField("id"),
-  isDraft: scalarField("isDraft"),
-  name: scalarField("name"),
-  previewImage: scalarField("previewImage"),
-  published: scalarField("published"),
-  sdkVersion: scalarField("sdkVersion"),
-  slug: scalarField("slug"),
-  updated: scalarField("updated"),
-  username: scalarField("username"),
+  description: scalarField("description", { type: "String!" }),
+  fullName: scalarField("fullName", { type: "String!" }),
+  hasBeenRunSuccessfully: scalarField("hasBeenRunSuccessfully", { type: "Boolean" }),
+  hashId: scalarField("hashId", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  isDraft: scalarField("isDraft", { type: "Boolean!" }),
+  name: scalarField("name", { type: "String!" }),
+  previewImage: scalarField("previewImage", { type: "String" }),
+  published: scalarField("published", { type: "Boolean!" }),
+  sdkVersion: scalarField("sdkVersion", { type: "String!" }),
+  slug: scalarField("slug", { type: "String!" }),
+  updated: scalarField("updated", { type: "DateTime!", check: "string" }),
+  username: scalarField("username", { type: "String!" }),
 };
 
 const SnackQueryFields: TypeMeta["fields"] = {
-  byHashId: objectField("byHashId", Snack, { hashId: "ID!" }),
+  byHashId: objectField("byHashId", Snack, { hashId: "ID!" }, "Snack!"),
 };
 
 const SnapbackAccessTokenResultFields: TypeMeta["fields"] = {
-  appName: scalarField("appName"),
-  controlPlaneUrl: scalarField("controlPlaneUrl"),
-  environment: scalarField("environment"),
-  expiresAt: scalarField("expiresAt"),
-  token: scalarField("token"),
+  appName: scalarField("appName", { type: "String!" }),
+  controlPlaneUrl: scalarField("controlPlaneUrl", { type: "String!" }),
+  environment: scalarField("environment", { type: "String!" }),
+  expiresAt: scalarField("expiresAt", { type: "DateTime!", check: "string" }),
+  token: scalarField("token", { type: "String!" }),
 };
 
 const SnapbackDeploymentFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  deployId: scalarField("deployId"),
-  environment: scalarField("environment"),
-  id: scalarField("id"),
-  message: scalarField("message"),
-  size: scalarField("size"),
-  snapback4Version: scalarField("snapback4Version"),
-  snapbackRelease: scalarField("snapbackRelease"),
-  sourceHash: scalarField("sourceHash"),
-  status: scalarField("status"),
-  updatedAt: scalarField("updatedAt"),
-  url: scalarField("url"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  deployId: scalarField("deployId", { type: "String!" }),
+  environment: scalarField("environment", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  message: scalarField("message", { type: "String" }),
+  size: scalarField("size", { type: "String" }),
+  snapback4Version: scalarField("snapback4Version", { type: "String" }),
+  snapbackRelease: scalarField("snapbackRelease", { type: "Int" }),
+  sourceHash: scalarField("sourceHash", { type: "String" }),
+  status: scalarField("status", { type: "SnapbackDeploymentStatus!", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  url: scalarField("url", { type: "String" }),
 };
 
 const SnapbackDeploymentsMutationFields: TypeMeta["fields"] = {
-  createAccessToken: objectField("createAccessToken", SnapbackAccessTokenResult, {
-    appId: "ID!",
-    environment: "String!",
-    scope: "SnapbackAccessTokenScope",
-  }),
+  createAccessToken: objectField(
+    "createAccessToken",
+    SnapbackAccessTokenResult,
+    { appId: "ID!", environment: "String!", scope: "SnapbackAccessTokenScope" },
+    "SnapbackAccessTokenResult!",
+  ),
 };
 
 const SnapbackHostingFields: TypeMeta["fields"] = {
-  appName: scalarField("appName"),
-  deployments: listField("deployments", SnapbackDeployment, {
-    environment: "String",
-    limit: "Int",
-  }),
-  environments: listField("environments", SnapbackHostingEnvironment),
+  appName: scalarField("appName", { type: "String!" }),
+  deployments: listField(
+    "deployments",
+    SnapbackDeployment,
+    { environment: "String", limit: "Int" },
+    "[SnapbackDeployment!]!",
+  ),
+  environments: listField(
+    "environments",
+    SnapbackHostingEnvironment,
+    undefined,
+    "[SnapbackHostingEnvironment!]!",
+  ),
 };
 
 const SnapbackHostingEnvironmentFields: TypeMeta["fields"] = {
-  latestDeployment: objectField("latestDeployment", SnapbackDeployment),
-  liveDeployment: objectField("liveDeployment", SnapbackDeployment),
-  name: scalarField("name"),
+  latestDeployment: objectField(
+    "latestDeployment",
+    SnapbackDeployment,
+    undefined,
+    "SnapbackDeployment!",
+  ),
+  liveDeployment: objectField(
+    "liveDeployment",
+    SnapbackDeployment,
+    undefined,
+    "SnapbackDeployment",
+  ),
+  name: scalarField("name", { type: "String!" }),
 };
 
 const StatuspageIncidentFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  impact: scalarField("impact"),
-  name: scalarField("name"),
-  resolvedAt: scalarField("resolvedAt"),
-  shortlink: scalarField("shortlink"),
-  status: scalarField("status"),
-  updatedAt: scalarField("updatedAt"),
-  updates: listField("updates", StatuspageIncidentUpdate),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  impact: scalarField("impact", { type: "StatuspageIncidentImpact!", check: "string" }),
+  name: scalarField("name", { type: "String!" }),
+  resolvedAt: scalarField("resolvedAt", { type: "DateTime", check: "string" }),
+  shortlink: scalarField("shortlink", { type: "String!" }),
+  status: scalarField("status", { type: "StatuspageIncidentStatus!", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  updates: listField(
+    "updates",
+    StatuspageIncidentUpdate,
+    undefined,
+    "[StatuspageIncidentUpdate!]!",
+  ),
 };
 
 const StatuspageIncidentUpdateFields: TypeMeta["fields"] = {
-  body: scalarField("body"),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  status: scalarField("status"),
+  body: scalarField("body", { type: "String!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  status: scalarField("status", { type: "StatuspageIncidentStatus!", check: "string" }),
 };
 
 const StatuspageServiceFields: TypeMeta["fields"] = {
-  description: scalarField("description"),
-  id: scalarField("id"),
-  incidents: listField("incidents", StatuspageIncident, { activeOnly: "Boolean!" }),
-  name: scalarField("name"),
-  status: scalarField("status"),
+  description: scalarField("description", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  incidents: listField(
+    "incidents",
+    StatuspageIncident,
+    { activeOnly: "Boolean!" },
+    "[StatuspageIncident!]!",
+  ),
+  name: scalarField("name", { type: "StatuspageServiceName!", check: "string" }),
+  status: scalarField("status", { type: "StatuspageServiceStatus!", check: "string" }),
 };
 
 const StatuspageServiceQueryFields: TypeMeta["fields"] = {
-  byServiceNames: listField("byServiceNames", StatuspageService, {
-    serviceNames: "[StatuspageServiceName!]!",
-  }),
+  byServiceNames: listField(
+    "byServiceNames",
+    StatuspageService,
+    { serviceNames: "[StatuspageServiceName!]!" },
+    "[StatuspageService!]!",
+  ),
 };
 
 const StripeCouponFields: TypeMeta["fields"] = {
-  amountOff: scalarField("amountOff"),
-  appliesTo: scalarField("appliesTo"),
-  id: scalarField("id"),
-  name: scalarField("name"),
-  percentOff: scalarField("percentOff"),
-  valid: scalarField("valid"),
+  amountOff: scalarField("amountOff", { type: "String" }),
+  appliesTo: scalarField("appliesTo", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  name: scalarField("name", { type: "String!" }),
+  percentOff: scalarField("percentOff", { type: "Float" }),
+  valid: scalarField("valid", { type: "Boolean!" }),
 };
 
 const StripePriceFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const SubmissionFields: TypeMeta["fields"] = {
-  activityTimestamp: scalarField("activityTimestamp"),
-  actor: objectField("actor", Actor),
-  androidConfig: objectField("androidConfig", AndroidSubmissionConfig),
-  app: objectField("app", App),
-  appStoreConnectBuildUpload: objectField("appStoreConnectBuildUpload", AppStoreConnectBuildUpload),
-  archiveUrl: scalarField("archiveUrl"),
-  cancelingActor: objectField("cancelingActor", Actor),
-  canRetry: scalarField("canRetry"),
-  childSubmission: objectField("childSubmission", Submission),
-  completedAt: scalarField("completedAt"),
-  createdAt: scalarField("createdAt"),
-  error: objectField("error", SubmissionError),
-  id: scalarField("id"),
-  initiatingActor: objectField("initiatingActor", Actor),
-  iosConfig: objectField("iosConfig", IosSubmissionConfig),
-  jobRun: objectField("jobRun", JobRun),
-  logFiles: scalarField("logFiles"),
-  logsUrl: scalarField("logsUrl"),
-  maxRetryTimeMinutes: scalarField("maxRetryTimeMinutes"),
-  parentSubmission: objectField("parentSubmission", Submission),
-  platform: scalarField("platform"),
-  priority: scalarField("priority"),
-  status: scalarField("status"),
-  submittedBuild: objectField("submittedBuild", Build),
-  updatedAt: scalarField("updatedAt"),
-  workflowJob: objectField("workflowJob", WorkflowJob),
+  activityTimestamp: scalarField("activityTimestamp", { type: "DateTime!", check: "string" }),
+  actor: objectField("actor", Actor, undefined, "Actor"),
+  androidConfig: objectField(
+    "androidConfig",
+    AndroidSubmissionConfig,
+    undefined,
+    "AndroidSubmissionConfig",
+  ),
+  app: objectField("app", App, undefined, "App!"),
+  appStoreConnectBuildUpload: objectField(
+    "appStoreConnectBuildUpload",
+    AppStoreConnectBuildUpload,
+    undefined,
+    "AppStoreConnectBuildUpload",
+  ),
+  archiveUrl: scalarField("archiveUrl", { type: "String" }),
+  cancelingActor: objectField("cancelingActor", Actor, undefined, "Actor"),
+  canRetry: scalarField("canRetry", { type: "Boolean!" }),
+  childSubmission: objectField("childSubmission", Submission, undefined, "Submission"),
+  completedAt: scalarField("completedAt", { type: "DateTime", check: "string" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  error: objectField("error", SubmissionError, undefined, "SubmissionError"),
+  id: scalarField("id", { type: "ID!" }),
+  initiatingActor: objectField("initiatingActor", Actor, undefined, "Actor"),
+  iosConfig: objectField("iosConfig", IosSubmissionConfig, undefined, "IosSubmissionConfig"),
+  jobRun: objectField("jobRun", JobRun, undefined, "JobRun"),
+  logFiles: scalarField("logFiles", { type: "[String!]!" }),
+  logsUrl: scalarField("logsUrl", { type: "String" }),
+  maxRetryTimeMinutes: scalarField("maxRetryTimeMinutes", { type: "Int!" }),
+  parentSubmission: objectField("parentSubmission", Submission, undefined, "Submission"),
+  platform: scalarField("platform", { type: "AppPlatform!", check: "string" }),
+  priority: scalarField("priority", { type: "SubmissionPriority", check: "string" }),
+  status: scalarField("status", { type: "SubmissionStatus!", check: "string" }),
+  submittedBuild: objectField("submittedBuild", Build, undefined, "Build"),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  workflowJob: objectField("workflowJob", WorkflowJob, undefined, "WorkflowJob"),
 };
 
 const SubmissionErrorFields: TypeMeta["fields"] = {
-  errorCode: scalarField("errorCode"),
-  message: scalarField("message"),
+  errorCode: scalarField("errorCode", { type: "String" }),
+  message: scalarField("message", { type: "String" }),
 };
 
 const SubmissionMutationFields: TypeMeta["fields"] = {
-  cancelSubmission: objectField("cancelSubmission", Submission, { submissionId: "ID!" }),
-  createAndroidSubmission: objectField("createAndroidSubmission", CreateSubmissionResult, {
-    input: "CreateAndroidSubmissionInput!",
-  }),
-  createIosSubmission: objectField("createIosSubmission", CreateSubmissionResult, {
-    input: "CreateIosSubmissionInput!",
-  }),
+  cancelSubmission: objectField(
+    "cancelSubmission",
+    Submission,
+    { submissionId: "ID!" },
+    "Submission!",
+  ),
+  createAndroidSubmission: objectField(
+    "createAndroidSubmission",
+    CreateSubmissionResult,
+    { input: "CreateAndroidSubmissionInput!" },
+    "CreateSubmissionResult!",
+  ),
+  createIosSubmission: objectField(
+    "createIosSubmission",
+    CreateSubmissionResult,
+    { input: "CreateIosSubmissionInput!" },
+    "CreateSubmissionResult!",
+  ),
   generateSubmissionArchiveDownloadUrl: scalarField("generateSubmissionArchiveDownloadUrl", {
     argTypes: { submissionId: "ID!" },
+    type: "String!",
   }),
-  retrySubmission: objectField("retrySubmission", CreateSubmissionResult, {
-    parentSubmissionId: "ID!",
-  }),
+  retrySubmission: objectField(
+    "retrySubmission",
+    CreateSubmissionResult,
+    { parentSubmissionId: "ID!" },
+    "CreateSubmissionResult!",
+  ),
 };
 
 const SubmissionQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", Submission, { submissionId: "ID!" }),
+  byId: objectField("byId", Submission, { submissionId: "ID!" }, "Submission!"),
 };
 
 const SubscriptionDetailsFields: TypeMeta["fields"] = {
-  addons: listField("addons", AddonDetails),
-  cancelAt: scalarField("cancelAt"),
-  concurrencies: objectField("concurrencies", Concurrencies),
-  coupon: objectField("coupon", StripeCoupon),
-  endedAt: scalarField("endedAt"),
-  futureSubscription: objectField("futureSubscription", FutureSubscription),
-  id: scalarField("id"),
-  isDowngrading: scalarField("isDowngrading"),
-  meteredBillingStatus: objectField("meteredBillingStatus", MeteredBillingStatus),
-  name: scalarField("name"),
-  nextInvoice: scalarField("nextInvoice"),
-  nextInvoiceAmountDueCents: scalarField("nextInvoiceAmountDueCents"),
-  paymentFailedAt: scalarField("paymentFailedAt"),
-  planEnablement: objectField("planEnablement", PlanEnablement, {
-    serviceMetric: "EASServiceMetric!",
-  }),
-  planId: scalarField("planId"),
-  price: scalarField("price"),
-  recurringCents: scalarField("recurringCents"),
-  status: scalarField("status"),
-  trialEnd: scalarField("trialEnd"),
-  upcomingInvoice: objectField("upcomingInvoice", Invoice),
-  willCancel: scalarField("willCancel"),
+  addons: listField("addons", AddonDetails, undefined, "[AddonDetails!]!"),
+  cancelAt: scalarField("cancelAt", { type: "DateTime", check: "string" }),
+  concurrencies: objectField("concurrencies", Concurrencies, undefined, "Concurrencies"),
+  coupon: objectField("coupon", StripeCoupon, undefined, "StripeCoupon"),
+  endedAt: scalarField("endedAt", { type: "DateTime", check: "string" }),
+  futureSubscription: objectField(
+    "futureSubscription",
+    FutureSubscription,
+    undefined,
+    "FutureSubscription",
+  ),
+  id: scalarField("id", { type: "ID!" }),
+  isDowngrading: scalarField("isDowngrading", { type: "Boolean" }),
+  meteredBillingStatus: objectField(
+    "meteredBillingStatus",
+    MeteredBillingStatus,
+    undefined,
+    "MeteredBillingStatus!",
+  ),
+  name: scalarField("name", { type: "String" }),
+  nextInvoice: scalarField("nextInvoice", { type: "DateTime", check: "string" }),
+  nextInvoiceAmountDueCents: scalarField("nextInvoiceAmountDueCents", { type: "Int" }),
+  paymentFailedAt: scalarField("paymentFailedAt", { type: "DateTime", check: "string" }),
+  planEnablement: objectField(
+    "planEnablement",
+    PlanEnablement,
+    { serviceMetric: "EASServiceMetric!" },
+    "PlanEnablement",
+  ),
+  planId: scalarField("planId", { type: "String" }),
+  price: scalarField("price", { type: "Int!" }),
+  recurringCents: scalarField("recurringCents", { type: "Int" }),
+  status: scalarField("status", { type: "String" }),
+  trialEnd: scalarField("trialEnd", { type: "DateTime", check: "string" }),
+  upcomingInvoice: objectField("upcomingInvoice", Invoice, undefined, "Invoice"),
+  willCancel: scalarField("willCancel", { type: "Boolean" }),
 };
 
 const SupabaseAdvisorLintFields: TypeMeta["fields"] = {
-  cacheKey: scalarField("cacheKey"),
-  description: scalarField("description"),
-  detail: scalarField("detail"),
-  entity: scalarField("entity"),
-  level: scalarField("level"),
-  name: scalarField("name"),
-  remediation: scalarField("remediation"),
-  title: scalarField("title"),
+  cacheKey: scalarField("cacheKey", { type: "String!" }),
+  description: scalarField("description", { type: "String!" }),
+  detail: scalarField("detail", { type: "String!" }),
+  entity: scalarField("entity", { type: "String" }),
+  level: scalarField("level", { type: "SupabaseAdvisorLintLevel!", check: "string" }),
+  name: scalarField("name", { type: "String!" }),
+  remediation: scalarField("remediation", { type: "String" }),
+  title: scalarField("title", { type: "String!" }),
 };
 
 const SupabaseConnectionFields: TypeMeta["fields"] = {
-  account: objectField("account", Account),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  supabaseOrganizationName: scalarField("supabaseOrganizationName"),
-  supabaseOrganizationSlug: scalarField("supabaseOrganizationSlug"),
-  supabaseProjects: listField("supabaseProjects", SupabaseProject),
-  updatedAt: scalarField("updatedAt"),
+  account: objectField("account", Account, undefined, "Account!"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  supabaseOrganizationName: scalarField("supabaseOrganizationName", { type: "String!" }),
+  supabaseOrganizationSlug: scalarField("supabaseOrganizationSlug", { type: "String!" }),
+  supabaseProjects: listField(
+    "supabaseProjects",
+    SupabaseProject,
+    undefined,
+    "[SupabaseProject!]!",
+  ),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const SupabaseConnectionMutationFields: TypeMeta["fields"] = {
-  beginSupabaseOAuth: objectField("beginSupabaseOAuth", SupabaseOAuthStart, {
-    input: "BeginSupabaseOAuthInput!",
-  }),
-  completeSupabaseOAuth: objectField("completeSupabaseOAuth", SupabaseConnection, {
-    input: "CompleteSupabaseOAuthInput!",
-  }),
-  disconnectSupabase: scalarField("disconnectSupabase", { argTypes: { id: "ID!" } }),
-  listSupabaseOrganizations: listField("listSupabaseOrganizations", SupabaseOrganization, {
-    accountId: "ID!",
-  }),
+  beginSupabaseOAuth: objectField(
+    "beginSupabaseOAuth",
+    SupabaseOAuthStart,
+    { input: "BeginSupabaseOAuthInput!" },
+    "SupabaseOAuthStart!",
+  ),
+  completeSupabaseOAuth: objectField(
+    "completeSupabaseOAuth",
+    SupabaseConnection,
+    { input: "CompleteSupabaseOAuthInput!" },
+    "SupabaseConnection!",
+  ),
+  disconnectSupabase: scalarField("disconnectSupabase", { argTypes: { id: "ID!" }, type: "ID!" }),
+  listSupabaseOrganizations: listField(
+    "listSupabaseOrganizations",
+    SupabaseOrganization,
+    { accountId: "ID!" },
+    "[SupabaseOrganization!]!",
+  ),
   setSupabaseConnectionOrganization: objectField(
     "setSupabaseConnectionOrganization",
     SupabaseConnection,
     { input: "SetSupabaseConnectionOrganizationInput!" },
+    "SupabaseConnection!",
   ),
 };
 
 const SupabaseOAuthStartFields: TypeMeta["fields"] = {
-  state: scalarField("state"),
-  url: scalarField("url"),
+  state: scalarField("state", { type: "ID!" }),
+  url: scalarField("url", { type: "String!" }),
 };
 
 const SupabaseOrganizationFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
-  name: scalarField("name"),
-  slug: scalarField("slug"),
+  id: scalarField("id", { type: "ID!" }),
+  name: scalarField("name", { type: "String!" }),
+  slug: scalarField("slug", { type: "String!" }),
 };
 
 const SupabaseProjectFields: TypeMeta["fields"] = {
-  advisorLints: listField("advisorLints", SupabaseAdvisorLint, { type: "SupabaseAdvisorType!" }),
-  app: objectField("app", App),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  supabaseConnection: objectField("supabaseConnection", SupabaseConnection),
-  supabaseProjectName: scalarField("supabaseProjectName"),
-  supabaseProjectRef: scalarField("supabaseProjectRef"),
-  supabaseProjectUrl: scalarField("supabaseProjectUrl"),
-  supabaseRegion: scalarField("supabaseRegion"),
-  updatedAt: scalarField("updatedAt"),
+  advisorLints: listField(
+    "advisorLints",
+    SupabaseAdvisorLint,
+    { type: "SupabaseAdvisorType!" },
+    "[SupabaseAdvisorLint!]",
+  ),
+  app: objectField("app", App, undefined, "App!"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  supabaseConnection: objectField(
+    "supabaseConnection",
+    SupabaseConnection,
+    undefined,
+    "SupabaseConnection!",
+  ),
+  supabaseProjectName: scalarField("supabaseProjectName", { type: "String!" }),
+  supabaseProjectRef: scalarField("supabaseProjectRef", { type: "String!" }),
+  supabaseProjectUrl: scalarField("supabaseProjectUrl", { type: "String!" }),
+  supabaseRegion: scalarField("supabaseRegion", { type: "String!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const SupabaseProjectMutationFields: TypeMeta["fields"] = {
-  deleteSupabaseProject: scalarField("deleteSupabaseProject", { argTypes: { id: "ID!" } }),
+  deleteSupabaseProject: scalarField("deleteSupabaseProject", {
+    argTypes: { id: "ID!" },
+    type: "ID!",
+  }),
   fetchSupabasePublishableKey: scalarField("fetchSupabasePublishableKey", {
     argTypes: { appId: "ID!" },
+    type: "String",
   }),
-  linkSupabaseProject: objectField("linkSupabaseProject", SupabaseProject, {
-    input: "LinkSupabaseProjectInput!",
-  }),
+  linkSupabaseProject: objectField(
+    "linkSupabaseProject",
+    SupabaseProject,
+    { input: "LinkSupabaseProjectInput!" },
+    "SupabaseProject!",
+  ),
   provisionAdditionalSupabaseProject: objectField(
     "provisionAdditionalSupabaseProject",
     BackgroundJobReceipt,
     { input: "ProvisionAdditionalSupabaseProjectInput!" },
+    "BackgroundJobReceipt!",
   ),
-  provisionSupabaseProject: objectField("provisionSupabaseProject", BackgroundJobReceipt, {
-    input: "ProvisionSupabaseProjectInput!",
-  }),
+  provisionSupabaseProject: objectField(
+    "provisionSupabaseProject",
+    BackgroundJobReceipt,
+    { input: "ProvisionSupabaseProjectInput!" },
+    "BackgroundJobReceipt!",
+  ),
 };
 
 const TestNotificationMetadataFields: TypeMeta["fields"] = {
-  message: scalarField("message"),
+  message: scalarField("message", { type: "String!" }),
 };
 
 const TimelineActivityConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", TimelineActivityEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", TimelineActivityEdge, undefined, "[TimelineActivityEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const TimelineActivityEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", ActivityTimelineProjectActivity),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField(
+    "node",
+    ActivityTimelineProjectActivity,
+    undefined,
+    "ActivityTimelineProjectActivity!",
+  ),
 };
 
 const TunnelSignedUrlResultFields: TypeMeta["fields"] = {
-  label: scalarField("label"),
-  url: scalarField("url"),
+  label: scalarField("label", { type: "ID!" }),
+  url: scalarField("url", { type: "String!" }),
 };
 
 const TunnelsMutationFields: TypeMeta["fields"] = {
-  createSignedTunnelUrl: objectField("createSignedTunnelUrl", TunnelSignedUrlResult, {
-    accountId: "ID!",
-  }),
+  createSignedTunnelUrl: objectField(
+    "createSignedTunnelUrl",
+    TunnelSignedUrlResult,
+    { accountId: "ID!" },
+    "TunnelSignedUrlResult!",
+  ),
 };
 
 const TurtleBrownfieldArtifactMutationFields: TypeMeta["fields"] = {
@@ -21317,204 +23254,294 @@ const TurtleBrownfieldArtifactMutationFields: TypeMeta["fields"] = {
     "createTurtleBrownfieldArtifact",
     CreateBrownfieldArtifactResult,
     { input: "CreateBrownfieldArtifactInput!" },
+    "CreateBrownfieldArtifactResult!",
   ),
 };
 
 const TurtleBrownfieldArtifactQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", BrownfieldArtifact, { turtleBrownfieldArtifactId: "ID!" }),
-  latestForApp: objectField("latestForApp", BrownfieldArtifact, {
-    appId: "ID!",
-    bundleName: "String!",
-    platform: "AppPlatform!",
-  }),
+  byId: objectField(
+    "byId",
+    BrownfieldArtifact,
+    { turtleBrownfieldArtifactId: "ID!" },
+    "BrownfieldArtifact!",
+  ),
+  latestForApp: objectField(
+    "latestForApp",
+    BrownfieldArtifact,
+    { appId: "ID!", bundleName: "String!", platform: "AppPlatform!" },
+    "BrownfieldArtifact",
+  ),
 };
 
 const TurtleSshConnectionConfigFields: TypeMeta["fields"] = {
-  host: scalarField("host"),
-  reconnecting: scalarField("reconnecting"),
-  secret: scalarField("secret"),
-  type: scalarField("type"),
+  host: scalarField("host", { type: "String!" }),
+  reconnecting: scalarField("reconnecting", { type: "Boolean!" }),
+  secret: scalarField("secret", { type: "String!" }),
+  type: scalarField("type", { type: "TurtleSshTransportType!", check: "string" }),
 };
 
 const TurtleSshSessionFields: TypeMeta["fields"] = {
-  build: objectField("build", Build),
-  connectionConfig: objectField("connectionConfig", TurtleSshConnectionConfig),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  initiatingActor: objectField("initiatingActor", Actor),
-  jobRun: objectField("jobRun", JobRun),
-  sessionSettings: objectField("sessionSettings", TurtleSshSessionSettings),
-  updatedAt: scalarField("updatedAt"),
+  build: objectField("build", Build, undefined, "Build"),
+  connectionConfig: objectField(
+    "connectionConfig",
+    TurtleSshConnectionConfig,
+    undefined,
+    "TurtleSshConnectionConfig!",
+  ),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  initiatingActor: objectField("initiatingActor", Actor, undefined, "Actor"),
+  jobRun: objectField("jobRun", JobRun, undefined, "JobRun"),
+  sessionSettings: objectField(
+    "sessionSettings",
+    TurtleSshSessionSettings,
+    undefined,
+    "TurtleSshSessionSettings!",
+  ),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const TurtleSshSessionMutationFields: TypeMeta["fields"] = {
-  createOrUpdateTurtleSshSession: objectField("createOrUpdateTurtleSshSession", TurtleSshSession, {
-    connectionConfig: "TurtleSshConnectionConfigInput!",
-    sessionSettings: "TurtleSshSessionSettingsInput!",
-    target: "TurtleSshTargetInput!",
-  }),
+  createOrUpdateTurtleSshSession: objectField(
+    "createOrUpdateTurtleSshSession",
+    TurtleSshSession,
+    {
+      connectionConfig: "TurtleSshConnectionConfigInput!",
+      sessionSettings: "TurtleSshSessionSettingsInput!",
+      target: "TurtleSshTargetInput!",
+    },
+    "TurtleSshSession!",
+  ),
 };
 
 const TurtleSshSessionSettingsFields: TypeMeta["fields"] = {
-  idleTimeoutSeconds: scalarField("idleTimeoutSeconds"),
+  idleTimeoutSeconds: scalarField("idleTimeoutSeconds", { type: "Int!" }),
 };
 
 const UnavailableServiceUsageMetricFields: TypeMeta["fields"] = {
-  message: scalarField("message"),
-  service: scalarField("service"),
+  message: scalarField("message", { type: "String!" }),
+  service: scalarField("service", { type: "EASService!", check: "string" }),
 };
 
 const UniqueUsersOverTimeDataFields: TypeMeta["fields"] = {
-  data: objectField("data", LineChartData),
+  data: objectField("data", LineChartData, undefined, "LineChartData!"),
 };
 
 const UpdateFields: TypeMeta["fields"] = {
-  activityTimestamp: scalarField("activityTimestamp"),
-  actor: objectField("actor", Actor),
-  app: objectField("app", App),
-  assetHostOverride: scalarField("assetHostOverride"),
-  assetMapUrl: scalarField("assetMapUrl"),
-  awaitingCodeSigningInfo: scalarField("awaitingCodeSigningInfo"),
-  branch: objectField("branch", UpdateBranch),
-  branchId: scalarField("branchId"),
-  codeSigningInfo: objectField("codeSigningInfo", CodeSigningInfo),
-  createdAt: scalarField("createdAt"),
-  deployments: objectField("deployments", DeploymentResult, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
+  activityTimestamp: scalarField("activityTimestamp", { type: "DateTime!", check: "string" }),
+  actor: objectField("actor", Actor, undefined, "Actor"),
+  app: objectField("app", App, undefined, "App!"),
+  assetHostOverride: scalarField("assetHostOverride", { type: "String" }),
+  assetMapUrl: scalarField("assetMapUrl", { type: "String" }),
+  awaitingCodeSigningInfo: scalarField("awaitingCodeSigningInfo", { type: "Boolean!" }),
+  branch: objectField("branch", UpdateBranch, undefined, "UpdateBranch!"),
+  branchId: scalarField("branchId", { type: "ID!" }),
+  codeSigningInfo: objectField("codeSigningInfo", CodeSigningInfo, undefined, "CodeSigningInfo"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  deployments: objectField(
+    "deployments",
+    DeploymentResult,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "DeploymentResult!",
+  ),
+  diffReceipts: connectionField(
+    "diffReceipts",
+    UpdateDiffReceipt,
+    {
+      after: "String",
+      filter: "UpdateDiffReceiptFilterInput",
+      first: "Int!",
+      orderBy: "[UpdateDiffReceiptOrderByClause!]",
+    },
+    "UpdateDiffReceiptConnection!",
+  ),
+  environment: scalarField("environment", {
+    type: "EnvironmentVariableEnvironment",
+    check: "string",
   }),
-  diffReceipts: connectionField("diffReceipts", UpdateDiffReceipt, {
-    after: "String",
-    filter: "UpdateDiffReceiptFilterInput",
-    first: "Int!",
-    orderBy: "[UpdateDiffReceiptOrderByClause!]",
-  }),
-  environment: scalarField("environment"),
-  expoGoSDKVersion: scalarField("expoGoSDKVersion"),
-  fingerprint: objectField("fingerprint", Fingerprint),
-  gitCommitHash: scalarField("gitCommitHash"),
-  group: scalarField("group"),
-  id: scalarField("id"),
-  insights: objectField("insights", UpdateInsights),
-  isGitWorkingTreeDirty: scalarField("isGitWorkingTreeDirty"),
-  isRollBackToEmbedded: scalarField("isRollBackToEmbedded"),
-  jobRun: objectField("jobRun", JobRun),
-  manifestFragment: scalarField("manifestFragment"),
-  manifestHostOverride: scalarField("manifestHostOverride"),
-  manifestPermalink: scalarField("manifestPermalink"),
-  message: scalarField("message"),
-  platform: scalarField("platform"),
-  rolloutControlUpdate: objectField("rolloutControlUpdate", Update),
-  rolloutPercentage: scalarField("rolloutPercentage"),
-  runtime: objectField("runtime", Runtime),
-  runtimeVersion: scalarField("runtimeVersion"),
-  sourceMapUrl: scalarField("sourceMapUrl"),
-  updatedAt: scalarField("updatedAt"),
-  workflowJob: objectField("workflowJob", WorkflowJob),
+  expoGoSDKVersion: scalarField("expoGoSDKVersion", { type: "String" }),
+  fingerprint: objectField("fingerprint", Fingerprint, undefined, "Fingerprint"),
+  gitCommitHash: scalarField("gitCommitHash", { type: "String" }),
+  group: scalarField("group", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  insights: objectField("insights", UpdateInsights, undefined, "UpdateInsights!"),
+  isGitWorkingTreeDirty: scalarField("isGitWorkingTreeDirty", { type: "Boolean!" }),
+  isRollBackToEmbedded: scalarField("isRollBackToEmbedded", { type: "Boolean!" }),
+  jobRun: objectField("jobRun", JobRun, undefined, "JobRun"),
+  manifestFragment: scalarField("manifestFragment", { type: "String!" }),
+  manifestHostOverride: scalarField("manifestHostOverride", { type: "String" }),
+  manifestPermalink: scalarField("manifestPermalink", { type: "String!" }),
+  message: scalarField("message", { type: "String" }),
+  platform: scalarField("platform", { type: "String!" }),
+  rolloutControlUpdate: objectField("rolloutControlUpdate", Update, undefined, "Update"),
+  rolloutPercentage: scalarField("rolloutPercentage", { type: "Int" }),
+  runtime: objectField("runtime", Runtime, undefined, "Runtime!"),
+  runtimeVersion: scalarField("runtimeVersion", { type: "String!" }),
+  sourceMapUrl: scalarField("sourceMapUrl", { type: "String" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  workflowJob: objectField("workflowJob", WorkflowJob, undefined, "WorkflowJob"),
 };
 
 const UpdateBranchFields: TypeMeta["fields"] = {
-  app: objectField("app", App),
-  appId: scalarField("appId"),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  lastDeletionAttemptTime: scalarField("lastDeletionAttemptTime"),
-  latestActivity: scalarField("latestActivity"),
-  name: scalarField("name"),
-  runtimes: connectionField("runtimes", Runtime, {
-    after: "String",
-    before: "String",
-    filter: "RuntimeFilterInput",
-    first: "Int",
-    last: "Int",
+  app: objectField("app", App, undefined, "App!"),
+  appId: scalarField("appId", { type: "ID!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  lastDeletionAttemptTime: scalarField("lastDeletionAttemptTime", {
+    type: "DateTime",
+    check: "string",
   }),
-  updatedAt: scalarField("updatedAt"),
+  latestActivity: scalarField("latestActivity", { type: "DateTime!", check: "string" }),
+  name: scalarField("name", { type: "String!" }),
+  runtimes: connectionField(
+    "runtimes",
+    Runtime,
+    { after: "String", before: "String", filter: "RuntimeFilterInput", first: "Int", last: "Int" },
+    "RuntimesConnection!",
+  ),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
   updateGroups: scalarField("updateGroups", {
     argTypes: { filter: "UpdatesFilter", limit: "Int!", offset: "Int!" },
+    type: "[[Update!]!]!",
   }),
-  updateGroupsPaginated: connectionField("updateGroupsPaginated", Update, {
-    after: "String",
-    before: "String",
-    filter: "UpdatesFilterV2",
-    first: "Int",
-    last: "Int",
-  }),
-  updates: listField("updates", Update, { filter: "UpdatesFilter", limit: "Int!", offset: "Int!" }),
+  updateGroupsPaginated: connectionField(
+    "updateGroupsPaginated",
+    Update,
+    { after: "String", before: "String", filter: "UpdatesFilterV2", first: "Int", last: "Int" },
+    "UpdateGroupsConnection!",
+  ),
+  updates: listField(
+    "updates",
+    Update,
+    { filter: "UpdatesFilter", limit: "Int!", offset: "Int!" },
+    "[Update!]!",
+  ),
 };
 
 const UpdateBranchMutationFields: TypeMeta["fields"] = {
-  createUpdateBranchForApp: objectField("createUpdateBranchForApp", UpdateBranch, {
-    appId: "ID!",
-    name: "String!",
-  }),
-  deleteUpdateBranch: objectField("deleteUpdateBranch", DeleteUpdateBranchResult, {
-    branchId: "ID!",
-  }),
-  editUpdateBranch: objectField("editUpdateBranch", UpdateBranch, {
-    input: "EditUpdateBranchInput!",
-  }),
-  publishUpdateGroups: listField("publishUpdateGroups", Update, {
-    publishUpdateGroupsInput: "[PublishUpdateGroupInput!]!",
-  }),
-  scheduleUpdateBranchDeletion: objectField("scheduleUpdateBranchDeletion", BackgroundJobReceipt, {
-    branchId: "ID!",
-  }),
+  createUpdateBranchForApp: objectField(
+    "createUpdateBranchForApp",
+    UpdateBranch,
+    { appId: "ID!", name: "String!" },
+    "UpdateBranch!",
+  ),
+  deleteUpdateBranch: objectField(
+    "deleteUpdateBranch",
+    DeleteUpdateBranchResult,
+    { branchId: "ID!" },
+    "DeleteUpdateBranchResult!",
+  ),
+  editUpdateBranch: objectField(
+    "editUpdateBranch",
+    UpdateBranch,
+    { input: "EditUpdateBranchInput!" },
+    "UpdateBranch!",
+  ),
+  publishUpdateGroups: listField(
+    "publishUpdateGroups",
+    Update,
+    { publishUpdateGroupsInput: "[PublishUpdateGroupInput!]!" },
+    "[Update!]!",
+  ),
+  scheduleUpdateBranchDeletion: objectField(
+    "scheduleUpdateBranchDeletion",
+    BackgroundJobReceipt,
+    { branchId: "ID!" },
+    "BackgroundJobReceipt!",
+  ),
 };
 
 const UpdateChannelFields: TypeMeta["fields"] = {
-  app: objectField("app", App),
-  appId: scalarField("appId"),
-  branchMapping: scalarField("branchMapping"),
-  buildCount: scalarField("buildCount"),
+  app: objectField("app", App, undefined, "App!"),
+  appId: scalarField("appId", { type: "ID!" }),
+  branchMapping: scalarField("branchMapping", { type: "String!" }),
+  buildCount: scalarField("buildCount", { type: "Int!" }),
   buildsAndEmbeddedUpdatesPaginated: connectionField(
     "buildsAndEmbeddedUpdatesPaginated",
     ChannelBuildOrEmbeddedUpdate,
     { after: "String", before: "String", first: "Int", last: "Int" },
+    "ChannelBuildsAndEmbeddedUpdatesConnection!",
   ),
-  createdAt: scalarField("createdAt"),
-  embeddedUpdateCount: scalarField("embeddedUpdateCount"),
-  id: scalarField("id"),
-  isPaused: scalarField("isPaused"),
-  isProtected: scalarField("isProtected"),
-  lastDeletionAttemptTime: scalarField("lastDeletionAttemptTime"),
-  latestRuntimes: connectionField("latestRuntimes", RuntimeWithLastActivity, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  embeddedUpdateCount: scalarField("embeddedUpdateCount", { type: "Int!" }),
+  id: scalarField("id", { type: "ID!" }),
+  isPaused: scalarField("isPaused", { type: "Boolean!" }),
+  isProtected: scalarField("isProtected", { type: "Boolean!" }),
+  lastDeletionAttemptTime: scalarField("lastDeletionAttemptTime", {
+    type: "DateTime",
+    check: "string",
   }),
-  name: scalarField("name"),
-  runtimeInsights: objectField("runtimeInsights", UpdateChannelRuntimeInsights),
-  updateBranches: listField("updateBranches", UpdateBranch, { limit: "Int!", offset: "Int!" }),
-  updatedAt: scalarField("updatedAt"),
+  latestRuntimes: connectionField(
+    "latestRuntimes",
+    RuntimeWithLastActivity,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "ChannelRuntimesConnection!",
+  ),
+  name: scalarField("name", { type: "String!" }),
+  runtimeInsights: objectField(
+    "runtimeInsights",
+    UpdateChannelRuntimeInsights,
+    undefined,
+    "UpdateChannelRuntimeInsights!",
+  ),
+  updateBranches: listField(
+    "updateBranches",
+    UpdateBranch,
+    { limit: "Int!", offset: "Int!" },
+    "[UpdateBranch!]!",
+  ),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const UpdateChannelMutationFields: TypeMeta["fields"] = {
-  createUpdateChannelForApp: objectField("createUpdateChannelForApp", UpdateChannel, {
-    appId: "ID!",
-    branchMapping: "String",
-    name: "String!",
-  }),
-  deleteUpdateChannel: objectField("deleteUpdateChannel", DeleteUpdateChannelResult, {
-    channelId: "ID!",
-  }),
-  editUpdateChannel: objectField("editUpdateChannel", UpdateChannel, {
-    branchMapping: "String!",
-    channelId: "ID!",
-  }),
-  pauseUpdateChannel: objectField("pauseUpdateChannel", UpdateChannel, { channelId: "ID!" }),
-  protectUpdateChannel: objectField("protectUpdateChannel", UpdateChannel, { channelId: "ID!" }),
-  resumeUpdateChannel: objectField("resumeUpdateChannel", UpdateChannel, { channelId: "ID!" }),
+  createUpdateChannelForApp: objectField(
+    "createUpdateChannelForApp",
+    UpdateChannel,
+    { appId: "ID!", branchMapping: "String", name: "String!" },
+    "UpdateChannel!",
+  ),
+  deleteUpdateChannel: objectField(
+    "deleteUpdateChannel",
+    DeleteUpdateChannelResult,
+    { channelId: "ID!" },
+    "DeleteUpdateChannelResult!",
+  ),
+  editUpdateChannel: objectField(
+    "editUpdateChannel",
+    UpdateChannel,
+    { branchMapping: "String!", channelId: "ID!" },
+    "UpdateChannel!",
+  ),
+  pauseUpdateChannel: objectField(
+    "pauseUpdateChannel",
+    UpdateChannel,
+    { channelId: "ID!" },
+    "UpdateChannel!",
+  ),
+  protectUpdateChannel: objectField(
+    "protectUpdateChannel",
+    UpdateChannel,
+    { channelId: "ID!" },
+    "UpdateChannel!",
+  ),
+  resumeUpdateChannel: objectField(
+    "resumeUpdateChannel",
+    UpdateChannel,
+    { channelId: "ID!" },
+    "UpdateChannel!",
+  ),
   scheduleUpdateChannelDeletion: objectField(
     "scheduleUpdateChannelDeletion",
     BackgroundJobReceipt,
     { channelId: "ID!" },
+    "BackgroundJobReceipt!",
   ),
-  unprotectUpdateChannel: objectField("unprotectUpdateChannel", UpdateChannel, {
-    channelId: "ID!",
-  }),
+  unprotectUpdateChannel: objectField(
+    "unprotectUpdateChannel",
+    UpdateChannel,
+    { channelId: "ID!" },
+    "UpdateChannel!",
+  ),
 };
 
 const UpdateChannelRuntimeInsightsFields: TypeMeta["fields"] = {
@@ -21522,176 +23549,231 @@ const UpdateChannelRuntimeInsightsFields: TypeMeta["fields"] = {
     "cumulativeMetricsOverTime",
     ChannelRuntimeCumulativeMetricsOverTimeData,
     { runtimeVersion: "String!", timespan: "InsightsTimespan!" },
+    "ChannelRuntimeCumulativeMetricsOverTimeData!",
   ),
   embeddedUpdateTotalUniqueUsers: scalarField("embeddedUpdateTotalUniqueUsers", {
     argTypes: { runtimeVersion: "String!", timespan: "InsightsTimespan!" },
+    type: "Int!",
   }),
-  id: scalarField("id"),
-  mostPopularUpdates: listField("mostPopularUpdates", Update, {
-    runtimeVersion: "String!",
-    timespan: "InsightsTimespan!",
-  }),
-  uniqueUsersOverTime: objectField("uniqueUsersOverTime", UniqueUsersOverTimeData, {
-    runtimeVersion: "String!",
-    timespan: "InsightsTimespan!",
-  }),
+  id: scalarField("id", { type: "ID!" }),
+  mostPopularUpdates: listField(
+    "mostPopularUpdates",
+    Update,
+    { runtimeVersion: "String!", timespan: "InsightsTimespan!" },
+    "[Update!]!",
+  ),
+  uniqueUsersOverTime: objectField(
+    "uniqueUsersOverTime",
+    UniqueUsersOverTimeData,
+    { runtimeVersion: "String!", timespan: "InsightsTimespan!" },
+    "UniqueUsersOverTimeData!",
+  ),
 };
 
 const UpdateDeploymentEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Deployment),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Deployment, undefined, "Deployment!"),
 };
 
 const UpdateDeploymentsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", UpdateDeploymentEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", UpdateDeploymentEdge, undefined, "[UpdateDeploymentEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const UpdateDiffReceiptFields: TypeMeta["fields"] = {
-  appId: scalarField("appId"),
-  baseUpdate: objectField("baseUpdate", Update),
-  baseUpdateId: scalarField("baseUpdateId"),
-  createdAt: scalarField("createdAt"),
-  downloadUrl: scalarField("downloadUrl"),
-  errorCode: scalarField("errorCode"),
-  errorMessage: scalarField("errorMessage"),
-  fileSize: scalarField("fileSize"),
-  id: scalarField("id"),
-  state: scalarField("state"),
-  updatedAt: scalarField("updatedAt"),
-  updateId: scalarField("updateId"),
+  appId: scalarField("appId", { type: "ID!" }),
+  baseUpdate: objectField("baseUpdate", Update, undefined, "Update"),
+  baseUpdateId: scalarField("baseUpdateId", { type: "ID!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  downloadUrl: scalarField("downloadUrl", { type: "String" }),
+  errorCode: scalarField("errorCode", { type: "String" }),
+  errorMessage: scalarField("errorMessage", { type: "String" }),
+  fileSize: scalarField("fileSize", { type: "Int" }),
+  id: scalarField("id", { type: "ID!" }),
+  state: scalarField("state", { type: "String!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  updateId: scalarField("updateId", { type: "ID!" }),
 };
 
 const UpdateDiffReceiptConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", UpdateDiffReceiptEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", UpdateDiffReceiptEdge, undefined, "[UpdateDiffReceiptEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const UpdateDiffReceiptEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", UpdateDiffReceipt),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", UpdateDiffReceipt, undefined, "UpdateDiffReceipt!"),
 };
 
 const UpdateGroupFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  updates: listField("updates", Update),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  updates: listField("updates", Update, undefined, "[Update!]!"),
 };
 
 const UpdateGroupEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: listField("node", Update),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: listField("node", Update, undefined, "[Update!]!"),
 };
 
 const UpdateGroupsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", UpdateGroupEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", UpdateGroupEdge, undefined, "[UpdateGroupEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const UpdateInsightsFields: TypeMeta["fields"] = {
-  averageAssetMetrics: listField("averageAssetMetrics", AverageAssetMetrics),
-  cumulativeAverageMetrics: objectField("cumulativeAverageMetrics", CumulativeAverageMetrics),
-  cumulativeMetrics: objectField("cumulativeMetrics", CumulativeMetrics, {
-    timespan: "InsightsTimespan!",
-  }),
-  id: scalarField("id"),
-  sizeBreakdownByCategory: listField("sizeBreakdownByCategory", SizeBreakdownCategory),
+  averageAssetMetrics: listField(
+    "averageAssetMetrics",
+    AverageAssetMetrics,
+    undefined,
+    "[AverageAssetMetrics!]!",
+  ),
+  cumulativeAverageMetrics: objectField(
+    "cumulativeAverageMetrics",
+    CumulativeAverageMetrics,
+    undefined,
+    "CumulativeAverageMetrics!",
+  ),
+  cumulativeMetrics: objectField(
+    "cumulativeMetrics",
+    CumulativeMetrics,
+    { timespan: "InsightsTimespan!" },
+    "CumulativeMetrics!",
+  ),
+  id: scalarField("id", { type: "ID!" }),
+  sizeBreakdownByCategory: listField(
+    "sizeBreakdownByCategory",
+    SizeBreakdownCategory,
+    undefined,
+    "[SizeBreakdownCategory!]!",
+  ),
   totalUniqueUsers: scalarField("totalUniqueUsers", {
     argTypes: { timespan: "InsightsTimespan!" },
+    type: "Int!",
   }),
 };
 
 const UpdateMutationFields: TypeMeta["fields"] = {
-  scheduleUpdateGroupDeletion: objectField("scheduleUpdateGroupDeletion", BackgroundJobReceipt, {
-    group: "ID!",
-  }),
-  setCodeSigningInfo: objectField("setCodeSigningInfo", Update, {
-    codeSigningInfo: "CodeSigningInfoInput!",
-    updateId: "ID!",
-  }),
-  setRolloutPercentage: objectField("setRolloutPercentage", Update, {
-    percentage: "Int!",
-    updateId: "ID!",
-  }),
+  scheduleUpdateGroupDeletion: objectField(
+    "scheduleUpdateGroupDeletion",
+    BackgroundJobReceipt,
+    { group: "ID!" },
+    "BackgroundJobReceipt!",
+  ),
+  setCodeSigningInfo: objectField(
+    "setCodeSigningInfo",
+    Update,
+    { codeSigningInfo: "CodeSigningInfoInput!", updateId: "ID!" },
+    "Update!",
+  ),
+  setRolloutPercentage: objectField(
+    "setRolloutPercentage",
+    Update,
+    { percentage: "Int!", updateId: "ID!" },
+    "Update!",
+  ),
 };
 
 const UpdateQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", Update, { updateId: "ID!" }),
+  byId: objectField("byId", Update, { updateId: "ID!" }, "Update!"),
 };
 
 const UpdatesMetricsDataFields: TypeMeta["fields"] = {
-  failedInstallsDataset: objectField("failedInstallsDataset", CumulativeUpdatesDataset),
-  installsDataset: objectField("installsDataset", CumulativeUpdatesDataset),
-  labels: scalarField("labels"),
+  failedInstallsDataset: objectField(
+    "failedInstallsDataset",
+    CumulativeUpdatesDataset,
+    undefined,
+    "CumulativeUpdatesDataset!",
+  ),
+  installsDataset: objectField(
+    "installsDataset",
+    CumulativeUpdatesDataset,
+    undefined,
+    "CumulativeUpdatesDataset!",
+  ),
+  labels: scalarField("labels", { type: "[String!]!" }),
 };
 
 const UpdatesTimelineConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", UpdatesTimelineEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", UpdatesTimelineEdge, undefined, "[UpdatesTimelineEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const UpdatesTimelineEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", UpdatesTimelineItem),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", UpdatesTimelineItem, undefined, "UpdatesTimelineItem!"),
 };
 
 const UploadSessionFields: TypeMeta["fields"] = {
   createAccountScopedUploadSession: scalarField("createAccountScopedUploadSession", {
     argTypes: { accountID: "ID!", type: "AccountUploadSessionType!" },
+    type: "JSONObject!",
   }),
   createAppScopedUploadSession: scalarField("createAppScopedUploadSession", {
     argTypes: { appID: "ID!", type: "AppUploadSessionType!" },
+    type: "JSONObject!",
   }),
   createUploadSession: scalarField("createUploadSession", {
     argTypes: { filename: "String", type: "UploadSessionType!" },
+    type: "JSONObject!",
   }),
 };
 
 const UsageBudgetFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
-  limits: objectField("limits", UsageBudgetLimits),
-  remaining: objectField("remaining", UsageBudgetRemaining),
+  id: scalarField("id", { type: "ID!" }),
+  limits: objectField("limits", UsageBudgetLimits, undefined, "UsageBudgetLimits!"),
+  remaining: objectField("remaining", UsageBudgetRemaining, undefined, "UsageBudgetRemaining!"),
 };
 
 const UsageBudgetLimitsFields: TypeMeta["fields"] = {
-  builds: scalarField("builds"),
-  concurrentSandboxes: scalarField("concurrentSandboxes"),
-  sandboxMinutes: scalarField("sandboxMinutes"),
-  simulatorMinutes: scalarField("simulatorMinutes"),
+  builds: scalarField("builds", { type: "Int" }),
+  concurrentSandboxes: scalarField("concurrentSandboxes", { type: "Int" }),
+  sandboxMinutes: scalarField("sandboxMinutes", { type: "Int" }),
+  simulatorMinutes: scalarField("simulatorMinutes", { type: "Int" }),
 };
 
 const UsageBudgetMutationFields: TypeMeta["fields"] = {
-  createUsageBudget: objectField("createUsageBudget", UsageBudget, {
-    limits: "UsageBudgetLimitsInput!",
-  }),
+  createUsageBudget: objectField(
+    "createUsageBudget",
+    UsageBudget,
+    { limits: "UsageBudgetLimitsInput!" },
+    "UsageBudget!",
+  ),
 };
 
 const UsageBudgetQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", UsageBudget, { id: "ID!" }),
+  byId: objectField("byId", UsageBudget, { id: "ID!" }, "UsageBudget!"),
 };
 
 const UsageBudgetRemainingFields: TypeMeta["fields"] = {
-  builds: scalarField("builds"),
-  concurrentSandboxes: scalarField("concurrentSandboxes"),
-  sandboxMinutes: scalarField("sandboxMinutes"),
-  simulatorMinutes: scalarField("simulatorMinutes"),
+  builds: scalarField("builds", { type: "Int" }),
+  concurrentSandboxes: scalarField("concurrentSandboxes", { type: "Int" }),
+  sandboxMinutes: scalarField("sandboxMinutes", { type: "Float" }),
+  simulatorMinutes: scalarField("simulatorMinutes", { type: "Float" }),
 };
 
 const UsageMetricTotalFields: TypeMeta["fields"] = {
-  billingPeriod: objectField("billingPeriod", BillingPeriod),
-  id: scalarField("id"),
-  overageMetrics: listField("overageMetrics", EstimatedOverageAndCost),
-  planMetrics: listField("planMetrics", EstimatedUsage),
-  totalCost: scalarField("totalCost"),
+  billingPeriod: objectField("billingPeriod", BillingPeriod, undefined, "BillingPeriod!"),
+  id: scalarField("id", { type: "ID!" }),
+  overageMetrics: listField(
+    "overageMetrics",
+    EstimatedOverageAndCost,
+    undefined,
+    "[EstimatedOverageAndCost!]!",
+  ),
+  planMetrics: listField("planMetrics", EstimatedUsage, undefined, "[EstimatedUsage!]!"),
+  totalCost: scalarField("totalCost", { type: "Float!" }),
   unavailableServiceUsageMetrics: listField(
     "unavailableServiceUsageMetrics",
     UnavailableServiceUsageMetric,
+    undefined,
+    "[UnavailableServiceUsageMetric!]!",
   ),
 };
 
 const UserFields: TypeMeta["fields"] = {
-  accessTokens: listField("accessTokens", AccessToken),
-  accounts: listField("accounts", Account),
+  accessTokens: listField("accessTokens", AccessToken, undefined, "[AccessToken!]!"),
+  accounts: listField("accounts", Account, undefined, "[Account!]!"),
   activityTimelineProjectActivities: listField(
     "activityTimelineProjectActivities",
     ActivityTimelineProjectActivity,
@@ -21700,59 +23782,98 @@ const UserFields: TypeMeta["fields"] = {
       filterTypes: "[ActivityTimelineProjectActivityType!]",
       limit: "Int!",
     },
+    "[ActivityTimelineProjectActivity!]!",
   ),
-  appCount: scalarField("appCount"),
-  bestContactEmail: scalarField("bestContactEmail"),
-  created: scalarField("created"),
-  credentialLifetime: scalarField("credentialLifetime"),
-  discordUser: objectField("discordUser", DiscordUser),
-  displayName: scalarField("displayName"),
-  email: scalarField("email"),
-  emailVerified: scalarField("emailVerified"),
-  experiments: listField("experiments", ActorExperiment),
+  appCount: scalarField("appCount", { type: "Int!" }),
+  bestContactEmail: scalarField("bestContactEmail", { type: "String" }),
+  created: scalarField("created", { type: "DateTime!", check: "string" }),
+  credentialLifetime: scalarField("credentialLifetime", {
+    type: "CredentialLifetime!",
+    check: "string",
+  }),
+  discordUser: objectField("discordUser", DiscordUser, undefined, "DiscordUser"),
+  displayName: scalarField("displayName", { type: "String!" }),
+  email: scalarField("email", { type: "String!" }),
+  emailVerified: scalarField("emailVerified", { type: "Boolean!" }),
+  experiments: listField("experiments", ActorExperiment, undefined, "[ActorExperiment!]!"),
   expoServicesAppNotificationRegistrations: listField(
     "expoServicesAppNotificationRegistrations",
     ExpoServicesAppNotificationRegistration,
+    undefined,
+    "[ExpoServicesAppNotificationRegistration!]!",
   ),
-  featureGates: scalarField("featureGates", { argTypes: { filter: "[String!]" } }),
-  firstName: scalarField("firstName"),
-  fullName: scalarField("fullName"),
-  githubAppRegistrations: listField("githubAppRegistrations", GitHubAppRegistration),
-  githubUser: objectField("githubUser", GitHubUser),
-  githubUsers: listField("githubUsers", GitHubUser),
-  hasPassword: scalarField("hasPassword"),
-  hasPendingUserInvitations: scalarField("hasPendingUserInvitations"),
-  id: scalarField("id"),
-  isExpoAdmin: scalarField("isExpoAdmin"),
-  isSecondFactorAuthenticationEnabled: scalarField("isSecondFactorAuthenticationEnabled"),
-  isStaffModeEnabled: scalarField("isStaffModeEnabled"),
-  lastDeletionAttemptTime: scalarField("lastDeletionAttemptTime"),
-  lastName: scalarField("lastName"),
-  newEmailPendingVerification: scalarField("newEmailPendingVerification"),
-  oAuthIdentities: listField("oAuthIdentities", OAuthIdentity),
-  onboardingOrganization: objectField("onboardingOrganization", Account),
-  passkeyCredentials: listField("passkeyCredentials", UserPasskeyCredential),
-  pendingUserInvitations: listField("pendingUserInvitations", UserInvitation),
-  pinnedApps: listField("pinnedApps", App),
-  pinnedDashboardViews: listField("pinnedDashboardViews", PinnedDashboardView),
-  preferences: objectField("preferences", UserPreferences),
-  primaryAccount: objectField("primaryAccount", Account),
-  primaryAccountProfileImageUrl: scalarField("primaryAccountProfileImageUrl"),
-  profilePhoto: scalarField("profilePhoto"),
-  secondFactorDevices: listField("secondFactorDevices", UserSecondFactorDevice),
-  snacks: listField("snacks", Snack, { limit: "Int!", offset: "Int!" }),
-  username: scalarField("username"),
-  websiteNotificationsPaginated: connectionField("websiteNotificationsPaginated", Notification, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
+  featureGates: scalarField("featureGates", {
+    argTypes: { filter: "[String!]" },
+    type: "JSONObject!",
   }),
+  firstName: scalarField("firstName", { type: "String" }),
+  fullName: scalarField("fullName", { type: "String" }),
+  githubAppRegistrations: listField(
+    "githubAppRegistrations",
+    GitHubAppRegistration,
+    undefined,
+    "[GitHubAppRegistration]!",
+  ),
+  githubUser: objectField("githubUser", GitHubUser, undefined, "GitHubUser"),
+  githubUsers: listField("githubUsers", GitHubUser, undefined, "[GitHubUser!]!"),
+  hasPassword: scalarField("hasPassword", { type: "Boolean!" }),
+  hasPendingUserInvitations: scalarField("hasPendingUserInvitations", { type: "Boolean!" }),
+  id: scalarField("id", { type: "ID!" }),
+  isExpoAdmin: scalarField("isExpoAdmin", { type: "Boolean!" }),
+  isSecondFactorAuthenticationEnabled: scalarField("isSecondFactorAuthenticationEnabled", {
+    type: "Boolean!",
+  }),
+  isStaffModeEnabled: scalarField("isStaffModeEnabled", { type: "Boolean!" }),
+  lastDeletionAttemptTime: scalarField("lastDeletionAttemptTime", {
+    type: "DateTime",
+    check: "string",
+  }),
+  lastName: scalarField("lastName", { type: "String" }),
+  newEmailPendingVerification: scalarField("newEmailPendingVerification", { type: "String" }),
+  oAuthIdentities: listField("oAuthIdentities", OAuthIdentity, undefined, "[OAuthIdentity!]!"),
+  onboardingOrganization: objectField("onboardingOrganization", Account, undefined, "Account"),
+  passkeyCredentials: listField(
+    "passkeyCredentials",
+    UserPasskeyCredential,
+    undefined,
+    "[UserPasskeyCredential!]!",
+  ),
+  pendingUserInvitations: listField(
+    "pendingUserInvitations",
+    UserInvitation,
+    undefined,
+    "[UserInvitation!]!",
+  ),
+  pinnedApps: listField("pinnedApps", App, undefined, "[App!]!"),
+  pinnedDashboardViews: listField(
+    "pinnedDashboardViews",
+    PinnedDashboardView,
+    undefined,
+    "[PinnedDashboardView!]!",
+  ),
+  preferences: objectField("preferences", UserPreferences, undefined, "UserPreferences!"),
+  primaryAccount: objectField("primaryAccount", Account, undefined, "Account!"),
+  primaryAccountProfileImageUrl: scalarField("primaryAccountProfileImageUrl", { type: "String!" }),
+  profilePhoto: scalarField("profilePhoto", { type: "String!" }),
+  secondFactorDevices: listField(
+    "secondFactorDevices",
+    UserSecondFactorDevice,
+    undefined,
+    "[UserSecondFactorDevice!]!",
+  ),
+  snacks: listField("snacks", Snack, { limit: "Int!", offset: "Int!" }, "[Snack!]!"),
+  username: scalarField("username", { type: "String!" }),
+  websiteNotificationsPaginated: connectionField(
+    "websiteNotificationsPaginated",
+    Notification,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "WebsiteNotificationsConnection!",
+  ),
 };
 
 const UserActorFields: TypeMeta["fields"] = {
-  accessTokens: listField("accessTokens", AccessToken),
-  accounts: listField("accounts", Account),
+  accessTokens: listField("accessTokens", AccessToken, undefined, "[AccessToken!]!"),
+  accounts: listField("accounts", Account, undefined, "[Account!]!"),
   activityTimelineProjectActivities: listField(
     "activityTimelineProjectActivities",
     ActivityTimelineProjectActivity,
@@ -21761,124 +23882,172 @@ const UserActorFields: TypeMeta["fields"] = {
       filterTypes: "[ActivityTimelineProjectActivityType!]",
       limit: "Int!",
     },
+    "[ActivityTimelineProjectActivity!]!",
   ),
-  appCount: scalarField("appCount"),
-  bestContactEmail: scalarField("bestContactEmail"),
-  created: scalarField("created"),
-  credentialLifetime: scalarField("credentialLifetime"),
-  discordUser: objectField("discordUser", DiscordUser),
-  displayName: scalarField("displayName"),
-  experiments: listField("experiments", ActorExperiment),
+  appCount: scalarField("appCount", { type: "Int!" }),
+  bestContactEmail: scalarField("bestContactEmail", { type: "String" }),
+  created: scalarField("created", { type: "DateTime!", check: "string" }),
+  credentialLifetime: scalarField("credentialLifetime", {
+    type: "CredentialLifetime!",
+    check: "string",
+  }),
+  discordUser: objectField("discordUser", DiscordUser, undefined, "DiscordUser"),
+  displayName: scalarField("displayName", { type: "String!" }),
+  experiments: listField("experiments", ActorExperiment, undefined, "[ActorExperiment!]!"),
   expoServicesAppNotificationRegistrations: listField(
     "expoServicesAppNotificationRegistrations",
     ExpoServicesAppNotificationRegistration,
+    undefined,
+    "[ExpoServicesAppNotificationRegistration!]!",
   ),
-  featureGates: scalarField("featureGates", { argTypes: { filter: "[String!]" } }),
-  firstName: scalarField("firstName"),
-  fullName: scalarField("fullName"),
-  githubAppRegistrations: listField("githubAppRegistrations", GitHubAppRegistration),
-  githubUser: objectField("githubUser", GitHubUser),
-  githubUsers: listField("githubUsers", GitHubUser),
-  id: scalarField("id"),
-  isExpoAdmin: scalarField("isExpoAdmin"),
-  isStaffModeEnabled: scalarField("isStaffModeEnabled"),
-  lastDeletionAttemptTime: scalarField("lastDeletionAttemptTime"),
-  lastName: scalarField("lastName"),
-  pinnedApps: listField("pinnedApps", App),
-  preferences: objectField("preferences", UserPreferences),
-  primaryAccount: objectField("primaryAccount", Account),
-  primaryAccountProfileImageUrl: scalarField("primaryAccountProfileImageUrl"),
-  profilePhoto: scalarField("profilePhoto"),
-  snacks: listField("snacks", Snack, { limit: "Int!", offset: "Int!" }),
-  username: scalarField("username"),
-  websiteNotificationsPaginated: connectionField("websiteNotificationsPaginated", Notification, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
+  featureGates: scalarField("featureGates", {
+    argTypes: { filter: "[String!]" },
+    type: "JSONObject!",
   }),
+  firstName: scalarField("firstName", { type: "String" }),
+  fullName: scalarField("fullName", { type: "String" }),
+  githubAppRegistrations: listField(
+    "githubAppRegistrations",
+    GitHubAppRegistration,
+    undefined,
+    "[GitHubAppRegistration]!",
+  ),
+  githubUser: objectField("githubUser", GitHubUser, undefined, "GitHubUser"),
+  githubUsers: listField("githubUsers", GitHubUser, undefined, "[GitHubUser!]!"),
+  id: scalarField("id", { type: "ID!" }),
+  isExpoAdmin: scalarField("isExpoAdmin", { type: "Boolean!" }),
+  isStaffModeEnabled: scalarField("isStaffModeEnabled", { type: "Boolean!" }),
+  lastDeletionAttemptTime: scalarField("lastDeletionAttemptTime", {
+    type: "DateTime",
+    check: "string",
+  }),
+  lastName: scalarField("lastName", { type: "String" }),
+  pinnedApps: listField("pinnedApps", App, undefined, "[App!]!"),
+  preferences: objectField("preferences", UserPreferences, undefined, "UserPreferences!"),
+  primaryAccount: objectField("primaryAccount", Account, undefined, "Account!"),
+  primaryAccountProfileImageUrl: scalarField("primaryAccountProfileImageUrl", { type: "String!" }),
+  profilePhoto: scalarField("profilePhoto", { type: "String!" }),
+  snacks: listField("snacks", Snack, { limit: "Int!", offset: "Int!" }, "[Snack!]!"),
+  username: scalarField("username", { type: "String!" }),
+  websiteNotificationsPaginated: connectionField(
+    "websiteNotificationsPaginated",
+    Notification,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "WebsiteNotificationsConnection!",
+  ),
 };
 
 const UserActorPublicDataFields: TypeMeta["fields"] = {
-  firstName: scalarField("firstName"),
-  id: scalarField("id"),
-  lastName: scalarField("lastName"),
-  primaryAccountProfileImageUrl: scalarField("primaryAccountProfileImageUrl"),
-  snacks: listField("snacks", Snack, { limit: "Int!", offset: "Int!" }),
-  username: scalarField("username"),
+  firstName: scalarField("firstName", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  lastName: scalarField("lastName", { type: "String" }),
+  primaryAccountProfileImageUrl: scalarField("primaryAccountProfileImageUrl", { type: "String!" }),
+  snacks: listField("snacks", Snack, { limit: "Int!", offset: "Int!" }, "[Snack!]!"),
+  username: scalarField("username", { type: "String!" }),
 };
 
 const UserActorPublicDataQueryFields: TypeMeta["fields"] = {
-  byUsername: objectField("byUsername", UserActorPublicData, { username: "String!" }),
+  byUsername: objectField(
+    "byUsername",
+    UserActorPublicData,
+    { username: "String!" },
+    "UserActorPublicData!",
+  ),
 };
 
 const UserAppPinMutationFields: TypeMeta["fields"] = {
-  pinApp: scalarField("pinApp", { argTypes: { appId: "ID!" } }),
-  unpinApp: scalarField("unpinApp", { argTypes: { appId: "ID!" } }),
+  pinApp: scalarField("pinApp", { argTypes: { appId: "ID!" }, type: "ID!" }),
+  unpinApp: scalarField("unpinApp", { argTypes: { appId: "ID!" }, type: "ID" }),
 };
 
 const UserAuditLogFields: TypeMeta["fields"] = {
-  actor: objectField("actor", Actor),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  ip: scalarField("ip"),
-  metadata: scalarField("metadata"),
-  targetEntityId: scalarField("targetEntityId"),
-  targetEntityMutationType: scalarField("targetEntityMutationType"),
-  targetEntityTypeName: scalarField("targetEntityTypeName"),
-  targetEntityTypePublicName: scalarField("targetEntityTypePublicName"),
-  userActor: objectField("userActor", UserActor),
-  websiteMessage: scalarField("websiteMessage"),
+  actor: objectField("actor", Actor, undefined, "Actor!"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  ip: scalarField("ip", { type: "String" }),
+  metadata: scalarField("metadata", { type: "JSONObject" }),
+  targetEntityId: scalarField("targetEntityId", { type: "ID!" }),
+  targetEntityMutationType: scalarField("targetEntityMutationType", {
+    type: "TargetEntityMutationType!",
+    check: "string",
+  }),
+  targetEntityTypeName: scalarField("targetEntityTypeName", {
+    type: "UserEntityTypeName!",
+    check: "string",
+  }),
+  targetEntityTypePublicName: scalarField("targetEntityTypePublicName", { type: "String!" }),
+  userActor: objectField("userActor", UserActor, undefined, "UserActor!"),
+  websiteMessage: scalarField("websiteMessage", { type: "String!" }),
 };
 
 const UserAuditLogConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", UserAuditLogEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", UserAuditLogEdge, undefined, "[UserAuditLogEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const UserAuditLogEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", UserAuditLog),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", UserAuditLog, undefined, "UserAuditLog!"),
 };
 
 const UserAuditLogMutationFields: TypeMeta["fields"] = {
-  exportUserAuditLogs: objectField("exportUserAuditLogs", BackgroundJobReceipt, {
-    exportInput: "UserAuditLogExportInput!",
-  }),
+  exportUserAuditLogs: objectField(
+    "exportUserAuditLogs",
+    BackgroundJobReceipt,
+    { exportInput: "UserAuditLogExportInput!" },
+    "BackgroundJobReceipt!",
+  ),
 };
 
 const UserAuditLogQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", UserAuditLog, { auditLogId: "ID!" }),
-  byUserIdPaginated: connectionField("byUserIdPaginated", UserAuditLog, {
-    after: "String",
-    before: "String",
-    filter: "UserAuditLogFilterInput",
-    first: "Int",
-    last: "Int",
-    userId: "ID!",
-  }),
-  typeNamesMap: listField("typeNamesMap", UserLogNameTypeMapping),
+  byId: objectField("byId", UserAuditLog, { auditLogId: "ID!" }, "UserAuditLog!"),
+  byUserIdPaginated: connectionField(
+    "byUserIdPaginated",
+    UserAuditLog,
+    {
+      after: "String",
+      before: "String",
+      filter: "UserAuditLogFilterInput",
+      first: "Int",
+      last: "Int",
+      userId: "ID!",
+    },
+    "UserAuditLogConnection!",
+  ),
+  typeNamesMap: listField(
+    "typeNamesMap",
+    UserLogNameTypeMapping,
+    undefined,
+    "[UserLogNameTypeMapping!]!",
+  ),
 };
 
 const UserDashboardViewPinMutationFields: TypeMeta["fields"] = {
-  pinDashboardView: objectField("pinDashboardView", PinnedDashboardView, {
-    accountId: "ID!",
-    view: "DashboardViewPin!",
-  }),
-  unpinDashboardView: objectField("unpinDashboardView", PinnedDashboardView, { accountId: "ID!" }),
+  pinDashboardView: objectField(
+    "pinDashboardView",
+    PinnedDashboardView,
+    { accountId: "ID!", view: "DashboardViewPin!" },
+    "PinnedDashboardView!",
+  ),
+  unpinDashboardView: objectField(
+    "unpinDashboardView",
+    PinnedDashboardView,
+    { accountId: "ID!" },
+    "PinnedDashboardView",
+  ),
 };
 
 const UserInvitationFields: TypeMeta["fields"] = {
-  accountName: scalarField("accountName"),
-  accountProfileImageUrl: scalarField("accountProfileImageUrl"),
-  accountRequiresTwoFactor: scalarField("accountRequiresTwoFactor"),
-  created: scalarField("created"),
-  email: scalarField("email"),
-  expires: scalarField("expires"),
-  id: scalarField("id"),
-  isForOrganization: scalarField("isForOrganization"),
-  permissions: scalarField("permissions"),
-  role: scalarField("role"),
+  accountName: scalarField("accountName", { type: "String!" }),
+  accountProfileImageUrl: scalarField("accountProfileImageUrl", { type: "String!" }),
+  accountRequiresTwoFactor: scalarField("accountRequiresTwoFactor", { type: "Boolean!" }),
+  created: scalarField("created", { type: "DateTime!", check: "string" }),
+  email: scalarField("email", { type: "String!" }),
+  expires: scalarField("expires", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  isForOrganization: scalarField("isForOrganization", { type: "Boolean!" }),
+  permissions: scalarField("permissions", { type: "[Permission!]!", check: "string" }),
+  role: scalarField("role", { type: "Role!", check: "string" }),
 };
 
 const UserInvitationMutationFields: TypeMeta["fields"] = {
@@ -21886,732 +24055,1118 @@ const UserInvitationMutationFields: TypeMeta["fields"] = {
     "acceptUserInvitationAsViewer",
     AcceptUserInvitationResult,
     { id: "ID!" },
+    "AcceptUserInvitationResult!",
   ),
   acceptUserInvitationByTokenAsViewer: objectField(
     "acceptUserInvitationByTokenAsViewer",
     AcceptUserInvitationResult,
     { token: "ID!" },
+    "AcceptUserInvitationResult!",
   ),
-  createUserInvitationForAccount: objectField("createUserInvitationForAccount", UserInvitation, {
-    accountID: "ID!",
-    email: "String!",
-    permissions: "[Permission]!",
-  }),
-  deleteUserInvitation: objectField("deleteUserInvitation", RescindUserInvitationResult, {
-    id: "ID!",
-  }),
+  createUserInvitationForAccount: objectField(
+    "createUserInvitationForAccount",
+    UserInvitation,
+    { accountID: "ID!", email: "String!", permissions: "[Permission]!" },
+    "UserInvitation!",
+  ),
+  deleteUserInvitation: objectField(
+    "deleteUserInvitation",
+    RescindUserInvitationResult,
+    { id: "ID!" },
+    "RescindUserInvitationResult!",
+  ),
   deleteUserInvitationByToken: objectField(
     "deleteUserInvitationByToken",
     RescindUserInvitationResult,
     { token: "ID!" },
+    "RescindUserInvitationResult!",
   ),
-  resendUserInvitation: objectField("resendUserInvitation", UserInvitation, { id: "ID!" }),
-  updateUserInvitationPermissions: objectField("updateUserInvitationPermissions", UserInvitation, {
-    invitationID: "ID!",
-    permissions: "[Permission]!",
-  }),
+  resendUserInvitation: objectField(
+    "resendUserInvitation",
+    UserInvitation,
+    { id: "ID!" },
+    "UserInvitation!",
+  ),
+  updateUserInvitationPermissions: objectField(
+    "updateUserInvitationPermissions",
+    UserInvitation,
+    { invitationID: "ID!", permissions: "[Permission]!" },
+    "UserInvitation!",
+  ),
 };
 
 const UserInvitationPublicDataFields: TypeMeta["fields"] = {
-  accountName: scalarField("accountName"),
-  accountProfileImageUrl: scalarField("accountProfileImageUrl"),
-  accountProfilePhoto: scalarField("accountProfilePhoto"),
-  accountRequiresTwoFactor: scalarField("accountRequiresTwoFactor"),
-  created: scalarField("created"),
-  email: scalarField("email"),
-  expires: scalarField("expires"),
-  id: scalarField("id"),
-  isForOrganization: scalarField("isForOrganization"),
+  accountName: scalarField("accountName", { type: "String!" }),
+  accountProfileImageUrl: scalarField("accountProfileImageUrl", { type: "String!" }),
+  accountProfilePhoto: scalarField("accountProfilePhoto", { type: "String" }),
+  accountRequiresTwoFactor: scalarField("accountRequiresTwoFactor", { type: "Boolean!" }),
+  created: scalarField("created", { type: "DateTime!", check: "string" }),
+  email: scalarField("email", { type: "String!" }),
+  expires: scalarField("expires", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  isForOrganization: scalarField("isForOrganization", { type: "Boolean!" }),
 };
 
 const UserInvitationPublicDataQueryFields: TypeMeta["fields"] = {
-  byToken: objectField("byToken", UserInvitationPublicData, { token: "ID!" }),
+  byToken: objectField(
+    "byToken",
+    UserInvitationPublicData,
+    { token: "ID!" },
+    "UserInvitationPublicData!",
+  ),
 };
 
 const UserLogNameTypeMappingFields: TypeMeta["fields"] = {
-  publicName: scalarField("publicName"),
-  typeName: scalarField("typeName"),
+  publicName: scalarField("publicName", { type: "String!" }),
+  typeName: scalarField("typeName", { type: "UserEntityTypeName!", check: "string" }),
 };
 
 const UserPasskeyCredentialFields: TypeMeta["fields"] = {
-  aaguid: scalarField("aaguid"),
-  createdAt: scalarField("createdAt"),
-  credentialDeviceType: scalarField("credentialDeviceType"),
-  id: scalarField("id"),
-  isPostQuantum: scalarField("isPostQuantum"),
-  lastUsedAt: scalarField("lastUsedAt"),
-  name: scalarField("name"),
+  aaguid: scalarField("aaguid", { type: "ID" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  credentialDeviceType: scalarField("credentialDeviceType", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  isPostQuantum: scalarField("isPostQuantum", { type: "Boolean!" }),
+  lastUsedAt: scalarField("lastUsedAt", { type: "DateTime", check: "string" }),
+  name: scalarField("name", { type: "String!" }),
 };
 
 const UserPermissionFields: TypeMeta["fields"] = {
-  actor: objectField("actor", Actor),
-  id: scalarField("id"),
-  permissions: scalarField("permissions"),
-  role: scalarField("role"),
-  userActor: objectField("userActor", UserActor),
+  actor: objectField("actor", Actor, undefined, "Actor!"),
+  id: scalarField("id", { type: "ID!" }),
+  permissions: scalarField("permissions", { type: "[Permission!]!", check: "string" }),
+  role: scalarField("role", { type: "Role!", check: "string" }),
+  userActor: objectField("userActor", UserActor, undefined, "UserActor"),
 };
 
 const UserPreferenceFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  key: scalarField("key"),
-  updatedAt: scalarField("updatedAt"),
-  value: scalarField("value"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  key: scalarField("key", { type: "String!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  value: scalarField("value", { type: "JSON!" }),
 };
 
 const UserPreferenceMutationFields: TypeMeta["fields"] = {
-  delete: objectField("delete", UserPreference, { key: "String!" }),
-  set: objectField("set", UserPreference, { key: "String!", value: "JSON!" }),
+  delete: objectField("delete", UserPreference, { key: "String!" }, "UserPreference"),
+  set: objectField("set", UserPreference, { key: "String!", value: "JSON!" }, "UserPreference!"),
 };
 
 const UserPreferenceQueryFields: TypeMeta["fields"] = {
-  get: objectField("get", UserPreference, { key: "String!" }),
+  get: objectField("get", UserPreference, { key: "String!" }, "UserPreference"),
 };
 
 const UserPreferencesFields: TypeMeta["fields"] = {
-  onboarding: objectField("onboarding", UserPreferencesOnboarding),
+  onboarding: objectField(
+    "onboarding",
+    UserPreferencesOnboarding,
+    undefined,
+    "UserPreferencesOnboarding",
+  ),
 };
 
 const UserPreferencesOnboardingFields: TypeMeta["fields"] = {
-  appId: scalarField("appId"),
-  deviceType: scalarField("deviceType"),
-  environment: scalarField("environment"),
-  isCLIDone: scalarField("isCLIDone"),
-  lastUsed: scalarField("lastUsed"),
-  platform: scalarField("platform"),
+  appId: scalarField("appId", { type: "ID!" }),
+  deviceType: scalarField("deviceType", { type: "OnboardingDeviceType", check: "string" }),
+  environment: scalarField("environment", { type: "OnboardingEnvironment", check: "string" }),
+  isCLIDone: scalarField("isCLIDone", { type: "Boolean" }),
+  lastUsed: scalarField("lastUsed", { type: "String!" }),
+  platform: scalarField("platform", { type: "AppPlatform", check: "string" }),
 };
 
 const UserSecondFactorDeviceFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  isCertified: scalarField("isCertified"),
-  isPrimary: scalarField("isPrimary"),
-  method: scalarField("method"),
-  name: scalarField("name"),
-  smsPhoneNumber: scalarField("smsPhoneNumber"),
-  updatedAt: scalarField("updatedAt"),
-  user: objectField("user", User),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  isCertified: scalarField("isCertified", { type: "Boolean!" }),
+  isPrimary: scalarField("isPrimary", { type: "Boolean!" }),
+  method: scalarField("method", { type: "SecondFactorMethod!", check: "string" }),
+  name: scalarField("name", { type: "String!" }),
+  smsPhoneNumber: scalarField("smsPhoneNumber", { type: "String" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  user: objectField("user", User, undefined, "User!"),
 };
 
 const VexoAccountAccessTokenFields: TypeMeta["fields"] = {
-  access_token: scalarField("access_token"),
-  expires_at: scalarField("expires_at"),
-  token_type: scalarField("token_type"),
+  access_token: scalarField("access_token", { type: "String!" }),
+  expires_at: scalarField("expires_at", { type: "String" }),
+  token_type: scalarField("token_type", { type: "String!" }),
 };
 
 const VexoAccountConnectionFields: TypeMeta["fields"] = {
-  accessToken: objectField("accessToken", VexoAccountAccessToken),
-  account: objectField("account", Account),
-  id: scalarField("id"),
+  accessToken: objectField(
+    "accessToken",
+    VexoAccountAccessToken,
+    undefined,
+    "VexoAccountAccessToken!",
+  ),
+  account: objectField("account", Account, undefined, "Account!"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const VexoAccountConnectionMutationFields: TypeMeta["fields"] = {
-  createVexoAccountConnection: objectField("createVexoAccountConnection", VexoAccountConnection, {
-    vexoAccountConnectionData: "CreateVexoAccountConnectionInput!",
-  }),
+  createVexoAccountConnection: objectField(
+    "createVexoAccountConnection",
+    VexoAccountConnection,
+    { vexoAccountConnectionData: "CreateVexoAccountConnectionInput!" },
+    "VexoAccountConnection!",
+  ),
   revokeAndDeleteVexoAccountConnection: objectField(
     "revokeAndDeleteVexoAccountConnection",
     VexoAccountConnection,
     { vexoAccountConnectionId: "ID!" },
+    "VexoAccountConnection!",
   ),
 };
 
 const VexoAppFields: TypeMeta["fields"] = {
-  app: objectField("app", App),
-  domain: scalarField("domain"),
-  iconUrl: scalarField("iconUrl"),
-  id: scalarField("id"),
-  name: scalarField("name"),
-  owner: scalarField("owner"),
-  slug: scalarField("slug"),
-  vexoIdentifier: scalarField("vexoIdentifier"),
+  app: objectField("app", App, undefined, "App!"),
+  domain: scalarField("domain", { type: "String" }),
+  iconUrl: scalarField("iconUrl", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  name: scalarField("name", { type: "String!" }),
+  owner: scalarField("owner", { type: "String!" }),
+  slug: scalarField("slug", { type: "String!" }),
+  vexoIdentifier: scalarField("vexoIdentifier", { type: "String!" }),
 };
 
 const VexoAppMutationFields: TypeMeta["fields"] = {
-  createVexoApp: objectField("createVexoApp", VexoApp, { vexoAppData: "CreateVexoAppInput!" }),
-  deleteVexoApp: objectField("deleteVexoApp", VexoApp, { vexoAppId: "ID!" }),
-  updateVexoApp: objectField("updateVexoApp", VexoApp, {
-    vexoAppData: "UpdateVexoAppInput!",
-    vexoAppId: "ID!",
-  }),
+  createVexoApp: objectField(
+    "createVexoApp",
+    VexoApp,
+    { vexoAppData: "CreateVexoAppInput!" },
+    "VexoApp!",
+  ),
+  deleteVexoApp: objectField("deleteVexoApp", VexoApp, { vexoAppId: "ID!" }, "VexoApp!"),
+  updateVexoApp: objectField(
+    "updateVexoApp",
+    VexoApp,
+    { vexoAppData: "UpdateVexoAppInput!", vexoAppId: "ID!" },
+    "VexoApp!",
+  ),
 };
 
 const VexoIntegrationQueryFields: TypeMeta["fields"] = {
-  clientIdentifier: scalarField("clientIdentifier"),
+  clientIdentifier: scalarField("clientIdentifier", { type: "String!" }),
 };
 
 const ViewerUserPermissionFields: TypeMeta["fields"] = {
-  actor: objectField("actor", Actor),
-  effectivePermissions: scalarField("effectivePermissions"),
-  id: scalarField("id"),
-  permissions: scalarField("permissions"),
-  userActor: objectField("userActor", UserActor),
+  actor: objectField("actor", Actor, undefined, "Actor!"),
+  effectivePermissions: scalarField("effectivePermissions", {
+    type: "[Permission!]!",
+    check: "string",
+  }),
+  id: scalarField("id", { type: "ID!" }),
+  permissions: scalarField("permissions", { type: "[Permission!]!", check: "string" }),
+  userActor: objectField("userActor", UserActor, undefined, "UserActor"),
 };
 
 const WebPreviewOnlyRunSessionRemoteConfigFields: TypeMeta["fields"] = {
-  egressFingerprint: scalarField("egressFingerprint"),
-  egressPort: scalarField("egressPort"),
-  egressToken: scalarField("egressToken"),
-  egressUrl: scalarField("egressUrl"),
-  previewApiUrl: scalarField("previewApiUrl"),
-  webPreviewToken: scalarField("webPreviewToken"),
-  webPreviewUrl: scalarField("webPreviewUrl"),
+  egressFingerprint: scalarField("egressFingerprint", { type: "String" }),
+  egressPort: scalarField("egressPort", { type: "Int" }),
+  egressToken: scalarField("egressToken", { type: "String" }),
+  egressUrl: scalarField("egressUrl", { type: "String" }),
+  previewApiUrl: scalarField("previewApiUrl", { type: "String" }),
+  webPreviewToken: scalarField("webPreviewToken", { type: "String" }),
+  webPreviewUrl: scalarField("webPreviewUrl", { type: "String!" }),
 };
 
 const WebhookFields: TypeMeta["fields"] = {
-  appId: scalarField("appId"),
-  createdAt: scalarField("createdAt"),
-  event: scalarField("event"),
-  id: scalarField("id"),
-  updatedAt: scalarField("updatedAt"),
-  url: scalarField("url"),
+  appId: scalarField("appId", { type: "ID!" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  event: scalarField("event", { type: "WebhookType!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  url: scalarField("url", { type: "String!" }),
 };
 
 const WebhookMutationFields: TypeMeta["fields"] = {
-  createWebhook: objectField("createWebhook", Webhook, {
-    appId: "String!",
-    webhookInput: "WebhookInput!",
-  }),
-  deleteWebhook: objectField("deleteWebhook", DeleteWebhookResult, { webhookId: "ID!" }),
-  updateWebhook: objectField("updateWebhook", Webhook, {
-    webhookId: "ID!",
-    webhookInput: "WebhookInput!",
-  }),
+  createWebhook: objectField(
+    "createWebhook",
+    Webhook,
+    { appId: "String!", webhookInput: "WebhookInput!" },
+    "Webhook!",
+  ),
+  deleteWebhook: objectField(
+    "deleteWebhook",
+    DeleteWebhookResult,
+    { webhookId: "ID!" },
+    "DeleteWebhookResult!",
+  ),
+  updateWebhook: objectField(
+    "updateWebhook",
+    Webhook,
+    { webhookId: "ID!", webhookInput: "WebhookInput!" },
+    "Webhook!",
+  ),
 };
 
 const WebhookQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", Webhook, { id: "ID!" }),
+  byId: objectField("byId", Webhook, { id: "ID!" }, "Webhook!"),
 };
 
 const WebsiteNotificationEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Notification),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Notification, undefined, "Notification!"),
 };
 
 const WebsiteNotificationMutationFields: TypeMeta["fields"] = {
   updateAllWebsiteNotificationReadStateAsRead: scalarField(
     "updateAllWebsiteNotificationReadStateAsRead",
+    { type: "Boolean!" },
   ),
-  updateNotificationReadState: objectField("updateNotificationReadState", Notification, {
-    input: "WebNotificationUpdateReadStateInput!",
-  }),
+  updateNotificationReadState: objectField(
+    "updateNotificationReadState",
+    Notification,
+    { input: "WebNotificationUpdateReadStateInput!" },
+    "Notification!",
+  ),
 };
 
 const WebsiteNotificationsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", WebsiteNotificationEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", WebsiteNotificationEdge, undefined, "[WebsiteNotificationEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const WorkerCustomDomainFields: TypeMeta["fields"] = {
-  alias: objectField("alias", WorkerDeploymentAlias),
-  createdAt: scalarField("createdAt"),
-  dcvDelegationRecord: objectField("dcvDelegationRecord", CustomDomainDNSRecord),
-  devDomainName: scalarField("devDomainName"),
-  dnsRecord: objectField("dnsRecord", CustomDomainDNSRecord),
-  hostname: scalarField("hostname"),
-  id: scalarField("id"),
-  setup: objectField("setup", CustomDomainSetup),
-  updatedAt: scalarField("updatedAt"),
-  verificationRecord: objectField("verificationRecord", CustomDomainDNSRecord),
+  alias: objectField("alias", WorkerDeploymentAlias, undefined, "WorkerDeploymentAlias!"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  dcvDelegationRecord: objectField(
+    "dcvDelegationRecord",
+    CustomDomainDNSRecord,
+    undefined,
+    "CustomDomainDNSRecord",
+  ),
+  devDomainName: scalarField("devDomainName", { type: "DevDomainName!", check: "string" }),
+  dnsRecord: objectField("dnsRecord", CustomDomainDNSRecord, undefined, "CustomDomainDNSRecord!"),
+  hostname: scalarField("hostname", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  setup: objectField("setup", CustomDomainSetup, undefined, "CustomDomainSetup"),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  verificationRecord: objectField(
+    "verificationRecord",
+    CustomDomainDNSRecord,
+    undefined,
+    "CustomDomainDNSRecord",
+  ),
 };
 
 const WorkerDeploymentFields: TypeMeta["fields"] = {
-  activityTimestamp: scalarField("activityTimestamp"),
-  actor: objectField("actor", Actor),
-  aliases: listField("aliases", WorkerDeploymentAlias),
-  app: objectField("app", App),
-  crashes: objectField("crashes", WorkerDeploymentCrashes, {
-    filters: "CrashesFilters",
-    timespan: "DatasetTimespan!",
+  activityTimestamp: scalarField("activityTimestamp", { type: "DateTime!", check: "string" }),
+  actor: objectField("actor", Actor, undefined, "Actor"),
+  aliases: listField("aliases", WorkerDeploymentAlias, undefined, "[WorkerDeploymentAlias!]"),
+  app: objectField("app", App, undefined, "App!"),
+  crashes: objectField(
+    "crashes",
+    WorkerDeploymentCrashes,
+    { filters: "CrashesFilters", timespan: "DatasetTimespan!" },
+    "WorkerDeploymentCrashes",
+  ),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  deploymentDomain: scalarField("deploymentDomain", { type: "String!" }),
+  deploymentIdentifier: scalarField("deploymentIdentifier", {
+    type: "WorkerDeploymentIdentifier!",
+    check: "string",
   }),
-  createdAt: scalarField("createdAt"),
-  deploymentDomain: scalarField("deploymentDomain"),
-  deploymentIdentifier: scalarField("deploymentIdentifier"),
-  devDomainName: scalarField("devDomainName"),
-  id: scalarField("id"),
-  initiatingActor: objectField("initiatingActor", Actor),
-  logs: objectField("logs", WorkerDeploymentLogs, { limit: "Int", timespan: "LogsTimespan!" }),
-  requests: objectField("requests", WorkerDeploymentRequests, {
-    filters: "RequestsFilters",
-    timespan: "DatasetTimespan!",
-  }),
-  signedAssetsURL: scalarField("signedAssetsURL"),
-  signedDeploymentURL: scalarField("signedDeploymentURL"),
-  subdomain: scalarField("subdomain"),
-  url: scalarField("url"),
+  devDomainName: scalarField("devDomainName", { type: "DevDomainName!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  initiatingActor: objectField("initiatingActor", Actor, undefined, "Actor"),
+  logs: objectField(
+    "logs",
+    WorkerDeploymentLogs,
+    { limit: "Int", timespan: "LogsTimespan!" },
+    "WorkerDeploymentLogs",
+  ),
+  requests: objectField(
+    "requests",
+    WorkerDeploymentRequests,
+    { filters: "RequestsFilters", timespan: "DatasetTimespan!" },
+    "WorkerDeploymentRequests",
+  ),
+  signedAssetsURL: scalarField("signedAssetsURL", { type: "String!" }),
+  signedDeploymentURL: scalarField("signedDeploymentURL", { type: "String!" }),
+  subdomain: scalarField("subdomain", { type: "String!" }),
+  url: scalarField("url", { type: "String!" }),
 };
 
 const WorkerDeploymentAliasFields: TypeMeta["fields"] = {
-  aliasName: scalarField("aliasName"),
-  createdAt: scalarField("createdAt"),
-  deploymentDomain: scalarField("deploymentDomain"),
-  devDomainName: scalarField("devDomainName"),
-  id: scalarField("id"),
-  subdomain: scalarField("subdomain"),
-  updatedAt: scalarField("updatedAt"),
-  url: scalarField("url"),
-  workerDeployment: objectField("workerDeployment", WorkerDeployment),
+  aliasName: scalarField("aliasName", { type: "WorkerDeploymentIdentifier", check: "string" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  deploymentDomain: scalarField("deploymentDomain", { type: "String!" }),
+  devDomainName: scalarField("devDomainName", { type: "DevDomainName!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  subdomain: scalarField("subdomain", { type: "String!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  url: scalarField("url", { type: "String!" }),
+  workerDeployment: objectField(
+    "workerDeployment",
+    WorkerDeployment,
+    undefined,
+    "WorkerDeployment!",
+  ),
 };
 
 const WorkerDeploymentAliasEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", WorkerDeploymentAlias),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", WorkerDeploymentAlias, undefined, "WorkerDeploymentAlias!"),
 };
 
 const WorkerDeploymentAliasesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", WorkerDeploymentAliasEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", WorkerDeploymentAliasEdge, undefined, "[WorkerDeploymentAliasEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const WorkerDeploymentCrashEdgeFields: TypeMeta["fields"] = {
-  logs: listField("logs", WorkerDeploymentLogNode),
-  node: objectField("node", WorkerDeploymentCrashNode),
-  request: objectField("request", WorkerDeploymentRequestNode),
+  logs: listField("logs", WorkerDeploymentLogNode, undefined, "[WorkerDeploymentLogNode!]!"),
+  node: objectField("node", WorkerDeploymentCrashNode, undefined, "WorkerDeploymentCrashNode!"),
+  request: objectField(
+    "request",
+    WorkerDeploymentRequestNode,
+    undefined,
+    "WorkerDeploymentRequestNode",
+  ),
 };
 
 const WorkerDeploymentCrashNodeFields: TypeMeta["fields"] = {
-  crashHash: scalarField("crashHash"),
-  crashKind: scalarField("crashKind"),
-  crashTimestamp: scalarField("crashTimestamp"),
-  deploymentIdentifier: scalarField("deploymentIdentifier"),
-  firstStackLine: scalarField("firstStackLine"),
-  key: scalarField("key"),
-  message: scalarField("message"),
-  name: scalarField("name"),
-  requestTimestamp: scalarField("requestTimestamp"),
-  scriptName: scalarField("scriptName"),
-  stack: scalarField("stack"),
+  crashHash: scalarField("crashHash", { type: "ID!" }),
+  crashKind: scalarField("crashKind", { type: "WorkerDeploymentCrashKind!", check: "string" }),
+  crashTimestamp: scalarField("crashTimestamp", { type: "DateTime!", check: "string" }),
+  deploymentIdentifier: scalarField("deploymentIdentifier", { type: "String!" }),
+  firstStackLine: scalarField("firstStackLine", { type: "String" }),
+  key: scalarField("key", { type: "ID!" }),
+  message: scalarField("message", { type: "String!" }),
+  name: scalarField("name", { type: "String!" }),
+  requestTimestamp: scalarField("requestTimestamp", { type: "DateTime!", check: "string" }),
+  scriptName: scalarField("scriptName", { type: "String!" }),
+  stack: scalarField("stack", { type: "[String!]" }),
 };
 
 const WorkerDeploymentCrashesFields: TypeMeta["fields"] = {
-  byCrashHash: listField("byCrashHash", WorkerDeploymentCrashesHashEdge),
-  byName: listField("byName", WorkerDeploymentCrashesNameEdge),
-  interval: scalarField("interval"),
-  minRowsWithoutLimit: scalarField("minRowsWithoutLimit"),
-  nodes: listField("nodes", WorkerDeploymentCrashNode),
-  summary: objectField("summary", WorkerDeploymentCrashesAggregationNode),
-  timeseries: listField("timeseries", WorkerDeploymentCrashesTimeseriesEdge),
+  byCrashHash: listField(
+    "byCrashHash",
+    WorkerDeploymentCrashesHashEdge,
+    undefined,
+    "[WorkerDeploymentCrashesHashEdge!]!",
+  ),
+  byName: listField(
+    "byName",
+    WorkerDeploymentCrashesNameEdge,
+    undefined,
+    "[WorkerDeploymentCrashesNameEdge!]!",
+  ),
+  interval: scalarField("interval", { type: "Int!" }),
+  minRowsWithoutLimit: scalarField("minRowsWithoutLimit", { type: "Int!" }),
+  nodes: listField("nodes", WorkerDeploymentCrashNode, undefined, "[WorkerDeploymentCrashNode!]!"),
+  summary: objectField(
+    "summary",
+    WorkerDeploymentCrashesAggregationNode,
+    undefined,
+    "WorkerDeploymentCrashesAggregationNode!",
+  ),
+  timeseries: listField(
+    "timeseries",
+    WorkerDeploymentCrashesTimeseriesEdge,
+    undefined,
+    "[WorkerDeploymentCrashesTimeseriesEdge!]!",
+  ),
 };
 
 const WorkerDeploymentCrashesAggregationNodeFields: TypeMeta["fields"] = {
-  crashesPerMs: scalarField("crashesPerMs"),
-  crashesSum: scalarField("crashesSum"),
-  distinctCrashes: scalarField("distinctCrashes"),
-  firstOccurredAt: scalarField("firstOccurredAt"),
-  mostRecentlyOccurredAt: scalarField("mostRecentlyOccurredAt"),
-  sampleRate: scalarField("sampleRate"),
+  crashesPerMs: scalarField("crashesPerMs", { type: "Float" }),
+  crashesSum: scalarField("crashesSum", { type: "Int!" }),
+  distinctCrashes: scalarField("distinctCrashes", { type: "Int!" }),
+  firstOccurredAt: scalarField("firstOccurredAt", { type: "DateTime!", check: "string" }),
+  mostRecentlyOccurredAt: scalarField("mostRecentlyOccurredAt", {
+    type: "DateTime!",
+    check: "string",
+  }),
+  sampleRate: scalarField("sampleRate", { type: "Float" }),
 };
 
 const WorkerDeploymentCrashesHashEdgeFields: TypeMeta["fields"] = {
-  crashHash: scalarField("crashHash"),
-  node: objectField("node", WorkerDeploymentCrashesAggregationNode),
-  sample: objectField("sample", WorkerDeploymentCrashNode),
-  timeseries: listField("timeseries", WorkerDeploymentCrashesTimeseriesEdge),
+  crashHash: scalarField("crashHash", { type: "ID!" }),
+  node: objectField(
+    "node",
+    WorkerDeploymentCrashesAggregationNode,
+    undefined,
+    "WorkerDeploymentCrashesAggregationNode!",
+  ),
+  sample: objectField("sample", WorkerDeploymentCrashNode, undefined, "WorkerDeploymentCrashNode"),
+  timeseries: listField(
+    "timeseries",
+    WorkerDeploymentCrashesTimeseriesEdge,
+    undefined,
+    "[WorkerDeploymentCrashesTimeseriesEdge!]!",
+  ),
 };
 
 const WorkerDeploymentCrashesNameEdgeFields: TypeMeta["fields"] = {
-  name: scalarField("name"),
-  node: objectField("node", WorkerDeploymentCrashesAggregationNode),
-  sample: objectField("sample", WorkerDeploymentCrashNode),
-  timeseries: listField("timeseries", WorkerDeploymentCrashesTimeseriesEdge),
+  name: scalarField("name", { type: "String!" }),
+  node: objectField(
+    "node",
+    WorkerDeploymentCrashesAggregationNode,
+    undefined,
+    "WorkerDeploymentCrashesAggregationNode!",
+  ),
+  sample: objectField("sample", WorkerDeploymentCrashNode, undefined, "WorkerDeploymentCrashNode"),
+  timeseries: listField(
+    "timeseries",
+    WorkerDeploymentCrashesTimeseriesEdge,
+    undefined,
+    "[WorkerDeploymentCrashesTimeseriesEdge!]!",
+  ),
 };
 
 const WorkerDeploymentCrashesTimeseriesEdgeFields: TypeMeta["fields"] = {
-  node: objectField("node", WorkerDeploymentCrashesAggregationNode),
-  timestamp: scalarField("timestamp"),
+  node: objectField(
+    "node",
+    WorkerDeploymentCrashesAggregationNode,
+    undefined,
+    "WorkerDeploymentCrashesAggregationNode",
+  ),
+  timestamp: scalarField("timestamp", { type: "DateTime!", check: "string" }),
 };
 
 const WorkerDeploymentEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", WorkerDeployment),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", WorkerDeployment, undefined, "WorkerDeployment!"),
 };
 
 const WorkerDeploymentLogNodeFields: TypeMeta["fields"] = {
-  level: scalarField("level"),
-  message: scalarField("message"),
-  timestamp: scalarField("timestamp"),
+  level: scalarField("level", { type: "WorkerDeploymentLogLevel!", check: "string" }),
+  message: scalarField("message", { type: "String!" }),
+  timestamp: scalarField("timestamp", { type: "DateTime!", check: "string" }),
 };
 
 const WorkerDeploymentLogsFields: TypeMeta["fields"] = {
-  minRowsWithoutLimit: scalarField("minRowsWithoutLimit"),
-  nodes: listField("nodes", WorkerDeploymentLogNode),
+  minRowsWithoutLimit: scalarField("minRowsWithoutLimit", { type: "Int" }),
+  nodes: listField("nodes", WorkerDeploymentLogNode, undefined, "[WorkerDeploymentLogNode!]!"),
 };
 
 const WorkerDeploymentQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", WorkerDeployment, { id: "ID!" }),
+  byId: objectField("byId", WorkerDeployment, { id: "ID!" }, "WorkerDeployment!"),
 };
 
 const WorkerDeploymentRequestEdgeFields: TypeMeta["fields"] = {
-  crash: objectField("crash", WorkerDeploymentCrashNode),
-  logs: listField("logs", WorkerDeploymentLogNode),
-  node: objectField("node", WorkerDeploymentRequestNode),
+  crash: objectField("crash", WorkerDeploymentCrashNode, undefined, "WorkerDeploymentCrashNode"),
+  logs: listField("logs", WorkerDeploymentLogNode, undefined, "[WorkerDeploymentLogNode!]!"),
+  node: objectField("node", WorkerDeploymentRequestNode, undefined, "WorkerDeploymentRequestNode!"),
 };
 
 const WorkerDeploymentRequestNodeFields: TypeMeta["fields"] = {
-  browserKind: scalarField("browserKind"),
-  browserVersion: scalarField("browserVersion"),
-  cacheStatus: scalarField("cacheStatus"),
-  continent: scalarField("continent"),
-  country: scalarField("country"),
-  deploymentIdentifier: scalarField("deploymentIdentifier"),
-  duration: scalarField("duration"),
-  hasCustomDomainOrigin: scalarField("hasCustomDomainOrigin"),
-  isAsset: scalarField("isAsset"),
-  isCrash: scalarField("isCrash"),
-  isLimitExceeded: scalarField("isLimitExceeded"),
-  isRejected: scalarField("isRejected"),
-  isStaleIfError: scalarField("isStaleIfError"),
-  isStaleWhileRevalidate: scalarField("isStaleWhileRevalidate"),
-  isVerifiedBot: scalarField("isVerifiedBot"),
-  key: scalarField("key"),
-  method: scalarField("method"),
-  os: scalarField("os"),
-  pathname: scalarField("pathname"),
-  platform: scalarField("platform"),
-  region: scalarField("region"),
-  requestId: scalarField("requestId"),
-  requestTimestamp: scalarField("requestTimestamp"),
-  responseType: scalarField("responseType"),
-  routerPath: scalarField("routerPath"),
-  scriptName: scalarField("scriptName"),
-  search: scalarField("search"),
-  status: scalarField("status"),
-  statusType: scalarField("statusType"),
+  browserKind: scalarField("browserKind", { type: "UserAgentBrowser", check: "string" }),
+  browserVersion: scalarField("browserVersion", { type: "String" }),
+  cacheStatus: scalarField("cacheStatus", { type: "ResponseCacheStatus", check: "string" }),
+  continent: scalarField("continent", { type: "ContinentCode", check: "string" }),
+  country: scalarField("country", { type: "String" }),
+  deploymentIdentifier: scalarField("deploymentIdentifier", { type: "String!" }),
+  duration: scalarField("duration", { type: "Int!" }),
+  hasCustomDomainOrigin: scalarField("hasCustomDomainOrigin", { type: "Boolean!" }),
+  isAsset: scalarField("isAsset", { type: "Boolean!" }),
+  isCrash: scalarField("isCrash", { type: "Boolean!" }),
+  isLimitExceeded: scalarField("isLimitExceeded", { type: "Boolean!" }),
+  isRejected: scalarField("isRejected", { type: "Boolean!" }),
+  isStaleIfError: scalarField("isStaleIfError", { type: "Boolean!" }),
+  isStaleWhileRevalidate: scalarField("isStaleWhileRevalidate", { type: "Boolean!" }),
+  isVerifiedBot: scalarField("isVerifiedBot", { type: "Boolean!" }),
+  key: scalarField("key", { type: "ID!" }),
+  method: scalarField("method", { type: "String!" }),
+  os: scalarField("os", { type: "UserAgentOS", check: "string" }),
+  pathname: scalarField("pathname", { type: "String!" }),
+  platform: scalarField("platform", { type: "UserAgentPlatform!", check: "string" }),
+  region: scalarField("region", { type: "String" }),
+  requestId: scalarField("requestId", { type: "WorkerDeploymentRequestID!", check: "string" }),
+  requestTimestamp: scalarField("requestTimestamp", { type: "DateTime!", check: "string" }),
+  responseType: scalarField("responseType", { type: "ResponseType!", check: "string" }),
+  routerPath: scalarField("routerPath", { type: "String" }),
+  scriptName: scalarField("scriptName", { type: "String!" }),
+  search: scalarField("search", { type: "String" }),
+  status: scalarField("status", { type: "Int!" }),
+  statusType: scalarField("statusType", { type: "ResponseStatusType", check: "string" }),
 };
 
 const WorkerDeploymentRequestsFields: TypeMeta["fields"] = {
-  byBrowser: listField("byBrowser", WorkerDeploymentRequestsBrowserEdge, {
-    limit: "Int",
-    orderBy: "RequestsOrderBy",
-  }),
-  byCacheStatus: listField("byCacheStatus", WorkerDeploymentRequestsCacheStatusEdge, {
-    limit: "Int",
-    orderBy: "RequestsOrderBy",
-  }),
-  byContinent: listField("byContinent", WorkerDeploymentRequestsContinentEdge, {
-    limit: "Int",
-    orderBy: "RequestsOrderBy",
-  }),
-  byCountry: listField("byCountry", WorkerDeploymentRequestsCountryEdge, {
-    limit: "Int",
-    orderBy: "RequestsOrderBy",
-  }),
-  byMethod: listField("byMethod", WorkerDeploymentRequestsMethodEdge, {
-    limit: "Int",
-    orderBy: "RequestsOrderBy",
-  }),
-  byOS: listField("byOS", WorkerDeploymentRequestsOperatingSystemEdge, {
-    limit: "Int",
-    orderBy: "RequestsOrderBy",
-  }),
-  byPathname: listField("byPathname", WorkerDeploymentRequestsPathnameEdge, {
-    limit: "Int",
-    orderBy: "RequestsOrderBy",
-  }),
-  byPlatform: listField("byPlatform", WorkerDeploymentRequestsPlatformEdge, {
-    limit: "Int",
-    orderBy: "RequestsOrderBy",
-  }),
-  byResponseType: listField("byResponseType", WorkerDeploymentRequestsResponseTypeEdge, {
-    limit: "Int",
-    orderBy: "RequestsOrderBy",
-  }),
-  byStatusType: listField("byStatusType", WorkerDeploymentRequestsStatusTypeEdge, {
-    limit: "Int",
-    orderBy: "RequestsOrderBy",
-  }),
-  interval: scalarField("interval"),
-  minRowsWithoutLimit: scalarField("minRowsWithoutLimit"),
-  nodes: listField("nodes", WorkerDeploymentRequestNode),
-  summary: objectField("summary", WorkerDeploymentRequestsAggregationNode),
-  timeseries: listField("timeseries", WorkerDeploymentRequestsTimeseriesEdge),
+  byBrowser: listField(
+    "byBrowser",
+    WorkerDeploymentRequestsBrowserEdge,
+    { limit: "Int", orderBy: "RequestsOrderBy" },
+    "[WorkerDeploymentRequestsBrowserEdge!]!",
+  ),
+  byCacheStatus: listField(
+    "byCacheStatus",
+    WorkerDeploymentRequestsCacheStatusEdge,
+    { limit: "Int", orderBy: "RequestsOrderBy" },
+    "[WorkerDeploymentRequestsCacheStatusEdge!]!",
+  ),
+  byContinent: listField(
+    "byContinent",
+    WorkerDeploymentRequestsContinentEdge,
+    { limit: "Int", orderBy: "RequestsOrderBy" },
+    "[WorkerDeploymentRequestsContinentEdge!]!",
+  ),
+  byCountry: listField(
+    "byCountry",
+    WorkerDeploymentRequestsCountryEdge,
+    { limit: "Int", orderBy: "RequestsOrderBy" },
+    "[WorkerDeploymentRequestsCountryEdge!]!",
+  ),
+  byMethod: listField(
+    "byMethod",
+    WorkerDeploymentRequestsMethodEdge,
+    { limit: "Int", orderBy: "RequestsOrderBy" },
+    "[WorkerDeploymentRequestsMethodEdge!]!",
+  ),
+  byOS: listField(
+    "byOS",
+    WorkerDeploymentRequestsOperatingSystemEdge,
+    { limit: "Int", orderBy: "RequestsOrderBy" },
+    "[WorkerDeploymentRequestsOperatingSystemEdge!]!",
+  ),
+  byPathname: listField(
+    "byPathname",
+    WorkerDeploymentRequestsPathnameEdge,
+    { limit: "Int", orderBy: "RequestsOrderBy" },
+    "[WorkerDeploymentRequestsPathnameEdge!]!",
+  ),
+  byPlatform: listField(
+    "byPlatform",
+    WorkerDeploymentRequestsPlatformEdge,
+    { limit: "Int", orderBy: "RequestsOrderBy" },
+    "[WorkerDeploymentRequestsPlatformEdge!]!",
+  ),
+  byResponseType: listField(
+    "byResponseType",
+    WorkerDeploymentRequestsResponseTypeEdge,
+    { limit: "Int", orderBy: "RequestsOrderBy" },
+    "[WorkerDeploymentRequestsResponseTypeEdge!]!",
+  ),
+  byStatusType: listField(
+    "byStatusType",
+    WorkerDeploymentRequestsStatusTypeEdge,
+    { limit: "Int", orderBy: "RequestsOrderBy" },
+    "[WorkerDeploymentRequestsStatusTypeEdge!]!",
+  ),
+  interval: scalarField("interval", { type: "Int!" }),
+  minRowsWithoutLimit: scalarField("minRowsWithoutLimit", { type: "Int!" }),
+  nodes: listField(
+    "nodes",
+    WorkerDeploymentRequestNode,
+    undefined,
+    "[WorkerDeploymentRequestNode!]!",
+  ),
+  summary: objectField(
+    "summary",
+    WorkerDeploymentRequestsAggregationNode,
+    undefined,
+    "WorkerDeploymentRequestsAggregationNode!",
+  ),
+  timeseries: listField(
+    "timeseries",
+    WorkerDeploymentRequestsTimeseriesEdge,
+    undefined,
+    "[WorkerDeploymentRequestsTimeseriesEdge!]!",
+  ),
 };
 
 const WorkerDeploymentRequestsAggregationNodeFields: TypeMeta["fields"] = {
-  assetsPerMs: scalarField("assetsPerMs"),
-  assetsSum: scalarField("assetsSum"),
-  cacheHitRatio: scalarField("cacheHitRatio"),
-  cacheHitRatioP50: scalarField("cacheHitRatioP50"),
-  cacheHitRatioP90: scalarField("cacheHitRatioP90"),
-  cacheHitRatioP99: scalarField("cacheHitRatioP99"),
-  cacheHitsPerMs: scalarField("cacheHitsPerMs"),
-  cacheHitsSum: scalarField("cacheHitsSum"),
-  cachePassRatio: scalarField("cachePassRatio"),
-  cachePassRatioP50: scalarField("cachePassRatioP50"),
-  cachePassRatioP90: scalarField("cachePassRatioP90"),
-  cachePassRatioP99: scalarField("cachePassRatioP99"),
-  clientErrorRatio: scalarField("clientErrorRatio"),
-  clientErrorRatioP50: scalarField("clientErrorRatioP50"),
-  clientErrorRatioP90: scalarField("clientErrorRatioP90"),
-  clientErrorRatioP99: scalarField("clientErrorRatioP99"),
-  crashesPerMs: scalarField("crashesPerMs"),
-  crashesSum: scalarField("crashesSum"),
-  crashRatio: scalarField("crashRatio"),
-  crashRatioP50: scalarField("crashRatioP50"),
-  crashRatioP90: scalarField("crashRatioP90"),
-  crashRatioP99: scalarField("crashRatioP99"),
-  duration: scalarField("duration"),
-  durationP50: scalarField("durationP50"),
-  durationP90: scalarField("durationP90"),
-  durationP99: scalarField("durationP99"),
-  limitExceededPerMs: scalarField("limitExceededPerMs"),
-  limitExceededSum: scalarField("limitExceededSum"),
-  requestsPerMs: scalarField("requestsPerMs"),
-  requestsSum: scalarField("requestsSum"),
-  sampleRate: scalarField("sampleRate"),
-  serverErrorRatio: scalarField("serverErrorRatio"),
-  serverErrorRatioP50: scalarField("serverErrorRatioP50"),
-  serverErrorRatioP90: scalarField("serverErrorRatioP90"),
-  serverErrorRatioP99: scalarField("serverErrorRatioP99"),
-  staleIfErrorPerMs: scalarField("staleIfErrorPerMs"),
-  staleIfErrorSum: scalarField("staleIfErrorSum"),
-  staleWhileRevalidatePerMs: scalarField("staleWhileRevalidatePerMs"),
-  staleWhileRevalidateSum: scalarField("staleWhileRevalidateSum"),
+  assetsPerMs: scalarField("assetsPerMs", { type: "Float" }),
+  assetsSum: scalarField("assetsSum", { type: "Int!" }),
+  cacheHitRatio: scalarField("cacheHitRatio", { type: "Float!" }),
+  cacheHitRatioP50: scalarField("cacheHitRatioP50", { type: "Float!" }),
+  cacheHitRatioP90: scalarField("cacheHitRatioP90", { type: "Float!" }),
+  cacheHitRatioP99: scalarField("cacheHitRatioP99", { type: "Float!" }),
+  cacheHitsPerMs: scalarField("cacheHitsPerMs", { type: "Float" }),
+  cacheHitsSum: scalarField("cacheHitsSum", { type: "Int!" }),
+  cachePassRatio: scalarField("cachePassRatio", { type: "Float!" }),
+  cachePassRatioP50: scalarField("cachePassRatioP50", { type: "Float!" }),
+  cachePassRatioP90: scalarField("cachePassRatioP90", { type: "Float!" }),
+  cachePassRatioP99: scalarField("cachePassRatioP99", { type: "Float!" }),
+  clientErrorRatio: scalarField("clientErrorRatio", { type: "Float!" }),
+  clientErrorRatioP50: scalarField("clientErrorRatioP50", { type: "Float!" }),
+  clientErrorRatioP90: scalarField("clientErrorRatioP90", { type: "Float!" }),
+  clientErrorRatioP99: scalarField("clientErrorRatioP99", { type: "Float!" }),
+  crashesPerMs: scalarField("crashesPerMs", { type: "Float" }),
+  crashesSum: scalarField("crashesSum", { type: "Int!" }),
+  crashRatio: scalarField("crashRatio", { type: "Float!" }),
+  crashRatioP50: scalarField("crashRatioP50", { type: "Float!" }),
+  crashRatioP90: scalarField("crashRatioP90", { type: "Float!" }),
+  crashRatioP99: scalarField("crashRatioP99", { type: "Float!" }),
+  duration: scalarField("duration", { type: "Float!" }),
+  durationP50: scalarField("durationP50", { type: "Float!" }),
+  durationP90: scalarField("durationP90", { type: "Float!" }),
+  durationP99: scalarField("durationP99", { type: "Float!" }),
+  limitExceededPerMs: scalarField("limitExceededPerMs", { type: "Float" }),
+  limitExceededSum: scalarField("limitExceededSum", { type: "Int!" }),
+  requestsPerMs: scalarField("requestsPerMs", { type: "Float" }),
+  requestsSum: scalarField("requestsSum", { type: "Int!" }),
+  sampleRate: scalarField("sampleRate", { type: "Float" }),
+  serverErrorRatio: scalarField("serverErrorRatio", { type: "Float!" }),
+  serverErrorRatioP50: scalarField("serverErrorRatioP50", { type: "Float!" }),
+  serverErrorRatioP90: scalarField("serverErrorRatioP90", { type: "Float!" }),
+  serverErrorRatioP99: scalarField("serverErrorRatioP99", { type: "Float!" }),
+  staleIfErrorPerMs: scalarField("staleIfErrorPerMs", { type: "Float" }),
+  staleIfErrorSum: scalarField("staleIfErrorSum", { type: "Int!" }),
+  staleWhileRevalidatePerMs: scalarField("staleWhileRevalidatePerMs", { type: "Float" }),
+  staleWhileRevalidateSum: scalarField("staleWhileRevalidateSum", { type: "Int!" }),
 };
 
 const WorkerDeploymentRequestsBrowserEdgeFields: TypeMeta["fields"] = {
-  browser: scalarField("browser"),
-  node: objectField("node", WorkerDeploymentRequestsAggregationNode),
+  browser: scalarField("browser", { type: "UserAgentBrowser", check: "string" }),
+  node: objectField(
+    "node",
+    WorkerDeploymentRequestsAggregationNode,
+    undefined,
+    "WorkerDeploymentRequestsAggregationNode!",
+  ),
 };
 
 const WorkerDeploymentRequestsCacheStatusEdgeFields: TypeMeta["fields"] = {
-  cacheStatus: scalarField("cacheStatus"),
-  node: objectField("node", WorkerDeploymentRequestsAggregationNode),
+  cacheStatus: scalarField("cacheStatus", { type: "ResponseCacheStatus", check: "string" }),
+  node: objectField(
+    "node",
+    WorkerDeploymentRequestsAggregationNode,
+    undefined,
+    "WorkerDeploymentRequestsAggregationNode!",
+  ),
 };
 
 const WorkerDeploymentRequestsContinentEdgeFields: TypeMeta["fields"] = {
-  continent: scalarField("continent"),
-  node: objectField("node", WorkerDeploymentRequestsAggregationNode),
+  continent: scalarField("continent", { type: "ContinentCode", check: "string" }),
+  node: objectField(
+    "node",
+    WorkerDeploymentRequestsAggregationNode,
+    undefined,
+    "WorkerDeploymentRequestsAggregationNode!",
+  ),
 };
 
 const WorkerDeploymentRequestsCountryEdgeFields: TypeMeta["fields"] = {
-  country: scalarField("country"),
-  node: objectField("node", WorkerDeploymentRequestsAggregationNode),
+  country: scalarField("country", { type: "String" }),
+  node: objectField(
+    "node",
+    WorkerDeploymentRequestsAggregationNode,
+    undefined,
+    "WorkerDeploymentRequestsAggregationNode!",
+  ),
 };
 
 const WorkerDeploymentRequestsMethodEdgeFields: TypeMeta["fields"] = {
-  method: scalarField("method"),
-  node: objectField("node", WorkerDeploymentRequestsAggregationNode),
+  method: scalarField("method", { type: "String!" }),
+  node: objectField(
+    "node",
+    WorkerDeploymentRequestsAggregationNode,
+    undefined,
+    "WorkerDeploymentRequestsAggregationNode!",
+  ),
 };
 
 const WorkerDeploymentRequestsOperatingSystemEdgeFields: TypeMeta["fields"] = {
-  node: objectField("node", WorkerDeploymentRequestsAggregationNode),
-  os: scalarField("os"),
+  node: objectField(
+    "node",
+    WorkerDeploymentRequestsAggregationNode,
+    undefined,
+    "WorkerDeploymentRequestsAggregationNode!",
+  ),
+  os: scalarField("os", { type: "UserAgentOS", check: "string" }),
 };
 
 const WorkerDeploymentRequestsPathnameEdgeFields: TypeMeta["fields"] = {
-  node: objectField("node", WorkerDeploymentRequestsAggregationNode),
-  pathname: scalarField("pathname"),
+  node: objectField(
+    "node",
+    WorkerDeploymentRequestsAggregationNode,
+    undefined,
+    "WorkerDeploymentRequestsAggregationNode!",
+  ),
+  pathname: scalarField("pathname", { type: "String!" }),
 };
 
 const WorkerDeploymentRequestsPlatformEdgeFields: TypeMeta["fields"] = {
-  node: objectField("node", WorkerDeploymentRequestsAggregationNode),
-  platform: scalarField("platform"),
+  node: objectField(
+    "node",
+    WorkerDeploymentRequestsAggregationNode,
+    undefined,
+    "WorkerDeploymentRequestsAggregationNode!",
+  ),
+  platform: scalarField("platform", { type: "UserAgentPlatform!", check: "string" }),
 };
 
 const WorkerDeploymentRequestsResponseTypeEdgeFields: TypeMeta["fields"] = {
-  node: objectField("node", WorkerDeploymentRequestsAggregationNode),
-  responseType: scalarField("responseType"),
+  node: objectField(
+    "node",
+    WorkerDeploymentRequestsAggregationNode,
+    undefined,
+    "WorkerDeploymentRequestsAggregationNode!",
+  ),
+  responseType: scalarField("responseType", { type: "ResponseType!", check: "string" }),
 };
 
 const WorkerDeploymentRequestsStatusTypeEdgeFields: TypeMeta["fields"] = {
-  node: objectField("node", WorkerDeploymentRequestsAggregationNode),
-  statusType: scalarField("statusType"),
+  node: objectField(
+    "node",
+    WorkerDeploymentRequestsAggregationNode,
+    undefined,
+    "WorkerDeploymentRequestsAggregationNode!",
+  ),
+  statusType: scalarField("statusType", { type: "ResponseStatusType", check: "string" }),
 };
 
 const WorkerDeploymentRequestsTimeseriesEdgeFields: TypeMeta["fields"] = {
-  byBrowser: listField("byBrowser", WorkerDeploymentRequestsBrowserEdge),
-  byCacheStatus: listField("byCacheStatus", WorkerDeploymentRequestsCacheStatusEdge),
-  byContinent: listField("byContinent", WorkerDeploymentRequestsContinentEdge),
-  byCountry: listField("byCountry", WorkerDeploymentRequestsCountryEdge),
-  byMethod: listField("byMethod", WorkerDeploymentRequestsMethodEdge),
-  byOS: listField("byOS", WorkerDeploymentRequestsOperatingSystemEdge),
-  byPathname: listField("byPathname", WorkerDeploymentRequestsPathnameEdge),
-  byPlatform: listField("byPlatform", WorkerDeploymentRequestsPlatformEdge),
-  byResponseType: listField("byResponseType", WorkerDeploymentRequestsResponseTypeEdge),
-  byStatusType: listField("byStatusType", WorkerDeploymentRequestsStatusTypeEdge),
-  node: objectField("node", WorkerDeploymentRequestsAggregationNode),
-  timestamp: scalarField("timestamp"),
+  byBrowser: listField(
+    "byBrowser",
+    WorkerDeploymentRequestsBrowserEdge,
+    undefined,
+    "[WorkerDeploymentRequestsBrowserEdge!]!",
+  ),
+  byCacheStatus: listField(
+    "byCacheStatus",
+    WorkerDeploymentRequestsCacheStatusEdge,
+    undefined,
+    "[WorkerDeploymentRequestsCacheStatusEdge!]!",
+  ),
+  byContinent: listField(
+    "byContinent",
+    WorkerDeploymentRequestsContinentEdge,
+    undefined,
+    "[WorkerDeploymentRequestsContinentEdge!]!",
+  ),
+  byCountry: listField(
+    "byCountry",
+    WorkerDeploymentRequestsCountryEdge,
+    undefined,
+    "[WorkerDeploymentRequestsCountryEdge!]!",
+  ),
+  byMethod: listField(
+    "byMethod",
+    WorkerDeploymentRequestsMethodEdge,
+    undefined,
+    "[WorkerDeploymentRequestsMethodEdge!]!",
+  ),
+  byOS: listField(
+    "byOS",
+    WorkerDeploymentRequestsOperatingSystemEdge,
+    undefined,
+    "[WorkerDeploymentRequestsOperatingSystemEdge!]!",
+  ),
+  byPathname: listField(
+    "byPathname",
+    WorkerDeploymentRequestsPathnameEdge,
+    undefined,
+    "[WorkerDeploymentRequestsPathnameEdge!]!",
+  ),
+  byPlatform: listField(
+    "byPlatform",
+    WorkerDeploymentRequestsPlatformEdge,
+    undefined,
+    "[WorkerDeploymentRequestsPlatformEdge!]!",
+  ),
+  byResponseType: listField(
+    "byResponseType",
+    WorkerDeploymentRequestsResponseTypeEdge,
+    undefined,
+    "[WorkerDeploymentRequestsResponseTypeEdge!]!",
+  ),
+  byStatusType: listField(
+    "byStatusType",
+    WorkerDeploymentRequestsStatusTypeEdge,
+    undefined,
+    "[WorkerDeploymentRequestsStatusTypeEdge!]!",
+  ),
+  node: objectField(
+    "node",
+    WorkerDeploymentRequestsAggregationNode,
+    undefined,
+    "WorkerDeploymentRequestsAggregationNode",
+  ),
+  timestamp: scalarField("timestamp", { type: "DateTime!", check: "string" }),
 };
 
 const WorkerDeploymentsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", WorkerDeploymentEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", WorkerDeploymentEdge, undefined, "[WorkerDeploymentEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const WorkflowFields: TypeMeta["fields"] = {
-  app: objectField("app", App),
-  createdAt: scalarField("createdAt"),
-  fileName: scalarField("fileName"),
-  id: scalarField("id"),
-  insights: objectField("insights", WorkflowsInsightsWorkflowMetrics, {
-    filters: "WorkflowsInsightsFiltersInput",
-    timespan: "WorkflowsInsightsTimespanInput!",
-  }),
-  name: scalarField("name"),
-  revisionsPaginated: connectionField("revisionsPaginated", WorkflowRevision, {
-    after: "String",
-    before: "String",
-    first: "Int",
-    last: "Int",
-  }),
-  runsPaginated: connectionField("runsPaginated", WorkflowRun, {
-    after: "String",
-    before: "String",
-    filter: "WorkflowRunFilterInput",
-    first: "Int",
-    last: "Int",
-  }),
-  updatedAt: scalarField("updatedAt"),
+  app: objectField("app", App, undefined, "App!"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  fileName: scalarField("fileName", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  insights: objectField(
+    "insights",
+    WorkflowsInsightsWorkflowMetrics,
+    { filters: "WorkflowsInsightsFiltersInput", timespan: "WorkflowsInsightsTimespanInput!" },
+    "WorkflowsInsightsWorkflowMetrics!",
+  ),
+  name: scalarField("name", { type: "String" }),
+  revisionsPaginated: connectionField(
+    "revisionsPaginated",
+    WorkflowRevision,
+    { after: "String", before: "String", first: "Int", last: "Int" },
+    "WorkflowRevisionsConnection!",
+  ),
+  runsPaginated: connectionField(
+    "runsPaginated",
+    WorkflowRun,
+    {
+      after: "String",
+      before: "String",
+      filter: "WorkflowRunFilterInput",
+      first: "Int",
+      last: "Int",
+    },
+    "WorkflowRunsConnection!",
+  ),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const WorkflowArtifactFields: TypeMeta["fields"] = {
-  contentType: scalarField("contentType"),
-  createdAt: scalarField("createdAt"),
-  downloadUrl: scalarField("downloadUrl"),
-  filename: scalarField("filename"),
-  fileSizeBytes: scalarField("fileSizeBytes"),
-  id: scalarField("id"),
-  jobRun: objectField("jobRun", JobRun),
-  metadata: scalarField("metadata"),
-  name: scalarField("name"),
-  storageType: scalarField("storageType"),
-  updatedAt: scalarField("updatedAt"),
+  contentType: scalarField("contentType", { type: "String" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  downloadUrl: scalarField("downloadUrl", { type: "String" }),
+  filename: scalarField("filename", { type: "String!" }),
+  fileSizeBytes: scalarField("fileSizeBytes", { type: "Int" }),
+  id: scalarField("id", { type: "ID!" }),
+  jobRun: objectField("jobRun", JobRun, undefined, "JobRun!"),
+  metadata: scalarField("metadata", { type: "JSONObject" }),
+  name: scalarField("name", { type: "String!" }),
+  storageType: scalarField("storageType", {
+    type: "WorkflowArtifactStorageType!",
+    check: "string",
+  }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const WorkflowCacheFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  creatingActor: objectField("creatingActor", Actor),
-  gitBranchName: scalarField("gitBranchName"),
-  hydratingBuild: objectField("hydratingBuild", Build),
-  hydratingJobRun: objectField("hydratingJobRun", JobRun),
-  id: scalarField("id"),
-  key: scalarField("key"),
-  lastAccessedAt: scalarField("lastAccessedAt"),
-  sizeBytes: scalarField("sizeBytes"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  creatingActor: objectField("creatingActor", Actor, undefined, "Actor"),
+  gitBranchName: scalarField("gitBranchName", { type: "String" }),
+  hydratingBuild: objectField("hydratingBuild", Build, undefined, "Build"),
+  hydratingJobRun: objectField("hydratingJobRun", JobRun, undefined, "JobRun"),
+  id: scalarField("id", { type: "ID!" }),
+  key: scalarField("key", { type: "String!" }),
+  lastAccessedAt: scalarField("lastAccessedAt", { type: "DateTime!", check: "string" }),
+  sizeBytes: scalarField("sizeBytes", { type: "Float" }),
 };
 
 const WorkflowCacheMutationFields: TypeMeta["fields"] = {
-  deleteWorkflowCache: objectField("deleteWorkflowCache", WorkflowCache, { cacheId: "ID!" }),
+  deleteWorkflowCache: objectField(
+    "deleteWorkflowCache",
+    WorkflowCache,
+    { cacheId: "ID!" },
+    "WorkflowCache!",
+  ),
 };
 
 const WorkflowCachingConfigFields: TypeMeta["fields"] = {
-  ccacheEnabled: scalarField("ccacheEnabled"),
-  gradleCacheEnabled: scalarField("gradleCacheEnabled"),
+  ccacheEnabled: scalarField("ccacheEnabled", { type: "Boolean" }),
+  gradleCacheEnabled: scalarField("gradleCacheEnabled", { type: "Boolean" }),
 };
 
 const WorkflowDeviceTestCaseErrorPatternFields: TypeMeta["fields"] = {
-  count: scalarField("count"),
-  lastSeenAt: scalarField("lastSeenAt"),
-  patternKey: scalarField("patternKey"),
-  sampleMessage: scalarField("sampleMessage"),
+  count: scalarField("count", { type: "Int!" }),
+  lastSeenAt: scalarField("lastSeenAt", { type: "DateTime!", check: "string" }),
+  patternKey: scalarField("patternKey", { type: "String!" }),
+  sampleMessage: scalarField("sampleMessage", { type: "String!" }),
 };
 
 const WorkflowDeviceTestCaseHistoryFields: TypeMeta["fields"] = {
-  errorPatterns: listField("errorPatterns", WorkflowDeviceTestCaseErrorPattern, { first: "Int!" }),
-  recentRuns: connectionField("recentRuns", WorkflowDeviceTestCaseRecentRun, {
-    after: "String",
-    first: "Int!",
-  }),
-  timeSeries: listField("timeSeries", WorkflowDeviceTestCaseInsightsBucket, {
-    granularity: "WorkflowDeviceTestCaseInsightsTimeSeriesGranularity!",
-  }),
-  totals: objectField("totals", WorkflowDeviceTestCaseInsightsTotals),
+  errorPatterns: listField(
+    "errorPatterns",
+    WorkflowDeviceTestCaseErrorPattern,
+    { first: "Int!" },
+    "[WorkflowDeviceTestCaseErrorPattern!]!",
+  ),
+  recentRuns: connectionField(
+    "recentRuns",
+    WorkflowDeviceTestCaseRecentRun,
+    { after: "String", first: "Int!" },
+    "WorkflowDeviceTestCaseRecentRunConnection!",
+  ),
+  timeSeries: listField(
+    "timeSeries",
+    WorkflowDeviceTestCaseInsightsBucket,
+    { granularity: "WorkflowDeviceTestCaseInsightsTimeSeriesGranularity!" },
+    "[WorkflowDeviceTestCaseInsightsBucket!]!",
+  ),
+  totals: objectField(
+    "totals",
+    WorkflowDeviceTestCaseInsightsTotals,
+    undefined,
+    "WorkflowDeviceTestCaseInsightsTotals!",
+  ),
 };
 
 const WorkflowDeviceTestCaseInsightsFields: TypeMeta["fields"] = {
-  facets: objectField("facets", WorkflowDeviceTestCaseInsightsFacets),
-  tests: connectionField("tests", WorkflowDeviceTestCaseStat, {
-    after: "String",
-    first: "Int!",
-    search: "String",
-    sortDirection: "WorkflowDeviceTestCaseSortDirection",
-    sortField: "WorkflowDeviceTestCaseStatSortField",
-  }),
-  timeSeries: listField("timeSeries", WorkflowDeviceTestCaseInsightsBucket, {
-    granularity: "WorkflowDeviceTestCaseInsightsTimeSeriesGranularity!",
-  }),
-  totals: objectField("totals", WorkflowDeviceTestCaseInsightsTotals),
+  facets: objectField(
+    "facets",
+    WorkflowDeviceTestCaseInsightsFacets,
+    undefined,
+    "WorkflowDeviceTestCaseInsightsFacets!",
+  ),
+  tests: connectionField(
+    "tests",
+    WorkflowDeviceTestCaseStat,
+    {
+      after: "String",
+      first: "Int!",
+      search: "String",
+      sortDirection: "WorkflowDeviceTestCaseSortDirection",
+      sortField: "WorkflowDeviceTestCaseStatSortField",
+    },
+    "WorkflowDeviceTestCaseStatConnection!",
+  ),
+  timeSeries: listField(
+    "timeSeries",
+    WorkflowDeviceTestCaseInsightsBucket,
+    { granularity: "WorkflowDeviceTestCaseInsightsTimeSeriesGranularity!" },
+    "[WorkflowDeviceTestCaseInsightsBucket!]!",
+  ),
+  totals: objectField(
+    "totals",
+    WorkflowDeviceTestCaseInsightsTotals,
+    undefined,
+    "WorkflowDeviceTestCaseInsightsTotals!",
+  ),
 };
 
 const WorkflowDeviceTestCaseInsightsBucketFields: TypeMeta["fields"] = {
-  bucketStartAt: scalarField("bucketStartAt"),
-  failed: scalarField("failed"),
-  flaky: scalarField("flaky"),
-  passedClean: scalarField("passedClean"),
+  bucketStartAt: scalarField("bucketStartAt", { type: "DateTime!", check: "string" }),
+  failed: scalarField("failed", { type: "Int!" }),
+  flaky: scalarField("flaky", { type: "Int!" }),
+  passedClean: scalarField("passedClean", { type: "Int!" }),
 };
 
 const WorkflowDeviceTestCaseInsightsFacetsFields: TypeMeta["fields"] = {
-  gitRefs: scalarField("gitRefs"),
-  tags: scalarField("tags"),
-  workflows: listField("workflows", WorkflowDeviceTestCaseWorkflowFacet),
+  gitRefs: scalarField("gitRefs", { type: "[String!]!" }),
+  tags: scalarField("tags", { type: "[String!]!" }),
+  workflows: listField(
+    "workflows",
+    WorkflowDeviceTestCaseWorkflowFacet,
+    undefined,
+    "[WorkflowDeviceTestCaseWorkflowFacet!]!",
+  ),
 };
 
 const WorkflowDeviceTestCaseInsightsMetricFields: TypeMeta["fields"] = {
-  currentValue: scalarField("currentValue"),
-  previousValue: scalarField("previousValue"),
+  currentValue: scalarField("currentValue", { type: "Float!" }),
+  previousValue: scalarField("previousValue", { type: "Float!" }),
 };
 
 const WorkflowDeviceTestCaseInsightsNullableMetricFields: TypeMeta["fields"] = {
-  currentValue: scalarField("currentValue"),
-  previousValue: scalarField("previousValue"),
+  currentValue: scalarField("currentValue", { type: "Float" }),
+  previousValue: scalarField("previousValue", { type: "Float" }),
 };
 
 const WorkflowDeviceTestCaseInsightsTotalsFields: TypeMeta["fields"] = {
-  avgDurationMs: objectField("avgDurationMs", WorkflowDeviceTestCaseInsightsNullableMetric),
+  avgDurationMs: objectField(
+    "avgDurationMs",
+    WorkflowDeviceTestCaseInsightsNullableMetric,
+    undefined,
+    "WorkflowDeviceTestCaseInsightsNullableMetric!",
+  ),
   distinctFlakyTestCount: objectField(
     "distinctFlakyTestCount",
     WorkflowDeviceTestCaseInsightsMetric,
+    undefined,
+    "WorkflowDeviceTestCaseInsightsMetric!",
   ),
-  failedCount: objectField("failedCount", WorkflowDeviceTestCaseInsightsMetric),
-  flakyCount: objectField("flakyCount", WorkflowDeviceTestCaseInsightsMetric),
-  p90DurationMs: objectField("p90DurationMs", WorkflowDeviceTestCaseInsightsNullableMetric),
-  passedCleanCount: objectField("passedCleanCount", WorkflowDeviceTestCaseInsightsMetric),
-  platforms: listField("platforms", WorkflowDeviceTestCasePlatformTotals),
-  totalRuns: objectField("totalRuns", WorkflowDeviceTestCaseInsightsMetric),
+  failedCount: objectField(
+    "failedCount",
+    WorkflowDeviceTestCaseInsightsMetric,
+    undefined,
+    "WorkflowDeviceTestCaseInsightsMetric!",
+  ),
+  flakyCount: objectField(
+    "flakyCount",
+    WorkflowDeviceTestCaseInsightsMetric,
+    undefined,
+    "WorkflowDeviceTestCaseInsightsMetric!",
+  ),
+  p90DurationMs: objectField(
+    "p90DurationMs",
+    WorkflowDeviceTestCaseInsightsNullableMetric,
+    undefined,
+    "WorkflowDeviceTestCaseInsightsNullableMetric!",
+  ),
+  passedCleanCount: objectField(
+    "passedCleanCount",
+    WorkflowDeviceTestCaseInsightsMetric,
+    undefined,
+    "WorkflowDeviceTestCaseInsightsMetric!",
+  ),
+  platforms: listField(
+    "platforms",
+    WorkflowDeviceTestCasePlatformTotals,
+    undefined,
+    "[WorkflowDeviceTestCasePlatformTotals!]!",
+  ),
+  totalRuns: objectField(
+    "totalRuns",
+    WorkflowDeviceTestCaseInsightsMetric,
+    undefined,
+    "WorkflowDeviceTestCaseInsightsMetric!",
+  ),
 };
 
 const WorkflowDeviceTestCasePlatformTotalsFields: TypeMeta["fields"] = {
-  distinctTestCount: objectField("distinctTestCount", WorkflowDeviceTestCaseInsightsMetric),
-  platform: scalarField("platform"),
-  totalRuns: objectField("totalRuns", WorkflowDeviceTestCaseInsightsMetric),
+  distinctTestCount: objectField(
+    "distinctTestCount",
+    WorkflowDeviceTestCaseInsightsMetric,
+    undefined,
+    "WorkflowDeviceTestCaseInsightsMetric!",
+  ),
+  platform: scalarField("platform", { type: "AppPlatform", check: "string" }),
+  totalRuns: objectField(
+    "totalRuns",
+    WorkflowDeviceTestCaseInsightsMetric,
+    undefined,
+    "WorkflowDeviceTestCaseInsightsMetric!",
+  ),
 };
 
 const WorkflowDeviceTestCaseRecentRunFields: TypeMeta["fields"] = {
-  commitSha: scalarField("commitSha"),
-  createdAt: scalarField("createdAt"),
-  durationMs: scalarField("durationMs"),
-  gitRef: scalarField("gitRef"),
-  id: scalarField("id"),
-  isFlaky: scalarField("isFlaky"),
-  status: scalarField("status"),
-  workflowRunId: scalarField("workflowRunId"),
-  workflowRunName: scalarField("workflowRunName"),
+  commitSha: scalarField("commitSha", { type: "String" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  durationMs: scalarField("durationMs", { type: "Int" }),
+  gitRef: scalarField("gitRef", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  isFlaky: scalarField("isFlaky", { type: "Boolean!" }),
+  status: scalarField("status", { type: "WorkflowDeviceTestCaseStatus!", check: "string" }),
+  workflowRunId: scalarField("workflowRunId", { type: "ID!" }),
+  workflowRunName: scalarField("workflowRunName", { type: "String!" }),
 };
 
 const WorkflowDeviceTestCaseRecentRunConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", WorkflowDeviceTestCaseRecentRunEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
-  totalCount: scalarField("totalCount"),
+  edges: listField(
+    "edges",
+    WorkflowDeviceTestCaseRecentRunEdge,
+    undefined,
+    "[WorkflowDeviceTestCaseRecentRunEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
+  totalCount: scalarField("totalCount", { type: "Int!" }),
 };
 
 const WorkflowDeviceTestCaseRecentRunEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", WorkflowDeviceTestCaseRecentRun),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField(
+    "node",
+    WorkflowDeviceTestCaseRecentRun,
+    undefined,
+    "WorkflowDeviceTestCaseRecentRun!",
+  ),
 };
 
 const WorkflowDeviceTestCaseResultFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  duration: scalarField("duration"),
-  errorMessage: scalarField("errorMessage"),
-  id: scalarField("id"),
-  name: scalarField("name"),
-  path: scalarField("path"),
-  properties: scalarField("properties"),
-  retryCount: scalarField("retryCount"),
-  status: scalarField("status"),
-  tags: scalarField("tags"),
-  updatedAt: scalarField("updatedAt"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  duration: scalarField("duration", { type: "Int" }),
+  errorMessage: scalarField("errorMessage", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  name: scalarField("name", { type: "String!" }),
+  path: scalarField("path", { type: "String!" }),
+  properties: scalarField("properties", { type: "JSONObject" }),
+  retryCount: scalarField("retryCount", { type: "Int" }),
+  status: scalarField("status", { type: "WorkflowDeviceTestCaseStatus!", check: "string" }),
+  tags: scalarField("tags", { type: "[String!]" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const WorkflowDeviceTestCaseResultMutationFields: TypeMeta["fields"] = {
@@ -22619,97 +25174,119 @@ const WorkflowDeviceTestCaseResultMutationFields: TypeMeta["fields"] = {
     "createWorkflowDeviceTestCaseResults",
     WorkflowDeviceTestCaseResult,
     { input: "CreateWorkflowDeviceTestCaseResultsInput!" },
+    "[WorkflowDeviceTestCaseResult!]!",
   ),
 };
 
 const WorkflowDeviceTestCaseStatFields: TypeMeta["fields"] = {
-  avgDurationMs: scalarField("avgDurationMs"),
-  failedCount: scalarField("failedCount"),
-  flakyCount: scalarField("flakyCount"),
-  lastRunAt: scalarField("lastRunAt"),
-  lastRunIsFlaky: scalarField("lastRunIsFlaky"),
-  lastRunStatus: scalarField("lastRunStatus"),
-  name: scalarField("name"),
-  p90DurationMs: scalarField("p90DurationMs"),
-  passedCleanCount: scalarField("passedCleanCount"),
-  path: scalarField("path"),
-  totalRuns: scalarField("totalRuns"),
+  avgDurationMs: scalarField("avgDurationMs", { type: "Int" }),
+  failedCount: scalarField("failedCount", { type: "Int!" }),
+  flakyCount: scalarField("flakyCount", { type: "Int!" }),
+  lastRunAt: scalarField("lastRunAt", { type: "DateTime!", check: "string" }),
+  lastRunIsFlaky: scalarField("lastRunIsFlaky", { type: "Boolean!" }),
+  lastRunStatus: scalarField("lastRunStatus", {
+    type: "WorkflowDeviceTestCaseStatus!",
+    check: "string",
+  }),
+  name: scalarField("name", { type: "String!" }),
+  p90DurationMs: scalarField("p90DurationMs", { type: "Int" }),
+  passedCleanCount: scalarField("passedCleanCount", { type: "Int!" }),
+  path: scalarField("path", { type: "String!" }),
+  totalRuns: scalarField("totalRuns", { type: "Int!" }),
 };
 
 const WorkflowDeviceTestCaseStatConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", WorkflowDeviceTestCaseStatEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
-  totalCount: scalarField("totalCount"),
+  edges: listField(
+    "edges",
+    WorkflowDeviceTestCaseStatEdge,
+    undefined,
+    "[WorkflowDeviceTestCaseStatEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
+  totalCount: scalarField("totalCount", { type: "Int!" }),
 };
 
 const WorkflowDeviceTestCaseStatEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", WorkflowDeviceTestCaseStat),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", WorkflowDeviceTestCaseStat, undefined, "WorkflowDeviceTestCaseStat!"),
 };
 
 const WorkflowDeviceTestCaseWorkflowFacetFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
-  name: scalarField("name"),
+  id: scalarField("id", { type: "ID!" }),
+  name: scalarField("name", { type: "String!" }),
 };
 
 const WorkflowDispatchInputFields: TypeMeta["fields"] = {
-  default: scalarField("default"),
-  description: scalarField("description"),
-  name: scalarField("name"),
-  options: scalarField("options"),
-  required: scalarField("required"),
-  type: scalarField("type"),
+  default: scalarField("default", { type: "JSON" }),
+  description: scalarField("description", { type: "String" }),
+  name: scalarField("name", { type: "String!" }),
+  options: scalarField("options", { type: "[String!]" }),
+  required: scalarField("required", { type: "Boolean!" }),
+  type: scalarField("type", { type: "WorkflowDispatchInputType!", check: "string" }),
 };
 
 const WorkflowJobFields: TypeMeta["fields"] = {
-  allDeviceTestCaseResults: listField("allDeviceTestCaseResults", WorkflowDeviceTestCaseResult),
-  approvals: listField("approvals", WorkflowJobApproval),
-  childWorkflowRun: objectField("childWorkflowRun", WorkflowRun),
-  createdAt: scalarField("createdAt"),
+  allDeviceTestCaseResults: listField(
+    "allDeviceTestCaseResults",
+    WorkflowDeviceTestCaseResult,
+    undefined,
+    "[WorkflowDeviceTestCaseResult!]!",
+  ),
+  approvals: listField("approvals", WorkflowJobApproval, undefined, "[WorkflowJobApproval!]!"),
+  childWorkflowRun: objectField("childWorkflowRun", WorkflowRun, undefined, "WorkflowRun"),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
   credentialsAppleDeviceRegistrationRequest: objectField(
     "credentialsAppleDeviceRegistrationRequest",
     AppleDeviceRegistrationRequest,
+    undefined,
+    "AppleDeviceRegistrationRequest",
   ),
   deviceTestCaseResultAttempts: listField(
     "deviceTestCaseResultAttempts",
     WorkflowDeviceTestCaseResult,
+    undefined,
+    "[WorkflowDeviceTestCaseResult!]!",
   ),
-  environment: scalarField("environment"),
-  errors: listField("errors", WorkflowJobError),
-  id: scalarField("id"),
-  key: scalarField("key"),
-  name: scalarField("name"),
-  outputs: scalarField("outputs"),
-  requiredJobKeys: scalarField("requiredJobKeys"),
-  rolloutUpdateGroup: listField("rolloutUpdateGroup", Update),
-  skipReason: objectField("skipReason", WorkflowJobSkipReason),
-  status: scalarField("status"),
-  turtleBuild: objectField("turtleBuild", Build),
-  turtleJobRun: objectField("turtleJobRun", JobRun),
-  turtleSubmission: objectField("turtleSubmission", Submission),
-  type: scalarField("type"),
-  updatedAt: scalarField("updatedAt"),
-  workflowRun: objectField("workflowRun", WorkflowRun),
+  environment: scalarField("environment", { type: "String" }),
+  errors: listField("errors", WorkflowJobError, undefined, "[WorkflowJobError!]!"),
+  id: scalarField("id", { type: "ID!" }),
+  key: scalarField("key", { type: "String!" }),
+  name: scalarField("name", { type: "String!" }),
+  outputs: scalarField("outputs", { type: "JSONObject!" }),
+  requiredJobKeys: scalarField("requiredJobKeys", { type: "[String!]!" }),
+  rolloutUpdateGroup: listField("rolloutUpdateGroup", Update, undefined, "[Update!]!"),
+  skipReason: objectField("skipReason", WorkflowJobSkipReason, undefined, "WorkflowJobSkipReason"),
+  status: scalarField("status", { type: "WorkflowJobStatus!", check: "string" }),
+  turtleBuild: objectField("turtleBuild", Build, undefined, "Build"),
+  turtleJobRun: objectField("turtleJobRun", JobRun, undefined, "JobRun"),
+  turtleSubmission: objectField("turtleSubmission", Submission, undefined, "Submission"),
+  type: scalarField("type", { type: "WorkflowJobType!", check: "string" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  workflowRun: objectField("workflowRun", WorkflowRun, undefined, "WorkflowRun!"),
 };
 
 const WorkflowJobAppleDeviceRegistrationRequestMutationFields: TypeMeta["fields"] = {
-  approveAppleDeviceRegistration: objectField("approveAppleDeviceRegistration", WorkflowJob, {
-    appleDeviceId: "ID!",
-    workflowJobId: "ID!",
-  }),
-  rejectAppleDeviceRegistration: objectField("rejectAppleDeviceRegistration", WorkflowJob, {
-    appleDeviceId: "ID!",
-    workflowJobId: "ID!",
-  }),
+  approveAppleDeviceRegistration: objectField(
+    "approveAppleDeviceRegistration",
+    WorkflowJob,
+    { appleDeviceId: "ID!", workflowJobId: "ID!" },
+    "WorkflowJob!",
+  ),
+  rejectAppleDeviceRegistration: objectField(
+    "rejectAppleDeviceRegistration",
+    WorkflowJob,
+    { appleDeviceId: "ID!", workflowJobId: "ID!" },
+    "WorkflowJob!",
+  ),
 };
 
 const WorkflowJobApprovalFields: TypeMeta["fields"] = {
-  createdAt: scalarField("createdAt"),
-  decision: scalarField("decision"),
-  id: scalarField("id"),
-  reviewingActor: objectField("reviewingActor", Actor),
-  updatedAt: scalarField("updatedAt"),
-  workflowJob: objectField("workflowJob", WorkflowJob),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  decision: scalarField("decision", { type: "WorkflowJobReviewDecision!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  reviewingActor: objectField("reviewingActor", Actor, undefined, "Actor"),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  workflowJob: objectField("workflowJob", WorkflowJob, undefined, "WorkflowJob!"),
 };
 
 const WorkflowJobApprovalMutationFields: TypeMeta["fields"] = {
@@ -22717,53 +25294,61 @@ const WorkflowJobApprovalMutationFields: TypeMeta["fields"] = {
     "setWorkflowJobApprovalDecision",
     WorkflowJobApproval,
     { decision: "WorkflowJobReviewDecision!", workflowJobId: "ID!" },
+    "WorkflowJobApproval!",
   ),
 };
 
 const WorkflowJobErrorFields: TypeMeta["fields"] = {
-  message: scalarField("message"),
-  title: scalarField("title"),
+  message: scalarField("message", { type: "String!" }),
+  title: scalarField("title", { type: "String!" }),
 };
 
 const WorkflowJobQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", WorkflowJob, { workflowJobId: "ID!" }),
+  byId: objectField("byId", WorkflowJob, { workflowJobId: "ID!" }, "WorkflowJob!"),
 };
 
 const WorkflowJobSkipReasonDependencyFields: TypeMeta["fields"] = {
-  key: scalarField("key"),
-  name: scalarField("name"),
-  status: scalarField("status"),
+  key: scalarField("key", { type: "String!" }),
+  name: scalarField("name", { type: "String!" }),
+  status: scalarField("status", { type: "WorkflowJobStatus!", check: "string" }),
 };
 
 const WorkflowJobSkipReasonIfConditionNotMetFields: TypeMeta["fields"] = {
-  condition: scalarField("condition"),
+  condition: scalarField("condition", { type: "String!" }),
 };
 
 const WorkflowJobSkipReasonUnsuccessfulDependenciesFields: TypeMeta["fields"] = {
-  dependencies: listField("dependencies", WorkflowJobSkipReasonDependency),
+  dependencies: listField(
+    "dependencies",
+    WorkflowJobSkipReasonDependency,
+    undefined,
+    "[WorkflowJobSkipReasonDependency!]!",
+  ),
 };
 
 const WorkflowQueryFields: TypeMeta["fields"] = {
-  byAppIdAndFileName: objectField("byAppIdAndFileName", Workflow, {
-    appId: "ID!",
-    fileName: "String!",
-  }),
-  byId: objectField("byId", Workflow, { workflowId: "ID!" }),
+  byAppIdAndFileName: objectField(
+    "byAppIdAndFileName",
+    Workflow,
+    { appId: "ID!", fileName: "String!" },
+    "Workflow!",
+  ),
+  byId: objectField("byId", Workflow, { workflowId: "ID!" }, "Workflow!"),
 };
 
 const WorkflowRevisionFields: TypeMeta["fields"] = {
-  blobSha: scalarField("blobSha"),
-  commitSha: scalarField("commitSha"),
-  createdAt: scalarField("createdAt"),
-  id: scalarField("id"),
-  inputs: listField("inputs", WorkflowDispatchInput),
-  workflow: objectField("workflow", Workflow),
-  yamlConfig: scalarField("yamlConfig"),
+  blobSha: scalarField("blobSha", { type: "String!" }),
+  commitSha: scalarField("commitSha", { type: "String" }),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  inputs: listField("inputs", WorkflowDispatchInput, undefined, "[WorkflowDispatchInput!]!"),
+  workflow: objectField("workflow", Workflow, undefined, "Workflow!"),
+  yamlConfig: scalarField("yamlConfig", { type: "String!" }),
 };
 
 const WorkflowRevisionEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", WorkflowRevision),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", WorkflowRevision, undefined, "WorkflowRevision!"),
 };
 
 const WorkflowRevisionMutationFields: TypeMeta["fields"] = {
@@ -22771,212 +25356,331 @@ const WorkflowRevisionMutationFields: TypeMeta["fields"] = {
     "getOrCreateWorkflowRevisionFromGitRef",
     WorkflowRevision,
     { appId: "ID!", fileName: "String!", gitRef: "String!" },
+    "WorkflowRevision!",
   ),
-  getWorkflowRevisionsFromGitRef: listField("getWorkflowRevisionsFromGitRef", WorkflowRevision, {
-    appId: "ID!",
-    gitRef: "String!",
-  }),
+  getWorkflowRevisionsFromGitRef: listField(
+    "getWorkflowRevisionsFromGitRef",
+    WorkflowRevision,
+    { appId: "ID!", gitRef: "String!" },
+    "[WorkflowRevision!]!",
+  ),
   validateWorkflowYamlConfig: scalarField("validateWorkflowYamlConfig", {
     argTypes: {
       appId: "ID!",
       referencedFiles: "[WorkflowReferencedFileInput!]",
       yamlConfig: "String!",
     },
+    type: "Boolean!",
   }),
 };
 
 const WorkflowRevisionQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", WorkflowRevision, { workflowRevisionId: "ID!" }),
+  byId: objectField("byId", WorkflowRevision, { workflowRevisionId: "ID!" }, "WorkflowRevision!"),
 };
 
 const WorkflowRevisionsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", WorkflowRevisionEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", WorkflowRevisionEdge, undefined, "[WorkflowRevisionEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const WorkflowRunFields: TypeMeta["fields"] = {
-  activityTimestamp: scalarField("activityTimestamp"),
-  actor: objectField("actor", Actor),
-  app: objectField("app", App),
-  blockingWorkflowRun: objectField("blockingWorkflowRun", WorkflowRun),
-  cancelReason: objectField("cancelReason", WorkflowRunCancelReason),
-  createdAt: scalarField("createdAt"),
-  displayTitle: scalarField("displayTitle"),
-  durationSeconds: scalarField("durationSeconds"),
-  errors: listField("errors", WorkflowRunError),
-  finalizedAt: scalarField("finalizedAt"),
-  gitCommitHash: scalarField("gitCommitHash"),
-  gitCommitMessage: scalarField("gitCommitMessage"),
-  githubRepository: objectField("githubRepository", GitHubRepository),
-  id: scalarField("id"),
-  inputs: scalarField("inputs"),
-  jobs: listField("jobs", WorkflowJob),
-  name: scalarField("name"),
-  parentWorkflowJob: objectField("parentWorkflowJob", WorkflowJob),
-  pullRequestNumber: scalarField("pullRequestNumber"),
-  requestedGitRef: scalarField("requestedGitRef"),
-  retriedWorkflowRun: objectField("retriedWorkflowRun", WorkflowRun),
-  retries: listField("retries", WorkflowRun),
-  sourceExpiresAt: scalarField("sourceExpiresAt"),
-  sshSettings: objectField("sshSettings", WorkflowRunSshSettings),
-  status: scalarField("status"),
-  triggerEventType: scalarField("triggerEventType"),
-  triggeringLabelName: scalarField("triggeringLabelName"),
-  triggeringObserveError: objectField("triggeringObserveError", WorkflowRunObserveError),
-  triggeringSchedule: scalarField("triggeringSchedule"),
-  updatedAt: scalarField("updatedAt"),
-  workflow: objectField("workflow", Workflow),
-  workflowRevision: objectField("workflowRevision", WorkflowRevision),
+  activityTimestamp: scalarField("activityTimestamp", { type: "DateTime!", check: "string" }),
+  actor: objectField("actor", Actor, undefined, "Actor"),
+  app: objectField("app", App, undefined, "App!"),
+  blockingWorkflowRun: objectField("blockingWorkflowRun", WorkflowRun, undefined, "WorkflowRun"),
+  cancelReason: objectField(
+    "cancelReason",
+    WorkflowRunCancelReason,
+    undefined,
+    "WorkflowRunCancelReason",
+  ),
+  createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
+  displayTitle: scalarField("displayTitle", { type: "String" }),
+  durationSeconds: scalarField("durationSeconds", { type: "Int" }),
+  errors: listField("errors", WorkflowRunError, undefined, "[WorkflowRunError!]!"),
+  finalizedAt: scalarField("finalizedAt", { type: "DateTime", check: "string" }),
+  gitCommitHash: scalarField("gitCommitHash", { type: "String" }),
+  gitCommitMessage: scalarField("gitCommitMessage", { type: "String" }),
+  githubRepository: objectField(
+    "githubRepository",
+    GitHubRepository,
+    undefined,
+    "GitHubRepository",
+  ),
+  id: scalarField("id", { type: "ID!" }),
+  inputs: scalarField("inputs", { type: "JSONObject" }),
+  jobs: listField("jobs", WorkflowJob, undefined, "[WorkflowJob!]!"),
+  name: scalarField("name", { type: "String!" }),
+  parentWorkflowJob: objectField("parentWorkflowJob", WorkflowJob, undefined, "WorkflowJob"),
+  pullRequestNumber: scalarField("pullRequestNumber", { type: "Int" }),
+  requestedGitRef: scalarField("requestedGitRef", { type: "String" }),
+  retriedWorkflowRun: objectField("retriedWorkflowRun", WorkflowRun, undefined, "WorkflowRun"),
+  retries: listField("retries", WorkflowRun, undefined, "[WorkflowRun!]!"),
+  sourceExpiresAt: scalarField("sourceExpiresAt", { type: "DateTime", check: "string" }),
+  sshSettings: objectField(
+    "sshSettings",
+    WorkflowRunSshSettings,
+    undefined,
+    "WorkflowRunSshSettings",
+  ),
+  status: scalarField("status", { type: "WorkflowRunStatus!", check: "string" }),
+  triggerEventType: scalarField("triggerEventType", {
+    type: "WorkflowRunTriggerEventType!",
+    check: "string",
+  }),
+  triggeringLabelName: scalarField("triggeringLabelName", { type: "String" }),
+  triggeringObserveError: objectField(
+    "triggeringObserveError",
+    WorkflowRunObserveError,
+    undefined,
+    "WorkflowRunObserveError",
+  ),
+  triggeringSchedule: scalarField("triggeringSchedule", { type: "String" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
+  workflow: objectField("workflow", Workflow, undefined, "Workflow!"),
+  workflowRevision: objectField(
+    "workflowRevision",
+    WorkflowRevision,
+    undefined,
+    "WorkflowRevision",
+  ),
 };
 
 const WorkflowRunCancelReasonConcurrencyGroupFields: TypeMeta["fields"] = {
-  cancelingWorkflowRun: objectField("cancelingWorkflowRun", WorkflowRun),
+  cancelingWorkflowRun: objectField("cancelingWorkflowRun", WorkflowRun, undefined, "WorkflowRun"),
 };
 
 const WorkflowRunCancelReasonConcurrencyGroupQueueFullFields: TypeMeta["fields"] = {
-  maximumWaitingRuns: scalarField("maximumWaitingRuns"),
+  maximumWaitingRuns: scalarField("maximumWaitingRuns", { type: "Int!" }),
 };
 
 const WorkflowRunCancelReasonConcurrencyGroupReplacedFields: TypeMeta["fields"] = {
-  replacingWorkflowRun: objectField("replacingWorkflowRun", WorkflowRun),
+  replacingWorkflowRun: objectField("replacingWorkflowRun", WorkflowRun, undefined, "WorkflowRun"),
 };
 
 const WorkflowRunCancelReasonWorkflowCallFields: TypeMeta["fields"] = {
-  parentWorkflowRun: objectField("parentWorkflowRun", WorkflowRun),
+  parentWorkflowRun: objectField("parentWorkflowRun", WorkflowRun, undefined, "WorkflowRun"),
 };
 
 const WorkflowRunEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", WorkflowRun),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", WorkflowRun, undefined, "WorkflowRun!"),
 };
 
 const WorkflowRunErrorFields: TypeMeta["fields"] = {
-  message: scalarField("message"),
-  title: scalarField("title"),
+  message: scalarField("message", { type: "String!" }),
+  title: scalarField("title", { type: "String" }),
 };
 
 const WorkflowRunMutationFields: TypeMeta["fields"] = {
-  cancelWorkflowRun: objectField("cancelWorkflowRun", WorkflowRun, { workflowRunId: "ID!" }),
-  createExpoGoRepackWorkflowRun: objectField("createExpoGoRepackWorkflowRun", WorkflowRun, {
-    appId: "ID!",
-    projectSource: "WorkflowProjectSourceInput!",
-    sdkVersion: "String",
-  }),
-  createWorkflowRun: objectField("createWorkflowRun", WorkflowRun, {
-    appId: "ID!",
-    workflowRevisionInput: "WorkflowRevisionInput!",
-    workflowRunInput: "WorkflowRunInput!",
-  }),
-  createWorkflowRunFromGitRef: objectField("createWorkflowRunFromGitRef", WorkflowRun, {
-    gitRef: "String!",
-    inputs: "JSONObject",
-    ssh: "WorkflowRunSshInput",
-    workflowRevisionId: "ID!",
-  }),
-  retryWorkflowRun: objectField("retryWorkflowRun", WorkflowRun, {
-    fromFailedJobs: "Boolean",
-    ssh: "WorkflowRunSshInput",
-    workflowRunId: "ID!",
-  }),
+  cancelWorkflowRun: objectField(
+    "cancelWorkflowRun",
+    WorkflowRun,
+    { workflowRunId: "ID!" },
+    "WorkflowRun!",
+  ),
+  createExpoGoRepackWorkflowRun: objectField(
+    "createExpoGoRepackWorkflowRun",
+    WorkflowRun,
+    { appId: "ID!", projectSource: "WorkflowProjectSourceInput!", sdkVersion: "String" },
+    "WorkflowRun!",
+  ),
+  createWorkflowRun: objectField(
+    "createWorkflowRun",
+    WorkflowRun,
+    {
+      appId: "ID!",
+      workflowRevisionInput: "WorkflowRevisionInput!",
+      workflowRunInput: "WorkflowRunInput!",
+    },
+    "WorkflowRun!",
+  ),
+  createWorkflowRunFromGitRef: objectField(
+    "createWorkflowRunFromGitRef",
+    WorkflowRun,
+    {
+      gitRef: "String!",
+      inputs: "JSONObject",
+      ssh: "WorkflowRunSshInput",
+      workflowRevisionId: "ID!",
+    },
+    "WorkflowRun!",
+  ),
+  retryWorkflowRun: objectField(
+    "retryWorkflowRun",
+    WorkflowRun,
+    { fromFailedJobs: "Boolean", ssh: "WorkflowRunSshInput", workflowRunId: "ID!" },
+    "WorkflowRun!",
+  ),
 };
 
 const WorkflowRunObserveErrorFields: TypeMeta["fields"] = {
-  environment: scalarField("environment"),
-  id: scalarField("id"),
+  environment: scalarField("environment", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const WorkflowRunQueryFields: TypeMeta["fields"] = {
-  byId: objectField("byId", WorkflowRun, { workflowRunId: "ID!" }),
+  byId: objectField("byId", WorkflowRun, { workflowRunId: "ID!" }, "WorkflowRun!"),
 };
 
 const WorkflowRunSshSettingsFields: TypeMeta["fields"] = {
-  idleTimeoutSeconds: scalarField("idleTimeoutSeconds"),
+  idleTimeoutSeconds: scalarField("idleTimeoutSeconds", { type: "Int!" }),
 };
 
 const WorkflowRunsConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", WorkflowRunEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", WorkflowRunEdge, undefined, "[WorkflowRunEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const WorkflowsInsightsMetricFields: TypeMeta["fields"] = {
-  currentValue: scalarField("currentValue"),
-  previousValue: scalarField("previousValue"),
+  currentValue: scalarField("currentValue", { type: "Float!" }),
+  previousValue: scalarField("previousValue", { type: "Float!" }),
 };
 
 const WorkflowsInsightsMutationFields: TypeMeta["fields"] = {
-  exportWorkflowRuns: objectField("exportWorkflowRuns", BackgroundJobReceipt, {
-    input: "WorkflowsInsightsExportInput!",
-  }),
+  exportWorkflowRuns: objectField(
+    "exportWorkflowRuns",
+    BackgroundJobReceipt,
+    { input: "WorkflowsInsightsExportInput!" },
+    "BackgroundJobReceipt!",
+  ),
 };
 
 const WorkflowsInsightsNullableMetricFields: TypeMeta["fields"] = {
-  currentValue: scalarField("currentValue"),
-  previousValue: scalarField("previousValue"),
+  currentValue: scalarField("currentValue", { type: "Float" }),
+  previousValue: scalarField("previousValue", { type: "Float" }),
 };
 
 const WorkflowsInsightsOverviewMetricsFields: TypeMeta["fields"] = {
-  activeWorkflows: objectField("activeWorkflows", WorkflowsInsightsMetric),
-  avgDurationMs: objectField("avgDurationMs", WorkflowsInsightsNullableMetric),
-  canceledRuns: objectField("canceledRuns", WorkflowsInsightsMetric),
-  failedRuns: objectField("failedRuns", WorkflowsInsightsMetric),
-  p75DurationMs: objectField("p75DurationMs", WorkflowsInsightsNullableMetric),
-  successfulRuns: objectField("successfulRuns", WorkflowsInsightsMetric),
-  totalRuns: objectField("totalRuns", WorkflowsInsightsMetric),
+  activeWorkflows: objectField(
+    "activeWorkflows",
+    WorkflowsInsightsMetric,
+    undefined,
+    "WorkflowsInsightsMetric!",
+  ),
+  avgDurationMs: objectField(
+    "avgDurationMs",
+    WorkflowsInsightsNullableMetric,
+    undefined,
+    "WorkflowsInsightsNullableMetric!",
+  ),
+  canceledRuns: objectField(
+    "canceledRuns",
+    WorkflowsInsightsMetric,
+    undefined,
+    "WorkflowsInsightsMetric!",
+  ),
+  failedRuns: objectField(
+    "failedRuns",
+    WorkflowsInsightsMetric,
+    undefined,
+    "WorkflowsInsightsMetric!",
+  ),
+  p75DurationMs: objectField(
+    "p75DurationMs",
+    WorkflowsInsightsNullableMetric,
+    undefined,
+    "WorkflowsInsightsNullableMetric!",
+  ),
+  successfulRuns: objectField(
+    "successfulRuns",
+    WorkflowsInsightsMetric,
+    undefined,
+    "WorkflowsInsightsMetric!",
+  ),
+  totalRuns: objectField(
+    "totalRuns",
+    WorkflowsInsightsMetric,
+    undefined,
+    "WorkflowsInsightsMetric!",
+  ),
 };
 
 const WorkflowsInsightsRunsOverTimeDataFields: TypeMeta["fields"] = {
-  lineChart: objectField("lineChart", LineChartData),
+  lineChart: objectField("lineChart", LineChartData, undefined, "LineChartData!"),
 };
 
 const WorkflowsInsightsWorkflowConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", WorkflowsInsightsWorkflowEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField(
+    "edges",
+    WorkflowsInsightsWorkflowEdge,
+    undefined,
+    "[WorkflowsInsightsWorkflowEdge!]!",
+  ),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const WorkflowsInsightsWorkflowEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", WorkflowsInsightsWorkflowNode),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField(
+    "node",
+    WorkflowsInsightsWorkflowNode,
+    undefined,
+    "WorkflowsInsightsWorkflowNode!",
+  ),
 };
 
 const WorkflowsInsightsWorkflowMetricsFields: TypeMeta["fields"] = {
-  canceledRuns: objectField("canceledRuns", WorkflowsInsightsMetric),
-  failedRuns: objectField("failedRuns", WorkflowsInsightsMetric),
-  lastRunAt: scalarField("lastRunAt"),
-  successfulRuns: objectField("successfulRuns", WorkflowsInsightsMetric),
-  totalRuns: objectField("totalRuns", WorkflowsInsightsMetric),
+  canceledRuns: objectField(
+    "canceledRuns",
+    WorkflowsInsightsMetric,
+    undefined,
+    "WorkflowsInsightsMetric!",
+  ),
+  failedRuns: objectField(
+    "failedRuns",
+    WorkflowsInsightsMetric,
+    undefined,
+    "WorkflowsInsightsMetric!",
+  ),
+  lastRunAt: scalarField("lastRunAt", { type: "DateTime", check: "string" }),
+  successfulRuns: objectField(
+    "successfulRuns",
+    WorkflowsInsightsMetric,
+    undefined,
+    "WorkflowsInsightsMetric!",
+  ),
+  totalRuns: objectField(
+    "totalRuns",
+    WorkflowsInsightsMetric,
+    undefined,
+    "WorkflowsInsightsMetric!",
+  ),
 };
 
 const WorkflowsInsightsWorkflowNodeFields: TypeMeta["fields"] = {
-  avgDurationMs: scalarField("avgDurationMs"),
-  canceledRuns: scalarField("canceledRuns"),
-  failedRuns: scalarField("failedRuns"),
-  lastRunAt: scalarField("lastRunAt"),
-  name: scalarField("name"),
-  p75DurationMs: scalarField("p75DurationMs"),
-  successfulRuns: scalarField("successfulRuns"),
-  totalRuns: scalarField("totalRuns"),
-  workflowId: scalarField("workflowId"),
+  avgDurationMs: scalarField("avgDurationMs", { type: "Float" }),
+  canceledRuns: scalarField("canceledRuns", { type: "Int!" }),
+  failedRuns: scalarField("failedRuns", { type: "Int!" }),
+  lastRunAt: scalarField("lastRunAt", { type: "DateTime!", check: "string" }),
+  name: scalarField("name", { type: "String!" }),
+  p75DurationMs: scalarField("p75DurationMs", { type: "Float" }),
+  successfulRuns: scalarField("successfulRuns", { type: "Int!" }),
+  totalRuns: scalarField("totalRuns", { type: "Int!" }),
+  workflowId: scalarField("workflowId", { type: "ID!" }),
 };
 
 const deleteAndroidAppBuildCredentialsResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const deleteAndroidFcmResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const deleteAppStoreConnectApiKeyResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 const deleteApplePushKeyResultFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
+  id: scalarField("id", { type: "ID!" }),
 };
 
 export const Eas = {
   account: (): Query<AccountQuery, EasGlobalError> =>
-    root("query", "account", AccountQuery, undefined, undefined, globalErrors),
+    root("query", "account", AccountQuery, undefined, undefined, globalErrors, {
+      type: "AccountQuery!",
+    }),
   accountSSOConfigurationPublicData: (): Query<
     AccountSSOConfigurationPublicDataQuery,
     EasGlobalError
@@ -22988,13 +25692,16 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "AccountSSOConfigurationPublicDataQuery!" },
     ),
   agentRuns: (): Query<AgentRunQuery, EasGlobalError> =>
-    root("query", "agentRuns", AgentRunQuery, undefined, undefined, globalErrors),
+    root("query", "agentRuns", AgentRunQuery, undefined, undefined, globalErrors, {
+      type: "AgentRunQuery!",
+    }),
   app: (): Query<AppQuery, EasGlobalError> =>
-    root("query", "app", AppQuery, undefined, undefined, globalErrors),
+    root("query", "app", AppQuery, undefined, undefined, globalErrors, { type: "AppQuery!" }),
   appByAppId: (args: { readonly appId: string }): Query<App | null, EasGlobalError> =>
-    root("query", "appByAppId", App, args, { appId: "String!" }, globalErrors),
+    root("query", "appByAppId", App, args, { appId: "String!" }, globalErrors, { type: "App" }),
   appleDeviceRegistrationRequest: (): Query<AppleDeviceRegistrationRequestQuery, EasGlobalError> =>
     root(
       "query",
@@ -23003,6 +25710,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "AppleDeviceRegistrationRequestQuery!" },
     ),
   appleDeviceRegistrationRequestPublicData: (): Query<
     AppleDeviceRegistrationRequestPublicDataQuery,
@@ -23015,6 +25723,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "AppleDeviceRegistrationRequestPublicDataQuery!" },
     ),
   appleDistributionCertificate: (): Query<
     AppleDistributionCertificateQuery | null,
@@ -23027,6 +25736,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "AppleDistributionCertificateQuery" },
     ),
   appleProvisioningProfile: (): Query<AppleProvisioningProfileQuery | null, EasGlobalError> =>
     root(
@@ -23036,9 +25746,12 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "AppleProvisioningProfileQuery" },
     ),
   appleTeam: (): Query<AppleTeamQuery, EasGlobalError> =>
-    root("query", "appleTeam", AppleTeamQuery, undefined, undefined, globalErrors),
+    root("query", "appleTeam", AppleTeamQuery, undefined, undefined, globalErrors, {
+      type: "AppleTeamQuery!",
+    }),
   appStoreConnectApiKey: (): Query<AppStoreConnectApiKeyQuery, EasGlobalError> =>
     root(
       "query",
@@ -23047,11 +25760,14 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "AppStoreConnectApiKeyQuery!" },
     ),
   asset: (): Query<AssetQuery, EasGlobalError> =>
-    root("query", "asset", AssetQuery, undefined, undefined, globalErrors),
+    root("query", "asset", AssetQuery, undefined, undefined, globalErrors, { type: "AssetQuery!" }),
   auditLogs: (): Query<AuditLogQuery, EasGlobalError> =>
-    root("query", "auditLogs", AuditLogQuery, undefined, undefined, globalErrors),
+    root("query", "auditLogs", AuditLogQuery, undefined, undefined, globalErrors, {
+      type: "AuditLogQuery!",
+    }),
   backgroundJobReceipt: (): Query<BackgroundJobReceiptQuery, EasGlobalError> =>
     root(
       "query",
@@ -23060,21 +25776,36 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "BackgroundJobReceiptQuery!" },
     ),
   branches: (): Query<BranchQuery, EasGlobalError> =>
-    root("query", "branches", BranchQuery, undefined, undefined, globalErrors),
+    root("query", "branches", BranchQuery, undefined, undefined, globalErrors, {
+      type: "BranchQuery!",
+    }),
   buildAnnotations: (): Query<BuildAnnotationsQuery, EasGlobalError> =>
-    root("query", "buildAnnotations", BuildAnnotationsQuery, undefined, undefined, globalErrors),
+    root("query", "buildAnnotations", BuildAnnotationsQuery, undefined, undefined, globalErrors, {
+      type: "BuildAnnotationsQuery!",
+    }),
   buildPublicData: (): Query<BuildPublicDataQuery, EasGlobalError> =>
-    root("query", "buildPublicData", BuildPublicDataQuery, undefined, undefined, globalErrors),
+    root("query", "buildPublicData", BuildPublicDataQuery, undefined, undefined, globalErrors, {
+      type: "BuildPublicDataQuery!",
+    }),
   builds: (): Query<BuildQuery, EasGlobalError> =>
-    root("query", "builds", BuildQuery, undefined, undefined, globalErrors),
+    root("query", "builds", BuildQuery, undefined, undefined, globalErrors, {
+      type: "BuildQuery!",
+    }),
   channels: (): Query<ChannelQuery, EasGlobalError> =>
-    root("query", "channels", ChannelQuery, undefined, undefined, globalErrors),
+    root("query", "channels", ChannelQuery, undefined, undefined, globalErrors, {
+      type: "ChannelQuery!",
+    }),
   convexIntegration: (): Query<ConvexIntegrationQuery, EasGlobalError> =>
-    root("query", "convexIntegration", ConvexIntegrationQuery, undefined, undefined, globalErrors),
+    root("query", "convexIntegration", ConvexIntegrationQuery, undefined, undefined, globalErrors, {
+      type: "ConvexIntegrationQuery!",
+    }),
   deployments: (): Query<DeploymentQuery, EasGlobalError> =>
-    root("query", "deployments", DeploymentQuery, undefined, undefined, globalErrors),
+    root("query", "deployments", DeploymentQuery, undefined, undefined, globalErrors, {
+      type: "DeploymentQuery!",
+    }),
   deviceRunSessionArtifacts: (): Query<DeviceRunSessionArtifactQuery, EasGlobalError> =>
     root(
       "query",
@@ -23083,17 +25814,28 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "DeviceRunSessionArtifactQuery!" },
     ),
   deviceRunSessions: (): Query<DeviceRunSessionQuery, EasGlobalError> =>
-    root("query", "deviceRunSessions", DeviceRunSessionQuery, undefined, undefined, globalErrors),
+    root("query", "deviceRunSessions", DeviceRunSessionQuery, undefined, undefined, globalErrors, {
+      type: "DeviceRunSessionQuery!",
+    }),
   embeddedUpdates: (): Query<EmbeddedUpdateQuery, EasGlobalError> =>
-    root("query", "embeddedUpdates", EmbeddedUpdateQuery, undefined, undefined, globalErrors),
+    root("query", "embeddedUpdates", EmbeddedUpdateQuery, undefined, undefined, globalErrors, {
+      type: "EmbeddedUpdateQuery!",
+    }),
   experimentation: (): Query<ExperimentationQuery, EasGlobalError> =>
-    root("query", "experimentation", ExperimentationQuery, undefined, undefined, globalErrors),
+    root("query", "experimentation", ExperimentationQuery, undefined, undefined, globalErrors, {
+      type: "ExperimentationQuery!",
+    }),
   expoGoBuild: (): Query<ExpoGoBuildQuery, EasGlobalError> =>
-    root("query", "expoGoBuild", ExpoGoBuildQuery, undefined, undefined, globalErrors),
+    root("query", "expoGoBuild", ExpoGoBuildQuery, undefined, undefined, globalErrors, {
+      type: "ExpoGoBuildQuery!",
+    }),
   githubApp: (): Query<GitHubAppQuery, EasGlobalError> =>
-    root("query", "githubApp", GitHubAppQuery, undefined, undefined, globalErrors),
+    root("query", "githubApp", GitHubAppQuery, undefined, undefined, globalErrors, {
+      type: "GitHubAppQuery!",
+    }),
   githubAppRegistrations: (): Query<GitHubAppRegistrationQuery, EasGlobalError> =>
     root(
       "query",
@@ -23102,6 +25844,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "GitHubAppRegistrationQuery!" },
     ),
   googleServiceAccountKey: (): Query<GoogleServiceAccountKeyQuery, EasGlobalError> =>
     root(
@@ -23111,17 +25854,24 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "GoogleServiceAccountKeyQuery!" },
     ),
   invoice: (): Query<InvoiceQuery, EasGlobalError> =>
-    root("query", "invoice", InvoiceQuery, undefined, undefined, globalErrors),
+    root("query", "invoice", InvoiceQuery, undefined, undefined, globalErrors, {
+      type: "InvoiceQuery!",
+    }),
   jobRun: (): Query<JobRunQuery, EasGlobalError> =>
-    root("query", "jobRun", JobRunQuery, undefined, undefined, globalErrors),
+    root("query", "jobRun", JobRunQuery, undefined, undefined, globalErrors, {
+      type: "JobRunQuery!",
+    }),
   me: (): Query<User | null, EasGlobalError> =>
-    root("query", "me", User, undefined, undefined, globalErrors),
+    root("query", "me", User, undefined, undefined, globalErrors, { type: "User" }),
   meActor: (): Query<Actor | null, EasGlobalError> =>
-    root("query", "meActor", Actor, undefined, undefined, globalErrors),
+    root("query", "meActor", Actor, undefined, undefined, globalErrors, { type: "Actor" }),
   meUserActor: (): Query<UserActor | null, EasGlobalError> =>
-    root("query", "meUserActor", UserActor, undefined, undefined, globalErrors),
+    root("query", "meUserActor", UserActor, undefined, undefined, globalErrors, {
+      type: "UserActor",
+    }),
   posthogIntegration: (): Query<PostHogIntegrationQuery, EasGlobalError> =>
     root(
       "query",
@@ -23130,19 +25880,30 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "PostHogIntegrationQuery!" },
     ),
   runtimes: (): Query<RuntimeQuery, EasGlobalError> =>
-    root("query", "runtimes", RuntimeQuery, undefined, undefined, globalErrors),
+    root("query", "runtimes", RuntimeQuery, undefined, undefined, globalErrors, {
+      type: "RuntimeQuery!",
+    }),
   sandboxArtifacts: (): Query<SandboxArtifactQuery, EasGlobalError> =>
-    root("query", "sandboxArtifacts", SandboxArtifactQuery, undefined, undefined, globalErrors),
+    root("query", "sandboxArtifacts", SandboxArtifactQuery, undefined, undefined, globalErrors, {
+      type: "SandboxArtifactQuery!",
+    }),
   sandboxes: (): Query<SandboxQuery, EasGlobalError> =>
-    root("query", "sandboxes", SandboxQuery, undefined, undefined, globalErrors),
+    root("query", "sandboxes", SandboxQuery, undefined, undefined, globalErrors, {
+      type: "SandboxQuery!",
+    }),
   snack: (): Query<SnackQuery, EasGlobalError> =>
-    root("query", "snack", SnackQuery, undefined, undefined, globalErrors),
+    root("query", "snack", SnackQuery, undefined, undefined, globalErrors, { type: "SnackQuery!" }),
   statuspageService: (): Query<StatuspageServiceQuery, EasGlobalError> =>
-    root("query", "statuspageService", StatuspageServiceQuery, undefined, undefined, globalErrors),
+    root("query", "statuspageService", StatuspageServiceQuery, undefined, undefined, globalErrors, {
+      type: "StatuspageServiceQuery!",
+    }),
   submissions: (): Query<SubmissionQuery, EasGlobalError> =>
-    root("query", "submissions", SubmissionQuery, undefined, undefined, globalErrors),
+    root("query", "submissions", SubmissionQuery, undefined, undefined, globalErrors, {
+      type: "SubmissionQuery!",
+    }),
   turtleBrownfieldArtifacts: (): Query<TurtleBrownfieldArtifactQuery, EasGlobalError> =>
     root(
       "query",
@@ -23151,9 +25912,12 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "TurtleBrownfieldArtifactQuery!" },
     ),
   updates: (): Query<UpdateQuery, EasGlobalError> =>
-    root("query", "updates", UpdateQuery, undefined, undefined, globalErrors),
+    root("query", "updates", UpdateQuery, undefined, undefined, globalErrors, {
+      type: "UpdateQuery!",
+    }),
   updatesByGroup: (args: {
     readonly group: string;
     readonly platform?: string | null | undefined;
@@ -23165,9 +25929,12 @@ export const Eas = {
       args,
       { group: "ID!", platform: "String" },
       globalErrors,
+      { type: "[Update!]!" },
     ),
   usageBudget: (): Query<UsageBudgetQuery, EasGlobalError> =>
-    root("query", "usageBudget", UsageBudgetQuery, undefined, undefined, globalErrors),
+    root("query", "usageBudget", UsageBudgetQuery, undefined, undefined, globalErrors, {
+      type: "UsageBudgetQuery!",
+    }),
   userActorPublicData: (): Query<UserActorPublicDataQuery, EasGlobalError> =>
     root(
       "query",
@@ -23176,9 +25943,12 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "UserActorPublicDataQuery!" },
     ),
   userAuditLogs: (): Query<UserAuditLogQuery, EasGlobalError> =>
-    root("query", "userAuditLogs", UserAuditLogQuery, undefined, undefined, globalErrors),
+    root("query", "userAuditLogs", UserAuditLogQuery, undefined, undefined, globalErrors, {
+      type: "UserAuditLogQuery!",
+    }),
   userInvitationPublicData: (): Query<UserInvitationPublicDataQuery, EasGlobalError> =>
     root(
       "query",
@@ -23187,31 +25957,52 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "UserInvitationPublicDataQuery!" },
     ),
   userPreference: (): Query<UserPreferenceQuery, EasGlobalError> =>
-    root("query", "userPreference", UserPreferenceQuery, undefined, undefined, globalErrors),
+    root("query", "userPreference", UserPreferenceQuery, undefined, undefined, globalErrors, {
+      type: "UserPreferenceQuery!",
+    }),
   vexoIntegration: (): Query<VexoIntegrationQuery, EasGlobalError> =>
-    root("query", "vexoIntegration", VexoIntegrationQuery, undefined, undefined, globalErrors),
+    root("query", "vexoIntegration", VexoIntegrationQuery, undefined, undefined, globalErrors, {
+      type: "VexoIntegrationQuery!",
+    }),
   viewer: (): Query<User | null, EasGlobalError> =>
-    root("query", "viewer", User, undefined, undefined, globalErrors),
+    root("query", "viewer", User, undefined, undefined, globalErrors, { type: "User" }),
   webhook: (): Query<WebhookQuery, EasGlobalError> =>
-    root("query", "webhook", WebhookQuery, undefined, undefined, globalErrors),
+    root("query", "webhook", WebhookQuery, undefined, undefined, globalErrors, {
+      type: "WebhookQuery!",
+    }),
   workerDeployment: (): Query<WorkerDeploymentQuery, EasGlobalError> =>
-    root("query", "workerDeployment", WorkerDeploymentQuery, undefined, undefined, globalErrors),
+    root("query", "workerDeployment", WorkerDeploymentQuery, undefined, undefined, globalErrors, {
+      type: "WorkerDeploymentQuery!",
+    }),
   workflowJobs: (): Query<WorkflowJobQuery, EasGlobalError> =>
-    root("query", "workflowJobs", WorkflowJobQuery, undefined, undefined, globalErrors),
+    root("query", "workflowJobs", WorkflowJobQuery, undefined, undefined, globalErrors, {
+      type: "WorkflowJobQuery!",
+    }),
   workflowRevisions: (): Query<WorkflowRevisionQuery, EasGlobalError> =>
-    root("query", "workflowRevisions", WorkflowRevisionQuery, undefined, undefined, globalErrors),
+    root("query", "workflowRevisions", WorkflowRevisionQuery, undefined, undefined, globalErrors, {
+      type: "WorkflowRevisionQuery!",
+    }),
   workflowRuns: (): Query<WorkflowRunQuery, EasGlobalError> =>
-    root("query", "workflowRuns", WorkflowRunQuery, undefined, undefined, globalErrors),
+    root("query", "workflowRuns", WorkflowRunQuery, undefined, undefined, globalErrors, {
+      type: "WorkflowRunQuery!",
+    }),
   workflows: (): Query<WorkflowQuery, EasGlobalError> =>
-    root("query", "workflows", WorkflowQuery, undefined, undefined, globalErrors),
+    root("query", "workflows", WorkflowQuery, undefined, undefined, globalErrors, {
+      type: "WorkflowQuery!",
+    }),
   accessToken: (): Query<AccessTokenMutation, EasGlobalError> =>
-    root("mutation", "accessToken", AccessTokenMutation, undefined, undefined, globalErrors),
+    root("mutation", "accessToken", AccessTokenMutation, undefined, undefined, globalErrors, {
+      type: "AccessTokenMutation!",
+    }),
   accountMutation: (args?: {
     readonly accountName?: string | null | undefined;
   }): Query<AccountMutation, EasGlobalError> =>
-    root("mutation", "account", AccountMutation, args, { accountName: "ID" }, globalErrors),
+    root("mutation", "account", AccountMutation, args, { accountName: "ID" }, globalErrors, {
+      type: "AccountMutation!",
+    }),
   accountSSOConfiguration: (): Query<AccountSSOConfigurationMutation, EasGlobalError> =>
     root(
       "mutation",
@@ -23220,6 +26011,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "AccountSSOConfigurationMutation!" },
     ),
   actorExperiment: (): Query<ActorExperimentMutation, EasGlobalError> =>
     root(
@@ -23229,6 +26021,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "ActorExperimentMutation!" },
     ),
   agentProviderConnection: (): Query<AgentProviderConnectionMutation, EasGlobalError> =>
     root(
@@ -23238,6 +26031,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "AgentProviderConnectionMutation!" },
     ),
   androidAppBuildCredentials: (): Query<AndroidAppBuildCredentialsMutation, EasGlobalError> =>
     root(
@@ -23247,6 +26041,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "AndroidAppBuildCredentialsMutation!" },
     ),
   androidAppCredentials: (): Query<AndroidAppCredentialsMutation, EasGlobalError> =>
     root(
@@ -23256,9 +26051,12 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "AndroidAppCredentialsMutation!" },
     ),
   androidFcm: (): Query<AndroidFcmMutation, EasGlobalError> =>
-    root("mutation", "androidFcm", AndroidFcmMutation, undefined, undefined, globalErrors),
+    root("mutation", "androidFcm", AndroidFcmMutation, undefined, undefined, globalErrors, {
+      type: "AndroidFcmMutation!",
+    }),
   androidKeystore: (): Query<AndroidKeystoreMutation, EasGlobalError> =>
     root(
       "mutation",
@@ -23267,11 +26065,14 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "AndroidKeystoreMutation!" },
     ),
   appMutation: (args?: {
     readonly appId?: string | null | undefined;
   }): Query<AppMutation | null, EasGlobalError> =>
-    root("mutation", "app", AppMutation, args, { appId: "ID" }, globalErrors),
+    root("mutation", "app", AppMutation, args, { appId: "ID" }, globalErrors, {
+      type: "AppMutation",
+    }),
   appleAppIdentifier: (): Query<AppleAppIdentifierMutation, EasGlobalError> =>
     root(
       "mutation",
@@ -23280,9 +26081,12 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "AppleAppIdentifierMutation!" },
     ),
   appleDevice: (): Query<AppleDeviceMutation, EasGlobalError> =>
-    root("mutation", "appleDevice", AppleDeviceMutation, undefined, undefined, globalErrors),
+    root("mutation", "appleDevice", AppleDeviceMutation, undefined, undefined, globalErrors, {
+      type: "AppleDeviceMutation!",
+    }),
   appleDeviceRegistrationRequestMutation: (): Query<
     AppleDeviceRegistrationRequestMutation,
     EasGlobalError
@@ -23294,6 +26098,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "AppleDeviceRegistrationRequestMutation!" },
     ),
   appleDistributionCertificateMutation: (): Query<
     AppleDistributionCertificateMutation,
@@ -23306,6 +26111,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "AppleDistributionCertificateMutation!" },
     ),
   appleProvisioningProfileMutation: (): Query<AppleProvisioningProfileMutation, EasGlobalError> =>
     root(
@@ -23315,11 +26121,16 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "AppleProvisioningProfileMutation!" },
     ),
   applePushKey: (): Query<ApplePushKeyMutation, EasGlobalError> =>
-    root("mutation", "applePushKey", ApplePushKeyMutation, undefined, undefined, globalErrors),
+    root("mutation", "applePushKey", ApplePushKeyMutation, undefined, undefined, globalErrors, {
+      type: "ApplePushKeyMutation!",
+    }),
   appleTeamMutation: (): Query<AppleTeamMutation, EasGlobalError> =>
-    root("mutation", "appleTeam", AppleTeamMutation, undefined, undefined, globalErrors),
+    root("mutation", "appleTeam", AppleTeamMutation, undefined, undefined, globalErrors, {
+      type: "AppleTeamMutation!",
+    }),
   appStoreConnectApiKeyMutation: (): Query<AppStoreConnectApiKeyMutation, EasGlobalError> =>
     root(
       "mutation",
@@ -23328,6 +26139,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "AppStoreConnectApiKeyMutation!" },
     ),
   appStoreConnectApp: (): Query<AppStoreConnectAppMutation, EasGlobalError> =>
     root(
@@ -23337,17 +26149,26 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "AppStoreConnectAppMutation!" },
     ),
   appVersion: (): Query<AppVersionMutation, EasGlobalError> =>
-    root("mutation", "appVersion", AppVersionMutation, undefined, undefined, globalErrors),
+    root("mutation", "appVersion", AppVersionMutation, undefined, undefined, globalErrors, {
+      type: "AppVersionMutation!",
+    }),
   assetMutation: (): Query<AssetMutation, EasGlobalError> =>
-    root("mutation", "asset", AssetMutation, undefined, undefined, globalErrors),
+    root("mutation", "asset", AssetMutation, undefined, undefined, globalErrors, {
+      type: "AssetMutation!",
+    }),
   auditLog: (): Query<AuditLogMutation, EasGlobalError> =>
-    root("mutation", "auditLog", AuditLogMutation, undefined, undefined, globalErrors),
+    root("mutation", "auditLog", AuditLogMutation, undefined, undefined, globalErrors, {
+      type: "AuditLogMutation!",
+    }),
   build: (args?: {
     readonly buildId?: string | null | undefined;
   }): Query<BuildMutation, EasGlobalError> =>
-    root("mutation", "build", BuildMutation, args, { buildId: "ID" }, globalErrors),
+    root("mutation", "build", BuildMutation, args, { buildId: "ID" }, globalErrors, {
+      type: "BuildMutation!",
+    }),
   buildAnnotation: (): Query<BuildAnnotationMutation, EasGlobalError> =>
     root(
       "mutation",
@@ -23356,9 +26177,12 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "BuildAnnotationMutation!" },
     ),
   convexProject: (): Query<ConvexProjectMutation, EasGlobalError> =>
-    root("mutation", "convexProject", ConvexProjectMutation, undefined, undefined, globalErrors),
+    root("mutation", "convexProject", ConvexProjectMutation, undefined, undefined, globalErrors, {
+      type: "ConvexProjectMutation!",
+    }),
   convexTeamConnection: (): Query<ConvexTeamConnectionMutation, EasGlobalError> =>
     root(
       "mutation",
@@ -23367,13 +26191,26 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "ConvexTeamConnectionMutation!" },
     ),
   customDomain: (): Query<CustomDomainMutation, EasGlobalError> =>
-    root("mutation", "customDomain", CustomDomainMutation, undefined, undefined, globalErrors),
+    root("mutation", "customDomain", CustomDomainMutation, undefined, undefined, globalErrors, {
+      type: "CustomDomainMutation!",
+    }),
   deploymentsMutation: (): Query<DeploymentsMutation, EasGlobalError> =>
-    root("mutation", "deployments", DeploymentsMutation, undefined, undefined, globalErrors),
+    root("mutation", "deployments", DeploymentsMutation, undefined, undefined, globalErrors, {
+      type: "DeploymentsMutation!",
+    }),
   devDomainName: (): Query<AppDevDomainNameMutation, EasGlobalError> =>
-    root("mutation", "devDomainName", AppDevDomainNameMutation, undefined, undefined, globalErrors),
+    root(
+      "mutation",
+      "devDomainName",
+      AppDevDomainNameMutation,
+      undefined,
+      undefined,
+      globalErrors,
+      { type: "AppDevDomainNameMutation!" },
+    ),
   deviceRunSession: (): Query<DeviceRunSessionMutation, EasGlobalError> =>
     root(
       "mutation",
@@ -23382,11 +26219,16 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "DeviceRunSessionMutation!" },
     ),
   discordUser: (): Query<DiscordUserMutation, EasGlobalError> =>
-    root("mutation", "discordUser", DiscordUserMutation, undefined, undefined, globalErrors),
+    root("mutation", "discordUser", DiscordUserMutation, undefined, undefined, globalErrors, {
+      type: "DiscordUserMutation!",
+    }),
   embeddedUpdate: (): Query<EmbeddedUpdateMutation, EasGlobalError> =>
-    root("mutation", "embeddedUpdate", EmbeddedUpdateMutation, undefined, undefined, globalErrors),
+    root("mutation", "embeddedUpdate", EmbeddedUpdateMutation, undefined, undefined, globalErrors, {
+      type: "EmbeddedUpdateMutation!",
+    }),
   embeddedUpdateAsset: (): Query<EmbeddedUpdateAssetMutation, EasGlobalError> =>
     root(
       "mutation",
@@ -23395,6 +26237,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "EmbeddedUpdateAssetMutation!" },
     ),
   environmentSecret: (): Query<EnvironmentSecretMutation, EasGlobalError> =>
     root(
@@ -23404,6 +26247,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "EnvironmentSecretMutation!" },
     ),
   environmentVariable: (): Query<EnvironmentVariableMutation, EasGlobalError> =>
     root(
@@ -23413,9 +26257,12 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "EnvironmentVariableMutation!" },
     ),
   exitInterview: (): Query<ExitInterviewMutation, EasGlobalError> =>
-    root("mutation", "exitInterview", ExitInterviewMutation, undefined, undefined, globalErrors),
+    root("mutation", "exitInterview", ExitInterviewMutation, undefined, undefined, globalErrors, {
+      type: "ExitInterviewMutation!",
+    }),
   expoServicesAppNotificationRegistration: (): Query<
     ExpoServicesAppNotificationRegistrationMutation,
     EasGlobalError
@@ -23427,11 +26274,16 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "ExpoServicesAppNotificationRegistrationMutation!" },
     ),
   fingerprint: (): Query<FingerprintMutation, EasGlobalError> =>
-    root("mutation", "fingerprint", FingerprintMutation, undefined, undefined, globalErrors),
+    root("mutation", "fingerprint", FingerprintMutation, undefined, undefined, globalErrors, {
+      type: "FingerprintMutation!",
+    }),
   githubAppMutation: (): Query<GitHubAppMutation, EasGlobalError> =>
-    root("mutation", "githubApp", GitHubAppMutation, undefined, undefined, globalErrors),
+    root("mutation", "githubApp", GitHubAppMutation, undefined, undefined, globalErrors, {
+      type: "GitHubAppMutation!",
+    }),
   githubAppInstallation: (): Query<GitHubAppInstallationMutation, EasGlobalError> =>
     root(
       "mutation",
@@ -23440,6 +26292,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "GitHubAppInstallationMutation!" },
     ),
   githubAppRegistration: (): Query<GitHubAppRegistrationMutation, EasGlobalError> =>
     root(
@@ -23449,6 +26302,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "GitHubAppRegistrationMutation!" },
     ),
   githubBuildTrigger: (): Query<GitHubBuildTriggerMutation, EasGlobalError> =>
     root(
@@ -23458,6 +26312,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "GitHubBuildTriggerMutation!" },
     ),
   githubJobRunTrigger: (): Query<GitHubJobRunTriggerMutation, EasGlobalError> =>
     root(
@@ -23467,6 +26322,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "GitHubJobRunTriggerMutation!" },
     ),
   githubRepository: (): Query<GitHubRepositoryMutation, EasGlobalError> =>
     root(
@@ -23476,6 +26332,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "GitHubRepositoryMutation!" },
     ),
   githubRepositorySettings: (): Query<GitHubRepositorySettingsMutation, EasGlobalError> =>
     root(
@@ -23485,9 +26342,12 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "GitHubRepositorySettingsMutation!" },
     ),
   githubUser: (): Query<GitHubUserMutation, EasGlobalError> =>
-    root("mutation", "githubUser", GitHubUserMutation, undefined, undefined, globalErrors),
+    root("mutation", "githubUser", GitHubUserMutation, undefined, undefined, globalErrors, {
+      type: "GitHubUserMutation!",
+    }),
   googleServiceAccountKeyMutation: (): Query<GoogleServiceAccountKeyMutation, EasGlobalError> =>
     root(
       "mutation",
@@ -23496,6 +26356,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "GoogleServiceAccountKeyMutation!" },
     ),
   iosAppBuildCredentials: (): Query<IosAppBuildCredentialsMutation, EasGlobalError> =>
     root(
@@ -23505,6 +26366,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "IosAppBuildCredentialsMutation!" },
     ),
   iosAppCredentials: (): Query<IosAppCredentialsMutation, EasGlobalError> =>
     root(
@@ -23514,9 +26376,12 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "IosAppCredentialsMutation!" },
     ),
   jobRunMutation: (): Query<JobRunMutation, EasGlobalError> =>
-    root("mutation", "jobRun", JobRunMutation, undefined, undefined, globalErrors),
+    root("mutation", "jobRun", JobRunMutation, undefined, undefined, globalErrors, {
+      type: "JobRunMutation!",
+    }),
   keystoreGenerationUrl: (): Query<KeystoreGenerationUrlMutation, EasGlobalError> =>
     root(
       "mutation",
@@ -23525,6 +26390,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "KeystoreGenerationUrlMutation!" },
     ),
   logRocketOrganization: (): Query<LogRocketOrganizationMutation, EasGlobalError> =>
     root(
@@ -23534,6 +26400,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "LogRocketOrganizationMutation!" },
     ),
   logRocketProject: (): Query<LogRocketProjectMutation, EasGlobalError> =>
     root(
@@ -23543,9 +26410,10 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "LogRocketProjectMutation!" },
     ),
   meMutation: (): Query<MeMutation, EasGlobalError> =>
-    root("mutation", "me", MeMutation, undefined, undefined, globalErrors),
+    root("mutation", "me", MeMutation, undefined, undefined, globalErrors, { type: "MeMutation!" }),
   notificationPreference: (): Query<NotificationPreferenceMutation, EasGlobalError> =>
     root(
       "mutation",
@@ -23554,6 +26422,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "NotificationPreferenceMutation!" },
     ),
   observeDebugSymbols: (): Query<ObserveDebugSymbolsMutation, EasGlobalError> =>
     root(
@@ -23563,6 +26432,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "ObserveDebugSymbolsMutation!" },
     ),
   observeFeedback: (): Query<ObserveFeedbackMutation, EasGlobalError> =>
     root(
@@ -23572,6 +26442,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "ObserveFeedbackMutation!" },
     ),
   observeStoreReviews: (): Query<ObserveStoreReviewsMutation, EasGlobalError> =>
     root(
@@ -23581,6 +26452,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "ObserveStoreReviewsMutation!" },
     ),
   posthogOrganizationConnection: (): Query<PostHogOrganizationConnectionMutation, EasGlobalError> =>
     root(
@@ -23590,15 +26462,24 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "PostHogOrganizationConnectionMutation!" },
     ),
   posthogProject: (): Query<PostHogProjectMutation, EasGlobalError> =>
-    root("mutation", "posthogProject", PostHogProjectMutation, undefined, undefined, globalErrors),
+    root("mutation", "posthogProject", PostHogProjectMutation, undefined, undefined, globalErrors, {
+      type: "PostHogProjectMutation!",
+    }),
   realtimeLogs: (): Query<RealtimeLogsMutation, EasGlobalError> =>
-    root("mutation", "realtimeLogs", RealtimeLogsMutation, undefined, undefined, globalErrors),
+    root("mutation", "realtimeLogs", RealtimeLogsMutation, undefined, undefined, globalErrors, {
+      type: "RealtimeLogsMutation!",
+    }),
   robot: (): Query<RobotMutation, EasGlobalError> =>
-    root("mutation", "robot", RobotMutation, undefined, undefined, globalErrors),
+    root("mutation", "robot", RobotMutation, undefined, undefined, globalErrors, {
+      type: "RobotMutation!",
+    }),
   sandbox: (): Query<SandboxMutation, EasGlobalError> =>
-    root("mutation", "sandbox", SandboxMutation, undefined, undefined, globalErrors),
+    root("mutation", "sandbox", SandboxMutation, undefined, undefined, globalErrors, {
+      type: "SandboxMutation!",
+    }),
   sentryInstallation: (): Query<SentryInstallationMutation, EasGlobalError> =>
     root(
       "mutation",
@@ -23607,9 +26488,12 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "SentryInstallationMutation!" },
     ),
   sentryProject: (): Query<SentryProjectMutation, EasGlobalError> =>
-    root("mutation", "sentryProject", SentryProjectMutation, undefined, undefined, globalErrors),
+    root("mutation", "sentryProject", SentryProjectMutation, undefined, undefined, globalErrors, {
+      type: "SentryProjectMutation!",
+    }),
   snapbackDeployments: (): Query<SnapbackDeploymentsMutation, EasGlobalError> =>
     root(
       "mutation",
@@ -23618,9 +26502,12 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "SnapbackDeploymentsMutation!" },
     ),
   submission: (): Query<SubmissionMutation, EasGlobalError> =>
-    root("mutation", "submission", SubmissionMutation, undefined, undefined, globalErrors),
+    root("mutation", "submission", SubmissionMutation, undefined, undefined, globalErrors, {
+      type: "SubmissionMutation!",
+    }),
   supabaseConnection: (): Query<SupabaseConnectionMutation, EasGlobalError> =>
     root(
       "mutation",
@@ -23629,6 +26516,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "SupabaseConnectionMutation!" },
     ),
   supabaseProject: (): Query<SupabaseProjectMutation, EasGlobalError> =>
     root(
@@ -23638,9 +26526,12 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "SupabaseProjectMutation!" },
     ),
   tunnels: (): Query<TunnelsMutation, EasGlobalError> =>
-    root("mutation", "tunnels", TunnelsMutation, undefined, undefined, globalErrors),
+    root("mutation", "tunnels", TunnelsMutation, undefined, undefined, globalErrors, {
+      type: "TunnelsMutation!",
+    }),
   turtleBrownfieldArtifactsMutation: (): Query<TurtleBrownfieldArtifactMutation, EasGlobalError> =>
     root(
       "mutation",
@@ -23649,6 +26540,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "TurtleBrownfieldArtifactMutation!" },
     ),
   turtleSshSession: (): Query<TurtleSshSessionMutation, EasGlobalError> =>
     root(
@@ -23658,21 +26550,36 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "TurtleSshSessionMutation!" },
     ),
   update: (): Query<UpdateMutation, EasGlobalError> =>
-    root("mutation", "update", UpdateMutation, undefined, undefined, globalErrors),
+    root("mutation", "update", UpdateMutation, undefined, undefined, globalErrors, {
+      type: "UpdateMutation!",
+    }),
   updateBranch: (): Query<UpdateBranchMutation, EasGlobalError> =>
-    root("mutation", "updateBranch", UpdateBranchMutation, undefined, undefined, globalErrors),
+    root("mutation", "updateBranch", UpdateBranchMutation, undefined, undefined, globalErrors, {
+      type: "UpdateBranchMutation!",
+    }),
   updateChannel: (): Query<UpdateChannelMutation, EasGlobalError> =>
-    root("mutation", "updateChannel", UpdateChannelMutation, undefined, undefined, globalErrors),
+    root("mutation", "updateChannel", UpdateChannelMutation, undefined, undefined, globalErrors, {
+      type: "UpdateChannelMutation!",
+    }),
   uploadSession: (): Query<UploadSession, EasGlobalError> =>
-    root("mutation", "uploadSession", UploadSession, undefined, undefined, globalErrors),
+    root("mutation", "uploadSession", UploadSession, undefined, undefined, globalErrors, {
+      type: "UploadSession!",
+    }),
   usageBudgetMutation: (): Query<UsageBudgetMutation, EasGlobalError> =>
-    root("mutation", "usageBudget", UsageBudgetMutation, undefined, undefined, globalErrors),
+    root("mutation", "usageBudget", UsageBudgetMutation, undefined, undefined, globalErrors, {
+      type: "UsageBudgetMutation!",
+    }),
   userAppPins: (): Query<UserAppPinMutation, EasGlobalError> =>
-    root("mutation", "userAppPins", UserAppPinMutation, undefined, undefined, globalErrors),
+    root("mutation", "userAppPins", UserAppPinMutation, undefined, undefined, globalErrors, {
+      type: "UserAppPinMutation!",
+    }),
   userAuditLog: (): Query<UserAuditLogMutation, EasGlobalError> =>
-    root("mutation", "userAuditLog", UserAuditLogMutation, undefined, undefined, globalErrors),
+    root("mutation", "userAuditLog", UserAuditLogMutation, undefined, undefined, globalErrors, {
+      type: "UserAuditLogMutation!",
+    }),
   userDashboardViewPins: (): Query<UserDashboardViewPinMutation, EasGlobalError> =>
     root(
       "mutation",
@@ -23681,11 +26588,16 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "UserDashboardViewPinMutation!" },
     ),
   userInvitation: (): Query<UserInvitationMutation, EasGlobalError> =>
-    root("mutation", "userInvitation", UserInvitationMutation, undefined, undefined, globalErrors),
+    root("mutation", "userInvitation", UserInvitationMutation, undefined, undefined, globalErrors, {
+      type: "UserInvitationMutation!",
+    }),
   userPreferenceMutation: (): Query<UserPreferenceMutation, EasGlobalError> =>
-    root("mutation", "userPreference", UserPreferenceMutation, undefined, undefined, globalErrors),
+    root("mutation", "userPreference", UserPreferenceMutation, undefined, undefined, globalErrors, {
+      type: "UserPreferenceMutation!",
+    }),
   vexoAccountConnection: (): Query<VexoAccountConnectionMutation, EasGlobalError> =>
     root(
       "mutation",
@@ -23694,11 +26606,16 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "VexoAccountConnectionMutation!" },
     ),
   vexoApp: (): Query<VexoAppMutation, EasGlobalError> =>
-    root("mutation", "vexoApp", VexoAppMutation, undefined, undefined, globalErrors),
+    root("mutation", "vexoApp", VexoAppMutation, undefined, undefined, globalErrors, {
+      type: "VexoAppMutation!",
+    }),
   webhookMutation: (): Query<WebhookMutation, EasGlobalError> =>
-    root("mutation", "webhook", WebhookMutation, undefined, undefined, globalErrors),
+    root("mutation", "webhook", WebhookMutation, undefined, undefined, globalErrors, {
+      type: "WebhookMutation!",
+    }),
   websiteNotifications: (): Query<WebsiteNotificationMutation, EasGlobalError> =>
     root(
       "mutation",
@@ -23707,9 +26624,12 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "WebsiteNotificationMutation!" },
     ),
   workflowCache: (): Query<WorkflowCacheMutation, EasGlobalError> =>
-    root("mutation", "workflowCache", WorkflowCacheMutation, undefined, undefined, globalErrors),
+    root("mutation", "workflowCache", WorkflowCacheMutation, undefined, undefined, globalErrors, {
+      type: "WorkflowCacheMutation!",
+    }),
   workflowDeviceTestCaseResult: (): Query<WorkflowDeviceTestCaseResultMutation, EasGlobalError> =>
     root(
       "mutation",
@@ -23718,6 +26638,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "WorkflowDeviceTestCaseResultMutation!" },
     ),
   workflowJobAppleDeviceRegistrationRequest: (): Query<
     WorkflowJobAppleDeviceRegistrationRequestMutation,
@@ -23730,6 +26651,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "WorkflowJobAppleDeviceRegistrationRequestMutation!" },
     ),
   workflowJobApproval: (): Query<WorkflowJobApprovalMutation, EasGlobalError> =>
     root(
@@ -23739,6 +26661,7 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "WorkflowJobApprovalMutation!" },
     ),
   workflowRevision: (): Query<WorkflowRevisionMutation, EasGlobalError> =>
     root(
@@ -23748,9 +26671,12 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "WorkflowRevisionMutation!" },
     ),
   workflowRun: (): Query<WorkflowRunMutation, EasGlobalError> =>
-    root("mutation", "workflowRun", WorkflowRunMutation, undefined, undefined, globalErrors),
+    root("mutation", "workflowRun", WorkflowRunMutation, undefined, undefined, globalErrors, {
+      type: "WorkflowRunMutation!",
+    }),
   workflowsInsights: (): Query<WorkflowsInsightsMutation, EasGlobalError> =>
     root(
       "mutation",
@@ -23759,5 +26685,6 @@ export const Eas = {
       undefined,
       undefined,
       globalErrors,
+      { type: "WorkflowsInsightsMutation!" },
     ),
 };
