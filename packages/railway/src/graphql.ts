@@ -154,16 +154,16 @@ const RailwayRateLimitedSpec: ErrorSpec<RailwayRateLimited> = errorSpec(
   { retryable: true, global: true },
 );
 
-/** Railway could not process the request and supplied no more specific cause. Inspect the preserved trace identifier; do not infer a retryable or entitlement failure. */
+/** Railway could not process the request and supplied no more specific cause. Preserve the trace identifier. Retryable for read-only queries; the GraphQL client never automatically retries mutations, so mutation callers must inspect cloud state before deciding whether to retry. */
 export class RailwayRequestProcessingError extends S.TaggedError<RailwayRequestProcessingError>()(
   "RailwayRequestProcessingError",
   errorFields,
-).pipe(Category.withServerError) {}
+).pipe(Category.withServerError, Category.withRetryable()) {}
 const RailwayRequestProcessingErrorSpec: ErrorSpec<RailwayRequestProcessingError> = errorSpec(
   RailwayRequestProcessingError,
   "RailwayRequestProcessingError",
   [{ message: "Problem processing request" }],
-  { global: true },
+  { retryable: true, global: true },
 );
 
 /** The named checkpoint to rename or boot does not exist. Both exact messages were observed live. */
