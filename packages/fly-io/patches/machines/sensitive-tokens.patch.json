@@ -1,9 +1,40 @@
 {
-  "description": "POST /v1/apps/{app_name}/deploy_token mints a new deploy token (a FlyV1 macaroon scoped to the app) and returns it in `token`, but the spec marks nothing sensitive, so the SDK returned it as a plain string that prints and logs. Marked sensitive so it decodes to Redacted. Observed live 2026-10-09 on a throwaway app: the response body is `{ \"token\": \"FlyV1 fm2_…\" }`.",
+  "description": "Machines token endpoints handle raw FlyV1 macaroon credentials without sensitive marks in the OpenAPI spec. POST /v1/apps/{app_name}/deploy_token mints a deploy token in `token` (observed live 2026-10-09 on a throwaway app: `{ \"token\": \"FlyV1 fm2_…\" }`). POST /v1/tokens/authenticate and POST /v1/tokens/authorize take the raw `Authorization` header (`FlyV1 fm2_…`) in `header` and return `RootVerifiedToken` containing the verified token `header`, raw macaroon bytes (`permission_token`), and cryptographic macaroon `nonce`. Marked sensitive so token strings type as Redacted and all token fields redact in logs and plain-body error diagnostics.",
   "patches": [
     {
       "op": "add",
       "path": "/shapes/com.flyio.machines#CreateAppDeployTokenResponse/members/token/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#TokensAuthenticateRequest/members/header/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#TokensAuthorizeRequest/members/header/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#RootVerifiedToken/members/header/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#RootVerifiedToken/members/permission_token/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#RootVerifiedToken/members/nonce/traits",
       "value": {
         "smithy.api#sensitive": {}
       }

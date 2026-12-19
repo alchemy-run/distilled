@@ -1,0 +1,179 @@
+{
+  "description": "Hand routes. POST /sessions/{name}/hands mints a new hand token, which invalidates the previous one, and answers { token }, 403 for read-only access; GET /sessions/{name}/hands answers { hands: [{ connection, name }], tools_only } (nanocodexyz/nanocode-ts@build-405c3b6 src/cloudflare/App.ts:3350-3368). The WebSocket upgrade that attaches a hand (GET with Upgrade) is not an HTTP operation and is not modeled.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#AttachedHand",
+      "value": {
+        "type": "structure",
+        "members": {
+          "connection": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#AttachedHandList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "xyz.nanocode.api#AttachedHand"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#Nanocode/operations/-",
+      "value": {
+        "target": "xyz.nanocode.api#CreateHandToken"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#CreateHandTokenRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "session": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Session name. Any nonempty string; the SDK encodes it as one path segment.",
+              "smithy.api#httpLabel": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#CreateHandTokenResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#CreateHandToken",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "xyz.nanocode.api#CreateHandTokenRequest"
+        },
+        "output": {
+          "target": "xyz.nanocode.api#CreateHandTokenResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/sessions/{session}/hands",
+            "code": 200
+          },
+          "smithy.api#documentation": "Mint the session's hand token, which a hand presents as its bearer token when it attaches. The previous token stops working."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#Nanocode/operations/-",
+      "value": {
+        "target": "xyz.nanocode.api#ListHands"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#ListHandsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "session": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Session name. Any nonempty string; the SDK encodes it as one path segment.",
+              "smithy.api#httpLabel": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#ListHandsResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "hands": {
+            "target": "xyz.nanocode.api#AttachedHandList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "tools_only": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Whether hands only serve tools on this runner."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#ListHands",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "xyz.nanocode.api#ListHandsRequest"
+        },
+        "output": {
+          "target": "xyz.nanocode.api#ListHandsResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/sessions/{session}/hands",
+            "code": 200
+          },
+          "smithy.api#documentation": "List the hands attached to the session."
+        }
+      }
+    }
+  ]
+}

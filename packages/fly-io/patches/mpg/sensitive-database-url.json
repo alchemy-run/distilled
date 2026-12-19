@@ -1,0 +1,15 @@
+{
+  "description": "GET /api/v1/organizations/{org_slug}/postgresv2/{id} (getCluster, getClusterById) returns `credentials.database_url` alongside `password` and `pgbouncer_uri`, containing the direct Postgres connection URI with embedded credentials (`postgresql://fly-user:<password>@direct.<id>.flympg.net/fly-db`). Observed live 2026-12-18 on a throwaway Managed Postgres cluster. The mpg spec omits `database_url`, so strict decoding rejected it and any passthrough left the credential string unmarked. Added `database_url` with `smithy.api#sensitive` so it decodes to Redacted<string>.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.mpg#ClusterCredentials/members/database_url",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#sensitive": {}
+        }
+      }
+    }
+  ]
+}

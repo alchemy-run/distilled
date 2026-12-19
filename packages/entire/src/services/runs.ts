@@ -65,7 +65,7 @@ export interface RunVersionRef {
   version: number;
 }
 export interface RunError {
-  /** Set when the run was refused for billing (billing_trial_ended, billing_credit_exhausted, billing_over_limit, billing_blocked, billing_not_enrolled or billing_no_paid_balance), failed on the repository's own model key (llm_key_quota_exhausted or llm_key_rejected), hit the free plan's per-run cost cap (free_run_cap), or never started because Core's runner admission stayed unavailable (admission_unavailable); null otherwise. */
+  /** Set when the run was refused for billing (billing_trial_ended, billing_credit_exhausted, billing_over_limit, billing_blocked, billing_not_enrolled or billing_no_paid_balance), failed on the repository's own model key (llm_key_quota_exhausted or llm_key_rejected), hit the free plan's per-run cost cap (free_run_cap), never started because Core's runner admission stayed unavailable (admission_unavailable), or failed in a hosted workflow review session (workflow_review_workspace_failed, workflow_review_workspace_expired, workflow_review_turn_failed, workflow_review_not_published or workflow_review_failed); null otherwise. */
   code: string | null;
   message: string;
 }
@@ -272,7 +272,7 @@ export interface WorkflowFileRef {
   /** The file's path in the repository, as .entire/workflows/<name>.yaml. */
   path: string;
 }
-/** The conversation lifetime captured for this run. Empty for one turn, or [change.closed] to share the declared agent's conversation on this Change. */
+/** Always [change.closed] for a run on a declared agent (sharing one conversation per Change across steps naming it); empty for a direct Entire catalog reference or an inline step (which get a fresh conversation each run). */
 export type RunWorkflowDetailUntilList = Array<string>;
 export interface RunWorkflowDetail {
   /** What the step wrote under agent: an Entire catalog reference (entire/<id>@<version>) or the name of a declared agent of the workflow (when declared_agent_id is set); null for an inline step. */
@@ -288,7 +288,7 @@ export interface RunWorkflowDetail {
   prompt: string | null;
   /** The step's name in the workflow. */
   step: string;
-  /** The conversation lifetime captured for this run. Empty for one turn, or [change.closed] to share the declared agent's conversation on this Change. */
+  /** Always [change.closed] for a run on a declared agent (sharing one conversation per Change across steps naming it); empty for a direct Entire catalog reference or an inline step (which get a fresh conversation each run). */
   until: RunWorkflowDetailUntilList | null;
 }
 /** committed: the branch's tip is no longer the commit the run started from (head_sha). no_change: it still is. failed: the branch had no tip to read (reason). */
@@ -344,6 +344,7 @@ export interface Run {
   status: RunStatus;
   target: RunTarget;
   trigger: RunTrigger;
+  /** When the run last changed state, including completion or cancellation. */
   updated_at: string;
   /** Token usage reported by the broker for hosted workflow reviews or by the agent for other runs; null until the first report. One entry with the run's unsplit total until runs record a per-model split. Price an entry at its model's rate only when model is set; a null model means an unsplit total across several models or unavailable model attribution. */
   usage_by_model: RunUsageByModelList | null;
@@ -658,7 +659,7 @@ export const cancelRepoRun: API.OperationMethod<
 }));
 
 export type CreateProjectAgentRunError = EntireOpError;
-/** Run an agent Starts one run of the agent on one of a Trail's Changes, in the Change's repository, which the agent must select: it pins the agent's current version (for a preset agent, the preset as it is now), its Environment and the Change's commits into an immutable snapshot, and queues it for the worker. A paused agent still runs when asked to by a caller with canManageAgents. A workflow's agent is not found here (404): it starts at POST /repos/{repo_id}/runs. Idempotency-Key is required: an identical repeat returns the first run even after the agent was edited or archived. Project read access admits the caller; anyone else reads the project as not found. A repository's readers act through its own run routes (/repos/{repo_id}/runs). Requires push on the repository (automation principals also project write or manage); without canManageAgents only an enabled agent runs. Served only by the project's primary processing cell. */
+/** Run an agent Starts one run of the agent on a Change in a repository the agent selects. Pins the agent's current version, Environment, and Change commits into an immutable snapshot and queues it for the worker. Paused agents still run for callers with canManageAgents. Workflow steps are not found here (404) and start at POST /repos/{repo_id}/runs. Idempotency-Key is required, and repeating an identical request returns the first run even after edits or archival. Project read access admits the caller; anyone else reads the project as not found. A repository's readers act through its own run routes (/repos/{repo_id}/runs). Requires push on the repository (automation principals also project write or manage); without canManageAgents only an enabled agent runs. Served only by the project's primary processing cell. */
 export const createProjectAgentRun: API.OperationMethod<
   CreateProjectAgentRunRequest,
   Run,
@@ -676,7 +677,7 @@ export const createProjectAgentRun: API.OperationMethod<
 }));
 
 export type CreateRepoRunError = EntireOpError;
-/** Run an agent on a repository's Change Starts one run of the agent on a Change in this repository, a workflow's agent included, which starts only here; a project's agent starts as POST /{host}/{project}/agents/{id}/runs does. A Change in another repository reads as none (422). A workflow agent's refusal carries its code: workflow_disabled, agent_removed (removed from the default branch before the Change's head was pinned), workflow_invalid (its file has errors) and added_after_push (the Change's head predates it: push or update the branch) are 409; workflows_updating is 503, retry in a few seconds. Requires pull on the repository, and push to start, retry or cancel; nothing of the project that owns it. billing_subject is returned only to the project's readers, events and diagnostic only with push or canManageAgents, and the agent's configuration only with canManageAgents. A plugin installation token with agents:run and pull, without project write or manage, starts runs of the project's enabled agents in place of push (a write run still needs push), and reads, retries and cancels only the runs its installation started; any other run is 404, and events and diagnostic are always empty and null for it. */
+/** Run an agent on a repository's Change Starts one run of an agent or workflow step on a Change in this repository. Workflow steps start only here, while project agents also start at POST /{host}/{project}/agents/{id}/runs. A Change in another repository returns 422. Starting a workflow step cancels active runs of steps that depend on it and clears their results for this comparison. Those steps run again if their conditions are met. If a workflow was added after the Change's head was pushed, push to the Change or update its branch before starting it. If the repository's workflow index is still catching up to the default branch (503), retry in a few seconds. Requires pull on the repository, and push to start, retry or cancel; nothing of the project that owns it. billing_subject is returned only to the project's readers, events and diagnostic only with push or canManageAgents, and the agent's configuration only with canManageAgents. A plugin installation token with agents:run and pull, without project write or manage, starts runs of the project's enabled agents in place of push (a write run still needs push), and reads, retries and cancels only the runs its installation started; any other run is 404, and events and diagnostic are always empty and null for it. */
 export const createRepoRun: API.OperationMethod<
   CreateRepoRunRequest,
   Run,
@@ -822,7 +823,7 @@ export const listRepoRuns: API.PaginatedOperationMethod<
 ) as any;
 
 export type RetryProjectRunError = EntireOpError;
-/** Retry a run Starts the next attempt of a failed, timed-out or canceled run from its snapshot, verbatim -- whatever the agent has become since, archived excepted -- attributed to the caller. The repository must still be the project's here, the agent must still be unarchived and select it, and the Change must still be the Trail's. Project read access admits the caller; anyone else reads the project as not found. A repository's readers act through its own run routes (/repos/{repo_id}/runs). Requires push on the repository (automation principals also project write or manage); without canManageAgents only an enabled agent runs. Served only by the project's primary processing cell. */
+/** Retry a run Starts the next attempt of a failed, timed-out, or canceled run from its immutable snapshot, attributed to the caller. Only runs at the Change's current head, base, and branch can be retried. For an earlier commit or branch, start a new run instead. The repository must still belong to this project here, the agent must stay unarchived and select it, and the Change must still belong to the Trail. Project read access admits the caller; anyone else reads the project as not found. A repository's readers act through its own run routes (/repos/{repo_id}/runs). Requires push on the repository (automation principals also project write or manage); without canManageAgents only an enabled agent runs. Served only by the project's primary processing cell. */
 export const retryProjectRun: API.OperationMethod<
   RetryProjectRunRequest,
   Run,

@@ -1914,11 +1914,15 @@ export interface ApiV1ArInvoiceResponse {
   outstandingBalance?: number | null | undefined;
   /** Memo for the payer of the invoice. */
   payerMemo?: string | null | undefined;
+  /** The public page where the customer views and pays the invoice. Null for cancelled invoices. */
+  paymentPageUrl?: string | null | undefined;
+  /** A public link to the invoice PDF the customer sees, without the payment instructions pages. Anyone with the link can download it without authentication. Null for cancelled invoices. */
+  pdfUrl?: string | null | undefined;
   /** Purchase order number for the invoice if applicable. */
   poNumber?: string | null | undefined;
   servicePeriodEndDate?: unknown | null | undefined;
   servicePeriodStartDate?: unknown | null | undefined;
-  /** Public slug for an invoice. Used to construct the pay page URL as well as the URL to retrieve the PDF of the invoice. */
+  /** The invoice's public identifier, part of its paymentPageUrl and pdfUrl. Use those fields instead of building URLs from the slug. */
   slug: string;
   status: unknown;
   updatedAt: unknown;
@@ -4611,9 +4615,13 @@ export interface ApiV1ArInvoicesData {
   outstandingBalance?: number | null | undefined;
   /** Memo for the payer of the invoice. */
   payerMemo?: string | null | undefined;
+  /** The public page where the customer views and pays the invoice. Null for cancelled invoices. */
+  paymentPageUrl?: string | null | undefined;
+  /** A public link to the invoice PDF the customer sees, without the payment instructions pages. Anyone with the link can download it without authentication. Null for cancelled invoices. */
+  pdfUrl?: string | null | undefined;
   /** Purchase order number for the invoice if applicable. */
   poNumber?: string | null | undefined;
-  /** A unique identifier used to build public URLs for this invoice. Use it to construct the payment page URL (https://app.mercury.com/pay/{slug}) or fetch the invoice PDF via /api/v1/ar/invoices/{slug}/pdf. */
+  /** The invoice's public identifier, part of its paymentPageUrl and pdfUrl. Use those fields instead of building URLs from the slug. */
   slug: string;
   status: unknown;
   updatedAt: unknown;
@@ -9003,6 +9011,8 @@ function __c32(j: number): any {
           invoiceNumber: S.String,
           outstandingBalance: S.optional(S.NullOr(S.Number)),
           payerMemo: S.optional(S.NullOr(S.String)),
+          paymentPageUrl: S.optional(S.NullOr(S.String)),
+          pdfUrl: S.optional(S.NullOr(S.String)),
           poNumber: S.optional(S.NullOr(S.String)),
           slug: S.String,
           status: S.Unknown,
@@ -11015,6 +11025,8 @@ function __c122(j: number): any {
           lineItems: __S(3905, __c122, 1),
           outstandingBalance: S.optional(S.NullOr(S.Number)),
           payerMemo: S.optional(S.NullOr(S.String)),
+          paymentPageUrl: S.optional(S.NullOr(S.String)),
+          pdfUrl: S.optional(S.NullOr(S.String)),
           poNumber: S.optional(S.NullOr(S.String)),
           servicePeriodEndDate: S.optional(S.NullOr(S.Unknown)),
           servicePeriodStartDate: S.optional(S.NullOr(S.Unknown)),

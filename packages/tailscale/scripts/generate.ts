@@ -50,6 +50,7 @@ const tailscaleSpec: SdkSpec = {
     serviceErrors: "TailscaleServiceErrors",
     protocol: "TailscaleProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "TailscalePublicProtocol", contextType: "TailscalePublicOpContext" },
   },
 
   sourceNote: ".generated-specs (specs/spec-mirror-tailscale)",

@@ -18,7 +18,7 @@ import { refreshing } from "../../../packages/core/src/token-cache.ts";
 import {
   Credentials as GcpCredentials,
   createRefreshingProvider,
-} from "../../../packages/gcp/src/credentials-service.ts";
+} from "../../../packages/google/src/credentials-service.ts";
 import {
   Credentials as GraphCredentials,
   fromClientSecret as graphClientSecret,

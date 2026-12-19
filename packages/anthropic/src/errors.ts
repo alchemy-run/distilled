@@ -157,3 +157,32 @@ export const AnthropicServiceErrors = [
   OrganizationTypeNotSupported,
 ] as const;
 export type AnthropicServiceError = InstanceType<(typeof AnthropicServiceErrors)[number]>;
+
+/**
+ * The token endpoint refused a workload identity federation exchange: 401
+ * `authentication_error` "Authentication failed". The API gives the same
+ * answer whether the federation rule does not exist, the identity token is
+ * not one the rule's issuer signed, or its claims do not match the rule
+ * (probed 2026-12-18 with an unknown rule id and a made-up token). The
+ * organization's workload identity page in the Console logs the reason.
+ */
+export class FederationTokenRefused
+  extends /*@__PURE__*/ Schema.TaggedError<FederationTokenRefused>()("FederationTokenRefused", {
+    message: Schema.String,
+    requestId: /*@__PURE__*/ Schema.optional(Schema.String),
+  }).pipe(Category.withAuthError) {}
+
+/**
+ * A workload identity federation exchange failed for a reason other than a
+ * refused token: the request was malformed (400 `invalid_request_error`,
+ * e.g. "organization_id: must be a valid UUID"), the endpoint could not be
+ * reached or did not answer in time, the identity token could not be read,
+ * or the answer was not a token. `status` is the endpoint's HTTP status,
+ * when it answered.
+ */
+export class FederationExchangeFailed
+  extends /*@__PURE__*/ Schema.TaggedError<FederationExchangeFailed>()("FederationExchangeFailed", {
+    message: Schema.String,
+    status: /*@__PURE__*/ Schema.optional(Schema.Number),
+    requestId: /*@__PURE__*/ Schema.optional(Schema.String),
+  }).pipe(Category.withAuthError) {}

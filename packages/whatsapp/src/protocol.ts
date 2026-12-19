@@ -64,7 +64,6 @@ export const WhatsAppProtocol = /*@__PURE__*/ restProtocol({
   baseUrl: baseUrlFor,
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.accessToken)}`,
-    Accept: "application/json",
   }),
   errorEnvelope: graphError,
   // A typed error's declared fields are read inside `error` first.

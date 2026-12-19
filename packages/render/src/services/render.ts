@@ -501,7 +501,7 @@ export interface CreateBuildSourceResponseServiceLinksItem {
   id: string;
   name: string;
 }
-/** Services currently linked to this build source. */
+/** Services currently linked to this build source, leaving out PR previews. */
 export type CreateBuildSourceResponseServiceLinksList =
   Array<CreateBuildSourceResponseServiceLinksItem>;
 export interface CreateBuildSourceResponse {
@@ -517,7 +517,7 @@ export interface CreateBuildSourceResponse {
   image?: CreateBuildSourceRequestImage | undefined;
   createdAt: string;
   updatedAt: string;
-  /** Services currently linked to this build source. */
+  /** Services currently linked to this build source, leaving out PR previews. */
   serviceLinks: CreateBuildSourceResponseServiceLinksList;
 }
 export interface CreateCustomDomainRequest {
@@ -2341,7 +2341,7 @@ export interface GetBuildSourceRequest {
   buildSourceId: string;
 }
 export type SchemaServiceLinksItem = CreateBuildSourceResponseServiceLinksItem;
-/** Services currently linked to this build source. */
+/** Services currently linked to this build source, leaving out PR previews. */
 export type SchemaServiceLinksList = Array<CreateBuildSourceResponseServiceLinksItem>;
 export interface Schema13 {
   id: string;
@@ -2356,7 +2356,7 @@ export interface Schema13 {
   image?: CreateBuildSourceRequestImage | undefined;
   createdAt: string;
   updatedAt: string;
-  /** Services currently linked to this build source. */
+  /** Services currently linked to this build source, leaving out PR previews. */
   serviceLinks: SchemaServiceLinksList;
 }
 export interface GetBuildSourceBuildRequest {

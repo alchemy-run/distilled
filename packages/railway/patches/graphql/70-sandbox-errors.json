@@ -1,5 +1,5 @@
 {
-  "description": "Sandbox error contracts observed against Railway on 2026-09-16 using a valid environment and nonexistent source/checkpoint IDs. All failures returned HTTP 200 with INTERNAL_SERVER_ERROR and the named mutation path. Missing sandbox query/destroy/heartbeat returned null; missing checkpoint deletion returned false, not errors. No probes created resources.",
+  "description": "Sandbox error contracts observed against Railway on 2026-09-16 and re-verified on 2026-12-16 and 2026-12-18 using a valid environment with invalid options and nonexistent source/checkpoint IDs. Railway migrated sandboxCreate validation and missing-checkpoint failures from INTERNAL_SERVER_ERROR to BAD_USER_INPUT while sandboxCreate(sourceSandboxId), sandboxExec, sandboxCheckpointCreate, and sandboxCheckpointRename still return INTERNAL_SERVER_ERROR, and replaced idleTimeoutMinutes with destroyAfterIdleMinutes and sleepAfterIdleMinutes. Matchers omit the GraphQL code so exact messages (score 4) and substrings (score 2) outrank global code-only errors (score 1) regardless of future code moves. Missing sandbox query/destroy/heartbeat return null; missing checkpoint deletion returns false, not errors.",
   "patches": [
     {
       "op": "add",
@@ -8,7 +8,7 @@
         "description": "The sandbox to execute in, checkpoint, or fork does not exist. Observed exact message: Sandbox not found.",
         "category": "notFound",
         "retryable": false,
-        "matchers": [{ "code": "INTERNAL_SERVER_ERROR", "message": "Sandbox not found" }]
+        "matchers": [{ "message": "Sandbox not found" }]
       }
     },
     {
@@ -20,11 +20,9 @@
         "retryable": false,
         "matchers": [
           {
-            "code": "INTERNAL_SERVER_ERROR",
             "message": "Sandbox checkpoint not found"
           },
           {
-            "code": "INTERNAL_SERVER_ERROR",
             "message": "Sandbox checkpoint not found. Build or capture it before creating a sandbox from it."
           }
         ]
@@ -34,53 +32,60 @@
       "op": "add",
       "path": "/errors/RailwaySandboxValidationError",
       "value": {
-        "description": "Invalid sandbox creation options. Live CPU and memory errors ended in 'at most 24 vCPU' and 'at most 24 GB'; the idle timeout range was 1 to 120 minutes. Match stable prefixes for workspace-dependent limits. The source-conflict message mentions checkpointName, but introspection exposes checkpoint restore only through template.name.",
+        "description": "Invalid sandbox creation options. Live CPU and memory errors ended in 'at most 32 vCPU' and 'at most 32 GB'; destroyAfterIdleMinutes and sleepAfterIdleMinutes outside range fail with 'must be between 1 and 43200 minutes' and sleepAfterIdleMinutes >= destroyAfterIdleMinutes fails with 'sleepAfterIdleMinutes must be less than destroyAfterIdleMinutes (<n>)'. Match stable prefixes/suffixes for workspace-dependent limits, image references, and region names. The source-conflict message mentions checkpointName, but introspection exposes checkpoint restore only through template.name.",
         "category": "badRequest",
         "retryable": false,
         "matchers": [
           {
-            "code": "INTERNAL_SERVER_ERROR",
-            "message": "Provide at most one of checkpointName, template, or sourceSandboxId"
+            "message": "Provide at most one of image, checkpointName, template, or sourceSandboxId"
           },
           {
-            "code": "INTERNAL_SERVER_ERROR",
             "message": "Provide either template.name or template.instructions, not both"
           },
           {
-            "code": "INTERNAL_SERVER_ERROR",
             "messageIncludes": "cpu must be greater than 0 and at most "
           },
           {
-            "code": "INTERNAL_SERVER_ERROR",
             "messageIncludes": "memoryGB must be at least 0.000000001 GB (1 byte) and at most "
           },
           {
-            "code": "INTERNAL_SERVER_ERROR",
-            "messageIncludes": "idleTimeoutMinutes must be between 1 and "
+            "messageIncludes": "destroyAfterIdleMinutes must be between 1 and "
           },
           {
-            "code": "INTERNAL_SERVER_ERROR",
+            "messageIncludes": "sleepAfterIdleMinutes must be between 1 and "
+          },
+          {
+            "messageIncludes": "sleepAfterIdleMinutes must be less than destroyAfterIdleMinutes"
+          },
+          {
             "message": "Public domains require PRIVATE network isolation"
           },
           {
-            "code": "INTERNAL_SERVER_ERROR",
             "message": "publicDomains ports must be between 1 and 65535"
           },
           {
-            "code": "INTERNAL_SERVER_ERROR",
             "message": "publicDomains prefixes must be lowercase DNS label fragments of at most 46 characters"
           },
           {
-            "code": "INTERNAL_SERVER_ERROR",
             "message": "publicDomains ports must be unique"
           },
           {
-            "code": "INTERNAL_SERVER_ERROR",
             "message": "publicDomains prefixes must be unique"
           },
           {
-            "code": "INTERNAL_SERVER_ERROR",
             "message": "publicDomains supports at most 10 domains"
+          },
+          {
+            "message": "registryCredentials can only be used with image"
+          },
+          {
+            "message": "image must not be empty"
+          },
+          {
+            "messageIncludes": " is not a valid image reference"
+          },
+          {
+            "messageIncludes": " is not available for sandboxes."
           }
         ]
       }

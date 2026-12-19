@@ -1,0 +1,40 @@
+{
+  "description": "`GET /shield/promo/state` declares a 200 with no content, so the operation returns nothing, but the API answers a body: 200 `{\"currentPromos\":[],\"eligiblePromos\":[],\"enrolledPromos\":[]}` (live, 2026-12-18). Model the three lists. The account has no promotion, so what a promotion looks like was not seen and neither the spec nor the docs describe it: the items are left untyped.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetPromotionStateResponsePromosList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#Document"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetPromotionStateResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "currentPromos": {
+            "target": "net.bunny.shield#GetPromotionStateResponsePromosList"
+          },
+          "eligiblePromos": {
+            "target": "net.bunny.shield#GetPromotionStateResponsePromosList"
+          },
+          "enrolledPromos": {
+            "target": "net.bunny.shield#GetPromotionStateResponsePromosList"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.shield#GetPromotionState/output/target",
+      "value": "net.bunny.shield#GetPromotionStateResponse"
+    }
+  ]
+}

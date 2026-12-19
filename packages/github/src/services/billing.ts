@@ -195,6 +195,8 @@ export interface Budget {
   budget_scope: BudgetBudgetScope;
   /** The name of the entity for the budget (enterprise does not require a name). */
   budget_entity_name?: string | undefined;
+  /** The cost center UUID. When available, this field is returned by the enterprise budgets list endpoint for `cost_center` and `multi_user_cost_center` budgets. */
+  budget_entity_id?: string | undefined;
   /** The user login when the budget is scoped to a single user (`user` scope). */
   user?: string | undefined;
   /** The amount consumed for a user-scoped budget, or for a multi-user budget when filtering by user. */
@@ -269,6 +271,8 @@ export interface GetBudget {
   budget_scope: GetBudgetBudgetScope;
   /** The name of the entity to apply the budget to */
   budget_entity_name: string;
+  /** The cost center UUID. When available, this field is returned by the enterprise get-budget endpoint for `cost_center` and `multi_user_cost_center` budgets. */
+  budget_entity_id?: string | undefined;
   /** The user login when the budget is scoped to a single user (`user` scope). */
   user?: string | undefined;
   /** The budget amount in whole dollars. For license-based products, this represents the number of licenses. */
@@ -1221,6 +1225,7 @@ function __c8(j: number): any {
           prevent_further_usage: S.Boolean,
           budget_scope: S.String,
           budget_entity_name: S.optional(S.String),
+          budget_entity_id: S.optional(S.String),
           user: S.optional(S.String),
           consumed_amount: S.optional(S.Number),
           budget_thresholds: S.optional(__S(66, __c8, 2)),
@@ -1274,6 +1279,7 @@ function __c9(j: number): any {
           id: S.String,
           budget_scope: S.String,
           budget_entity_name: S.String,
+          budget_entity_id: S.optional(S.String),
           user: S.optional(S.String),
           budget_amount: S.Number,
           prevent_further_usage: S.Boolean,

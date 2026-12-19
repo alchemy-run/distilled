@@ -1,0 +1,63 @@
+{
+  "description": "Application members the wire sends as `null` or in another casing than the spec declares (live, api.bunny.net/mc, 2026-12-19, application jt27gYPtKFo5D68). (1) An anycast endpoint has no pull zone and no TLS setting: `PATCH /apps/<id>` with `\"endpoints\":[{\"displayName\":\"raw\",\"anycast\":{\"type\":\"iPv4\",\"portMappings\":[{\"containerPort\":80,\"exposedPort\":8080,\"protocols\":[\"tcp\"]}]}}]`, then `GET /apps/<id>/endpoints` -> `{\"id\":\"<id>-raw-XFgIjpP3wY\",\"displayName\":\"raw\",\"publicHost\":\"194.156.156.59:8080\",\"type\":\"anycast\",\"isSslEnabled\":null,\"pullZoneId\":null,...,\"containerUsesHttps\":null}`; the same endpoint is inside the container template of `GET /apps/<id>`. (2) A probe carries `null` for the two probe kinds it is not: `PATCH /apps/<id>` with `\"probes\":{\"readiness\":{\"httpGet\":{\"request\":{\"path\":\"/health\",\"portNumber\":80}},\"periodSeconds\":10}}`, then `GET /apps/<id>` -> `\"readiness\":{\"initialDelaySeconds\":10,\"periodSeconds\":10,\"timeoutSeconds\":7,\"failureThreshold\":3,\"successThreshold\":1,\"httpGet\":{\"request\":{\"path\":\"/health\",\"portNumber\":80},\"response\":{\"expectedStatusCode\":null}},\"tcpSocket\":null,\"grpc\":null}`; `httpGet` is taken to be `null` the same way on a tcpSocket or grpc probe (not observed). (3) `PATCH /apps/<id>` with `\"rollingUpdateFailurePolicy\":\"complete\"` answers `\"rollingUpdateFailurePolicy\":\"Complete\"` (the existing enum-casing patch saw `\"Rollback\"` from the same endpoint).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ContainerEndpoint/members/isSslEnabled/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ContainerEndpoint/members/pullZoneId/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#EndpointListItem/members/isSslEnabled/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#EndpointListItem/members/pullZoneId/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ContainerProbe/members/httpGet/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ContainerProbe/members/tcpSocket/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ContainerProbe/members/grpc/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#HttpGetProbeResponseDetails/members/expectedStatusCode/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#RollingUpdateFailurePolicy/members/Complete",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "Complete"
+        }
+      }
+    }
+  ]
+}

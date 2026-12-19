@@ -2465,6 +2465,7 @@ export interface StackSummary {
   RootId?: string | undefined;
   DriftInformation?: StackDriftInformationSummary | undefined;
   LastOperations?: OperationEntry[] | undefined;
+  AliasName?: string | undefined;
 }
 export type StackSummaries = StackSummary[];
 export interface ListStacksOutput {
@@ -9042,6 +9043,7 @@ function __c124(j: number): any {
           RootId: S.optional(S.String),
           DriftInformation: S.optional(__S(1986, __c124, 2)),
           LastOperations: S.optional(__S(1409, __c88, 1)),
+          AliasName: S.optional(S.String),
         }),
       ).annotate({ identifier: "StackSummary" });
     case 4:

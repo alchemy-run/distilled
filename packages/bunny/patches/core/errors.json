@@ -1,0 +1,1225 @@
+{
+  "description": "Typed errors for the pull zone, purge, scoped API key and affiliate calls. bunny.net's failure body is `{ErrorKey, Field, Message}`; the spec declares at most a bare status, so a caller can't tell a missing zone from a missing hostname or edge rule, or a taken name from a malformed one. Each class matches the `ErrorKey` a live call returned (2026-12-19), on the operations it was seen on. 404 `pullZone.not_found`: every `/pullzone/{id}/...` call on a deleted zone's id (get, update, delete, edge rule add/delete/enable, hostname add/remove, setForceSSL, add/removeCertificate, updatePrivateKeyType, the referrer and blocked-IP calls, resetSecurityKey, tags get/add/remove, purgeCache, and the optimizer, origin shield and SafeHop statistics; the last three declare no 404 at all). 404 `pullZone.edge_rule_not_found`: edge rule delete and setEdgeRuleEnabled on a deleted GUID, and addOrUpdate with a `Guid` that no longer exists. `pullzone.hostname_not_found`: 400 from setForceSSL, updatePrivateKeyType, addCertificate, removeCertificate and removeHostname on an unregistered hostname, 404 from loadFreeCertificate and request/completeExternalDns/HttpCertificate; one class for both, in the not-found category. 400 `pullzone.name_taken`: `POST /pullzone` with an existing name. 400 `pullzone.hostname_already_registered`: addHostname with a hostname already on this zone or on another zone of the account. 400 `pullzone.domain_owned_by_another_account`: addHostname under `example.org`. 400 `pullzone.cannot_modify_managed_hostname`: removeHostname on `<name>.b-cdn.net`. 400 `pullzone.hostname_ssl_not_enabled`: setForceSSL on a hostname with no certificate. 400 `pullzone.certificate_request_failed`: loadFreeCertificate for a hostname whose DNS is not pointed (\"The domain ... is not pointing to our servers.\"). 404 `scopedapikey.not_found`: `GET /apikey/scoped/1`. 400 `affiliate.not_enabled`: `GET /billing/affiliate` on an account outside the program. Also declares the plain 400 the spec omits on three calls: addOrUpdate edge rule (`edgerule.invalid`, \"At least one condition is required\"), addHostname (`pullzone.hostname_missing`) and `POST /purge` (`purge.urls_invalid`, \"Invalid URL (...)\"). Typed errors for DNS zones and records, storage zones and video libraries. Every core failure body is `{ ErrorKey, Field, Message }`, and the spec declares only bare statuses, so a missing zone, a missing record and a missing library were all `NotFound`, and a taken name was `BadRequest`. Observed live (2026-12-19), each matched on its status and `ErrorKey`: 404 `dnsZone.not_found` \"The requested Dns Zone was not found\" (get, update, delete, resolve, export, statistics, DNSSEC enable/disable and import on a missing zone id; list/add/update/delete record under a missing zone; a record scan triggered for or read from a missing zone); 404 `dnszone.record.not_found` \"The requested DNS zone record was not found\" (update and delete of a missing or already deleted record in an existing zone); 400 `dnszone.name_taken` \"The DNS zone domain is already taken.\" (adding a domain this account already has); 400 `dnszone.domain_owned_by_another_account` (adding `example.com`, and triggering a record scan for it by `Domain`); 404 `storageZone.not_found` (get, update, delete, both password resets, statistics and egress statistics on a missing or deleted zone); 400 `storagezone.name_taken` (adding a name in use: \"The storage zone name is already taken.\", and the name of a zone deleted moments before: \"The storage zone is currently being deleted.\"); 404 `videoLibrary.not_found` (get, update, delete, the four key and secret resets, transcribing and DRM statistics, the four referrer operations, and watermark, live thumbnail and live watermark upload and delete on a missing or deleted library); 400 `videolibrary.name_taken` \"A video library with this name already exists on your account\". The generic `NotFound` and `BadRequest` stay on each operation as the fallback: a zone with no scan answers `GET /dnszone/{zoneId}/records/scan` with 404 and an empty body. Three statuses the spec leaves off an operation are added: 400 on `POST /dnszone/{id}` (`model.invalid` for a bad `SoaEmail`, `dnszone.validation_failed` for an empty custom nameserver), 404 on `GET /dnszone/{id}/export` (the spec declares only 200), and 400 on `PUT /videolibrary/{id}/watermark` (`request.body.required`).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZoneNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "No pull zone with this ID exists on the account.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/ErrorKey": "pullZone.not_found"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicIndex/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicDelete/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicUpdatePullZone/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicAddEdgeRule/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicDeleteEdgeRule/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicSetEdgeRuleEnabled/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicAddHostname/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicRemoveHostname/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicSetForceSSL/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicAddCertificate/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicRemoveCertificate/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicUpdatePrivateKeyType/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicAddAllowedReferrer/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicRemoveAllowedReferrer/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicAddBlockedReferrer/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicRemoveBlockedReferrer/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicAddBlockedIp/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicRemoveBlockedIp/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#ResetSecurityKeyEndpointResetSecurityKey/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#GetPullZoneTagsEndpointGetTags/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#AddPullZoneTagsEndpointAddTags/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#RemovePullZoneTagsEndpointRemoveTags/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicPurgeCachePostByTag/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#GetOptimizerStatisticsEndpointGetOptimizerStatistics/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#GetOriginShieldConcurrencyStatisticsEndpointGetOriginShieldConcurrencyStatistics/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.core#PullZoneNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#GetSafeHopStatisticsEndpointGetSafeHopStatistics/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.core#PullZoneNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZoneEdgeRuleNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The pull zone exists but has no edge rule with this GUID.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/ErrorKey": "pullZone.edge_rule_not_found"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicDeleteEdgeRule/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneEdgeRuleNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicSetEdgeRuleEnabled/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneEdgeRuleNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicAddEdgeRule/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneEdgeRuleNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZoneHostnameNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The hostname is not registered on the pull zone (or, for the certificate calls that take only a hostname, on any pull zone of the account). Sent as 400 by the calls that name a pull zone and as 404 by the ones that do not.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/ErrorKey": "pullzone.hostname_not_found"
+              }
+            },
+            {
+              "status": 404,
+              "body": {
+                "/ErrorKey": "pullzone.hostname_not_found"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicSetForceSSL/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneHostnameNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicUpdatePrivateKeyType/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneHostnameNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicAddCertificate/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneHostnameNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicRemoveCertificate/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneHostnameNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicRemoveHostname/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneHostnameNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicLoadFreeCertificate/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneHostnameNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicRequestExternalDnsCertificate/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneHostnameNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicCompleteExternalDnsCertificate/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneHostnameNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicRequestExternalHttpCertificate/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneHostnameNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicCompleteExternalHttpCertificate/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneHostnameNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZoneNameTaken",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "A pull zone with this name already exists; names are unique across bunny.net.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/ErrorKey": "pullzone.name_taken"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["AlreadyExistsError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicAdd/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneNameTaken"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZoneHostnameAlreadyRegistered",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The hostname is already registered, on this pull zone or another one.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/ErrorKey": "pullzone.hostname_already_registered"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["AlreadyExistsError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZoneHostnameDomainInUse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The hostname's domain is in use on another bunny.net account.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/ErrorKey": "pullzone.domain_owned_by_another_account"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicAddHostname/errors/-",
+      "value": {
+        "target": "net.bunny.core#BadRequest"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicAddHostname/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneHostnameAlreadyRegistered"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicAddHostname/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneHostnameDomainInUse"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZoneHostnameManaged",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The hostname is the pull zone's own bunny.net hostname (`<name>.b-cdn.net`), which can't be removed.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/ErrorKey": "pullzone.cannot_modify_managed_hostname"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicRemoveHostname/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneHostnameManaged"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZoneHostnameSslNotEnabled",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The hostname has no certificate yet, so Force SSL can't be set on it.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/ErrorKey": "pullzone.hostname_ssl_not_enabled"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicSetForceSSL/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneHostnameSslNotEnabled"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZoneCertificateRequestFailed",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The free certificate could not be issued, e.g. the hostname's DNS does not point to bunny.net yet.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/ErrorKey": "pullzone.certificate_request_failed"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicLoadFreeCertificate/errors/-",
+      "value": {
+        "target": "net.bunny.core#PullZoneCertificateRequestFailed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicAddEdgeRule/errors/-",
+      "value": {
+        "target": "net.bunny.core#BadRequest"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PurgePublicIndexPost/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.core#BadRequest"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#ScopedApiKeyNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "No scoped API key with this ID exists on the account.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/ErrorKey": "scopedapikey.not_found"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#GetScopedApiKeyEndpointGetScopedApiKey/errors/-",
+      "value": {
+        "target": "net.bunny.core#ScopedApiKeyNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#AffiliateProgramNotEnabled",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The affiliate program has not been enabled for the account.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/ErrorKey": "affiliate.not_enabled"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#GetAffiliateDetailsEndpointAffiliateDetails/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.core#AffiliateProgramNotEnabled"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DnsZoneNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "No DNS zone has this id or domain on the account (`dnsZone.not_found`).",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/ErrorKey": "dnsZone.not_found"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DnsRecordNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The DNS zone has no record with this id (`dnszone.record.not_found`).",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/ErrorKey": "dnszone.record.not_found"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DnsZoneNameTaken",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "The account already has a DNS zone for this domain (`dnszone.name_taken`).",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/ErrorKey": "dnszone.name_taken"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["AlreadyExistsError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DnsZoneDomainOwnedByAnotherAccount",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "The domain is in use on another bunny.net account (`dnszone.domain_owned_by_another_account`); support has to verify ownership.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/ErrorKey": "dnszone.domain_owned_by_another_account"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["ConflictError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#StorageZoneNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "No storage zone has this id on the account, or it was deleted (`storageZone.not_found`).",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/ErrorKey": "storageZone.not_found"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#StorageZoneNameTaken",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "The storage zone name is in use, by any account, or belongs to a zone that is still being deleted (`storagezone.name_taken`). Names are global.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/ErrorKey": "storagezone.name_taken"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["AlreadyExistsError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#VideoLibraryNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "No video library has this id on the account (`videoLibrary.not_found`).",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/ErrorKey": "videoLibrary.not_found"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#VideoLibraryNameTaken",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "The account already has a video library with this name (`videolibrary.name_taken`).",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/ErrorKey": "videolibrary.name_taken"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["AlreadyExistsError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DnsZonePublicUpdate/errors/-",
+      "value": {
+        "target": "net.bunny.core#BadRequest"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DnsZonePublicExport/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.core#NotFound"
+        },
+        {
+          "target": "net.bunny.core#DnsZoneNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#AddWatermarkEndpointAddWatermark/errors/-",
+      "value": {
+        "target": "net.bunny.core#BadRequest"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DnsZonePublicIndex2/errors/-",
+      "value": {
+        "target": "net.bunny.core#DnsZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DnsZonePublicUpdate/errors/-",
+      "value": {
+        "target": "net.bunny.core#DnsZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DnsZonePublicDelete/errors/-",
+      "value": {
+        "target": "net.bunny.core#DnsZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DnsZonePublicResolve/errors/-",
+      "value": {
+        "target": "net.bunny.core#DnsZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DnsZonePublicExport/errors/-",
+      "value": {
+        "target": "net.bunny.core#DnsZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#GetDnsZoneStatisticsEndpointStatistics/errors/-",
+      "value": {
+        "target": "net.bunny.core#DnsZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DnsZonePublicListDnsZoneRecords/errors/-",
+      "value": {
+        "target": "net.bunny.core#DnsZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DnsZonePublicAddRecord/errors/-",
+      "value": {
+        "target": "net.bunny.core#DnsZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DnsZonePublicUpdateRecord/errors/-",
+      "value": {
+        "target": "net.bunny.core#DnsZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DnsZonePublicDeleteRecord/errors/-",
+      "value": {
+        "target": "net.bunny.core#DnsZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DnsZonePublicImport/errors/-",
+      "value": {
+        "target": "net.bunny.core#DnsZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#ManageDnsZoneDnsSecEndpointEnableDnsSecDnsZone/errors/-",
+      "value": {
+        "target": "net.bunny.core#DnsZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#ManageDnsZoneDnsSecEndpointDisableDnsSecDnsZone/errors/-",
+      "value": {
+        "target": "net.bunny.core#DnsZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#TriggerDnsZoneRecordScanEndpointTriggerScan/errors/-",
+      "value": {
+        "target": "net.bunny.core#DnsZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#TriggerDnsZoneRecordScanEndpointGetLatestScan/errors/-",
+      "value": {
+        "target": "net.bunny.core#DnsZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DnsZonePublicUpdateRecord/errors/-",
+      "value": {
+        "target": "net.bunny.core#DnsRecordNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DnsZonePublicDeleteRecord/errors/-",
+      "value": {
+        "target": "net.bunny.core#DnsRecordNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DnsZonePublicAdd/errors/-",
+      "value": {
+        "target": "net.bunny.core#DnsZoneNameTaken"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DnsZonePublicAdd/errors/-",
+      "value": {
+        "target": "net.bunny.core#DnsZoneDomainOwnedByAnotherAccount"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#TriggerDnsZoneRecordScanEndpointTriggerScan/errors/-",
+      "value": {
+        "target": "net.bunny.core#DnsZoneDomainOwnedByAnotherAccount"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#StorageZonePublicIndex/errors/-",
+      "value": {
+        "target": "net.bunny.core#StorageZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#StorageZonePublicUpdate/errors/-",
+      "value": {
+        "target": "net.bunny.core#StorageZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#StorageZonePublicDelete/errors/-",
+      "value": {
+        "target": "net.bunny.core#StorageZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#StorageZonePublicResetPassword/errors/-",
+      "value": {
+        "target": "net.bunny.core#StorageZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#StorageZonePublicResetReadOnlyPassword/errors/-",
+      "value": {
+        "target": "net.bunny.core#StorageZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#GetStoragezoneStatisticsEndpointStorageZoneStatistics/errors/-",
+      "value": {
+        "target": "net.bunny.core#StorageZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#GetStoragezoneEgressStatisticsEndpointStorageZoneEgressStatistics/errors/-",
+      "value": {
+        "target": "net.bunny.core#StorageZoneNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#StorageZonePublicAdd/errors/-",
+      "value": {
+        "target": "net.bunny.core#StorageZoneNameTaken"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#GetVideoLibraryEndpointGetVideoLibrary/errors/-",
+      "value": {
+        "target": "net.bunny.core#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#UpdateVideoLibraryEndpointUpdateVideoLibrary/errors/-",
+      "value": {
+        "target": "net.bunny.core#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DeleteVideoLibraryEndpointDeleteVideoLibrary/errors/-",
+      "value": {
+        "target": "net.bunny.core#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#ResetVideoLibraryApiKeyEndpointResetVideoLibraryApiKey/errors/-",
+      "value": {
+        "target": "net.bunny.core#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#ResetVideoLibraryReadOnlyApiKeyEndpointResetVideoLibraryReadOnlyApiKey/errors/-",
+      "value": {
+        "target": "net.bunny.core#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#ResetVideoLibraryWebhookSigningSecretEndpointResetVideoLibraryWebhookSigningSecret/errors/-",
+      "value": {
+        "target": "net.bunny.core#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#ResetLiveAutoCreateStreamKeyEndpointResetLiveAutoCreateStreamKey/errors/-",
+      "value": {
+        "target": "net.bunny.core#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#GetTranscribingStatisticsEndpointStatistics/errors/-",
+      "value": {
+        "target": "net.bunny.core#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#GetDrmStatisticsEndpointStatistics/errors/-",
+      "value": {
+        "target": "net.bunny.core#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#AddAllowedReferrerEndpointAddAllowedReferrer/errors/-",
+      "value": {
+        "target": "net.bunny.core#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#RemoveAllowedReferrerEndpointRemoveAllowedReferrer/errors/-",
+      "value": {
+        "target": "net.bunny.core#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#AddBlockedReferrerEndpointAddBlockedReferrer/errors/-",
+      "value": {
+        "target": "net.bunny.core#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#RemoveBlockedReferrerEndpointRemoveBlockedReferrer/errors/-",
+      "value": {
+        "target": "net.bunny.core#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#AddWatermarkEndpointAddWatermark/errors/-",
+      "value": {
+        "target": "net.bunny.core#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DeleteWatermarkEndpointDeleteWatermark/errors/-",
+      "value": {
+        "target": "net.bunny.core#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#AddLiveThumbnailEndpointAddThumbnail/errors/-",
+      "value": {
+        "target": "net.bunny.core#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DeleteLiveThumbnailEndpointDeleteThumbnail/errors/-",
+      "value": {
+        "target": "net.bunny.core#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#AddLiveWatermarkEndpointAddWatermark/errors/-",
+      "value": {
+        "target": "net.bunny.core#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DeleteLiveWatermarkEndpointDeleteWatermark/errors/-",
+      "value": {
+        "target": "net.bunny.core#VideoLibraryNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#AddVideoLibraryEndpointAddVideoLibrary/errors/-",
+      "value": {
+        "target": "net.bunny.core#VideoLibraryNameTaken"
+      }
+    }
+  ]
+}

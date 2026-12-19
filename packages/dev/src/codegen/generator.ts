@@ -167,6 +167,13 @@ export const RAW_RESPONSE_TRAIT = "com.distilled.openapi#rawResponse";
 export const COMMA_DELIMITED_TRAIT = "com.distilled.openapi#commaDelimited";
 export const DEEP_OBJECT_TRAIT = "com.distilled.openapi#deepObject";
 export const QUERY_PARAMS_TRAIT = "com.distilled.openapi#queryParams";
+/**
+ * A header member whose value travels as JSON text: OpenAPI's
+ * `content: { "application/json": { schema } }` on a header parameter or a
+ * response header, in place of `schema`. Emitted as
+ * `T.Header(name, { json: true })`.
+ */
+export const JSON_HEADER_TRAIT = "com.distilled.openapi#jsonHeader";
 const QUERY_STYLE_PIPES: ReadonlyArray<readonly [string, string]> = [
   [COMMA_DELIMITED_TRAIT, "T.CommaDelimited()"],
   [DEEP_OBJECT_TRAIT, "T.DeepObject()"],
@@ -851,6 +858,14 @@ export interface SdkSpec {
      */
     readonly extraConfig?: (ctx: OperationEmit) => string[];
     /**
+     * The protocol and context of an operation that takes no credentials:
+     * its `smithy.api#auth` trait is empty (`[]`), from the spec's
+     * `security` or a patch. The protocol sends no credentials, and the
+     * context leaves out the credentials service. Without `noAuth`, such an
+     * operation uses the default protocol and sends the credentials.
+     */
+    readonly noAuth?: { readonly protocol: string; readonly contextType: string };
+    /**
      * Per-operation `protocol` / `contextType` replacing the declared
      * defaults, e.g. an unauthenticated login endpoint on a public protocol
      * whose context has no credentials. Return `undefined` for the defaults.
@@ -1192,7 +1207,13 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       case "query":
         return [info.wire === info.tsName ? "T.Query()" : `T.Query(${q(info.wire)})`];
       case "header":
-        return [info.wire === info.tsName ? "T.Header()" : `T.Header(${q(info.wire)})`];
+        return [
+          JSON_HEADER_TRAIT in info.traits
+            ? `T.Header(${q(info.wire)}, { json: true })`
+            : info.wire === info.tsName
+              ? "T.Header()"
+              : `T.Header(${q(info.wire)})`,
+        ];
       case "rawBody":
         return ["T.HttpBody()"];
       case "body":
@@ -1771,6 +1792,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
   };
 
   const usedProtocols = new Set<string>();
+  let usedNoAuth = false;
   const emitOperation =
     spec.operation ??
     ((ctx: OperationEmit): string => {
@@ -1779,7 +1801,11 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         throw new Error("SdkSpec needs either operationDecl or operation");
       }
       const errList = [...ctx.errorNames, ...(decl.commonErrorClasses ?? [])];
-      const overrides = decl.overrides?.(ctx);
+      const auth = ctx.op.def.traits?.["smithy.api#auth"];
+      const noAuth = decl.noAuth !== undefined && Array.isArray(auth) && auth.length === 0;
+      if (noAuth) usedNoAuth = true;
+      const overrides: ReturnType<NonNullable<typeof decl.overrides>> =
+        decl.overrides?.(ctx) ?? (noAuth ? decl.noAuth : undefined);
       const contextType = overrides?.contextType ?? decl.contextType;
       const paginated = ctx.pagination !== undefined;
       const streamWhen = paginated ? undefined : streamWhenOf(ctx.op);
@@ -2243,6 +2269,9 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       `import {\n` +
       (spec.operation || usedProtocols.has(decl.protocol) ? `  ${decl.protocol},\n` : "") +
       profileProtocols.map((p) => `  ${p},\n`).join("") +
+      (usedNoAuth && decl.noAuth && usedProtocols.has(decl.noAuth.protocol)
+        ? `  ${decl.noAuth.protocol},\n  type ${decl.noAuth.contextType},\n`
+        : "") +
       `  type ${decl.commonErrorType},\n` +
       `  type ${decl.contextType},\n` +
       `} from "../protocol.ts";\n` +
