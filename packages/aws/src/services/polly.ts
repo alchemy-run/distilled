@@ -469,6 +469,14 @@ export type VoiceId =
   | "Leo"
   | "Nate"
   | "Tina"
+  | "Gergely"
+  | "Kieran"
+  | "Lubomir"
+  | "Maitane"
+  | "Nick"
+  | "Sadie"
+  | "Spencer"
+  | "Tereixa"
   | (string & {});
 export type LanguageCode =
   | "arb"
