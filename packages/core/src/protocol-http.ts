@@ -30,6 +30,7 @@ import {
   deepQuerySymbol,
   formDataFileSymbol,
   getErrorMatchers,
+  headerJsonSymbol,
   headerSymbol,
   httpBodySymbol,
   httpSymbol,
@@ -71,6 +72,8 @@ export interface ResponseHeaderMember {
   readonly wire: string;
   /** The member is a number; the header's text is parsed. */
   readonly number: boolean;
+  /** The member's type, when the header carries it as JSON (`T.Header(name, { json: true })`). */
+  readonly json: AST.AST | undefined;
 }
 
 const noHeaderMembers: ReadonlyArray<ResponseHeaderMember> = [];
@@ -87,6 +90,7 @@ export const responseHeaderMembers = (outputAst: AST.AST): ReadonlyArray<Respons
       key: String(prop.name),
       wire: nameOf(prop, headerSymbol).toLowerCase(),
       number: resolveNode(prop.type)._tag === "Number",
+      json: hasPropAnn(prop, headerJsonSymbol) ? prop.type : undefined,
     });
   }
   members = found.length === 0 ? noHeaderMembers : found;
@@ -96,9 +100,11 @@ export const responseHeaderMembers = (outputAst: AST.AST): ReadonlyArray<Respons
 
 /**
  * Copy the response headers an output declares onto its decoded body. A
- * number member gets the header parsed; text that is not a number is kept
- * as sent, so strict validation reports it. A body that is not an object
- * (a raw root) is returned as is -- generators bind no headers there.
+ * number member gets the header parsed, and a JSON member gets it parsed
+ * and its keys mapped to their TS names; text that is not a number or not
+ * JSON is kept as sent, so strict validation reports it. A body that is not
+ * an object (a raw root) is returned as is -- generators bind no headers
+ * there.
  */
 export const withResponseHeaders = (
   members: ReadonlyArray<ResponseHeaderMember>,
@@ -113,11 +119,36 @@ export const withResponseHeaders = (
     const raw = headers[m.wire];
     if (raw === undefined) continue;
     result ??= { ...(body as Record<string, unknown>) };
+    if (m.json !== undefined) {
+      result[m.key] = jsonHeaderValue(m.json, raw);
+      continue;
+    }
     const parsed = m.number && raw.trim() !== "" ? Number(raw) : Number.NaN;
     result[m.key] = Number.isNaN(parsed) ? raw : parsed;
   }
   return result ?? body;
 };
+
+const jsonHeaderValue = (type: AST.AST, raw: string): unknown => {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return raw;
+  }
+  return mapKeys(type, parsed, "decode");
+};
+
+/**
+ * `value` as JSON text a header can carry: every character outside
+ * printable ASCII (DEL and above) escaped as `\uXXXX`, a character beyond
+ * U+FFFF as its two surrogate escapes. Throws what `JSON.stringify` throws.
+ */
+const jsonHeaderTextOrThrow = (value: unknown): string =>
+  JSON.stringify(value).replace(
+    /[\u007f-\uffff]/g,
+    (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`,
+  );
 //#endregion
 
 //#region Recursive wire-name mapping
@@ -642,6 +673,8 @@ interface MemberPlan {
   /** The schema marks the member optional (`S.optional`). */
   readonly optional: boolean;
   readonly stringEncoded: boolean;
+  /** A header member sent as JSON text (`T.Header(name, { json: true })`). */
+  readonly json: boolean;
   /** A list query member sent as one comma-separated parameter. */
   readonly commaDelimited: boolean;
   /** An object query member sent in bracket notation (`k[a]=1`). */
@@ -715,6 +748,7 @@ const planFor = (inputAst: AST.AST): RequestPlan | SdkError => {
       greedy,
       optional: prop.type.context?.isOptional === true,
       stringEncoded: hasPropAnn(prop, stringEncodedSymbol),
+      json: hasPropAnn(prop, headerJsonSymbol),
       commaDelimited: hasPropAnn(prop, commaDelimitedSymbol),
       deepObject: hasPropAnn(prop, deepObjectSymbol),
       queryParams: hasPropAnn(prop, queryParamsSymbol),
@@ -1032,7 +1066,9 @@ const requestOrThrow = (
         break;
       }
       case "header": {
-        const hVal = String(value);
+        const hVal = m.json
+          ? jsonHeaderTextOrThrow(m.verbatim ? value : mapKeys(m.type, value, "encode", rootDict))
+          : String(value);
         headers[m.name] = mapMemberHeader ? mapMemberHeader(m.name, hVal) : hVal;
         if (m.name === "content-type") memberContentType = headers[m.name];
         break;
