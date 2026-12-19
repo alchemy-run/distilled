@@ -397,12 +397,12 @@ importers:
       '@distilled.cloud/fly-io':
         specifier: workspace:*
         version: link:../../packages/fly-io
-      '@distilled.cloud/gcp':
-        specifier: workspace:*
-        version: link:../../packages/gcp
       '@distilled.cloud/github':
         specifier: workspace:*
         version: link:../../packages/github
+      '@distilled.cloud/google':
+        specifier: workspace:*
+        version: link:../../packages/google
       '@distilled.cloud/neon':
         specifier: workspace:*
         version: link:../../packages/neon
@@ -1390,19 +1390,13 @@ importers:
 
   packages/gcp:
     dependencies:
-      '@distilled.cloud/core':
+      '@distilled.cloud/google':
         specifier: workspace:*
-        version: link:../core
-      '@distilled.cloud/upload':
-        specifier: workspace:*
-        version: link:../upload
+        version: link:../google
       effect:
         specifier: 'catalog:'
         version: 4.2.0
     devDependencies:
-      '@distilled.cloud/dev':
-        specifier: workspace:*
-        version: link:../dev
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.5
@@ -1441,6 +1435,25 @@ importers:
       yaml:
         specifier: 'catalog:'
         version: 2.9.1
+
+  packages/google:
+    dependencies:
+      '@distilled.cloud/core':
+        specifier: workspace:*
+        version: link:../core
+      '@distilled.cloud/upload':
+        specifier: workspace:*
+        version: link:../upload
+      effect:
+        specifier: 'catalog:'
+        version: 4.2.0
+    devDependencies:
+      '@distilled.cloud/dev':
+        specifier: workspace:*
+        version: link:../dev
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.5
 
   packages/grafana:
     dependencies:
