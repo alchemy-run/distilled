@@ -1,0 +1,250 @@
+{
+  "description": "`VideoLibraryModel` lacks six members every video library response carries, and leaves one key unmarked. Observed live (2026-12-19) on `POST /videolibrary`, `GET /videolibrary/{id}`, `POST /videolibrary/{id}` and both list forms: `WebhookSigningSecret` (a 41-character secret, the one `POST /videolibrary/{id}/resetWebhookSigningSecret` rotates), `MonthlyChargesLiveEncoding` (number), `ExposeMP4Fallbacks` (boolean), `PlaybackStatisticsModes` (array of strings), `EnableLive` (boolean) and `Live` (the library's live-stream settings). Under strict response validation every one of those calls failed on `WebhookSigningSecret`. `Live` is modeled as observed: members seen only as `null` or as an empty array (`PreStreamTrailerVideoId`, `Defaults.Outputs` items, `RtmpOutputs[].Endpoint` and `.StreamKey`) are untyped, and `Live.AutoCreate.StreamKey` is `null` until `POST /videolibrary/{id}/live/resetAutoCreateStreamKey` sets it to a 41-character key. The new strings are nullable like every other string of the model. `WebhookSigningSecret`, both stream keys and the existing `ApiAccessKey` (a 41-character key next to `ApiKey` and `ReadOnlyApiKey`, which the spec's names already mark) are marked sensitive.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#VideoLibraryModel/members/ApiAccessKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#VideoLibraryModelPlaybackStatisticsModesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#VideoLibraryLiveDefaultsOutputsList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#Document"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#VideoLibraryLiveDefaultsModel",
+      "value": {
+        "type": "structure",
+        "members": {
+          "EnableCountdown": {
+            "target": "smithy.api#Boolean"
+          },
+          "RecordVod": {
+            "target": "smithy.api#Boolean"
+          },
+          "DvrEnabled": {
+            "target": "smithy.api#Boolean"
+          },
+          "DvrWindowSeconds": {
+            "target": "smithy.api#Integer"
+          },
+          "PreStreamTrailerVideoId": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "com.distilled.openapi#nullable": {},
+              "smithy.api#documentation": "Observed only as `null`"
+            }
+          },
+          "Outputs": {
+            "target": "net.bunny.core#VideoLibraryLiveDefaultsOutputsList"
+          },
+          "StreamType": {
+            "target": "smithy.api#Integer"
+          },
+          "AutoStartOnIngestDetected": {
+            "target": "smithy.api#Boolean"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The settings a new live stream of the library starts with"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#VideoLibraryLiveAutoCreateModel",
+      "value": {
+        "type": "structure",
+        "members": {
+          "Enabled": {
+            "target": "smithy.api#Boolean"
+          },
+          "StreamKey": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {},
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The stream key that creates a live stream on ingest; `null` until it is reset for the first time"
+            }
+          },
+          "ResumeWindowSeconds": {
+            "target": "smithy.api#Integer"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#VideoLibraryLiveRtmpOutputModel",
+      "value": {
+        "type": "structure",
+        "members": {
+          "Endpoint": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "com.distilled.openapi#nullable": {},
+              "smithy.api#documentation": "Observed only as `null`"
+            }
+          },
+          "StreamKey": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "com.distilled.openapi#nullable": {},
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "Observed only as `null`"
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#VideoLibraryLiveRtmpOutputsList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "net.bunny.core#VideoLibraryLiveRtmpOutputModel"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#VideoLibraryLiveModel",
+      "value": {
+        "type": "structure",
+        "members": {
+          "Defaults": {
+            "target": "net.bunny.core#VideoLibraryLiveDefaultsModel"
+          },
+          "AutoCreate": {
+            "target": "net.bunny.core#VideoLibraryLiveAutoCreateModel"
+          },
+          "HasThumbnail": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Whether a live thumbnail is uploaded"
+            }
+          },
+          "HasWatermark": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Whether a live watermark is uploaded"
+            }
+          },
+          "WatermarkPositionLeft": {
+            "target": "smithy.api#Integer"
+          },
+          "WatermarkPositionTop": {
+            "target": "smithy.api#Integer"
+          },
+          "WatermarkWidth": {
+            "target": "smithy.api#Integer"
+          },
+          "WatermarkHeight": {
+            "target": "smithy.api#Integer"
+          },
+          "EnableCountdown": {
+            "target": "smithy.api#Boolean"
+          },
+          "EnableVideoOnDemand": {
+            "target": "smithy.api#Boolean"
+          },
+          "EnableDvr": {
+            "target": "smithy.api#Boolean"
+          },
+          "DvrTimeframeSeconds": {
+            "target": "smithy.api#Integer"
+          },
+          "PreStreamTrailerVideoId": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "com.distilled.openapi#nullable": {},
+              "smithy.api#documentation": "Observed only as `null`"
+            }
+          },
+          "RtmpOutputs": {
+            "target": "net.bunny.core#VideoLibraryLiveRtmpOutputsList"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The live-stream settings of a video library"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#VideoLibraryModel/members/WebhookSigningSecret",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "com.distilled.openapi#nullable": {},
+          "smithy.api#sensitive": {},
+          "smithy.api#documentation": "The secret that signs the library's webhook requests"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#VideoLibraryModel/members/MonthlyChargesLiveEncoding",
+      "value": {
+        "target": "smithy.api#Double"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#VideoLibraryModel/members/ExposeMP4Fallbacks",
+      "value": {
+        "target": "smithy.api#Boolean"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#VideoLibraryModel/members/PlaybackStatisticsModes",
+      "value": {
+        "target": "net.bunny.core#VideoLibraryModelPlaybackStatisticsModesList",
+        "traits": {
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#VideoLibraryModel/members/EnableLive",
+      "value": {
+        "target": "smithy.api#Boolean"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#VideoLibraryModel/members/Live",
+      "value": {
+        "target": "net.bunny.core#VideoLibraryLiveModel",
+        "traits": {
+          "com.distilled.openapi#nullable": {},
+          "smithy.api#documentation": "The live-stream settings of the library"
+        }
+      }
+    }
+  ]
+}
