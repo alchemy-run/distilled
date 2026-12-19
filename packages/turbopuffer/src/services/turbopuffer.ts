@@ -578,6 +578,8 @@ export interface CopyFromNamespaceOperationCase0 {
   start_time: string;
   /** A freeform description of the operation's progress. May be absent, and its format may change. */
   progress?: string | undefined;
+  /** A best-effort estimation of the percentage of work completed, from 0 to 100. May not be present. */
+  progress_percent?: number | undefined;
 }
 /** The IDs of documents that were upserted. Only included when `return_affected_ids` is true and at least one document was upserted. */
 export type WriteResultUpsertedIdsList = Array<Id>;
