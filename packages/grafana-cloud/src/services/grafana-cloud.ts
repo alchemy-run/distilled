@@ -579,7 +579,7 @@ export interface NewApiKeyResult {
   /** service account token id */
   id: number;
   /** the generated service account token secret */
-  key: string;
+  key: Redacted.Redacted<string>;
   /** service account token name */
   name: string;
 }
@@ -4115,7 +4115,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.Number,
-          key: S.String,
+          key: S.String.pipe(T.SensitiveValue({})),
           name: S.String,
         }),
       ).annotate({ identifier: "NewApiKeyResult" });

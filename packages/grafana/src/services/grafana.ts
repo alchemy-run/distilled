@@ -77,7 +77,7 @@ export class Forbidden
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           /*@__PURE__*/ S.suspend(() => __S(33, __c1, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(4193, __c131, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(4225, __c132, 1)),
           S.String,
         ]),
       ),
@@ -134,7 +134,9 @@ export class UnprocessableEntity
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type AddDataSourceRequestSecureJsonDataMap = { [key: string]: string | undefined };
+export type AddDataSourceRequestSecureJsonDataMap = {
+  [key: string]: Redacted.Redacted<string> | undefined;
+};
 export interface AddDataSourceRequest {
   access?: string | undefined;
   basicAuth?: boolean | undefined;
@@ -767,7 +769,7 @@ export interface CreateTokenRequest {
 }
 export interface NewApiKeyResult {
   id?: number | undefined;
-  key?: string | undefined;
+  key?: Redacted.Redacted<string> | undefined;
   name?: string | undefined;
 }
 export interface DatasourceProxyDELETEByUIDcallsRequest {
@@ -3272,7 +3274,9 @@ export interface UpdateCurrentOrgAddressRequest {
   state?: string | undefined;
   zipcode?: string | undefined;
 }
-export type UpdateDataSourceByUIDRequestSecureJsonDataMap = { [key: string]: string | undefined };
+export type UpdateDataSourceByUIDRequestSecureJsonDataMap = {
+  [key: string]: Redacted.Redacted<string> | undefined;
+};
 export interface UpdateDataSourceByUIDRequest {
   uid: string;
   access?: string | undefined;
@@ -3551,8 +3555,8 @@ export const addDataSource: API.OperationMethod<
   AddDataSourceError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7808, __c244, 0) as any as S.Schema<AddDataSourceRequest>,
-  output: __S(7872, __c246, 0) as any as S.Schema<AddDataSourceResponse>,
+  input: __S(7840, __c245, 0) as any as S.Schema<AddDataSourceRequest>,
+  output: __S(7873, __c246, 1) as any as S.Schema<AddDataSourceResponse>,
   errors: [Forbidden, Conflict],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -3785,8 +3789,8 @@ export const adminGetStats: API.OperationMethod<
   AdminGetStatsError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<AdminGetStatsRequest>,
-  output: __S(3425, __c107, 1) as any as S.Schema<AdminStats>,
+  input: __S(3456, __c108, 0) as any as S.Schema<AdminGetStatsRequest>,
+  output: __S(3457, __c108, 1) as any as S.Schema<AdminStats>,
   errors: [Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -3803,8 +3807,8 @@ export const adminGetUserAuthTokens: API.OperationMethod<
   AdminGetUserAuthTokensError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<AdminGetUserAuthTokensRequest>,
-  output: __S(3810, __c119, 2) as any as S.Schema<AdminGetUserAuthTokensResponse>,
+  input: __S(3808, __c119, 0) as any as S.Schema<AdminGetUserAuthTokensRequest>,
+  output: __S(3842, __c120, 2) as any as S.Schema<AdminGetUserAuthTokensResponse>,
   errors: [Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -3821,7 +3825,7 @@ export const adminLogoutUser: API.OperationMethod<
   AdminLogoutUserError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c132, 0) as any as S.Schema<AdminLogoutUserRequest>,
+  input: __S(4256, __c133, 0) as any as S.Schema<AdminLogoutUserRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
@@ -3839,8 +3843,8 @@ export const adminProvisioningReloadAccessControl: API.OperationMethod<
   AdminProvisioningReloadAccessControlError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4576, __c143, 0) as any as S.Schema<AdminProvisioningReloadAccessControlRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<AdminProvisioningReloadAccessControlResponse>,
+  input: __S(4608, __c144, 0) as any as S.Schema<AdminProvisioningReloadAccessControlRequest>,
+  output: __S(4640, __c145, 0) as any as S.Schema<AdminProvisioningReloadAccessControlResponse>,
   errors: [Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -3857,7 +3861,7 @@ export const adminProvisioningReloadDashboards: API.OperationMethod<
   AdminProvisioningReloadDashboardsError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c156, 0) as any as S.Schema<AdminProvisioningReloadDashboardsRequest>,
+  input: __S(5024, __c157, 0) as any as S.Schema<AdminProvisioningReloadDashboardsRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [Forbidden],
   serviceErrors: GrafanaServiceErrors,
@@ -3875,7 +3879,7 @@ export const adminProvisioningReloadDatasources: API.OperationMethod<
   AdminProvisioningReloadDatasourcesError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5344, __c167, 0) as any as S.Schema<AdminProvisioningReloadDatasourcesRequest>,
+  input: __S(5376, __c168, 0) as any as S.Schema<AdminProvisioningReloadDatasourcesRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [Forbidden],
   serviceErrors: GrafanaServiceErrors,
@@ -3893,7 +3897,7 @@ export const adminProvisioningReloadPlugins: API.OperationMethod<
   AdminProvisioningReloadPluginsError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5696, __c178, 0) as any as S.Schema<AdminProvisioningReloadPluginsRequest>,
+  input: __S(5728, __c179, 0) as any as S.Schema<AdminProvisioningReloadPluginsRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [Forbidden],
   serviceErrors: GrafanaServiceErrors,
@@ -3911,7 +3915,7 @@ export const adminRevokeUserAuthToken: API.OperationMethod<
   AdminRevokeUserAuthTokenError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6048, __c189, 0) as any as S.Schema<AdminRevokeUserAuthTokenRequest>,
+  input: __S(6080, __c190, 0) as any as S.Schema<AdminRevokeUserAuthTokenRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
@@ -3929,7 +3933,7 @@ export const adminUpdateUserPassword: API.OperationMethod<
   AdminUpdateUserPasswordError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6368, __c199, 0) as any as S.Schema<AdminUpdateUserPasswordRequest>,
+  input: __S(6400, __c200, 0) as any as S.Schema<AdminUpdateUserPasswordRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
@@ -3947,7 +3951,7 @@ export const adminUpdateUserPermissions: API.OperationMethod<
   AdminUpdateUserPermissionsError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6400, __c200, 0) as any as S.Schema<AdminUpdateUserPermissionsRequest>,
+  input: __S(6432, __c201, 0) as any as S.Schema<AdminUpdateUserPermissionsRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
@@ -3965,7 +3969,7 @@ export const callDatasourceResourceWithUID: API.OperationMethod<
   CallDatasourceResourceWithUIDError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6432, __c201, 0) as any as S.Schema<CallDatasourceResourceWithUIDRequest>,
+  input: __S(6464, __c202, 0) as any as S.Schema<CallDatasourceResourceWithUIDRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
@@ -3983,8 +3987,8 @@ export const cancelSnapshot: API.OperationMethod<
   CancelSnapshotError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6464, __c202, 0) as any as S.Schema<CancelSnapshotRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<CancelSnapshotResponse>,
+  input: __S(6496, __c203, 0) as any as S.Schema<CancelSnapshotRequest>,
+  output: __S(4640, __c145, 0) as any as S.Schema<CancelSnapshotResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4001,7 +4005,7 @@ export const changeUserPassword: API.OperationMethod<
   ChangeUserPasswordError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6496, __c203, 0) as any as S.Schema<ChangeUserPasswordRequest>,
+  input: __S(6528, __c204, 0) as any as S.Schema<ChangeUserPasswordRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
@@ -4019,7 +4023,7 @@ export const checkDatasourceHealthWithUID: API.OperationMethod<
   CheckDatasourceHealthWithUIDError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6528, __c204, 0) as any as S.Schema<CheckDatasourceHealthWithUIDRequest>,
+  input: __S(6560, __c205, 0) as any as S.Schema<CheckDatasourceHealthWithUIDRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
@@ -4037,8 +4041,8 @@ export const cleanDataSourceCache: API.OperationMethod<
   CleanDataSourceCacheError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6560, __c205, 0) as any as S.Schema<CleanDataSourceCacheRequest>,
-  output: __S(6592, __c206, 0) as any as S.Schema<CacheConfigResponse>,
+  input: __S(6592, __c206, 0) as any as S.Schema<CleanDataSourceCacheRequest>,
+  output: __S(6624, __c207, 0) as any as S.Schema<CacheConfigResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4055,8 +4059,8 @@ export const createAnnotation: API.OperationMethod<
   CreateAnnotationError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6624, __c207, 0) as any as S.Schema<CreateAnnotationRequest>,
-  output: __S(6656, __c208, 0) as any as S.Schema<CreateAnnotationResponse>,
+  input: __S(6656, __c208, 0) as any as S.Schema<CreateAnnotationRequest>,
+  output: __S(6688, __c209, 0) as any as S.Schema<CreateAnnotationResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4073,8 +4077,8 @@ export const createCloudMigrationToken: API.OperationMethod<
   CreateCloudMigrationTokenError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6720, __c210, 0) as any as S.Schema<CreateCloudMigrationTokenRequest>,
-  output: __S(6721, __c210, 1) as any as S.Schema<CreateAccessTokenResponseDTO>,
+  input: __S(6752, __c211, 0) as any as S.Schema<CreateCloudMigrationTokenRequest>,
+  output: __S(6753, __c211, 1) as any as S.Schema<CreateAccessTokenResponseDTO>,
   errors: [Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4091,8 +4095,8 @@ export const createCorrelation: API.OperationMethod<
   CreateCorrelationError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6752, __c211, 0) as any as S.Schema<CreateCorrelationRequest>,
-  output: __S(6784, __c212, 0) as any as S.Schema<CreateCorrelationResponseBody>,
+  input: __S(6784, __c212, 0) as any as S.Schema<CreateCorrelationRequest>,
+  output: __S(6816, __c213, 0) as any as S.Schema<CreateCorrelationResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4109,8 +4113,8 @@ export const createDashboardSnapshot: API.OperationMethod<
   CreateDashboardSnapshotError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6849, __c214, 1) as any as S.Schema<CreateDashboardSnapshotRequest>,
-  output: __S(6850, __c214, 2) as any as S.Schema<CreateDashboardSnapshotResponse>,
+  input: __S(6881, __c215, 1) as any as S.Schema<CreateDashboardSnapshotRequest>,
+  output: __S(6882, __c215, 2) as any as S.Schema<CreateDashboardSnapshotResponse>,
   errors: [Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4127,8 +4131,8 @@ export const createLibraryElement: API.OperationMethod<
   CreateLibraryElementError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6880, __c215, 0) as any as S.Schema<CreateLibraryElementRequest>,
-  output: __S(6976, __c218, 0) as any as S.Schema<LibraryElementResponse>,
+  input: __S(6912, __c216, 0) as any as S.Schema<CreateLibraryElementRequest>,
+  output: __S(7008, __c219, 0) as any as S.Schema<LibraryElementResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4145,8 +4149,8 @@ export const createOrg: API.OperationMethod<
   CreateOrgError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7008, __c219, 0) as any as S.Schema<CreateOrgRequest>,
-  output: __S(7009, __c219, 1) as any as S.Schema<CreateOrgResponse>,
+  input: __S(7040, __c220, 0) as any as S.Schema<CreateOrgRequest>,
+  output: __S(7041, __c220, 1) as any as S.Schema<CreateOrgResponse>,
   errors: [Forbidden, Conflict],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4163,8 +4167,8 @@ export const createPublicDashboard: API.OperationMethod<
   CreatePublicDashboardError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7040, __c220, 0) as any as S.Schema<CreatePublicDashboardRequest>,
-  output: __S(7074, __c221, 2) as any as S.Schema<PublicDashboard>,
+  input: __S(7072, __c221, 0) as any as S.Schema<CreatePublicDashboardRequest>,
+  output: __S(7106, __c222, 2) as any as S.Schema<PublicDashboard>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4181,8 +4185,8 @@ export const createQuery: API.OperationMethod<
   CreateQueryError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7104, __c222, 0) as any as S.Schema<CreateQueryRequest>,
-  output: __S(7168, __c224, 0) as any as S.Schema<QueryHistoryResponse>,
+  input: __S(7136, __c223, 0) as any as S.Schema<CreateQueryRequest>,
+  output: __S(7200, __c225, 0) as any as S.Schema<QueryHistoryResponse>,
   errors: [BadRequest],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4199,8 +4203,8 @@ export const createRecordingRule: API.OperationMethod<
   CreateRecordingRuleError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7200, __c225, 0) as any as S.Schema<CreateRecordingRuleRequest>,
-  output: __S(7264, __c227, 0) as any as S.Schema<RecordingRuleJSON>,
+  input: __S(7232, __c226, 0) as any as S.Schema<CreateRecordingRuleRequest>,
+  output: __S(7296, __c228, 0) as any as S.Schema<RecordingRuleJSON>,
   errors: [Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4221,8 +4225,8 @@ export const createRecordingRuleWriteTarget: API.OperationMethod<
   CreateRecordingRuleWriteTargetError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7296, __c228, 0) as any as S.Schema<CreateRecordingRuleWriteTargetRequest>,
-  output: __S(7328, __c229, 0) as any as S.Schema<PrometheusRemoteWriteTargetJSON>,
+  input: __S(7328, __c229, 0) as any as S.Schema<CreateRecordingRuleWriteTargetRequest>,
+  output: __S(7360, __c230, 0) as any as S.Schema<PrometheusRemoteWriteTargetJSON>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4239,8 +4243,8 @@ export const createReport: API.OperationMethod<
   CreateReportError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7360, __c230, 0) as any as S.Schema<CreateReportRequest>,
-  output: __S(7456, __c233, 0) as any as S.Schema<CreateReportResponse>,
+  input: __S(7392, __c231, 0) as any as S.Schema<CreateReportRequest>,
+  output: __S(7488, __c234, 0) as any as S.Schema<CreateReportResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4257,8 +4261,8 @@ export const createRole: API.OperationMethod<
   CreateRoleError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7488, __c234, 0) as any as S.Schema<CreateRoleRequest>,
-  output: __S(7522, __c235, 2) as any as S.Schema<RoleDTO>,
+  input: __S(7520, __c235, 0) as any as S.Schema<CreateRoleRequest>,
+  output: __S(7554, __c236, 2) as any as S.Schema<RoleDTO>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4275,8 +4279,8 @@ export const createServiceAccount: API.OperationMethod<
   CreateServiceAccountError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7552, __c236, 0) as any as S.Schema<CreateServiceAccountRequest>,
-  output: __S(7584, __c237, 0) as any as S.Schema<ServiceAccountDTO>,
+  input: __S(7584, __c237, 0) as any as S.Schema<CreateServiceAccountRequest>,
+  output: __S(7616, __c238, 0) as any as S.Schema<ServiceAccountDTO>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4293,8 +4297,8 @@ export const createSession: API.OperationMethod<
   CreateSessionError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7616, __c238, 0) as any as S.Schema<CreateSessionRequest>,
-  output: __S(7648, __c239, 0) as any as S.Schema<CloudMigrationSessionResponseDTO>,
+  input: __S(7648, __c239, 0) as any as S.Schema<CreateSessionRequest>,
+  output: __S(7680, __c240, 0) as any as S.Schema<CloudMigrationSessionResponseDTO>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4311,8 +4315,8 @@ export const createSnapshot: API.OperationMethod<
   CreateSnapshotError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7680, __c240, 0) as any as S.Schema<CreateSnapshotRequest>,
-  output: __S(7681, __c240, 1) as any as S.Schema<CreateSnapshotResponseDTO>,
+  input: __S(7712, __c241, 0) as any as S.Schema<CreateSnapshotRequest>,
+  output: __S(7713, __c241, 1) as any as S.Schema<CreateSnapshotResponseDTO>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4329,8 +4333,8 @@ export const createTeam: API.OperationMethod<
   CreateTeamError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7744, __c242, 0) as any as S.Schema<CreateTeamRequest>,
-  output: __S(7745, __c242, 1) as any as S.Schema<CreateTeamResponse>,
+  input: __S(7776, __c243, 0) as any as S.Schema<CreateTeamRequest>,
+  output: __S(7777, __c243, 1) as any as S.Schema<CreateTeamResponse>,
   errors: [Forbidden, Conflict],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4347,8 +4351,8 @@ export const createToken: API.OperationMethod<
   CreateTokenError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7776, __c243, 0) as any as S.Schema<CreateTokenRequest>,
-  output: __S(7777, __c243, 1) as any as S.Schema<NewApiKeyResult>,
+  input: __S(7808, __c244, 0) as any as S.Schema<CreateTokenRequest>,
+  output: __S(7809, __c244, 1) as any as S.Schema<NewApiKeyResult>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4370,7 +4374,7 @@ export const datasourceProxyDELETEByUIDcalls: API.OperationMethod<
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7968, __c249, 0) as any as S.Schema<DatasourceProxyDELETEByUIDcallsRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<DatasourceProxyDELETEByUIDcallsResponse>,
+  output: __S(4640, __c145, 0) as any as S.Schema<DatasourceProxyDELETEByUIDcallsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4388,7 +4392,7 @@ export const datasourceProxyGETByUIDcalls: API.OperationMethod<
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8000, __c250, 0) as any as S.Schema<DatasourceProxyGETByUIDcallsRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<DatasourceProxyGETByUIDcallsResponse>,
+  output: __S(4640, __c145, 0) as any as S.Schema<DatasourceProxyGETByUIDcallsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4406,7 +4410,7 @@ export const datasourceProxyPOSTByUIDcalls: API.OperationMethod<
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8032, __c251, 0) as any as S.Schema<DatasourceProxyPOSTByUIDcallsRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<DatasourceProxyPOSTByUIDcallsResponse>,
+  output: __S(4640, __c145, 0) as any as S.Schema<DatasourceProxyPOSTByUIDcallsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4442,7 +4446,7 @@ export const deleteCloudMigrationToken: API.OperationMethod<
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8096, __c253, 0) as any as S.Schema<DeleteCloudMigrationTokenRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<DeleteCloudMigrationTokenResponse>,
+  output: __S(4640, __c145, 0) as any as S.Schema<DeleteCloudMigrationTokenResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4550,7 +4554,7 @@ export const deleteLicenseToken: API.OperationMethod<
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8352, __c261, 0) as any as S.Schema<DeleteLicenseTokenRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<DeleteLicenseTokenResponse>,
+  output: __S(4640, __c145, 0) as any as S.Schema<DeleteLicenseTokenResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4604,7 +4608,7 @@ export const deleteQuery: API.OperationMethod<
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8448, __c264, 0) as any as S.Schema<DeleteQueryRequest>,
-  output: __S(7456, __c233, 0) as any as S.Schema<QueryHistoryDeleteQueryResponse>,
+  output: __S(7488, __c234, 0) as any as S.Schema<QueryHistoryDeleteQueryResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4694,7 +4698,7 @@ export const deleteSession: API.OperationMethod<
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8608, __c269, 0) as any as S.Schema<DeleteSessionRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<DeleteSessionResponse>,
+  output: __S(4640, __c145, 0) as any as S.Schema<DeleteSessionResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4748,7 +4752,7 @@ export const disableDataSourceCache: API.OperationMethod<
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8736, __c273, 0) as any as S.Schema<DisableDataSourceCacheRequest>,
-  output: __S(6592, __c206, 0) as any as S.Schema<CacheConfigResponse>,
+  output: __S(6624, __c207, 0) as any as S.Schema<CacheConfigResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4766,7 +4770,7 @@ export const enableDataSourceCache: API.OperationMethod<
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8768, __c274, 0) as any as S.Schema<EnableDataSourceCacheRequest>,
-  output: __S(6592, __c206, 0) as any as S.Schema<CacheConfigResponse>,
+  output: __S(6624, __c207, 0) as any as S.Schema<CacheConfigResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -4874,7 +4878,7 @@ export const getCorrelation: API.OperationMethod<
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8992, __c281, 0) as any as S.Schema<GetCorrelationRequest>,
-  output: __S(6819, __c213, 3) as any as S.Schema<Correlation>,
+  output: __S(6851, __c214, 3) as any as S.Schema<Correlation>,
   errors: [NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -5000,7 +5004,7 @@ export const getDataSourceCacheConfig: API.OperationMethod<
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9376, __c293, 0) as any as S.Schema<GetDataSourceCacheConfigRequest>,
-  output: __S(6592, __c206, 0) as any as S.Schema<CacheConfigResponse>,
+  output: __S(6624, __c207, 0) as any as S.Schema<CacheConfigResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -5108,7 +5112,7 @@ export const getLibraryElementByUID: API.OperationMethod<
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9664, __c302, 0) as any as S.Schema<GetLibraryElementByUIDRequest>,
-  output: __S(6976, __c218, 0) as any as S.Schema<LibraryElementResponse>,
+  output: __S(7008, __c219, 0) as any as S.Schema<LibraryElementResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -5360,7 +5364,7 @@ export const getPublicDashboard: API.OperationMethod<
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<GetPublicDashboardRequest>,
-  output: __S(7074, __c221, 2) as any as S.Schema<PublicDashboard>,
+  output: __S(7106, __c222, 2) as any as S.Schema<PublicDashboard>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -5378,7 +5382,7 @@ export const getRecordingRuleWriteTarget: API.OperationMethod<
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<GetRecordingRuleWriteTargetRequest>,
-  output: __S(7328, __c229, 0) as any as S.Schema<PrometheusRemoteWriteTargetJSON>,
+  output: __S(7360, __c230, 0) as any as S.Schema<PrometheusRemoteWriteTargetJSON>,
   errors: [Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -5500,7 +5504,7 @@ export type GetRoleError = Forbidden | GrafanaOpError;
 export const getRole: API.OperationMethod<GetRoleRequest, RoleDTO, GetRoleError, GrafanaOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(640, __c20, 0) as any as S.Schema<GetRoleRequest>,
-    output: __S(7522, __c235, 2) as any as S.Schema<RoleDTO>,
+    output: __S(7554, __c236, 2) as any as S.Schema<RoleDTO>,
     errors: [Forbidden],
     serviceErrors: GrafanaServiceErrors,
     protocol: GrafanaProtocol,
@@ -5536,7 +5540,7 @@ export const getSAMLLogout: API.OperationMethod<
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(736, __c23, 0) as any as S.Schema<GetSAMLLogoutRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<GetSAMLLogoutResponse>,
+  output: __S(4640, __c145, 0) as any as S.Schema<GetSAMLLogoutResponse>,
   errors: [NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -5554,7 +5558,7 @@ export const getServiceAccount: API.OperationMethod<
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(768, __c24, 0) as any as S.Schema<GetServiceAccountRequest>,
-  output: __S(7584, __c237, 0) as any as S.Schema<ServiceAccountDTO>,
+  output: __S(7616, __c238, 0) as any as S.Schema<ServiceAccountDTO>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -5572,7 +5576,7 @@ export const getSession: API.OperationMethod<
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(800, __c25, 0) as any as S.Schema<GetSessionRequest>,
-  output: __S(7648, __c239, 0) as any as S.Schema<CloudMigrationSessionResponseDTO>,
+  output: __S(7680, __c240, 0) as any as S.Schema<CloudMigrationSessionResponseDTO>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -5756,7 +5760,7 @@ export const getSLO: API.OperationMethod<
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1312, __c41, 0) as any as S.Schema<GetSLORequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<GetSLOResponse>,
+  output: __S(4640, __c145, 0) as any as S.Schema<GetSLOResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -5932,7 +5936,7 @@ export const getUserAuthTokens: API.OperationMethod<
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1792, __c56, 0) as any as S.Schema<GetUserAuthTokensRequest>,
-  output: __S(3810, __c119, 2) as any as S.Schema<GetUserAuthTokensResponse>,
+  output: __S(3842, __c120, 2) as any as S.Schema<GetUserAuthTokensResponse>,
   errors: [Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -6328,7 +6332,7 @@ export const patchQueryComment: API.OperationMethod<
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2656, __c83, 0) as any as S.Schema<PatchQueryCommentRequest>,
-  output: __S(7168, __c224, 0) as any as S.Schema<QueryHistoryResponse>,
+  output: __S(7200, __c225, 0) as any as S.Schema<QueryHistoryResponse>,
   errors: [BadRequest],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -6346,7 +6350,7 @@ export const postACS: API.OperationMethod<
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2720, __c85, 0) as any as S.Schema<PostACSRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<PostACSResponse>,
+  output: __S(4640, __c145, 0) as any as S.Schema<PostACSResponse>,
   errors: [Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -6364,7 +6368,7 @@ export const postGraphiteAnnotation: API.OperationMethod<
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2752, __c86, 0) as any as S.Schema<PostGraphiteAnnotationRequest>,
-  output: __S(6656, __c208, 0) as any as S.Schema<PostGraphiteAnnotationResponse>,
+  output: __S(6688, __c209, 0) as any as S.Schema<PostGraphiteAnnotationResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -6418,7 +6422,7 @@ export const postSLO: API.OperationMethod<
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2848, __c89, 0) as any as S.Schema<PostSLORequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<PostSLOResponse>,
+  output: __S(4640, __c145, 0) as any as S.Schema<PostSLOResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -6525,8 +6529,8 @@ export const reloadLDAPCfg: API.OperationMethod<
   ReloadLDAPCfgError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<ReloadLDAPCfgRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<ReloadLDAPCfgResponse>,
+  input: __S(3136, __c98, 0) as any as S.Schema<ReloadLDAPCfgRequest>,
+  output: __S(4640, __c145, 0) as any as S.Schema<ReloadLDAPCfgResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -6543,7 +6547,7 @@ export const removeOrgUser: API.OperationMethod<
   RemoveOrgUserError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<RemoveOrgUserRequest>,
+  input: __S(3168, __c99, 0) as any as S.Schema<RemoveOrgUserRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
@@ -6561,7 +6565,7 @@ export const removeOrgUserForCurrentOrg: API.OperationMethod<
   RemoveOrgUserForCurrentOrgError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<RemoveOrgUserForCurrentOrgRequest>,
+  input: __S(3200, __c100, 0) as any as S.Schema<RemoveOrgUserForCurrentOrgRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
@@ -6579,7 +6583,7 @@ export const removeProviderSettings: API.OperationMethod<
   RemoveProviderSettingsError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<RemoveProviderSettingsRequest>,
+  input: __S(3232, __c101, 0) as any as S.Schema<RemoveProviderSettingsRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
@@ -6597,7 +6601,7 @@ export const removeTeamGroupApiQuery: API.OperationMethod<
   RemoveTeamGroupApiQueryError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<RemoveTeamGroupApiQueryRequest>,
+  input: __S(3264, __c102, 0) as any as S.Schema<RemoveTeamGroupApiQueryRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
@@ -6615,7 +6619,7 @@ export const removeTeamMember: API.OperationMethod<
   RemoveTeamMemberError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<RemoveTeamMemberRequest>,
+  input: __S(3296, __c103, 0) as any as S.Schema<RemoveTeamMemberRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
@@ -6633,7 +6637,7 @@ export const removeTeamRole: API.OperationMethod<
   RemoveTeamRoleError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<RemoveTeamRoleRequest>,
+  input: __S(3328, __c104, 0) as any as S.Schema<RemoveTeamRoleRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
@@ -6651,7 +6655,7 @@ export const removeUserRole: API.OperationMethod<
   RemoveUserRoleError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<RemoveUserRoleRequest>,
+  input: __S(3360, __c105, 0) as any as S.Schema<RemoveUserRoleRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
@@ -6669,7 +6673,7 @@ export const renderReportCSVs: API.OperationMethod<
   RenderReportCSVsError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<RenderReportCSVsRequest>,
+  input: __S(3392, __c106, 0) as any as S.Schema<RenderReportCSVsRequest>,
   output: __S(9856, __c308, 0) as any as S.Schema<RenderReportCSVsResponse>,
   errors: [BadRequest],
   serviceErrors: GrafanaServiceErrors,
@@ -6687,7 +6691,7 @@ export const renderReportPDFs: API.OperationMethod<
   RenderReportPDFsError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<RenderReportPDFsRequest>,
+  input: __S(3424, __c107, 0) as any as S.Schema<RenderReportPDFsRequest>,
   output: __S(9856, __c308, 0) as any as S.Schema<RenderReportPDFsResponse>,
   errors: [BadRequest],
   serviceErrors: GrafanaServiceErrors,
@@ -6705,8 +6709,8 @@ export const rescanSharedVariableClusters: API.OperationMethod<
   RescanSharedVariableClustersError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<RescanSharedVariableClustersRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<RescanSharedVariableClustersResponse>,
+  input: __S(3488, __c109, 0) as any as S.Schema<RescanSharedVariableClustersRequest>,
+  output: __S(4640, __c145, 0) as any as S.Schema<RescanSharedVariableClustersResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -6723,7 +6727,7 @@ export const revokeInvite: API.OperationMethod<
   RevokeInviteError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<RevokeInviteRequest>,
+  input: __S(3520, __c110, 0) as any as S.Schema<RevokeInviteRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
@@ -6741,7 +6745,7 @@ export const revokeUserAuthToken: API.OperationMethod<
   RevokeUserAuthTokenError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<RevokeUserAuthTokenRequest>,
+  input: __S(3552, __c111, 0) as any as S.Schema<RevokeUserAuthTokenRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
@@ -6760,13 +6764,13 @@ export const routeConvertPrometheusCortexDeleteNamespace: API.OperationMethod<
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3552,
-    __c111,
+    3584,
+    __c112,
     0,
   ) as any as S.Schema<RouteConvertPrometheusCortexDeleteNamespaceRequest>,
   output: __S(
-    4608,
-    __c144,
+    4640,
+    __c145,
     0,
   ) as any as S.Schema<RouteConvertPrometheusCortexDeleteNamespaceResponse>,
   errors: [Forbidden],
@@ -6786,13 +6790,13 @@ export const routeConvertPrometheusCortexDeleteRuleGroup: API.OperationMethod<
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3584,
-    __c112,
+    3616,
+    __c113,
     0,
   ) as any as S.Schema<RouteConvertPrometheusCortexDeleteRuleGroupRequest>,
   output: __S(
-    4608,
-    __c144,
+    4640,
+    __c145,
     0,
   ) as any as S.Schema<RouteConvertPrometheusCortexDeleteRuleGroupResponse>,
   errors: [Forbidden],
@@ -6811,8 +6815,8 @@ export const routeConvertPrometheusCortexGetNamespace: API.OperationMethod<
   RouteConvertPrometheusCortexGetNamespaceError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<RouteConvertPrometheusCortexGetNamespaceRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<RouteConvertPrometheusCortexGetNamespaceResponse>,
+  input: __S(3648, __c114, 0) as any as S.Schema<RouteConvertPrometheusCortexGetNamespaceRequest>,
+  output: __S(4640, __c145, 0) as any as S.Schema<RouteConvertPrometheusCortexGetNamespaceResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -6829,8 +6833,8 @@ export const routeConvertPrometheusCortexGetRuleGroup: API.OperationMethod<
   RouteConvertPrometheusCortexGetRuleGroupError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<RouteConvertPrometheusCortexGetRuleGroupRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<RouteConvertPrometheusCortexGetRuleGroupResponse>,
+  input: __S(3680, __c115, 0) as any as S.Schema<RouteConvertPrometheusCortexGetRuleGroupRequest>,
+  output: __S(4640, __c145, 0) as any as S.Schema<RouteConvertPrometheusCortexGetRuleGroupResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -6847,8 +6851,8 @@ export const routeConvertPrometheusCortexGetRules: API.OperationMethod<
   RouteConvertPrometheusCortexGetRulesError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<RouteConvertPrometheusCortexGetRulesRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<RouteConvertPrometheusCortexGetRulesResponse>,
+  input: __S(3712, __c116, 0) as any as S.Schema<RouteConvertPrometheusCortexGetRulesRequest>,
+  output: __S(4640, __c145, 0) as any as S.Schema<RouteConvertPrometheusCortexGetRulesResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -6865,10 +6869,10 @@ export const routeConvertPrometheusCortexPostRuleGroup: API.OperationMethod<
   RouteConvertPrometheusCortexPostRuleGroupError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<RouteConvertPrometheusCortexPostRuleGroupRequest>,
+  input: __S(3744, __c117, 0) as any as S.Schema<RouteConvertPrometheusCortexPostRuleGroupRequest>,
   output: __S(
-    4608,
-    __c144,
+    4640,
+    __c145,
     0,
   ) as any as S.Schema<RouteConvertPrometheusCortexPostRuleGroupResponse>,
   errors: [Forbidden],
@@ -6887,10 +6891,10 @@ export const routeConvertPrometheusCortexPostRuleGroups: API.OperationMethod<
   RouteConvertPrometheusCortexPostRuleGroupsError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<RouteConvertPrometheusCortexPostRuleGroupsRequest>,
+  input: __S(3776, __c118, 0) as any as S.Schema<RouteConvertPrometheusCortexPostRuleGroupsRequest>,
   output: __S(
-    4608,
-    __c144,
+    4640,
+    __c145,
     0,
   ) as any as S.Schema<RouteConvertPrometheusCortexPostRuleGroupsResponse>,
   errors: [Forbidden],
@@ -6909,8 +6913,8 @@ export const routeConvertPrometheusDeleteNamespace: API.OperationMethod<
   RouteConvertPrometheusDeleteNamespaceError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<RouteConvertPrometheusDeleteNamespaceRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<RouteConvertPrometheusDeleteNamespaceResponse>,
+  input: __S(3872, __c121, 0) as any as S.Schema<RouteConvertPrometheusDeleteNamespaceRequest>,
+  output: __S(4640, __c145, 0) as any as S.Schema<RouteConvertPrometheusDeleteNamespaceResponse>,
   errors: [Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -6927,8 +6931,8 @@ export const routeConvertPrometheusDeleteRuleGroup: API.OperationMethod<
   RouteConvertPrometheusDeleteRuleGroupError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<RouteConvertPrometheusDeleteRuleGroupRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<RouteConvertPrometheusDeleteRuleGroupResponse>,
+  input: __S(3904, __c122, 0) as any as S.Schema<RouteConvertPrometheusDeleteRuleGroupRequest>,
+  output: __S(4640, __c145, 0) as any as S.Schema<RouteConvertPrometheusDeleteRuleGroupResponse>,
   errors: [Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -6945,8 +6949,8 @@ export const routeConvertPrometheusGetNamespace: API.OperationMethod<
   RouteConvertPrometheusGetNamespaceError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<RouteConvertPrometheusGetNamespaceRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<RouteConvertPrometheusGetNamespaceResponse>,
+  input: __S(3936, __c123, 0) as any as S.Schema<RouteConvertPrometheusGetNamespaceRequest>,
+  output: __S(4640, __c145, 0) as any as S.Schema<RouteConvertPrometheusGetNamespaceResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -6963,8 +6967,8 @@ export const routeConvertPrometheusGetRuleGroup: API.OperationMethod<
   RouteConvertPrometheusGetRuleGroupError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<RouteConvertPrometheusGetRuleGroupRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<RouteConvertPrometheusGetRuleGroupResponse>,
+  input: __S(3968, __c124, 0) as any as S.Schema<RouteConvertPrometheusGetRuleGroupRequest>,
+  output: __S(4640, __c145, 0) as any as S.Schema<RouteConvertPrometheusGetRuleGroupResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -6981,8 +6985,8 @@ export const routeConvertPrometheusGetRules: API.OperationMethod<
   RouteConvertPrometheusGetRulesError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<RouteConvertPrometheusGetRulesRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<RouteConvertPrometheusGetRulesResponse>,
+  input: __S(4000, __c125, 0) as any as S.Schema<RouteConvertPrometheusGetRulesRequest>,
+  output: __S(4640, __c145, 0) as any as S.Schema<RouteConvertPrometheusGetRulesResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -6999,8 +7003,8 @@ export const routeConvertPrometheusPostRuleGroup: API.OperationMethod<
   RouteConvertPrometheusPostRuleGroupError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<RouteConvertPrometheusPostRuleGroupRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<RouteConvertPrometheusPostRuleGroupResponse>,
+  input: __S(4032, __c126, 0) as any as S.Schema<RouteConvertPrometheusPostRuleGroupRequest>,
+  output: __S(4640, __c145, 0) as any as S.Schema<RouteConvertPrometheusPostRuleGroupResponse>,
   errors: [Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7017,8 +7021,8 @@ export const routeConvertPrometheusPostRuleGroups: API.OperationMethod<
   RouteConvertPrometheusPostRuleGroupsError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<RouteConvertPrometheusPostRuleGroupsRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<RouteConvertPrometheusPostRuleGroupsResponse>,
+  input: __S(4064, __c127, 0) as any as S.Schema<RouteConvertPrometheusPostRuleGroupsRequest>,
+  output: __S(4640, __c145, 0) as any as S.Schema<RouteConvertPrometheusPostRuleGroupsResponse>,
   errors: [Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7035,8 +7039,8 @@ export const routeExportMuteTiming: API.OperationMethod<
   RouteExportMuteTimingError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<RouteExportMuteTimingRequest>,
-  output: __S(4122, __c128, 26) as any as S.Schema<AlertingFileExport>,
+  input: __S(4096, __c128, 0) as any as S.Schema<RouteExportMuteTimingRequest>,
+  output: __S(4154, __c129, 26) as any as S.Schema<AlertingFileExport>,
   errors: [Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7053,8 +7057,8 @@ export const routeExportMuteTimings: API.OperationMethod<
   RouteExportMuteTimingsError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<RouteExportMuteTimingsRequest>,
-  output: __S(4122, __c128, 26) as any as S.Schema<AlertingFileExport>,
+  input: __S(4160, __c130, 0) as any as S.Schema<RouteExportMuteTimingsRequest>,
+  output: __S(4154, __c129, 26) as any as S.Schema<AlertingFileExport>,
   errors: [Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7071,8 +7075,8 @@ export const routeGetAlertRuleExport: API.OperationMethod<
   RouteGetAlertRuleExportError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<RouteGetAlertRuleExportRequest>,
-  output: __S(4122, __c128, 26) as any as S.Schema<AlertingFileExport>,
+  input: __S(4192, __c131, 0) as any as S.Schema<RouteGetAlertRuleExportRequest>,
+  output: __S(4154, __c129, 26) as any as S.Schema<AlertingFileExport>,
   errors: [Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7089,8 +7093,8 @@ export const routeGetAlertRuleGroupExport: API.OperationMethod<
   RouteGetAlertRuleGroupExportError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<RouteGetAlertRuleGroupExportRequest>,
-  output: __S(4122, __c128, 26) as any as S.Schema<AlertingFileExport>,
+  input: __S(4288, __c134, 0) as any as S.Schema<RouteGetAlertRuleGroupExportRequest>,
+  output: __S(4154, __c129, 26) as any as S.Schema<AlertingFileExport>,
   errors: [Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7107,8 +7111,8 @@ export const routeGetAlertRulesExport: API.OperationMethod<
   RouteGetAlertRulesExportError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<RouteGetAlertRulesExportRequest>,
-  output: __S(4122, __c128, 26) as any as S.Schema<AlertingFileExport>,
+  input: __S(4320, __c135, 0) as any as S.Schema<RouteGetAlertRulesExportRequest>,
+  output: __S(4154, __c129, 26) as any as S.Schema<AlertingFileExport>,
   errors: [Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7125,8 +7129,8 @@ export const routeGetContactpointsExport: API.OperationMethod<
   RouteGetContactpointsExportError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<RouteGetContactpointsExportRequest>,
-  output: __S(4122, __c128, 26) as any as S.Schema<AlertingFileExport>,
+  input: __S(4352, __c136, 0) as any as S.Schema<RouteGetContactpointsExportRequest>,
+  output: __S(4154, __c129, 26) as any as S.Schema<AlertingFileExport>,
   errors: [Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7143,8 +7147,8 @@ export const routeGetPolicyTreeExport: API.OperationMethod<
   RouteGetPolicyTreeExportError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<RouteGetPolicyTreeExportRequest>,
-  output: __S(4122, __c128, 26) as any as S.Schema<AlertingFileExport>,
+  input: __S(4384, __c137, 0) as any as S.Schema<RouteGetPolicyTreeExportRequest>,
+  output: __S(4154, __c129, 26) as any as S.Schema<AlertingFileExport>,
   errors: [Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7161,7 +7165,7 @@ export const saveReportSettings: API.OperationMethod<
   SaveReportSettingsError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<SaveReportSettingsRequest>,
+  input: __S(4416, __c138, 0) as any as S.Schema<SaveReportSettingsRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
@@ -7178,8 +7182,8 @@ export const search: API.OperationMethod<
   SearchError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<SearchRequest>,
-  output: __S(4419, __c138, 3) as any as S.Schema<SearchResponse>,
+  input: __S(4448, __c139, 0) as any as S.Schema<SearchRequest>,
+  output: __S(4451, __c139, 3) as any as S.Schema<SearchResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7196,8 +7200,8 @@ export const searchDashboardSnapshots: API.OperationMethod<
   SearchDashboardSnapshotsError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<SearchDashboardSnapshotsRequest>,
-  output: __S(4451, __c139, 3) as any as S.Schema<SearchDashboardSnapshotsResponse>,
+  input: __S(4480, __c140, 0) as any as S.Schema<SearchDashboardSnapshotsRequest>,
+  output: __S(4483, __c140, 3) as any as S.Schema<SearchDashboardSnapshotsResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7214,8 +7218,8 @@ export const searchDevices: API.OperationMethod<
   SearchDevicesError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<SearchDevicesRequest>,
-  output: __S(4483, __c140, 3) as any as S.Schema<SearchDeviceQueryResult>,
+  input: __S(4512, __c141, 0) as any as S.Schema<SearchDevicesRequest>,
+  output: __S(4515, __c141, 3) as any as S.Schema<SearchDeviceQueryResult>,
   errors: [Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7232,8 +7236,8 @@ export const searchOrgs: API.OperationMethod<
   SearchOrgsError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4512, __c141, 0) as any as S.Schema<SearchOrgsRequest>,
-  output: __S(4515, __c141, 3) as any as S.Schema<SearchOrgsResponse>,
+  input: __S(4544, __c142, 0) as any as S.Schema<SearchOrgsRequest>,
+  output: __S(4547, __c142, 3) as any as S.Schema<SearchOrgsResponse>,
   errors: [Forbidden, Conflict],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7250,8 +7254,8 @@ export const searchOrgServiceAccountsWithPaging: API.OperationMethod<
   SearchOrgServiceAccountsWithPagingError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4544, __c142, 0) as any as S.Schema<SearchOrgServiceAccountsWithPagingRequest>,
-  output: __S(4546, __c142, 2) as any as S.Schema<SearchOrgServiceAccountsResult>,
+  input: __S(4576, __c143, 0) as any as S.Schema<SearchOrgServiceAccountsWithPagingRequest>,
+  output: __S(4578, __c143, 2) as any as S.Schema<SearchOrgServiceAccountsResult>,
   errors: [Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7268,8 +7272,8 @@ export const searchOrgUsers: API.OperationMethod<
   SearchOrgUsersError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<SearchOrgUsersRequest>,
-  output: __S(4641, __c145, 1) as any as S.Schema<SearchOrgUsersQueryResult>,
+  input: __S(4672, __c146, 0) as any as S.Schema<SearchOrgUsersRequest>,
+  output: __S(4673, __c146, 1) as any as S.Schema<SearchOrgUsersQueryResult>,
   errors: [Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7286,8 +7290,8 @@ export const searchQueries: API.OperationMethod<
   SearchQueriesError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4672, __c146, 0) as any as S.Schema<SearchQueriesRequest>,
-  output: __S(4675, __c146, 3) as any as S.Schema<QueryHistorySearchResponse>,
+  input: __S(4704, __c147, 0) as any as S.Schema<SearchQueriesRequest>,
+  output: __S(4707, __c147, 3) as any as S.Schema<QueryHistorySearchResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7304,8 +7308,8 @@ export const searchTeamGroups: API.OperationMethod<
   SearchTeamGroupsError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<SearchTeamGroupsRequest>,
-  output: __S(4707, __c147, 3) as any as S.Schema<SearchTeamGroupsResponse>,
+  input: __S(4736, __c148, 0) as any as S.Schema<SearchTeamGroupsRequest>,
+  output: __S(4739, __c148, 3) as any as S.Schema<SearchTeamGroupsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7322,8 +7326,8 @@ export const searchTeams: API.OperationMethod<
   SearchTeamsError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4736, __c148, 0) as any as S.Schema<SearchTeamsRequest>,
-  output: __S(4737, __c148, 1) as any as S.Schema<SearchTeamQueryResult>,
+  input: __S(4768, __c149, 0) as any as S.Schema<SearchTeamsRequest>,
+  output: __S(4769, __c149, 1) as any as S.Schema<SearchTeamQueryResult>,
   errors: [Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7340,8 +7344,8 @@ export const searchUsers: API.OperationMethod<
   SearchUsersError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4768, __c149, 0) as any as S.Schema<SearchUsersRequest>,
-  output: __S(4769, __c149, 1) as any as S.Schema<SearchUsersResponse>,
+  input: __S(4800, __c150, 0) as any as S.Schema<SearchUsersRequest>,
+  output: __S(4801, __c150, 1) as any as S.Schema<SearchUsersResponse>,
   errors: [Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7358,8 +7362,8 @@ export const searchUsersWithPaging: API.OperationMethod<
   SearchUsersWithPagingError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<SearchUsersWithPagingRequest>,
-  output: __S(4833, __c151, 1) as any as S.Schema<SearchUserQueryResult>,
+  input: __S(4864, __c152, 0) as any as S.Schema<SearchUsersWithPagingRequest>,
+  output: __S(4865, __c152, 1) as any as S.Schema<SearchUserQueryResult>,
   errors: [Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7376,7 +7380,7 @@ export const sendReport: API.OperationMethod<
   SendReportError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<SendReportRequest>,
+  input: __S(4896, __c153, 0) as any as S.Schema<SendReportRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
@@ -7394,7 +7398,7 @@ export const sendTestEmail: API.OperationMethod<
   SendTestEmailError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<SendTestEmailRequest>,
+  input: __S(4928, __c154, 0) as any as S.Schema<SendTestEmailRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
@@ -7412,8 +7416,8 @@ export const setDataSourceCacheConfig: API.OperationMethod<
   SetDataSourceCacheConfigError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4928, __c154, 0) as any as S.Schema<SetDataSourceCacheConfigRequest>,
-  output: __S(6592, __c206, 0) as any as S.Schema<CacheConfigResponse>,
+  input: __S(4960, __c155, 0) as any as S.Schema<SetDataSourceCacheConfigRequest>,
+  output: __S(6624, __c207, 0) as any as S.Schema<CacheConfigResponse>,
   errors: [BadRequest],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7430,7 +7434,7 @@ export const setResourcePermissions: API.OperationMethod<
   SetResourcePermissionsError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4962, __c155, 2) as any as S.Schema<SetResourcePermissionsRequest>,
+  input: __S(4994, __c156, 2) as any as S.Schema<SetResourcePermissionsRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
@@ -7452,7 +7456,7 @@ export const setResourcePermissionsForBuiltInRole: API.OperationMethod<
   SetResourcePermissionsForBuiltInRoleError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5024, __c157, 0) as any as S.Schema<SetResourcePermissionsForBuiltInRoleRequest>,
+  input: __S(5056, __c158, 0) as any as S.Schema<SetResourcePermissionsForBuiltInRoleRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
@@ -7470,7 +7474,7 @@ export const setResourcePermissionsForTeam: API.OperationMethod<
   SetResourcePermissionsForTeamError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c158, 0) as any as S.Schema<SetResourcePermissionsForTeamRequest>,
+  input: __S(5088, __c159, 0) as any as S.Schema<SetResourcePermissionsForTeamRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
@@ -7488,7 +7492,7 @@ export const setResourcePermissionsForUser: API.OperationMethod<
   SetResourcePermissionsForUserError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5088, __c159, 0) as any as S.Schema<SetResourcePermissionsForUserRequest>,
+  input: __S(5120, __c160, 0) as any as S.Schema<SetResourcePermissionsForUserRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
@@ -7506,7 +7510,7 @@ export const setRoleAssignments: API.OperationMethod<
   SetRoleAssignmentsError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5120, __c160, 0) as any as S.Schema<SetRoleAssignmentsRequest>,
+  input: __S(5152, __c161, 0) as any as S.Schema<SetRoleAssignmentsRequest>,
   output: __S(704, __c22, 0) as any as S.Schema<RoleAssignmentsDTO>,
   errors: [Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
@@ -7524,7 +7528,7 @@ export const setTeamMemberships: API.OperationMethod<
   SetTeamMembershipsError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5152, __c161, 0) as any as S.Schema<SetTeamMembershipsRequest>,
+  input: __S(5184, __c162, 0) as any as S.Schema<SetTeamMembershipsRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
@@ -7542,7 +7546,7 @@ export const setTeamRoles: API.OperationMethod<
   SetTeamRolesError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5184, __c162, 0) as any as S.Schema<SetTeamRolesRequest>,
+  input: __S(5216, __c163, 0) as any as S.Schema<SetTeamRolesRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
@@ -7560,7 +7564,7 @@ export const setUserRoles: API.OperationMethod<
   SetUserRolesError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5216, __c163, 0) as any as S.Schema<SetUserRolesRequest>,
+  input: __S(5248, __c164, 0) as any as S.Schema<SetUserRolesRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
@@ -7578,8 +7582,8 @@ export const starQuery: API.OperationMethod<
   StarQueryError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5248, __c164, 0) as any as S.Schema<StarQueryRequest>,
-  output: __S(7168, __c224, 0) as any as S.Schema<QueryHistoryResponse>,
+  input: __S(5280, __c165, 0) as any as S.Schema<StarQueryRequest>,
+  output: __S(7200, __c225, 0) as any as S.Schema<QueryHistoryResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7600,7 +7604,7 @@ export const testCreateRecordingRule: API.OperationMethod<
   TestCreateRecordingRuleError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5280, __c165, 0) as any as S.Schema<TestCreateRecordingRuleRequest>,
+  input: __S(5312, __c166, 0) as any as S.Schema<TestCreateRecordingRuleRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: GrafanaServiceErrors,
@@ -7618,8 +7622,8 @@ export const unstarQuery: API.OperationMethod<
   UnstarQueryError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5312, __c166, 0) as any as S.Schema<UnstarQueryRequest>,
-  output: __S(7168, __c224, 0) as any as S.Schema<QueryHistoryResponse>,
+  input: __S(5344, __c167, 0) as any as S.Schema<UnstarQueryRequest>,
+  output: __S(7200, __c225, 0) as any as S.Schema<QueryHistoryResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7636,7 +7640,7 @@ export const updateAnnotation: API.OperationMethod<
   UpdateAnnotationError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5376, __c168, 0) as any as S.Schema<UpdateAnnotationRequest>,
+  input: __S(5408, __c169, 0) as any as S.Schema<UpdateAnnotationRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
@@ -7654,7 +7658,7 @@ export const updateAnnotationByAnnotationId: API.OperationMethod<
   UpdateAnnotationByAnnotationIdError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5408, __c169, 0) as any as S.Schema<UpdateAnnotationByAnnotationIdRequest>,
+  input: __S(5440, __c170, 0) as any as S.Schema<UpdateAnnotationByAnnotationIdRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
@@ -7672,8 +7676,8 @@ export const updateCorrelation: API.OperationMethod<
   UpdateCorrelationError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5441, __c170, 1) as any as S.Schema<UpdateCorrelationRequest>,
-  output: __S(6784, __c212, 0) as any as S.Schema<UpdateCorrelationResponseBody>,
+  input: __S(5473, __c171, 1) as any as S.Schema<UpdateCorrelationRequest>,
+  output: __S(6816, __c213, 0) as any as S.Schema<UpdateCorrelationResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7690,7 +7694,7 @@ export const updateCurrentOrg: API.OperationMethod<
   UpdateCurrentOrgError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5472, __c171, 0) as any as S.Schema<UpdateCurrentOrgRequest>,
+  input: __S(5504, __c172, 0) as any as S.Schema<UpdateCurrentOrgRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
@@ -7708,7 +7712,7 @@ export const updateCurrentOrgAddress: API.OperationMethod<
   UpdateCurrentOrgAddressError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5504, __c172, 0) as any as S.Schema<UpdateCurrentOrgAddressRequest>,
+  input: __S(5536, __c173, 0) as any as S.Schema<UpdateCurrentOrgAddressRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
@@ -7726,8 +7730,8 @@ export const updateDataSourceByUID: API.OperationMethod<
   UpdateDataSourceByUIDError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5536, __c173, 0) as any as S.Schema<UpdateDataSourceByUIDRequest>,
-  output: __S(7872, __c246, 0) as any as S.Schema<UpdateDataSourceByUIDResponse>,
+  input: __S(5568, __c174, 0) as any as S.Schema<UpdateDataSourceByUIDRequest>,
+  output: __S(7873, __c246, 1) as any as S.Schema<UpdateDataSourceByUIDResponse>,
   errors: [Forbidden, Conflict],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7744,7 +7748,7 @@ export const updateFolderPermissions: API.OperationMethod<
   UpdateFolderPermissionsError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5570, __c174, 2) as any as S.Schema<UpdateFolderPermissionsRequest>,
+  input: __S(5602, __c175, 2) as any as S.Schema<UpdateFolderPermissionsRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
@@ -7762,8 +7766,8 @@ export const updateLibraryElement: API.OperationMethod<
   UpdateLibraryElementError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5600, __c175, 0) as any as S.Schema<UpdateLibraryElementRequest>,
-  output: __S(6976, __c218, 0) as any as S.Schema<LibraryElementResponse>,
+  input: __S(5632, __c176, 0) as any as S.Schema<UpdateLibraryElementRequest>,
+  output: __S(7008, __c219, 0) as any as S.Schema<LibraryElementResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7780,7 +7784,7 @@ export const updateOrg: API.OperationMethod<
   UpdateOrgError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5632, __c176, 0) as any as S.Schema<UpdateOrgRequest>,
+  input: __S(5664, __c177, 0) as any as S.Schema<UpdateOrgRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
@@ -7798,7 +7802,7 @@ export const updateOrgAddress: API.OperationMethod<
   UpdateOrgAddressError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5664, __c177, 0) as any as S.Schema<UpdateOrgAddressRequest>,
+  input: __S(5696, __c178, 0) as any as S.Schema<UpdateOrgAddressRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
@@ -7816,7 +7820,7 @@ export const updateOrgQuota: API.OperationMethod<
   UpdateOrgQuotaError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5728, __c179, 0) as any as S.Schema<UpdateOrgQuotaRequest>,
+  input: __S(5760, __c180, 0) as any as S.Schema<UpdateOrgQuotaRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
@@ -7834,7 +7838,7 @@ export const updateOrgUser: API.OperationMethod<
   UpdateOrgUserError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5760, __c180, 0) as any as S.Schema<UpdateOrgUserRequest>,
+  input: __S(5792, __c181, 0) as any as S.Schema<UpdateOrgUserRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
@@ -7852,7 +7856,7 @@ export const updateOrgUserForCurrentOrg: API.OperationMethod<
   UpdateOrgUserForCurrentOrgError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5792, __c181, 0) as any as S.Schema<UpdateOrgUserForCurrentOrgRequest>,
+  input: __S(5824, __c182, 0) as any as S.Schema<UpdateOrgUserForCurrentOrgRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
@@ -7870,7 +7874,7 @@ export const updateProviderSettings: API.OperationMethod<
   UpdateProviderSettingsError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5824, __c182, 0) as any as S.Schema<UpdateProviderSettingsRequest>,
+  input: __S(5856, __c183, 0) as any as S.Schema<UpdateProviderSettingsRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
@@ -7888,8 +7892,8 @@ export const updatePublicDashboard: API.OperationMethod<
   UpdatePublicDashboardError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5856, __c183, 0) as any as S.Schema<UpdatePublicDashboardRequest>,
-  output: __S(7074, __c221, 2) as any as S.Schema<PublicDashboard>,
+  input: __S(5888, __c184, 0) as any as S.Schema<UpdatePublicDashboardRequest>,
+  output: __S(7106, __c222, 2) as any as S.Schema<PublicDashboard>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7906,8 +7910,8 @@ export const updateRecordingRule: API.OperationMethod<
   UpdateRecordingRuleError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5888, __c184, 0) as any as S.Schema<UpdateRecordingRuleRequest>,
-  output: __S(7264, __c227, 0) as any as S.Schema<RecordingRuleJSON>,
+  input: __S(5920, __c185, 0) as any as S.Schema<UpdateRecordingRuleRequest>,
+  output: __S(7296, __c228, 0) as any as S.Schema<RecordingRuleJSON>,
   errors: [Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7924,8 +7928,8 @@ export const updateRole: API.OperationMethod<
   UpdateRoleError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5920, __c185, 0) as any as S.Schema<UpdateRoleRequest>,
-  output: __S(7522, __c235, 2) as any as S.Schema<RoleDTO>,
+  input: __S(5952, __c186, 0) as any as S.Schema<UpdateRoleRequest>,
+  output: __S(7554, __c236, 2) as any as S.Schema<RoleDTO>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7942,8 +7946,8 @@ export const updateServiceAccount: API.OperationMethod<
   UpdateServiceAccountError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5952, __c186, 0) as any as S.Schema<UpdateServiceAccountRequest>,
-  output: __S(5954, __c186, 2) as any as S.Schema<UpdateServiceAccountResponse>,
+  input: __S(5984, __c187, 0) as any as S.Schema<UpdateServiceAccountRequest>,
+  output: __S(5986, __c187, 2) as any as S.Schema<UpdateServiceAccountResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -7960,7 +7964,7 @@ export const updateSignedInUser: API.OperationMethod<
   UpdateSignedInUserError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5984, __c187, 0) as any as S.Schema<UpdateSignedInUserRequest>,
+  input: __S(6016, __c188, 0) as any as S.Schema<UpdateSignedInUserRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [Forbidden, Conflict],
   serviceErrors: GrafanaServiceErrors,
@@ -7978,7 +7982,7 @@ export const updateTeam: API.OperationMethod<
   UpdateTeamError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6016, __c188, 0) as any as S.Schema<UpdateTeamRequest>,
+  input: __S(6048, __c189, 0) as any as S.Schema<UpdateTeamRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaServiceErrors,
@@ -7996,8 +8000,8 @@ export const updateTeamLBACRulesApi: API.OperationMethod<
   UpdateTeamLBACRulesApiError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6080, __c190, 0) as any as S.Schema<UpdateTeamLBACRulesApiRequest>,
-  output: __S(6081, __c190, 1) as any as S.Schema<UpdateTeamLBACRulesApiResponse>,
+  input: __S(6112, __c191, 0) as any as S.Schema<UpdateTeamLBACRulesApiRequest>,
+  output: __S(6113, __c191, 1) as any as S.Schema<UpdateTeamLBACRulesApiResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -8014,7 +8018,7 @@ export const updateTeamMember: API.OperationMethod<
   UpdateTeamMemberError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6112, __c191, 0) as any as S.Schema<UpdateTeamMemberRequest>,
+  input: __S(6144, __c192, 0) as any as S.Schema<UpdateTeamMemberRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
@@ -8032,7 +8036,7 @@ export const updateTeamPreferences: API.OperationMethod<
   UpdateTeamPreferencesError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6144, __c192, 0) as any as S.Schema<UpdateTeamPreferencesRequest>,
+  input: __S(6176, __c193, 0) as any as S.Schema<UpdateTeamPreferencesRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest],
   serviceErrors: GrafanaServiceErrors,
@@ -8050,7 +8054,7 @@ export const updateUser: API.OperationMethod<
   UpdateUserError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6176, __c193, 0) as any as S.Schema<UpdateUserRequest>,
+  input: __S(6208, __c194, 0) as any as S.Schema<UpdateUserRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaServiceErrors,
@@ -8068,8 +8072,8 @@ export const updateUserEmail: API.OperationMethod<
   UpdateUserEmailError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6208, __c194, 0) as any as S.Schema<UpdateUserEmailRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<UpdateUserEmailResponse>,
+  input: __S(6240, __c195, 0) as any as S.Schema<UpdateUserEmailRequest>,
+  output: __S(4640, __c145, 0) as any as S.Schema<UpdateUserEmailResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -8086,7 +8090,7 @@ export const updateUserQuota: API.OperationMethod<
   UpdateUserQuotaError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6240, __c195, 0) as any as S.Schema<UpdateUserQuotaRequest>,
+  input: __S(6272, __c196, 0) as any as S.Schema<UpdateUserQuotaRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
@@ -8104,8 +8108,8 @@ export const uploadSnapshot: API.OperationMethod<
   UploadSnapshotError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6272, __c196, 0) as any as S.Schema<UploadSnapshotRequest>,
-  output: __S(4608, __c144, 0) as any as S.Schema<UploadSnapshotResponse>,
+  input: __S(6304, __c197, 0) as any as S.Schema<UploadSnapshotRequest>,
+  output: __S(4640, __c145, 0) as any as S.Schema<UploadSnapshotResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
   protocol: GrafanaProtocol,
@@ -8122,7 +8126,7 @@ export const userSetUsingOrg: API.OperationMethod<
   UserSetUsingOrgError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6304, __c197, 0) as any as S.Schema<UserSetUsingOrgRequest>,
+  input: __S(6336, __c198, 0) as any as S.Schema<UserSetUsingOrgRequest>,
   output: __S(8320, __c260, 0) as any as S.Schema<SuccessResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: GrafanaServiceErrors,
@@ -8140,7 +8144,7 @@ export const viewPublicDashboard: API.OperationMethod<
   ViewPublicDashboardError,
   GrafanaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6336, __c198, 0) as any as S.Schema<ViewPublicDashboardRequest>,
+  input: __S(6368, __c199, 0) as any as S.Schema<ViewPublicDashboardRequest>,
   output: __S(9315, __c291, 3) as any as S.Schema<DashboardFullWithMeta>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: GrafanaServiceErrors,
@@ -8313,7 +8317,7 @@ function __c8(j: number): any {
         S.Struct({
           limit: S.optional(S.Number),
           matchAny: S.optional(S.Boolean),
-          tags: S.optional(__S(6688, __c209, 0)),
+          tags: S.optional(__S(6720, __c210, 0)),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "AnnotationTarget" });
@@ -8342,7 +8346,7 @@ function __c8(j: number): any {
           isRegion: S.optional(S.Boolean),
           panelId: S.optional(S.Number),
           source: S.optional(__S(260, __c8, 4)),
-          tags: S.optional(__S(6688, __c209, 0)),
+          tags: S.optional(__S(6720, __c210, 0)),
           text: S.optional(S.String),
           time: S.optional(S.Number),
           timeEnd: S.optional(S.Number),
@@ -8394,24 +8398,24 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           created: S.optional(S.String),
-          dashboards: S.optional(__S(7426, __c232, 2)),
+          dashboards: S.optional(__S(7458, __c233, 2)),
           enableCsv: S.optional(S.Boolean),
           enableDashboardUrl: S.optional(S.Boolean),
-          formats: S.optional(__S(6688, __c209, 0)),
+          formats: S.optional(__S(6720, __c210, 0)),
           id: S.optional(S.Number),
           message: S.optional(S.String),
           name: S.optional(S.String),
-          options: S.optional(__S(7427, __c232, 3)),
+          options: S.optional(__S(7459, __c233, 3)),
           orgId: S.optional(S.Number),
           recipients: S.optional(S.String),
           replyTo: S.optional(S.String),
           scaleFactor: S.optional(S.Number),
-          schedule: S.optional(__S(7428, __c232, 4)),
+          schedule: S.optional(__S(7460, __c233, 4)),
           state: S.optional(S.String),
           subject: S.optional(S.String),
           uid: S.optional(S.String),
           updated: S.optional(S.String),
-          urls: S.optional(__S(7430, __c232, 6)),
+          urls: S.optional(__S(7462, __c233, 6)),
           userId: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Report" });
@@ -8506,7 +8510,7 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dependencies: S.optional(__S(7712, __c241, 0)),
+          dependencies: S.optional(__S(7744, __c242, 0)),
           resourceType: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResourceDependencyDTO" });
@@ -8543,7 +8547,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           assignments: S.optional(__S(577, __c18, 1)),
-          permissions: S.optional(__S(6688, __c209, 0)),
+          permissions: S.optional(__S(6720, __c210, 0)),
         }),
       ).annotate({ identifier: "Description" });
   }
@@ -8562,7 +8566,7 @@ function __c19(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          actions: S.optional(__S(6688, __c209, 0)),
+          actions: S.optional(__S(6720, __c210, 0)),
           builtInRole: S.optional(S.String),
           id: S.optional(S.Number),
           isInherited: S.optional(S.Boolean),
@@ -8658,7 +8662,7 @@ function __c26(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/cloudmigration/migration", code: 200 })),
       ).annotate({ identifier: "GetSessionListRequest" });
     case 1:
-      return S.Array(__S(7648, __c239, 0));
+      return S.Array(__S(7680, __c240, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8830,7 +8834,7 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accessControl: S.optional(__S(7904, __c247, 0)),
-          authLabels: S.optional(__S(6688, __c209, 0)),
+          authLabels: S.optional(__S(6720, __c210, 0)),
           avatarUrl: S.optional(S.String),
           createdAt: S.optional(S.String),
           email: S.optional(S.String),
@@ -9121,7 +9125,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          rules: S.optional(__S(6688, __c209, 0)),
+          rules: S.optional(__S(6720, __c210, 0)),
           teamId: S.optional(S.String),
           teamUid: S.optional(S.String),
         }),
@@ -9144,7 +9148,7 @@ function __c52(j: number): any {
           auth_module: S.optional(S.String),
           avatarUrl: S.optional(S.String),
           email: S.optional(S.String),
-          labels: S.optional(__S(6688, __c209, 0)),
+          labels: S.optional(__S(6720, __c210, 0)),
           login: S.optional(S.String),
           name: S.optional(S.String),
           orgId: S.optional(S.Number),
@@ -9192,7 +9196,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          bookmarkUrls: S.optional(__S(6688, __c209, 0)),
+          bookmarkUrls: S.optional(__S(6720, __c210, 0)),
         }),
       ).annotate({ identifier: "PreferencesNavbarPreference" });
     case 1:
@@ -9427,7 +9431,7 @@ function __c69(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/recording-rules", code: 200 })),
       ).annotate({ identifier: "ListRecordingRulesRequest" });
     case 1:
-      return S.Array(__S(7264, __c227, 0));
+      return S.Array(__S(7296, __c228, 0));
     case 2:
       return S.suspend(() => __S(2209, __c69, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListRecordingRulesResponse",
@@ -9459,7 +9463,7 @@ function __c71(j: number): any {
 function __c72(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7522, __c235, 2));
+      return S.Array(__S(7554, __c236, 2));
   }
 }
 function __c73(j: number): any {
@@ -9690,7 +9694,7 @@ function __c91(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.optional(S.String),
-          dashboardUIDs: S.optional(__S(6688, __c209, 0)),
+          dashboardUIDs: S.optional(__S(6720, __c210, 0)),
           folderUID: S.optional(S.String),
           scope: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/dashboards/variables/promote", code: 200 })),
@@ -9755,7 +9759,7 @@ function __c93(j: number): any {
           datasourceUid: S.optional(S.String),
           panelsState: S.optional(S.Unknown),
           query: S.optional(S.Unknown),
-          timeRange: S.optional(__S(7392, __c231, 0)),
+          timeRange: S.optional(__S(7424, __c232, 0)),
           transformations: S.optional(__S(2978, __c93, 2)),
         }),
       ).annotate({ identifier: "InternalDataLink" });
@@ -9790,10 +9794,10 @@ function __c93(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          color: S.optional(__S(6688, __c209, 0)),
-          description: S.optional(__S(6688, __c209, 0)),
-          icon: S.optional(__S(6688, __c209, 0)),
-          text: S.optional(__S(6688, __c209, 0)),
+          color: S.optional(__S(6720, __c210, 0)),
+          description: S.optional(__S(6720, __c210, 0)),
+          icon: S.optional(__S(6720, __c210, 0)),
+          text: S.optional(__S(6720, __c210, 0)),
         }),
       ).annotate({ identifier: "EnumFieldConfig" });
     case 10:
@@ -9829,7 +9833,7 @@ function __c93(j: number): any {
       return S.suspend(() =>
         S.Struct({
           config: S.optional(__S(2987, __c93, 11)),
-          labels: S.optional(__S(7840, __c245, 0)),
+          labels: S.optional(__S(3104, __c97, 0)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Field" });
@@ -9970,7 +9974,7 @@ function __c96(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/admin/settings", code: 200 })),
       ).annotate({ identifier: "AdminGetSettingsRequest" });
     case 1:
-      return S.Record(S.String, __S(7840, __c245, 0));
+      return S.Record(S.String, __S(3104, __c97, 0));
     case 2:
       return S.suspend(() => __S(3073, __c96, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "AdminGetSettingsResponse",
@@ -9980,12 +9984,18 @@ function __c96(j: number): any {
 function __c97(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c98(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "POST", uri: "/admin/ldap/reload", code: 200 })),
       ).annotate({ identifier: "ReloadLDAPCfgRequest" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9996,7 +10006,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "RemoveOrgUserRequest" });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10006,7 +10016,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "RemoveOrgUserForCurrentOrgRequest" });
   }
 }
-function __c100(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10016,7 +10026,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "RemoveProviderSettingsRequest" });
   }
 }
-function __c101(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10027,7 +10037,7 @@ function __c101(j: number): any {
       ).annotate({ identifier: "RemoveTeamGroupApiQueryRequest" });
   }
 }
-function __c102(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10038,7 +10048,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "RemoveTeamMemberRequest" });
   }
 }
-function __c103(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10055,7 +10065,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "RemoveTeamRoleRequest" });
   }
 }
-function __c104(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10073,7 +10083,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "RemoveUserRoleRequest" });
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10084,7 +10094,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "RenderReportCSVsRequest" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10099,7 +10109,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "RenderReportPDFsRequest" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10136,7 +10146,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "AdminStats" });
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10150,7 +10160,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "RescanSharedVariableClustersRequest" });
   }
 }
-function __c109(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10162,7 +10172,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "RevokeInviteRequest" });
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10172,7 +10182,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "RevokeUserAuthTokenRequest" });
   }
 }
-function __c111(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10184,7 +10194,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "RouteConvertPrometheusCortexDeleteNamespaceRequest" });
   }
 }
-function __c112(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10201,7 +10211,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "RouteConvertPrometheusCortexDeleteRuleGroupRequest" });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10213,7 +10223,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "RouteConvertPrometheusCortexGetNamespaceRequest" });
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10230,7 +10240,7 @@ function __c114(j: number): any {
       ).annotate({ identifier: "RouteConvertPrometheusCortexGetRuleGroupRequest" });
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10238,7 +10248,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "RouteConvertPrometheusCortexGetRulesRequest" });
   }
 }
-function __c116(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10250,7 +10260,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "RouteConvertPrometheusCortexPostRuleGroupRequest" });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10258,7 +10268,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "RouteConvertPrometheusCortexPostRuleGroupsRequest" });
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10268,7 +10278,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "AdminGetUserAuthTokensRequest" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10290,14 +10300,14 @@ function __c119(j: number): any {
         }),
       ).annotate({ identifier: "UserToken" });
     case 1:
-      return S.Array(__S(3808, __c119, 0));
+      return S.Array(__S(3840, __c120, 0));
     case 2:
-      return S.suspend(() => __S(3809, __c119, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3841, __c120, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "AdminGetUserAuthTokensResponse",
       });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10313,7 +10323,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "RouteConvertPrometheusDeleteNamespaceRequest" });
   }
 }
-function __c121(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10330,7 +10340,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "RouteConvertPrometheusDeleteRuleGroupRequest" });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10346,7 +10356,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "RouteConvertPrometheusGetNamespaceRequest" });
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10363,7 +10373,7 @@ function __c123(j: number): any {
       ).annotate({ identifier: "RouteConvertPrometheusGetRuleGroupRequest" });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10373,7 +10383,7 @@ function __c124(j: number): any {
       ).annotate({ identifier: "RouteConvertPrometheusGetRulesRequest" });
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10389,7 +10399,7 @@ function __c125(j: number): any {
       ).annotate({ identifier: "RouteConvertPrometheusPostRuleGroupRequest" });
   }
 }
-function __c126(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10399,7 +10409,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "RouteConvertPrometheusPostRuleGroupsRequest" });
   }
 }
-function __c127(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10413,7 +10423,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "RouteExportMuteTimingRequest" });
   }
 }
-function __c128(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10425,17 +10435,17 @@ function __c128(j: number): any {
         }),
       ).annotate({ identifier: "ReceiverExport" });
     case 1:
-      return S.Array(__S(4096, __c128, 0));
+      return S.Array(__S(4128, __c129, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           orgId: S.optional(S.Number),
-          receivers: S.optional(__S(4097, __c128, 1)),
+          receivers: S.optional(__S(4129, __c129, 1)),
         }),
       ).annotate({ identifier: "ContactPointExport" });
     case 3:
-      return S.Array(__S(4098, __c128, 2));
+      return S.Array(__S(4130, __c129, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -10450,19 +10460,19 @@ function __c128(j: number): any {
           model: S.optional(__S(32, __c1, 0)),
           queryType: S.optional(S.String),
           refId: S.optional(S.String),
-          relativeTimeRange: S.optional(__S(4100, __c128, 4)),
+          relativeTimeRange: S.optional(__S(4132, __c129, 4)),
         }),
       ).annotate({ identifier: "AlertQueryExport" });
     case 6:
-      return S.Array(__S(4101, __c128, 5));
+      return S.Array(__S(4133, __c129, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          active_time_intervals: S.optional(__S(6688, __c209, 0)),
-          group_by: S.optional(__S(6688, __c209, 0)),
+          active_time_intervals: S.optional(__S(6720, __c210, 0)),
+          group_by: S.optional(__S(6720, __c210, 0)),
           group_interval: S.optional(S.String),
           group_wait: S.optional(S.String),
-          mute_time_intervals: S.optional(__S(6688, __c209, 0)),
+          mute_time_intervals: S.optional(__S(6720, __c210, 0)),
           receiver: S.optional(S.String),
           repeat_interval: S.optional(S.String),
         }),
@@ -10478,26 +10488,26 @@ function __c128(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(__S(7840, __c245, 0)),
+          annotations: S.optional(__S(3104, __c97, 0)),
           condition: S.optional(S.String),
           dashboardUid: S.optional(S.String),
-          data: S.optional(__S(4102, __c128, 6)),
+          data: S.optional(__S(4134, __c129, 6)),
           execErrState: S.optional(S.String),
           for: S.optional(S.Number),
           isPaused: S.optional(S.Boolean),
           keepFiringFor: S.optional(S.Number),
-          labels: S.optional(__S(7840, __c245, 0)),
+          labels: S.optional(__S(3104, __c97, 0)),
           missing_series_evals_to_resolve: S.optional(S.Number),
           noDataState: S.optional(S.String),
-          notification_settings: S.optional(__S(4103, __c128, 7)),
+          notification_settings: S.optional(__S(4135, __c129, 7)),
           panelId: S.optional(S.Number),
-          record: S.optional(__S(4104, __c128, 8)),
+          record: S.optional(__S(4136, __c129, 8)),
           title: S.optional(S.String),
           uid: S.optional(S.String),
         }),
       ).annotate({ identifier: "AlertRuleExport" });
     case 10:
-      return S.Array(__S(4105, __c128, 9));
+      return S.Array(__S(4137, __c129, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -10505,32 +10515,32 @@ function __c128(j: number): any {
           interval: S.optional(S.Number),
           name: S.optional(S.String),
           orgId: S.optional(S.Number),
-          rules: S.optional(__S(4106, __c128, 10)),
+          rules: S.optional(__S(4138, __c129, 10)),
         }),
       ).annotate({ identifier: "AlertRuleGroupExport" });
     case 12:
-      return S.Array(__S(4107, __c128, 11));
+      return S.Array(__S(4139, __c129, 11));
     case 13:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(4110, __c128, 14)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(4142, __c129, 14)));
     case 14:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          time_intervals: S.optional(__S(4109, __c128, 13)),
+          time_intervals: S.optional(__S(4141, __c129, 13)),
         }),
       ).annotate({ identifier: "TimeInterval" });
     case 15:
-      return S.Array(__S(4110, __c128, 14));
+      return S.Array(__S(4142, __c129, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           orgId: S.optional(S.Number),
-          time_intervals: S.optional(__S(4111, __c128, 15)),
+          time_intervals: S.optional(__S(4143, __c129, 15)),
         }),
       ).annotate({ identifier: "MuteTimeIntervalExport" });
     case 17:
-      return S.Array(__S(4112, __c128, 16));
+      return S.Array(__S(4144, __c129, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
@@ -10540,65 +10550,65 @@ function __c128(j: number): any {
         }),
       ).annotate({ identifier: "Matcher" });
     case 19:
-      return S.Array(__S(4114, __c128, 18));
+      return S.Array(__S(4146, __c129, 18));
     case 20:
-      return S.Array(__S(6688, __c209, 0));
+      return S.Array(__S(6720, __c210, 0));
     case 21:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(4118, __c128, 22)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(4150, __c129, 22)));
     case 22:
       return S.suspend(() =>
         S.Struct({
-          active_time_intervals: S.optional(__S(6688, __c209, 0)),
+          active_time_intervals: S.optional(__S(6720, __c210, 0)),
           continue: S.optional(S.Boolean),
-          group_by: S.optional(__S(6688, __c209, 0)),
+          group_by: S.optional(__S(6720, __c210, 0)),
           group_interval: S.optional(S.String),
           group_wait: S.optional(S.String),
-          match: S.optional(__S(7840, __c245, 0)),
-          match_re: S.optional(__S(7840, __c245, 0)),
-          matchers: S.optional(__S(4115, __c128, 19)),
-          mute_time_intervals: S.optional(__S(6688, __c209, 0)),
-          object_matchers: S.optional(__S(4116, __c128, 20)),
+          match: S.optional(__S(3104, __c97, 0)),
+          match_re: S.optional(__S(3104, __c97, 0)),
+          matchers: S.optional(__S(4147, __c129, 19)),
+          mute_time_intervals: S.optional(__S(6720, __c210, 0)),
+          object_matchers: S.optional(__S(4148, __c129, 20)),
           receiver: S.optional(S.String),
           repeat_interval: S.optional(S.String),
-          routes: S.optional(__S(4117, __c128, 21)),
+          routes: S.optional(__S(4149, __c129, 21)),
         }),
       ).annotate({ identifier: "RouteExport" });
     case 23:
-      return S.Array(__S(4118, __c128, 22));
+      return S.Array(__S(4150, __c129, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
-          active_time_intervals: S.optional(__S(6688, __c209, 0)),
+          active_time_intervals: S.optional(__S(6720, __c210, 0)),
           continue: S.optional(S.Boolean),
-          group_by: S.optional(__S(6688, __c209, 0)),
+          group_by: S.optional(__S(6720, __c210, 0)),
           group_interval: S.optional(S.String),
           group_wait: S.optional(S.String),
-          match: S.optional(__S(7840, __c245, 0)),
-          match_re: S.optional(__S(7840, __c245, 0)),
-          matchers: S.optional(__S(4115, __c128, 19)),
-          mute_time_intervals: S.optional(__S(6688, __c209, 0)),
-          object_matchers: S.optional(__S(4116, __c128, 20)),
+          match: S.optional(__S(3104, __c97, 0)),
+          match_re: S.optional(__S(3104, __c97, 0)),
+          matchers: S.optional(__S(4147, __c129, 19)),
+          mute_time_intervals: S.optional(__S(6720, __c210, 0)),
+          object_matchers: S.optional(__S(4148, __c129, 20)),
           orgId: S.optional(S.Number),
           receiver: S.optional(S.String),
           repeat_interval: S.optional(S.String),
-          routes: S.optional(__S(4119, __c128, 23)),
+          routes: S.optional(__S(4151, __c129, 23)),
         }),
       ).annotate({ identifier: "NotificationPolicyExport" });
     case 25:
-      return S.Array(__S(4120, __c128, 24));
+      return S.Array(__S(4152, __c129, 24));
     case 26:
       return S.suspend(() =>
         S.Struct({
           apiVersion: S.optional(S.Number),
-          contactPoints: S.optional(__S(4099, __c128, 3)),
-          groups: S.optional(__S(4108, __c128, 12)),
-          muteTimes: S.optional(__S(4113, __c128, 17)),
-          policies: S.optional(__S(4121, __c128, 25)),
+          contactPoints: S.optional(__S(4131, __c129, 3)),
+          groups: S.optional(__S(4140, __c129, 12)),
+          muteTimes: S.optional(__S(4145, __c129, 17)),
+          policies: S.optional(__S(4153, __c129, 25)),
         }),
       ).annotate({ identifier: "AlertingFileExport" });
   }
 }
-function __c129(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10609,7 +10619,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "RouteExportMuteTimingsRequest" });
   }
 }
-function __c130(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10623,7 +10633,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "RouteGetAlertRuleExportRequest" });
   }
 }
-function __c131(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10637,12 +10647,12 @@ function __c131(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          body: S.optional(__S(4192, __c131, 0)),
+          body: S.optional(__S(4224, __c132, 0)),
         }),
       ).annotate({ identifier: "ForbiddenError" });
   }
 }
-function __c132(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10652,7 +10662,7 @@ function __c132(j: number): any {
       ).annotate({ identifier: "AdminLogoutUserRequest" });
   }
 }
-function __c133(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10671,21 +10681,21 @@ function __c133(j: number): any {
       ).annotate({ identifier: "RouteGetAlertRuleGroupExportRequest" });
   }
 }
-function __c134(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           download: S.optional(S.Boolean.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          folderUid: S.optional(__S(6688, __c209, 0).pipe(T.Query())),
+          folderUid: S.optional(__S(6720, __c210, 0).pipe(T.Query())),
           group: S.optional(S.String.pipe(T.Query())),
           ruleUid: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/provisioning/alert-rules/export", code: 200 })),
       ).annotate({ identifier: "RouteGetAlertRulesExportRequest" });
   }
 }
-function __c135(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10700,7 +10710,7 @@ function __c135(j: number): any {
       ).annotate({ identifier: "RouteGetContactpointsExportRequest" });
   }
 }
-function __c136(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10710,7 +10720,7 @@ function __c136(j: number): any {
       ).annotate({ identifier: "RouteGetPolicyTreeExportRequest" });
   }
 }
-function __c137(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10730,18 +10740,18 @@ function __c137(j: number): any {
       ).annotate({ identifier: "SaveReportSettingsRequest" });
   }
 }
-function __c138(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           query: S.optional(S.String.pipe(T.Query())),
-          tag: S.optional(__S(6688, __c209, 0).pipe(T.Query())),
+          tag: S.optional(__S(6720, __c210, 0).pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
           dashboardIds: S.optional(__S(9504, __c297, 0).pipe(T.Query())),
-          dashboardUIDs: S.optional(__S(6688, __c209, 0).pipe(T.Query())),
+          dashboardUIDs: S.optional(__S(6720, __c210, 0).pipe(T.Query())),
           folderIds: S.optional(__S(9504, __c297, 0).pipe(T.Query())),
-          folderUIDs: S.optional(__S(6688, __c209, 0).pipe(T.Query())),
+          folderUIDs: S.optional(__S(6720, __c210, 0).pipe(T.Query())),
           starred: S.optional(S.Boolean.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
@@ -10766,7 +10776,7 @@ function __c138(j: number): any {
           slug: S.optional(S.String),
           sortMeta: S.optional(S.Number),
           sortMetaName: S.optional(S.String),
-          tags: S.optional(__S(6688, __c209, 0)),
+          tags: S.optional(__S(6720, __c210, 0)),
           title: S.optional(S.String),
           type: S.optional(S.String),
           uid: S.optional(S.String),
@@ -10775,14 +10785,14 @@ function __c138(j: number): any {
         }),
       ).annotate({ identifier: "Hit" });
     case 2:
-      return S.Array(__S(4417, __c138, 1));
+      return S.Array(__S(4449, __c139, 1));
     case 3:
-      return S.suspend(() => __S(4418, __c138, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(4450, __c139, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "SearchResponse",
       });
   }
 }
-function __c139(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10804,14 +10814,14 @@ function __c139(j: number): any {
         }),
       ).annotate({ identifier: "DashboardSnapshotDTO" });
     case 2:
-      return S.Array(__S(4449, __c139, 1));
+      return S.Array(__S(4481, __c140, 1));
     case 3:
-      return S.suspend(() => __S(4450, __c139, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(4482, __c140, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "SearchDashboardSnapshotsResponse",
       });
   }
 }
-function __c140(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10829,11 +10839,11 @@ function __c140(j: number): any {
         }),
       ).annotate({ identifier: "DeviceSearchHitDTO" });
     case 2:
-      return S.Array(__S(4481, __c140, 1));
+      return S.Array(__S(4513, __c141, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          devices: S.optional(__S(4482, __c140, 2)),
+          devices: S.optional(__S(4514, __c141, 2)),
           page: S.optional(S.Number),
           perPage: S.optional(S.Number),
           totalCount: S.optional(S.Number),
@@ -10841,7 +10851,7 @@ function __c140(j: number): any {
       ).annotate({ identifier: "SearchDeviceQueryResult" });
   }
 }
-function __c141(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10860,14 +10870,14 @@ function __c141(j: number): any {
         }),
       ).annotate({ identifier: "OrgDTO" });
     case 2:
-      return S.Array(__S(4513, __c141, 1));
+      return S.Array(__S(4545, __c142, 1));
     case 3:
-      return S.suspend(() => __S(4514, __c141, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(4546, __c142, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "SearchOrgsResponse",
       });
   }
 }
-function __c142(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10880,19 +10890,19 @@ function __c142(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/serviceaccounts/search", code: 200 })),
       ).annotate({ identifier: "SearchOrgServiceAccountsWithPagingRequest" });
     case 1:
-      return S.Array(__S(7584, __c237, 0));
+      return S.Array(__S(7616, __c238, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           page: S.optional(S.Number),
           perPage: S.optional(S.Number),
-          serviceAccounts: S.optional(__S(4545, __c142, 1)),
+          serviceAccounts: S.optional(__S(4577, __c143, 1)),
           totalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SearchOrgServiceAccountsResult" });
   }
 }
-function __c143(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10902,7 +10912,7 @@ function __c143(j: number): any {
       ).annotate({ identifier: "AdminProvisioningReloadAccessControlRequest" });
   }
 }
-function __c144(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -10910,7 +10920,7 @@ function __c144(j: number): any {
       });
   }
 }
-function __c145(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10929,12 +10939,12 @@ function __c145(j: number): any {
       ).annotate({ identifier: "SearchOrgUsersQueryResult" });
   }
 }
-function __c146(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          datasourceUid: S.optional(__S(6688, __c209, 0).pipe(T.Query())),
+          datasourceUid: S.optional(__S(6720, __c210, 0).pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
           onlyStarred: S.optional(S.Boolean.pipe(T.Query())),
           sort: S.optional(S.String.pipe(T.Query())),
@@ -10945,25 +10955,25 @@ function __c146(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/query-history", code: 200 })),
       ).annotate({ identifier: "SearchQueriesRequest" });
     case 1:
-      return S.Array(__S(7136, __c223, 0));
+      return S.Array(__S(7168, __c224, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           page: S.optional(S.Number),
           perPage: S.optional(S.Number),
-          queryHistory: S.optional(__S(4673, __c146, 1)),
+          queryHistory: S.optional(__S(4705, __c147, 1)),
           totalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "QueryHistorySearchResult" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(4674, __c146, 2)),
+          result: S.optional(__S(4706, __c147, 2)),
         }),
       ).annotate({ identifier: "QueryHistorySearchResponse" });
   }
 }
-function __c147(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10985,14 +10995,14 @@ function __c147(j: number): any {
         }),
       ).annotate({ identifier: "SearchTeamGroupsQueryResult" });
     case 2:
-      return S.Array(__S(4705, __c147, 1));
+      return S.Array(__S(4737, __c148, 1));
     case 3:
-      return S.suspend(() => __S(4706, __c147, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(4738, __c148, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "SearchTeamGroupsResponse",
       });
   }
 }
-function __c148(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11016,7 +11026,7 @@ function __c148(j: number): any {
       ).annotate({ identifier: "SearchTeamQueryResult" });
   }
 }
-function __c149(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11026,18 +11036,18 @@ function __c149(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/users", code: 200 })),
       ).annotate({ identifier: "SearchUsersRequest" });
     case 1:
-      return S.suspend(() => __S(4801, __c150, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(4833, __c151, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "SearchUsersResponse",
       });
   }
 }
-function __c150(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accessControl: S.optional(__S(7904, __c247, 0)),
-          authLabels: S.optional(__S(6688, __c209, 0)),
+          authLabels: S.optional(__S(6720, __c210, 0)),
           avatarUrl: S.optional(S.String),
           created: S.optional(S.String),
           email: S.optional(S.String),
@@ -11054,10 +11064,10 @@ function __c150(j: number): any {
         }),
       ).annotate({ identifier: "UserSearchHitDTO" });
     case 1:
-      return S.Array(__S(4800, __c150, 0));
+      return S.Array(__S(4832, __c151, 0));
   }
 }
-function __c151(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11069,12 +11079,12 @@ function __c151(j: number): any {
           page: S.optional(S.Number),
           perPage: S.optional(S.Number),
           totalCount: S.optional(S.Number),
-          users: S.optional(__S(4801, __c150, 1)),
+          users: S.optional(__S(4833, __c151, 1)),
         }),
       ).annotate({ identifier: "SearchUserQueryResult" });
   }
 }
-function __c152(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11087,30 +11097,30 @@ function __c152(j: number): any {
       ).annotate({ identifier: "SendReportRequest" });
   }
 }
-function __c153(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dashboards: S.optional(__S(7426, __c232, 2)),
+          dashboards: S.optional(__S(7458, __c233, 2)),
           enableCsv: S.optional(S.Boolean),
           enableDashboardUrl: S.optional(S.Boolean),
-          formats: S.optional(__S(6688, __c209, 0)),
+          formats: S.optional(__S(6720, __c210, 0)),
           message: S.optional(S.String),
           name: S.optional(S.String),
-          options: S.optional(__S(7427, __c232, 3)),
+          options: S.optional(__S(7459, __c233, 3)),
           recipients: S.optional(S.String),
           replyTo: S.optional(S.String),
           scaleFactor: S.optional(S.Number),
-          schedule: S.optional(__S(7428, __c232, 4)),
+          schedule: S.optional(__S(7460, __c233, 4)),
           state: S.optional(S.String),
           subject: S.optional(S.String),
-          urls: S.optional(__S(7430, __c232, 6)),
+          urls: S.optional(__S(7462, __c233, 6)),
         }).pipe(T.Http({ method: "POST", uri: "/reports/test-email", code: 200 })),
       ).annotate({ identifier: "SendTestEmailRequest" });
   }
 }
-function __c154(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11126,7 +11136,7 @@ function __c154(j: number): any {
       ).annotate({ identifier: "SetDataSourceCacheConfigRequest" });
   }
 }
-function __c155(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11138,20 +11148,20 @@ function __c155(j: number): any {
         }),
       ).annotate({ identifier: "SetResourcePermissionCommand" });
     case 1:
-      return S.Array(__S(4960, __c155, 0));
+      return S.Array(__S(4992, __c156, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           resource: S.String.pipe(T.Label()),
           resourceID: S.String.pipe(T.Label()),
-          permissions: S.optional(__S(4961, __c155, 1)),
+          permissions: S.optional(__S(4993, __c156, 1)),
         }).pipe(
           T.Http({ method: "POST", uri: "/access-control/{resource}/{resourceID}", code: 200 }),
         ),
       ).annotate({ identifier: "SetResourcePermissionsRequest" });
   }
 }
-function __c156(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11161,7 +11171,7 @@ function __c156(j: number): any {
       ).annotate({ identifier: "AdminProvisioningReloadDashboardsRequest" });
   }
 }
-function __c157(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11180,7 +11190,7 @@ function __c157(j: number): any {
       ).annotate({ identifier: "SetResourcePermissionsForBuiltInRoleRequest" });
   }
 }
-function __c158(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11199,7 +11209,7 @@ function __c158(j: number): any {
       ).annotate({ identifier: "SetResourcePermissionsForTeamRequest" });
   }
 }
-function __c159(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11218,7 +11228,7 @@ function __c159(j: number): any {
       ).annotate({ identifier: "SetResourcePermissionsForUserRequest" });
   }
 }
-function __c160(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11233,19 +11243,19 @@ function __c160(j: number): any {
       ).annotate({ identifier: "SetRoleAssignmentsRequest" });
   }
 }
-function __c161(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           team_id: S.String.pipe(T.Label()),
-          admins: S.optional(__S(6688, __c209, 0)),
-          members: S.optional(__S(6688, __c209, 0)),
+          admins: S.optional(__S(6720, __c210, 0)),
+          members: S.optional(__S(6720, __c210, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/teams/{team_id}/members", code: 200 })),
       ).annotate({ identifier: "SetTeamMembershipsRequest" });
   }
 }
-function __c162(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11253,12 +11263,12 @@ function __c162(j: number): any {
           teamId: S.Number.pipe(T.Label()),
           targetOrgId: S.optional(S.Number.pipe(T.Query())),
           includeHidden: S.optional(S.Boolean),
-          roleUids: S.optional(__S(6688, __c209, 0)),
+          roleUids: S.optional(__S(6720, __c210, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/access-control/teams/{teamId}/roles", code: 200 })),
       ).annotate({ identifier: "SetTeamRolesRequest" });
   }
 }
-function __c163(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11267,12 +11277,12 @@ function __c163(j: number): any {
           targetOrgId: S.optional(S.Number.pipe(T.Query())),
           global: S.optional(S.Boolean),
           includeHidden: S.optional(S.Boolean),
-          roleUids: S.optional(__S(6688, __c209, 0)),
+          roleUids: S.optional(__S(6720, __c210, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/access-control/users/{userId}/roles", code: 200 })),
       ).annotate({ identifier: "SetUserRolesRequest" });
   }
 }
-function __c164(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11284,7 +11294,7 @@ function __c164(j: number): any {
       ).annotate({ identifier: "StarQueryRequest" });
   }
 }
-function __c165(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11297,14 +11307,14 @@ function __c165(j: number): any {
           interval: S.optional(S.Number),
           name: S.optional(S.String),
           prom_name: S.optional(S.String),
-          queries: S.optional(__S(7232, __c226, 0)),
+          queries: S.optional(__S(7264, __c227, 0)),
           range: S.optional(S.Number),
           target_ref_id: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/recording-rules/test", code: 200 })),
       ).annotate({ identifier: "TestCreateRecordingRuleRequest" });
   }
 }
-function __c166(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11316,7 +11326,7 @@ function __c166(j: number): any {
       ).annotate({ identifier: "UnstarQueryRequest" });
   }
 }
-function __c167(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11324,22 +11334,6 @@ function __c167(j: number): any {
           T.Http({ method: "POST", uri: "/admin/provisioning/datasources/reload", code: 200 }),
         ),
       ).annotate({ identifier: "AdminProvisioningReloadDatasourcesRequest" });
-  }
-}
-function __c168(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          annotation_id: S.String.pipe(T.Label()),
-          data: S.optional(S.Unknown),
-          id: S.optional(S.Number),
-          tags: S.optional(__S(6688, __c209, 0)),
-          text: S.optional(S.String),
-          time: S.optional(S.Number),
-          timeEnd: S.optional(S.Number),
-        }).pipe(T.Http({ method: "PUT", uri: "/annotations/{annotation_id}", code: 200 })),
-      ).annotate({ identifier: "UpdateAnnotationRequest" });
   }
 }
 function __c169(j: number): any {
@@ -11350,12 +11344,12 @@ function __c169(j: number): any {
           annotation_id: S.String.pipe(T.Label()),
           data: S.optional(S.Unknown),
           id: S.optional(S.Number),
-          tags: S.optional(__S(6688, __c209, 0)),
+          tags: S.optional(__S(6720, __c210, 0)),
           text: S.optional(S.String),
           time: S.optional(S.Number),
           timeEnd: S.optional(S.Number),
-        }).pipe(T.Http({ method: "PATCH", uri: "/annotations/{annotation_id}", code: 200 })),
-      ).annotate({ identifier: "UpdateAnnotationByAnnotationIdRequest" });
+        }).pipe(T.Http({ method: "PUT", uri: "/annotations/{annotation_id}", code: 200 })),
+      ).annotate({ identifier: "UpdateAnnotationRequest" });
   }
 }
 function __c170(j: number): any {
@@ -11363,9 +11357,25 @@ function __c170(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          annotation_id: S.String.pipe(T.Label()),
+          data: S.optional(S.Unknown),
+          id: S.optional(S.Number),
+          tags: S.optional(__S(6720, __c210, 0)),
+          text: S.optional(S.String),
+          time: S.optional(S.Number),
+          timeEnd: S.optional(S.Number),
+        }).pipe(T.Http({ method: "PATCH", uri: "/annotations/{annotation_id}", code: 200 })),
+      ).annotate({ identifier: "UpdateAnnotationByAnnotationIdRequest" });
+  }
+}
+function __c171(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           field: S.optional(S.String),
           target: S.optional(__S(32, __c1, 0)),
-          transformations: S.optional(__S(6817, __c213, 1)),
+          transformations: S.optional(__S(6849, __c214, 1)),
         }),
       ).annotate({ identifier: "CorrelationConfigUpdateDTO" });
     case 1:
@@ -11373,7 +11383,7 @@ function __c170(j: number): any {
         S.Struct({
           sourceUID: S.String.pipe(T.Label()),
           correlationUID: S.String.pipe(T.Label()),
-          config: S.optional(__S(5440, __c170, 0)),
+          config: S.optional(__S(5472, __c171, 0)),
           description: S.optional(S.String),
           label: S.optional(S.String),
           type: S.optional(S.String),
@@ -11387,7 +11397,7 @@ function __c170(j: number): any {
       ).annotate({ identifier: "UpdateCorrelationRequest" });
   }
 }
-function __c171(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11397,7 +11407,7 @@ function __c171(j: number): any {
       ).annotate({ identifier: "UpdateCurrentOrgRequest" });
   }
 }
-function __c172(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11412,7 +11422,7 @@ function __c172(j: number): any {
       ).annotate({ identifier: "UpdateCurrentOrgAddressRequest" });
   }
 }
-function __c173(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11425,7 +11435,7 @@ function __c173(j: number): any {
           isDefault: S.optional(S.Boolean),
           jsonData: S.optional(S.Unknown),
           name: S.optional(S.String),
-          secureJsonData: S.optional(__S(7840, __c245, 0)),
+          secureJsonData: S.optional(__S(7872, __c246, 0)),
           type: S.optional(S.String),
           url: S.optional(S.String),
           user: S.optional(S.String),
@@ -11435,7 +11445,7 @@ function __c173(j: number): any {
       ).annotate({ identifier: "UpdateDataSourceByUIDRequest" });
   }
 }
-function __c174(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11447,17 +11457,17 @@ function __c174(j: number): any {
         }),
       ).annotate({ identifier: "DashboardACLUpdateItem" });
     case 1:
-      return S.Array(__S(5568, __c174, 0));
+      return S.Array(__S(5600, __c175, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           folder_uid: S.String.pipe(T.Label()),
-          items: S.optional(__S(5569, __c174, 1)),
+          items: S.optional(__S(5601, __c175, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/folders/{folder_uid}/permissions", code: 200 })),
       ).annotate({ identifier: "UpdateFolderPermissionsRequest" });
   }
 }
-function __c175(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11476,7 +11486,7 @@ function __c175(j: number): any {
       ).annotate({ identifier: "UpdateLibraryElementRequest" });
   }
 }
-function __c176(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11487,7 +11497,7 @@ function __c176(j: number): any {
       ).annotate({ identifier: "UpdateOrgRequest" });
   }
 }
-function __c177(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11503,7 +11513,7 @@ function __c177(j: number): any {
       ).annotate({ identifier: "UpdateOrgAddressRequest" });
   }
 }
-function __c178(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11513,7 +11523,7 @@ function __c178(j: number): any {
       ).annotate({ identifier: "AdminProvisioningReloadPluginsRequest" });
   }
 }
-function __c179(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11526,7 +11536,7 @@ function __c179(j: number): any {
       ).annotate({ identifier: "UpdateOrgQuotaRequest" });
   }
 }
-function __c180(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11538,7 +11548,7 @@ function __c180(j: number): any {
       ).annotate({ identifier: "UpdateOrgUserRequest" });
   }
 }
-function __c181(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11549,7 +11559,7 @@ function __c181(j: number): any {
       ).annotate({ identifier: "UpdateOrgUserForCurrentOrgRequest" });
   }
 }
-function __c182(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11562,7 +11572,7 @@ function __c182(j: number): any {
       ).annotate({ identifier: "UpdateProviderSettingsRequest" });
   }
 }
-function __c183(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11584,7 +11594,7 @@ function __c183(j: number): any {
       ).annotate({ identifier: "UpdatePublicDashboardRequest" });
   }
 }
-function __c184(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11597,14 +11607,14 @@ function __c184(j: number): any {
           interval: S.optional(S.Number),
           name: S.optional(S.String),
           prom_name: S.optional(S.String),
-          queries: S.optional(__S(7232, __c226, 0)),
+          queries: S.optional(__S(7264, __c227, 0)),
           range: S.optional(S.Number),
           target_ref_id: S.optional(S.String),
         }).pipe(T.Http({ method: "PUT", uri: "/recording-rules", code: 200 })),
       ).annotate({ identifier: "UpdateRecordingRuleRequest" });
   }
 }
-function __c185(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11616,12 +11626,12 @@ function __c185(j: number): any {
           group: S.String,
           hidden: S.optional(S.Boolean),
           name: S.optional(S.String),
-          permissions: S.optional(__S(7521, __c235, 1)),
+          permissions: S.optional(__S(7553, __c236, 1)),
         }).pipe(T.Http({ method: "PUT", uri: "/access-control/roles/{roleUID}", code: 200 })),
       ).annotate({ identifier: "UpdateRoleRequest" });
   }
 }
-function __c186(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11646,7 +11656,7 @@ function __c186(j: number): any {
           orgId: S.optional(S.Number),
           requiredBy: S.optional(S.String),
           role: S.optional(S.String),
-          teams: S.optional(__S(6688, __c209, 0)),
+          teams: S.optional(__S(6720, __c210, 0)),
           tokens: S.optional(S.Number),
           uid: S.optional(S.String),
           updatedAt: S.optional(S.String),
@@ -11658,12 +11668,12 @@ function __c186(j: number): any {
           id: S.optional(S.Number),
           message: S.optional(S.String),
           name: S.optional(S.String),
-          serviceaccount: S.optional(__S(5953, __c186, 1)),
+          serviceaccount: S.optional(__S(5985, __c187, 1)),
         }),
       ).annotate({ identifier: "UpdateServiceAccountResponse" });
   }
 }
-function __c187(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11676,7 +11686,7 @@ function __c187(j: number): any {
       ).annotate({ identifier: "UpdateSignedInUserRequest" });
   }
 }
-function __c188(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11688,7 +11698,7 @@ function __c188(j: number): any {
       ).annotate({ identifier: "UpdateTeamRequest" });
   }
 }
-function __c189(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11701,7 +11711,7 @@ function __c189(j: number): any {
       ).annotate({ identifier: "AdminRevokeUserAuthTokenRequest" });
   }
 }
-function __c190(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11722,7 +11732,7 @@ function __c190(j: number): any {
       ).annotate({ identifier: "UpdateTeamLBACRulesApiResponse" });
   }
 }
-function __c191(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11734,7 +11744,7 @@ function __c191(j: number): any {
       ).annotate({ identifier: "UpdateTeamMemberRequest" });
   }
 }
-function __c192(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11752,7 +11762,7 @@ function __c192(j: number): any {
       ).annotate({ identifier: "UpdateTeamPreferencesRequest" });
   }
 }
-function __c193(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11766,7 +11776,7 @@ function __c193(j: number): any {
       ).annotate({ identifier: "UpdateUserRequest" });
   }
 }
-function __c194(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11774,7 +11784,7 @@ function __c194(j: number): any {
       ).annotate({ identifier: "UpdateUserEmailRequest" });
   }
 }
-function __c195(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11789,7 +11799,7 @@ function __c195(j: number): any {
       ).annotate({ identifier: "UpdateUserQuotaRequest" });
   }
 }
-function __c196(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11806,7 +11816,7 @@ function __c196(j: number): any {
       ).annotate({ identifier: "UploadSnapshotRequest" });
   }
 }
-function __c197(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11816,7 +11826,7 @@ function __c197(j: number): any {
       ).annotate({ identifier: "UserSetUsingOrgRequest" });
   }
 }
-function __c198(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11826,7 +11836,7 @@ function __c198(j: number): any {
       ).annotate({ identifier: "ViewPublicDashboardRequest" });
   }
 }
-function __c199(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11837,7 +11847,7 @@ function __c199(j: number): any {
       ).annotate({ identifier: "AdminUpdateUserPasswordRequest" });
   }
 }
-function __c200(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11848,7 +11858,7 @@ function __c200(j: number): any {
       ).annotate({ identifier: "AdminUpdateUserPermissionsRequest" });
   }
 }
-function __c201(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11865,7 +11875,7 @@ function __c201(j: number): any {
       ).annotate({ identifier: "CallDatasourceResourceWithUIDRequest" });
   }
 }
-function __c202(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11882,7 +11892,7 @@ function __c202(j: number): any {
       ).annotate({ identifier: "CancelSnapshotRequest" });
   }
 }
-function __c203(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11893,7 +11903,7 @@ function __c203(j: number): any {
       ).annotate({ identifier: "ChangeUserPasswordRequest" });
   }
 }
-function __c204(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11903,7 +11913,7 @@ function __c204(j: number): any {
       ).annotate({ identifier: "CheckDatasourceHealthWithUIDRequest" });
   }
 }
-function __c205(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11915,7 +11925,7 @@ function __c205(j: number): any {
       ).annotate({ identifier: "CleanDataSourceCacheRequest" });
   }
 }
-function __c206(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11934,7 +11944,7 @@ function __c206(j: number): any {
       ).annotate({ identifier: "CacheConfigResponse" });
   }
 }
-function __c207(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11943,7 +11953,7 @@ function __c207(j: number): any {
           dashboardUID: S.optional(S.String),
           data: S.optional(S.Unknown),
           panelId: S.optional(S.Number),
-          tags: S.optional(__S(6688, __c209, 0)),
+          tags: S.optional(__S(6720, __c210, 0)),
           text: S.String,
           time: S.optional(S.Number),
           timeEnd: S.optional(S.Number),
@@ -11951,7 +11961,7 @@ function __c207(j: number): any {
       ).annotate({ identifier: "CreateAnnotationRequest" });
   }
 }
-function __c208(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11962,13 +11972,13 @@ function __c208(j: number): any {
       ).annotate({ identifier: "CreateAnnotationResponse" });
   }
 }
-function __c209(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c210(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11982,13 +11992,13 @@ function __c210(j: number): any {
       ).annotate({ identifier: "CreateAccessTokenResponseDTO" });
   }
 }
-function __c211(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           sourceUID: S.String.pipe(T.Label()),
-          config: S.optional(__S(6818, __c213, 2)),
+          config: S.optional(__S(6850, __c214, 2)),
           description: S.optional(S.String),
           label: S.optional(S.String),
           provisioned: S.optional(S.Boolean),
@@ -12000,18 +12010,18 @@ function __c211(j: number): any {
       ).annotate({ identifier: "CreateCorrelationRequest" });
   }
 }
-function __c212(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.String),
-          result: S.optional(__S(6819, __c213, 3)),
+          result: S.optional(__S(6851, __c214, 3)),
         }),
       ).annotate({ identifier: "CreateCorrelationResponseBody" });
   }
 }
-function __c213(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12023,20 +12033,20 @@ function __c213(j: number): any {
         }),
       ).annotate({ identifier: "Transformation" });
     case 1:
-      return S.Array(__S(6816, __c213, 0));
+      return S.Array(__S(6848, __c214, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           field: S.String,
           target: __S(32, __c1, 0),
-          transformations: S.optional(__S(6817, __c213, 1)),
+          transformations: S.optional(__S(6849, __c214, 1)),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "CorrelationConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(6818, __c213, 2)),
+          config: S.optional(__S(6850, __c214, 2)),
           description: S.optional(S.String),
           label: S.optional(S.String),
           orgId: S.optional(S.Number),
@@ -12049,7 +12059,7 @@ function __c213(j: number): any {
       ).annotate({ identifier: "Correlation" });
   }
 }
-function __c214(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12061,7 +12071,7 @@ function __c214(j: number): any {
       return S.suspend(() =>
         S.Struct({
           apiVersion: S.optional(S.String),
-          dashboard: __S(6848, __c214, 0),
+          dashboard: __S(6880, __c215, 0),
           deleteKey: S.optional(S.String),
           expires: S.optional(S.Number),
           external: S.optional(S.Boolean),
@@ -12082,7 +12092,7 @@ function __c214(j: number): any {
       ).annotate({ identifier: "CreateDashboardSnapshotResponse" });
   }
 }
-function __c215(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12097,7 +12107,7 @@ function __c215(j: number): any {
       ).annotate({ identifier: "CreateLibraryElementRequest" });
   }
 }
-function __c216(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12109,18 +12119,18 @@ function __c216(j: number): any {
       ).annotate({ identifier: "LibraryElementDTOMetaUser" });
   }
 }
-function __c217(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           connectedDashboards: S.optional(S.Number),
           created: S.optional(S.String),
-          createdBy: S.optional(__S(6912, __c216, 0)),
+          createdBy: S.optional(__S(6944, __c217, 0)),
           folderName: S.optional(S.String),
           folderUid: S.optional(S.String),
           updated: S.optional(S.String),
-          updatedBy: S.optional(__S(6912, __c216, 0)),
+          updatedBy: S.optional(__S(6944, __c217, 0)),
         }),
       ).annotate({ identifier: "LibraryElementDTOMeta" });
     case 1:
@@ -12131,7 +12141,7 @@ function __c217(j: number): any {
           folderUid: S.optional(S.String),
           id: S.optional(S.Number),
           kind: S.optional(S.Number),
-          meta: S.optional(__S(6944, __c217, 0)),
+          meta: S.optional(__S(6976, __c218, 0)),
           model: S.optional(S.Unknown),
           name: S.optional(S.String),
           orgId: S.optional(S.Number),
@@ -12143,17 +12153,17 @@ function __c217(j: number): any {
       ).annotate({ identifier: "LibraryElementDTO" });
   }
 }
-function __c218(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(6945, __c217, 1)),
+          result: S.optional(__S(6977, __c218, 1)),
         }),
       ).annotate({ identifier: "LibraryElementResponse" });
   }
 }
-function __c219(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12170,7 +12180,7 @@ function __c219(j: number): any {
       ).annotate({ identifier: "CreateOrgResponse" });
   }
 }
-function __c220(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12192,7 +12202,7 @@ function __c220(j: number): any {
       ).annotate({ identifier: "CreatePublicDashboardRequest" });
   }
 }
-function __c221(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12202,7 +12212,7 @@ function __c221(j: number): any {
         }),
       ).annotate({ identifier: "EmailDTO" });
     case 1:
-      return S.Array(__S(7072, __c221, 0));
+      return S.Array(__S(7104, __c222, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -12212,7 +12222,7 @@ function __c221(j: number): any {
           createdBy: S.optional(S.Number),
           dashboardUid: S.optional(S.String),
           isEnabled: S.optional(S.Boolean),
-          recipients: S.optional(__S(7073, __c221, 1)),
+          recipients: S.optional(__S(7105, __c222, 1)),
           share: S.optional(S.String),
           timeSelectionEnabled: S.optional(S.Boolean),
           uid: S.optional(S.String),
@@ -12222,7 +12232,7 @@ function __c221(j: number): any {
       ).annotate({ identifier: "PublicDashboard" });
   }
 }
-function __c222(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12233,7 +12243,7 @@ function __c222(j: number): any {
       ).annotate({ identifier: "CreateQueryRequest" });
   }
 }
-function __c223(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12249,17 +12259,17 @@ function __c223(j: number): any {
       ).annotate({ identifier: "QueryHistoryDTO" });
   }
 }
-function __c224(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(7136, __c223, 0)),
+          result: S.optional(__S(7168, __c224, 0)),
         }),
       ).annotate({ identifier: "QueryHistoryResponse" });
   }
 }
-function __c225(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12272,20 +12282,20 @@ function __c225(j: number): any {
           interval: S.optional(S.Number),
           name: S.optional(S.String),
           prom_name: S.optional(S.String),
-          queries: S.optional(__S(7232, __c226, 0)),
+          queries: S.optional(__S(7264, __c227, 0)),
           range: S.optional(S.Number),
           target_ref_id: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/recording-rules", code: 200 })),
       ).annotate({ identifier: "CreateRecordingRuleRequest" });
   }
 }
-function __c226(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(32, __c1, 0));
   }
 }
-function __c227(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12298,14 +12308,14 @@ function __c227(j: number): any {
           interval: S.optional(S.Number),
           name: S.optional(S.String),
           prom_name: S.optional(S.String),
-          queries: S.optional(__S(7232, __c226, 0)),
+          queries: S.optional(__S(7264, __c227, 0)),
           range: S.optional(S.Number),
           target_ref_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "RecordingRuleJSON" });
   }
 }
-function __c228(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12317,7 +12327,7 @@ function __c228(j: number): any {
       ).annotate({ identifier: "CreateRecordingRuleWriteTargetRequest" });
   }
 }
-function __c229(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12329,30 +12339,30 @@ function __c229(j: number): any {
       ).annotate({ identifier: "PrometheusRemoteWriteTargetJSON" });
   }
 }
-function __c230(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dashboards: S.optional(__S(7426, __c232, 2)),
+          dashboards: S.optional(__S(7458, __c233, 2)),
           enableCsv: S.optional(S.Boolean),
           enableDashboardUrl: S.optional(S.Boolean),
-          formats: S.optional(__S(6688, __c209, 0)),
+          formats: S.optional(__S(6720, __c210, 0)),
           message: S.optional(S.String),
           name: S.optional(S.String),
-          options: S.optional(__S(7427, __c232, 3)),
+          options: S.optional(__S(7459, __c233, 3)),
           recipients: S.optional(S.String),
           replyTo: S.optional(S.String),
           scaleFactor: S.optional(S.Number),
-          schedule: S.optional(__S(7428, __c232, 4)),
+          schedule: S.optional(__S(7460, __c233, 4)),
           state: S.optional(S.String),
           subject: S.optional(S.String),
-          urls: S.optional(__S(7430, __c232, 6)),
+          urls: S.optional(__S(7462, __c233, 6)),
         }).pipe(T.Http({ method: "POST", uri: "/reports", code: 200 })),
       ).annotate({ identifier: "CreateReportRequest" });
   }
 }
-function __c231(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12363,7 +12373,7 @@ function __c231(j: number): any {
       ).annotate({ identifier: "ReportTimeRange" });
   }
 }
-function __c232(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12376,13 +12386,13 @@ function __c232(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dashboard: S.optional(__S(7424, __c232, 0)),
+          dashboard: S.optional(__S(7456, __c233, 0)),
           reportVariables: S.optional(S.Unknown),
-          timeRange: S.optional(__S(7392, __c231, 0)),
+          timeRange: S.optional(__S(7424, __c232, 0)),
         }),
       ).annotate({ identifier: "ReportDashboard" });
     case 2:
-      return S.Array(__S(7425, __c232, 1));
+      return S.Array(__S(7457, __c233, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -12391,7 +12401,7 @@ function __c232(j: number): any {
           orientation: S.optional(S.String),
           pdfCombineOneFile: S.optional(S.Boolean),
           pdfShowTemplateVariables: S.optional(S.Boolean),
-          timeRange: S.optional(__S(7392, __c231, 0)),
+          timeRange: S.optional(__S(7424, __c232, 0)),
         }),
       ).annotate({ identifier: "ReportOptions" });
     case 4:
@@ -12415,10 +12425,10 @@ function __c232(j: number): any {
         }),
       ).annotate({ identifier: "ReportURLItem" });
     case 6:
-      return S.Array(__S(7429, __c232, 5));
+      return S.Array(__S(7461, __c233, 5));
   }
 }
-function __c233(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12429,7 +12439,7 @@ function __c233(j: number): any {
       ).annotate({ identifier: "CreateReportResponse" });
   }
 }
-function __c234(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12440,13 +12450,13 @@ function __c234(j: number): any {
           group: S.optional(S.String),
           hidden: S.optional(S.Boolean),
           name: S.optional(S.String),
-          permissions: S.optional(__S(7521, __c235, 1)),
+          permissions: S.optional(__S(7553, __c236, 1)),
           uid: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/access-control/roles", code: 200 })),
       ).annotate({ identifier: "CreateRoleRequest" });
   }
 }
-function __c235(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12458,7 +12468,7 @@ function __c235(j: number): any {
         }),
       ).annotate({ identifier: "Permission" });
     case 1:
-      return S.Array(__S(7520, __c235, 0));
+      return S.Array(__S(7552, __c236, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -12471,7 +12481,7 @@ function __c235(j: number): any {
           hidden: S.optional(S.Boolean),
           mapped: S.optional(S.Boolean),
           name: S.String,
-          permissions: S.optional(__S(7521, __c235, 1)),
+          permissions: S.optional(__S(7553, __c236, 1)),
           uid: S.String,
           updated: S.String,
           version: S.Number,
@@ -12479,7 +12489,7 @@ function __c235(j: number): any {
       ).annotate({ identifier: "RoleDTO" });
   }
 }
-function __c236(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12491,7 +12501,7 @@ function __c236(j: number): any {
       ).annotate({ identifier: "CreateServiceAccountRequest" });
   }
 }
-function __c237(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12511,7 +12521,7 @@ function __c237(j: number): any {
       ).annotate({ identifier: "ServiceAccountDTO" });
   }
 }
-function __c238(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12521,7 +12531,7 @@ function __c238(j: number): any {
       ).annotate({ identifier: "CreateSessionRequest" });
   }
 }
-function __c239(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12534,13 +12544,13 @@ function __c239(j: number): any {
       ).annotate({ identifier: "CloudMigrationSessionResponseDTO" });
   }
 }
-function __c240(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           uid: S.String.pipe(T.Label()),
-          resourceTypes: S.optional(__S(7712, __c241, 0)),
+          resourceTypes: S.optional(__S(7744, __c242, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/cloudmigration/migration/{uid}/snapshot", code: 200 }),
         ),
@@ -12553,13 +12563,13 @@ function __c240(j: number): any {
       ).annotate({ identifier: "CreateSnapshotResponseDTO" });
   }
 }
-function __c241(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c242(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12578,7 +12588,7 @@ function __c242(j: number): any {
       ).annotate({ identifier: "CreateTeamResponse" });
   }
 }
-function __c243(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12594,13 +12604,13 @@ function __c243(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
-          key: S.optional(S.String),
+          key: S.optional(S.String.pipe(T.SensitiveValue({}))),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "NewApiKeyResult" });
   }
 }
-function __c244(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12612,7 +12622,7 @@ function __c244(j: number): any {
           isDefault: S.optional(S.Boolean),
           jsonData: S.optional(S.Unknown),
           name: S.optional(S.String),
-          secureJsonData: S.optional(__S(7840, __c245, 0)),
+          secureJsonData: S.optional(__S(7872, __c246, 0)),
           type: S.optional(S.String),
           uid: S.optional(S.String),
           url: S.optional(S.String),
@@ -12622,15 +12632,11 @@ function __c244(j: number): any {
       ).annotate({ identifier: "AddDataSourceRequest" });
   }
 }
-function __c245(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.String);
-  }
-}
 function __c246(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           datasource: __S(7936, __c248, 0),
@@ -13035,7 +13041,7 @@ function __c277(j: number): any {
           newState: S.optional(S.String),
           panelId: S.optional(S.Number),
           prevState: S.optional(S.String),
-          tags: S.optional(__S(6688, __c209, 0)),
+          tags: S.optional(__S(6720, __c210, 0)),
           text: S.optional(S.String),
           time: S.optional(S.Number),
           timeEnd: S.optional(S.Number),
@@ -13060,7 +13066,7 @@ function __c278(j: number): any {
           dashboardUID: S.optional(S.String.pipe(T.Query())),
           panelId: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          tags: S.optional(__S(6688, __c209, 0).pipe(T.Query())),
+          tags: S.optional(__S(6720, __c210, 0).pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
           matchAny: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/annotations", code: 200 })),
@@ -13148,7 +13154,7 @@ function __c282(j: number): any {
         S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
-          sourceUID: S.optional(__S(6688, __c209, 0).pipe(T.Query())),
+          sourceUID: S.optional(__S(6720, __c210, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/datasources/correlations", code: 200 })),
       ).annotate({ identifier: "GetCorrelationsRequest" });
   }
@@ -13156,7 +13162,7 @@ function __c282(j: number): any {
 function __c283(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6819, __c213, 3));
+      return S.Array(__S(6851, __c214, 3));
     case 1:
       return S.suspend(() => __S(9056, __c283, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetCorrelationsResponse",
@@ -13422,16 +13428,16 @@ function __c296(j: number): any {
       return S.suspend(() =>
         S.Struct({
           CommonName: S.optional(S.String),
-          Country: S.optional(__S(6688, __c209, 0)),
+          Country: S.optional(__S(6720, __c210, 0)),
           ExtraNames: S.optional(__S(9478, __c296, 6)),
-          Locality: S.optional(__S(6688, __c209, 0)),
+          Locality: S.optional(__S(6720, __c210, 0)),
           Names: S.optional(__S(9478, __c296, 6)),
-          Organization: S.optional(__S(6688, __c209, 0)),
-          OrganizationalUnit: S.optional(__S(6688, __c209, 0)),
-          PostalCode: S.optional(__S(6688, __c209, 0)),
-          Province: S.optional(__S(6688, __c209, 0)),
+          Organization: S.optional(__S(6720, __c210, 0)),
+          OrganizationalUnit: S.optional(__S(6720, __c210, 0)),
+          PostalCode: S.optional(__S(6720, __c210, 0)),
+          Province: S.optional(__S(6720, __c210, 0)),
           SerialNumber: S.optional(S.String),
-          StreetAddress: S.optional(__S(6688, __c209, 0)),
+          StreetAddress: S.optional(__S(6720, __c210, 0)),
         }),
       ).annotate({ identifier: "Name" });
     case 8:
@@ -13450,36 +13456,36 @@ function __c296(j: number): any {
         S.Struct({
           AuthorityKeyId: S.optional(__S(9504, __c297, 0)),
           BasicConstraintsValid: S.optional(S.Boolean),
-          CRLDistributionPoints: S.optional(__S(6688, __c209, 0)),
-          DNSNames: S.optional(__S(6688, __c209, 0)),
-          EmailAddresses: S.optional(__S(6688, __c209, 0)),
-          ExcludedDNSDomains: S.optional(__S(6688, __c209, 0)),
-          ExcludedEmailAddresses: S.optional(__S(6688, __c209, 0)),
+          CRLDistributionPoints: S.optional(__S(6720, __c210, 0)),
+          DNSNames: S.optional(__S(6720, __c210, 0)),
+          EmailAddresses: S.optional(__S(6720, __c210, 0)),
+          ExcludedDNSDomains: S.optional(__S(6720, __c210, 0)),
+          ExcludedEmailAddresses: S.optional(__S(6720, __c210, 0)),
           ExcludedIPRanges: S.optional(__S(9474, __c296, 2)),
-          ExcludedURIDomains: S.optional(__S(6688, __c209, 0)),
+          ExcludedURIDomains: S.optional(__S(6720, __c210, 0)),
           ExtKeyUsage: S.optional(__S(9504, __c297, 0)),
           Extensions: S.optional(__S(9476, __c296, 4)),
           ExtraExtensions: S.optional(__S(9476, __c296, 4)),
-          IPAddresses: S.optional(__S(6688, __c209, 0)),
+          IPAddresses: S.optional(__S(6720, __c210, 0)),
           InhibitAnyPolicy: S.optional(S.Number),
           InhibitAnyPolicyZero: S.optional(S.Boolean),
           InhibitPolicyMapping: S.optional(S.Number),
           InhibitPolicyMappingZero: S.optional(S.Boolean),
           IsCA: S.optional(S.Boolean),
           Issuer: S.optional(__S(9479, __c296, 7)),
-          IssuingCertificateURL: S.optional(__S(6688, __c209, 0)),
+          IssuingCertificateURL: S.optional(__S(6720, __c210, 0)),
           KeyUsage: S.optional(S.Number),
           MaxPathLen: S.optional(S.Number),
           MaxPathLenZero: S.optional(S.Boolean),
           NotAfter: S.optional(S.String),
           NotBefore: S.optional(S.String),
-          OCSPServer: S.optional(__S(6688, __c209, 0)),
-          PermittedDNSDomains: S.optional(__S(6688, __c209, 0)),
+          OCSPServer: S.optional(__S(6720, __c210, 0)),
+          PermittedDNSDomains: S.optional(__S(6720, __c210, 0)),
           PermittedDNSDomainsCritical: S.optional(S.Boolean),
-          PermittedEmailAddresses: S.optional(__S(6688, __c209, 0)),
+          PermittedEmailAddresses: S.optional(__S(6720, __c210, 0)),
           PermittedIPRanges: S.optional(__S(9474, __c296, 2)),
-          PermittedURIDomains: S.optional(__S(6688, __c209, 0)),
-          Policies: S.optional(__S(6688, __c209, 0)),
+          PermittedURIDomains: S.optional(__S(6720, __c210, 0)),
+          Policies: S.optional(__S(6720, __c210, 0)),
           PolicyIdentifiers: S.optional(__S(9480, __c296, 8)),
           PolicyMappings: S.optional(__S(9482, __c296, 10)),
           PublicKey: S.optional(S.Unknown),
@@ -13497,7 +13503,7 @@ function __c296(j: number): any {
           SignatureAlgorithm: S.optional(S.Number),
           Subject: S.optional(__S(9479, __c296, 7)),
           SubjectKeyId: S.optional(__S(9504, __c297, 0)),
-          URIs: S.optional(__S(6688, __c209, 0)),
+          URIs: S.optional(__S(6720, __c210, 0)),
           UnhandledCriticalExtensions: S.optional(__S(9480, __c296, 8)),
           UnknownExtKeyUsage: S.optional(__S(9480, __c296, 8)),
           Version: S.optional(S.Number),
@@ -13578,7 +13584,7 @@ function __c300(j: number): any {
 function __c301(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6945, __c217, 1));
+      return S.Array(__S(6977, __c218, 1));
   }
 }
 function __c302(j: number): any {
@@ -13613,7 +13619,7 @@ function __c303(j: number): any {
           connectionId: S.optional(S.Number),
           connectionUid: S.optional(S.String),
           created: S.optional(S.String),
-          createdBy: S.optional(__S(6912, __c216, 0)),
+          createdBy: S.optional(__S(6944, __c217, 0)),
           elementId: S.optional(S.Number),
           id: S.optional(S.Number),
           kind: S.optional(S.Number),
@@ -13690,7 +13696,7 @@ function __c306(j: number): any {
           limit_by: S.optional(S.String),
           max_concurrent_user_sessions: S.optional(S.Number),
           nbf: S.optional(S.Number),
-          prod: S.optional(__S(6688, __c209, 0)),
+          prod: S.optional(__S(6720, __c210, 0)),
           slug: S.optional(S.String),
           status: S.optional(S.Number),
           sub: S.optional(S.String),
@@ -13773,7 +13779,7 @@ function __c314(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accessControl: S.optional(__S(7904, __c247, 0)),
-          authLabels: S.optional(__S(6688, __c209, 0)),
+          authLabels: S.optional(__S(6720, __c210, 0)),
           avatarUrl: S.optional(S.String),
           created: S.optional(S.String),
           email: S.optional(S.String),
