@@ -91,6 +91,22 @@ export const ERROR_MATCHERS_TRAIT = "com.distilled.openapi#errorMatchers";
  */
 export const CONTENT_TYPE_TRAIT = "com.distilled.openapi#contentType";
 /**
+ * Smithy's auth trait. Convert writes it empty (`[]`, the operation takes no
+ * credentials) when every security requirement in effect for the operation
+ * is empty: `security: []` or `security: [{}]`. An optional scheme
+ * (`[{}, { bearer: [] }]`) keeps the credentials.
+ */
+export const AUTH_TRAIT = "smithy.api#auth";
+
+const needsNoAuth = (security: unknown): boolean =>
+  Array.isArray(security) &&
+  security.every(
+    (requirement) =>
+      requirement !== null &&
+      typeof requirement === "object" &&
+      Object.keys(requirement).length === 0,
+  );
+/**
  * The `apiVersion` recorded on every operation when
  * {@link OpenApiConvertOptions.apiVersion} is set (Azure ARM style). The
  * matching `api-version` query parameter is dropped from inputs; the
@@ -2730,6 +2746,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
       const server = serverName(op.servers ?? (pathItem as any).servers);
       if (server !== undefined) httpTrait.server = server;
       const traits: Record<string, any> = { "smithy.api#http": httpTrait };
+      if (needsNoAuth(op.security ?? doc.security)) traits[AUTH_TRAIT] = [];
       const documentation = opDoc(op);
       if (documentation) traits["smithy.api#documentation"] = documentation;
       if (pagination) traits["smithy.api#paginated"] = pagination;

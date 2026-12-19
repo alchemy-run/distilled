@@ -858,6 +858,14 @@ export interface SdkSpec {
      */
     readonly extraConfig?: (ctx: OperationEmit) => string[];
     /**
+     * The protocol and context of an operation that takes no credentials:
+     * its `smithy.api#auth` trait is empty (`[]`), from the spec's
+     * `security` or a patch. The protocol sends no credentials, and the
+     * context leaves out the credentials service. Without `noAuth`, such an
+     * operation uses the default protocol and sends the credentials.
+     */
+    readonly noAuth?: { readonly protocol: string; readonly contextType: string };
+    /**
      * Per-operation `protocol` / `contextType` replacing the declared
      * defaults, e.g. an unauthenticated login endpoint on a public protocol
      * whose context has no credentials. Return `undefined` for the defaults.
@@ -1784,6 +1792,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
   };
 
   const usedProtocols = new Set<string>();
+  let usedNoAuth = false;
   const emitOperation =
     spec.operation ??
     ((ctx: OperationEmit): string => {
@@ -1792,7 +1801,11 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         throw new Error("SdkSpec needs either operationDecl or operation");
       }
       const errList = [...ctx.errorNames, ...(decl.commonErrorClasses ?? [])];
-      const overrides = decl.overrides?.(ctx);
+      const auth = ctx.op.def.traits?.["smithy.api#auth"];
+      const noAuth = decl.noAuth !== undefined && Array.isArray(auth) && auth.length === 0;
+      if (noAuth) usedNoAuth = true;
+      const overrides: ReturnType<NonNullable<typeof decl.overrides>> =
+        decl.overrides?.(ctx) ?? (noAuth ? decl.noAuth : undefined);
       const contextType = overrides?.contextType ?? decl.contextType;
       const paginated = ctx.pagination !== undefined;
       const streamWhen = paginated ? undefined : streamWhenOf(ctx.op);
@@ -2256,6 +2269,9 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       `import {\n` +
       (spec.operation || usedProtocols.has(decl.protocol) ? `  ${decl.protocol},\n` : "") +
       profileProtocols.map((p) => `  ${p},\n`).join("") +
+      (usedNoAuth && decl.noAuth && usedProtocols.has(decl.noAuth.protocol)
+        ? `  ${decl.noAuth.protocol},\n  type ${decl.noAuth.contextType},\n`
+        : "") +
       `  type ${decl.commonErrorType},\n` +
       `  type ${decl.contextType},\n` +
       `} from "../protocol.ts";\n` +

@@ -109,6 +109,7 @@
           "target": "com.doppler.api#GenerateCliAuthResponse"
         },
         "traits": {
+          "smithy.api#auth": [],
           "smithy.api#http": {
             "method": "GET",
             "uri": "/v3/auth/cli/generate/2",
@@ -188,6 +189,7 @@
           }
         ],
         "traits": {
+          "smithy.api#auth": [],
           "smithy.api#http": {
             "method": "POST",
             "uri": "/v3/auth/cli/authorize",
@@ -250,6 +252,7 @@
           "target": "com.doppler.api#RevokeCliAuthResponse"
         },
         "traits": {
+          "smithy.api#auth": [],
           "smithy.api#http": {
             "method": "POST",
             "uri": "/v3/auth/cli/revoke",
