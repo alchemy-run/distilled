@@ -167,6 +167,13 @@ export const RAW_RESPONSE_TRAIT = "com.distilled.openapi#rawResponse";
 export const COMMA_DELIMITED_TRAIT = "com.distilled.openapi#commaDelimited";
 export const DEEP_OBJECT_TRAIT = "com.distilled.openapi#deepObject";
 export const QUERY_PARAMS_TRAIT = "com.distilled.openapi#queryParams";
+/**
+ * A header member whose value travels as JSON text: OpenAPI's
+ * `content: { "application/json": { schema } }` on a header parameter or a
+ * response header, in place of `schema`. Emitted as
+ * `T.Header(name, { json: true })`.
+ */
+export const JSON_HEADER_TRAIT = "com.distilled.openapi#jsonHeader";
 const QUERY_STYLE_PIPES: ReadonlyArray<readonly [string, string]> = [
   [COMMA_DELIMITED_TRAIT, "T.CommaDelimited()"],
   [DEEP_OBJECT_TRAIT, "T.DeepObject()"],
@@ -1192,7 +1199,13 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       case "query":
         return [info.wire === info.tsName ? "T.Query()" : `T.Query(${q(info.wire)})`];
       case "header":
-        return [info.wire === info.tsName ? "T.Header()" : `T.Header(${q(info.wire)})`];
+        return [
+          JSON_HEADER_TRAIT in info.traits
+            ? `T.Header(${q(info.wire)}, { json: true })`
+            : info.wire === info.tsName
+              ? "T.Header()"
+              : `T.Header(${q(info.wire)})`,
+        ];
       case "rawBody":
         return ["T.HttpBody()"];
       case "body":
