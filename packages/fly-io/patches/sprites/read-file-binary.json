@@ -1,0 +1,29 @@
+{
+  "description": "GET /sprites/{name}/fs/read answers 200 with the file itself as `application/octet-stream`. The spec says \"Read file contents from the sprite filesystem. Returns raw file bytes.\" and types the body as `FileContents` (\"Raw file bytes\", `type: string`, `format: binary`), but the converter reads only JSON bodies, so the output converts to Unit. Model the body as a raw `Blob` payload, so readFile returns the bytes as a stream of `Uint8Array` chunks, as packages/anthropic/patches/files/binary-content.json does for Anthropic's file download.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.sprites#ReadFileResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.flyio.sprites#ReadFile/output/target",
+      "value": "com.flyio.sprites#ReadFileResponse"
+    }
+  ]
+}
