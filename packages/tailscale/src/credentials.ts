@@ -1,6 +1,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { reveal } from "@distilled.cloud/core/redacted";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
@@ -93,12 +94,6 @@ const makeTokenExchangeCredentials = <Input>(options: {
     const exchange = Effect.provideService(options.input, HttpClient.HttpClient, client).pipe(
       Effect.flatMap((input) =>
         Effect.suspend(() => {
-          let status: number | undefined;
-          const tapped = HttpClient.tap(client, (response) =>
-            Effect.sync(() => {
-              status = response.status;
-            }),
-          );
           return loadModule(() => import("./token-operation.ts")).pipe(
             Effect.flatMap((operations) =>
               options
@@ -106,17 +101,19 @@ const makeTokenExchangeCredentials = <Input>(options: {
                 .pipe(
                   Effect.provide(lenient),
                   Effect.provideService(TokenApiBaseUrl, options.apiBaseUrl),
-                  Effect.provideService(HttpClient.HttpClient, tapped),
+                  Effect.provideService(HttpClient.HttpClient, client),
                 ),
             ),
-            Effect.mapError((cause) => options.onError(cause.message || cause._tag, status)),
+            Effect.mapError((cause) =>
+              options.onError(cause.message || cause._tag, responseStatusOf(cause)),
+            ),
             Effect.flatMap((issued: OAuthTokenResponse | undefined) => {
               const token = reveal(issued?.access_token);
               if (typeof token !== "string") {
-                return Effect.fail(options.onError("the response has no access_token", status));
+                return Effect.fail(options.onError("the response has no access_token", undefined));
               }
               if (typeof issued?.expires_in !== "number") {
-                return Effect.fail(options.onError("the response has no expires_in", status));
+                return Effect.fail(options.onError("the response has no expires_in", undefined));
               }
               return Effect.succeed({ token: Redacted.make(token), expiresIn: issued.expires_in });
             }),

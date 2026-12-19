@@ -29,6 +29,7 @@ import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { reveal } from "@distilled.cloud/core/redacted";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
@@ -162,14 +163,10 @@ const refreshed = (
       ...(status !== undefined ? { status } : {}),
     });
   const mint = Effect.suspend(() => {
-    let status: number | undefined;
     // The token endpoint authenticates the app from the body; it gets no bearer.
-    const tapped = HttpClient.tap(
-      HttpClient.mapRequest(client, HttpClientRequest.removeHeader("authorization")),
-      (response) =>
-        Effect.sync(() => {
-          status = response.status;
-        }),
+    const tokenClient = HttpClient.mapRequest(
+      client,
+      HttpClientRequest.removeHeader("authorization"),
     );
     return loadModule(() => import("./token-operation.ts")).pipe(
       Effect.flatMap(({ oauth2Token }) =>
@@ -184,17 +181,17 @@ const refreshed = (
             Credentials,
             Effect.succeed({ ...hosts, accessToken: Redacted.make("") }),
           ),
-          Effect.provideService(HttpClient.HttpClient, tapped),
+          Effect.provideService(HttpClient.HttpClient, tokenClient),
         ),
       ),
-      Effect.mapError((cause) => failed(cause.message || cause._tag, status)),
+      Effect.mapError((cause) => failed(cause.message || cause._tag, responseStatusOf(cause))),
       Effect.flatMap((issued): Effect.Effect<CachedToken, TokenRequestFailed> => {
         const token = reveal(issued?.access_token);
         if (typeof token !== "string" || token === "") {
-          return Effect.fail(failed("the response has no access_token", status));
+          return Effect.fail(failed("the response has no access_token", undefined));
         }
         if (typeof issued.expires_in !== "number") {
-          return Effect.fail(failed("the response has no expires_in", status));
+          return Effect.fail(failed("the response has no expires_in", undefined));
         }
         const keep = Math.max(issued.expires_in - REFRESH_BEFORE_EXPIRY_S, MIN_KEEP_S);
         return Effect.succeed({

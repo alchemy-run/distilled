@@ -23,6 +23,7 @@ import { fromBase64, toBase64Url } from "@distilled.cloud/core/base64";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { reveal } from "@distilled.cloud/core/redacted";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
@@ -80,16 +81,9 @@ const exchanging = (
   request: Effect.Effect<CreateIamTokenRequest, TokenRequestFailed>,
 ): Effect.Effect<Effect.Effect<Config, TokenRequestFailed>, never, HttpClient.HttpClient> =>
   Effect.gen(function* () {
-    let status: number | undefined;
-    const client = HttpClient.tap(
-      HttpClient.mapRequest(
-        yield* HttpClient.HttpClient,
-        HttpClientRequest.removeHeader("authorization"),
-      ),
-      (response) =>
-        Effect.sync(() => {
-          status = response.status;
-        }),
+    const client = HttpClient.mapRequest(
+      yield* HttpClient.HttpClient,
+      HttpClientRequest.removeHeader("authorization"),
     );
     const mint = Effect.all([
       request,
@@ -105,12 +99,15 @@ const exchanging = (
       Effect.mapError((cause) =>
         cause._tag === "TokenRequestFailed"
           ? cause
-          : exchangeFailed(`${cause._tag}${cause.message ? `: ${cause.message}` : ""}`, status),
+          : exchangeFailed(
+              `${cause._tag}${cause.message ? `: ${cause.message}` : ""}`,
+              responseStatusOf(cause),
+            ),
       ),
       Effect.flatMap((issued): Effect.Effect<CachedToken, TokenRequestFailed> => {
         const iamToken = reveal(issued?.iamToken);
         if (typeof iamToken !== "string") {
-          return Effect.fail(exchangeFailed("the response has no iamToken", status));
+          return Effect.fail(exchangeFailed("the response has no iamToken", undefined));
         }
         const now = Date.now();
         const expiresAt = typeof issued.expiresAt === "string" ? Date.parse(issued.expiresAt) : NaN;
