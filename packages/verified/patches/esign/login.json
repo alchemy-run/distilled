@@ -1,12 +1,35 @@
 {
-  "description": "POST /auth is the login: it takes the account's email and password (the docs at https://docs.verified.eu/docs/api-documentation/584e632c71d0e-api-authentication send them as HTTP Basic) and returns the JWT every other route needs as `Authorization: Bearer`. The shared REST protocol sends the bearer token on every call, so this route can't be the way a caller gets one, and its output `token` would come back as a plain string. The credentials make this call themselves (`fromPassword`, `VERIFIED_EMAIL`/`VERIFIED_PASSWORD`). Same as Mollie's and Pinterest's patches/oauth-tokens.json.",
+  "description": "POST /auth is the login: it returns the JWT every other route needs as `Authorization: Bearer`. The spec lists the account's email and password as a JSON body, and lists `Authorization` only as an untyped header. The docs at https://docs.verified.eu/docs/api-documentation/584e632c71d0e-api-authentication and Microsoft's Verified connector (https://learn.microsoft.com/en-us/connectors/verified/) send them as HTTP Basic in `Authorization`, with an optional `withoutIpLock` query parameter (`1` asks for a token that is not tied to the caller's IP address). The input becomes that header and that query parameter, so the credentials (`fromPassword`, `VERIFIED_EMAIL`/`VERIFIED_PASSWORD`) log in through this operation.",
   "patches": [
     {
       "op": "test",
-      "path": "/shapes/com.verified.esign#Esign/operations/0",
-      "value": { "target": "com.verified.esign#POSTAuth" }
+      "path": "/shapes/com.verified.esign#POSTAuthRequest/members",
+      "value": {
+        "email": { "target": "smithy.api#String" },
+        "password": { "target": "smithy.api#String", "traits": { "smithy.api#sensitive": {} } }
+      }
     },
-    { "op": "remove", "path": "/shapes/com.verified.esign#Esign/operations/0" },
-    { "op": "remove", "path": "/shapes/com.verified.esign#POSTAuth" }
+    {
+      "op": "replace",
+      "path": "/shapes/com.verified.esign#POSTAuthRequest/members",
+      "value": {
+        "authorization": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#httpHeader": "Authorization",
+            "smithy.api#required": {},
+            "smithy.api#sensitive": {},
+            "smithy.api#documentation": "`Basic <base64 of email:password>`."
+          }
+        },
+        "withoutIpLock": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#httpQuery": "withoutIpLock",
+            "smithy.api#documentation": "`1` issues a token that is not tied to the IP address that logged in."
+          }
+        }
+      }
+    }
   ]
 }
