@@ -753,7 +753,7 @@ export type SavedContainerRegistryStatus =
   | "invalidInput"
   | "Saved";
 export interface SaveContainerRegistryResult {
-  id?: number | null | undefined;
+  id: number;
   error?: string | null | undefined;
   status?: SavedContainerRegistryStatus | undefined;
 }
@@ -784,17 +784,17 @@ export type LogForwardingConfigurationFormat = "SyslogRfc3164" | "SyslogRfc5424"
 export type LogForwardingConfigurationCustomCaCertificatesList = Array<unknown>;
 export interface LogForwardingConfiguration {
   /** Unique identifier */
-  id?: string | undefined;
+  id: string;
   /** App unique identifier */
-  app?: string | undefined;
+  app: string;
   /** Product unique identifier */
   productId?: string | undefined;
   /** Log endpoint type */
   type?: LogForwardingConfigurationType | undefined;
   /** Log destination endpoint */
-  endpoint?: string | undefined;
+  endpoint: string;
   /** Log destination port */
-  port?: number | undefined;
+  port: number;
   /** When the configuration was created */
   createdAt?: string | undefined;
   /** Token passed as field of syslog */
@@ -1358,12 +1358,12 @@ export interface GetContainerRegistryRequest {
   registryId: number;
 }
 export interface ContainerRegistry {
-  id?: number | undefined;
+  id: number;
   accountId?: string | null | undefined;
   userId?: string | null | undefined;
   namespaceId?: string | undefined;
-  displayName?: string | undefined;
-  hostName?: string | undefined;
+  displayName: string;
+  hostName: string;
   userName?: string | null | undefined;
   firstPasswordSymbols?: Redacted.Redacted<string> | null | undefined;
   lastPasswordSymbols?: Redacted.Redacted<string> | null | undefined;
@@ -3529,7 +3529,7 @@ function __c19(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.Number)),
+          id: S.Number,
           error: S.optional(S.NullOr(S.String)),
           status: S.optional(S.String),
         }),
@@ -3559,12 +3559,12 @@ function __c21(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          app: S.optional(S.String),
+          id: S.String,
+          app: S.String,
           productId: S.optional(S.String),
           type: S.optional(S.String),
-          endpoint: S.optional(S.String),
-          port: S.optional(S.Number),
+          endpoint: S.String,
+          port: S.Number,
           createdAt: S.optional(S.String),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           format: S.optional(S.String),
@@ -4351,12 +4351,12 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.Number),
+          id: S.Number,
           accountId: S.optional(S.NullOr(S.String)),
           userId: S.optional(S.NullOr(S.String)),
           namespaceId: S.optional(S.String),
-          displayName: S.optional(S.String),
-          hostName: S.optional(S.String),
+          displayName: S.String,
+          hostName: S.String,
           userName: S.optional(S.NullOr(S.String)),
           firstPasswordSymbols: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           lastPasswordSymbols: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),

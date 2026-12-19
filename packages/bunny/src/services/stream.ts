@@ -654,9 +654,9 @@ export interface CollectionModel {
   /** The video library ID that contains the collection */
   videoLibraryId?: number | undefined;
   /** The unique ID of the collection */
-  guid?: string | null | undefined;
+  guid: string;
   /** The name of the collection */
-  name?: string | null | undefined;
+  name: string;
   /** The number of on-demand videos in the collection. Live streams in the collection are not included in this count. */
   videoCount?: number | undefined;
   /** The number of live streams in the collection. On-demand videos are not included in this count. */
@@ -2267,8 +2267,8 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           videoLibraryId: S.optional(S.Number),
-          guid: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
+          guid: S.String,
+          name: S.String,
           videoCount: S.optional(S.Number),
           liveStreamCount: S.optional(S.Number),
           totalSize: S.optional(S.Number),
