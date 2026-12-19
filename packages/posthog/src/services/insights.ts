@@ -8608,31 +8608,12 @@ export interface BIVisualizationNode {
   /** version of the node, used for schema migrations */
   version?: number | null | undefined;
 }
-export type HogQueryResponseBytecodeList = Array<unknown>;
-export type HogQueryResponseColoredBytecodeList = Array<unknown>;
-export interface HogQueryResponse {
-  bytecode?: HogQueryResponseBytecodeList | null | undefined;
-  coloredBytecode?: HogQueryResponseColoredBytecodeList | null | undefined;
-  results?: unknown | undefined;
-  stdout?: string | null | undefined;
-}
-export interface HogQuery {
-  code?: string | null | undefined;
-  kind?: string | undefined;
-  /** Modifiers used when performing the query */
-  modifiers?: HogQLQueryModifiers | null | undefined;
-  response?: HogQueryResponse | null | undefined;
-  tags?: QueryLogTags | null | undefined;
-  /** version of the node, used for schema migrations */
-  version?: number | null | undefined;
-}
-/** The query definition for this insight. The `kind` field determines the query type: - `InsightVizNode` -- product analytics (trends, funnels, retention, paths, stickiness, lifecycle) - `DataVisualizationNode` -- SQL insights using HogQL - `BIVisualizationNode` -- business intelligence worksheets with a HogQL source - `DataTableNode` -- raw data tables - `HogQuery` -- Hog language queries */
+/** The query definition for this insight. The `kind` field determines the query type: - `InsightVizNode` -- product analytics (trends, funnels, retention, paths, stickiness, lifecycle) - `DataVisualizationNode` -- SQL insights using HogQL - `BIVisualizationNode` -- business intelligence worksheets with a HogQL source - `DataTableNode` -- raw data tables */
 export type InsightQuerySchema =
   | InsightVizNode
   | DataTableNode
   | DataVisualizationNode
-  | BIVisualizationNode
-  | HogQuery;
+  | BIVisualizationNode;
 /** DEPRECATED. Will be removed in a future release. Use dashboard_tiles instead. A dashboard ID for each of the dashboards that this insight is displayed on. This field is omitted from session-authenticated responses unless `include_dashboards=true` is passed. Once opt-in enforcement is enabled, API-token callers (personal API keys, OAuth) must opt in the same way. Do not rely on it being present. */
 export type CreateInsightRequestDashboardsList = Array<number>;
 export type CreateInsightRequestTagsList = Array<unknown>;
