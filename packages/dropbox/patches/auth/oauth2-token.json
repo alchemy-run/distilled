@@ -1,0 +1,161 @@
+{
+  "description": "Adds `POST /oauth2/token`, Dropbox's OAuth 2.0 token endpoint, which the spec leaves out (it lists the URL only as the `tokenUrl` of its security schemes). Dropbox documents it at https://www.dropbox.com/developers/documentation/http/documentation#oauth2-token: an `application/x-www-form-urlencoded` body with `grant_type` (`authorization_code` or `refresh_token`), `code`, `refresh_token`, `redirect_uri`, `code_verifier`, and the app's `client_id` and `client_secret` (in the body or as HTTP basic auth); the response has `access_token`, `expires_in`, `token_type`, `scope`, `account_id`, `team_id`, `uid`, `id_token`, and `refresh_token` for an `authorization_code` grant with `token_access_type=offline`. The secret, the code, both tokens and the ID token are sensitive. Live 2026-12-18 on api.dropboxapi.com: `grant_type=refresh_token` with a valid refresh token and the app key and secret in the body answers 200 `{access_token, token_type, expires_in: 14400}`; an unknown refresh token answers 400 `{\"error\": \"invalid_grant\", \"error_description\": \"refresh token is invalid or revoked\"}`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.dropbox.auth#Auth/operations/-",
+      "value": {
+        "target": "com.dropbox.auth#Oauth2Token"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.dropbox.auth#Oauth2Token",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.dropbox.auth#Oauth2TokenRequest"
+        },
+        "output": {
+          "target": "com.dropbox.auth#Oauth2TokenResponse"
+        },
+        "errors": [
+          {
+            "target": "com.dropbox.auth#BadRequest"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/oauth2/token",
+            "code": 200,
+            "contentType": "form-urlencoded"
+          },
+          "smithy.api#documentation": "OAuth2 Token\n\nExchanges an authorization code for an access token (and, with `token_access_type=offline`, a refresh token), or a refresh token for a new short-lived access token."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.dropbox.auth#Oauth2TokenRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "grant_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "`authorization_code` or `refresh_token`."
+            }
+          },
+          "code": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The code from the authorization redirect (`authorization_code` grant).",
+              "smithy.api#sensitive": {}
+            }
+          },
+          "refresh_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "A refresh token from an `authorization_code` grant with `token_access_type=offline` (`refresh_token` grant).",
+              "smithy.api#sensitive": {}
+            }
+          },
+          "redirect_uri": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The redirect URI the authorization request used, if it used one."
+            }
+          },
+          "code_verifier": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The PKCE code verifier, when the authorization request sent a `code_challenge`.",
+              "smithy.api#sensitive": {}
+            }
+          },
+          "client_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The app key, when not sent as HTTP basic auth."
+            }
+          },
+          "client_secret": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The app secret, when not sent as HTTP basic auth and the flow is not PKCE.",
+              "smithy.api#sensitive": {}
+            }
+          },
+          "scope": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Space-separated scopes to narrow a refreshed token to (`refresh_token` grant)."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.dropbox.auth#Oauth2TokenResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "access_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "token_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "expires_in": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Seconds until the access token expires."
+            }
+          },
+          "refresh_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Returned for an `authorization_code` grant with `token_access_type=offline`. It does not expire.",
+              "smithy.api#sensitive": {}
+            }
+          },
+          "scope": {
+            "target": "smithy.api#String"
+          },
+          "account_id": {
+            "target": "smithy.api#String"
+          },
+          "team_id": {
+            "target": "smithy.api#String"
+          },
+          "uid": {
+            "target": "smithy.api#String"
+          },
+          "id_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    }
+  ]
+}

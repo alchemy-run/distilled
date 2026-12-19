@@ -364,6 +364,8 @@ export interface CollectedBody {
  * with `SdkError`, see `API.cannotStream`).
  */
 export interface StreamFraming {
+  /** The framed body's media type, sent as `Accept` (`text/event-stream`). */
+  readonly mediaType?: string;
   /**
    * A plain call's whole body as `{ items }`, or `undefined` when the
    * response's `Content-Type` is not this framing (decoded as usual).
@@ -497,6 +499,19 @@ const decodePlanFor = (outputAst: AST.AST): DecodePlan => {
   return plan;
 };
 
+const acceptFor = (
+  outputAst: AST.AST,
+  framing: StreamFraming | undefined,
+  stream: boolean,
+): string => {
+  if (framing !== undefined) {
+    if (framing.mediaType === undefined) return "*/*";
+    return stream ? framing.mediaType : `application/json, ${framing.mediaType}`;
+  }
+  const plan = decodePlanFor(outputAst);
+  return plan.binary || plan.binaryMember !== undefined || plan.text ? "*/*" : "application/json";
+};
+
 /**
  * Read a 2xx response of a binary output ({@link BinaryResponse}) as a
  * {@link BinaryStream}: the stream itself for a binary whole output, or the
@@ -548,7 +563,9 @@ export const declaredStatusClass = (
 
 /**
  * The methods of {@link restProtocol}, for either form of `credentials`.
- * For the protocols core builds on them (core/protocol-grpc).
+ * For the protocols core builds on them (core/protocol-grpc). With
+ * `defaultAccept: false`, a request carries only the `Accept` that the
+ * operation or `headers` set (gRPC frames are not JSON).
  */
 export const restProtocolMethods = <
   Credentials,
@@ -568,6 +585,7 @@ export const restProtocolMethods = <
     UnknownError,
     ParseError
   >,
+  { defaultAccept = true }: { readonly defaultAccept?: boolean } = {},
 ): Protocol<
   CredentialsError | RouteError | ClassifiedError | UnknownError | ParseError | RestProtocolError,
   CredentialsRequirements
@@ -606,6 +624,7 @@ export const restProtocolMethods = <
     creds: Credentials,
     input: unknown,
     inputAst: AST.AST,
+    accept: string,
   ): Effect.Effect<HttpClientRequest.HttpClientRequest, RequestError> => {
     const http = getAnn(inputAst, httpSymbol) as HttpTrait | undefined;
     const baseUrl = options.baseUrl(creds, {
@@ -626,6 +645,7 @@ export const restProtocolMethods = <
       mapMemberHeader: options.mapMemberHeader,
       unknownKeyToWire: options.unknownKeyToWire,
       emptyJsonBody: options.emptyJsonBody,
+      accept: defaultAccept ? accept : undefined,
     });
   };
 
@@ -803,6 +823,7 @@ export const restProtocolMethods = <
   const send = <A>(
     op: Operation,
     input: unknown,
+    accept: string,
     receive: (
       context: Context.Context<any>,
       response: HttpClientResponse.HttpClientResponse,
@@ -812,7 +833,7 @@ export const restProtocolMethods = <
       const context = fiber.context as Context.Context<any>;
       return withCredentials(context, (creds) => {
         const client = Context.get(context, HttpClient.HttpClient);
-        return Effect.flatMap(requestFor(creds, input, op.inputAst), (request) =>
+        return Effect.flatMap(requestFor(creds, input, op.inputAst, accept), (request) =>
           Effect.flatMap(Send.send(context, client, request), (response) =>
             receive(context, response),
           ),
@@ -896,10 +917,17 @@ export const restProtocolMethods = <
   return {
     // The credentials are resolved on the calling fiber (see
     // RestProtocolOptions.credentials).
-    encode: ({ input, inputAst }: EncodeArgs) =>
+    encode: ({ input, inputAst, config }: EncodeArgs) =>
       Effect.withFiber((fiber) =>
         withCredentials(fiber.context as Context.Context<any>, (creds) =>
-          requestFor(creds, input, inputAst),
+          requestFor(
+            creds,
+            input,
+            inputAst,
+            config.output === undefined
+              ? "application/json"
+              : acceptFor(config.output.ast, config.framing as StreamFraming | undefined, false),
+          ),
         ),
       ),
     decode: ({ response, outputAst, errors, config }: DecodeArgs) =>
@@ -912,12 +940,18 @@ export const restProtocolMethods = <
           config.framing as StreamFraming | undefined,
         ),
       ),
-    call: (op, input) => send(op, input, decodeCall(op)),
+    call: (op, input) =>
+      send(
+        op,
+        input,
+        acceptFor(op.outputAst, op.config.framing as StreamFraming | undefined, false),
+        decodeCall(op),
+      ),
     stream: (op, input) => {
       const framing = op.config.framing as StreamFraming | undefined;
       return framing === undefined
         ? API.cannotStream(op)
-        : framing.stream(send(op, input, openFramed(op)));
+        : framing.stream(send(op, input, acceptFor(op.outputAst, framing, true), openFramed(op)));
     },
   };
 };

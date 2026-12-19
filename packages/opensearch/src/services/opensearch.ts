@@ -1846,6 +1846,54 @@ export interface CommonQueryDslHasParentQuery {
   score?: boolean | undefined;
 }
 export type CommonQueryDslHybridQueryQueriesList = Array<CommonQueryDslQueryContainer>;
+export type CommonQueryDslHybridQueryWeightsList = Array<number>;
+/** Where the normalization and combination configuration is read from. */
+export type CommonQueryDslHybridFusionSource = "pipeline";
+/** The score normalization technique. `rrf` is available since OpenSearch 2.19. `z_score` is available since OpenSearch 3.0 and can only be combined with the `arithmetic_mean` combination technique. */
+export type SearchPipelineCommonScoreNormalizationTechnique = "l2" | "min_max" | "rrf" | "z_score";
+export interface SearchPipelineCommonScoreNormalizationParameters {
+  /** The constant added to each document's rank when the normalization technique is `rrf`. */
+  rank_constant?: number | undefined;
+}
+export interface SearchPipelineCommonScoreNormalization {
+  technique?: SearchPipelineCommonScoreNormalizationTechnique | (string & {}) | undefined;
+  parameters?: SearchPipelineCommonScoreNormalizationParameters | undefined;
+}
+export type SearchPipelineCommonScoreCombinationTechnique =
+  | "arithmetic_mean"
+  | "geometric_mean"
+  | "harmonic_mean";
+export type SearchPipelineCommonScoreCombinationParametersWeightsList = Array<number>;
+export interface SearchPipelineCommonScoreCombinationParameters {
+  weights?: SearchPipelineCommonScoreCombinationParametersWeightsList | undefined;
+}
+export interface SearchPipelineCommonScoreCombination {
+  technique?: SearchPipelineCommonScoreCombinationTechnique | (string & {}) | undefined;
+  parameters?: SearchPipelineCommonScoreCombinationParameters | undefined;
+}
+export type SearchPipelineCommonScoreRankerCombinationTechnique = "rrf";
+export interface SearchPipelineCommonScoreRankerCombination {
+  technique: SearchPipelineCommonScoreRankerCombinationTechnique;
+  rank_constant?: number | undefined;
+  /** Combination parameters. `weights` holds one weight per sub-query of the hybrid query. */
+  parameters?: SearchPipelineCommonScoreCombinationParameters | undefined;
+}
+/** The score combination configuration, in the form used by either the normalization processor or the score ranker processor. */
+export type CommonQueryDslHybridFusionCombination =
+  | SearchPipelineCommonScoreCombination
+  | SearchPipelineCommonScoreRankerCombination;
+export interface CommonQueryDslHybridFusionConfig {
+  normalization?: SearchPipelineCommonScoreNormalization | undefined;
+  combination?: CommonQueryDslHybridFusionCombination | undefined;
+  /** The number of results that each sub-query contributes to fusion. */
+  window_size?: number | undefined;
+  /** Set to `pipeline` to read the normalization and combination from the search pipeline. Can't be combined with inline `normalization` or `combination`. */
+  source?: CommonQueryDslHybridFusionSource | (string & {}) | undefined;
+}
+/** Runs the hybrid query in fusion mode, in which the sub-query scores are normalized and combined on the coordinating node. Specified either as the string `pipeline`, to read the configuration from a search pipeline, or as an inline configuration. */
+export type CommonQueryDslHybridFusion =
+  | CommonQueryDslHybridFusionSource
+  | CommonQueryDslHybridFusionConfig;
 export interface CommonQueryDslHybridQuery {
   /** Floating point number used to decrease or increase the relevance scores of the query. Boost values are relative to the default value of 1.0. A boost value between 0 and 1.0 decreases the relevance score. A value greater than 1.0 increases the relevance score. */
   boost?: number | undefined;
@@ -1853,6 +1901,9 @@ export interface CommonQueryDslHybridQuery {
   queries?: CommonQueryDslHybridQueryQueriesList | undefined;
   pagination_depth?: number | undefined;
   filter?: CommonQueryDslQueryContainer | undefined;
+  /** The weights applied to the sub-queries when their scores are combined, one for each sub-query, in the same order as `queries`. Can't be combined with `fusion.combination.parameters.weights`. An explicit `null` is treated as if the field were omitted. */
+  weights?: CommonQueryDslHybridQueryWeightsList | null | undefined;
+  fusion?: CommonQueryDslHybridFusion | undefined;
 }
 export type CommonIdsCase1List = Array<string>;
 export type CommonIds = string | CommonIdsCase1List;
@@ -1953,7 +2004,14 @@ export type CommonQueryDslQueryContainerIntervalsMap = {
   [key: string]: CommonQueryDslIntervalsQuery | undefined;
 };
 export type CommonQueryDslQueryVector = Array<number>;
-export type CommonQueryDslKnnQueryMethodParametersMap = { [key: string]: unknown | undefined };
+/** Additional parameters for fine-tuning vector search. `ef_search` sets the number of vectors to examine with HNSW. `nprobes` sets the number of buckets to examine with IVF. Starting with k-NN 3.9, engines may accept additional engine-specific parameters, so other keys are allowed. */
+export interface CommonQueryDslKnnMethodParameters {
+  /** The number of candidate vectors to examine during HNSW search. Higher `ef_search` values improve recall at the cost of increased search latency. */
+  ef_search?: number | undefined;
+  /** The number of buckets to examine during Faiss IVF search. Higher `nprobes` values improve recall at the cost of increased search latency. */
+  nprobes?: number | undefined;
+  [key: string]: unknown;
+}
 export interface CommonQueryDslRescoreContext {
   oversample_factor?: number | undefined;
 }
@@ -1971,7 +2029,7 @@ export interface CommonQueryDslKnnQuery {
   max_distance?: number | undefined;
   /** The filter for the k-NN search query. */
   filter?: CommonQueryDslQueryContainer | undefined;
-  method_parameters?: CommonQueryDslKnnQueryMethodParametersMap | undefined;
+  method_parameters?: CommonQueryDslKnnMethodParameters | undefined;
   rescore?: CommonQueryDslKnnQueryRescore | undefined;
   expand_nested_docs?: boolean | undefined;
   ignore_unmapped?: boolean | undefined;
@@ -2197,7 +2255,6 @@ export interface CommonQueryDslNestedQuery {
   query: CommonQueryDslQueryContainer;
   score_mode?: CommonQueryDslChildScoreMode | (string & {}) | undefined;
 }
-export type CommonQueryDslNeuralQueryMethodParametersMap = { [key: string]: unknown | undefined };
 export interface CommonQueryDslNeuralQuery {
   /** Floating point number used to decrease or increase the relevance scores of the query. Boost values are relative to the default value of 1.0. A boost value between 0 and 1.0 decreases the relevance score. A value greater than 1.0 increases the relevance score. */
   boost?: number | undefined;
@@ -2207,7 +2264,7 @@ export interface CommonQueryDslNeuralQuery {
   model_id?: string | undefined;
   k?: number | undefined;
   min_score?: number | undefined;
-  method_parameters?: CommonQueryDslNeuralQueryMethodParametersMap | undefined;
+  method_parameters?: CommonQueryDslKnnMethodParameters | undefined;
   max_distance?: number | undefined;
   filter?: CommonQueryDslQueryContainer | undefined;
 }
@@ -3890,23 +3947,6 @@ export type SearchPipelineCommonResponseProcessor =
   | SearchPipelineCommonResponseProcessorCase8;
 export type SearchPipelineCommonSearchPipelineStructureResponseProcessorsList =
   Array<SearchPipelineCommonResponseProcessor>;
-/** The score normalization technique. `z_score` is available since OpenSearch 3.0 and can only be combined with the `arithmetic_mean` combination technique. */
-export type SearchPipelineCommonScoreNormalizationTechnique = "l2" | "min_max" | "z_score";
-export interface SearchPipelineCommonScoreNormalization {
-  technique?: SearchPipelineCommonScoreNormalizationTechnique | (string & {}) | undefined;
-}
-export type SearchPipelineCommonScoreCombinationTechnique =
-  | "arithmetic_mean"
-  | "geometric_mean"
-  | "harmonic_mean";
-export type SearchPipelineCommonScoreCombinationParametersWeightsList = Array<number>;
-export interface SearchPipelineCommonScoreCombinationParameters {
-  weights?: SearchPipelineCommonScoreCombinationParametersWeightsList | undefined;
-}
-export interface SearchPipelineCommonScoreCombination {
-  technique?: SearchPipelineCommonScoreCombinationTechnique | (string & {}) | undefined;
-  parameters?: SearchPipelineCommonScoreCombinationParameters | undefined;
-}
 export interface SearchPipelineCommonNormalizationPhaseResultsProcessor {
   tag?: string | undefined;
   description?: string | undefined;
@@ -3916,11 +3956,6 @@ export interface SearchPipelineCommonNormalizationPhaseResultsProcessor {
 }
 export interface SearchPipelineCommonPhaseResultsProcessorCase0 {
   normalization_processor: SearchPipelineCommonNormalizationPhaseResultsProcessor;
-}
-export type SearchPipelineCommonScoreRankerCombinationTechnique = "rrf";
-export interface SearchPipelineCommonScoreRankerCombination {
-  technique: SearchPipelineCommonScoreRankerCombinationTechnique | (string & {});
-  rank_constant?: number | undefined;
 }
 export interface SearchPipelineCommonScoreRankerPhaseResultsProcessor {
   combination: SearchPipelineCommonScoreRankerCombination;
@@ -49286,7 +49321,7 @@ function __c13(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
         }).pipe(
           T.Http({ method: "POST", uri: "/_plugins/_flow_framework/workflow/_search", code: 200 }),
         ),
@@ -49361,7 +49396,7 @@ function __c15(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -51800,7 +51835,7 @@ function __c117(j: number): any {
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           alias: S.optional(S.String),
-          filter: S.optional(__S(24121, __c753, 25)),
+          filter: S.optional(__S(24122, __c753, 26)),
           index: S.optional(S.String),
           index_routing: S.optional(S.String),
           is_write_index: S.optional(S.Boolean),
@@ -51826,7 +51861,7 @@ function __c118(j: number): any {
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           alias: S.optional(S.String),
-          filter: S.optional(__S(24121, __c753, 25)),
+          filter: S.optional(__S(24122, __c753, 26)),
           index_routing: S.optional(S.String),
           is_write_index: S.optional(S.Boolean),
           routing: S.optional(S.String),
@@ -51890,7 +51925,7 @@ function __c120(j: number): any {
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           alias: S.optional(S.String),
-          filter: S.optional(__S(24121, __c753, 25)),
+          filter: S.optional(__S(24122, __c753, 26)),
           index_routing: S.optional(S.String),
           is_write_index: S.optional(S.Boolean),
           routing: S.optional(S.String),
@@ -51915,7 +51950,7 @@ function __c121(j: number): any {
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           alias: S.optional(S.String),
-          filter: S.optional(__S(24121, __c753, 25)),
+          filter: S.optional(__S(24122, __c753, 26)),
           index: S.optional(S.String),
           index_routing: S.optional(S.String),
           is_write_index: S.optional(S.Boolean),
@@ -53534,7 +53569,7 @@ function __c165(j: number): any {
         S.Struct({
           alias: S.optional(S.String),
           aliases: S.optional(S.Unknown),
-          filter: S.optional(__S(24121, __c753, 25)),
+          filter: S.optional(__S(24122, __c753, 26)),
           index: S.optional(S.String),
           indices: S.optional(S.Unknown),
           index_routing: S.optional(S.String),
@@ -53670,7 +53705,7 @@ function __c169(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
         }).pipe(T.Http({ method: "POST", uri: "/_validate/query", code: 200 })),
       ).annotate({ identifier: "IndicesValidateQueryRequest" });
   }
@@ -53722,7 +53757,7 @@ function __c171(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
         }).pipe(T.Http({ method: "POST", uri: "/{index}/_validate/query", code: 200 })),
       ).annotate({ identifier: "IndicesValidateQueryByIndexRequest" });
   }
@@ -55064,7 +55099,7 @@ function __c206(j: number): any {
         S.Struct({
           alias: S.optional(S.String),
           aliases: S.optional(S.Unknown),
-          filter: S.optional(__S(24121, __c753, 25)),
+          filter: S.optional(__S(24122, __c753, 26)),
           index_routing: S.optional(S.String),
           is_hidden: S.optional(S.Boolean),
           is_write_index: S.optional(S.Boolean),
@@ -58963,7 +58998,7 @@ function __c329(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -60315,7 +60350,7 @@ function __c387(j: number): any {
         S.Struct({
           _source: S.optional(__S(32, __c1, 0)),
           size: S.optional(S.Number),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
         }),
       ).annotate({ identifier: "MlCommonInputQuery" });
   }
@@ -60564,7 +60599,7 @@ function __c395(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
           size: S.optional(S.Number),
           sort: S.optional(S.Unknown),
         }).pipe(
@@ -60644,7 +60679,7 @@ function __c396(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
           size: S.optional(S.Number),
           sort: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "POST", uri: "/_plugins/_ml/agents/_search", code: 200 })),
@@ -60718,7 +60753,7 @@ function __c397(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
           size: S.optional(S.Number),
           sort: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "POST", uri: "/_plugins/_ml/connectors/_search", code: 200 })),
@@ -60792,7 +60827,7 @@ function __c398(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
           size: S.optional(S.Number),
           sort: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "POST", uri: "/_plugins/_ml/memory/_search", code: 200 })),
@@ -60889,7 +60924,7 @@ function __c400(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
           size: S.optional(S.Number),
           sort: S.optional(S.Unknown),
         }).pipe(
@@ -60966,7 +61001,7 @@ function __c401(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
           size: S.optional(S.Number),
           sort: S.optional(S.Unknown),
         }).pipe(
@@ -61042,7 +61077,7 @@ function __c402(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
           size: S.optional(S.Number),
           sort: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "POST", uri: "/_plugins/_ml/model_groups/_search", code: 200 })),
@@ -61116,7 +61151,7 @@ function __c403(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
           size: S.optional(S.Number),
           sort: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "POST", uri: "/_plugins/_ml/models/_search", code: 200 })),
@@ -61190,7 +61225,7 @@ function __c404(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
           size: S.optional(S.Number),
           sort: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "POST", uri: "/_plugins/_ml/tasks/_search", code: 200 })),
@@ -65324,7 +65359,7 @@ function __c514(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          query: __S(24121, __c753, 25),
+          query: __S(24122, __c753, 26),
           size: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CoreRankEvalRankEvalQuery" });
@@ -66742,7 +66777,7 @@ function __c561(j: number): any {
         S.Struct({
           document: S.Unknown,
           index: S.String,
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
         }),
       ).annotate({ identifier: "CoreScriptsPainlessExecutePainlessContextSetup" });
     case 1:
@@ -66905,9 +66940,9 @@ function __c563(j: number): any {
           highlight: S.optional(__S(24055, __c751, 23)),
           indices_boost: S.optional(__S(23885, __c746, 13)),
           min_score: S.optional(S.Number),
-          post_filter: S.optional(__S(24121, __c753, 25)),
+          post_filter: S.optional(__S(24122, __c753, 26)),
           profile: S.optional(S.Boolean),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
           rescore: S.optional(S.Unknown),
           script_fields: S.optional(__S(24057, __c751, 25)),
           search_after: S.optional(__S(18978, __c593, 2)),
@@ -67057,9 +67092,9 @@ function __c565(j: number): any {
           highlight: S.optional(__S(24055, __c751, 23)),
           indices_boost: S.optional(__S(23885, __c746, 13)),
           min_score: S.optional(S.Number),
-          post_filter: S.optional(__S(24121, __c753, 25)),
+          post_filter: S.optional(__S(24122, __c753, 26)),
           profile: S.optional(S.Boolean),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
           rescore: S.optional(S.Unknown),
           script_fields: S.optional(__S(24057, __c751, 25)),
           search_after: S.optional(__S(18978, __c593, 2)),
@@ -67504,7 +67539,7 @@ function __c579(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
           size: S.optional(S.Number),
           from: S.optional(S.Number),
           sort: S.optional(S.Unknown),
@@ -68352,7 +68387,7 @@ function __c605(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
           size: S.optional(S.Number),
           from: S.optional(S.Number),
           sort: S.optional(S.Unknown),
@@ -68575,7 +68610,7 @@ function __c616(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
           size: S.optional(S.Number),
           from: S.optional(S.Number),
           sort: S.optional(S.Unknown),
@@ -68628,7 +68663,7 @@ function __c618(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
           size: S.optional(S.Number),
           from: S.optional(S.Number),
           sort: S.optional(S.Unknown),
@@ -68778,7 +68813,7 @@ function __c622(j: number): any {
       return S.suspend(() =>
         S.Struct({
           aliases: S.optional(__S(32, __c1, 0)),
-          filter: S.optional(__S(24121, __c753, 25)),
+          filter: S.optional(__S(24122, __c753, 26)),
         }),
       ).annotate({ identifier: "CoreSearchShardsShardStoreIndex" });
     case 6:
@@ -70644,7 +70679,7 @@ function __c697(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(__S(24121, __c753, 25)),
+          filter: S.optional(__S(24122, __c753, 26)),
           index_routing: S.optional(S.String),
           is_write_index: S.optional(S.Boolean),
           routing: S.optional(S.String),
@@ -72068,9 +72103,9 @@ function __c742(j: number): any {
           indices_boost: S.optional(__S(23885, __c746, 13)),
           docvalue_fields: S.optional(__S(24054, __c751, 22)),
           min_score: S.optional(S.Number),
-          post_filter: S.optional(__S(24121, __c753, 25)),
+          post_filter: S.optional(__S(24122, __c753, 26)),
           profile: S.optional(S.Boolean),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
           script_fields: S.optional(__S(24057, __c751, 25)),
           search_after: S.optional(__S(18978, __c593, 2)),
           size: S.optional(S.Number),
@@ -72111,7 +72146,7 @@ function __c744(j: number): any {
         /*@__PURE__*/ S.suspend(() => __S(23883, __c746, 11)),
       );
     case 2:
-      return S.Record(S.String, __S(24121, __c753, 25));
+      return S.Record(S.String, __S(24122, __c753, 26));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -72685,7 +72720,7 @@ function __c746(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          background_filter: S.optional(__S(24121, __c753, 25)),
+          background_filter: S.optional(__S(24122, __c753, 26)),
           chi_square: S.optional(__S(23871, __c745, 31)),
           exclude: S.optional(S.Unknown),
           execution_hint: S.optional(S.String),
@@ -72705,7 +72740,7 @@ function __c746(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          background_filter: S.optional(__S(24121, __c753, 25)),
+          background_filter: S.optional(__S(24122, __c753, 26)),
           chi_square: S.optional(__S(23871, __c745, 31)),
           exclude: S.optional(S.Unknown),
           execution_hint: S.optional(S.String),
@@ -72769,7 +72804,7 @@ function __c746(j: number): any {
         S.Struct({
           field: S.String,
           script: S.optional(S.Unknown),
-          filter: S.optional(__S(24121, __c753, 25)),
+          filter: S.optional(__S(24122, __c753, 26)),
         }),
       ).annotate({ identifier: "CommonAggregationsTestPopulation" });
     case 7:
@@ -72831,7 +72866,7 @@ function __c746(j: number): any {
           diversified_sampler: S.optional(__S(23834, __c744, 26)),
           extended_stats: S.optional(__S(23835, __c744, 27)),
           extended_stats_bucket: S.optional(__S(23836, __c744, 28)),
-          filter: S.optional(__S(24121, __c753, 25)),
+          filter: S.optional(__S(24122, __c753, 26)),
           filters: S.optional(__S(23837, __c744, 29)),
           geo_bounds: S.optional(__S(23838, __c744, 30)),
           geo_centroid: S.optional(__S(23839, __c744, 31)),
@@ -72938,7 +72973,7 @@ function __c751(j: number): any {
         }),
       ).annotate({ identifier: "CommonQueryDslAgenticQuery" });
     case 1:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(24121, __c753, 25)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(24122, __c753, 26)));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -72958,8 +72993,8 @@ function __c751(j: number): any {
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
           negative_boost: S.Number,
-          negative: S.suspend(() => __S(24121, __c753, 25)),
-          positive: S.suspend(() => __S(24121, __c753, 25)),
+          negative: S.suspend(() => __S(24122, __c753, 26)),
+          positive: S.suspend(() => __S(24122, __c753, 26)),
         }),
       ).annotate({ identifier: "CommonQueryDslBoostingQuery" });
     case 4:
@@ -72982,7 +73017,7 @@ function __c751(j: number): any {
         S.Struct({
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
-          filter: S.suspend(() => __S(24121, __c753, 25)),
+          filter: S.suspend(() => __S(24122, __c753, 26)),
         }),
       ).annotate({ identifier: "CommonQueryDslConstantScoreQuery" });
     case 7:
@@ -73036,7 +73071,7 @@ function __c751(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.suspend(() => __S(24121, __c753, 25))),
+          filter: S.optional(S.suspend(() => __S(24122, __c753, 26))),
           weight: S.optional(S.Number),
           exp: S.optional(__S(24041, __c751, 9)),
           gauss: S.optional(__S(24041, __c751, 9)),
@@ -73057,7 +73092,7 @@ function __c751(j: number): any {
           functions: S.optional(__S(24046, __c751, 14)),
           max_boost: S.optional(S.Number),
           min_score: S.optional(S.Number),
-          query: S.optional(S.suspend(() => __S(24121, __c753, 25))),
+          query: S.optional(S.suspend(() => __S(24122, __c753, 26))),
           score_mode: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommonQueryDslFunctionScoreQuery" });
@@ -73137,7 +73172,7 @@ function __c751(j: number): any {
           fragment_offset: S.optional(S.Number),
           fragment_size: S.optional(S.Number),
           highlight_filter: S.optional(S.Boolean),
-          highlight_query: S.optional(S.suspend(() => __S(24121, __c753, 25))),
+          highlight_query: S.optional(S.suspend(() => __S(24122, __c753, 26))),
           max_fragment_length: S.optional(S.Number),
           max_analyzer_offset: S.optional(S.Number),
           no_match_size: S.optional(S.Number),
@@ -73192,7 +73227,7 @@ function __c751(j: number): any {
           inner_hits: S.optional(__S(24058, __c751, 26)),
           max_children: S.optional(S.Number),
           min_children: S.optional(S.Number),
-          query: S.suspend(() => __S(24121, __c753, 25)),
+          query: S.suspend(() => __S(24122, __c753, 26)),
           score_mode: S.optional(S.String),
           type: S.String,
         }),
@@ -73205,7 +73240,7 @@ function __c751(j: number): any {
           ignore_unmapped: S.optional(S.Boolean),
           inner_hits: S.optional(__S(24058, __c751, 26)),
           parent_type: S.String,
-          query: S.suspend(() => __S(24121, __c753, 25)),
+          query: S.suspend(() => __S(24122, __c753, 26)),
           score: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CommonQueryDslHasParentQuery" });
@@ -73216,7 +73251,9 @@ function __c751(j: number): any {
           _name: S.optional(S.String),
           queries: S.optional(__S(24033, __c751, 1)),
           pagination_depth: S.optional(S.Number),
-          filter: S.optional(S.suspend(() => __S(24121, __c753, 25))),
+          filter: S.optional(S.suspend(() => __S(24122, __c753, 26))),
+          weights: S.optional(S.NullOr(__S(24000, __c750, 0))),
+          fusion: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "CommonQueryDslHybridQuery" });
     case 30:
@@ -73331,6 +73368,16 @@ function __c752(j: number): any {
       return S.Record(S.String, __S(24073, __c752, 9));
     case 11:
       return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            ef_search: S.optional(S.Number),
+            nprobes: S.optional(S.Number),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "CommonQueryDslKnnMethodParameters" });
+    case 12:
+      return S.suspend(() =>
         S.Struct({
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
@@ -73338,31 +73385,31 @@ function __c752(j: number): any {
           k: S.optional(S.Number),
           min_score: S.optional(S.Number),
           max_distance: S.optional(S.Number),
-          filter: S.optional(S.suspend(() => __S(24121, __c753, 25))),
-          method_parameters: S.optional(__S(9312, __c291, 0)),
+          filter: S.optional(S.suspend(() => __S(24122, __c753, 26))),
+          method_parameters: S.optional(__S(24075, __c752, 11)),
           rescore: S.optional(S.Unknown),
           expand_nested_docs: S.optional(S.Boolean),
           ignore_unmapped: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CommonQueryDslKnnQuery" });
-    case 12:
-      return S.Record(S.String, __S(24075, __c752, 11));
     case 13:
-      return S.Record(S.String, S.Unknown);
+      return S.Record(S.String, __S(24076, __c752, 12));
     case 14:
+      return S.Record(S.String, S.Unknown);
+    case 15:
       return S.suspend(() =>
         S.Struct({
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommonQueryDslMatchAllQuery" });
-    case 15:
-      return S.Record(S.String, S.Unknown);
     case 16:
       return S.Record(S.String, S.Unknown);
     case 17:
       return S.Record(S.String, S.Unknown);
     case 18:
+      return S.Record(S.String, S.Unknown);
+    case 19:
       return S.suspend(() =>
         S.Struct({
           boost: S.optional(S.Number),
@@ -73388,7 +73435,7 @@ function __c752(j: number): any {
           version_type: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommonQueryDslMoreLikeThisQuery" });
-    case 19:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           boost: S.optional(S.Number),
@@ -73412,7 +73459,7 @@ function __c752(j: number): any {
           zero_terms_query: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommonQueryDslMultiMatchQuery" });
-    case 20:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           boost: S.optional(S.Number),
@@ -73420,11 +73467,11 @@ function __c752(j: number): any {
           ignore_unmapped: S.optional(S.Boolean),
           inner_hits: S.optional(__S(24058, __c751, 26)),
           path: S.String,
-          query: S.suspend(() => __S(24121, __c753, 25)),
+          query: S.suspend(() => __S(24122, __c753, 26)),
           score_mode: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommonQueryDslNestedQuery" });
-    case 21:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           boost: S.optional(S.Number),
@@ -73434,14 +73481,14 @@ function __c752(j: number): any {
           model_id: S.optional(S.String),
           k: S.optional(S.Number),
           min_score: S.optional(S.Number),
-          method_parameters: S.optional(__S(9312, __c291, 0)),
+          method_parameters: S.optional(__S(24075, __c752, 11)),
           max_distance: S.optional(S.Number),
-          filter: S.optional(S.suspend(() => __S(24121, __c753, 25))),
+          filter: S.optional(S.suspend(() => __S(24122, __c753, 26))),
         }),
       ).annotate({ identifier: "CommonQueryDslNeuralQuery" });
-    case 22:
-      return S.Record(S.String, __S(24085, __c752, 21));
     case 23:
+      return S.Record(S.String, __S(24086, __c752, 22));
+    case 24:
       return S.suspend(() =>
         S.Struct({
           boost: S.optional(S.Number),
@@ -73453,9 +73500,9 @@ function __c752(j: number): any {
           analyzer: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommonQueryDslNeuralSparseQuery" });
-    case 24:
-      return S.Record(S.String, __S(24087, __c752, 23));
     case 25:
+      return S.Record(S.String, __S(24088, __c752, 24));
+    case 26:
       return S.suspend(() =>
         S.Struct({
           boost: S.optional(S.Number),
@@ -73465,7 +73512,7 @@ function __c752(j: number): any {
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommonQueryDslParentIdQuery" });
-    case 26:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           boost: S.optional(S.Number),
@@ -73481,9 +73528,9 @@ function __c752(j: number): any {
           version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CommonQueryDslPercolateQuery" });
-    case 27:
-      return S.Record(S.String, S.Unknown);
     case 28:
+      return S.Record(S.String, S.Unknown);
+    case 29:
       return S.suspend(() =>
         S.Struct({
           boost: S.optional(S.Number),
@@ -73515,20 +73562,14 @@ function __c752(j: number): any {
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommonQueryDslQueryStringQuery" });
-    case 29:
-      return S.Record(S.String, S.Unknown);
     case 30:
+      return S.Record(S.String, S.Unknown);
+    case 31:
       return S.suspend(() =>
         S.Struct({
           pivot: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CommonQueryDslRankFeatureFunctionSaturation" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          scaling_factor: S.Number,
-        }),
-      ).annotate({ identifier: "CommonQueryDslRankFeatureFunctionLogarithm" });
   }
 }
 function __c753(j: number): any {
@@ -73536,25 +73577,31 @@ function __c753(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          scaling_factor: S.Number,
+        }),
+      ).annotate({ identifier: "CommonQueryDslRankFeatureFunctionLogarithm" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           pivot: S.Number,
           exponent: S.Number,
         }),
       ).annotate({ identifier: "CommonQueryDslRankFeatureFunctionSigmoid" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
           field: S.String,
-          saturation: S.optional(__S(24094, __c752, 30)),
-          log: S.optional(__S(24095, __c752, 31)),
+          saturation: S.optional(__S(24095, __c752, 31)),
+          log: S.optional(__S(24096, __c753, 0)),
           linear: S.optional(__S(23776, __c743, 0)),
-          sigmoid: S.optional(__S(24096, __c753, 0)),
+          sigmoid: S.optional(__S(24097, __c753, 1)),
         }),
       ).annotate({ identifier: "CommonQueryDslRankFeatureQuery" });
-    case 2:
-      return S.Record(S.String, S.Unknown);
     case 3:
+      return S.Record(S.String, S.Unknown);
+    case 4:
       return S.suspend(() =>
         S.Struct({
           boost: S.optional(S.Number),
@@ -73562,17 +73609,17 @@ function __c753(j: number): any {
           script: S.Unknown,
         }),
       ).annotate({ identifier: "CommonQueryDslScriptQuery" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
           min_score: S.optional(S.Number),
-          query: S.suspend(() => __S(24121, __c753, 25)),
+          query: S.suspend(() => __S(24122, __c753, 26)),
           script: S.Unknown,
         }),
       ).annotate({ identifier: "CommonQueryDslScriptScoreQuery" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           boost: S.optional(S.Number),
@@ -73592,7 +73639,7 @@ function __c753(j: number): any {
           quote_field_suffix: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommonQueryDslSimpleQueryStringQuery" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           _name: S.optional(S.String),
@@ -73605,65 +73652,65 @@ function __c753(j: number): any {
           store: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommonQueryDslStoredLtrQuery" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          boost: S.optional(S.Number),
-          _name: S.optional(S.String),
-          field: S.String,
-          query: S.suspend(() => __S(24113, __c753, 17)),
-        }),
-      ).annotate({ identifier: "CommonQueryDslSpanFieldMaskingQuery" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
-          end: S.Number,
-          match: S.suspend(() => __S(24113, __c753, 17)),
+          field: S.String,
+          query: S.suspend(() => __S(24114, __c753, 18)),
         }),
-      ).annotate({ identifier: "CommonQueryDslSpanFirstQuery" });
+      ).annotate({ identifier: "CommonQueryDslSpanFieldMaskingQuery" });
     case 9:
       return S.suspend(() =>
         S.Struct({
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
-          match: S.suspend(() => __S(24121, __c753, 25)),
+          end: S.Number,
+          match: S.suspend(() => __S(24114, __c753, 18)),
         }),
-      ).annotate({ identifier: "CommonQueryDslSpanMultiTermQuery" });
+      ).annotate({ identifier: "CommonQueryDslSpanFirstQuery" });
     case 10:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(24113, __c753, 17)));
-    case 11:
       return S.suspend(() =>
         S.Struct({
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
-          clauses: __S(24106, __c753, 10),
-          in_order: S.optional(S.Boolean),
-          slop: S.optional(S.Number),
+          match: S.suspend(() => __S(24122, __c753, 26)),
         }),
-      ).annotate({ identifier: "CommonQueryDslSpanNearQuery" });
+      ).annotate({ identifier: "CommonQueryDslSpanMultiTermQuery" });
+    case 11:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(24114, __c753, 18)));
     case 12:
       return S.suspend(() =>
         S.Struct({
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
-          dist: S.optional(S.Number),
-          exclude: S.suspend(() => __S(24113, __c753, 17)),
-          include: S.suspend(() => __S(24113, __c753, 17)),
-          post: S.optional(S.Number),
-          pre: S.optional(S.Number),
+          clauses: __S(24107, __c753, 11),
+          in_order: S.optional(S.Boolean),
+          slop: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "CommonQueryDslSpanNotQuery" });
+      ).annotate({ identifier: "CommonQueryDslSpanNearQuery" });
     case 13:
       return S.suspend(() =>
         S.Struct({
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
-          clauses: __S(24106, __c753, 10),
+          dist: S.optional(S.Number),
+          exclude: S.suspend(() => __S(24114, __c753, 18)),
+          include: S.suspend(() => __S(24114, __c753, 18)),
+          post: S.optional(S.Number),
+          pre: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CommonQueryDslSpanNotQuery" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          boost: S.optional(S.Number),
+          _name: S.optional(S.String),
+          clauses: __S(24107, __c753, 11),
         }),
       ).annotate({ identifier: "CommonQueryDslSpanOrQuery" });
-    case 14:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           boost: S.optional(S.Number),
@@ -73671,44 +73718,44 @@ function __c753(j: number): any {
           value: S.String,
         }),
       ).annotate({ identifier: "CommonQueryDslSpanTermQueryCase1" });
-    case 15:
-      return S.Record(S.String, S.Unknown);
     case 16:
-      return S.suspend(() =>
-        S.Struct({
-          boost: S.optional(S.Number),
-          _name: S.optional(S.String),
-          big: S.suspend(() => __S(24113, __c753, 17)),
-          little: S.suspend(() => __S(24113, __c753, 17)),
-        }),
-      ).annotate({ identifier: "CommonQueryDslSpanWithinQuery" });
+      return S.Record(S.String, S.Unknown);
     case 17:
       return S.suspend(() =>
         S.Struct({
-          span_containing: S.optional(S.suspend(() => __S(24114, __c753, 18))),
-          field_masking_span: S.optional(__S(24103, __c753, 7)),
-          span_first: S.optional(__S(24104, __c753, 8)),
+          boost: S.optional(S.Number),
+          _name: S.optional(S.String),
+          big: S.suspend(() => __S(24114, __c753, 18)),
+          little: S.suspend(() => __S(24114, __c753, 18)),
+        }),
+      ).annotate({ identifier: "CommonQueryDslSpanWithinQuery" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          span_containing: S.optional(S.suspend(() => __S(24115, __c753, 19))),
+          field_masking_span: S.optional(__S(24104, __c753, 8)),
+          span_first: S.optional(__S(24105, __c753, 9)),
           span_gap: S.optional(__S(23936, __c748, 0)),
-          span_multi: S.optional(__S(24105, __c753, 9)),
-          span_near: S.optional(__S(24107, __c753, 11)),
-          span_not: S.optional(__S(24108, __c753, 12)),
-          span_or: S.optional(__S(24109, __c753, 13)),
-          span_term: S.optional(__S(24111, __c753, 15)),
-          span_within: S.optional(__S(24112, __c753, 16)),
+          span_multi: S.optional(__S(24106, __c753, 10)),
+          span_near: S.optional(__S(24108, __c753, 12)),
+          span_not: S.optional(__S(24109, __c753, 13)),
+          span_or: S.optional(__S(24110, __c753, 14)),
+          span_term: S.optional(__S(24112, __c753, 16)),
+          span_within: S.optional(__S(24113, __c753, 17)),
         }),
       ).annotate({ identifier: "CommonQueryDslSpanQuery" });
-    case 18:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
-          big: __S(24113, __c753, 17),
-          little: __S(24113, __c753, 17),
+          big: __S(24114, __c753, 18),
+          little: __S(24114, __c753, 18),
         }),
       ).annotate({ identifier: "CommonQueryDslSpanContainingQuery" });
-    case 19:
-      return S.Record(S.String, S.Unknown);
     case 20:
+      return S.Record(S.String, S.Unknown);
+    case 21:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -73719,7 +73766,7 @@ function __c753(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CommonQueryDslTermsQuery" });
-    case 21:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           boost: S.optional(S.Number),
@@ -73729,11 +73776,11 @@ function __c753(j: number): any {
           terms: __S(32, __c1, 0),
         }),
       ).annotate({ identifier: "CommonQueryDslTermsSetQuery" });
-    case 22:
-      return S.Record(S.String, __S(24117, __c753, 21));
     case 23:
-      return S.Record(S.String, S.Unknown);
+      return S.Record(S.String, __S(24118, __c753, 22));
     case 24:
+      return S.Record(S.String, S.Unknown);
+    case 25:
       return S.suspend(() =>
         S.Struct({
           boost: S.optional(S.Number),
@@ -73741,7 +73788,7 @@ function __c753(j: number): any {
           query: S.String,
         }),
       ).annotate({ identifier: "CommonQueryDslWrapperQuery" });
-    case 25:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           agentic: S.optional(__S(24032, __c751, 0)),
@@ -73764,45 +73811,45 @@ function __c753(j: number): any {
           hybrid: S.optional(__S(24061, __c751, 29)),
           ids: S.optional(__S(24062, __c751, 30)),
           intervals: S.optional(__S(24074, __c752, 10)),
-          knn: S.optional(__S(24076, __c752, 12)),
-          match: S.optional(__S(24077, __c752, 13)),
-          match_all: S.optional(__S(24078, __c752, 14)),
-          match_bool_prefix: S.optional(__S(24079, __c752, 15)),
-          match_none: S.optional(__S(24078, __c752, 14)),
-          match_phrase: S.optional(__S(24080, __c752, 16)),
-          match_phrase_prefix: S.optional(__S(24081, __c752, 17)),
-          more_like_this: S.optional(__S(24082, __c752, 18)),
-          multi_match: S.optional(__S(24083, __c752, 19)),
-          nested: S.optional(__S(24084, __c752, 20)),
-          neural: S.optional(__S(24086, __c752, 22)),
-          neural_sparse: S.optional(__S(24088, __c752, 24)),
-          parent_id: S.optional(__S(24089, __c752, 25)),
-          percolate: S.optional(__S(24090, __c752, 26)),
-          prefix: S.optional(__S(24091, __c752, 27)),
-          query_string: S.optional(__S(24092, __c752, 28)),
-          range: S.optional(__S(24093, __c752, 29)),
-          rank_feature: S.optional(__S(24097, __c753, 1)),
-          regexp: S.optional(__S(24098, __c753, 2)),
-          script: S.optional(__S(24099, __c753, 3)),
-          script_score: S.optional(__S(24100, __c753, 4)),
-          simple_query_string: S.optional(__S(24101, __c753, 5)),
-          sltr: S.optional(__S(24102, __c753, 6)),
-          span_containing: S.optional(__S(24114, __c753, 18)),
-          field_masking_span: S.optional(__S(24103, __c753, 7)),
-          span_first: S.optional(__S(24104, __c753, 8)),
-          span_multi: S.optional(__S(24105, __c753, 9)),
-          span_near: S.optional(__S(24107, __c753, 11)),
-          span_not: S.optional(__S(24108, __c753, 12)),
-          span_or: S.optional(__S(24109, __c753, 13)),
-          span_term: S.optional(__S(24111, __c753, 15)),
-          span_within: S.optional(__S(24112, __c753, 16)),
+          knn: S.optional(__S(24077, __c752, 13)),
+          match: S.optional(__S(24078, __c752, 14)),
+          match_all: S.optional(__S(24079, __c752, 15)),
+          match_bool_prefix: S.optional(__S(24080, __c752, 16)),
+          match_none: S.optional(__S(24079, __c752, 15)),
+          match_phrase: S.optional(__S(24081, __c752, 17)),
+          match_phrase_prefix: S.optional(__S(24082, __c752, 18)),
+          more_like_this: S.optional(__S(24083, __c752, 19)),
+          multi_match: S.optional(__S(24084, __c752, 20)),
+          nested: S.optional(__S(24085, __c752, 21)),
+          neural: S.optional(__S(24087, __c752, 23)),
+          neural_sparse: S.optional(__S(24089, __c752, 25)),
+          parent_id: S.optional(__S(24090, __c752, 26)),
+          percolate: S.optional(__S(24091, __c752, 27)),
+          prefix: S.optional(__S(24092, __c752, 28)),
+          query_string: S.optional(__S(24093, __c752, 29)),
+          range: S.optional(__S(24094, __c752, 30)),
+          rank_feature: S.optional(__S(24098, __c753, 2)),
+          regexp: S.optional(__S(24099, __c753, 3)),
+          script: S.optional(__S(24100, __c753, 4)),
+          script_score: S.optional(__S(24101, __c753, 5)),
+          simple_query_string: S.optional(__S(24102, __c753, 6)),
+          sltr: S.optional(__S(24103, __c753, 7)),
+          span_containing: S.optional(__S(24115, __c753, 19)),
+          field_masking_span: S.optional(__S(24104, __c753, 8)),
+          span_first: S.optional(__S(24105, __c753, 9)),
+          span_multi: S.optional(__S(24106, __c753, 10)),
+          span_near: S.optional(__S(24108, __c753, 12)),
+          span_not: S.optional(__S(24109, __c753, 13)),
+          span_or: S.optional(__S(24110, __c753, 14)),
+          span_term: S.optional(__S(24112, __c753, 16)),
+          span_within: S.optional(__S(24113, __c753, 17)),
           template: S.optional(__S(9312, __c291, 0)),
-          term: S.optional(__S(24115, __c753, 19)),
-          terms: S.optional(__S(24116, __c753, 20)),
-          terms_set: S.optional(__S(24118, __c753, 22)),
-          type: S.optional(__S(24110, __c753, 14)),
-          wildcard: S.optional(__S(24119, __c753, 23)),
-          wrapper: S.optional(__S(24120, __c753, 24)),
+          term: S.optional(__S(24116, __c753, 20)),
+          terms: S.optional(__S(24117, __c753, 21)),
+          terms_set: S.optional(__S(24119, __c753, 23)),
+          type: S.optional(__S(24111, __c753, 15)),
+          wildcard: S.optional(__S(24120, __c753, 24)),
+          wrapper: S.optional(__S(24121, __c753, 25)),
           xy_shape: S.optional(__S(24052, __c751, 20)),
         }),
       ).annotate({ identifier: "CommonQueryDslQueryContainer" });
@@ -75534,7 +75581,7 @@ function __c815(j: number): any {
           enabled_at: S.optional(S.NullOr(S.Number)),
           description: S.optional(S.String),
           source_index: S.optional(S.String),
-          data_selection_query: S.optional(__S(24121, __c753, 25)),
+          data_selection_query: S.optional(__S(24122, __c753, 26)),
           target_index: S.optional(S.String),
           roles: S.optional(__S(32, __c1, 0)),
           page_size: S.optional(S.Number),
@@ -75780,7 +75827,7 @@ function __c825(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
           script: S.optional(S.Unknown),
           slice: S.optional(__S(24128, __c754, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/{index}/_update_by_query", code: 200 })),
@@ -75977,9 +76024,9 @@ function __c832(j: number): any {
           highlight: S.optional(__S(24055, __c751, 23)),
           indices_boost: S.optional(__S(23885, __c746, 13)),
           min_score: S.optional(S.Number),
-          post_filter: S.optional(__S(24121, __c753, 25)),
+          post_filter: S.optional(__S(24122, __c753, 26)),
           profile: S.optional(S.Boolean),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
           rescore: S.optional(S.Unknown),
           script_fields: S.optional(__S(24057, __c751, 25)),
           search_after: S.optional(__S(18978, __c593, 2)),
@@ -76077,7 +76124,7 @@ function __c834(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(__S(24121, __c753, 25)),
+          filter: S.optional(__S(24122, __c753, 26)),
           index_routing: S.optional(S.String),
           is_hidden: S.optional(S.Boolean),
           is_write_index: S.optional(S.Boolean),
@@ -77370,7 +77417,7 @@ function __c877(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
         }).pipe(T.Http({ method: "POST", uri: "/_count", code: 200 })),
       ).annotate({ identifier: "CountRequest" });
   }
@@ -77466,7 +77513,7 @@ function __c880(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
         }).pipe(T.Http({ method: "POST", uri: "/{index}/_count", code: 200 })),
       ).annotate({ identifier: "CountByIndexRequest" });
   }
@@ -77699,7 +77746,7 @@ function __c889(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
           slice: S.optional(__S(24128, __c754, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/{index}/_delete_by_query", code: 200 })),
       ).annotate({ identifier: "DeleteByQueryRequest" });
@@ -78019,7 +78066,7 @@ function __c901(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24121, __c753, 25)),
+          query: S.optional(__S(24122, __c753, 26)),
         }).pipe(T.Http({ method: "POST", uri: "/{index}/_explain/{id}", code: 200 })),
       ).annotate({ identifier: "ExplainRequest" });
     case 1:
@@ -78082,7 +78129,7 @@ function __c904(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          index_filter: S.optional(__S(24121, __c753, 25)),
+          index_filter: S.optional(__S(24122, __c753, 26)),
         }).pipe(T.Http({ method: "POST", uri: "/_field_caps", code: 200 })),
       ).annotate({ identifier: "FieldCapsRequest" });
   }
@@ -78131,7 +78178,7 @@ function __c906(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          index_filter: S.optional(__S(24121, __c753, 25)),
+          index_filter: S.optional(__S(24122, __c753, 26)),
         }).pipe(T.Http({ method: "POST", uri: "/{index}/_field_caps", code: 200 })),
       ).annotate({ identifier: "FieldCapsByIndexRequest" });
   }

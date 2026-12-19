@@ -1,0 +1,73 @@
+{
+  "description": "Four operations take a raw request body the spec does not declare, so they could not be called with one. Observed live (2026-12-19): `POST /dnszone/{zoneId}/import` takes a BIND zone file as its body (two records sent as `application/octet-stream` answered 200 `{\"RecordsSuccessful\":2,\"RecordsFailed\":0,\"RecordsSkipped\":0}` and the records were listed afterwards; text that is not a zone file answered 400 `{\"ErrorKey\":\"dnszone\",\"Message\":\"Import failed. The requested BIND file was not valid.\"}`; with no body it answers 200 with three zeros and imports nothing). `PUT /videolibrary/{id}/watermark`, `PUT /videolibrary/{id}/live/thumbnail` and `PUT /videolibrary/{id}/live/watermark` take the image's bytes: without a body they answer 400 `{\"ErrorKey\":\"request.body.required\",\"Field\":\"RequestBody\",\"Message\":\"Request body must contain the watermark image file\"}` (\"thumbnail image file\" for the thumbnail), and a PNG sent as `application/octet-stream` answers 204, after which the library reports `HasWatermark`, `Live.HasThumbnail` and `Live.HasWatermark` as `true`. Each gets a required raw `body`, sent as `application/octet-stream`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DnsZonePublicImportRequest/members/body",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#httpPayload": {},
+          "smithy.api#required": {},
+          "smithy.api#documentation": "The records to import, as a BIND zone file"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#DnsZonePublicImport/traits/smithy.api#http/bodyMediaType",
+      "value": "application/octet-stream"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#AddWatermarkEndpointAddWatermarkRequest/members/body",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#httpPayload": {},
+          "smithy.api#required": {},
+          "smithy.api#documentation": "The watermark image's bytes"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#AddWatermarkEndpointAddWatermark/traits/smithy.api#http/bodyMediaType",
+      "value": "application/octet-stream"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#AddLiveThumbnailEndpointAddThumbnailRequest/members/body",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#httpPayload": {},
+          "smithy.api#required": {},
+          "smithy.api#documentation": "The thumbnail image's bytes"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#AddLiveThumbnailEndpointAddThumbnail/traits/smithy.api#http/bodyMediaType",
+      "value": "application/octet-stream"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#AddLiveWatermarkEndpointAddWatermarkRequest/members/body",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#httpPayload": {},
+          "smithy.api#required": {},
+          "smithy.api#documentation": "The watermark image's bytes"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#AddLiveWatermarkEndpointAddWatermark/traits/smithy.api#http/bodyMediaType",
+      "value": "application/octet-stream"
+    }
+  ]
+}

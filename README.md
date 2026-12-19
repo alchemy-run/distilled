@@ -28,7 +28,7 @@ Install the provider's package and `effect`:
 npm install @distilled.cloud/cloudflare effect
 ```
 
-Each provider is one package: `@distilled.cloud/aws`, `@distilled.cloud/gcp`,
+Each provider is one package: `@distilled.cloud/aws`, `@distilled.cloud/google`,
 `@distilled.cloud/stripe`, `@distilled.cloud/neon` and the rest. The SDK's own
 README, in `packages/<provider>/`, says which credentials it reads.
 

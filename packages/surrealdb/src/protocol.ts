@@ -6,7 +6,7 @@
  * `core/protocol-rest`:
  *
  *   request:  credentials -> `Authorization: Bearer <apiKey>` +
- *             `Accept: application/json` + base URL (default
+ *             base URL (default
  *             http://127.0.0.1:8000), resolved from the calling fiber on
  *             every request. Namespace/database selection is per-call via
  *             the `NS` / `DB` headers on the generated operations.
@@ -47,7 +47,6 @@ export const SurrealdbProtocol = /*@__PURE__*/ restProtocol({
   credentials: /*@__PURE__*/ Effect.flatten(Credentials),
   baseUrl: (creds) => creds.apiBaseUrl,
   headers: (creds) => ({
-    Accept: "application/json",
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
   }),
   // SurrealDB's error body is `{ code?: string, details?: string,

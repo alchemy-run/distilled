@@ -75,22 +75,13 @@ export type AnthropicBeta =
   | "message-threads-2026-08-12"
   | "analytics-usage-cost-2026-08-24"
   | "experimental-claude-tag-2026-10-21"
-  | "message-batches-2024-09-24"
-  | "prompt-caching-2024-07-31"
-  | "pdfs-2024-09-25"
-  | "token-counting-2024-11-01"
-  | "token-efficient-tools-2025-02-19"
-  | "files-api-2025-04-14"
-  | "extended-cache-ttl-2025-04-11"
-  | "skills-2025-10-02"
-  | "cache-diagnosis-2026-04-07"
-  | "ce-user-management-2026-07-13"
   | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
   | "ce-connectors-2026-09-16"
   | "ce-project-tags-2026-10-09"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
+  | "mcp-client-2026-11-21"
   | "platform-efs-attestation-2026-11-05"
   | "user-profiles-billing-2026-10-01"
   | (string & {});
@@ -794,7 +785,19 @@ export interface BetaRequestMCPToolUseBlock {
   server_name: string;
   type: string;
 }
-export type BetaRequestMCPToolResultBlockContentCase1List = Array<BetaRequestTextBlock>;
+/** An image from an MCP tool's result, sent back from an earlier response. */
+export interface BetaRequestMCPImageBlock {
+  /** The image's media type and base64 data. */
+  source: BetaBase64ImageSource;
+  /** Configures the transformations the server applies to this image before the model observes it. */
+  transformations?: BetaRequestImageTransformations | null | undefined;
+  type: string;
+}
+export type BetaRequestMCPToolResultBlockContentCase1Item =
+  | BetaRequestTextBlock
+  | BetaRequestMCPImageBlock;
+export type BetaRequestMCPToolResultBlockContentCase1List =
+  Array<BetaRequestMCPToolResultBlockContentCase1Item>;
 export type BetaRequestMCPToolResultBlockContent =
   | string
   | BetaRequestMCPToolResultBlockContentCase1List;
@@ -1694,7 +1697,7 @@ export type BetaToolUnion =
   | BetaToolSearchToolRegex20251119
   | BetaMCPToolset
   | BetaWaitTool20261101;
-/** A tool defined by value: `definition` is a `tools` entry (any kind `tools` accepts, an MCP toolset included). An `mcp_toolset` given here also requires the `mcp-client-2026-09-15` beta. */
+/** A tool defined by value: `definition` is a `tools` entry (any kind `tools` accepts, an MCP toolset included). An `mcp_toolset` given here also requires `mcp-client-2026-09-15` or a later MCP beta. */
 export interface BetaToolChangeToolDefinition {
   definition: BetaToolUnion;
   type: string;
@@ -1704,7 +1707,7 @@ export type BetaRequestToolAdditionBlockTool =
   | BetaToolChangeMCPToolReference
   | BetaToolChangeMCPToolsetReference
   | BetaToolChangeToolDefinition;
-/** Mid-conversation directive to make a tool available. ``tool`` is a reference to a tool (or MCP toolset) declared in the request's ``tools``. Under the ``inline-tools-2026-09-15`` beta it may instead be a reference to a tool defined earlier in ``messages``, or a ``tool_definition`` object that carries an inline tool definition in ``definition`` (the same object a ``tools`` entry holds). An ``mcp_toolset`` definition also requires the ``mcp-client-2026-09-15`` beta. The tool is offered to the model from this point in the conversation onward. */
+/** Mid-conversation directive to make a tool available. ``tool`` is a reference to a tool (or MCP toolset) declared in the request's ``tools``. Under the ``inline-tools-2026-09-15`` beta it may instead be a reference to a tool defined earlier in ``messages``, or a ``tool_definition`` object that carries an inline tool definition in ``definition`` (the same object a ``tools`` entry holds). An ``mcp_toolset`` definition also requires ``mcp-client-2026-09-15`` or a later MCP beta. The tool is offered to the model from this point in the conversation onward. */
 export interface BetaRequestToolAdditionBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null | undefined;
@@ -2432,7 +2435,17 @@ export interface BetaResponseMCPToolUseBlock {
   server_name: string;
   type: string;
 }
-export type BetaResponseMCPToolResultBlockContentCase1List = Array<BetaResponseTextBlock>;
+/** An image that an MCP tool returned. A `text` block takes the place of an image that is left out. */
+export interface BetaResponseMCPImageBlock {
+  /** The image's media type and base64 data. */
+  source: BetaBase64ImageSource;
+  type: string;
+}
+export type BetaResponseMCPToolResultBlockContentCase1Item =
+  | BetaResponseTextBlock
+  | BetaResponseMCPImageBlock;
+export type BetaResponseMCPToolResultBlockContentCase1List =
+  Array<BetaResponseMCPToolResultBlockContentCase1Item>;
 export type BetaResponseMCPToolResultBlockContent =
   | string
   | BetaResponseMCPToolResultBlockContentCase1List;

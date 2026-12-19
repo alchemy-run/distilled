@@ -76,6 +76,28 @@ export class DiskNotReady
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** Daytona error `IDEMPOTENCY_KEY_REUSED` (HTTP 409, source `DAYTONA_API`). */
+export class IdempotencyKeyReused
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<IdempotencyKeyReused>()("IdempotencyKeyReused", {
+      message: S.String,
+      source: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      trace_id: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withConflictError),
+    [{ status: 409, body: { "/code": "IDEMPOTENCY_KEY_REUSED" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
+  declare readonly body?: ErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 /** Daytona error `IDLE_OUT_OF_RANGE` (HTTP 400, source `DAYTONA_API`). */
 export class IdleOutOfRange
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -504,6 +526,22 @@ export interface AsyncOperation {
   /** The resource's lifecycle status at acceptance. */
   status: string;
 }
+export interface CreateImageCopyRequest {
+  /** The organization ID */
+  org_id: string;
+  /** A UUID scoped to this organization and region. Reuse it for exact retries. It stays reserved for the lifetime of the destination image and for 24 hours after deletion. */
+  idempotencyKey?: string | undefined;
+  /** The project that will own the new image. */
+  destination_project_id: string;
+  /** A permanent image name in the destination project. */
+  name: string;
+  /** The source image's home region ID. */
+  region_id: string;
+  /** The source image ID. Image names are not accepted. */
+  source_image_id: string;
+  /** The project that owns the source image. */
+  source_project_id: string;
+}
 export interface CreateSandboxImageRequest {
   /** The sandbox ID */
   sandbox_id: string;
@@ -692,6 +730,28 @@ export interface GetImageBuildLogsUrlRequest {
 export interface BuildLogsUrl {
   /** The URL for reading the build logs. */
   url: string;
+}
+export interface GetImageCopyRequest {
+  /** The organization ID */
+  org_id: string;
+  /** The destination image ID */
+  image_id: string;
+  /** The destination project ID. */
+  destination_project_id: string;
+  /** The home region ID supplied when creating the copy. */
+  region_id: string;
+  /** Block until the resource reaches this status or a terminal status. Omit to return immediately. */
+  wait?: string | undefined;
+  /** Maximum time to block, in milliseconds. Default 30000, maximum 60000. */
+  timeout_ms?: number | undefined;
+}
+export interface ImageCopy {
+  /** The reason a copy failed, or null. */
+  error?: string | null | undefined;
+  /** The destination image ID. */
+  id: string;
+  /** The copy status, pending, ready or failed. */
+  status: string;
 }
 export interface ListImageBuildsRequest {
   /** The image ID or name */
@@ -1101,6 +1161,42 @@ export const createImage: API.OperationMethod<
   span: "CreateImage",
 }));
 
+export type CreateImageCopyError =
+  | ImageNameReserved
+  | ImageNameTaken
+  | IdempotencyKeyReused
+  | ImageTooLarge
+  | RateLimited
+  | Overloaded
+  | LimitExceeded
+  | DeleteLockTimeout
+  | DaytonaOpError;
+/** Create a one-time image copy in another project Creates a one-time copy of a named Linux image in another project in this organization, including its files and environment values. The copy has its own ID and storage charges, and later changes or deletions in either project never affect the other image. An Admin can grant an organization key access to copy between eligible projects including restricted projects, while a user needs permission to read the source and write to the destination. */
+export const createImageCopy: API.OperationMethod<
+  CreateImageCopyRequest,
+  AsyncOperation,
+  CreateImageCopyError,
+  DaytonaOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(48, __c6, 0) as any as S.Schema<CreateImageCopyRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<AsyncOperation>,
+  errors: [
+    ImageNameReserved,
+    ImageNameTaken,
+    IdempotencyKeyReused,
+    ImageTooLarge,
+    RateLimited,
+    Overloaded,
+    LimitExceeded,
+    DeleteLockTimeout,
+  ],
+  serviceErrors: DaytonaServiceErrors,
+  protocol: DaytonaProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateImageCopy",
+}));
+
 export type CreateSandboxImageError =
   | IdleOutOfRange
   | ImageNameReserved
@@ -1121,7 +1217,7 @@ export const createSandboxImage: API.OperationMethod<
   CreateSandboxImageError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<CreateSandboxImageRequest>,
+  input: __S(56, __c7, 0) as any as S.Schema<CreateSandboxImageRequest>,
   output: __S(40, __c5, 0) as any as S.Schema<AsyncOperation>,
   errors: [
     IdleOutOfRange,
@@ -1157,8 +1253,8 @@ export const deleteImage: API.OperationMethod<
   DeleteImageError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<DeleteImageRequest>,
-  output: __S(57, __c7, 1) as any as S.Schema<DeleteImageResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<DeleteImageRequest>,
+  output: __S(65, __c8, 1) as any as S.Schema<DeleteImageResponse>,
   errors: [SandboxTransitionInProgress, RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1180,8 +1276,8 @@ export const getImage: API.OperationMethod<
   GetImageError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<GetImageRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<Image>,
+  input: __S(72, __c9, 0) as any as S.Schema<GetImageRequest>,
+  output: __S(96, __c12, 0) as any as S.Schema<Image>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1203,14 +1299,37 @@ export const getImageBuildLogsUrl: API.OperationMethod<
   GetImageBuildLogsUrlError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetImageBuildLogsUrlRequest>,
-  output: __S(97, __c12, 1) as any as S.Schema<BuildLogsUrl>,
+  input: __S(104, __c13, 0) as any as S.Schema<GetImageBuildLogsUrlRequest>,
+  output: __S(105, __c13, 1) as any as S.Schema<BuildLogsUrl>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetImageBuildLogsUrl",
+}));
+
+export type GetImageCopyError =
+  | RateLimited
+  | Overloaded
+  | LimitExceeded
+  | DeleteLockTimeout
+  | DaytonaOpError;
+/** Get an image copy Returns the destination image ID and copy status. Optionally waits for a requested status or for the copy to become ready or failed. If the wait expires, the response contains the latest status and the copy continues. */
+export const getImageCopy: API.OperationMethod<
+  GetImageCopyRequest,
+  ImageCopy,
+  GetImageCopyError,
+  DaytonaOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(112, __c14, 0) as any as S.Schema<GetImageCopyRequest>,
+  output: __S(113, __c14, 1) as any as S.Schema<ImageCopy>,
+  errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
+  serviceErrors: DaytonaServiceErrors,
+  protocol: DaytonaProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetImageCopy",
 }));
 
 export type ListImageBuildsError =
@@ -1228,8 +1347,8 @@ export const listImageBuilds: API.PaginatedOperationMethod<
   ImageBuild
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(104, __c13, 0) as any as S.Schema<ListImageBuildsRequest>,
-    output: __S(106, __c13, 2) as any as S.Schema<ImageBuildPage>,
+    input: __S(120, __c15, 0) as any as S.Schema<ListImageBuildsRequest>,
+    output: __S(122, __c15, 2) as any as S.Schema<ImageBuildPage>,
     errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
     serviceErrors: DaytonaServiceErrors,
     protocol: DaytonaProtocol,
@@ -1264,8 +1383,8 @@ export const searchImages: API.PaginatedOperationMethod<
   ImageListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(113, __c14, 1) as any as S.Schema<SearchImagesRequest>,
-    output: __S(116, __c14, 4) as any as S.Schema<ImageSearchPage>,
+    input: __S(129, __c16, 1) as any as S.Schema<SearchImagesRequest>,
+    output: __S(132, __c16, 4) as any as S.Schema<ImageSearchPage>,
     errors: [
       RateLimited,
       Overloaded,
@@ -1305,8 +1424,8 @@ export const updateImage: API.OperationMethod<
   UpdateImageError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<UpdateImageRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<Image>,
+  input: __S(136, __c17, 0) as any as S.Schema<UpdateImageRequest>,
+  output: __S(96, __c12, 0) as any as S.Schema<Image>,
   errors: [
     ImageNameReserved,
     ImageNameTaken,
@@ -1335,7 +1454,7 @@ export const uploadCompleteBuildContext: API.OperationMethod<
   UploadCompleteBuildContextError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<UploadCompleteBuildContextRequest>,
+  input: __S(144, __c18, 0) as any as S.Schema<UploadCompleteBuildContextRequest>,
   output: __S(26, __c3, 2) as any as S.Schema<BuildContextUpload>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
@@ -1465,6 +1584,24 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          org_id: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+          destination_project_id: S.String,
+          name: S.String,
+          region_id: S.String,
+          source_image_id: S.String,
+          source_project_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/orgs/{org_id}/image-copies", code: 200 })),
+      ).annotate({ identifier: "CreateImageCopyRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           sandbox_id: S.String.pipe(T.Label()),
           idle_expiry_seconds: S.optional(S.NullOr(S.Number)),
           name: S.optional(S.NullOr(S.String)),
@@ -1472,7 +1609,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CreateSandboxImageRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1485,7 +1622,7 @@ function __c7(j: number): any {
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteImageResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1498,7 +1635,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetImageRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1522,7 +1659,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "ImageBuild" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1535,7 +1672,7 @@ function __c10(j: number): any {
       return S.Array(S.String);
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1554,14 +1691,14 @@ function __c11(j: number): any {
           format_outdated: S.Boolean,
           format_version: S.Number,
           id: S.String,
-          imported_from: S.optional(__S(80, __c10, 0)),
-          last_build: S.optional(S.NullOr(__S(72, __c9, 0))),
+          imported_from: S.optional(__S(88, __c11, 0)),
+          last_build: S.optional(S.NullOr(__S(80, __c10, 0))),
           layer_count: S.optional(S.NullOr(S.Number)),
           name: S.optional(S.NullOr(S.String)),
           origin: S.String,
           platform: S.Boolean,
           region_id: S.String,
-          region_ids: __S(81, __c10, 1),
+          region_ids: __S(89, __c11, 1),
           retention: S.String,
           source: S.optional(S.NullOr(S.Unknown)),
           status: S.String,
@@ -1570,7 +1707,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "Image" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1587,7 +1724,32 @@ function __c12(j: number): any {
       ).annotate({ identifier: "BuildLogsUrl" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          org_id: S.String.pipe(T.Label()),
+          image_id: S.String.pipe(T.Label()),
+          destination_project_id: S.String.pipe(T.Query()),
+          region_id: S.String.pipe(T.Query()),
+          wait: S.optional(S.String.pipe(T.Query())),
+          timeout_ms: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/orgs/{org_id}/image-copies/{image_id}", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetImageCopyRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          error: S.optional(S.NullOr(S.String)),
+          id: S.String,
+          status: S.String,
+        }),
+      ).annotate({ identifier: "ImageCopy" });
+  }
+}
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1599,17 +1761,17 @@ function __c13(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/images/{id}/builds", code: 200 })),
       ).annotate({ identifier: "ListImageBuildsRequest" });
     case 1:
-      return S.Array(__S(72, __c9, 0));
+      return S.Array(__S(80, __c10, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          image_builds: __S(105, __c13, 1),
+          image_builds: __S(121, __c15, 1),
           next_cursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ImageBuildPage" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -1619,9 +1781,9 @@ function __c14(j: number): any {
           q: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
           name_prefix: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(__S(112, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
-          class: S.optional(__S(112, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
-          origin: S.optional(__S(112, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
+          status: S.optional(__S(128, __c16, 0).pipe(T.Query(), T.CommaDelimited())),
+          class: S.optional(__S(128, __c16, 0).pipe(T.Query(), T.CommaDelimited())),
+          origin: S.optional(__S(128, __c16, 0).pipe(T.Query(), T.CommaDelimited())),
           region_ids: S.optional(S.String.pipe(T.Query())),
           sandbox_id: S.optional(S.String.pipe(T.Query())),
           anonymous: S.optional(S.Boolean.pipe(T.Query())),
@@ -1654,14 +1816,14 @@ function __c14(j: number): any {
           format_outdated: S.Boolean,
           format_version: S.Number,
           id: S.String,
-          imported_from: S.optional(__S(80, __c10, 0)),
-          last_build: S.optional(S.NullOr(__S(72, __c9, 0))),
+          imported_from: S.optional(__S(88, __c11, 0)),
+          last_build: S.optional(S.NullOr(__S(80, __c10, 0))),
           layer_count: S.optional(S.NullOr(S.Number)),
           name: S.optional(S.NullOr(S.String)),
           origin: S.String,
           platform: S.Boolean,
           region_id: S.String,
-          region_ids: __S(81, __c10, 1),
+          region_ids: __S(89, __c11, 1),
           retention: S.String,
           source: S.optional(S.NullOr(S.Unknown)),
           status: S.String,
@@ -1669,11 +1831,11 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "ImageListItem" });
     case 3:
-      return S.Array(__S(114, __c14, 2));
+      return S.Array(__S(130, __c16, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          images: __S(115, __c14, 3),
+          images: __S(131, __c16, 3),
           next_cursor: S.optional(S.NullOr(S.String)),
           total: S.Number,
           total_relation: S.String,
@@ -1681,7 +1843,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "ImageSearchPage" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1693,7 +1855,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "UpdateImageRequest" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

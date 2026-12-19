@@ -35,7 +35,7 @@ export interface DisableProjectWorkflowRequest {
 }
 /** Null for a model that takes no reasoning effort. */
 export type WorkflowAgentReasoningEffort = "low" | "medium" | "high";
-/** Empty for a separate conversation per run, or [change.closed] for one conversation per Change shared by steps using this agent. */
+/** When the declared agent's shared conversation ends; always [change.closed] for one conversation per Change across steps naming this declaration. */
 export type WorkflowAgentUntilList = Array<string>;
 export interface WorkflowAgent {
   /** The declared agent's id (ULID); stable while it keeps its name in the workflow. Renaming it makes a new one. */
@@ -48,7 +48,7 @@ export interface WorkflowAgent {
   name: string;
   /** Null for a model that takes no reasoning effort. */
   reasoning_effort: WorkflowAgentReasoningEffort | null;
-  /** Empty for a separate conversation per run, or [change.closed] for one conversation per Change shared by steps using this agent. */
+  /** When the declared agent's shared conversation ends; always [change.closed] for one conversation per Change across steps naming this declaration. */
   until: WorkflowAgentUntilList | null;
   /** The Entire catalog agent the declaration builds on, as written under use (entire/<id>@<version>); null when the declaration defines its own model and instructions. */
   use: string | null;
@@ -87,7 +87,7 @@ export interface WorkflowError {
   /** What is wrong, in one sentence naming the key as the file writes it. */
   message: string;
 }
-/** What is wrong with the file at file.commit, empty when nothing is. While it has any, on is null, agents, classifiers and steps are empty, and none of its steps runs. */
+/** Errors in the file at file.commit, empty when valid. When non-empty, on is null and agents, classifiers, and steps are empty on this read. Heads keep using the last valid version until a push fixes the file, unless the file never parsed or exceeds the 32-workflow limit. */
 export type WorkflowErrorsList = Array<WorkflowError>;
 export interface WorkflowFileRef {
   /** The default-branch commit the file was read at. */
@@ -126,24 +126,24 @@ export interface WorkflowAfterField {
   /** A boolean field's expected value. */
   is?: boolean | undefined;
 }
-/** Tests on its output fields, every one of which must hold; a test on a step that errored or was skipped does not. Absent when outcome is set. */
+/** Tests on its output fields, every one of which must hold; a test on a step that errored or was skipped does not. Absent when outcome is set or when waiting for any settled outcome (after: all). */
 export type WorkflowAfterStepFieldsList = Array<WorkflowAfterField>;
-/** clean: its run filed no findings itself. findings: its run filed findings itself. Absent when fields is set. */
+/** clean: its run filed no findings itself. findings: its run filed findings itself. Absent when fields is set or when waiting for any settled outcome (after: all). */
 export type WorkflowAfterStepOutcome = "clean" | "findings";
 export interface WorkflowAfterStep {
-  /** Tests on its output fields, every one of which must hold; a test on a step that errored or was skipped does not. Absent when outcome is set. */
+  /** Tests on its output fields, every one of which must hold; a test on a step that errored or was skipped does not. Absent when outcome is set or when waiting for any settled outcome (after: all). */
   fields?: WorkflowAfterStepFieldsList | null | undefined;
-  /** clean: its run filed no findings itself. findings: its run filed findings itself. Absent when fields is set. */
+  /** clean: its run filed no findings itself. findings: its run filed findings itself. Absent when fields is set or when waiting for any settled outcome (after: all). */
   outcome?: WorkflowAfterStepOutcome | undefined;
   /** The other step's name in the workflow. */
   step: string;
 }
-/** In the order written. */
+/** In the order written, or in file order for after: all. */
 export type WorkflowAfterStepsList = Array<WorkflowAfterStep>;
 export interface WorkflowAfter {
   /** all: every entry must hold. any: one must. */
   match: WorkflowAfterMatch;
-  /** In the order written. */
+  /** In the order written, or in file order for after: all. */
   steps: WorkflowAfterStepsList | null;
 }
 export interface WorkflowIfClassifier {
@@ -193,7 +193,7 @@ export interface WorkflowStep {
   after: WorkflowAfter | null;
   /** What the step wrote under agent: an Entire catalog reference (entire/<id>@<version>) or the name of a declared agent under agents (when declared_agent_id is set); null for an inline step. */
   agent: string | null;
-  /** The id (ULID) of the workflow's declared agent (under agents) when agent names one; null for a direct Entire catalog reference or an inline step. */
+  /** The id (ULID) of the workflow's declared agent (under agents) when agent names one, sharing one conversation per Change across steps naming it; null for a direct Entire catalog reference or an inline step (which get a fresh conversation each run). */
   declared_agent_id: string | null;
   /** The step's id (ULID). A run or a finding names it as its agent's id (agent.id, agent_id): to them a step is an agent like one made in the dashboard. Renaming the step makes a new one. */
   id: string;
@@ -212,7 +212,7 @@ export interface WorkflowStep {
   /** Null for a model that takes no reasoning effort. */
   reasoning_effort: WorkflowStepReasoningEffort | null;
   runs_on: WorkflowStepRunsOn;
-  /** Its time limit as a duration (90s, 10m, 30m). */
+  /** Resolved step time limit as a duration string such as 15m or 30m, from timeout_minutes or the referenced agent's default. */
   timeout: string;
 }
 /** Its steps, in the file's order. */
@@ -226,11 +226,11 @@ export interface Workflow {
   classifiers: WorkflowClassifiersList | null;
   /** When the file was first seen on the default branch. */
   created_at: string;
-  /** When the workflow was disabled; null while it is enabled. A disabled workflow's steps do not run, on their own or by hand. Kept through edits to the file; gone with the file. */
+  /** When the workflow was disabled, or null when enabled. A disabled workflow's steps do not run automatically or manually. Disabling persists through edits and file removal, and clears if a removed file is restored. */
   disabled_at: string | null;
   /** Who disabled it; null while it is enabled. */
   disabled_by: ConfigActor | null;
-  /** What is wrong with the file at file.commit, empty when nothing is. While it has any, on is null, agents, classifiers and steps are empty, and none of its steps runs. */
+  /** Errors in the file at file.commit, empty when valid. When non-empty, on is null and agents, classifiers, and steps are empty on this read. Heads keep using the last valid version until a push fixes the file, unless the file never parsed or exceeds the 32-workflow limit. */
   errors: WorkflowErrorsList | null;
   file: WorkflowFileRef;
   /** Workflow id (ULID); stable while the file keeps its name. A removed file that returns keeps it. */
@@ -287,7 +287,7 @@ export interface ConfigPageWorkflow {
   next_cursor?: string | undefined;
 }
 export type DisableProjectWorkflowError = EntireOpError;
-/** Disable a workflow Sets the workflow's disabled_at and disabled_by, and returns the workflow. None of its steps runs, on its own or by hand, and their queued and running runs are canceled. The file is unchanged, and the state stays through edits to it. Already in that state returns 200 and keeps who set it and when; a repeated disable still cancels its steps' runs. A removed workflow is disabled and enabled the same: open Changes pinned before its removal still run its steps until their next push. Requires canManageAgents and pull on the workflow's repository. Route requests to the project's API URL returned by Core. */
+/** Disable a workflow Sets disabled_at and disabled_by, cancels queued and running runs of its steps, and prevents new runs. Repeating disable returns 200, keeps the original disabled_at and disabled_by, and cancels any active runs. The workflow file is unchanged, and a removed workflow can be disabled or enabled the same way for open Changes pinned before its removal. Requires canManageAgents and pull on the workflow's repository. Route requests to the project's API URL returned by Core. */
 export const disableProjectWorkflow: API.OperationMethod<
   DisableProjectWorkflowRequest,
   Workflow,
@@ -305,7 +305,7 @@ export const disableProjectWorkflow: API.OperationMethod<
 }));
 
 export type EnableProjectWorkflowError = EntireOpError;
-/** Enable a workflow Sets the workflow's disabled_at and disabled_by, and returns the workflow. Its steps are required again at once on the current head of every open Change, and start there. The file is unchanged, and the state stays through edits to it. Already in that state returns 200 and keeps who set it and when; a repeated disable still cancels its steps' runs. A removed workflow is disabled and enabled the same: open Changes pinned before its removal still run its steps until their next push. Requires canManageAgents and pull on the workflow's repository. Route requests to the project's API URL returned by Core. */
+/** Enable a workflow Clears disabled_at and disabled_by. Eligible steps on open Changes pinned to this workflow are reevaluated at their current head without a new push. Repeating enable returns 200 with no change. The workflow file is unchanged, and a removed workflow can be disabled or enabled the same way for open Changes pinned before its removal. Requires canManageAgents and pull on the workflow's repository. Route requests to the project's API URL returned by Core. */
 export const enableProjectWorkflow: API.OperationMethod<
   EnableProjectWorkflowRequest,
   Workflow,

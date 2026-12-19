@@ -55,7 +55,6 @@ export const MuxProtocol = /*@__PURE__*/ restProtocol({
   baseUrl: (creds) => creds.apiBaseUrl,
   headers: (creds) => ({
     Authorization: authorizationHeader(creds.auth),
-    Accept: "application/json",
   }),
   errorEnvelope: muxError,
   unknownError: (info) => new UnknownMuxError(unknownErrorProps(info)),

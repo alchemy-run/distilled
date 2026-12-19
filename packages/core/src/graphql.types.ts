@@ -17,9 +17,11 @@ import type {
   FieldWithArgs,
   GqlError,
   GraphQLFailure,
+  GraphQLParseError,
   GraphQLTransportError,
   OpaqueMapped,
   OpaqueScalar,
+  QueryCallbackError,
   UnknownGraphQLError,
   UnwrapOpaqueScalar,
 } from "./graphql.ts";
@@ -43,7 +45,7 @@ type _Projects = Assert<
 >;
 type _Flag = Assert<Equal<Unwrapped["flag"], boolean>>;
 
-// U+2500U+2500 Errors U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500
+// -- Errors --
 declare class NotFound {
   readonly _tag: "NotFound";
   readonly message: string;
@@ -66,9 +68,7 @@ type ErrorPlan = {
   readonly lookup: typeof lookup;
 };
 
-type _FieldsKeepRootErrors = Assert<
-  Equal<(typeof project.name)["errorType"], NotFound | RateLimited>
->;
+type _FieldsKeepRootErrors = Assert<Equal<(typeof project.name)["~error"], NotFound | RateLimited>>;
 type _PlanError = Assert<Equal<PlanError<ErrorPlan>, NotFound | RateLimited | "lookup-failed">>;
 type _NoErrors = Assert<Equal<PlanError<{ literal: 1 }>, never>>;
 type _QueryError = Assert<
@@ -78,13 +78,27 @@ type _QueryError = Assert<
       | GraphQLFailure<NotFound | UnknownGraphQLError>
       | UnknownGraphQLError
       | GraphQLTransportError
+      | GraphQLParseError
+      | QueryCallbackError
       | GqlError
     >,
     NotFound
   >
 >;
 
-// U+2500U+2500 Pagination U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500
+declare const nullableList: Query<ReadonlyArray<{ readonly name: string }> | null>;
+const _nullListChecks = () => {
+  const mapped = nullableList.pipe(mapQuery((item) => item.name));
+  const filtered = nullableList.pipe(
+    filterQuery((item) => item.name.pipe(mapQuery((name) => name !== ""))),
+  );
+  type _MapKeepsNull = Assert<Equal<UnwrapPlan<typeof mapped>, ReadonlyArray<string> | null>>;
+  type _FilterKeepsNull = Assert<
+    Equal<UnwrapPlan<typeof filtered>, ReadonlyArray<{ readonly name: string }> | null>
+  >;
+};
+
+// -- Pagination --
 declare const services: Query<ReadonlyArray<{ name: string }>, NotFound>;
 type PagedItems = ReturnType<typeof itemsQuery<{ name: string }, NotFound>>;
 type _ItemsValue = Assert<Equal<Stream.Success<PagedItems>, { name: string }>>;
@@ -96,13 +110,13 @@ type _ItemsError = Assert<
 >;
 export type _Services = typeof services;
 
-// U+2500U+2500 Nullability U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500
+// -- Nullability --
 declare const nullable: Query<{
   owner: { name: string; tags: ReadonlyArray<string> | null } | null;
 }>;
 type _NullParent = Assert<Equal<UnwrapPlan<typeof nullable.owner.name>, string | null>>;
 
-// U+2500U+2500 Query.map on objects U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500U+2500
+// -- Query.map on objects --
 declare const service: Query<{
   name: string;
   stars: number;
@@ -398,6 +412,7 @@ export type _UnwrapReadonlyList = typeof unwrapReadonlyList;
 export type _UnwrapMutableList = typeof unwrapMutableList;
 export type _GenericCallbacks = typeof genericCallbacks;
 type _Keep = [
+  typeof _nullListChecks,
   typeof _opaqueChecks,
   typeof _scalarListChecks,
   typeof _mappedChainedChecks,

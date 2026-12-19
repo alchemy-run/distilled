@@ -1,0 +1,38 @@
+{
+  "description": "Page Shield's three lists. Each takes `page` and `perPage` (spec: \"The page number of results\", \"(Default: 10) The amount of results returned on one page\") and returns the items in `data` beside `page: { totalCount, totalPages, currentPage, nextPage, pageSize }`. `nextPage` is the next page's number and `null` on the last page (live, 2026-12-18: two rate limits, `GET /shield/rate-limits/247277?page=1&perPage=1` -> `\"page\":{\"totalCount\":2,\"totalPages\":2,\"currentPage\":1,\"nextPage\":2,\"pageSize\":1}`, `?page=2&perPage=1` -> `\"nextPage\":null`; `GET /shield/shield-zones?page=1&perPage=1` with one zone -> `\"nextPage\":null`). A page past the end has no items (`?page=9&perPage=1` -> `{\"data\":[],\"page\":{...,\"currentPage\":9,\"nextPage\":10,...}}`), and an empty rate limit or custom rule list has `\"page\":null`. `GET /shield/waf/custom-rules/{shieldZoneId}` shares the parameters and the envelope in the spec; the Basic plan allows no custom rule, so only its empty page was seen.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetShieldZoneConfigurations/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "outputToken": "page.nextPage",
+        "items": "data",
+        "pageSize": "perPage"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetRateLimits/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "outputToken": "page.nextPage",
+        "items": "data",
+        "pageSize": "perPage"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetCustomWAFRules/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "outputToken": "page.nextPage",
+        "items": "data",
+        "pageSize": "perPage"
+      }
+    }
+  ]
+}

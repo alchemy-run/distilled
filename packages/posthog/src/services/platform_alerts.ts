@@ -906,6 +906,8 @@ export interface TracesPlatformAlertCondition {
   threshold_operator: TracesAlertThresholdOperator | (string & {});
   /** Time window in minutes that each check measures. */
   window_minutes: WindowMinutesEnum | (number & {});
+  /** For error_rate and latency only: a window with fewer requests than this counts as no data, which never breaches. Keeps a few slow or failed requests in a quiet window from firing the alert. */
+  min_requests?: number | null | undefined;
 }
 export interface TracesPlatformAlertConfig {
   /** The requests the alert measures. */
@@ -1051,7 +1053,7 @@ export interface CreatePlatformAlertRequest {
   project_id: string;
   body?: PlatformAlertConfigurationCreate | undefined;
 }
-/** * `logs` - Logs * `insight` - Insight * `warehouse_source` - Warehouse source * `warehouse_destination` - Warehouse destination * `metrics` - Metrics * `traces` - Traces * `error_tracking` - Error tracking * `data_modeling` - Data modeling * `data_quality` - Data quality */
+/** * `logs` - Logs * `insight` - Insight * `warehouse_source` - Warehouse source * `warehouse_destination` - Warehouse destination * `metrics` - Metrics * `traces` - Traces * `error_tracking` - Error tracking * `billing` - Billing * `data_modeling` - Data modeling * `data_quality` - Data quality */
 export type PlatformAlertConfigurationSourceKindEnum =
   | "logs"
   | "insight"
@@ -1060,6 +1062,7 @@ export type PlatformAlertConfigurationSourceKindEnum =
   | "metrics"
   | "traces"
   | "error_tracking"
+  | "billing"
   | "data_modeling"
   | "data_quality";
 /** * `threshold` - Threshold * `appearance` - Appearance */
@@ -1165,7 +1168,7 @@ export interface PlatformAlertConfiguration {
   name: string;
   /** Whether the alert is evaluated on schedule. */
   enabled: boolean;
-  /** Product whose data the alert evaluates. * `logs` - Logs * `insight` - Insight * `warehouse_source` - Warehouse source * `warehouse_destination` - Warehouse destination * `metrics` - Metrics * `traces` - Traces * `error_tracking` - Error tracking * `data_modeling` - Data modeling * `data_quality` - Data quality */
+  /** Product whose data the alert evaluates. * `logs` - Logs * `insight` - Insight * `warehouse_source` - Warehouse source * `warehouse_destination` - Warehouse destination * `metrics` - Metrics * `traces` - Traces * `error_tracking` - Error tracking * `billing` - Billing * `data_modeling` - Data modeling * `data_quality` - Data quality */
   source_kind: PlatformAlertConfigurationSourceKindEnum;
   /** How the alert's checks decide. threshold compares a value with a bound. appearance announces each new, or returning, identity once, such as a new log pattern. * `threshold` - Threshold * `appearance` - Appearance */
   alert_kind: PlatformAlertKindEnum;
@@ -1229,6 +1232,7 @@ export interface PlatformAlertConfiguration {
   destination_types: PlatformAlertConfigurationDestinationTypesList;
 }
 export type CreatePlatformAlertsDestinationRequestSourceKindItem =
+  | "billing"
   | "data_modeling"
   | "data_quality"
   | "error_tracking"
@@ -1310,6 +1314,7 @@ export interface PlatformAlertDestination {
   pagerduty_region?: PagerDutyRegionEnum | undefined;
 }
 export type CreatePlatformAlertsSnoozeRequestSourceKindItem =
+  | "billing"
   | "data_modeling"
   | "data_quality"
   | "error_tracking"
@@ -1332,6 +1337,7 @@ export interface CreatePlatformAlertsSnoozeRequest {
   snooze_until: string | null;
 }
 export type CreatePlatformAlertsSnoozeGroupRequestSourceKindItem =
+  | "billing"
   | "data_modeling"
   | "data_quality"
   | "error_tracking"
@@ -1356,6 +1362,7 @@ export interface CreatePlatformAlertsSnoozeGroupRequest {
   snooze_until: string | null;
 }
 export type CreatePlatformAlertsTestRequestSourceKindItem =
+  | "billing"
   | "data_modeling"
   | "data_quality"
   | "error_tracking"
@@ -1377,6 +1384,7 @@ export interface CreatePlatformAlertsTestRequest {
 }
 export interface CreatePlatformAlertsTestResponse {}
 export type GetPlatformAlertRequestSourceKindItem =
+  | "billing"
   | "data_modeling"
   | "data_quality"
   | "error_tracking"
@@ -1401,7 +1409,7 @@ export interface GetPlatformAlertsFacetRequest {
   project_id: string;
 }
 export interface PlatformAlertSourceKindFacetValue {
-  /** The source kind, as `source_kind` takes it. * `logs` - Logs * `insight` - Insight * `warehouse_source` - Warehouse source * `warehouse_destination` - Warehouse destination * `metrics` - Metrics * `traces` - Traces * `error_tracking` - Error tracking * `data_modeling` - Data modeling * `data_quality` - Data quality */
+  /** The source kind, as `source_kind` takes it. * `logs` - Logs * `insight` - Insight * `warehouse_source` - Warehouse source * `warehouse_destination` - Warehouse destination * `metrics` - Metrics * `traces` - Traces * `error_tracking` - Error tracking * `billing` - Billing * `data_modeling` - Data modeling * `data_quality` - Data quality */
   value: PlatformAlertConfigurationSourceKindEnum;
   /** How many alerts are of this source kind. */
   count: number;
@@ -1420,6 +1428,7 @@ export type ListPlatformAlertsRequestSourceKind =
   | "metrics"
   | "traces"
   | "error_tracking"
+  | "billing"
   | "data_modeling"
   | "data_quality";
 export interface ListPlatformAlertsRequest {
@@ -1433,7 +1442,7 @@ export interface ListPlatformAlertsRequest {
   limit?: number | undefined;
   /** The initial index from which to return the results. */
   offset?: number | undefined;
-  /** Only alerts of this source kind, such as metrics. A kind the caller cannot read returns no alerts. * `logs` - Logs * `insight` - Insight * `warehouse_source` - Warehouse source * `warehouse_destination` - Warehouse destination * `metrics` - Metrics * `traces` - Traces * `error_tracking` - Error tracking * `data_modeling` - Data modeling * `data_quality` - Data quality */
+  /** Only alerts of this source kind, such as metrics. A kind the caller cannot read returns no alerts. * `logs` - Logs * `insight` - Insight * `warehouse_source` - Warehouse source * `warehouse_destination` - Warehouse destination * `metrics` - Metrics * `traces` - Traces * `error_tracking` - Error tracking * `billing` - Billing * `data_modeling` - Data modeling * `data_quality` - Data quality */
   source_kind?: ListPlatformAlertsRequestSourceKind | (string & {}) | undefined;
 }
 export type PaginatedPlatformAlertConfigurationListResultsList = Array<PlatformAlertConfiguration>;
@@ -1444,6 +1453,7 @@ export interface PaginatedPlatformAlertConfigurationList {
   results: PaginatedPlatformAlertConfigurationListResultsList;
 }
 export type ListPlatformAlertsDestinationsRequestSourceKindItem =
+  | "billing"
   | "data_modeling"
   | "data_quality"
   | "error_tracking"
@@ -1466,6 +1476,7 @@ export interface ListPlatformAlertsDestinationsRequest {
 export type ListPlatformAlertsDestinationsResponseBodyList = Array<PlatformAlertDestination>;
 export type ListPlatformAlertsDestinationsResponse = ListPlatformAlertsDestinationsResponseBodyList;
 export type ListPlatformAlertsEventsRequestSourceKindItem =
+  | "billing"
   | "data_modeling"
   | "data_quality"
   | "error_tracking"
@@ -1520,6 +1531,7 @@ export interface PlatformAlertEvent {
 export type ListPlatformAlertsEventsResponseBodyList = Array<PlatformAlertEvent>;
 export type ListPlatformAlertsEventsResponse = ListPlatformAlertsEventsResponseBodyList;
 export type PlatformAlertsDestinationsDeleteCreateRequestSourceKindItem =
+  | "billing"
   | "data_modeling"
   | "data_quality"
   | "error_tracking"
@@ -1545,6 +1557,7 @@ export interface PlatformAlertsDestinationsDeleteCreateRequest {
 }
 export interface PlatformAlertsDestinationsDeleteCreateResponse {}
 export type PlatformAlertsDestroyRequestSourceKindItem =
+  | "billing"
   | "data_modeling"
   | "data_quality"
   | "error_tracking"
@@ -1566,6 +1579,7 @@ export interface PlatformAlertsDestroyRequest {
 }
 export interface PlatformAlertsDestroyResponse {}
 export type PlatformAlertsResetCreateRequestSourceKindItem =
+  | "billing"
   | "data_modeling"
   | "data_quality"
   | "error_tracking"
@@ -1586,6 +1600,7 @@ export interface PlatformAlertsResetCreateRequest {
   source_kind?: PlatformAlertsResetCreateRequestSourceKindList | undefined;
 }
 export type UpdatePlatformAlertRequestSourceKindItem =
+  | "billing"
   | "data_modeling"
   | "data_quality"
   | "error_tracking"
@@ -1978,6 +1993,7 @@ export interface UpdatePlatformAlertRequest {
   body?: PlatformAlertConfigurationEdit | undefined;
 }
 export type UpdatePlatformAlertsPartialRequestSourceKindItem =
+  | "billing"
   | "data_modeling"
   | "data_quality"
   | "error_tracking"

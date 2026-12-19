@@ -72,7 +72,6 @@ export const ZendeskProtocol = /*@__PURE__*/ restProtocol({
   baseUrl: (creds) => creds.apiBaseUrl,
   headers: (creds) => ({
     Authorization: Redacted.value(creds.authorization),
-    Accept: "application/json",
   }),
   errorEnvelope,
   unknownError: (info) => new UnknownZendeskError(unknownErrorProps(info)),

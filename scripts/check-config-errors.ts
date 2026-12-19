@@ -58,8 +58,8 @@ const OTHER_TYPES: Record<string, { file: string; name: string; kind: "union" | 
   railway: { file: "credentials.ts", name: "Credentials", kind: "service" },
 };
 
-/** Packages that are not SDKs. */
-const NOT_SDKS = new Set(["aws4signer", "core", "dev", "upload"]);
+/** Packages that are not SDKs: `gcp` only re-exports `google`. */
+const NOT_SDKS = new Set(["aws4signer", "core", "dev", "gcp", "upload"]);
 
 interface Probe {
   readonly pkg: string;

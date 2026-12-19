@@ -49,6 +49,12 @@ export interface ChangeStatusResponseNewStatusAuthorCase0OauthApp {
   url?: string | undefined;
   name: string;
 }
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export interface ChangeStatusResponseNewStatusAuthorCase0Agent {
+  name: string;
+  fullname: string;
+  avatarUrl: string;
+}
 export type ChangeStatusResponseNewStatusAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -59,6 +65,8 @@ export interface ChangeStatusResponseNewStatusAuthorCase0 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -76,6 +84,9 @@ export type ChangeStatusResponseNewStatusAuthorCase1OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type ChangeStatusResponseNewStatusAuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type ChangeStatusResponseNewStatusAuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type ChangeStatusResponseNewStatusAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -105,6 +116,8 @@ export interface ChangeStatusResponseNewStatusAuthorCase1 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -149,6 +162,9 @@ export type ChangeTitleResponseNewTitleAuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type ChangeTitleResponseNewTitleAuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type ChangeTitleResponseNewTitleAuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type ChangeTitleResponseNewTitleAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -159,6 +175,8 @@ export interface ChangeTitleResponseNewTitleAuthorCase0 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -176,6 +194,9 @@ export type ChangeTitleResponseNewTitleAuthorCase1OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type ChangeTitleResponseNewTitleAuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type ChangeTitleResponseNewTitleAuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type ChangeTitleResponseNewTitleAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -205,6 +226,8 @@ export interface ChangeTitleResponseNewTitleAuthorCase1 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -244,6 +267,9 @@ export type CreateBlogCommentResponseNewMessageAuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type CreateBlogCommentResponseNewMessageAuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type CreateBlogCommentResponseNewMessageAuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type CreateBlogCommentResponseNewMessageAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -254,6 +280,8 @@ export interface CreateBlogCommentResponseNewMessageAuthorCase0 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -271,6 +299,9 @@ export type CreateBlogCommentResponseNewMessageAuthorCase1OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type CreateBlogCommentResponseNewMessageAuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type CreateBlogCommentResponseNewMessageAuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type CreateBlogCommentResponseNewMessageAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -300,6 +331,8 @@ export interface CreateBlogCommentResponseNewMessageAuthorCase1 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -452,6 +485,9 @@ export type CreateCommunityBlogCommentResponseNewMessageAuthorCase0OauthAppImage
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type CreateCommunityBlogCommentResponseNewMessageAuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type CreateCommunityBlogCommentResponseNewMessageAuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type CreateCommunityBlogCommentResponseNewMessageAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -462,6 +498,8 @@ export interface CreateCommunityBlogCommentResponseNewMessageAuthorCase0 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -479,6 +517,9 @@ export type CreateCommunityBlogCommentResponseNewMessageAuthorCase1OauthAppImage
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type CreateCommunityBlogCommentResponseNewMessageAuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type CreateCommunityBlogCommentResponseNewMessageAuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type CreateCommunityBlogCommentResponseNewMessageAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -508,6 +549,8 @@ export interface CreateCommunityBlogCommentResponseNewMessageAuthorCase1 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -686,6 +729,9 @@ export type CreateDiscussionCommentResponseNewMessageAuthorCase0OauthAppImageDat
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type CreateDiscussionCommentResponseNewMessageAuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type CreateDiscussionCommentResponseNewMessageAuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type CreateDiscussionCommentResponseNewMessageAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -696,6 +742,8 @@ export interface CreateDiscussionCommentResponseNewMessageAuthorCase0 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -713,6 +761,9 @@ export type CreateDiscussionCommentResponseNewMessageAuthorCase1OauthAppImageDat
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type CreateDiscussionCommentResponseNewMessageAuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type CreateDiscussionCommentResponseNewMessageAuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type CreateDiscussionCommentResponseNewMessageAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -742,6 +793,8 @@ export interface CreateDiscussionCommentResponseNewMessageAuthorCase1 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -893,6 +946,9 @@ export type CreatePaperCommentResponseNewMessageAuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type CreatePaperCommentResponseNewMessageAuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type CreatePaperCommentResponseNewMessageAuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type CreatePaperCommentResponseNewMessageAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -903,6 +959,8 @@ export interface CreatePaperCommentResponseNewMessageAuthorCase0 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -920,6 +978,9 @@ export type CreatePaperCommentResponseNewMessageAuthorCase1OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type CreatePaperCommentResponseNewMessageAuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type CreatePaperCommentResponseNewMessageAuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type CreatePaperCommentResponseNewMessageAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -949,6 +1010,8 @@ export interface CreatePaperCommentResponseNewMessageAuthorCase1 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -1101,6 +1164,9 @@ export type CreatePostCommentResponseNewMessageAuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type CreatePostCommentResponseNewMessageAuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type CreatePostCommentResponseNewMessageAuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type CreatePostCommentResponseNewMessageAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -1111,6 +1177,8 @@ export interface CreatePostCommentResponseNewMessageAuthorCase0 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -1128,6 +1196,9 @@ export type CreatePostCommentResponseNewMessageAuthorCase1OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type CreatePostCommentResponseNewMessageAuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type CreatePostCommentResponseNewMessageAuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type CreatePostCommentResponseNewMessageAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -1157,6 +1228,8 @@ export interface CreatePostCommentResponseNewMessageAuthorCase1 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -1387,6 +1460,9 @@ export interface GetDiscussionDetailsResponseBodyCase0AuthorCase1 {
 export type GetDiscussionDetailsResponseBodyCase0Author =
   | GetDiscussionDetailsResponseBodyCase0AuthorCase0
   | GetDiscussionDetailsResponseBodyCase0AuthorCase1;
+/** The agent of the author that opened the discussion */
+export type GetDiscussionDetailsResponseBodyCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase0OrgPlan =
   | "team"
   | "enterprise"
@@ -1414,6 +1490,9 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase0Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -1424,6 +1503,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -1441,6 +1522,9 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -1472,6 +1556,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -1624,6 +1710,9 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase0Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -1634,6 +1723,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -1651,6 +1742,9 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -1682,6 +1776,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -1721,6 +1817,9 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase0Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -1731,6 +1830,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -1748,6 +1849,9 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -1779,6 +1883,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -1813,6 +1919,9 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase0Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -1823,6 +1932,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -1840,6 +1951,9 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -1871,6 +1985,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -1903,6 +2019,9 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase0Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -1913,6 +2032,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -1930,6 +2051,9 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -1961,6 +2085,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -1994,6 +2120,9 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase0Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -2004,6 +2133,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2021,6 +2152,9 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -2052,6 +2186,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2085,6 +2221,9 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase0Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -2095,6 +2234,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2112,6 +2253,9 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -2143,6 +2287,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2176,6 +2322,9 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase0Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -2186,6 +2335,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2203,6 +2354,9 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -2234,6 +2388,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2264,6 +2420,9 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase0Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -2274,6 +2433,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2291,6 +2452,9 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -2322,6 +2486,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2375,6 +2541,8 @@ export interface GetDiscussionDetailsResponseBodyCase0 {
   _id: string;
   num?: number | undefined;
   author?: GetDiscussionDetailsResponseBodyCase0Author | undefined;
+  /** The agent of the author that opened the discussion */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   org?: GetDiscussionDetailsResponseBodyCase0Org | undefined;
   repo?: RepoId | undefined;
   title: string;
@@ -2448,6 +2616,9 @@ export interface GetDiscussionDetailsResponseBodyCase1AuthorCase1 {
 export type GetDiscussionDetailsResponseBodyCase1Author =
   | GetDiscussionDetailsResponseBodyCase1AuthorCase0
   | GetDiscussionDetailsResponseBodyCase1AuthorCase1;
+/** The agent of the author that opened the discussion */
+export type GetDiscussionDetailsResponseBodyCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase1OrgPlan =
   | "team"
   | "enterprise"
@@ -2470,6 +2641,9 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase0Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -2480,6 +2654,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2497,6 +2673,9 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -2528,6 +2707,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2680,6 +2861,9 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase0Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -2690,6 +2874,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2707,6 +2893,9 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -2738,6 +2927,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2777,6 +2968,9 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase0Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -2787,6 +2981,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2804,6 +3000,9 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -2835,6 +3034,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2867,6 +3068,9 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase0Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -2877,6 +3081,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2894,6 +3100,9 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -2925,6 +3134,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2957,6 +3168,9 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase0Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -2967,6 +3181,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2984,6 +3200,9 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -3015,6 +3234,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -3047,6 +3268,9 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase0Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -3057,6 +3281,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -3074,6 +3300,9 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -3105,6 +3334,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -3137,6 +3368,9 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase0Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -3147,6 +3381,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -3164,6 +3400,9 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -3195,6 +3434,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -3227,6 +3468,9 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase0Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -3237,6 +3481,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -3254,6 +3500,9 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -3285,6 +3534,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -3315,6 +3566,9 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase0Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -3325,6 +3579,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -3342,6 +3598,9 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -3373,6 +3632,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -3432,6 +3693,8 @@ export interface GetDiscussionDetailsResponseBodyCase1 {
   _id: string;
   num?: number | undefined;
   author?: GetDiscussionDetailsResponseBodyCase1Author | undefined;
+  /** The agent of the author that opened the discussion */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   org?: GetDiscussionDetailsResponseBodyCase1Org | undefined;
   repo?: RepoId | undefined;
   title: string;
@@ -3797,6 +4060,9 @@ export type ReplyToBlogCommentResponseNewMessageAuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type ReplyToBlogCommentResponseNewMessageAuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type ReplyToBlogCommentResponseNewMessageAuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type ReplyToBlogCommentResponseNewMessageAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -3807,6 +4073,8 @@ export interface ReplyToBlogCommentResponseNewMessageAuthorCase0 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -3824,6 +4092,9 @@ export type ReplyToBlogCommentResponseNewMessageAuthorCase1OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type ReplyToBlogCommentResponseNewMessageAuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type ReplyToBlogCommentResponseNewMessageAuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type ReplyToBlogCommentResponseNewMessageAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -3853,6 +4124,8 @@ export interface ReplyToBlogCommentResponseNewMessageAuthorCase1 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -4006,6 +4279,9 @@ export type ReplyToCommunityBlogCommentResponseNewMessageAuthorCase0OauthAppImag
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type ReplyToCommunityBlogCommentResponseNewMessageAuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type ReplyToCommunityBlogCommentResponseNewMessageAuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type ReplyToCommunityBlogCommentResponseNewMessageAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -4016,6 +4292,8 @@ export interface ReplyToCommunityBlogCommentResponseNewMessageAuthorCase0 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -4033,6 +4311,9 @@ export type ReplyToCommunityBlogCommentResponseNewMessageAuthorCase1OauthAppImag
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type ReplyToCommunityBlogCommentResponseNewMessageAuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type ReplyToCommunityBlogCommentResponseNewMessageAuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type ReplyToCommunityBlogCommentResponseNewMessageAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -4062,6 +4343,8 @@ export interface ReplyToCommunityBlogCommentResponseNewMessageAuthorCase1 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -4218,6 +4501,9 @@ export type ReplyToPaperCommentResponseNewMessageAuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type ReplyToPaperCommentResponseNewMessageAuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type ReplyToPaperCommentResponseNewMessageAuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type ReplyToPaperCommentResponseNewMessageAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -4228,6 +4514,8 @@ export interface ReplyToPaperCommentResponseNewMessageAuthorCase0 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -4245,6 +4533,9 @@ export type ReplyToPaperCommentResponseNewMessageAuthorCase1OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type ReplyToPaperCommentResponseNewMessageAuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type ReplyToPaperCommentResponseNewMessageAuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type ReplyToPaperCommentResponseNewMessageAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -4274,6 +4565,8 @@ export interface ReplyToPaperCommentResponseNewMessageAuthorCase1 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -4427,6 +4720,9 @@ export type ReplyToPostCommentResponseNewMessageAuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type ReplyToPostCommentResponseNewMessageAuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type ReplyToPostCommentResponseNewMessageAuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type ReplyToPostCommentResponseNewMessageAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -4437,6 +4733,8 @@ export interface ReplyToPostCommentResponseNewMessageAuthorCase0 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -4454,6 +4752,9 @@ export type ReplyToPostCommentResponseNewMessageAuthorCase1OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type ReplyToPostCommentResponseNewMessageAuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type ReplyToPostCommentResponseNewMessageAuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type ReplyToPostCommentResponseNewMessageAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -4483,6 +4784,8 @@ export interface ReplyToPostCommentResponseNewMessageAuthorCase1 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;

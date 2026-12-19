@@ -132,10 +132,9 @@ live in [`patches/graphql/`](patches/graphql/README.md).
 ## Generate
 
 ```sh
-node --conditions=bun scripts/convert.ts
-node --conditions=bun scripts/generate.ts
-pnpm exec oxfmt src/graphql.ts
+pnpm generate railway
 ```
 
-Conversion reads the mirrored introspection schema. Generation reads
-`.generated-graphql/railway.json`. Never edit `src/graphql.ts` by hand.
+Generation converts the mirrored introspection schema in memory, writes
+`src/graphql.ts`, and formats the generated file. Never edit `src/graphql.ts`
+by hand.

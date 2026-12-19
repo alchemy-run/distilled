@@ -266,7 +266,7 @@ export const OVERRIDES: Record<string, Partial<Target> & { module?: string; op?:
     env: {},
     pinned: true,
   },
-  gcp: {
+  google: {
     module: "services/storage_v1",
     op: "listBuckets",
     imports: { Credentials: "pkg:credentials" },
