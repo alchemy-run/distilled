@@ -94,6 +94,7 @@ const CORE_GROUPS: Record<string, string[]> = {
     "protocol-http",
     "protocol-rest",
     "retry-after",
+    "grpc-status",
   ],
   // AWS: real Effect Schema, lazy schema tables, SigV4 crypto.
   aws: ["schema", "chunks", "crypto"],

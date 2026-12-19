@@ -1,3 +1,4 @@
+import { isTransientError } from "@distilled.cloud/core/category";
 import * as ResponseValidation from "@distilled.cloud/core/response-validation";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
@@ -10,15 +11,22 @@ import { fromAccessToken } from "../src/credential-providers/from-access-token.t
 import { Credentials } from "../src/credentials-service.ts";
 import * as Endpoint from "../src/endpoint.ts";
 import {
+  BadRequest,
   GCPCredentialsError,
   GCPParseError,
+  InternalServerError,
+  ServiceUnavailable,
   TooManyRequests,
   UnknownGCPError,
 } from "../src/errors.ts";
 import * as Region from "../src/region.ts";
 import * as Retry from "../src/retry.ts";
+import { getZoneOperations } from "../src/services/compute_v1.ts";
 import { allocateIdsProjects } from "../src/services/datastore_v1.ts";
-import { getProjectsLocationsServices } from "../src/services/run_v2.ts";
+import {
+  getProjectsLocationsOperations,
+  getProjectsLocationsServices,
+} from "../src/services/run_v2.ts";
 import {
   accessProjectsSecretsVersions,
   createProjectsSecrets,
@@ -401,6 +409,60 @@ describe("Google error envelope decoding", () => {
       const error = await runFlip(accessProjectsSecretsVersions({ name }), layer);
       expect(error).toBeInstanceOf(NotFound);
       expect(error).toMatchObject({ message: "404" });
+    }
+  });
+});
+
+describe("failed long-running operations", () => {
+  const name = "projects/p/locations/us-central1/operations/op-1";
+  const get = getProjectsLocationsOperations({ name });
+
+  test("a done operation with an error fails with core's class for its code's HTTP status", async () => {
+    const cases = [
+      [13, InternalServerError, true],
+      [14, ServiceUnavailable, true],
+      [8, TooManyRequests, true],
+      [3, BadRequest, false],
+    ] as const;
+    for (const [code, Class, transient] of cases) {
+      const body = { name, done: true, error: { code, message: "boom" } };
+      const error = await runFlip(get, fakeGoogle(200, JSON.stringify(body)).layer);
+      expect(error).toBeInstanceOf(Class);
+      expect(error).toMatchObject({ message: "boom", body });
+      expect(isTransientError(error)).toBe(transient);
+    }
+  });
+
+  test("a code with no core class becomes UnknownGCPError with the code's name", async () => {
+    const body = { name, done: true, error: { code: 1, message: "cancelled" } };
+    const error = await runFlip(get, fakeGoogle(200, JSON.stringify(body)).layer);
+    expect(error).toBeInstanceOf(UnknownGCPError);
+    expect(error).toMatchObject({ status: 499, code: "CANCELLED", message: "cancelled" });
+  });
+
+  test("a Compute operation fails with the class for its httpErrorStatusCode", async () => {
+    const body = {
+      kind: "compute#operation",
+      status: "DONE",
+      httpErrorStatusCode: 503,
+      error: { errors: [{ code: "UNAVAILABLE", message: "try again" }] },
+    };
+    const error = await runFlip(
+      getZoneOperations({ project: "p", zone: "z", operation: "op-1" }),
+      fakeGoogle(200, JSON.stringify(body)).layer,
+    );
+    expect(error).toBeInstanceOf(ServiceUnavailable);
+    expect(error).toMatchObject({ message: "try again" });
+  });
+
+  test("running, succeeded and OK operations are returned", async () => {
+    for (const body of [
+      { name, done: false },
+      { name, done: true, response: { name: "svc" } },
+      { name, done: true, error: { code: 0 } },
+      { name, error: { code: 13, message: "not done yet" } },
+    ]) {
+      expect(await run(get, fakeGoogle(200, JSON.stringify(body)).layer)).toEqual(body);
     }
   });
 });
