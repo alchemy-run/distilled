@@ -36,6 +36,7 @@ import * as ResponseValidation from "../src/response-validation.ts";
 import * as L from "../src/schema-lite.ts";
 import * as S from "../src/schema.ts";
 import { SdkError } from "../src/sdk-error.ts";
+import * as Sse from "../src/sse.ts";
 import * as T from "../src/trait.ts";
 
 // =============================================================================
@@ -1321,5 +1322,143 @@ describe("restProtocol raw body members", () => {
       creds(),
     );
     expect(out).toEqual({ items: [] });
+  });
+});
+
+describe("restProtocol default Accept header", () => {
+  const GetInput = S.Struct({ id: S.String.pipe(T.Label()) }).pipe(
+    T.Http({ method: "GET", uri: "/things/{id}" }),
+  );
+  const Frame = S.Struct({ n: S.Number });
+
+  const acceptOf = async (
+    call: (recorded: Recorded) => Promise<unknown>,
+  ): Promise<string | undefined> => {
+    const recorded: Recorded = { requests: [] };
+    await call(recorded);
+    expect(recorded.requests).toHaveLength(1);
+    return recorded.requests[0]!.headers.accept;
+  };
+
+  const sse = (body: string) =>
+    new Response(body, { status: 200, headers: { "content-type": "text/event-stream" } });
+
+  test("a JSON response asks for application/json", async () => {
+    const accept = await acceptOf((recorded) =>
+      succeed(
+        createThing({ id: "t1" }),
+        fakeClient(() => json({}), recorded),
+        creds(),
+      ),
+    );
+    expect(accept).toBe("application/json");
+  });
+
+  test("an event stream asks for text/event-stream", async () => {
+    const events = API.makeStreaming(() => ({
+      input: GetInput,
+      output: S.Struct({ items: S.Array(Frame) }),
+      errors: [],
+      protocol: DefaultProtocol,
+      framing: Sse.sse,
+    })) as unknown as (input: unknown) => Stream.Stream<unknown, any, any>;
+    const accept = await acceptOf((recorded) =>
+      succeed(
+        Stream.runCollect(events({ id: "t1" })),
+        fakeClient(() => sse('data: {"n":1}\n\n'), recorded),
+        creds(),
+      ),
+    );
+    expect(accept).toBe("text/event-stream");
+  });
+
+  test("an operation that streams when its input asks takes JSON or events on a plain call", async () => {
+    const op = API.makeStreamable(() => ({
+      input: GetInput,
+      output: S.Struct({ n: S.Number }),
+      errors: [],
+      protocol: DefaultProtocol,
+      framing: Sse.sse,
+      items: Frame,
+      streamInput: {},
+    })) as unknown as ((input: unknown) => Effect.Effect<unknown, any, any>) & {
+      readonly stream: (input: unknown) => Stream.Stream<unknown, any, any>;
+    };
+    const plain = await acceptOf((recorded) =>
+      succeed(
+        op({ id: "t1" }),
+        fakeClient(() => json({ n: 1 }), recorded),
+        creds(),
+      ),
+    );
+    expect(plain).toBe("application/json, text/event-stream");
+    const streamed = await acceptOf((recorded) =>
+      succeed(
+        Stream.runCollect(op.stream({ id: "t1" })),
+        fakeClient(() => sse('data: {"n":1}\n\n'), recorded),
+        creds(),
+      ),
+    );
+    expect(streamed).toBe("text/event-stream");
+  });
+
+  test("a download asks for any media type, or the one the operation declares", async () => {
+    const download = (input: S.Top) =>
+      API.make(() => ({
+        input,
+        output: S.Unknown.pipe(BinaryResponse()),
+        protocol: DefaultProtocol,
+      })) as unknown as (input: unknown) => Effect.Effect<any, any, any>;
+    const bytes = () => new Response(new Uint8Array([1, 2]), { status: 200 });
+    const any = await acceptOf((recorded) =>
+      succeed(download(GetInput)({ id: "t1" }), fakeClient(bytes, recorded), creds()),
+    );
+    expect(any).toBe("*/*");
+    const PdfInput = S.Struct({ id: S.String.pipe(T.Label()) }).pipe(
+      T.Http({ method: "GET", uri: "/things/{id}/pdf", accept: "application/pdf" }),
+    );
+    const declared = await acceptOf((recorded) =>
+      succeed(download(PdfInput)({ id: "t1" }), fakeClient(bytes, recorded), creds()),
+    );
+    expect(declared).toBe("application/pdf");
+  });
+
+  test("an Accept member wins over the default of a text output, any media type", async () => {
+    const op = API.make(() => ({
+      input: S.Struct({
+        id: S.String.pipe(T.Label()),
+        accept: S.optional(S.String.pipe(T.Header("Accept"))),
+      }).pipe(T.Http({ method: "GET", uri: "/things/{id}" })),
+      output: S.String,
+      protocol: DefaultProtocol,
+    })) as unknown as (input: unknown) => Effect.Effect<any, any, any>;
+    const text = () =>
+      new Response("diff", { status: 200, headers: { "content-type": "text/x-diff" } });
+    const accept = await acceptOf((recorded) =>
+      succeed(op({ id: "t1", accept: "text/x-diff" }), fakeClient(text, recorded), creds()),
+    );
+    expect(accept).toBe("text/x-diff");
+    const fallback = await acceptOf((recorded) =>
+      succeed(op({ id: "t1" }), fakeClient(text, recorded), creds()),
+    );
+    expect(fallback).toBe("*/*");
+  });
+
+  test("an Accept from the protocol's headers wins over the default", async () => {
+    const protocol = restProtocol({
+      ...baseOptions,
+      headers: (c: Creds) => ({
+        authorization: `Bearer ${c.token}`,
+        Accept: "application/json, image/*",
+      }),
+    });
+    const accept = await acceptOf((recorded) =>
+      succeed(
+        thingOp(protocol)({ id: "t1" }),
+        fakeClient(() => json({}), recorded),
+        creds(),
+      ),
+    );
+    expect(accept).toBe("application/json, image/*");
   });
 });

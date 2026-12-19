@@ -26,6 +26,7 @@ const parse = (line: string): { readonly json: unknown } | undefined => {
 };
 
 export const ndjson: StreamFraming = {
+  mediaType: "application/x-ndjson",
   collect: (text, contentType) => {
     if (contentType?.split(";")[0]!.trim().toLowerCase() !== "application/x-ndjson") {
       return undefined;
