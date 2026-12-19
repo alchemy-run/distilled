@@ -11,7 +11,8 @@
  *
  * The OAuth 2.0 token endpoint (`createAccessToken`, on
  * `https://www.linkedin.com`) takes the app's client id and secret in its
- * form instead: a layer for it alone needs no access token.
+ * form instead and needs no layer; with one, it goes to
+ * {@link Config.oauthBaseUrl}.
  *
  * Following the core convention the `Credentials` service holds an *effect*
  * resolving the current config, which the protocol runs per request on
