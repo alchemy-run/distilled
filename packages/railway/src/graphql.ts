@@ -12,6 +12,7 @@ import {
   scalarField,
   type ErrorSpec,
   type FieldWithArgs,
+  type OpaqueScalar,
   type Query,
   type TypeMeta,
 } from "@distilled.cloud/core/graphql";
@@ -3513,7 +3514,7 @@ export interface DnsQueryLog {
 
 export interface DockerComposeImport {
   readonly errors: ReadonlyArray<string>;
-  readonly patch: unknown | null;
+  readonly patch: OpaqueScalar<import("./environment-config.ts").EnvironmentConfig> | null;
 }
 
 export interface Domain {
@@ -3640,7 +3641,7 @@ export interface Environment {
   readonly clearancePropagationError: string | null;
   readonly clearanceServiceCounts: EnvironmentClearanceServiceCounts;
   readonly config: FieldWithArgs<
-    unknown,
+    OpaqueScalar<import("./environment-config.ts").EnvironmentConfig>,
     { readonly decryptVariables?: boolean | null | undefined },
     false
   >;
@@ -3716,7 +3717,7 @@ export interface EnvironmentPatch {
   readonly lastAppliedError: string | null;
   readonly message: string | null;
   readonly patch: FieldWithArgs<
-    unknown,
+    OpaqueScalar<import("./environment-config.ts").EnvironmentConfig>,
     { readonly decryptVariables?: boolean | null | undefined },
     false
   >;
@@ -17202,7 +17203,7 @@ export const Railway = {
   environmentPatchCommit: (args: {
     readonly environmentId: string;
     readonly commitMessage?: string | null | undefined;
-    readonly patch?: unknown | null | undefined;
+    readonly patch?: import("./environment-config.ts").EnvironmentConfig | null | undefined;
     readonly skipDeploys?: boolean | null | undefined;
   }): Query<string, RailwayNotFound | RailwayGlobalError> =>
     rootLeaf(
@@ -17285,7 +17286,7 @@ export const Railway = {
     ),
   environmentStageChanges: (args: {
     readonly environmentId: string;
-    readonly input: unknown;
+    readonly input: import("./environment-config.ts").EnvironmentConfig;
     readonly merge?: boolean | null | undefined;
   }): Query<EnvironmentPatch, RailwayNotFound | RailwayGlobalError> =>
     root(

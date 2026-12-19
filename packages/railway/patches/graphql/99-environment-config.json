@@ -1,0 +1,10 @@
+{
+  "description": "Map the EnvironmentConfig GraphQL scalar to the generated EnvironmentConfig type compiled from Railway's published https://backboard.railway.com/schema/environment.schema.json (linked from the scalar's own GraphQL schema description). Outputs wrap it in OpaqueScalar so Query.fn and Query.map read it whole, while patch inputs accept plain EnvironmentConfig.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/types/EnvironmentConfig/scalar",
+      "value": "import(\"./environment-config.ts\").EnvironmentConfig"
+    }
+  ]
+}

@@ -26,6 +26,7 @@
 export * from "./credentials.ts";
 export { Railway } from "./graphql.ts";
 export type * from "./graphql.ts";
+export type * from "./environment-config.ts";
 export { GraphQLLive, type GraphQLRequirements } from "./graphql-transport.ts";
 export {
   GqlError,
