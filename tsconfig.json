@@ -502,6 +502,12 @@
       "path": "./packages/executor/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/nanocode/tsconfig.json"
+    },
+    {
+      "path": "./packages/nanocode/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/gusto/tsconfig.json"
     },
     {
