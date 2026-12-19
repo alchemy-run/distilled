@@ -41,9 +41,11 @@ export const Auth0Protocol = /*@__PURE__*/ restProtocol({
   // request, on the calling fiber) picks up context-provided credentials.
   credentials: /*@__PURE__*/ Effect.flatten(Credentials),
   baseUrl: (creds) => creds.apiBaseUrl,
-  headers: (creds) => ({
-    Authorization: `Bearer ${Redacted.value(creds.token)}`,
-  }),
+  // The token exchange (`postOauthToken`) runs with an empty token and sends no Authorization.
+  headers: (creds): Record<string, string> => {
+    const token = Redacted.value(creds.token);
+    return token === "" ? {} : { Authorization: `Bearer ${token}` };
+  },
   // Auth0's error body is `{ statusCode?, error?, errorCode?, message }` --
   // the factory's default lenient envelope covers it.
   unknownError: (info) => new UnknownAuth0Error(unknownErrorProps(info)),
