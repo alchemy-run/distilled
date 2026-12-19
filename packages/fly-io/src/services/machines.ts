@@ -165,7 +165,7 @@ export class VolumeBeingForked
 
 export interface AuthenticateTokenRequest {
   /** Value of the Authorization header to verify, e.g. `FlyV1 fm2_...`. */
-  header?: string | undefined;
+  header?: Redacted.Redacted<string> | undefined;
 }
 export type MacaroonCaveatSetCaveatsList = Array<unknown>;
 export interface MacaroonCaveatSet {
@@ -181,7 +181,7 @@ export interface MacaroonNonce {
 export type RootVerifiedTokenPermissionTokenList = Array<number>;
 export interface RootVerifiedToken {
   caveats?: MacaroonCaveatSet | undefined;
-  header?: string | undefined;
+  header?: Redacted.Redacted<string> | undefined;
   nonce?: MacaroonNonce | undefined;
   permission_token?: RootVerifiedTokenPermissionTokenList | undefined;
 }
@@ -220,7 +220,7 @@ export interface AuthorizeTokenRequest {
   /** Access to check the token against. */
   access?: MainTokenAccess | undefined;
   /** Value of the Authorization header to verify, e.g. `FlyV1 fm2_...`. */
-  header?: string | undefined;
+  header?: Redacted.Redacted<string> | undefined;
 }
 export type FlyioAccessCommandList = Array<string>;
 export interface FlyioAccess {
@@ -1476,7 +1476,7 @@ export interface CreateSecretOnlyRequest {
   /** App secret name */
   secret_name: string;
   /** New value of the secret. */
-  value?: string | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 /** Filesystem to format the volume with: `ext4`, or `raw` for an unformatted block device. */
 export type CreateVolumeRequestFstype = "ext4" | "raw";
@@ -1842,7 +1842,7 @@ export interface GenerateSecretKeyRequest {
   /** Type of the key: `hs256`, `hs384`, `hs512`, `xaes256gcm`, `nacl_auth`, `nacl_box`, `nacl_secretbox`, `nacl_sign`, or `es256`. Required. */
   type?: string | undefined;
   /** Key material, base64-encoded. Ignored when generating a key. */
-  value?: string | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export interface SetSecretkeyResponse {
   /** Same value as `version`. Deprecated: use `version`. */
@@ -2875,7 +2875,7 @@ export interface SetSecretKeyRequest {
   /** Type of the key: `hs256`, `hs384`, `hs512`, `xaes256gcm`, `nacl_auth`, `nacl_box`, `nacl_secretbox`, `nacl_sign`, or `es256`. Required. */
   type?: string | undefined;
   /** Key material, base64-encoded. Ignored when generating a key. */
-  value?: string | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 /** Signal to send to the Machine's main process. */
 export type SignalMachineRequestSignal =
@@ -6500,7 +6500,7 @@ function __c47(j: number): any {
         S.Struct({
           app_name: S.String.pipe(T.Label()),
           secret_name: S.String.pipe(T.Label()),
-          value: S.optional(S.String),
+          value: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -7007,7 +7007,7 @@ function __c74(j: number): any {
           app_name: S.String.pipe(T.Label()),
           secret_name: S.String.pipe(T.Label()),
           type: S.optional(S.String),
-          value: S.optional(S.String),
+          value: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -7859,7 +7859,7 @@ function __c111(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          header: S.optional(S.String),
+          header: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(T.Http({ method: "POST", uri: "/v1/tokens/authenticate", code: 200 })),
       ).annotate({ identifier: "AuthenticateTokenRequest" });
     case 1:
@@ -7892,9 +7892,9 @@ function __c112(j: number): any {
       return S.suspend(() =>
         S.Struct({
           caveats: S.optional(__S(3584, __c112, 0)),
-          header: S.optional(S.String),
-          nonce: S.optional(__S(3586, __c112, 2)),
-          permission_token: S.optional(__S(3585, __c112, 1)),
+          header: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          nonce: S.optional(__S(3586, __c112, 2).pipe(T.SensitiveValue({}))),
+          permission_token: S.optional(__S(3585, __c112, 1).pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "RootVerifiedToken" });
   }
@@ -8260,7 +8260,7 @@ function __c126(j: number): any {
       return S.suspend(() =>
         S.Struct({
           access: S.optional(__S(4032, __c126, 0)),
-          header: S.optional(S.String),
+          header: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(T.Http({ method: "POST", uri: "/v1/tokens/authorize", code: 200 })),
       ).annotate({ identifier: "AuthorizeTokenRequest" });
     case 2:
@@ -8421,7 +8421,7 @@ function __c135(j: number): any {
           app_name: S.String.pipe(T.Label()),
           secret_name: S.String.pipe(T.Label()),
           type: S.optional(S.String),
-          value: S.optional(S.String),
+          value: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(
           T.Http({
             method: "POST",
