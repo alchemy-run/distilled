@@ -121,7 +121,11 @@ export class InvalidThumbnailFile
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
-    [{ status: 403, message: "Invalid file" }],
+    [
+      { status: 403, message: "Invalid file" },
+      { status: 403, message: "Invalid thumbnail file size." },
+      { status: 403, message: { includes: "Only image files are allowed" } },
+    ],
   )
 {
   declare readonly message: string;
@@ -1297,6 +1301,8 @@ export interface UploadVideoRequest {
   /** Whether video moments should be generated from transcription. */
   generateMoments?: boolean | undefined;
   body: RawBody;
+  /** Size of the video in bytes. Give it with a `Stream` body: bunny.net answers a chunked upload with 500 and marks the video as failed, so a stream has to go out with its length. */
+  contentLength?: number | undefined;
 }
 export interface StatusModelOfCaptionValidationModel {
   /** Determines if the request was successful */
@@ -1716,6 +1722,7 @@ export const getVideoStatistics: API.OperationMethod<
 export type GetVideoStorageSizeError =
   | VideoNotFound
   | NotFound
+  | Forbidden
   | VideoLibraryNotFound
   | BunnyOpError;
 /** Get video storage size info Scoped API key permissions (any one of): - `VideoLibrary.Read` - `VideoLibrary.Update` */
@@ -1727,7 +1734,7 @@ export const getVideoStorageSize: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c26, 0) as any as S.Schema<GetVideoStorageSizeRequest>,
   output: __S(420, __c26, 4) as any as S.Schema<GetVideoStorageSizeResponse>,
-  errors: [VideoNotFound, NotFound, VideoLibraryNotFound],
+  errors: [VideoNotFound, NotFound, Forbidden, VideoLibraryNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyStreamProtocol,
   retry: Retry.Retry,
@@ -2942,6 +2949,7 @@ function __c36(j: number): any {
           generateChapters: S.optional(S.Boolean.pipe(T.Query())),
           generateMoments: S.optional(S.Boolean.pipe(T.Query())),
           body: RawBody.pipe(T.HttpBody()),
+          contentLength: S.optional(S.Number.pipe(T.Header("content-length"))),
         }).pipe(
           T.Http({
             method: "PUT",
