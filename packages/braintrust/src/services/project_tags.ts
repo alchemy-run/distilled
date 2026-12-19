@@ -156,7 +156,7 @@ export const createProjectTag: API.OperationMethod<
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateProjectTagRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<ProjectTag>,
+  output: __S(8, __c1, 0) as any as S.Schema<ProjectTag>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -173,8 +173,8 @@ export const deleteProjectTag: API.OperationMethod<
   DeleteProjectTagError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<DeleteProjectTagRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<ProjectTag>,
+  input: __S(16, __c2, 0) as any as S.Schema<DeleteProjectTagRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<ProjectTag>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -193,8 +193,8 @@ export const getProjectTag: API.PaginatedOperationMethod<
   ProjectTag
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12, __c3, 0) as any as S.Schema<GetProjectTagRequest>,
-    output: __S(14, __c3, 2) as any as S.Schema<GetProjectTagResponse>,
+    input: __S(26, __c3, 2) as any as S.Schema<GetProjectTagRequest>,
+    output: __S(28, __c3, 4) as any as S.Schema<GetProjectTagResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
@@ -220,8 +220,8 @@ export const getProjectTagByProjectTagId: API.OperationMethod<
   GetProjectTagByProjectTagIdError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetProjectTagByProjectTagIdRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<ProjectTag>,
+  input: __S(32, __c4, 0) as any as S.Schema<GetProjectTagByProjectTagIdRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<ProjectTag>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -238,8 +238,8 @@ export const putProjectTag: API.OperationMethod<
   PutProjectTagError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<PutProjectTagRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<ProjectTag>,
+  input: __S(40, __c5, 0) as any as S.Schema<PutProjectTagRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<ProjectTag>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -256,8 +256,8 @@ export const updateProjectTag: API.OperationMethod<
   UpdateProjectTagError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<UpdateProjectTagRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<ProjectTag>,
+  input: __S(48, __c6, 0) as any as S.Schema<UpdateProjectTagRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<ProjectTag>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -310,24 +310,28 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.Union([S.String, __S(24, __c3, 0)]);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(S.Unknown.pipe(T.Query())),
+          ids: S.optional(__S(25, __c3, 1).pipe(T.Query())),
           project_tag_name: S.optional(S.String.pipe(T.Query())),
           project_name: S.optional(S.String.pipe(T.Query())),
           project_id: S.optional(S.String.pipe(T.Query())),
           org_name: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/project_tag", code: 200 })),
       ).annotate({ identifier: "GetProjectTagRequest" });
-    case 1:
-      return S.Array(__S(4, __c1, 0));
-    case 2:
+    case 3:
+      return S.Array(__S(8, __c1, 0));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(13, __c3, 1),
+          objects: __S(27, __c3, 3),
         }),
       ).annotate({ identifier: "GetProjectTagResponse" });
   }

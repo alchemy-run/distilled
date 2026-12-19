@@ -699,8 +699,8 @@ export const createExperiment: API.OperationMethod<
   CreateExperimentError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<CreateExperimentRequest>,
-  output: __S(42, __c5, 2) as any as S.Schema<Experiment>,
+  input: __S(32, __c2, 0) as any as S.Schema<CreateExperimentRequest>,
+  output: __S(82, __c5, 2) as any as S.Schema<Experiment>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -717,8 +717,8 @@ export const createExperimentFeedback: API.OperationMethod<
   CreateExperimentFeedbackError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(50, __c6, 2) as any as S.Schema<CreateExperimentFeedbackRequest>,
-  output: __S(51, __c6, 3) as any as S.Schema<FeedbackResponseSchema>,
+  input: __S(98, __c6, 2) as any as S.Schema<CreateExperimentFeedbackRequest>,
+  output: __S(99, __c6, 3) as any as S.Schema<FeedbackResponseSchema>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -737,8 +737,8 @@ export const createExperimentFetch: API.PaginatedOperationMethod<
   ExperimentEvent
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(64, __c8, 0) as any as S.Schema<CreateExperimentFetchRequest>,
-    output: __S(85, __c10, 5) as any as S.Schema<FetchExperimentEventsResponse>,
+    input: __S(128, __c8, 0) as any as S.Schema<CreateExperimentFetchRequest>,
+    output: __S(168, __c10, 8) as any as S.Schema<FetchExperimentEventsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
@@ -764,8 +764,8 @@ export const createExperimentInsert: API.OperationMethod<
   CreateExperimentInsertError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(93, __c11, 5) as any as S.Schema<CreateExperimentInsertRequest>,
-  output: __S(94, __c11, 6) as any as S.Schema<InsertEventsResponse>,
+  input: __S(181, __c11, 5) as any as S.Schema<CreateExperimentInsertRequest>,
+  output: __S(182, __c11, 6) as any as S.Schema<InsertEventsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -782,8 +782,8 @@ export const deleteExperiment: API.OperationMethod<
   DeleteExperimentError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<DeleteExperimentRequest>,
-  output: __S(42, __c5, 2) as any as S.Schema<Experiment>,
+  input: __S(192, __c12, 0) as any as S.Schema<DeleteExperimentRequest>,
+  output: __S(82, __c5, 2) as any as S.Schema<Experiment>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -802,8 +802,8 @@ export const getExperiment: API.PaginatedOperationMethod<
   Experiment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(104, __c13, 0) as any as S.Schema<GetExperimentRequest>,
-    output: __S(106, __c13, 2) as any as S.Schema<GetExperimentResponse>,
+    input: __S(209, __c13, 1) as any as S.Schema<GetExperimentRequest>,
+    output: __S(211, __c13, 3) as any as S.Schema<GetExperimentResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
@@ -829,8 +829,8 @@ export const getExperimentByExperimentId: API.OperationMethod<
   GetExperimentByExperimentIdError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<GetExperimentByExperimentIdRequest>,
-  output: __S(42, __c5, 2) as any as S.Schema<Experiment>,
+  input: __S(224, __c14, 0) as any as S.Schema<GetExperimentByExperimentIdRequest>,
+  output: __S(82, __c5, 2) as any as S.Schema<Experiment>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -847,8 +847,8 @@ export const getExperimentFetch: API.OperationMethod<
   GetExperimentFetchError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<GetExperimentFetchRequest>,
-  output: __S(85, __c10, 5) as any as S.Schema<FetchExperimentEventsResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<GetExperimentFetchRequest>,
+  output: __S(168, __c10, 8) as any as S.Schema<FetchExperimentEventsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -883,8 +883,8 @@ export const updateExperiment: API.OperationMethod<
   UpdateExperimentError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<UpdateExperimentRequest>,
-  output: __S(42, __c5, 2) as any as S.Schema<Experiment>,
+  input: __S(16, __c1, 0) as any as S.Schema<UpdateExperimentRequest>,
+  output: __S(82, __c5, 2) as any as S.Schema<Experiment>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -953,16 +953,16 @@ function __c1(j: number): any {
           experiment_id: S.String.pipe(T.Label()),
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          repo_info: S.optional(S.NullOr(__S(40, __c5, 0))),
+          repo_info: S.optional(S.NullOr(__S(80, __c5, 0))),
           base_exp_id: S.optional(S.NullOr(S.String)),
           dataset_id: S.optional(S.NullOr(S.String)),
           dataset_version: S.optional(S.NullOr(S.String)),
-          internal_metadata: S.optional(S.NullOr(__S(41, __c5, 1))),
+          internal_metadata: S.optional(S.NullOr(__S(81, __c5, 1))),
           parameters_id: S.optional(S.NullOr(S.String)),
           parameters_version: S.optional(S.NullOr(S.String)),
           public: S.optional(S.NullOr(S.Boolean)),
-          metadata: S.optional(S.NullOr(__S(32, __c4, 0))),
-          tags: S.optional(S.NullOr(__S(24, __c3, 0))),
+          metadata: S.optional(S.NullOr(__S(64, __c4, 0))),
+          tags: S.optional(S.NullOr(__S(48, __c3, 0))),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/experiment/{experiment_id}", code: 200 })),
       ).annotate({ identifier: "UpdateExperimentRequest" });
   }
@@ -975,16 +975,16 @@ function __c2(j: number): any {
           project_id: S.String,
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          repo_info: S.optional(S.NullOr(__S(40, __c5, 0))),
+          repo_info: S.optional(S.NullOr(__S(80, __c5, 0))),
           base_exp_id: S.optional(S.NullOr(S.String)),
           dataset_id: S.optional(S.NullOr(S.String)),
           dataset_version: S.optional(S.NullOr(S.String)),
-          internal_metadata: S.optional(S.NullOr(__S(41, __c5, 1))),
+          internal_metadata: S.optional(S.NullOr(__S(81, __c5, 1))),
           parameters_id: S.optional(S.NullOr(S.String)),
           parameters_version: S.optional(S.NullOr(S.String)),
           public: S.optional(S.NullOr(S.Boolean)),
-          metadata: S.optional(S.NullOr(__S(32, __c4, 0))),
-          tags: S.optional(S.NullOr(__S(24, __c3, 0))),
+          metadata: S.optional(S.NullOr(__S(64, __c4, 0))),
+          tags: S.optional(S.NullOr(__S(48, __c3, 0))),
           ensure_new: S.optional(S.NullOr(S.Boolean)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/experiment", code: 200 })),
       ).annotate({ identifier: "CreateExperimentRequest" });
@@ -1022,8 +1022,8 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            dataset_filter: S.optional(S.NullOr(__S(32, __c4, 0))),
-            remote_eval_parameters: S.optional(S.NullOr(__S(32, __c4, 0))),
+            dataset_filter: S.optional(S.NullOr(__S(64, __c4, 0))),
+            remote_eval_parameters: S.optional(S.NullOr(__S(64, __c4, 0))),
             remote_eval_parameters_project_id: S.optional(S.NullOr(S.String)),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -1037,19 +1037,19 @@ function __c5(j: number): any {
           name: S.String,
           description: S.optional(S.NullOr(S.String)),
           created: S.optional(S.NullOr(S.String)),
-          repo_info: S.optional(S.NullOr(__S(40, __c5, 0))),
+          repo_info: S.optional(S.NullOr(__S(80, __c5, 0))),
           commit: S.optional(S.NullOr(S.String)),
           base_exp_id: S.optional(S.NullOr(S.String)),
           deleted_at: S.optional(S.NullOr(S.String)),
           dataset_id: S.optional(S.NullOr(S.String)),
           dataset_version: S.optional(S.NullOr(S.String)),
-          internal_metadata: S.optional(S.NullOr(__S(41, __c5, 1))),
+          internal_metadata: S.optional(S.NullOr(__S(81, __c5, 1))),
           parameters_id: S.optional(S.NullOr(S.String)),
           parameters_version: S.optional(S.NullOr(S.String)),
           public: S.Boolean,
           user_id: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(32, __c4, 0))),
-          tags: S.optional(S.NullOr(__S(24, __c3, 0))),
+          metadata: S.optional(S.NullOr(__S(64, __c4, 0))),
+          tags: S.optional(S.NullOr(__S(48, __c3, 0))),
         }),
       ).annotate({ identifier: "Experiment" });
   }
@@ -1060,21 +1060,21 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          scores: S.optional(S.NullOr(__S(56, __c7, 0))),
+          scores: S.optional(S.NullOr(__S(112, __c7, 0))),
           expected: S.optional(S.Unknown),
           comment: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(32, __c4, 0))),
+          metadata: S.optional(S.NullOr(__S(64, __c4, 0))),
           source: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(24, __c3, 0))),
+          tags: S.optional(S.NullOr(__S(48, __c3, 0))),
         }),
       ).annotate({ identifier: "FeedbackExperimentItem" });
     case 1:
-      return S.Array(__S(48, __c6, 0));
+      return S.Array(__S(96, __c6, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           experiment_id: S.String.pipe(T.Label()),
-          feedback: __S(49, __c6, 1),
+          feedback: __S(97, __c6, 1),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/experiment/{experiment_id}/feedback", code: 200 }),
         ),
@@ -1181,18 +1181,36 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          type: S.String,
+          id: S.String,
+          version: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SavedFunctionIdCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+          function_type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SavedFunctionIdCase1" });
+    case 2:
+      return S.Union([__S(160, __c10, 0), __S(161, __c10, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
           label: S.optional(S.String),
           confidence: S.optional(S.NullOr(S.Number)),
-          metadata: S.optional(S.NullOr(__S(32, __c4, 0))),
-          source: S.optional(S.NullOr(S.Unknown)),
+          metadata: S.optional(S.NullOr(__S(64, __c4, 0))),
+          source: S.optional(S.NullOr(__S(162, __c10, 2))),
         }),
       ).annotate({ identifier: "ExperimentEventClassificationsValueItem" });
-    case 1:
-      return S.Array(__S(80, __c10, 0));
-    case 2:
-      return S.Record(S.String, __S(81, __c10, 1));
-    case 3:
+    case 4:
+      return S.Array(__S(163, __c10, 3));
+    case 5:
+      return S.Record(S.String, __S(164, __c10, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -1205,29 +1223,29 @@ function __c10(j: number): any {
           output: S.optional(S.Unknown),
           expected: S.optional(S.Unknown),
           error: S.optional(S.Unknown),
-          scores: S.optional(S.NullOr(__S(56, __c7, 0))),
-          metadata: S.optional(S.NullOr(__S(72, __c9, 0))),
-          tags: S.optional(S.NullOr(__S(24, __c3, 0))),
-          metrics: S.optional(S.NullOr(__S(73, __c9, 1))),
-          context: S.optional(S.NullOr(__S(74, __c9, 2))),
+          scores: S.optional(S.NullOr(__S(112, __c7, 0))),
+          metadata: S.optional(S.NullOr(__S(144, __c9, 0))),
+          tags: S.optional(S.NullOr(__S(48, __c3, 0))),
+          metrics: S.optional(S.NullOr(__S(145, __c9, 1))),
+          context: S.optional(S.NullOr(__S(146, __c9, 2))),
           span_id: S.String,
-          span_parents: S.optional(S.NullOr(__S(24, __c3, 0))),
+          span_parents: S.optional(S.NullOr(__S(48, __c3, 0))),
           root_span_id: S.String,
-          span_attributes: S.optional(S.NullOr(__S(75, __c9, 3))),
+          span_attributes: S.optional(S.NullOr(__S(147, __c9, 3))),
           is_root: S.optional(S.NullOr(S.Boolean)),
-          origin: S.optional(S.NullOr(__S(76, __c9, 4))),
-          comments: S.optional(S.NullOr(__S(77, __c9, 5))),
-          audit_data: S.optional(S.NullOr(__S(77, __c9, 5))),
-          facets: S.optional(S.NullOr(__S(78, __c9, 6))),
-          classifications: S.optional(S.NullOr(__S(82, __c10, 2))),
+          origin: S.optional(S.NullOr(__S(148, __c9, 4))),
+          comments: S.optional(S.NullOr(__S(149, __c9, 5))),
+          audit_data: S.optional(S.NullOr(__S(149, __c9, 5))),
+          facets: S.optional(S.NullOr(__S(150, __c9, 6))),
+          classifications: S.optional(S.NullOr(__S(165, __c10, 5))),
         }),
       ).annotate({ identifier: "ExperimentEvent" });
-    case 4:
-      return S.Array(__S(83, __c10, 3));
-    case 5:
+    case 7:
+      return S.Array(__S(166, __c10, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          events: __S(84, __c10, 4),
+          events: __S(167, __c10, 7),
           cursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "FetchExperimentEventsResponse" });
@@ -1236,16 +1254,16 @@ function __c10(j: number): any {
 function __c11(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(24, __c3, 0));
+      return S.Array(__S(48, __c3, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          path: __S(24, __c3, 0),
-          delete: __S(77, __c9, 5),
+          path: __S(48, __c3, 0),
+          delete: __S(149, __c9, 5),
         }),
       ).annotate({ identifier: "InsertExperimentEventArrayDeleteItem" });
     case 2:
-      return S.Array(__S(89, __c11, 1));
+      return S.Array(__S(177, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1253,33 +1271,33 @@ function __c11(j: number): any {
           output: S.optional(S.Unknown),
           expected: S.optional(S.Unknown),
           error: S.optional(S.Unknown),
-          scores: S.optional(S.NullOr(__S(56, __c7, 0))),
-          metadata: S.optional(S.NullOr(__S(72, __c9, 0))),
-          tags: S.optional(S.NullOr(__S(24, __c3, 0))),
-          metrics: S.optional(S.NullOr(__S(73, __c9, 1))),
-          context: S.optional(S.NullOr(__S(74, __c9, 2))),
-          span_attributes: S.optional(S.NullOr(__S(75, __c9, 3))),
+          scores: S.optional(S.NullOr(__S(112, __c7, 0))),
+          metadata: S.optional(S.NullOr(__S(144, __c9, 0))),
+          tags: S.optional(S.NullOr(__S(48, __c3, 0))),
+          metrics: S.optional(S.NullOr(__S(145, __c9, 1))),
+          context: S.optional(S.NullOr(__S(146, __c9, 2))),
+          span_attributes: S.optional(S.NullOr(__S(147, __c9, 3))),
           id: S.optional(S.NullOr(S.String)),
           created: S.optional(S.NullOr(S.String)),
-          origin: S.optional(S.NullOr(__S(76, __c9, 4))),
-          facets: S.optional(S.NullOr(__S(78, __c9, 6))),
+          origin: S.optional(S.NullOr(__S(148, __c9, 4))),
+          facets: S.optional(S.NullOr(__S(150, __c9, 6))),
           _object_delete: S.optional(S.NullOr(S.Boolean)),
           _is_merge: S.optional(S.NullOr(S.Boolean)),
-          _merge_paths: S.optional(S.NullOr(__S(88, __c11, 0))),
-          _array_delete: S.optional(S.NullOr(__S(90, __c11, 2))),
+          _merge_paths: S.optional(S.NullOr(__S(176, __c11, 0))),
+          _array_delete: S.optional(S.NullOr(__S(178, __c11, 2))),
           _parent_id: S.optional(S.NullOr(S.String)),
           span_id: S.optional(S.NullOr(S.String)),
           root_span_id: S.optional(S.NullOr(S.String)),
-          span_parents: S.optional(S.NullOr(__S(24, __c3, 0))),
+          span_parents: S.optional(S.NullOr(__S(48, __c3, 0))),
         }),
       ).annotate({ identifier: "InsertExperimentEvent" });
     case 4:
-      return S.Array(__S(91, __c11, 3));
+      return S.Array(__S(179, __c11, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           experiment_id: S.String.pipe(T.Label()),
-          events: __S(92, __c11, 4),
+          events: __S(180, __c11, 4),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/experiment/{experiment_id}/insert", code: 200 }),
         ),
@@ -1287,7 +1305,7 @@ function __c11(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          row_ids: __S(24, __c3, 0),
+          row_ids: __S(48, __c3, 0),
         }),
       ).annotate({ identifier: "InsertEventsResponse" });
   }
@@ -1305,12 +1323,14 @@ function __c12(j: number): any {
 function __c13(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([S.String, __S(48, __c3, 0)]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(S.Unknown.pipe(T.Query())),
+          ids: S.optional(__S(208, __c13, 0).pipe(T.Query())),
           experiment_name: S.optional(S.String.pipe(T.Query())),
           project_name: S.optional(S.String.pipe(T.Query())),
           project_id: S.optional(S.String.pipe(T.Query())),
@@ -1318,12 +1338,12 @@ function __c13(j: number): any {
           org_name: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/experiment", code: 200 })),
       ).annotate({ identifier: "GetExperimentRequest" });
-    case 1:
-      return S.Array(__S(42, __c5, 2));
     case 2:
+      return S.Array(__S(82, __c5, 2));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(105, __c13, 1),
+          objects: __S(210, __c13, 2),
         }),
       ).annotate({ identifier: "GetExperimentResponse" });
   }
