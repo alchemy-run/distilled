@@ -3666,7 +3666,7 @@ export type BranchIntegrationSettingsInputEventsExpirationEvent =
 /** A change of the product of a subscription. */
 export type BranchIntegrationSettingsInputEventsProductChangeEvent =
   AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
-/** The events this integration can send, each with its own settings. */
+/** The events this integration can send, each with its own settings. A project can have events that are not listed here. Read the events of a project from `GET /projects/{project_id}/integrations/vendors/{integration_vendor}` (`get-integration-vendor`) before writing them. */
 export interface BranchIntegrationSettingsInputEvents {
   /** A first purchase of a subscription that does not start a trial. */
   initial_purchase_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
@@ -3688,6 +3688,7 @@ export interface BranchIntegrationSettingsInputEvents {
   expiration_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
   /** A change of the product of a subscription. */
   product_change_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  [key: string]: unknown;
 }
 /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
 export type BranchIntegrationSettingsInputRevenueReportingMode =
@@ -3700,7 +3701,7 @@ export interface BranchIntegrationSettingsInput {
   branch_key_live?: Redacted.Redacted<string> | null | undefined;
   /** The test key of the Branch app, which sandbox events are sent with. Without it they are not sent. */
   branch_key_test?: Redacted.Redacted<string> | null | undefined;
-  /** The events this integration can send, each with its own settings. */
+  /** The events this integration can send, each with its own settings. A project can have events that are not listed here. Read the events of a project from `GET /projects/{project_id}/integrations/vendors/{integration_vendor}` (`get-integration-vendor`) before writing them. */
   events?: BranchIntegrationSettingsInputEvents | undefined;
   /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
   revenue_reporting_mode?:
@@ -5155,7 +5156,7 @@ export type SplitmetricsIntegrationSettingsInputEventsUncancellationEvent =
 /** A subscription that expired. */
 export type SplitmetricsIntegrationSettingsInputEventsExpirationEvent =
   AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
-/** The events this integration can send, each with its own settings. */
+/** The events this integration can send, each with its own settings. A project can have events that are not listed here. Read the events of a project from `GET /projects/{project_id}/integrations/vendors/{integration_vendor}` (`get-integration-vendor`) before writing them. */
 export interface SplitmetricsIntegrationSettingsInputEvents {
   /** A first purchase of a subscription that does not start a trial. */
   initial_purchase_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
@@ -5177,6 +5178,7 @@ export interface SplitmetricsIntegrationSettingsInputEvents {
   uncancellation_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
   /** A subscription that expired. */
   expiration_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  [key: string]: unknown;
 }
 /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
 export type SplitmetricsIntegrationSettingsInputRevenueReportingMode =
@@ -5187,7 +5189,7 @@ export type SplitmetricsIntegrationSettingsInputRevenueReportingMode =
 export interface SplitmetricsIntegrationSettingsInput {
   /** The client ID of the SplitMetrics Acquire account events are sent to. An active integration needs it. */
   client_id?: Redacted.Redacted<string> | null | undefined;
-  /** The events this integration can send, each with its own settings. */
+  /** The events this integration can send, each with its own settings. A project can have events that are not listed here. Read the events of a project from `GET /projects/{project_id}/integrations/vendors/{integration_vendor}` (`get-integration-vendor`) before writing them. */
   events?: SplitmetricsIntegrationSettingsInputEvents | undefined;
   /** The revenue reported with each event: gross, net of the store commission, or net of the commission and taxes. When not set: gross, or net of the store commission if the integration has the older report-proceeds option on. */
   revenue_reporting_mode?:
@@ -6318,7 +6320,7 @@ export type BranchIntegrationSettingsEventsExpirationEvent =
 /** A change of the product of a subscription. */
 export type BranchIntegrationSettingsEventsProductChangeEvent =
   AirshipIntegrationSettingsEventsInitialPurchaseEvent;
-/** The events this integration can send, each with its own settings. */
+/** The events this integration can send, each with its own settings. A project can have events that are not listed here. Read the events of a project from `GET /projects/{project_id}/integrations/vendors/{integration_vendor}` (`get-integration-vendor`) before writing them. */
 export interface BranchIntegrationSettingsEvents {
   /** A first purchase of a subscription that does not start a trial. */
   initial_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
@@ -6347,7 +6349,7 @@ export type BranchIntegrationSettingsRevenueReportingMode =
   | "net_of_commission_and_taxes";
 /** The settings of an integration with Branch. Only events that have a price are sent: from the App Store, the Play Store, the Amazon Appstore or the Galaxy Store, or from another store for a customer last seen on iOS or Android. A trial start is sent as the `START_TRIAL` event of Branch. An initial purchase that starts no trial, a renewal, a trial conversion and a non-subscription purchase are sent as its `PURCHASE` event, with their name as its alias. The other events are sent as custom events under their name. An event named like one of those is sent the way that one is. A secret is never returned: `has_<secret>` says whether it is set. Every event the vendor can send is under `events`, whether it is on or off. */
 export interface BranchIntegrationSettings {
-  /** The events this integration can send, each with its own settings. */
+  /** The events this integration can send, each with its own settings. A project can have events that are not listed here. Read the events of a project from `GET /projects/{project_id}/integrations/vendors/{integration_vendor}` (`get-integration-vendor`) before writing them. */
   events: BranchIntegrationSettingsEvents;
   /** Whether `branch_key_live` is set. */
   has_branch_key_live: boolean;
@@ -7933,7 +7935,7 @@ export type SplitmetricsIntegrationSettingsEventsUncancellationEvent =
 /** A subscription that expired. */
 export type SplitmetricsIntegrationSettingsEventsExpirationEvent =
   AirshipIntegrationSettingsEventsInitialPurchaseEvent;
-/** The events this integration can send, each with its own settings. */
+/** The events this integration can send, each with its own settings. A project can have events that are not listed here. Read the events of a project from `GET /projects/{project_id}/integrations/vendors/{integration_vendor}` (`get-integration-vendor`) before writing them. */
 export interface SplitmetricsIntegrationSettingsEvents {
   /** A first purchase of a subscription that does not start a trial. */
   initial_purchase_event: AirshipIntegrationSettingsEventsInitialPurchaseEvent;
@@ -7962,7 +7964,7 @@ export type SplitmetricsIntegrationSettingsRevenueReportingMode =
   | "net_of_commission_and_taxes";
 /** The settings of an integration with SplitMetrics Acquire. Only App Store events of customers attributed to Apple Search Ads are sent, and only for an app that has its App Store ID set. A secret is never returned: `has_<secret>` says whether it is set. Every event the vendor can send is under `events`, whether it is on or off. */
 export interface SplitmetricsIntegrationSettings {
-  /** The events this integration can send, each with its own settings. */
+  /** The events this integration can send, each with its own settings. A project can have events that are not listed here. Read the events of a project from `GET /projects/{project_id}/integrations/vendors/{integration_vendor}` (`get-integration-vendor`) before writing them. */
   events: SplitmetricsIntegrationSettingsEvents;
   /** Whether `client_id` is set. */
   has_client_id: boolean;
@@ -9098,7 +9100,7 @@ export interface GetBenchmarksRequest {
 export type BenchmarksObject = "benchmarks";
 /** String representing the object's type. Objects of the same type share the same value. */
 export type BenchmarkMetricObject = "benchmark_metric";
-/** Human-readable percentile range that the app falls into within the peer group. Expressed as `"<lower>-<upper>"` where lower/upper are the percentile bounds (0-10, 10-20, ..., 90-100). `null` when the app does not have enough data to be placed in a bucket. */
+/** Human-readable percentile range that the app falls into within the peer group. Expressed as `"<lower>-<upper>"` where lower/upper are the percentile bounds (0-10, 10-20, ..., 90-100). `null` when the app does not have enough data to be placed in a bucket. Higher percentile buckets are better, even for reverse metrics like churn rate. */
 export type BenchmarkMetricPercentileBucket =
   | "0-10"
   | "10-20"
@@ -9133,7 +9135,7 @@ export interface BenchmarkMetric {
   is_reverse_metric: boolean;
   /** The app's own value for this metric for the current period. */
   metric_value: number | null;
-  /** Human-readable percentile range that the app falls into within the peer group. Expressed as `"<lower>-<upper>"` where lower/upper are the percentile bounds (0-10, 10-20, ..., 90-100). `null` when the app does not have enough data to be placed in a bucket. */
+  /** Human-readable percentile range that the app falls into within the peer group. Expressed as `"<lower>-<upper>"` where lower/upper are the percentile bounds (0-10, 10-20, ..., 90-100). `null` when the app does not have enough data to be placed in a bucket. Higher percentile buckets are better, even for reverse metrics like churn rate. */
   percentile_bucket: BenchmarkMetricPercentileBucket | null;
   /** When the app's benchmark data was last refreshed, in ms since epoch. */
   updated_at: number | null;
@@ -11119,7 +11121,7 @@ export interface ListCustomerEventsRequest {
   project_id: string;
   /** ID of the customer */
   customer_id: string;
-  /** Filter by environment, omit to include both. */
+  /** Filter by environment. Omit to include both, unless the endpoint's description says otherwise. */
   environment?: ListCustomerEventsRequestEnvironment | (string & {}) | undefined;
   /** Pagination cursor. Pass the id of the last item from the previous page to fetch the next page; omit for the first page. */
   starting_after?: string | undefined;
@@ -11601,7 +11603,7 @@ export interface ListPurchasesRequest {
   project_id: string;
   /** ID of the customer */
   customer_id: string;
-  /** Filter by environment, omit to include both. */
+  /** Filter by environment. Omit to include both, unless the endpoint's description says otherwise. */
   environment?: ListPurchasesRequestEnvironment | (string & {}) | undefined;
   /** Pagination cursor. Pass the id of the last item from the previous page to fetch the next page; omit for the first page. */
   starting_after?: string | undefined;
@@ -11666,7 +11668,7 @@ export interface ListSubscriptionsRequest {
   project_id: string;
   /** ID of the customer */
   customer_id: string;
-  /** Filter by environment, omit to include both. */
+  /** Filter by environment. Omit to include both, unless the endpoint's description says otherwise. */
   environment?: ListSubscriptionsRequestEnvironment | (string & {}) | undefined;
   /** Pagination cursor. Pass the id of the last item from the previous page to fetch the next page; omit for the first page. */
   starting_after?: string | undefined;
@@ -13325,7 +13327,7 @@ export type CancelSubscriptionError =
   | Conflict
   | UnprocessableEntity
   | RevenueCatOpError;
-/** Cancel an active Web Billing subscription Cancel an active Web Billing subscription. The customer will lose access to the associated entitlements at the end of the current period. This endpoint requires the following permission(s): <code>customer_information:subscriptions:read_write</code>. This endpoint belongs to the <strong>Customer Information</strong> domain, which has a default rate limit of <strong>480 requests per minute</strong>. */
+/** Cancel an active Web Billing or Play Store subscription Cancel an active Web Billing or Play Store subscription. The subscription stops renewing and nothing is refunded: the customer keeps access to the associated entitlements until the end of the current period. A subscription that is already cancelled or expired is returned unchanged. Other stores are not supported. To refund a Play Store subscription, refund its transaction instead. This endpoint requires the following permission(s): <code>customer_information:subscriptions:read_write</code>. This endpoint belongs to the <strong>Customer Information</strong> domain, which has a default rate limit of <strong>480 requests per minute</strong>. */
 export const cancelSubscription: API.OperationMethod<
   CancelSubscriptionRequest,
   Subscription,
@@ -15456,7 +15458,7 @@ export const listCustomerAttributes: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListCustomerEventsError = BadRequest | Forbidden | NotFound | RevenueCatOpError;
-/** Get a list of the customer's events This endpoint requires the following permission(s): <code>customer_information:customers:read</code>. This endpoint belongs to the <strong>Customer Information</strong> domain, which has a default rate limit of <strong>480 requests per minute</strong>. */
+/** Get a list of the customer's events Returns the customer's events, newest first. Omitting `environment` returns production events only, the same as `environment=production`. To get sandbox events, pass `environment=sandbox`. This endpoint requires the following permission(s): <code>customer_information:customers:read</code>. This endpoint belongs to the <strong>Customer Information</strong> domain, which has a default rate limit of <strong>480 requests per minute</strong>. */
 export const listCustomerEvents: API.PaginatedOperationMethod<
   ListCustomerEventsRequest,
   CustomerEventsList,

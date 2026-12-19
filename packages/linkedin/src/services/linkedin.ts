@@ -4,7 +4,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { LinkedInServiceErrors } from "../errors.ts";
-import { LinkedInProtocol, type LinkedInOpError, type LinkedInOpContext } from "../protocol.ts";
+import {
+  LinkedInProtocol,
+  LinkedInPublicProtocol,
+  type LinkedInPublicOpContext,
+  type LinkedInOpError,
+  type LinkedInOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -11879,13 +11885,13 @@ export const createAccessToken: API.OperationMethod<
   CreateAccessTokenRequest,
   CreateAccessTokenResponse,
   CreateAccessTokenError,
-  LinkedInOpContext
+  LinkedInPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12768, __c399, 0) as any as S.Schema<CreateAccessTokenRequest>,
   output: __S(12769, __c399, 1) as any as S.Schema<CreateAccessTokenResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
-  protocol: LinkedInProtocol,
+  protocol: LinkedInPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateAccessToken",

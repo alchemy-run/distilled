@@ -373,6 +373,43 @@ export const presignRequest = <I, O, E, R>(
     })),
   );
 
+/**
+ * The input a binding takes to presign an operation: the operation's input
+ * without `Body` (a URL cannot carry one), plus `expiresIn`.
+ */
+export type PresignInput<I> = Omit<I, "Body"> & {
+  /**
+   * Number of seconds the URL remains valid.
+   * @default 900
+   */
+  readonly expiresIn?: number;
+};
+
+/**
+ * `operation` presigned instead of sent: a function of the same shape as the
+ * operation, taking {@link PresignInput} and returning the
+ * {@link PresignedRequest}. A drop-in for the operation wherever a client
+ * provides credentials and an endpoint for it, so an S3-compatible store
+ * presigns through the same wiring its other calls use.
+ *
+ * @example
+ * ```ts
+ * const presignPutObject = Presign.presignOperation(S3.putObject);
+ * const upload = yield* presignPutObject({ Bucket: "uploads", Key: "a.png", ContentLength: 1024, expiresIn: 300 });
+ * ```
+ */
+export const presignOperation =
+  <I, O, E, R>(operation: API.OperationMethod<I, O, E, R>) =>
+  ({
+    expiresIn,
+    ...input
+  }: PresignInput<I>): Effect.Effect<
+    PresignedRequest,
+    PresignRequestError,
+    Exclude<R, HttpClient.HttpClient>
+  > =>
+    presignRequest(operation, input as unknown as Omit<I, "Body">, { expiresIn });
+
 // `x-amz-*` headers S3 reads only as headers, so a presigned request keeps
 // them as signed headers (the AWS SDK's S3 presigner does the same for SSE).
 const UNHOISTABLE = /^x-amz-(?:server-side-encryption|checksum-|sdk-checksum-algorithm$)/;

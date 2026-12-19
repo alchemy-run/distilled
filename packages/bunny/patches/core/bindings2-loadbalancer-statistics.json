@@ -1,0 +1,19 @@
+{
+  "description": "The load balancer statistics reads answer a missing load balancer the way `GET /loadbalancer/{loadBalancerId}/usage` does, but only the usage read declares `LoadBalancerNotFound`; the other two are left with the bare 404. Live, 2026-12-19, account API key: `GET /loadbalancer/999999999/statistics` -> 404 `{\"ErrorKey\":\"loadbalancer.not_found\",\"Field\":\"LoadBalancer\",\"Message\":\"The requested Load Balancer was not found\"}`; `GET /loadbalancer/999999999/pullzones` -> 404 with the same body. Attach the existing `LoadBalancerNotFound` to both.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerStatisticsEndpointGetLoadBalancerStatistics/errors/-",
+      "value": {
+        "target": "net.bunny.core#LoadBalancerNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerStatisticsEndpointGetAttachedPullZones/errors/-",
+      "value": {
+        "target": "net.bunny.core#LoadBalancerNotFound"
+      }
+    }
+  ]
+}

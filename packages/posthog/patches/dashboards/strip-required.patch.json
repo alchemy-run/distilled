@@ -1739,10 +1739,6 @@
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.dashboards#HogQueryResponse/members/results/traits"
-    },
-    {
-      "op": "remove",
       "path": "/shapes/com.posthog.dashboards#DashboardTileBasic/members/id/traits"
     },
     {

@@ -17452,6 +17452,7 @@ export type DeleteTeamFirewallConfigError =
   | PaymentRequired
   | Forbidden
   | NotFound
+  | Conflict
   | VercelOpError;
 /** Delete Team Firewall Configuration Version Delete a team-scoped WAF config version -- typically the draft, discarding any staged (unpublished) changes. The active version can never be deleted here. Team-scoped mirror of remove-firewall-config. */
 export const deleteTeamFirewallConfig: API.OperationMethod<
@@ -17462,7 +17463,7 @@ export const deleteTeamFirewallConfig: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<DeleteTeamFirewallConfigRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<DeleteTeamFirewallConfigResponse>,
-  errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -17769,6 +17770,7 @@ export type ModifyTeamFirewallConfigDraftError =
   | PaymentRequired
   | Forbidden
   | NotFound
+  | Conflict
   | VercelOpError;
 /** Modify Team Firewall Draft Configuration Modify the team-scoped WAF draft config (e.g. add a custom rule). Mirrors the project-scoped modify-firewall-config endpoint but persists to the team's security config draft (`v1_sc#draft`) instead of a project config. The draft is authored only; it is not projected to the proxy metadata row here. */
 export const modifyTeamFirewallConfigDraft: API.OperationMethod<
@@ -17779,7 +17781,7 @@ export const modifyTeamFirewallConfigDraft: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(800, __c25, 0) as any as S.Schema<ModifyTeamFirewallConfigDraftRequest>,
   output: __S(808, __c25, 8) as any as S.Schema<ModifyTeamFirewallConfigDraftResponse>,
-  errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -17792,6 +17794,7 @@ export type PutFirewallConfigError =
   | PaymentRequired
   | Forbidden
   | NotFound
+  | Conflict
   | VercelOpError;
 /** Put Firewall Configuration Set the firewall configuration to provided rules and settings. Creates or overwrite the existing firewall configuration. */
 export const putFirewallConfig: API.OperationMethod<
@@ -17802,7 +17805,7 @@ export const putFirewallConfig: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(840, __c26, 8) as any as S.Schema<PutFirewallConfigRequest>,
   output: __S(849, __c26, 17) as any as S.Schema<PutFirewallConfigResponse>,
-  errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -17839,6 +17842,7 @@ export type PutTeamFirewallConfigError =
   | PaymentRequired
   | Forbidden
   | NotFound
+  | Conflict
   | VercelOpError;
 /** Put Team Firewall Configuration Replace the team-scoped WAF config with the provided rules and settings, then publish and project it -- the team analog of put-config and the whole-config counterpart to update-team-firewall-config (single patch). Force-applies straight to active, bypassing the draft flow; any existing draft is preserved by re-applying its staged changes on top of the new version. */
 export const putTeamFirewallConfig: API.OperationMethod<
@@ -17849,7 +17853,7 @@ export const putTeamFirewallConfig: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(937, __c29, 9) as any as S.Schema<PutTeamFirewallConfigRequest>,
   output: __S(946, __c29, 18) as any as S.Schema<PutTeamFirewallConfigResponse>,
-  errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -17927,6 +17931,7 @@ export type UpdateFirewallConfigError =
   | PaymentRequired
   | Forbidden
   | NotFound
+  | Conflict
   | VercelOpError;
 /** Update Firewall Configuration Process updates to modify the existing firewall config for a project */
 export const updateFirewallConfig: API.OperationMethod<
@@ -17937,7 +17942,7 @@ export const updateFirewallConfig: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<UpdateFirewallConfigRequest>,
   output: __S(1057, __c33, 1) as any as S.Schema<UpdateFirewallConfigResponse>,
-  errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -17950,6 +17955,7 @@ export type UpdateTeamFirewallConfigError =
   | PaymentRequired
   | Forbidden
   | NotFound
+  | Conflict
   | VercelOpError;
 /** Update Team Firewall Configuration Apply a single patch to the team-scoped WAF config, publishing straight to active and projecting it to the team security config metadata row via {@link applyToTeam} -- bypassing the draft -> modify-team-firewall-config -> activate-team-firewall-config flow. Any existing draft is preserved (its staged changes are re-applied on top of the new version). Team-scoped mirror of update-config (the single-patch counterpart to put-team-firewall-config). */
 export const updateTeamFirewallConfig: API.OperationMethod<
@@ -17960,7 +17966,7 @@ export const updateTeamFirewallConfig: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<UpdateTeamFirewallConfigRequest>,
   output: __S(1096, __c34, 8) as any as S.Schema<UpdateTeamFirewallConfigResponse>,
-  errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,

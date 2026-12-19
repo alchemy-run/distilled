@@ -217,6 +217,9 @@ export interface GenerateGraphQLClientOptions {
   readonly sdkName?: string;
 }
 
+/** `Query` members in `@distilled.cloud/core/graphql` that a GraphQL field can't shadow. */
+const reservedQueryMembers = new Set(["pipe", "expr"]);
+
 const peelRef = (ref: string): { name: string; list: boolean; nonNull: boolean } => {
   let text = ref;
   let nonNull = false;
@@ -294,6 +297,20 @@ export const generateGraphQLClient = (
     return nonNull ? ts : `${ts} | null`;
   };
   const isPrimitiveScalar = (ts: string): boolean => PRIMITIVE_SCALAR.test(ts.trim());
+  const scalarCheck = (ref: string): string | undefined => {
+    const name = ref.replace(/[[\]!]/g, "");
+    if (["String", "ID", "Int", "Float", "Boolean"].includes(name)) return undefined;
+    const type = model.types[name];
+    if (type?.kind === "ENUM") return "string";
+    if (type?.kind !== "SCALAR") return undefined;
+    const kinds = new Set<string>();
+    for (const atom of (type.scalar ?? "unknown").split("|").map((part) => part.trim())) {
+      if (atom === "string" || /^(["']).*\1$/.test(atom)) kinds.add("string");
+      else if (atom === "number" || atom === "boolean") kinds.add(atom);
+      else return undefined;
+    }
+    return [...kinds].join("|");
+  };
   const isOpaqueScalar = (name: string): boolean => {
     const type = model.types[name];
     return type?.kind === "SCALAR" && !isPrimitiveScalar(type.scalar ?? "unknown");
@@ -364,29 +381,23 @@ export const generateGraphQLClient = (
           .map(([argName, arg]) => `${argName}: ${JSON.stringify(arg.type)}`)
           .join(", ")} }`
       : undefined;
+    const type = JSON.stringify(field.type);
+    const objectArgs = (target: string) =>
+      `${JSON.stringify(fieldName)}, ${target}, ${argTypes ?? "undefined"}, ${type}`;
     const node = !list ? connectionNode(name) : undefined;
-    if (node) {
-      return argTypes
-        ? `connectionField(${JSON.stringify(fieldName)}, ${node}, ${argTypes})`
-        : `connectionField(${JSON.stringify(fieldName)}, ${node})`;
-    }
-    if (list && isObjectLike(name)) {
-      return argTypes
-        ? `listField(${JSON.stringify(fieldName)}, ${name}, ${argTypes})`
-        : `listField(${JSON.stringify(fieldName)}, ${name})`;
-    }
+    if (node) return `connectionField(${objectArgs(node)})`;
+    if (list && isObjectLike(name)) return `listField(${objectArgs(name)})`;
     if (isObjectLike(name) || model.types[name]?.kind === "UNION") {
-      return argTypes
-        ? `objectField(${JSON.stringify(fieldName)}, ${name}, ${argTypes})`
-        : `objectField(${JSON.stringify(fieldName)}, ${name})`;
+      return `objectField(${objectArgs(name)})`;
     }
+    const check = scalarCheck(field.type);
     const options = [
       ...(argTypes ? [`argTypes: ${argTypes}`] : []),
       ...(field.sensitive ? ["sensitive: true"] : []),
+      `type: ${type}`,
+      ...(check ? [`check: ${JSON.stringify(check)}`] : []),
     ];
-    return options.length
-      ? `scalarField(${JSON.stringify(fieldName)}, { ${options.join(", ")} })`
-      : `scalarField(${JSON.stringify(fieldName)})`;
+    return `scalarField(${JSON.stringify(fieldName)}, { ${options.join(", ")} })`;
   };
   // Errors: one tagged class per declared error, a runtime spec per class,
   // and per-root error unions (field errors ∪ global errors).
@@ -439,7 +450,13 @@ export const generateGraphQLClient = (
           : `args?: { ${argFields.ts} }`;
     const argsExpr = argEntries.length === 0 ? ", undefined" : ", args";
     const argTypesExpr = argTypes ? `, ${argTypes}` : ", undefined";
-    const rest = `${argsExpr}${argTypesExpr}, ${errors.specs}${field.sensitive ? ", { sensitive: true }" : ""}`;
+    const check = scalarCheck(field.type);
+    const options = [
+      ...(field.sensitive ? ["sensitive: true"] : []),
+      `type: ${JSON.stringify(field.type)}`,
+      ...(check ? [`check: ${JSON.stringify(check)}`] : []),
+    ];
+    const rest = `${argsExpr}${argTypesExpr}, ${errors.specs}, { ${options.join(", ")} }`;
     const result = `Query<${resultTs}, ${errors.type}>`;
     const call = (helper: string, target: string) =>
       `${helper}(${JSON.stringify(kind)}, ${JSON.stringify(fieldName)}, ${target}${rest})`;
@@ -577,6 +594,12 @@ export const generateGraphQLClient = (
 
   for (const name of objects) {
     const type = model.types[name]!;
+    for (const [fieldName] of Object.entries(type.fields ?? {}).filter(selectable)) {
+      if (reservedQueryMembers.has(fieldName))
+        throw new Error(
+          `${name}.${fieldName}: a Query member has this name; remove the field with a patch`,
+        );
+    }
     const fields = Object.entries(type.fields ?? {})
       .filter(selectable)
       .map(([fieldName, field]) => `  readonly ${fieldName}: ${tsField(field)};`);

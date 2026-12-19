@@ -26,6 +26,34 @@ const TELEMETRY = {
 } as const;
 
 export type Format = "raw" | "base64";
+export interface DeleteOnEmptyConfig {
+  /** Minimum age in seconds before an empty stream can be deleted. Set to 0 (default) to disable delete-on-empty (don't delete automatically). */
+  min_age_secs?: number | undefined;
+}
+/** Age in seconds for automatic trimming of records older than this threshold. This must be set to a value greater than 0 seconds. */
+export interface RetentionPolicyCase0 {
+  /** Age in seconds for automatic trimming of records older than this threshold. This must be set to a value greater than 0 seconds. */
+  age: number;
+}
+/** Retain records unless explicitly trimmed. */
+export interface RetentionPolicyCase1 {
+  /** Retain records unless explicitly trimmed. */
+  infinite: unknown;
+}
+export type RetentionPolicy = RetentionPolicyCase0 | RetentionPolicyCase1;
+export type TimestampingMode = "client-prefer" | "client-require" | "arrival";
+export interface TimestampingConfig {
+  mode?: TimestampingMode | (string & {}) | null | undefined;
+  /** Allow client-specified timestamps to exceed the arrival time. If this is `false` or not set, client timestamps will be capped at the arrival time. */
+  uncapped?: boolean | null | undefined;
+}
+export interface StreamConfig {
+  delete_on_empty?: DeleteOnEmptyConfig | null | undefined;
+  retention_policy?: RetentionPolicy | null | undefined;
+  /** [Storage class](https://s2.dev/docs/storage-classes) for recent writes. */
+  storage_class?: string | null | undefined;
+  timestamping?: TimestampingConfig | null | undefined;
+}
 export type Header = Array<string>;
 /** Series of name-value pairs for this record. */
 export type AppendRecordHeadersList = Array<Header>;
@@ -47,7 +75,7 @@ export interface AppendRequest {
   /** Encryption key material for append and read operations. Provide base64-encoded key when stream encryption is enabled. */
   s2EncryptionKey?: Redacted.Redacted<string> | undefined;
   /** JSON-encoded `StreamConfig` to apply if the stream is created on append, read, or check-tail. Unset fields inherit the basin's default stream configuration. Ignored if the stream already exists. Compact JSON is preferred. */
-  s2StreamConfig?: string | undefined;
+  s2StreamConfig?: StreamConfig | undefined;
   fencing_token?: Redacted.Redacted<string> | null | undefined;
   match_seq_num?: number | null | undefined;
   /** Batch of records to append atomically, which must contain at least one record, and no more than 1000. The total size of a batch of records may not exceed 1 MiB of metered bytes. */
@@ -73,7 +101,7 @@ export interface CheckTailRequest {
   /** Stream name. */
   stream: string;
   /** JSON-encoded `StreamConfig` to apply if the stream is created on append, read, or check-tail. Unset fields inherit the basin's default stream configuration. Ignored if the stream already exists. Compact JSON is preferred. */
-  s2StreamConfig?: string | undefined;
+  s2StreamConfig?: StreamConfig | undefined;
 }
 export interface TailResponse {
   /** Sequence number that will be assigned to the next record on the stream, and timestamp of the last record. */
@@ -103,7 +131,7 @@ export interface ReadRequest {
   /** Encryption key material for append and read operations. Provide base64-encoded key when stream encryption is enabled. */
   s2EncryptionKey?: Redacted.Redacted<string> | undefined;
   /** JSON-encoded `StreamConfig` to apply if the stream is created on append, read, or check-tail. Unset fields inherit the basin's default stream configuration. Ignored if the stream already exists. Compact JSON is preferred. */
-  s2StreamConfig?: string | undefined;
+  s2StreamConfig?: StreamConfig | undefined;
   /** Resume an SSE read session from the `id` of the last delivered `batch` event (`seq_num,count,bytes`), continuing at `seq_num + 1` with remaining `count` and `bytes` bounds. Ignored for non-SSE reads. */
   lastEventId?: string | undefined;
 }
@@ -194,7 +222,9 @@ function __c0(j: number): any {
           s2EncryptionKey: S.optional(
             S.String.pipe(T.Header("s2-encryption-key"), T.SensitiveValue({})),
           ),
-          s2StreamConfig: S.optional(S.String.pipe(T.Header("s2-stream-config"))),
+          s2StreamConfig: S.optional(
+            __S(6, __c1, 2).pipe(T.Header("s2-stream-config", { json: true })),
+          ),
           fencing_token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           match_seq_num: S.optional(S.NullOr(S.Number)),
           records: __S(1, __c0, 1),
@@ -203,9 +233,9 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          end: __S(4, __c1, 0),
-          start: __S(4, __c1, 0),
-          tail: __S(4, __c1, 0),
+          end: __S(7, __c1, 3),
+          start: __S(7, __c1, 3),
+          tail: __S(7, __c1, 3),
         }),
       ).annotate({ identifier: "AppendAck" });
   }
@@ -213,6 +243,28 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          min_age_secs: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DeleteOnEmptyConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.optional(S.NullOr(S.String)),
+          uncapped: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "TimestampingConfig" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          delete_on_empty: S.optional(S.NullOr(__S(4, __c1, 0))),
+          retention_policy: S.optional(S.NullOr(S.Unknown)),
+          storage_class: S.optional(S.NullOr(S.String)),
+          timestamping: S.optional(S.NullOr(__S(5, __c1, 1))),
+        }),
+      ).annotate({ identifier: "StreamConfig" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           seq_num: S.Number,
@@ -235,13 +287,15 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           stream: S.String.pipe(T.Label()),
-          s2StreamConfig: S.optional(S.String.pipe(T.Header("s2-stream-config"))),
+          s2StreamConfig: S.optional(
+            __S(6, __c1, 2).pipe(T.Header("s2-stream-config", { json: true })),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/streams/{stream}/records/tail", code: 200 })),
       ).annotate({ identifier: "CheckTailRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          tail: __S(4, __c1, 0),
+          tail: __S(7, __c1, 3),
         }),
       ).annotate({ identifier: "TailResponse" });
   }
@@ -264,7 +318,9 @@ function __c4(j: number): any {
           s2EncryptionKey: S.optional(
             S.String.pipe(T.Header("s2-encryption-key"), T.SensitiveValue({})),
           ),
-          s2StreamConfig: S.optional(S.String.pipe(T.Header("s2-stream-config"))),
+          s2StreamConfig: S.optional(
+            __S(6, __c1, 2).pipe(T.Header("s2-stream-config", { json: true })),
+          ),
           lastEventId: S.optional(S.String.pipe(T.Header("last-event-id"))),
         }).pipe(T.Http({ method: "GET", uri: "/streams/{stream}/records", code: 200 })),
       ).annotate({ identifier: "ReadRequest" });
@@ -283,7 +339,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           records: __S(18, __c4, 2),
-          tail: S.optional(S.NullOr(__S(4, __c1, 0))),
+          tail: S.optional(S.NullOr(__S(7, __c1, 3))),
         }),
       ).annotate({ identifier: "ReadBatch" });
   }

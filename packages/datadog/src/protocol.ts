@@ -77,7 +77,6 @@ export const DatadogProtocol = /*@__PURE__*/ restProtocol({
   headers: (creds) => {
     const headers: Record<string, string> = {
       "DD-API-KEY": Redacted.value(creds.apiKey),
-      Accept: "application/json",
     };
     if (creds.applicationKey !== undefined) {
       headers["DD-APPLICATION-KEY"] = Redacted.value(creds.applicationKey);

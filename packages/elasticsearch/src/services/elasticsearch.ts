@@ -9273,7 +9273,6 @@ export type CatTypesCatAnomalyDetectorColumn =
   | "mfcc"
   | "modelFailedCategoryCount"
   | "model.frequent_category_count"
-  | "mfcc"
   | "modelFrequentCategoryCount"
   | "model.log_time"
   | "mlt"
