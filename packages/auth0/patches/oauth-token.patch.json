@@ -1,0 +1,128 @@
+{
+  "description": "Adds `POST /oauth/token` with the client-credentials grant, which the client-credentials layer calls for a Management API token. It belongs to Auth0's Authentication API, so the Management API spec leaves it out; the spec names it only as `components.securitySchemes.oAuth2ClientCredentials.flows.clientCredentials.tokenUrl` (`/oauth/token/`, with the form parameter `audience: /api/v2/`). Request and response from Auth0's reference, https://auth0.com/docs/api/authentication/client-credential-flow/get-token: an `application/x-www-form-urlencoded` body with `grant_type=client_credentials`, `client_id`, `client_secret`, `audience` and an optional `organization`; a 200 `{ access_token, token_type, expires_in }`. The endpoint lives at the tenant root, so a caller sets the base URL to `https://{domain}`. `client_secret` and `access_token` are credentials, so they are sensitive. The operation takes no API credentials (`smithy.api#auth: []`): the client ID and secret in the body are the credential, and the reference's example request sends no `Authorization` header.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#Auth0/operations/-",
+      "value": {
+        "target": "com.auth0.api#PostOauthToken"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostOauthToken",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.auth0.api#PostOauthTokenRequest"
+        },
+        "output": {
+          "target": "com.auth0.api#PostOauthTokenResponseContent"
+        },
+        "traits": {
+          "smithy.api#auth": [],
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/oauth/token",
+            "code": 200,
+            "contentType": "form-urlencoded"
+          },
+          "smithy.api#documentation": "Get a token with the client-credentials grant\n\nExchange a Machine to Machine application's client ID and secret for an access token to `audience` (Authentication API, `POST https://{domain}/oauth/token`). The endpoint is at the tenant root, outside `/api/v2`: call it with the base URL `https://{domain}`.",
+          "com.distilled.telemetry#operation": {
+            "name": "Auth0.PostOauthToken",
+            "method": "Auth0/PostOauthToken",
+            "attributes": {
+              "url.template": "/oauth/token"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostOauthTokenRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "grant_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The grant: `client_credentials`.",
+              "smithy.api#required": {}
+            }
+          },
+          "client_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The application's Client ID.",
+              "smithy.api#required": {}
+            }
+          },
+          "client_secret": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The application's Client Secret.",
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "audience": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The identifier of the API the token is for, such as `https://{domain}/api/v2/` for the Management API.",
+              "smithy.api#required": {}
+            }
+          },
+          "organization": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The ID or name of the organization the token is for."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostOauthTokenResponseContent",
+      "value": {
+        "type": "structure",
+        "members": {
+          "access_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The access token.",
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "token_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The token's scheme: `Bearer`."
+            }
+          },
+          "expires_in": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Seconds until the token expires.",
+              "smithy.api#required": {}
+            }
+          },
+          "scope": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The scopes the token was granted, separated by spaces."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    }
+  ]
+}

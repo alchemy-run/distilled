@@ -19,16 +19,17 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { invalidHostLabelConfig } from "@distilled.cloud/core/protocol-http";
+import { reveal } from "@distilled.cloud/core/redacted";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
+import { lenient } from "@distilled.cloud/core/response-validation";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
-import * as Schema from "effect/Schema";
 import { TokenRequestFailed } from "./errors.ts";
 
 /** Refresh a client-credentials token this long before its reported expiry. */
@@ -46,6 +47,18 @@ export const apiBaseUrlForDomain = (domain: string): string => `https://${hostOf
  */
 export const managementAudienceForDomain = (domain: string): string =>
   `https://${hostOf(domain)}/api/v2/`;
+
+/** The tenant root, `https://{domain}`, where the Authentication API lives. */
+export const tenantRootForDomain = (domain: string): string => `https://${hostOf(domain)}`;
+
+/**
+ * The tenant root `postOauthToken` is sent to. Unset, it is the root of the
+ * provided `Credentials`' domain.
+ */
+export const TokenBaseUrl = /*@__PURE__*/ Context.Reference<string | undefined>(
+  "@distilled.cloud/auth0/TokenBaseUrl",
+  { defaultValue: () => undefined },
+);
 
 /** The tenant's OAuth token endpoint, `https://{domain}/oauth/token`. */
 export const tokenUrlForDomain = (domain: string): string =>
@@ -115,16 +128,25 @@ export interface ClientCredentialsConfig {
   readonly apiBaseUrl?: string;
 }
 
-const TokenResponse = /*@__PURE__*/ Schema.Struct({
-  access_token: /*@__PURE__*/ Schema.Redacted(Schema.String),
-  expires_in: Schema.Number,
-});
-
 const exchangeFailed = (reason: string, status?: number) =>
   new TokenRequestFailed({
     message: `Auth0 client-credentials exchange failed: ${reason}`,
     status,
   });
+
+/** Auth0 answers a refused exchange with `{ error, error_description }`; it never echoes the secret. */
+const failureReason = (cause: { readonly message?: string; readonly _tag: string }): string => {
+  const body =
+    "body" in cause
+      ? (cause.body as { error?: unknown; error_description?: unknown } | null | undefined)
+      : undefined;
+  if (typeof body?.error === "string") {
+    return typeof body.error_description === "string"
+      ? `${body.error}: ${body.error_description}`
+      : body.error;
+  }
+  return cause.message || cause._tag;
+};
 
 interface CachedToken {
   readonly config: Config;
@@ -147,42 +169,36 @@ export const makeClientCredentials = (
     yield* checkDomain(config.domain);
     const client = yield* HttpClient.HttpClient;
     const apiBaseUrl = config.apiBaseUrl ?? apiBaseUrlForDomain(config.domain);
-    const exchange = Effect.gen(function* () {
-      const response = yield* client
-        .execute(
-          HttpClientRequest.post(tokenUrlForDomain(config.domain)).pipe(
-            HttpClientRequest.bodyUrlParams({
-              grant_type: "client_credentials",
-              client_id: config.clientId,
-              client_secret: Redacted.value(config.clientSecret),
-              audience: config.audience ?? managementAudienceForDomain(config.domain),
-            }),
-          ),
-        )
-        .pipe(Effect.mapError((cause) => exchangeFailed(cause.message)));
-      if (response.status < 200 || response.status >= 300) {
-        // Auth0 answers `{ error, error_description }`; it never echoes the secret.
-        const body = yield* response.text.pipe(
-          Effect.mapError((cause) =>
-            exchangeFailed(
-              `${response.status}, and its body could not be read: ${cause.message}`,
-              response.status,
-            ),
-          ),
-        );
-        return yield* exchangeFailed(`${response.status} ${body}`, response.status);
-      }
-      return yield* HttpClientResponse.schemaBodyJson(TokenResponse)(response).pipe(
-        Effect.mapError((cause) =>
-          exchangeFailed(`unexpected token response: ${cause.message}`, response.status),
-        ),
-      );
-    });
-    const mint = Effect.map(exchange, (token): CachedToken => ({
-      config: { token: token.access_token, domain: config.domain, apiBaseUrl },
-      refreshAt: Date.now() + token.expires_in * 1000 - TOKEN_REFRESH_WINDOW_MS,
-    }));
-    return refreshing(mint, (cached) => cached.refreshAt, {
+    const tenantRoot = tenantRootForDomain(config.domain);
+    const exchange = loadModule(() => import("./token-operation.ts")).pipe(
+      Effect.flatMap(({ postOauthToken }) =>
+        postOauthToken({
+          grant_type: "client_credentials",
+          client_id: config.clientId,
+          client_secret: config.clientSecret,
+          audience: config.audience ?? managementAudienceForDomain(config.domain),
+        }).pipe(Effect.provide(lenient), Effect.provideService(TokenBaseUrl, tenantRoot)),
+      ),
+      Effect.provideService(HttpClient.HttpClient, client),
+      Effect.mapError((cause) => {
+        const status = responseStatusOf(cause);
+        const reason = failureReason(cause);
+        return exchangeFailed(status === undefined ? reason : `${status} ${reason}`, status);
+      }),
+      Effect.flatMap((issued): Effect.Effect<CachedToken, TokenRequestFailed> => {
+        const token = reveal(issued?.access_token);
+        if (typeof token !== "string" || typeof issued.expires_in !== "number") {
+          return Effect.fail(
+            exchangeFailed("unexpected token response: no access_token or expires_in"),
+          );
+        }
+        return Effect.succeed({
+          config: { token: Redacted.make(token), domain: config.domain, apiBaseUrl },
+          refreshAt: Date.now() + issued.expires_in * 1000 - TOKEN_REFRESH_WINDOW_MS,
+        });
+      }),
+    );
+    return refreshing(exchange, (cached) => cached.refreshAt, {
       onTimeout: (timeoutMs) =>
         new TokenRequestFailed({
           message: `Auth0 client-credentials exchange timed out after ${timeoutMs / 1000} s`,
