@@ -90,6 +90,9 @@ export type AzureOpError =
 /** Context (requirements) shared by every generated Azure operation. */
 export type AzureOpContext = Credentials | HttpClient.HttpClient;
 
+/** Context of an operation that takes no credentials (`AzurePublicDataPlaneProtocol`). */
+export type AzurePublicOpContext = HttpClient.HttpClient;
+
 /** `url` with `pair` appended to its query. */
 const withQuery = (url: string, pair: string): string =>
   `${url}${url.includes("?") ? "&" : "?"}${pair}`;

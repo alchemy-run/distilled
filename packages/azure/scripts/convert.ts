@@ -933,9 +933,9 @@ function writeMergedModel(
 //             for a token for it. A spec that declares none, or the wrong
 //             one, gets its audience from a patch
 //             (`patches/<module>/audience.json`), as do a token exchange
-//             (`#tokenExchange`), an unauthenticated service (`#anonymous`),
-//             per-host audiences (`#audienceByHost`) and constant headers
-//             (`#headers`).
+//             (`#tokenExchange`), per-host audiences (`#audienceByHost`)
+//             and constant headers (`#headers`). An operation that takes no
+//             credentials gets an empty `smithy.api#auth` from a patch.
 
 /** Member trait: the member fills a `{placeholder}` of the operation's host template. */
 const HOST_LABEL_TRAIT = "com.azure.protocols#hostLabel";
