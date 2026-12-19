@@ -72,6 +72,7 @@ const specFor = (model: any): SdkSpec => ({
     commonErrorType: "VerifiedOpError",
     serviceErrors: "VerifiedServiceErrors",
     protocol: protocolFor(model),
+    noAuth: { protocol: "EsignPublicProtocol", contextType: "VerifiedPublicOpContext" },
     retry: "Retry.Retry",
     callInput: {
       type: "NamespaceInput",

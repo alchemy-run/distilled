@@ -6,7 +6,13 @@ import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { VerifiedServiceErrors } from "../errors.ts";
 import type { NamespaceInput } from "../namespace.ts";
-import { EsignProtocol, type VerifiedOpError, type VerifiedOpContext } from "../protocol.ts";
+import {
+  EsignProtocol,
+  EsignPublicProtocol,
+  type VerifiedPublicOpContext,
+  type VerifiedOpError,
+  type VerifiedOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -1113,13 +1119,13 @@ export const createAuth: API.OperationMethod<
   CreateAuthRequest & NamespaceInput,
   CreateAuthResponse,
   CreateAuthError,
-  VerifiedOpContext
+  VerifiedPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c36, 0) as any as S.Schema<CreateAuthRequest>,
   output: __S(577, __c36, 1) as any as S.Schema<CreateAuthResponse>,
   errors: [],
   serviceErrors: VerifiedServiceErrors,
-  protocol: EsignProtocol,
+  protocol: EsignPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateAuth",

@@ -1,12 +1,19 @@
 {
-  "description": "POST /auth is the login: it returns the JWT every other route needs as `Authorization: Bearer`. The spec lists the account's email and password as a JSON body, and lists `Authorization` only as an untyped header. The docs at https://docs.verified.eu/docs/api-documentation/584e632c71d0e-api-authentication and Microsoft's Verified connector (https://learn.microsoft.com/en-us/connectors/verified/) send them as HTTP Basic in `Authorization`, with an optional `withoutIpLock` query parameter (`1` asks for a token that is not tied to the caller's IP address). The input becomes that header and that query parameter, so the credentials (`fromPassword`, `VERIFIED_EMAIL`/`VERIFIED_PASSWORD`) log in through this operation.",
+  "description": "POST /auth is the login: it returns the JWT every other route needs as `Authorization: Bearer`. The spec lists the account's email and password as a JSON body, and lists `Authorization` only as an untyped header. The docs at https://docs.verified.eu/docs/api-documentation/584e632c71d0e-api-authentication and Microsoft's Verified connector (https://learn.microsoft.com/en-us/connectors/verified/) send them as HTTP Basic in `Authorization`, with an optional `withoutIpLock` query parameter (`1` asks for a token that is not tied to the caller's IP address). The input becomes that header and that query parameter, and the operation takes no credentials (`smithy.api#auth: []`, the SDK's public protocol), so the credentials (`fromPassword`, `VERIFIED_EMAIL`/`VERIFIED_PASSWORD`) log in through this operation.",
   "patches": [
     {
       "op": "test",
       "path": "/shapes/com.verified.esign#POSTAuthRequest/members",
       "value": {
-        "email": { "target": "smithy.api#String" },
-        "password": { "target": "smithy.api#String", "traits": { "smithy.api#sensitive": {} } }
+        "email": {
+          "target": "smithy.api#String"
+        },
+        "password": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#sensitive": {}
+          }
+        }
       }
     },
     {
@@ -30,6 +37,11 @@
           }
         }
       }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.verified.esign#POSTAuth/traits/smithy.api#auth",
+      "value": []
     }
   ]
 }

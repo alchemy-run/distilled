@@ -43,6 +43,12 @@ export const DEFAULT_BASE_URL = "https://app.verified.eu/api";
 const TOKEN_LIFETIME_MS = 7 * 24 * 60 * 60 * 1000;
 const TOKEN_REFRESH_WINDOW_MS = 24 * 60 * 60 * 1000;
 
+/** The API root a credentials layer's login is sent to. */
+export const LoginBaseUrl = /*@__PURE__*/ Context.Reference<string>(
+  "@distilled.cloud/verified/LoginBaseUrl",
+  { defaultValue: () => DEFAULT_BASE_URL },
+);
+
 export interface Config {
   readonly token: Redacted.Redacted<string>;
   /** The API root, `https://app.verified.eu/api` by default. */
@@ -170,7 +176,7 @@ const makePasswordCredentials = (
           ...(config.withoutIpLock ? { withoutIpLock: 1 } : {}),
         }).pipe(
           Effect.provide(lenient),
-          Effect.provideService(Credentials, Effect.succeed({ ...checked, namespace: undefined })),
+          Effect.provideService(LoginBaseUrl, checked.baseUrl),
           Effect.provideService(HttpClient.HttpClient, tapped),
         ),
       ),
