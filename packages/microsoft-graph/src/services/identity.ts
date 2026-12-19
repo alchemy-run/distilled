@@ -7,6 +7,8 @@ import { MicrosoftGraphServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import {
   MicrosoftGraphProtocol,
+  MicrosoftGraphPublicProtocol,
+  type MicrosoftGraphPublicOpContext,
   type MicrosoftGraphOpError,
   type MicrosoftGraphOpContext,
 } from "../protocol.ts";
@@ -4131,6 +4133,26 @@ export interface PostFederationSignupUploadClientCertificateRequest {
   password?: Redacted.Redacted<string> | null | undefined;
 }
 export type PostFederationSignupUploadClientCertificateResponse = IdentityApiConnector | null;
+export interface RequestAccessTokenRequest {
+  /** The directory tenant the application operates against, in GUID or domain-name format. */
+  tenantId: string;
+  /** Must be `client_credentials`. */
+  grant_type: string;
+  /** The application (client) ID assigned to the app. */
+  client_id: string;
+  /** The client secret generated for the app. */
+  client_secret: Redacted.Redacted<string>;
+  /** The resource identifier of the resource, suffixed with `.default` (`https://graph.microsoft.com/.default`). */
+  scope: string;
+}
+export interface RequestAccessTokenResponse {
+  /** The token type; the Microsoft identity platform only issues `Bearer`. */
+  token_type?: string | undefined;
+  /** How long the access token is valid, in seconds. */
+  expires_in?: number | undefined;
+  /** The access token. */
+  access_token?: Redacted.Redacted<string> | undefined;
+}
 export interface RestoreRequest {
   /** The unique identifier of namedLocation */
   namedLocationId: string;
@@ -5083,8 +5105,8 @@ export const availableProviderTypes: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(6016, __c188, 0) as any as S.Schema<AvailableProviderTypesRequest>,
-    output: __S(6017, __c188, 1) as any as S.Schema<AvailableProviderTypesResponse>,
+    input: __S(6048, __c189, 0) as any as S.Schema<AvailableProviderTypesRequest>,
+    output: __S(6049, __c189, 1) as any as S.Schema<AvailableProviderTypesResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -5110,8 +5132,8 @@ export const createApiConnectors: API.OperationMethod<
   CreateApiConnectorsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6496, __c203, 0) as any as S.Schema<CreateApiConnectorsRequest>,
-  output: __S(6528, __c204, 0) as any as S.Schema<CreateApiConnectorsResponse>,
+  input: __S(6528, __c204, 0) as any as S.Schema<CreateApiConnectorsRequest>,
+  output: __S(6560, __c205, 0) as any as S.Schema<CreateApiConnectorsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5130,11 +5152,11 @@ export const createAsExternalUsersSelfServiceSignUpEventsFlowIncludeApplications
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6880,
-    __c215,
+    6912,
+    __c216,
     0,
   ) as any as S.Schema<CreateAsExternalUsersSelfServiceSignUpEventsFlowIncludeApplicationsRequest>,
-  output: __S(6912, __c216, 0) as any as S.Schema<AuthenticationConditionApplication>,
+  output: __S(6944, __c217, 0) as any as S.Schema<AuthenticationConditionApplication>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5151,10 +5173,10 @@ export const createAuthenticationContextClassReferences: API.OperationMethod<
   CreateAuthenticationContextClassReferencesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7264, __c227, 0) as any as S.Schema<CreateAuthenticationContextClassReferencesRequest>,
+  input: __S(7296, __c228, 0) as any as S.Schema<CreateAuthenticationContextClassReferencesRequest>,
   output: __S(
-    7296,
-    __c228,
+    7328,
+    __c229,
     0,
   ) as any as S.Schema<CreateAuthenticationContextClassReferencesResponse>,
   errors: [],
@@ -5173,8 +5195,8 @@ export const createAuthenticationEventListeners: API.OperationMethod<
   CreateAuthenticationEventListenersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7648, __c239, 0) as any as S.Schema<CreateAuthenticationEventListenersRequest>,
-  output: __S(7680, __c240, 0) as any as S.Schema<CreateAuthenticationEventListenersResponse>,
+  input: __S(7680, __c240, 0) as any as S.Schema<CreateAuthenticationEventListenersRequest>,
+  output: __S(7712, __c241, 0) as any as S.Schema<CreateAuthenticationEventListenersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5191,8 +5213,8 @@ export const createAuthenticationEventsFlows: API.OperationMethod<
   CreateAuthenticationEventsFlowsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8032, __c251, 0) as any as S.Schema<CreateAuthenticationEventsFlowsRequest>,
-  output: __S(8064, __c252, 0) as any as S.Schema<CreateAuthenticationEventsFlowsResponse>,
+  input: __S(8064, __c252, 0) as any as S.Schema<CreateAuthenticationEventsFlowsRequest>,
+  output: __S(8096, __c253, 0) as any as S.Schema<CreateAuthenticationEventsFlowsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5209,8 +5231,8 @@ export const createAuthenticationMethodModes: API.OperationMethod<
   CreateAuthenticationMethodModesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8416, __c263, 0) as any as S.Schema<CreateAuthenticationMethodModesRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<CreateAuthenticationMethodModesResponse>,
+  input: __S(8448, __c264, 0) as any as S.Schema<CreateAuthenticationMethodModesRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<CreateAuthenticationMethodModesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5390,7 +5412,7 @@ export const createIncludeApplications: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4160, __c130, 0) as any as S.Schema<CreateIncludeApplicationsRequest>,
-  output: __S(6912, __c216, 0) as any as S.Schema<AuthenticationConditionApplication>,
+  output: __S(6944, __c217, 0) as any as S.Schema<AuthenticationConditionApplication>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5479,8 +5501,8 @@ export const createProfiles: API.OperationMethod<
   CreateProfilesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5696, __c178, 0) as any as S.Schema<CreateProfilesRequest>,
-  output: __S(5735, __c179, 7) as any as S.Schema<CreateProfilesResponse>,
+  input: __S(5728, __c179, 0) as any as S.Schema<CreateProfilesRequest>,
+  output: __S(5767, __c180, 7) as any as S.Schema<CreateProfilesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5497,8 +5519,8 @@ export const createRefAttributes: API.OperationMethod<
   CreateRefAttributesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5760, __c180, 0) as any as S.Schema<CreateRefAttributesRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<CreateRefAttributesResponse>,
+  input: __S(5792, __c181, 0) as any as S.Schema<CreateRefAttributesRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<CreateRefAttributesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5515,8 +5537,8 @@ export const createRefIdentityProviders: API.OperationMethod<
   CreateRefIdentityProvidersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5824, __c182, 0) as any as S.Schema<CreateRefIdentityProvidersRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<CreateRefIdentityProvidersResponse>,
+  input: __S(5856, __c183, 0) as any as S.Schema<CreateRefIdentityProvidersRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<CreateRefIdentityProvidersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5533,8 +5555,8 @@ export const createRefUserFlowIdentityProviders: API.OperationMethod<
   CreateRefUserFlowIdentityProvidersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5856, __c183, 0) as any as S.Schema<CreateRefUserFlowIdentityProvidersRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<CreateRefUserFlowIdentityProvidersResponse>,
+  input: __S(5888, __c184, 0) as any as S.Schema<CreateRefUserFlowIdentityProvidersRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<CreateRefUserFlowIdentityProvidersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5551,8 +5573,8 @@ export const createUserAttributeAssignments: API.OperationMethod<
   CreateUserAttributeAssignmentsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5888, __c184, 0) as any as S.Schema<CreateUserAttributeAssignmentsRequest>,
-  output: __S(5922, __c185, 2) as any as S.Schema<CreateUserAttributeAssignmentsResponse>,
+  input: __S(5920, __c185, 0) as any as S.Schema<CreateUserAttributeAssignmentsRequest>,
+  output: __S(5954, __c186, 2) as any as S.Schema<CreateUserAttributeAssignmentsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5569,8 +5591,8 @@ export const createUserFlowAttributes: API.OperationMethod<
   CreateUserFlowAttributesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5952, __c186, 0) as any as S.Schema<CreateUserFlowAttributesRequest>,
-  output: __S(5984, __c187, 0) as any as S.Schema<CreateUserFlowAttributesResponse>,
+  input: __S(5984, __c187, 0) as any as S.Schema<CreateUserFlowAttributesRequest>,
+  output: __S(6016, __c188, 0) as any as S.Schema<CreateUserFlowAttributesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5587,7 +5609,7 @@ export const createWebApplicationFirewallProviders: API.OperationMethod<
   CreateWebApplicationFirewallProvidersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6080, __c190, 0) as any as S.Schema<CreateWebApplicationFirewallProvidersRequest>,
+  input: __S(6112, __c191, 0) as any as S.Schema<CreateWebApplicationFirewallProvidersRequest>,
   output: __S(3296, __c103, 0) as any as S.Schema<CreateWebApplicationFirewallProvidersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -5605,10 +5627,10 @@ export const createWebApplicationFirewallVerifications: API.OperationMethod<
   CreateWebApplicationFirewallVerificationsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6112, __c191, 0) as any as S.Schema<CreateWebApplicationFirewallVerificationsRequest>,
+  input: __S(6144, __c192, 0) as any as S.Schema<CreateWebApplicationFirewallVerificationsRequest>,
   output: __S(
-    6147,
-    __c192,
+    6179,
+    __c193,
     3,
   ) as any as S.Schema<CreateWebApplicationFirewallVerificationsResponse>,
   errors: [],
@@ -5629,13 +5651,13 @@ export const customAuthenticationExtensionValidateAuthenticationConfiguration: A
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6208,
-    __c194,
+    6240,
+    __c195,
     0,
   ) as any as S.Schema<CustomAuthenticationExtensionValidateAuthenticationConfigurationRequest>,
   output: __S(
-    6241,
-    __c195,
+    6273,
+    __c196,
     1,
   ) as any as S.Schema<CustomAuthenticationExtensionValidateAuthenticationConfigurationResponse>,
   errors: [],
@@ -5654,8 +5676,8 @@ export const deleteApiConnectors: API.OperationMethod<
   DeleteApiConnectorsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6272, __c196, 0) as any as S.Schema<DeleteApiConnectorsRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteApiConnectorsResponse>,
+  input: __S(6304, __c197, 0) as any as S.Schema<DeleteApiConnectorsRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteApiConnectorsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5674,13 +5696,13 @@ export const deleteAsExternalUsersSelfServiceSignUpEventsFlowIncludeApplications
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6304,
-    __c197,
+    6336,
+    __c198,
     0,
   ) as any as S.Schema<DeleteAsExternalUsersSelfServiceSignUpEventsFlowIncludeApplicationsRequest>,
   output: __S(
-    5792,
-    __c181,
+    5824,
+    __c182,
     0,
   ) as any as S.Schema<DeleteAsExternalUsersSelfServiceSignUpEventsFlowIncludeApplicationsResponse>,
   errors: [],
@@ -5699,10 +5721,10 @@ export const deleteAuthenticationContextClassReferences: API.OperationMethod<
   DeleteAuthenticationContextClassReferencesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6336, __c198, 0) as any as S.Schema<DeleteAuthenticationContextClassReferencesRequest>,
+  input: __S(6368, __c199, 0) as any as S.Schema<DeleteAuthenticationContextClassReferencesRequest>,
   output: __S(
-    5792,
-    __c181,
+    5824,
+    __c182,
     0,
   ) as any as S.Schema<DeleteAuthenticationContextClassReferencesResponse>,
   errors: [],
@@ -5721,8 +5743,8 @@ export const deleteAuthenticationEventListeners: API.OperationMethod<
   DeleteAuthenticationEventListenersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6368, __c199, 0) as any as S.Schema<DeleteAuthenticationEventListenersRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteAuthenticationEventListenersResponse>,
+  input: __S(6400, __c200, 0) as any as S.Schema<DeleteAuthenticationEventListenersRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteAuthenticationEventListenersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5739,8 +5761,8 @@ export const deleteAuthenticationEventsFlows: API.OperationMethod<
   DeleteAuthenticationEventsFlowsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6400, __c200, 0) as any as S.Schema<DeleteAuthenticationEventsFlowsRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteAuthenticationEventsFlowsResponse>,
+  input: __S(6432, __c201, 0) as any as S.Schema<DeleteAuthenticationEventsFlowsRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteAuthenticationEventsFlowsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5757,8 +5779,8 @@ export const deleteAuthenticationMethodModes: API.OperationMethod<
   DeleteAuthenticationMethodModesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6432, __c201, 0) as any as S.Schema<DeleteAuthenticationMethodModesRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteAuthenticationMethodModesResponse>,
+  input: __S(6464, __c202, 0) as any as S.Schema<DeleteAuthenticationMethodModesRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteAuthenticationMethodModesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5775,8 +5797,8 @@ export const deleteAuthenticationStrength: API.OperationMethod<
   DeleteAuthenticationStrengthError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6464, __c202, 0) as any as S.Schema<DeleteAuthenticationStrengthRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteAuthenticationStrengthResponse>,
+  input: __S(6496, __c203, 0) as any as S.Schema<DeleteAuthenticationStrengthRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteAuthenticationStrengthResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5793,8 +5815,8 @@ export const deleteAuthenticationStrengthPolicies: API.OperationMethod<
   DeleteAuthenticationStrengthPoliciesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6560, __c205, 0) as any as S.Schema<DeleteAuthenticationStrengthPoliciesRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteAuthenticationStrengthPoliciesResponse>,
+  input: __S(6592, __c206, 0) as any as S.Schema<DeleteAuthenticationStrengthPoliciesRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteAuthenticationStrengthPoliciesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5811,8 +5833,8 @@ export const deleteB2xUserFlows: API.OperationMethod<
   DeleteB2xUserFlowsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6592, __c206, 0) as any as S.Schema<DeleteB2xUserFlowsRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteB2xUserFlowsResponse>,
+  input: __S(6624, __c207, 0) as any as S.Schema<DeleteB2xUserFlowsRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteB2xUserFlowsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5829,8 +5851,8 @@ export const deleteCombinationConfigurations: API.OperationMethod<
   DeleteCombinationConfigurationsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6624, __c207, 0) as any as S.Schema<DeleteCombinationConfigurationsRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteCombinationConfigurationsResponse>,
+  input: __S(6656, __c208, 0) as any as S.Schema<DeleteCombinationConfigurationsRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteCombinationConfigurationsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5847,8 +5869,8 @@ export const deleteCustomAuthenticationExtensions: API.OperationMethod<
   DeleteCustomAuthenticationExtensionsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6656, __c208, 0) as any as S.Schema<DeleteCustomAuthenticationExtensionsRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteCustomAuthenticationExtensionsResponse>,
+  input: __S(6688, __c209, 0) as any as S.Schema<DeleteCustomAuthenticationExtensionsRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteCustomAuthenticationExtensionsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5865,8 +5887,8 @@ export const deleteDefaultPages: API.OperationMethod<
   DeleteDefaultPagesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6688, __c209, 0) as any as S.Schema<DeleteDefaultPagesRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteDefaultPagesResponse>,
+  input: __S(6720, __c210, 0) as any as S.Schema<DeleteDefaultPagesRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteDefaultPagesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5883,8 +5905,8 @@ export const deleteDefaultPagesContent: API.OperationMethod<
   DeleteDefaultPagesContentError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6720, __c210, 0) as any as S.Schema<DeleteDefaultPagesContentRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteDefaultPagesContentResponse>,
+  input: __S(6752, __c211, 0) as any as S.Schema<DeleteDefaultPagesContentRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteDefaultPagesContentResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5901,8 +5923,8 @@ export const deleteDeletedItems: API.OperationMethod<
   DeleteDeletedItemsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6752, __c211, 0) as any as S.Schema<DeleteDeletedItemsRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteDeletedItemsResponse>,
+  input: __S(6784, __c212, 0) as any as S.Schema<DeleteDeletedItemsRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteDeletedItemsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5919,8 +5941,8 @@ export const deleteDeletedItemsNamedLocations: API.OperationMethod<
   DeleteDeletedItemsNamedLocationsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6784, __c212, 0) as any as S.Schema<DeleteDeletedItemsNamedLocationsRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteDeletedItemsNamedLocationsResponse>,
+  input: __S(6816, __c213, 0) as any as S.Schema<DeleteDeletedItemsNamedLocationsRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteDeletedItemsNamedLocationsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5937,8 +5959,8 @@ export const deleteDeletedItemsPolicies: API.OperationMethod<
   DeleteDeletedItemsPoliciesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6816, __c213, 0) as any as S.Schema<DeleteDeletedItemsPoliciesRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteDeletedItemsPoliciesResponse>,
+  input: __S(6848, __c214, 0) as any as S.Schema<DeleteDeletedItemsPoliciesRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteDeletedItemsPoliciesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5955,8 +5977,8 @@ export const deleteFraudProtectionProviders: API.OperationMethod<
   DeleteFraudProtectionProvidersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6848, __c214, 0) as any as S.Schema<DeleteFraudProtectionProvidersRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteFraudProtectionProvidersResponse>,
+  input: __S(6880, __c215, 0) as any as S.Schema<DeleteFraudProtectionProvidersRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteFraudProtectionProvidersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5973,8 +5995,8 @@ export const deleteIdentityProviders: API.OperationMethod<
   DeleteIdentityProvidersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6944, __c217, 0) as any as S.Schema<DeleteIdentityProvidersRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteIdentityProvidersResponse>,
+  input: __S(6976, __c218, 0) as any as S.Schema<DeleteIdentityProvidersRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteIdentityProvidersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -5992,13 +6014,13 @@ export const deleteIdentityProvidersRefIdentityProviderBase: API.OperationMethod
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6976,
-    __c218,
+    7008,
+    __c219,
     0,
   ) as any as S.Schema<DeleteIdentityProvidersRefIdentityProviderBaseRequest>,
   output: __S(
-    5792,
-    __c181,
+    5824,
+    __c182,
     0,
   ) as any as S.Schema<DeleteIdentityProvidersRefIdentityProviderBaseResponse>,
   errors: [],
@@ -6017,8 +6039,8 @@ export const deleteIncludeApplications: API.OperationMethod<
   DeleteIncludeApplicationsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7008, __c219, 0) as any as S.Schema<DeleteIncludeApplicationsRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteIncludeApplicationsResponse>,
+  input: __S(7040, __c220, 0) as any as S.Schema<DeleteIncludeApplicationsRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteIncludeApplicationsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6035,8 +6057,8 @@ export const deleteLanguages: API.OperationMethod<
   DeleteLanguagesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7040, __c220, 0) as any as S.Schema<DeleteLanguagesRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteLanguagesResponse>,
+  input: __S(7072, __c221, 0) as any as S.Schema<DeleteLanguagesRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteLanguagesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6053,8 +6075,8 @@ export const deleteNamedLocations: API.OperationMethod<
   DeleteNamedLocationsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7072, __c221, 0) as any as S.Schema<DeleteNamedLocationsRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteNamedLocationsResponse>,
+  input: __S(7104, __c222, 0) as any as S.Schema<DeleteNamedLocationsRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteNamedLocationsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6071,8 +6093,8 @@ export const deleteOverridesPages: API.OperationMethod<
   DeleteOverridesPagesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7104, __c222, 0) as any as S.Schema<DeleteOverridesPagesRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteOverridesPagesResponse>,
+  input: __S(7136, __c223, 0) as any as S.Schema<DeleteOverridesPagesRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteOverridesPagesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6089,8 +6111,8 @@ export const deleteOverridesPagesContent: API.OperationMethod<
   DeleteOverridesPagesContentError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7136, __c223, 0) as any as S.Schema<DeleteOverridesPagesContentRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteOverridesPagesContentResponse>,
+  input: __S(7168, __c224, 0) as any as S.Schema<DeleteOverridesPagesContentRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteOverridesPagesContentResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6107,8 +6129,8 @@ export const deletePolicies: API.OperationMethod<
   DeletePoliciesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7168, __c224, 0) as any as S.Schema<DeletePoliciesRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeletePoliciesResponse>,
+  input: __S(7200, __c225, 0) as any as S.Schema<DeletePoliciesRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeletePoliciesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6125,8 +6147,8 @@ export const deletePostAttributeCollection: API.OperationMethod<
   DeletePostAttributeCollectionError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7200, __c225, 0) as any as S.Schema<DeletePostAttributeCollectionRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeletePostAttributeCollectionResponse>,
+  input: __S(7232, __c226, 0) as any as S.Schema<DeletePostAttributeCollectionRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeletePostAttributeCollectionResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6143,8 +6165,8 @@ export const deletePostFederationSignup: API.OperationMethod<
   DeletePostFederationSignupError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7232, __c226, 0) as any as S.Schema<DeletePostFederationSignupRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeletePostFederationSignupResponse>,
+  input: __S(7264, __c227, 0) as any as S.Schema<DeletePostFederationSignupRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeletePostFederationSignupResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6161,8 +6183,8 @@ export const deleteProfiles: API.OperationMethod<
   DeleteProfilesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7328, __c229, 0) as any as S.Schema<DeleteProfilesRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteProfilesResponse>,
+  input: __S(7360, __c230, 0) as any as S.Schema<DeleteProfilesRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteProfilesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6179,8 +6201,8 @@ export const deleteRefAttributes: API.OperationMethod<
   DeleteRefAttributesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7360, __c230, 0) as any as S.Schema<DeleteRefAttributesRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteRefAttributesResponse>,
+  input: __S(7392, __c231, 0) as any as S.Schema<DeleteRefAttributesRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteRefAttributesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6197,8 +6219,8 @@ export const deleteRefIdentityProviderBase: API.OperationMethod<
   DeleteRefIdentityProviderBaseError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7392, __c231, 0) as any as S.Schema<DeleteRefIdentityProviderBaseRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteRefIdentityProviderBaseResponse>,
+  input: __S(7424, __c232, 0) as any as S.Schema<DeleteRefIdentityProviderBaseRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteRefIdentityProviderBaseResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6215,8 +6237,8 @@ export const deleteRefIdentityProviders: API.OperationMethod<
   DeleteRefIdentityProvidersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7424, __c232, 0) as any as S.Schema<DeleteRefIdentityProvidersRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteRefIdentityProvidersResponse>,
+  input: __S(7456, __c233, 0) as any as S.Schema<DeleteRefIdentityProvidersRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteRefIdentityProvidersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6233,8 +6255,8 @@ export const deleteRefIdentityUserFlowAttribute: API.OperationMethod<
   DeleteRefIdentityUserFlowAttributeError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7456, __c233, 0) as any as S.Schema<DeleteRefIdentityUserFlowAttributeRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteRefIdentityUserFlowAttributeResponse>,
+  input: __S(7488, __c234, 0) as any as S.Schema<DeleteRefIdentityUserFlowAttributeRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteRefIdentityUserFlowAttributeResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6251,8 +6273,8 @@ export const deleteRefPostAttributeCollection: API.OperationMethod<
   DeleteRefPostAttributeCollectionError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7488, __c234, 0) as any as S.Schema<DeleteRefPostAttributeCollectionRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteRefPostAttributeCollectionResponse>,
+  input: __S(7520, __c235, 0) as any as S.Schema<DeleteRefPostAttributeCollectionRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteRefPostAttributeCollectionResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6269,8 +6291,8 @@ export const deleteRefPostFederationSignup: API.OperationMethod<
   DeleteRefPostFederationSignupError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7520, __c235, 0) as any as S.Schema<DeleteRefPostFederationSignupRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteRefPostFederationSignupResponse>,
+  input: __S(7552, __c236, 0) as any as S.Schema<DeleteRefPostFederationSignupRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteRefPostFederationSignupResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6287,8 +6309,8 @@ export const deleteRefUserFlowIdentityProviders: API.OperationMethod<
   DeleteRefUserFlowIdentityProvidersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7552, __c236, 0) as any as S.Schema<DeleteRefUserFlowIdentityProvidersRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteRefUserFlowIdentityProvidersResponse>,
+  input: __S(7584, __c237, 0) as any as S.Schema<DeleteRefUserFlowIdentityProvidersRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteRefUserFlowIdentityProvidersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6305,8 +6327,8 @@ export const deleteRiskPrevention: API.OperationMethod<
   DeleteRiskPreventionError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7584, __c237, 0) as any as S.Schema<DeleteRiskPreventionRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteRiskPreventionResponse>,
+  input: __S(7616, __c238, 0) as any as S.Schema<DeleteRiskPreventionRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteRiskPreventionResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6323,8 +6345,8 @@ export const deleteUserAttributeAssignments: API.OperationMethod<
   DeleteUserAttributeAssignmentsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7616, __c238, 0) as any as S.Schema<DeleteUserAttributeAssignmentsRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteUserAttributeAssignmentsResponse>,
+  input: __S(7648, __c239, 0) as any as S.Schema<DeleteUserAttributeAssignmentsRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteUserAttributeAssignmentsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6341,8 +6363,8 @@ export const deleteUserFlowAttributes: API.OperationMethod<
   DeleteUserFlowAttributesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7712, __c241, 0) as any as S.Schema<DeleteUserFlowAttributesRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteUserFlowAttributesResponse>,
+  input: __S(7744, __c242, 0) as any as S.Schema<DeleteUserFlowAttributesRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteUserFlowAttributesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6359,8 +6381,8 @@ export const deleteVerifiedId: API.OperationMethod<
   DeleteVerifiedIdError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7744, __c242, 0) as any as S.Schema<DeleteVerifiedIdRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteVerifiedIdResponse>,
+  input: __S(7776, __c243, 0) as any as S.Schema<DeleteVerifiedIdRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteVerifiedIdResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6377,8 +6399,8 @@ export const deleteWebApplicationFirewallProviders: API.OperationMethod<
   DeleteWebApplicationFirewallProvidersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7776, __c243, 0) as any as S.Schema<DeleteWebApplicationFirewallProvidersRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<DeleteWebApplicationFirewallProvidersResponse>,
+  input: __S(7808, __c244, 0) as any as S.Schema<DeleteWebApplicationFirewallProvidersRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<DeleteWebApplicationFirewallProvidersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6395,10 +6417,10 @@ export const deleteWebApplicationFirewallVerifications: API.OperationMethod<
   DeleteWebApplicationFirewallVerificationsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7808, __c244, 0) as any as S.Schema<DeleteWebApplicationFirewallVerificationsRequest>,
+  input: __S(7840, __c245, 0) as any as S.Schema<DeleteWebApplicationFirewallVerificationsRequest>,
   output: __S(
-    5792,
-    __c181,
+    5824,
+    __c182,
     0,
   ) as any as S.Schema<DeleteWebApplicationFirewallVerificationsResponse>,
   errors: [],
@@ -6419,8 +6441,8 @@ export const evaluate: API.PaginatedOperationMethod<
   WhatIfAnalysisResult
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(7843, __c245, 3) as any as S.Schema<EvaluateRequest>,
-    output: __S(7846, __c245, 6) as any as S.Schema<EvaluateResponse>,
+    input: __S(7875, __c246, 3) as any as S.Schema<EvaluateRequest>,
+    output: __S(7878, __c246, 6) as any as S.Schema<EvaluateResponse>,
     errors: [],
     serviceErrors: MicrosoftGraphServiceErrors,
     protocol: MicrosoftGraphProtocol,
@@ -6445,7 +6467,7 @@ export const getApiConnectorConfiguration: API.OperationMethod<
   GetApiConnectorConfigurationError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7872, __c246, 0) as any as S.Schema<GetApiConnectorConfigurationRequest>,
+  input: __S(7904, __c247, 0) as any as S.Schema<GetApiConnectorConfigurationRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<UserFlowApiConnectorConfiguration>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -6463,8 +6485,8 @@ export const getApiConnectors: API.OperationMethod<
   GetApiConnectorsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7904, __c247, 0) as any as S.Schema<GetApiConnectorsRequest>,
-  output: __S(6528, __c204, 0) as any as S.Schema<GetApiConnectorsResponse>,
+  input: __S(7936, __c248, 0) as any as S.Schema<GetApiConnectorsRequest>,
+  output: __S(6560, __c205, 0) as any as S.Schema<GetApiConnectorsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6481,8 +6503,8 @@ export const getApiConnectorsCount: API.OperationMethod<
   GetApiConnectorsCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7936, __c248, 0) as any as S.Schema<GetApiConnectorsCountRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<GetApiConnectorsCountResponse>,
+  input: __S(7968, __c249, 0) as any as S.Schema<GetApiConnectorsCountRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<GetApiConnectorsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6500,8 +6522,8 @@ export const getAsExternalUsersSelfServiceSignUpEventsFlowConditions: API.Operat
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7968,
-    __c249,
+    8000,
+    __c250,
     0,
   ) as any as S.Schema<GetAsExternalUsersSelfServiceSignUpEventsFlowConditionsRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<AuthenticationConditions>,
@@ -6523,11 +6545,11 @@ export const getAsExternalUsersSelfServiceSignUpEventsFlowIncludeApplications: A
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8000,
-    __c250,
+    8032,
+    __c251,
     0,
   ) as any as S.Schema<GetAsExternalUsersSelfServiceSignUpEventsFlowIncludeApplicationsRequest>,
-  output: __S(6912, __c216, 0) as any as S.Schema<AuthenticationConditionApplication>,
+  output: __S(6944, __c217, 0) as any as S.Schema<AuthenticationConditionApplication>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6546,13 +6568,13 @@ export const getAsExternalUsersSelfServiceSignUpEventsFlowIncludeApplicationsCou
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8096,
-    __c253,
+    8128,
+    __c254,
     0,
   ) as any as S.Schema<GetAsExternalUsersSelfServiceSignUpEventsFlowIncludeApplicationsCountRequest>,
   output: __S(
-    5792,
-    __c181,
+    5824,
+    __c182,
     0,
   ) as any as S.Schema<GetAsExternalUsersSelfServiceSignUpEventsFlowIncludeApplicationsCountResponse>,
   errors: [],
@@ -6573,13 +6595,13 @@ export const getAsOnAuthenticationMethodLoadStartExternalUsersSelfServiceSignUpI
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8128,
-    __c254,
+    8160,
+    __c255,
     0,
   ) as any as S.Schema<GetAsOnAuthenticationMethodLoadStartExternalUsersSelfServiceSignUpIdentityProvidersCountRequest>,
   output: __S(
-    5792,
-    __c181,
+    5824,
+    __c182,
     0,
   ) as any as S.Schema<GetAsOnAuthenticationMethodLoadStartExternalUsersSelfServiceSignUpIdentityProvidersCountResponse>,
   errors: [],
@@ -6598,8 +6620,8 @@ export const getAttributesCount: API.OperationMethod<
   GetAttributesCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8160, __c255, 0) as any as S.Schema<GetAttributesCountRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<GetAttributesCountResponse>,
+  input: __S(8192, __c256, 0) as any as S.Schema<GetAttributesCountRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<GetAttributesCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6616,8 +6638,8 @@ export const getAuthenticationContextClassReferences: API.OperationMethod<
   GetAuthenticationContextClassReferencesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8192, __c256, 0) as any as S.Schema<GetAuthenticationContextClassReferencesRequest>,
-  output: __S(7296, __c228, 0) as any as S.Schema<GetAuthenticationContextClassReferencesResponse>,
+  input: __S(8224, __c257, 0) as any as S.Schema<GetAuthenticationContextClassReferencesRequest>,
+  output: __S(7328, __c229, 0) as any as S.Schema<GetAuthenticationContextClassReferencesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6635,13 +6657,13 @@ export const getAuthenticationContextClassReferencesCount: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8224,
-    __c257,
+    8256,
+    __c258,
     0,
   ) as any as S.Schema<GetAuthenticationContextClassReferencesCountRequest>,
   output: __S(
-    5792,
-    __c181,
+    5824,
+    __c182,
     0,
   ) as any as S.Schema<GetAuthenticationContextClassReferencesCountResponse>,
   errors: [],
@@ -6660,8 +6682,8 @@ export const getAuthenticationEventListeners: API.OperationMethod<
   GetAuthenticationEventListenersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8256, __c258, 0) as any as S.Schema<GetAuthenticationEventListenersRequest>,
-  output: __S(7680, __c240, 0) as any as S.Schema<GetAuthenticationEventListenersResponse>,
+  input: __S(8288, __c259, 0) as any as S.Schema<GetAuthenticationEventListenersRequest>,
+  output: __S(7712, __c241, 0) as any as S.Schema<GetAuthenticationEventListenersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6678,8 +6700,8 @@ export const getAuthenticationEventListenersCount: API.OperationMethod<
   GetAuthenticationEventListenersCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8288, __c259, 0) as any as S.Schema<GetAuthenticationEventListenersCountRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<GetAuthenticationEventListenersCountResponse>,
+  input: __S(8320, __c260, 0) as any as S.Schema<GetAuthenticationEventListenersCountRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<GetAuthenticationEventListenersCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6696,8 +6718,8 @@ export const getAuthenticationEventsFlows: API.OperationMethod<
   GetAuthenticationEventsFlowsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8320, __c260, 0) as any as S.Schema<GetAuthenticationEventsFlowsRequest>,
-  output: __S(8064, __c252, 0) as any as S.Schema<GetAuthenticationEventsFlowsResponse>,
+  input: __S(8352, __c261, 0) as any as S.Schema<GetAuthenticationEventsFlowsRequest>,
+  output: __S(8096, __c253, 0) as any as S.Schema<GetAuthenticationEventsFlowsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6716,8 +6738,8 @@ export const getAuthenticationEventsFlowsAsExternalUsersSelfServiceSignUpEventsF
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8352,
-    __c261,
+    8384,
+    __c262,
     0,
   ) as any as S.Schema<GetAuthenticationEventsFlowsAsExternalUsersSelfServiceSignUpEventsFlowRequest>,
   output: __S(
@@ -6741,8 +6763,8 @@ export const getAuthenticationEventsFlowsCount: API.OperationMethod<
   GetAuthenticationEventsFlowsCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8384, __c262, 0) as any as S.Schema<GetAuthenticationEventsFlowsCountRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<GetAuthenticationEventsFlowsCountResponse>,
+  input: __S(8416, __c263, 0) as any as S.Schema<GetAuthenticationEventsFlowsCountRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<GetAuthenticationEventsFlowsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6759,8 +6781,8 @@ export const getAuthenticationMethodModes: API.OperationMethod<
   GetAuthenticationMethodModesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8480, __c265, 0) as any as S.Schema<GetAuthenticationMethodModesRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<GetAuthenticationMethodModesResponse>,
+  input: __S(8512, __c266, 0) as any as S.Schema<GetAuthenticationMethodModesRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<GetAuthenticationMethodModesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6777,8 +6799,8 @@ export const getAuthenticationMethodModesCount: API.OperationMethod<
   GetAuthenticationMethodModesCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8512, __c266, 0) as any as S.Schema<GetAuthenticationMethodModesCountRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<GetAuthenticationMethodModesCountResponse>,
+  input: __S(8544, __c267, 0) as any as S.Schema<GetAuthenticationMethodModesCountRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<GetAuthenticationMethodModesCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6795,8 +6817,8 @@ export const getAuthenticationStrength: API.OperationMethod<
   GetAuthenticationStrengthError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8544, __c267, 0) as any as S.Schema<GetAuthenticationStrengthRequest>,
-  output: __S(8576, __c268, 0) as any as S.Schema<GetAuthenticationStrengthResponse>,
+  input: __S(8576, __c268, 0) as any as S.Schema<GetAuthenticationStrengthRequest>,
+  output: __S(8608, __c269, 0) as any as S.Schema<GetAuthenticationStrengthResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6813,7 +6835,7 @@ export const getAuthenticationStrengthPolicies: API.OperationMethod<
   GetAuthenticationStrengthPoliciesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8608, __c269, 0) as any as S.Schema<GetAuthenticationStrengthPoliciesRequest>,
+  input: __S(8640, __c270, 0) as any as S.Schema<GetAuthenticationStrengthPoliciesRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<GetAuthenticationStrengthPoliciesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -6831,8 +6853,8 @@ export const getAuthenticationStrengthPoliciesCount: API.OperationMethod<
   GetAuthenticationStrengthPoliciesCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8640, __c270, 0) as any as S.Schema<GetAuthenticationStrengthPoliciesCountRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<GetAuthenticationStrengthPoliciesCountResponse>,
+  input: __S(8672, __c271, 0) as any as S.Schema<GetAuthenticationStrengthPoliciesCountRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<GetAuthenticationStrengthPoliciesCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6849,8 +6871,8 @@ export const getB2xUserFlows: API.OperationMethod<
   GetB2xUserFlowsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8672, __c271, 0) as any as S.Schema<GetB2xUserFlowsRequest>,
-  output: __S(8673, __c271, 1) as any as S.Schema<GetB2xUserFlowsResponse>,
+  input: __S(8704, __c272, 0) as any as S.Schema<GetB2xUserFlowsRequest>,
+  output: __S(8705, __c272, 1) as any as S.Schema<GetB2xUserFlowsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6867,7 +6889,7 @@ export const getCombinationConfigurations: API.OperationMethod<
   GetCombinationConfigurationsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8704, __c272, 0) as any as S.Schema<GetCombinationConfigurationsRequest>,
+  input: __S(8736, __c273, 0) as any as S.Schema<GetCombinationConfigurationsRequest>,
   output: __S(1024, __c32, 0) as any as S.Schema<GetCombinationConfigurationsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -6885,8 +6907,8 @@ export const getCombinationConfigurationsCount: API.OperationMethod<
   GetCombinationConfigurationsCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8736, __c273, 0) as any as S.Schema<GetCombinationConfigurationsCountRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<GetCombinationConfigurationsCountResponse>,
+  input: __S(8768, __c274, 0) as any as S.Schema<GetCombinationConfigurationsCountRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<GetCombinationConfigurationsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6903,7 +6925,7 @@ export const getConditions: API.OperationMethod<
   GetConditionsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8768, __c274, 0) as any as S.Schema<GetConditionsRequest>,
+  input: __S(8800, __c275, 0) as any as S.Schema<GetConditionsRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<AuthenticationConditions>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -6921,8 +6943,8 @@ export const getCount: API.OperationMethod<
   GetCountError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8800, __c275, 0) as any as S.Schema<GetCountRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<GetCountResponse>,
+  input: __S(8832, __c276, 0) as any as S.Schema<GetCountRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<GetCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -6945,8 +6967,8 @@ export const getCountAsExternalUsersSelfServiceSignUpEventsFlow: API.OperationMe
     0,
   ) as any as S.Schema<GetCountAsExternalUsersSelfServiceSignUpEventsFlowRequest>,
   output: __S(
-    5792,
-    __c181,
+    5824,
+    __c182,
     0,
   ) as any as S.Schema<GetCountAsExternalUsersSelfServiceSignUpEventsFlowResponse>,
   errors: [],
@@ -6984,7 +7006,7 @@ export const getCustomAuthenticationExtensionsCount: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<GetCustomAuthenticationExtensionsCountRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<GetCustomAuthenticationExtensionsCountResponse>,
+  output: __S(5824, __c182, 0) as any as S.Schema<GetCustomAuthenticationExtensionsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7020,7 +7042,7 @@ export const getDefaultPagesContent: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<GetDefaultPagesContentRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<GetDefaultPagesContentResponse>,
+  output: __S(5824, __c182, 0) as any as S.Schema<GetDefaultPagesContentResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7038,7 +7060,7 @@ export const getDefaultPagesCount: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<GetDefaultPagesCountRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<GetDefaultPagesCountResponse>,
+  output: __S(5824, __c182, 0) as any as S.Schema<GetDefaultPagesCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7092,7 +7114,7 @@ export const getDeletedItemsNamedLocationsCount: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<GetDeletedItemsNamedLocationsCountRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<GetDeletedItemsNamedLocationsCountResponse>,
+  output: __S(5824, __c182, 0) as any as S.Schema<GetDeletedItemsNamedLocationsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7128,7 +7150,7 @@ export const getDeletedItemsPoliciesCount: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(640, __c20, 0) as any as S.Schema<GetDeletedItemsPoliciesCountRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<GetDeletedItemsPoliciesCountResponse>,
+  output: __S(5824, __c182, 0) as any as S.Schema<GetDeletedItemsPoliciesCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7164,7 +7186,7 @@ export const getFraudProtectionProvidersCount: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<GetFraudProtectionProvidersCountRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<GetFraudProtectionProvidersCountResponse>,
+  output: __S(5824, __c182, 0) as any as S.Schema<GetFraudProtectionProvidersCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7218,7 +7240,7 @@ export const getIdentityProvidersCount: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(832, __c26, 0) as any as S.Schema<GetIdentityProvidersCountRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<GetIdentityProvidersCountResponse>,
+  output: __S(5824, __c182, 0) as any as S.Schema<GetIdentityProvidersCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7236,7 +7258,7 @@ export const getIncludeApplications: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(864, __c27, 0) as any as S.Schema<GetIncludeApplicationsRequest>,
-  output: __S(6912, __c216, 0) as any as S.Schema<AuthenticationConditionApplication>,
+  output: __S(6944, __c217, 0) as any as S.Schema<AuthenticationConditionApplication>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7254,7 +7276,7 @@ export const getIncludeApplicationsCount: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(896, __c28, 0) as any as S.Schema<GetIncludeApplicationsCountRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<GetIncludeApplicationsCountResponse>,
+  output: __S(5824, __c182, 0) as any as S.Schema<GetIncludeApplicationsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7290,7 +7312,7 @@ export const getLanguagesCount: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(960, __c30, 0) as any as S.Schema<GetLanguagesCountRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<GetLanguagesCountResponse>,
+  output: __S(5824, __c182, 0) as any as S.Schema<GetLanguagesCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7326,7 +7348,7 @@ export const getNamedLocationsCount: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<GetNamedLocationsCountRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<GetNamedLocationsCountResponse>,
+  output: __S(5824, __c182, 0) as any as S.Schema<GetNamedLocationsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7416,7 +7438,7 @@ export const getOverridesPagesContent: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1280, __c40, 0) as any as S.Schema<GetOverridesPagesContentRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<GetOverridesPagesContentResponse>,
+  output: __S(5824, __c182, 0) as any as S.Schema<GetOverridesPagesContentResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7434,7 +7456,7 @@ export const getOverridesPagesCount: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1312, __c41, 0) as any as S.Schema<GetOverridesPagesCountRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<GetOverridesPagesCountResponse>,
+  output: __S(5824, __c182, 0) as any as S.Schema<GetOverridesPagesCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7470,7 +7492,7 @@ export const getPoliciesCount: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1376, __c43, 0) as any as S.Schema<GetPoliciesCountRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<GetPoliciesCountResponse>,
+  output: __S(5824, __c182, 0) as any as S.Schema<GetPoliciesCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7488,7 +7510,7 @@ export const getPostAttributeCollection: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1472, __c46, 0) as any as S.Schema<GetPostAttributeCollectionRequest>,
-  output: __S(6528, __c204, 0) as any as S.Schema<GetPostAttributeCollectionResponse>,
+  output: __S(6560, __c205, 0) as any as S.Schema<GetPostAttributeCollectionResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7506,7 +7528,7 @@ export const getPostFederationSignup: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1504, __c47, 0) as any as S.Schema<GetPostFederationSignupRequest>,
-  output: __S(6528, __c204, 0) as any as S.Schema<GetPostFederationSignupResponse>,
+  output: __S(6560, __c205, 0) as any as S.Schema<GetPostFederationSignupResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7524,7 +7546,7 @@ export const getProfiles: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1536, __c48, 0) as any as S.Schema<GetProfilesRequest>,
-  output: __S(5735, __c179, 7) as any as S.Schema<GetProfilesResponse>,
+  output: __S(5767, __c180, 7) as any as S.Schema<GetProfilesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7542,7 +7564,7 @@ export const getProfilesCount: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1568, __c49, 0) as any as S.Schema<GetProfilesCountRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<GetProfilesCountResponse>,
+  output: __S(5824, __c182, 0) as any as S.Schema<GetProfilesCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7650,7 +7672,7 @@ export const getTemplatesCount: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1824, __c57, 0) as any as S.Schema<GetTemplatesCountRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<GetTemplatesCountResponse>,
+  output: __S(5824, __c182, 0) as any as S.Schema<GetTemplatesCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7668,7 +7690,7 @@ export const getUserAttribute: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1920, __c60, 0) as any as S.Schema<GetUserAttributeRequest>,
-  output: __S(5984, __c187, 0) as any as S.Schema<GetUserAttributeResponse>,
+  output: __S(6016, __c188, 0) as any as S.Schema<GetUserAttributeResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7686,7 +7708,7 @@ export const getUserAttributeAssignments: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1952, __c61, 0) as any as S.Schema<GetUserAttributeAssignmentsRequest>,
-  output: __S(5922, __c185, 2) as any as S.Schema<GetUserAttributeAssignmentsResponse>,
+  output: __S(5954, __c186, 2) as any as S.Schema<GetUserAttributeAssignmentsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7704,7 +7726,7 @@ export const getUserAttributeAssignmentsCount: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1984, __c62, 0) as any as S.Schema<GetUserAttributeAssignmentsCountRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<GetUserAttributeAssignmentsCountResponse>,
+  output: __S(5824, __c182, 0) as any as S.Schema<GetUserAttributeAssignmentsCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7722,7 +7744,7 @@ export const getUserFlowAttributes: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2016, __c63, 0) as any as S.Schema<GetUserFlowAttributesRequest>,
-  output: __S(5984, __c187, 0) as any as S.Schema<GetUserFlowAttributesResponse>,
+  output: __S(6016, __c188, 0) as any as S.Schema<GetUserFlowAttributesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7740,7 +7762,7 @@ export const getUserFlowAttributesCount: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2048, __c64, 0) as any as S.Schema<GetUserFlowAttributesCountRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<GetUserFlowAttributesCountResponse>,
+  output: __S(5824, __c182, 0) as any as S.Schema<GetUserFlowAttributesCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7758,7 +7780,7 @@ export const getUserFlowIdentityProvidersCount: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2080, __c65, 0) as any as S.Schema<GetUserFlowIdentityProvidersCountRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<GetUserFlowIdentityProvidersCountResponse>,
+  output: __S(5824, __c182, 0) as any as S.Schema<GetUserFlowIdentityProvidersCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7812,7 +7834,7 @@ export const getWebApplicationFirewallProvidersCount: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2176, __c68, 0) as any as S.Schema<GetWebApplicationFirewallProvidersCountRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<GetWebApplicationFirewallProvidersCountResponse>,
+  output: __S(5824, __c182, 0) as any as S.Schema<GetWebApplicationFirewallProvidersCountResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7830,7 +7852,7 @@ export const getWebApplicationFirewallVerifications: API.OperationMethod<
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2208, __c69, 0) as any as S.Schema<GetWebApplicationFirewallVerificationsRequest>,
-  output: __S(6147, __c192, 3) as any as S.Schema<GetWebApplicationFirewallVerificationsResponse>,
+  output: __S(6179, __c193, 3) as any as S.Schema<GetWebApplicationFirewallVerificationsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -7849,8 +7871,8 @@ export const getWebApplicationFirewallVerificationsCount: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2304, __c72, 0) as any as S.Schema<GetWebApplicationFirewallVerificationsCountRequest>,
   output: __S(
-    5792,
-    __c181,
+    5824,
+    __c182,
     0,
   ) as any as S.Schema<GetWebApplicationFirewallVerificationsCountResponse>,
   errors: [],
@@ -8867,6 +8889,24 @@ export const postFederationSignupUploadClientCertificate: API.OperationMethod<
   span: "PostFederationSignupUploadClientCertificate",
 }));
 
+export type RequestAccessTokenError = MicrosoftGraphOpError;
+/** Request an access token Get an application access token from the Microsoft identity platform with the OAuth 2.0 client credentials grant. Runs on the authority host (https://login.microsoftonline.com by default) and sends no bearer token. */
+export const requestAccessToken: API.OperationMethod<
+  RequestAccessTokenRequest,
+  RequestAccessTokenResponse,
+  RequestAccessTokenError,
+  MicrosoftGraphPublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3936, __c123, 0) as any as S.Schema<RequestAccessTokenRequest>,
+  output: __S(3937, __c123, 1) as any as S.Schema<RequestAccessTokenResponse>,
+  errors: [],
+  serviceErrors: MicrosoftGraphServiceErrors,
+  protocol: MicrosoftGraphPublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RequestAccessToken",
+}));
+
 export type RestoreError = MicrosoftGraphOpError;
 /** Invoke action restore */
 export const restore: API.OperationMethod<
@@ -8875,8 +8915,8 @@ export const restore: API.OperationMethod<
   RestoreError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<RestoreRequest>,
-  output: __S(3968, __c124, 0) as any as S.Schema<RestoreResponse>,
+  input: __S(3968, __c124, 0) as any as S.Schema<RestoreRequest>,
+  output: __S(4000, __c125, 0) as any as S.Schema<RestoreResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -8893,8 +8933,8 @@ export const restoreConditionalAccessPolicy: API.OperationMethod<
   RestoreConditionalAccessPolicyError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<RestoreConditionalAccessPolicyRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<RestoreConditionalAccessPolicyResponse>,
+  input: __S(4032, __c126, 0) as any as S.Schema<RestoreConditionalAccessPolicyRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<RestoreConditionalAccessPolicyResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -8911,8 +8951,8 @@ export const restoreNamedLocation: API.OperationMethod<
   RestoreNamedLocationError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<RestoreNamedLocationRequest>,
-  output: __S(3968, __c124, 0) as any as S.Schema<RestoreNamedLocationResponse>,
+  input: __S(4096, __c128, 0) as any as S.Schema<RestoreNamedLocationRequest>,
+  output: __S(4000, __c125, 0) as any as S.Schema<RestoreNamedLocationResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -8929,8 +8969,8 @@ export const restorePoliciesConditionalAccessPolicy: API.OperationMethod<
   RestorePoliciesConditionalAccessPolicyError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c128, 0) as any as S.Schema<RestorePoliciesConditionalAccessPolicyRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<RestorePoliciesConditionalAccessPolicyResponse>,
+  input: __S(4128, __c129, 0) as any as S.Schema<RestorePoliciesConditionalAccessPolicyRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<RestorePoliciesConditionalAccessPolicyResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -8947,8 +8987,8 @@ export const setOrder: API.OperationMethod<
   SetOrderError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<SetOrderRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<SetOrderResponse>,
+  input: __S(4192, __c131, 0) as any as S.Schema<SetOrderRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<SetOrderResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -8965,8 +9005,8 @@ export const updateAllowedCombinations: API.OperationMethod<
   UpdateAllowedCombinationsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4193, __c131, 1) as any as S.Schema<UpdateAllowedCombinationsRequest>,
-  output: __S(4195, __c131, 3) as any as S.Schema<UpdateAllowedCombinationsResponse>,
+  input: __S(4225, __c132, 1) as any as S.Schema<UpdateAllowedCombinationsRequest>,
+  output: __S(4227, __c132, 3) as any as S.Schema<UpdateAllowedCombinationsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -8983,8 +9023,8 @@ export const updateApiConnectors: API.OperationMethod<
   UpdateApiConnectorsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c132, 0) as any as S.Schema<UpdateApiConnectorsRequest>,
-  output: __S(6528, __c204, 0) as any as S.Schema<UpdateApiConnectorsResponse>,
+  input: __S(4256, __c133, 0) as any as S.Schema<UpdateApiConnectorsRequest>,
+  output: __S(6560, __c205, 0) as any as S.Schema<UpdateApiConnectorsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9003,11 +9043,11 @@ export const updateAsExternalUsersSelfServiceSignUpEventsFlowIncludeApplications
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4256,
-    __c133,
+    4288,
+    __c134,
     0,
   ) as any as S.Schema<UpdateAsExternalUsersSelfServiceSignUpEventsFlowIncludeApplicationsRequest>,
-  output: __S(6912, __c216, 0) as any as S.Schema<AuthenticationConditionApplication>,
+  output: __S(6944, __c217, 0) as any as S.Schema<AuthenticationConditionApplication>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9024,10 +9064,10 @@ export const updateAuthenticationContextClassReferences: API.OperationMethod<
   UpdateAuthenticationContextClassReferencesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<UpdateAuthenticationContextClassReferencesRequest>,
+  input: __S(4320, __c135, 0) as any as S.Schema<UpdateAuthenticationContextClassReferencesRequest>,
   output: __S(
-    7296,
-    __c228,
+    7328,
+    __c229,
     0,
   ) as any as S.Schema<UpdateAuthenticationContextClassReferencesResponse>,
   errors: [],
@@ -9046,8 +9086,8 @@ export const updateAuthenticationEventListeners: API.OperationMethod<
   UpdateAuthenticationEventListenersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<UpdateAuthenticationEventListenersRequest>,
-  output: __S(7680, __c240, 0) as any as S.Schema<UpdateAuthenticationEventListenersResponse>,
+  input: __S(4352, __c136, 0) as any as S.Schema<UpdateAuthenticationEventListenersRequest>,
+  output: __S(7712, __c241, 0) as any as S.Schema<UpdateAuthenticationEventListenersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9064,8 +9104,8 @@ export const updateAuthenticationEventsFlows: API.OperationMethod<
   UpdateAuthenticationEventsFlowsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<UpdateAuthenticationEventsFlowsRequest>,
-  output: __S(8064, __c252, 0) as any as S.Schema<UpdateAuthenticationEventsFlowsResponse>,
+  input: __S(4384, __c137, 0) as any as S.Schema<UpdateAuthenticationEventsFlowsRequest>,
+  output: __S(8096, __c253, 0) as any as S.Schema<UpdateAuthenticationEventsFlowsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9082,8 +9122,8 @@ export const updateAuthenticationMethodModes: API.OperationMethod<
   UpdateAuthenticationMethodModesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<UpdateAuthenticationMethodModesRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<UpdateAuthenticationMethodModesResponse>,
+  input: __S(4416, __c138, 0) as any as S.Schema<UpdateAuthenticationMethodModesRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<UpdateAuthenticationMethodModesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9100,8 +9140,8 @@ export const updateAuthenticationStrength: API.OperationMethod<
   UpdateAuthenticationStrengthError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<UpdateAuthenticationStrengthRequest>,
-  output: __S(8576, __c268, 0) as any as S.Schema<UpdateAuthenticationStrengthResponse>,
+  input: __S(4448, __c139, 0) as any as S.Schema<UpdateAuthenticationStrengthRequest>,
+  output: __S(8608, __c269, 0) as any as S.Schema<UpdateAuthenticationStrengthResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9118,7 +9158,7 @@ export const updateAuthenticationStrengthPolicies: API.OperationMethod<
   UpdateAuthenticationStrengthPoliciesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<UpdateAuthenticationStrengthPoliciesRequest>,
+  input: __S(4480, __c140, 0) as any as S.Schema<UpdateAuthenticationStrengthPoliciesRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<UpdateAuthenticationStrengthPoliciesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -9136,8 +9176,8 @@ export const updateB2xUserFlows: API.OperationMethod<
   UpdateB2xUserFlowsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<UpdateB2xUserFlowsRequest>,
-  output: __S(4481, __c140, 1) as any as S.Schema<UpdateB2xUserFlowsResponse>,
+  input: __S(4608, __c144, 0) as any as S.Schema<UpdateB2xUserFlowsRequest>,
+  output: __S(4609, __c144, 1) as any as S.Schema<UpdateB2xUserFlowsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9154,7 +9194,7 @@ export const updateCombinationConfigurations: API.OperationMethod<
   UpdateCombinationConfigurationsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4608, __c144, 0) as any as S.Schema<UpdateCombinationConfigurationsRequest>,
+  input: __S(4640, __c145, 0) as any as S.Schema<UpdateCombinationConfigurationsRequest>,
   output: __S(1024, __c32, 0) as any as S.Schema<UpdateCombinationConfigurationsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -9172,7 +9212,7 @@ export const updateCustomAuthenticationExtensions: API.OperationMethod<
   UpdateCustomAuthenticationExtensionsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<UpdateCustomAuthenticationExtensionsRequest>,
+  input: __S(4672, __c146, 0) as any as S.Schema<UpdateCustomAuthenticationExtensionsRequest>,
   output: __S(1441, __c45, 1) as any as S.Schema<UpdateCustomAuthenticationExtensionsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -9190,7 +9230,7 @@ export const updateDefaultPages: API.OperationMethod<
   UpdateDefaultPagesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4672, __c146, 0) as any as S.Schema<UpdateDefaultPagesRequest>,
+  input: __S(4704, __c147, 0) as any as S.Schema<UpdateDefaultPagesRequest>,
   output: __S(1888, __c59, 0) as any as S.Schema<UpdateDefaultPagesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -9208,8 +9248,8 @@ export const updateDefaultPagesContent: API.OperationMethod<
   UpdateDefaultPagesContentError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<UpdateDefaultPagesContentRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<UpdateDefaultPagesContentResponse>,
+  input: __S(4736, __c148, 0) as any as S.Schema<UpdateDefaultPagesContentRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<UpdateDefaultPagesContentResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9226,7 +9266,7 @@ export const updateDeletedItems: API.OperationMethod<
   UpdateDeletedItemsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4736, __c148, 0) as any as S.Schema<UpdateDeletedItemsRequest>,
+  input: __S(4768, __c149, 0) as any as S.Schema<UpdateDeletedItemsRequest>,
   output: __S(1888, __c59, 0) as any as S.Schema<UpdateDeletedItemsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -9244,7 +9284,7 @@ export const updateDeletedItemsNamedLocations: API.OperationMethod<
   UpdateDeletedItemsNamedLocationsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4768, __c149, 0) as any as S.Schema<UpdateDeletedItemsNamedLocationsRequest>,
+  input: __S(4800, __c150, 0) as any as S.Schema<UpdateDeletedItemsNamedLocationsRequest>,
   output: __S(2272, __c71, 0) as any as S.Schema<UpdateDeletedItemsNamedLocationsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -9262,7 +9302,7 @@ export const updateDeletedItemsPolicies: API.OperationMethod<
   UpdateDeletedItemsPoliciesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<UpdateDeletedItemsPoliciesRequest>,
+  input: __S(4832, __c151, 0) as any as S.Schema<UpdateDeletedItemsPoliciesRequest>,
   output: __S(2752, __c86, 0) as any as S.Schema<UpdateDeletedItemsPoliciesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -9280,7 +9320,7 @@ export const updateFraudProtectionProviders: API.OperationMethod<
   UpdateFraudProtectionProvidersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<UpdateFraudProtectionProvidersRequest>,
+  input: __S(4864, __c152, 0) as any as S.Schema<UpdateFraudProtectionProvidersRequest>,
   output: __S(3296, __c103, 0) as any as S.Schema<UpdateFraudProtectionProvidersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -9298,7 +9338,7 @@ export const updateIdentityContainer: API.OperationMethod<
   UpdateIdentityContainerError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<UpdateIdentityContainerRequest>,
+  input: __S(4896, __c153, 0) as any as S.Schema<UpdateIdentityContainerRequest>,
   output: __S(768, __c24, 0) as any as S.Schema<UpdateIdentityContainerResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -9316,7 +9356,7 @@ export const updateIdentityProviders: API.OperationMethod<
   UpdateIdentityProvidersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<UpdateIdentityProvidersRequest>,
+  input: __S(4960, __c155, 0) as any as S.Schema<UpdateIdentityProvidersRequest>,
   output: __S(3712, __c116, 0) as any as S.Schema<UpdateIdentityProvidersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -9334,8 +9374,8 @@ export const updateIncludeApplications: API.OperationMethod<
   UpdateIncludeApplicationsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4960, __c155, 0) as any as S.Schema<UpdateIncludeApplicationsRequest>,
-  output: __S(6912, __c216, 0) as any as S.Schema<AuthenticationConditionApplication>,
+  input: __S(4992, __c156, 0) as any as S.Schema<UpdateIncludeApplicationsRequest>,
+  output: __S(6944, __c217, 0) as any as S.Schema<AuthenticationConditionApplication>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9352,7 +9392,7 @@ export const updateLanguages: API.OperationMethod<
   UpdateLanguagesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c156, 0) as any as S.Schema<UpdateLanguagesRequest>,
+  input: __S(5024, __c157, 0) as any as S.Schema<UpdateLanguagesRequest>,
   output: __S(4576, __c143, 0) as any as S.Schema<UpdateLanguagesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -9370,7 +9410,7 @@ export const updateNamedLocations: API.OperationMethod<
   UpdateNamedLocationsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5024, __c157, 0) as any as S.Schema<UpdateNamedLocationsRequest>,
+  input: __S(5056, __c158, 0) as any as S.Schema<UpdateNamedLocationsRequest>,
   output: __S(2272, __c71, 0) as any as S.Schema<UpdateNamedLocationsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -9388,7 +9428,7 @@ export const updateOverridesPages: API.OperationMethod<
   UpdateOverridesPagesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c158, 0) as any as S.Schema<UpdateOverridesPagesRequest>,
+  input: __S(5088, __c159, 0) as any as S.Schema<UpdateOverridesPagesRequest>,
   output: __S(1888, __c59, 0) as any as S.Schema<UpdateOverridesPagesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -9406,8 +9446,8 @@ export const updateOverridesPagesContent: API.OperationMethod<
   UpdateOverridesPagesContentError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5088, __c159, 0) as any as S.Schema<UpdateOverridesPagesContentRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<UpdateOverridesPagesContentResponse>,
+  input: __S(5120, __c160, 0) as any as S.Schema<UpdateOverridesPagesContentRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<UpdateOverridesPagesContentResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9424,7 +9464,7 @@ export const updatePolicies: API.OperationMethod<
   UpdatePoliciesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5120, __c160, 0) as any as S.Schema<UpdatePoliciesRequest>,
+  input: __S(5152, __c161, 0) as any as S.Schema<UpdatePoliciesRequest>,
   output: __S(2752, __c86, 0) as any as S.Schema<UpdatePoliciesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -9442,8 +9482,8 @@ export const updatePostAttributeCollection: API.OperationMethod<
   UpdatePostAttributeCollectionError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5152, __c161, 0) as any as S.Schema<UpdatePostAttributeCollectionRequest>,
-  output: __S(6528, __c204, 0) as any as S.Schema<UpdatePostAttributeCollectionResponse>,
+  input: __S(5184, __c162, 0) as any as S.Schema<UpdatePostAttributeCollectionRequest>,
+  output: __S(6560, __c205, 0) as any as S.Schema<UpdatePostAttributeCollectionResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9460,8 +9500,8 @@ export const updatePostFederationSignup: API.OperationMethod<
   UpdatePostFederationSignupError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5184, __c162, 0) as any as S.Schema<UpdatePostFederationSignupRequest>,
-  output: __S(6528, __c204, 0) as any as S.Schema<UpdatePostFederationSignupResponse>,
+  input: __S(5216, __c163, 0) as any as S.Schema<UpdatePostFederationSignupRequest>,
+  output: __S(6560, __c205, 0) as any as S.Schema<UpdatePostFederationSignupResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9478,8 +9518,8 @@ export const updateProfiles: API.OperationMethod<
   UpdateProfilesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5216, __c163, 0) as any as S.Schema<UpdateProfilesRequest>,
-  output: __S(5735, __c179, 7) as any as S.Schema<UpdateProfilesResponse>,
+  input: __S(5248, __c164, 0) as any as S.Schema<UpdateProfilesRequest>,
+  output: __S(5767, __c180, 7) as any as S.Schema<UpdateProfilesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9496,8 +9536,8 @@ export const updateRefPostAttributeCollection: API.OperationMethod<
   UpdateRefPostAttributeCollectionError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5248, __c164, 0) as any as S.Schema<UpdateRefPostAttributeCollectionRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<UpdateRefPostAttributeCollectionResponse>,
+  input: __S(5312, __c166, 0) as any as S.Schema<UpdateRefPostAttributeCollectionRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<UpdateRefPostAttributeCollectionResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9514,8 +9554,8 @@ export const updateRefPostFederationSignup: API.OperationMethod<
   UpdateRefPostFederationSignupError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5312, __c166, 0) as any as S.Schema<UpdateRefPostFederationSignupRequest>,
-  output: __S(5792, __c181, 0) as any as S.Schema<UpdateRefPostFederationSignupResponse>,
+  input: __S(5344, __c167, 0) as any as S.Schema<UpdateRefPostFederationSignupRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<UpdateRefPostFederationSignupResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9532,7 +9572,7 @@ export const updateRiskPrevention: API.OperationMethod<
   UpdateRiskPreventionError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5344, __c167, 0) as any as S.Schema<UpdateRiskPreventionRequest>,
+  input: __S(5376, __c168, 0) as any as S.Schema<UpdateRiskPreventionRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<RiskPreventionContainer>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -9550,8 +9590,8 @@ export const updateUserAttributeAssignments: API.OperationMethod<
   UpdateUserAttributeAssignmentsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5376, __c168, 0) as any as S.Schema<UpdateUserAttributeAssignmentsRequest>,
-  output: __S(5922, __c185, 2) as any as S.Schema<UpdateUserAttributeAssignmentsResponse>,
+  input: __S(5408, __c169, 0) as any as S.Schema<UpdateUserAttributeAssignmentsRequest>,
+  output: __S(5954, __c186, 2) as any as S.Schema<UpdateUserAttributeAssignmentsResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9568,8 +9608,8 @@ export const updateUserFlowAttributes: API.OperationMethod<
   UpdateUserFlowAttributesError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5408, __c169, 0) as any as S.Schema<UpdateUserFlowAttributesRequest>,
-  output: __S(5984, __c187, 0) as any as S.Schema<UpdateUserFlowAttributesResponse>,
+  input: __S(5440, __c170, 0) as any as S.Schema<UpdateUserFlowAttributesRequest>,
+  output: __S(6016, __c188, 0) as any as S.Schema<UpdateUserFlowAttributesResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9586,7 +9626,7 @@ export const updateVerifiedId: API.OperationMethod<
   UpdateVerifiedIdError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5440, __c170, 0) as any as S.Schema<UpdateVerifiedIdRequest>,
+  input: __S(5472, __c171, 0) as any as S.Schema<UpdateVerifiedIdRequest>,
   output: __S(1888, __c59, 0) as any as S.Schema<UpdateVerifiedIdResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -9604,7 +9644,7 @@ export const updateWebApplicationFirewallProviders: API.OperationMethod<
   UpdateWebApplicationFirewallProvidersError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5472, __c171, 0) as any as S.Schema<UpdateWebApplicationFirewallProvidersRequest>,
+  input: __S(5504, __c172, 0) as any as S.Schema<UpdateWebApplicationFirewallProvidersRequest>,
   output: __S(3296, __c103, 0) as any as S.Schema<UpdateWebApplicationFirewallProvidersResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -9622,10 +9662,10 @@ export const updateWebApplicationFirewallVerifications: API.OperationMethod<
   UpdateWebApplicationFirewallVerificationsError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5504, __c172, 0) as any as S.Schema<UpdateWebApplicationFirewallVerificationsRequest>,
+  input: __S(5536, __c173, 0) as any as S.Schema<UpdateWebApplicationFirewallVerificationsRequest>,
   output: __S(
-    6147,
-    __c192,
+    6179,
+    __c193,
     3,
   ) as any as S.Schema<UpdateWebApplicationFirewallVerificationsResponse>,
   errors: [],
@@ -9644,7 +9684,7 @@ export const uploadClientCertificate: API.OperationMethod<
   UploadClientCertificateError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5536, __c173, 0) as any as S.Schema<UploadClientCertificateRequest>,
+  input: __S(5568, __c174, 0) as any as S.Schema<UploadClientCertificateRequest>,
   output: __S(3872, __c121, 0) as any as S.Schema<UploadClientCertificateResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
@@ -9662,8 +9702,8 @@ export const usage: API.OperationMethod<
   UsageError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5568, __c174, 0) as any as S.Schema<UsageRequest>,
-  output: __S(5569, __c174, 1) as any as S.Schema<UsageResponse>,
+  input: __S(5600, __c175, 0) as any as S.Schema<UsageRequest>,
+  output: __S(5601, __c175, 1) as any as S.Schema<UsageResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9680,8 +9720,8 @@ export const validateAuthenticationConfiguration: API.OperationMethod<
   ValidateAuthenticationConfigurationError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5600, __c175, 0) as any as S.Schema<ValidateAuthenticationConfigurationRequest>,
-  output: __S(6241, __c195, 1) as any as S.Schema<ValidateAuthenticationConfigurationResponse>,
+  input: __S(5664, __c177, 0) as any as S.Schema<ValidateAuthenticationConfigurationRequest>,
+  output: __S(6273, __c196, 1) as any as S.Schema<ValidateAuthenticationConfigurationResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -9698,8 +9738,8 @@ export const verify: API.OperationMethod<
   VerifyError,
   MicrosoftGraphOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5664, __c177, 0) as any as S.Schema<VerifyRequest>,
-  output: __S(5665, __c177, 1) as any as S.Schema<VerifyResponse>,
+  input: __S(5696, __c178, 0) as any as S.Schema<VerifyRequest>,
+  output: __S(5697, __c178, 1) as any as S.Schema<VerifyResponse>,
   errors: [],
   serviceErrors: MicrosoftGraphServiceErrors,
   protocol: MicrosoftGraphProtocol,
@@ -10411,7 +10451,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          order: S.optional(__S(6048, __c189, 0)),
+          order: S.optional(__S(6080, __c190, 0)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "AssignmentOrder" });
@@ -11005,7 +11045,7 @@ function __c73(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/identity/apiConnectors", code: 200 })),
       ).annotate({ identifier: "ListApiConnectorsRequest" });
     case 1:
-      return S.Array(__S(6528, __c204, 0));
+      return S.Array(__S(6560, __c205, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -11046,7 +11086,7 @@ function __c74(j: number): any {
 function __c75(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6912, __c216, 0));
+      return S.Array(__S(6944, __c217, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -11132,7 +11172,7 @@ function __c78(j: number): any {
 function __c79(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5984, __c187, 0));
+      return S.Array(__S(6016, __c188, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -11166,7 +11206,7 @@ function __c80(j: number): any {
         ),
       ).annotate({ identifier: "ListAuthenticationContextClassReferencesRequest" });
     case 1:
-      return S.Array(__S(7296, __c228, 0));
+      return S.Array(__S(7328, __c229, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -11196,7 +11236,7 @@ function __c81(j: number): any {
         ),
       ).annotate({ identifier: "ListAuthenticationEventListenersRequest" });
     case 1:
-      return S.Array(__S(7680, __c240, 0));
+      return S.Array(__S(7712, __c241, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -11224,7 +11264,7 @@ function __c82(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/identity/authenticationEventsFlows", code: 200 })),
       ).annotate({ identifier: "ListAuthenticationEventsFlowsRequest" });
     case 1:
-      return S.Array(__S(8064, __c252, 0));
+      return S.Array(__S(8096, __c253, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -11258,7 +11298,7 @@ function __c83(j: number): any {
         ),
       ).annotate({ identifier: "ListAuthenticationMethodModesRequest" });
     case 1:
-      return S.Array(__S(8448, __c264, 0));
+      return S.Array(__S(8480, __c265, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -11962,7 +12002,7 @@ function __c107(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/identity/verifiedId/profiles", code: 200 })),
       ).annotate({ identifier: "ListProfilesRequest" });
     case 1:
-      return S.Array(__S(5735, __c179, 7));
+      return S.Array(__S(5767, __c180, 7));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -12106,7 +12146,7 @@ function __c113(j: number): any {
         ),
       ).annotate({ identifier: "ListUserAttributeAssignmentsRequest" });
     case 1:
-      return S.Array(__S(5922, __c185, 2));
+      return S.Array(__S(5954, __c186, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -12231,7 +12271,7 @@ function __c119(j: number): any {
         ),
       ).annotate({ identifier: "ListWebApplicationFirewallVerificationsRequest" });
     case 1:
-      return S.Array(__S(6147, __c192, 3));
+      return S.Array(__S(6179, __c193, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -12263,7 +12303,7 @@ function __c120(j: number): any {
 function __c121(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.NullOr(__S(6528, __c204, 0)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(6560, __c205, 0)).pipe(T.RawResponseRoot())).annotate({
         identifier: "PostAttributeCollectionUploadClientCertificateResponse",
       });
   }
@@ -12291,6 +12331,35 @@ function __c123(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          tenantId: S.String.pipe(T.Label()),
+          grant_type: S.String,
+          client_id: S.String,
+          client_secret: S.String.pipe(T.SensitiveValue({})),
+          scope: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/{tenantId}/oauth2/v2.0/token",
+            code: 200,
+            contentType: "form-urlencoded",
+          }),
+        ),
+      ).annotate({ identifier: "RequestAccessTokenRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          token_type: S.optional(S.String),
+          expires_in: S.optional(S.Number),
+          access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "RequestAccessTokenResponse" });
+  }
+}
+function __c124(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           namedLocationId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -12302,7 +12371,7 @@ function __c123(j: number): any {
       ).annotate({ identifier: "RestoreRequest" });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.NullOr(__S(2272, __c71, 0)).pipe(T.RawResponseRoot())).annotate({
@@ -12310,7 +12379,7 @@ function __c124(j: number): any {
       });
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12326,7 +12395,7 @@ function __c125(j: number): any {
       ).annotate({ identifier: "RestoreConditionalAccessPolicyRequest" });
   }
 }
-function __c126(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.NullOr(__S(2752, __c86, 0)).pipe(T.RawResponseRoot())).annotate({
@@ -12334,7 +12403,7 @@ function __c126(j: number): any {
       });
   }
 }
-function __c127(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12350,7 +12419,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "RestoreNamedLocationRequest" });
   }
 }
-function __c128(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12364,23 +12433,6 @@ function __c128(j: number): any {
           }),
         ),
       ).annotate({ identifier: "RestorePoliciesConditionalAccessPolicyRequest" });
-  }
-}
-function __c129(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          b2xIdentityUserFlowId: S.String.pipe(T.Label()),
-          newAssignmentOrder: S.optional(S.NullOr(__S(1216, __c38, 0))),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/identity/b2xUserFlows/{b2xIdentityUserFlowId}/userAttributeAssignments/setOrder",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "SetOrderRequest" });
   }
 }
 function __c130(j: number): any {
@@ -12404,12 +12456,29 @@ function __c130(j: number): any {
 function __c131(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          b2xIdentityUserFlowId: S.String.pipe(T.Label()),
+          newAssignmentOrder: S.optional(S.NullOr(__S(1216, __c38, 0))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/identity/b2xUserFlows/{b2xIdentityUserFlowId}/userAttributeAssignments/setOrder",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SetOrderRequest" });
+  }
+}
+function __c132(j: number): any {
+  switch (j) {
+    case 0:
       return S.Array(/*@__PURE__*/ S.NullOr(S.String));
     case 1:
       return S.suspend(() =>
         S.Struct({
           authenticationStrengthPolicyId: S.String.pipe(T.Label()),
-          allowedCombinations: S.optional(__S(4192, __c131, 0)),
+          allowedCombinations: S.optional(__S(4224, __c132, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -12422,19 +12491,19 @@ function __c131(j: number): any {
       return S.suspend(() =>
         S.Struct({
           additionalInformation: S.optional(S.NullOr(S.String)),
-          conditionalAccessReferences: S.optional(__S(6048, __c189, 0)),
+          conditionalAccessReferences: S.optional(__S(6080, __c190, 0)),
           currentCombinations: S.optional(__S(224, __c7, 0)),
           previousCombinations: S.optional(__S(224, __c7, 0)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "UpdateAllowedCombinationsResult" });
     case 3:
-      return S.suspend(() => S.NullOr(__S(4194, __c131, 2)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(4226, __c132, 2)).pipe(T.RawResponseRoot())).annotate({
         identifier: "UpdateAllowedCombinationsResponse",
       });
   }
 }
-function __c132(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12455,7 +12524,7 @@ function __c132(j: number): any {
       ).annotate({ identifier: "UpdateApiConnectorsRequest" });
   }
 }
-function __c133(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12476,7 +12545,7 @@ function __c133(j: number): any {
       });
   }
 }
-function __c134(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12497,7 +12566,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "UpdateAuthenticationContextClassReferencesRequest" });
   }
 }
-function __c135(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12518,7 +12587,7 @@ function __c135(j: number): any {
       ).annotate({ identifier: "UpdateAuthenticationEventListenersRequest" });
   }
 }
-function __c136(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12539,7 +12608,7 @@ function __c136(j: number): any {
       ).annotate({ identifier: "UpdateAuthenticationEventsFlowsRequest" });
   }
 }
-function __c137(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12559,7 +12628,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "UpdateAuthenticationMethodModesRequest" });
   }
 }
-function __c138(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12577,7 +12646,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "UpdateAuthenticationStrengthRequest" });
   }
 }
-function __c139(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12600,37 +12669,6 @@ function __c139(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateAuthenticationStrengthPoliciesRequest" });
-  }
-}
-function __c140(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          b2xIdentityUserFlowId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          userFlowType: S.optional(S.String),
-          userFlowTypeVersion: S.optional(S.Unknown),
-          apiConnectorConfiguration: S.optional(S.NullOr(__S(64, __c2, 0))),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/identity/b2xUserFlows/{b2xIdentityUserFlowId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateB2xUserFlowsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          userFlowType: S.optional(S.String),
-          userFlowTypeVersion: S.optional(S.Unknown),
-          apiConnectorConfiguration: S.optional(S.NullOr(__S(64, __c2, 0))),
-        }),
-      ).annotate({ identifier: "UpdateB2xUserFlowsResponse" });
   }
 }
 function __c141(j: number): any {
@@ -12689,6 +12727,37 @@ function __c144(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          b2xIdentityUserFlowId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          userFlowType: S.optional(S.String),
+          userFlowTypeVersion: S.optional(S.Unknown),
+          apiConnectorConfiguration: S.optional(S.NullOr(__S(64, __c2, 0))),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/identity/b2xUserFlows/{b2xIdentityUserFlowId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateB2xUserFlowsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          userFlowType: S.optional(S.String),
+          userFlowTypeVersion: S.optional(S.Unknown),
+          apiConnectorConfiguration: S.optional(S.NullOr(__S(64, __c2, 0))),
+        }),
+      ).annotate({ identifier: "UpdateB2xUserFlowsResponse" });
+  }
+}
+function __c145(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           authenticationStrengthPolicyId: S.String.pipe(T.Label()),
           authenticationCombinationConfigurationId: S.String.pipe(T.Label()),
           id: S.optional(S.String),
@@ -12704,7 +12773,7 @@ function __c144(j: number): any {
       ).annotate({ identifier: "UpdateCombinationConfigurationsRequest" });
   }
 }
-function __c145(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12728,7 +12797,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "UpdateCustomAuthenticationExtensionsRequest" });
   }
 }
-function __c146(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12748,7 +12817,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "UpdateDefaultPagesRequest" });
   }
 }
-function __c147(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12766,7 +12835,7 @@ function __c147(j: number): any {
       ).annotate({ identifier: "UpdateDefaultPagesContentRequest" });
   }
 }
-function __c148(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12779,7 +12848,7 @@ function __c148(j: number): any {
       ).annotate({ identifier: "UpdateDeletedItemsRequest" });
   }
 }
-function __c149(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12801,7 +12870,7 @@ function __c149(j: number): any {
       ).annotate({ identifier: "UpdateDeletedItemsNamedLocationsRequest" });
   }
 }
-function __c150(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12829,7 +12898,7 @@ function __c150(j: number): any {
       ).annotate({ identifier: "UpdateDeletedItemsPoliciesRequest" });
   }
 }
-function __c151(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12848,7 +12917,7 @@ function __c151(j: number): any {
       ).annotate({ identifier: "UpdateFraudProtectionProvidersRequest" });
   }
 }
-function __c152(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12858,25 +12927,6 @@ function __c152(j: number): any {
           verifiedId: S.optional(__S(1888, __c59, 0)),
         }).pipe(T.Http({ method: "PATCH", uri: "/identity", code: 200 })),
       ).annotate({ identifier: "UpdateIdentityContainerRequest" });
-  }
-}
-function __c153(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          identityProviderBaseId: S.String.pipe(T.Label()),
-          id: S.optional(S.String),
-          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
-          displayName: S.optional(S.NullOr(S.String)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/identity/identityProviders/{identityProviderBaseId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateIdentityProvidersRequest" });
   }
 }
 function __c154(j: number): any {
@@ -12901,6 +12951,25 @@ function __c155(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          identityProviderBaseId: S.String.pipe(T.Label()),
+          id: S.optional(S.String),
+          odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
+          displayName: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/identity/identityProviders/{identityProviderBaseId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateIdentityProvidersRequest" });
+  }
+}
+function __c156(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           authenticationEventsFlowId: S.String.pipe(T.Label()),
           authenticationConditionApplicationAppId: S.String.pipe(T.Label()),
           appId: S.optional(S.String),
@@ -12915,7 +12984,7 @@ function __c155(j: number): any {
       ).annotate({ identifier: "UpdateIncludeApplicationsRequest" });
   }
 }
-function __c156(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12936,7 +13005,7 @@ function __c156(j: number): any {
       ).annotate({ identifier: "UpdateLanguagesRequest" });
   }
 }
-function __c157(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12958,7 +13027,7 @@ function __c157(j: number): any {
       ).annotate({ identifier: "UpdateNamedLocationsRequest" });
   }
 }
-function __c158(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12978,7 +13047,7 @@ function __c158(j: number): any {
       ).annotate({ identifier: "UpdateOverridesPagesRequest" });
   }
 }
-function __c159(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12996,7 +13065,7 @@ function __c159(j: number): any {
       ).annotate({ identifier: "UpdateOverridesPagesContentRequest" });
   }
 }
-function __c160(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13024,7 +13093,7 @@ function __c160(j: number): any {
       ).annotate({ identifier: "UpdatePoliciesRequest" });
   }
 }
-function __c161(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13045,7 +13114,7 @@ function __c161(j: number): any {
       ).annotate({ identifier: "UpdatePostAttributeCollectionRequest" });
   }
 }
-function __c162(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13066,7 +13135,7 @@ function __c162(j: number): any {
       ).annotate({ identifier: "UpdatePostFederationSignupRequest" });
   }
 }
-function __c163(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13075,13 +13144,13 @@ function __c163(j: number): any {
           id: S.optional(S.String),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
           description: S.optional(S.String),
-          faceCheckConfiguration: S.optional(__S(5728, __c179, 0)),
+          faceCheckConfiguration: S.optional(__S(5760, __c180, 0)),
           lastModifiedDateTime: S.optional(S.NullOr(S.String)),
           name: S.optional(S.String),
           priority: S.optional(S.NullOr(S.Number)),
           state: S.optional(S.String),
-          verifiedIdProfileConfiguration: S.optional(__S(5732, __c179, 4)),
-          verifiedIdUsageConfigurations: S.optional(__S(5734, __c179, 6)),
+          verifiedIdProfileConfiguration: S.optional(__S(5764, __c180, 4)),
+          verifiedIdUsageConfigurations: S.optional(__S(5766, __c180, 6)),
           verifierDid: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -13091,24 +13160,6 @@ function __c163(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateProfilesRequest" });
-  }
-}
-function __c164(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          b2xIdentityUserFlowId: S.String.pipe(T.Label()),
-          odataId: S.optional(S.String.pipe(T.Body("@odata.id"))),
-          odataType: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.type"))),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/identity/b2xUserFlows/{b2xIdentityUserFlowId}/apiConnectorConfiguration/postAttributeCollection/$ref",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateRefPostAttributeCollectionRequest" });
   }
 }
 function __c165(j: number): any {
@@ -13141,6 +13192,24 @@ function __c166(j: number): any {
         }).pipe(
           T.Http({
             method: "PUT",
+            uri: "/identity/b2xUserFlows/{b2xIdentityUserFlowId}/apiConnectorConfiguration/postAttributeCollection/$ref",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateRefPostAttributeCollectionRequest" });
+  }
+}
+function __c167(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          b2xIdentityUserFlowId: S.String.pipe(T.Label()),
+          odataId: S.optional(S.String.pipe(T.Body("@odata.id"))),
+          odataType: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.type"))),
+        }).pipe(
+          T.Http({
+            method: "PUT",
             uri: "/identity/b2xUserFlows/{b2xIdentityUserFlowId}/apiConnectorConfiguration/postFederationSignup/$ref",
             code: 200,
           }),
@@ -13148,7 +13217,7 @@ function __c166(j: number): any {
       ).annotate({ identifier: "UpdateRefPostFederationSignupRequest" });
   }
 }
-function __c167(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13158,7 +13227,7 @@ function __c167(j: number): any {
       ).annotate({ identifier: "UpdateRiskPreventionRequest" });
   }
 }
-function __c168(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13170,7 +13239,7 @@ function __c168(j: number): any {
           displayName: S.optional(S.NullOr(S.String)),
           isOptional: S.optional(S.Boolean),
           requiresVerification: S.optional(S.Boolean),
-          userAttributeValues: S.optional(__S(5921, __c185, 1)),
+          userAttributeValues: S.optional(__S(5953, __c186, 1)),
           userInputType: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -13182,7 +13251,7 @@ function __c168(j: number): any {
       ).annotate({ identifier: "UpdateUserAttributeAssignmentsRequest" });
   }
 }
-function __c169(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13204,7 +13273,7 @@ function __c169(j: number): any {
       ).annotate({ identifier: "UpdateUserFlowAttributesRequest" });
   }
 }
-function __c170(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13215,7 +13284,7 @@ function __c170(j: number): any {
       ).annotate({ identifier: "UpdateVerifiedIdRequest" });
   }
 }
-function __c171(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13234,7 +13303,7 @@ function __c171(j: number): any {
       ).annotate({ identifier: "UpdateWebApplicationFirewallProvidersRequest" });
   }
 }
-function __c172(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13243,8 +13312,8 @@ function __c172(j: number): any {
           id: S.optional(S.String),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
           providerType: S.optional(S.String),
-          verificationResult: S.optional(S.NullOr(__S(6144, __c192, 0))),
-          verifiedDetails: S.optional(S.NullOr(__S(6146, __c192, 2))),
+          verificationResult: S.optional(S.NullOr(__S(6176, __c193, 0))),
+          verifiedDetails: S.optional(S.NullOr(__S(6178, __c193, 2))),
           verifiedHost: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
@@ -13256,7 +13325,7 @@ function __c172(j: number): any {
       ).annotate({ identifier: "UpdateWebApplicationFirewallVerificationsRequest" });
   }
 }
-function __c173(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13274,7 +13343,7 @@ function __c173(j: number): any {
       ).annotate({ identifier: "UploadClientCertificateRequest" });
   }
 }
-function __c174(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13292,23 +13361,6 @@ function __c174(j: number): any {
       return S.suspend(() => S.NullOr(__S(64, __c2, 0)).pipe(T.RawResponseRoot())).annotate({
         identifier: "UsageResponse",
       });
-  }
-}
-function __c175(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          endpointConfiguration: S.optional(S.NullOr(__S(64, __c2, 0))),
-          authenticationConfiguration: S.optional(S.NullOr(__S(64, __c2, 0))),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/identity/customAuthenticationExtensions/validateAuthenticationConfiguration",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ValidateAuthenticationConfigurationRequest" });
   }
 }
 function __c176(j: number): any {
@@ -13337,6 +13389,23 @@ function __c177(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          endpointConfiguration: S.optional(S.NullOr(__S(64, __c2, 0))),
+          authenticationConfiguration: S.optional(S.NullOr(__S(64, __c2, 0))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/identity/customAuthenticationExtensions/validateAuthenticationConfiguration",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ValidateAuthenticationConfigurationRequest" });
+  }
+}
+function __c178(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           webApplicationFirewallProviderId: S.String.pipe(T.Label()),
           hostName: S.optional(S.NullOr(S.String)),
         }).pipe(
@@ -13348,12 +13417,12 @@ function __c177(j: number): any {
         ),
       ).annotate({ identifier: "VerifyRequest" });
     case 1:
-      return S.suspend(() => S.NullOr(__S(6147, __c192, 3)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(6179, __c193, 3)).pipe(T.RawResponseRoot())).annotate({
         identifier: "VerifyResponse",
       });
   }
 }
-function __c178(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13361,19 +13430,19 @@ function __c178(j: number): any {
           id: S.optional(S.String),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
           description: S.optional(S.String),
-          faceCheckConfiguration: S.optional(__S(5728, __c179, 0)),
+          faceCheckConfiguration: S.optional(__S(5760, __c180, 0)),
           lastModifiedDateTime: S.optional(S.NullOr(S.String)),
           name: S.optional(S.String),
           priority: S.optional(S.NullOr(S.Number)),
           state: S.optional(S.String),
-          verifiedIdProfileConfiguration: S.optional(__S(5732, __c179, 4)),
-          verifiedIdUsageConfigurations: S.optional(__S(5734, __c179, 6)),
+          verifiedIdProfileConfiguration: S.optional(__S(5764, __c180, 4)),
+          verifiedIdUsageConfigurations: S.optional(__S(5766, __c180, 6)),
           verifierDid: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/identity/verifiedId/profiles", code: 200 })),
       ).annotate({ identifier: "CreateProfilesRequest" });
   }
 }
-function __c179(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13393,7 +13462,7 @@ function __c179(j: number): any {
         }),
       ).annotate({ identifier: "ClaimBinding" });
     case 2:
-      return S.Array(__S(5729, __c179, 1));
+      return S.Array(__S(5761, __c180, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -13406,9 +13475,9 @@ function __c179(j: number): any {
       return S.suspend(() =>
         S.Struct({
           acceptedIssuer: S.optional(S.String),
-          claimBindings: S.optional(__S(5730, __c179, 2)),
+          claimBindings: S.optional(__S(5762, __c180, 2)),
           claimBindingSource: S.optional(S.String),
-          claimValidation: S.optional(__S(5731, __c179, 3)),
+          claimValidation: S.optional(__S(5763, __c180, 3)),
           type: S.optional(S.String),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
@@ -13422,26 +13491,26 @@ function __c179(j: number): any {
         }),
       ).annotate({ identifier: "VerifiedIdUsageConfiguration" });
     case 6:
-      return S.Array(__S(5733, __c179, 5));
+      return S.Array(__S(5765, __c180, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
           description: S.optional(S.String),
-          faceCheckConfiguration: S.optional(__S(5728, __c179, 0)),
+          faceCheckConfiguration: S.optional(__S(5760, __c180, 0)),
           lastModifiedDateTime: S.optional(S.NullOr(S.String)),
           name: S.optional(S.String),
           priority: S.optional(S.NullOr(S.Number)),
           state: S.optional(S.String),
-          verifiedIdProfileConfiguration: S.optional(__S(5732, __c179, 4)),
-          verifiedIdUsageConfigurations: S.optional(__S(5734, __c179, 6)),
+          verifiedIdProfileConfiguration: S.optional(__S(5764, __c180, 4)),
+          verifiedIdUsageConfigurations: S.optional(__S(5766, __c180, 6)),
           verifierDid: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateProfilesResponse" });
   }
 }
-function __c180(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13458,13 +13527,13 @@ function __c180(j: number): any {
       ).annotate({ identifier: "CreateRefAttributesRequest" });
   }
 }
-function __c181(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "CreateRefAttributesResponse" });
   }
 }
-function __c182(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13481,7 +13550,7 @@ function __c182(j: number): any {
       ).annotate({ identifier: "CreateRefIdentityProvidersRequest" });
   }
 }
-function __c183(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13498,7 +13567,7 @@ function __c183(j: number): any {
       ).annotate({ identifier: "CreateRefUserFlowIdentityProvidersRequest" });
   }
 }
-function __c184(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13509,7 +13578,7 @@ function __c184(j: number): any {
           displayName: S.optional(S.NullOr(S.String)),
           isOptional: S.optional(S.Boolean),
           requiresVerification: S.optional(S.Boolean),
-          userAttributeValues: S.optional(__S(5921, __c185, 1)),
+          userAttributeValues: S.optional(__S(5953, __c186, 1)),
           userInputType: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -13521,7 +13590,7 @@ function __c184(j: number): any {
       ).annotate({ identifier: "CreateUserAttributeAssignmentsRequest" });
   }
 }
-function __c185(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13533,7 +13602,7 @@ function __c185(j: number): any {
         }),
       ).annotate({ identifier: "UserAttributeValuesItem" });
     case 1:
-      return S.Array(__S(5920, __c185, 0));
+      return S.Array(__S(5952, __c186, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13542,13 +13611,13 @@ function __c185(j: number): any {
           displayName: S.optional(S.NullOr(S.String)),
           isOptional: S.optional(S.Boolean),
           requiresVerification: S.optional(S.Boolean),
-          userAttributeValues: S.optional(__S(5921, __c185, 1)),
+          userAttributeValues: S.optional(__S(5953, __c186, 1)),
           userInputType: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateUserAttributeAssignmentsResponse" });
   }
 }
-function __c186(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13563,7 +13632,7 @@ function __c186(j: number): any {
       ).annotate({ identifier: "CreateUserFlowAttributesRequest" });
   }
 }
-function __c187(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13578,7 +13647,7 @@ function __c187(j: number): any {
       ).annotate({ identifier: "CreateUserFlowAttributesResponse" });
   }
 }
-function __c188(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13602,18 +13671,18 @@ function __c188(j: number): any {
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(6048, __c189, 0),
+          value: __S(6080, __c190, 0),
         }),
       ).annotate({ identifier: "AvailableProviderTypesResponse" });
   }
 }
-function __c189(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.Array(/*@__PURE__*/ S.NullOr(S.String));
   }
 }
-function __c190(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13631,7 +13700,7 @@ function __c190(j: number): any {
       ).annotate({ identifier: "CreateWebApplicationFirewallProvidersRequest" });
   }
 }
-function __c191(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13639,8 +13708,8 @@ function __c191(j: number): any {
           id: S.optional(S.String),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
           providerType: S.optional(S.String),
-          verificationResult: S.optional(S.NullOr(__S(6144, __c192, 0))),
-          verifiedDetails: S.optional(S.NullOr(__S(6146, __c192, 2))),
+          verificationResult: S.optional(S.NullOr(__S(6176, __c193, 0))),
+          verifiedDetails: S.optional(S.NullOr(__S(6178, __c193, 2))),
           verifiedHost: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
@@ -13652,15 +13721,15 @@ function __c191(j: number): any {
       ).annotate({ identifier: "CreateWebApplicationFirewallVerificationsRequest" });
   }
 }
-function __c192(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(6177, __c193, 1)),
+          errors: S.optional(__S(6209, __c194, 1)),
           status: S.optional(S.String),
           verifiedOnDateTime: S.optional(S.String),
-          warnings: S.optional(__S(6177, __c193, 1)),
+          warnings: S.optional(__S(6209, __c194, 1)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "WebApplicationFirewallVerificationResult" });
@@ -13678,7 +13747,7 @@ function __c192(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dnsConfiguration: S.optional(S.NullOr(__S(6145, __c192, 1))),
+          dnsConfiguration: S.optional(S.NullOr(__S(6177, __c193, 1))),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "WebApplicationFirewallVerifiedDetails" });
@@ -13688,14 +13757,14 @@ function __c192(j: number): any {
           id: S.optional(S.String),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
           providerType: S.optional(S.String),
-          verificationResult: S.optional(S.NullOr(__S(6144, __c192, 0))),
-          verifiedDetails: S.optional(S.NullOr(__S(6146, __c192, 2))),
+          verificationResult: S.optional(S.NullOr(__S(6176, __c193, 0))),
+          verifiedDetails: S.optional(S.NullOr(__S(6178, __c193, 2))),
           verifiedHost: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CreateWebApplicationFirewallVerificationsResponse" });
   }
 }
-function __c193(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13706,10 +13775,10 @@ function __c193(j: number): any {
         }),
       ).annotate({ identifier: "GenericError" });
     case 1:
-      return S.Array(__S(6176, __c193, 0));
+      return S.Array(__S(6208, __c194, 0));
   }
 }
-function __c194(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13727,23 +13796,23 @@ function __c194(j: number): any {
       });
   }
 }
-function __c195(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(6177, __c193, 1)),
-          warnings: S.optional(__S(6177, __c193, 1)),
+          errors: S.optional(__S(6209, __c194, 1)),
+          warnings: S.optional(__S(6209, __c194, 1)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
       ).annotate({ identifier: "AuthenticationConfigurationValidation" });
     case 1:
-      return S.suspend(() => S.NullOr(__S(6240, __c195, 0)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(6272, __c196, 0)).pipe(T.RawResponseRoot())).annotate({
         identifier: "CustomAuthenticationExtensionValidateAuthenticationConfigurationResponse",
       });
   }
 }
-function __c196(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13760,7 +13829,7 @@ function __c196(j: number): any {
       ).annotate({ identifier: "DeleteApiConnectorsRequest" });
   }
 }
-function __c197(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13780,7 +13849,7 @@ function __c197(j: number): any {
       });
   }
 }
-function __c198(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13797,7 +13866,7 @@ function __c198(j: number): any {
       ).annotate({ identifier: "DeleteAuthenticationContextClassReferencesRequest" });
   }
 }
-function __c199(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13814,7 +13883,7 @@ function __c199(j: number): any {
       ).annotate({ identifier: "DeleteAuthenticationEventListenersRequest" });
   }
 }
-function __c200(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13831,7 +13900,7 @@ function __c200(j: number): any {
       ).annotate({ identifier: "DeleteAuthenticationEventsFlowsRequest" });
   }
 }
-function __c201(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13848,7 +13917,7 @@ function __c201(j: number): any {
       ).annotate({ identifier: "DeleteAuthenticationMethodModesRequest" });
   }
 }
-function __c202(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13864,7 +13933,7 @@ function __c202(j: number): any {
       ).annotate({ identifier: "DeleteAuthenticationStrengthRequest" });
   }
 }
-function __c203(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13878,7 +13947,7 @@ function __c203(j: number): any {
       ).annotate({ identifier: "CreateApiConnectorsRequest" });
   }
 }
-function __c204(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13892,7 +13961,7 @@ function __c204(j: number): any {
       ).annotate({ identifier: "CreateApiConnectorsResponse" });
   }
 }
-function __c205(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13909,7 +13978,7 @@ function __c205(j: number): any {
       ).annotate({ identifier: "DeleteAuthenticationStrengthPoliciesRequest" });
   }
 }
-function __c206(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13926,7 +13995,7 @@ function __c206(j: number): any {
       ).annotate({ identifier: "DeleteB2xUserFlowsRequest" });
   }
 }
-function __c207(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13944,7 +14013,7 @@ function __c207(j: number): any {
       ).annotate({ identifier: "DeleteCombinationConfigurationsRequest" });
   }
 }
-function __c208(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13961,7 +14030,7 @@ function __c208(j: number): any {
       ).annotate({ identifier: "DeleteCustomAuthenticationExtensionsRequest" });
   }
 }
-function __c209(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13980,7 +14049,7 @@ function __c209(j: number): any {
       ).annotate({ identifier: "DeleteDefaultPagesRequest" });
   }
 }
-function __c210(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13999,7 +14068,7 @@ function __c210(j: number): any {
       ).annotate({ identifier: "DeleteDefaultPagesContentRequest" });
   }
 }
-function __c211(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14011,7 +14080,7 @@ function __c211(j: number): any {
       ).annotate({ identifier: "DeleteDeletedItemsRequest" });
   }
 }
-function __c212(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14028,7 +14097,7 @@ function __c212(j: number): any {
       ).annotate({ identifier: "DeleteDeletedItemsNamedLocationsRequest" });
   }
 }
-function __c213(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14045,7 +14114,7 @@ function __c213(j: number): any {
       ).annotate({ identifier: "DeleteDeletedItemsPoliciesRequest" });
   }
 }
-function __c214(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14062,7 +14131,7 @@ function __c214(j: number): any {
       ).annotate({ identifier: "DeleteFraudProtectionProvidersRequest" });
   }
 }
-function __c215(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14082,7 +14151,7 @@ function __c215(j: number): any {
       });
   }
 }
-function __c216(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14093,7 +14162,7 @@ function __c216(j: number): any {
       ).annotate({ identifier: "AuthenticationConditionApplication" });
   }
 }
-function __c217(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14110,7 +14179,7 @@ function __c217(j: number): any {
       ).annotate({ identifier: "DeleteIdentityProvidersRequest" });
   }
 }
-function __c218(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14128,7 +14197,7 @@ function __c218(j: number): any {
       ).annotate({ identifier: "DeleteIdentityProvidersRefIdentityProviderBaseRequest" });
   }
 }
-function __c219(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14146,7 +14215,7 @@ function __c219(j: number): any {
       ).annotate({ identifier: "DeleteIncludeApplicationsRequest" });
   }
 }
-function __c220(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14164,7 +14233,7 @@ function __c220(j: number): any {
       ).annotate({ identifier: "DeleteLanguagesRequest" });
   }
 }
-function __c221(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14181,7 +14250,7 @@ function __c221(j: number): any {
       ).annotate({ identifier: "DeleteNamedLocationsRequest" });
   }
 }
-function __c222(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14200,7 +14269,7 @@ function __c222(j: number): any {
       ).annotate({ identifier: "DeleteOverridesPagesRequest" });
   }
 }
-function __c223(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14219,7 +14288,7 @@ function __c223(j: number): any {
       ).annotate({ identifier: "DeleteOverridesPagesContentRequest" });
   }
 }
-function __c224(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14236,7 +14305,7 @@ function __c224(j: number): any {
       ).annotate({ identifier: "DeletePoliciesRequest" });
   }
 }
-function __c225(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14253,7 +14322,7 @@ function __c225(j: number): any {
       ).annotate({ identifier: "DeletePostAttributeCollectionRequest" });
   }
 }
-function __c226(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14270,7 +14339,7 @@ function __c226(j: number): any {
       ).annotate({ identifier: "DeletePostFederationSignupRequest" });
   }
 }
-function __c227(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14290,7 +14359,7 @@ function __c227(j: number): any {
       ).annotate({ identifier: "CreateAuthenticationContextClassReferencesRequest" });
   }
 }
-function __c228(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14304,7 +14373,7 @@ function __c228(j: number): any {
       ).annotate({ identifier: "CreateAuthenticationContextClassReferencesResponse" });
   }
 }
-function __c229(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14321,7 +14390,7 @@ function __c229(j: number): any {
       ).annotate({ identifier: "DeleteProfilesRequest" });
   }
 }
-function __c230(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14339,7 +14408,7 @@ function __c230(j: number): any {
       ).annotate({ identifier: "DeleteRefAttributesRequest" });
   }
 }
-function __c231(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14357,7 +14426,7 @@ function __c231(j: number): any {
       ).annotate({ identifier: "DeleteRefIdentityProviderBaseRequest" });
   }
 }
-function __c232(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14375,7 +14444,7 @@ function __c232(j: number): any {
       ).annotate({ identifier: "DeleteRefIdentityProvidersRequest" });
   }
 }
-function __c233(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14393,7 +14462,7 @@ function __c233(j: number): any {
       ).annotate({ identifier: "DeleteRefIdentityUserFlowAttributeRequest" });
   }
 }
-function __c234(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14410,7 +14479,7 @@ function __c234(j: number): any {
       ).annotate({ identifier: "DeleteRefPostAttributeCollectionRequest" });
   }
 }
-function __c235(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14427,7 +14496,7 @@ function __c235(j: number): any {
       ).annotate({ identifier: "DeleteRefPostFederationSignupRequest" });
   }
 }
-function __c236(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14445,7 +14514,7 @@ function __c236(j: number): any {
       ).annotate({ identifier: "DeleteRefUserFlowIdentityProvidersRequest" });
   }
 }
-function __c237(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14455,7 +14524,7 @@ function __c237(j: number): any {
       ).annotate({ identifier: "DeleteRiskPreventionRequest" });
   }
 }
-function __c238(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14473,7 +14542,7 @@ function __c238(j: number): any {
       ).annotate({ identifier: "DeleteUserAttributeAssignmentsRequest" });
   }
 }
-function __c239(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14489,7 +14558,7 @@ function __c239(j: number): any {
       ).annotate({ identifier: "CreateAuthenticationEventListenersRequest" });
   }
 }
-function __c240(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14503,7 +14572,7 @@ function __c240(j: number): any {
       ).annotate({ identifier: "CreateAuthenticationEventListenersResponse" });
   }
 }
-function __c241(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14520,7 +14589,7 @@ function __c241(j: number): any {
       ).annotate({ identifier: "DeleteUserFlowAttributesRequest" });
   }
 }
-function __c242(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14530,7 +14599,7 @@ function __c242(j: number): any {
       ).annotate({ identifier: "DeleteVerifiedIdRequest" });
   }
 }
-function __c243(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14547,7 +14616,7 @@ function __c243(j: number): any {
       ).annotate({ identifier: "DeleteWebApplicationFirewallProvidersRequest" });
   }
 }
-function __c244(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14564,7 +14633,7 @@ function __c244(j: number): any {
       ).annotate({ identifier: "DeleteWebApplicationFirewallVerificationsRequest" });
   }
 }
-function __c245(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14601,9 +14670,9 @@ function __c245(j: number): any {
           operatingSystem: S.optional(S.NullOr(S.String)),
           operatingSystemVersion: S.optional(S.NullOr(S.String)),
           ownership: S.optional(S.NullOr(S.String)),
-          physicalIds: S.optional(__S(6048, __c189, 0)),
+          physicalIds: S.optional(__S(6080, __c190, 0)),
           profileType: S.optional(S.NullOr(S.String)),
-          systemLabels: S.optional(__S(6048, __c189, 0)),
+          systemLabels: S.optional(__S(6080, __c190, 0)),
           trustType: S.optional(S.NullOr(S.String)),
           odataType: S.optional(S.String.pipe(T.Body("@odata.type"))),
         }),
@@ -14611,10 +14680,10 @@ function __c245(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          authenticationFlow: S.optional(S.NullOr(__S(7840, __c245, 0))),
+          authenticationFlow: S.optional(S.NullOr(__S(7872, __c246, 0))),
           clientAppType: S.optional(S.NullOr(S.String)),
           country: S.optional(S.NullOr(S.String)),
-          deviceInfo: S.optional(S.NullOr(__S(7841, __c245, 1))),
+          deviceInfo: S.optional(S.NullOr(__S(7873, __c246, 1))),
           devicePlatform: S.optional(S.NullOr(S.String)),
           insiderRiskLevel: S.optional(S.NullOr(S.String)),
           ipAddress: S.optional(S.NullOr(S.String)),
@@ -14629,7 +14698,7 @@ function __c245(j: number): any {
         S.Struct({
           signInIdentity: S.optional(S.NullOr(__S(64, __c2, 0))),
           signInContext: S.optional(S.NullOr(__S(64, __c2, 0))),
-          signInConditions: S.optional(S.NullOr(__S(7842, __c245, 2))),
+          signInConditions: S.optional(S.NullOr(__S(7874, __c246, 2))),
           appliedPoliciesOnly: S.optional(S.NullOr(S.Boolean)),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/identity/conditionalAccess/evaluate", code: 200 })),
@@ -14654,18 +14723,18 @@ function __c245(j: number): any {
         }),
       ).annotate({ identifier: "WhatIfAnalysisResult" });
     case 5:
-      return S.Array(__S(7844, __c245, 4));
+      return S.Array(__S(7876, __c246, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           odataCount: S.optional(S.NullOr(S.Number).pipe(T.Body("@odata.count"))),
           odataNextLink: S.optional(S.NullOr(S.String).pipe(T.Body("@odata.nextLink"))),
-          value: __S(7845, __c245, 5),
+          value: __S(7877, __c246, 5),
         }),
       ).annotate({ identifier: "EvaluateResponse" });
   }
 }
-function __c246(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14683,7 +14752,7 @@ function __c246(j: number): any {
       ).annotate({ identifier: "GetApiConnectorConfigurationRequest" });
   }
 }
-function __c247(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14701,7 +14770,7 @@ function __c247(j: number): any {
       ).annotate({ identifier: "GetApiConnectorsRequest" });
   }
 }
-function __c248(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14712,7 +14781,7 @@ function __c248(j: number): any {
       ).annotate({ identifier: "GetApiConnectorsCountRequest" });
   }
 }
-function __c249(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14730,7 +14799,7 @@ function __c249(j: number): any {
       ).annotate({ identifier: "GetAsExternalUsersSelfServiceSignUpEventsFlowConditionsRequest" });
   }
 }
-function __c250(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14751,7 +14820,7 @@ function __c250(j: number): any {
       });
   }
 }
-function __c251(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14765,7 +14834,7 @@ function __c251(j: number): any {
       ).annotate({ identifier: "CreateAuthenticationEventsFlowsRequest" });
   }
 }
-function __c252(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14779,7 +14848,7 @@ function __c252(j: number): any {
       ).annotate({ identifier: "CreateAuthenticationEventsFlowsResponse" });
   }
 }
-function __c253(j: number): any {
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14799,7 +14868,7 @@ function __c253(j: number): any {
       });
   }
 }
-function __c254(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14820,7 +14889,7 @@ function __c254(j: number): any {
       });
   }
 }
-function __c255(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14838,7 +14907,7 @@ function __c255(j: number): any {
       ).annotate({ identifier: "GetAttributesCountRequest" });
   }
 }
-function __c256(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14856,7 +14925,7 @@ function __c256(j: number): any {
       ).annotate({ identifier: "GetAuthenticationContextClassReferencesRequest" });
   }
 }
-function __c257(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14873,7 +14942,7 @@ function __c257(j: number): any {
       ).annotate({ identifier: "GetAuthenticationContextClassReferencesCountRequest" });
   }
 }
-function __c258(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14891,7 +14960,7 @@ function __c258(j: number): any {
       ).annotate({ identifier: "GetAuthenticationEventListenersRequest" });
   }
 }
-function __c259(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14908,7 +14977,7 @@ function __c259(j: number): any {
       ).annotate({ identifier: "GetAuthenticationEventListenersCountRequest" });
   }
 }
-function __c260(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14926,7 +14995,7 @@ function __c260(j: number): any {
       ).annotate({ identifier: "GetAuthenticationEventsFlowsRequest" });
   }
 }
-function __c261(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14946,7 +15015,7 @@ function __c261(j: number): any {
       });
   }
 }
-function __c262(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14959,7 +15028,7 @@ function __c262(j: number): any {
       ).annotate({ identifier: "GetAuthenticationEventsFlowsCountRequest" });
   }
 }
-function __c263(j: number): any {
+function __c264(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14978,7 +15047,7 @@ function __c263(j: number): any {
       ).annotate({ identifier: "CreateAuthenticationMethodModesRequest" });
   }
 }
-function __c264(j: number): any {
+function __c265(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14991,7 +15060,7 @@ function __c264(j: number): any {
       ).annotate({ identifier: "CreateAuthenticationMethodModesResponse" });
   }
 }
-function __c265(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15009,7 +15078,7 @@ function __c265(j: number): any {
       ).annotate({ identifier: "GetAuthenticationMethodModesRequest" });
   }
 }
-function __c266(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15026,7 +15095,7 @@ function __c266(j: number): any {
       ).annotate({ identifier: "GetAuthenticationMethodModesCountRequest" });
   }
 }
-function __c267(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15043,7 +15112,7 @@ function __c267(j: number): any {
       ).annotate({ identifier: "GetAuthenticationStrengthRequest" });
   }
 }
-function __c268(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15055,7 +15124,7 @@ function __c268(j: number): any {
       ).annotate({ identifier: "GetAuthenticationStrengthResponse" });
   }
 }
-function __c269(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15073,7 +15142,7 @@ function __c269(j: number): any {
       ).annotate({ identifier: "GetAuthenticationStrengthPoliciesRequest" });
   }
 }
-function __c270(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15090,7 +15159,7 @@ function __c270(j: number): any {
       ).annotate({ identifier: "GetAuthenticationStrengthPoliciesCountRequest" });
   }
 }
-function __c271(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15118,7 +15187,7 @@ function __c271(j: number): any {
       ).annotate({ identifier: "GetB2xUserFlowsResponse" });
   }
 }
-function __c272(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15137,7 +15206,7 @@ function __c272(j: number): any {
       ).annotate({ identifier: "GetCombinationConfigurationsRequest" });
   }
 }
-function __c273(j: number): any {
+function __c274(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15155,7 +15224,7 @@ function __c273(j: number): any {
       ).annotate({ identifier: "GetCombinationConfigurationsCountRequest" });
   }
 }
-function __c274(j: number): any {
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15173,7 +15242,7 @@ function __c274(j: number): any {
       ).annotate({ identifier: "GetConditionsRequest" });
   }
 }
-function __c275(j: number): any {
+function __c276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
