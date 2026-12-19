@@ -7,6 +7,8 @@ import type * as Redacted from "effect/Redacted";
 import { MongodbAtlasServiceErrors } from "../errors.ts";
 import {
   MongodbAtlasProtocol,
+  MongodbAtlasPublicProtocol,
+  type MongodbAtlasPublicOpContext,
   type MongodbAtlasOpError,
   type MongodbAtlasOpContext,
 } from "../protocol.ts";
@@ -39166,13 +39168,13 @@ export const createOAuthToken: API.OperationMethod<
   CreateOAuthTokenRequest,
   CreateOAuthTokenResponse,
   CreateOAuthTokenError,
-  MongodbAtlasOpContext
+  MongodbAtlasPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(18752, __c586, 0) as any as S.Schema<CreateOAuthTokenRequest>,
   output: __S(18753, __c586, 1) as any as S.Schema<CreateOAuthTokenResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: MongodbAtlasServiceErrors,
-  protocol: MongodbAtlasProtocol,
+  protocol: MongodbAtlasPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateOAuthToken",
@@ -43828,13 +43830,13 @@ export const listControlPlaneIpAddresses: API.OperationMethod<
   ListControlPlaneIpAddressesRequest,
   ControlPlaneIPAddresses,
   ListControlPlaneIpAddressesError,
-  MongodbAtlasOpContext
+  MongodbAtlasPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9408, __c294, 0) as any as S.Schema<ListControlPlaneIpAddressesRequest>,
   output: __S(9413, __c294, 5) as any as S.Schema<ControlPlaneIPAddresses>,
   errors: [],
   serviceErrors: MongodbAtlasServiceErrors,
-  protocol: MongodbAtlasProtocol,
+  protocol: MongodbAtlasPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListControlPlaneIpAddresses",

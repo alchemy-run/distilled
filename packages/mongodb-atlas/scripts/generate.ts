@@ -63,6 +63,7 @@ const atlasSpec: SdkSpec = {
     serviceErrors: "MongodbAtlasServiceErrors",
     protocol: "MongodbAtlasProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "MongodbAtlasPublicProtocol", contextType: "MongodbAtlasPublicOpContext" },
   },
 
   sourceNote: ".generated-specs (specs/distilled-spec-mongodb-atlas)",

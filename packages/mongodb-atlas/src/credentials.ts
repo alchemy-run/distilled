@@ -40,6 +40,12 @@ const TOKEN_REFRESH_WINDOW_MS = 60_000;
 /** Assumed lifetime when the token response omits `expires_in`. */
 const DEFAULT_TOKEN_TTL_SECONDS = 3600;
 
+/** The API root a credentials layer's token exchange is sent to. */
+export const TokenApiBaseUrl = /*@__PURE__*/ Context.Reference<string | undefined>(
+  "@distilled.cloud/mongodb-atlas/TokenApiBaseUrl",
+  { defaultValue: () => undefined },
+);
+
 export interface Config {
   readonly accessToken: Redacted.Redacted<string>;
   readonly apiBaseUrl: string;
@@ -92,10 +98,7 @@ const exchangeToken = (
         grant_type: "client_credentials",
       }).pipe(
         Effect.provide(lenient),
-        Effect.provideService(
-          Credentials,
-          Effect.succeed({ accessToken: Redacted.make(""), apiBaseUrl: config.apiBaseUrl }),
-        ),
+        Effect.provideService(TokenApiBaseUrl, config.apiBaseUrl),
         Effect.provideService(HttpClient.HttpClient, tapped),
       ),
     ),

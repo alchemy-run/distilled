@@ -47,8 +47,9 @@ import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
 import { httpSymbol, type HttpTrait } from "@distilled.cloud/core/trait";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
+import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { Credentials, DEFAULT_API_BASE_URL, TokenApiBaseUrl } from "./credentials.ts";
 import {
   MongodbAtlasParseError,
   type MongodbAtlasServiceError,
@@ -63,10 +64,15 @@ import {
  * explicitly so the compiler never infers these back out of the schema
  * generics.
  */
-export type MongodbAtlasOpError = MongodbAtlasServiceError | ErrorOf<typeof MongodbAtlasProtocol>;
+export type MongodbAtlasOpError =
+  | MongodbAtlasServiceError
+  | ErrorOf<typeof MongodbAtlasProtocol | typeof MongodbAtlasPublicProtocol>;
 
 /** Context (requirements) shared by every generated Atlas operation. */
 export type MongodbAtlasOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the service-account token operation, which sends no bearer token. */
+export type MongodbAtlasPublicOpContext = HttpClient.HttpClient;
 
 /** The Atlas ApiError envelope: `{ error, errorCode, reason?, detail? }`. */
 interface AtlasErrorEnvelope {
@@ -91,24 +97,44 @@ const errorEnvelope = (body: unknown): AtlasErrorEnvelope => {
 // must not capture credentials -- `encode` resolves the Credentials service
 // from the calling fiber's context on every request (picking up the
 // cached-token refresh in credentials.ts).
-const encode = ({ input, inputAst }: EncodeArgs) =>
+const encodeWith = (
+  { input, inputAst }: EncodeArgs,
+  apiBaseUrl: string,
+  authorization: Record<string, string>,
+) => {
+  // The versioned Accept media type stamped on the operation's Http trait
+  // by scripts/convert.ts. `application/json` alone is a 406; the API
+  // serves the newest resource version <= the requested date.
+  const http = getAnn(inputAst, httpSymbol) as HttpTrait | undefined;
+  return buildRequest({
+    input: unwrapRedactedDeep(input),
+    inputAst,
+    baseUrl: apiBaseUrl,
+    headers: { ...authorization, Accept: http?.accept ?? "application/json" },
+  });
+};
+
+const encode = (args: EncodeArgs) =>
   Effect.gen(function* () {
     const resolve = yield* Credentials;
     const creds = yield* resolve;
-    // The versioned Accept media type stamped on the operation's Http trait
-    // by scripts/convert.ts. `application/json` alone is a 406; the API
-    // serves the newest resource version <= the requested date.
-    const http = getAnn(inputAst, httpSymbol) as HttpTrait | undefined;
-    return yield* buildRequest({
-      input: unwrapRedactedDeep(input),
-      inputAst,
-      baseUrl: creds.apiBaseUrl,
-      headers: {
-        Authorization: `Bearer ${Redacted.value(creds.accessToken)}`,
-        Accept: http?.accept ?? "application/json",
-      },
+    return yield* encodeWith(args, creds.apiBaseUrl, {
+      Authorization: `Bearer ${Redacted.value(creds.accessToken)}`,
     });
   });
+
+const publicBaseUrl = /*@__PURE__*/ Effect.flatMap(TokenApiBaseUrl, (fromLayer) =>
+  fromLayer !== undefined
+    ? Effect.succeed(fromLayer)
+    : Effect.flatMap(Effect.serviceOption(Credentials), (creds) =>
+        Option.isSome(creds)
+          ? Effect.map(creds.value, (config) => config.apiBaseUrl)
+          : Effect.succeed(DEFAULT_API_BASE_URL),
+      ),
+);
+
+const encodePublic = (args: EncodeArgs) =>
+  Effect.flatMap(publicBaseUrl, (apiBaseUrl) => encodeWith(args, apiBaseUrl, {}));
 
 const decode = ({ response, outputAst, errors: errorClasses }: DecodeArgs) =>
   Effect.gen(function* () {
@@ -204,3 +230,11 @@ const mongodbAtlasProtocolMethods = {
 
 export const MongodbAtlasProtocol: ProtocolOf<typeof mongodbAtlasProtocolMethods> =
   mongodbAtlasProtocolMethods;
+
+const mongodbAtlasPublicProtocolMethods = {
+  encode: encodePublic,
+  decode,
+} satisfies Protocol<unknown, unknown>;
+
+export const MongodbAtlasPublicProtocol: ProtocolOf<typeof mongodbAtlasPublicProtocolMethods> =
+  mongodbAtlasPublicProtocolMethods;
