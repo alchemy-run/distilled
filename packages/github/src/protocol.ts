@@ -31,6 +31,7 @@ import {
   unknownErrorProps,
 } from "@distilled.cloud/core/protocol-rest";
 import { parseRetryAfter } from "@distilled.cloud/core/retry-after";
+import { SdkError } from "@distilled.cloud/core/sdk-error";
 import { httpSymbol, type HttpTrait } from "@distilled.cloud/core/trait";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -39,7 +40,12 @@ import type * as HttpClient from "effect/http/HttpClient";
 import * as Layer from "effect/Layer";
 import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
-import { Credentials, type CredentialsError } from "./credentials.ts";
+import {
+  type Config,
+  Credentials,
+  type CredentialsError,
+  DEFAULT_API_BASE_URL,
+} from "./credentials.ts";
 import { UnknownGithubError, GithubParseError, type GithubServiceError } from "./errors.ts";
 
 /**
@@ -112,6 +118,34 @@ export const rateLimited = (info: RestErrorInfo): TooManyRequests | undefined =>
   });
 };
 
+/**
+ * The base URL for an operation's host: `apiBaseUrl`, or the web host for
+ * the operations GitHub serves there (server `web`, the OAuth token
+ * exchange in patches/apps/oauthAccessToken.json).
+ */
+const baseUrlFor = (
+  creds: Config,
+  server: string | undefined,
+): string | Effect.Effect<never, SdkError> => {
+  if (server === undefined) return creds.apiBaseUrl;
+  if (server === "web") {
+    if (creds.webBaseUrl !== undefined) return creds.webBaseUrl;
+    const api = creds.apiBaseUrl.replace(/\/+$/, "");
+    if (api === DEFAULT_API_BASE_URL) return "https://github.com";
+    if (api.endsWith("/api/v3")) return api.slice(0, -"/api/v3".length);
+    return Effect.fail(
+      new SdkError({
+        message: `GitHub web host unknown for API base URL "${creds.apiBaseUrl}": set webBaseUrl in the credentials`,
+      }),
+    );
+  }
+  return Effect.fail(
+    new SdkError({
+      message: `GitHub operation runs on server "${server}", which has no base URL in the credentials`,
+    }),
+  );
+};
+
 // A failed status becomes the class the service declares for it
 // (`GithubServiceErrors`: core's status classes, and `Gone` for 410 --
 // GitHub uses it far more than most APIs: issues disabled, deleted migration
@@ -121,7 +155,7 @@ const RestProtocol = /*@__PURE__*/ restProtocol({
   // an effect so rotating tokens (GitHub App installation tokens expire
   // hourly) Just Work.
   credentials: Credentials,
-  baseUrl: (creds) => creds.apiBaseUrl,
+  baseUrl: (creds, target) => baseUrlFor(creds, target.server),
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.token)}`,
     Accept: "application/vnd.github+json",

@@ -19,10 +19,11 @@
 
 import type { ErrorOf } from "@distilled.cloud/core/protocol";
 import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
+import { SdkError } from "@distilled.cloud/core/sdk-error";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { type Config, Credentials } from "./credentials.ts";
 import { UnknownBoatError, BoatParseError, type BoatServiceError } from "./errors.ts";
 
 /**
@@ -37,11 +38,31 @@ export type BoatOpError = BoatServiceError | ErrorOf<typeof BoatProtocol>;
 /** Context (requirements) shared by every generated Boat operation. */
 export type BoatOpContext = Credentials | HttpClient.HttpClient;
 
+/**
+ * The base URL for an operation's host: `apiBaseUrl`, or its origin for the
+ * agent sign-in endpoints under `/api/boat` (server `auth`,
+ * patches/agentSignIn.json).
+ */
+const baseUrlFor = (
+  creds: Config,
+  server: string | undefined,
+): string | Effect.Effect<never, SdkError> => {
+  if (server === undefined) return creds.apiBaseUrl;
+  const origin = server === "auth" ? URL.parse(creds.apiBaseUrl)?.origin : undefined;
+  return origin !== undefined && origin !== "null"
+    ? origin
+    : Effect.fail(
+        new SdkError({
+          message: `Boat operation runs on server "${server}", which has no base URL in the credentials`,
+        }),
+      );
+};
+
 export const BoatProtocol = /*@__PURE__*/ restProtocol({
   // The Credentials service holds an effect -- resolving it here (per
   // request, on the calling fiber) picks up context-provided credentials.
   credentials: /*@__PURE__*/ Effect.flatten(Credentials),
-  baseUrl: (creds) => creds.apiBaseUrl,
+  baseUrl: (creds, target) => baseUrlFor(creds, target.server),
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
     ...(creds.org ? { "X-Boat-Org": creds.org } : {}),
