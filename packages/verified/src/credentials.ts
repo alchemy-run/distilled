@@ -24,16 +24,17 @@ import { toBase64 } from "@distilled.cloud/core/base64";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { reveal } from "@distilled.cloud/core/redacted";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
+import { lenient } from "@distilled.cloud/core/response-validation";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
-import * as Schema from "effect/Schema";
 import { TokenRequestFailed } from "./errors.ts";
 
 /** The eSign API root. The AML API is under `<baseUrl>/aml/v1`. */
@@ -42,6 +43,12 @@ export const DEFAULT_BASE_URL = "https://app.verified.eu/api";
 /** Tokens live 7 days; log in again a day before that. */
 const TOKEN_LIFETIME_MS = 7 * 24 * 60 * 60 * 1000;
 const TOKEN_REFRESH_WINDOW_MS = 24 * 60 * 60 * 1000;
+
+/** The API root a credentials layer's login is sent to. */
+export const LoginBaseUrl = /*@__PURE__*/ Context.Reference<string>(
+  "@distilled.cloud/verified/LoginBaseUrl",
+  { defaultValue: () => DEFAULT_BASE_URL },
+);
 
 export interface Config {
   readonly token: Redacted.Redacted<string>;
@@ -125,10 +132,6 @@ export interface PasswordConfig {
   readonly withoutIpLock?: boolean;
 }
 
-const TokenResponse = /*@__PURE__*/ Schema.Struct({
-  token: /*@__PURE__*/ Schema.Redacted(Schema.String),
-});
-
 const loginFailed = (reason: string, status: number | undefined) =>
   new TokenRequestFailed({ message: `Verified login failed: ${reason}`, status });
 
@@ -161,23 +164,27 @@ const makePasswordCredentials = (
     const basic = Redacted.make(
       `Basic ${toBase64(`${config.email}:${Redacted.value(config.password)}`)}`,
     );
-    const login = Effect.suspend(() =>
-      client.execute(
-        HttpClientRequest.post(
-          `${checked.baseUrl}/auth${config.withoutIpLock ? "?withoutIpLock=1" : ""}`,
-        ).pipe(HttpClientRequest.setHeader("Authorization", Redacted.value(basic))),
-      ),
-    ).pipe(
-      Effect.flatMap(HttpClientResponse.filterStatusOk),
-      Effect.mapError((cause) => loginFailed(cause.message, cause.response?.status)),
-      Effect.flatMap((response) =>
-        HttpClientResponse.schemaBodyJson(TokenResponse)(response).pipe(
-          Effect.mapError(() => loginFailed("the response has no token", response.status)),
+    const login = loadModule(() => import("./login-operation.ts")).pipe(
+      Effect.flatMap(({ createAuth }) =>
+        createAuth({
+          authorization: basic,
+          ...(config.withoutIpLock ? { withoutIpLock: 1 } : {}),
+        }).pipe(
+          Effect.provide(lenient),
+          Effect.provideService(LoginBaseUrl, checked.baseUrl),
+          Effect.provideService(HttpClient.HttpClient, client),
         ),
       ),
+      Effect.mapError((cause) => loginFailed(cause.message || cause._tag, responseStatusOf(cause))),
+      Effect.flatMap((response) => {
+        const token: unknown = reveal(response?.token);
+        return typeof token === "string"
+          ? Effect.succeed(Redacted.make(token))
+          : Effect.fail(loginFailed("the response has no token", undefined));
+      }),
     );
-    const mint = Effect.map(login, (response): CachedConfig => ({
-      config: { ...checked, token: response.token },
+    const mint = Effect.map(login, (token): CachedConfig => ({
+      config: { ...checked, token },
       refreshAt: Date.now() + TOKEN_LIFETIME_MS - TOKEN_REFRESH_WINDOW_MS,
     }));
     return refreshing(mint, (cached) => cached.refreshAt, {
