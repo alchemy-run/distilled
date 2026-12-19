@@ -7,6 +7,8 @@
  *                           https://docs.fly.io/api/machines/openapi.json
  *   ../specs/sprites.json   Sprites API (OpenAPI 3.1)
  *                           https://api.sprites.dev/openapi.json
+ *   ../specs/sprites-v2.json  Sprites 2.0 API (OpenAPI 3.1, version 2026-12-01)
+ *                           https://api.sprites.dev/openapi.json?version=2026-12-01
  *   ../specs/graphql.json   Fly GraphQL API, the standard introspection
  *                           result from https://api.fly.io/graphql (open to
  *                           unauthenticated introspection)
@@ -78,6 +80,7 @@ async function main() {
   for (const [file, url] of [
     ["openapi.json", "https://docs.fly.io/api/machines/openapi.json"],
     ["sprites.json", "https://api.sprites.dev/openapi.json"],
+    ["sprites-v2.json", "https://api.sprites.dev/openapi.json?version=2026-12-01"],
   ] as const) {
     console.log(`Fetching ${url}...`);
     const doc = await fetchJson(url);
