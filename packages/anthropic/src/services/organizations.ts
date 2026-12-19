@@ -2047,9 +2047,15 @@ export interface AnalyticsUserActivity {
   /** Activity recorded while the member had Chat and Cowork unified (Cowork's features inside claude.ai chat) turned on, split into `chat` (chat activity) and `sessions` (Cowork activity). Omitted from the response where Chat and Cowork unified is not available. */
   chat_cowork_unified_metrics?: AnalyticsChatCoworkUnifiedMetrics | null | undefined;
   chat_metrics: AnalyticsChatMetrics;
+  /** Number of the user's requests to Claude models that ran under a tag, across all products. A request in a project counts if the project has a tag. Any other request counts if its chat or session has one. A recent day's count can still grow. Null if tags aren't available to the organization, the date range is over 31 days, rows are grouped, the request filters by `rbac_group_id` or `project_id`, or the counts can't be read. */
+  claude_apps_tagged_request_count: number | null;
   claude_code_metrics: AnalyticsClaudeCodeMetrics;
   /** Claude Tag activity in Slack by a user who has linked a Claude account. Activity by Slack users who have not linked an account appears only in the `/summaries` Claude Tag counts, so these rows do not add up to those counts. Omitted from the response on deployments that do not offer Claude Tag reporting. */
   claude_tag_metrics?: AnalyticsClaudeTagMetrics | null | undefined;
+  /** Number of completed connector file downloads by the user, into any product. File content that a connector takes or returns inside a tool call does not count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A transfer on a day when the user had no other activity is not reported. Null if the organization has a customer-managed encryption key, on a row filtered by project, when no covered day was measured, and when the value cannot be read for the request. Counted from 2026-12-14; a date range that starts earlier covers only the days since. */
+  connector_file_download_count: number | null;
+  /** Number of completed connector file uploads by the user, from any product. File content that a connector takes or returns inside a tool call does not count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A transfer on a day when the user had no other activity is not reported. Null if the organization has a customer-managed encryption key, on a row filtered by project, when no covered day was measured, and when the value cannot be read for the request. Counted from 2026-12-14; a date range that starts earlier covers only the days since. */
+  connector_file_upload_count: number | null;
   cowork_metrics: AnalyticsCoworkMetrics;
   design_metrics: AnalyticsDesignMetrics;
   /** Number of distinct active users represented by this row. Only set for grouped rollups (`group_by[]`); null for per-user rows. In date-range mode, recomputed as an exact distinct count of the group's active members over the requested window, never a sum of per-day values. */
@@ -7621,8 +7627,11 @@ function __c63(j: number): any {
         S.Struct({
           chat_cowork_unified_metrics: S.optional(S.NullOr(__S(2019, __c63, 3))),
           chat_metrics: __S(2017, __c63, 1),
+          claude_apps_tagged_request_count: S.NullOr(S.Number),
           claude_code_metrics: __S(2024, __c63, 8),
           claude_tag_metrics: S.optional(S.NullOr(__S(2025, __c63, 9))),
+          connector_file_download_count: S.NullOr(S.Number),
+          connector_file_upload_count: S.NullOr(S.Number),
           cowork_metrics: __S(2018, __c63, 2),
           design_metrics: __S(2026, __c63, 10),
           distinct_user_count: S.NullOr(S.Number),
