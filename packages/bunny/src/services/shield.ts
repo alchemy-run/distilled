@@ -113,13 +113,40 @@ export class AiRecommendationPlanRequired
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** The Shield Zone's API Guardian has no endpoint with that id: HTTP 404 `api_guardian.update_api_guardian_endpoint.endpoint_not_found`. */
+export class ApiGuardianEndpointNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ApiGuardianEndpointNotFound>()("ApiGuardianEndpointNotFound", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(512, __c32, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withNotFoundError),
+    [
+      {
+        status: 404,
+        body: { "/error/errorKey": "api_guardian.update_api_guardian_endpoint.endpoint_not_found" },
+      },
+    ],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: UpdateApiGuardianEndpointResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 /** The Shield Zone exists but has no API Guardian configuration yet: HTTP 404 `api_guardian.get_api_guardian.no_configuration`. */
 export class ApiGuardianNotConfigured
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<ApiGuardianNotConfigured>()("ApiGuardianNotConfigured", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(631, __c39, 7)), S.String]),
+        /*@__PURE__*/ S.Union([
+          /*@__PURE__*/ S.suspend(() => __S(803, __c50, 3)),
+          /*@__PURE__*/ S.suspend(() => __S(816, __c51, 0)),
+          S.String,
+        ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withNotFoundError),
@@ -128,11 +155,15 @@ export class ApiGuardianNotConfigured
         status: 404,
         body: { "/error/errorKey": "api_guardian.get_api_guardian.no_configuration" },
       },
+      {
+        status: 404,
+        body: { "/error/errorKey": "api_guardian.update_configuration.no_configuration" },
+      },
     ],
   )
 {
   declare readonly message: string;
-  declare readonly body?: GetApiGuardianResponse | string;
+  declare readonly body?: GetApiGuardianResponse | UpdateApiGuardianConfigurationResponse | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -143,9 +174,9 @@ export class ApiGuardianPlanRequired
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(912, __c57, 0)),
-          /*@__PURE__*/ S.suspend(() => __S(913, __c57, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(631, __c39, 7)),
+          /*@__PURE__*/ S.suspend(() => __S(816, __c51, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(512, __c32, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(803, __c50, 3)),
           S.String,
         ]),
       ),
@@ -170,13 +201,13 @@ export class BadRequest
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(1185, __c74, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(1138, __c71, 2)),
-          /*@__PURE__*/ S.suspend(() => __S(656, __c41, 0)),
-          /*@__PURE__*/ S.suspend(() => __S(1168, __c73, 0)),
-          /*@__PURE__*/ S.suspend(() => __S(1217, __c76, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(1153, __c72, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(1201, __c75, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(1281, __c80, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(1234, __c77, 2)),
+          /*@__PURE__*/ S.suspend(() => __S(496, __c31, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(1264, __c79, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(1313, __c82, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(1249, __c78, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(1297, __c81, 1)),
           S.String,
         ]),
       ),
@@ -205,7 +236,7 @@ export class BotCategorizationNotFound
     /*@__PURE__*/ S.TaggedError<BotCategorizationNotFound>()("BotCategorizationNotFound", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1217, __c76, 1)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1313, __c82, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withNotFoundError),
@@ -239,7 +270,7 @@ export class Conflict
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1138, __c71, 2)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1234, __c77, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
@@ -252,6 +283,24 @@ export class Conflict
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** The Shield Zone has no custom response page of that type: HTTP 404 `custom_page_not_found`. */
+export class CustomResponsePageNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<CustomResponsePageNotFound>()("CustomResponsePageNotFound", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(496, __c31, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withNotFoundError),
+    [{ status: 404, body: { "/errorKey": "custom_page_not_found" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: GenericRequestResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 /** Custom response pages are not available on the Basic Shield plan: HTTP 400 `feature_not_available_on_plan`. */
 export class CustomResponsePagePlanRequired
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -260,7 +309,7 @@ export class CustomResponsePagePlanRequired
       {
         message: S.String,
         body: /*@__PURE__*/ S.optional(
-          /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(656, __c41, 0)), S.String]),
+          /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(496, __c31, 0)), S.String]),
         ),
         headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       },
@@ -271,6 +320,33 @@ export class CustomResponsePagePlanRequired
   declare readonly message: string;
   declare readonly body?: GenericRequestResponse | string;
   declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** bunny.net could not create the custom WAF rule because another one was being created on the same Shield zone: `unknown.error` "Unexpected error, please try again.", answered with HTTP 400. Nothing was created; the same request succeeds when sent again. */
+export class CustomWafRuleCreateInterrupted
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<CustomWafRuleCreateInterrupted>()(
+      "CustomWafRuleCreateInterrupted",
+      {
+        message: S.String,
+        body: /*@__PURE__*/ S.optional(S.Unknown),
+        headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+        retryAfter: /*@__PURE__*/ S.optional(S.Duration),
+      },
+    ).pipe(C.withRetryableError),
+    [
+      {
+        status: 400,
+        message: { includes: "please try again" },
+        body: { "/errorResponse/errorKey": "unknown.error" },
+      },
+    ],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+  declare readonly retryAfter?: Duration.Duration;
 }
 
 /** The Shield plan's number of custom WAF rules is used up (0 on Basic): `limit_reached.waf`, answered with HTTP 202. */
@@ -318,17 +394,17 @@ export class Forbidden
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(1138, __c71, 2)),
-          /*@__PURE__*/ S.suspend(() => __S(631, __c39, 7)),
+          /*@__PURE__*/ S.suspend(() => __S(1234, __c77, 2)),
+          /*@__PURE__*/ S.suspend(() => __S(803, __c50, 3)),
           /*@__PURE__*/ S.suspend(() => __S(19, __c1, 3)),
           /*@__PURE__*/ S.suspend(() => __S(21, __c1, 5)),
           /*@__PURE__*/ S.suspend(() => __S(25, __c1, 9)),
-          /*@__PURE__*/ S.suspend(() => __S(1217, __c76, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(1153, __c72, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(912, __c57, 0)),
-          /*@__PURE__*/ S.suspend(() => __S(913, __c57, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(1313, __c82, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(1249, __c78, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(816, __c51, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(512, __c32, 0)),
           /*@__PURE__*/ S.suspend(() => __S(26, __c1, 10)),
-          /*@__PURE__*/ S.suspend(() => __S(631, __c39, 7)),
+          /*@__PURE__*/ S.suspend(() => __S(803, __c50, 3)),
           /*@__PURE__*/ S.suspend(() => __S(21, __c1, 5)),
           S.String,
         ]),
@@ -363,7 +439,7 @@ export class InvalidEventLogsWindow
     /*@__PURE__*/ S.TaggedError<InvalidEventLogsWindow>()("InvalidEventLogsWindow", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1168, __c73, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1264, __c79, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
@@ -386,18 +462,18 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(656, __c41, 0)),
-          /*@__PURE__*/ S.suspend(() => __S(631, __c39, 7)),
+          /*@__PURE__*/ S.suspend(() => __S(496, __c31, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(803, __c50, 3)),
           /*@__PURE__*/ S.suspend(() => __S(19, __c1, 3)),
-          /*@__PURE__*/ S.suspend(() => __S(1168, __c73, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(1264, __c79, 0)),
           /*@__PURE__*/ S.suspend(() => __S(21, __c1, 5)),
           /*@__PURE__*/ S.suspend(() => __S(25, __c1, 9)),
-          /*@__PURE__*/ S.suspend(() => __S(1217, __c76, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(1153, __c72, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(912, __c57, 0)),
-          /*@__PURE__*/ S.suspend(() => __S(913, __c57, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(1313, __c82, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(1249, __c78, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(816, __c51, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(512, __c32, 0)),
           /*@__PURE__*/ S.suspend(() => __S(26, __c1, 10)),
-          /*@__PURE__*/ S.suspend(() => __S(631, __c39, 7)),
+          /*@__PURE__*/ S.suspend(() => __S(803, __c50, 3)),
           /*@__PURE__*/ S.suspend(() => __S(21, __c1, 5)),
           S.String,
         ]),
@@ -424,6 +500,41 @@ export class NotFound
     | UpsertOpenApiSpecificationResponse
     | UpdateUploadScanningConfigurationResponse
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** The Shield Zone already has an OpenAPI specification; update it instead: HTTP 202 `api_guardian.upsert_openapi_specification.already_exists` in the body. */
+export class OpenApiSpecificationAlreadyExists
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<OpenApiSpecificationAlreadyExists>()(
+      "OpenApiSpecificationAlreadyExists",
+      {
+        message: S.String,
+        body: /*@__PURE__*/ S.optional(S.Unknown),
+        headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+      },
+    ).pipe(C.withAlreadyExistsError),
+    [{ body: { "/error/errorKey": "api_guardian.upsert_openapi_specification.already_exists" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** bunny.net could not read the OpenAPI specification (only OpenAPI 3.0.x is supported); `message` lists what it found: HTTP 202 `api_guardian.upsert_openapi_specification.parse_error` in the body. */
+export class OpenApiSpecificationInvalid
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<OpenApiSpecificationInvalid>()("OpenApiSpecificationInvalid", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ body: { "/error/errorKey": "api_guardian.upsert_openapi_specification.parse_error" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -530,7 +641,7 @@ export class ShieldZoneAlreadyExists
     /*@__PURE__*/ S.TaggedError<ShieldZoneAlreadyExists>()("ShieldZoneAlreadyExists", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1138, __c71, 2)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1234, __c77, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError, C.withAlreadyExistsError),
@@ -549,15 +660,15 @@ export class ShieldZoneNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(1168, __c73, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(1264, __c79, 0)),
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
-          /*@__PURE__*/ S.suspend(() => __S(656, __c41, 0)),
-          /*@__PURE__*/ S.suspend(() => __S(631, __c39, 7)),
+          /*@__PURE__*/ S.suspend(() => __S(496, __c31, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(803, __c50, 3)),
           /*@__PURE__*/ S.suspend(() => __S(19, __c1, 3)),
           /*@__PURE__*/ S.suspend(() => __S(21, __c1, 5)),
           /*@__PURE__*/ S.suspend(() => __S(25, __c1, 9)),
-          /*@__PURE__*/ S.suspend(() => __S(1217, __c76, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(1153, __c72, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(1313, __c82, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(1249, __c78, 1)),
           /*@__PURE__*/ S.suspend(() => __S(26, __c1, 10)),
           /*@__PURE__*/ S.suspend(() => __S(21, __c1, 5)),
           S.String,
@@ -614,6 +725,22 @@ export class ShieldZoneRateLimitsNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withNotFoundError),
     [{ body: { "/error/errorKey": "not_found.ratelimit_shieldzone" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** The rule did not trigger on the Shield Zone, so there is nothing to recommend: HTTP 404 `triggered_rule.not_found`. */
+export class TriggeredRuleNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<TriggeredRuleNotFound>()("TriggeredRuleNotFound", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withNotFoundError),
+    [{ status: 404, body: { "/errorResponse/errorKey": "triggered_rule.not_found" } }],
   )
 {
   declare readonly message: string;
@@ -2086,6 +2213,8 @@ export interface UpdateUploadScanningConfigurationResponse {
 export interface UploadCustomResponsePageRequest {
   shieldZoneId: number;
   pageType: string;
+  /** The page's HTML: what goes inside `<body>`. Stored and served verbatim. */
+  body: string;
 }
 export interface UploadOpenAPISpecificationRequest {
   shieldZoneId: number;
@@ -2116,7 +2245,7 @@ export const createCustomAccessList: API.OperationMethod<
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<CreateCustomAccessListRequest>,
-  output: __S(1185, __c74, 1) as any as S.Schema<CustomAccessListResponse>,
+  output: __S(1281, __c80, 1) as any as S.Schema<CustomAccessListResponse>,
   errors: [AccessListLimitReached, ShieldZoneNotFound, BadRequest],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2128,6 +2257,7 @@ export const createCustomAccessList: API.OperationMethod<
 export type CreateCustomWAFRuleError =
   | CustomWafRuleLimitReached
   | ShieldZoneNotFound
+  | CustomWafRuleCreateInterrupted
   | BunnyOpError;
 /** Create a new custom WAF rule */
 export const createCustomWAFRule: API.OperationMethod<
@@ -2138,7 +2268,7 @@ export const createCustomWAFRule: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<CreateCustomWAFRuleRequest>,
   output: __S(81, __c5, 1) as any as S.Schema<CustomWafRule>,
-  errors: [CustomWafRuleLimitReached, ShieldZoneNotFound],
+  errors: [CustomWafRuleLimitReached, ShieldZoneNotFound, CustomWafRuleCreateInterrupted],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
   retry: Retry.Retry,
@@ -2189,7 +2319,7 @@ export const createShieldZone: API.OperationMethod<
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<CreateShieldZoneRequest2>,
-  output: __S(1138, __c71, 2) as any as S.Schema<CreateShieldZoneResponse>,
+  output: __S(1234, __c77, 2) as any as S.Schema<CreateShieldZoneResponse>,
   errors: [PullZoneNotFound, ShieldZoneAlreadyExists, BadRequest, Forbidden, Conflict],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2212,7 +2342,7 @@ export const createShieldZoneUnderAttack: API.OperationMethod<
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(144, __c9, 0) as any as S.Schema<CreateShieldZoneUnderAttackRequest>,
-  output: __S(1138, __c71, 2) as any as S.Schema<CreateShieldZoneResponse>,
+  output: __S(1234, __c77, 2) as any as S.Schema<CreateShieldZoneResponse>,
   errors: [PullZoneNotFound, ShieldZoneAlreadyExists, Forbidden, Conflict],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2230,7 +2360,7 @@ export const deleteCustomAccessList: API.OperationMethod<
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c10, 0) as any as S.Schema<DeleteCustomAccessListRequest>,
-  output: __S(656, __c41, 0) as any as S.Schema<GenericRequestResponse>,
+  output: __S(496, __c31, 0) as any as S.Schema<GenericRequestResponse>,
   errors: [AccessListNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2253,7 +2383,7 @@ export const deleteCustomResponsePage: API.OperationMethod<
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c11, 0) as any as S.Schema<DeleteCustomResponsePageRequest>,
-  output: __S(656, __c41, 0) as any as S.Schema<GenericRequestResponse>,
+  output: __S(496, __c31, 0) as any as S.Schema<GenericRequestResponse>,
   errors: [CustomResponsePagePlanRequired, ShieldZoneNotFound, BadRequest, NotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2271,7 +2401,7 @@ export const deleteCustomWAFRule: API.OperationMethod<
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c12, 0) as any as S.Schema<DeleteCustomWAFRuleRequest>,
-  output: __S(656, __c41, 0) as any as S.Schema<GenericRequestResponse>,
+  output: __S(496, __c31, 0) as any as S.Schema<GenericRequestResponse>,
   errors: [CustomWafRuleNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2289,7 +2419,7 @@ export const deleteRateLimit: API.OperationMethod<
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(208, __c13, 0) as any as S.Schema<DeleteRateLimitRequest>,
-  output: __S(656, __c41, 0) as any as S.Schema<GenericRequestResponse>,
+  output: __S(496, __c31, 0) as any as S.Schema<GenericRequestResponse>,
   errors: [RateLimitNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2370,7 +2500,7 @@ export const getAPIGuardian: API.OperationMethod<
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(304, __c19, 0) as any as S.Schema<GetAPIGuardianRequest>,
-  output: __S(631, __c39, 7) as any as S.Schema<GetApiGuardianResponse>,
+  output: __S(803, __c50, 3) as any as S.Schema<GetApiGuardianResponse>,
   errors: [ApiGuardianNotConfigured, ShieldZoneNotFound, Forbidden, NotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2447,7 +2577,7 @@ export const getCustomAccessList: API.OperationMethod<
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(400, __c25, 0) as any as S.Schema<GetCustomAccessListRequest>,
-  output: __S(1185, __c74, 1) as any as S.Schema<CustomAccessListResponse>,
+  output: __S(1281, __c80, 1) as any as S.Schema<CustomAccessListResponse>,
   errors: [AccessListNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2461,6 +2591,7 @@ export type GetCustomResponsePageError =
   | ShieldZoneNotFound
   | BadRequest
   | NotFound
+  | CustomResponsePageNotFound
   | BunnyOpError;
 /** Get a custom HTML response page for a Shield Zone */
 export const getCustomResponsePage: API.OperationMethod<
@@ -2471,7 +2602,13 @@ export const getCustomResponsePage: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c26, 0) as any as S.Schema<GetCustomResponsePageRequest>,
   output: __S(417, __c26, 1) as any as S.Schema<GetCustomResponsePageResponse>,
-  errors: [CustomResponsePagePlanRequired, ShieldZoneNotFound, BadRequest, NotFound],
+  errors: [
+    CustomResponsePagePlanRequired,
+    ShieldZoneNotFound,
+    BadRequest,
+    NotFound,
+    CustomResponsePageNotFound,
+  ],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
   retry: Retry.Retry,
@@ -2506,8 +2643,8 @@ export const getCustomWAFRules: API.PaginatedOperationMethod<
   BunnyOpContext,
   CustomWafRule
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<GetCustomWAFRulesRequest>,
-  output: __S(450, __c28, 2) as any as S.Schema<GetCustomWafRulesResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<GetCustomWAFRulesRequest>,
+  output: __S(530, __c33, 2) as any as S.Schema<GetCustomWafRulesResponse>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2531,8 +2668,8 @@ export const getDDoSEnums: API.OperationMethod<
   GetDDoSEnumsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<GetDDoSEnumsRequest>,
-  output: __S(503, __c31, 7) as any as S.Schema<GetWafEnumsResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<GetDDoSEnumsRequest>,
+  output: __S(583, __c36, 7) as any as S.Schema<GetWafEnumsResponse>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2549,8 +2686,8 @@ export const getEventLogs: API.OperationMethod<
   GetEventLogsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<GetEventLogsRequest>,
-  output: __S(513, __c32, 1) as any as S.Schema<WafLoggingResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<GetEventLogsRequest>,
+  output: __S(593, __c37, 1) as any as S.Schema<WafLoggingResponse>,
   errors: [InvalidEventLogsWindow, ShieldZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2567,8 +2704,8 @@ export const getPromotionState: API.OperationMethod<
   GetPromotionStateError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<GetPromotionStateRequest>,
-  output: __S(546, __c34, 2) as any as S.Schema<GetPromotionStateResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<GetPromotionStateRequest>,
+  output: __S(626, __c39, 2) as any as S.Schema<GetPromotionStateResponse>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2585,7 +2722,7 @@ export const getRateLimit: API.OperationMethod<
   GetRateLimitError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<GetRateLimitRequest>,
+  input: __S(640, __c40, 0) as any as S.Schema<GetRateLimitRequest>,
   output: __S(113, __c7, 1) as any as S.Schema<RateLimitRule>,
   errors: [RateLimitNotFound],
   serviceErrors: BunnyServiceErrors,
@@ -2603,8 +2740,8 @@ export const getRateLimitMetrics: API.OperationMethod<
   GetRateLimitMetricsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<GetRateLimitMetricsRequest>,
-  output: __S(578, __c36, 2) as any as S.Schema<GetRatelimitMetricsResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<GetRateLimitMetricsRequest>,
+  output: __S(658, __c41, 2) as any as S.Schema<GetRatelimitMetricsResponse>,
   errors: [RateLimitNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2622,8 +2759,8 @@ export const getRateLimits: API.PaginatedOperationMethod<
   BunnyOpContext,
   RateLimitRule
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<GetRateLimitsRequest>,
-  output: __S(674, __c42, 2) as any as S.Schema<GetRateLimitsResponse>,
+  input: __S(688, __c43, 0) as any as S.Schema<GetRateLimitsRequest>,
+  output: __S(690, __c43, 2) as any as S.Schema<GetRateLimitsResponse>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2647,7 +2784,7 @@ export const getShieldZoneAPIGuardianMetrics: API.OperationMethod<
   GetShieldZoneAPIGuardianMetricsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<GetShieldZoneAPIGuardianMetricsRequest>,
+  input: __S(704, __c44, 0) as any as S.Schema<GetShieldZoneAPIGuardianMetricsRequest>,
   output: __S(337, __c21, 1) as any as S.Schema<GetApiGuardianMetricsResponse>,
   errors: [ShieldZoneNotFound],
   serviceErrors: BunnyServiceErrors,
@@ -2665,8 +2802,8 @@ export const getShieldZoneBotDetectionMetrics: API.OperationMethod<
   GetShieldZoneBotDetectionMetricsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<GetShieldZoneBotDetectionMetricsRequest>,
-  output: __S(706, __c44, 2) as any as S.Schema<GetShieldZoneBotDetectionMetricsResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<GetShieldZoneBotDetectionMetricsRequest>,
+  output: __S(722, __c45, 2) as any as S.Schema<GetShieldZoneBotDetectionMetricsResponse>,
   errors: [ShieldZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2683,8 +2820,8 @@ export const getShieldZoneConfiguration: API.OperationMethod<
   GetShieldZoneConfigurationError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<GetShieldZoneConfigurationRequest>,
-  output: __S(752, __c47, 0) as any as S.Schema<GetShieldZoneResponse>,
+  input: __S(752, __c47, 0) as any as S.Schema<GetShieldZoneConfigurationRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<GetShieldZoneResponse>,
   errors: [ShieldZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2701,8 +2838,8 @@ export const getShieldZoneConfigurationByPullZone: API.OperationMethod<
   GetShieldZoneConfigurationByPullZoneError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<GetShieldZoneConfigurationByPullZoneRequest>,
-  output: __S(752, __c47, 0) as any as S.Schema<GetShieldZoneResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<GetShieldZoneConfigurationByPullZoneRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<GetShieldZoneResponse>,
   errors: [ShieldZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2720,8 +2857,8 @@ export const getShieldZoneConfigurations: API.PaginatedOperationMethod<
   BunnyOpContext,
   ShieldZoneResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<GetShieldZoneConfigurationsRequest>,
-  output: __S(802, __c50, 2) as any as S.Schema<GetShieldZonesResponse>,
+  input: __S(848, __c53, 0) as any as S.Schema<GetShieldZoneConfigurationsRequest>,
+  output: __S(850, __c53, 2) as any as S.Schema<GetShieldZonesResponse>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2745,8 +2882,8 @@ export const getShieldZoneDefaults: API.OperationMethod<
   GetShieldZoneDefaultsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<GetShieldZoneDefaultsRequest>,
-  output: __S(821, __c51, 5) as any as S.Schema<GetShieldZoneDefaultsResponse>,
+  input: __S(864, __c54, 0) as any as S.Schema<GetShieldZoneDefaultsRequest>,
+  output: __S(869, __c54, 5) as any as S.Schema<GetShieldZoneDefaultsResponse>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2763,8 +2900,8 @@ export const getShieldZoneDetailedMetricsOverview: API.OperationMethod<
   GetShieldZoneDetailedMetricsOverviewError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<GetShieldZoneDetailedMetricsOverviewRequest>,
-  output: __S(836, __c52, 4) as any as S.Schema<ShieldOverviewMetrics>,
+  input: __S(880, __c55, 0) as any as S.Schema<GetShieldZoneDetailedMetricsOverviewRequest>,
+  output: __S(884, __c55, 4) as any as S.Schema<ShieldOverviewMetrics>,
   errors: [ShieldZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2781,8 +2918,8 @@ export const getShieldZoneMetricsOverview: API.OperationMethod<
   GetShieldZoneMetricsOverviewError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<GetShieldZoneMetricsOverviewRequest>,
-  output: __S(873, __c54, 9) as any as S.Schema<GetShieldZoneMetricsOverviewResponse>,
+  input: __S(912, __c57, 0) as any as S.Schema<GetShieldZoneMetricsOverviewRequest>,
+  output: __S(921, __c57, 9) as any as S.Schema<GetShieldZoneMetricsOverviewResponse>,
   errors: [ShieldZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2799,8 +2936,8 @@ export const getShieldZoneMonthlyOverages: API.OperationMethod<
   GetShieldZoneMonthlyOveragesError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<GetShieldZoneMonthlyOveragesRequest>,
-  output: __S(899, __c56, 3) as any as S.Schema<ShieldZoneMonthlyOveragesResult>,
+  input: __S(944, __c59, 0) as any as S.Schema<GetShieldZoneMonthlyOveragesRequest>,
+  output: __S(947, __c59, 3) as any as S.Schema<ShieldZoneMonthlyOveragesResult>,
   errors: [ShieldZoneNotFound, NotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2820,8 +2957,8 @@ export const getShieldZoneRateLimitMetrics: API.OperationMethod<
   GetShieldZoneRateLimitMetricsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<GetShieldZoneRateLimitMetricsRequest>,
-  output: __S(931, __c58, 3) as any as S.Schema<GetShieldZoneRatelimitMetricsResponse>,
+  input: __S(960, __c60, 0) as any as S.Schema<GetShieldZoneRateLimitMetricsRequest>,
+  output: __S(963, __c60, 3) as any as S.Schema<GetShieldZoneRatelimitMetricsResponse>,
   errors: [ShieldZoneRateLimitsNotFound, ShieldZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2838,8 +2975,8 @@ export const getShieldZonesPullZoneMapping: API.OperationMethod<
   GetShieldZonesPullZoneMappingError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<GetShieldZonesPullZoneMappingRequest>,
-  output: __S(947, __c59, 3) as any as S.Schema<GetShieldZonePullzoneMappingResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<GetShieldZonesPullZoneMappingRequest>,
+  output: __S(979, __c61, 3) as any as S.Schema<GetShieldZonePullzoneMappingResponse>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2856,8 +2993,8 @@ export const getShieldZoneUploadScanningMetrics: API.OperationMethod<
   GetShieldZoneUploadScanningMetricsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<GetShieldZoneUploadScanningMetricsRequest>,
-  output: __S(962, __c60, 2) as any as S.Schema<GetShieldZoneUploadScanningMetricsResponse>,
+  input: __S(992, __c62, 0) as any as S.Schema<GetShieldZoneUploadScanningMetricsRequest>,
+  output: __S(994, __c62, 2) as any as S.Schema<GetShieldZoneUploadScanningMetricsResponse>,
   errors: [ShieldZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2869,6 +3006,7 @@ export const getShieldZoneUploadScanningMetrics: API.OperationMethod<
 export type GetTriggeredRuleAIRecommendationError =
   | AiRecommendationPlanRequired
   | ShieldZoneNotFound
+  | TriggeredRuleNotFound
   | BunnyOpError;
 /** Retrieve an AI recommendation for a triggered WAF rule */
 export const getTriggeredRuleAIRecommendation: API.OperationMethod<
@@ -2877,9 +3015,9 @@ export const getTriggeredRuleAIRecommendation: API.OperationMethod<
   GetTriggeredRuleAIRecommendationError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<GetTriggeredRuleAIRecommendationRequest>,
-  output: __S(977, __c61, 1) as any as S.Schema<TriggeredRuleRecommendationResponse>,
-  errors: [AiRecommendationPlanRequired, ShieldZoneNotFound],
+  input: __S(1008, __c63, 0) as any as S.Schema<GetTriggeredRuleAIRecommendationRequest>,
+  output: __S(1009, __c63, 1) as any as S.Schema<TriggeredRuleRecommendationResponse>,
+  errors: [AiRecommendationPlanRequired, ShieldZoneNotFound, TriggeredRuleNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
   retry: Retry.Retry,
@@ -2895,8 +3033,8 @@ export const getTriggeredWAFRules: API.OperationMethod<
   GetTriggeredWAFRulesError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<GetTriggeredWAFRulesRequest>,
-  output: __S(995, __c62, 3) as any as S.Schema<GetTriggeredRulesResponse>,
+  input: __S(1024, __c64, 0) as any as S.Schema<GetTriggeredWAFRulesRequest>,
+  output: __S(1027, __c64, 3) as any as S.Schema<GetTriggeredRulesResponse>,
   errors: [ShieldZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2913,7 +3051,7 @@ export const getUploadScanning: API.OperationMethod<
   GetUploadScanningError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<GetUploadScanningRequest>,
+  input: __S(1040, __c65, 0) as any as S.Schema<GetUploadScanningRequest>,
   output: __S(21, __c1, 5) as any as S.Schema<UploadScanningConfigurationResponse>,
   errors: [ShieldZoneNotFound, Forbidden, NotFound],
   serviceErrors: BunnyServiceErrors,
@@ -2931,8 +3069,8 @@ export const getWAFEngineConfiguration: API.OperationMethod<
   GetWAFEngineConfigurationError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<GetWAFEngineConfigurationRequest>,
-  output: __S(1027, __c64, 3) as any as S.Schema<GetWafEngineConfigResponse>,
+  input: __S(1056, __c66, 0) as any as S.Schema<GetWAFEngineConfigurationRequest>,
+  output: __S(1059, __c66, 3) as any as S.Schema<GetWafEngineConfigResponse>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2949,8 +3087,8 @@ export const getWAFEnumMappings: API.OperationMethod<
   GetWAFEnumMappingsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<GetWAFEnumMappingsRequest>,
-  output: __S(503, __c31, 7) as any as S.Schema<GetWafEnumsResponse>,
+  input: __S(1072, __c67, 0) as any as S.Schema<GetWAFEnumMappingsRequest>,
+  output: __S(583, __c36, 7) as any as S.Schema<GetWafEnumsResponse>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2967,8 +3105,8 @@ export const getWAFRuleMetrics: API.OperationMethod<
   GetWAFRuleMetricsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<GetWAFRuleMetricsRequest>,
-  output: __S(1060, __c66, 4) as any as S.Schema<GetWafRuleMetricsResponse>,
+  input: __S(1088, __c68, 0) as any as S.Schema<GetWAFRuleMetricsRequest>,
+  output: __S(1092, __c68, 4) as any as S.Schema<GetWafRuleMetricsResponse>,
   errors: [ShieldZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -2985,8 +3123,8 @@ export const getWAFRules: API.OperationMethod<
   GetWAFRulesError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<GetWAFRulesRequest>,
-  output: __S(1073, __c67, 1) as any as S.Schema<GetWAFRulesResponse>,
+  input: __S(1104, __c69, 0) as any as S.Schema<GetWAFRulesRequest>,
+  output: __S(1105, __c69, 1) as any as S.Schema<GetWAFRulesResponse>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -3003,8 +3141,8 @@ export const getWAFRulesByPlan: API.OperationMethod<
   GetWAFRulesByPlanError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<GetWAFRulesByPlanRequest>,
-  output: __S(1235, __c77, 3) as any as S.Schema<GetWafRulesSegmentedByPlanResponse>,
+  input: __S(1136, __c71, 0) as any as S.Schema<GetWAFRulesByPlanRequest>,
+  output: __S(1139, __c71, 3) as any as S.Schema<GetWafRulesSegmentedByPlanResponse>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -3021,7 +3159,7 @@ export const listBotCategorizations: API.OperationMethod<
   ListBotCategorizationsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<ListBotCategorizationsRequest>,
+  input: __S(1152, __c72, 0) as any as S.Schema<ListBotCategorizationsRequest>,
   output: __S(25, __c1, 9) as any as S.Schema<BotCategorizationListResponse>,
   errors: [ShieldZoneNotFound, Forbidden, NotFound],
   serviceErrors: BunnyServiceErrors,
@@ -3039,8 +3177,8 @@ export const listWAFProfiles: API.OperationMethod<
   ListWAFProfilesError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<ListWAFProfilesRequest>,
-  output: __S(1268, __c79, 4) as any as S.Schema<GetWafProfilesResponse>,
+  input: __S(1168, __c73, 0) as any as S.Schema<ListWAFProfilesRequest>,
+  output: __S(1172, __c73, 4) as any as S.Schema<GetWafProfilesResponse>,
   errors: [],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -3057,7 +3195,7 @@ export const patchCustomWAFRule: API.OperationMethod<
   PatchCustomWAFRuleError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<PatchCustomWAFRuleRequest>,
+  input: __S(1184, __c74, 0) as any as S.Schema<PatchCustomWAFRuleRequest>,
   output: __S(81, __c5, 1) as any as S.Schema<CustomWafRule>,
   errors: [CustomWafRuleNotFound],
   serviceErrors: BunnyServiceErrors,
@@ -3079,8 +3217,8 @@ export const searchEventLogs: API.OperationMethod<
   SearchEventLogsError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c81, 0) as any as S.Schema<SearchEventLogsRequest>,
-  output: __S(1302, __c81, 6) as any as S.Schema<EventLogsSearchResponse>,
+  input: __S(1328, __c83, 0) as any as S.Schema<SearchEventLogsRequest>,
+  output: __S(1334, __c83, 6) as any as S.Schema<EventLogsSearchResponse>,
   errors: [InvalidEventLogsWindow, ShieldZoneNotFound, BadRequest],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -3103,8 +3241,8 @@ export const setBotCategorizationAction: API.OperationMethod<
   SetBotCategorizationActionError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Schema<SetBotCategorizationActionRequest>,
-  output: __S(1217, __c76, 1) as any as S.Schema<UpdateBotCategorizationConfigurationResponse>,
+  input: __S(1344, __c84, 0) as any as S.Schema<SetBotCategorizationActionRequest>,
+  output: __S(1313, __c82, 1) as any as S.Schema<UpdateBotCategorizationConfigurationResponse>,
   errors: [BotCategorizationNotFound, ShieldZoneNotFound, BadRequest, Forbidden, NotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -3126,8 +3264,8 @@ export const setBotCategoryAction: API.OperationMethod<
   SetBotCategoryActionError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Schema<SetBotCategoryActionRequest>,
-  output: __S(1153, __c72, 1) as any as S.Schema<UpdateBotCategoryConfigurationResponse>,
+  input: __S(1360, __c85, 0) as any as S.Schema<SetBotCategoryActionRequest>,
+  output: __S(1249, __c78, 1) as any as S.Schema<UpdateBotCategoryConfigurationResponse>,
   errors: [ShieldZoneNotFound, BadRequest, Forbidden, NotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -3148,8 +3286,8 @@ export const updateAccessListConfiguration: API.OperationMethod<
   UpdateAccessListConfigurationError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Schema<UpdateAccessListConfigurationRequest>,
-  output: __S(1201, __c75, 1) as any as S.Schema<UpdateAccessListConfigurationResponse>,
+  input: __S(1376, __c86, 0) as any as S.Schema<UpdateAccessListConfigurationRequest>,
+  output: __S(1297, __c81, 1) as any as S.Schema<UpdateAccessListConfigurationResponse>,
   errors: [AccessListConfigurationNotFound, AccessListNotAvailable, BadRequest],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -3162,6 +3300,7 @@ export type UpdateAPIGuardianConfigurationError =
   | ApiGuardianPlanRequired
   | Forbidden
   | NotFound
+  | ApiGuardianNotConfigured
   | BunnyOpError;
 /** Update the API Guardian configuration (enabled, execution mode, body limit action) */
 export const updateAPIGuardianConfiguration: API.OperationMethod<
@@ -3170,9 +3309,9 @@ export const updateAPIGuardianConfiguration: API.OperationMethod<
   UpdateAPIGuardianConfigurationError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1360, __c85, 0) as any as S.Schema<UpdateAPIGuardianConfigurationRequest>,
-  output: __S(912, __c57, 0) as any as S.Schema<UpdateApiGuardianConfigurationResponse>,
-  errors: [ApiGuardianPlanRequired, Forbidden, NotFound],
+  input: __S(1392, __c87, 0) as any as S.Schema<UpdateAPIGuardianConfigurationRequest>,
+  output: __S(816, __c51, 0) as any as S.Schema<UpdateApiGuardianConfigurationResponse>,
+  errors: [ApiGuardianPlanRequired, Forbidden, NotFound, ApiGuardianNotConfigured],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
   retry: Retry.Retry,
@@ -3184,6 +3323,7 @@ export type UpdateAPIGuardianEndpointError =
   | ApiGuardianPlanRequired
   | Forbidden
   | NotFound
+  | ApiGuardianEndpointNotFound
   | BunnyOpError;
 /** Update your API Guardian Endpoint configuration */
 export const updateAPIGuardianEndpoint: API.OperationMethod<
@@ -3192,9 +3332,9 @@ export const updateAPIGuardianEndpoint: API.OperationMethod<
   UpdateAPIGuardianEndpointError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Schema<UpdateAPIGuardianEndpointRequest>,
-  output: __S(913, __c57, 1) as any as S.Schema<UpdateApiGuardianEndpointResponse>,
-  errors: [ApiGuardianPlanRequired, Forbidden, NotFound],
+  input: __S(1408, __c88, 0) as any as S.Schema<UpdateAPIGuardianEndpointRequest>,
+  output: __S(512, __c32, 0) as any as S.Schema<UpdateApiGuardianEndpointResponse>,
+  errors: [ApiGuardianPlanRequired, Forbidden, NotFound, ApiGuardianEndpointNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
   retry: Retry.Retry,
@@ -3215,7 +3355,7 @@ export const updateBotDetection: API.OperationMethod<
   UpdateBotDetectionError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1392, __c87, 0) as any as S.Schema<UpdateBotDetectionRequest>,
+  input: __S(1424, __c89, 0) as any as S.Schema<UpdateBotDetectionRequest>,
   output: __S(26, __c1, 10) as any as S.Schema<UpdateBotDetectionResponse>,
   errors: [BotDetectionPlanRequired, ShieldZoneNotFound, Forbidden, NotFound],
   serviceErrors: BunnyServiceErrors,
@@ -3233,8 +3373,8 @@ export const updateCustomAccessList: API.OperationMethod<
   UpdateCustomAccessListError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c88, 0) as any as S.Schema<UpdateCustomAccessListRequest>,
-  output: __S(1185, __c74, 1) as any as S.Schema<CustomAccessListResponse>,
+  input: __S(1440, __c90, 0) as any as S.Schema<UpdateCustomAccessListRequest>,
+  output: __S(1281, __c80, 1) as any as S.Schema<CustomAccessListResponse>,
   errors: [AccessListNotFound, BadRequest],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -3251,7 +3391,7 @@ export const updateCustomWAFRule: API.OperationMethod<
   UpdateCustomWAFRuleError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1424, __c89, 0) as any as S.Schema<UpdateCustomWAFRuleRequest>,
+  input: __S(1456, __c91, 0) as any as S.Schema<UpdateCustomWAFRuleRequest>,
   output: __S(81, __c5, 1) as any as S.Schema<CustomWafRule>,
   errors: [CustomWafRuleNotFound],
   serviceErrors: BunnyServiceErrors,
@@ -3265,6 +3405,7 @@ export type UpdateOpenAPISpecificationError =
   | ApiGuardianPlanRequired
   | Forbidden
   | NotFound
+  | OpenApiSpecificationInvalid
   | BunnyOpError;
 /** Update your OpenAPI specification */
 export const updateOpenAPISpecification: API.OperationMethod<
@@ -3273,9 +3414,9 @@ export const updateOpenAPISpecification: API.OperationMethod<
   UpdateOpenAPISpecificationError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c90, 0) as any as S.Schema<UpdateOpenAPISpecificationRequest>,
-  output: __S(631, __c39, 7) as any as S.Schema<UpsertOpenApiSpecificationResponse>,
-  errors: [ApiGuardianPlanRequired, Forbidden, NotFound],
+  input: __S(1472, __c92, 0) as any as S.Schema<UpdateOpenAPISpecificationRequest>,
+  output: __S(803, __c50, 3) as any as S.Schema<UpsertOpenApiSpecificationResponse>,
+  errors: [ApiGuardianPlanRequired, Forbidden, NotFound, OpenApiSpecificationInvalid],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
   retry: Retry.Retry,
@@ -3291,7 +3432,7 @@ export const updateRateLimit: API.OperationMethod<
   UpdateRateLimitError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c91, 0) as any as S.Schema<UpdateRateLimitRequest>,
+  input: __S(1488, __c93, 0) as any as S.Schema<UpdateRateLimitRequest>,
   output: __S(113, __c7, 1) as any as S.Schema<RateLimitRule>,
   errors: [RateLimitNotFound, RateLimitPlanRestriction],
   serviceErrors: BunnyServiceErrors,
@@ -3309,8 +3450,8 @@ export const updateShieldZone: API.OperationMethod<
   UpdateShieldZoneError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c92, 0) as any as S.Schema<UpdateShieldZoneRequest>,
-  output: __S(1474, __c92, 2) as any as S.Schema<UpdateShieldZoneResponse>,
+  input: __S(1504, __c94, 0) as any as S.Schema<UpdateShieldZoneRequest>,
+  output: __S(1506, __c94, 2) as any as S.Schema<UpdateShieldZoneResponse>,
   errors: [ShieldZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -3327,8 +3468,8 @@ export const updateTriggeredWAFRule: API.OperationMethod<
   UpdateTriggeredWAFRuleError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c93, 0) as any as S.Schema<UpdateTriggeredWAFRuleRequest>,
-  output: __S(1489, __c93, 1) as any as S.Schema<UpdateReviewTriggeredRuleResponse>,
+  input: __S(1520, __c95, 0) as any as S.Schema<UpdateTriggeredWAFRuleRequest>,
+  output: __S(1521, __c95, 1) as any as S.Schema<UpdateReviewTriggeredRuleResponse>,
   errors: [ShieldZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
@@ -3345,7 +3486,7 @@ export const updateUploadScanning: API.OperationMethod<
   UpdateUploadScanningError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c94, 0) as any as S.Schema<UpdateUploadScanningRequest>,
+  input: __S(1536, __c96, 0) as any as S.Schema<UpdateUploadScanningRequest>,
   output: __S(21, __c1, 5) as any as S.Schema<UpdateUploadScanningConfigurationResponse>,
   errors: [ShieldZoneNotFound, Forbidden, NotFound],
   serviceErrors: BunnyServiceErrors,
@@ -3359,6 +3500,7 @@ export type UploadCustomResponsePageError =
   | CustomResponsePagePlanRequired
   | BadRequest
   | NotFound
+  | ShieldZoneNotFound
   | BunnyOpError;
 /** Upload a custom HTML response page for a Shield Zone */
 export const uploadCustomResponsePage: API.OperationMethod<
@@ -3367,9 +3509,9 @@ export const uploadCustomResponsePage: API.OperationMethod<
   UploadCustomResponsePageError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1520, __c95, 0) as any as S.Schema<UploadCustomResponsePageRequest>,
-  output: __S(656, __c41, 0) as any as S.Schema<GenericRequestResponse>,
-  errors: [CustomResponsePagePlanRequired, BadRequest, NotFound],
+  input: __S(1552, __c97, 0) as any as S.Schema<UploadCustomResponsePageRequest>,
+  output: __S(496, __c31, 0) as any as S.Schema<GenericRequestResponse>,
+  errors: [CustomResponsePagePlanRequired, BadRequest, NotFound, ShieldZoneNotFound],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
   retry: Retry.Retry,
@@ -3381,6 +3523,8 @@ export type UploadOpenAPISpecificationError =
   | ApiGuardianPlanRequired
   | Forbidden
   | NotFound
+  | OpenApiSpecificationAlreadyExists
+  | OpenApiSpecificationInvalid
   | BunnyOpError;
 /** Upload your OpenAPI specification */
 export const uploadOpenAPISpecification: API.OperationMethod<
@@ -3389,9 +3533,15 @@ export const uploadOpenAPISpecification: API.OperationMethod<
   UploadOpenAPISpecificationError,
   BunnyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c96, 0) as any as S.Schema<UploadOpenAPISpecificationRequest>,
-  output: __S(631, __c39, 7) as any as S.Schema<UpsertOpenApiSpecificationResponse>,
-  errors: [ApiGuardianPlanRequired, Forbidden, NotFound],
+  input: __S(1568, __c98, 0) as any as S.Schema<UploadOpenAPISpecificationRequest>,
+  output: __S(803, __c50, 3) as any as S.Schema<UpsertOpenApiSpecificationResponse>,
+  errors: [
+    ApiGuardianPlanRequired,
+    Forbidden,
+    NotFound,
+    OpenApiSpecificationAlreadyExists,
+    OpenApiSpecificationInvalid,
+  ],
   serviceErrors: BunnyServiceErrors,
   protocol: BunnyShieldProtocol,
   retry: Retry.Retry,
@@ -3440,7 +3590,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: S.optional(__S(18, __c1, 2)),
-          error: S.optional(__S(656, __c41, 0)),
+          error: S.optional(__S(496, __c31, 0)),
         }),
       ).annotate({ identifier: "BotDetectionConfigurationResponse" });
     case 4:
@@ -3456,11 +3606,11 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: S.optional(__S(20, __c1, 4)),
-          error: S.optional(S.NullOr(__S(656, __c41, 0))),
+          error: S.optional(S.NullOr(__S(496, __c31, 0))),
         }),
       ).annotate({ identifier: "UploadScanningConfigurationResponse" });
     case 6:
-      return S.Array(__S(1216, __c76, 0));
+      return S.Array(__S(1312, __c82, 0));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -3475,13 +3625,13 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           categories: S.optional(S.NullOr(__S(24, __c1, 8))),
-          error: S.optional(S.NullOr(__S(656, __c41, 0))),
+          error: S.optional(S.NullOr(__S(496, __c31, 0))),
         }),
       ).annotate({ identifier: "BotCategorizationListResponse" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(__S(656, __c41, 0)),
+          error: S.optional(__S(496, __c31, 0)),
           data: S.optional(__S(18, __c1, 2)),
         }),
       ).annotate({ identifier: "UpdateBotDetectionResponse" });
@@ -3597,7 +3747,7 @@ function __c5(j: number): any {
           ruleDescription: S.optional(S.NullOr(S.String)),
           ruleJson: S.optional(S.NullOr(S.String)),
           ruleConfiguration: S.optional(__S(80, __c5, 0)),
-          errorResponse: S.optional(S.NullOr(__S(656, __c41, 0))),
+          errorResponse: S.optional(S.NullOr(__S(496, __c31, 0))),
         }),
       ).annotate({ identifier: "CustomWafRule" });
   }
@@ -3645,7 +3795,7 @@ function __c7(j: number): any {
           ruleDescription: S.optional(S.NullOr(S.String)),
           ruleJson: S.optional(S.NullOr(S.String)),
           ruleConfiguration: S.optional(__S(112, __c7, 0)),
-          errorResponse: S.optional(S.NullOr(__S(656, __c41, 0))),
+          errorResponse: S.optional(S.NullOr(__S(496, __c31, 0))),
         }),
       ).annotate({ identifier: "RateLimitRule" });
   }
@@ -3655,11 +3805,11 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accessLists: S.optional(S.NullOr(__S(1136, __c71, 0))),
+          accessLists: S.optional(S.NullOr(__S(1232, __c77, 0))),
           botDetectionExecutionMode: S.optional(S.Number),
           csamScanningMode: S.optional(S.Number),
           antivirusScanningMode: S.optional(S.Number),
-          shieldZone: S.optional(__S(1120, __c70, 0)),
+          shieldZone: S.optional(__S(1216, __c76, 0)),
           pullZoneId: S.Number,
         }).pipe(T.Http({ method: "POST", uri: "/shield/shield-zone", code: 200 })),
       ).annotate({ identifier: "CreateShieldZoneRequest2" });
@@ -3760,7 +3910,7 @@ function __c15(j: number): any {
         S.Struct({
           field: S.optional(S.NullOr(S.String)),
           op: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(__S(640, __c40, 0))),
+          value: S.optional(S.NullOr(__S(480, __c30, 0))),
         }),
       ).annotate({ identifier: "EventLogsFilter" });
     case 1:
@@ -3786,7 +3936,7 @@ function __c16(j: number): any {
 function __c17(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(608, __c38, 0));
+      return S.Record(S.String, __S(448, __c28, 0));
     case 1:
       return S.suspend(() => __S(272, __c17, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetAccessListEnumsResponse",
@@ -3835,7 +3985,7 @@ function __c18(j: number): any {
           customEntryLimit: S.optional(S.NullOr(S.Number)),
           customListCount: S.optional(S.NullOr(S.Number)),
           customListLimit: S.optional(S.NullOr(S.Number)),
-          error: S.optional(S.NullOr(__S(656, __c41, 0))),
+          error: S.optional(S.NullOr(__S(496, __c31, 0))),
         }),
       ).annotate({ identifier: "AccessListsDetailsResponse" });
   }
@@ -3890,7 +4040,7 @@ function __c21(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(S.NullOr(__S(656, __c41, 0))),
+          error: S.optional(S.NullOr(__S(496, __c31, 0))),
           data: S.optional(__S(336, __c21, 0)),
         }),
       ).annotate({ identifier: "GetApiGuardianEndpointMetricsResponse" });
@@ -3996,6 +4146,93 @@ function __c27(j: number): any {
 function __c28(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          schemeName: S.optional(S.NullOr(S.String)),
+          schemeType: S.optional(S.String),
+          location: S.optional(S.String),
+          credentialName: S.optional(S.NullOr(S.String)),
+          httpScheme: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AuthSchemeDetails" });
+    case 1:
+      return S.Array(__S(464, __c29, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Path: S.optional(__S(480, __c30, 0)),
+          Query: S.optional(__S(480, __c30, 0)),
+          Header: S.optional(__S(480, __c30, 0)),
+          Cookie: S.optional(__S(480, __c30, 0)),
+        }),
+      ).annotate({ identifier: "ApiGuardianEndpointDetailsAvailableParameters" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          apiGuardianEndpointId: S.optional(S.Number),
+          shieldZoneId: S.optional(S.Number),
+          requestMethod: S.optional(S.NullOr(S.String)),
+          requestPath: S.optional(S.NullOr(S.String)),
+          validateRequestBodySchema: S.optional(S.Boolean),
+          validateResponseBodySchema: S.optional(S.Boolean),
+          validateAuthorization: S.optional(S.Boolean),
+          isEnabled: S.optional(S.Boolean),
+          authSchemes: S.optional(S.NullOr(__S(465, __c29, 1))),
+          requestBodySchemaYaml: S.optional(S.NullOr(S.String)),
+          responseBodySchemasYaml: S.optional(S.NullOr(__S(448, __c28, 0))),
+          availableParameters: S.optional(S.NullOr(__S(466, __c29, 2))),
+          injectionDetectionParameters: S.optional(S.NullOr(__S(466, __c29, 2))),
+          detectParameterXss: S.optional(S.Boolean),
+          detectParameterSqli: S.optional(S.Boolean),
+          rateLimitingEnabled: S.optional(S.Boolean),
+          rateLimitingType: S.optional(S.String),
+          rateLimitingRequestCount: S.optional(S.Number),
+          rateLimitingTimeframe: S.optional(S.Number),
+          createdAt: S.optional(S.String),
+          updatedAt: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ApiGuardianEndpointDetails" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          statusCode: S.optional(S.Number),
+          success: S.optional(S.Boolean),
+          message: S.optional(S.NullOr(S.String)),
+          errorKey: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GenericRequestResponse" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          error: S.optional(__S(496, __c31, 0)),
+          data: S.optional(__S(467, __c29, 3)),
+        }),
+      ).annotate({ identifier: "UpdateApiGuardianEndpointResponse" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           shieldZoneId: S.Number.pipe(T.Label()),
@@ -4010,14 +4247,14 @@ function __c28(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(449, __c28, 1)),
-          page: S.optional(S.NullOr(__S(464, __c29, 0))),
-          error: S.optional(S.NullOr(__S(656, __c41, 0))),
+          data: S.NullOr(__S(529, __c33, 1)),
+          page: S.optional(S.NullOr(__S(544, __c34, 0))),
+          error: S.optional(S.NullOr(__S(496, __c31, 0))),
         }),
       ).annotate({ identifier: "GetCustomWafRulesResponse" });
   }
 }
-function __c29(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4031,7 +4268,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "PaginationResponse" });
   }
 }
-function __c30(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4039,12 +4276,12 @@ function __c30(j: number): any {
       ).annotate({ identifier: "GetDDoSEnumsRequest" });
   }
 }
-function __c31(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(S.NullOr(__S(640, __c40, 0))),
+          values: S.optional(S.NullOr(__S(480, __c30, 0))),
           editable: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "WafSupportedValues" });
@@ -4052,7 +4289,7 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           operator: S.optional(S.Number),
-          values: S.optional(S.NullOr(__S(640, __c40, 0))),
+          values: S.optional(S.NullOr(__S(480, __c30, 0))),
         }),
       ).annotate({ identifier: "WafRecommendedOperator" });
     case 2:
@@ -4073,32 +4310,32 @@ function __c31(j: number): any {
           isPremium: S.optional(S.Boolean),
           name: S.optional(S.NullOr(S.String)),
           value: S.optional(S.Number),
-          supportedValues: S.optional(__S(496, __c31, 0)),
-          recommendedOperator: S.optional(__S(497, __c31, 1)),
-          valueConstraint: S.optional(__S(498, __c31, 2)),
+          supportedValues: S.optional(__S(576, __c36, 0)),
+          recommendedOperator: S.optional(__S(577, __c36, 1)),
+          valueConstraint: S.optional(__S(578, __c36, 2)),
         }),
       ).annotate({ identifier: "WafMappedEnum" });
     case 4:
-      return S.Array(__S(499, __c31, 3));
+      return S.Array(__S(579, __c36, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           enumName: S.optional(S.NullOr(S.String)),
-          enumValues: S.optional(S.NullOr(__S(500, __c31, 4))),
+          enumValues: S.optional(S.NullOr(__S(580, __c36, 4))),
         }),
       ).annotate({ identifier: "WafMappedEnumList" });
     case 6:
-      return S.Array(__S(501, __c31, 5));
+      return S.Array(__S(581, __c36, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(502, __c31, 6))),
-          error: S.optional(S.NullOr(__S(656, __c41, 0))),
+          data: S.optional(S.NullOr(__S(582, __c36, 6))),
+          error: S.optional(S.NullOr(__S(496, __c31, 0))),
         }),
       ).annotate({ identifier: "GetWafEnumsResponse" });
   }
 }
-function __c32(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4117,16 +4354,16 @@ function __c32(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          logs: S.optional(S.NullOr(__S(530, __c33, 2))),
+          logs: S.optional(S.NullOr(__S(610, __c38, 2))),
           hasMoreData: S.optional(S.Boolean),
           continuationToken: S.optional(S.NullOr(S.String)),
           startToken: S.optional(S.NullOr(S.String)),
-          errorResponse: S.optional(S.NullOr(__S(656, __c41, 0))),
+          errorResponse: S.optional(S.NullOr(__S(496, __c31, 0))),
         }),
       ).annotate({ identifier: "WafLoggingResponse" });
   }
 }
-function __c33(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4147,14 +4384,14 @@ function __c33(j: number): any {
           logId: S.optional(S.NullOr(S.String)),
           timestamp: S.optional(S.Number),
           log: S.optional(S.NullOr(S.String)),
-          labels: S.optional(__S(528, __c33, 0)),
+          labels: S.optional(__S(608, __c38, 0)),
         }),
       ).annotate({ identifier: "Log" });
     case 2:
-      return S.Array(__S(529, __c33, 1));
+      return S.Array(__S(609, __c38, 1));
   }
 }
-function __c34(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4165,14 +4402,14 @@ function __c34(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          currentPromos: S.optional(__S(545, __c34, 1)),
-          eligiblePromos: S.optional(__S(545, __c34, 1)),
-          enrolledPromos: S.optional(__S(545, __c34, 1)),
+          currentPromos: S.optional(__S(625, __c39, 1)),
+          eligiblePromos: S.optional(__S(625, __c39, 1)),
+          enrolledPromos: S.optional(__S(625, __c39, 1)),
         }),
       ).annotate({ identifier: "GetPromotionStateResponse" });
   }
 }
-function __c35(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4182,7 +4419,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "GetRateLimitRequest" });
   }
 }
-function __c36(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4193,20 +4430,20 @@ function __c36(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          overview: S.optional(__S(592, __c37, 0)),
-          ratelimitOverviewPastTwentyEightDays: S.optional(S.NullOr(__S(593, __c37, 1))),
+          overview: S.optional(__S(672, __c42, 0)),
+          ratelimitOverviewPastTwentyEightDays: S.optional(S.NullOr(__S(673, __c42, 1))),
         }),
       ).annotate({ identifier: "RatelimitMetrics" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(577, __c36, 1)),
-          error: S.optional(S.NullOr(__S(656, __c41, 0))),
+          data: S.optional(__S(657, __c41, 1)),
+          error: S.optional(S.NullOr(__S(496, __c31, 0))),
         }),
       ).annotate({ identifier: "GetRatelimitMetricsResponse" });
   }
 }
-function __c37(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4218,16 +4455,147 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "IndividualRatelimit" });
     case 1:
-      return S.Record(S.String, __S(592, __c37, 0));
+      return S.Record(S.String, __S(672, __c42, 0));
   }
 }
-function __c38(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
+      return S.suspend(() =>
+        S.Struct({
+          shieldZoneId: S.Number.pipe(T.Label()),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/shield/rate-limits/{shieldZoneId}", code: 200 })),
+      ).annotate({ identifier: "GetRateLimitsRequest" });
+    case 1:
+      return S.Array(__S(113, __c7, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.NullOr(__S(689, __c43, 1)),
+          page: S.optional(S.NullOr(__S(544, __c34, 0))),
+          error: S.optional(S.NullOr(__S(496, __c31, 0))),
+        }),
+      ).annotate({ identifier: "GetRateLimitsResponse" });
   }
 }
-function __c39(j: number): any {
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          shieldZoneId: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/shield/metrics/shield-zone/{shieldZoneId}/api-guardian",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetShieldZoneAPIGuardianMetricsRequest" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          shieldZoneId: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/shield/metrics/shield-zone/{shieldZoneId}/bot-detection",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetShieldZoneBotDetectionMetricsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          overviewPastTwentyEightDays: S.optional(S.NullOr(__S(737, __c46, 1))),
+          totalLoggedRequests: S.optional(S.Number),
+          totalChallengedRequests: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ShieldZoneBotDetectionMetrics" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          error: S.optional(S.NullOr(__S(496, __c31, 0))),
+          data: S.optional(__S(721, __c45, 1)),
+        }),
+      ).annotate({ identifier: "GetShieldZoneBotDetectionMetricsResponse" });
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          loggedRequests: S.optional(S.Number),
+          challengedRequests: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "BotDetectionData" });
+    case 1:
+      return S.Record(S.String, __S(736, __c46, 0));
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          shieldZoneId: S.Number.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/shield/shield-zone/{shieldZoneId}", code: 200 })),
+      ).annotate({ identifier: "GetShieldZoneConfigurationRequest" });
+  }
+}
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(784, __c49, 0)),
+          error: S.optional(S.NullOr(__S(496, __c31, 0))),
+        }),
+      ).annotate({ identifier: "GetShieldZoneResponse" });
+  }
+}
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          shieldZoneId: S.optional(S.Number),
+          pullZoneId: S.optional(S.NullOr(S.Number)),
+          learningMode: S.optional(S.NullOr(S.Boolean)),
+          learningModeUntil: S.optional(S.NullOr(S.String)),
+          wafEnabled: S.optional(S.NullOr(S.Boolean)),
+          wafExecutionMode: S.optional(S.Number),
+          wafDisabledRules: S.optional(S.NullOr(__S(480, __c30, 0))),
+          wafLogOnlyRules: S.optional(S.NullOr(__S(480, __c30, 0))),
+          wafCustomRuleOrder: S.optional(S.NullOr(__S(1200, __c75, 0))),
+          wafRequestHeaderLoggingEnabled: S.optional(S.Boolean),
+          requestBodyLoggingEnabled: S.optional(S.Boolean),
+          wafRequestIgnoredHeaders: S.optional(S.NullOr(__S(480, __c30, 0))),
+          wafRealtimeThreatIntelligenceEnabled: S.optional(S.NullOr(S.Boolean)),
+          wafProfileId: S.optional(S.NullOr(S.Number)),
+          wafEngineConfig: S.optional(S.NullOr(__S(1202, __c75, 2))),
+          wafRequestBodyLimitAction: S.optional(S.Number),
+          wafResponseBodyLimitAction: S.optional(S.Number),
+          rateLimitRulesLimit: S.optional(S.Number),
+          customWafRulesLimit: S.optional(S.Number),
+          ruleConditionsLimit: S.optional(S.Number),
+          planType: S.optional(S.Number),
+          dDoSShieldSensitivity: S.optional(S.Number),
+          dDoSExecutionMode: S.optional(S.Number),
+          dDoSChallengeWindow: S.optional(S.NullOr(S.Number)),
+          whitelabelResponsePages: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "ShieldZoneResponse" });
+  }
+}
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4249,227 +4617,35 @@ function __c39(j: number): any {
         }),
       ).annotate({ identifier: "ApiGuardianConfigurationDetails" });
     case 1:
+      return S.Array(__S(467, __c29, 3));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          schemeName: S.optional(S.NullOr(S.String)),
-          schemeType: S.optional(S.String),
-          location: S.optional(S.String),
-          credentialName: S.optional(S.NullOr(S.String)),
-          httpScheme: S.optional(S.NullOr(S.String)),
+          configuration: __S(800, __c50, 0),
+          endpoints: S.NullOr(__S(801, __c50, 1)),
         }),
-      ).annotate({ identifier: "AuthSchemeDetails" });
-    case 2:
-      return S.Array(__S(625, __c39, 1));
+      ).annotate({ identifier: "ApiGuardianConfigurationResponse" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Path: S.optional(__S(640, __c40, 0)),
-          Query: S.optional(__S(640, __c40, 0)),
-          Header: S.optional(__S(640, __c40, 0)),
-          Cookie: S.optional(__S(640, __c40, 0)),
-        }),
-      ).annotate({ identifier: "ApiGuardianEndpointDetailsAvailableParameters" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          apiGuardianEndpointId: S.optional(S.Number),
-          shieldZoneId: S.optional(S.Number),
-          requestMethod: S.optional(S.NullOr(S.String)),
-          requestPath: S.optional(S.NullOr(S.String)),
-          validateRequestBodySchema: S.optional(S.Boolean),
-          validateResponseBodySchema: S.optional(S.Boolean),
-          validateAuthorization: S.optional(S.Boolean),
-          isEnabled: S.optional(S.Boolean),
-          authSchemes: S.optional(S.NullOr(__S(626, __c39, 2))),
-          requestBodySchemaYaml: S.optional(S.NullOr(S.String)),
-          responseBodySchemasYaml: S.optional(S.NullOr(__S(608, __c38, 0))),
-          availableParameters: S.optional(S.NullOr(__S(627, __c39, 3))),
-          injectionDetectionParameters: S.optional(S.NullOr(__S(627, __c39, 3))),
-          detectParameterXss: S.optional(S.Boolean),
-          detectParameterSqli: S.optional(S.Boolean),
-          rateLimitingEnabled: S.optional(S.Boolean),
-          rateLimitingType: S.optional(S.String),
-          rateLimitingRequestCount: S.optional(S.Number),
-          rateLimitingTimeframe: S.optional(S.Number),
-          createdAt: S.optional(S.String),
-          updatedAt: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ApiGuardianEndpointDetails" });
-    case 5:
-      return S.Array(__S(628, __c39, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          configuration: __S(624, __c39, 0),
-          endpoints: S.NullOr(__S(629, __c39, 5)),
-        }),
-      ).annotate({ identifier: "ApiGuardianConfigurationResponse" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          error: S.optional(__S(656, __c41, 0)),
-          data: S.optional(__S(630, __c39, 6)),
+          error: S.optional(__S(496, __c31, 0)),
+          data: S.optional(__S(802, __c50, 2)),
         }),
       ).annotate({ identifier: "GetApiGuardianResponse" });
   }
 }
-function __c40(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c41(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          statusCode: S.optional(S.Number),
-          success: S.optional(S.Boolean),
-          message: S.optional(S.NullOr(S.String)),
-          errorKey: S.optional(S.NullOr(S.String)),
+          error: S.optional(__S(496, __c31, 0)),
+          data: S.optional(__S(800, __c50, 0)),
         }),
-      ).annotate({ identifier: "GenericRequestResponse" });
+      ).annotate({ identifier: "UpdateApiGuardianConfigurationResponse" });
   }
 }
-function __c42(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          shieldZoneId: S.Number.pipe(T.Label()),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/shield/rate-limits/{shieldZoneId}", code: 200 })),
-      ).annotate({ identifier: "GetRateLimitsRequest" });
-    case 1:
-      return S.Array(__S(113, __c7, 1));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.NullOr(__S(673, __c42, 1)),
-          page: S.optional(S.NullOr(__S(464, __c29, 0))),
-          error: S.optional(S.NullOr(__S(656, __c41, 0))),
-        }),
-      ).annotate({ identifier: "GetRateLimitsResponse" });
-  }
-}
-function __c43(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          shieldZoneId: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/shield/metrics/shield-zone/{shieldZoneId}/api-guardian",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetShieldZoneAPIGuardianMetricsRequest" });
-  }
-}
-function __c44(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          shieldZoneId: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/shield/metrics/shield-zone/{shieldZoneId}/bot-detection",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetShieldZoneBotDetectionMetricsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          overviewPastTwentyEightDays: S.optional(S.NullOr(__S(721, __c45, 1))),
-          totalLoggedRequests: S.optional(S.Number),
-          totalChallengedRequests: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ShieldZoneBotDetectionMetrics" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          error: S.optional(S.NullOr(__S(656, __c41, 0))),
-          data: S.optional(__S(705, __c44, 1)),
-        }),
-      ).annotate({ identifier: "GetShieldZoneBotDetectionMetricsResponse" });
-  }
-}
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          loggedRequests: S.optional(S.Number),
-          challengedRequests: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "BotDetectionData" });
-    case 1:
-      return S.Record(S.String, __S(720, __c45, 0));
-  }
-}
-function __c46(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          shieldZoneId: S.Number.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/shield/shield-zone/{shieldZoneId}", code: 200 })),
-      ).annotate({ identifier: "GetShieldZoneConfigurationRequest" });
-  }
-}
-function __c47(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(768, __c48, 0)),
-          error: S.optional(S.NullOr(__S(656, __c41, 0))),
-        }),
-      ).annotate({ identifier: "GetShieldZoneResponse" });
-  }
-}
-function __c48(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          shieldZoneId: S.optional(S.Number),
-          pullZoneId: S.optional(S.NullOr(S.Number)),
-          learningMode: S.optional(S.NullOr(S.Boolean)),
-          learningModeUntil: S.optional(S.NullOr(S.String)),
-          wafEnabled: S.optional(S.NullOr(S.Boolean)),
-          wafExecutionMode: S.optional(S.Number),
-          wafDisabledRules: S.optional(S.NullOr(__S(640, __c40, 0))),
-          wafLogOnlyRules: S.optional(S.NullOr(__S(640, __c40, 0))),
-          wafCustomRuleOrder: S.optional(S.NullOr(__S(1104, __c69, 0))),
-          wafRequestHeaderLoggingEnabled: S.optional(S.Boolean),
-          requestBodyLoggingEnabled: S.optional(S.Boolean),
-          wafRequestIgnoredHeaders: S.optional(S.NullOr(__S(640, __c40, 0))),
-          wafRealtimeThreatIntelligenceEnabled: S.optional(S.NullOr(S.Boolean)),
-          wafProfileId: S.optional(S.NullOr(S.Number)),
-          wafEngineConfig: S.optional(S.NullOr(__S(1106, __c69, 2))),
-          wafRequestBodyLimitAction: S.optional(S.Number),
-          wafResponseBodyLimitAction: S.optional(S.Number),
-          rateLimitRulesLimit: S.optional(S.Number),
-          customWafRulesLimit: S.optional(S.Number),
-          ruleConditionsLimit: S.optional(S.Number),
-          planType: S.optional(S.Number),
-          dDoSShieldSensitivity: S.optional(S.Number),
-          dDoSExecutionMode: S.optional(S.Number),
-          dDoSChallengeWindow: S.optional(S.NullOr(S.Number)),
-          whitelabelResponsePages: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "ShieldZoneResponse" });
-  }
-}
-function __c49(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4485,7 +4661,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "GetShieldZoneConfigurationByPullZoneRequest" });
   }
 }
-function __c50(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4495,17 +4671,17 @@ function __c50(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/shield/shield-zones", code: 200 })),
       ).annotate({ identifier: "GetShieldZoneConfigurationsRequest" });
     case 1:
-      return S.Array(__S(768, __c48, 0));
+      return S.Array(__S(784, __c49, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(801, __c50, 1)),
-          page: S.optional(__S(464, __c29, 0)),
+          data: S.NullOr(__S(849, __c53, 1)),
+          page: S.optional(__S(544, __c34, 0)),
         }),
       ).annotate({ identifier: "GetShieldZonesResponse" });
   }
 }
-function __c51(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4523,15 +4699,15 @@ function __c51(j: number): any {
           learningModeUntil: S.optional(S.NullOr(S.String)),
           wafEnabled: S.optional(S.NullOr(S.Boolean)),
           wafExecutionMode: S.optional(S.Number),
-          wafDisabledRules: S.optional(S.NullOr(__S(640, __c40, 0))),
-          wafLogOnlyRules: S.optional(S.NullOr(__S(640, __c40, 0))),
-          wafCustomRuleOrder: S.optional(S.NullOr(__S(1104, __c69, 0))),
+          wafDisabledRules: S.optional(S.NullOr(__S(480, __c30, 0))),
+          wafLogOnlyRules: S.optional(S.NullOr(__S(480, __c30, 0))),
+          wafCustomRuleOrder: S.optional(S.NullOr(__S(1200, __c75, 0))),
           wafRequestHeaderLoggingEnabled: S.optional(S.NullOr(S.Boolean)),
           requestBodyLoggingEnabled: S.optional(S.NullOr(S.Boolean)),
-          wafRequestIgnoredHeaders: S.optional(S.NullOr(__S(640, __c40, 0))),
+          wafRequestIgnoredHeaders: S.optional(S.NullOr(__S(480, __c30, 0))),
           wafRealtimeThreatIntelligenceEnabled: S.optional(S.NullOr(S.Boolean)),
           wafProfileId: S.optional(S.NullOr(S.Number)),
-          wafEngineConfig: S.optional(S.NullOr(__S(1106, __c69, 2))),
+          wafEngineConfig: S.optional(S.NullOr(__S(1202, __c75, 2))),
           wafRequestBodyLimitAction: S.optional(S.NullOr(S.Number)),
           wafResponseBodyLimitAction: S.optional(S.NullOr(S.Number)),
           dDoSShieldSensitivity: S.optional(S.Number),
@@ -4550,27 +4726,27 @@ function __c51(j: number): any {
         }),
       ).annotate({ identifier: "SuggestedAccessList" });
     case 3:
-      return S.Array(__S(818, __c51, 2));
+      return S.Array(__S(866, __c54, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          shieldZone: __S(817, __c51, 1),
+          shieldZone: __S(865, __c54, 1),
           botDetectionExecutionMode: S.Number,
           csamScanningMode: S.Number,
           antivirusScanningMode: S.Number,
-          accessLists: S.NullOr(__S(819, __c51, 3)),
+          accessLists: S.NullOr(__S(867, __c54, 3)),
         }),
       ).annotate({ identifier: "ShieldZoneDefaults" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(820, __c51, 4)),
-          error: S.optional(S.NullOr(__S(656, __c41, 0))),
+          data: S.optional(__S(868, __c54, 4)),
+          error: S.optional(S.NullOr(__S(496, __c31, 0))),
         }),
       ).annotate({ identifier: "GetShieldZoneDefaultsResponse" });
   }
 }
-function __c52(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4588,24 +4764,24 @@ function __c52(j: number): any {
         ),
       ).annotate({ identifier: "GetShieldZoneDetailedMetricsOverviewRequest" });
     case 1:
-      return S.Record(S.String, __S(848, __c53, 0));
+      return S.Record(S.String, __S(896, __c56, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          metrics: S.optional(S.NullOr(__S(833, __c52, 1))),
-          totals: S.optional(S.NullOr(__S(848, __c53, 0))),
+          metrics: S.optional(S.NullOr(__S(881, __c55, 1))),
+          totals: S.optional(S.NullOr(__S(896, __c56, 0))),
         }),
       ).annotate({ identifier: "OverviewMetric" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          waf: S.optional(__S(834, __c52, 2)),
-          ddos: S.optional(__S(834, __c52, 2)),
-          rateLimit: S.optional(__S(834, __c52, 2)),
-          accessLists: S.optional(__S(834, __c52, 2)),
-          botDetection: S.optional(__S(834, __c52, 2)),
-          uploadScanning: S.optional(__S(834, __c52, 2)),
-          apiGuardian: S.optional(__S(834, __c52, 2)),
+          waf: S.optional(__S(882, __c55, 2)),
+          ddos: S.optional(__S(882, __c55, 2)),
+          rateLimit: S.optional(__S(882, __c55, 2)),
+          accessLists: S.optional(__S(882, __c55, 2)),
+          botDetection: S.optional(__S(882, __c55, 2)),
+          uploadScanning: S.optional(__S(882, __c55, 2)),
+          apiGuardian: S.optional(__S(882, __c55, 2)),
           totalCleanRequestsLimit: S.optional(S.Number),
           totalBillableRequestsThisMonth: S.optional(S.Number),
           resolution: S.optional(S.Number),
@@ -4614,19 +4790,19 @@ function __c52(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(835, __c52, 3)),
-          error: S.optional(S.NullOr(__S(656, __c41, 0))),
+          data: S.optional(__S(883, __c55, 3)),
+          error: S.optional(S.NullOr(__S(496, __c31, 0))),
         }),
       ).annotate({ identifier: "ShieldOverviewMetrics" });
   }
 }
-function __c53(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Number);
   }
 }
-function __c54(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4658,7 +4834,7 @@ function __c54(j: number): any {
         }),
       ).annotate({ identifier: "Waf" });
     case 3:
-      return S.Record(S.String, __S(865, __c54, 1));
+      return S.Record(S.String, __S(913, __c57, 1));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -4669,7 +4845,7 @@ function __c54(j: number): any {
         }),
       ).annotate({ identifier: "DDoS" });
     case 5:
-      return S.Record(S.String, __S(868, __c54, 4));
+      return S.Record(S.String, __S(916, __c57, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -4680,39 +4856,39 @@ function __c54(j: number): any {
         }),
       ).annotate({ identifier: "AccessList" });
     case 7:
-      return S.Record(S.String, __S(870, __c54, 6));
+      return S.Record(S.String, __S(918, __c57, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          overview: S.optional(__S(865, __c54, 1)),
-          waf: S.optional(__S(866, __c54, 2)),
-          overviewPastTwentyEightDays: S.optional(S.NullOr(__S(867, __c54, 3))),
-          dDoS: S.optional(__S(868, __c54, 4)),
-          dDoSOverviewPastTwentyEightDays: S.optional(S.NullOr(__S(869, __c54, 5))),
-          ratelimit: S.optional(__S(592, __c37, 0)),
-          ratelimitOverviewPastTwentyEightDays: S.optional(S.NullOr(__S(593, __c37, 1))),
-          botDetection: S.optional(__S(720, __c45, 0)),
-          botDetectionOverviewPastTwentyEightDays: S.optional(S.NullOr(__S(721, __c45, 1))),
-          accessList: S.optional(__S(870, __c54, 6)),
-          accessListOverviewPastTwentyEightDays: S.optional(S.NullOr(__S(871, __c54, 7))),
-          uploadScanningOverviewPastTwentyEightDays: S.optional(S.NullOr(__S(881, __c55, 1))),
+          overview: S.optional(__S(913, __c57, 1)),
+          waf: S.optional(__S(914, __c57, 2)),
+          overviewPastTwentyEightDays: S.optional(S.NullOr(__S(915, __c57, 3))),
+          dDoS: S.optional(__S(916, __c57, 4)),
+          dDoSOverviewPastTwentyEightDays: S.optional(S.NullOr(__S(917, __c57, 5))),
+          ratelimit: S.optional(__S(672, __c42, 0)),
+          ratelimitOverviewPastTwentyEightDays: S.optional(S.NullOr(__S(673, __c42, 1))),
+          botDetection: S.optional(__S(736, __c46, 0)),
+          botDetectionOverviewPastTwentyEightDays: S.optional(S.NullOr(__S(737, __c46, 1))),
+          accessList: S.optional(__S(918, __c57, 6)),
+          accessListOverviewPastTwentyEightDays: S.optional(S.NullOr(__S(919, __c57, 7))),
+          uploadScanningOverviewPastTwentyEightDays: S.optional(S.NullOr(__S(929, __c58, 1))),
           apiGuardian: S.optional(__S(352, __c22, 0)),
           apiGuardianOverviewPastTwentyEightDays: S.optional(S.NullOr(__S(353, __c22, 1))),
           totalCleanRequestsLimit: S.optional(S.Number),
           totalBillableRequests: S.optional(S.Number),
-          uploadScanning: S.optional(__S(880, __c55, 0)),
+          uploadScanning: S.optional(__S(928, __c58, 0)),
         }),
       ).annotate({ identifier: "ShieldZoneMetrics" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(872, __c54, 8)),
-          error: S.optional(S.NullOr(__S(656, __c41, 0))),
+          data: S.optional(__S(920, __c57, 8)),
+          error: S.optional(S.NullOr(__S(496, __c31, 0))),
         }),
       ).annotate({ identifier: "GetShieldZoneMetricsOverviewResponse" });
   }
 }
-function __c55(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4723,10 +4899,10 @@ function __c55(j: number): any {
         }),
       ).annotate({ identifier: "UploadScanning" });
     case 1:
-      return S.Record(S.String, __S(880, __c55, 0));
+      return S.Record(S.String, __S(928, __c58, 0));
   }
 }
-function __c56(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4749,7 +4925,7 @@ function __c56(j: number): any {
         }),
       ).annotate({ identifier: "OverageSegment" });
     case 2:
-      return S.Array(__S(897, __c56, 1));
+      return S.Array(__S(945, __c59, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4758,31 +4934,13 @@ function __c56(j: number): any {
           month: S.optional(S.Number),
           totalOverage: S.optional(S.Number),
           totalCleanRequests: S.optional(S.Number),
-          segments: S.optional(S.NullOr(__S(898, __c56, 2))),
-          error: S.optional(S.NullOr(__S(656, __c41, 0))),
+          segments: S.optional(S.NullOr(__S(946, __c59, 2))),
+          error: S.optional(S.NullOr(__S(496, __c31, 0))),
         }),
       ).annotate({ identifier: "ShieldZoneMonthlyOveragesResult" });
   }
 }
-function __c57(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          error: S.optional(__S(656, __c41, 0)),
-          data: S.optional(__S(624, __c39, 0)),
-        }),
-      ).annotate({ identifier: "UpdateApiGuardianConfigurationResponse" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          error: S.optional(__S(656, __c41, 0)),
-          data: S.optional(__S(628, __c39, 4)),
-        }),
-      ).annotate({ identifier: "UpdateApiGuardianEndpointResponse" });
-  }
-}
-function __c58(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4796,22 +4954,22 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ratelimitId: S.optional(S.Number),
-          overview: S.optional(__S(592, __c37, 0)),
-          ratelimitOverviewPastTwentyEightDays: S.optional(S.NullOr(__S(593, __c37, 1))),
+          overview: S.optional(__S(672, __c42, 0)),
+          ratelimitOverviewPastTwentyEightDays: S.optional(S.NullOr(__S(673, __c42, 1))),
         }),
       ).annotate({ identifier: "ShieldZoneRatelimitMetrics" });
     case 2:
-      return S.Array(__S(929, __c58, 1));
+      return S.Array(__S(961, __c60, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(930, __c58, 2))),
-          error: S.optional(S.NullOr(__S(656, __c41, 0))),
+          data: S.optional(S.NullOr(__S(962, __c60, 2))),
+          error: S.optional(S.NullOr(__S(496, __c31, 0))),
         }),
       ).annotate({ identifier: "GetShieldZoneRatelimitMetricsResponse" });
   }
 }
-function __c59(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4827,16 +4985,16 @@ function __c59(j: number): any {
         }),
       ).annotate({ identifier: "ShieldZonePullZoneMapping" });
     case 2:
-      return S.Array(__S(945, __c59, 1));
+      return S.Array(__S(977, __c61, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(946, __c59, 2))),
+          data: S.optional(S.NullOr(__S(978, __c61, 2))),
         }),
       ).annotate({ identifier: "GetShieldZonePullzoneMappingResponse" });
   }
 }
-function __c60(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4853,7 +5011,7 @@ function __c60(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          overviewPastTwentyEightDays: S.optional(S.NullOr(__S(881, __c55, 1))),
+          overviewPastTwentyEightDays: S.optional(S.NullOr(__S(929, __c58, 1))),
           totalLoggedRequests: S.optional(S.Number),
           totalBlockedRequests: S.optional(S.Number),
           totalFilesScanned: S.optional(S.Number),
@@ -4862,13 +5020,13 @@ function __c60(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(S.NullOr(__S(656, __c41, 0))),
-          data: S.optional(__S(961, __c60, 1)),
+          error: S.optional(S.NullOr(__S(496, __c31, 0))),
+          data: S.optional(__S(993, __c62, 1)),
         }),
       ).annotate({ identifier: "GetShieldZoneUploadScanningMetricsResponse" });
   }
 }
-function __c61(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4890,12 +5048,12 @@ function __c61(j: number): any {
           ruleId: S.optional(S.NullOr(S.String)),
           success: S.optional(S.Boolean),
           recommendation: S.optional(S.NullOr(S.String)),
-          errorResponse: S.optional(__S(656, __c41, 0)),
+          errorResponse: S.optional(__S(496, __c31, 0)),
         }),
       ).annotate({ identifier: "TriggeredRuleRecommendationResponse" });
   }
 }
-function __c62(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4914,24 +5072,24 @@ function __c62(j: number): any {
         S.Struct({
           ruleId: S.optional(S.NullOr(S.String)),
           ruleDescription: S.optional(S.NullOr(S.String)),
-          topTargetedUrls: S.optional(S.NullOr(__S(848, __c53, 0))),
+          topTargetedUrls: S.optional(S.NullOr(__S(896, __c56, 0))),
           totalTriggeredRequests: S.optional(S.Number),
-          ruleLogs: S.optional(S.NullOr(__S(530, __c33, 2))),
+          ruleLogs: S.optional(S.NullOr(__S(610, __c38, 2))),
         }),
       ).annotate({ identifier: "TriggeredRuleItem" });
     case 2:
-      return S.Array(__S(993, __c62, 1));
+      return S.Array(__S(1025, __c64, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          errorResponse: S.optional(S.NullOr(__S(656, __c41, 0))),
-          triggeredRules: S.optional(S.NullOr(__S(994, __c62, 2))),
+          errorResponse: S.optional(S.NullOr(__S(496, __c31, 0))),
+          triggeredRules: S.optional(S.NullOr(__S(1026, __c64, 2))),
           totalTriggeredRules: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GetTriggeredRulesResponse" });
   }
 }
-function __c63(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4947,7 +5105,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "GetUploadScanningRequest" });
   }
 }
-function __c64(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4961,17 +5119,17 @@ function __c64(j: number): any {
         }),
       ).annotate({ identifier: "ConfigVariableValueMinimal" });
     case 2:
-      return S.Array(__S(1025, __c64, 1));
+      return S.Array(__S(1057, __c66, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(1026, __c64, 2))),
-          error: S.optional(S.NullOr(__S(656, __c41, 0))),
+          data: S.optional(S.NullOr(__S(1058, __c66, 2))),
+          error: S.optional(S.NullOr(__S(496, __c31, 0))),
         }),
       ).annotate({ identifier: "GetWafEngineConfigResponse" });
   }
 }
-function __c65(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4979,7 +5137,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "GetWAFEnumMappingsRequest" });
   }
 }
-function __c66(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5004,7 +5162,7 @@ function __c66(j: number): any {
         }),
       ).annotate({ identifier: "WafRule" });
     case 2:
-      return S.Record(S.String, __S(1057, __c66, 1));
+      return S.Record(S.String, __S(1089, __c68, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5012,19 +5170,19 @@ function __c66(j: number): any {
           blockedRequests: S.optional(S.Number),
           loggedRequests: S.optional(S.Number),
           challengedRequests: S.optional(S.Number),
-          overviewPastTwentyEightDays: S.optional(S.NullOr(__S(1058, __c66, 2))),
+          overviewPastTwentyEightDays: S.optional(S.NullOr(__S(1090, __c68, 2))),
         }),
       ).annotate({ identifier: "WafRuleMetrics" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(1059, __c66, 3)),
-          error: S.optional(S.NullOr(__S(656, __c41, 0))),
+          data: S.optional(__S(1091, __c68, 3)),
+          error: S.optional(S.NullOr(__S(496, __c31, 0))),
         }),
       ).annotate({ identifier: "GetWafRuleMetricsResponse" });
   }
 }
-function __c67(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5033,12 +5191,12 @@ function __c67(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/shield/waf/rules/{shieldZoneId}", code: 200 })),
       ).annotate({ identifier: "GetWAFRulesRequest" });
     case 1:
-      return S.suspend(() => __S(1093, __c68, 5).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1125, __c70, 5).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetWAFRulesResponse",
       });
   }
 }
-function __c68(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5048,7 +5206,7 @@ function __c68(j: number): any {
         }),
       ).annotate({ identifier: "WafRuleModel" });
     case 1:
-      return S.Array(__S(1088, __c68, 0));
+      return S.Array(__S(1120, __c70, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5059,191 +5217,24 @@ function __c68(j: number): any {
           mainGroup: S.optional(S.NullOr(S.String)),
           ruleset: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          rules: S.optional(S.NullOr(__S(1089, __c68, 1))),
+          rules: S.optional(S.NullOr(__S(1121, __c70, 1))),
         }),
       ).annotate({ identifier: "WafRuleGroupModel" });
     case 3:
-      return S.Array(__S(1090, __c68, 2));
+      return S.Array(__S(1122, __c70, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.NullOr(S.String)),
           ruleset: S.optional(S.NullOr(S.String)),
-          ruleGroups: S.optional(S.NullOr(__S(1091, __c68, 3))),
+          ruleGroups: S.optional(S.NullOr(__S(1123, __c70, 3))),
         }),
       ).annotate({ identifier: "WafRuleMainGroupModel" });
     case 5:
-      return S.Array(__S(1092, __c68, 4));
-  }
-}
-function __c69(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Number);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.NullOr(S.String),
-          valueEncoded: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "PullZoneWafConfigVariableModel" });
-    case 2:
-      return S.Array(__S(1105, __c69, 1));
-  }
-}
-function __c70(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          shieldZoneId: S.optional(S.Number),
-          premiumPlan: S.optional(S.NullOr(S.Boolean)),
-          planType: S.optional(S.Number),
-          learningMode: S.optional(S.NullOr(S.Boolean)),
-          learningModeUntil: S.optional(S.NullOr(S.String)),
-          wafEnabled: S.optional(S.NullOr(S.Boolean)),
-          wafExecutionMode: S.optional(S.Number),
-          wafDisabledRules: S.optional(S.NullOr(__S(640, __c40, 0))),
-          wafLogOnlyRules: S.optional(S.NullOr(__S(640, __c40, 0))),
-          wafCustomRuleOrder: S.optional(S.NullOr(__S(1104, __c69, 0))),
-          wafRequestHeaderLoggingEnabled: S.optional(S.NullOr(S.Boolean)),
-          requestBodyLoggingEnabled: S.optional(S.NullOr(S.Boolean)),
-          wafRequestIgnoredHeaders: S.optional(S.NullOr(__S(640, __c40, 0))),
-          wafRealtimeThreatIntelligenceEnabled: S.optional(S.NullOr(S.Boolean)),
-          wafProfileId: S.optional(S.NullOr(S.Number)),
-          wafEngineConfig: S.optional(S.NullOr(__S(1106, __c69, 2))),
-          wafRequestBodyLimitAction: S.optional(S.Number),
-          wafResponseBodyLimitAction: S.optional(S.Number),
-          dDoSShieldSensitivity: S.optional(S.Number),
-          dDoSChallengeWindow: S.optional(S.NullOr(S.Number)),
-          whitelabelResponsePages: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "ShieldZoneRequest" });
+      return S.Array(__S(1124, __c70, 4));
   }
 }
 function __c71(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Number);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accessLists: S.optional(S.NullOr(__S(1136, __c71, 0))),
-          botDetectionExecutionMode: S.optional(S.NullOr(S.Number)),
-          csamScanningMode: S.optional(S.NullOr(S.Number)),
-          antivirusScanningMode: S.optional(S.NullOr(S.Number)),
-          shieldZone: S.optional(__S(1120, __c70, 0)),
-          pullZoneId: S.Number,
-        }),
-      ).annotate({ identifier: "CreateShieldZoneRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(1137, __c71, 1)),
-          error: S.optional(S.NullOr(__S(656, __c41, 0))),
-        }),
-      ).annotate({ identifier: "CreateShieldZoneResponse" });
-  }
-}
-function __c72(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          category: S.Number,
-          action: S.Number,
-        }),
-      ).annotate({ identifier: "BotCategoryDetails" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(1152, __c72, 0)),
-          error: S.optional(S.NullOr(__S(656, __c41, 0))),
-        }),
-      ).annotate({ identifier: "UpdateBotCategoryConfigurationResponse" });
-  }
-}
-function __c73(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            type: S.optional(S.NullOr(S.String)),
-            title: S.optional(S.NullOr(S.String)),
-            status: S.optional(S.NullOr(S.Number)),
-            detail: S.optional(S.NullOr(S.String)),
-            instance: S.optional(S.NullOr(S.String)),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "ProblemDetails" });
-  }
-}
-function __c74(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.Number,
-          name: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.NullOr(S.String)),
-          type: S.optional(S.Number),
-          content: S.optional(S.NullOr(S.String)),
-          checksum: S.optional(S.NullOr(S.String)),
-          entryCount: S.optional(S.NullOr(S.Number)),
-          lastModified: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "CustomAccessList" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(1184, __c74, 0)),
-          error: S.optional(S.NullOr(__S(656, __c41, 0))),
-        }),
-      ).annotate({ identifier: "CustomAccessListResponse" });
-  }
-}
-function __c75(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          isEnabled: S.optional(S.NullOr(S.Boolean)),
-          action: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "UpdateAccessListConfigurationRequest2" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(1200, __c75, 0)),
-          error: S.optional(S.NullOr(__S(656, __c41, 0))),
-        }),
-      ).annotate({ identifier: "UpdateAccessListConfigurationResponse" });
-  }
-}
-function __c76(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          botId: S.Number,
-          userAgentMatch: S.NullOr(S.String),
-          category: S.Number,
-          action: S.Number,
-          isVerifiable: S.Boolean,
-        }),
-      ).annotate({ identifier: "BotCategorizationDetails" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(1216, __c76, 0)),
-          error: S.optional(S.NullOr(__S(656, __c41, 0))),
-        }),
-      ).annotate({ identifier: "UpdateBotCategorizationConfigurationResponse" });
-  }
-}
-function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5256,21 +5247,21 @@ function __c77(j: number): any {
         S.Struct({
           planValue: S.optional(S.Number),
           planName: S.optional(S.NullOr(S.String)),
-          rules: S.optional(S.NullOr(__S(1093, __c68, 5))),
+          rules: S.optional(S.NullOr(__S(1125, __c70, 5))),
         }),
       ).annotate({ identifier: "WafRulesByPlanModel" });
     case 2:
-      return S.Array(__S(1233, __c77, 1));
+      return S.Array(__S(1137, __c71, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(1234, __c77, 2))),
-          error: S.optional(S.NullOr(__S(656, __c41, 0))),
+          data: S.optional(S.NullOr(__S(1138, __c71, 2))),
+          error: S.optional(S.NullOr(__S(496, __c31, 0))),
         }),
       ).annotate({ identifier: "GetWafRulesSegmentedByPlanResponse" });
   }
 }
-function __c78(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5286,7 +5277,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "ListBotCategorizationsRequest" });
   }
 }
-function __c79(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5305,19 +5296,19 @@ function __c79(j: number): any {
         }),
       ).annotate({ identifier: "WafProfileMinimal" });
     case 2:
-      return S.Array(__S(1265, __c79, 1));
+      return S.Array(__S(1169, __c73, 1));
     case 3:
-      return S.Array(__S(1266, __c79, 2));
+      return S.Array(__S(1170, __c73, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(1267, __c79, 3))),
-          error: S.optional(S.NullOr(__S(656, __c41, 0))),
+          data: S.optional(S.NullOr(__S(1171, __c73, 3))),
+          error: S.optional(S.NullOr(__S(496, __c31, 0))),
         }),
       ).annotate({ identifier: "GetWafProfilesResponse" });
   }
 }
-function __c80(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5330,7 +5321,174 @@ function __c80(j: number): any {
       ).annotate({ identifier: "PatchCustomWAFRuleRequest" });
   }
 }
+function __c75(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Number);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.NullOr(S.String),
+          valueEncoded: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "PullZoneWafConfigVariableModel" });
+    case 2:
+      return S.Array(__S(1201, __c75, 1));
+  }
+}
+function __c76(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          shieldZoneId: S.optional(S.Number),
+          premiumPlan: S.optional(S.NullOr(S.Boolean)),
+          planType: S.optional(S.Number),
+          learningMode: S.optional(S.NullOr(S.Boolean)),
+          learningModeUntil: S.optional(S.NullOr(S.String)),
+          wafEnabled: S.optional(S.NullOr(S.Boolean)),
+          wafExecutionMode: S.optional(S.Number),
+          wafDisabledRules: S.optional(S.NullOr(__S(480, __c30, 0))),
+          wafLogOnlyRules: S.optional(S.NullOr(__S(480, __c30, 0))),
+          wafCustomRuleOrder: S.optional(S.NullOr(__S(1200, __c75, 0))),
+          wafRequestHeaderLoggingEnabled: S.optional(S.NullOr(S.Boolean)),
+          requestBodyLoggingEnabled: S.optional(S.NullOr(S.Boolean)),
+          wafRequestIgnoredHeaders: S.optional(S.NullOr(__S(480, __c30, 0))),
+          wafRealtimeThreatIntelligenceEnabled: S.optional(S.NullOr(S.Boolean)),
+          wafProfileId: S.optional(S.NullOr(S.Number)),
+          wafEngineConfig: S.optional(S.NullOr(__S(1202, __c75, 2))),
+          wafRequestBodyLimitAction: S.optional(S.Number),
+          wafResponseBodyLimitAction: S.optional(S.Number),
+          dDoSShieldSensitivity: S.optional(S.Number),
+          dDoSChallengeWindow: S.optional(S.NullOr(S.Number)),
+          whitelabelResponsePages: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "ShieldZoneRequest" });
+  }
+}
+function __c77(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Number);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accessLists: S.optional(S.NullOr(__S(1232, __c77, 0))),
+          botDetectionExecutionMode: S.optional(S.NullOr(S.Number)),
+          csamScanningMode: S.optional(S.NullOr(S.Number)),
+          antivirusScanningMode: S.optional(S.NullOr(S.Number)),
+          shieldZone: S.optional(__S(1216, __c76, 0)),
+          pullZoneId: S.Number,
+        }),
+      ).annotate({ identifier: "CreateShieldZoneRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(1233, __c77, 1)),
+          error: S.optional(S.NullOr(__S(496, __c31, 0))),
+        }),
+      ).annotate({ identifier: "CreateShieldZoneResponse" });
+  }
+}
+function __c78(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          category: S.Number,
+          action: S.Number,
+        }),
+      ).annotate({ identifier: "BotCategoryDetails" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(1248, __c78, 0)),
+          error: S.optional(S.NullOr(__S(496, __c31, 0))),
+        }),
+      ).annotate({ identifier: "UpdateBotCategoryConfigurationResponse" });
+  }
+}
+function __c79(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            type: S.optional(S.NullOr(S.String)),
+            title: S.optional(S.NullOr(S.String)),
+            status: S.optional(S.NullOr(S.Number)),
+            detail: S.optional(S.NullOr(S.String)),
+            instance: S.optional(S.NullOr(S.String)),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ProblemDetails" });
+  }
+}
+function __c80(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.Number,
+          name: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+          type: S.optional(S.Number),
+          content: S.optional(S.NullOr(S.String)),
+          checksum: S.optional(S.NullOr(S.String)),
+          entryCount: S.optional(S.NullOr(S.Number)),
+          lastModified: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CustomAccessList" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(1280, __c80, 0)),
+          error: S.optional(S.NullOr(__S(496, __c31, 0))),
+        }),
+      ).annotate({ identifier: "CustomAccessListResponse" });
+  }
+}
 function __c81(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          isEnabled: S.optional(S.NullOr(S.Boolean)),
+          action: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UpdateAccessListConfigurationRequest2" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(1296, __c81, 0)),
+          error: S.optional(S.NullOr(__S(496, __c31, 0))),
+        }),
+      ).annotate({ identifier: "UpdateAccessListConfigurationResponse" });
+  }
+}
+function __c82(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          botId: S.Number,
+          userAgentMatch: S.NullOr(S.String),
+          category: S.Number,
+          action: S.Number,
+          isVerifiable: S.Boolean,
+        }),
+      ).annotate({ identifier: "BotCategorizationDetails" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(1312, __c82, 0)),
+          error: S.optional(S.NullOr(__S(496, __c31, 0))),
+        }),
+      ).annotate({ identifier: "UpdateBotCategorizationConfigurationResponse" });
+  }
+}
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5340,7 +5498,7 @@ function __c81(j: number): any {
           to: S.optional(S.Number),
           query: S.optional(S.NullOr(S.String)),
           filters: S.optional(S.NullOr(__S(241, __c15, 1))),
-          groupBy: S.optional(S.NullOr(__S(640, __c40, 0))),
+          groupBy: S.optional(S.NullOr(__S(480, __c30, 0))),
           buckets: S.optional(S.Number),
           page: S.optional(S.Number),
           pageSize: S.optional(S.Number),
@@ -5354,40 +5512,40 @@ function __c81(j: number): any {
           logId: S.optional(S.NullOr(S.String)),
           timestamp: S.optional(S.Number),
           log: S.optional(S.NullOr(S.Unknown)),
-          fields: S.optional(S.NullOr(__S(608, __c38, 0))),
+          fields: S.optional(S.NullOr(__S(448, __c28, 0))),
         }),
       ).annotate({ identifier: "EventRow" });
     case 2:
-      return S.Array(__S(1297, __c81, 1));
+      return S.Array(__S(1329, __c83, 1));
     case 3:
       return S.Record(S.String, S.Unknown);
     case 4:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.NullOr(__S(608, __c38, 0))),
+          key: S.optional(S.NullOr(__S(448, __c28, 0))),
           count: S.optional(S.Number),
           firstSeen: S.optional(S.Number),
           lastSeen: S.optional(S.Number),
-          context: S.optional(S.NullOr(__S(1299, __c81, 3))),
-          sparkline: S.optional(S.NullOr(__S(1104, __c69, 0))),
+          context: S.optional(S.NullOr(__S(1331, __c83, 3))),
+          sparkline: S.optional(S.NullOr(__S(1200, __c75, 0))),
         }),
       ).annotate({ identifier: "EventGroup" });
     case 5:
-      return S.Array(__S(1300, __c81, 4));
+      return S.Array(__S(1332, __c83, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          rows: S.optional(S.NullOr(__S(1298, __c81, 2))),
-          groups: S.optional(S.NullOr(__S(1301, __c81, 5))),
+          rows: S.optional(S.NullOr(__S(1330, __c83, 2))),
+          groups: S.optional(S.NullOr(__S(1333, __c83, 5))),
           total: S.optional(S.Number),
           totalPages: S.optional(S.Number),
           page: S.optional(S.Number),
-          errorResponse: S.optional(S.NullOr(__S(656, __c41, 0))),
+          errorResponse: S.optional(S.NullOr(__S(496, __c31, 0))),
         }),
       ).annotate({ identifier: "EventLogsSearchResponse" });
   }
 }
-function __c82(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5405,7 +5563,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "SetBotCategorizationActionRequest" });
   }
 }
-function __c83(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5423,7 +5581,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "SetBotCategoryActionRequest" });
   }
 }
-function __c84(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5442,7 +5600,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "UpdateAccessListConfigurationRequest" });
   }
 }
-function __c85(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5462,7 +5620,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "UpdateAPIGuardianConfigurationRequest" });
   }
 }
-function __c86(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5473,7 +5631,7 @@ function __c86(j: number): any {
           validateRequestBodySchema: S.optional(S.NullOr(S.Boolean)),
           validateResponseBodySchema: S.optional(S.NullOr(S.Boolean)),
           validateAuthorization: S.optional(S.NullOr(S.Boolean)),
-          injectionDetectionParameters: S.optional(S.NullOr(__S(627, __c39, 3))),
+          injectionDetectionParameters: S.optional(S.NullOr(__S(466, __c29, 2))),
           detectParameterXss: S.optional(S.NullOr(S.Boolean)),
           detectParameterSqli: S.optional(S.NullOr(S.Boolean)),
           rateLimitingEnabled: S.optional(S.NullOr(S.Boolean)),
@@ -5490,7 +5648,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "UpdateAPIGuardianEndpointRequest" });
   }
 }
-function __c87(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5510,7 +5668,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "UpdateBotDetectionRequest" });
   }
 }
-function __c88(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5530,7 +5688,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "UpdateCustomAccessListRequest" });
   }
 }
-function __c89(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5543,7 +5701,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "UpdateCustomWAFRuleRequest" });
   }
 }
-function __c90(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5561,7 +5719,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "UpdateOpenAPISpecificationRequest" });
   }
 }
-function __c91(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5574,32 +5732,32 @@ function __c91(j: number): any {
       ).annotate({ identifier: "UpdateRateLimitRequest" });
   }
 }
-function __c92(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          shieldZone: S.optional(__S(1120, __c70, 0)),
+          shieldZone: S.optional(__S(1216, __c76, 0)),
           shieldZoneId: S.Number,
         }).pipe(T.Http({ method: "PATCH", uri: "/shield/shield-zone", code: 200 })),
       ).annotate({ identifier: "UpdateShieldZoneRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          shieldZone: S.optional(__S(1120, __c70, 0)),
+          shieldZone: S.optional(__S(1216, __c76, 0)),
           shieldZoneId: S.Number,
         }),
       ).annotate({ identifier: "UpdateShieldZoneRequest2" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(1473, __c92, 1)),
-          error: S.optional(S.NullOr(__S(656, __c41, 0))),
+          data: S.optional(__S(1505, __c94, 1)),
+          error: S.optional(S.NullOr(__S(496, __c31, 0))),
         }),
       ).annotate({ identifier: "UpdateShieldZoneResponse" });
   }
 }
-function __c93(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5618,13 +5776,13 @@ function __c93(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          errorResponse: S.optional(S.NullOr(__S(656, __c41, 0))),
+          errorResponse: S.optional(S.NullOr(__S(496, __c31, 0))),
           success: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "UpdateReviewTriggeredRuleResponse" });
   }
 }
-function __c94(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5643,24 +5801,26 @@ function __c94(j: number): any {
       ).annotate({ identifier: "UpdateUploadScanningRequest" });
   }
 }
-function __c95(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           shieldZoneId: S.Number.pipe(T.Label()),
           pageType: S.String.pipe(T.Label()),
+          body: S.String.pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/shield/shield-zone/{shieldZoneId}/custom-page/{pageType}",
             code: 200,
+            bodyMediaType: "text/html",
           }),
         ),
       ).annotate({ identifier: "UploadCustomResponsePageRequest" });
   }
 }
-function __c96(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
