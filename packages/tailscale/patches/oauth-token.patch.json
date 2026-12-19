@@ -1,5 +1,5 @@
 {
-  "description": "Adds `POST /oauth/token`, the OAuth 2.0 client credentials token endpoint, which the spec leaves out. Tailscale documents it at https://tailscale.com/kb/1215/oauth-clients (\"Tailscale OAuth token endpoint\": RFC 6749 4.4.2 request, 4.4.3 response, optional space-delimited `scope` and `tags`; example response `{\"access_token\":\"tskey-…\",\"token_type\":\"Bearer\",\"expires_in\":3600,\"scope\":\"devices\"}`) and its `tailnet` parameter, which scopes the token to an API-only tailnet, at https://tailscale.com/docs/features/tailnets-api. The parameters are an `application/x-www-form-urlencoded` body (RFC 6749 4.4.2). `client_secret` and the returned `access_token` are credentials, so they are sensitive. Live 2026-12-18: an unknown client answers 401 `{\"message\":\"API token invalid\"}`, the same with no `Authorization` header, an empty bearer or a bogus one, so the bearer header the protocol sends is ignored.",
+  "description": "Adds `POST /oauth/token`, the OAuth 2.0 client credentials token endpoint, which the spec leaves out. Tailscale documents it at https://tailscale.com/kb/1215/oauth-clients (\"Tailscale OAuth token endpoint\": RFC 6749 4.4.2 request, 4.4.3 response, optional space-delimited `scope` and `tags`; example response `{\"access_token\":\"tskey-…\",\"token_type\":\"Bearer\",\"expires_in\":3600,\"scope\":\"devices\"}`) and its `tailnet` parameter, which scopes the token to an API-only tailnet, at https://tailscale.com/docs/features/tailnets-api. The parameters are an `application/x-www-form-urlencoded` body (RFC 6749 4.4.2). `client_secret` and the returned `access_token` are credentials, so they are sensitive. Live 2026-12-18: an unknown client answers 401 `{\"message\":\"API token invalid\"}`, the same with no `Authorization` header, an empty bearer or a bogus one, so a bearer header is ignored. The operation takes no API credentials (`smithy.api#auth: []`): the client ID and secret in the body are the credential, and the docs' `curl -d \"client_id=…\" -d \"client_secret=…\" https://api.tailscale.com/api/v2/oauth/token` example sends no `Authorization` header.",
   "patches": [
     {
       "op": "add",
@@ -20,6 +20,7 @@
           "target": "com.tailscale.api#OAuthTokenResponse"
         },
         "traits": {
+          "smithy.api#auth": [],
           "smithy.api#http": {
             "method": "POST",
             "uri": "/oauth/token",

@@ -7,7 +7,6 @@ import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
@@ -17,6 +16,12 @@ import type { OAuthTokenResponse } from "./services/tailscale.ts";
 export const DEFAULT_API_BASE_URL = "https://api.tailscale.com/api/v2";
 
 const TOKEN_REFRESH_WINDOW_MS = 60_000;
+
+/** The API root a credentials layer's token exchange is sent to. */
+export const TokenApiBaseUrl = /*@__PURE__*/ Context.Reference<string | undefined>(
+  "@distilled.cloud/tailscale/TokenApiBaseUrl",
+  { defaultValue: () => undefined },
+);
 
 export interface Config {
   readonly token: Redacted.Redacted<string>;
@@ -73,9 +78,6 @@ interface CachedToken {
 
 type TokenOperations = typeof import("./token-operation.ts");
 
-const unauthenticated = (apiBaseUrl: string): Effect.Effect<Config, TokenRequestFailed> =>
-  Effect.succeed({ token: Redacted.make(""), apiBaseUrl });
-
 const makeTokenExchangeCredentials = <Input>(options: {
   readonly apiBaseUrl: string;
   readonly input: Effect.Effect<Input, TokenRequestFailed, HttpClient.HttpClient>;
@@ -92,12 +94,10 @@ const makeTokenExchangeCredentials = <Input>(options: {
       Effect.flatMap((input) =>
         Effect.suspend(() => {
           let status: number | undefined;
-          const tapped = HttpClient.tap(
-            HttpClient.mapRequest(client, HttpClientRequest.removeHeader("authorization")),
-            (response) =>
-              Effect.sync(() => {
-                status = response.status;
-              }),
+          const tapped = HttpClient.tap(client, (response) =>
+            Effect.sync(() => {
+              status = response.status;
+            }),
           );
           return loadModule(() => import("./token-operation.ts")).pipe(
             Effect.flatMap((operations) =>
@@ -105,7 +105,7 @@ const makeTokenExchangeCredentials = <Input>(options: {
                 .call(operations, input)
                 .pipe(
                   Effect.provide(lenient),
-                  Effect.provideService(Credentials, unauthenticated(options.apiBaseUrl)),
+                  Effect.provideService(TokenApiBaseUrl, options.apiBaseUrl),
                   Effect.provideService(HttpClient.HttpClient, tapped),
                 ),
             ),
