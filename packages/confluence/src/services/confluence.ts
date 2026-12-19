@@ -8,6 +8,8 @@ import { ConfluenceServiceErrors } from "../errors.ts";
 import { paginateNextUrl } from "../pagination.ts";
 import {
   ConfluenceProtocol,
+  ConfluencePublicProtocol,
+  type ConfluencePublicOpContext,
   type ConfluenceOpError,
   type ConfluenceOpContext,
 } from "../protocol.ts";
@@ -10071,13 +10073,13 @@ export const refreshOAuthToken: API.OperationMethod<
   RefreshOAuthTokenRequest,
   RefreshOAuthTokenResponse,
   RefreshOAuthTokenError,
-  ConfluenceOpContext
+  ConfluencePublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1256, __c157, 0) as any as S.Schema<RefreshOAuthTokenRequest>,
   output: __S(1257, __c157, 1) as any as S.Schema<RefreshOAuthTokenResponse>,
   errors: [],
   serviceErrors: ConfluenceServiceErrors,
-  protocol: ConfluenceProtocol,
+  protocol: ConfluencePublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RefreshOAuthToken",
@@ -13234,7 +13236,7 @@ function __c157(j: number): any {
           client_id: S.String,
           client_secret: S.String.pipe(T.SensitiveValue({})),
           refresh_token: S.String.pipe(T.SensitiveValue({})),
-        }).pipe(T.Http({ method: "POST", uri: "/oauth/token", code: 200, server: "oauth" })),
+        }).pipe(T.Http({ method: "POST", uri: "/oauth/token", code: 200 })),
       ).annotate({ identifier: "RefreshOAuthTokenRequest" });
     case 1:
       return S.suspend(() =>

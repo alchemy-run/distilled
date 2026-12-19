@@ -22,6 +22,8 @@ export * as T from "./traits.ts";
 export {
   API_PATH,
   ConfluenceProtocol,
+  ConfluencePublicProtocol,
+  type ConfluencePublicOpContext,
   type ConfluenceOpError,
   type ConfluenceOpContext,
 } from "./protocol.ts";

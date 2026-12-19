@@ -48,6 +48,15 @@ export const GATEWAY_URL = "https://api.atlassian.com";
 /** Atlassian's OAuth 2.0 token endpoint. */
 export const TOKEN_URL = "https://auth.atlassian.com/oauth/token";
 
+/** The origin of {@link TOKEN_URL}. */
+export const TOKEN_BASE_URL = "https://auth.atlassian.com";
+
+/** The origin the OAuth token operation is sent to. */
+export const TokenBaseUrl = /*@__PURE__*/ Context.Reference<string>(
+  "@distilled.cloud/confluence/TokenBaseUrl",
+  { defaultValue: () => TOKEN_BASE_URL },
+);
+
 /** Exchange the refresh token again this long before the access token expires. */
 const REFRESH_WINDOW_MS = 60_000;
 
@@ -226,10 +235,10 @@ export const makeRefreshToken = (
         message: `Confluence OAuth token URL does not end with ${TOKEN_PATH}: ${tokenUrl}`,
       });
     }
-    const tokenEndpoint = yield* check({
+    const tokenBaseUrl = (yield* check({
       authorization: Redacted.make(""),
       baseUrl: tokenUrl.slice(0, -TOKEN_PATH.length),
-    });
+    })).baseUrl;
     let status: number | undefined;
     const tapped = HttpClient.tap(client, (response) =>
       Effect.sync(() => {
@@ -249,7 +258,7 @@ export const makeRefreshToken = (
         refresh_token: next,
       }).pipe(
         Effect.provide(lenient),
-        Effect.provideService(Credentials, Effect.succeed(tokenEndpoint)),
+        Effect.provideService(TokenBaseUrl, tokenBaseUrl),
         Effect.provideService(HttpClient.HttpClient, tapped),
         Effect.mapError((cause) => exchangeFailed(cause.message || cause._tag, status)),
       );

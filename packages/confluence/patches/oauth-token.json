@@ -1,5 +1,5 @@
 {
-  "description": "Add Atlassian's OAuth 2.0 (3LO) refresh-token exchange, `POST https://auth.atlassian.com/oauth/token`, which the refresh-token credentials call. The Confluence REST v2 spec leaves it out. Request and response from https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/ (\"Use a refresh token to get another access token and refresh token pair\"): a JSON body `{ grant_type: \"refresh_token\", client_id, client_secret, refresh_token }`, answered with `{ access_token, refresh_token, expires_in, scope }`. The endpoint is on another host, so it carries the server name `oauth`.",
+  "description": "Add Atlassian's OAuth 2.0 (3LO) refresh-token exchange, `POST https://auth.atlassian.com/oauth/token`, which the refresh-token credentials call. The Confluence REST v2 spec leaves it out. Request and response from https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/ (\"Use a refresh token to get another access token and refresh token pair\"): a JSON body `{ grant_type: \"refresh_token\", client_id, client_secret, refresh_token }`, answered with `{ access_token, refresh_token, expires_in, scope }`. The operation takes no API credentials (`smithy.api#auth: []`): the client ID, secret and refresh token in the body are the credential, and the docs' `curl` example sends no `Authorization` header. It is on another host, `https://auth.atlassian.com`.",
   "patches": [
     {
       "op": "add",
@@ -97,11 +97,11 @@
           "target": "com.atlassian.confluence#RefreshOAuthTokenResponse"
         },
         "traits": {
+          "smithy.api#auth": [],
           "smithy.api#http": {
             "method": "POST",
             "uri": "/oauth/token",
-            "code": 200,
-            "server": "oauth"
+            "code": 200
           },
           "smithy.api#documentation": "Exchange an OAuth 2.0 (3LO) refresh token for a new access token and refresh token, at `https://auth.atlassian.com/oauth/token`. Atlassian answers `403` with `{\"error\": \"invalid_grant\"}` for a spent, expired or unknown refresh token."
         }

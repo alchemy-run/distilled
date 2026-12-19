@@ -77,6 +77,7 @@ const spec: SdkSpec = {
     serviceErrors: "ConfluenceServiceErrors",
     protocol: "ConfluenceProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "ConfluencePublicProtocol", contextType: "ConfluencePublicOpContext" },
   },
 
   // `effect/Redacted` is only referenced by modules with sensitive members —
