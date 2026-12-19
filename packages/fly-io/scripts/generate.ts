@@ -63,6 +63,7 @@ const restSpec = (opts: {
   errorType: string;
   sourceNote: string;
   pagination?: boolean;
+  itemsFallback?: string;
   /** Sprites error bodies are `oneOf` object unions; the rest are primitive. */
   unionStyle?: SdkSpec["unionStyle"];
 }): SdkSpec => ({
@@ -89,7 +90,7 @@ const restSpec = (opts: {
         paginationProfiles: {
           cursor: {
             strategy: "paginateCursor",
-            itemsFallback: "sprites",
+            itemsFallback: opts.itemsFallback ?? "",
           },
         },
       }
@@ -127,6 +128,13 @@ const restSpec = (opts: {
           `import type * as Redacted from "effect/Redacted";\n`,
       );
     }
+    if (/\bC\.with[A-Z]/.test(next) && !next.includes('from "@distilled.cloud/core/category"')) {
+      next = next.replace(
+        `import * as API from "@distilled.cloud/core/api";\n`,
+        `import * as API from "@distilled.cloud/core/api";\n` +
+          `import * as C from "@distilled.cloud/core/category";\n`,
+      );
+    }
     return next;
   },
 });
@@ -136,6 +144,7 @@ const machinesSpec = restSpec({
   contextType: "FlyIoOpContext",
   errorType: "FlyIoOpError",
   sourceNote: ".generated-specs",
+  pagination: true,
 });
 
 runGeneratorCli({
@@ -153,6 +162,7 @@ runGeneratorCli({
         errorType: "SpritesOpError",
         sourceNote: ".generated-specs (sprites OpenAPI)",
         pagination: true,
+        itemsFallback: "sprites",
         unionStyle: "untagged",
       });
     }
