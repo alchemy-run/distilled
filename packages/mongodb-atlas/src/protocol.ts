@@ -73,6 +73,7 @@ interface AtlasErrorEnvelope {
   readonly errorCode?: string;
   readonly reason?: string;
   readonly detail?: string;
+  readonly errorDescription?: string;
 }
 
 const errorEnvelope = (body: unknown): AtlasErrorEnvelope => {
@@ -82,6 +83,7 @@ const errorEnvelope = (body: unknown): AtlasErrorEnvelope => {
     errorCode: typeof b.errorCode === "string" ? b.errorCode : undefined,
     reason: typeof b.reason === "string" ? b.reason : undefined,
     detail: typeof b.detail === "string" ? b.detail : undefined,
+    errorDescription: typeof b.error_description === "string" ? b.error_description : undefined,
   };
 };
 
@@ -130,7 +132,10 @@ const decode = ({ response, outputAst, errors: errorClasses }: DecodeArgs) =>
       const env = nonJson ? {} : errorEnvelope(json);
       // v0 parity: `detail` first, then `reason`.
       const message =
-        env.detail ?? env.reason ?? (nonJson && text.trim() ? text.trim() : `HTTP ${status}`);
+        env.detail ??
+        env.reason ??
+        env.errorDescription ??
+        (nonJson && text.trim() ? text.trim() : `HTTP ${status}`);
 
       // 1. Typed error by matcher metadata on the class: the operation's
       //    classes, then the service's PaymentRequired for 402.
