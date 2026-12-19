@@ -103,9 +103,13 @@ export type Products =
   | "cra_plaid_credit_score"
   | "cra_qualify"
   | "cra_home_lending"
+  | "cra_home_lending_insights"
   | "cra_lend_score_complete"
   | "cra_income_complete"
   | "cra_home_lending_voa"
+  | "cra_prism"
+  | "cra_ultrafico"
+  | "cra"
   | "layer"
   | "pay_by_bank"
   | "protect_linked_bank"
@@ -145,7 +149,7 @@ export interface BetaIssuesV1Issue {
   user_guidance: string | null;
   /** The estimated resolution time, or null when no estimate is available. */
   estimated_resolution_time: string | null;
-  /** The time the issue began, or null when it is unknown. Only populated for incidents. */
+  /** The time the issue began, or null when it is unknown. */
   start_time: string | null;
   /** The time the issue ended, or null while it remains active. */
   end_time: string | null;
@@ -156,14 +160,147 @@ export interface BetaIssuesV1Issue {
   resolution_log: BetaIssuesV1IssueResolutionLogList;
   [key: string]: unknown;
 }
-/** Issues matched to the Item. An empty list indicates that no matching issues were found. */
+/** Known issues matched to the Item. May be empty. */
 export type BetaIssuesV1MatchResponseIssuesList = Array<BetaIssuesV1Issue>;
+/** The incident category. `CONNECTION_ERROR` indicates connection failures. `DATA_QUALITY` is reserved for future data quality incidents. */
+export type SupportAPIIncidentType = "CONNECTION_ERROR" | "DATA_QUALITY";
+/** An institution affected by an incident or planned maintenance. */
+export interface SupportAPIInstitution {
+  /** The institution identifier. */
+  institution_id: string;
+  /** The institution name. */
+  name: string;
+  [key: string]: unknown;
+}
+/** The institutions affected by the incident. */
+export type SupportAPIIncidentInstitutionsList = Array<SupportAPIInstitution>;
+/** The party responsible for the incident. */
+export type SupportAPIIncidentAttribution = "DATA_PARTNER" | "PLAID";
+/** The incident status. `INVESTIGATING`: the cause is being investigated. `RESOLVING`: work is underway to resolve the incident. `MONITORING`: recovery is being monitored. `RESOLVED`: Recovery from the incident has been confirmed. `CLOSED`: The incident has been closed and no more updates are expected. `PAUSED`: resolution work is paused. */
+export type SupportAPIIncidentStatus =
+  | "INVESTIGATING"
+  | "RESOLVING"
+  | "MONITORING"
+  | "RESOLVED"
+  | "CLOSED"
+  | "PAUSED";
+/** A customer-visible effect of an incident. - `NEW_CONNECTIONS_CANNOT_BE_ESTABLISHED`: New connections to the institution cannot be established. - `EXISTING_CONNECTIONS_WILL_NOT_RECEIVE_UPDATES`: Existing connections to the institution will not receive data updates. - `FLIPPED_TRANSACTIONS`: Transaction amounts have incorrect signs: positive amounts are reported as negative, or negative amounts as positive. - `INCORRECT_AUTH`: Bank account or bank identification numbers, such as routing numbers, returned by Plaid Auth are incorrect. - `INCORRECT_ACCOUNTS`: Returned account data contains incorrect values. - `INCORRECT_LIABILITIES`: Returned liability data contains incorrect values. - `INCORRECT_HOLDINGS`: Returned investment holdings data contains incorrect values. - `INCORRECT_TRANSACTIONS`: Returned transaction data contains incorrect values. - `MISSING_AUTH`: Expected bank account or bank identification numbers, such as routing numbers, are missing from Plaid Auth data. - `MISSING_ACCOUNTS`: Expected accounts are missing from the returned data. - `MISSING_LIABILITIES`: Expected liability data is missing from the returned data. - `MISSING_HOLDINGS`: Expected investment holdings are missing from the returned data. - `MISSING_TRANSACTIONS`: Expected transactions are missing from the returned data. */
+export type SupportAPIIncidentBehavior =
+  | "NEW_CONNECTIONS_CANNOT_BE_ESTABLISHED"
+  | "EXISTING_CONNECTIONS_WILL_NOT_RECEIVE_UPDATES"
+  | "FLIPPED_TRANSACTIONS"
+  | "INCORRECT_AUTH"
+  | "INCORRECT_ACCOUNTS"
+  | "INCORRECT_LIABILITIES"
+  | "INCORRECT_HOLDINGS"
+  | "INCORRECT_TRANSACTIONS"
+  | "MISSING_AUTH"
+  | "MISSING_ACCOUNTS"
+  | "MISSING_LIABILITIES"
+  | "MISSING_HOLDINGS"
+  | "MISSING_TRANSACTIONS";
+/** The customer-visible effects of the incident. */
+export type SupportAPIIncidentBehaviorsList = Array<SupportAPIIncidentBehavior>;
+/** A public update in the incident timeline. */
+export interface SupportAPIIncidentUpdate {
+  /** The time of the update, in ISO 8601 format. */
+  update_time: string;
+  /** The customer-facing description of the update. */
+  description: string;
+  status: SupportAPIIncidentStatus;
+  [key: string]: unknown;
+}
+/** The public timeline of incident status updates, ordered by `update_time` from oldest to newest. */
+export type SupportAPIIncidentUpdatesList = Array<SupportAPIIncidentUpdate>;
+/** A customer-visible institution incident. Incident content and visibility are shared across all clients. */
+export interface SupportAPIIncident {
+  /** The stable public identifier of the incident. */
+  incident_id: string;
+  incident_type: SupportAPIIncidentType;
+  /** The institutions affected by the incident. */
+  institutions: SupportAPIIncidentInstitutionsList;
+  attribution: SupportAPIIncidentAttribution;
+  status: SupportAPIIncidentStatus;
+  /** The customer-facing incident title. */
+  title: string;
+  /** The customer-visible effects of the incident. */
+  behaviors: SupportAPIIncidentBehaviorsList;
+  /** The public timeline of incident status updates, ordered by `update_time` from oldest to newest. */
+  updates: SupportAPIIncidentUpdatesList;
+  /** The time the incident was opened, in ISO 8601 format. This may be after customer impact began. */
+  open_time: string;
+  /** The time the incident was closed, in ISO 8601 format. This may be after customer impact ended. `null` if the incident has not been closed. */
+  close_time: string | null;
+  /** The time the incident began affecting customers, in ISO 8601 format. Defaults to `open_time` and may be revised as the investigation progresses. */
+  impact_start_time: string;
+  /** The time the incident stopped affecting customers, in ISO 8601 format. Defaults to `close_time` and may be revised as the investigation progresses. `null` for ongoing incidents. */
+  impact_end_time: string | null;
+  [key: string]: unknown;
+}
+/** Institution incidents matched to the Item. May be empty. */
+export type BetaIssuesV1MatchResponseIncidentsList = Array<SupportAPIIncident>;
+/** The institutions affected by the maintenance window. */
+export type SupportAPIPlannedMaintenanceInstitutionsList = Array<SupportAPIInstitution>;
+/** The party responsible for planned maintenance. Always `DATA_PARTNER`. */
+export type SupportAPIPlannedMaintenanceAttribution = "DATA_PARTNER";
+/** The maintenance status. `SCHEDULED`: maintenance has not started. `IN_PROGRESS`: maintenance is underway. `COMPLETED`: maintenance has finished. */
+export type SupportAPIPlannedMaintenanceStatus = "SCHEDULED" | "IN_PROGRESS" | "COMPLETED";
+/** A customer-visible effect of planned maintenance. - `NEW_CONNECTIONS_CANNOT_BE_ESTABLISHED`: New connections to the institution cannot be established. - `EXISTING_CONNECTIONS_WILL_NOT_RECEIVE_UPDATES`: Existing connections to the institution will not receive data updates. */
+export type SupportAPIPlannedMaintenanceBehavior =
+  | "NEW_CONNECTIONS_CANNOT_BE_ESTABLISHED"
+  | "EXISTING_CONNECTIONS_WILL_NOT_RECEIVE_UPDATES";
+/** The effects of maintenance on new connections and data updates. */
+export type SupportAPIPlannedMaintenanceBehaviorsList = Array<SupportAPIPlannedMaintenanceBehavior>;
+/** A planned maintenance window at one or more institutions. */
+export interface SupportAPIPlannedMaintenance {
+  /** The institutions affected by the maintenance window. */
+  institutions: SupportAPIPlannedMaintenanceInstitutionsList;
+  attribution: SupportAPIPlannedMaintenanceAttribution;
+  status: SupportAPIPlannedMaintenanceStatus;
+  /** The expected start time of this maintenance occurrence, in ISO 8601 format. */
+  start_time: string;
+  /** The expected end time of this maintenance occurrence, in ISO 8601 format. Maintenance may remain `IN_PROGRESS` after this time. */
+  end_time: string;
+  /** Whether this maintenance window recurs. `start_time` and `end_time` describe a particular occurrence. */
+  is_recurring: boolean;
+  /** The effects of maintenance on new connections and data updates. */
+  behaviors: SupportAPIPlannedMaintenanceBehaviorsList;
+  [key: string]: unknown;
+}
+/** Planned maintenance matched to the Item. May be empty. */
+export type BetaIssuesV1MatchResponsePlannedMaintenanceList = Array<SupportAPIPlannedMaintenance>;
+/** A customer-facing announcement about an institution. Announcement content and visibility are shared across all clients. */
+export interface SupportAPIAnnouncement {
+  /** The announcement identifier. */
+  announcement_id: string;
+  /** The identifier of the institution the announcement applies to. */
+  institution_id: string;
+  /** The name of the institution the announcement applies to. */
+  institution_name: string;
+  /** The customer-facing announcement title. */
+  title: string;
+  /** The customer-facing announcement text. */
+  description: string;
+  /** The time the announcement becomes active, in ISO 8601 format. */
+  start_time: string;
+  /** The time the announcement expires, in ISO 8601 format. `null` means the announcement does not expire. */
+  end_time: string | null;
+  [key: string]: unknown;
+}
+/** Announcements matched to the Item. May be empty. */
+export type BetaIssuesV1MatchResponseAnnouncementsList = Array<SupportAPIAnnouncement>;
 /** BetaIssuesV1MatchResponse defines the response schema for `/beta/issues/v1/match`. */
 export interface BetaIssuesV1MatchResponse {
-  /** The identifier of the Item used to match issues. */
+  /** The identifier of the Item used to match support information. */
   item_id: string;
-  /** Issues matched to the Item. An empty list indicates that no matching issues were found. */
+  /** Known issues matched to the Item. May be empty. */
   issues: BetaIssuesV1MatchResponseIssuesList;
+  /** Institution incidents matched to the Item. May be empty. */
+  incidents: BetaIssuesV1MatchResponseIncidentsList;
+  /** Planned maintenance matched to the Item. May be empty. */
+  planned_maintenance: BetaIssuesV1MatchResponsePlannedMaintenanceList;
+  /** Announcements matched to the Item. May be empty. */
+  announcements: BetaIssuesV1MatchResponseAnnouncementsList;
   request_id: string;
   [key: string]: unknown;
 }
@@ -394,7 +531,7 @@ export interface GetBetaCashAdvanceIncomeInsightsV1Request {
 }
 /** The category of an income stream. */
 export interface CashAdvanceIncomeCategory {
-  /** The primary income category, for example `EARNED_INCOME`, `RETIREMENT`, or `BENEFITS`. `null` if the category could not be determined. */
+  /** The primary income category: `EARNED_INCOME`, `RETIREMENT`, or `BENEFITS`. Only streams in these categories are returned. */
   primary: string | null;
   [key: string]: unknown;
 }
@@ -425,7 +562,7 @@ export interface BetaCashAdvanceIncomeInsightsV1GetResponse {
   request_id: string;
   /** The next payment date of the highest-ranked income stream, in ISO 8601 format (YYYY-MM-DD). `null` if the user has no income streams. */
   next_payment_date: string | null;
-  /** The historical net monthly income of the highest-ranked income stream. `null` if the user has no income streams. */
+  /** The estimated net income of the highest-ranked income stream, normalized to a monthly amount and based on historical transactions. This is not the predicted amount of the single payment on `next_payment_date`. `null` if the user has no income streams. */
   next_payment_amount: number | null;
   /** The ISO-4217 currency code of `next_payment_amount`. Always `USD` when `next_payment_amount` is set, and `null` otherwise. */
   iso_currency_code: string | null;
@@ -464,10 +601,22 @@ export interface BetaEwaReportV1GetResponse {
   ewa_attributes?: EwaAttributes | null | undefined;
   [key: string]: unknown;
 }
+export interface GetBetaIncidentsV1Request {
+  client_id?: string | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
+  /** The stable public identifier of the incident to retrieve. */
+  incident_id: string;
+}
+/** BetaIncidentsV1GetResponse defines the response schema for `/beta/incidents/v1/get`. */
+export interface BetaIncidentsV1GetResponse {
+  incident: SupportAPIIncident;
+  request_id: string;
+  [key: string]: unknown;
+}
 export interface GetBetaIssuesV1Request {
   client_id?: string | undefined;
   secret?: Redacted.Redacted<string> | undefined;
-  /** The KI- or INC-prefixed identifier of the issue to retrieve. */
+  /** The KI-prefixed identifier of the known issue to retrieve. */
   issue_id: string;
 }
 /** The customer-visible effects of the issue. */
@@ -499,7 +648,7 @@ export interface GetBetaIssuesV1Response {
   user_guidance: string | null;
   /** The estimated resolution time, or null when no estimate is available. */
   estimated_resolution_time: string | null;
-  /** The time the issue began, or null when it is unknown. Only populated for incidents. */
+  /** The time the issue began, or null when it is unknown. */
   start_time: string | null;
   /** The time the issue ended, or null while it remains active. */
   end_time: string | null;
@@ -571,7 +720,7 @@ export type DepositoryAccountSubtype =
   | "all";
 /** The account type. This will always be `depository`. */
 export type CreditBankIncomeAccountType = "depository";
-/** A list of names associated with the account by the financial institution. In the case of a joint account, Plaid will make a best effort to report the names of all account holders. If an Item contains multiple accounts with different owner names, some institutions will report all names associated with the Item in each account's `names` array. */
+/** A list of names associated with the account by the financial institution. In the case of a joint account, Plaid will make a best effort to report the names of all account holders. If an Item contains multiple accounts with different owner names, some institutions will report all names associated with the Item in each account's `names` array. May be `null` in Base Reports if no names are returned. */
 export type OwnerNamesList = Array<string>;
 /** The type of phone number. */
 export type PhoneNumberType = "home" | "work" | "office" | "mobile" | "mobile1" | "other";
@@ -585,7 +734,7 @@ export interface PhoneNumber {
   type: PhoneNumberType;
   [key: string]: unknown;
 }
-/** A list of phone numbers associated with the account by the financial institution. May be an empty array if no relevant information is returned from the financial institution. */
+/** A list of phone numbers associated with the account by the financial institution. May be an empty array, or `null` in some responses, if no relevant information is returned from the financial institution. */
 export type OwnerPhoneNumbersList = Array<PhoneNumber>;
 /** The type of email account as described by the financial institution. */
 export type EmailType = "primary" | "secondary" | "other";
@@ -599,7 +748,7 @@ export interface Email {
   type: EmailType;
   [key: string]: unknown;
 }
-/** A list of email addresses associated with the account by the financial institution. May be an empty array if no relevant information is returned from the financial institution. */
+/** A list of email addresses associated with the account by the financial institution. May be an empty array, or `null` in some responses, if no relevant information is returned from the financial institution. */
 export type OwnerEmailsList = Array<Email>;
 /** Data about the components comprising an address. */
 export interface AddressData {
@@ -619,21 +768,23 @@ export interface AddressData {
 export interface Address {
   data: AddressData;
   /** When `true`, identifies the address as the primary address on an account. */
-  primary?: boolean | undefined;
+  primary: boolean;
   [key: string]: unknown;
 }
-/** Data about the various addresses associated with the account by the financial institution. May be an empty array if no relevant information is returned from the financial institution. */
+/** Data about the various addresses associated with the account by the financial institution. May be an empty array, or `null` in some responses, if no relevant information is returned from the financial institution. */
 export type OwnerAddressesList = Array<Address>;
-/** Data returned from the financial institution about the owner or owners of an account. Only the `names` array must be non-empty. */
+/** Data returned from the financial institution about the owner or owners of an account. `names` is non-empty, except in Base Reports. Any of the lists can be `null` instead of empty in some responses, such as Base Reports and manually entered identities on `/processor/identity/get`. */
 export interface Owner {
-  /** A list of names associated with the account by the financial institution. In the case of a joint account, Plaid will make a best effort to report the names of all account holders. If an Item contains multiple accounts with different owner names, some institutions will report all names associated with the Item in each account's `names` array. */
-  names: OwnerNamesList;
-  /** A list of phone numbers associated with the account by the financial institution. May be an empty array if no relevant information is returned from the financial institution. */
-  phone_numbers: OwnerPhoneNumbersList;
-  /** A list of email addresses associated with the account by the financial institution. May be an empty array if no relevant information is returned from the financial institution. */
-  emails: OwnerEmailsList;
-  /** Data about the various addresses associated with the account by the financial institution. May be an empty array if no relevant information is returned from the financial institution. */
-  addresses: OwnerAddressesList;
+  /** A list of names associated with the account by the financial institution. In the case of a joint account, Plaid will make a best effort to report the names of all account holders. If an Item contains multiple accounts with different owner names, some institutions will report all names associated with the Item in each account's `names` array. May be `null` in Base Reports if no names are returned. */
+  names: OwnerNamesList | null;
+  /** A list of phone numbers associated with the account by the financial institution. May be an empty array, or `null` in some responses, if no relevant information is returned from the financial institution. */
+  phone_numbers: OwnerPhoneNumbersList | null;
+  /** A list of email addresses associated with the account by the financial institution. May be an empty array, or `null` in some responses, if no relevant information is returned from the financial institution. */
+  emails: OwnerEmailsList | null;
+  /** Data about the various addresses associated with the account by the financial institution. May be an empty array, or `null` in some responses, if no relevant information is returned from the financial institution. */
+  addresses: OwnerAddressesList | null;
+  /** Only returned by `/identity/documents/uploads/get`. The `document_id` of the entry in `documents` that this owner information came from, or `null` if it didn't come from an uploaded document. */
+  document_id?: string | null | undefined;
   [key: string]: unknown;
 }
 /** Data returned by the financial institution about the account owner or owners. Identity information is optional, so field may return an empty array. */
@@ -944,11 +1095,11 @@ export interface BetaIssuesV1ListResponse {
   request_id: string;
   [key: string]: unknown;
 }
-/** Return only events with these webhook types, for example `ITEM`. Case-sensitive. */
+/** Return only events with these webhook types, for example `ITEM`. Case-sensitive. Up to 10 values. */
 export type ListBetaWebhookEventsRequestWebhookTypesList = Array<string>;
-/** Return only events with these webhook codes, for example `ERROR`. Case-sensitive. */
+/** Return only events with these webhook codes, for example `ERROR`. Case-sensitive. Up to 10 values. */
 export type ListBetaWebhookEventsRequestWebhookCodesList = Array<string>;
-/** Return only events for these Items. */
+/** Return only events for these Items. Up to 100 Item IDs. */
 export type ListBetaWebhookEventsRequestItemIdsList = Array<string>;
 /** The current delivery status of the webhook. `PENDING`: Plaid hasn't recorded a successful delivery and may retry. The webhook may have been delivered even if its status is `PENDING`. `DELIVERED`: Your endpoint returned a 2xx response. `FAILED`: Plaid stopped retrying without receiving a 2xx response. */
 export type WebhookEventDeliveryStatus = "PENDING" | "DELIVERED" | "FAILED";
@@ -965,11 +1116,11 @@ export interface ListBetaWebhookEventsRequest {
   start_time?: string | null | undefined;
   /** The maximum number of webhook events to return. Fewer events may be returned even when more are available; use `has_more` to determine whether to request another page. */
   count?: number | null | undefined;
-  /** Return only events with these webhook types, for example `ITEM`. Case-sensitive. */
+  /** Return only events with these webhook types, for example `ITEM`. Case-sensitive. Up to 10 values. */
   webhook_types?: ListBetaWebhookEventsRequestWebhookTypesList | undefined;
-  /** Return only events with these webhook codes, for example `ERROR`. Case-sensitive. */
+  /** Return only events with these webhook codes, for example `ERROR`. Case-sensitive. Up to 10 values. */
   webhook_codes?: ListBetaWebhookEventsRequestWebhookCodesList | undefined;
-  /** Return only events for these Items. */
+  /** Return only events for these Items. Up to 100 Item IDs. */
   item_ids?: ListBetaWebhookEventsRequestItemIdsList | undefined;
   /** Return only events with these delivery statuses. */
   delivery_statuses?: ListBetaWebhookEventsRequestDeliveryStatusesList | undefined;
@@ -1044,7 +1195,7 @@ export interface TransactionsRulesRemoveResponse {
 export interface SubscribeBetaIssuesV1Request {
   client_id?: string | undefined;
   secret?: Redacted.Redacted<string> | undefined;
-  /** The KI- or INC-prefixed identifier of the issue to subscribe to. */
+  /** The KI-prefixed identifier of the known issue to subscribe to. Subscriptions to incidents are not currently supported. */
   issue_id: string;
   /** The URL that will receive issue resolution webhooks. */
   webhook: string;
@@ -1057,7 +1208,7 @@ export interface BetaIssuesV1SubscribeResponse {
 export interface UnsubscribeBetaIssuesV1Request {
   client_id?: string | undefined;
   secret?: Redacted.Redacted<string> | undefined;
-  /** The customer-visible KI- or INC-prefixed identifier of the issue to unsubscribe from. */
+  /** The customer-visible KI-prefixed identifier of the known issue to unsubscribe from. Subscriptions to incidents are not currently supported. */
   issue_id: string;
 }
 /** BetaIssuesV1UnsubscribeResponse defines the response schema for `/beta/issues/v1/unsubscribe`. */
@@ -1082,7 +1233,7 @@ export interface BetaPartnerCustomerV1UpdateResponse {
   [key: string]: unknown;
 }
 export type BetaIssuesV1MatchError = PlaidOpError;
-/** Match an Item to issues Match a Plaid identifier to institution issues that affect it. */
+/** Match an Item to support information Match a Plaid identifier to institution issues, incidents, announcements, and planned maintenance that affect it. */
 export const betaIssuesV1Match: API.OperationMethod<
   BetaIssuesV1MatchRequest,
   BetaIssuesV1MatchResponse,
@@ -1090,7 +1241,7 @@ export const betaIssuesV1Match: API.OperationMethod<
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<BetaIssuesV1MatchRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<BetaIssuesV1MatchResponse>,
+  output: __S(6, __c0, 6) as any as S.Schema<BetaIssuesV1MatchResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -1107,8 +1258,8 @@ export const createBetaPartnerCustomerV1: API.OperationMethod<
   CreateBetaPartnerCustomerV1Error,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(131, __c4, 3) as any as S.Schema<CreateBetaPartnerCustomerV1Request>,
-  output: __S(134, __c4, 6) as any as S.Schema<BetaPartnerCustomerV1CreateResponse>,
+  input: __S(163, __c5, 3) as any as S.Schema<CreateBetaPartnerCustomerV1Request>,
+  output: __S(166, __c5, 6) as any as S.Schema<BetaPartnerCustomerV1CreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -1125,8 +1276,8 @@ export const createTransactionsRule: API.OperationMethod<
   CreateTransactionsRuleError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<CreateTransactionsRuleRequest>,
-  output: __S(513, __c16, 1) as any as S.Schema<TransactionsRulesCreateResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<CreateTransactionsRuleRequest>,
+  output: __S(577, __c18, 1) as any as S.Schema<TransactionsRulesCreateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -1143,8 +1294,8 @@ export const enableBetaPartnerCustomerV1: API.OperationMethod<
   EnableBetaPartnerCustomerV1Error,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<EnableBetaPartnerCustomerV1Request>,
-  output: __S(577, __c18, 1) as any as S.Schema<BetaPartnerCustomerV1EnableResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<EnableBetaPartnerCustomerV1Request>,
+  output: __S(641, __c20, 1) as any as S.Schema<BetaPartnerCustomerV1EnableResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -1154,15 +1305,15 @@ export const enableBetaPartnerCustomerV1: API.OperationMethod<
 }));
 
 export type GetBetaCashAdvanceIncomeInsightsV1Error = PlaidOpError;
-/** Get Cash Advance income insights The `/beta/cash_advance/income_insights/v1/get` endpoint returns a user's top income streams across all of the user's active Items, ranked by historical net monthly income and capped at three, along with the next payment date and amount of the highest-ranked stream. Only USD income streams are returned. If some, but not all, of the user's Items could not be evaluated, the response is based on the remaining Items. */
+/** Get Cash Advance income insights The `/beta/cash_advance/income_insights/v1/get` endpoint returns a user's top income streams across the user's 10 most recently added active Items, ranked by historical net monthly income and capped at three, along with the next payment date and amount of the highest-ranked stream. Only income streams in USD are included. Only USD income streams are returned. If some, but not all, of the user's Items could not be evaluated, the response is based on the remaining Items. */
 export const getBetaCashAdvanceIncomeInsightsV1: API.OperationMethod<
   GetBetaCashAdvanceIncomeInsightsV1Request,
   BetaCashAdvanceIncomeInsightsV1GetResponse,
   GetBetaCashAdvanceIncomeInsightsV1Error,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<GetBetaCashAdvanceIncomeInsightsV1Request>,
-  output: __S(612, __c19, 4) as any as S.Schema<BetaCashAdvanceIncomeInsightsV1GetResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<GetBetaCashAdvanceIncomeInsightsV1Request>,
+  output: __S(676, __c21, 4) as any as S.Schema<BetaCashAdvanceIncomeInsightsV1GetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -1179,14 +1330,32 @@ export const getBetaEwaReportV1: API.OperationMethod<
   GetBetaEwaReportV1Error,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<GetBetaEwaReportV1Request>,
-  output: __S(644, __c20, 4) as any as S.Schema<BetaEwaReportV1GetResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<GetBetaEwaReportV1Request>,
+  output: __S(708, __c22, 4) as any as S.Schema<BetaEwaReportV1GetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetBetaEwaReportV1",
+}));
+
+export type GetBetaIncidentsV1Error = PlaidOpError;
+/** Get an institution incident Retrieve a customer-visible institution incident by its public identifier. Returns `INVALID_REQUEST` with error code `NOT_FOUND` if the incident does not exist or is not customer-visible. */
+export const getBetaIncidentsV1: API.OperationMethod<
+  GetBetaIncidentsV1Request,
+  BetaIncidentsV1GetResponse,
+  GetBetaIncidentsV1Error,
+  PlaidOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(736, __c23, 0) as any as S.Schema<GetBetaIncidentsV1Request>,
+  output: __S(737, __c23, 1) as any as S.Schema<BetaIncidentsV1GetResponse>,
+  errors: [],
+  serviceErrors: PlaidServiceErrors,
+  protocol: PlaidProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetBetaIncidentsV1",
 }));
 
 export type GetBetaIssuesV1Error = PlaidOpError;
@@ -1197,8 +1366,8 @@ export const getBetaIssuesV1: API.OperationMethod<
   GetBetaIssuesV1Error,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<GetBetaIssuesV1Request>,
-  output: __S(673, __c21, 1) as any as S.Schema<GetBetaIssuesV1Response>,
+  input: __S(768, __c24, 0) as any as S.Schema<GetBetaIssuesV1Request>,
+  output: __S(769, __c24, 1) as any as S.Schema<GetBetaIssuesV1Response>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -1215,8 +1384,8 @@ export const getBetaPartnerCustomerV1: API.OperationMethod<
   GetBetaPartnerCustomerV1Error,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<GetBetaPartnerCustomerV1Request>,
-  output: __S(737, __c23, 1) as any as S.Schema<BetaPartnerCustomerV1GetResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<GetBetaPartnerCustomerV1Request>,
+  output: __S(833, __c26, 1) as any as S.Schema<BetaPartnerCustomerV1GetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -1233,8 +1402,8 @@ export const getCreditBankEmployment: API.OperationMethod<
   GetCreditBankEmploymentError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<GetCreditBankEmploymentRequest>,
-  output: __S(788, __c24, 20) as any as S.Schema<CreditBankEmploymentGetResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<GetCreditBankEmploymentRequest>,
+  output: __S(884, __c27, 20) as any as S.Schema<CreditBankEmploymentGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -1251,8 +1420,8 @@ export const getTransactionsUserInsight: API.OperationMethod<
   GetTransactionsUserInsightError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<GetTransactionsUserInsightRequest>,
-  output: __S(816, __c25, 16) as any as S.Schema<TransactionsUserInsightsGetResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<GetTransactionsUserInsightRequest>,
+  output: __S(304, __c9, 16) as any as S.Schema<TransactionsUserInsightsGetResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -1269,8 +1438,8 @@ export const listBetaIssuesV1: API.OperationMethod<
   ListBetaIssuesV1Error,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<ListBetaIssuesV1Request>,
-  output: __S(257, __c8, 1) as any as S.Schema<BetaIssuesV1ListResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<ListBetaIssuesV1Request>,
+  output: __S(321, __c10, 1) as any as S.Schema<BetaIssuesV1ListResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -1280,15 +1449,15 @@ export const listBetaIssuesV1: API.OperationMethod<
 }));
 
 export type ListBetaWebhookEventsError = PlaidOpError;
-/** List webhook events `/beta/webhook_events/list` returns the webhooks Plaid sent to your account in the last 7 days, including webhooks that weren't delivered. Use it to recover webhooks your endpoint missed. Events are returned oldest first. `TRANSACTIONS` webhooks are not included. To recover Transactions updates, use [`/transactions/sync`](https://plaid.com/docs/api/products/transactions/#transactionssync). To page through events, omit `cursor` on your first request, then pass the previous response's `next_cursor` on each later request. Store `next_cursor` even when `has_more` is `false`, so your next poll returns only newer events. Filters are optional. An event matches a filter if it matches any of the filter's values, and must match every filter you provide. Events older than 7 days are not retained. If your cursor or `start_time` is older than that, the request fails with `WEBHOOK_EVENTS_CURSOR_EXPIRED` or `WEBHOOK_EVENTS_START_TIME_OUT_OF_RANGE`. This endpoint is in beta and may change in backwards-incompatible ways. Send feedback to building@plaid.com. */
+/** List webhook events `/beta/webhook_events/list` returns the webhooks Plaid sent to your account in the last 7 days, including webhooks that weren't delivered. Use it to recover webhooks your endpoint missed. Events are returned oldest first. `TRANSACTIONS` webhooks are not included. To recover Transactions updates, use [`/transactions/sync`](https://plaid.com/docs/api/products/transactions/#transactionssync). To page through events, omit `cursor` on your first request, then pass the previous response's `next_cursor` on each later request. Store `next_cursor` even when `has_more` is `false`, so your next poll returns only newer events. Filters are optional. An event matches a filter if it matches any of the filter's values, and must match every filter you provide. A request can include up to 100 `item_ids`, and up to 10 values each in `webhook_types` and `webhook_codes`. Events older than 7 days are not retained. If your cursor or `start_time` is older than that, the request fails with `WEBHOOK_EVENTS_CURSOR_EXPIRED` or `WEBHOOK_EVENTS_START_TIME_OUT_OF_RANGE`. If a request takes too long, it fails with `REQUEST_TIMEOUT` (HTTP 504). Retry the request. If it keeps timing out, add `item_ids`, or remove `webhook_types`, `webhook_codes`, and `delivery_statuses` and filter the returned events yourself. You can keep using the same `cursor` when you change filters. This endpoint is in beta and may change in backwards-incompatible ways. Send feedback to building@plaid.com. */
 export const listBetaWebhookEvents: API.OperationMethod<
   ListBetaWebhookEventsRequest,
   BetaWebhookEventsListResponse,
   ListBetaWebhookEventsError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<ListBetaWebhookEventsRequest>,
-  output: __S(291, __c9, 3) as any as S.Schema<BetaWebhookEventsListResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<ListBetaWebhookEventsRequest>,
+  output: __S(355, __c11, 3) as any as S.Schema<BetaWebhookEventsListResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -1305,8 +1474,8 @@ export const listTransactionsRules: API.OperationMethod<
   ListTransactionsRulesError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<ListTransactionsRulesRequest>,
-  output: __S(322, __c10, 2) as any as S.Schema<TransactionsRulesListResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<ListTransactionsRulesRequest>,
+  output: __S(386, __c12, 2) as any as S.Schema<TransactionsRulesListResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -1323,8 +1492,8 @@ export const removeTransactionsRule: API.OperationMethod<
   RemoveTransactionsRuleError,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<RemoveTransactionsRuleRequest>,
-  output: __S(384, __c12, 0) as any as S.Schema<TransactionsRulesRemoveResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<RemoveTransactionsRuleRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<TransactionsRulesRemoveResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -1341,8 +1510,8 @@ export const subscribeBetaIssuesV1: API.OperationMethod<
   SubscribeBetaIssuesV1Error,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<SubscribeBetaIssuesV1Request>,
-  output: __S(384, __c12, 0) as any as S.Schema<BetaIssuesV1SubscribeResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<SubscribeBetaIssuesV1Request>,
+  output: __S(448, __c14, 0) as any as S.Schema<BetaIssuesV1SubscribeResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -1359,8 +1528,8 @@ export const unsubscribeBetaIssuesV1: API.OperationMethod<
   UnsubscribeBetaIssuesV1Error,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<UnsubscribeBetaIssuesV1Request>,
-  output: __S(384, __c12, 0) as any as S.Schema<BetaIssuesV1UnsubscribeResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<UnsubscribeBetaIssuesV1Request>,
+  output: __S(448, __c14, 0) as any as S.Schema<BetaIssuesV1UnsubscribeResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -1377,8 +1546,8 @@ export const updateBetaPartnerCustomerV1: API.OperationMethod<
   UpdateBetaPartnerCustomerV1Error,
   PlaidOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<UpdateBetaPartnerCustomerV1Request>,
-  output: __S(737, __c23, 1) as any as S.Schema<BetaPartnerCustomerV1UpdateResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<UpdateBetaPartnerCustomerV1Request>,
+  output: __S(833, __c26, 1) as any as S.Schema<BetaPartnerCustomerV1UpdateResponse>,
   errors: [],
   serviceErrors: PlaidServiceErrors,
   protocol: PlaidProtocol,
@@ -1400,11 +1569,50 @@ function __c0(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/beta/issues/v1/match", code: 200 })),
       ).annotate({ identifier: "BetaIssuesV1MatchRequest" });
     case 1:
+      return S.Array(__S(100, __c3, 4));
+    case 2:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            institutions: __S(97, __c3, 1),
+            attribution: S.String,
+            status: S.String,
+            start_time: S.String,
+            end_time: S.String,
+            is_recurring: S.Boolean,
+            behaviors: __S(32, __c1, 0),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "SupportAPIPlannedMaintenance" });
+    case 3:
+      return S.Array(__S(2, __c0, 2));
+    case 4:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            announcement_id: S.String,
+            institution_id: S.String,
+            institution_name: S.String,
+            title: S.String,
+            description: S.String,
+            start_time: S.String,
+            end_time: S.NullOr(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "SupportAPIAnnouncement" });
+    case 5:
+      return S.Array(__S(4, __c0, 4));
+    case 6:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             item_id: S.String,
             issues: __S(65, __c2, 1),
+            incidents: __S(1, __c0, 1),
+            planned_maintenance: __S(3, __c0, 3),
+            announcements: __S(5, __c0, 5),
             request_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -1439,9 +1647,9 @@ function __c2(j: number): any {
             estimated_resolution_time: S.NullOr(S.String),
             start_time: S.NullOr(S.String),
             end_time: S.NullOr(S.String),
-            impact: S.NullOr(__S(96, __c3, 0)),
+            impact: S.NullOr(__S(128, __c4, 0)),
             affected_products: __S(32, __c1, 0),
-            resolution_log: __S(98, __c3, 2),
+            resolution_log: __S(130, __c4, 2),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -1451,6 +1659,55 @@ function __c2(j: number): any {
   }
 }
 function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            institution_id: S.String,
+            name: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "SupportAPIInstitution" });
+    case 1:
+      return S.Array(__S(96, __c3, 0));
+    case 2:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            update_time: S.String,
+            description: S.String,
+            status: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "SupportAPIIncidentUpdate" });
+    case 3:
+      return S.Array(__S(98, __c3, 2));
+    case 4:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            incident_id: S.String,
+            incident_type: S.String,
+            institutions: __S(97, __c3, 1),
+            attribution: S.String,
+            status: S.String,
+            title: S.String,
+            behaviors: __S(32, __c1, 0),
+            updates: __S(99, __c3, 3),
+            open_time: S.String,
+            close_time: S.NullOr(S.String),
+            impact_start_time: S.String,
+            impact_end_time: S.NullOr(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "SupportAPIIncident" });
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1467,10 +1724,10 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "BetaIssuesV1IssueResolutionEvent" });
     case 2:
-      return S.Array(__S(97, __c3, 1));
+      return S.Array(__S(129, __c4, 1));
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1521,13 +1778,13 @@ function __c4(j: number): any {
           legal_entity_name: S.optional(S.String),
           website: S.String,
           application_name: S.String,
-          technical_contact: S.optional(__S(128, __c4, 0)),
-          billing_contact: S.optional(__S(128, __c4, 0)),
-          customer_support_info: __S(129, __c4, 1),
-          address: __S(130, __c4, 2),
-          redirect_uris: S.optional(__S(224, __c7, 0)),
-          bank_addendum_acceptance: S.optional(__S(160, __c5, 0)),
-          questionnaires: S.optional(__S(164, __c5, 4)),
+          technical_contact: S.optional(__S(160, __c5, 0)),
+          billing_contact: S.optional(__S(160, __c5, 0)),
+          customer_support_info: __S(161, __c5, 1),
+          address: __S(162, __c5, 2),
+          redirect_uris: S.optional(__S(256, __c8, 0)),
+          bank_addendum_acceptance: S.optional(__S(192, __c6, 0)),
+          questionnaires: S.optional(__S(196, __c6, 4)),
         }).pipe(T.Http({ method: "POST", uri: "/beta/partner/customer/v1/create", code: 200 })),
       ).annotate({ identifier: "CreateBetaPartnerCustomerV1Request" });
     case 4:
@@ -1548,9 +1805,9 @@ function __c4(j: number): any {
             client_id: S.optional(S.String),
             company_name: S.optional(S.String),
             status: S.optional(S.String),
-            product_statuses: S.optional(__S(192, __c6, 0)),
+            product_statuses: S.optional(__S(224, __c7, 0)),
             requirements_due: S.optional(__S(32, __c1, 0)),
-            secrets: S.optional(__S(132, __c4, 4)),
+            secrets: S.optional(__S(164, __c5, 4)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -1559,7 +1816,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            end_customer: S.optional(__S(133, __c4, 5)),
+            end_customer: S.optional(__S(165, __c5, 5)),
             request_id: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -1567,7 +1824,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "BetaPartnerCustomerV1CreateResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1590,14 +1847,14 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            WRITTEN_INSTRUCTION: S.optional(__S(161, __c5, 1)),
-            EXTENSION_OF_CREDIT_OR_ACCOUNT_REVIEW: S.optional(__S(161, __c5, 1)),
-            EMPLOYMENT: S.optional(__S(161, __c5, 1)),
-            INSURANCE_UNDERWRITING: S.optional(__S(161, __c5, 1)),
-            LICENSE_ELIGIBILITY: S.optional(__S(161, __c5, 1)),
-            RISK_ASSESSMENT: S.optional(__S(161, __c5, 1)),
-            BUSINESS_NEED_TRANSACTION: S.optional(__S(161, __c5, 1)),
-            BUSINESS_NEED_ACCOUNT_REVIEW: S.optional(__S(161, __c5, 1)),
+            WRITTEN_INSTRUCTION: S.optional(__S(193, __c6, 1)),
+            EXTENSION_OF_CREDIT_OR_ACCOUNT_REVIEW: S.optional(__S(193, __c6, 1)),
+            EMPLOYMENT: S.optional(__S(193, __c6, 1)),
+            INSURANCE_UNDERWRITING: S.optional(__S(193, __c6, 1)),
+            LICENSE_ELIGIBILITY: S.optional(__S(193, __c6, 1)),
+            RISK_ASSESSMENT: S.optional(__S(193, __c6, 1)),
+            BUSINESS_NEED_TRANSACTION: S.optional(__S(193, __c6, 1)),
+            BUSINESS_NEED_ACCOUNT_REVIEW: S.optional(__S(193, __c6, 1)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -1606,7 +1863,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            purposes: S.optional(__S(162, __c5, 2)),
+            purposes: S.optional(__S(194, __c6, 2)),
             is_third_party_involved: S.optional(S.Boolean),
             is_technical_service_provider_involved: S.optional(S.Boolean),
           }),
@@ -1617,581 +1874,26 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            cra: S.optional(__S(163, __c5, 3)),
+            cra: S.optional(__S(195, __c6, 3)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "PartnerEndCustomerQuestionnaires" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          institution_id: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/beta/issues/v1/list", code: 200 })),
-      ).annotate({ identifier: "ListBetaIssuesV1Request" });
-    case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            issues: __S(65, __c2, 1),
-            request_id: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "BetaIssuesV1ListResponse" });
-  }
-}
 function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          cursor: S.optional(S.String),
-          start_time: S.optional(S.NullOr(S.String)),
-          count: S.optional(S.NullOr(S.Number)),
-          webhook_types: S.optional(__S(224, __c7, 0)),
-          webhook_codes: S.optional(__S(224, __c7, 0)),
-          item_ids: S.optional(__S(224, __c7, 0)),
-          delivery_statuses: S.optional(__S(32, __c1, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/beta/webhook_events/list", code: 200 })),
-      ).annotate({ identifier: "ListBetaWebhookEventsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            webhook_message_id: S.String,
-            webhook_type: S.String,
-            webhook_code: S.String,
-            item_id: S.NullOr(S.String),
-            sent_time: S.String,
-            payload: __S(192, __c6, 0),
-            destination_url: S.String,
-            delivery_status: S.String,
-            last_http_status_code: S.NullOr(S.Number),
-            attempt_count: S.Number,
-            last_attempt_time: S.NullOr(S.String),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "WebhookEvent" });
-    case 2:
-      return S.Array(__S(289, __c9, 1));
-    case 3:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            webhook_events: __S(290, __c9, 2),
-            has_more: S.Boolean,
-            next_cursor: S.String,
-            request_id: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "BetaWebhookEventsListResponse" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          client_user_id: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/beta/transactions/rules/v1/list", code: 200 })),
-      ).annotate({ identifier: "ListTransactionsRulesRequest" });
-    case 1:
-      return S.Array(__S(545, __c17, 1));
-    case 2:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            rules: __S(321, __c10, 1),
-            request_id: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "TransactionsRulesListResponse" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          client_user_id: S.String,
-          rule_id: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/beta/transactions/rules/v1/remove", code: 200 })),
-      ).annotate({ identifier: "RemoveTransactionsRuleRequest" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            request_id: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "TransactionsRulesRemoveResponse" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          issue_id: S.String,
-          webhook: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/beta/issues/v1/subscribe", code: 200 })),
-      ).annotate({ identifier: "SubscribeBetaIssuesV1Request" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          issue_id: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/beta/issues/v1/unsubscribe", code: 200 })),
-      ).annotate({ identifier: "UnsubscribeBetaIssuesV1Request" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          end_customer_client_id: S.String,
-          legal_entity_name: S.optional(S.String),
-          redirect_uris: S.optional(__S(224, __c7, 0)),
-          bank_addendum_acceptance: S.optional(__S(160, __c5, 0)),
-          questionnaires: S.optional(__S(164, __c5, 4)),
-        }).pipe(T.Http({ method: "POST", uri: "/beta/partner/customer/v1/update", code: 200 })),
-      ).annotate({ identifier: "UpdateBetaPartnerCustomerV1Request" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          client_user_id: S.String,
-          pfc_primary_category: S.String,
-          pfc_detailed_category: S.String,
-          rule_details: __S(544, __c17, 0),
-        }).pipe(T.Http({ method: "POST", uri: "/beta/transactions/rules/v1/create", code: 200 })),
-      ).annotate({ identifier: "CreateTransactionsRuleRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            rule: __S(545, __c17, 1),
-            request_id: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "TransactionsRulesCreateResponse" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          field: S.String,
-          type: S.String,
-          query: S.String,
-        }),
-      ).annotate({ identifier: "TransactionsRuleDetails" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          user_id: S.optional(S.String),
-          created_at: S.optional(S.String),
-          updated_at: S.optional(S.String),
-          pfc_primary_category: S.optional(S.String),
-          pfc_detailed_category: S.optional(S.String),
-          rule_details: S.optional(__S(544, __c17, 0)),
-        }),
-      ).annotate({ identifier: "TransactionsCategoryRule" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          end_customer_client_id: S.String,
-          products: S.optional(__S(32, __c1, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/beta/partner/customer/v1/enable", code: 200 })),
-      ).annotate({ identifier: "EnableBetaPartnerCustomerV1Request" });
-    case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            end_customer_client_id: S.optional(S.String),
-            status: S.optional(S.String),
-            product_statuses: S.optional(__S(192, __c6, 0)),
-            production_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-            request_id: S.optional(S.String),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "BetaPartnerCustomerV1EnableResponse" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          user_id: S.String,
-        }).pipe(
-          T.Http({ method: "POST", uri: "/beta/cash_advance/income_insights/v1/get", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetBetaCashAdvanceIncomeInsightsV1Request" });
-    case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            primary: S.NullOr(S.String),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "CashAdvanceIncomeCategory" });
-    case 2:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            provider_name: S.NullOr(S.String),
-            category: S.NullOr(__S(609, __c19, 1)),
-            pay_frequency: S.NullOr(S.String),
-            iso_currency_code: S.NullOr(S.String),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "CashAdvanceIncomeStream" });
-    case 3:
-      return S.Array(__S(610, __c19, 2));
-    case 4:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            request_id: S.String,
-            next_payment_date: S.NullOr(S.String),
-            next_payment_amount: S.NullOr(S.Number),
-            iso_currency_code: S.NullOr(S.String),
-            income_streams: __S(611, __c19, 3),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "BetaCashAdvanceIncomeInsightsV1GetResponse" });
-  }
-}
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          access_token: S.String.pipe(T.SensitiveValue({})),
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }).pipe(T.Http({ method: "POST", uri: "/beta/ewa_report/v1/get", code: 200 })),
-      ).annotate({ identifier: "GetBetaEwaReportV1Request" });
-    case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            lowest_amount: S.optional(S.Number),
-            highest_amount: S.optional(S.Number),
-            score: S.optional(S.Number),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "EwaScore" });
-    case 2:
-      return S.Array(__S(641, __c20, 1));
-    case 3:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Number));
-    case 4:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            request_id: S.optional(S.String),
-            ewa_report_id: S.optional(S.String),
-            generation_time: S.optional(S.String),
-            ewa_scores: S.optional(__S(642, __c20, 2)),
-            ewa_attributes: S.optional(S.NullOr(__S(643, __c20, 3))),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "BetaEwaReportV1GetResponse" });
-  }
-}
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          issue_id: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/beta/issues/v1/get", code: 200 })),
-      ).annotate({ identifier: "GetBetaIssuesV1Request" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          issue_id: S.String,
-          issue_type: S.String,
-          severity: S.String,
-          institution_id: S.String,
-          institution_name: S.String,
-          behaviors: __S(32, __c1, 0),
-          issue_error_type: S.NullOr(S.String),
-          issue_error_code: S.NullOr(S.String),
-          description: S.String,
-          attribution: S.String,
-          status: S.String,
-          user_guidance: S.NullOr(S.String),
-          estimated_resolution_time: S.NullOr(S.String),
-          start_time: S.NullOr(S.String),
-          end_time: S.NullOr(S.String),
-          impact: S.NullOr(__S(96, __c3, 0)),
-          affected_products: __S(32, __c1, 0),
-          resolution_log: __S(98, __c3, 2),
-          request_id: S.String,
-        }),
-      ).annotate({ identifier: "GetBetaIssuesV1Response" });
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          end_customer_client_id: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/beta/partner/customer/v1/get", code: 200 })),
-      ).annotate({ identifier: "GetBetaPartnerCustomerV1Request" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            client_id: S.optional(S.String),
-            company_name: S.optional(S.String),
-            status: S.optional(S.String),
-            product_statuses: S.optional(__S(192, __c6, 0)),
-            requirements_due: S.optional(__S(32, __c1, 0)),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "BetaPartnerEndCustomer" });
-    case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            end_customer: S.optional(__S(736, __c23, 0)),
-            request_id: S.optional(S.String),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "BetaPartnerCustomerV1GetResponse" });
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          client_id: S.optional(S.String),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          user_token: S.String.pipe(T.SensitiveValue({})),
-        }).pipe(T.Http({ method: "POST", uri: "/beta/credit/v1/bank_employment/get", code: 200 })),
-      ).annotate({ identifier: "GetCreditBankEmploymentRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-        }),
-      ).annotate({ identifier: "CreditBankEmployer" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          bank_employment_id: S.String,
-          account_id: S.String,
-          employer: __S(769, __c24, 1),
-          latest_deposit_date: S.String,
-          earliest_deposit_date: S.String,
-        }),
-      ).annotate({ identifier: "CreditBankEmployment" });
-    case 3:
-      return S.Array(__S(770, __c24, 2));
-    case 4:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            data: S.String,
-            primary: S.Boolean,
-            type: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "PhoneNumber" });
-    case 5:
-      return S.Array(__S(772, __c24, 4));
-    case 6:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            city: S.NullOr(S.String),
-            region: S.NullOr(S.String),
-            street: S.NullOr(S.String),
-            postal_code: S.NullOr(S.String),
-            country: S.NullOr(S.String),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "AddressData" });
-    case 7:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            data: __S(774, __c24, 6),
-            primary: S.optional(S.Boolean),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "Address" });
-    case 8:
-      return S.Array(__S(775, __c24, 7));
-    case 9:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            names: __S(224, __c7, 0),
-            phone_numbers: __S(773, __c24, 5),
-            emails: __S(773, __c24, 5),
-            addresses: __S(776, __c24, 8),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "Owner" });
-    case 10:
-      return S.Array(__S(777, __c24, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          account_id: S.String,
-          mask: S.NullOr(S.String),
-          name: S.String,
-          official_name: S.NullOr(S.String),
-          subtype: S.String,
-          type: S.String,
-          owners: __S(778, __c24, 10),
-        }),
-      ).annotate({ identifier: "CreditBankIncomeAccount" });
-    case 12:
-      return S.Array(__S(779, __c24, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          item_id: S.String,
-          last_updated_time: S.String,
-          institution_id: S.String,
-          institution_name: S.String,
-          bank_employments: __S(771, __c24, 3),
-          bank_employment_accounts: __S(780, __c24, 12),
-        }),
-      ).annotate({ identifier: "CreditBankEmploymentItem" });
-    case 14:
-      return S.Array(__S(781, __c24, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          error_type: S.String,
-          error_code: S.String,
-          error_message: S.String,
-          display_message: S.String,
-          item_id: S.String,
-        }),
-      ).annotate({ identifier: "CreditBankIncomeCause" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          warning_type: S.String,
-          warning_code: S.String,
-          cause: __S(783, __c24, 15),
-        }),
-      ).annotate({ identifier: "CreditBankEmploymentWarning" });
-    case 17:
-      return S.Array(__S(784, __c24, 16));
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          bank_employment_report_id: S.String,
-          generated_time: S.String,
-          days_requested: S.Number,
-          items: __S(782, __c24, 14),
-          warnings: __S(785, __c24, 17),
-        }),
-      ).annotate({ identifier: "CreditBankEmploymentReport" });
-    case 19:
-      return S.Array(__S(786, __c24, 18));
-    case 20:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            bank_employment_reports: __S(787, __c24, 19),
-            request_id: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "CreditBankEmploymentGetResponse" });
-  }
-}
-function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2234,18 +1936,18 @@ function __c25(j: number): any {
         ),
       ).annotate({ identifier: "DetectedAccount" });
     case 3:
-      return S.Array(__S(802, __c25, 2));
+      return S.Array(__S(290, __c9, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           entity_id: S.optional(S.NullOr(S.String)),
           website: S.NullOr(S.String),
-          detected_accounts: __S(803, __c25, 3),
+          detected_accounts: __S(291, __c9, 3),
         }),
       ).annotate({ identifier: "FinancialInstitutionInsights" });
     case 5:
-      return S.Array(__S(804, __c25, 4));
+      return S.Array(__S(292, __c9, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -2260,13 +1962,13 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "MerchantInsights" });
     case 7:
-      return S.Array(__S(806, __c25, 6));
+      return S.Array(__S(294, __c9, 6));
     case 8:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            financial_institution_insights: S.optional(__S(805, __c25, 5)),
-            merchant_insights: S.optional(__S(807, __c25, 7)),
+            financial_institution_insights: S.optional(__S(293, __c9, 5)),
+            merchant_insights: S.optional(__S(295, __c9, 7)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -2279,19 +1981,19 @@ function __c25(j: number): any {
             transaction_count: S.Number,
             total_outflows: S.Number,
             total_inflows: S.Number,
-            top_counterparties: S.optional(__S(224, __c7, 0)),
+            top_counterparties: S.optional(__S(256, __c8, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CategoryInsightDetails" });
     case 10:
-      return S.Array(__S(809, __c25, 9));
+      return S.Array(__S(297, __c9, 9));
     case 11:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            primary_category_insights: S.optional(__S(810, __c25, 10)),
-            detailed_category_insights: S.optional(__S(810, __c25, 10)),
+            primary_category_insights: S.optional(__S(298, __c9, 10)),
+            detailed_category_insights: S.optional(__S(298, __c9, 10)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -2319,9 +2021,9 @@ function __c25(j: number): any {
             average_days_apart: S.Number,
             frequency: S.optional(S.String),
             transaction_count: S.optional(S.Number),
-            transaction_ids: S.optional(__S(224, __c7, 0)),
-            average_amount: S.optional(__S(812, __c25, 12)),
-            newest_transaction_amount: S.optional(__S(812, __c25, 12)),
+            transaction_ids: S.optional(__S(256, __c8, 0)),
+            average_amount: S.optional(__S(300, __c9, 12)),
+            newest_transaction_amount: S.optional(__S(300, __c9, 12)),
             is_active: S.Boolean,
             status: S.optional(S.String),
             personal_finance_category_primary: S.optional(S.String),
@@ -2331,13 +2033,13 @@ function __c25(j: number): any {
         ),
       ).annotate({ identifier: "RecurringInsightsStream" });
     case 14:
-      return S.Array(__S(813, __c25, 13));
+      return S.Array(__S(301, __c9, 13));
     case 15:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            inflow_streams: __S(814, __c25, 14),
-            outflow_streams: __S(814, __c25, 14),
+            inflow_streams: __S(302, __c9, 14),
+            outflow_streams: __S(302, __c9, 14),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -2346,14 +2048,592 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            user_data_overview: __S(801, __c25, 1),
-            counterparty_insights: S.optional(__S(808, __c25, 8)),
-            category_insights: S.optional(__S(811, __c25, 11)),
-            recurring_transactions: S.optional(__S(815, __c25, 15)),
+            user_data_overview: __S(289, __c9, 1),
+            counterparty_insights: S.optional(__S(296, __c9, 8)),
+            category_insights: S.optional(__S(299, __c9, 11)),
+            recurring_transactions: S.optional(__S(303, __c9, 15)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "TransactionsUserInsightsGetResponse" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          institution_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/beta/issues/v1/list", code: 200 })),
+      ).annotate({ identifier: "ListBetaIssuesV1Request" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            issues: __S(65, __c2, 1),
+            request_id: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "BetaIssuesV1ListResponse" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          cursor: S.optional(S.String),
+          start_time: S.optional(S.NullOr(S.String)),
+          count: S.optional(S.NullOr(S.Number)),
+          webhook_types: S.optional(__S(256, __c8, 0)),
+          webhook_codes: S.optional(__S(256, __c8, 0)),
+          item_ids: S.optional(__S(256, __c8, 0)),
+          delivery_statuses: S.optional(__S(32, __c1, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/beta/webhook_events/list", code: 200 })),
+      ).annotate({ identifier: "ListBetaWebhookEventsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            webhook_message_id: S.String,
+            webhook_type: S.String,
+            webhook_code: S.String,
+            item_id: S.NullOr(S.String),
+            sent_time: S.String,
+            payload: __S(224, __c7, 0),
+            destination_url: S.String,
+            delivery_status: S.String,
+            last_http_status_code: S.NullOr(S.Number),
+            attempt_count: S.Number,
+            last_attempt_time: S.NullOr(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "WebhookEvent" });
+    case 2:
+      return S.Array(__S(353, __c11, 1));
+    case 3:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            webhook_events: __S(354, __c11, 2),
+            has_more: S.Boolean,
+            next_cursor: S.String,
+            request_id: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "BetaWebhookEventsListResponse" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          client_user_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/beta/transactions/rules/v1/list", code: 200 })),
+      ).annotate({ identifier: "ListTransactionsRulesRequest" });
+    case 1:
+      return S.Array(__S(609, __c19, 1));
+    case 2:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            rules: __S(385, __c12, 1),
+            request_id: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "TransactionsRulesListResponse" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          client_user_id: S.String,
+          rule_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/beta/transactions/rules/v1/remove", code: 200 })),
+      ).annotate({ identifier: "RemoveTransactionsRuleRequest" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            request_id: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "TransactionsRulesRemoveResponse" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          issue_id: S.String,
+          webhook: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/beta/issues/v1/subscribe", code: 200 })),
+      ).annotate({ identifier: "SubscribeBetaIssuesV1Request" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          issue_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/beta/issues/v1/unsubscribe", code: 200 })),
+      ).annotate({ identifier: "UnsubscribeBetaIssuesV1Request" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          end_customer_client_id: S.String,
+          legal_entity_name: S.optional(S.String),
+          redirect_uris: S.optional(__S(256, __c8, 0)),
+          bank_addendum_acceptance: S.optional(__S(192, __c6, 0)),
+          questionnaires: S.optional(__S(196, __c6, 4)),
+        }).pipe(T.Http({ method: "POST", uri: "/beta/partner/customer/v1/update", code: 200 })),
+      ).annotate({ identifier: "UpdateBetaPartnerCustomerV1Request" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          client_user_id: S.String,
+          pfc_primary_category: S.String,
+          pfc_detailed_category: S.String,
+          rule_details: __S(608, __c19, 0),
+        }).pipe(T.Http({ method: "POST", uri: "/beta/transactions/rules/v1/create", code: 200 })),
+      ).annotate({ identifier: "CreateTransactionsRuleRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            rule: __S(609, __c19, 1),
+            request_id: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "TransactionsRulesCreateResponse" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          field: S.String,
+          type: S.String,
+          query: S.String,
+        }),
+      ).annotate({ identifier: "TransactionsRuleDetails" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          user_id: S.optional(S.String),
+          created_at: S.optional(S.String),
+          updated_at: S.optional(S.String),
+          pfc_primary_category: S.optional(S.String),
+          pfc_detailed_category: S.optional(S.String),
+          rule_details: S.optional(__S(608, __c19, 0)),
+        }),
+      ).annotate({ identifier: "TransactionsCategoryRule" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          end_customer_client_id: S.String,
+          products: S.optional(__S(32, __c1, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/beta/partner/customer/v1/enable", code: 200 })),
+      ).annotate({ identifier: "EnableBetaPartnerCustomerV1Request" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            end_customer_client_id: S.optional(S.String),
+            status: S.optional(S.String),
+            product_statuses: S.optional(__S(224, __c7, 0)),
+            production_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+            request_id: S.optional(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "BetaPartnerCustomerV1EnableResponse" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          user_id: S.String,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/beta/cash_advance/income_insights/v1/get", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetBetaCashAdvanceIncomeInsightsV1Request" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            primary: S.NullOr(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "CashAdvanceIncomeCategory" });
+    case 2:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            provider_name: S.NullOr(S.String),
+            category: S.NullOr(__S(673, __c21, 1)),
+            pay_frequency: S.NullOr(S.String),
+            iso_currency_code: S.NullOr(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "CashAdvanceIncomeStream" });
+    case 3:
+      return S.Array(__S(674, __c21, 2));
+    case 4:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            request_id: S.String,
+            next_payment_date: S.NullOr(S.String),
+            next_payment_amount: S.NullOr(S.Number),
+            iso_currency_code: S.NullOr(S.String),
+            income_streams: __S(675, __c21, 3),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "BetaCashAdvanceIncomeInsightsV1GetResponse" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          access_token: S.String.pipe(T.SensitiveValue({})),
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }).pipe(T.Http({ method: "POST", uri: "/beta/ewa_report/v1/get", code: 200 })),
+      ).annotate({ identifier: "GetBetaEwaReportV1Request" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            lowest_amount: S.optional(S.Number),
+            highest_amount: S.optional(S.Number),
+            score: S.optional(S.Number),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "EwaScore" });
+    case 2:
+      return S.Array(__S(705, __c22, 1));
+    case 3:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Number));
+    case 4:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            request_id: S.optional(S.String),
+            ewa_report_id: S.optional(S.String),
+            generation_time: S.optional(S.String),
+            ewa_scores: S.optional(__S(706, __c22, 2)),
+            ewa_attributes: S.optional(S.NullOr(__S(707, __c22, 3))),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "BetaEwaReportV1GetResponse" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          incident_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/beta/incidents/v1/get", code: 200 })),
+      ).annotate({ identifier: "GetBetaIncidentsV1Request" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            incident: __S(100, __c3, 4),
+            request_id: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "BetaIncidentsV1GetResponse" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          issue_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/beta/issues/v1/get", code: 200 })),
+      ).annotate({ identifier: "GetBetaIssuesV1Request" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          issue_id: S.String,
+          issue_type: S.String,
+          severity: S.String,
+          institution_id: S.String,
+          institution_name: S.String,
+          behaviors: __S(32, __c1, 0),
+          issue_error_type: S.NullOr(S.String),
+          issue_error_code: S.NullOr(S.String),
+          description: S.String,
+          attribution: S.String,
+          status: S.String,
+          user_guidance: S.NullOr(S.String),
+          estimated_resolution_time: S.NullOr(S.String),
+          start_time: S.NullOr(S.String),
+          end_time: S.NullOr(S.String),
+          impact: S.NullOr(__S(128, __c4, 0)),
+          affected_products: __S(32, __c1, 0),
+          resolution_log: __S(130, __c4, 2),
+          request_id: S.String,
+        }),
+      ).annotate({ identifier: "GetBetaIssuesV1Response" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          end_customer_client_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/beta/partner/customer/v1/get", code: 200 })),
+      ).annotate({ identifier: "GetBetaPartnerCustomerV1Request" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            client_id: S.optional(S.String),
+            company_name: S.optional(S.String),
+            status: S.optional(S.String),
+            product_statuses: S.optional(__S(224, __c7, 0)),
+            requirements_due: S.optional(__S(32, __c1, 0)),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "BetaPartnerEndCustomer" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            end_customer: S.optional(__S(832, __c26, 0)),
+            request_id: S.optional(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "BetaPartnerCustomerV1GetResponse" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          user_token: S.String.pipe(T.SensitiveValue({})),
+        }).pipe(T.Http({ method: "POST", uri: "/beta/credit/v1/bank_employment/get", code: 200 })),
+      ).annotate({ identifier: "GetCreditBankEmploymentRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+        }),
+      ).annotate({ identifier: "CreditBankEmployer" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          bank_employment_id: S.String,
+          account_id: S.String,
+          employer: __S(865, __c27, 1),
+          latest_deposit_date: S.String,
+          earliest_deposit_date: S.String,
+        }),
+      ).annotate({ identifier: "CreditBankEmployment" });
+    case 3:
+      return S.Array(__S(866, __c27, 2));
+    case 4:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            data: S.String,
+            primary: S.Boolean,
+            type: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "PhoneNumber" });
+    case 5:
+      return S.Array(__S(868, __c27, 4));
+    case 6:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            city: S.NullOr(S.String),
+            region: S.NullOr(S.String),
+            street: S.NullOr(S.String),
+            postal_code: S.NullOr(S.String),
+            country: S.NullOr(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "AddressData" });
+    case 7:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            data: __S(870, __c27, 6),
+            primary: S.Boolean,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "Address" });
+    case 8:
+      return S.Array(__S(871, __c27, 7));
+    case 9:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            names: S.NullOr(__S(256, __c8, 0)),
+            phone_numbers: S.NullOr(__S(869, __c27, 5)),
+            emails: S.NullOr(__S(869, __c27, 5)),
+            addresses: S.NullOr(__S(872, __c27, 8)),
+            document_id: S.optional(S.NullOr(S.String)),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "Owner" });
+    case 10:
+      return S.Array(__S(873, __c27, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          account_id: S.String,
+          mask: S.NullOr(S.String),
+          name: S.String,
+          official_name: S.NullOr(S.String),
+          subtype: S.String,
+          type: S.String,
+          owners: __S(874, __c27, 10),
+        }),
+      ).annotate({ identifier: "CreditBankIncomeAccount" });
+    case 12:
+      return S.Array(__S(875, __c27, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          item_id: S.String,
+          last_updated_time: S.String,
+          institution_id: S.String,
+          institution_name: S.String,
+          bank_employments: __S(867, __c27, 3),
+          bank_employment_accounts: __S(876, __c27, 12),
+        }),
+      ).annotate({ identifier: "CreditBankEmploymentItem" });
+    case 14:
+      return S.Array(__S(877, __c27, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          error_type: S.String,
+          error_code: S.String,
+          error_message: S.String,
+          display_message: S.String,
+          item_id: S.String,
+        }),
+      ).annotate({ identifier: "CreditBankIncomeCause" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          warning_type: S.String,
+          warning_code: S.String,
+          cause: __S(879, __c27, 15),
+        }),
+      ).annotate({ identifier: "CreditBankEmploymentWarning" });
+    case 17:
+      return S.Array(__S(880, __c27, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          bank_employment_report_id: S.String,
+          generated_time: S.String,
+          days_requested: S.Number,
+          items: __S(878, __c27, 14),
+          warnings: __S(881, __c27, 17),
+        }),
+      ).annotate({ identifier: "CreditBankEmploymentReport" });
+    case 19:
+      return S.Array(__S(882, __c27, 18));
+    case 20:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            bank_employment_reports: __S(883, __c27, 19),
+            request_id: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "CreditBankEmploymentGetResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
